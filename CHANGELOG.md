@@ -1,3 +1,9 @@
+## [2.9.0-dev.5](https://github.com/MorpheApp/morphe-manager/compare/v2.9.0-dev.4...v2.9.0-dev.5) (2026-11-28)
+
+### Bug Fixes
+
+* Explain install conflicts with system apps, other profiles and permissions ([01bba6d](https://github.com/MorpheApp/morphe-manager/commit/01bba6dfcbb0349bf0f731c08097e6e61c47c4f4))
+
 ## [2.9.0-dev.4](https://github.com/MorpheApp/morphe-manager/compare/v2.9.0-dev.3...v2.9.0-dev.4) (2026-11-28)
 
 ### Features
