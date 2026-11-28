@@ -577,11 +577,11 @@ class BatchPlanResolver(
     private suspend fun savedOriginalSource(packageName: String): BatchApkSource.SavedOriginal? {
         val record = originalApkRepository.get(packageName) ?: return null
         val file = File(record.filePath).takeIf { it.exists() } ?: return null
-        val info = pm.getPackageInfo(file)
+        val identity = pm.getApkIdentity(file)
         return BatchApkSource.SavedOriginal(
             file = file,
-            version = info?.versionName?.takeUnless { it.isBlank() } ?: record.version,
-            versionCode = info?.let { pm.getVersionCode(it) }
+            version = identity?.versionName?.takeUnless { it.isBlank() } ?: record.version,
+            versionCode = identity?.versionCode
         )
     }
 
