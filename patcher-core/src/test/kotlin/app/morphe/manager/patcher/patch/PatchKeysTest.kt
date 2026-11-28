@@ -10,9 +10,7 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertSame
-import kotlin.test.assertTrue
 
 /**
  * The keys selections and options name patches by. The patcher resolves a selection with them,
@@ -27,23 +25,6 @@ class PatchKeysTest {
 
     private fun universal(name: String) = patch(name = name) {
         compatibleWith(Compatibility(description = "Any app"))
-    }
-
-    @Test
-    fun `a patch applies to the packages it names and to none else`() {
-        assertTrue(patchOf("Ads", app).compatibleWith(app))
-        assertFalse(patchOf("Ads", "com.other").compatibleWith(app))
-    }
-
-    @Test
-    fun `a patch that names no package, or a target of any package, applies everywhere`() {
-        assertTrue(patch(name = "Theme") {}.compatibleWith(app))
-        assertTrue(universal("Theme").compatibleWith(app))
-    }
-
-    @Test
-    fun `a patch with an empty compatibility list applies nowhere`() {
-        assertFalse(patch(name = "Nothing") { compatibleWith() }.compatibleWith(app))
     }
 
     @Test

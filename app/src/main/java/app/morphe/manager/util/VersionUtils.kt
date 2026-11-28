@@ -5,19 +5,6 @@
 
 package app.morphe.manager.util
 
-import app.morphe.manager.BuildConfig
-
-/**
- * Check if the patcher version [required] by a patch bundle is newer than the [current] one
- * shipped in the manager, meaning the app has to be updated before the bundle can be used.
- *
- * Falls back to false (bundle considered usable) if either string cannot be parsed, so a
- * malformed manifest attribute never blocks patching.
- */
-fun isPatcherOutdated(required: String, current: String = BuildConfig.PATCHER_VERSION): Boolean =
-    PatcherVersion.matches(required.normalizeVersion()) && PatcherVersion.matches(current.normalizeVersion()) &&
-            compareVersions(required, current) > 0
-
 /**
  * Strips a leading `v` and surrounding whitespace so version strings from different
  * sources (GitHub tags, JSON metadata, BuildConfig) can be compared without mismatch.
@@ -37,7 +24,6 @@ fun copyableVersion(version: String, buildCode: Long?): String =
 // Compiled once, since versions are compared for every app a source lists
 private val PreReleaseVersion = """^([\d.]+)[-._]?(dev|beta|rc|alpha|preview)""".toRegex(RegexOption.IGNORE_CASE)
 private val SuffixedVersion = """^([\d.]+)(.*)$""".toRegex()
-private val PatcherVersion = """^\d+(\.\d+)*(-[0-9A-Za-z.]+)?$""".toRegex()
 
 /**
  * Compare two version strings.

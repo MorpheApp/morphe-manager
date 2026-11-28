@@ -20,7 +20,6 @@ import app.morphe.manager.util.MORPHE_GITHUB_ORG
 import app.morphe.manager.util.MPP_EXTENSION
 import app.morphe.manager.util.SourceUrl
 import app.morphe.manager.util.requireCompleteZip
-import app.morphe.manager.util.isPatcherOutdated
 import app.morphe.patcher.patch.PatchBundleSignature
 import java.io.File
 import java.io.IOException
@@ -76,13 +75,12 @@ sealed class PatchBundleSource(
      * [patchBundle] so name, version and patcher requirements stay visible when the patches
      * themselves cannot be loaded, which is exactly the case a patcher mismatch produces.
      */
-    private val manifestAttributes by lazy {
-        (patchBundle ?: patchesFile.takeIf { it.exists() }?.let { PatchBundle(it.absolutePath) })
-            ?.manifestAttributes
+    private val manifest by lazy {
+        (patchBundle ?: patchesFile.takeIf { it.exists() }?.let { PatchBundle(it.absolutePath) })?.manifest
     }
 
-    val version get() = manifestAttributes?.version
-    val isNameOutOfDate get() = manifestAttributes?.name?.let { it != name } == true
+    val version get() = manifest?.version
+    val isNameOutOfDate get() = manifest?.name?.let { it != name } == true
     val error get() = (state as? State.Failed)?.throwable
     val displayTitle get() = displayName?.takeUnless { it.isBlank() } ?: name
 
@@ -112,14 +110,14 @@ sealed class PatchBundleSource(
     abstract val patchSourceEntry: String
 
     /** Patcher version this bundle was built for, null for bundles built before the attribute existed. */
-    val requiredPatcherVersion get() = manifestAttributes?.patcherVersion
+    val requiredPatcherVersion get() = manifest?.patcherVersion
 
     /**
      * True when the bundle was built for a newer patcher than the one shipped in this manager.
      * Such bundles either fail to load outright or break during patching, so the manager has to
      * be updated first.
      */
-    val requiresManagerUpdate get() = requiredPatcherVersion?.let { isPatcherOutdated(it) } == true
+    val requiresManagerUpdate get() = manifest?.requiresNewerPatcher() == true
 
     abstract fun copy(
         error: Throwable? = this.error,

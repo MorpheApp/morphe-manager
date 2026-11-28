@@ -14,7 +14,7 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import app.morphe.manager.patcher.patch.Option
-import app.morphe.manager.patcher.patch.coerceOptionValue
+import app.morphe.patcher.patch.coerceOptionValue
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray

@@ -30,7 +30,6 @@ import androidx.lifecycle.viewmodel.compose.SavedStateHandleSaveableApi
 import androidx.lifecycle.viewmodel.compose.saveable
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
-import app.morphe.manager.BuildConfig
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.data.room.apps.installed.InstallType
@@ -48,7 +47,6 @@ import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.otherBuildPat
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchNamesByUid
 import app.morphe.manager.patcher.patch.PatchLockState
 import app.morphe.manager.patcher.patch.PatchSourceRef
-import app.morphe.manager.patcher.split.SplitApkInspector
 import app.morphe.manager.patcher.worker.PatcherWorker
 import app.morphe.manager.service.ForegroundWork
 import app.morphe.manager.ui.model.*
@@ -57,6 +55,7 @@ import app.morphe.manager.ui.screen.patcher.PatcherErrorInfo
 import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
 import app.morphe.manager.util.PatchSelectionUtils.restrictTo
+import app.morphe.patcher.apk.ApkManifest
 import app.morphe.patcher.apk.SplitArchive
 import app.morphe.patcher.patch.ApkArchitecture
 import app.morphe.patcher.patch.FormFactor
@@ -417,10 +416,8 @@ class PatcherViewModel(
         val label = withContext(Dispatchers.IO) {
             runCatching {
                 when (val selected = selectedApp) {
-                    // A split archive is read through its base module, which the label is read in
-                    is SelectedApp.Local -> SplitApkInspector.withRepresentativeApk(selected.file, fs.uiTempDir) {
-                        pm.getPackageInfo(it)?.let { info -> with(pm) { info.label() } }
-                    }
+                    // Read from the manifest, so a split archive is not unpacked for its base module
+                    is SelectedApp.Local -> ApkManifest.of(selected.file, resolveLabel = true).label
                     else -> pm.getPackageInfo(packageName)?.let { with(pm) { it.label() } }
                 }
             }.getOrNull()
@@ -640,10 +637,9 @@ class PatcherViewModel(
         val globalBundlesForCheck = patchBundleRepository.bundleInfoFlow.first()
         appliedSelection.keys.forEach { uid ->
             val bundle = globalBundlesForCheck[uid] ?: return@forEach
-            val required = bundle.patcherVersion ?: return@forEach
-            if (isPatcherOutdated(required, BuildConfig.PATCHER_VERSION)) {
+            if (bundle.requiresNewerPatcher) {
                 incompatiblePatcherVersion = IncompatiblePatcherVersionState(
-                    requiredVersion = required,
+                    requiredVersion = bundle.patcherVersion.orEmpty(),
                     bundleName = bundle.name,
                 )
                 return false

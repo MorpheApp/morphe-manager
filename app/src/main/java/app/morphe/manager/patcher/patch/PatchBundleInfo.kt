@@ -70,7 +70,9 @@ sealed class PatchBundleInfo {
         override val patches: List<PatchInfo>,
         // Version of morphe-patcher required by this bundle, from Patcher-Version manifest attribute.
         // Null if the bundle was built before this field was introduced
-        val patcherVersion: String? = null
+        val patcherVersion: String? = null,
+        /** Whether the bundle was built for a newer patcher than the one in this app. */
+        val requiresNewerPatcher: Boolean = false
     ) : PatchBundleInfo() {
         /**
          * Create a [PatchBundleInfo.Scoped] that only contains information about patches that are relevant for a specific [packageName].
@@ -143,7 +145,6 @@ sealed class PatchBundleInfo {
                 apkFileType = apkFileType,
                 displayName = displayName,
                 signatures = signaturesAcc.takeIf { it.isNotEmpty() },
-                patcherVersion = patcherVersion,
                 formFactor = formFactor,
                 otherBuildPatches = otherBuildPatches
             )
@@ -184,7 +185,6 @@ sealed class PatchBundleInfo {
         val apkFileType: app.morphe.patcher.patch.ApkFileType? = null,
         val displayName: String? = null,
         val signatures: Set<String>? = null,
-        val patcherVersion: String? = null, // Propagated from Global.patcherVersion
         val formFactor: FormFactor? = null,
         val otherBuildPatches: Set<String> = emptySet()
     ) : PatchBundleInfo() {
