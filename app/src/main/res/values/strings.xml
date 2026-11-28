@@ -691,6 +691,8 @@ For the best results, this app recommends patching a &lt;b&gt;full APK&lt;/b&gt;
     <string name="patcher_split_step_finalizing">Finalizing merged APK</string>
     <string name="patcher_conflict_title">Package conflict</string>
     <string name="patcher_conflict_subtitle">You need to uninstall the existing version</string>
+    <string name="patcher_conflict_unremovable_subtitle">The existing version can\'t be uninstalled from here</string>
+    <string name="patcher_conflict_permissions_subtitle">Other apps hold the permissions it declares</string>
     <string name="patcher_conflict_hint">The patched app uses a different certificate than the installed version. Uninstalling will erase all app data</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Built for %s, so it may not start here. Save it to install on that device</string>
@@ -1182,6 +1184,10 @@ The image dimensions must be as follows:
     <string name="installer_action_open_shizuku">Open Shizuku</string>
     <string name="installer_hint_generic">The installation failed. Try again or switch to a different installer</string>
     <string name="installer_hint_conflict">Another app with this package name is already installed. Uninstall it before continuing</string>
+    <string name="installer_hint_conflict_system">A system app with this package name is installed, and system apps can\'t be uninstalled. Patch it under a package name of its own, or mount it with root</string>
+    <string name="installer_hint_conflict_elsewhere">A differently signed copy of this app is installed in another profile, such as a work profile or private space. It can also be one uninstalled with its data kept. Remove that copy to continue</string>
+    <string name="installer_hint_conflict_permissions">These apps share permissions with this app and are signed differently: %s. Uninstall them, or patch this app under a package name of its own</string>
+    <string name="installer_hint_conflict_permissions_unremovable">These apps share permissions with this app and are signed differently: %s. Some can\'t be uninstalled from here, so patch this app under a package name of its own</string>
     <string name="installer_confirm_notification_title">Confirm the installation</string>
     <string name="installer_confirm_notification_text">Tap to finish installing the patched app</string>
     <string name="installer_external_launched">Opening %s…</string>

@@ -358,10 +358,14 @@ fun DialogHostScope.InstalledAppInfoDialog(
         DialogHost(target = signatureConflict.value) { conflict ->
             SignatureConflictDialog(
                 title = stringResource(R.string.patcher_conflict_title),
-                message = stringResource(R.string.patcher_conflict_subtitle),
-                onUninstall = {
-                    signatureConflict.value = null
-                    installViewModel.requestUninstall(conflict.packageName, installAfterUninstall = true)
+                message = conflict.hint(R.string.patcher_conflict_subtitle).let { stringResource(it.res, *it.args.toTypedArray()) },
+                onUninstall = if (conflict.canUninstall) {
+                    {
+                        signatureConflict.value = null
+                        installViewModel.requestUninstall(conflict.packageName, installAfterUninstall = true)
+                    }
+                } else {
+                    null
                 },
                 onDismiss = {
                     signatureConflict.value = null

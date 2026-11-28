@@ -51,6 +51,9 @@ class PM(
     private companion object {
         const val TAG = "Morphe PM"
 
+        // Declares the permissions of the platform, whose redeclaration the system drops instead of refusing
+        const val PLATFORM_PACKAGE = "android"
+
         // Other managers whose installs are always patched.
         // Morphe's own id comes from the application at runtime so debug builds are covered too.
         val PATCH_MANAGER_PACKAGES = setOf(
@@ -82,6 +85,85 @@ class PM(
                 app.packageManager.getApplicationInfo(packageName, ApplicationInfoFlags.of(flags.toLong()))
             else
                 app.packageManager.getApplicationInfo(packageName, flags)
+        } catch (_: NameNotFoundException) {
+            null
+        }
+
+    // Also finds packages not installed for this user: in another profile or user, archived, or
+    // uninstalled with their data kept, whose signers the system holds all the same
+    private fun knownPackageFlags(flags: Int): Long {
+        val archived = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            PackageManager.MATCH_ARCHIVED_PACKAGES
+        } else {
+            0L
+        }
+        return (flags or PackageManager.MATCH_UNINSTALLED_PACKAGES).toLong() or archived
+    }
+
+    /** [getPackageInfo] that also finds the package where it is not installed for this user. */
+    @Suppress("DEPRECATION")
+    fun getKnownPackageInfo(packageName: String, flags: Int = 0): PackageInfo? =
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                app.packageManager.getPackageInfo(packageName, PackageInfoFlags.of(knownPackageFlags(flags)))
+            } else {
+                app.packageManager.getPackageInfo(packageName, knownPackageFlags(flags).toInt())
+            }
+        } catch (_: NameNotFoundException) {
+            null
+        }
+
+    @Suppress("DEPRECATION", "QueryPermissionsNeeded")
+    private fun getKnownPackagesWithPermissions(): List<PackageInfo> {
+        val flags = knownPackageFlags(PackageManager.GET_PERMISSIONS)
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            app.packageManager.getInstalledPackages(PackageInfoFlags.of(flags))
+        } else {
+            app.packageManager.getInstalledPackages(flags.toInt())
+        }
+    }
+
+    /** Who holds [packageName] on this device, or null when the system knows no such package. */
+    fun packageOwner(packageName: String): PackageOwner? {
+        val info = getKnownPackageInfo(packageName)?.applicationInfo ?: return null
+        val archived = Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM && info.isArchived
+        return when {
+            info.isSystemApp -> PackageOwner.SYSTEM
+            archived || info.flags and ApplicationInfo.FLAG_INSTALLED != 0 -> PackageOwner.USER
+            else -> PackageOwner.ELSEWHERE
+        }
+    }
+
+    /**
+     * The apps other than the one in [apk] that declare a permission it declares while signed unlike it,
+     * which the system refuses to install it beside. Removing the app holding a permission hands it to the
+     * next one, so each counts. A permission of the platform itself is no conflict.
+     *
+     * @param apkInfo [apk] read with [PackageManager.GET_PERMISSIONS].
+     */
+    fun foreignPermissionHolders(apkInfo: PackageInfo, apk: File): List<PackageInfo> {
+        val packageName = apkInfo.packageName
+        val held = apkInfo.permissions.orEmpty().mapNotNull { permission ->
+            permissionHolder(permission.name)
+                ?.takeIf { it != packageName && it != PLATFORM_PACKAGE }
+                ?.let { permission.name to it }
+        }
+        if (held.isEmpty()) return emptyList()
+
+        val signer = getArchiveSignature(apk) ?: return emptyList()
+        val contested = held.filter { (_, holder) -> getSignature(holder) != signer }.mapTo(HashSet()) { it.first }
+        if (contested.isEmpty()) return emptyList()
+
+        return getKnownPackagesWithPermissions().filter { info ->
+            info.packageName != packageName &&
+                    info.permissions?.any { it.name in contested } == true &&
+                    getSignature(info.packageName) != signer
+        }
+    }
+
+    private fun permissionHolder(permission: String): String? =
+        try {
+            app.packageManager.getPermissionInfo(permission, 0).packageName
         } catch (_: NameNotFoundException) {
             null
         }
@@ -134,8 +216,8 @@ class PM(
     }
 
     /** [getPackageInfo] of [file], failing when the archive cannot be read as an app. */
-    fun requirePackageInfo(file: File): PackageInfo =
-        checkNotNull(getPackageInfo(file)) { "Failed to load application info" }
+    fun requirePackageInfo(file: File, flags: Int = PackageManager.GET_META_DATA): PackageInfo =
+        checkNotNull(getPackageInfo(file, flags)) { "Failed to load application info" }
 
     @Suppress("DEPRECATION", "QueryPermissionsNeeded")
     fun getInstalledPackages(flags: Int = 0): List<PackageInfo> =
@@ -176,7 +258,7 @@ class PM(
     fun canInstallPackages() = app.packageManager.canRequestPackageInstalls()
 
     /**
-     * Returns the first signing certificate of an installed package, or null if not found.
+     * Returns the first signing certificate of [packageName] wherever the system holds it, or null if not found.
      */
     @Suppress("DEPRECATION")
     fun getSignature(packageName: String): Signature? {
@@ -185,7 +267,7 @@ class PM(
         } else {
             PackageManager.GET_SIGNATURES
         }
-        return getPackageInfo(packageName, flags)?.firstSigner()
+        return getKnownPackageInfo(packageName, flags)?.firstSigner()
     }
 
     /**
@@ -490,4 +572,22 @@ object RequestInstallAppsContract : ActivityResultContract<String, Boolean>(), K
     override fun parseResult(resultCode: Int, intent: Intent?): Boolean {
         return pm.canInstallPackages()
     }
+}
+
+/**
+ * Whether the app ships on the system image. An update keeps it one, as uninstalling only goes back
+ * to the copy on the image, so a package of another signer can never take its place.
+ */
+val ApplicationInfo.isSystemApp: Boolean get() = flags and ApplicationInfo.FLAG_SYSTEM != 0
+
+/** Who holds a package on this device, which decides whether uninstalling it here makes way for another signer. */
+enum class PackageOwner {
+    /** Installed or archived for this user, which uninstalling here removes. */
+    USER,
+
+    /** Shipped on the system image, which no uninstall removes. */
+    SYSTEM,
+
+    /** Installed only in another profile or user, or uninstalled with its data kept. */
+    ELSEWHERE
 }

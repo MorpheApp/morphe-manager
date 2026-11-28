@@ -126,7 +126,11 @@ private fun installStatus(
         tone = SemanticTone.Error,
         icon = MaterialSymbols.RoundedFilled.Priority_high,
         label = R.string.patcher_conflict_title,
-        subtitle = R.string.patcher_conflict_subtitle
+        subtitle = when {
+            installState.permissionHolders.isNotEmpty() -> R.string.patcher_conflict_permissions_subtitle
+            !installState.canUninstall -> R.string.patcher_conflict_unremovable_subtitle
+            else -> R.string.patcher_conflict_subtitle
+        }
     )
     installState is InstallState.Error -> ResultStatus(
         tone = SemanticTone.Error,
@@ -266,7 +270,9 @@ fun PatchingSuccess(
                 overflowAction = NoticeAction(stringResource(R.string.patcher_error_details), installActions.onShowInstallError)
             )
             ResultNotice(
-                text = stringResource(R.string.patcher_conflict_hint).takeIf { installState is InstallState.Conflict },
+                text = (installState as? InstallState.Conflict)?.let {
+                    it.hint(R.string.patcher_conflict_hint).let { hint -> stringResource(hint.res, *hint.args.toTypedArray()) }
+                },
                 tone = SemanticTone.Error,
                 icon = MaterialSymbols.Rounded.Warning
             )
@@ -751,7 +757,10 @@ private fun InstallActions(
     val isInstalling = installState is InstallState.Installing
     val isInstalled = installState is InstallState.Installed
     val isError = installState is InstallState.Error
-    val conflictPackageName = (installState as? InstallState.Conflict)?.packageName
+    // A conflict no uninstall here clears offers none
+    val conflictPackageName = (installState as? InstallState.Conflict)
+        ?.takeIf { it.canUninstall }
+        ?.packageName
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,

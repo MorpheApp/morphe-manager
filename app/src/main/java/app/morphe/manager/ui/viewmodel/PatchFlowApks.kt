@@ -6,7 +6,6 @@
 package app.morphe.manager.ui.viewmodel
 
 import android.app.Application
-import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.graphics.drawable.Drawable
 import android.net.Uri
@@ -28,6 +27,7 @@ import app.morphe.manager.util.AppDataResolver
 import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.util.PM
 import app.morphe.manager.util.copyApkInto
+import app.morphe.manager.util.isSystemApp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -182,7 +182,7 @@ class PatchFlowApks(
                     packageName = pkgInfo.packageName,
                     label = label,
                     packageInfo = pkgInfo,
-                    isSystemApp = (appInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0,
+                    isSystemApp = appInfo.isSystemApp,
                     info = InstalledApkInfo(
                         version = version,
                         versionCode = pm.getVersionCode(pkgInfo),
