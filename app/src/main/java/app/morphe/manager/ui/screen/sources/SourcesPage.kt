@@ -59,6 +59,7 @@ import app.morphe.manager.ui.screen.patcher.IncompatiblePatcherVersionDialog
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.HomeViewModel
 import app.morphe.manager.util.*
+import app.morphe.patcher.currentPatcherVersion
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import com.composables.icons.materialsymbols.roundedfilled.*
@@ -1128,7 +1129,7 @@ private fun BundleManagementCard(
                                         R.string.sources_management_outdated_manager_hint,
                                         bundle.requiredPatcherVersion.orEmpty(),
                                         BuildConfig.VERSION_NAME,
-                                        BuildConfig.PATCHER_VERSION
+                                        currentPatcherVersion.orEmpty()
                                     ),
                                     icon = SourceProblem.OutdatedManager.icon,
                                     onClick = actions.onOutdatedManagerClick

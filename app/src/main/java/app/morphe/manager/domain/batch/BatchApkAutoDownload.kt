@@ -66,9 +66,6 @@ internal fun BatchPatchItem.autoDownloadWanted(
     // over it while the version itself is the newest one
     if (state != BatchItemState.VERSION_MISMATCH) return false
 
-    val codes = newest.buildCodes
-    val versionCode = source.versionCode
-    return codes != null &&
-            versionCode != null &&
-            versionCode.toInt() !in codes
+    val versionCode = source.versionCode ?: return false
+    return !newest.target.supports(newest.target.version, versionCode)
 }

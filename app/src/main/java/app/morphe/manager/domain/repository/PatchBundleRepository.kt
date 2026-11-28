@@ -14,7 +14,6 @@ import android.app.Application
 import android.database.SQLException
 import android.util.Log
 import androidx.annotation.StringRes
-import app.morphe.manager.BuildConfig
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.NetworkInfo
 import app.morphe.manager.data.redux.Action
@@ -39,6 +38,7 @@ import app.morphe.manager.patcher.patch.formFactorsOf
 import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.ui.viewmodel.BundleSnapshot
 import app.morphe.manager.util.*
+import app.morphe.patcher.currentPatcherVersion
 import app.morphe.patcher.patch.FormFactor
 import io.ktor.client.plugins.ResponseException
 import kotlinx.collections.immutable.PersistentMap
@@ -621,7 +621,7 @@ class PatchBundleRepository(
                     Log.e(
                         LOG_TAG,
                         "Failed to load bundle ${src.name}: it requires patcher ${bundle.manifest?.patcherVersion}, " +
-                                "but this manager ships ${BuildConfig.PATCHER_VERSION}. Update the manager",
+                                "but this manager ships ${currentPatcherVersion.orEmpty()}. Update the manager",
                         error
                     )
                 } else {

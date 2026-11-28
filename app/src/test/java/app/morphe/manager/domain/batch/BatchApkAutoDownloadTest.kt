@@ -7,6 +7,7 @@ package app.morphe.manager.domain.batch
 
 import app.morphe.manager.domain.bundles.BundledAppTarget
 import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.SupportedAbi
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -170,10 +171,9 @@ class BatchApkAutoDownloadTest {
         codes: Set<Int>? = null,
         bundleUid: Int = 0
     ) = BundledAppTarget(
-        target = AppTarget(version = version),
+        target = AppTarget(version = version, versionCodes = codes?.let { SupportedAbi.entries.zip(it).toMap() }),
         bundleUid = bundleUid,
-        bundleName = "Test",
-        buildCodes = codes
+        bundleName = "Test"
     )
 
     private fun saved(version: String, versionCode: Long? = null) =

@@ -175,7 +175,7 @@ sealed class PatchBundleSource(
      * @throws PatchBundleSignerChangedException If [file] is not signed by the expected key.
      */
     protected fun requireTrustedSigner(file: File, context: String, publishedKey: String? = null): String? {
-        // The signature sits at the very end, so a bundle cut short would read as an unsigned one
+        // Also catches a page served in place of the bundle, and deletes what is not one
         file.requireCompleteZip(context)
         val signer = PatchBundleSignature.verify(file)
         // Read again rather than from signingKey, which a key trusted since then does not change

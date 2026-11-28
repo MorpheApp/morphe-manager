@@ -52,6 +52,7 @@ import app.morphe.manager.util.*
 import app.morphe.manager.util.PatchSelectionUtils.restrictTo
 import app.morphe.patcher.PatcherTask
 import app.morphe.patcher.apk.SplitArchive
+import app.morphe.patcher.currentPatcherVersion
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -364,7 +365,7 @@ class PatcherWorker(
             args.logger.info(
                 "$LOG_WORKER_PREFIX_BUILD " +
                         "$LOG_WORKER_FIELD_MANAGER=${BuildConfig.VERSION_NAME} " +
-                        "$LOG_WORKER_FIELD_PATCHER=${BuildConfig.PATCHER_VERSION} " +
+                        "$LOG_WORKER_FIELD_PATCHER=${currentPatcherVersion.orEmpty()} " +
                         "$LOG_WORKER_FIELD_NATIVE_LIBS=$stripNativeLibs"
             )
 
