@@ -6,7 +6,7 @@
 package app.morphe.manager.domain.batch
 
 import app.morphe.manager.domain.bundles.BundledAppTarget
-import app.morphe.manager.util.compareVersions
+import app.morphe.patcher.patch.compareVersions
 
 /**
  * Versions the automatic pass may ask for [item], from the sources it is patched from. Their order

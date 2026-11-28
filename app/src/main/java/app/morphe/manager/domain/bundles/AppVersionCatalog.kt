@@ -12,10 +12,10 @@ import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.util.AppCoroutineScope
-import app.morphe.manager.util.compareVersions
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.FormFactor
 import app.morphe.patcher.patch.SupportedAbi
+import app.morphe.patcher.patch.compareVersions
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine

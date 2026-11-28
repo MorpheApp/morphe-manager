@@ -16,26 +16,8 @@ import kotlin.test.assertTrue
  * `1.25.1-dev.1` pre-releases and `v`-prefixed tags.
  */
 class VersionUtilsTest {
-    private fun assertOlder(older: String?, newer: String?) {
-        assertTrue(compareVersions(older, newer) < 0, "expected $older < $newer")
-        assertTrue(compareVersions(newer, older) > 0, "expected $newer > $older")
-    }
-
     @Test
-    fun `missing versions sort below present ones`() {
-        assertEquals(0, compareVersions(null, null))
-        assertOlder(null, "1.25.0")
-    }
-
-    @Test
-    fun `identical versions compare equal`() {
-        assertEquals(0, compareVersions("1.25.0", "1.25.0"))
-    }
-
-    @Test
-    fun `tag prefix and whitespace do not affect the comparison`() {
-        assertEquals(0, compareVersions("v1.25.0", "1.25.0"))
-        assertEquals(0, compareVersions("1.25.0 ", "v1.25.0"))
+    fun `tag prefix and whitespace are stripped`() {
         assertEquals("1.25.0", "v1.25.0".normalizeVersion())
         assertEquals("1.25.0", " 1.25.0 ".normalizeVersion())
     }
@@ -44,33 +26,6 @@ class VersionUtilsTest {
     fun `display prefix is added exactly once`() {
         assertEquals("v1.25.0", "1.25.0".withVersionPrefix())
         assertEquals("v1.25.0", "v1.25.0".withVersionPrefix())
-    }
-
-    @Test
-    fun `segments are compared numerically rather than as text`() {
-        assertOlder("1.9.0", "1.10.0")
-        assertOlder("1.25.9", "1.25.10")
-    }
-
-    @Test
-    fun `a missing trailing segment counts as zero`() {
-        assertEquals(0, compareVersions("1.25", "1.25.0"))
-        assertOlder("1.25", "1.25.1")
-    }
-
-    @Test
-    fun `a release outranks its own pre-releases`() {
-        assertOlder("1.25.1-dev.1", "1.25.1")
-    }
-
-    @Test
-    fun `pre-release counters are compared numerically`() {
-        assertOlder("1.25.1-dev.2", "1.25.1-dev.10")
-    }
-
-    @Test
-    fun `a newer base outranks an older release even as a pre-release`() {
-        assertOlder("1.25.0", "1.26.0-dev.1")
     }
 
     @Test
