@@ -5,7 +5,9 @@
 
 package app.morphe.manager.ui.model
 
+import app.morphe.manager.domain.bundles.AbiBuild
 import app.morphe.manager.domain.bundles.BundledAppTarget
+import app.morphe.manager.patcher.patch.appIconArgbOf
 import app.morphe.manager.util.ApkDownloadHelperContract
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.FormFactor
@@ -71,6 +73,13 @@ class HelperFormFactorTest {
     }
 
     @Test
+    fun `the build names the ABI its code is declared for`() {
+        val fallback = target("1.0", null, abiCodes = mapOf(SupportedAbi.ARMEABI_V7A to 10))
+        assertEquals(AbiBuild("armeabi-v7a", 10), fallback.abiBuild(arrayOf("arm64-v8a", "armeabi-v7a")))
+        assertNull(fallback.abiBuild(arrayOf("x86_64")))
+    }
+
+    @Test
     fun `device version code is null without a declared build`() {
         val compatible = listOf(target("1.0", null), target("2.0", null, abiCodes = mapOf(SupportedAbi.X86 to 5)))
         assertNull(helperDeviceVersionCode(compatible, "1.0", arrayOf("x86")))
@@ -80,8 +89,8 @@ class HelperFormFactorTest {
 
     @Test
     fun `app color is made opaque`() {
-        assertEquals(0xFF1A2B3C.toInt(), helperAppColor(0x1A2B3C))
-        assertEquals(0xFF000000.toInt(), helperAppColor(0))
+        assertEquals(0xFF1A2B3C.toInt(), appIconArgbOf(0x1A2B3C))
+        assertEquals(0xFF000000.toInt(), appIconArgbOf(0))
     }
 
     @Test

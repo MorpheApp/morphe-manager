@@ -11,8 +11,8 @@ import android.net.Uri
 import android.os.Build
 import app.morphe.manager.domain.bundles.BundledAppTarget
 import app.morphe.manager.domain.bundles.offered
-import app.morphe.manager.domain.manager.DownloadUrlResolver
 import app.morphe.manager.patcher.patch.BundleAppMetadata
+import app.morphe.manager.patcher.patch.appIconArgbOf
 import app.morphe.manager.util.ApkDownloadHelperContract
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.FormFactor
@@ -90,7 +90,7 @@ internal fun createApkDownloadHelperRequest(
         callerPackage = callerPackage,
         packageName = packageName,
         appName = appName,
-        appColor = metadata?.appIconColor?.let(::helperAppColor),
+        appColor = metadata?.appIconColor?.let(::appIconArgbOf),
         versionName = versionName,
         versionCodes = versionCodes,
         deviceVersionCode = helperDeviceVersionCode(compatible, versionName, Build.SUPPORTED_ABIS),
@@ -125,25 +125,20 @@ internal fun helperFormFactor(compatible: List<BundledAppTarget>, versionName: S
     }
 }
 
-/** A bundle's 0xRRGGBB `appIconColor` as an opaque 0xAARRGGBB color int. */
-internal fun helperAppColor(rgb: Int): Int = rgb or (0xFF shl 24)
-
 /**
- * Build code of [versionName] for the most preferred of [abis] the bundle declares one for, or
- * null when it declares none. Walks the whole preference order, so a device whose first ABI has
- * no declared build still gets the code of the one it would fall back to.
+ * Build code of [versionName] for the device, picked as [BundledAppTarget.abiBuild] picks it so
+ * the code matches the one in the web-search link. Null when the bundle declares none.
  */
 internal fun helperDeviceVersionCode(
     compatible: List<BundledAppTarget>,
     versionName: String?,
     abis: Array<String>
-): Long? {
-    val forVersion = compatible.filter { it.target.version == versionName }
-    return abis.firstNotNullOfOrNull { abi ->
-        val supported = DownloadUrlResolver.supportedAbi(abi) ?: return@firstNotNullOfOrNull null
-        forVersion.firstNotNullOfOrNull { it.abiBuildCodes?.get(supported) }
-    }?.toLong()
-}
+): Long? =
+    compatible
+        .filter { it.target.version == versionName }
+        .firstNotNullOfOrNull { it.abiBuild(abis) }
+        ?.versionCode
+        ?.toLong()
 
 /** The lowest API level the bundle declares for [versionName], or null when it declares none. */
 internal fun helperMinSdk(compatible: List<BundledAppTarget>, versionName: String?): Int? =

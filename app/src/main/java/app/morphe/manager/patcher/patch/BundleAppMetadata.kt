@@ -12,10 +12,13 @@ import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.FormFactor
 
 /**
- * Color of a bundle's `appIconColor`. The value is 0xRRGGBB with a zero alpha per the
- * Compatibility spec, so full opacity is forced.
+ * A bundle's `appIconColor` as an opaque 0xAARRGGBB color int. The value is 0xRRGGBB with a zero
+ * alpha per the Compatibility spec, so full opacity is forced.
  */
-fun appIconColorOf(rgb: Int): Color = Color(rgb or (0xFF shl 24))
+fun appIconArgbOf(rgb: Int): Int = rgb or (0xFF shl 24)
+
+/** Color of a bundle's `appIconColor`, see [appIconArgbOf]. */
+fun appIconColorOf(rgb: Int): Color = Color(appIconArgbOf(rgb))
 
 /** Color of [packageName] as the first of these patches to declare one gives it, if any does. */
 fun Sequence<PatchInfo>.appColorFor(packageName: String): Color? =

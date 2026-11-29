@@ -12,6 +12,7 @@ import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.util.AppCoroutineScope
+import app.morphe.patcher.apk.Abi
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.FormFactor
 import app.morphe.patcher.patch.SupportedAbi
@@ -41,7 +42,22 @@ data class BundledAppTarget(
 
     /** Build code of this version for each ABI, as the patch bundle declares it. Null when it declares none. */
     val abiBuildCodes: Map<SupportedAbi, Int>? get() = target.versionCodes?.ifEmpty { null }
+
+    /**
+     * The build of this version for the most preferred of [abis] the bundle declares one for, or
+     * null when it declares none. A device whose first ABI has no declared build still gets the
+     * one it would fall back to.
+     */
+    fun abiBuild(abis: Array<String>): AbiBuild? {
+        val codes = abiBuildCodes ?: return null
+        return abis.firstNotNullOfOrNull { abi ->
+            Abi.supportedAbiOf(abi)?.let(codes::get)?.let { AbiBuild(abi, it) }
+        }
+    }
 }
+
+/** A build code of an app version and the ABI it is declared for, as Android names that ABI. */
+data class AbiBuild(val abi: String, val versionCode: Int)
 
 /**
  * Whether an APK of [version] is something these targets can be patched at, down to the build
