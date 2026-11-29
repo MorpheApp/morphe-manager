@@ -490,55 +490,57 @@ fun BatchPatcherScreen(
         // patcher fades in on its own to soften the switch
         val appear = remember { MutableTransitionState(false).apply { targetState = true } }
 
+        // The progress takes the app's color from here, as it does from a single run's screen
         AnimatedVisibility(visibleState = appear, enter = Animations.fadeIn) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .statusBarsPadding()
-            ) {
-                if (shownRun == null) {
-                    BatchRunHeader(state = current)
+            ProvideAccent(rememberAppColor(shownPackageName)) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .statusBarsPadding()
+                ) {
+                    if (shownRun == null) {
+                        BatchRunHeader(state = current)
 
-                    // Between apps: the previous run is over and the next has not started, so
-                    // there are no live steps to show
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        PulsingLogoWithCaption(
-                            caption = stringResource(R.string.batch_patch_preparing_next)
-                        )
-                    }
-                } else {
-                    // Paced as that of a single run is
-                    val displayProgress = rememberDisplayedPatchProgress(run = shownRun, succeeded = null)
-                    // Each app ramps the background up from rest
-                    PatchingBackgroundSpeedEffect(
-                        active = true,
-                        progress = { displayProgress.target },
-                        onSpeedChange = onBackgroundSpeedChange,
-                        run = shownRun
-                    )
-
-                    if (useExpertMode) {
-                        ExpertPatchingInProgress(
-                            progress = { displayProgress.value },
-                            patchesProgress = shownRun.patchesProgress,
-                            patchProgress = shownRun,
-                            packageName = shownPackageName,
-                            queueHeader = { BatchRunHeader(state = current) },
-                            onCancelClick = { showCancelDialog = true },
-                            onGamesClick = onOpenGames
-                        )
+                        // Between apps: the previous run is over and the next has not started, so
+                        // there are no live steps to show
+                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            PulsingLogoWithCaption(
+                                caption = stringResource(R.string.batch_patch_preparing_next)
+                            )
+                        }
                     } else {
-                        val longStepWarning by shownRun.showLongStepWarning.collectAsStateWithLifecycle()
-                        SimplePatchingInProgress(
-                            progress = { displayProgress.value },
-                            patchesProgress = shownRun.patchesProgress,
-                            patchProgress = shownRun,
-                            packageName = shownPackageName,
-                            showLongStepWarning = longStepWarning,
-                            queueHeader = { BatchRunHeader(state = current) },
-                            onCancelClick = { showCancelDialog = true },
-                            onGamesClick = onOpenGames
+                        // Paced as that of a single run is
+                        val displayProgress = rememberDisplayedPatchProgress(run = shownRun, succeeded = null)
+                        // Each app ramps the background up from rest
+                        PatchingBackgroundSpeedEffect(
+                            active = true,
+                            progress = { displayProgress.target },
+                            onSpeedChange = onBackgroundSpeedChange,
+                            run = shownRun
                         )
+
+                        if (useExpertMode) {
+                            ExpertPatchingInProgress(
+                                progress = { displayProgress.value },
+                                patchesProgress = shownRun.patchesProgress,
+                                patchProgress = shownRun,
+                                packageName = shownPackageName,
+                                queueHeader = { BatchRunHeader(state = current) },
+                                onCancelClick = { showCancelDialog = true },
+                                onGamesClick = onOpenGames
+                            )
+                        } else {
+                            val longStepWarning by shownRun.showLongStepWarning.collectAsStateWithLifecycle()
+                            SimplePatchingInProgress(
+                                progress = { displayProgress.value },
+                                patchesProgress = shownRun.patchesProgress,
+                                patchProgress = shownRun,
+                                showLongStepWarning = longStepWarning,
+                                queueHeader = { BatchRunHeader(state = current) },
+                                onCancelClick = { showCancelDialog = true },
+                                onGamesClick = onOpenGames
+                            )
+                        }
                     }
                 }
             }

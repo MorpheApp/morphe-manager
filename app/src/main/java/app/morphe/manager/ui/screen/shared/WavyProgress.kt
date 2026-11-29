@@ -8,7 +8,6 @@ package app.morphe.manager.ui.screen.shared
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.material3.CircularWavyProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.WavyProgressIndicatorDefaults
 import androidx.compose.runtime.Composable
@@ -29,19 +28,19 @@ private val RingStrokeWidth = 10.dp
  *
  * @param progress The share done, or null while the total is unknown to spin indeterminately.
  * @param wavelength Length of one wave along the ring, scaled with the ring so its crests stay even.
- * @param accentColor Color of the app the progress belongs to. Without one, or with one too dark or
- *   too light to read as a color, the ring takes the theme's primary.
+ * @param accentColor Color of the app the progress belongs to, the surrounding one by default, see
+ *   [LocalAccent]. Without one, or with one too dark or too light to read as a color, the ring takes
+ *   the theme's primary.
  * @param amplitude Height of the wave as a share of the most the ring allows, from flat at 0 to full at 1.
  * @param strokeWidth Thickness of the ring and its track, thinner for a ring small enough to sit
  *   around an icon.
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun WavyProgressRing(
     progress: (() -> Float)?,
     wavelength: Dp,
-    accentColor: Color?,
     modifier: Modifier = Modifier,
+    accentColor: Color? = LocalAccent.current,
     amplitude: Float = 1f,
     trackColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
     strokeWidth: Dp = RingStrokeWidth

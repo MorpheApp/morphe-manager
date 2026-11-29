@@ -422,8 +422,6 @@ fun ExpertPatchingInProgress(
     }
 
     val landscape = isLandscape()
-    // The app's own color marks what is being patched, on the bar and the log panel alike
-    val appColor = packageName?.let { rememberAppColor(it) }
 
     // The same bar in both orientations: only where it hangs and its padding differ, so it is
     // written once rather than kept in step across two branches
@@ -452,7 +450,6 @@ fun ExpertPatchingInProgress(
             total = total,
             patchProgress = patchProgress,
             packageName = packageName,
-            accentColor = appColor,
             patcherSucceeded = patcherSucceeded,
             showScreenLabel = queueHeader == null
         )
@@ -461,7 +458,6 @@ fun ExpertPatchingInProgress(
         ExpertLogPanel(
             patchProgress = patchProgress,
             listState = listState,
-            accentColor = appColor,
             modifier = panelModifier
         )
     }
@@ -559,7 +555,6 @@ private fun ExpertProgressHeader(
     total: Int,
     patchProgress: PatchProgressSource,
     packageName: String? = null,
-    accentColor: Color? = null,
     patcherSucceeded: Boolean? = null,
     showScreenLabel: Boolean = true
 ) {
@@ -610,7 +605,7 @@ private fun ExpertProgressHeader(
                             ?: stringResource(R.string.patcher_success_title),
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.SemiBold,
-                        color = usableAppAccent(accentColor) ?: MaterialTheme.colorScheme.primary,
+                        color = LocalAccent.current ?: MaterialTheme.colorScheme.primary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
@@ -636,7 +631,6 @@ private fun ExpertProgressHeader(
             // The simple mode's ring laid flat, so both modes show progress alike
             PatchingProgressBar(
                 progress = progress,
-                accentColor = accentColor,
                 modifier = Modifier.fillMaxWidth()
             )
         }
@@ -711,12 +705,11 @@ private val PatcherTask.labelRes: Int
 private fun ExpertLogPanel(
     modifier: Modifier = Modifier,
     patchProgress: PatchProgressSource,
-    listState: LazyListState,
-    accentColor: Color? = null
+    listState: LazyListState
 ) {
     val logItems = patchProgress.logItems
     // Decoration only: the log's own colors keep telling warnings and errors apart
-    val appAccent = usableAppAccent(accentColor)
+    val appAccent = LocalAccent.current
     val dotColor = appAccent ?: MorpheBrandTeal
 
     Surface(
@@ -726,54 +719,51 @@ private fun ExpertLogPanel(
         tonalElevation = 2.dp,
         border = CardBorder.of(appAccentBorder(appAccent))
     ) {
-        // Handed to the log cards, which a queue renders without the screen's own accent around them
-        ProvideAccent(appAccent) {
-            LazyColumn(
-                state = listState,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScrollFade(listState),
-                contentPadding = PaddingValues(vertical = PatcherCardMargin)
-            ) {
-                if (logItems.isEmpty()) {
-                    item {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 48.dp),
-                            contentAlignment = Alignment.Center
+        LazyColumn(
+            state = listState,
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScrollFade(listState),
+            contentPadding = PaddingValues(vertical = PatcherCardMargin)
+        ) {
+            if (logItems.isEmpty()) {
+                item {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 48.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
                         ) {
-                            Column(
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
-                            ) {
-                                // Nothing is going to arrive for a run whose log died
-                                // with its process, so the live dot would be a lie
-                                if (!patchProgress.logsLost) {
-                                    LiveIndicatorDot(color = dotColor, size = 10.dp)
-                                }
-                                CrossfadeText(
-                                    text = stringResource(
-                                        if (patchProgress.logsLost) R.string.patcher_logs_lost
-                                        else R.string.patcher_logs_waiting
-                                    ),
-                                    style = MaterialTheme.typography.bodySmall
-                                        .copy(fontFamily = FontFamily.Monospace),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        .copy(alpha = 0.45f),
-                                    textAlign = TextAlign.Center
-                                )
+                            // Nothing is going to arrive for a run whose log died
+                            // with its process, so the live dot would be a lie
+                            if (!patchProgress.logsLost) {
+                                LiveIndicatorDot(color = dotColor, size = 10.dp)
                             }
+                            CrossfadeText(
+                                text = stringResource(
+                                    if (patchProgress.logsLost) R.string.patcher_logs_lost
+                                    else R.string.patcher_logs_waiting
+                                ),
+                                style = MaterialTheme.typography.bodySmall
+                                    .copy(fontFamily = FontFamily.Monospace),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    .copy(alpha = 0.45f),
+                                textAlign = TextAlign.Center
+                            )
                         }
                     }
                 }
+            }
 
-                items(
-                    count = logItems.size,
-                    key = { index -> index }
-                ) { index ->
-                    LogItemContent(logItems[index])
-                }
+            items(
+                count = logItems.size,
+                key = { index -> index }
+            ) { index ->
+                LogItemContent(logItems[index])
             }
         }
     }

@@ -138,6 +138,8 @@ fun DialogHostScope.ManagerChangelogDialog(
 
     ListDialog(
         onDismissRequest = onDismiss,
+        // Worn by the whole dialog, as a source's changelog wears the source's color
+        accentColor = morpheAccent,
         // The timeline gives up its leading edge to the rail, so the list takes the wider layout.
         // The header holds the top, and progress and results sit centered in the room below it
         header = {
@@ -158,8 +160,7 @@ fun DialogHostScope.ManagerChangelogDialog(
                 subtitle = listOf(
                     stringResource(R.string.app_name),
                     (updateViewModel.releaseInfo?.version ?: BuildConfig.VERSION_NAME).withVersionPrefix().isolateLtr()
-                ).joinToString(" · "),
-                accentColor = morpheAccent
+                ).joinToString(" · ")
             )
         },
         footer = {
@@ -237,8 +238,7 @@ fun DialogHostScope.ManagerChangelogDialog(
                         downloadedSize = updateViewModel.downloadedSize,
                         totalSize = updateViewModel.totalSize,
                         progress = updateViewModel.downloadProgress,
-                        waitingForNetwork = waitingForNetwork,
-                        accentColor = morpheAccent
+                        waitingForNetwork = waitingForNetwork
                     )
                 }
 
@@ -409,8 +409,7 @@ private fun DownloadProgress(
     downloadedSize: Long,
     totalSize: Long,
     progress: Float,
-    waitingForNetwork: Boolean,
-    accentColor: Color?
+    waitingForNetwork: Boolean
 ) {
     val hasKnownSize = totalSize > 0L
     val isStreaming = !hasKnownSize && downloadedSize > 0L
@@ -437,7 +436,6 @@ private fun DownloadProgress(
         WavyProgressRing(
             progress = if (isStreaming) null else ({ animatedProgress }),
             wavelength = ProgressRingWavelength,
-            accentColor = accentColor,
             modifier = Modifier.fillMaxSize()
         )
 

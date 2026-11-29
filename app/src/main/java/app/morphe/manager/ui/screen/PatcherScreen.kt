@@ -444,7 +444,6 @@ private fun PatcherScreenContent(
                             progress = { displayProgress.value },
                             patchesProgress = patchesProgress,
                             patchProgress = patcherViewModel.patchRun,
-                            packageName = patcherViewModel.packageName,
                             showLongStepWarning = showLongStepWarning,
                             onCancelClick = { showCancelDialog = true },
                             onGamesClick = onOpenGames

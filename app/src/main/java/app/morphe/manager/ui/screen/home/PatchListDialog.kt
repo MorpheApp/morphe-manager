@@ -144,8 +144,7 @@ internal fun DialogHostScope.PatchListDialog(
                             versions = headerTarget.versions.orEmpty().toList(),
                             experimental = headerTarget.experimentalVersions.orEmpty(),
                             expanded = expanded,
-                            onToggle = { expanded = !expanded },
-                            accentColor = accentColor
+                            onToggle = { expanded = !expanded }
                         )
                     }
                 }
@@ -250,8 +249,7 @@ internal fun DialogHostScope.PatchListDialog(
                                         versions = targetVersions,
                                         experimental = target?.experimentalVersions.orEmpty(),
                                         expanded = versionsExpanded,
-                                        onToggle = { versionsExpanded = !versionsExpanded },
-                                        accentColor = section.accentColor
+                                        onToggle = { versionsExpanded = !versionsExpanded }
                                     )
                                 }
                             } else null,
@@ -500,17 +498,16 @@ internal fun PatchItemCard(
 /**
  * The versions an app is patched at: the first, then the rest behind a badge that folds them out,
  * one after another. Emitted into the caller's row, so a card keeps its other badges beside them.
- *
- * @param accentColor Color of the header, block or card the badges belong to, see [PatchVersionBadge].
+ * They wear the color of the header, block or card they belong to, see [LocalAccent].
  */
 @Composable
 private fun VersionBadges(
     versions: List<String>,
     experimental: Set<String>,
     expanded: Boolean,
-    onToggle: () -> Unit,
-    accentColor: Color? = LocalAccent.current
+    onToggle: () -> Unit
 ) {
+    val accentColor = LocalAccent.current
     versions.forEachIndexed { index, version ->
         // The first version stands from the start, and only the ones folding out animate
         FoldingBadge(visible = index == 0 || expanded, order = index - 1) {

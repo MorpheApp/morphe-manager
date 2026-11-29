@@ -9448,8 +9448,8 @@ Lapp/morphe/manager/ui/screen/home/TourTarget;
 HSPLapp/morphe/manager/ui/screen/home/TourTarget;->$values()[Lapp/morphe/manager/ui/screen/home/TourTarget;
 HSPLapp/morphe/manager/ui/screen/home/TourTarget;-><clinit>()V
 HSPLapp/morphe/manager/ui/screen/home/TourTarget;-><init>(Ljava/lang/String;I)V
-HPLapp/morphe/manager/ui/screen/patcher/SimplePatcherProgressKt;->CircularProgressWithStats-Sj8uqqQ(Lkotlin/jvm/functions/Function0;IILandroidx/compose/ui/graphics/Color;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-HPLapp/morphe/manager/ui/screen/patcher/SimplePatcherProgressKt;->SimplePatchingInProgress(Lkotlin/jvm/functions/Function0;Lkotlin/Pair;Lapp/morphe/manager/ui/model/PatchProgressSource;Ljava/lang/String;ZLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+HPLapp/morphe/manager/ui/screen/patcher/SimplePatcherProgressKt;->CircularProgressWithStats(Lkotlin/jvm/functions/Function0;IILandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+HPLapp/morphe/manager/ui/screen/patcher/SimplePatcherProgressKt;->SimplePatchingInProgress(Lkotlin/jvm/functions/Function0;Lkotlin/Pair;Lapp/morphe/manager/ui/model/PatchProgressSource;ZLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
 Lapp/morphe/manager/ui/screen/settings/SettingsNavigation;
 HSPLapp/morphe/manager/ui/screen/settings/SettingsNavigation;-><clinit>()V
 HSPLapp/morphe/manager/ui/screen/settings/SettingsNavigation;-><init>(Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)V

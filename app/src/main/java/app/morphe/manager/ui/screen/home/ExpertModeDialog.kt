@@ -519,7 +519,6 @@ fun DialogHostScope.ExpertModeDialog(
                     sectionState = patchSections,
                     lockStateOf = lockStateOf,
                     patchActions = patchActions,
-                    accentColor = appColor,
                     leadingRows = leadingRows,
                     onConfigureOptions = { selectedPatchForOptions.value = bundle.uid to it }
                 )
@@ -549,7 +548,6 @@ fun DialogHostScope.ExpertModeDialog(
                         sectionState = patchSections,
                         lockStateOf = lockStateOf,
                         patchActions = patchActions,
-                        accentColor = appColor,
                         leadingRows = leadingRows,
                         modifier = pageFocus,
                         onConfigureOptions = { selectedPatchForOptions.value = bundle.uid to it }
@@ -801,9 +799,7 @@ private fun BundleControls(
  * fold settle instead of jumping.
  *
  * The scrollbar stays with the caller, since the tabbed layout draws a single overlay for the
- * whole pager rather than one per page.
- *
- * @param accentColor Color of the app being patched, which the block headers take.
+ * whole pager rather than one per page. The block headers take the dialog's color, the app's.
  */
 @Composable
 private fun BundlePatchList(
@@ -815,7 +811,6 @@ private fun BundlePatchList(
     sectionState: PatchSectionState,
     lockStateOf: (PatchInfo) -> PatchLockState,
     patchActions: ExpertPatchActions,
-    accentColor: Color?,
     leadingRows: LazyListScope.() -> Unit,
     onConfigureOptions: (PatchInfo) -> Unit,
     modifier: Modifier = Modifier
@@ -836,6 +831,8 @@ private fun BundlePatchList(
         isEnabled = { (_, isEnabled) -> isEnabled }
     )
     val folds = sectionState.folds
+    // Read here, as the rows are laid out by a builder that cannot read it
+    val accentColor = LocalAccent.current
 
     LazyColumn(
         state = listState,

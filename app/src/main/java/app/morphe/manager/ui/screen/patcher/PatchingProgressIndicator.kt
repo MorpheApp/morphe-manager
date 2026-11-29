@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import app.morphe.manager.ui.screen.shared.LocalAccent
 import app.morphe.manager.ui.screen.shared.rememberAccessibilityEnabled
 import app.morphe.manager.ui.screen.shared.rememberProgressColor
 import app.morphe.manager.ui.theme.MorpheBrandBlue
@@ -83,18 +84,16 @@ private val WavyProgress = 0.1f..0.95f
  * Patching progress along a line: a moving wave, or a plain bar in Morphe's colors on a slow device,
  * where drawing a wave takes CPU time from the patcher, see [isSlowPatchingDevice].
  *
- * @param accentColor Color of the app being patched, for the wave. Without one, or with one too dark
- *   or too light to read as a color, the wave takes the theme's primary.
+ * The wave is in the color of the app being patched, see [LocalAccent], or the theme's primary without one.
  */
 @Composable
 fun PatchingProgressBar(
     progress: () -> Float,
-    accentColor: Color?,
     modifier: Modifier = Modifier,
     trackColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest
 ) {
     val wave = rememberProgressWave(progress)
-    val brush = rememberProgressBrush(accentColor) {
+    val brush = rememberProgressBrush {
         Brush.horizontalGradient(listOf(MorpheBrandBlue, MorpheBrandTeal))
     }
     val path = remember { Path() }
@@ -119,12 +118,11 @@ fun PatchingProgressBar(
 @Composable
 fun PatchingProgressRing(
     progress: () -> Float,
-    accentColor: Color?,
     modifier: Modifier = Modifier,
     trackColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest
 ) {
     val wave = rememberProgressWave(progress)
-    val brush = rememberProgressBrush(accentColor) {
+    val brush = rememberProgressBrush {
         // Runs back into the first color, so a full ring has no seam
         Brush.sweepGradient(0f to MorpheBrandBlue, 0.9f to MorpheBrandTeal, 1f to MorpheBrandBlue)
     }
@@ -148,10 +146,10 @@ private fun DrawScope.drawBar(
     trackColor: Color
 ) {
     val strokeWidth = BarStrokeWidth.toPx()
-    val cap = strokeWidth / 2
     val centerY = size.height / 2
-    val start = cap
-    val end = size.width - cap
+    // Inset by the round cap, so neither end is clipped
+    val start = strokeWidth / 2
+    val end = size.width - start
     if (end <= start) return
 
     val head = (progress * size.width).coerceIn(start, end)
@@ -279,9 +277,9 @@ private fun rememberProgressWave(progress: () -> Float): State<ProgressWave> {
 
 /** The app's color, see [rememberProgressColor], or [brandBrush] on a slow device. */
 @Composable
-private fun rememberProgressBrush(accentColor: Color?, brandBrush: () -> Brush): Brush {
+private fun rememberProgressBrush(brandBrush: () -> Brush): Brush {
     if (isSlowPatchingDevice) return remember { brandBrush() }
-    val color = rememberProgressColor(accentColor)
+    val color = rememberProgressColor(LocalAccent.current)
     return remember(color) { SolidColor(color) }
 }
 

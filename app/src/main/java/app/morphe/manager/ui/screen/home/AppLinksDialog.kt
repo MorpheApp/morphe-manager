@@ -65,7 +65,7 @@ fun DialogHostScope.AppLinksDialog(
         accentColor = accentColor,
         actions = controls.actions
     ) {
-        AppLinksContent(status = status, controls = controls, accentColor = accentColor)
+        AppLinksContent(status = status, controls = controls)
     }
 }
 
@@ -214,16 +214,19 @@ private enum class BulkLinkChange(
     )
 }
 
-/** Each link the app declares and whether it opens in the app, then what that adds up to. */
+/**
+ * Each link the app declares and whether it opens in the app, then what that adds up to, in the
+ * color of the dialog it is shown in, see [LocalAccent].
+ */
 @Composable
-fun AppLinksContent(status: AppLinksStatus, controls: AppLinksControls, accentColor: Color?) {
+fun AppLinksContent(status: AppLinksStatus, controls: AppLinksControls) {
     // Looked up once per status rather than per row, as an app can declare hundreds of domains
     val unhandled = remember(status) { status.unhandledDomains.toSet() }
     val onToggleDomain = controls.onToggleDomain
     SurfaceCard(
         cornerRadius = Defaults.CornerLarge,
         showBorder = true,
-        borderColor = appAccentBorder(accentColor),
+        borderColor = appAccentBorder(LocalAccent.current),
         color = cardFill(),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -240,7 +243,6 @@ fun AppLinksContent(status: AppLinksStatus, controls: AppLinksControls, accentCo
                         enabled = !pending,
                         isLoading = pending,
                         showDivider = false,
-                        accentColor = accentColor,
                         // With the row's own inset, level with the domains of a row that cannot be changed
                         modifier = Modifier.padding(horizontal = Defaults.SpaceMedium)
                     )
