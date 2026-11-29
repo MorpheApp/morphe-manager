@@ -108,7 +108,8 @@ internal data class CachedCard(
     val isClone: Boolean,
     val nameSuffix: String?,
     // By name, as the enum belongs to the patcher and a file from an older build has none
-    val formFactors: List<String> = emptyList()
+    val formFactors: List<String> = emptyList(),
+    val installedFormFactor: String? = null
 ) {
     constructor(item: HomeAppItem) : this(
         id = item.id,
@@ -127,7 +128,8 @@ internal data class CachedCard(
         versionStatus = item.versionStatus?.let(::CachedVersionStatus),
         isClone = item.isClone,
         nameSuffix = item.nameSuffix,
-        formFactors = item.formFactors.map { it.name }
+        formFactors = item.formFactors.map { it.name },
+        installedFormFactor = item.installedFormFactor?.name
     )
 
     fun toItem(records: Map<String, InstalledApp>) = HomeAppItem(
@@ -152,7 +154,8 @@ internal data class CachedCard(
         patchCount = 0,
         isClone = isClone,
         nameSuffix = nameSuffix,
-        formFactors = formFactors.mapNotNullTo(mutableSetOf()) { enumByNameOrNull<FormFactor>(it) }
+        formFactors = formFactors.mapNotNullTo(mutableSetOf()) { enumByNameOrNull<FormFactor>(it) },
+        installedFormFactor = installedFormFactor?.let { enumByNameOrNull<FormFactor>(it) }
     )
 }
 

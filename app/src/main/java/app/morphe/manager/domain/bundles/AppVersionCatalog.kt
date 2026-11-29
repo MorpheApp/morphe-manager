@@ -129,6 +129,13 @@ fun List<BundledAppTarget>.recommended(): AppTarget? = recommendedEntry()?.targe
 fun List<BundledAppTarget>.supportedFor(patchedFrom: Set<Int>): AppTarget? =
     filter { it.bundleUid in patchedFrom }.ifEmpty { this }.recommended()
 
+/**
+ * The targets an APK built for [formFactor] is measured against, kept the way patches are narrowed
+ * to a build. Null, for an APK that was not read or could not be, keeps them all.
+ */
+fun List<BundledAppTarget>.forBuild(formFactor: FormFactor?): List<BundledAppTarget> =
+    if (formFactor == null) this else filter { formFactor.isCoveredBy(it.formFactor) }
+
 /** [recommended] together with the source suggesting it, for a pick that has to name one. */
 fun List<BundledAppTarget>.recommendedEntry(): BundledAppTarget? =
     offered().installable().firstOrNull()

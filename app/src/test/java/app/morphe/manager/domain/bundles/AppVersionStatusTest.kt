@@ -6,6 +6,7 @@
 package app.morphe.manager.domain.bundles
 
 import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.FormFactor
 import kotlin.test.*
 
 /**
@@ -94,6 +95,26 @@ class AppVersionStatusTest {
     fun `nothing is past patches that take any version`() {
         assertFalse(emptyList<BundledAppTarget>().isPastEveryTarget("9.14.10"))
         assertFalse(listOf(bundled("9.13.50"), bundled(null)).isPastEveryTarget("9.14.10"))
+    }
+
+    @Test
+    fun `an install is measured against the versions of its own build`() {
+        val targets = listOf(
+            BundledAppTarget(target("26.11.09.3"), bundleUid = 0, bundleName = "Source", formFactor = FormFactor.TV),
+            BundledAppTarget(target("26.11.09.1"), bundleUid = 0, bundleName = "Source", formFactor = FormFactor.MOBILE)
+        )
+
+        assertNull(versionStatus("26.11.09.1", targets.forBuild(FormFactor.MOBILE).supportedFor(setOf(0))))
+        assertNull(versionStatus("26.11.09.3", targets.forBuild(FormFactor.TV).supportedFor(setOf(0))))
+        // An APK that was not read is measured against every build, as before
+        assertNotNull(versionStatus("26.11.09.1", targets.forBuild(null).supportedFor(setOf(0))))
+    }
+
+    @Test
+    fun `a target naming no build covers every build`() {
+        val targets = listOf(bundled("1.0"))
+
+        assertEquals(targets, targets.forBuild(FormFactor.TV))
     }
 
     private fun target(version: String?) = AppTarget(version = version)

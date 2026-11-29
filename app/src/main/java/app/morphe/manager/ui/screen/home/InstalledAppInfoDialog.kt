@@ -65,6 +65,7 @@ import app.morphe.manager.ui.viewmodel.SettingsViewModel
 import app.morphe.manager.ui.viewmodel.labelRes
 import app.morphe.manager.util.*
 import app.morphe.manager.util.isRtl
+import app.morphe.patcher.patch.FormFactor
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.launch
@@ -149,6 +150,7 @@ fun DialogHostScope.InstalledAppInfoDialog(
     // package the sources know it as, which is the original one for a build that was renamed.
     val catalogPackageName = installedApp?.originalPackageName ?: packageName
     val supportedVersion by viewModel.supportedVersion.collectAsStateWithLifecycle()
+    val installedFormFactor by viewModel.installedFormFactor.collectAsStateWithLifecycle()
     val ignoredVersions by homeViewModel.apps.ignoredAppVersions.collectAsStateWithLifecycle()
     val ignoredVersion = ignoredVersions[catalogPackageName]
     val installedVersionStatus = remember(supportedVersion, ignoredVersion, appInfo, installedApp) {
@@ -634,7 +636,8 @@ fun DialogHostScope.InstalledAppInfoDialog(
                     packageName = packageName,
                     appLabel = appLabel,
                     accentColor = infoAccentColor,
-                    pageSubtitle = subpage?.subtitle
+                    pageSubtitle = subpage?.subtitle,
+                    installedFormFactor = installedFormFactor
                 )
             }
         },
@@ -722,11 +725,13 @@ private fun InstalledAppHeader(
     packageName: String,
     appLabel: String,
     accentColor: Color,
-    pageSubtitle: String?
+    pageSubtitle: String?,
+    installedFormFactor: FormFactor?
 ) {
     val relativeTime = remember(installedApp.patchedAt) { installedApp.patchedAt?.let { getRelativeTimeString(it) } }
     // The home card marks it by its glyph alone, so the details name it in full
-    val formFactorMarks = rememberAppMetadata()[installedApp.originalPackageName]?.formFactors.orEmpty().marks()
+    val formFactorMarks = rememberAppMetadata()[installedApp.originalPackageName]?.formFactors.orEmpty()
+        .marks(installedFormFactor)
 
     // What the install is, then when it was made. The clone and device chips sit between them:
     // they qualify the install the same way its type does, rather than dating it

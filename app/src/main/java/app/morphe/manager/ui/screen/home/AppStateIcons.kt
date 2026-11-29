@@ -37,9 +37,11 @@ internal class FormFactorMark(@StringRes val label: Int, val icon: ImageVector)
 /**
  * The marks of the devices an app has a build for. A phone app is left unmarked, unless the same
  * package has a build for another device too, when the phone is named beside it so the card does
- * not pass for that device alone.
+ * not pass for that device alone. An [installed] build of such a package is named alone, the phone
+ * included, as it is the only one the install stands for.
  */
-internal fun Set<FormFactor>.marks(): List<FormFactorMark> {
+internal fun Set<FormFactor>.marks(installed: FormFactor? = null): List<FormFactorMark> {
+    if (installed != null && size > 1) return listOf(installed.mark())
     if (this == setOf(FormFactor.MOBILE)) return emptyList()
     return sorted().map { it.mark() }
 }

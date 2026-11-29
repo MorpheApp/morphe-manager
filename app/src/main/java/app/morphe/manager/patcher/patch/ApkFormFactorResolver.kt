@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.FormFactor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * The form factor patches are offered for, read out of the APK a run starts from rather than the
@@ -22,6 +23,23 @@ import java.io.File
  * Null when the APK cannot be read, which narrows nothing.
  */
 object ApkFormFactorResolver {
+    // Path to the modification time read at and the build read, see installedBuild
+    private val installedBuilds = ConcurrentHashMap<String, Pair<Long, FormFactor?>>()
+
+    /**
+     * The build of the installed or saved APK [file], when the sources [declared] more than one for
+     * its app, see [ApkFormFactor.narrowing]. Kept until the file changes, as the home cards ask
+     * again each time they are rebuilt.
+     */
+    suspend fun installedBuild(declared: Set<FormFactor>, file: File): FormFactor? {
+        if (declared.size <= 1) return null
+        return withContext(Dispatchers.IO) {
+            val modified = file.lastModified()
+            installedBuilds[file.path]?.takeIf { it.first == modified }?.let { return@withContext it.second }
+            ApkFormFactor.narrowing(declared, file).also { installedBuilds[file.path] = modified to it }
+        }
+    }
+
     /** Form factor of the APK [selectedApp] will be patched from. */
     suspend fun resolve(selectedApp: SelectedApp, pm: PM): FormFactor? = when (selectedApp) {
         is SelectedApp.Local -> resolve(selectedApp.file)

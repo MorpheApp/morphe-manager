@@ -25,6 +25,7 @@ import app.morphe.manager.domain.apk.InstalledPatchState
 import app.morphe.manager.domain.apk.LocalApkSources
 import app.morphe.manager.domain.apk.canRemoveTrackedRecord
 import app.morphe.manager.domain.bundles.AppVersionCatalog
+import app.morphe.manager.domain.bundles.forBuild
 import app.morphe.manager.domain.bundles.supportedFor
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.installer.RootInstaller
@@ -35,6 +36,7 @@ import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
+import app.morphe.manager.patcher.patch.ApkFormFactorResolver
 import app.morphe.manager.patcher.util.NativeLibs
 import app.morphe.manager.ui.model.displayedPackageInfo
 import app.morphe.manager.ui.model.trackedInstallPresentation
@@ -43,6 +45,7 @@ import app.morphe.manager.ui.screen.home.resolveAppliedBundleAttribution
 import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
 import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.FormFactor
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -86,6 +89,11 @@ class InstalledAppInfoViewModel(
         private set
     private var installedApkAbisJob: Job? = null
     private var usableSavedApk: File? = null
+
+    private val _installedFormFactor = MutableStateFlow<FormFactor?>(null)
+
+    /** Build of the install where its sources declare more than one, see [ApkFormFactorResolver.installedBuild]. */
+    val installedFormFactor: StateFlow<FormFactor?> = _installedFormFactor.asStateFlow()
 
     private val _appliedPatches = MutableStateFlow<PatchSelection?>(null)
     var appliedPatches: PatchSelection?
@@ -340,6 +348,10 @@ class InstalledAppInfoViewModel(
         installedApkSize = installedApk?.length()
         readInstalledApkAbis(installedApk)
         usableSavedApk = snapshot.savedPatchedApk
+        _installedFormFactor.value = (installedApk ?: usableSavedApk)?.let { apk ->
+            val declared = patchBundleRepository.appMetadata.value[app.originalPackageName]?.formFactors.orEmpty()
+            ApkFormFactorResolver.installedBuild(declared, apk)
+        }
         hasSavedCopy = usableSavedApk != null
         val trackedPatchState = snapshot.patchState
         val trackedPresentation = trackedInstallPresentation(app.installType, trackedPatchState)
@@ -406,18 +418,19 @@ class InstalledAppInfoViewModel(
         .stateIn(viewModelScope, SharingStarted.Eagerly, 0)
 
     /**
-     * The newest version the sources this install was patched from support, see [supportedFor].
-     * Keyed by the package the sources know it as, the original one for a renamed build.
+     * The newest version the sources this install was patched from support for its build, see
+     * [supportedFor]. Keyed by the package the sources know it as, the original one for a renamed build.
      */
     val supportedVersion: StateFlow<AppTarget?> =
         combine(
             installedAppRepository.getAsFlow(packageName),
             versionCatalog.compatibleVersions,
-            _appliedPatches
-        ) { app, versions, patches ->
+            _appliedPatches,
+            _installedFormFactor
+        ) { app, versions, patches, build ->
             // Unknown until the applied patches load, so no banner offers a version meanwhile
             patches ?: return@combine null
-            versions[app?.originalPackageName ?: packageName].orEmpty().supportedFor(patches.keys)
+            versions[app?.originalPackageName ?: packageName].orEmpty().forBuild(build).supportedFor(patches.keys)
         }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     /**

@@ -17,6 +17,7 @@ import app.morphe.manager.domain.apk.LocalApkSources
 import app.morphe.manager.domain.apk.apkSignatureCheck
 import app.morphe.manager.domain.bundles.AppVersionCatalog
 import app.morphe.manager.domain.bundles.BundledAppTarget
+import app.morphe.manager.domain.bundles.forBuild
 import app.morphe.manager.domain.bundles.supportedFor
 import app.morphe.manager.domain.bundles.versionStatus
 import app.morphe.manager.domain.installer.InstallerManager
@@ -395,7 +396,10 @@ class BatchPlanResolver(
             // An unsupported version already has a warning of its own, which tells the same story
             newerVersion = if (versionMismatch) null else versionStatus(
                 installedVersion = source.version.takeUnless { it == UNSPECIFIED_VERSION },
-                supported = compatibleVersions.supportedFor(contributing.mapTo(HashSet()) { it.uid }),
+                // Measured against the build the bundles were narrowed to, if they were
+                supported = compatibleVersions
+                    .forBuild(contributing.firstNotNullOfOrNull { it.formFactor })
+                    .supportedFor(contributing.mapTo(HashSet()) { it.uid }),
                 ignoredVersion = homeAppButtonPrefs.ignoredVersions.value[packageName]
             )?.takeIf { it.isBehind }?.supportedVersion,
             unreadableOptionPaths = unreadablePaths,

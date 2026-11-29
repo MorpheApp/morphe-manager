@@ -206,8 +206,8 @@ internal fun AppCardScope.AppCardTag(
  * marked, never hidden, as a TV app is often patched on a phone and carried over.
  */
 @Composable
-internal fun AppCardScope.FormFactorTags(formFactors: Set<FormFactor>) {
-    formFactors.marks().forEach { mark ->
+internal fun AppCardScope.FormFactorTags(formFactors: Set<FormFactor>, installed: FormFactor? = null) {
+    formFactors.marks(installed).forEach { mark ->
         val label = stringResource(mark.label)
         AppCardTag(
             text = null,
@@ -322,7 +322,7 @@ internal fun HomeAppCard(
                 )
             }
             if (item.isClone) AppCardTag(stringResource(R.string.clone))
-            FormFactorTags(item.formFactors)
+            FormFactorTags(item.formFactors, item.installedFormFactor)
         }
     }
 }
