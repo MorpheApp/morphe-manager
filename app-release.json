@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-11-29T13:25:37",
-  "description": "## [2.9.0-dev.7](https://github.com/MorpheApp/morphe-manager/compare/v2.9.0-dev.6...v2.9.0-dev.7) (2026-11-29)\n\n### Bug Fixes\n\n* Show app colors on batch patching badges and group headers ([8bb3669](https://github.com/MorpheApp/morphe-manager/commit/8bb36698b303a7b6af61628d081e3702da1dc00e))",
-  "download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.9.0-dev.7/morphe-manager-2.9.0-dev.7.apk",
-  "signature_download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.9.0-dev.7/morphe-manager-2.9.0-dev.7.apk.asc",
-  "version": "2.9.0-dev.7"
+  "created_at": "2026-11-29T16:22:52",
+  "description": "## [2.9.0-dev.8](https://github.com/MorpheApp/morphe-manager/compare/v2.9.0-dev.7...v2.9.0-dev.8) (2026-11-29)\n\n### Features\n\n* Say why batch patching cannot fetch an APK for an app ([8a91df6](https://github.com/MorpheApp/morphe-manager/commit/8a91df6ef3fdf9368807aa46ec82a8bef50693fd))\n\n### Bug Fixes\n\n* Draw the plain patching progress bar in the app's color ([a883fe7](https://github.com/MorpheApp/morphe-manager/commit/a883fe797f44afa40649c32b884312f8024db931))\n* Keep saved patch selections when sources or patches go away ([d421900](https://github.com/MorpheApp/morphe-manager/commit/d421900b0b842cbf452659d77f3c951f9621be6a))",
+  "download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.9.0-dev.8/morphe-manager-2.9.0-dev.8.apk",
+  "signature_download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.9.0-dev.8/morphe-manager-2.9.0-dev.8.apk.asc",
+  "version": "2.9.0-dev.8"
 }
