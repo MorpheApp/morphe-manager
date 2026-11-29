@@ -20,6 +20,13 @@ import kotlin.test.assertTrue
  * a choice they made, while a wrong no leaves an app behind the version its patches support.
  */
 class BatchApkAutoDownloadTest {
+    private fun BatchPatchItem.autoDownloadWanted(
+        newest: BundledAppTarget?,
+        canVerifySignature: Boolean,
+        ignoredVersion: String? = null,
+        patchedVersion: String? = null
+    ) = autoDownload(newest, canVerifySignature, ignoredVersion, patchedVersion) == AutoDownload.FETCH
+
     @Test
     fun `an app without an APK is always worth a download`() {
         assertTrue(item(BatchItemState.NEEDS_APK).autoDownloadWanted(target("20.0"), canVerifySignature = true))
@@ -39,6 +46,29 @@ class BatchApkAutoDownloadTest {
         val current = item(BatchItemState.READY, source = saved("19.0"))
 
         assertTrue(current.autoDownloadWanted(target("20.0"), canVerifySignature = true))
+    }
+
+    @Test
+    fun `an app the pass cannot fetch for says why`() {
+        val mismatch = item(BatchItemState.VERSION_MISMATCH, source = saved("21.0"))
+        val mounted = item(BatchItemState.VERSION_MISMATCH, source = saved("21.0"), useMount = true)
+        val missing = item(BatchItemState.NEEDS_APK)
+
+        assertEquals(AutoDownload.STOCK_NEWER, mounted.autoDownload(target("20.0"), canVerifySignature = true))
+        assertEquals(
+            AutoDownload.INSTALL_NEWER,
+            mismatch.autoDownload(target("20.0"), canVerifySignature = true, patchedVersion = "21.0")
+        )
+        assertEquals(AutoDownload.UNVERIFIABLE, missing.autoDownload(target("20.0"), canVerifySignature = false))
+        assertEquals(
+            AutoDownload.IGNORED_VERSION,
+            missing.autoDownload(target("20.0"), canVerifySignature = true, ignoredVersion = "20.0")
+        )
+        // A choice made by hand is the user's own, so there is nothing to tell them
+        assertEquals(
+            AutoDownload.SKIP,
+            item(BatchItemState.NEEDS_APK, selectionEdited = true).autoDownload(target("20.0"), canVerifySignature = true)
+        )
     }
 
     @Test

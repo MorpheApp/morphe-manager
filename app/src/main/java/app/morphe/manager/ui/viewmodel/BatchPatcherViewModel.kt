@@ -419,6 +419,9 @@ class BatchPatcherViewModel(
     /** Queued apps the pass would fetch an APK for, in queue order, null until the catalog is read. */
     private var autoDownloadCandidates: List<AutoDownloadCandidate>? by mutableStateOf(null)
 
+    /** Why the pass leaves each app it cannot fetch for, by item id, see [autoDownloadSkip]. */
+    private var autoDownloadSkips by mutableStateOf(emptyMap<String, AutoDownload>())
+
     private var autoDownloadEnabled by mutableStateOf(false)
 
     /** Apps the pass already asked for or the user took over, so one download cannot repeat. */
@@ -434,9 +437,27 @@ class BatchPatcherViewModel(
     var autoStartPending by mutableStateOf(false)
         private set
 
+    /** Whether Start goes through the automatic downloads at all. */
+    private val autoDownloadRuns: Boolean
+        get() = autoDownloadEnabled && autoHelperAvailable == true && !autoDownloadStopped
+
+    /** Ids of the apps the pass is still to fetch an APK for. */
+    private val pendingAutoDownloads: Set<String>
+        get() = if (!autoDownloadRuns) emptySet() else autoDownloadCandidates.orEmpty()
+            .mapNotNullTo(mutableSetOf()) { it.item.id.takeUnless { id -> id in autoDownloadTried } }
+
     private val hasAutoDownloadWork: Boolean
-        get() = autoDownloadEnabled && autoHelperAvailable == true && !autoDownloadStopped &&
-                autoDownloadCandidates.orEmpty().any { it.item.id !in autoDownloadTried }
+        get() = pendingAutoDownloads.isNotEmpty()
+
+    /** Apps Start would leave behind, as nothing they could be patched from is on hand or on its way. */
+    fun leftOut(current: BatchRunState): List<BatchPatchItem> {
+        val pending = pendingAutoDownloads
+        return current.items.filter { it.state.needsAttention && it.id !in pending }
+    }
+
+    /** Why the pass will not fetch an APK for [item], null where it will or there is nothing to say. */
+    internal fun autoDownloadSkip(item: BatchPatchItem): AutoDownload? =
+        autoDownloadSkips[item.id]?.takeIf { autoDownloadRuns }
 
     /** Whether Start has anything to do: apps ready to patch, or apps the pass can fetch an APK for. */
     fun canStart(current: BatchRunState): Boolean =
@@ -892,20 +913,29 @@ class BatchPatcherViewModel(
                 homeAppButtonPrefs.ignoredVersions,
                 installedAppRepository.getAll()
             ) { current, catalog, metadata, ignored, installs ->
-                current?.takeIf { it.phase == BatchPhase.PREFLIGHT }?.items.orEmpty().mapNotNull { item ->
+                val candidates = mutableListOf<AutoDownloadCandidate>()
+                val skips = mutableMapOf<String, AutoDownload>()
+                current?.takeIf { it.phase == BatchPhase.PREFLIGHT }?.items.orEmpty().forEach { item ->
                     val compatible = batchAutoDownloadTargets(item, catalog[item.packageName].orEmpty())
                     val newest = compatible.recommendedEntry()
-                    AutoDownloadCandidate(item, newest, compatible).takeIf {
-                        item.autoDownloadWanted(
-                            newest = newest,
-                            canVerifySignature = helperSignatureCheckAvailable(metadata[item.packageName]),
-                            ignoredVersion = ignored[item.packageName],
-                            patchedVersion = installs.replacedBy(item.id)
-                                .maxOfWithOrNull(Comparator(::compareVersions)) { it.version }
-                        )
+                    when (val decision = item.autoDownload(
+                        newest = newest,
+                        canVerifySignature = helperSignatureCheckAvailable(metadata[item.packageName]),
+                        ignoredVersion = ignored[item.packageName],
+                        patchedVersion = installs.replacedBy(item.id)
+                            .maxOfWithOrNull(Comparator(::compareVersions)) { it.version }
+                    )) {
+                        AutoDownload.FETCH -> candidates += AutoDownloadCandidate(item, newest, compatible)
+                        AutoDownload.SKIP -> Unit
+                        // Only an app that cannot run is left behind, so only its reason is worth telling
+                        else -> if (item.state.needsAttention) skips[item.id] = decision
                     }
                 }
-            }.collect { autoDownloadCandidates = it }
+                candidates to skips
+            }.collect { (candidates, skips) ->
+                autoDownloadCandidates = candidates
+                autoDownloadSkips = skips
+            }
         }
         viewModelScope.launch {
             snapshotFlow { nextAutoDownloadStep() }.collect { step ->

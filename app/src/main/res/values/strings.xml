@@ -528,6 +528,10 @@ For the best results, this app recommends patching a &lt;b&gt;full APK&lt;/b&gt;
     <string name="batch_patch_auto_download_stopped">Automatic APK downloads stopped</string>
     <string name="batch_patch_auto_download_stop">Stop downloads</string>
     <string name="batch_patch_auto_download_kept">The APK downloaded for %s could not be used, so the previous one is kept</string>
+    <string name="batch_patch_auto_skip_unverifiable">Not downloaded automatically, as a downloaded APK cannot be checked against the app\'s signature</string>
+    <string name="batch_patch_auto_skip_ignored">Not downloaded automatically, as this version is ignored</string>
+    <string name="batch_patch_auto_skip_stock_newer">Not downloaded automatically, as a mount needs the stock app at the supported version and the installed one is newer</string>
+    <string name="batch_patch_auto_skip_install_newer">Not downloaded automatically, as the patched app on this device is newer and Android cannot install an older version over it</string>
     <string name="batch_patch_edit_patches">Choose patches</string>
     <string name="batch_patch_state_no_apk">No APK</string>
     <string name="batch_patch_state_no_patches">No patches</string>
