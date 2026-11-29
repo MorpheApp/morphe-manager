@@ -303,7 +303,7 @@
     <string name="home_apk_use_installed_unverified">Could not verify the signature of the installed app, so it may already be patched</string>
     <string name="home_unverified">Unverified</string>
     <string name="home_install_verification_pending">Checking install…</string>
-    <string name="home_app_info_install_unverified">Morphe cannot confirm that the installed app is the build it patched. Repatch or reinstall it from the saved APK to restore its actions</string>
+    <string name="home_app_info_install_unverified">Morphe cannot confirm this is the build it patched. Patch it again or reinstall the saved APK to bring its actions back</string>
     <string name="home_app_info_no_saved_apk">No saved APK. Patching will require selecting the APK file again</string>
     <string name="home_version_requires_android">Requires Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Not supported on this device</string>
@@ -585,15 +585,15 @@ For the best results, this app recommends patching a &lt;b&gt;full APK&lt;/b&gt;
     <string name="home_app_info_install_type_shizuku" translatable="false">Shizuku</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store install</string>
     <string name="home_app_info_patch_update_available">Patch update available</string>
-    <string name="home_app_info_patch_update_available_description">A newer version of patches is available. Repatch your app to get the latest improvements and fixes</string>
+    <string name="home_app_info_patch_update_available_description">Newer patches are out for this version. Patch it again to get the latest fixes</string>
     <string name="home_app_info_app_update_available">App update available</string>
-    <string name="home_app_info_app_update_available_description">The patch sources support a newer version of this app. Patch it again to move to that version</string>
+    <string name="home_app_info_app_update_available_description">The patch sources support a newer version of this app. Patch it again to move to it</string>
     <string name="home_app_info_newest_supported_version">Newest supported</string>
     <string name="home_app_info_version_move">Installed %1$s, newest supported %2$s</string>
     <string name="home_app_info_version_restore">Installed %1$s, patched %2$s</string>
     <string name="home_app_info_app_deleted_warning">App was uninstalled</string>
-    <string name="home_app_info_app_deleted_description">This app was uninstalled outside the Morphe. Repatch it to restore functionality</string>
-    <string name="home_app_info_not_patched_description">An unpatched version of this app is installed. Morphe still has its previous patch record</string>
+    <string name="home_app_info_app_deleted_description">The app is no longer on this device. Patch it again to bring it back</string>
+    <string name="home_app_info_not_patched_description">A version without the patches replaced the one Morphe patched. Patch it again to bring them back</string>
     <string name="home_app_info_mount_replaced_description">Another version replaced the mounted app, so the patch no longer applies. Restore puts the patched version back</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play updated the mounted app, so the patch no longer applies. Restore puts the patched version back. Turn off auto-update for it in Google Play to keep it patched</string>
     <string name="app_links_title">Supported web links</string>
