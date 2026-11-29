@@ -131,6 +131,12 @@
         <item quantity="many">%s aplikácie pripravené na záplatu</item>
         <item quantity="other">%s aplikácie pripravené na záplatu</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s aplikácia bude vynechaná, kým nebude mať APK, z ktorého sa dá patchedovať</item>
+        <item quantity="few">%s aplikácie budú vynechané, kým nebudú mať APK, z ktorého sa dajú patchedovať</item>
+        <item quantity="many">%s aplikácií bude vynechaných, kým nebudú mať APK, z ktorého sa dajú patchedovať</item>
+        <item quantity="other">%s aplikácií bude vynechaných, kým nebudú mať APK, z ktorého sa dajú patchedovať</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s aplikácia v pomalosti</item>
         <item quantity="few">%s aplikácie v pomalosti</item>

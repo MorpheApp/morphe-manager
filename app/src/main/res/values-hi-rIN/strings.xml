@@ -513,6 +513,10 @@
     <string name="batch_patch_auto_download_stopped">ऑटोमैटिक APK डाउनलोड रुक गए</string>
     <string name="batch_patch_auto_download_stop">डाउनलोड रोकें</string>
     <string name="batch_patch_auto_download_kept">%s के लिए डाउनलोड किया गया APK उपयोग नहीं किया जा सका, इसलिए पिछला वाला रखा गया है</string>
+    <string name="batch_patch_auto_skip_unverifiable">स्वचालित रूप से डाउनलोड नहीं किया गया, क्योंकि डाउनलोड किए गए APK की जांच ऐप के हस्ताक्षर के विरुद्ध नहीं की जा सकती</string>
+    <string name="batch_patch_auto_skip_ignored">स्वचालित रूप से डाउनलोड नहीं किया गया, क्योंकि इस वर्ज़न को अनदेखा किया गया है</string>
+    <string name="batch_patch_auto_skip_stock_newer">स्वचालित रूप से डाउनलोड नहीं किया गया, क्योंकि माउंट के लिए समर्थित वर्ज़न वाले स्टॉक ऐप की आवश्यकता है और इंस्टॉल किया गया ऐप नया है</string>
+    <string name="batch_patch_auto_skip_install_newer">स्वचालित रूप से डाउनलोड नहीं किया गया, क्योंकि इस डिवाइस पर पैच किया गया ऐप नया है और एंड्रॉइड इसके ऊपर पुराना वर्ज़न इंस्टॉल नहीं कर सकता</string>
     <string name="batch_patch_edit_patches">पैच चुनें</string>
     <string name="batch_patch_state_no_apk">कोई APK नहीं</string>
     <string name="batch_patch_state_no_patches">कोई पैच नहीं</string>

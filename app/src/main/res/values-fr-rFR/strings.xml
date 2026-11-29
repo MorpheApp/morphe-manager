@@ -58,7 +58,7 @@
     <string name="home_held_back_subtitle">Elle a été ignorée afin que l\'application puisse démarrer. Appuyez pour examiner</string>
     <string name="home_source_updates_title">Mise à jour de patchs disponible</string>
     <string name="home_source_updates_subtitle">Appuyez pour les télécharger</string>
-    <string name="home_repatch_available_subtitle">Nouveaux patchs ou versions d\'application</string>
+    <string name="home_repatch_available_subtitle">Nouveaux patchs ou nouvelles versions d\'application</string>
     <string name="home_repatch_available_add_subtitle">Appuyez pour ajouter à la file d\'attente</string>
     <string name="home_update_error">Mise à jour échouée</string>
     <string name="home_update_error_subtitle">Une erreur s\'est produite lors de la mise à jour des sources</string>
@@ -297,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Impossible de vérifier la signature de l\'application installée, il est donc possible qu\'elle soit déjà patchée</string>
     <string name="home_unverified">Non vérifiée</string>
     <string name="home_install_verification_pending">Vérification de l\'installation…</string>
-    <string name="home_app_info_install_unverified">Morphe ne peut pas confirmer que c\'est la version qu\'il a patchée. Patchez-la à nouveau ou réinstallez l\'APK enregistré afin de restaurer ses actions</string>
+    <string name="home_app_info_install_unverified">Morphe ne peut pas confirmer qu\'il s\'agit bien du build qu\'il a patché. Patchez-le à nouveau ou réinstallez l\'APK enregistré afin de restaurer ses actions</string>
     <string name="home_app_info_no_saved_apk">Aucun APK enregistré. Le patching nécessitera de sélectionner à nouveau le fichier APK</string>
     <string name="home_version_requires_android">Nécessite Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Non pris en charge sur cet appareil</string>
@@ -512,6 +512,10 @@ Pour de meilleurs résultats, cette application recommande d'effectuer le patchi
     <string name="batch_patch_auto_download_stopped">Les téléchargements automatiques des APK ont été arrêtés</string>
     <string name="batch_patch_auto_download_stop">Arrêter les téléchargements</string>
     <string name="batch_patch_auto_download_kept">L\'APK téléchargée pour %s n\'a pas pu être utilisée, la précédente est donc conservée</string>
+    <string name="batch_patch_auto_skip_unverifiable">Téléchargement non automatique, car un APK téléchargé ne peut pas être vérifié par rapport à la signature de l\'application</string>
+    <string name="batch_patch_auto_skip_ignored">Téléchargement non automatique, car cette version est ignorée</string>
+    <string name="batch_patch_auto_skip_stock_newer">Téléchargement non automatique, car un montage nécessite l\'application d\'origine dans la version prise en charge alors que celle installée est plus récente</string>
+    <string name="batch_patch_auto_skip_install_newer">Téléchargement non automatique, car l\'application patchée sur cet appareil est plus récente et Android ne permet pas d\'installer une version plus ancienne par-dessus</string>
     <string name="batch_patch_edit_patches">Choisissez les patchs</string>
     <string name="batch_patch_state_no_apk">Aucun APK</string>
     <string name="batch_patch_state_no_patches">Aucun patch</string>
@@ -567,15 +571,15 @@ Pour de meilleurs résultats, cette application recommande d'effectuer le patchi
     <string name="home_app_info_install_type_root_play_store">Installation root depuis le Play Store</string>
     <string name="home_app_info_install_type_shizuku_play_store">Installation via Shizuku depuis le Play Store</string>
     <string name="home_app_info_patch_update_available">Mise à jour de patchs disponible</string>
-    <string name="home_app_info_patch_update_available_description">Des patchs plus récents sont disponibles pour cette version. Patchez-la à nouveau pour obtenir les derniers correctifs</string>
+    <string name="home_app_info_patch_update_available_description">De nouveaux patchs sont disponibles pour cette version. Patchez-la à nouveau pour bénéficier des dernières corrections</string>
     <string name="home_app_info_app_update_available">Mise à jour de l\'application disponible</string>
     <string name="home_app_info_app_update_available_description">Les sources de patchs prennent en charge une version plus récente de cette application. Patchez à nouveau pour passer à celle-ci</string>
     <string name="home_app_info_newest_supported_version">Dernière version prise en charge</string>
     <string name="home_app_info_version_move">Version installée %1$s, dernière version prise en charge %2$s</string>
     <string name="home_app_info_version_restore">Installée : %1$s, patchée : %2$s</string>
     <string name="home_app_info_app_deleted_warning">L\'application a été désinstallée</string>
-    <string name="home_app_info_app_deleted_description">L\'application n\'est plus sur cet appareil. Patchez-la à nouveau pour la restaurer</string>
-    <string name="home_app_info_not_patched_description">Une version sans les patchs a remplacé celle que Morphe a patchée. Patchez-la à nouveau pour les rétablir</string>
+    <string name="home_app_info_app_deleted_description">L\'application n\'est plus sur cet appareil. Patchez-la à nouveau pour la réinstaller</string>
+    <string name="home_app_info_not_patched_description">Une version sans les patchs a remplacé celle que Morphe avait patchée. Patchez-la nouveau pour les rétablir</string>
     <string name="home_app_info_mount_replaced_description">Une autre version a remplacé l\'application montée, donc le patch ne s\'applique plus. Restaurer remet la version patchée</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play a mis à jour l\'application montée, donc le patch ne s\'applique plus.
 Restaurer remet la version patchée. Désactive les mises à jour automatiques pour cette application dans Google Play afin de la garder patchée</string>

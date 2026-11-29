@@ -89,6 +89,10 @@
         <item quantity="one">%s ॲप पॅच करण्यासाठी तयार आहे</item>
         <item quantity="other">%s ॲप्स पॅच करण्यासाठी तयार आहेत</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">जोपर्यंत patching साठी APK उपलब्ध होत नाही, तोपर्यंत %s app वगळले जाईल</item>
+        <item quantity="other">जोपर्यंत patching साठी APK उपलब्ध होत नाही, तोपर्यंत %s apps वगळले जातील</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">रांगेत %s ॲप आहे</item>
         <item quantity="other">रांगेत %s ॲप्स आहेत</item>

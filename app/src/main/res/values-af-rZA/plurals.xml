@@ -89,6 +89,10 @@
         <item quantity="one">%s app gereed om te patsj</item>
         <item quantity="other">%s toepassings gereed om te patsj</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s-toepassing sal uitgelaat word totdat dit \'n APK het waaruit dit gepatch kan word</item>
+        <item quantity="other">%s-toepassings sal uitgelaat word totdat hulle \'n APK het waaruit hulle gepatch kan word</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s toepassing in die tou</item>
         <item quantity="other">%s toepassings in die tou</item>
@@ -109,6 +113,10 @@
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s app oorgeslaan</item>
         <item quantity="other">%s toepassings oorgeslaan</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Geïmporteer, behalwe vir die seleksies van %s bron wat nie op hierdie toestel bygevoeg is nie</item>
+        <item quantity="other">Geïmporteer, behalwe vir die seleksies van %s bronne wat nie op hierdie toestel bygevoeg is nie</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Verwyder %s veroudered verandering van spaar seleksie</item>

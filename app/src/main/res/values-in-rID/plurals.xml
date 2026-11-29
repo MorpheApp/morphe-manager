@@ -68,6 +68,9 @@
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s aplikasi siap ditambal</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="other">%s aplikasi akan ditinggalkan sampai mereka memiliki APK yang dapat dipatch</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="other">%s aplikasi dalam antrean</item>
     </plurals>
@@ -83,6 +86,9 @@
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="other">%s aplikasi dilewati</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="other">Diimpor, kecuali untuk pilihan %s sumber yang tidak ditambahkan pada perangkat ini</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="other">Menghapus %s tambalan lama dari pilihan yang tersimpan</item>

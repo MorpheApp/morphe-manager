@@ -513,6 +513,10 @@ Parhaan tuloksen saavuttamiseksi sovellus suosittelee &lt;b&gt;kokonaisen APK:n&
     <string name="batch_patch_auto_download_stopped">Automaattiset APK-lataukset pysäytetty</string>
     <string name="batch_patch_auto_download_stop">Lopeta lataukset</string>
     <string name="batch_patch_auto_download_kept">Kohdetta %s varten ladattua APK-tiedostoa ei voitu käyttää, joten edellinen säilytetään</string>
+    <string name="batch_patch_auto_skip_unverifiable">Ei ladattu automaattisesti, koska ladattua APK-tiedostoa ei voida tarkistaa sovelluksen allekirjoitusta vasten</string>
+    <string name="batch_patch_auto_skip_ignored">Ei ladattu automaattisesti, koska tämä versio on ohitettu</string>
+    <string name="batch_patch_auto_skip_stock_newer">Ei ladattu automaattisesti, koska asennus vaatii alkuperäisen sovelluksen tuetulla versiolla, mutta asennettu versio on uudempi</string>
+    <string name="batch_patch_auto_skip_install_newer">Ei ladattu automaattisesti, koska tämän laitteen muokattu sovellus on uudempi, eikä Android voi asentaa vanhempaa versiota sen päälle</string>
     <string name="batch_patch_edit_patches">Valitse korjaukset</string>
     <string name="batch_patch_state_no_apk">APK-tiedostoa ei ole</string>
     <string name="batch_patch_state_no_patches">Ei korjauksia</string>

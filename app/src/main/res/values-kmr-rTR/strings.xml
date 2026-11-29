@@ -513,6 +513,10 @@ Ji bo encamên çêtir, ev app pêşniyar dike ku APKya &lt;b&gt;tam&lt;/b&gt; w
     <string name="batch_patch_auto_download_stopped">Daxistinên otomatik yên APK hatin rawezandin</string>
     <string name="batch_patch_auto_download_stop">Daxistinan rawezîne</string>
     <string name="batch_patch_auto_download_kept">APK ya ku ji bo %s hat daxistin nekarî were bikaranîn, lewma ya berê hat parastin</string>
+    <string name="batch_patch_auto_skip_unverifiable">Bi awayegî nehatiye daxistin, ji ber ku APKya daxistî nayê kontrolkirin li gorî îmzaya appê</string>
+    <string name="batch_patch_auto_skip_ignored">Bi awayegî nehatiye daxistin, ji ber ku ev versiyon hatiye paşguhkirin</string>
+    <string name="batch_patch_auto_skip_stock_newer">Bi awayegî nehatiye daxistin, ji ber ku mountekê appa stock li versiyona piştgirîkirî dixwaze û ya hatî sazkirin nûtiştir e</string>
+    <string name="batch_patch_auto_skip_install_newer">Bi awayegî nehatiye daxistin, ji ber ku appa patched li ser vê amûrê nûtiştir e û Android nikare versiyoneke kevintir li ser wê sazkirine</string>
     <string name="batch_patch_edit_patches">Patchan hilbijêre</string>
     <string name="batch_patch_state_no_apk">APK tune ye</string>
     <string name="batch_patch_state_no_patches">Patch tune ne</string>

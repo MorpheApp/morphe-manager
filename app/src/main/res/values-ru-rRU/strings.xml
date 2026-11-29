@@ -513,6 +513,10 @@
     <string name="batch_patch_auto_download_stopped">Автоматическая загрузка APK остановлена</string>
     <string name="batch_patch_auto_download_stop">Остановить загрузку</string>
     <string name="batch_patch_auto_download_kept">APK, скачанный для %s, не удалось использовать, поэтому сохранен предыдущий</string>
+    <string name="batch_patch_auto_skip_unverifiable">Не загружено автоматически, так как загруженный APK нельзя проверить на соответствие подписи приложения</string>
+    <string name="batch_patch_auto_skip_ignored">Не загружено автоматически, так как эта версия игнорируется</string>
+    <string name="batch_patch_auto_skip_stock_newer">Не загружено автоматически, так как для монтирования требуется стоковая версия приложения, а установленная новее</string>
+    <string name="batch_patch_auto_skip_install_newer">Не загружено автоматически, так как пропатченное приложение на этом устройстве новее, и Android не может установить поверх него более старую версию</string>
     <string name="batch_patch_edit_patches">Выбрать патчи</string>
     <string name="batch_patch_state_no_apk">Нет APK</string>
     <string name="batch_patch_state_no_patches">Нет патчей</string>

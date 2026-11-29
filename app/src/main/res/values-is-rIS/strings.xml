@@ -512,6 +512,10 @@ Til að ná bestum árangri mælir þetta app með því að breyta &lt;b&gt;hei
     <string name="batch_patch_auto_download_stopped">Sjálfvirkt niðurhal APK stöðvað</string>
     <string name="batch_patch_auto_download_stop">Stöðva niðurhal</string>
     <string name="batch_patch_auto_download_kept">Gatkst við að nota APK sem sótt var fyrir %s, svo er sú fyrri geymd</string>
+    <string name="batch_patch_auto_skip_unverifiable">Ekki hlaðið niður sjálfkrafa, þar sem ekki er hægt að staðfesta hlaðna APK gegn undirskrift appsins</string>
+    <string name="batch_patch_auto_skip_ignored">Ekki hlaðið niður sjálfkrafa, þar sem þessari útgáfu er sleppt</string>
+    <string name="batch_patch_auto_skip_stock_newer">Ekki hlaðið niður sjálfkrafa, þar sem festing krefst upprunalegs apps í studda útgáfu og sú sem uppsett er er nýri</string>
+    <string name="batch_patch_auto_skip_install_newer">Ekki hlaðið niður sjálfkrafa, þar sem breytta appið á þessu tæki er nýra og Android getur ekki uppsett eldri útgáfu yfir</string>
     <string name="batch_patch_edit_patches">Veldu plástra</string>
     <string name="batch_patch_state_no_apk">Enginn APK</string>
     <string name="batch_patch_state_no_patches">Engir plástrar</string>

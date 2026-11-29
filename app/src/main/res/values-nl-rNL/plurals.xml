@@ -89,6 +89,10 @@
         <item quantity="one">%s app klaar om te patchen</item>
         <item quantity="other">%s apps klaar om te patchen</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s app wordt overgeslagen tot er een APK is waarmee deze kan worden gepatcht</item>
+        <item quantity="other">%s apps worden overgeslagen tot er een APK is waarmee ze kunnen worden gepatcht</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s app in de wachtrij</item>
         <item quantity="other">%s apps in de wachtrij</item>
@@ -109,6 +113,10 @@
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s app overgeslagen</item>
         <item quantity="other">%s apps overgeslagen</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Geïmporteerd, behalve de selecties van %s bron die niet op dit apparaat is toegevoegd</item>
+        <item quantity="other">Geïmporteerd, behalve de selecties van %s bronnen die niet op dit apparaat zijn toegevoegd</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">%s verouderde patch uit opgeslagen selectie verwijderd</item>

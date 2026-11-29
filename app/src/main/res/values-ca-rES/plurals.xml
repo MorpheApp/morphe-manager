@@ -89,6 +89,10 @@
         <item quantity="one">%s aplicació lista per a l\'aplicació del patx</item>
         <item quantity="other">%s aplicacions listes per a l\'aplicació del patx</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">L\'app %s quedarà fora fins que tingui un APK des del qual es pugui aplicar el pegat</item>
+        <item quantity="other">Les %s apps quedaran fora fins que tinguin un APK des del qual es puguin aplicar els pegats</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s aplicació a la cua</item>
         <item quantity="other">%s aplicacions a la cua</item>
@@ -109,6 +113,10 @@
     <plurals name="batch_skipped_summary">
         <item quantity="one">S\'ha ometut %s aplicació</item>
         <item quantity="other">S\'han ometut %s aplicacions</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importat, excepte per a les seleccions d\'%s font no afegida a aquest dispositiu</item>
+        <item quantity="other">Importat, excepte per a les seleccions de %s fonts no afegides a aquest dispositiu</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">S\'ha eliminat %s patch obsolet de la selecció desada</item>

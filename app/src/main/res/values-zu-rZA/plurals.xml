@@ -89,6 +89,10 @@
         <item quantity="one">Uhlelo lwe-app olu-%s selulungele uku-patch-wa</item>
         <item quantity="other">Izinhlelo ze-app ezi-%s sezilungile uku-patch-wa</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">I-app eyodwa (%s) iyohlala ishiywe kuze kube yilapho inama-APK engalungiswa ngawo</item>
+        <item quantity="other">Ama-app amaningi (%s) ayohlala eshiywe kuze kube yilapho enama-APK angalungiswa ngawo</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">i-app %s emugidini</item>
         <item quantity="other">izinhlelo zokusebenza %s emugidini</item>

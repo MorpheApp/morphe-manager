@@ -89,6 +89,10 @@
         <item quantity="one">%s aplicación lista para parchear</item>
         <item quantity="other">%s aplicaciones listas para parchear</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s aplicación quedará excluida hasta que tenga un APK desde el cual se pueda parchear</item>
+        <item quantity="other">%s aplicaciones quedarán excluidas hasta que tengan un APK desde el cual se puedan parchear</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s aplicación en la cola</item>
         <item quantity="other">%s aplicaciones en la cola</item>

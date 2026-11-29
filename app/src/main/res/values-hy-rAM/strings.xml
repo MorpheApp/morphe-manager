@@ -513,6 +513,10 @@
     <string name="batch_patch_auto_download_stopped">APK-ների ավտոմատ ներբեռնումները դադարեցվել են</string>
     <string name="batch_patch_auto_download_stop">Դադարեցնել ներբեռնումները</string>
     <string name="batch_patch_auto_download_kept">%s-ի համար ներբեռնված APK-ն հնարավոր չէր օգտագործել, ուստի պահպանվել է նախորդը</string>
+    <string name="batch_patch_auto_skip_unverifiable">Չի ներբեռնվել ավտոմատ կերպով, քանի որ ներբեռնված APK-ն հնարավոր չէ ստուգել հավելվածի ստորագրության հետ</string>
+    <string name="batch_patch_auto_skip_ignored">Չի ներբեռնվել ավտոմատ կերպով, քանի որ այս տարբերակը անտեսվում է</string>
+    <string name="batch_patch_auto_skip_stock_newer">Չի ներբեռնվել ավտոմատ կերպով, քանի որ mount-ի համար անհրաժեշտ է ստանդարտ հավելվածը աջակցվող տարբերակով, իսկ տեղադրվածը ավելի նոր է</string>
+    <string name="batch_patch_auto_skip_install_newer">Չի ներբեռնվել ավտոմատ կերպով, քանի որ այս սարքի վրա փոփոխված հավելվածն ավելի նոր է, և Android-ը չի կարող տեղադրել ավելի հին տարբերակ դրա վրա</string>
     <string name="batch_patch_edit_patches">Ընտրել փաթեթները</string>
     <string name="batch_patch_state_no_apk">Առանց APK-ի</string>
     <string name="batch_patch_state_no_patches">Պատչեր չկան</string>

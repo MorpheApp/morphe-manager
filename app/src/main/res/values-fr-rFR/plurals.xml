@@ -89,6 +89,10 @@
         <item quantity="one">%s application prête à être patcher</item>
         <item quantity="other">%s applications prêtes à être patcher</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">L\'application %s sera laissée de côté tant qu\'elle n\'aura pas d\'APK à partir duquel elle peut être patchée</item>
+        <item quantity="other">%s applications seront laissées de côté tant qu\'elles n\'auront pas d\'APK à partir duquel elles peuvent être patchées</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s application dans la file d\'attente</item>
         <item quantity="other">%s applications dans la file d\'attente</item>
@@ -109,6 +113,10 @@
     <plurals name="batch_skipped_summary">
         <item quantity="one"> %s application passée</item>
         <item quantity="other"> %s applications passées</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importé, à l\'exception des sélections de %s source non ajoutée sur cet appareil</item>
+        <item quantity="other">Importé, à l\'exception des sélections de %s sources non ajoutées sur cet appareil</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">​%s patch obsolète a été supprimé de la sélection enregistrée</item>

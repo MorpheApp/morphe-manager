@@ -68,6 +68,9 @@
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s 개의 앱을 패치할 준비 완료</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="other">패치 가능한 APK가 생길 때까지 %s개의 앱이 제외됩니다</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="other">대기열에 %s개의 앱이 있음</item>
     </plurals>
@@ -83,6 +86,9 @@
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="other">%s 개의 앱을 건너뛰었습니다</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="other">이 기기에 추가되지 않은 %s개의 소스 선택 항목을 제외하고 가져왔습니다</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="other">저장된 선택 목록에서 %s 개의 오래된 패치를 제거하였습니다</item>

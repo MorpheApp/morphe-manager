@@ -68,6 +68,9 @@
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s แอปพร้อมสำหรับการแพตช์</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="other">แอป %s รายการจะถูกข้ามไปจนกว่าจะมี APK ที่สามารถใช้แพตช์ได้</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="other">มีแอป %s รายการในคิว</item>
     </plurals>

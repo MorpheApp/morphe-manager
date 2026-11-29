@@ -89,6 +89,10 @@
         <item quantity="one">Programu %s iko tayari kurekebishwa</item>
         <item quantity="other">Programu %s ziko tayari kurekebishwa</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">Programu %s itaachwa hadi itakapokuwa na APK inayoweza kufanyiwa patch</item>
+        <item quantity="other">Programu %s zitaachwa hadi zitakapokuwa na APK zinazoweza kufanyiwa patch</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">programu %s kwenye foleni</item>
         <item quantity="other">programu %s kwenye foleni</item>

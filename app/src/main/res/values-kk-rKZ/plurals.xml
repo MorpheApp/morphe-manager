@@ -89,6 +89,10 @@
         <item quantity="one">%s қолданба патчтауға дайын</item>
         <item quantity="other">%s қолданба патчтауға дайын</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s қолданба патч жасауға болатын APK файлы пайда болғанша тізімнен тыс қалады</item>
+        <item quantity="other">%s қолданба патч жасауға болатын APK файлдары пайда болғанша тізімнен тыс қалады</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">Кезекте %s қолданба бар</item>
         <item quantity="other">Кезекте %s қолданба бар</item>
@@ -109,6 +113,10 @@
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s қолданба өткізіліп кетті</item>
         <item quantity="other">%s қолданба өткізіліп кетті</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Импортталды, тек осы құрылғыға қосылмаған %s дереккөзінің таңдауларын қоспағанда</item>
+        <item quantity="other">Импортталды, тек осы құрылғыға қосылмаған %s дереккөздердің таңдауларын қоспағанда</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Сақталған таңдаудан %s ескірген патч жойылды</item>

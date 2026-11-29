@@ -513,6 +513,10 @@
     <string name="batch_patch_auto_download_stopped">自动下载 APK 已停止</string>
     <string name="batch_patch_auto_download_stop">停止下载</string>
     <string name="batch_patch_auto_download_kept">为 %s 下载的 APK 无法使用，因此保留了之前的版本</string>
+    <string name="batch_patch_auto_skip_unverifiable">未自动下载，因为下载的 APK 无法与应用的签名进行校验</string>
+    <string name="batch_patch_auto_skip_ignored">未自动下载，因为该版本被忽略</string>
+    <string name="batch_patch_auto_skip_stock_newer">未自动下载，因为挂载需要支持版本的原版应用，而已安装的版本较新</string>
+    <string name="batch_patch_auto_skip_install_newer">未自动下载，因为该设备上已修补的应用版本较新，Android 无法在其上安装旧版本</string>
     <string name="batch_patch_edit_patches">选择补丁</string>
     <string name="batch_patch_state_no_apk">没有 APK</string>
     <string name="batch_patch_state_no_patches">没有补丁</string>

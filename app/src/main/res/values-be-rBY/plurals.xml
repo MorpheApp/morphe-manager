@@ -131,6 +131,12 @@
         <item quantity="many">%s праграм, гатовых да патчынгу</item>
         <item quantity="other">%s праграм, гатовых да патчынгу</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s праграма будзе прапушчана, пакуль для яе не з\'явіцца APK, з якога можна будзе зрабіць патч</item>
+        <item quantity="few">%s праграм будуць прапушчаны, пакуль для іх не з\'явяцься APK, з якіх можна будзе зрабіць патч</item>
+        <item quantity="many">%s праграм будуць прапушчаны, пакуль для іх не з\'явяцься APK, з якіх можна будзе зрабіць патч</item>
+        <item quantity="other">%s праграм будуць прапушчаны, пакуль для іх не з\'явяцься APK, з якіх можна будзе зрабіць патч</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s праграма ў чарзе</item>
         <item quantity="few">%s праграм у чарзе</item>
@@ -161,6 +167,12 @@
         <item quantity="few">Прапушчана %s праграмы</item>
         <item quantity="many">Прапушчана %s праграм</item>
         <item quantity="other">Прапушчана %s праграм</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Імпартавана, за выключэннем выбараў з %s крыніцы, якая не дададзена на гэтай прыладнасці</item>
+        <item quantity="few">Імпартавана, за выключэннем выбараў з %s крыніц, якія не дададзены на гэтай прыладнасці</item>
+        <item quantity="many">Імпартавана, за выключэннем выбараў з %s крыніц, якія не дададзены на гэтай прыладнасці</item>
+        <item quantity="other">Імпартавана, за выключэннем выбараў з %s крыніц, якія не дададзены на гэтай прыладнасці</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Выдалены %s састарэлы патч з захаванага выбару</item>

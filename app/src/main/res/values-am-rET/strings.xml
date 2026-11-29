@@ -513,6 +513,10 @@
     <string name="batch_patch_auto_download_stopped">አውቶማቲክ የAPK ውርዶዎች ቆመዋል</string>
     <string name="batch_patch_auto_download_stop">ውርዶችን አቁም</string>
     <string name="batch_patch_auto_download_kept">ለ%s የተጫነው APK ጥቅም ላይ ሊውል አልቻለም፣ ስለዚህ የቀድሞው እንደቀጠለ ነው</string>
+    <string name="batch_patch_auto_skip_unverifiable">የተጫነ APK ከአፑ ፊርማ ጋር ተነጻጽሮ መረጋገጥ ስለማይችል በራስ-ሰር አልወረደም</string>
+    <string name="batch_patch_auto_skip_ignored">ይህ ስሪት ችላ ተብሏል ስለዚህ በራስ-ሰር አልወረደም</string>
+    <string name="batch_patch_auto_skip_stock_newer">ማውጫ የሚፈልገው የሚደገፈውን ስሪት የነበረውን መተግበሪያ ሲሆን የተጫነው ግን አዲስ ስለሆነ በራስ-ሰር አልወረደም</string>
+    <string name="batch_patch_auto_skip_install_newer">በዚህ መሣሪያ ላይ ያለው የተስተካከለ መተግበሪያ አዲስ ስለሆነ እና አንድሮይድ የድሮ ስሪትን በላዩ ላይ መጫን ስለማይችል በራስ-ሰር አልወረደም</string>
     <string name="batch_patch_edit_patches">ፓቾችን ይምረጡ</string>
     <string name="batch_patch_state_no_apk">APK የለም</string>
     <string name="batch_patch_state_no_patches">ፓቾች የሉም</string>

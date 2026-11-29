@@ -513,6 +513,10 @@ Kwa matokeo bora, programu hii inapendekeza kutumia &lt;b&gt;full APK&lt;/b&gt;"
     <string name="batch_patch_auto_download_stopped">Vipakuliwa vya APK vya kiotomatiki vimesimama</string>
     <string name="batch_patch_auto_download_stop">Simamisha vipakuliwa</string>
     <string name="batch_patch_auto_download_kept">APK iliyopakuliwa kwa ajili ya %s haikuweza kutumika, hivyo ya awali imehifadhiwa</string>
+    <string name="batch_patch_auto_skip_unverifiable">Hakuipakua kiotomatiki, kwani APK iliyopakuliwa haiwezi kukaguliwa dhidi ya saini ya programu</string>
+    <string name="batch_patch_auto_skip_ignored">Hakuipakua kiotomatiki, kwani toleo hili limepuuzwa</string>
+    <string name="batch_patch_auto_skip_stock_newer">Hakuipakua kiotomatiki, kwani mount inahitaji programu ya asili katika toleo linaloungwa na ile iliyosakinishwa ni ya hivi karibuni zaidi</string>
+    <string name="batch_patch_auto_skip_install_newer">Hakuipakua kiotomatiki, kwani programu iliyofanyiwa marekebisho kwenye kifaa hiki ni ya hivi karibuni zaidi na Android haiwezi kusakinisha toleo la zamani juu yake</string>
     <string name="batch_patch_edit_patches">Chagua patch</string>
     <string name="batch_patch_state_no_apk">Hakuna APK</string>
     <string name="batch_patch_state_no_patches">Hakuna patch</string>

@@ -68,6 +68,9 @@
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s ứng dụng sẵn sàng để vá</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="other">%s ứng dụng sẽ bị bỏ qua cho đến khi chúng có một APK có thể dùng để vá</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="other">%s ứng dụng trong hàng đợi</item>
     </plurals>

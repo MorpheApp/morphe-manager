@@ -110,6 +110,11 @@
         <item quantity="one">%s lietotne gatava patchošanai</item>
         <item quantity="other">%s lietotnes gatavas patchošanai</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="zero">%s lietotnes tiks izlaistas, līdz tām būs APK, no kuras tās varēs patched</item>
+        <item quantity="one">%s lietotne tiks izlaista, līdz tai būs APK, no kuras tā varēs patched</item>
+        <item quantity="other">%s lietotnes tiks izlaistas, līdz tām būs APK, no kuras tās varēs patched</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="zero">%s lietotnes rindā</item>
         <item quantity="one">%s lietotne rindā</item>

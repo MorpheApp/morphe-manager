@@ -513,6 +513,10 @@
     <string name="batch_patch_auto_download_stopped">APK файлдарын автоматтык түрдө жүктөө токтотулду</string>
     <string name="batch_patch_auto_download_stop">Жүктөөнү токтотуу</string>
     <string name="batch_patch_auto_download_kept">%s үчүн жүктөлгөн APKны колдонуу мүмкүн болгон жок, ошондуктан мурункусу сакталды</string>
+    <string name="batch_patch_auto_skip_unverifiable">Автоматтык түрдө жүктөлгөн жок, анткени жүктөлгөн APK тиркеменин кол సంతмасына карап текшерилбейт</string>
+    <string name="batch_patch_auto_skip_ignored">Автоматтык түрдө жүктөлгөн жок, анткени бул версия каралбайт</string>
+    <string name="batch_patch_auto_skip_stock_newer">Автоматтык түрдө жүктөлгөн жок, анткени монтировкалоо үчүн колдоого алынган версиядагы сток тиркеме керек, ал эми орнотулган версия жаңыраак</string>
+    <string name="batch_patch_auto_skip_install_newer">Автоматтык түрдө жүктөлгөн жок, анткени бул түзүлүштөгү патчтелген тиркеме жаңыраак жана Android анын үстүнө эски версияны орното албайт</string>
     <string name="batch_patch_edit_patches">Патчтарды тандоо</string>
     <string name="batch_patch_state_no_apk">APK жок</string>
     <string name="batch_patch_state_no_patches">Патчтар жок</string>

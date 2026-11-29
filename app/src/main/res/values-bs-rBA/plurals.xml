@@ -110,6 +110,11 @@
         <item quantity="few">%s aplikacije spremne za zakrpanje</item>
         <item quantity="other">%s aplikacija spremnih za zakrpanje</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s aplikacija će biti izostavljena dok ne bude imala APK iz kojeg se može zakrpiti</item>
+        <item quantity="few">%s aplikacije će biti izostavljene dok ne budu imale APK iz kojeg se mogu zakrpiti</item>
+        <item quantity="other">%s aplikacija će biti izostavljene dok ne budu imale APK iz kojeg se mogu zakrpiti</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s aplikacija u redu</item>
         <item quantity="few">%s aplikacije u redu</item>
@@ -135,6 +140,11 @@
         <item quantity="one">Preskočena %s aplikacija</item>
         <item quantity="few">Preskočene %s aplikacije</item>
         <item quantity="other">Preskočeno %s aplikacija</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Uvezeno, osim za selekcije iz %s izvora koji nije dodan na ovaj uređaj</item>
+        <item quantity="few">Uvezeno, osim za selekcije iz %s izvora koji nisu dodani na ovaj uređaj</item>
+        <item quantity="other">Uvezeno, osim za selekcije iz %s izvora koji nisu dodani na ovaj uređaj</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Uklonjena %s zastarjela zakrpa iz sačuvane selekcije</item>

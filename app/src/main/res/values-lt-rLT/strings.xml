@@ -513,6 +513,10 @@ Norint gauti geriausią rezultatą, ši programa rekomenduoja pataisyti &lt;b&gt
     <string name="batch_patch_auto_download_stopped">Automatinis APK atsisiuntimas sustabdytas</string>
     <string name="batch_patch_auto_download_stop">Sustabdyti atsisiuntimus</string>
     <string name="batch_patch_auto_download_kept">„%s“ atsisiuntimo APK failo nepavyko naudoti, todėl išsaugotas ankstesnis</string>
+    <string name="batch_patch_auto_skip_unverifiable">Nenuilsi automatingai, nes atsisiųsti APK failo neįmanoma patikrinti lyginant su programėlės parašu</string>
+    <string name="batch_patch_auto_skip_ignored">Nenuilsi automatingai, nes ši versija yra ignoruojama</string>
+    <string name="batch_patch_auto_skip_stock_newer">Nenuilsi automatingai, nes montavimui reikalinga originali programėlė palaikoma versija, o įdengta versija yra naujesnė</string>
+    <string name="batch_patch_auto_skip_install_newer">Nenuilsi automatingai, nes šio įrenginio modifikuota programėlė yra naujesnė ir „Android“ negali įdengti senesnės versijos virš jos</string>
     <string name="batch_patch_edit_patches">Pasirinkti pataisas</string>
     <string name="batch_patch_state_no_apk">Nėra APK</string>
     <string name="batch_patch_state_no_patches">Nėra pataisų</string>

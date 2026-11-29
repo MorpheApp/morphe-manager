@@ -513,6 +513,10 @@ För bästa resultat rekommenderar den här appen att du modifierar en &lt;b&gt;
     <string name="batch_patch_auto_download_stopped">Automatiska APK-nedladdningar har stoppats</string>
     <string name="batch_patch_auto_download_stop">Stoppa nedladdningar</string>
     <string name="batch_patch_auto_download_kept">APK-filen som laddades ner för %s kunde inte användas, så den föregående behålls</string>
+    <string name="batch_patch_auto_skip_unverifiable">Laddades inte ner automatiskt, eftersom en nedladdad APK inte kan kontrolleras mot appens signatur</string>
+    <string name="batch_patch_auto_skip_ignored">Laddades inte ner automatiskt, eftersom den här versionen ignoreras</string>
+    <string name="batch_patch_auto_skip_stock_newer">Laddades inte ner automatiskt, eftersom en mount kräver originalappen i den stödda versionen och den installerade är nyare</string>
+    <string name="batch_patch_auto_skip_install_newer">Laddades inte ner automatiskt, eftersom den patchade appen på den här enheten är nyare och Android inte kan installera en äldre version över den</string>
     <string name="batch_patch_edit_patches">Välj tillägg</string>
     <string name="batch_patch_state_no_apk">Ingen APK-fil</string>
     <string name="batch_patch_state_no_patches">Inga tillägg</string>

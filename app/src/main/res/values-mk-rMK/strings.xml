@@ -512,6 +512,10 @@
     <string name="batch_patch_auto_download_stopped">Автоматското преземање на APK фајлови е запрено</string>
     <string name="batch_patch_auto_download_stop">Запреми преземање</string>
     <string name="batch_patch_auto_download_kept">APK датотеката преземање за %s не можеше да се користи, па затоа е зачувана претходната</string>
+    <string name="batch_patch_auto_skip_unverifiable">Не е преземено автоматски, бидејќи преземениот APK не може да се провери со потписот на апликацијата</string>
+    <string name="batch_patch_auto_skip_ignored">Не е преземено автоматски, бидејќи оваа верзија е игнорирана</string>
+    <string name="batch_patch_auto_skip_stock_newer">Не е преземено автоматски, бидејќи за монтирање е потребна оригиналната апликација во поддржана верзија, а инсталираната е понова</string>
+    <string name="batch_patch_auto_skip_install_newer">Не е преземено автоматски, бидејќи модифицираната апликација на овој уред е понова и Android не може да инсталира постара верзија врз неа</string>
     <string name="batch_patch_edit_patches">Избери поправки</string>
     <string name="batch_patch_state_no_apk">Нема APK</string>
     <string name="batch_patch_state_no_patches">Нема поправки</string>

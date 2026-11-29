@@ -89,6 +89,10 @@
         <item quantity="one">%s app klar til patching</item>
         <item quantity="other">%s apps klar til patching</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s app vil blive udeladt, indtil den har en APK, den kan patches fra</item>
+        <item quantity="other">%s apps vil blive udeladt, indtil de har en APK, de kan patches fra</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s app i køen</item>
         <item quantity="other">%s apps i køen</item>
@@ -109,6 +113,10 @@
     <plurals name="batch_skipped_summary">
         <item quantity="one">Springet %s app over</item>
         <item quantity="other">Springet %s apps over</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importeret, undtagen markeringer fra %s kilde, der ikke er tilføjet på denne enhed</item>
+        <item quantity="other">Importeret, undtagen markeringer fra %s kilder, der ikke er tilføjet på denne enhed</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Fjernet %s forældet patch fra gemt udvalg</item>

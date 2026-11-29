@@ -128,6 +128,10 @@
     <string name="batch_patch_auto_download_stopped">தானியங்கி APK பதிவிறக்கங்கள் நிறுத்தப்பட்டன</string>
     <string name="batch_patch_auto_download_stop">பதிவிறக்கங்களை நிறுத்து</string>
     <string name="batch_patch_auto_download_kept">%s க்காகப் பதிவிறக்கம் செய்யப்பட்ட APK-வை பயன்படுத்த முடியவில்லை, எனவே முந்தையது அப்படியே வைக்கப்பட்டுள்ளது</string>
+    <string name="batch_patch_auto_skip_unverifiable">பதிவிறக்கம் செய்யப்பட்ட APK-வை செயலியின் கையொப்பத்துடன் சரிபார்க்க முடியாது என்பதால், தானாகப் பதிவிறக்கம் செய்யப்படவில்லை</string>
+    <string name="batch_patch_auto_skip_ignored">இந்த பதிப்பு புறக்கணிக்கப்பட்டுள்ளதால், தானாகப் பதிவிறக்கம் செய்யப்படவில்லை</string>
+    <string name="batch_patch_auto_skip_stock_newer">ஒரு மவுண்டிற்கு ஆதரவு அளிக்கப்பட்ட பதிப்பில் ஸ்டாக் செயலி தேவை, ஆனால் நிறுவப்பட்ட பதிப்பு புதியது என்பதால், தானாகப் பதிவிறக்கம் செய்யப்படவில்லை</string>
+    <string name="batch_patch_auto_skip_install_newer">இந்தக் கருவியில் உள்ள பேட்ச் செய்யப்பட்ட செயலி புதியது மற்றும் ஆண்ட்ராய்டால் அதன் மேல் பழைய பதிப்பை நிறுவ முடியாது என்பதால், தானாகப் பதிவிறக்கம் செய்யப்படவில்லை</string>
     <string name="batch_patch_policy_install_description">வரிசை முடிந்ததும் ஒவ்வொரு பேட்ச் செய்யப்பட்ட ஆப்பையும் நிறுவும். ஆஃப் செய்தால் APK-க்கள் இந்தத் திரையிலேயே இருக்கும்</string>
     <string name="batch_patch_policy_mount_description">வரிசை முடிந்ததும் ஒவ்வொரு பேட்ச் செய்யப்பட்ட ஆப்பையும் மவுண்ட் செய்யும். ஆஃப் செய்தால் APK-க்கள் இந்தத் திரையிலேயே இருக்கும்</string>
     <string name="batch_patch_policy_install_mount_description">வரிசை முடிந்தவுடன் ஒவ்வொரு பேட்ச் செய்யப்பட்ட ஆப்பையும் நிறுவும் அல்லது மவுண்ட் செய்யும். ஆஃப் செய்தால் APK-க்கள் இந்தத் திரையிலேயே இருக்கும்</string>

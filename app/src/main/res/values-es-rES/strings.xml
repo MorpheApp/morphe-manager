@@ -513,6 +513,10 @@ Para un mejor resultado, esta aplicación te recomienda parchear un &lt;b&gt;APK
     <string name="batch_patch_auto_download_stopped">Se detuvieron las descargas automáticas de APK</string>
     <string name="batch_patch_auto_download_stop">Detener descargas</string>
     <string name="batch_patch_auto_download_kept">No se ha podido utilizar el APK descargado para %s, por lo que se mantiene el anterior</string>
+    <string name="batch_patch_auto_skip_unverifiable">No se descargó automáticamente, ya que un APK descargado no se puede verificar con la firma de la aplicación</string>
+    <string name="batch_patch_auto_skip_ignored">No se descargó automáticamente, ya que se ignora esta versión</string>
+    <string name="batch_patch_auto_skip_stock_newer">No se descargó automáticamente, ya que un montaje requiere la aplicación original en la versión compatible y la instalada es más reciente</string>
+    <string name="batch_patch_auto_skip_install_newer">No se descargó automáticamente, ya que la aplicación parcheada en este dispositivo es más reciente y Android no puede instalar una versión anterior sobre ella</string>
     <string name="batch_patch_edit_patches">Elegir parches</string>
     <string name="batch_patch_state_no_apk">Sin APK</string>
     <string name="batch_patch_state_no_patches">Sin parches</string>

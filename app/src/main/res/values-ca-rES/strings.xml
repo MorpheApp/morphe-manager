@@ -513,6 +513,10 @@ Per obtenir els millors resultats, aquesta aplicació recomana patxar un &lt;b&g
     <string name="batch_patch_auto_download_stopped">S\'han aturat les descàrregues automàtiques d\'APK</string>
     <string name="batch_patch_auto_download_stop">Atura les descàrregues</string>
     <string name="batch_patch_auto_download_kept">L\'APK descarregat per a %s no s\'ha pogut utilitzar, així que es conserva el previ</string>
+    <string name="batch_patch_auto_skip_unverifiable">No s\'ha descarregat automàticament, ja que un APK descarregat no es pot comprovar amb la signatura de l\'aplicació</string>
+    <string name="batch_patch_auto_skip_ignored">No s\'ha descarregat automàticament, ja que s\'ignora aquesta versió</string>
+    <string name="batch_patch_auto_skip_stock_newer">No s\'ha descarregat automàticament, ja que un muntatge requereix l\'aplicació original a la versió suportada i la instal·lada és més recent</string>
+    <string name="batch_patch_auto_skip_install_newer">No s\'ha descarregat automàticament, ja que l\'aplicació patxada en aquest dispositiu és més recent i Android no pot instal·lar una versió anterior per sobre</string>
     <string name="batch_patch_edit_patches">Tria els pegats</string>
     <string name="batch_patch_state_no_apk">Sense APK</string>
     <string name="batch_patch_state_no_patches">Sense patxes</string>

@@ -513,6 +513,10 @@ Pre najlepšie výsledky sa odporúča záplatovať &lt;b&gt;úplný APK&lt;/b&g
     <string name="batch_patch_auto_download_stopped">Automatické sťahovanie súborov APK bolo zastavené</string>
     <string name="batch_patch_auto_download_stop">Zastaviť sťahovanie</string>
     <string name="batch_patch_auto_download_kept">APK stiahnuté pre %s sa nedalo použiť, preto sa zachová predchádzajúce</string>
+    <string name="batch_patch_auto_skip_unverifiable">Nebolo stiahnuté automaticky, pretože stiahnutý súbor APK nemožno overiť proti podpisu aplikácie</string>
+    <string name="batch_patch_auto_skip_ignored">Nebolo stiahnuté automaticky, pretože táto verzia je ignorovaná</string>
+    <string name="batch_patch_auto_skip_stock_newer">Nebolo stiahnuté automaticky, pretože pri mountovaní je potrebná pôvodná aplikácia v podporovanej verzii a nainštalovaná je novšia</string>
+    <string name="batch_patch_auto_skip_install_newer">Nebolo stiahnuté automaticky, pretože upravená aplikácia v tomto zariadení je novšia a Android nemôže nainštalovať staršiu verziu ponad ňu</string>
     <string name="batch_patch_edit_patches">Vyberte záplaty</string>
     <string name="batch_patch_state_no_apk">Žiadny APK</string>
     <string name="batch_patch_state_no_patches">Žiadne záplaty</string>

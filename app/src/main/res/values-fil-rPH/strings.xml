@@ -513,6 +513,10 @@ Para sa pinakamahusay na resulta, nirerekomenda ng app na ito na i-patch ang isa
     <string name="batch_patch_auto_download_stopped">Huminto ang mga automatic APK download</string>
     <string name="batch_patch_auto_download_stop">Itigil ang mga download</string>
     <string name="batch_patch_auto_download_kept">Hindi magamit ang APK na na-download para sa %s, kaya ang nauna ay pinanatili</string>
+    <string name="batch_patch_auto_skip_unverifiable">Hindi awtomatikong na-download, dahil ang na-download na APK ay hindi maaaring suriin laban sa signature ng app</string>
+    <string name="batch_patch_auto_skip_ignored">Hindi awtomatikong na-download, dahil binabalewala ang bersyong ito</string>
+    <string name="batch_patch_auto_skip_stock_newer">Hindi awtomatikong na-download, dahil ang isang mount ay nangangailangan ng stock app sa suportadong bersyon at ang nakainstall ay mas bago</string>
+    <string name="batch_patch_auto_skip_install_newer">Hindi awtomatikong na-download, dahil ang patched app sa device na ito ay mas bago at hindi makakapag-install ang Android ng mas lumang bersyon sa ibabaw nito</string>
     <string name="batch_patch_edit_patches">Pumili ng mga patch</string>
     <string name="batch_patch_state_no_apk">Walang APK</string>
     <string name="batch_patch_state_no_patches">Walang mga patch</string>

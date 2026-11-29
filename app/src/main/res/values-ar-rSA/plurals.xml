@@ -173,6 +173,14 @@
         <item quantity="many">%s تطبيق جاهز للتعديل</item>
         <item quantity="other">%s تطبيق جاهز للتعديل</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="zero">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التصحيح منه</item>
+        <item quantity="one">سيتم استبعاد تطبيق %s حتى يتوفر له ملف APK يمكن التصحيح منه</item>
+        <item quantity="two">سيتم استبعاد تطبيقين %s حتى يتوفر لهما ملف APK يمكن التصحيح منه</item>
+        <item quantity="few">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التصحيح منه</item>
+        <item quantity="many">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التصحيح منه</item>
+        <item quantity="other">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التصحيح منه</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="zero">%s تطبيقات في قائمة الانتظار</item>
         <item quantity="one">%s تطبيق في قائمة الانتظار</item>
@@ -213,6 +221,14 @@
         <item quantity="few">تم تخطي %s تطبيق</item>
         <item quantity="many">تم تخطي %s تطبيق</item>
         <item quantity="other">تم تخطي %s تطبيق</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="zero">تم الاستيراد، باستثناء اختيارات %s من المصادر التي لم تُضف إلى هذا الجهاز</item>
+        <item quantity="one">تم الاستيراد، باستثناء اختيارات %s مصدر واحد لم يُضف إلى هذا الجهاز</item>
+        <item quantity="two">تم الاستيراد، باستثناء اختيارات %s مصدرين لم يُضافا إلى هذا الجهاز</item>
+        <item quantity="few">تم الاستيراد، باستثناء اختيارات %s من المصادر التي لم تُضف إلى هذا الجهاز</item>
+        <item quantity="many">تم الاستيراد، باستثناء اختيارات %s من المصادر التي لم تُضف إلى هذا الجهاز</item>
+        <item quantity="other">تم الاستيراد، باستثناء اختيارات %s من المصادر التي لم تُضف إلى هذا الجهاز</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="zero">تمت إزالة %s تعديل قديم من التحديد المحفوظ</item>

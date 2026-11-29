@@ -58,7 +58,7 @@
     <string name="home_held_back_subtitle">Léiríodh é ionas go bhféadfaí an aip a thosú. Tapáil chun athbhreithniú a dhéanamh</string>
     <string name="home_source_updates_title">Nuashonruithe paiste ar fáil</string>
     <string name="home_source_updates_subtitle">Tapáil chun iad a íoslódáil</string>
-    <string name="home_repatch_available_subtitle">Paisteáilte nua nó leaganacha app</string>
+    <string name="home_repatch_available_subtitle">Paistí nua nó leaganacha aipe</string>
     <string name="home_repatch_available_add_subtitle">Tapáil chun cur leis an scuaine</string>
     <string name="home_update_error">Theip ar nuashonrú</string>
     <string name="home_update_error_subtitle">Tharla fadhb agus foinsí á nuashonrú</string>
@@ -363,9 +363,9 @@ Roghnaigh cá as a bhfaighfear an APK"</string>
     <string name="expert_mode_reset_to_default_done">Paistí molta curtha i bhfeidhm</string>
     <string name="expert_mode_selected_count">%1$s de %2$s roghnaithe</string>
     <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
-    <string name="expert_mode_form_factor">Donn tógáil %s</string>
+    <string name="expert_mode_form_factor">Don leagan %s</string>
     <!-- The same for the phone build, named as a common noun rather than by its mark -->
-    <string name="expert_mode_form_factor_mobile">Donn tógáil fhóin</string>
+    <string name="expert_mode_form_factor_mobile">Don leagan den fhón</string>
     <string name="expert_mode_saved_selection">Rogha sábháilte</string>
     <string name="expert_mode_restore_saved_done">Athchóiríodh an rogha sábháilte</string>
     <string name="expert_mode_copy_from_bundle_no_patches">Níl aon phaistí comhoiriúnacha sa phacáiste seo</string>
@@ -496,8 +496,8 @@ Chun na torthaí is fearr a fháil, molann an aip seo paiste a chur ar &lt;b&gt;
     <string name="batch_patch_preparing_next">Ag ullmhú an chéad aip eile…</string>
     <string name="batch_patch_progress_counter">Ag paisteáil %1$s de %2$s</string>
     <string name="batch_patch_summary">%1$s paisteáilte, theip ar %2$s, scipeáil %3$s</string>
-    <string name="batch_patch_saved_hint">Tá na hAPKs paisteáilte sábháilte. Suiteáil iad anois nó níos déanaí ón scáileán baile</string>
-    <string name="batch_patch_not_kept_hint">Ní choinnítear na hAPKs paisteáilte. Suiteáil nó easportaigh iad sula ndúsann tú an scáileán seo</string>
+    <string name="batch_patch_saved_hint">Tá comhaid APK paisteáilte sábháilte. Suiteáil iad anois nó níos déanaí ón scáileán baile</string>
+    <string name="batch_patch_not_kept_hint">Ní choinnítear APKanna paisteáilte. Suiteáil nó easpórtáil iad sula ndúnann tú an scáileán seo</string>
     <string name="batch_patch_multiple_sources">Comhcheanglaíonn roinnt aipeanna paistí ó níos mó ná foinse amháin, rud a d’fhéadfadh coimhlintí a chruthú</string>
     <string name="batch_patch_needs_apk">Níl aon APK ar fáil, ceangail comhad</string>
     <string name="batch_patch_wrong_package">Is le %s an comhad ceangailte</string>
@@ -512,22 +512,26 @@ Chun na torthaí is fearr a fháil, molann an aip seo paiste a chur ar &lt;b&gt;
     <string name="batch_patch_apk_selected">Roghnóladh APK</string>
     <string name="batch_patch_auto_download_stopped">Tá íoslódálacha uathoibríocha APK stoptha</string>
     <string name="batch_patch_auto_download_stop">Stad íoslódálacha</string>
-    <string name="batch_patch_auto_download_kept">Níorbh fhéidir an APK a íoslódáladh do %s a úsáid, mar sin coinnítear an ceann roimhe seo</string>
+    <string name="batch_patch_auto_download_kept">Níorbh fhéidir an APK a íoslódáladh le haghaidh %s a úsáid, mar sin coinnítear an ceann roimhe seo</string>
+    <string name="batch_patch_auto_skip_unverifiable">Ní dhéantar é a íoslódáil go huathoibríoch, ós rud é nach féidir comhad APK íoslódáilte a sheiceáil i gcoinne shíniú an aip.</string>
+    <string name="batch_patch_auto_skip_ignored">Ní dhéantar é a íoslódáil go huathoibríoch, ós rud é go ndéantar neamhaird den leagan seo</string>
+    <string name="batch_patch_auto_skip_stock_newer">Ní dhéantar é a íoslódáil go huathoibríoch, ós rud é go dteastaíonn an aip bhunaidh ag an leagan tacaithe le haghaidh gléasta, agus go bhfuil an leagan atá suiteáilte níos nuaí.</string>
+    <string name="batch_patch_auto_skip_install_newer">Níor íoslódáladh go huathoibríoch é, ós rud é go bhfuil an aip phaisteáilte ar an bhfeiste seo níos nuaí, agus ní féidir le Android leagan níos sine a shuiteáil thairis sin.</string>
     <string name="batch_patch_edit_patches">Roghnaigh paistí</string>
     <string name="batch_patch_state_no_apk">Gan APK</string>
     <string name="batch_patch_state_no_patches">Gan paistí</string>
     <string name="batch_patch_state_no_selection">Gan aon roghnaithe</string>
     <string name="batch_patch_no_selection">Níl aon cheann de na patais atá ar fáil roghnaithe</string>
     <string name="batch_patch_policy_install">Suiteáil nuair a bheidh sé críochnaithe</string>
-    <string name="batch_patch_policy_install_description">Suiteálann sé gach aip a bhfuil paiste curtha uirthi nuair a bhíonn an scuaine críochnaithe. Má roghnaítear \'As\', fágfar na comhaid APK ar an scréin seo</string>
+    <string name="batch_patch_policy_install_description">Suiteálann sé gach aip a bhfuil paiste curtha uirthi nuair a bhíonn an scuaine críochnaithe. Má tá sé múchta, fágfar na comhaid APK ar an scáileán seo</string>
     <string name="batch_patch_policy_mount">Gléas nuair a bheidh sé críochnaithe</string>
-    <string name="batch_patch_policy_mount_description">Suiteálann sé gach aip a bhfuil paiste curtha uirthi nuair a bhíonn an scuaine críochnaithe. Má roghnaítear \'As\', fágfar na comhaid APK ar an scréin seo</string>
+    <string name="batch_patch_policy_mount_description">Suiteálann sé gach aip a bhfuil paiste curtha i bhfeidhm uirthi nuair a bhíonn an scuaine críochnaithe. Má roghnaítear \'As\', fágfar na comhaid APK ar an scáileán seo.</string>
     <string name="batch_patch_policy_install_mount">Suiteáil nó gléas nuair a bheidh sé críochnaithe</string>
-    <string name="batch_patch_policy_install_mount_description">Suiteálann nó feistíonn sé gach aip a bhfuil paiste curtha i bhfeidhm uirthi nuair a bhíonn an scuaine críochnaithe. Má roghnaítear \'As\', fágfar na comhaid APK ar an scáileán seo</string>
+    <string name="batch_patch_policy_install_mount_description">Suiteálann nó gléasann sé gach aip a bhfuil paiste curtha i bhfeidhm uirthi nuair a bhíonn an scuaine críochnaithe. Má roghnaítear \'As\', fágfar na comhaid APK ar an scáileán seo.</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">Tosaigh</string>
     <string name="batch_patch_stop_title">Stop a chur le paistí baisce?</string>
-    <string name="batch_patch_stop_description">Cuirfear an current aip agus an chuid eile den scuaine ar stop</string>
+    <string name="batch_patch_stop_description">Cuirfear an aip reatha agus an chuid eile den scuaine ar ceal.</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">Suiteáil gach rud</string>
     <string name="batch_patch_install_failed">Theip ar an suiteáil</string>
@@ -538,7 +542,7 @@ Chun na torthaí is fearr a fháil, molann an aip seo paiste a chur ar &lt;b&gt;
     <string name="batch_queue_clear_title">Glan an scuaine?</string>
     <string name="batch_queue_clear_description">Bainfear gach aip den scuaine</string>
     <string name="batch_queue_keep_title">An líne a choinneáil?</string>
-    <string name="batch_queue_keep_description">Fanfaidh an scuaine ar an scáileán baile go dtí go seolfaidh tú é</string>
+    <string name="batch_queue_keep_description">Fanann an scuaine ar an scáileán baile go dtí go gcuireann tú tús leis.</string>
     <string name="batch_queue_keep">Coinnigh</string>
     <string name="shortcut_repatch_short">Athphaisteáil</string>
     <string name="shortcut_repatch_long">Athphaisteáil aipeanna atá as dáta</string>
@@ -568,15 +572,15 @@ Chun na torthaí is fearr a fháil, molann an aip seo paiste a chur ar &lt;b&gt;
     <string name="home_app_info_install_type_root_play_store">Suiteáil ón Play Store le fréamh</string>
     <string name="home_app_info_install_type_shizuku_play_store">Suiteáil ón Play Store le Shizuku</string>
     <string name="home_app_info_patch_update_available">Nuashonrú paiste ar fáil</string>
-    <string name="home_app_info_patch_update_available_description">Tá paistí nua amach don leagan seo. Athphaisteáil é chun na ceaseálacha is déanaí a fháil</string>
+    <string name="home_app_info_patch_update_available_description">Tá paistí níos nuaí ar fáil don leagan seo. Cuir an paiste i bhfeidhm arís chun na ceartúcháin is déanaí a fháil.</string>
     <string name="home_app_info_app_update_available">Nuashonrú aipe ar fáil</string>
-    <string name="home_app_info_app_update_available_description">Tacaíonn foinsí an phaiste le leagan níos nuaí den aip seo. Athphaisteáil é chun aistriú chuig an leagan sin</string>
+    <string name="home_app_info_app_update_available_description">Tacaíonn foinsí an phaiste le leagan níos nuaí den aip seo. Cuir an paiste i bhfeidhm arís chun aistriú chuige.</string>
     <string name="home_app_info_newest_supported_version">An ceann is déanaí a dtacaítear leis</string>
     <string name="home_app_info_version_move">Suiteáilte: %1$s; an ceann is déanaí a dtacaítear leis: %2$s</string>
     <string name="home_app_info_version_restore">%1$s suiteáilte, %2$s paisteáilte</string>
     <string name="home_app_info_app_deleted_warning">Díshuiteáladh an aip</string>
-    <string name="home_app_info_app_deleted_description">Níl an aip ar an nghreasán seo a thuile. Athphaisteáil é chun é a thabhairt ar ais</string>
-    <string name="home_app_info_not_patched_description">Tá leagan gan na patchtaí tar éis an leagan a d’athraigh Morphe a bhailí. Patcháil é arís chun iad a thabhairt ar ais</string>
+    <string name="home_app_info_app_deleted_description">Níl an aip ar an bhfeiste seo a thuilleadh. Cuir an paiste i bhfeidhm arís chun í a thabhairt ar ais.</string>
+    <string name="home_app_info_not_patched_description">Tháinig leagan gan na paistí in ionad an cheann a phaisteáil Morphe. Paisteáil arís é chun iad a thabhairt ar ais</string>
     <string name="home_app_info_mount_replaced_description">Chuir leagan eile in áit an aip a bhí suiteáilte, mar sin níl feidhm a thuilleadh leis an paiste. Cuireann an fheidhm athchóirithe an leagan paistithe ar ais.</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Nuashonraigh Google Play an aip fheistithe, mar sin níl an paiste infheidhme a thuilleadh. Cuireann an t-athchóiriú an leagan paisteáilte ar ais. Múch an nuashonrú uathoibríoch di in Google Play chun í a choinneáil paisteáilte</string>
     <string name="app_links_title">Naisc ghréasáin thacaithe</string>
@@ -671,11 +675,11 @@ Chun na torthaí is fearr a fháil, molann an aip seo paiste a chur ar &lt;b&gt;
     <string name="patcher_split_step_finalizing">APK cumasctha á chríochnú</string>
     <string name="patcher_conflict_title">Coinbhleacht pacáiste</string>
     <string name="patcher_conflict_subtitle">Ní mór duit an leagan reatha a dhíshuiteáil</string>
-    <string name="patcher_conflict_unremovable_subtitle">Ní féidir an leagan existing a dhíbhástáil anseo</string>
-    <string name="patcher_conflict_permissions_subtitle">Tá ceadanna atá curtha in ullmhósú ag apps eile</string>
+    <string name="patcher_conflict_unremovable_subtitle">Ní féidir an leagan atá ann cheana a dhíshuiteáil ón áit seo</string>
+    <string name="patcher_conflict_permissions_subtitle">Tá na ceadúnais a dhearbhaíonn sé i seilbh aipeanna eile</string>
     <string name="patcher_conflict_hint">Úsáideann an aip phaisteáilte deimhniú difriúil ón leagan suiteáilte. Scriosfaidh díshuiteáil gach sonraí aip</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
-    <string name="patcher_built_for_other_device">Tógtha do %s, mar sin seans go mbeidh sé gan tús anseo. Sábháil é chun é a shuíomh ar an ngírseál sin</string>
+    <string name="patcher_built_for_other_device">Tógtha do %s, mar sin b’fhéidir nach dtosóidh sé anseo. Sábháil é chun é a shuiteáil ar an ngléas sin.</string>
     <string name="patcher_installed_conflict_title">Díshuiteáil riachtanach</string>
     <string name="patcher_installed_conflict_body">"Síníonn Morphe aipeanna paisteáilte lena theastas féin, atá difriúil ón mbunleagan. Éilíonn Android an leagan atá ann cheana a bhaint sula bhféadfar an aip phaisteáilte a shuiteáil.
 
@@ -771,7 +775,7 @@ Scriosfaidh díshuiteáil gach sonraí aip go buan."</string>
     <string name="plugin_activity_dialog_body">Tá idirghníomhaíocht úsáideora ag teastáil chun dul ar aghaidh leis an mbreiseán seo</string>
     <string name="patcher_process_killed_message">Chuir an córas stop leis an gclár paisteála sular chríochnaigh sé, de ghnáth chun cuimhne a shaoradh. Dún aipeanna eile agus bain triail as arís.</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">Dúnadh Morphe sular críochnaíodh an paisteáil. Bain triail as arís</string>
+    <string name="patcher_interrupted_message">Bhí Morphe dúnta sular críochnaíodh an paisteáil. Bain triail as arís.</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">Thit an uirlis paistithe as a chéile sular chríochnaigh sí. Má tharlaíonn sé arís, múch %1$s agus tuairiscigh an fhadhb, ag cur an logchomhaid san áireamh.</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -886,7 +890,7 @@ Scriosfaidh díshuiteáil gach sonraí aip go buan."</string>
     <string name="settings_appearance_greeting_phrases">Frásaí beannachta</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Taispeánann sé teachtaireacht bheannachta</string>
     <string name="settings_appearance_repatch_notice">Fógra athphaisteála</string>
-    <string name="settings_appearance_repatch_notice_description">Taispeánann sé bratach nuair is féidir aipeanna paisteáilte a nuashonrú</string>
+    <string name="settings_appearance_repatch_notice_description">Taispeánann sé bratach nuair is féidir aipeanna paistithe a nuashonrú</string>
     <string name="settings_appearance_more_apps_card">Cárta tuilleadh aipeanna</string>
     <string name="settings_appearance_more_apps_card_description">Taispeánann sé cárta faoi na haipeanna a threoraíonn chuig paistí pobail</string>
     <string name="settings_appearance_games_button">Cnaipe na gcluichí</string>
@@ -1113,10 +1117,10 @@ Ní mór toisí na híomhá a bheith mar seo a leanas:
     <string name="installer_action_open_shizuku">Oscail Shizuku</string>
     <string name="installer_hint_generic">Theip ar an suiteáil. Bain triail eile as nó aistrigh go suiteálaí eile</string>
     <string name="installer_hint_conflict">Tá aip eile leis an ainm pacáiste seo suiteáilte cheana féin. Díshuiteáil í sula leanann tú ar aghaidh.</string>
-    <string name="installer_hint_conflict_system">Tá app chórais installed leis ant ainm pacáist seo, agus ní féidir apps córais a dhíbhástáil. Patch é faoi ainm pacáist féin, nó mount é le root</string>
-    <string name="installer_hint_conflict_elsewhere">Tá cópias difriúil sínithe den app seo installed i próifíl eile, mar shampla próifíl oibre nó spás príobháideach. Seansan go bhfuil sé dhíbhástáilte ach go bhfuil a chuid sonraí coimeádta. Bailigh an cópias sin chun leanúint</string>
-    <string name="installer_hint_conflict_permissions">Roinneann na happs seo ceadanna leis an app seo agus tá siad sínithe go difriúil: %s. Díbháistáil iad, nó patch an app seo faoi ainm pacáist féin</string>
-    <string name="installer_hint_conflict_permissions_unremovable">Roinn na happs seo ceadanna leis an app seo agus tá siad sínithe go difriúil: %s. Ní féidir roinnt acu a dhialú ó seo, mar sin patcháil an app seo faoi ainm pacáiste féin</string>
+    <string name="installer_hint_conflict_system">Tá aip chórais leis an ainm pacáiste seo suiteáilte, agus ní féidir aipeanna córais a dhíshuiteáil. Cuir paiste i bhfeidhm uirthi faoina hainm pacáiste féin, nó gléas í le pribhléidí fréimhe.</string>
+    <string name="installer_hint_conflict_elsewhere">Tá cóip den aip seo, atá sínithe ar bhealach difriúil, suiteáilte i bpróifíl eile, mar shampla próifíl oibre nó spás príobháideach. D’fhéadfadh sé a bheith ina aip a díshuiteáladh freisin, ach a sonraí fós á gcoimeád. Bain an chóip sin chun leanúint ar aghaidh.</string>
+    <string name="installer_hint_conflict_permissions">Roinneann na feidhmchláir seo ceadanna leis an bhfeidhmchlár seo agus tá siad sínithe ar bhealach difriúil: %s. Díshuiteáil iad, nó paisteáil an aip seo faoi ainm pacáiste dá chuid féin</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Roinneann na feidhmchláir seo ceadanna leis an bhfeidhmchlár seo agus tá síniú difriúil acu: %s. Ní féidir cuid acu a dhíshuiteáil ón áit seo; dá bhrí sin, cuir paiste i bhfeidhm ar an bhfeidhmchlár seo faoina ainm pacáiste féin.</string>
     <string name="installer_confirm_notification_title">Deimhnigh an tsuiteáil</string>
     <string name="installer_confirm_notification_text">Tapáil chun suiteáil an app paiste a chríochnú</string>
     <string name="installer_external_launched">Ag oscailt %s…</string>
@@ -1263,7 +1267,7 @@ Sonraí: %2$s"</string>
     <string name="settings_system_apks_delete_all_confirm">Scriosfaidh sé seo na comhaid APK sábháilte a thaispeántar anseo go buan</string>
     <string name="settings_system_apks_delete_selected_title">Scrios na APKanna roghnaithe?</string>
     <string name="settings_system_apks_delete_selected_confirm">Scriosfaidh sé seo na comhaid APK roghnaithe go buan</string>
-    <string name="settings_system_apks_deleted_all">APKanna scaipte</string>
+    <string name="settings_system_apks_deleted_all">APKanna scriosta</string>
     <string name="settings_system_apks_delete_failed">Níorbh fhéidir roinnt comhad APK a scriosadh</string>
     <string name="settings_system_apks_export_zip_success">APKanna roghnaithe easpórtáilte</string>
     <string name="settings_system_apks_export_zip_failed">Theip ar na APKanna roghnaithe a onnmhairiú</string>
@@ -1286,8 +1290,8 @@ Sonraí: %2$s"</string>
     <string name="settings_system_storage_temporary_title">Comhaid shealadacha</string>
     <string name="settings_system_storage_temporary_description">Comhaid oibre a cruthaíodh le linn paisteála</string>
     <string name="settings_system_storage_clear_all">Glan na taisceanna go léir</string>
-    <string name="settings_system_storage_clear_all_description">Gach cache atá liostáilte thuas</string>
-    <string name="settings_system_storage_clear_all_confirm">Glanfar gach cache thuas. Coinnfí quean APKanna arna baisteála agus na ಹೇ APKanna arna baisteála</string>
+    <string name="settings_system_storage_clear_all_description">Gach taisce atá liostaithe thuas</string>
+    <string name="settings_system_storage_clear_all_confirm">Glanfar gach taisce thuas. Coimeádfar na comhaid APK bhunaidh agus na cinn a bhfuil paiste curtha orthu.</string>
     <string name="settings_system_storage_cleared">%s saortha</string>
     <string name="settings_system_storage_patch_running_warning">Tá paiste ag rith agus úsáideann sé na comhaid seo. Má ghlanann tú iad anois, teipfidh air.</string>
     <string name="settings_system_storage_clear_anyway">Glan ar aon nós</string>
@@ -1295,14 +1299,14 @@ Sonraí: %2$s"</string>
     <string name="settings_system_storage_open_app_info_title">Oscail stóras aipeanna Android</string>
     <string name="settings_system_storage_open_app_info_description">Bainistigh nó glan na sonraí Morphe go léir trí shocruithe an chórais</string>
     <string name="settings_system_save_original_apks_title">Coinnigh na APKanna bunaidh</string>
-    <string name="settings_system_save_original_apks_description">Athúsáid an APK tundra nuair a bhíonn ag athphaisteáil, gan an comhad a roghnú arís</string>
+    <string name="settings_system_save_original_apks_description">Athúsáid an APK bunaidh agus tú ag cur paiste air arís, gan an comhad a roghnú arís</string>
     <string name="settings_system_save_patched_apks_title">Coinnigh na APKanna paisteáilte</string>
-    <string name="settings_system_save_patched_apks_description">Coinnigh cóip chun a soilsiú nó a athinsideáil níos déanaí</string>
+    <string name="settings_system_save_patched_apks_description">Coinnigh cóip chun í a onnmhairiú nó a athshuiteáil níos déanaí</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">APKanna paisteáilte</string>
     <string name="settings_system_patched_apks_empty">Níl aon APKanna paisteáilte sábháilte fós</string>
     <string name="settings_system_patched_apks_delete_title">APK paisteáilte a scriosadh?</string>
-    <string name="settings_system_patched_apks_deleted">APK paisteáilte scartha</string>
+    <string name="settings_system_patched_apks_deleted">Scriosadh an APK paisteáilte</string>
     <string name="settings_system_patched_apks_delete_all_title">Scrios gach APK paisteáilte?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">APKanna Bunaidh</string>

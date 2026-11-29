@@ -513,6 +513,10 @@ Emaitza onenak lortzeko, aplikazio honek &lt;b&gt;APK osoa&lt;/b&gt; patchatzea 
     <string name="batch_patch_auto_download_stopped">APK automatikoen deskargak geldi dira</string>
     <string name="batch_patch_auto_download_stop">Geldi deskargak</string>
     <string name="batch_patch_auto_download_kept">%s rako deskargatutako APKa ezin da izan, beraz, aurrekoa gordetzen da</string>
+    <string name="batch_patch_auto_skip_unverifiable">Ez da automatikoki deskargatu, deskargatutako APK bat aplikazioaren sinaturarekin ezin baita egiztatu</string>
+    <string name="batch_patch_auto_skip_ignored">Ez da automatikoki deskargatu, bertsio hau ezagututa dagoelako</string>
+    <string name="batch_patch_auto_skip_stock_newer">Ez da automatikoki deskargatu, mount batzuak aplikazio jatorrizkoa bertsio onartuan behar duelako eta instalatua berriagoa dela</string>
+    <string name="batch_patch_auto_skip_install_newer">Ez da automatikoki deskargatu, gailu honetako aplikazio patched bertsioa berriagoa baita eta Androidek ezin duelako bertsio zahago bat instalatu gainetik</string>
     <string name="batch_patch_edit_patches">Aukeratu patch-ak</string>
     <string name="batch_patch_state_no_apk">APKik ez</string>
     <string name="batch_patch_state_no_patches">Patchik ez</string>

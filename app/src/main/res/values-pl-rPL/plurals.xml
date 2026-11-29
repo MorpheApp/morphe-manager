@@ -131,6 +131,12 @@
         <item quantity="many">%s aplikacji gotowych do modyfikacji</item>
         <item quantity="other">%s aplikacji gotowych do modyfikacji</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s aplikacja zostanie pominięta, dopóki nie będzie posiadała pliku APK, z którego można ją spatchować</item>
+        <item quantity="few">%s aplikacje zostaną pominięte, dopóki nie będą posiadały pliku APK, z którego można je spatchować</item>
+        <item quantity="many">%s aplikacji zostanie pominiętych, dopóki nie będą posiadały pliku APK, z którego można je spatchować</item>
+        <item quantity="other">%s aplikacji zostanie pominiętych, dopóki nie będą posiadały pliku APK, z którego można je spatchować</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s aplikacja w kolejce</item>
         <item quantity="few">%s aplikacje w kolejce</item>
@@ -144,12 +150,18 @@
         <item quantity="other">%s ukrytych powiadomień, dotknij, aby je pokazać</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s aplikacja może zostać zaktualizowana</item>
-        <item quantity="few">%s aplikacji może zostać zaktualizowanych</item>
-        <item quantity="many">%s aplikacji może zostać zaktualizowanych</item>
-        <item quantity="other">%s aplikacji może zostać zaktualizowanych</item>
+        <item quantity="one">%s aplikację można zaktualizować</item>
+        <item quantity="few">%s aplikacje można zaktualizować</item>
+        <item quantity="many">%s aplikacji można zaktualizować</item>
+        <item quantity="other">%s aplikacji można zaktualizować</item>
     </plurals>
     <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">Jeszcze %s aplikację można zaktualizować</item>
+        <item quantity="few">Jeszcze %s aplikacje można zaktualizować</item>
+        <item quantity="many">Jeszcze %s aplikacji można zaktualizować</item>
+        <item quantity="other">Jeszcze %s aplikacji można zaktualizować</item>
+    </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Pominięto %s aplikację</item>
         <item quantity="few">Pominięto %s aplikacje</item>

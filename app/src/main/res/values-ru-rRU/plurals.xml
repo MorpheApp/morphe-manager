@@ -131,6 +131,12 @@
         <item quantity="many">%s приложений готовы к установке</item>
         <item quantity="other">%s приложений готовы к установке</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s приложение будет пропущено, пока для него не появится APK, который можно пропатчить</item>
+        <item quantity="few">%s приложения будут пропущены, пока для них не появится APK, который можно пропатчить</item>
+        <item quantity="many">%s приложений будут пропущены, пока для них не появится APK, который можно пропатчить</item>
+        <item quantity="other">%s приложения будут пропущены, пока для них не появится APK, который можно пропатчить</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s приложение в очереди</item>
         <item quantity="few">%s приложения в очереди</item>

@@ -131,6 +131,12 @@
         <item quantity="many">%s programų paruošta pataisymui</item>
         <item quantity="other">%s programų paruošta pataisymui</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s programėlė bus praleista, kol jos bus APK, iš kurios galima bus atlikti pataisymą</item>
+        <item quantity="few">%s programėlės bus praleistos, kol jos bus APK, iš kurios galima bus atlikti pataisymą</item>
+        <item quantity="many">%s programėlių bus praleistos, kol jos bus APK, iš kurios galima bus atlikti pataisymą</item>
+        <item quantity="other">%s programėlių bus praleistos, kol jos bus APK, iš kurios galima bus atlikti pataisymą</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s programa eilėje</item>
         <item quantity="few">%s programos eilėje</item>

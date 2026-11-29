@@ -89,6 +89,10 @@
         <item quantity="one">%s app pêşniyar kirin bo paqijkirinê</item>
         <item quantity="other">%s appan pêşniyar kirin bo paqijkirinê</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s app dê hatin paşguh kirin heta ku APKyek hebe ku ew bi wê bê patched kirin</item>
+        <item quantity="other">%s app dê hatin paşguh kirin heta ku APKyek hebin ku ew bi wan bê patched kirin</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s app di rêzê de ye</item>
         <item quantity="other">%s app di rêzê de ne</item>

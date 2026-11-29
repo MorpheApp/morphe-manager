@@ -89,6 +89,10 @@
         <item quantity="one">%s برنامه آمادهٔ پچ است</item>
         <item quantity="other">%s برنامه آمادهٔ پچ است</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s برنامه تا زمانی که یک APK برای پچ شدن داشته باشد، کنار گذاشته خواهد شد</item>
+        <item quantity="other">%s برنامه تا زمانی که یک APK برای پچ شدن داشته باشند، کنار گذاشته خواهند شد</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s برنامه در صف است</item>
         <item quantity="other">%s برنامه در صف هستند</item>

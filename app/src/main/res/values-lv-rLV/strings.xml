@@ -513,6 +513,10 @@ Lai iegūtu labākos rezultātus, šī lietotne iesaka labot &lt;b&gt;pilnu APK&
     <string name="batch_patch_auto_download_stopped">Automātiskas APK lejupielādes apturētas</string>
     <string name="batch_patch_auto_download_stop">Apturēt lejupielādes</string>
     <string name="batch_patch_auto_download_kept">APK failu, kas tika lejupielādēts %s, nevarēja izmantot, tāpēc tiek saglabāts iepriekšējais</string>
+    <string name="batch_patch_auto_skip_unverifiable">Nolemta nenolemti automātiski, jo lejupielādētu APK nevar pārbaudīt pret lietotnes parakstu</string>
+    <string name="batch_patch_auto_skip_ignored">Nolemta nenolemti automātiski, jo šī versija tiek ignorēta</string>
+    <string name="batch_patch_auto_skip_stock_newer">Nolemta nenolemti automātiski, jo montēšanai ir nepieciešama oriģinālā lietotne atbalstītajā versijā, bet instalētā ir jaunāka</string>
+    <string name="batch_patch_auto_skip_install_newer">Nolemta nenolemti automātiski, jo šīs ierīces patched lietotne ir jaunāka un Android nevar instalēt vecāku versiju tās vietā</string>
     <string name="batch_patch_edit_patches">Izvēlēties labojumus</string>
     <string name="batch_patch_state_no_apk">Nav APK</string>
     <string name="batch_patch_state_no_patches">Nav labojumu</string>

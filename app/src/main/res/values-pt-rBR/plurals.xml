@@ -89,6 +89,10 @@
         <item quantity="one">%s aplicativo pronto para aplicar patch</item>
         <item quantity="other">%s aplicativos prontos para aplicar patch</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s app será deixado de fora até que tenha um APK do qual possa ser patcheado</item>
+        <item quantity="other">%s apps serão deixados de fora até que tenham um APK do qual possam ser patcheados</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s aplicativo na fila</item>
         <item quantity="other">%s aplicativos na fila</item>

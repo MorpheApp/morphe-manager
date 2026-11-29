@@ -513,6 +513,10 @@ Ukuze uthole imiphumela engcono kakhulu, lolu hlelo luhlanganisa ukulungisa i-&l
     <string name="batch_patch_auto_download_stopped">Ukulanda ama-APK ngokuzenzakalelayo kumiswe</string>
     <string name="batch_patch_auto_download_stop">Misa ukulanda</string>
     <string name="batch_patch_auto_download_kept">I-APK edownloadwe ka %s ibengakwazi ukusetshenziswa, ngakho okwamanqamu kugcinwe</string>
+    <string name="batch_patch_auto_skip_unverifiable">Ayidalandwa ngokuzenzakalelayo, njengoba i-APK edalandwe ingenzeki ukuba ihlolwe ngokwesigingisigi se-app</string>
+    <string name="batch_patch_auto_skip_ignored">Ayidalandwa ngokuzenzakalelayo, njengoba le nguqulo inganakiwe</string>
+    <string name="batch_patch_auto_skip_stock_newer">Ayidalandwa ngokuzenzakalelayo, njengoba i-mount idinga i-app yase-stock kwinguqulo esekelwayo kanti efakisiwe isha kakhulu</string>
+    <string name="batch_patch_auto_skip_install_newer">Ayidalandwa ngokuzenzakalelayo, njengoba i-app e-patched kuleli device isha kakhulu futhi i-Android ingenzeki ukufaka inguqulo endala phezu kwayo</string>
     <string name="batch_patch_edit_patches">Khetha ama-patch</string>
     <string name="batch_patch_state_no_apk">Ayikho i-APK</string>
     <string name="batch_patch_state_no_patches">Ayikho imiphephelo</string>

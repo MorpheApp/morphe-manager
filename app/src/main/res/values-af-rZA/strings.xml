@@ -513,6 +513,10 @@ Vir die beste resultate beveel hierdie app aan om 'n &lt;b&gt;volle APK&lt;/b&gt
     <string name="batch_patch_auto_download_stopped">Outomatiese APK-aflaai gestop</string>
     <string name="batch_patch_auto_download_stop">Stop aflaai</string>
     <string name="batch_patch_auto_download_kept">Die APK wat vir %s afgelaai is, kon nie gebruik word nie, dus word die vorige een gehou</string>
+    <string name="batch_patch_auto_skip_unverifiable">Nie outomaties afgelaai nie, aangesien \'n afgelaaide APK nie teen die toepassing se handtekening nagegaan kan word nie</string>
+    <string name="batch_patch_auto_skip_ignored">Nie outomaties afgelaai nie, aangesien hierdie weergawe geïgnoreer word</string>
+    <string name="batch_patch_auto_skip_stock_newer">Nie outomaties afgelaai nie, aangesien \'n mount die oorspronklike toepassing by die ondersteunde weergawe benodig en die geïnstalleerde een nuwer is</string>
+    <string name="batch_patch_auto_skip_install_newer">Nie outomaties afgelaai nie, aangesien die gepatchte toepassing op hierdie toestel nuwer is en Android nie \'n ouer weergawe daaroor kan installeer nie</string>
     <string name="batch_patch_edit_patches">Kies pleisters</string>
     <string name="batch_patch_state_no_apk">Geen APK</string>
     <string name="batch_patch_state_no_patches">Geen pleisters</string>

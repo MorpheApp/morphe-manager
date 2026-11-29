@@ -131,6 +131,12 @@
         <item quantity="few">%s aplikacije so pripravljene za popravljanje</item>
         <item quantity="other">%s aplikacij je pripravljenih za popravljanje</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s aplikacije bo izpuščena, dokler nima APK datoteke, iz katere bi bilo mogoče opraviti popravek</item>
+        <item quantity="two">%s aplikaciji bo izpuščeno, dokler nimata APK datoteke, iz katere bi bilo mogoče opraviti popravek</item>
+        <item quantity="few">%s aplikacij bo izpuščenih, dokler nimajo APK datoteke, iz katere bi bilo mogoče opraviti popravek</item>
+        <item quantity="other">%s aplikacij bo izpuščenih, dokler nimajo APK datoteke, iz katere bi bilo mogoče opraviti popravek</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s aplikacija v vrstici</item>
         <item quantity="two">%s aplikacij v vrstici</item>

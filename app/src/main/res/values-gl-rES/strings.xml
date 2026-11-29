@@ -514,6 +514,10 @@ Elixe outro APK</string>
     <string name="batch_patch_auto_download_stopped">Deténguense as descargas automáticas de APK</string>
     <string name="batch_patch_auto_download_stop">Detener descargas</string>
     <string name="batch_patch_auto_download_kept">O APK descargado para %s non puido usarse, polo que se garda o anterior</string>
+    <string name="batch_patch_auto_skip_unverifiable">Non descargado automaticamente, xa que un APK descargado non pode comprobarse contra a sinatura da aplicación</string>
+    <string name="batch_patch_auto_skip_ignored">Non descargado automaticamente, xa que esta versión é ignorada</string>
+    <string name="batch_patch_auto_skip_stock_newer">Non descargado automaticamente, xa que un montaxe precisa da aplicación orixinal na versión compatibles e a instalada é máis recente</string>
+    <string name="batch_patch_auto_skip_install_newer">Non descargado automaticamente, xa que a aplicación parcheada neste dispositivo é máis recente e Android non pode instalar unha versión máis antiga sobre ela</string>
     <string name="batch_patch_edit_patches">Escoller parches</string>
     <string name="batch_patch_state_no_apk">Sen APK</string>
     <string name="batch_patch_state_no_patches">Sen parches</string>

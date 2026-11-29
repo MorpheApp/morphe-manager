@@ -68,6 +68,9 @@
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s aplikasi sedia untuk ditampal</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="other">%s aplikasi akan ditinggalkan sehingga mereka mempunyai APK yang boleh ditampal</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="other">%s aplikasi dalam barisan</item>
     </plurals>

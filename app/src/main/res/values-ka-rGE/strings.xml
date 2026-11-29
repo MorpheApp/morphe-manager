@@ -513,6 +513,10 @@
     <string name="batch_patch_auto_download_stopped">APK-ის ავტომატური ჩამოტვირთვები შეჩერდა</string>
     <string name="batch_patch_auto_download_stop">ჩამოტვირთვების შეჩერება</string>
     <string name="batch_patch_auto_download_kept">%s-ისთვის გადმოწერილი APK-ის გამოყენება ვერ მოხერხდა, ამიტომ შენარჩუნებულია წინა ვერსია</string>
+    <string name="batch_patch_auto_skip_unverifiable">ავტომატურად არ ჩაიტვირთა, რადგან ჩამოტვირთული APK-ის შემოწმება არ არის შესაძლებელი აპლიკაციის ხელმოწერასთან შედარებით</string>
+    <string name="batch_patch_auto_skip_ignored">ავტომატურად არ ჩაიტვირთა, რადგან ეს ვერსია იგნორირებულია</string>
+    <string name="batch_patch_auto_skip_stock_newer">ავტომატურად არ ჩაიტვირთა, რადგან mount-ისთვის საჭიროა ორიგინალი აპლიკაცია მხარდაჭერილ ვერსიაში, ხოლო დაინსტალირებული ვერსია უფრო ახალია</string>
+    <string name="batch_patch_auto_skip_install_newer">ავტომატურად არ ჩაიტვირთა, რადგან ამ მოწყობილობაზე დაინსტალირებული პატჩირებული აპლიკაცია უფრო ახალია და Android-ს არ შეუძლია მასზე ძველი ვერსიის დაინსტალირება</string>
     <string name="batch_patch_edit_patches">აირჩიეთ პატჩები</string>
     <string name="batch_patch_state_no_apk">APK არ არის</string>
     <string name="batch_patch_state_no_patches">პატჩები არ არის</string>

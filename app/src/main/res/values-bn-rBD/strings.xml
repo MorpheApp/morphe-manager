@@ -513,6 +513,10 @@
     <string name="batch_patch_auto_download_stopped">স্বয়ংক্রিয় APK ডাউনলোড বন্ধ করা হয়েছে</string>
     <string name="batch_patch_auto_download_stop">ডাউনলোড বন্ধ করুন</string>
     <string name="batch_patch_auto_download_kept">%s-এর জন্য ডাউনলোড করা APK-টি ব্যবহার করা যায়নি, তাই আগেরটি রাখা হয়েছে</string>
+    <string name="batch_patch_auto_skip_unverifiable">স্বয়ংক্রিয়ভাবে ডাউনলোড করা হয়নি, কারণ একটি ডাউনলোড করা APK অ্যাপের সিগনেচারের সাথে পরীক্ষা করা সম্ভব নয়</string>
+    <string name="batch_patch_auto_skip_ignored">স্বয়ংক্রিয়ভাবে ডাউনলোড করা হয়নি, কারণ এই সংস্করণটি উপেক্ষা করা হয়েছে</string>
+    <string name="batch_patch_auto_skip_stock_newer">স্বয়ংক্রিয়ভাবে ডাউনলোড করা হয়নি, কারণ মাউন্ট করার জন্য সমর্থিত সংস্করণে স্টক অ্যাপ প্রয়োজন এবং ইনস্টল করা সংস্করণটি নতুনer</string>
+    <string name="batch_patch_auto_skip_install_newer">স্বয়ংক্রিয়ভাবে ডাউনলোড করা হয়নি, কারণ এই ডিভাইসে প্যাচ করা অ্যাপটি নতুন এবং অ্যান্ড্রয়েড এর উপর পুরনো সংস্করণ ইনস্টল করতে পারে না</string>
     <string name="batch_patch_edit_patches">প্যাচ নির্বাচন করুন</string>
     <string name="batch_patch_state_no_apk">কোনো APK নেই</string>
     <string name="batch_patch_state_no_patches">কোনো প্যাচ নেই</string>

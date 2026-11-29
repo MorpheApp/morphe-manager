@@ -89,6 +89,10 @@
         <item quantity="one">%s апликација спремна за закрпување</item>
         <item quantity="other">%s апликации спремни за закрпување</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s апликација ќе биде исклучена додека нема APK од кој може да се направи закрпа</item>
+        <item quantity="other">%s апликации ќе бидат исклучени додека немаат APK од кој можат да се направат закрпи</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s апликација во редот</item>
         <item quantity="other">%s апликации во редот</item>

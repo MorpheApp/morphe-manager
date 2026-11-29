@@ -513,6 +513,10 @@ Para obteres os melhores resultados, este ficheiro recomenda a modificação de 
     <string name="batch_patch_auto_download_stopped">Downloads automáticos de APK interrompidos</string>
     <string name="batch_patch_auto_download_stop">Parar transferências</string>
     <string name="batch_patch_auto_download_kept">O APK descarregado para %s não pôde ser utilizado, por isso o anterior foi mantido</string>
+    <string name="batch_patch_auto_skip_unverifiable">Não baixado automaticamente, pois um APK baixado não pode ser verificado em relação à assinatura do aplicativo</string>
+    <string name="batch_patch_auto_skip_ignored">Não baixado automaticamente, pois esta versão é ignorada</string>
+    <string name="batch_patch_auto_skip_stock_newer">Não baixado automaticamente, pois uma montagem requer o aplicativo original na versão suportada e a versão instalada é mais recente</string>
+    <string name="batch_patch_auto_skip_install_newer">Não baixado automaticamente, pois o aplicativo patcheado neste dispositivo é mais recente e o Android não pode instalar uma versão mais antiga sobre ele</string>
     <string name="batch_patch_edit_patches">Escolher patches</string>
     <string name="batch_patch_state_no_apk">Nenhum APK</string>
     <string name="batch_patch_state_no_patches">Nenhum patch encontrado</string>

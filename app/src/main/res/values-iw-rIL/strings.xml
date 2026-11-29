@@ -513,6 +513,10 @@
     <string name="batch_patch_auto_download_stopped">הורדות APK אוטומטיות הופסקו</string>
     <string name="batch_patch_auto_download_stop">עצור הורדות</string>
     <string name="batch_patch_auto_download_kept">לא ניתן היה להשתמש ב-APK שהורד עבור %s, לכן הקובץ הקודם נשמר</string>
+    <string name="batch_patch_auto_skip_unverifiable">לא הורד באופן אוטומטי, כיוון שלא ניתן לבדוק APK שהורד אל מול החתימה של האפליקציה</string>
+    <string name="batch_patch_auto_skip_ignored">לא הורד באופן אוטומטי, כיוון שגרסה זו נסמכה</string>
+    <string name="batch_patch_auto_skip_stock_newer">לא הורד באופן אוטומטי, כיוון שמינוי דורש את אפליקציית המקור בגרסה נתמכת והגרסה המותקנת חדשה יותר</string>
+    <string name="batch_patch_auto_skip_install_newer">לא הורד באופן אוטומטי, כיוון שהאפליקציה המותאמת במכשיר זה חדשה יותר ואנדרואיד אינה יכולה להתקין גרסה ישנה יותר מעליה</string>
     <string name="batch_patch_edit_patches">בחר טלאים</string>
     <string name="batch_patch_state_no_apk">אין APK</string>
     <string name="batch_patch_state_no_patches">אין טלאים</string>

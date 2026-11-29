@@ -110,6 +110,11 @@
         <item quantity="two">%s אפליקציות מוכנות לתיקון</item>
         <item quantity="other">%s אפליקציות מוכנות לתיקון</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s אפליקציה תושמט עד שיהיה לה APK שניתן להחיל עליו תיקון</item>
+        <item quantity="two">%s אפליקציות יושמטו עד שיהיה להן APK שניתן להחיל עליו תיקון</item>
+        <item quantity="other">%s אפליקציות יושמטו עד שיהיה להן APK שניתן להחיל עליו תיקון</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s אפליקציה בתור</item>
         <item quantity="two">%s אפליקציות בתור</item>

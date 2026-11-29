@@ -513,6 +513,10 @@ For de beste resultatene anbefaler denne appen å patche en &lt;b&gt;full APK-fi
     <string name="batch_patch_auto_download_stopped">Automatiske APK-nedlastinger stoppet</string>
     <string name="batch_patch_auto_download_stop">Stopp nedlastinger</string>
     <string name="batch_patch_auto_download_kept">APK-en som ble lastet ned for %s kunne ikke brukes, så den forrige blir beholdt</string>
+    <string name="batch_patch_auto_skip_unverifiable">Ikke lastet ned automatisk, da en nedlastet APK ikke kan kontrolleres mot appens signatur</string>
+    <string name="batch_patch_auto_skip_ignored">Ikke lastet ned automatisk, da denne versjonen blir ignorert</string>
+    <string name="batch_patch_auto_skip_stock_newer">Ikke lastet ned automatisk, da en mount krever standardappen i den støttede versjonen, og den installerte er nyere</string>
+    <string name="batch_patch_auto_skip_install_newer">Ikke lastet ned automatisk, da den patchede appen på denne enheten er nyere, og Android ikke kan installere en eldre versjon over den</string>
     <string name="batch_patch_edit_patches">Velg patcher</string>
     <string name="batch_patch_state_no_apk">Ingen APK</string>
     <string name="batch_patch_state_no_patches">Ingen patcher</string>

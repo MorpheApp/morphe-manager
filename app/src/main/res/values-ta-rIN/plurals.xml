@@ -9,6 +9,10 @@
     <!-- How many files and folders a folder holds, under its name in the file picker -->
     <!-- Button that confirms the files checked in the file picker -->
     <!-- Button that adds every source waiting in the add source dialog -->
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">பேட்ச் செய்யக்கூடிய APK கிடைக்கும் வரை %s ஆப் தவிர்க்கப்படும்</item>
+        <item quantity="other">பேட்ச் செய்யக்கூடிய APK கிடைக்கும் வரை %s ஆப்ஸ்கள் தவிர்க்கப்படும்</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">வரிசையில் %s செயலி உள்ளது</item>
         <item quantity="other">வரிசையில் %s செயலிகள் உள்ளன</item>

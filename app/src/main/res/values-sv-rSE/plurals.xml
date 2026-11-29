@@ -89,6 +89,10 @@
         <item quantity="one">%s app är redo att modifieras</item>
         <item quantity="other">%s appar är redo att modifieras</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s app kommer att utelämnas tills den har en APK som den kan patchas från</item>
+        <item quantity="other">%s appar kommer att utelämnas tills de har en APK som de kan patchas från</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s app i kön</item>
         <item quantity="other">%s appar i kön</item>

@@ -496,8 +496,8 @@ Parimate tulemuste saamiseks soovitab see rakendus kasutada &lt;b&gt;täielikku 
     <string name="batch_patch_preparing_next">Valmistatakse ette järgmist rakendust…</string>
     <string name="batch_patch_progress_counter">Paigatakse %1$s / %2$s</string>
     <string name="batch_patch_summary">%1$s paigatud, %2$s nurjus, %3$s jäeti vahele</string>
-    <string name="batch_patch_saved_hint">Paiatud APK-d on salvestatud. Installi need kohe või hiljem avakuvalt ekraanilt</string>
-    <string name="batch_patch_not_kept_hint">Paiatud APK-did ei hoitakse. Installi või eksporteeri need enne selle ekraani sulgemist</string>
+    <string name="batch_patch_saved_hint">Parandatud APK-d on salvestatud. Installi need kohe või hiljem avakuvalt ekraanilt</string>
+    <string name="batch_patch_not_kept_hint">Parandatud APK-did ei hoia. Installi või eksporteeri need enne selle ekraani sulgemist</string>
     <string name="batch_patch_multiple_sources">Mõned rakendused kombineerivad paiku mitmest allikast, mis võib põhjustada konflikte</string>
     <string name="batch_patch_needs_apk">APK ei ole saadaval, lisa fail</string>
     <string name="batch_patch_wrong_package">Lisatud fail kuulub elemendile %s</string>
@@ -513,15 +513,19 @@ Parimate tulemuste saamiseks soovitab see rakendus kasutada &lt;b&gt;täielikku 
     <string name="batch_patch_auto_download_stopped">Automaatsed APK allalaadimised on peatatud</string>
     <string name="batch_patch_auto_download_stop">Peata allalaadimised</string>
     <string name="batch_patch_auto_download_kept">%s jaoks allalaaditud APK-d ei saanud kasutada, seega hoitakse eelmist</string>
+    <string name="batch_patch_auto_skip_unverifiable">Automaatselt alla ei laaditud, kuna allalaaditud APK-d ei saa kontrollida rakenduse allkirjaga</string>
+    <string name="batch_patch_auto_skip_ignored">Automaatselt alla ei laaditud, kuna see versioon on ignoreeritud</string>
+    <string name="batch_patch_auto_skip_stock_newer">Automaatselt alla ei laaditud, kuna ühendamiseks on vaja toetatud versiooniga originaalrakendust ja installitud versioon on uuem</string>
+    <string name="batch_patch_auto_skip_install_newer">Automaatselt alla ei laaditud, kuna selle seadme paigatud rakendus on uuem ja Android ei saa selle peale installida vanemat versiooni</string>
     <string name="batch_patch_edit_patches">Vali paigad</string>
     <string name="batch_patch_state_no_apk">APK-faili pole</string>
     <string name="batch_patch_state_no_patches">Paiku pole</string>
     <string name="batch_patch_state_no_selection">Midagi ei ole valitud</string>
     <string name="batch_patch_no_selection">Ükski saadaval olev paik ei ole valitud</string>
     <string name="batch_patch_policy_install">Installi lõppedes</string>
-    <string name="batch_patch_policy_install_description">Installib iga paiatud rakenduse pärast järjekorra lõppemist. Väljalülitatud olekus jäävad APK-d sellele ekraanile</string>
+    <string name="batch_patch_policy_install_description">Installib iga parandatud rakenduse pärast järjekorra lõppemist. Väljalülitatud olekus jäävad APK-d sellele ekraanile</string>
     <string name="batch_patch_policy_mount">Haagi lõpetamisel</string>
-    <string name="batch_patch_policy_mount_description">Haagib iga paigatud rakenduse pärast järjekorra lõppemist. Väljalülitatud olekus jäävad APK-d sellele ekraanile</string>
+    <string name="batch_patch_policy_mount_description">Monteerib iga parandatud rakenduse pärast järjekorra lõppemist. Väljalülitatud olekus jäävad APK-d sellele ekraanile</string>
     <string name="batch_patch_policy_install_mount">Installi või haagi lõpetamisel</string>
     <string name="batch_patch_policy_install_mount_description">Installib või haagib iga paigatud rakenduse pärast järjekorra lõppemist. Väljalülitatud olekus jäävad APK-d sellele ekraanile</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
@@ -890,7 +894,7 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
     <string name="settings_appearance_more_apps_card">Kaart \'Rohkem rakendusi\'</string>
     <string name="settings_appearance_more_apps_card_description">Näitab rakenduste all kaarti, mis viib kogukonna paikade juurde</string>
     <string name="settings_appearance_games_button">Mängude nupp</string>
-    <string name="settings_appearance_games_button_description">Kuvab nupu minimängude juurde ownumiseks uuendamise ajal ja tulemuse ekraanil</string>
+    <string name="settings_appearance_games_button_description">Kuvab nupu minimängude juurde liikumiseks uuendamise ajal ja tulemuse ekraanil</string>
     <string name="settings_appearance_app_card_colors">Kaardi värvid</string>
     <string name="settings_appearance_app_card_colors_default">Vaikimisi</string>
     <string name="settings_appearance_app_card_colors_default_description">Määra igale rakendusele ja allikale oma värv</string>
@@ -1097,9 +1101,9 @@ Piltide mõõtmed peavad olema järgmised:
     <string name="installer_internal_description">Kasutab Androidi paketiinstallijat</string>
     <string name="installer_play_store_description">Kasutab süsteemi installijat ja määrab Google Play Store\'i installiallikaks</string>
     <string name="installer_root_description">Installitakse vaikselt root-õigustega</string>
-    <string name="installer_root_play_store_description">Installib vaikselt root-õigustega ja määrab Google Play Store\'i installiallikaks</string>
-    <string name="installer_shizuku_description">Installib vaikselt  Shizukut või Sui abil</string>
-    <string name="installer_shizuku_play_store_description">Installib vaikselt Shizuku või Sui kaudu ja määrab Google Play Store\'i installiallikaks</string>
+    <string name="installer_root_play_store_description">Installib hääletult root-õigustega ja määrab Google Play Store\'i installiallikaks</string>
+    <string name="installer_shizuku_description">Installib hääletult Shizukut või Sui abil</string>
+    <string name="installer_shizuku_play_store_description">Installib hääletult Shizuku või Sui kaudu ja määrab Google Play Store\'i installiallikaks</string>
     <string name="installer_option_none">Puudub varuvalik</string>
     <string name="installer_none_description">Varuinstallijat ei ole seadistatud</string>
     <string name="installer_status_requires_root">Vajalik root-juurdepääs</string>
@@ -1133,7 +1137,7 @@ Piltide mõõtmed peavad olema järgmised:
     <string name="installer_play_store_warning_risk">Play Store võib paigatud rakendusele uuendusi pakkuda. Selle uuenduse installimine asendab paigatud APK-faili algse versiooniga ja eemaldab paigad. Kui sulle pakutakse uuendust, puuduta rakenduse Play Store\'i lehel kolme punktiga menüüd ja vali \"Lülita uuendused välja\"</string>
     <string name="installer_play_store_warning_continue">Saan aru, jätka</string>
     <string name="installer_play_store_mode">Installi kui Play poe rakendus</string>
-    <string name="installer_play_store_mode_description">Märgib Google Play Store\'i installamise allikaks</string>
+    <string name="installer_play_store_mode_description">Märgib installimise allikaks Google Play Store\'i</string>
     <string name="settings_section_patch_mode">Paikamise režiim</string>
     <string name="settings_patch_mode_ask">Küsi iga kord</string>
     <string name="settings_patch_mode_ask_description">Küsib enne iga rakenduse paikamist, kas see tuleb paigata root-haakeks või tavaliseks installimiseks</string>

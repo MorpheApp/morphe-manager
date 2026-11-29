@@ -58,8 +58,8 @@
     <string name="home_held_back_subtitle">Zostało pominięte, aby aplikacja mogła się uruchomić. Dotknij, aby sprawdzić</string>
     <string name="home_source_updates_title">Dostępne są aktualizacje modyfikacji</string>
     <string name="home_source_updates_subtitle">Dotknij, aby je pobrać</string>
-    <string name="home_repatch_available_subtitle">Nowe patche lub wersje aplikacji</string>
-    <string name="home_repatch_available_add_subtitle">Stuknij, aby dodać do kolejki</string>
+    <string name="home_repatch_available_subtitle">Nowe modyfikacje lub wersje aplikacji</string>
+    <string name="home_repatch_available_add_subtitle">Dotknij, aby dodać do kolejki</string>
     <string name="home_update_error">Błąd aktualizacji</string>
     <string name="home_update_error_subtitle">Coś poszło nie tak podczas aktualizacji źródeł</string>
     <string name="home_updating_sources">Aktualizowanie źródeł…</string>
@@ -298,7 +298,7 @@
     <string name="home_apk_use_installed_unverified">Nie udało się zweryfikować podpisu zainstalowanej aplikacji, więc może być już zmodyfikowana</string>
     <string name="home_unverified">Niezweryfikowano</string>
     <string name="home_install_verification_pending">Sprawdzanie instalacji…</string>
-    <string name="home_app_info_install_unverified">Morphe nie może potwierdzić, że zainstalowana aplikacja to wersja, którą zmodyfikował. Zmodyfikuj ją ponownie lub zainstaluj z zapisanego pliku APK, aby przywrócić jej akcje</string>
+    <string name="home_app_info_install_unverified">Morphe nie może potwierdzić, że jest to wersja zmodyfikowana przez niego. Zmodyfikuj ją ponownie lub zainstaluj zapisany plik APK, aby przywrócić jej akcje</string>
     <string name="home_app_info_no_saved_apk">Brak zapisanego pliku APK. Modyfikacja będzie wymagać ponownego wybrania pliku</string>
     <string name="home_version_requires_android">Wymaga Androida %s+</string>
     <string name="home_apk_no_compatible_versions_title">Niewspierane na tym urządzeniu</string>
@@ -514,6 +514,10 @@ Aby uzyskać najlepszy efekt, zalecamy zmodyfikowanie &lt;b&gt;pełnego pliku AP
     <string name="batch_patch_auto_download_stopped">Zatrzymano automatyczne pobieranie plików APK</string>
     <string name="batch_patch_auto_download_stop">Zatrzymaj pobieranie</string>
     <string name="batch_patch_auto_download_kept">Nie udało się użyć pliku APK pobranego dla %s, więc zachowano poprzedni</string>
+    <string name="batch_patch_auto_skip_unverifiable">Nie pobrano automatycznie, ponieważ pobranego pliku APK nie można zweryfikować z podpisem aplikacji</string>
+    <string name="batch_patch_auto_skip_ignored">Nie pobrano automatycznie, ponieważ ta wersja jest ignorowana</string>
+    <string name="batch_patch_auto_skip_stock_newer">Nie pobrano automatycznie, ponieważ do montowania wymagana jest oryginalna aplikacja w obsługiwanej wersji, a zainstalowana jest nowsza</string>
+    <string name="batch_patch_auto_skip_install_newer">Nie pobrano automatycznie, ponieważ zmodyfikowana aplikacja na tym urządzeniu jest nowsza i Android nie może zainstalować starszej wersji ponad nią</string>
     <string name="batch_patch_edit_patches">Wybierz modyfikacje</string>
     <string name="batch_patch_state_no_apk">Brak pliku APK</string>
     <string name="batch_patch_state_no_patches">Brak modyfikacji</string>
@@ -802,10 +806,10 @@ Odinstalowanie bezpowrotnie usunie wszystkie dane aplikacji"</string>
     <string name="mini_game_new_record">Nowy rekord!</string>
     <string name="mini_game_game_over">Koniec gry</string>
     <string name="mini_game_try_again">Spróbuj ponownie</string>
-    <string name="mini_game_paused">Pauza</string>
+    <string name="mini_game_paused">Wstrzymane</string>
     <string name="mini_game_resume">Kontynuuj</string>
     <string name="mini_game_restart">Zacznij od nowa</string>
-    <string name="mini_game_pause">Pauza</string>
+    <string name="mini_game_pause">Wstrzymaj</string>
     <string name="mini_game_score_label">Wynik</string>
     <string name="mini_game_best_label">Rekord</string>
     <!-- Counts a game keeps besides its score, shown above the field -->
@@ -887,7 +891,7 @@ Odinstalowanie bezpowrotnie usunie wszystkie dane aplikacji"</string>
     <string name="settings_appearance_greeting_phrases">Powitania</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Wyświetla wiadomość powitalną</string>
     <string name="settings_appearance_repatch_notice">Powiadomienie o ponownym modyfikowaniu</string>
-    <string name="settings_appearance_repatch_notice_description">Wyświetla baner, gdy zmodyfikowane aplikacje mogą zostać zaktualizowane</string>
+    <string name="settings_appearance_repatch_notice_description">Wyświetla baner, gdy zmodyfikowane aplikacje można zaktualizować</string>
     <string name="settings_appearance_more_apps_card">Karta \"Więcej aplikacji\"</string>
     <string name="settings_appearance_more_apps_card_description">Wyświetla kartę pod listą aplikacji, prowadzącą do modyfikacji społeczności</string>
     <string name="settings_appearance_games_button">Przycisk gier</string>

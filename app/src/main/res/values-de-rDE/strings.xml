@@ -513,6 +513,10 @@ Für optimale Ergebnisse empfiehlt diese App, eine &lt;b&gt;vollständige APK&lt
     <string name="batch_patch_auto_download_stopped">Automatische APK-Downloads gestoppt</string>
     <string name="batch_patch_auto_download_stop">Downloads stoppen</string>
     <string name="batch_patch_auto_download_kept">Die für %s heruntergeladene APK konnte nicht verwendet werden, daher wird die vorherige behalten</string>
+    <string name="batch_patch_auto_skip_unverifiable">Nicht automatisch heruntergeladen, da eine heruntergeladene APK nicht gegen die Signatur der App geprüft werden kann</string>
+    <string name="batch_patch_auto_skip_ignored">Nicht automatisch heruntergeladen, da diese Version ignoriert wird</string>
+    <string name="batch_patch_auto_skip_stock_newer">Nicht automatisch heruntergeladen, da für ein Mount die Stock-App in der unterstützten Version benötigt wird und die installierte Version neuer ist</string>
+    <string name="batch_patch_auto_skip_install_newer">Nicht automatisch heruntergeladen, da die gepatchte App auf diesem Gerät neuer ist und Android keine ältere Version darüber installieren kann</string>
     <string name="batch_patch_edit_patches">Patches auswählen</string>
     <string name="batch_patch_state_no_apk">Keine APK</string>
     <string name="batch_patch_state_no_patches">Keine Patches</string>

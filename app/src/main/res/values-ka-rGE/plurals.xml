@@ -89,6 +89,10 @@
         <item quantity="one">%s აპლიკაცია მზად არის დასაპაჩად</item>
         <item quantity="other">%s აპლიკაცია მზად არის დასაპაჩად</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s აპლიკაცია იქნება გამოტოვებული, სანამ მას არ ექნება APK, რომლიდანაც შესაძლებელი იქნება პატჩის დადება</item>
+        <item quantity="other">%s აპლიკაცია იქნება გამოტოვებული, სანამ მათ არ ექნებათ APK, რომლიდანაც შესაძლებელი იქნება პატჩის დადება</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s აპლიკაციაა რიგში</item>
         <item quantity="other">%s აპლიკაციაა რიგში</item>
@@ -109,6 +113,10 @@
     <plurals name="batch_skipped_summary">
         <item quantity="one">გამოტოვდა %s აპლიკაცია</item>
         <item quantity="other">გამოტოვდა %s აპლიკაცია</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">იმპორტირებულია, გარდა %s წყაროს იმ არჩევანისა, რომელიც არ დამატებულა ამ მოწყობილობაზე</item>
+        <item quantity="other">იმპორტირებულია, გარდა %s წყაროს იმ არჩევანისა, რომელიც არ დამატებულა ამ მოწყობილობაზე</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">შენახული არჩევანიდან ამოღებულია %s მოძველებული პაჩი</item>

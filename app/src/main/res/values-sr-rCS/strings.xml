@@ -513,6 +513,10 @@ Za najbolje rezultate, ova aplikacija preporučuje zakrpljivanje &lt;b&gt;celog 
     <string name="batch_patch_auto_download_stopped">Automatsko preuzimanje APK-ova je zaustavljeno</string>
     <string name="batch_patch_auto_download_stop">Zaustavi preuzimanja</string>
     <string name="batch_patch_auto_download_kept">APK preuzet za %s nije mogao biti upotrebljen, pa je prethodni zadržan</string>
+    <string name="batch_patch_auto_skip_unverifiable">Nije automatski preuzeto, jer se preuzeti APK ne može proveriti u odnosu na potpis aplikacije</string>
+    <string name="batch_patch_auto_skip_ignored">Nije automatski preuzeto, jer je ova verzija ignorisana</string>
+    <string name="batch_patch_auto_skip_stock_newer">Nije automatski preuzeto, jer mount zahteva originalnu aplikaciju podržane verzije, a instalirana je novija</string>
+    <string name="batch_patch_auto_skip_install_newer">Nije automatski preuzeto, jer je zakrpljena aplikacija na ovom uređaju novija i Android ne može instalirati stariju verziju preko nje</string>
     <string name="batch_patch_edit_patches">Izaberite zakrpe</string>
     <string name="batch_patch_state_no_apk">Nema APK-a</string>
     <string name="batch_patch_state_no_patches">Nema zakrpa</string>

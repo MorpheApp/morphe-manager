@@ -513,6 +513,10 @@ APK ファイルの取得元を選択してください"</string>
     <string name="batch_patch_auto_download_stopped">APKの自動ダウンロードが停止しました</string>
     <string name="batch_patch_auto_download_stop">ダウンロードを停止</string>
     <string name="batch_patch_auto_download_kept">%s にダウンロードされた APK を使用できなかったため、以前のものが保持されました</string>
+    <string name="batch_patch_auto_skip_unverifiable">ダウンロードしたAPKはアプリの署名と照合できないため、自動的にダウンロードされませんでした</string>
+    <string name="batch_patch_auto_skip_ignored">このバージョンは無視されるため、自動的にダウンロードされませんでした</string>
+    <string name="batch_patch_auto_skip_stock_newer">マウントにはサポートされているバージョンのストックアプリが必要ですが、インストールされているバージョンの方が新しいため、自動的にダウンロードされませんでした</string>
+    <string name="batch_patch_auto_skip_install_newer">このデバイスのパッチ済みアプリの方が新しく、Androidではその上に古いバージョンをインストールできないため、自動的にダウンロードされませんでした</string>
     <string name="batch_patch_edit_patches">パッチを選択する</string>
     <string name="batch_patch_state_no_apk">APK がありません</string>
     <string name="batch_patch_state_no_patches">パッチがありません</string>

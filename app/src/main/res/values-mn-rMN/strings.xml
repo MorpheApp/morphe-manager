@@ -513,6 +513,10 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="batch_patch_auto_download_stopped">APK автоматаар татаж авах зогслоо</string>
     <string name="batch_patch_auto_download_stop">Татаж авалтыг зогсоох</string>
     <string name="batch_patch_auto_download_kept">%s-ийн хувьд татаж авсан APK-г ашиглах боломжгүй байсан тул өмнөх хувилбарыг хадгаллаа</string>
+    <string name="batch_patch_auto_skip_unverifiable">Татаж авсан APK-г аппликейшны гарын үсэгтэй тулгаж шалгах боломжгүй тул автоматаар татаж аваагүй</string>
+    <string name="batch_patch_auto_skip_ignored">Энэ хувилбарыг алгассан тул автоматаар татаж аваагүй</string>
+    <string name="batch_patch_auto_skip_stock_newer">Mount хийхийн тулд дэмжигдсэн хувилбарын үндсэн аппликейшн шаардлагатай бөгөөд суурилуулсан хувилбар нь илүү шинэ байгаа тул автоматаар татаж аваагүй</string>
+    <string name="batch_patch_auto_skip_install_newer">Энэ төхөөрөмж дээрх патч хийсэн аппликейшн нь илүү шинэ бөгөөд Android хуучин хувилбарыг дээрээс нь суурилуулах боломжгүй тул автоматаар татаж аваагүй</string>
     <string name="batch_patch_edit_patches">Патчуудыг сонгох</string>
     <string name="batch_patch_state_no_apk">APK байхгүй</string>
     <string name="batch_patch_state_no_patches">Патч байхгүй</string>

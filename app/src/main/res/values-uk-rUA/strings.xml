@@ -243,7 +243,7 @@
     <string name="sources_dialog_url_invalid">URL має вказувати на репозиторій GitHub, GitLab або Codeberg чи на файл .json</string>
     <string name="sources_dialog_preinstalled">Вбудоване</string>
     <string name="sources_dialog_community">Патчі спільноти</string>
-    <string name="sources_dialog_choose_apps">Виберіть застосунки</string>
+    <string name="sources_dialog_choose_apps">Вибрати застосунки</string>
     <string name="sources_dialog_choose_apps_description">Виберіть, які його застосунки залишити після завантаження джерела</string>
     <!-- Shown before leaving Morphe for the community patches website. The sources listed there are not reviewed by Morphe -->
     <string name="sources_dialog_community_notice_title">Сторонні джерела патчів</string>
@@ -513,6 +513,10 @@
     <string name="batch_patch_auto_download_stopped">Автоматичне завантаження APK зупинено</string>
     <string name="batch_patch_auto_download_stop">Зупинити завантаження</string>
     <string name="batch_patch_auto_download_kept">Завантажений файл APK для %s не вдалося використати, тому залишено попередній</string>
+    <string name="batch_patch_auto_skip_unverifiable">Не завантажується автоматично, бо завантажений файл APK неможливо перевірити за підписом застосунку</string>
+    <string name="batch_patch_auto_skip_ignored">Не завантажується автоматично, бо цю версію ігноровано</string>
+    <string name="batch_patch_auto_skip_stock_newer">Не завантажується автоматично, бо для монтування потрібен оригінальний застосунок підтримуваної версії, а встановлений новіший</string>
+    <string name="batch_patch_auto_skip_install_newer">Не завантажується автоматично, бо пропатчений застосунок на цьому пристрої новіший, а Android не може встановити старішу версію поверх нього</string>
     <string name="batch_patch_edit_patches">Вибрати патчі</string>
     <string name="batch_patch_state_no_apk">Немає APK</string>
     <string name="batch_patch_state_no_patches">Немає патчів</string>

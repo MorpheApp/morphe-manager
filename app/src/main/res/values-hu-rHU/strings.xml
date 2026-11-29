@@ -514,6 +514,10 @@ A legjobb eredmény érdekében az alkalmazás javasolja a &lt;b&gt;teljes APK&l
     <string name="batch_patch_auto_download_stopped">Az automatikus APK letöltések leállítva</string>
     <string name="batch_patch_auto_download_stop">Letöltések leállítása</string>
     <string name="batch_patch_auto_download_kept">A %s számára letöltött APK nem volt használható, ezért az előző megmaradt</string>
+    <string name="batch_patch_auto_skip_unverifiable">Nem letöltve automatikusan, mivel a letöltött APK nem ellenőrizhető az alkalmazás aláírásával</string>
+    <string name="batch_patch_auto_skip_ignored">Nem letöltve automatikusan, mivel ez a verzió figyelmen marad</string>
+    <string name="batch_patch_auto_skip_stock_newer">Nem letöltve automatikusan, mivel a csatoláshoz a támogatott verziójú gyári alkalmazás szükséges, a telepített viszont újabb</string>
+    <string name="batch_patch_auto_skip_install_newer">Nem letöltve automatikusan, mivel ezen a készüléken a módosított alkalmazás újabb, és az Android nem tud régi verziót telepíteni rá</string>
     <string name="batch_patch_edit_patches">Válassza ki a javításokat</string>
     <string name="batch_patch_state_no_apk">Nincs APK</string>
     <string name="batch_patch_state_no_patches">Nincs javítás</string>

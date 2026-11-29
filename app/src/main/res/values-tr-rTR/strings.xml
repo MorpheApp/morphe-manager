@@ -513,6 +513,10 @@ En iyi sonuçlar için bu uygulama, &lt;b&gt;tam APK&lt;/b&gt; dosyasını yamal
     <string name="batch_patch_auto_download_stopped">Otomatik APK indirmeleri durduruldu</string>
     <string name="batch_patch_auto_download_stop">İndirmeleri durdur</string>
     <string name="batch_patch_auto_download_kept">%s için indirilen APK kullanılamadı, bu nedenle önceki APK saklandı</string>
+    <string name="batch_patch_auto_skip_unverifiable">İndirilen bir APK uygulamanın imzasıyla karşılaştırılamayacağı için otomatik olarak indirilmedi</string>
+    <string name="batch_patch_auto_skip_ignored">Bu sürüm yoksayıldığı için otomatik olarak indirilmedi</string>
+    <string name="batch_patch_auto_skip_stock_newer">Bir bağlama işlemi desteklenen sürümdeki stok uygulamaya ihtiyaç duyar ve yüklü olan daha yeni olduğu için otomatik olarak indirilmedi</string>
+    <string name="batch_patch_auto_skip_install_newer">Bu cihazdaki yamalı uygulama daha yeni olduğu ve Android bunun üzerine daha eski bir sürüm yükleyemeyeceği için otomatik olarak indirilmedi</string>
     <string name="batch_patch_edit_patches">Yamaları seç</string>
     <string name="batch_patch_state_no_apk">APK yok</string>
     <string name="batch_patch_state_no_patches">Yama yok</string>

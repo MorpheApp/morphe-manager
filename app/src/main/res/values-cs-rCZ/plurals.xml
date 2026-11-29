@@ -131,6 +131,12 @@
         <item quantity="many">%s aplikace připraveny k opravě</item>
         <item quantity="other">%s aplikace připraveny k opravě</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s aplikace bude vynechána, dokud nebude mít APK, ze kterého lze provést patchování</item>
+        <item quantity="few">%s aplikací bude vynecháno, dokud nebudou mít APK, ze kterého lze provést patchování</item>
+        <item quantity="many">%s aplikací bude vynecháno, dokud nebudou mít APK, ze kterého lze provést patchování</item>
+        <item quantity="other">%s aplikací bude vynecháno, dokud nebudou mít APK, ze kterého lze provést patchování</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s aplikace ve frontě</item>
         <item quantity="few">%s aplikace ve frontě</item>
@@ -161,6 +167,12 @@
         <item quantity="few">Přeskočeny %s aplikace</item>
         <item quantity="many">Přeskočeny %s aplikace</item>
         <item quantity="other">Přeskočeny %s aplikace</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importováno, s vynecháním výběrů z %s zdroje, který není v tomto zařízení přidán</item>
+        <item quantity="few">Importováno, s vynecháním výběrů z %s zdrojů, kteří nejsou v tomto zařízení přidáni</item>
+        <item quantity="many">Importováno, s vynecháním výběrů z %s zdrojů, kteří nejsou v tomto zařízení přidáni</item>
+        <item quantity="other">Importováno, s vynecháním výběrů z %s zdrojů, kteří nejsou v tomto zařízení přidáni</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Odstranil %s zastaralou záplatu ze seznamu uložených</item>

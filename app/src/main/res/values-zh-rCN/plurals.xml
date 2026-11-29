@@ -68,6 +68,9 @@
     <plurals name="batch_patch_ready_count">
         <item quantity="other">有 %s 个应用可供补丁</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="other">%s 个应用将被排除，直到它们拥有可用于补丁的 APK</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="other">队列中有 %s 个应用</item>
     </plurals>
@@ -83,6 +86,9 @@
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="other">已跳过 %s 个应用</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="other">已导入，但有 %s 个来源未在此设备上添加</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="other">从保存的选择中移除了 %s 个过期补丁</item>

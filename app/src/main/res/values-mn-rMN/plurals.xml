@@ -89,6 +89,10 @@
         <item quantity="one">%s апп патлах бэлэн боллоо</item>
         <item quantity="other">%s апп патлах бэлэн боллоо</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s аппликейшн патч хийх боломжтой APK файлгүй тул хасагдах болно</item>
+        <item quantity="other">%s аппликейшн патч хийх боломжтой APK файлгүй тул хасагдах болно</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">Дарааллын %s апп байна</item>
         <item quantity="other">Дарааллын %s апп байна</item>

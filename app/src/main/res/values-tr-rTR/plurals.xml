@@ -89,6 +89,10 @@
         <item quantity="one">%s uygulama yamalanmaya hazır</item>
         <item quantity="other">%s uygulama yamalanmaya hazır</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s uygulama, yamalanabileceği bir APK\'sı olana kadar dışarıda bırakılacak</item>
+        <item quantity="other">%s uygulama, yamalanabilecekleri bir APK\'ları olana kadar dışarıda bırakılacak</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">kuyrukta %s uygulama</item>
         <item quantity="other">kuyrukta %s uygulama</item>

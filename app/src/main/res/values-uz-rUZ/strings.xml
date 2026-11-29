@@ -513,6 +513,10 @@ Eng yaxshi natijalar uchun ushbu ilova to‘liq &lt;b&gt;APK&lt;/b&gt;ni patchla
     <string name="batch_patch_auto_download_stopped">APK fayllarini avtomatik yuklab olish to\'xtatildi</string>
     <string name="batch_patch_auto_download_stop">Yuklab olishni to\'xtatish</string>
     <string name="batch_patch_auto_download_kept">%s uchun yuklab olingan APKdan foydalanib bo´lmadi, shuning uchun avvalgi APK saqlandi</string>
+    <string name="batch_patch_auto_skip_unverifiable">Avtomatik yuklab olinmadi, chunki yuklab olingan APKni ilovaning imzosiga nisbatan tekshirib bo\'lmaydi</string>
+    <string name="batch_patch_auto_skip_ignored">Avtomatik yuklab olinmadi, chunki ushbu versiya e\'tiborga olinmagan</string>
+    <string name="batch_patch_auto_skip_stock_newer">Avtomatik yuklab olinmadi, chunki montaj uchun qo\'llab-quvvatlanadigan versiyadagi standart ilova kerak, o\'rnatilgani esa yangiroq</string>
+    <string name="batch_patch_auto_skip_install_newer">Avtomatik yuklab olinmadi, chunki ushbu qurilmadagi patch qilingan ilova yangiroq va Android uning ustiga eskiroq versiyani o\'rnata olmaydi</string>
     <string name="batch_patch_edit_patches">Patchlarni tanlang</string>
     <string name="batch_patch_state_no_apk">APK yo‘q</string>
     <string name="batch_patch_state_no_patches">Hozircha patch qilinmagan</string>

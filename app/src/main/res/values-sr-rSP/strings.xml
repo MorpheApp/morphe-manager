@@ -513,6 +513,10 @@
     <string name="batch_patch_auto_download_stopped">Автоматско преузимање APK датотека је заустављено</string>
     <string name="batch_patch_auto_download_stop">Заустави преузимања</string>
     <string name="batch_patch_auto_download_kept">APK преузет за %s није могао бити искоришћен, па је задржан претходни</string>
+    <string name="batch_patch_auto_skip_unverifiable">Није аутоматски преузето, јер се преузети APK не може проверити у односу на потпис апликације</string>
+    <string name="batch_patch_auto_skip_ignored">Није аутоматски преузето, јер се ова верзија игнорише</string>
+    <string name="batch_patch_auto_skip_stock_newer">Није аутоматски преузето, јер mount захтева оригиналну апликацију под подржаном верзијом, а инсталирана је новија</string>
+    <string name="batch_patch_auto_skip_install_newer">Није аутоматски преузето, јер је патчирана апликација на овом уређају новија и Android не може инсталирати старију верзију преко ње</string>
     <string name="batch_patch_edit_patches">Изаберите закрпе</string>
     <string name="batch_patch_state_no_apk">Нема APK-а</string>
     <string name="batch_patch_state_no_patches">Нема закрпа</string>

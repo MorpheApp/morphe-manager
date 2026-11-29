@@ -513,6 +513,10 @@
     <string name="batch_patch_auto_download_stopped">دانلود خودکار APKها متوقف شد</string>
     <string name="batch_patch_auto_download_stop">توقف دانلودها</string>
     <string name="batch_patch_auto_download_kept">APK دانلود شده برای %s قابل استفاده نبود، بنابراین نسخه قبلی حفظ شد</string>
+    <string name="batch_patch_auto_skip_unverifiable">به‌طور خودکار دانلود نشد، زیرا یک APK دانلودشده را نمی‌توان با امضای برنامه بررسی کرد</string>
+    <string name="batch_patch_auto_skip_ignored">به‌طور خودکار دانلود نشد، زیرا این نسخه نادیده گرفته شده است</string>
+    <string name="batch_patch_auto_skip_stock_newer">به‌طور خودکار دانلود نشد، زیرا برای مانت کردن به نسخه پشتیبانی‌شده برنامه استوک نیاز است و نسخه نصب‌شده جدیدتر است</string>
+    <string name="batch_patch_auto_skip_install_newer">به‌طور خودکار دانلود نشد، زیرا برنامه پچ‌شده روی این دستگاه جدیدتر است و اندروید نمی‌تواند نسخه‌ای قدیمی‌تر را روی آن نصب کند</string>
     <string name="batch_patch_edit_patches">انتخاب پچ‌ها</string>
     <string name="batch_patch_state_no_apk">بدون APK</string>
     <string name="batch_patch_state_no_patches">بدون پچ</string>

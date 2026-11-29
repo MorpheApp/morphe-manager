@@ -513,6 +513,10 @@ Za najboljše rezultate ta aplikacija priporoča popravljanje &lt;b&gt;polnega A
     <string name="batch_patch_auto_download_stopped">Samodejni prenosov APK je ustavljen</string>
     <string name="batch_patch_auto_download_stop">Ustavi prenose</string>
     <string name="batch_patch_auto_download_kept">Preneseni APK za %s ni bil uporaben, zato je ohranjen prejšnji</string>
+    <string name="batch_patch_auto_skip_unverifiable">Ni bilo samodejno preneseno, saj se prenesene datoteke APK ne morem preveriti z aplikacijskim podpisom</string>
+    <string name="batch_patch_auto_skip_ignored">Ni bilo samodejno preneseno, saj je ta različica prezrta</string>
+    <string name="batch_patch_auto_skip_stock_newer">Ni bilo samodejno preneseno, saj za montažo potrebujete originalno aplikacijo v podprte različici, nameščena pa je novejša</string>
+    <string name="batch_patch_auto_skip_install_newer">Ni bilo samodejno preneseno, saj je prilagojena aplikacija na tej napravi novejša in Android ne more nameščati starejše različice čez njo</string>
     <string name="batch_patch_edit_patches">Izberite popravke</string>
     <string name="batch_patch_state_no_apk">Ni APK-ja</string>
     <string name="batch_patch_state_no_patches">Ni popravkov</string>

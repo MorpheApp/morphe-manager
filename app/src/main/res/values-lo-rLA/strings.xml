@@ -513,6 +513,10 @@
     <string name="batch_patch_auto_download_stopped">ຢຸດການດາວໂຫຼດ APK ອັດຕະໂນມັດແລ້ວ</string>
     <string name="batch_patch_auto_download_stop">ຢຸດການດາວໂຫຼດ</string>
     <string name="batch_patch_auto_download_kept">APK ທີ່ດາວໂຫຼດສຳລັບ %s ບໍ່ສາມາດນຳໃຊ້ໄດ້, ດັ່ງນັ້ນຈຶ່ງເກັບໄຟລ໌ກ່ອນໜ້ານີ້ໄວ້</string>
+    <string name="batch_patch_auto_skip_unverifiable">ບໍ່ໄດ້ດາວໂຫຼດໂດຍອັດຕະໂນມັດ, ເນື່ອງຈາກ APK ທີ່ດາວໂຫຼດມາບໍ່ສາມາດກວດສອບທຽບກັບລາຍເຊັນຂອງແອັບໄດ້</string>
+    <string name="batch_patch_auto_skip_ignored">ບໍ່ໄດ້ດາວໂຫຼດໂດຍອັດຕະໂນມັດ, ເນື່ອງຈາກເວີຊັນນີ້ຖືກລະເວັ້ນ</string>
+    <string name="batch_patch_auto_skip_stock_newer">ບໍ່ໄດ້ດາວໂຫຼດໂດຍອັດຕະໂນມັດ, ເນື່ອງຈາກການ mount ຕ້ອງການແອັບຕົ້ນສະບັບໃນເວີຊັນທີ່ຮອງຮັບ ແລະ ເວີຊັນທີ່ຕິດຕັ້ງຢູ່ນັ້ນໃໝ່ກວ່າ</string>
+    <string name="batch_patch_auto_skip_install_newer">ບໍ່ໄດ້ດາວໂຫຼດໂດຍອັດຕະໂນມັດ, ເນື່ອງຈາກແອັບທີ່ຖືກ patch ໃນອຸປະກອນນີ້ໃໝ່ກວ່າ ແລະ Android ບໍ່ສາມາດຕິດຕັ້ງເວີຊັນທີ່ເກົ່າກວ່າທັບໄດ້</string>
     <string name="batch_patch_edit_patches">ເລືອກ patch</string>
     <string name="batch_patch_state_no_apk">ບໍ່ມີ APK</string>
     <string name="batch_patch_state_no_patches">ບໍ່ມີ patch</string>

@@ -513,6 +513,10 @@
     <string name="batch_patch_auto_download_stopped">หยุดการดาวน์โหลด APK อัตโนมัติแล้ว</string>
     <string name="batch_patch_auto_download_stop">หยุดการดาวน์โหลด</string>
     <string name="batch_patch_auto_download_kept">ไม่สามารถใช้ APK ที่ดาวน์โหลดสำหรับ %s ได้ จึงยังคงใช้เวอร์ชันก่อนหน้าไว้</string>
+    <string name="batch_patch_auto_skip_unverifiable">ไม่ได้ดาวน์โหลดโดยอัตโนมัติ เนื่องจากไม่สามารถตรวจสอบ APK ที่ดาวน์โหลดกับลายเซ็นของแอปได้</string>
+    <string name="batch_patch_auto_skip_ignored">ไม่ได้ดาวน์โหลดโดยอัตโนมัติ เนื่องจากเวอร์ชันนี้ถูกละเว้น</string>
+    <string name="batch_patch_auto_skip_stock_newer">ไม่ได้ดาวน์โหลดโดยอัตโนมัติ เนื่องจากการเมานต์จำเป็นต้องใช้แอปดั้งเดิมในเวอร์ชันที่รองรับ แต่เวอร์ชันที่ติดตั้งไว้ใหม่กว่า</string>
+    <string name="batch_patch_auto_skip_install_newer">ไม่ได้ดาวน์โหลดโดยอัตโนมัติ เนื่องจากแอปที่ผ่านการแพตช์ในอุปกรณ์นี้ใหม่กว่า และ Android ไม่สามารถติดตั้งเวอร์ชันที่เก่ากว่าทับได้</string>
     <string name="batch_patch_edit_patches">เลือกแพตช์</string>
     <string name="batch_patch_state_no_apk">ไม่มี APK</string>
     <string name="batch_patch_state_no_patches">ไม่มีแพตช์</string>

@@ -513,6 +513,10 @@
     <string name="batch_patch_auto_download_stopped">Οι αυτόματες λήψεις APK σταμάτησαν</string>
     <string name="batch_patch_auto_download_stop">Διακοπή λήψεις</string>
     <string name="batch_patch_auto_download_kept">Το APK που λήφθηκε για το %s δεν μπορούσε να χρησιμοποιηθεί, επομένως διατηρείται το προηγούμενο</string>
+    <string name="batch_patch_auto_skip_unverifiable">Δεν λήφθηκε αυτόματα, καθώς ένα ληφθέν APK δεν μπορεί να ελεγχθεί έναντι της υπογραφής της εφαρμογής</string>
+    <string name="batch_patch_auto_skip_ignored">Δεν λήφθηκε αυτόματα, καθώς αυτή η έκδοση αγνοείται</string>
+    <string name="batch_patch_auto_skip_stock_newer">Δεν λήφθηκε αυτόματα, καθώς ένα mount απαιτεί την αρχική εφαρμογή στην υποστηριζόμενη έκδοση και η εγκατεστημένη είναι νεότερη</string>
+    <string name="batch_patch_auto_skip_install_newer">Δεν λήφθηκε αυτόματα, καθώς η τροποποιημένη εφαρμογή σε αυτή τη συσκευή είναι νεότερη και το Android δεν μπορεί να εγκαταστήσει παλαιότερη έκδοση πάνω της</string>
     <string name="batch_patch_edit_patches">Επιλέξτε διορθώσεις</string>
     <string name="batch_patch_state_no_apk">Δεν υπάρχει APK</string>
     <string name="batch_patch_state_no_patches">Δεν υπάρχουν διορθώσεις</string>

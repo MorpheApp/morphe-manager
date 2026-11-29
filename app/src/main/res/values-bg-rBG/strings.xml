@@ -516,6 +516,10 @@
     <string name="batch_patch_auto_download_stopped">Автоматичното изтегляне на APK файлове е спряно</string>
     <string name="batch_patch_auto_download_stop">Спри изтеглянията</string>
     <string name="batch_patch_auto_download_kept">Изтегленият APK файл за %s не можа да бъде използван, затова предишният е запазен</string>
+    <string name="batch_patch_auto_skip_unverifiable">Не е изтеглено автоматично, тъй като изтегленият APK не може да бъде проверен спрямо подписа на приложението</string>
+    <string name="batch_patch_auto_skip_ignored">Не е изтеглено автоматично, тъй като тази версия се игнорира</string>
+    <string name="batch_patch_auto_skip_stock_newer">Не е изтеглено автоматично, тъй като за монтиране е необходимо оригиналното приложение в поддържаната версия, а инсталираното е по-ново</string>
+    <string name="batch_patch_auto_skip_install_newer">Не е изтеглено автоматично, тъй като пачнатото приложение на това устройство е по-ново и Android не може да инсталира по-стара версия върху него</string>
     <string name="batch_patch_edit_patches">Избор на пачове</string>
     <string name="batch_patch_state_no_apk">Няма APK</string>
     <string name="batch_patch_state_no_patches">Няма пачове</string>

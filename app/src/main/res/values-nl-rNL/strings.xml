@@ -513,6 +513,10 @@ Voor de beste resultaten beveelt deze app aan om een &lt;b&gt;volledig APK&lt;/b
     <string name="batch_patch_auto_download_stopped">Automatische APK-downloads zijn gestopt</string>
     <string name="batch_patch_auto_download_stop">Downloads stoppen</string>
     <string name="batch_patch_auto_download_kept">De APK die is gedownload voor %s kon niet worden gebruikt, dus de vorige wordt bewaard</string>
+    <string name="batch_patch_auto_skip_unverifiable">Niet automatisch gedownload, aangezien een gedownloade APK niet kan worden gecontroleerd op de handtekening van de app</string>
+    <string name="batch_patch_auto_skip_ignored">Niet automatisch gedownload, aangezien deze versie wordt genegeerd</string>
+    <string name="batch_patch_auto_skip_stock_newer">Niet automatisch gedownload, aangezien een mount de stock-app in de ondersteunde versie nodig heeft en de geïnstalleerde versie nieuwer is</string>
+    <string name="batch_patch_auto_skip_install_newer">Niet automatisch gedownload, aangezien de gepatchte app op dit apparaat nieuwer is en Android geen oudere versie eroverheen kan installeren</string>
     <string name="batch_patch_edit_patches">Patches kiezen</string>
     <string name="batch_patch_state_no_apk">Geen APK</string>
     <string name="batch_patch_state_no_patches">Geen patches</string>

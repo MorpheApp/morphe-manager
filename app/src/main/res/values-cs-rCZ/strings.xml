@@ -513,6 +513,10 @@ Pro nejlepší výsledky doporučujeme záplatovat &lt;b&gt;úplný APK&lt;/b&gt
     <string name="batch_patch_auto_download_stopped">Automatické stahování souborů APK bylo zastaveno</string>
     <string name="batch_patch_auto_download_stop">Zastavit stahování</string>
     <string name="batch_patch_auto_download_kept">Soubor APK stažený pro %s nešlo použít, předchozí verze byla tedy zachována</string>
+    <string name="batch_patch_auto_skip_unverifiable">Nebylo staženo automaticky, protože stažený APK nelze ověřit proti podpisu aplikace</string>
+    <string name="batch_patch_auto_skip_ignored">Nebylo staženo automaticky, protože tato verze je ignorována</string>
+    <string name="batch_patch_auto_skip_stock_newer">Nebylo staženo automaticky, protože připojení vyžaduje původní aplikaci ve podporované verzi a nainstalovaná verze je novější</string>
+    <string name="batch_patch_auto_skip_install_newer">Nebylo staženo automaticky, protože upravená aplikace v tomto zařízení je novější a Android nemůže nainstalovat starší verzi přes ni</string>
     <string name="batch_patch_edit_patches">Zvolit záplaty</string>
     <string name="batch_patch_state_no_apk">Žádné APK</string>
     <string name="batch_patch_state_no_patches">Žádné záplaty</string>

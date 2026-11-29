@@ -33,7 +33,7 @@
     <string name="android_11_bug_dialog_title">Bug di Android 11</string>
     <string name="android_11_bug_dialog_description">È necessario concedere in anticipo il permesso per l\'installazione dell\'app per evitare un bug con il sistema operativo Android 11 che potrebbe influire negativamente sull\'esperienza dell\'utente.</string>
     <string name="deep_link_add_source_title">Aggiungi fonte</string>
-    <string name="deep_link_add_source_message">Vuoi aggiungere questa fonte di modifiche a Morphe</string>
+    <string name="deep_link_add_source_message">Vuoi aggiungere questa sorgente patch a Morphe?</string>
     <string name="deep_link_add_source_warning">Aggiungi solo fonti di cui ti fidi</string>
     <!-- Shown under the app a link was opened for -->
     <string name="deep_link_add_source_only_app">Solo questa app è stata aggiunta. Puoi aggiungere altre app dall\'elenco delle app della sorgente</string>
@@ -513,6 +513,10 @@ Per ottenere i risultati migliori, questa app raccomanda di applicare una patch 
     <string name="batch_patch_auto_download_stopped">Download automatici di APK interrotti</string>
     <string name="batch_patch_auto_download_stop">Interrompi download</string>
     <string name="batch_patch_auto_download_kept">L\'APK scaricato per %s non poteva essere utilizzato, quindi è stato mantenuto quello precedente</string>
+    <string name="batch_patch_auto_skip_unverifiable">Non scaricato automaticamente, poiché un APK scaricato non può essere verificato rispetto alla firma dell\'app</string>
+    <string name="batch_patch_auto_skip_ignored">Non scaricato automaticamente, poiché questa versione viene ignorata</string>
+    <string name="batch_patch_auto_skip_stock_newer">Non scaricato automaticamente, poiché un mount richiede l\'app stock alla versione supportata e quella installata è più recente</string>
+    <string name="batch_patch_auto_skip_install_newer">Non scaricato automaticamente, poiché l\'app patchata su questo dispositivo è più recente e Android non può installare una versione precedente al suo posto</string>
     <string name="batch_patch_edit_patches">Scegli patch</string>
     <string name="batch_patch_state_no_apk">Nessun APK</string>
     <string name="batch_patch_state_no_patches">Nessuna patch</string>

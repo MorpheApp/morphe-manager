@@ -512,6 +512,10 @@
     <string name="batch_patch_auto_download_stopped">स्वयंचलित APK डाउनलोड थांबवले</string>
     <string name="batch_patch_auto_download_stop">डाउनलोड थांबवा</string>
     <string name="batch_patch_auto_download_kept">%s साठी डाउनलोड केलेले APK वापरता आले नाही, त्यामुळे मागील APK ठेवला आहे</string>
+    <string name="batch_patch_auto_skip_unverifiable">स्वयंचलितपणे डाउनलोड केले नाही, कारण डाउनलोड केलेल्या APK ची पडताळणी ॲपच्या सिग्नेचरशी करता येत नाही</string>
+    <string name="batch_patch_auto_skip_ignored">स्वयंचलितपणे डाउनलोड केले नाही, कारण ही आवृत्ती दुर्लक्षित केली आहे</string>
+    <string name="batch_patch_auto_skip_stock_newer">स्वयंचलितपणे डाउनलोड केले नाही, कारण माउंटसाठी समर्थित आवृत्तीमधील स्टॉक ॲपची आवश्यकता आहे आणि इंस्टॉल केलेले ॲप नवीन आहे</string>
+    <string name="batch_patch_auto_skip_install_newer">स्वयंचलितपणे डाउनलोड केले नाही, कारण या डिव्हाइसवरील पॅच केलेले ॲप नवीन आहे आणि अँड्रॉइड त्यावर जुनी आवृत्ती इंस्टॉल करू शकत नाही</string>
     <string name="batch_patch_edit_patches">पॅच निवडा</string>
     <string name="batch_patch_state_no_apk">APK नाही</string>
     <string name="batch_patch_state_no_patches">पॅच नाहीत</string>

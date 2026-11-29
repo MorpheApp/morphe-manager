@@ -515,6 +515,10 @@ Za najbolje rezultate,  patchanje ove aplikacija preporučuje &lt;b&gt;cijeli AP
     <string name="batch_patch_auto_download_stopped">Automatsko preuzimanje APK-ova je zaustavljeno</string>
     <string name="batch_patch_auto_download_stop">Zaustavi preuzimanje</string>
     <string name="batch_patch_auto_download_kept">APK preuzet za %s nije mogao biti korišten, stoga je prethodni zadržan</string>
+    <string name="batch_patch_auto_skip_unverifiable">Nije automatski preuzeto jer se preuzeti APK ne može provjeriti u odnosu na potpis aplikacije</string>
+    <string name="batch_patch_auto_skip_ignored">Nije automatski preuzeto jer se ova verzija ignorira</string>
+    <string name="batch_patch_auto_skip_stock_newer">Nije automatski preuzeto jer mount zahtijeva originalnu aplikaciju podržane verzije, a instalirana je novija</string>
+    <string name="batch_patch_auto_skip_install_newer">Nije automatski preuzeto jer je zakrpljena aplikacija na ovom uređaju novija i Android ne može instalirati stariju verziju preko nje</string>
     <string name="batch_patch_edit_patches">Odaberite patcheve</string>
     <string name="batch_patch_state_no_apk">Nema APK-a</string>
     <string name="batch_patch_state_no_patches">Nema patcheva </string>

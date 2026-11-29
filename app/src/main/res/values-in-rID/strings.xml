@@ -513,6 +513,10 @@ Untuk hasil terbaik, aplikasi ini merekomendasikan untuk menambal &lt;b&gt;APK l
     <string name="batch_patch_auto_download_stopped">Unduhan APK otomatis dihentikan</string>
     <string name="batch_patch_auto_download_stop">Hentikan unduhan</string>
     <string name="batch_patch_auto_download_kept">APK yang diunduh untuk %s tidak dapat digunakan, jadi APK sebelumnya tetap disimpan</string>
+    <string name="batch_patch_auto_skip_unverifiable">Tidak diunduh secara otomatis, karena APK yang diunduh tidak dapat diperiksa terhadap tanda tangan aplikasi</string>
+    <string name="batch_patch_auto_skip_ignored">Tidak diunduh secara otomatis, karena versi ini diabaikan</string>
+    <string name="batch_patch_auto_skip_stock_newer">Tidak diunduh secara otomatis, karena mount memerlukan aplikasi stok pada versi yang didukung dan versi yang terinstal lebih baru</string>
+    <string name="batch_patch_auto_skip_install_newer">Tidak diunduh secara otomatis, karena aplikasi yang dipatch pada perangkat ini lebih baru dan Android tidak dapat menginstal versi yang lebih lama di atasnya</string>
     <string name="batch_patch_edit_patches">Pilih tambalan</string>
     <string name="batch_patch_state_no_apk">Tidak ada APK</string>
     <string name="batch_patch_state_no_patches">Tidak ada tambalan</string>

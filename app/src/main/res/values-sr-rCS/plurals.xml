@@ -110,6 +110,11 @@
         <item quantity="few">%s aplikacije su spremne za zakrpu</item>
         <item quantity="other">%s aplikacija je spremno za zakrpu</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s aplikacija će biti izostavljena dok ne bude imala APK iz kojeg može biti zakrpljena</item>
+        <item quantity="few">%s aplikacija će biti izostavljene dok ne budu imale APK iz kojeg mogu biti zakrpljene</item>
+        <item quantity="other">%s aplikacija će biti izostavljene dok ne budu imale APK iz kojeg mogu biti zakrpljene</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s aplikacija u redu</item>
         <item quantity="few">%s aplikacije u redu</item>

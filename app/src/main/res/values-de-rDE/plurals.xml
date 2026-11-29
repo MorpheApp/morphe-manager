@@ -89,6 +89,10 @@
         <item quantity="one">%s App bereit zum Patchen</item>
         <item quantity="other">%s Apps bereit zum Patchen</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s App wird ausgelassen, bis sie eine APK hat, von der sie gepatcht werden kann</item>
+        <item quantity="other">%s Apps werden ausgelassen, bis sie eine APK haben, von der sie gepatcht werden können</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s App in der Warteschlange</item>
         <item quantity="other">%s Apps in der Warteschlange</item>
@@ -109,6 +113,10 @@
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s App übersprungen</item>
         <item quantity="other">%s Apps übersprungen</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importiert, außer den Auswahlmöglichkeiten von %s Quelle, die auf diesem Gerät nicht hinzugefügt wurde</item>
+        <item quantity="other">Importiert, außer den Auswahlmöglichkeiten von %s Quellen, die auf diesem Gerät nicht hinzugefügt wurden</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Veralteten %s Patch von der gespeicherten Auswahl entfernt</item>

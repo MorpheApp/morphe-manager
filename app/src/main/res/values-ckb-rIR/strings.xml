@@ -514,6 +514,10 @@
     <string name="batch_patch_auto_download_stopped">داگرتنی خۆکارەکانی APK ڕایگیرا</string>
     <string name="batch_patch_auto_download_stop">داگرتنییەکان ڕاگرە</string>
     <string name="batch_patch_auto_download_kept">ئەو APKـەی بۆ %s داگرتبوو نەکراوە بەکارهێنان، بۆیە پێشینەکەی هەڵگرتبێت</string>
+    <string name="batch_patch_auto_skip_unverifiable">بە شێوەی ئۆتۆماتیکی دابەزێنرا، چونکە APKی دابەزێنرا ناتوانرێت لەگەڵ واژۆی ئەپەکە بەراورد بکرێت</string>
+    <string name="batch_patch_auto_skip_ignored">بە شێوەی ئۆتۆماتیکی دابەزێنرا، چونکە ئەم وەشانە پشتگوێ خراوە</string>
+    <string name="batch_patch_auto_skip_stock_newer">بە شێوەی ئۆتۆماتیکی دابەزێنرا، چونکە mount پێویستی بە وەشانی پشتگیری ئەپی ستۆکە و ئەوەی دامەزراوە نوێترە</string>
+    <string name="batch_patch_auto_skip_install_newer">بە شێوەی ئۆتۆماتیکی دابەزێنرا، چونکە ئەپی پاتچکراو لەسەر ئەم ئامێرە نوێترە و Android ناتوانێت وەشانێکی کۆنترا لەسەری دامەزرێنێت</string>
     <string name="batch_patch_edit_patches">پاتچەکان هەڵبژێرە</string>
     <string name="batch_patch_state_no_apk">هیچ APKێک نییە</string>
     <string name="batch_patch_state_no_patches">هیچ پاتچێک نییە</string>

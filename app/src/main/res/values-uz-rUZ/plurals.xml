@@ -89,6 +89,10 @@
         <item quantity="one">%s ilova yangilanishga tayyor</item>
         <item quantity="other">%s ta ilova yangilanishga tayyor</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s ilova, u patch qilinishi mumkin bo\"lgan APK fayliga ega bo\"lmaguncha, chiqarib tashlanadi</item>
+        <item quantity="other">%s ilovalar, ular patch qilinishi mumkin bo\"lgan APK fayliga ega bo\"lmaguncha, chiqarib tashlanadi</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">Navbatda %s ta ilova</item>
         <item quantity="other">Navbatda %s ta ilova</item>

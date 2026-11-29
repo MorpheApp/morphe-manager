@@ -513,6 +513,10 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="batch_patch_auto_download_stopped">Đã dừng tự động tải xuống APK</string>
     <string name="batch_patch_auto_download_stop">Dừng tải xuống</string>
     <string name="batch_patch_auto_download_kept">APK được tải xuống cho %s không thể sử dụng được, vì vậy bản trước đó sẽ được giữ lại</string>
+    <string name="batch_patch_auto_skip_unverifiable">Không được tải xuống tự động, vì APK đã tải xuống không thể được kiểm tra so với chữ ký của ứng dụng</string>
+    <string name="batch_patch_auto_skip_ignored">Không được tải xuống tự động, vì phiên bản này bị bỏ qua</string>
+    <string name="batch_patch_auto_skip_stock_newer">Không được tải xuống tự động, vì một bản mount cần ứng dụng gốc ở phiên bản được hỗ trợ và bản đã cài đặt mới hơn</string>
+    <string name="batch_patch_auto_skip_install_newer">Không được tải xuống tự động, vì ứng dụng đã vá trên thiết bị này mới hơn và Android không thể cài đặt phiên bản cũ hơn đè lên</string>
     <string name="batch_patch_edit_patches">Chọn bản vá</string>
     <string name="batch_patch_state_no_apk">Không có APK</string>
     <string name="batch_patch_state_no_patches">Không có bản vá</string>

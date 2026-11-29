@@ -514,6 +514,10 @@
     <string name="batch_patch_auto_download_stopped">Аўтаматычнае спампоўванне APK спынена</string>
     <string name="batch_patch_auto_download_stop">Спыніць спампоўванне</string>
     <string name="batch_patch_auto_download_kept">APK, спампоўлены для %s, не мог быць выкарыстаны, таму захаваны папярэдні</string>
+    <string name="batch_patch_auto_skip_unverifiable">Не спампувана аўтаматычна, бо спампуваны APK нельга праверыць па подпісе праграмы</string>
+    <string name="batch_patch_auto_skip_ignored">Не спампувана аўтаматычна, бо гэтая версія ігнаруецца</string>
+    <string name="batch_patch_auto_skip_stock_newer">Не спампувана аўтаматычна, бо для мантавання патрэбна стакавая праграма падтрымліванай версіі, а ўсталяваная версія ноўшая</string>
+    <string name="batch_patch_auto_skip_install_newer">Не спампувана аўтаматычна, бо патчаная праграма на гэтай прыладнасці ноўшая, і Android не можа ўсталяваць старэю версію паверх яе</string>
     <string name="batch_patch_edit_patches">Выберыце патчы</string>
     <string name="batch_patch_state_no_apk">Няма APK</string>
     <string name="batch_patch_state_no_patches">Няма патчаў</string>

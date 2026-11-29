@@ -513,6 +513,10 @@ Pentru cele mai bune rezultate, această aplicație recomandă patch-uirea unui 
     <string name="batch_patch_auto_download_stopped">Descărcările automate de APK au fost oprite</string>
     <string name="batch_patch_auto_download_stop">Oprire descărcări</string>
     <string name="batch_patch_auto_download_kept">Fișierul APK descărcat pentru %s nu a putut fi utilizat, astfel încât versiunea anterioară a fost păstrată</string>
+    <string name="batch_patch_auto_skip_unverifiable">Nu a fost descărcat automat, deoarece un APK descărcat nu poate fi verificat în raport cu semnătura aplicației</string>
+    <string name="batch_patch_auto_skip_ignored">Nu a fost descărcat automat, deoarece această versiune este ignorată</string>
+    <string name="batch_patch_auto_skip_stock_newer">Nu a fost descărcat automat, deoarece pentru montare este necesară aplicația stock la versiunea suportată, iar cea instalată este mai nouă</string>
+    <string name="batch_patch_auto_skip_install_newer">Nu a fost descărcat automat, deoarece aplicația patch-uită de pe acest dispozitiv este mai nouă și Android nu poate instala o versiune mai veche peste aceasta</string>
     <string name="batch_patch_edit_patches">Alege patch-uri</string>
     <string name="batch_patch_state_no_apk">Nu este disponibil niciun APK</string>
     <string name="batch_patch_state_no_patches">Nu sunt disponibile patch-uri</string>

@@ -110,6 +110,11 @@
         <item quantity="few">%s aplicaţii gata de patch</item>
         <item quantity="other">%s de aplicaţii gata de patch</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s aplicație va fi exclusă până când va avea un APK din care poate fi patch-uită</item>
+        <item quantity="few">%s aplicații vor fi excluse până când vor avea un APK din care pot fi patch-uite</item>
+        <item quantity="other">%s aplicații vor fi excluse până când vor avea un APK din care pot fi patch-uite</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s aplicație în coadă</item>
         <item quantity="few">%s aplicații în coadă</item>

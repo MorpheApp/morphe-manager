@@ -514,6 +514,10 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="batch_patch_auto_download_stopped">Muat turun APK automatik dihentikan</string>
     <string name="batch_patch_auto_download_stop">Hentikan muat turun</string>
     <string name="batch_patch_auto_download_kept">APK yang dimuat turun untuk %s tidak dapat digunakan, jadi APK sebelumnya dikekalkan</string>
+    <string name="batch_patch_auto_skip_unverifiable">Tidak dimuat turun secara automatik, kerana APK yang dimuat turun tidak dapat disemak dengan tandatangan apl</string>
+    <string name="batch_patch_auto_skip_ignored">Tidak dimuat turun secara automatik, kerana versi ini diabaikan</string>
+    <string name="batch_patch_auto_skip_stock_newer">Tidak dimuat turun secara automatik, kerana pemasangan memerlukan apl stok pada versi yang disokong dan versi yang dipasang adalah lebih baharu</string>
+    <string name="batch_patch_auto_skip_install_newer">Tidak dimuat turun secara automatik, kerana apl yang ditampal pada peranti ini adalah lebih baharu dan Android tidak boleh memasang versi yang lebih lama di atasnya</string>
     <string name="batch_patch_edit_patches">Pilih tampalan</string>
     <string name="batch_patch_state_no_apk">Tiada APK</string>
     <string name="batch_patch_state_no_patches">Tiada tampalan</string>

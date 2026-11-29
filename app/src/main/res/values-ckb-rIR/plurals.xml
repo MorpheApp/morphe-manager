@@ -89,6 +89,10 @@
         <item quantity="one">%s بەرنامە ئامادەیە بۆ پاتچ کردن</item>
         <item quantity="other">%s بەرنامە ئامادەن بۆ پاتچ کردن</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s ئەپڵیکەیشن بەجێدەهێڵرێت تاوەکو APKـێکی هەبێت کە بتوانرێت لێی پاتچ بکرێت</item>
+        <item quantity="other">%s ئەپڵیکەیشن بەجێدەهێڵرێن تاوەکو APKـیان هەبێت کە بتوانرێن لێیان پاتچ بکرێن</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s ئەپ لە ڕیزبەندییەکەدایە</item>
         <item quantity="other">%s ئەپ لە ڕیزبەندییەکەدایە</item>
