@@ -9,7 +9,6 @@ import app.morphe.manager.domain.installer.RootInstaller
 import app.morphe.manager.domain.manager.PatchOptionsPreferencesManager
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.PatchBundleRepository
-import app.morphe.manager.domain.repository.PatchOptionsRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
 import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.domain.repository.withoutMutedSources
@@ -17,7 +16,6 @@ import app.morphe.manager.patcher.patch.ApkArchitectureResolver
 import app.morphe.manager.patcher.patch.ApkFormFactorResolver
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.contributingAt
-import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.otherBuildPatchesByUid
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.toPatchSelection
 import app.morphe.manager.patcher.patch.installerTypeFor
 import app.morphe.manager.ui.model.SelectedApp
@@ -149,7 +147,6 @@ class RunPlanner(
     private val patchBundleRepository: PatchBundleRepository,
     private val sourceMuteRepository: SourceMuteRepository,
     private val patchSelectionRepository: PatchSelectionRepository,
-    private val optionsRepository: PatchOptionsRepository,
     private val patchOptionsPrefs: PatchOptionsPreferencesManager,
     private val savedConfiguration: SavedPatchConfiguration,
     private val prefs: PreferencesManager,
@@ -252,22 +249,13 @@ class RunPlanner(
                 target.defaultSelected(patch)
             }
 
-            // Spans every source, hidden ones included: what the user saved for a hidden one has
-            // to survive validation, or offering the source back would write emptiness over it
+            // Spans every source, hidden ones included, so offering a hidden one back brings
+            // what the user saved for it along
             val options = savedConfiguration.options(configurationKey, availableBundles)
-            if (options.cleaned) {
-                withContext(Dispatchers.IO) {
-                    optionsRepository.saveOptions(
-                        configurationKey,
-                        options.options,
-                        keeping = availableBundles.otherBuildPatchesByUid()
-                    )
-                }
-            }
 
             return expert(
                 patches = heldBackSelections + patches,
-                options = options.options,
+                options = options,
                 newPatches = saved?.newPatches.orEmpty(),
                 removedCount = saved?.removedCount ?: 0
             )
@@ -279,7 +267,7 @@ class RunPlanner(
             // Validated as the expert branch does, so patches the sources dropped are not offered
             SimpleChoice.NothingByDefault -> expert(
                 savedConfiguration.validSelection(configurationKey, availableBundles),
-                savedConfiguration.options(configurationKey, availableBundles).options
+                savedConfiguration.options(configurationKey, availableBundles)
             )
 
             is SimpleChoice.Choose -> RunPlan.ChooseSource(choice.candidates)

@@ -7,6 +7,7 @@ package app.morphe.manager.data.room
 
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import app.morphe.manager.data.room.apps.installed.SelectionPayload
 
 val MIGRATION_7_8 = object : Migration(7, 8) {
     override fun migrate(db: SupportSQLiteDatabase) {
@@ -260,5 +261,84 @@ val MIGRATION_18_19 = object : Migration(18, 19) {
             "CREATE INDEX IF NOT EXISTS index_selection_set_options_patch_bundle " +
                     "ON selection_set_options (patch_bundle)"
         )
+    }
+}
+
+val MIGRATION_19_20 = object : Migration(19, 20) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE patch_bundles ADD COLUMN removed INTEGER NOT NULL DEFAULT 0")
+
+        // Selections and options lose the per app and source group rows they hung from: each row
+        // names its app and source itself, the way seen patches and set patches already do
+        db.execSQL(
+            """
+            CREATE TABLE selected_patches_new (
+                patch_bundle INTEGER NOT NULL,
+                package_name TEXT NOT NULL,
+                patch_name TEXT NOT NULL,
+                PRIMARY KEY(patch_bundle, package_name, patch_name),
+                FOREIGN KEY(patch_bundle) REFERENCES patch_bundles(uid) ON DELETE CASCADE
+            )
+            """.trimIndent()
+        )
+        db.execSQL(
+            """
+            INSERT OR IGNORE INTO selected_patches_new (patch_bundle, package_name, patch_name)
+            SELECT ps.patch_bundle, ps.package_name, sp.patch_name
+            FROM selected_patches sp JOIN patch_selections ps ON ps.uid = sp.selection
+            """.trimIndent()
+        )
+        db.execSQL("DROP TABLE selected_patches")
+        db.execSQL("DROP TABLE patch_selections")
+        db.execSQL("ALTER TABLE selected_patches_new RENAME TO selected_patches")
+
+        db.execSQL(
+            """
+            CREATE TABLE options_new (
+                patch_bundle INTEGER NOT NULL,
+                package_name TEXT NOT NULL,
+                patch_name TEXT NOT NULL,
+                `key` TEXT NOT NULL,
+                value TEXT NOT NULL,
+                PRIMARY KEY(patch_bundle, package_name, patch_name, `key`),
+                FOREIGN KEY(patch_bundle) REFERENCES patch_bundles(uid) ON DELETE CASCADE
+            )
+            """.trimIndent()
+        )
+        db.execSQL(
+            """
+            INSERT OR IGNORE INTO options_new (patch_bundle, package_name, patch_name, `key`, value)
+            SELECT og.patch_bundle, og.package_name, o.patch_name, o.`key`, o.value
+            FROM options o JOIN option_groups og ON og.uid = o.`group`
+            """.trimIndent()
+        )
+        db.execSQL("DROP TABLE options")
+        db.execSQL("DROP TABLE option_groups")
+        db.execSQL("ALTER TABLE options_new RENAME TO options")
+
+        // The patches of an install live in its selection payload alone. A record that never had
+        // one gets it built from its applied patch rows, its sources known by uid and version only
+        val legacy = linkedMapOf<String, LinkedHashMap<Int, SelectionPayload.BundleSelection>>()
+        db.query(
+            "SELECT a.package_name, a.bundle, a.patch_name, a.bundle_version FROM applied_patch a" +
+                    " JOIN installed_app i ON i.current_package_name = a.package_name" +
+                    " WHERE i.selection_payload IS NULL"
+        ).use { rows ->
+            while (rows.moveToNext()) {
+                val bundles = legacy.getOrPut(rows.getString(0)) { linkedMapOf() }
+                val uid = rows.getInt(1)
+                val version = if (rows.isNull(3)) null else rows.getString(3)
+                val known = bundles[uid] ?: SelectionPayload.BundleSelection(uid, emptyList(), bundleVersion = version)
+                bundles[uid] = known.copy(patches = known.patches + rows.getString(2))
+            }
+        }
+        val converters = Converters()
+        legacy.forEach { (packageName, bundles) ->
+            db.execSQL(
+                "UPDATE installed_app SET selection_payload = ? WHERE current_package_name = ?",
+                arrayOf(converters.selectionPayloadToString(SelectionPayload(bundles.values.toList())), packageName)
+            )
+        }
+        db.execSQL("DROP TABLE applied_patch")
     }
 }

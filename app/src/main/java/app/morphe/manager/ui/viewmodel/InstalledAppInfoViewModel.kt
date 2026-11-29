@@ -157,13 +157,12 @@ class InstalledAppInfoViewModel(
                         val deferredOriginalApk = async { originalApkRepository.get(app.originalPackageName) != null }
                         val deferredSiblings = async { installedAppRepository.hasSiblingRecords(app) }
                         val deferredAppState = async { refreshAppState(app) }
-                        val deferredPatches = async { resolveAppliedSelection(app) }
 
                         // Wait for all to complete
                         hasOriginalApk = deferredOriginalApk.await()
                         deletesOriginalApk = hasOriginalApk && !deferredSiblings.await()
                         deferredAppState.await()
-                        appliedPatches = deferredPatches.await()
+                        appliedPatches = app.appliedPatches
                     }
                 } catch (e: Exception) {
                     if (e is CancellationException) throw e
@@ -174,32 +173,6 @@ class InstalledAppInfoViewModel(
                 isLoading = false
             }
         }
-    }
-
-    private suspend fun resolveAppliedSelection(app: InstalledApp) = withContext(Dispatchers.IO) {
-        val selection = installedAppRepository.getAppliedPatches(app.currentPackageName)
-        if (selection.isNotEmpty()) return@withContext selection
-        val payload = app.selectionPayload ?: return@withContext emptyMap()
-        val sources = patchBundleRepository.sources.first()
-        val sourceIds = sources.map { it.uid }.toSet()
-        val (remappedPayload, remappedSelection) = payload.remapAndExtractSelection(sources)
-        val persistableSelection = remappedSelection.filterKeys { it in sourceIds }
-        if (persistableSelection.isNotEmpty()) {
-            installedAppRepository.addOrUpdate(
-                app.currentPackageName,
-                app.originalPackageName,
-                app.isClone,
-                app.version,
-                app.installType,
-                persistableSelection,
-                remappedPayload,
-                app.patchedAt
-            )
-        }
-        if (remappedSelection.isNotEmpty()) return@withContext remappedSelection
-
-        // Fallback: convert payload directly to selection
-        payload.toPatchSelection()
     }
 
     fun launch() {
@@ -324,16 +297,7 @@ class InstalledAppInfoViewModel(
         val app = installedApp ?: return
         // Update in database
         withContext(Dispatchers.IO) {
-            installedAppRepository.addOrUpdate(
-                packageName,
-                app.originalPackageName,
-                app.isClone,
-                app.version,
-                newInstallType,
-                appliedPatches ?: emptyMap(),
-                app.selectionPayload,
-                app.patchedAt
-            )
+            installedAppRepository.recordReinstall(app, packageName, newInstallType)
         }
         // Refresh app state to update UI
         refreshAppState(app.copy(installType = newInstallType, currentPackageName = packageName))
@@ -447,10 +411,6 @@ class InstalledAppInfoViewModel(
         ) { app, bundleInfo, sources, patches ->
             if (patches.isNullOrEmpty()) return@combine emptyList()
 
-            val storedVersions = withContext(Dispatchers.IO) {
-                installedAppRepository.getBundleVersionsForApp(app.currentPackageName)
-            }
-
             patches.entries.mapNotNull { (bundleUid, bundlePatches) ->
                 if (bundlePatches.isEmpty()) return@mapNotNull null
                 val info = bundleInfo[bundleUid]
@@ -464,7 +424,6 @@ class InstalledAppInfoViewModel(
                     sourceTitle = source?.displayTitle,
                     bundleName = info?.name,
                     bundleVersion = info?.version,
-                    storedVersion = storedVersions[bundleUid],
                     recorded = app.selectionPayload?.bundles?.firstOrNull { it.bundleUid == bundleUid },
                     fallbackTitle = fallbackName
                 )

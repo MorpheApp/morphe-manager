@@ -95,7 +95,6 @@ fun resolveAppliedBundleAttribution(
     sourceTitle: String?,
     bundleName: String?,
     bundleVersion: String?,
-    storedVersion: String?,
     recorded: SelectionPayload.BundleSelection?,
     fallbackTitle: String
 ): AppliedBundleAttribution = AppliedBundleAttribution(
@@ -103,8 +102,7 @@ fun resolveAppliedBundleAttribution(
         ?: bundleName?.takeUnless { it.isBlank() }
         ?: recorded?.bundleName?.takeUnless { it.isBlank() }
         ?: fallbackTitle,
-    version = storedVersion?.takeUnless { it.isBlank() }
-        ?: recorded?.bundleVersion?.takeUnless { it.isBlank() }
+    version = recorded?.bundleVersion?.takeUnless { it.isBlank() }
         ?: bundleVersion?.takeUnless { it.isBlank() }
 )
 

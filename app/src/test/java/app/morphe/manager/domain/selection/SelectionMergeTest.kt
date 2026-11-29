@@ -183,7 +183,7 @@ class KeepingOtherBuildsTest {
     fun `a run for one build keeps what was chosen for the other`() {
         assertEquals(
             mapOf(1 to setOf("Phone only", "TV only")),
-            keepingOtherBuilds(mapOf(1 to setOf("Phone only")), stored, otherBuild)
+            keepingStored(mapOf(1 to setOf("Phone only")), stored, otherBuild)
         )
     }
 
@@ -191,17 +191,61 @@ class KeepingOtherBuildsTest {
     fun `a patch of the other build left unchosen stays unchosen`() {
         assertEquals(
             mapOf(1 to setOf("Shared")),
-            keepingOtherBuilds(mapOf(1 to setOf("Shared")), mapOf(1 to setOf("Shared")), otherBuild)
+            keepingStored(mapOf(1 to setOf("Shared")), mapOf(1 to setOf("Shared")), otherBuild)
         )
     }
 
     @Test
     fun `a source the run takes nothing from still keeps the other build's choice`() {
-        assertEquals(mapOf(1 to setOf("TV only")), keepingOtherBuilds(emptyMap(), stored, otherBuild))
+        assertEquals(mapOf(1 to setOf("TV only")), keepingStored(emptyMap(), stored, otherBuild))
     }
 
     @Test
     fun `without another build the selection is saved as it is`() {
-        assertEquals(mapOf(1 to setOf("Shared")), keepingOtherBuilds(mapOf(1 to setOf("Shared")), stored, emptyMap()))
+        assertEquals(mapOf(1 to setOf("Shared")), keepingStored(mapOf(1 to setOf("Shared")), stored, emptyMap()))
+    }
+}
+
+/**
+ * A source can go without a patch for a while, such as a stable release lacking one a prerelease
+ * added. What the user chose for it has to outlive the runs made in between.
+ */
+class PatchesToKeepTest {
+    private val carried = mapOf(1 to setOf("Kept", "Shared"))
+
+    @Test
+    fun `a saved patch the source lacks now is kept`() {
+        assertEquals(
+            mapOf(1 to setOf("Prerelease only")),
+            patchesToKeep(carried, emptyMap(), mapOf(1 to setOf("Kept", "Prerelease only")))
+        )
+    }
+
+    @Test
+    fun `patches of another build are kept along with the missing ones`() {
+        assertEquals(
+            mapOf(1 to setOf("TV only", "Gone")),
+            patchesToKeep(carried, mapOf(1 to setOf("TV only")), mapOf(1 to setOf("Gone")))
+        )
+    }
+
+    @Test
+    fun `a source outside the run keeps nothing apart`() {
+        assertEquals(emptyMap(), patchesToKeep(carried, emptyMap(), mapOf(2 to setOf("Elsewhere"))))
+    }
+
+    @Test
+    fun `a selection the source fully carries keeps nothing apart`() {
+        assertEquals(emptyMap(), patchesToKeep(carried, emptyMap(), mapOf(1 to setOf("Kept"))))
+    }
+
+    @Test
+    fun `a missing patch the user had selected goes back into the selection`() {
+        val kept = patchesToKeep(carried, emptyMap(), mapOf(1 to setOf("Kept", "Prerelease only")))
+
+        assertEquals(
+            mapOf(1 to setOf("Shared", "Prerelease only")),
+            keepingStored(mapOf(1 to setOf("Shared")), mapOf(1 to setOf("Kept", "Prerelease only")), kept)
+        )
     }
 }

@@ -11,29 +11,18 @@
 package app.morphe.manager.domain.repository
 
 import app.morphe.manager.data.room.AppDatabase
-import app.morphe.manager.data.room.AppDatabase.Companion.generateUid
-import app.morphe.manager.data.room.selection.PatchSelection
 import app.morphe.manager.ui.model.configurationKey
 import kotlinx.coroutines.flow.Flow
 
 class PatchSelectionRepository(db: AppDatabase) {
     private val dao = db.selectionDao()
 
-    private suspend fun getOrCreateSelection(bundleUid: Int, packageName: String) =
-        dao.getSelectionId(bundleUid, packageName) ?: PatchSelection(
-            uid = generateUid(),
-            patchBundle = bundleUid,
-            packageName = packageName
-        ).also { dao.createSelection(it) }.uid
-
     /**
      * Get all selections for a package (across all bundles).
      * Returns: Map<BundleUid, Set<PatchNames>>.
      */
     suspend fun getAllSelectionsForPackage(packageName: String): Map<Int, Set<String>> =
-        dao.getAllSelectionsForPackage(packageName)
-            .mapValues { it.value.toSet() }
-            .filterValues { it.isNotEmpty() }
+        dao.getAllSelectionsForPackage(packageName).mapValues { it.value.toSet() }
 
     /**
      * The package a run for [originalPackageName] reads its saved configuration from, see
@@ -60,11 +49,10 @@ class PatchSelectionRepository(db: AppDatabase) {
         scope: Set<Int> = selection.keys
     ) {
         val previousBundles = dao.getAllSelectionsForPackage(packageName).keys
-        val full = (previousBundles.intersect(scope) + selection.keys)
-            .associateWith { selection[it] ?: emptySet() }
-        dao.updateSelections(full.mapKeys { (sourceUid, _) ->
-            getOrCreateSelection(sourceUid, packageName)
-        })
+        dao.replaceSelections(
+            packageName,
+            (previousBundles.intersect(scope) + selection.keys).associateWith { selection[it].orEmpty() }
+        )
     }
 
     /**
@@ -112,23 +100,14 @@ class PatchSelectionRepository(db: AppDatabase) {
     suspend fun export(bundleUid: Int): SerializedSelection = dao.exportSelection(bundleUid)
 
     /** Import selection for a specific bundle. */
-    suspend fun import(bundleUid: Int, selection: SerializedSelection) {
-        dao.resetForPatchBundle(bundleUid)
-        dao.updateSelections(selection.entries.associate { (packageName, patches) ->
-            getOrCreateSelection(bundleUid, packageName) to patches.toSet()
-        })
-    }
+    suspend fun import(bundleUid: Int, selection: SerializedSelection) = dao.replaceForBundle(bundleUid, selection)
 
     /** Import selection for a specific package and bundle. */
     suspend fun importForPackageAndBundle(
         packageName: String,
         bundleUid: Int,
         patches: List<String>
-    ) {
-        val selectionId = getOrCreateSelection(bundleUid, packageName)
-        dao.updateSelections(mapOf(selectionId to patches.toSet()))
-    }
-
+    ) = dao.replaceSelections(packageName, mapOf(bundleUid to patches.toSet()))
 
     /**
      * Save the complete set of patch names present in a bundle at patch time.

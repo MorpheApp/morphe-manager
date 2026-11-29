@@ -14,7 +14,8 @@ import app.morphe.manager.data.room.bundles.PatchBundleEntity
  * A source the user ruled out for one app, while it stays switched on everywhere else.
  *
  * Only the exclusions are recorded. A source nobody ruled out has no row here, so one added later
- * is offered for every app until it is ruled out for one. Deleting a source takes its rows along.
+ * is offered for every app until it is ruled out for one. A removed source keeps its rows for when
+ * it is added back.
  */
 @Entity(
     tableName = "app_source_mutes",

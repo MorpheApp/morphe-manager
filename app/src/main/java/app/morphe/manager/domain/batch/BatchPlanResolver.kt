@@ -45,6 +45,7 @@ import app.morphe.manager.util.Options
 import app.morphe.manager.util.PM
 import app.morphe.manager.util.PatchSelection
 import app.morphe.manager.util.PatchSelectionUtils.applyAvailability
+import app.morphe.manager.util.bundleVersions
 import app.morphe.manager.util.validateOptionPaths
 import app.morphe.manager.util.withoutFailingPaths
 import app.morphe.patcher.patch.ApkArchitecture
@@ -232,9 +233,7 @@ class BatchPlanResolver(
 
         installedAppRepository.getAll().first()
             .filter { installed ->
-                val storedVersions = installedAppRepository
-                    .getBundleVersionsForApp(installed.currentPackageName)
-                storedVersions.any { (uid, storedVersion) ->
+                installed.bundleVersions.any { (uid, storedVersion) ->
                     val currentVersion = currentVersions[uid] ?: return@any false
                     storedVersion != null && storedVersion != currentVersion
                 }
@@ -500,7 +499,7 @@ class BatchPlanResolver(
                 .getOrDefault(emptyMap())
         }
 
-        return savedConfiguration.options(configurationKey, bundles).options
+        return savedConfiguration.options(configurationKey, bundles)
     }
 
     /**

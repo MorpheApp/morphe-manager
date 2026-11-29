@@ -1013,9 +1013,7 @@ class HomeApps(
 
         val currentVersionByUid: Map<Int, String?> = sources.associate { it.uid to it.version }
 
-        val storedVersionsByApp = installedApps.associateWith { app ->
-            installedAppRepository.getBundleVersionsForApp(app.currentPackageName)
-        }
+        val storedVersionsByApp = installedApps.associateWith { it.bundleVersions }
 
         // A changelog only refines the badge of an app whose bundle is newer than the one it was
         // patched with, so no other bundle's changelog is worth downloading

@@ -778,7 +778,12 @@ class PatchBundleRepository(
          */
         keepName: Boolean = false
     ): PatchBundleEntity {
-        val resolvedUid = uid ?: generateUid()
+        // A source added back takes the uid it had, and with it what the user saved for it. A new
+        // one avoids the uids of removed sources too, whose rows would otherwise come along
+        val resolvedUid = uid
+            ?: source.takeIf { it is Source.Remote || it is Source.GitHubPullRequest }
+                ?.let { dao.removedUidOf(it.toString()) }
+            ?: dao.allUids().toSet().let { taken -> generateSequence { generateUid() }.first { it !in taken } }
         val existingProps = dao.getProps(resolvedUid)
         val normalizedDisplayName = displayName?.takeUnless { it.isBlank() }
             ?: existingProps?.displayName?.takeUnless { it.isBlank() }
@@ -1536,7 +1541,7 @@ class PatchBundleRepository(
     }
 
     /** Suspends until the sources have been read from the database for the first time. */
-    private suspend fun awaitReady(): BundleState.Ready =
+    suspend fun awaitReady(): BundleState.Ready =
         bundleState.filterIsInstance<BundleState.Ready>().first()
 
     /** Returns the blocklist key for a normalized bundle URL, or null for hosts other than a [CodeHost]. */

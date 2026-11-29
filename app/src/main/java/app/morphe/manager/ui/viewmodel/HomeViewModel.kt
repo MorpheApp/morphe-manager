@@ -341,7 +341,7 @@ class HomeViewModel(
      */
     suspend fun getAppliedPatchesForPackage(packageName: String): Map<Int, List<PatchInfo>> {
         val bundleInfo = allBundlesInfoState.value
-        val applied = installedAppRepository.getAppliedPatches(packageName)
+        val applied = installedAppRepository.get(packageName)?.appliedPatches.orEmpty()
         return applied.entries.mapNotNull { (uid, patchNames) ->
             if (patchNames.isEmpty()) return@mapNotNull null
             val patchInfos = bundleInfo[uid]?.forPackage(packageName, null)?.patches

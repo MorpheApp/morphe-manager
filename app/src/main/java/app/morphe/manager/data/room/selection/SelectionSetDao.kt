@@ -10,18 +10,20 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Transaction
+import app.morphe.manager.data.room.bundles.LIVE_BUNDLE_UIDS
 import kotlinx.coroutines.flow.Flow
 
 @Dao
 abstract class SelectionSetDao {
     /**
      * Every set with how many patches it selects from each source, a row per set and source. A set
-     * whose sources are all gone still has its row, with a null source.
+     * whose sources are all gone or removed still has its row, with a null source.
      */
     @Query(
         "SELECT s.uid, s.package_name, s.name, p.patch_bundle, COUNT(p.patch_name) AS patch_count" +
                 " FROM selection_sets s" +
-                " LEFT JOIN selection_set_patches p ON p.selection_set = s.uid" +
+                " LEFT JOIN selection_set_patches p" +
+                " ON p.selection_set = s.uid AND p.patch_bundle IN $LIVE_BUNDLE_UIDS" +
                 " GROUP BY s.uid, p.patch_bundle"
     )
     abstract fun getSummaryRows(): Flow<List<SelectionSetSummaryRow>>

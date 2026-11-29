@@ -11,6 +11,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Upsert
+import app.morphe.manager.data.room.bundles.LIVE_BUNDLE_UIDS
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -25,7 +26,7 @@ abstract class SourceMuteDao {
     @Query("SELECT package_name FROM app_source_mutes WHERE patch_bundle = :bundleUid")
     abstract suspend fun getForBundle(bundleUid: Int): List<String>
 
-    @Query("SELECT DISTINCT patch_bundle FROM app_source_mutes")
+    @Query("SELECT DISTINCT patch_bundle FROM app_source_mutes WHERE patch_bundle IN $LIVE_BUNDLE_UIDS")
     abstract suspend fun getAllBundleUids(): List<Int>
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)

@@ -48,6 +48,12 @@ sealed class Source {
     }
 }
 
+/**
+ * The uids of the sources the user has. A removed source keeps its row, and with it what was saved
+ * for it, until a reset, so tables keyed by source filter with this wherever they list sources.
+ */
+const val LIVE_BUNDLE_UIDS = "(SELECT uid FROM patch_bundles WHERE removed = 0)"
+
 @Entity(tableName = "patch_bundles")
 data class PatchBundleEntity(
     @PrimaryKey val uid: Int,
@@ -58,7 +64,9 @@ data class PatchBundleEntity(
     @ColumnInfo(name = "enabled") val enabled: Boolean = true,
     @ColumnInfo(name = "sort_order") val sortOrder: Int,
     @ColumnInfo(name = "created_at") val createdAt: Long? = null,
-    @ColumnInfo(name = "updated_at") val updatedAt: Long? = null
+    @ColumnInfo(name = "updated_at") val updatedAt: Long? = null,
+    /** Taken off the sources. Adding the same source back revives the row, see [PatchBundleDao.removedUidOf]. */
+    @ColumnInfo(name = "removed", defaultValue = "0") val removed: Boolean = false
 )
 
 data class PatchBundleProperties(
