@@ -109,15 +109,6 @@ dependencies {
     debugImplementation(libs.compose.ui.test.manifest)
 }
 
-// The full Kotlin reflection comes with the patcher, yet neither it, the patches nor the app go
-// beyond the reflection of the standard library, as the patcher host already runs without it.
-// Unit tests keep it, as the check of the Koin graph reads constructors through it
-configurations.configureEach {
-    if (name.endsWith("RuntimeClasspath") && !name.endsWith("UnitTestRuntimeClasspath")) {
-        exclude(group = "org.jetbrains.kotlin", module = "kotlin-reflect")
-    }
-}
-
 /**
  * Languages Morphe is translated into as language and region pairs, read from the resource folders
  * Crowdin writes, so a new language needs no change anywhere else.
