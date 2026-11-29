@@ -60,7 +60,8 @@
     <string name="home_held_back_subtitle">It was skipped so the app could start. Tap to review</string>
     <string name="home_source_updates_title">Patch updates available</string>
     <string name="home_source_updates_subtitle">Tap to download them</string>
-    <string name="home_repatch_available_subtitle">Tap to queue them all</string>
+    <string name="home_repatch_available_subtitle">New patches or app versions</string>
+    <string name="home_repatch_available_add_subtitle">Tap to add to the queue</string>
     <string name="home_update_error">Update failed</string>
     <string name="home_update_error_subtitle">Something went wrong while updating sources</string>
     <string name="home_updating_sources">Updating sources…</string>
@@ -942,7 +943,7 @@ Uninstalling will permanently erase all app data"</string>
     <string name="settings_appearance_greeting_phrases">Greeting phrases</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Shows a greeting message</string>
     <string name="settings_appearance_repatch_notice">Re-patch notice</string>
-    <string name="settings_appearance_repatch_notice_description">Shows a banner when patched apps can be re-patched</string>
+    <string name="settings_appearance_repatch_notice_description">Shows a banner when patched apps can be updated</string>
     <string name="settings_appearance_more_apps_card">More apps card</string>
     <string name="settings_appearance_more_apps_card_description">Shows a card under the apps leading to community patches</string>
     <string name="settings_appearance_games_button">Games button</string>

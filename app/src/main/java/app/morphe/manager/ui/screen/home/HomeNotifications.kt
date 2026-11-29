@@ -93,6 +93,10 @@ private fun revisionOf(subjects: Collection<Any>) = subjects.map(Any::toString).
 @Immutable
 data class BatchQueueAlertState(val run: BatchRunState?, val saved: SavedBatchQueue?, val onShow: () -> Unit)
 
+/** Apps a rebuild would update, and whether none of them needs a newer app version. */
+@Immutable
+data class RepatchAlertState(val alert: AlertState, val patchesOnly: Boolean)
+
 /** Transient state driving the bundle update alert, from its progress to how it ended. */
 @Immutable
 data class BundleUpdateState(
@@ -112,7 +116,7 @@ data class HomeNotificationsUi(
     val blockedSources: AlertState,
     val metadataErrors: AlertState,
     val sourceUpdates: AlertState,
-    val repatchAvailable: AlertState,
+    val repatchAvailable: RepatchAlertState,
     val batchQueue: BatchQueueAlertState,
     val bundleUpdate: BundleUpdateState
 )
@@ -472,6 +476,12 @@ private fun homeAlerts(notifications: HomeNotificationsUi): List<HomeAlert> {
     val batchSucceeded = (batchRun?.succeeded ?: 0) > 0
     val queued = notifications.batchQueue.saved?.queued.orEmpty()
     val repatch = notifications.repatchAvailable
+    // Beside a waiting queue the update alert only counts the apps a tap would add to it
+    val (repatchTitle, repatchSubtitle) = if (queued.isEmpty()) {
+        R.plurals.repatch_available_count to R.string.home_repatch_available_subtitle
+    } else {
+        R.plurals.repatch_available_more_count to R.string.home_repatch_available_add_subtitle
+    }
     val bundleUpdate = notifications.bundleUpdate
 
     return listOf(
@@ -583,10 +593,11 @@ private fun homeAlerts(notifications: HomeNotificationsUi): List<HomeAlert> {
             ),
             onClick = notifications.batchQueue.onShow
         ),
+        // Neutral, as it holds the user's own picks rather than news
         alert(
             key = "batch_queued",
             visible = queued.isNotEmpty() && !batchRunning && !batchFinished,
-            tone = SemanticTone.Primary,
+            tone = SemanticTone.Neutral,
             icon = MaterialSymbols.Rounded.Playlist_add.autoMirrored,
             title = pluralStringResource(R.plurals.batch_queue_pending_count, queued.size, queued.size.toString()),
             subtitle = stringResource(R.string.batch_queue_pending_subtitle),
@@ -599,13 +610,13 @@ private fun homeAlerts(notifications: HomeNotificationsUi): List<HomeAlert> {
         // While a queue is patching or awaiting review, its own alert stands in for this one
         alert(
             key = "repatch_available",
-            visible = repatch.visible && !batchRunning && !batchFinished,
+            visible = repatch.alert.visible && !batchRunning && !batchFinished,
             tone = SemanticTone.Primary,
-            icon = MaterialSymbols.Rounded.Auto_fix_high,
-            title = pluralStringResource(R.plurals.repatch_available_count, repatch.count, repatch.count.toString()),
-            subtitle = stringResource(R.string.home_repatch_available_subtitle),
-            onClick = repatch.onShow,
-            revision = repatch.revision,
+            icon = if (repatch.patchesOnly) AppStateIcons.NewerPatches else AppStateIcons.NewerVersion,
+            title = pluralStringResource(repatchTitle, repatch.alert.count, repatch.alert.count.toString()),
+            subtitle = stringResource(repatchSubtitle),
+            onClick = repatch.alert.onShow,
+            revision = repatch.alert.revision,
             remembered = true
         )
     )

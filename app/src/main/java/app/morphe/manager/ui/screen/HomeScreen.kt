@@ -25,6 +25,7 @@ import app.morphe.manager.domain.batch.BatchTarget
 import app.morphe.manager.domain.manager.*
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.ui.model.HomeAppItem
+import app.morphe.manager.ui.model.HomeAppStatus
 import app.morphe.manager.ui.model.navigation.Patcher
 import app.morphe.manager.ui.screen.home.*
 import app.morphe.manager.ui.screen.settings.SettingsPage
@@ -311,9 +312,12 @@ fun HomeScreen(
         },
         // By what each app would be rebuilt for, so a newer version or another app brings a
         // swiped one back
-        repatchAvailable = AlertState.about(
-            repatchableApps.takeIf { showRepatchNotice }.orEmpty().map { "${it.id}:${it.status}" }
-        ) { startBatchPatch(repatchableApps) },
+        repatchAvailable = RepatchAlertState(
+            alert = AlertState.about(
+                repatchableApps.takeIf { showRepatchNotice }.orEmpty().map { "${it.id}:${it.status}" }
+            ) { startBatchPatch(repatchableApps) },
+            patchesOnly = repatchableApps.all { it.status == HomeAppStatus.NewerPatches }
+        ),
         // Reopened on its own apps, so the batch screen keeps the run instead of
         // planning a new one. A queue left by an earlier process is only stored
         batchQueue = BatchQueueAlertState(batchRun, savedBatchQueue) {
