@@ -1,3 +1,9 @@
+## [2.9.0-dev.7](https://github.com/MorpheApp/morphe-manager/compare/v2.9.0-dev.6...v2.9.0-dev.7) (2026-11-29)
+
+### Bug Fixes
+
+* Show app colors on batch patching badges and group headers ([8bb3669](https://github.com/MorpheApp/morphe-manager/commit/8bb36698b303a7b6af61628d081e3702da1dc00e))
+
 ## [2.9.0-dev.6](https://github.com/MorpheApp/morphe-manager/compare/v2.9.0-dev.5...v2.9.0-dev.6) (2026-11-29)
 
 ### Features
