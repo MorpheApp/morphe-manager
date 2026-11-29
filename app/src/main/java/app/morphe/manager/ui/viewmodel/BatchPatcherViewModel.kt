@@ -369,15 +369,18 @@ class BatchPatcherViewModel(
     var apkSearch: ApkSearch? by mutableStateOf(null)
         private set
 
+    /** The source version the APK is searched at, which names the build and form factor the patches need. */
+    private fun searchTarget(item: BatchPatchItem, version: String?, compatible: List<BundledAppTarget>) =
+        compatible.firstOrNull {
+            it.target.version == version && (item.chosenBundleUid == null || it.bundleUid == item.chosenBundleUid)
+        }
+
     /** [version] is what the user picked in the availability dialog, not just the recommended one. */
     fun beginApkSearch(item: BatchPatchItem, version: String?) {
         // Read before the choice is dropped, which is where the covered versions were resolved
         val compatible = apkChoice?.takeIf { it.item.id == item.id }?.compatible.orEmpty()
         apkChoice = null
-        // Names the build and form factor the patches need
-        val target = compatible.firstOrNull {
-            it.target.version == version && (item.chosenBundleUid == null || it.bundleUid == item.chosenBundleUid)
-        }
+        val target = searchTarget(item, version, compatible)
         apkSearch = ApkSearch(
             item = item,
             version = version,
@@ -568,6 +571,11 @@ class BatchPatcherViewModel(
             metadata = patchBundleRepository.appMetadata.value[packageName],
             stockInstallRequired = search.item.useMount &&
                     search.item.source !is BatchApkSource.Installed,
+            webSearchUrl = downloadUrlResolver.apiSearchUrl(
+                packageName,
+                search.version,
+                searchTarget(search.item, search.version, search.compatible)
+            ),
             fallbackWebUrl = downloadUrlResolver.webSearchUrl(packageName, search.version)
         )
     }

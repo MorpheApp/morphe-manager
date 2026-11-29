@@ -27,9 +27,12 @@ there.
 
 1. Morphe shows which app the file will come from and asks you to confirm. When several
    helpers are trusted, you pick one.
-2. The helper opens with a description of the APK Morphe needs: package name, version and its
-   build codes, other versions that would also work, your device ABIs, and the archive format
-   the patch bundle expects.
+2. The helper opens with a description of the APK Morphe needs: package name, the app's accent
+   color, version and its build codes (and the one that matches your device's ABI), the lowest
+   Android version it runs on, other versions that would also work, your device ABIs, the device
+   type the build is for (phone, TV, wearable or car), the archive format the patch bundle
+   expects, and two web addresses: Morphe's own search link for the build, which redirects to a
+   download page, and a plain search as a last resort.
 3. The helper downloads the file and returns it. Morphe then treats it exactly like a file you
    picked yourself.
 

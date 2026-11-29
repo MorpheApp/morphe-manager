@@ -120,10 +120,10 @@ class DownloadUrlResolver(private val releaseAPI: ReleaseAPI) {
         return url
     }
 
-    private companion object {
+    companion object {
         // Enough for the API pointing at itself and a site or two moving the page, while still
         // ending a redirect loop
-        const val MAX_REDIRECTS = 5
+        private const val MAX_REDIRECTS = 5
 
         /** The patcher's name for an ABI of [Build.SUPPORTED_ABIS], or null for one it has none for. */
         fun supportedAbi(abi: String): SupportedAbi? = when (abi) {
@@ -134,11 +134,11 @@ class DownloadUrlResolver(private val releaseAPI: ReleaseAPI) {
             else -> null
         }
 
-        val RESOLVE_TIMEOUT = 8.seconds
+        private val RESOLVE_TIMEOUT = 8.seconds
 
         // Kept in step with the mirrors the API falls back to, so a search started here and one
         // started by the API lead to the same set of sites
-        const val SEARCH_SITES =
+        private const val SEARCH_SITES =
             "(site:apkmirror.com OR site:uptodown.com OR site:apkpure.com OR site:apkcube.com OR site:apkcombo.com)"
     }
 }

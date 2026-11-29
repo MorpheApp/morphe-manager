@@ -1244,6 +1244,7 @@ class PatchFlow(
             compatible = current.compatibleVersions,
             metadata = appMetadata[packageName],
             stockInstallRequired = usingMountInstall && current.stockAppInstalled != true,
+            webSearchUrl = downloadUrlResolver.apiSearchUrl(packageName, requestedVersion, downloadTarget(current)),
             fallbackWebUrl = downloadUrlResolver.webSearchUrl(packageName, requestedVersion)
         )
     }
