@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Тиркеме иштей алышы үчүн ал өткөрүлүп кетти. Карап чыгуу үчүн басыңыз</string>
     <string name="home_source_updates_title">Патч жаңыртуулары бар</string>
     <string name="home_source_updates_subtitle">Аларды жүктөө үчүн басыңыз</string>
-    <string name="home_repatch_available_subtitle">Баарын кезекке коюу үчүн басыңыз</string>
+    <string name="home_repatch_available_subtitle">Жаңы патчтар же тиркеменин версиялары</string>
+    <string name="home_repatch_available_add_subtitle">Кезекке кошуу үчүн басыңыз</string>
     <string name="home_update_error">Жаңыртуу ишке ашпай калды</string>
     <string name="home_update_error_subtitle">Булактарды жаңыртуу учурунда ката кетти</string>
     <string name="home_updating_sources">Булактар жаңыртылууда…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Орнотулган тиркеменин кол тамгасын текшерүү мүмкүн болгон жок, ошондуктан ал мурун эле патчтелген болушу мүмкүн</string>
     <string name="home_unverified">Тастыкталган эмес</string>
     <string name="home_install_verification_pending">Орнотулуусу текшерилип жатат…</string>
-    <string name="home_app_info_install_unverified">Morphe орнотулган колдонмо ал патчтаган версия экенин тастыктай албайт. Анын функцияларын калыбына келтирүү үчүн кайра патчтаңыз же сакталган APK файлынан кайра орнотуңуз</string>
+    <string name="home_app_info_install_unverified">Morphe бул ал патч жасаган версия экенин тастыктай албайт. Аракеттерин кайтаруу үчүн аны кайра патч жасаңыз же сакталган APKны кайра орнотуңуз</string>
     <string name="home_app_info_no_saved_apk">Сакталган APK жок. Патчтоо үчүн APK файлын кайра тандоо керек болот</string>
     <string name="home_version_requires_android">Android %s+ талап кылынат</string>
     <string name="home_apk_no_compatible_versions_title">Бул түзүлүштө колдолбойт</string>
@@ -567,15 +568,15 @@
     <string name="home_app_info_install_type_root_play_store">Root Play Store орнотуу</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store орнотуу</string>
     <string name="home_app_info_patch_update_available">Патч жаңыртуусу жеткиликтүү</string>
-    <string name="home_app_info_patch_update_available_description">Патчтердин жаңыраак версиясы жеткиликтүү. Акыркы жакшыртууларды жана оңдоолорду алуу үчүн тиркемени кайра патчтеңиз</string>
+    <string name="home_app_info_patch_update_available_description">Бул версия үчүн жаңы патчтар чыкты. Акыркы оңдоолорду алуу үчүн аны кайра патч жасаңыз</string>
     <string name="home_app_info_app_update_available">Колдонмонун жаңыртуусу бар</string>
-    <string name="home_app_info_app_update_available_description">Патч булактары бул колдонмонун жаңыраак версиясын колдойт. Ошол версияга өтүү үчүн кайра патчтеңиз</string>
+    <string name="home_app_info_app_update_available_description">Патч булактары бул колдонмонун жаңыраак версиясын колдойт. Ага өтүү үчүн аны кайра патч жасаңыз</string>
     <string name="home_app_info_newest_supported_version">Эң акыркы колдоого алынган</string>
     <string name="home_app_info_version_move">Орнотулган %1$s, эң акыркы колдоого алынган %2$s</string>
     <string name="home_app_info_version_restore">Орнотулган %1$s, патчталган %2$s</string>
     <string name="home_app_info_app_deleted_warning">Тиркеме өчүрүлдү</string>
-    <string name="home_app_info_app_deleted_description">Бул тиркеме Morphe\'ден тышкары өчүрүлгөн. Функционалдуулукту калыбына келтирүү үчүн аны кайра патчтеңиз</string>
-    <string name="home_app_info_not_patched_description">Бул тиркеменин патчталбаган версиясы орнотулган. Morphe дагы деле мурунку патч жазуусуна ээ</string>
+    <string name="home_app_info_app_deleted_description">Колдонмо бул түзүлүштө жок. Аны кайтаруу үчүн кайра патч жасаңыз</string>
+    <string name="home_app_info_not_patched_description">Патчтары жок версия Morphe патч жасаган версияны алмаштырып койду. Аларды кайтаруу үчүн кайра патч жасаңыз</string>
     <string name="home_app_info_mount_replaced_description">Орнатылган колдонмонун башка версиясы алмаштырылды, ошондуктан патч колдонулбай калды. Калыбына келтирүү патчтелген версияны кайра орнотот</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play орнатылган колдонмону жаңартты, ошондуктан патч колдонулбай калды. Калыбына келтирүү патчтелген версияны кайра орнотот. Патчтелген бойдон калышы үчүн Google Play\'де автоматтык жаңыртууну өчүрүңүз</string>
     <string name="app_links_title">Колдоого алынган веб-шилтемелер</string>
@@ -670,6 +671,8 @@
     <string name="patcher_split_step_finalizing">Бириктирилген APK аякталууда</string>
     <string name="patcher_conflict_title">Пакеттердин карама-каршылыгы</string>
     <string name="patcher_conflict_subtitle">Сиз учурдагы версияны өчүрүшүңүз керек</string>
+    <string name="patcher_conflict_unremovable_subtitle">Учурдагы версияны бул жерден өчүрүү мүмкүн эмес</string>
+    <string name="patcher_conflict_permissions_subtitle">Башка колдонмолор ал жарыялаган уруксаттарды ээлеп турат</string>
     <string name="patcher_conflict_hint">Патчтелген тиркеме орнотулган версияга караганда башка сертификатты колдонот. Орнотууну алып салуу бардык тиркеме маалыматтарын өчүрөт</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s үчүн жасалган, ошондуктан бул жерде иштебеши мүмкүн. Ал түзүлүшкө орнотуу үчүн сактаңыз</string>
@@ -883,7 +886,7 @@
     <string name="settings_appearance_greeting_phrases">Саламдашуу сөздөрү</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Саламдашуу билдирүүсүн көрсөтөт</string>
     <string name="settings_appearance_repatch_notice">Кайра патчдоо боюнча билдирүү</string>
-    <string name="settings_appearance_repatch_notice_description">Патчтелген тиркемелерди кайра патчтөө мүмкүн болгондо баннерди көрсөтөт</string>
+    <string name="settings_appearance_repatch_notice_description">Патчталган тиркемелерди жаңыртууга мүмкүн болгондо баннерди көрсөтөт</string>
     <string name="settings_appearance_more_apps_card">Көбүрөөк колдонмолор картасы</string>
     <string name="settings_appearance_more_apps_card_description">Колдонмолордун астында коомдук патчтарга алып баруучу картаны көрсөтөт</string>
     <string name="settings_appearance_games_button">Оюндар баскычы</string>
@@ -1112,6 +1115,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Shizuku\'ну ачуу</string>
     <string name="installer_hint_generic">Орнотуу бузулду. Кайра аракет кылыңыз же башка орнотуучуну тандаңыз</string>
     <string name="installer_hint_conflict">Ушул пакеттин атына ээ болгон башка колдонмо орнотулган. Улантуудан мурун аны өчүрүңүз</string>
+    <string name="installer_hint_conflict_system">Бул пакеттик аттуу системалык колдонмо орнотулган, ал эми системалык колдонмолорду өчүрүү мүмкүн эмес. Аны өзүнүн пакеттик аты менен патчтеңиз же root аркылуу монтилеп орнотуңуз</string>
+    <string name="installer_hint_conflict_elsewhere">Бул колдонмонун башкача кол коюлган көчүрмөсү башка профилде, мисалы, жумуш профилинде же жеке мейкиндикте орнотулган. Ошондой эле, ал маалыматтары сакталып калган өчүрүлгөн колдонмо болушу мүмкүн. Улантуу үчүн ошол көчүрмөнү өчүрүңүз</string>
+    <string name="installer_hint_conflict_permissions">Бул колдонмолор ушул колдонмо менен уруксаттарды бөлүшөт жана алардын кол коюулары ар башка: %s. Аларды өчүрүңүз же бул колдонмону өзүнүн пакеттик аты менен патчтеңиз</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Бул тиркемелер бул тиркеме менен уруксаттарды бөлүшөт жана башкача кол койгон: %s. Айрымдарын бул жерден өчүрүү мүмкүн эмес, ошондуктан бул тиркемени өзүнүн пакеттик аты менен патчтеңиз</string>
     <string name="installer_confirm_notification_title">Орнотууну ырастаңыз</string>
     <string name="installer_confirm_notification_text">Патчтелген колдонмону орнотууну бүтүрүү үчүн басыңыз</string>
     <string name="installer_external_launched">%s ачылууда…</string>

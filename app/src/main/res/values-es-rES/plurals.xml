@@ -90,16 +90,21 @@
         <item quantity="other">%s aplicaciones listas para parchear</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s app en cola para parcheo</item>
-        <item quantity="other">%s apps en cola para parcheo</item>
+        <item quantity="one">%s aplicación en la cola</item>
+        <item quantity="other">%s aplicaciones en la cola</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s notificación oculta, toca para mostrarla</item>
         <item quantity="other">%s notificaciones ocultas, toca para mostrarlas</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s aplicación puede volver a parchearse</item>
-        <item quantity="other">%s aplicaciones pueden volver a parchearse</item>
+        <item quantity="one">%s aplicación puede actualizarse</item>
+        <item quantity="other">%s aplicaciones pueden actualizarse</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">%s aplicación más puede actualizarse</item>
+        <item quantity="other">%s aplicaciones más pueden actualizarse</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s aplicación omitida</item>

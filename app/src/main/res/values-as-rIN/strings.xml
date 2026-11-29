@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">এপটো আৰম্ভ কৰিবলৈ ইয়াক বাদ দিয়া হৈছে। পৰীক্ষা কৰিবলৈ টেপ কৰক</string>
     <string name="home_source_updates_title">পেচ আপডেট উপলব্ধ</string>
     <string name="home_source_updates_subtitle">বোৰ ডাউনলোড কৰিবলৈ টেপ কৰক</string>
-    <string name="home_repatch_available_subtitle">সকলোবোৰ কিউ কৰিবলৈ ট্যাপ কৰক</string>
+    <string name="home_repatch_available_subtitle">নতুন পেচ বা এপ্লিকেচনৰ সংস্কৰণসমূহ</string>
+    <string name="home_repatch_available_add_subtitle">কিউত যোগ কৰিবলৈ টেপ কৰক</string>
     <string name="home_update_error">আপডেট বিফল হৈছে</string>
     <string name="home_update_error_subtitle">উৎসসমূহ আপডেট কৰাৰ সময়ত কিবা ভুল হৈছে</string>
     <string name="home_updating_sources">উৎসসমূহ আপডেট কৰা হৈছে…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">ইনষ্টল কৰা এপটোৰ স্বাক্ষৰ যাচাই কৰিব পৰা নগ’ল, গতিকে ই ইতিমধ্যে পেচ কৰা হৈ থাকিব পাৰে</string>
     <string name="home_unverified">যাচাই কৰা হোৱা নাই</string>
     <string name="home_install_verification_pending">স্থাপন পৰীক্ষা কৰা হৈছে…</string>
-    <string name="home_app_info_install_unverified">ইনষ্টল কৰা এপটোই ই প্যাচ কৰা বিল্ডটো নেকি Morphe নিশ্চিত কৰিব নোৱাৰে। ইয়াৰ কাৰ্যসমূহ পুনৰুদ্ধাৰ কৰিবলৈ ইয়াক পুনৰ প্যাচ কৰক বা সংৰক্ষিত APK ৰ পৰা পুনৰ ইনষ্টল কৰক</string>
+    <string name="home_app_info_install_unverified">Morphe-এ এইটো সেই build নে যেটো patch কৰা হৈছিল সেয়া নিশ্চিত কৰিব নোৱাৰে। ইয়াৰ action-বোৰ ঘূৰাই আনিবলৈ ইয়াক পুনৰ patch কৰক বা সংৰক্ষিত APK-টো reinstall কৰক</string>
     <string name="home_app_info_no_saved_apk">কোনো APK সংৰক্ষিত হোৱা নাই। পেচিং কৰিবলৈ পুনৰ APK ফাইলটো বাছি ল’ব লাগিব</string>
     <string name="home_version_requires_android">Android %s+ প্ৰয়োজন</string>
     <string name="home_apk_no_compatible_versions_title">এই ডিভাইচটোত সমৰ্থন কৰা হোৱা নাই</string>
@@ -567,15 +568,15 @@
     <string name="home_app_info_install_type_root_play_store">Root Play Store ইন্সটল</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store ইন্সটল</string>
     <string name="home_app_info_patch_update_available">প্যাচ আপডেট উপলব্ধ</string>
-    <string name="home_app_info_patch_update_available_description">পেচৰ এটা নতুন সংস্কৰণ উপলব্ধ হৈছে। শেহতীয়া উন্নতি আৰু সমাধানসমূহ পাবলৈ আপোনাৰ এপটো পুনৰ পেচ কৰক</string>
+    <string name="home_app_info_patch_update_available_description">এই version-টোৰ বাবে নতুন patch উপলব্ধ হৈছে। শেহতীয়া fix-বোৰ পাবলৈ ইয়াক পুনৰ patch কৰক</string>
     <string name="home_app_info_app_update_available">এপ আপডেট উপলব্ধ</string>
-    <string name="home_app_info_app_update_available_description">পেচ উৎসসমূহে এই এপৰ এটা নতুন সংস্কৰণ সমৰ্থন কৰে। সেই সংস্কৰণলৈ যাবলৈ ইয়াক পুনৰ পেচ কৰক</string>
+    <string name="home_app_info_app_update_available_description">Patch source-বোৰে এই app-টোৰ এটা নতুন version সমৰ্থন কৰে। সেই version-লৈ যাবলৈ ইয়াক পুনৰ patch কৰক</string>
     <string name="home_app_info_newest_supported_version">সৰ্বশেষ সমৰ্থিত</string>
     <string name="home_app_info_version_move">ইনষ্টল কৰা হৈছে %1$s, নতুনকৈ সমৰ্থিত %2$s</string>
     <string name="home_app_info_version_restore">ইনষ্টল কৰা হৈছে %1$s, পেচ কৰা হৈছে %2$s</string>
     <string name="home_app_info_app_deleted_warning">এপটো আনইনষ্টল কৰা হৈছে</string>
-    <string name="home_app_info_app_deleted_description">এই এপটো Morphe-ৰ বাহিৰত আনইনষ্টল কৰা হৈছে। কাৰ্যক্ষমতা পুনৰুদ্ধাৰ কৰিবলৈ ইয়াক পুনৰ পেচ কৰক</string>
-    <string name="home_app_info_not_patched_description">এই এপৰ এটা আনপেচড সংস্কৰণ স্থাপন কৰা হৈছে। Morphe ৰত ইয়াৰ পূৰ্বৰ পেচ ৰেকৰ্ডটো এতিয়াও আছে</string>
+    <string name="home_app_info_app_deleted_description">App-টো এই device-ত আৰু নাই। ইয়াক ঘূৰাই আনিবলৈ পুনৰ patch কৰক</string>
+    <string name="home_app_info_not_patched_description">Patch নথকা এটা version-এ Morphe-এ patch কৰা version-টোৰ ঠাই লৈছে। সেইবোৰ ঘূৰাই আনিবলৈ ইয়াক পুনৰ patch কৰক</string>
     <string name="home_app_info_mount_replaced_description">আন এটা সংস্কৰণে মাউণ্ট কৰা এপটো প্ৰতিস্থাপন কৰিছে, সেয়েহে পেচটো আৰু প্ৰযোজ্য নহয়। পুনৰুদ্ধাৰ কৰিলে পেচ কৰা সংস্কৰণটো ঘূৰাই আনে</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play-এ মাউণ্ট কৰা এপটো আপডেট কৰিছে, সেয়েহে পেচটো আৰু প্ৰযোজ্য নহয়। পুনৰুদ্ধাৰ কৰিলে পেচ কৰা সংস্কৰণটো ঘূৰাই আনে। ইয়াক পেচ কৰি ৰাখিবলৈ Google Play-ত ইয়াৰ অটো-আপডেট বন্ধ কৰক</string>
     <string name="app_links_title">সমৰ্থিত ৱেব লিংকসমূহ</string>
@@ -670,6 +671,8 @@
     <string name="patcher_split_step_finalizing">মিলোৱা APK চূড়ান্ত কৰা হৈছে</string>
     <string name="patcher_conflict_title">পেকেজ সংঘাত</string>
     <string name="patcher_conflict_subtitle">আপুনি বিদ্যমান সংস্কৰণটো আনইনষ্টল কৰিব লাগিব</string>
+    <string name="patcher_conflict_unremovable_subtitle">বিদ্যমান সংস্কৰণটো ইয়াৰ পৰা আনইনষ্টল কৰিব নোৱাৰি</string>
+    <string name="patcher_conflict_permissions_subtitle">অন্যান্য এপ্লিকেচনসমূহে ইয়াৰ ঘোষণা কৰা অনুমতিসমূহ ধৰি ৰাখিছে</string>
     <string name="patcher_conflict_hint">পেচ কৰা এপটোৱে সংস্থাপন কৰা সংস্কৰণতকৈ বেলেগ চাৰ্টিফিকেট ব্যৱহাৰ কৰে। আন-ইনষ্টল কৰিলে এপটোৰ সকলো ডাটা মচি যাব</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s ৰ বাবে নিৰ্মিত, সেয়ে ই ইয়াত আৰম্ভ নহ’বও পাৰে। সেই ডিভাইচত সংস্থাপন কৰিবলৈ ইয়াক সংৰক্ষণ কৰক</string>
@@ -883,7 +886,7 @@
     <string name="settings_appearance_greeting_phrases">অভিবাদনৰ বাক্যাংশ</string>
     <string name="settings_appearance_greeting_phrases_subtitle">এটি সম্ভাষণ বাৰ্তা দেখুৱায়</string>
     <string name="settings_appearance_repatch_notice">পুনৰ-পেচ জাননী</string>
-    <string name="settings_appearance_repatch_notice_description">পেচড এপবোৰ পুনৰ পেচ কৰিব পৰা হ\'লে এটা বেনাৰ দেখুৱায়</string>
+    <string name="settings_appearance_repatch_notice_description">পেচ কৰা এপ্লিকেচনসমূহ আপডেট কৰিব পৰাকৈ এটা বেনাৰ দেখুৱাব</string>
     <string name="settings_appearance_more_apps_card">আৰু অধিক এপ কাৰ্ড</string>
     <string name="settings_appearance_more_apps_card_description">এপবোৰৰ তলত এটা কাৰ্ড দেখুৱায় যিয়ে কমিউনিটি পেচবোৰলৈ লৈ যায়</string>
     <string name="settings_appearance_games_button">গেম্ছ বুটাম</string>
@@ -1112,6 +1115,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Shizuku খোলক</string>
     <string name="installer_hint_generic">ইনষ্টলেচন বিফল হৈছে। পুনৰ চেষ্টা কৰক বা অন্য ইনষ্টলাৰত পৰিৱৰ্তন কৰক</string>
     <string name="installer_hint_conflict">এই পেকেজ নামৰ আন এটা এপ ইতিমধ্যে ইনষ্টল কৰা হৈছে। আগবাঢ়ি যোৱাৰ আগতে ইয়াক আনইনষ্টল কৰক</string>
+    <string name="installer_hint_conflict_system">এই পেকেজ নামটোৰ সৈতে এটা চিষ্টেম এপ ইনস্টল কৰা হৈছে, আৰু চিষ্টেম এপসমূহ আনইনষ্টল কৰিব নোৱাৰি। ইয়াক ইয়াৰ নিজস্ব পেকেজ নামৰ অধীনত পেচ কৰক, অথবা ৰুটৰ সহায়ত মাউণ্ট কৰক</string>
+    <string name="installer_hint_conflict_elsewhere">এই এপৰ এটা পৃথককৈ স্বাক্ষৰিত কপি অন্য প্ৰফাইলত ইনস্টল কৰা হৈছে, যেনে কামৰ প্ৰফাইল বা ব্যক্তিগত স্থান। ই এনেকুৱা এটা এপো হ\'ব পাৰে যিটো ইয়াৰ ডাটা ৰাখি আনইনষ্টল কৰা হৈছে। আগবাঢ়িবলৈ সেই কপিটো আঁতৰাওক</string>
+    <string name="installer_hint_conflict_permissions">এই এপসমূহৰ সৈতে অনুমতিসমূহ ভাগ-বতৰা কৰা হৈছে আৰু সেইবোৰ পৃথককৈ স্বাক্ষৰিত: %s। সেইবোৰ আনইনষ্টল কৰক, অথবা এই এপটো ইয়াৰ নিজস্ব পেকেজ নামৰ অধীনত পেচ কৰক</string>
+    <string name="installer_hint_conflict_permissions_unremovable">এই এপ্‌সমূহৰ এই এপটোৰ সৈতে পাৰমিছনসমূহ ভাগ কৰা হৈছে আৰু সেইবোৰ ভিন্নকৈ ছাইন কৰা হৈছে: %s। কিছুমান এপ ইয়াৰ পৰা আনইনষ্টল কৰিব নোৱাৰি, সেয়েহে এই এপটোক ইয়াৰ নিজস্ব পেকেজ নেমৰ অধীনত পেচ কৰক</string>
     <string name="installer_confirm_notification_title">ইনষ্টলেচনটো নিশ্চিত কৰক</string>
     <string name="installer_confirm_notification_text">পেচ কৰা এপটোৰ ইনষ্টলেচন সম্পূৰ্ণ কৰিবলৈ টেপ কৰক</string>
     <string name="installer_external_launched">%s খোলা হৈছে…</string>

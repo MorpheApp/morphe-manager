@@ -18,6 +18,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_source_updates_title">பேட்ச் புதுப்பிப்புகள் கிடைக்கின்றன</string>
     <string name="home_source_updates_subtitle">அவற்றை பதிவிறக்கத் தட்டவும்</string>
+    <string name="home_repatch_available_subtitle">புதிய பேட்ச்கள் அல்லது ஆப் பதிப்புகள்</string>
+    <string name="home_repatch_available_add_subtitle">வரிசையில் சேர்க்கத் தட்டவும்</string>
     <!-- Orders every sortable list offers -->
     <string name="list_sort_manual">கைமுறை</string>
     <string name="list_sort_name_asc">பெயர் (A–Z)</string>
@@ -81,6 +83,7 @@
     <!-- %1$s is the app name, %2$s the version of the unpatched app installed on the device, such as v21.18.164 -->
     <string name="home_apk_availability_newer_original">இந்த சாதனத்தில் உள்ள அசல் %1$s பதிப்பு %2$s ஆகும், இது பேட்ச்கள் ஆதரவை விடப் புதியது</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="home_app_info_install_unverified">இது Morphe பேட்ச் செய்த பில்ட் என்பதை உறுதிப்படுத்த முடியவில்லை. அதன் செயல்பாடுகளை மீண்டும் கொண்டுவர மீண்டும் பேட்ச் செய்யவும் அல்லது சேமிக்கப்பட்ட APK-வை மீண்டும் நிறுவவும்</string>
     <!-- Home Screen - Dialog 2: Download Instructions -->
     <string name="home_download_instructions_step2_apkcube">இணையப் பக்கத்தை கீழே நகர்த்தி, பதிப்பு &lt;b&gt;%s&lt;/b&gt;-ஐத் தேர்ந்தெடுத்து அழுத்தவும்</string>
     <string name="home_download_instructions_step2_github">வெளியீடு &lt;b&gt;%s&lt;/b&gt;-ன் &lt;b&gt;Assets&lt;/b&gt; பிரிவில், &lt;b&gt;.apk&lt;/b&gt; என முடியும் கோப்பை அழுத்தவும்</string>
@@ -136,6 +139,10 @@
     <string name="batch_queue_keep">தக்கவை</string>
     <!-- Home Screen - App Info Screen -->
     <string name="home_app_info_install_type_root">ரூட் நிறுவல்</string>
+    <string name="home_app_info_patch_update_available_description">இந்த பதிப்பிற்கு புதிய பேட்ச்கள் வந்துள்ளன. சமீபத்திய திருத்தங்களைப் பெற மீண்டும் பேட்ச் செய்யவும்</string>
+    <string name="home_app_info_app_update_available_description">பேட்ச் ஆதாரங்கள் இந்த செயலியின் புதிய பதிப்பை ஆதரிக்கின்றன. அதற்கு மாற மீண்டும் பேட்ச் செய்யவும்</string>
+    <string name="home_app_info_app_deleted_description">இந்த செயலி இனி இந்த சாதனத்தில் இல்லை. அதை மீண்டும் கொண்டுவர மீண்டும் பேட்ச் செய்யவும்</string>
+    <string name="home_app_info_not_patched_description">Morphe பேட்ச் செய்த பதிப்பிற்கு பதிலாக பேட்ச்கள் இல்லாத ஒரு பதிப்பு வந்துள்ளது. அவற்றை மீண்டும் கொண்டுவர மீண்டும் பேட்ச் செய்யவும்</string>
     <string name="app_links_disable_all_in_progress">இணைப்புகளை முடக்குகிறது…</string>
     <string name="app_links_disable_success">செயலி இணைப்புகள் முடக்கப்பட்டது</string>
     <string name="app_links_disable_failed">செயலி இணைப்புகளை முடக்க முடியவில்லை</string>
@@ -157,6 +164,8 @@
     <!-- Fastest read or write rate reached while patching, in data per second -->
     <!-- Value of "Libraries": the libraries this device cannot use were dropped from the patched APK -->
     <!-- Value of "Libraries": every library was left in the patched APK -->
+    <string name="patcher_conflict_unremovable_subtitle">தற்போதைய பதிப்பை இங்கிருந்து அகற்ற முடியாது</string>
+    <string name="patcher_conflict_permissions_subtitle">மற்ற செயலிகள் அது அறிவித்த அனுமதிகளைக் கொண்டுள்ளன</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">இது %s காக உருவாக்கப்பட்டது, எனவே இங்கே தொடங்காமல் இருக்கலாம். அந்த சாதனத்தில் நிறுவுவதற்கு இதைச் சேமிக்கவும்</string>
     <!-- Patcher Screen - Patcher Steps -->
@@ -205,6 +214,7 @@
     <!-- Settings - Appearance Tab - Interface Scale -->
     <!-- Settings - Appearance Tab - Screens Section -->
     <string name="settings_appearance_screens">திரைகள்</string>
+    <string name="settings_appearance_repatch_notice_description">பேட்ச் செய்யப்பட்ட ஆப்-களைப் புதுப்பிக்க முடியும் போது ஒரு பேனரைக் காண்பிக்கும்</string>
     <string name="settings_appearance_games_button">விளையாட்டுகள் பொத்தான்</string>
     <string name="settings_appearance_games_button_description">பேட்ச் செய்யும் போதும் மற்றும் முடிவின் போதும் மினி-விளையாட்டுகளுக்கான பொத்தானைக் காட்டுகிறது</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
@@ -242,6 +252,10 @@
     <string name="installer_root_description">ரூட் மூலம் அமைதியாக நிறுவுகிறது</string>
     <string name="installer_mount_warning_install">பேட்ச் பயன்முறை ரூட் மவுண்டிற்கு அமைக்கப்பட்டுள்ளது. இந்த சேமிக்கப்பட்ட ஆப் மவுண்ட் மூலம் நிறுவப்படவில்லை</string>
     <string name="mount_stock_mismatch_message">நிறுவப்பட்ட ஆப் அசல் ஆப் இல்லை. அசல் APK-வை தேர்வு செய்யவும் அல்லது ஸ்டாக் பதிப்பை மீண்டும் நிறுவவும், பிறகு மீண்டும் Mount செய்ய முயற்சிக்கவும்</string>
+    <string name="installer_hint_conflict_system">இந்த தொகுப்பு பெயருடன் ஒரு கணினி செயலி நிறுவப்பட்டுள்ளது, மேலும் கணினி செயலிகளை அகற்ற முடியாது. அதன் சொந்த தொகுப்பு பெயரின் கீழ் அதை பேட்ச் செய்யவும், அல்லது ரூட் மூலம் மவுண்ட் செய்யவும்</string>
+    <string name="installer_hint_conflict_elsewhere">இந்த செயலியின் வேறு கையொப்பம் கொண்ட நகல், வேலை சுயவிவரம் அல்லது தனிப்பட்ட இடம் போன்ற மற்றொரு சுயவிவரத்தில் நிறுவப்பட்டுள்ளது. தரவுகள் தக்கவைக்கப்பட்டு அகற்றப்பட்ட ஒன்றாகவும் இருக்கலாம். தொடர அந்த நகலை நீக்கவும்</string>
+    <string name="installer_hint_conflict_permissions">இந்த செயலிகளுடன் அனுமதிகளைப் பகிர்ந்து கொள்கின்றன மற்றும் அவை வேறுவிதமாக கையொப்பமிடப்பட்டுள்ளன: %s. அவற்றை அகற்றவும், அல்லது இந்த செயலியை அதன் சொந்த தொகுப்பு பெயரின் கீழ் பேட்ச் செய்யவும்</string>
+    <string name="installer_hint_conflict_permissions_unremovable">இந்த செயலிகள் இந்த செயலியுடன் அனுமதிகளைப் பகிர்ந்து கொள்கின்றன மற்றும் அவை வேறுவிதமாக கையொப்பமிடப்பட்டுள்ளன: %s. சிலவற்றை இங்கிருந்து அகற்ற முடியாது, எனவே இந்த செயலியை அதன் சொந்த தொகுப்பு பெயரின் கீழ் பேட்ச் செய்யவும்</string>
     <string name="settings_section_patch_mode">பேட்ச் பயன்முறை</string>
     <string name="settings_patch_mode_ask">ஒவ்வொரு முறையும் கேட்கவும்</string>
     <string name="settings_patch_mode_ask_description">ஒவ்வொரு ஆப்பையும் பேட்ச் செய்வதற்கு முன்னால், அதை ரூட் மவுண்ட் அல்லது நிலையான நிறுவலுக்கு பேட்ச் செய்ய வேண்டுமா என்று கேட்கும்</string>

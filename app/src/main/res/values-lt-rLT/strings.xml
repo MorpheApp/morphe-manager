@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Jis buvo praleistas, kad programa galėtų paleisti. Palieskite, kad peržiūrėtumėte</string>
     <string name="home_source_updates_title">Prieinami pataisos atnaujinimai</string>
     <string name="home_source_updates_subtitle">Bakstelėkite, kad juos atsisiųstytumėte</string>
-    <string name="home_repatch_available_subtitle">Palieskite, kad į eilę įtrauktumėte visus</string>
+    <string name="home_repatch_available_subtitle">Nauji pataisai arba programėlės versijos</string>
+    <string name="home_repatch_available_add_subtitle">Bakstelėkite, kad pridėtumėte į eilę</string>
     <string name="home_update_error">Nepavyko atnaujinti</string>
     <string name="home_update_error_subtitle">Atnaujinant šaltinius kažkas nepavyko</string>
     <string name="home_updating_sources">Atnaujinami šaltiniai…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Nepavyko patikrinti įdiegtos programos parašo, todėl ji gali būti jau pataisyta</string>
     <string name="home_unverified">Nepatikrinta</string>
     <string name="home_install_verification_pending">Tikrinamas diegimas…</string>
-    <string name="home_app_info_install_unverified">„Morphe“ negali patvirtinti, kad įdiegta programa yra ta kompiliacija, kurią jis pataisė. Pataisykite ją iš naujo arba įdiekite iš išsaugoto APK, kad atkurtumėte jos veiksmus</string>
+    <string name="home_app_info_install_unverified">Morphe negali patvirtinti, kad tai yra versija, kurią ji modifikavo. Modifikuokite ją dar kartą arba išnaujai įdiegkite išsaugotą APK, kad grąžintumėte jos funkcijas</string>
     <string name="home_app_info_no_saved_apk">Nėra išsaugoto APK. Siekiant pataisyti, reikės dar karta pasirinkti APK failą</string>
     <string name="home_version_requires_android">Privaloma Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Nesuportuota ant sio įrenginio</string>
@@ -567,15 +568,15 @@ Norint gauti geriausią rezultatą, ši programa rekomenduoja pataisyti &lt;b&gt
     <string name="home_app_info_install_type_root_play_store">Root Play Store diegimas</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store diegimas</string>
     <string name="home_app_info_patch_update_available">Pataisos atnaujinimas prieinamas</string>
-    <string name="home_app_info_patch_update_available_description">A naujesnė pataisų versija. Iš naujo pataisykite programą, kad gautumėte naujausius patobulinimus ir pataisas</string>
+    <string name="home_app_info_patch_update_available_description">Šiai versijai pasirodė naujesni pataisai. Modifikuokite ją dar kartą, kad gautumėte naujausius ištaisymus</string>
     <string name="home_app_info_app_update_available">Yra programos naujinimas</string>
-    <string name="home_app_info_app_update_available_description">Pataisų šaltiniai palaiko naujesnę šios programos versiją. Pataisykite ją iš naujo, kad pereitumėte prie tos versijos</string>
+    <string name="home_app_info_app_update_available_description">Pataisų šaltiniai palaiko naujesnį šios programėlės versiją. Modifikuokite ją dar kartą, kad perėitumėte prie jos</string>
     <string name="home_app_info_newest_supported_version">Naujausia palaikoma</string>
     <string name="home_app_info_version_move">Įdiegta %1$s, naujausia palaikoma %2$s</string>
     <string name="home_app_info_version_restore">Įdiegta %1$s, pataisyta %2$s</string>
     <string name="home_app_info_app_deleted_warning">Programėlė buvo pašalinta</string>
-    <string name="home_app_info_app_deleted_description">Ši programa buvo pašalinta ne per Morphe. Pataisykite ją iš naujo, kad atkurtumėte funkcionalumą</string>
-    <string name="home_app_info_not_patched_description">Įdiegta nepataisyta šios programos versija. „Morphe“ vis dar turi ankstesnį jos pataisymo įrašą</string>
+    <string name="home_app_info_app_deleted_description">Programėlės nebeyra šiame įrenginyje. Modifikuokite ją dar kartą, kad grąžintumėte ją</string>
+    <string name="home_app_info_not_patched_description">Versija be pataisų pakeitė versiją, kurią modifikavo Morphe. Modifikuokite ją dar kartą, kad grąžintumėte juos</string>
     <string name="home_app_info_mount_replaced_description">Kita versija pakeitė prijungtą programėlę, todėl pataisa nebepritaikoma. Atkūrimas grąžina pataisytą versiją</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">„Google Play“ atnaujino prijungtą programą, todėl pataisa nebepritaikoma. Atkūrimas grąžina pataisytą versiją. Kad ji išliktų pataisyta, „Google Play“ programoje išjunkite automatinį atnaujinimą.</string>
     <string name="app_links_title">Palaikomos žiniatinklio nuorodos</string>
@@ -670,6 +671,8 @@ Norint gauti geriausią rezultatą, ši programa rekomenduoja pataisyti &lt;b&gt
     <string name="patcher_split_step_finalizing">Baigiamas sulietas APK failas</string>
     <string name="patcher_conflict_title">Paketų konfliktas</string>
     <string name="patcher_conflict_subtitle">Jums reikia išdiegti egzistuoja versija</string>
+    <string name="patcher_conflict_unremovable_subtitle">Esamos versijos galima pašalinti iš čia</string>
+    <string name="patcher_conflict_permissions_subtitle">Kitos programėlės turi deklaruotų leidimų</string>
     <string name="patcher_conflict_hint">Pataisyta programa naudoja kitą sertifikatą nei įdiegta versija. Pašalinus bus ištrinti visi programos duomenys</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Sukurta %s, todėl čia gali neprisileisti. Išsaugokite, kad įdiegtumėte tame įrenginyje</string>
@@ -883,7 +886,7 @@ Pašalinus bus visam laikui ištrinti visi programos duomenys."</string>
     <string name="settings_appearance_greeting_phrases">Pasveikinimo frazės</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Rodo pasisveikinimo žinutę</string>
     <string name="settings_appearance_repatch_notice">Pakartotinio pataisymo pranešimas</string>
-    <string name="settings_appearance_repatch_notice_description">Rodo pranešimą, kai pataisytas programas galima pataisyti iš naujo</string>
+    <string name="settings_appearance_repatch_notice_description">Rodo pranešimą, kai pataisytas programėles galima atnaujinti</string>
     <string name="settings_appearance_more_apps_card">„Daugiau programų“ kortelė</string>
     <string name="settings_appearance_more_apps_card_description">Rodo kortelę po programėlėmis, vedančią į bendruomenės pataisymus</string>
     <string name="settings_appearance_games_button">Žaidimų mygtukas</string>
@@ -1112,6 +1115,10 @@ Vaizdų matmenys turi būti tokie:
     <string name="installer_action_open_shizuku">Atidaryti „Shizuku“</string>
     <string name="installer_hint_generic">Diegimas nepavyko. Bandykite dar kartą arba pasirinkite kitą diegimo įrankį</string>
     <string name="installer_hint_conflict">Jau įdiegta kita programa tokiu paketo pavadinimu. Prieš tęsdami pašalinkite ją</string>
+    <string name="installer_hint_conflict_system">Įdengta sisteminė programėlė su šiuo paketo pavadimu, o sisteminių programėlių pašalinti negalima. Patikslinkite ją naudojant unikalią paketo pavadinimą arba įmontuokite ją naudojant root teisėmis</string>
+    <string name="installer_hint_conflict_elsewhere">Kito profilio, pavyzdžiui, darbo profilio ar privačios erdvės, įdengta šios programėlės kopija su kitu parašu. Tai taip pat gali būti programėlė, kuri buvo pašalinta, bet jos duomenys išsaugoti. Norėdami tęsti, pašalinkite tą kopiją</string>
+    <string name="installer_hint_conflict_permissions">Šios programėlės dalijasi leidimais su šia programėle ir turi skirtingus parašus: %s. Pašalinkite jas arba patikslinkite šią programėlę naudojant unikalią paketo pavadinimą</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Šios programėlės dalijasi leidimais su šia programėle ir yra pasirašytos kitaip: %s. Kai kurių čia pašalinti neįmanoma, todėl modifikuokite šią programėlę naudodami jai skirtą paketo pavadinimą</string>
     <string name="installer_confirm_notification_title">Patvirtinkite diegimą</string>
     <string name="installer_confirm_notification_text">Palieskite, kad užbaigtumėte pataisytos programos diegimą</string>
     <string name="installer_external_launched">Atidaroma %s…</string>

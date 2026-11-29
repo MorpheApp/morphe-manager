@@ -10,7 +10,7 @@
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">Telewizor</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
-    <string name="form_factor_mobile">Telefonowy</string>
+    <string name="form_factor_mobile">Telefon</string>
     <string name="form_factor_automotive">Samochód</string>
     <string name="home_no_patches_available">Brak dostępnych modyfikacji</string>
     <string name="home_app_hide_title">Ukryć tę aplikację?</string>
@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Zostało pominięte, aby aplikacja mogła się uruchomić. Dotknij, aby sprawdzić</string>
     <string name="home_source_updates_title">Dostępne są aktualizacje modyfikacji</string>
     <string name="home_source_updates_subtitle">Dotknij, aby je pobrać</string>
-    <string name="home_repatch_available_subtitle">Dotknij, aby zakolejkować wszystkie</string>
+    <string name="home_repatch_available_subtitle">Nowe patche lub wersje aplikacji</string>
+    <string name="home_repatch_available_add_subtitle">Stuknij, aby dodać do kolejki</string>
     <string name="home_update_error">Błąd aktualizacji</string>
     <string name="home_update_error_subtitle">Coś poszło nie tak podczas aktualizacji źródeł</string>
     <string name="home_updating_sources">Aktualizowanie źródeł…</string>
@@ -497,7 +498,7 @@ Aby uzyskać najlepszy efekt, zalecamy zmodyfikowanie &lt;b&gt;pełnego pliku AP
     <string name="batch_patch_progress_counter">Modyfikowanie %1$s z %2$s</string>
     <string name="batch_patch_summary">%1$s zmodyfikowano, %2$s nie powiodło się, %3$s pominięto</string>
     <string name="batch_patch_saved_hint">Zmodyfikowane pliki APK zostały zapisane. Zainstaluj je teraz lub później z ekranu głównego</string>
-    <string name="batch_patch_not_kept_hint">Zmodyfikowane pliki APK nie są przechowywane. Zainstaluj je lub wyeksportuj przed zamknięciem tego ekranu</string>
+    <string name="batch_patch_not_kept_hint">Zmodyfikowane pliki APK nie są zachowywane. Zainstaluj je lub wyeksportuj przed zamknięciem tego ekranu</string>
     <string name="batch_patch_multiple_sources">Niektóre aplikacje łączą modyfikacje z więcej niż jednego źródła, co może powodować konflikty</string>
     <string name="batch_patch_needs_apk">Brak dostępnego pliku APK, dołącz plik</string>
     <string name="batch_patch_wrong_package">Dołączony plik należy do %s</string>
@@ -512,7 +513,7 @@ Aby uzyskać najlepszy efekt, zalecamy zmodyfikowanie &lt;b&gt;pełnego pliku AP
     <string name="batch_patch_apk_selected">Wybrano plik APK</string>
     <string name="batch_patch_auto_download_stopped">Zatrzymano automatyczne pobieranie plików APK</string>
     <string name="batch_patch_auto_download_stop">Zatrzymaj pobieranie</string>
-    <string name="batch_patch_auto_download_kept">Pliku APK pobranego dla %s nie można było użyć, dlatego zachowano poprzedni</string>
+    <string name="batch_patch_auto_download_kept">Nie udało się użyć pliku APK pobranego dla %s, więc zachowano poprzedni</string>
     <string name="batch_patch_edit_patches">Wybierz modyfikacje</string>
     <string name="batch_patch_state_no_apk">Brak pliku APK</string>
     <string name="batch_patch_state_no_patches">Brak modyfikacji</string>
@@ -527,7 +528,7 @@ Aby uzyskać najlepszy efekt, zalecamy zmodyfikowanie &lt;b&gt;pełnego pliku AP
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">Start</string>
     <string name="batch_patch_stop_title">Zatrzymać modyfikowanie grupowe?</string>
-    <string name="batch_patch_stop_description">Aktualna aplikacja i reszta kolejki zostaną anulowane</string>
+    <string name="batch_patch_stop_description">Bieżąca aplikacja i reszta kolejki zostaną anulowane</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">Zainstaluj wszystkie</string>
     <string name="batch_patch_install_failed">Instalacja nie powiodła się</string>
@@ -538,7 +539,7 @@ Aby uzyskać najlepszy efekt, zalecamy zmodyfikowanie &lt;b&gt;pełnego pliku AP
     <string name="batch_queue_clear_title">Wyczyścić kolejkę?</string>
     <string name="batch_queue_clear_description">Wszystkie aplikacje zostaną usunięte z kolejki</string>
     <string name="batch_queue_keep_title">Zachować kolejkę?</string>
-    <string name="batch_queue_keep_description">Kolejka czeka na ekranie głównym, aż ją uruchomisz</string>
+    <string name="batch_queue_keep_description">Kolejka czeka na ekranie głównym, dopóki jej nie uruchomisz</string>
     <string name="batch_queue_keep">Zachowaj</string>
     <string name="shortcut_repatch_short">Zmodyfikuj ponownie</string>
     <string name="shortcut_repatch_long">Zmodyfikuj ponownie nieaktualne aplikacje</string>
@@ -568,15 +569,15 @@ Aby uzyskać najlepszy efekt, zalecamy zmodyfikowanie &lt;b&gt;pełnego pliku AP
     <string name="home_app_info_install_type_root_play_store">Instalacja root ze Sklepu Play</string>
     <string name="home_app_info_install_type_shizuku_play_store">Instalacja Shizuku ze Sklepu Play</string>
     <string name="home_app_info_patch_update_available">Dostępna aktualizacja modyfikacji</string>
-    <string name="home_app_info_patch_update_available_description">Dostępna jest nowsza wersja modyfikacji. Zmodyfikuj aplikację ponownie, aby otrzymać najnowsze ulepszenia i poprawki</string>
+    <string name="home_app_info_patch_update_available_description">Dostępne są nowsze modyfikacje dla tej wersji. Zmodyfikuj ją ponownie, aby otrzymać najnowsze poprawki</string>
     <string name="home_app_info_app_update_available">Dostępna aktualizacja aplikacji</string>
     <string name="home_app_info_app_update_available_description">Źródła modyfikacji obsługują nowszą wersję tej aplikacji. Zmodyfikuj ją ponownie, aby zaktualizować</string>
     <string name="home_app_info_newest_supported_version">Najnowsza obsługiwana</string>
     <string name="home_app_info_version_move">Zainstalowana %1$s, najnowsza obsługiwana %2$s</string>
     <string name="home_app_info_version_restore">Zainstalowano %1$s, zmodyfikowano %2$s</string>
     <string name="home_app_info_app_deleted_warning">Aplikacja została odinstalowana</string>
-    <string name="home_app_info_app_deleted_description">Ta aplikacja została odinstalowana poza Morphe. Zmodyfikuj ją ponownie, aby przywrócić jej funkcjonalność</string>
-    <string name="home_app_info_not_patched_description">Zainstalowano niezmodyfikowaną wersję tej aplikacji. Morphe wciąż posiada zapis jej poprzedniej modyfikacji</string>
+    <string name="home_app_info_app_deleted_description">Aplikacja nie znajduje się już na tym urządzeniu. Zmodyfikuj ją ponownie, aby ją przywrócić</string>
+    <string name="home_app_info_not_patched_description">Wersja bez patchy zastąpiła tę, którą Morphe spatchował. Spatchuj ją ponownie, aby je przywrócić</string>
     <string name="home_app_info_mount_replaced_description">Inna wersja zastąpiła zamontowaną aplikację, dlatego modyfikacja przestała działać. Użycie opcji Przywróć przywraca zmodyfikowaną wersję</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Sklep Play zaktualizował zamontowaną aplikację, dlatego modyfikacja przestała działać. Użycie opcji Przywróć przywraca zmodyfikowaną wersję. Wyłącz dla niej automatyczne aktualizacje w Sklepie Play, aby zachować modyfikację</string>
     <string name="app_links_title">Obsługiwane linki internetowe</string>
@@ -671,9 +672,11 @@ Aby uzyskać najlepszy efekt, zalecamy zmodyfikowanie &lt;b&gt;pełnego pliku AP
     <string name="patcher_split_step_finalizing">Finalizowanie scalonego pliku APK</string>
     <string name="patcher_conflict_title">Konflikt pakietów</string>
     <string name="patcher_conflict_subtitle">Musisz odinstalować obecną wersję</string>
+    <string name="patcher_conflict_unremovable_subtitle">Istniejącej wersji nie można odinstalować z tego miejsca</string>
+    <string name="patcher_conflict_permissions_subtitle">Inne aplikacje korzystają z deklarowanych przez nią uprawnień</string>
     <string name="patcher_conflict_hint">Zmodyfikowana aplikacja używa innego certyfikatu niż zainstalowana wersja. Odinstalowanie wyczyści wszystkie dane aplikacji</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
-    <string name="patcher_built_for_other_device">Zbudowano dla %s, więc może nie uruchomić się tutaj. Zapisz plik, aby zainstalować go na tym urządzeniu</string>
+    <string name="patcher_built_for_other_device">Zbudowano dla %s, więc aplikacja może się tu nie uruchomić. Zapisz ją, aby zainstalować na tamtym urządzeniu</string>
     <string name="patcher_installed_conflict_title">Wymagane odinstalowanie</string>
     <string name="patcher_installed_conflict_body">"Morphe podpisuje zmodyfikowane aplikacje własnym certyfikatem, który różni się od oryginalnego. Android wymaga usunięcia istniejącej wersji, zanim będzie można zainstalować zmodyfikowaną aplikację.
 
@@ -884,7 +887,7 @@ Odinstalowanie bezpowrotnie usunie wszystkie dane aplikacji"</string>
     <string name="settings_appearance_greeting_phrases">Powitania</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Wyświetla wiadomość powitalną</string>
     <string name="settings_appearance_repatch_notice">Powiadomienie o ponownym modyfikowaniu</string>
-    <string name="settings_appearance_repatch_notice_description">Wyświetla baner, gdy można ponownie zmodyfikować aplikacje</string>
+    <string name="settings_appearance_repatch_notice_description">Wyświetla baner, gdy zmodyfikowane aplikacje mogą zostać zaktualizowane</string>
     <string name="settings_appearance_more_apps_card">Karta \"Więcej aplikacji\"</string>
     <string name="settings_appearance_more_apps_card_description">Wyświetla kartę pod listą aplikacji, prowadzącą do modyfikacji społeczności</string>
     <string name="settings_appearance_games_button">Przycisk gier</string>
@@ -1113,6 +1116,10 @@ Wymagane są następujące wymiary obrazów:
     <string name="installer_action_open_shizuku">Otwórz Shizuku</string>
     <string name="installer_hint_generic">Instalacja nie powiodła się. Spróbuj ponownie lub wybierz inny instalator</string>
     <string name="installer_hint_conflict">Inna aplikacja o tej samej nazwie pakietu jest już zainstalowana. Odinstaluj ją, aby kontynuować</string>
+    <string name="installer_hint_conflict_system">Zainstalowana jest aplikacja systemowa o tej nazwie pakietu, a aplikacji systemowych nie można odinstalować. Zmodyfikuj ją pod własną nazwą pakietu lub zamontuj z uprawnieniami root</string>
+    <string name="installer_hint_conflict_elsewhere">Kopia tej aplikacji z innym podpisem jest zainstalowana na innym profilu, np. służbowym lub w przestrzeni prywatnej. Może to być też wersja odinstalowana z zachowaniem danych. Usuń tę kopię, aby kontynuować</string>
+    <string name="installer_hint_conflict_permissions">Te aplikacje współdzielą uprawnienia z tą aplikacją i mają inny podpis: %s. Odinstaluj je lub zmodyfikuj tę aplikację pod własną nazwą pakietu</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Te aplikacje współdzielą uprawnienia z tą aplikacją i mają inny podpis: %s. Części z nich nie można odinstalować z tego miejsca, więc zmodyfikuj tę aplikację pod własną nazwą pakietu</string>
     <string name="installer_confirm_notification_title">Potwierdź instalację</string>
     <string name="installer_confirm_notification_text">Dotknij, aby dokończyć instalację zmodyfikowanej aplikacji</string>
     <string name="installer_external_launched">Otwieranie %s…</string>
@@ -1259,7 +1266,7 @@ Wymagane są następujące wymiary obrazów:
     <string name="settings_system_apks_delete_all_confirm">Spowoduje to trwałe usunięcie zapisanych plików APK</string>
     <string name="settings_system_apks_delete_selected_title">Usunąć wybrane pliki APK?</string>
     <string name="settings_system_apks_delete_selected_confirm">Spowoduje to trwałe usunięcie wybranych plików APK</string>
-    <string name="settings_system_apks_deleted_all">Pliki APK zostały usunięte</string>
+    <string name="settings_system_apks_deleted_all">Usunięto pliki APK</string>
     <string name="settings_system_apks_delete_failed">Nie udało się usunąć niektórych plików APK</string>
     <string name="settings_system_apks_export_zip_success">Wyeksportowano wybrane pliki APK</string>
     <string name="settings_system_apks_export_zip_failed">Nie udało się wyeksportować wybranych plików APK</string>
@@ -1282,8 +1289,8 @@ Wymagane są następujące wymiary obrazów:
     <string name="settings_system_storage_temporary_title">Pliki tymczasowe</string>
     <string name="settings_system_storage_temporary_description">Pliki robocze tworzone podczas modyfikowania</string>
     <string name="settings_system_storage_clear_all">Wyczyść całą pamięć podręczną</string>
-    <string name="settings_system_storage_clear_all_description">Każda z wymienionych powyżej pamięci podręcznych</string>
-    <string name="settings_system_storage_clear_all_confirm">Każda z powyższych pamięci podręcznych zostanie wyczyszczona. Oryginalne i zmodyfikowane pliki APK zostaną zachowane</string>
+    <string name="settings_system_storage_clear_all_description">Cała pamięć podręczna wymieniona powyżej</string>
+    <string name="settings_system_storage_clear_all_confirm">Cała powyższa pamięć podręczna zostanie wyczyszczona. Oryginalne i zmodyfikowane pliki APK zostaną zachowane</string>
     <string name="settings_system_storage_cleared">Zwolniono %s</string>
     <string name="settings_system_storage_patch_running_warning">Trwa modyfikowanie, które korzysta z tych plików. Wyczyszczenie ich teraz spowoduje błąd</string>
     <string name="settings_system_storage_clear_anyway">Wyczyść mimo to</string>
@@ -1291,14 +1298,14 @@ Wymagane są następujące wymiary obrazów:
     <string name="settings_system_storage_open_app_info_title">Otwórz ustawienia pamięci aplikacji w Androidzie</string>
     <string name="settings_system_storage_open_app_info_description">Zarządzaj wszystkimi danymi Morphe lub usuń je przez ustawienia systemowe</string>
     <string name="settings_system_save_original_apks_title">Zachowaj oryginalne pliki APK</string>
-    <string name="settings_system_save_original_apks_description">Ponownie użyj oryginalnego pliku APK podczas ponownego modyfikowania, bez konieczności ponownego wskazywania pliku</string>
+    <string name="settings_system_save_original_apks_description">Używa oryginalnego pliku APK przy kolejnym modyfikowaniu, bez konieczności ponownego wybierania pliku</string>
     <string name="settings_system_save_patched_apks_title">Zachowaj zmodyfikowane pliki APK</string>
-    <string name="settings_system_save_patched_apks_description">Zachowaj kopię, aby móc ją wyeksportować lub zainstalować ponownie w późniejszym terminie</string>
+    <string name="settings_system_save_patched_apks_description">Zachowuje kopię do późniejszego eksportu lub ponownej instalacji</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">Zmodyfikowane pliki APK</string>
     <string name="settings_system_patched_apks_empty">Brak zapisanych plików APK</string>
     <string name="settings_system_patched_apks_delete_title">Usunąć zmodyfikowany plik APK?</string>
-    <string name="settings_system_patched_apks_deleted">Zmodyfikowany plik APK został usunięty</string>
+    <string name="settings_system_patched_apks_deleted">Usunięto zmodyfikowany plik APK</string>
     <string name="settings_system_patched_apks_delete_all_title">Usunąć wszystkie zmodyfikowane pliki APK?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">Oryginalne pliki APK</string>

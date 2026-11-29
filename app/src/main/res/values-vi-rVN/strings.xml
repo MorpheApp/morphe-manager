@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Nguồn này đã bị bỏ qua để ứng dụng có thể khởi động. Nhấn để xem lại</string>
     <string name="home_source_updates_title">Đã có các bản cập nhật vá lỗi</string>
     <string name="home_source_updates_subtitle">Nhấn để tải chúng xuống</string>
-    <string name="home_repatch_available_subtitle">Nhấn để xếp tất cả vào hàng đợi</string>
+    <string name="home_repatch_available_subtitle">Các bản vá hoặc phiên bản ứng dụng mới</string>
+    <string name="home_repatch_available_add_subtitle">Nhấn để thêm vào hàng chờ</string>
     <string name="home_update_error">Không thể cập nhật</string>
     <string name="home_update_error_subtitle">Đã xảy ra lỗi trong khi cập nhật nguồn</string>
     <string name="home_updating_sources">Đang cập nhật nguồn…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Không thể xác minh chữ ký của ứng dụng đã cài đặt, vì vậy ứng dụng có thể đã được vá</string>
     <string name="home_unverified">Chưa xác minh</string>
     <string name="home_install_verification_pending">Đang kiểm tra cài đặt…</string>
-    <string name="home_app_info_install_unverified">Morphe không thể xác nhận rằng ứng dụng đã cài là bản được vá bởi Morphe. Hãy vá lại hoặc cài đặt lại từ APK đã lưu để khôi phục những gì đã vá</string>
+    <string name="home_app_info_install_unverified">Morphe không thể xác nhận đây là bản build mà nó đã vá. Hãy vá lại hoặc cài đặt lại APK đã lưu để khôi phục các tính năng của nó</string>
     <string name="home_app_info_no_saved_apk">Chưa lưu APK nào. Bạn sẽ phải chọn lại APK khi vá</string>
     <string name="home_version_requires_android">Yêu cầu Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Không hỗ trợ trên thiết bị này</string>
@@ -567,15 +568,15 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="home_app_info_install_type_root_play_store">Cài đặt từ Cửa hàng Play (Root)</string>
     <string name="home_app_info_install_type_shizuku_play_store">Cài đặt từ Cửa hàng Play (Shizuku)</string>
     <string name="home_app_info_patch_update_available"> Đã có bản vá mới</string>
-    <string name="home_app_info_patch_update_available_description">Đã có bản vá mới. Hãy vá lại ứng dụng để áp dụng các cải tiến và bản sửa lỗi mới nhất</string>
+    <string name="home_app_info_patch_update_available_description">Đã có các bản vá mới hơn cho phiên bản này. Hãy vá lại để nhận các bản sửa lỗi mới nhất</string>
     <string name="home_app_info_app_update_available">Có bản cập nhật ứng dụng</string>
-    <string name="home_app_info_app_update_available_description">Các nguồn bản vá hỗ trợ phiên bản mới hơn của ứng dụng này. Hãy vá lại để chuyển sang phiên bản đó.</string>
+    <string name="home_app_info_app_update_available_description">Các nguồn bản vá hỗ trợ phiên bản mới hơn của ứng dụng này. Hãy vá lại để chuyển sang phiên bản đó</string>
     <string name="home_app_info_newest_supported_version">Mới nhất được hỗ trợ</string>
     <string name="home_app_info_version_move">Đã cài %1$s, mới nhất được hỗ trợ %2$s</string>
     <string name="home_app_info_version_restore">Đã cài đặt %1$s, đã vá %2$s</string>
     <string name="home_app_info_app_deleted_warning">Ứng dụng đã bị gỡ cài đặt</string>
-    <string name="home_app_info_app_deleted_description">Ứng dụng này đã bị gỡ bên ngoài Morphe. Hãy vá lại để khôi phục chức năng</string>
-    <string name="home_app_info_not_patched_description">Bạn đang cài đặt phiên bản chưa vá của ứng dụng. Đừng lo, Morphe vẫn còn lưu bản đã vá trước đó</string>
+    <string name="home_app_info_app_deleted_description">Ứng dụng không còn trên thiết bị này. Hãy vá lại để mang nó trở lại</string>
+    <string name="home_app_info_not_patched_description">Một phiên bản không có các bản vá đã thay thế phiên bản mà Morphe đã vá. Hãy vá lại để mang chúng trở lại</string>
     <string name="home_app_info_mount_replaced_description">Một phiên bản khác đã thay thế ứng dụng đã gắn, do đó bản vá không còn tác dụng nữa. Khôi phục sẽ đưa phiên bản đã vá trở lại</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play đã cập nhật ứng dụng đã gắn, do đó bản vá không còn tác dụng nữa. Khôi phục sẽ đưa phiên bản đã vá trở lại. Tắt tính năng tự động cập nhật cho ứng dụng đó trong Google Play để giữ nó được vá</string>
     <string name="app_links_title">Liên kết web được hỗ trợ</string>
@@ -670,6 +671,8 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="patcher_split_step_finalizing">Đang hoàn thiện APK đã gộp</string>
     <string name="patcher_conflict_title">Phát hiện xung đột</string>
     <string name="patcher_conflict_subtitle">Bạn cần gỡ cài đặt phiên bản hiện có</string>
+    <string name="patcher_conflict_unremovable_subtitle">Phiên bản hiện tại không thể gỡ cài đặt từ đây</string>
+    <string name="patcher_conflict_permissions_subtitle">Các ứng dụng khác đang nắm giữ các quyền mà nó khai báo</string>
     <string name="patcher_conflict_hint">Ứng dụng đã vá dùng chứng chỉ khác với phiên bản đã cài đặt. Gỡ cài đặt sẽ xóa tất cả dữ liệu ứng dụng</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Được build cho %s, nên có thể không khởi chạy được ở đây. Hãy lưu lại để cài đặt trên thiết bị đó</string>
@@ -883,7 +886,7 @@ Gỡ cài đặt sẽ xóa vĩnh viễn toàn bộ dữ liệu ứng dụng"</st
     <string name="settings_appearance_greeting_phrases">Thông điệp</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Hiển thị lời chào</string>
     <string name="settings_appearance_repatch_notice">Thông báo vá lại</string>
-    <string name="settings_appearance_repatch_notice_description">Hiển thị banner khi các ứng dụng đã vá có thể được vá lại</string>
+    <string name="settings_appearance_repatch_notice_description">Hiển thị biểu ngữ khi các ứng dụng đã vá có thể cập nhật</string>
     <string name="settings_appearance_more_apps_card">Thẻ Thêm ứng dụng</string>
     <string name="settings_appearance_more_apps_card_description">Hiển thị một thẻ bên dưới các ứng dụng dẫn đến các bản vá cộng đồng</string>
     <string name="settings_appearance_games_button">Nút Trò chơi</string>
@@ -1113,6 +1116,10 @@ Kích thước hình ảnh yêu cầu:
     <string name="installer_action_open_shizuku">Mở Shizuku</string>
     <string name="installer_hint_generic">Không thể cài đặt. Thử lại hoặc đổi sang trình cài đặt khác</string>
     <string name="installer_hint_conflict">Đã cài đặt ứng dụng khác với cùng tên gói. Hãy gỡ cài ứng dụng đó trước khi tiếp tục</string>
+    <string name="installer_hint_conflict_system">Một ứng dụng hệ thống với tên gói này đã được cài đặt, và ứng dụng hệ thống không thể gỡ cài đặt. Hãy patch nó dưới một tên gói riêng, hoặc mount nó bằng quyền root</string>
+    <string name="installer_hint_conflict_elsewhere">Một bản sao của ứng dụng này với chữ ký khác đã được cài đặt trong một hồ sơ khác, chẳng hạn như hồ sơ công việc hoặc không gian riêng tư. Đó cũng có thể là một bản đã gỡ cài đặt nhưng vẫn giữ lại dữ liệu. Hãy xóa bản sao đó để tiếp tục</string>
+    <string name="installer_hint_conflict_permissions">Các ứng dụng này chia sẻ quyền với ứng dụng này và có chữ ký khác: %s. Hãy gỡ cài đặt chúng, hoặc patch ứng dụng này dưới một tên gói riêng</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Các ứng dụng này chia sẻ quyền với ứng dụng này và được ký khác nhau: %s. Một số ứng dụng không thể gỡ cài đặt từ đây, vì vậy hãy vá ứng dụng này bằng một tên gói riêng biệt</string>
     <string name="installer_confirm_notification_title">Xác nhận cài đặt</string>
     <string name="installer_confirm_notification_text">Chạm để hoàn tất cài đặt ứng dụng đã vá</string>
     <string name="installer_external_launched">Đang mở %s…</string>

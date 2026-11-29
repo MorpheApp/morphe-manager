@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Dit is overgeslagen zodat de app kon starten. Tik om te bekijken</string>
     <string name="home_source_updates_title">Patch-updates beschikbaar</string>
     <string name="home_source_updates_subtitle">Tik om ze te downloaden</string>
-    <string name="home_repatch_available_subtitle">Tik om ze allemaal in de wachtrij te zetten</string>
+    <string name="home_repatch_available_subtitle">Nieuwe patches of app-versies</string>
+    <string name="home_repatch_available_add_subtitle">Tik om toe te voegen aan de wachtrij</string>
     <string name="home_update_error">Update mislukt</string>
     <string name="home_update_error_subtitle">Er is iets misgegaan tijdens het bijwerken van bronnen</string>
     <string name="home_updating_sources">Bronnen worden bijgewerkt…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Kon de handtekening van de geïnstalleerde app niet verifiëren, dus deze is mogelijk al gepatcht</string>
     <string name="home_unverified">Ongeverifieerd</string>
     <string name="home_install_verification_pending">Installatie controleren…</string>
-    <string name="home_app_info_install_unverified">Morphe kan niet bevestigen dat de geïnstalleerde app de build is die is gepatcht. Patch deze opnieuw of installeer deze opnieuw vanuit de opgeslagen APK om de acties te herstellen</string>
+    <string name="home_app_info_install_unverified">Morphe kan niet bevestigen dat dit de build is die is gepatcht. Patch deze opnieuw of installeer de opgeslagen APK opnieuw om de acties terug te brengen</string>
     <string name="home_app_info_no_saved_apk">Er is geen APK opgeslagen. Om de patch uit te voeren, moet u het APK opnieuw selecteren</string>
     <string name="home_version_requires_android">Vereist Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Niet ondersteund voor dit apparaat</string>
@@ -567,15 +568,15 @@ Voor de beste resultaten beveelt deze app aan om een &lt;b&gt;volledig APK&lt;/b
     <string name="home_app_info_install_type_root_play_store">Root Play Store installeren</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store installeren</string>
     <string name="home_app_info_patch_update_available">Patchupdate beschikbaar</string>
-    <string name="home_app_info_patch_update_available_description">Er is een nieuwere versie van patches beschikbaar. Repatch uw app om de laatste verbeteringen en correcties te krijgen</string>
+    <string name="home_app_info_patch_update_available_description">Er zijn nieuwere patches beschikbaar voor deze versie. Patch deze opnieuw om de nieuwste fixes te krijgen</string>
     <string name="home_app_info_app_update_available">App-update beschikbaar</string>
-    <string name="home_app_info_app_update_available_description">De patchbronnen ondersteunen een nieuwere versie van deze app. Pas de patch opnieuw toe om naar die versie over te stappen.</string>
+    <string name="home_app_info_app_update_available_description">De patchbronnen ondersteunen een nieuwere versie van deze app. Patch deze opnieuw om over te stappen</string>
     <string name="home_app_info_newest_supported_version">Nieuwste ondersteunde versie</string>
     <string name="home_app_info_version_move">Geïnstalleerd %1$s, nieuwste ondersteunde versie %2$s</string>
     <string name="home_app_info_version_restore">Geïnstalleerd %1$s, gepatcht %2$s</string>
     <string name="home_app_info_app_deleted_warning">App is verwijderd</string>
-    <string name="home_app_info_app_deleted_description">Deze app is buiten Morphe verwijderd. Installeer de patch om de functionaliteit te herstellen</string>
-    <string name="home_app_info_not_patched_description">Er is een niet-gepatchte versie van deze app geïnstalleerd. Morphe heeft nog steeds de eerdere patchgegevens.</string>
+    <string name="home_app_info_app_deleted_description">De app staat niet meer op dit apparaat. Patch deze opnieuw om deze terug te brengen</string>
+    <string name="home_app_info_not_patched_description">Een versie zonder patches heeft de versie die Morphe heeft gepatcht vervangen. Patch deze opnieuw om ze terug te brengen</string>
     <string name="home_app_info_mount_replaced_description">Een andere versie heeft de gemounte app vervangen, dus de patch is niet meer van toepassing. Herstellen zet de gepatchte versie terug</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play heeft de gemounte app bijgewerkt, waardoor de patch niet meer van toepassing is. Herstellen zet de gepatchte versie terug. Schakel automatische updates voor de app uit in Google Play om deze gepatcht te houden</string>
     <string name="app_links_title">Ondersteunde weblinks</string>
@@ -670,6 +671,8 @@ Voor de beste resultaten beveelt deze app aan om een &lt;b&gt;volledig APK&lt;/b
     <string name="patcher_split_step_finalizing">Finalisatie van het samengevoegde APK</string>
     <string name="patcher_conflict_title">Pakketconflict</string>
     <string name="patcher_conflict_subtitle">Je moet de bestaande versie verwijderen</string>
+    <string name="patcher_conflict_unremovable_subtitle">De bestaande versie kan hier niet worden verwijderd</string>
+    <string name="patcher_conflict_permissions_subtitle">Andere apps hebben de machtigingen die het declareert</string>
     <string name="patcher_conflict_hint">De aangepaste app gebruikt een ander certificaat dan de geïnstalleerde versie. Door het verwijderen worden alle app-gegevens gewist.</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Gebouwd voor %s, dus het start hier mogelijk niet. Sla het op om op dat apparaat te installeren</string>
@@ -883,7 +886,7 @@ Deïnstalleren wist alle app-gegevens permanent."</string>
     <string name="settings_appearance_greeting_phrases">Begroetingszinnen</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Toont een begroetingsbericht</string>
     <string name="settings_appearance_repatch_notice">Melding over opnieuw patchen</string>
-    <string name="settings_appearance_repatch_notice_description">Toont een banner wanneer gepatchte apps opnieuw kunnen worden gepatcht</string>
+    <string name="settings_appearance_repatch_notice_description">Toont een banner wanneer gepatchte apps kunnen worden bijgewerkt</string>
     <string name="settings_appearance_more_apps_card">Kaart Meer apps</string>
     <string name="settings_appearance_more_apps_card_description">Toont een kaart onder de apps die leidt naar community-patches</string>
     <string name="settings_appearance_games_button">Games-knop</string>
@@ -1112,6 +1115,10 @@ De afbeeldingsafmetingen moeten als volgt zijn:
     <string name="installer_action_open_shizuku">Shizuku openen</string>
     <string name="installer_hint_generic">De installatie is mislukt. Probeer het opnieuw of schakel over naar een ander installatieprogramma</string>
     <string name="installer_hint_conflict">Een andere app met hetzelfde pakketnaam is al geïnstalleerd. Verwijder deze voordat u doorgaat</string>
+    <string name="installer_hint_conflict_system">Een systeem-app met deze pakketnaam is geïnstalleerd, en systeem-apps kunnen niet worden verwijderd. Patch het onder een eigen pakketnaam, of mount het met root</string>
+    <string name="installer_hint_conflict_elsewhere">Een anders ondertekende kopie van deze app is geïnstalleerd in een ander profiel, zoals een werkprofiel of privéruimte. Het kan ook een app zijn die is verwijderd terwijl de gegevens zijn behouden. Verwijder die kopie om door te gaan</string>
+    <string name="installer_hint_conflict_permissions">Deze apps delen machtigingen met deze app en zijn anders ondertekend: %s. Verwijder ze, of patch deze app onder een eigen pakketnaam</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Deze apps delen machtigingen met deze app en zijn anders ondertekend: %s. Sommige kunnen hier niet worden verwijderd, patch deze app dus onder een eigen pakketnaam</string>
     <string name="installer_confirm_notification_title">Bevestig de installatie</string>
     <string name="installer_confirm_notification_text">Tik om de installatie van de gepatchte app te voltooien</string>
     <string name="installer_external_launched">%s wordt geopend…</string>

@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">इसे छोड़ दिया गया ताकि ऐप शुरू हो सके। समीक्षा करने के लिए टैप करें</string>
     <string name="home_source_updates_title">पैच अपडेट उपलब्ध हैं</string>
     <string name="home_source_updates_subtitle">उन्हें डाउनलोड करने के लिए टैप करें</string>
-    <string name="home_repatch_available_subtitle">सभी को कतार में जोड़ने के लिए टैप करें</string>
+    <string name="home_repatch_available_subtitle">नए पैच या ऐप वर्ज़न</string>
+    <string name="home_repatch_available_add_subtitle">कतार में जोड़ने के लिए टैप करें</string>
     <string name="home_update_error">अपडेट विफल रहा</string>
     <string name="home_update_error_subtitle">सोर्स अपडेट करते समय कुछ गड़बड़ी हुई</string>
     <string name="home_updating_sources">सोर्स अपडेट हो रहे हैं…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">इंस्टॉल किए गए ऐप के हस्ताक्षर को सत्यापित नहीं किया जा सका, इसलिए यह पहले से ही पैच किया जा सकता है</string>
     <string name="home_unverified">असत्यापित</string>
     <string name="home_install_verification_pending">इंस्टॉल की जाँच हो रही है…</string>
-    <string name="home_app_info_install_unverified">Morphe यह पुष्टि नहीं कर सकता कि स्थापित ऐप वही बिल्ड है जिसे उसने पैच किया था। इसकी क्रियाएँ बहाल करने के लिए इसे दोबारा पैच करें या सहेजे गए APK से पुनः स्थापित करें।</string>
+    <string name="home_app_info_install_unverified">Morphe इस बात की पुष्टि नहीं कर सकता कि यह वही बिल्ड है जिसे उसने पैच किया था। इसके कार्यों को वापस लाने के लिए इसे फिर से पैच करें या सहेजे गए APK को पुनर इंस्टॉल करें</string>
     <string name="home_app_info_no_saved_apk">कोई प्रतिलिपि APK नहीं है। पट्च करना पुनः APK फ़ाइल का चयन करना आवश्यक होगा</string>
     <string name="home_version_requires_android">Android %s+ की आवश्यकता है</string>
     <string name="home_apk_no_compatible_versions_title">इस डिवाइस पर समर्थित नहीं है</string>
@@ -567,15 +568,15 @@
     <string name="home_app_info_install_type_root_play_store">रूट प्ले स्टोर से इंस्टॉल करें</string>
     <string name="home_app_info_install_type_shizuku_play_store">शिज़ुकू प्ले स्टोर से इंस्टॉल करें</string>
     <string name="home_app_info_patch_update_available">पैच अपडेट उपलब्ध है</string>
-    <string name="home_app_info_patch_update_available_description">पैच का नया संस्करण उपलब्ध है। नवीनतम सुधार और फ़िक्स पाने के लिए अपने ऐप को फिर से पैच करें।</string>
+    <string name="home_app_info_patch_update_available_description">इस वर्शन के लिए नए पैच उपलब्ध हैं। नवीनतम फिक्स प्राप्त करने के लिए इसे फिर से पैच करें</string>
     <string name="home_app_info_app_update_available">ऐप अपडेट उपलब्ध</string>
-    <string name="home_app_info_app_update_available_description">पैच स्रोत इस ऐप के नए संस्करण का समर्थन करते हैं। उस संस्करण पर जाने के लिए इसे फिर से पैच करें।</string>
+    <string name="home_app_info_app_update_available_description">पैच स्रोत इस ऐप के नए वर्शन का समर्थन करते हैं। उस पर जाने के लिए इसे फिर से पैच करें</string>
     <string name="home_app_info_newest_supported_version">नवीनतम समर्थित</string>
     <string name="home_app_info_version_move">इंस्टॉल किया गया %1$s, नवीनतम समर्थित %2$s</string>
     <string name="home_app_info_version_restore">इंस्टॉल किया गया %1$s, पैच किया गया %2$s</string>
     <string name="home_app_info_app_deleted_warning">ऐप अनइंस्टॉल किया गया</string>
-    <string name="home_app_info_app_deleted_description">यह ऐप Morphe के बाहर से अनइंस्टॉल किया गया था। कार्यक्षमता वापस पाने के लिए इसे Morphe में फिर से पैच करें</string>
-    <string name="home_app_info_not_patched_description">इस ऐप का एक अनपैच्ड संस्करण स्थापित है। Morphe के पास अभी भी उसका पिछला पैच रिकॉर्ड है</string>
+    <string name="home_app_info_app_deleted_description">ऐप अब इस डिवाइस पर नहीं है। इसे वापस लाने के लिए इसे फिर से पैच करें</string>
+    <string name="home_app_info_not_patched_description">बिना पैच वाले एक वर्शन ने Morphe द्वारा पैच किए गए वर्शन की जगह ले ली है। उन्हें वापस लाने के लिए इसे फिर से पैच करें</string>
     <string name="home_app_info_mount_replaced_description">किसी अन्य संस्करण ने माउंटेड ऐप को बदल दिया, इसलिए पैच अब लागू नहीं होता। पुनर्स्थापित करने पर पैच किया गया संस्करण वापस आ जाता है</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play ने माउंटेड ऐप को अपडेट कर दिया, इसलिए पैच अब लागू नहीं होता। पुनर्स्थापित करने पर पैच किया गया संस्करण वापस आ जाता है। इसे पैच रखने के लिए Google Play में इसके लिए ऑटो-अपडेट बंद कर दें</string>
     <string name="app_links_title">सपोर्टेड वेब लिंक</string>
@@ -670,6 +671,8 @@
     <string name="patcher_split_step_finalizing">मर्ज किए गए APK को अंतिम रूप दे रहे हैं</string>
     <string name="patcher_conflict_title">पैकेज टकराव</string>
     <string name="patcher_conflict_subtitle">आपको मौजूदा संस्करण अनइंस्टॉल करना होगा</string>
+    <string name="patcher_conflict_unremovable_subtitle">मौजूदा वर्ज़न को यहाँ से अनइंस्टॉल नहीं किया जा सकता</string>
+    <string name="patcher_conflict_permissions_subtitle">अन्य ऐप्स उन अनुमतियों को रखे हुए हैं जिन्हें यह घोषित करता है</string>
     <string name="patcher_conflict_hint">पैच किया गया ऐप इंस्टॉल किए गए संस्करण से अलग प्रमाणपत्र का उपयोग करता है। अनइंस्टॉल करने से सभी ऐप डेटा मिट जाएगा।</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s के लिए बनाया गया है, इसलिए यह यहाँ शुरू नहीं हो सकता है। उस डिवाइस पर इंस्टॉल करने के लिए इसे सेव करें</string>
@@ -883,7 +886,7 @@
     <string name="settings_appearance_greeting_phrases">अभिवादन वाक्यांश</string>
     <string name="settings_appearance_greeting_phrases_subtitle">अभिवादन संदेश दिखाता है</string>
     <string name="settings_appearance_repatch_notice">पुनः पैच सूचना</string>
-    <string name="settings_appearance_repatch_notice_description">जब पैच किए गए ऐप्स को फिर से पैच किया जा सकता है, तब बैनर दिखाता है</string>
+    <string name="settings_appearance_repatch_notice_description">जब पैच किए गए ऐप्स को अपडेट किया जा सकता है, तब एक बैनर दिखाता है</string>
     <string name="settings_appearance_more_apps_card">और ऐप्स कार्ड</string>
     <string name="settings_appearance_more_apps_card_description">ऐप्स के नीचे एक कार्ड दिखाता है जो कम्युनिटी पैच की ओर ले जाता है</string>
     <string name="settings_appearance_games_button">गेम्स बटन</string>
@@ -1112,6 +1115,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Shizuku खोलें</string>
     <string name="installer_hint_generic">इंस्टॉलेशन विफल रही. पुन: प्रयास करें या अलग इंस्टॉलर का उपयोग करें।</string>
     <string name="installer_hint_conflict">इस पैकेज नाम के साथ अन्य ऐप पहले से ही इंस्टॉल किया गया है. आगे बढ़ने से पहले इसे अनइंस्टॉल करें।</string>
+    <string name="installer_hint_conflict_system">इस पैकेज नाम वाला एक सिस्टम ऐप इंस्टॉल है, और सिस्टम ऐप्स को अनइंस्टॉल नहीं किया जा सकता। इसे इसके अपने पैकेज नाम के तहत पैच करें, या इसे रूट के साथ माउंट करें</string>
+    <string name="installer_hint_conflict_elsewhere">इस ऐप की अलग तरह से साइन की गई एक कॉपी किसी अन्य प्रोफ़ाइल में इंस्टॉल है, जैसे कि वर्क प्रोफ़ाइल या प्राइवेट स्पेस। यह एक ऐसा ऐप भी हो सकता है जिसे डेटा रखे हुए अनइंस्टॉल कर दिया गया हो। आगे बढ़ने के लिए उस कॉपी को हटा दें</string>
+    <string name="installer_hint_conflict_permissions">ये ऐप्स इस ऐप के साथ अनुमतियाँ साझा करते हैं और अलग तरह से साइन किए गए हैं: %s। उन्हें अनइंस्टॉल करें, या इस ऐप को इसके अपने पैकेज नाम के तहत पैच करें</string>
+    <string name="installer_hint_conflict_permissions_unremovable">ये ऐप्स इस ऐप के साथ अनुमतियाँ साझा करते हैं और अलग तरह से हस्ताक्षरित हैं: %s। कुछ को यहाँ से अनइंस्टॉल नहीं किया जा सकता, इसलिए इस ऐप को इसके अपने पैकेज नाम के तहत पैच करें</string>
     <string name="installer_confirm_notification_title">इंस्टॉलेशन की पुष्टि करें</string>
     <string name="installer_confirm_notification_text">पैच किए गए ऐप की इंस्टॉलेशन पूरी करने के लिए टैप करें</string>
     <string name="installer_external_launched">%s खोला जा रहा है</string>

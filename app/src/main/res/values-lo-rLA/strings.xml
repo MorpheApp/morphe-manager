@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">ມັນຖືກຂ້າມໄປເພື່ອໃຫ້ແອັບສາມາດເລີ່ມຕົ້ນໄດ້. ແຕະເພື່ອທົບທວນ</string>
     <string name="home_source_updates_title">ມີການອັບເດດ Patch ໃຫ້ໃຊ້ງານ</string>
     <string name="home_source_updates_subtitle">ແຕະເພື່ອດາວໂຫລດ</string>
-    <string name="home_repatch_available_subtitle">ແຕະເພື່ອຈັດຄິວທັງໝົດ</string>
+    <string name="home_repatch_available_subtitle">ແພັດໃໝ່ ຫຼື ເວີຊັນຂອງແອັບໃໝ່</string>
+    <string name="home_repatch_available_add_subtitle">ແຕະເພື່ອເພີ່ມເຂົ້າໃນຄິວ</string>
     <string name="home_update_error">ອັບເດດລົ້ມເຫຼວ</string>
     <string name="home_update_error_subtitle">ມີບາງຢ່າງຜິດພາດໃນຂະນະອັບເດດແຫຼ່ງຂໍ້ມູນ</string>
     <string name="home_updating_sources">ກຳລັງອັບເດດແຫຼ່ງຂໍ້ມູນ…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">ບໍ່ສາມາດກວດສອບລາຍເຊັນຂອງແອັບທີ່ຕິດຕັ້ງໄດ້, ດັ່ງນັ້ນມັນອາດຈະຖືກ patch ແລ້ວ</string>
     <string name="home_unverified">ບໍ່ໄດ້ຮັບການຢືນຢັນ</string>
     <string name="home_install_verification_pending">ກຳລັງກວດສອບການຕິດຕັ້ງ…</string>
-    <string name="home_app_info_install_unverified">Morphe ບໍ່ສາມາດຢືນຢັນໄດ້ວ່າແອັບທີ່ຕິດຕັ້ງແມ່ນ build ທີ່ມັນໄດ້ patch. ໃຫ້ patch ຄືນ ຫຼື ຕິດຕັ້ງຄືນຈາກ APK ທີ່ບັນທຶກໄວ້ ເພື່ອຟື້ນຟູການເຮັດວຽກຂອງມັນ</string>
+    <string name="home_app_info_install_unverified">Morphe ບໍ່ສາມາດຢືນຢັນໄດ້ວ່ານີ້ແມ່ນເວີຊັນທີ່ໄດ້ຮັບການ Patch. ກະລຸນາ Patch ອີກຄັ້ງ ຫຼື ຕິດຕັ້ງ APK ທີ່ບັນທຶກໄວ້ຄືນໃໝ່ ເພື່ອໃຫ້ການເຮັດວຽກຂອງມັນກັບຄືນມາ</string>
     <string name="home_app_info_no_saved_apk">ບໍ່ມີ APK ທີ່ບັນທຶກໄວ້. ການແພດຈະຕ້ອງເລືອກໄຟລ໌ APK ອີກຄັ້ງ</string>
     <string name="home_version_requires_android">ຕ້ອງການ Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">ບໍ່ຮອງຮັບໃນອຸປະກອນນີ້</string>
@@ -567,15 +568,15 @@
     <string name="home_app_info_install_type_root_play_store">ການຕິດຕັ້ງ Play Store ຜ່ານ root</string>
     <string name="home_app_info_install_type_shizuku_play_store">ການຕິດຕັ້ງ Play Store ຜ່ານ Shizuku</string>
     <string name="home_app_info_patch_update_available">ມີອັບເດດຊຸດແພດ</string>
-    <string name="home_app_info_patch_update_available_description">ມີຊຸດແພດເວີຊັນໃໝ່ກວ່າ. ແພດແອັບຂອງທ່ານໃໝ່ເພື່ອຮັບການປັບປຸງ ແລະການແກ້ໄຂລ່າສຸດ</string>
+    <string name="home_app_info_patch_update_available_description">ມີ Patch ໃໝ່ສຳລັບເວີຊັນນີ້. ກະລຸນາ Patch ອີກຄັ້ງເພື່ອຮັບການແກ້ໄຂຫຼ້າສຸດ</string>
     <string name="home_app_info_app_update_available">ມີການອັບເດດແອັບພລິເຄຊັນ</string>
-    <string name="home_app_info_app_update_available_description">ແຫຼ່ງ patch ຮອງຮັບເວີຊັນທີ່ໃໝ່ກວ່າຂອງແອັບນີ້. ກະລຸນາ patch ອີກຄັ້ງເພື່ອປ່ຽນໄປໃຊ້ເວີຊັນນັ້ນ</string>
+    <string name="home_app_info_app_update_available_description">ແຫຼ່ງທີ່ມາຂອງ Patch ຮອງຮັບເວີຊັນທີ່ໃໝ່ກວ່ານີ້ຂອງແອັບ. ກະລຸນາ Patch ອີກຄັ້ງເພື່ອປ່ຽນໄປໃຊ້ເວີຊັນນັ້ນ</string>
     <string name="home_app_info_newest_supported_version">ເວີຊັນໃໝ່ສຸດທີ່ຮອງຮັບ</string>
     <string name="home_app_info_version_move">ຕິດຕັ້ງແລ້ວ %1$s, ເວີຊັນໃໝ່ສຸດທີ່ຮອງຮັບ %2$s</string>
     <string name="home_app_info_version_restore">ຕິດຕັ້ງ %1$s, ປັບປຸງແລ້ວ %2$s</string>
     <string name="home_app_info_app_deleted_warning">ແອັບຖືກຖອນການຕິດຕັ້ງແລ້ວ</string>
-    <string name="home_app_info_app_deleted_description">ແອັບນີ້ຖືກຖອນການຕິດຕັ້ງຢູ່ພາຍນອກ Morphe. ແພດມັນໃໝ່ເພື່ອຟື້ນຟູການເຮັດວຽກ</string>
-    <string name="home_app_info_not_patched_description">ເວີຊັນທີ່ບໍ່ໄດ້ປັບແກ້ໄຂຂອງແອັບນີ້ຖືກຕິດຕັ້ງຢູ່. Morphe ຍັງມີບັນທຶກການປັບແກ້ໄຂກ່ອນໜ້ານີ້</string>
+    <string name="home_app_info_app_deleted_description">ແອັບນີ້ບໍ່ໄດ້ຢູ່ໃນອຸປະກອນນີ້ແລ້ວ. ກະລຸນາ Patch ອີກຄັ້ງເພື່ອເອົາມັນກັບຄືນມາ</string>
+    <string name="home_app_info_not_patched_description">ເວີຊັນທີ່ບໍ່ມີ Patch ໄດ້ເຂົ້າມາແທນທີ່ເວີຊັນທີ່ Morphe ໄດ້ Patch ໄວ້. ກະລຸນາ Patch ອີກຄັ້ງເພື່ອເອົາພວກມັນກັບຄືນມາ</string>
     <string name="home_app_info_mount_replaced_description">ເວີຊັນອື່ນໄດ້ປ່ຽນແທນແອັບທີ່ຖືກ Mount ໄວ້, ດັ່ງນັ້ນການປັບປຸງຈຶ່ງບໍ່ມີຜົນອີກຕໍ່ໄປ. ການ Restore ຈະນຳເອົາເວີຊັນທີ່ປັບປຸງແລ້ວກັບຄືນມາ</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play ໄດ້ອັບເດດແອັບທີ່ຖືກ Mount ໄວ້, ດັ່ງນັ້ນການປັບປຸງຈຶ່ງບໍ່ມີຜົນອີກຕໍ່ໄປ. ການ Restore ຈະນຳເອົາເວີຊັນທີ່ປັບປຸງແລ້ວກັບຄືນມາ. ໃຫ້ປິດການອັບເດດອັດຕະໂນມັດສຳລັບແອັບນີ້ໃນ Google Play ເພື່ອຮັກສາການປັບປຸງໄວ້</string>
     <string name="app_links_title">ລິ້ງເວັບໄຊທີ່ຮອງຮັບ</string>
@@ -670,6 +671,8 @@
     <string name="patcher_split_step_finalizing">ກຳລັງສຳເລັດ APK ທີ່ຮວມແລ້ວ</string>
     <string name="patcher_conflict_title">ຊຸດແພັກເກັດຂັດກັນ</string>
     <string name="patcher_conflict_subtitle">ທ່ານຕ້ອງຖອນການຕິດຕັ້ງເວີຊັນທີ່ມີຢູ່ກ່ອນ</string>
+    <string name="patcher_conflict_unremovable_subtitle">ເວີຊັນທີ່ມີຢູ່ບໍ່ສາມາດຖອນການຕິດຕັ້ງຈາກທີ່ນີ້ໄດ້</string>
+    <string name="patcher_conflict_permissions_subtitle">ແອັບອື່ນໆຖືຄອງການອະນຸຍາດທີ່ມັນປະກາດໄວ້</string>
     <string name="patcher_conflict_hint">ແອັບທີ່ແພດແລ້ວໃຊ້ໃບຮັບຮອງທີ່ແຕກຕ່າງຈາກເວີຊັນທີ່ຕິດຕັ້ງໄວ້. ການຖອນການຕິດຕັ້ງຈະລຶບຂໍ້ມູນແອັບທັງໝົດ</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">ຖືກສ້າງຂຶ້ນສຳລັບ %s, ດັ່ງນັ້ນມັນອາດຈະບໍ່ສາມາດເລີ່ມເຮັດວຽກໄດ້ທີ່ນີ້. ບັນທຶກມັນໄວ້ເພື່ອຕິດຕັ້ງໃນອຸປະກອນນັ້ນ</string>
@@ -883,7 +886,7 @@
     <string name="settings_appearance_greeting_phrases">ປະໂຫຍກທັກທາຍ</string>
     <string name="settings_appearance_greeting_phrases_subtitle">ສະແດງຂໍ້ຄວາມທັກທາຍ</string>
     <string name="settings_appearance_repatch_notice">ແຈ້ງເຕືອນການແພັດຊ໌ຄືນ</string>
-    <string name="settings_appearance_repatch_notice_description">ສະແດງແຖບແຈ້ງເຕືອນເມື່ອແອັບທີ່ປັບແກ້ແລ້ວສາມາດປັບແກ້ຄືນໃໝ່ໄດ້</string>
+    <string name="settings_appearance_repatch_notice_description">ສະແດງແບນເນີເມື່ອແອັບທີ່ຖືກແພັດສາມາດອັບເດດໄດ້</string>
     <string name="settings_appearance_more_apps_card">ບັດແອັບເພີ່ມເຕີມ</string>
     <string name="settings_appearance_more_apps_card_description">ສະແດງບັດຢູ່ກຸ່ມແອັບ ເຊິ່ງຈະນຳໄປສູ່ການປັບປຸງຈາກຊຸມຊົນ</string>
     <string name="settings_appearance_games_button">ປຸ່ມເກມ</string>
@@ -1112,6 +1115,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">ເປີດ Shizuku</string>
     <string name="installer_hint_generic">ການຕິດຕັ້ງລົ້ມເຫຼວ. ລອງໃໝ່ ຫຼືປ່ຽນໄປໃຊ້ຕົວຕິດຕັ້ງອື່ນ</string>
     <string name="installer_hint_conflict">ມີແອັບອື່ນທີ່ມີຊື່ແພັກເກັດນີ້ຕິດຕັ້ງຢູ່ແລ້ວ. ຖອນການຕິດຕັ້ງມັນກ່ອນສືບຕໍ່</string>
+    <string name="installer_hint_conflict_system">ແອັບລະບົບທີ່ມີຊື່ແພັກເກດນີ້ຖືກຕິດຕັ້ງຢູ່, ແລະ ແອັບລະບົບບໍ່ສາມາດຖອນການຕິດຕັ້ງໄດ້. ໃຫ້ Patch ມັນພາຍໃຕ້ຊື່ແພັກເກດຂອງມັນເອງ, ຫຼື mount ມັນດ້ວຍ root</string>
+    <string name="installer_hint_conflict_elsewhere">ສຳເນົາຂອງແອັບນີ້ທີ່ຖືກເຊັນແຕກຕ່າງກັນຖືກຕິດຕັ້ງຢູ່ໃນໂປຣໄຟລ໌ອື່ນ, ເຊັ່ນ ໂປຣໄຟລ໌ວຽກ ຫຼື ພື້ນທີ່ສ່ວນຕົວ. ມັນອາດຈະເປັນອັນທີ່ຖືກຖອນການຕິດຕັ້ງໂດຍທີ່ຍັງເກັບຂໍ້ມູນໄວ້. ໃຫ້ລຶບສຳເນົານັ້ນເພື່ອດຳເນີນການຕໍ່</string>
+    <string name="installer_hint_conflict_permissions">ແອັບເຫຼົ່ານີ້ໃຊ້ການອະນຸຍາດຮ່ວມກັບແອັບນີ້ ແລະ ຖືກເຊັນແຕກຕ່າງກັນ: %s. ໃຫ້ຖອນການຕິດຕັ້ງພວກມັນ, ຫຼື patch ແອັບນີ້ພາຍໃຕ້ຊື່ແພັກເກດຂອງມັນເອງ</string>
+    <string name="installer_hint_conflict_permissions_unremovable">ແອັບເຫຼົ່ານີ້ໃຊ້ການອະນຸຍາດຮ່ວມກັບແອັບນີ້ ແລະ ຖືກເຊັນດ້ວຍວິທີທີ່ແຕກຕ່າງກັນ: %s. ບາງແອັບບໍ່ສາມາດຖອນການຕິດຕັ້ງຈາກທີ່ນີ້ໄດ້, ດັ່ງນັ້ນຈົ່ງ patch ແອັບນີ້ພາຍໃຕ້ຊື່ package ຂອງມັນເອງ</string>
     <string name="installer_confirm_notification_title">ຢືນຢັນການຕິດຕັ້ງ</string>
     <string name="installer_confirm_notification_text">ແຕະເພື່ອຕິດຕັ້ງແອັບທີ່ຖືກ patch ໃຫ້ສຳເລັດ</string>
     <string name="installer_external_launched">ກຳລັງເປີດ %s…</string>

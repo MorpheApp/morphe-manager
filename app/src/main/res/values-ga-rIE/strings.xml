@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Léiríodh é ionas go bhféadfaí an aip a thosú. Tapáil chun athbhreithniú a dhéanamh</string>
     <string name="home_source_updates_title">Nuashonruithe paiste ar fáil</string>
     <string name="home_source_updates_subtitle">Tapáil chun iad a íoslódáil</string>
-    <string name="home_repatch_available_subtitle">Tapáil chun iad uile a chur i scuaine</string>
+    <string name="home_repatch_available_subtitle">Paisteáilte nua nó leaganacha app</string>
+    <string name="home_repatch_available_add_subtitle">Tapáil chun cur leis an scuaine</string>
     <string name="home_update_error">Theip ar nuashonrú</string>
     <string name="home_update_error_subtitle">Tharla fadhb agus foinsí á nuashonrú</string>
     <string name="home_updating_sources">Ag nuashonrú na foinsí…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Níorbh fhéidir síniú an aip suiteáilte a fhíorú, mar sin d\'fhéadfadh sé go bhfuil paiste air cheana féin</string>
     <string name="home_unverified">Gan fhíorú</string>
     <string name="home_install_verification_pending">Ag seiceáil an tsuiteáil…</string>
-    <string name="home_app_info_install_unverified">Ní féidir le Morphe a dhearbhú gurb é an aip atá suiteáilte an leagan a phaisteáladh. Athphaisteáil nó athshuiteáil é ón APK sábháilte chun a ghníomhartha a athbhunú.</string>
+    <string name="home_app_info_install_unverified">Ní féidir le Morphe a dhearbhú gurb é an leagan seo a phaisteáladh. Athphaisteáil é nó athshuiteáil an APK sábháilte chun a ghníomhartha a thabhairt ar ais</string>
     <string name="home_app_info_no_saved_apk">Níl aon APK sábháilte. Beidh ort an comhad APK a roghnú arís le haghaidh paisteála.</string>
     <string name="home_version_requires_android">Éilíonn Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Ní thacaítear leis ar an ngléas seo</string>
@@ -567,15 +568,15 @@ Chun na torthaí is fearr a fháil, molann an aip seo paiste a chur ar &lt;b&gt;
     <string name="home_app_info_install_type_root_play_store">Suiteáil ón Play Store le fréamh</string>
     <string name="home_app_info_install_type_shizuku_play_store">Suiteáil ón Play Store le Shizuku</string>
     <string name="home_app_info_patch_update_available">Nuashonrú paiste ar fáil</string>
-    <string name="home_app_info_patch_update_available_description">Tá leagan níos nuaí de na paistí ar fáil. Déan paiste nua ar d\'aip chun na feabhsuithe agus na socruithe is déanaí a fháil.</string>
+    <string name="home_app_info_patch_update_available_description">Tá paistí nua amach don leagan seo. Athphaisteáil é chun na ceaseálacha is déanaí a fháil</string>
     <string name="home_app_info_app_update_available">Nuashonrú aipe ar fáil</string>
-    <string name="home_app_info_app_update_available_description">Tacaíonn foinsí an phaiste le leagan níos nuaí den aip seo. Cuir an paiste i bhfeidhm arís chun aistriú chuig an leagan sin.</string>
+    <string name="home_app_info_app_update_available_description">Tacaíonn foinsí an phaiste le leagan níos nuaí den aip seo. Athphaisteáil é chun aistriú chuig an leagan sin</string>
     <string name="home_app_info_newest_supported_version">An ceann is déanaí a dtacaítear leis</string>
     <string name="home_app_info_version_move">Suiteáilte: %1$s; an ceann is déanaí a dtacaítear leis: %2$s</string>
     <string name="home_app_info_version_restore">%1$s suiteáilte, %2$s paisteáilte</string>
     <string name="home_app_info_app_deleted_warning">Díshuiteáladh an aip</string>
-    <string name="home_app_info_app_deleted_description">Díshuiteáladh an aip seo lasmuigh de Morphe. Athphaisteáil í chun feidhmiúlacht a athbhunú.</string>
-    <string name="home_app_info_not_patched_description">Tá leagan neamhphaiste den aip seo suiteáilte. Tá taifead paiste roimhe seo Morphe fós.</string>
+    <string name="home_app_info_app_deleted_description">Níl an aip ar an nghreasán seo a thuile. Athphaisteáil é chun é a thabhairt ar ais</string>
+    <string name="home_app_info_not_patched_description">Tá leagan gan na patchtaí tar éis an leagan a d’athraigh Morphe a bhailí. Patcháil é arís chun iad a thabhairt ar ais</string>
     <string name="home_app_info_mount_replaced_description">Chuir leagan eile in áit an aip a bhí suiteáilte, mar sin níl feidhm a thuilleadh leis an paiste. Cuireann an fheidhm athchóirithe an leagan paistithe ar ais.</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Nuashonraigh Google Play an aip fheistithe, mar sin níl an paiste infheidhme a thuilleadh. Cuireann an t-athchóiriú an leagan paisteáilte ar ais. Múch an nuashonrú uathoibríoch di in Google Play chun í a choinneáil paisteáilte</string>
     <string name="app_links_title">Naisc ghréasáin thacaithe</string>
@@ -670,6 +671,8 @@ Chun na torthaí is fearr a fháil, molann an aip seo paiste a chur ar &lt;b&gt;
     <string name="patcher_split_step_finalizing">APK cumasctha á chríochnú</string>
     <string name="patcher_conflict_title">Coinbhleacht pacáiste</string>
     <string name="patcher_conflict_subtitle">Ní mór duit an leagan reatha a dhíshuiteáil</string>
+    <string name="patcher_conflict_unremovable_subtitle">Ní féidir an leagan existing a dhíbhástáil anseo</string>
+    <string name="patcher_conflict_permissions_subtitle">Tá ceadanna atá curtha in ullmhósú ag apps eile</string>
     <string name="patcher_conflict_hint">Úsáideann an aip phaisteáilte deimhniú difriúil ón leagan suiteáilte. Scriosfaidh díshuiteáil gach sonraí aip</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Tógtha do %s, mar sin seans go mbeidh sé gan tús anseo. Sábháil é chun é a shuíomh ar an ngírseál sin</string>
@@ -883,7 +886,7 @@ Scriosfaidh díshuiteáil gach sonraí aip go buan."</string>
     <string name="settings_appearance_greeting_phrases">Frásaí beannachta</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Taispeánann sé teachtaireacht bheannachta</string>
     <string name="settings_appearance_repatch_notice">Fógra athphaisteála</string>
-    <string name="settings_appearance_repatch_notice_description">Taispeánann sé bratach nuair is féidir aipeanna paisteáilte a phaisteáil arís</string>
+    <string name="settings_appearance_repatch_notice_description">Taispeánann sé bratach nuair is féidir aipeanna paisteáilte a nuashonrú</string>
     <string name="settings_appearance_more_apps_card">Cárta tuilleadh aipeanna</string>
     <string name="settings_appearance_more_apps_card_description">Taispeánann sé cárta faoi na haipeanna a threoraíonn chuig paistí pobail</string>
     <string name="settings_appearance_games_button">Cnaipe na gcluichí</string>
@@ -1110,6 +1113,10 @@ Ní mór toisí na híomhá a bheith mar seo a leanas:
     <string name="installer_action_open_shizuku">Oscail Shizuku</string>
     <string name="installer_hint_generic">Theip ar an suiteáil. Bain triail eile as nó aistrigh go suiteálaí eile</string>
     <string name="installer_hint_conflict">Tá aip eile leis an ainm pacáiste seo suiteáilte cheana féin. Díshuiteáil í sula leanann tú ar aghaidh.</string>
+    <string name="installer_hint_conflict_system">Tá app chórais installed leis ant ainm pacáist seo, agus ní féidir apps córais a dhíbhástáil. Patch é faoi ainm pacáist féin, nó mount é le root</string>
+    <string name="installer_hint_conflict_elsewhere">Tá cópias difriúil sínithe den app seo installed i próifíl eile, mar shampla próifíl oibre nó spás príobháideach. Seansan go bhfuil sé dhíbhástáilte ach go bhfuil a chuid sonraí coimeádta. Bailigh an cópias sin chun leanúint</string>
+    <string name="installer_hint_conflict_permissions">Roinneann na happs seo ceadanna leis an app seo agus tá siad sínithe go difriúil: %s. Díbháistáil iad, nó patch an app seo faoi ainm pacáist féin</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Roinn na happs seo ceadanna leis an app seo agus tá siad sínithe go difriúil: %s. Ní féidir roinnt acu a dhialú ó seo, mar sin patcháil an app seo faoi ainm pacáiste féin</string>
     <string name="installer_confirm_notification_title">Deimhnigh an tsuiteáil</string>
     <string name="installer_confirm_notification_text">Tapáil chun suiteáil an app paiste a chríochnú</string>
     <string name="installer_external_launched">Ag oscailt %s…</string>

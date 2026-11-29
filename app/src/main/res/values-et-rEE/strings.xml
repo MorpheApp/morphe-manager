@@ -3,8 +3,8 @@
     <!-- Home Screen -->
     <string name="home_other_apps">Muud rakendused</string>
     <string name="home_other_apps_action">Vali teised rakendused</string>
-    <string name="home_not_patched_yet">Veel mitte paigatud</string>
-    <string name="home_unpatched_version_installed">Paigaldatud on paikamata versioon</string>
+    <string name="home_not_patched_yet">Pole veel paigatud</string>
+    <string name="home_unpatched_version_installed">Installitud on paikamata versioon</string>
     <string name="home_app_status_newer_version">Uuenda versioonile %s</string>
     <string name="home_app_status_newer_patches">Uued parandused</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
@@ -47,7 +47,7 @@
     <string name="incoming_file_not_patch_source">See fail ei ole paranduse allikas</string>
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe\'i uuendus on saadaval</string>
-    <string name="home_update_available_subtitle">Uus versioon on paigaldamiseks valmis</string>
+    <string name="home_update_available_subtitle">Uus versioon on installimiseks valmis</string>
     <string name="home_blocked_source_title">Tuvastati blokeeritud paigaallikas</string>
     <string name="home_blocked_source_subtitle">Puuduta ülevaatamiseks ja eemaldamiseks</string>
     <string name="home_metadata_errors_title">Mõned paigaallikad on kättesaamatud</string>
@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Jäeti vahele, et rakendus saaks käivituda. Puuduta ülevaatamiseks</string>
     <string name="home_source_updates_title">Parandusuuendused on saadaval</string>
     <string name="home_source_updates_subtitle">Puudutage, et neid alla laadida</string>
-    <string name="home_repatch_available_subtitle">Puuduta, et lisada need kõik järjekorda</string>
+    <string name="home_repatch_available_subtitle">Uued paigad või rakenduse versioonid</string>
+    <string name="home_repatch_available_add_subtitle">Puudutage, et lisada järjekorda</string>
     <string name="home_update_error">Uuendamine ebaõnnestus</string>
     <string name="home_update_error_subtitle">Allikate uuendamise käigus tekis viga</string>
     <string name="home_updating_sources">Allikate uuendamine…</string>
@@ -207,7 +208,7 @@
     <string name="sources_management_source_blocked_badge">Blokeeritud</string>
     <string name="sources_management_metadata_unavailable">Metaandmed puuduvad</string>
     <string name="sources_management_bundle_missing_badge">Ei ole allalaaditud</string>
-    <string name="sources_management_metadata_unavailable_hint">Kaugmetaandmete fail ei ole saadaval. Paigaldatud paketiga paikamine toimib endiselt, kuid selle allika automaatne värskendamine on keelatud</string>
+    <string name="sources_management_metadata_unavailable_hint">Kaugmetaandmete fail ei ole saadaval. Installitud paketiga paikamine toimib endiselt, kuid selle allika automaatne värskendamine on keelatud</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Paigapaketti ei õnnestunud alla laadida. Allika URL võib olla vale või fail puudub</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Paigapaketti ei õnnestunud alla laadida. Allika URL võib olla vale või fail puudub. Muutmiseks puuduta</string>
     <string name="sources_management_outdated_manager_badge">Uuenda Morphet</string>
@@ -240,7 +241,7 @@
     <string name="sources_dialog_local_updates">Uuendused %s</string>
     <string name="sources_dialog_url_valid">Kehtiv hoidla või JSON-URL</string>
     <string name="sources_dialog_url_invalid">URL peab viima GitHubi, GitLabi või Codebergi hoidlale või .json failile</string>
-    <string name="sources_dialog_preinstalled">Eelpaigaldatud</string>
+    <string name="sources_dialog_preinstalled">Eelinstallitud</string>
     <string name="sources_dialog_community">Kogukonna paigad</string>
     <string name="sources_dialog_choose_apps">Vali rakendused</string>
     <string name="sources_dialog_choose_apps_description">Vali, milliseid rakendusi hoida pärast allika laadimist</string>
@@ -293,10 +294,10 @@
     <string name="home_apk_use_saved_copy">Kasuta salvestatud koopiat</string>
     <string name="home_apk_use_installed_app">Kasuta installitud rakendust</string>
     <string name="home_apk_use_saved_unsupported">Paigad ei toeta seda salvestatud koopiat. Selle paikamisel palutakse sul kinnitada või valida teine APK</string>
-    <string name="home_apk_use_installed_unverified">Paigaldatud rakenduse allkirja ei õnnestunud kontrollida, seega võib see olla juba paigatud</string>
+    <string name="home_apk_use_installed_unverified">Installitud rakenduse allkirja ei õnnestunud kontrollida, seega võib see olla juba paigatud</string>
     <string name="home_unverified">Kinnitamata</string>
     <string name="home_install_verification_pending">Kontrollitakse installatsiooni…</string>
-    <string name="home_app_info_install_unverified">Morphe ei saa kinnitada, et installitud rakendus on seesama versioon, mille ta paikas. Paika uuesti või installi see salvestatud APK failist, et taastada selle funktsionaalsus</string>
+    <string name="home_app_info_install_unverified">Morphe ei saa kinnitada, et tegemist on versiooniga, mille ta paikas. Paika uuesti või installi salvestatud APK uuesti, et taastada selle funktsionaalsus</string>
     <string name="home_app_info_no_saved_apk">Salvestatud APK-faili pole. Paikamiseks tuleb APK-fail uuesti valida</string>
     <string name="home_version_requires_android">Nõuab Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Seade ei toeta</string>
@@ -344,7 +345,7 @@ Vali, kust selle APK võtta"</string>
     <string name="home_use_installed_app">Kasuta installitud rakendust</string>
     <string name="home_use_installed_app_description">Vali rakendus, mis on juba selles seadmes</string>
     <string name="home_open_apk_file_description">Vali salvestusruumist APK, APKM, APKS või XAPK fail</string>
-    <string name="home_installed_app_picker_title">Paigaldatud rakendused</string>
+    <string name="home_installed_app_picker_title">Insatallitud rakendused</string>
     <string name="home_installed_app_picker_empty">Rakendusi ei leitud</string>
     <string name="home_installed_app_picker_filter_user">Ainult kasutaja rakendused</string>
     <string name="home_installed_app_picker_filter_system">Ainult süsteemirakendused</string>
@@ -567,15 +568,15 @@ Parimate tulemuste saamiseks soovitab see rakendus kasutada &lt;b&gt;täielikku 
     <string name="home_app_info_install_type_root_play_store">Root Play Store\'i installimine</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store\'i installimine</string>
     <string name="home_app_info_patch_update_available">Paiga uuendus on saadaval</string>
-    <string name="home_app_info_patch_update_available_description">Saadaval on paikade uuem versioon. Paika rakendus uuesti, et saada uuendused ja parandused</string>
+    <string name="home_app_info_patch_update_available_description">Selle versiooni jaoks on saadaval uuemad paigad. Paika uuesti, et saada uusimad parandused</string>
     <string name="home_app_info_app_update_available">Rakenduse uuendus saadaval</string>
-    <string name="home_app_info_app_update_available_description">Paigaallikad toetavad rakenduse uuemat versiooni. Paika uuesti liikumaks sellele versioonile</string>
+    <string name="home_app_info_app_update_available_description">Paigaallikad toetavad rakenduse uuemat versiooni. Paika uuesti, et sellele üle minna</string>
     <string name="home_app_info_newest_supported_version">Uusim toetatud</string>
-    <string name="home_app_info_version_move">Paigaldatud %1$s, uusim toetatud %2$s</string>
+    <string name="home_app_info_version_move">Installitud %1$s, uusim toetatud %2$s</string>
     <string name="home_app_info_version_restore">Installitud %1$s, paigatud %2$s</string>
     <string name="home_app_info_app_deleted_warning">Rakendus on eemaldatud</string>
-    <string name="home_app_info_app_deleted_description">See rakendus eemaldati väljaspool Morphe rakendust. Paika see uuesti funktsionaalsuse taastamiseks</string>
-    <string name="home_app_info_not_patched_description">Installitud on selle rakenduse paikamata versioon. Morphe\'il on alles eelmine paikamiskirje</string>
+    <string name="home_app_info_app_deleted_description">Rakendus ei ole enam selles seadmes. Paika uuesti, et see tagasi tuua</string>
+    <string name="home_app_info_not_patched_description">Versioon ilma lappidekõigiga asendas selle, mille Morphe lappis. Paigaldage lapid uuesti, et need tagasi tuua</string>
     <string name="home_app_info_mount_replaced_description">Haagitud rakenduse asendas teine versioon, mistõttu paik ei kehti enam. Taastamine paneb paigatud versiooni tagasi</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play uuendas paigatud rakendust, mistõttu paik ei kehti enam. Taastamine paneb paigatud versiooni tagasi. Paigatuna hoidmiseks lülita Google Play\'s selle automaatuuendused välja</string>
     <string name="app_links_title">Toetatud veebilingid</string>
@@ -608,7 +609,7 @@ Parimate tulemuste saamiseks soovitab see rakendus kasutada &lt;b&gt;täielikku 
     <string name="root_pre_patch_installer_title">Vali paikamise režiim</string>
     <string name="root_pre_patch_installer_description">Sinu seadmel on root-juurdepääs. Vali, kas see rakendus tuleks paigata root-haake või tavalise installina</string>
     <string name="root_pre_patch_installer_mount_title">Root-haake režiim</string>
-    <string name="root_pre_patch_installer_mount_description">Paikab root-haake jaoks, seejärel haagib APK-faili vastava tehaserakenduse peale. GmsCore\'i ei ole vaja</string>
+    <string name="root_pre_patch_installer_mount_description">Paikab root-haake jaoks, seejärel haagib APK-faili vastava tehaserakenduse peale. GmsCore pole vajalik</string>
     <string name="root_mount_module_unmount_warning">Kui KernelSU-l on funktsioon \"Unmount modules by default\" sisse lülitatud, ava KernelSU &gt; Superuser &gt; rakendus, mille haakisid &gt; Profile &gt; Custom ja lülita \"Unmount modules\" välja. Vastasel juhul ei pruugi haagitud paigatud APK jõustuda, isegi kui Morphe näitab seda haagituna.</string>
     <string name="root_pre_patch_installer_standard_title">Standardne installimise režiim</string>
     <string name="root_pre_patch_installer_standard_description">Paikab tavalise APK-failina koos GmsCore\'i toega. Pärast paikamist kasutatakse sinu installija seadeid</string>
@@ -670,6 +671,8 @@ Parimate tulemuste saamiseks soovitab see rakendus kasutada &lt;b&gt;täielikku 
     <string name="patcher_split_step_finalizing">Ühendatud APK viimistlemine</string>
     <string name="patcher_conflict_title">Paketi konflikt</string>
     <string name="patcher_conflict_subtitle">Pead olemasoleva versiooni eemaldama</string>
+    <string name="patcher_conflict_unremovable_subtitle">Olemasolevat versiooni ei saa siit kustutada</string>
+    <string name="patcher_conflict_permissions_subtitle">Teised rakendused kasutavad selle poolt deklareritud lube</string>
     <string name="patcher_conflict_hint">Paigatud rakendus kasutab erinevat sertifikaati kui installitud versioon. Eemaldamine kustutab kõik rakenduse andmed</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Koostatud seadmele %s, seega ei prugu see siin käivituda. Salvestage see, et installida vastavale seadmele</string>
@@ -883,7 +886,7 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
     <string name="settings_appearance_greeting_phrases">Tervituslaused</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Kuvab tervitussõnumi</string>
     <string name="settings_appearance_repatch_notice">Uuesti paikamise teavitus</string>
-    <string name="settings_appearance_repatch_notice_description">Kuvab teavituse, kui paigatud rakendusi saab uuesti paigata</string>
+    <string name="settings_appearance_repatch_notice_description">Kuvab teavituse, kui paigatud rakendusi saab uuendada</string>
     <string name="settings_appearance_more_apps_card">Kaart \'Rohkem rakendusi\'</string>
     <string name="settings_appearance_more_apps_card_description">Näitab rakenduste all kaarti, mis viib kogukonna paikade juurde</string>
     <string name="settings_appearance_games_button">Mängude nupp</string>
@@ -1089,7 +1092,7 @@ Piltide mõõtmed peavad olema järgmised:
     <!-- Settings - System Tab - Installer Section -->
     <string name="installer">Installija</string>
     <string name="installer_settings_title">Vaikimisi installija</string>
-    <string name="settings_installation">Paigaldamine</string>
+    <string name="settings_installation">Installimine</string>
     <string name="installer_title">Vali installija</string>
     <string name="installer_internal_description">Kasutab Androidi paketiinstallijat</string>
     <string name="installer_play_store_description">Kasutab süsteemi installijat ja määrab Google Play Store\'i installiallikaks</string>
@@ -1107,18 +1110,22 @@ Piltide mõõtmed peavad olema järgmised:
     <string name="installer_mount_warning_install">Paigandusrežiimiks on määratud root-haage. Seda salvestatud rakendust ei installitud haakimise meetodiga</string>
     <string name="mount_version_mismatch_message">Algse rakenduse versioon (%2$s) ei ühti paigutatud versiooniga (%1$s). Kinnita vastav algne versioon ja proovi uuesti</string>
     <string name="mount_stock_restore_failed_message">Android lükkas salvestatud algse APK tagasi. Paigalda sobiv algversioon ja proovi seejärel uuesti haakida</string>
-    <string name="mount_stock_mismatch_message">Paigaldatud rakendus ei ole originaal. Vali originaal APK või installi uuesti tehaseversioon ja proovi monteerimist uuesti</string>
-    <string name="installer_status_shizuku_unsupported">Paigaldatud Shizuku versioon ei ole toetatud</string>
+    <string name="mount_stock_mismatch_message">Installitud rakendus ei ole algnel. Vali algne APK või installi uuesti tehaseversioon ja proovi uuesti haakida</string>
+    <string name="installer_status_shizuku_unsupported">Installitud Shizuku versioon ei ole toetatud</string>
     <string name="installer_action_open_shizuku">Ava Shizuku</string>
     <string name="installer_hint_generic">Installimine ebaõnnestus. Proovi uuesti või vali teine installija</string>
-    <string name="installer_hint_conflict">Selle paketinimega rakendus on juba paigaldatud. Eemalda see enne jätkamist</string>
+    <string name="installer_hint_conflict">Selle paketinimega rakendus on juba installitud. Eemalda see enne jätkamist</string>
+    <string name="installer_hint_conflict_system">Selle paketi nimega on installitud süsteemirakendus ja süsteemirakendusi ei saa kustutada. Paigutage see omaenda paketi nime alla või kasutage root-õigustega ühendamist</string>
+    <string name="installer_hint_conflict_elsewhere">Teise digitaalse allkirjaga koopia sellest rakendusest on installitud teise profiili, näiteks tööprofiili või privaatse ala, alla. See võib olla ka rakendus, mis on kustutatud, kuid whose andmed on säilitatud. Jätkamiseks eemaldage see koopia</string>
+    <string name="installer_hint_conflict_permissions">Need rakendused jagavad selle rakendusega lube ja on allkirjastatud teisiti: %s. Kustutage need või paigutage see rakendus omaenda paketi nime alla</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Needel rakendustel on selle rakendusega ühised lubadused, kuid need on allkirjastatud erinevalt: %s. Mõneid ei saa siit uninstallida, seega paigutage see rakendus omaenda paketi nime alla</string>
     <string name="installer_confirm_notification_title">Kinnita installimine</string>
     <string name="installer_confirm_notification_text">Puuduta, et lõpetada paigatud rakenduse installimine</string>
     <string name="installer_external_launched">Avatakse %s…</string>
     <string name="installer_external_timeout">%s ei kinnitanud installimisti. Kontrolli teist rakendust ja proovi uuesti</string>
     <string name="installer_external_success">%s teatas edukast installimisest</string>
     <string name="installer_unavailable_title">%s pole saadaval</string>
-    <string name="installer_unavailable_message">Sinu eelistatud paigaldaja (%s) pole hetkel saadaval. Saad probleemi parandada ja uuesti proovida või kasutada selle asemel standardset paigaldajat</string>
+    <string name="installer_unavailable_message">Sinu eelistatud installija (%s) pole hetkel saadaval. Saad probleemi parandada ja uuesti proovida või kasutada selle asemel standardset installijat</string>
     <string name="installer_unavailable_shizuku_hint">Veendu, et Shizuku on käivitatud ja sellele rakendusele on antud luba</string>
     <string name="installer_choose_another">Vali teine installija</string>
     <string name="installer_play_store_warning_title">Kas installida imiteerides Play poodi?</string>
@@ -1138,7 +1145,7 @@ Piltide mõõtmed peavad olema järgmised:
     <string name="settings_after_patching_manual_description">Installib vaikimisi installijaga, kui vajutad nuppu Installi</string>
     <string name="settings_nomount_only">Ainult NoMount</string>
     <string name="settings_nomount_only_description">Haagib rakendusi ainult NoMountiga ega kasuta kunagi varuvariandina bind-mounti, nii et need jäävad ilma selleta haakimata</string>
-    <string name="settings_auto_install_with_shizuku_description">Installib või haabib paigatud APK kohe pärast paikamise lõpule jõudmist</string>
+    <string name="settings_auto_install_with_shizuku_description">Installib või haagib paigatud APK kohe pärast paikamise lõpule jõudmist</string>
     <string name="settings_auto_uninstall_with_shizuku">Eemalda konfliktide korral automaatselt</string>
     <string name="settings_auto_uninstall_with_shizuku_description">Eemaldab olemasoleva rakenduse allkirja konflikti korral. See võib kustutada rakenduse andmed</string>
     <string name="settings_ignore_install_target_rules">Ignoreeri installimise sihtmärgi nõudeid</string>
@@ -1164,7 +1171,7 @@ Piltide mõõtmed peavad olema järgmised:
 Üksikasjad: %2$s"</string>
     <string name="installer_shizuku_error_permission">Shizuku luba puudub. Anna Morphe\'ile luba ja proovi uuesti</string>
     <string name="installer_shizuku_error_timeout">Shizuku ei teatanud installimise tulemust. Veendu, et see on endiselt käimas, ja proovi uuesti</string>
-    <string name="installer_shizuku_error_downgrade">Android blokeeris selle, kuna see alandaks paigaldatud rakenduse versiooni</string>
+    <string name="installer_shizuku_error_downgrade">Android blokeeris selle, kuna see alandaks installitud rakenduse versiooni</string>
     <string name="installer_shizuku_error_signature">Android takistas seda, sest installitud rakenduse allkiri on teistsugune</string>
     <string name="installer_shizuku_error_invalid_apk">Android ei suutnud seda APK-faili lugeda</string>
     <string name="installer_shizuku_error_user_profile">Süsteem takistas selle installimise. Xiaomi ja sarnaste seadmete puhul lülita arendaja valikutest sisse \"Installi USB kaudu\". Tööprofiili puhul võivad installimised olla piiratud poliitikaga</string>
@@ -1274,7 +1281,7 @@ Piltide mõõtmed peavad olema järgmised:
     <string name="settings_system_storage_patch_bundles_title">Paikade pakid</string>
     <string name="settings_system_storage_http_cache_title">Võrgu vahemälu</string>
     <string name="settings_system_storage_http_cache_description">HTTP-vastused on salvestatud vahemällu, et kiirendada uuendusi</string>
-    <string name="settings_system_storage_installer_cache_title">Välise paigaldaja vahemälu</string>
+    <string name="settings_system_storage_installer_cache_title">Välise installija vahemälu</string>
     <string name="settings_system_storage_installer_cache_description">Kolmandatele installatoritele edastatud APK-koopiad</string>
     <string name="settings_system_storage_patcher_workspace_title">Paikaja tööruum</string>
     <string name="settings_system_storage_patcher_workspace_description">Paikaja käituskeskkonna failid ja orvuks jäänud ajutised andmed</string>
@@ -1481,7 +1488,7 @@ Piltide mõõtmed peavad olema järgmised:
     <string name="view">Vaata</string>
     <string name="search">Otsi</string>
     <string name="search_no_results">Tulemusi ei leitud</string>
-    <string name="sort">Sorteeri</string>
+    <string name="sort">Järjesta</string>
     <string name="any_version">Kõik</string>
     <string name="enabled">Lubatud</string>
     <string name="disabled">Keelatud</string>
@@ -1592,7 +1599,7 @@ Piltide mõõtmed peavad olema järgmised:
     <string name="no_network_toast">Internetiühendus puudub</string>
     <string name="download_waiting_for_network">Oodatakse võrgühendust</string>
     <string name="update_available">Uuendus on saadaval</string>
-    <string name="ready_to_install_update">Valmis uuenduse paigaldamiseks</string>
+    <string name="ready_to_install_update">Valmis uuenduse installimiseks</string>
     <string name="update_completed">Uuendus on installitud</string>
     <string name="install_update_manager_failed">Uuenduse installimine ebaõnnestus</string>
     <string name="installing_manager_update">Uuendust installitakse…</string>

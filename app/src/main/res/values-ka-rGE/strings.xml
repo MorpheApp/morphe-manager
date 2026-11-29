@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">ის გამოტოვდა, რათა აპლიკაცია შეძლებოდა ჩართვა. გადახედვისთვის დააჭირეთ</string>
     <string name="home_source_updates_title">პატჩის განახლებები ხელმისაწვდომია</string>
     <string name="home_source_updates_subtitle">დააჭირეთ მათ გადმოსაწერად</string>
-    <string name="home_repatch_available_subtitle">დააჭირეთ ყველას რიგში დასაყენებლად</string>
+    <string name="home_repatch_available_subtitle">ახალი პატჩები ან აპლიკაციის ვერსიები</string>
+    <string name="home_repatch_available_add_subtitle">დააკლიკეთ რიგში დასამატებლად</string>
     <string name="home_update_error">განახლება ვერ მოხერხდა</string>
     <string name="home_update_error_subtitle">წყაროების განახლებისას მოხდა შეცდომა</string>
     <string name="home_updating_sources">წყაროების განახლება…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">ინსტალირებული აპლიკაციის ხელმოწერის ვერიფიკაცია ვერ მოხერხდა, ამიტომ ის შესაძლოა უკვე იყოს პატჩირებული</string>
     <string name="home_unverified">დაუდასტურებელი</string>
     <string name="home_install_verification_pending">ინსტალაციის შემოწმება...</string>
-    <string name="home_app_info_install_unverified">Morphe ვერ ადასტურებს, რომ ინსტალირებული აპლიკაცია არის სწორედ ის ვერსია, რომელიც მან დაპატჩა. ხელახლა დააპატჩეთ ან დააინსტალირეთ ის შენახული APK-დან ფუნქციების აღსადგენად</string>
+    <string name="home_app_info_install_unverified">Morphe ვერ ადასტურებს, რომ ეს არის ის ვერსია, რომელიც მან დაპატჩა. დააპატჩეთ იგი ხელახლა ან გადააინსტალირეთ შენახული APK, რათა აღადგინოთ მისი ფუნქციები</string>
     <string name="home_app_info_no_saved_apk">შენახული APK არ არის. პატჩინგისთვის დაგჭირდებათ APK ფაილის ხელახლა არჩევა</string>
     <string name="home_version_requires_android">საჭიროა Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">ამ მოწყობილობაზე არ არის მხარდაჭერილი</string>
@@ -567,15 +568,15 @@
     <string name="home_app_info_install_type_root_play_store">Root Play Store ინსტალაცია</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store-ის ინსტალაცია</string>
     <string name="home_app_info_patch_update_available">პატჩის განახლება ხელმისაწვდომია</string>
-    <string name="home_app_info_patch_update_available_description">პატჩების უფრო ახალი ვერსია ხელმისაწვდომია. ხელახლა დააპატჩეთ თქვენი აპლიკაცია უახლესი გაუმჯობესებებისა და შესწორებების მისაღებად</string>
+    <string name="home_app_info_patch_update_available_description">ამ ვერსიისთვის ხელმისაწვდომია უფრო ახალი პატჩები. დააპატჩეთ იგი ხელახლა ბოლო შესწორებების მისაღებად</string>
     <string name="home_app_info_app_update_available">აპლიკაციის განახლება ხელმისაწვდომია</string>
-    <string name="home_app_info_app_update_available_description">პატჩის წყაროები ამ აპლიკაციის უფრო ახალ ვერსიას უჭერენ მხარს. დააპატჩეთ ხელახლა ამ ვერსიაზე გადასასვლელად</string>
+    <string name="home_app_info_app_update_available_description">პატჩის წყაროები ამ აპლიკაციის უფრო ახალ ვერსიას უჭერენ მხარს. გადასასვლელად დააპატჩეთ იგი ხელახლა</string>
     <string name="home_app_info_newest_supported_version">უახლესი მხარდაჭერილი</string>
     <string name="home_app_info_version_move">ინსტალირებულია %1$s, უახლესი მხარდაჭერილი %2$s</string>
     <string name="home_app_info_version_restore">ინსტალირებულია %1$s, პატჩირებულია %2$s</string>
     <string name="home_app_info_app_deleted_warning">აპლიკაცია წაიშალა</string>
-    <string name="home_app_info_app_deleted_description">ეს აპლიკაცია წაიშალა Morphe-ს გარეთ. ფუნქციონალის აღსადგენად, ხელახლა დააპაჩეთ იგი</string>
-    <string name="home_app_info_not_patched_description">აპლიკაციის დაუპატჩებელი ვერსიაა ინსტალირებული. Morphe-ს კვლავ აქვს მისი წინა პატჩის ჩანაწერი</string>
+    <string name="home_app_info_app_deleted_description">აპლიკაცია აღარ არის ამ მოწყობილობაზე. მისი აღსადგენად დააპატჩეთ იგი ხელახლა</string>
+    <string name="home_app_info_not_patched_description">პატჩების გარეშე ვერსიამ ჩაანაცვლა ის ვერსია, რომელიც Morphe-მა დაპატჩა. მათი აღსადგენად დააპატჩეთ იგი ხელახლა</string>
     <string name="home_app_info_mount_replaced_description">სამონტაჟო აპლიკაცია სხვა ვერსიამ ჩაანაცვლა, ამიტომ პატჩი აღარ მოქმედებს. აღდგენა დააბრუნებს პატჩირებულ ვერსიას</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play-მ განაახლა დაინსტალირებული აპლიკაცია, ამიტომ პატჩი აღარ მოქმედებს. აღდგენა დააბრუნებს პატჩირებულ ვერსიას. რათა აპლიკაცია დარჩეს პატჩირებული, გამორთეთ მისი ავტომატური განახლება Google Play-ში</string>
     <string name="app_links_title">მხარდაჭერილი ვებ-ბმულები</string>
@@ -670,6 +671,8 @@
     <string name="patcher_split_step_finalizing">გაერთიანებული APK-ს დასრულება</string>
     <string name="patcher_conflict_title">პაკეტების კონფლიქტი</string>
     <string name="patcher_conflict_subtitle">თქვენ უნდა წაშალოთ არსებული ვერსია</string>
+    <string name="patcher_conflict_unremovable_subtitle">არსებული ვერსიის წაშლა აქედან შეუძლებელია</string>
+    <string name="patcher_conflict_permissions_subtitle">სხვა აპლიკაციებს გააჩნიათ მისი დეკლარირებული ნებართვები</string>
     <string name="patcher_conflict_hint">პატჩირებული აპლიკაცია იყენებს განსხვავებულ სერტიფიკატს, ვიდრე დაინსტალირებული ვერსია. დეინსტალაცია წაშლის აპლიკაციის ყველა მონაცემს</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">შექმნილია %s-ისთვის, ამიტომ შესაძლოა აქ არ ჩაირთოს. შეინახეთ ამ მოწყობილობაზე დასაინსტალირებლად</string>
@@ -883,7 +886,7 @@
     <string name="settings_appearance_greeting_phrases">მისალმების ფრაზები</string>
     <string name="settings_appearance_greeting_phrases_subtitle">აჩვენებს მისალმების შეტყობინებას</string>
     <string name="settings_appearance_repatch_notice">ხელახალი პატჩირების შეტყობინება</string>
-    <string name="settings_appearance_repatch_notice_description">აჩვენებს ბანერს, როდესაც დაპატჩული აპლიკაციების ხელახალი პატჩირებაა შესაძლებელი</string>
+    <string name="settings_appearance_repatch_notice_description">აჩვენებს ბანერს, როდესაც პატჩირებული აპლიკაციების განახლებაა შესაძლებელი</string>
     <string name="settings_appearance_more_apps_card">მეტი აპლიკაციის ბარათი</string>
     <string name="settings_appearance_more_apps_card_description">აჩვენებს ბარათს აპლიკაციების ქვემოთ, რომელიც მიდის საზოგადოების პატჩებისკენ</string>
     <string name="settings_appearance_games_button">თამაშების ღილაკი</string>
@@ -1112,6 +1115,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">გახსენით Shizuku</string>
     <string name="installer_hint_generic">ინსტალაცია ჩაიშალა. სცადეთ ხელახლა ან გამოიყენეთ სხვა ინსტალატორი</string>
     <string name="installer_hint_conflict">ამ პაკეტის სახელით სხვა აპლიკაცია უკვე დაინსტალირებულია. გააგრძელებამდე წაშალეთ იგი</string>
+    <string name="installer_hint_conflict_system">ინსტალირებულია სისტემური აპლიკაცია ამ პაკეტის სახელით, ხოლო სისტემური აპლიკაციების წაშლა შეუძლებელია. მოახდინეთ მისი პატჩინგი საკუთარი პაკეტის სახელით, ან დაამაუნთეთ root-ით</string>
+    <string name="installer_hint_conflict_elsewhere">ამ აპლიკაციის სხვაგვარად సంతაბური ასლი ინსტალირებულია სხვა პროფილში, მაგალითად, სამუშაო პროფილში ან პირად სივრცეში. ასევე, შესაძლოა ის იყოს წაშლილი აპლიკაცია, რომლის მონაცემებიც შენახულია. გააგრძელისთვის წაშალეთ აღნიშნული ასლი</string>
+    <string name="installer_hint_conflict_permissions">ეს აპლიკაციები ამ აპლიკაციასთან ნებართვებს ჰყოფენ და სხვაგვარად არიან సంతაბური: %s. წაშალეთ ისინი, ან მოახდინეთ ამ აპლიკაციის პატჩინგი საკუთარი პაკეტის სახელით</string>
+    <string name="installer_hint_conflict_permissions_unremovable">ამ აპლიკაციებს გაზიარებული ნებართვები აქვთ ამ აპლიკაციასთან და განსხვავებულად არიან ხელმოწერილი: %s. ზოგიერთი მათგანი აქიდან წაშლა შეუძლებელია, ამიტომ დაპატჩეთ ეს აპლიკაცია საკუთარი პაკეტის სახელით</string>
     <string name="installer_confirm_notification_title">დაადასტურეთ ინსტალაცია</string>
     <string name="installer_confirm_notification_text">დააჭირეთ პატჩირებული აპლიკაციის ინსტალაციის დასასრულებლად</string>
     <string name="installer_external_launched">იხსნება %s…</string>

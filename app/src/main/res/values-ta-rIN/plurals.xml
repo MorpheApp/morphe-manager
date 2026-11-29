@@ -9,5 +9,18 @@
     <!-- How many files and folders a folder holds, under its name in the file picker -->
     <!-- Button that confirms the files checked in the file picker -->
     <!-- Button that adds every source waiting in the add source dialog -->
+    <plurals name="batch_queue_pending_count">
+        <item quantity="one">வரிசையில் %s செயலி உள்ளது</item>
+        <item quantity="other">வரிசையில் %s செயலிகள் உள்ளன</item>
+    </plurals>
+    <plurals name="repatch_available_count">
+        <item quantity="one">%s செயலியைப் புதுப்பிக்க முடியும்</item>
+        <item quantity="other">%s செயலிகளைப் புதுப்பிக்க முடியும்</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">இன்னும் %s செயலியைப் புதுப்பிக்க முடியும்</item>
+        <item quantity="other">இன்னும் %s செயலிகளைப் புதுப்பிக்க முடியும்</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
 </resources>

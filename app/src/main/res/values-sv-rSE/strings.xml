@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Den hoppades över så att appen kunde starta. Tryck för att granska</string>
     <string name="home_source_updates_title">Tilläggsuppdateringar är tillgängliga</string>
     <string name="home_source_updates_subtitle">Tryck för att ladda ned dem</string>
-    <string name="home_repatch_available_subtitle">Tryck för att köa alla</string>
+    <string name="home_repatch_available_subtitle">Nya patchar eller appversioner</string>
+    <string name="home_repatch_available_add_subtitle">Tryck för att lägga till i kön</string>
     <string name="home_update_error">Uppdatering misslyckades</string>
     <string name="home_update_error_subtitle">Något gick fel vid uppdatering av källor</string>
     <string name="home_updating_sources">Uppdaterar källor …</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Det gick inte att verifiera signaturen för den installerade appen, så den kan redan ha modifierats</string>
     <string name="home_unverified">Overifierad</string>
     <string name="home_install_verification_pending">Kontrollerar installation …</string>
-    <string name="home_app_info_install_unverified">Morphe kan inte bekräfta att den installerade appen är den version som modifierades. Modifiera om eller installera om den från den sparade APK-filen för att återställa dess funktioner</string>
+    <string name="home_app_info_install_unverified">Morphe kan inte bekräfta att detta är den version som modifierades. Modifiera den igen eller installera om den sparade APK-filen för att återställa dess funktioner</string>
     <string name="home_app_info_no_saved_apk">Ingen sparad APK-fil. Modifieringen kräver att du väljer APK-filen igen</string>
     <string name="home_version_requires_android">Kräver Android %s eller senare</string>
     <string name="home_apk_no_compatible_versions_title">Stöds inte på den här enheten</string>
@@ -567,15 +568,15 @@ För bästa resultat rekommenderar den här appen att du modifierar en &lt;b&gt;
     <string name="home_app_info_install_type_root_play_store">Play Butik-installation med rotbehörigheter</string>
     <string name="home_app_info_install_type_shizuku_play_store">Play Butik-installation med Shizuku</string>
     <string name="home_app_info_patch_update_available">Tilläggsuppdatering är tillgänglig</string>
-    <string name="home_app_info_patch_update_available_description">En nyare version av tilläggen är tillgänglig. Modifiera appen igen för att få de senaste förbättringarna och felkorrigeringarna</string>
+    <string name="home_app_info_patch_update_available_description">Nyare modifieringar finns för den här versionen. Modifiera den igen för att få de senaste fixarna</string>
     <string name="home_app_info_app_update_available">Appuppdatering är tillgänglig</string>
-    <string name="home_app_info_app_update_available_description">Tilläggskällorna stöder en nyare version av den här appen. Modifiera den igen för att övergå till den versionen.</string>
+    <string name="home_app_info_app_update_available_description">Tilläggskällorna stöder en nyare version av den här appen. Modifiera den igen för att övergå till den</string>
     <string name="home_app_info_newest_supported_version">Senaste som stöds</string>
     <string name="home_app_info_version_move">Installerad %1$s, senaste som stöds %2$s</string>
     <string name="home_app_info_version_restore">Installerad %1$s, modifierad %2$s</string>
     <string name="home_app_info_app_deleted_warning">Appen har avinstallerats</string>
-    <string name="home_app_info_app_deleted_description">Den här appen avinstallerades utanför Morphe. Modifiera den igen för att återställa funktionaliteten</string>
-    <string name="home_app_info_not_patched_description">En omodifierad version av den här appen är installerad. Morphe har fortfarande sin tidigare modifieringspost.</string>
+    <string name="home_app_info_app_deleted_description">Appen finns inte längre på den här enheten. Modifiera den igen för att få tillbaka den</string>
+    <string name="home_app_info_not_patched_description">En version utan modifieringar har ersatt den som Morphe modifierade. Modifiera den igen för att få tillbaka dem</string>
     <string name="home_app_info_mount_replaced_description">En annan version har ersatt den monterade appen, så modifieringen gäller inte längre. Knappen Återställ återställer den modifierade versionen</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play uppdaterade den monterade appen, så modifieringen gäller inte längre. Knappen Återställ återställer den modifierade versionen. Inaktivera automatiska uppdateringar för den i Google Play för att hålla den modifierad</string>
     <string name="app_links_title">Webblänkar som stöds</string>
@@ -670,6 +671,8 @@ För bästa resultat rekommenderar den här appen att du modifierar en &lt;b&gt;
     <string name="patcher_split_step_finalizing">Slutför sammanslagen APK-fil</string>
     <string name="patcher_conflict_title">Paketkonflikt</string>
     <string name="patcher_conflict_subtitle">Du måste avinstallera den befintliga versionen</string>
+    <string name="patcher_conflict_unremovable_subtitle">Den befintliga versionen kan inte avinstalleras härifrån</string>
+    <string name="patcher_conflict_permissions_subtitle">Andra appar innehar behörigheterna som den deklarerar</string>
     <string name="patcher_conflict_hint">Den modifierade appen använder ett annat certifikat än den installerade versionen. Om du avinstallerar raderas alla appdata</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Byggd för %s, så den startar kanske inte här. Spara den för att installera på den enheten</string>
@@ -883,7 +886,7 @@ Om du avinstallerar raderas alla appdata permanent"</string>
     <string name="settings_appearance_greeting_phrases">Hälsningsfraser</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Visar ett hälsningsmeddelande</string>
     <string name="settings_appearance_repatch_notice">Meddelande om att modifiera igen</string>
-    <string name="settings_appearance_repatch_notice_description">Visa en banner när modifierade appar kan modifieras igen</string>
+    <string name="settings_appearance_repatch_notice_description">Visa en banner när modifierade appar kan uppdateras</string>
     <string name="settings_appearance_more_apps_card">Kortet Fler appar</string>
     <string name="settings_appearance_more_apps_card_description">Visar ett kort under apparna som leder till tillägg från communityn</string>
     <string name="settings_appearance_games_button">Knappen Spel</string>
@@ -1112,6 +1115,10 @@ Bildernas mått ska vara följande:
     <string name="installer_action_open_shizuku">Öppna Shizuku</string>
     <string name="installer_hint_generic">Installationen misslyckades. Försök igen eller byt till en annan installerare</string>
     <string name="installer_hint_conflict">En annan app med det här paketnamnet är redan installerad. Avinstallera den innan du fortsätter</string>
+    <string name="installer_hint_conflict_system">En systemapp med detta paketnamn är installerad, och systemappar kan inte avinstalleras. Patcha den under ett eget paketnamn, eller montera den med root</string>
+    <string name="installer_hint_conflict_elsewhere">En kopia av den här appen med en annan signatur är installerad i en annan profil, till exempel en arbetsprofil eller ett privat utrymme. Det kan också vara en som avinstallerats men där data har behållits. Ta bort den kopian för att fortsätta</string>
+    <string name="installer_hint_conflict_permissions">Dessa appar delar behörigheter med den här appen och är signerade på olika sätt: %s. Avinstallera dem, eller patcha den här appen under ett eget paketnamn</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Dessa appar delar behörigheter med den här appen och är signerade på olika sätt: %s. Vissa kan inte avinstalleras härifrån, så patcha den här appen under ett eget paketnamn</string>
     <string name="installer_confirm_notification_title">Bekräfta installationen</string>
     <string name="installer_confirm_notification_text">Tryck för att slutföra installationen av den modifierade appen</string>
     <string name="installer_external_launched">Öppnar %s …</string>

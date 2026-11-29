@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Sie wurde übersprungen, damit die App starten konnte. Zum Überprüfen tippen</string>
     <string name="home_source_updates_title">Updates für Patches verfügbar</string>
     <string name="home_source_updates_subtitle">Zum Herunterladen tippen</string>
-    <string name="home_repatch_available_subtitle">Tippen, um alle in die Warteschlange zu stellen</string>
+    <string name="home_repatch_available_subtitle">Neue Patches oder App-Versionen</string>
+    <string name="home_repatch_available_add_subtitle">Tippen, um zur Warteschlange hinzuzufügen</string>
     <string name="home_update_error">Update fehlgeschlagen</string>
     <string name="home_update_error_subtitle">Bei der Aktualisierung der Quellen ist ein Fehler aufgetreten</string>
     <string name="home_updating_sources">Quellen werden aktualisiert…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Die Signatur der installierten App konnte nicht verifiziert werden. Sie ist möglicherweise bereits gepatcht.</string>
     <string name="home_unverified">Unbestätigt</string>
     <string name="home_install_verification_pending">Installation wird überprüft…</string>
-    <string name="home_app_info_install_unverified">Morphe kann nicht bestätigen, dass die installierte App die Version ist, die gepatcht wurde. Patche sie erneut oder installiere sie aus der gespeicherten APK neu, um die Funktionen wiederherzustellen</string>
+    <string name="home_app_info_install_unverified">Morphe kann nicht bestätigen, dass dies die Version ist, die gepatcht wurde. Patche sie erneut oder installiere die gespeicherte APK neu, um die Funktionen wiederherzustellen</string>
     <string name="home_app_info_no_saved_apk">Keine gespeicherte APK. Das Patchen erfordert die erneute Auswahl der APK-Datei</string>
     <string name="home_version_requires_android">Benötigt Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Wird auf diesem Gerät nicht unterstützt</string>
@@ -567,15 +568,15 @@ Für optimale Ergebnisse empfiehlt diese App, eine &lt;b&gt;vollständige APK&lt
     <string name="home_app_info_install_type_root_play_store">Root Play Store installieren</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store installieren</string>
     <string name="home_app_info_patch_update_available">Patch-Update verfügbar</string>
-    <string name="home_app_info_patch_update_available_description">Eine neuere Version von Patches ist verfügbar. Repatchen Sie Ihre App, um die neuesten Verbesserungen und Fehlerbehebungen zu erhalten</string>
+    <string name="home_app_info_patch_update_available_description">Für diese Version sind neuere Patches verfügbar. Patche sie erneut, um die neuesten Fixes zu erhalten</string>
     <string name="home_app_info_app_update_available">App-Update verfügbar</string>
-    <string name="home_app_info_app_update_available_description">Die Patch-Quellen unterstützen eine neuere Version dieser App. Patche die App erneut, um zu dieser Version zu wechseln.</string>
+    <string name="home_app_info_app_update_available_description">Die Patch-Quellen unterstützen eine neuere Version dieser App. Patche sie erneut, um zu dieser Version zu wechseln</string>
     <string name="home_app_info_newest_supported_version">Neueste unterstützte Version</string>
     <string name="home_app_info_version_move">Installiert: %1$s, neueste unterstützte Version: %2$s</string>
     <string name="home_app_info_version_restore">Installiert %1$s, gepatcht %2$s</string>
     <string name="home_app_info_app_deleted_warning">App wurde deinstalliert</string>
-    <string name="home_app_info_app_deleted_description">Diese App wurde außerhalb von Morphe deinstalliert. Repatchen Sie sie, um die Funktionalität wiederherzustellen</string>
-    <string name="home_app_info_not_patched_description">Eine ungepatchte Version dieser App ist installiert. Morphe hat immer noch seinen vorherigen Patch-Datensatz</string>
+    <string name="home_app_info_app_deleted_description">Die App befindet sich nicht mehr auf diesem Gerät. Patche sie erneut, um sie wiederherzustellen</string>
+    <string name="home_app_info_not_patched_description">Eine Version ohne die Patches hat die ersetzt, die Morphe gepatcht hat. Patche sie erneut, um sie wiederherzustellen</string>
     <string name="home_app_info_mount_replaced_description">Eine andere Version hat die gemountete App ersetzt, daher ist der Patch nicht mehr anwendbar. Durch Wiederherstellen wird die gepatchte Version wiederhergestellt</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play hat die gemountete App aktualisiert, daher ist der Patch nicht mehr anwendbar. Durch Wiederherstellen wird die gepatchte Version wiederhergestellt. Deaktiviere automatische Updates für die App in Google Play, damit sie gepatcht bleibt</string>
     <string name="app_links_title">Unterstützte Weblinks</string>
@@ -670,6 +671,8 @@ Für optimale Ergebnisse empfiehlt diese App, eine &lt;b&gt;vollständige APK&lt
     <string name="patcher_split_step_finalizing">Zusammengeführte APK wird fertiggestellt</string>
     <string name="patcher_conflict_title">Paketkonflikt</string>
     <string name="patcher_conflict_subtitle">Du musst die vorhandene Version deinstallieren</string>
+    <string name="patcher_conflict_unremovable_subtitle">Die bestehende Version kann von hier aus nicht deinstalliert werden</string>
+    <string name="patcher_conflict_permissions_subtitle">Andere Apps besitzen die von ihr erklärten Berechtigungen</string>
     <string name="patcher_conflict_hint">Die gepatchte App verwendet ein anderes Zertifikat als die installierte Version. Die Deinstallation löscht alle App-Daten.
 </string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
@@ -884,7 +887,7 @@ Durch die Deinstallation werden alle App-Daten dauerhaft gelöscht"</string>
     <string name="settings_appearance_greeting_phrases">Begrüßungsnachricht</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Zeigt eine Grußnachricht an</string>
     <string name="settings_appearance_repatch_notice">Hinweis zum erneuten Patchen</string>
-    <string name="settings_appearance_repatch_notice_description">Zeigt ein Banner an, wenn gepatchte Apps erneut gepatcht werden können</string>
+    <string name="settings_appearance_repatch_notice_description">Zeigt ein Banner an, wenn gepatchte Apps aktualisiert werden können</string>
     <string name="settings_appearance_more_apps_card">Karte „Weitere Apps“</string>
     <string name="settings_appearance_more_apps_card_description">Zeigt unter den Apps eine Karte an, die zu Community-Patches führt</string>
     <string name="settings_appearance_games_button">Spiele-Button</string>
@@ -1113,6 +1116,10 @@ Die Bildgrößen müssen wie folgt sein:
     <string name="installer_action_open_shizuku">Shizuku öffnen</string>
     <string name="installer_hint_generic">Die Installation ist fehlgeschlagen. Versuchen Sie es erneut oder wechslen Sie zu einem anderen Installer</string>
     <string name="installer_hint_conflict">Eine andere App mit diesem Paketnamen ist bereits installiert. Deinstalliere Sie sie bevor Sie fortfahren</string>
+    <string name="installer_hint_conflict_system">Eine System-App mit diesem Paketnamen ist installiert, und System-Apps können nicht deinstalliert werden. Patchen Sie diese unter einem eigenen Paketnamen oder mounten Sie sie mit Root</string>
+    <string name="installer_hint_conflict_elsewhere">Eine anders signierte Kopie dieser App ist in einem anderen Profil installiert, z. B. in einem Arbeitsprofil oder einem privaten Bereich. Es kann sich auch um eine deinstallierte App handeln, deren Daten beibehalten wurden. Entfernen Sie diese Kopie, um fortzufahren</string>
+    <string name="installer_hint_conflict_permissions">Diese Apps teilen sich Berechtigungen mit dieser App und sind anders signiert: %s. Deinstallieren Sie diese oder patchen Sie diese App unter einem eigenen Paketnamen</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Diese Apps teilen sich Berechtigungen mit dieser App und sind anders signiert: %s. Einige können von hier aus nicht deinstalliert werden, daher patchen Sie diese App unter einem eigenen Paketnamen</string>
     <string name="installer_confirm_notification_title">Installation bestätigen</string>
     <string name="installer_confirm_notification_text">Tippen, um die Installation der gepatchten App abzuschließen</string>
     <string name="installer_external_launched">Öffne %s…</string>

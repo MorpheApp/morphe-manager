@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Dit is oorgeslaan sodat die app kon begin. Tik om te hersien.</string>
     <string name="home_source_updates_title">Patch-opdaterings beskikbaar</string>
     <string name="home_source_updates_subtitle">Tik om hulle af te laai</string>
-    <string name="home_repatch_available_subtitle">Tik om hulle almal in die tou te plaas</string>
+    <string name="home_repatch_available_subtitle">Nuwe patches of app-weergawes</string>
+    <string name="home_repatch_available_add_subtitle">Tik om by die tou te voeg</string>
     <string name="home_update_error">Opdatering het misluk</string>
     <string name="home_update_error_subtitle">Iets het fout geloop tydens die opdatering van bronne</string>
     <string name="home_updating_sources">Opdatering van oorspronge…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Kon nie die handtekening van die geïnstalleerde app verifieer nie, dus is dit moontlik reeds gepleister</string>
     <string name="home_unverified">Ongeverifieer</string>
     <string name="home_install_verification_pending">Kontroleer installasie…</string>
-    <string name="home_app_info_install_unverified">Morphe kan nie bevestig dat die geïnstalleerde toepassing die weergawe is wat dit gepleister het nie. Herpleister of herinstalleer dit vanaf die gestoorde APK om sy aksies te herstel.</string>
+    <string name="home_app_info_install_unverified">Morphe kan nie bevestig dat dit die weergawe is wat dit gepleister het nie. Pleister dit weer of herinstalleer die gestoorde APK om sy aksies te herstel</string>
     <string name="home_app_info_no_saved_apk">Geen gestoorde APK nie. Verandering sal vereis dat jy die APK vyl weer kies</string>
     <string name="home_version_requires_android">Vereis Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Nie op hierdie toestel ondersteun nie</string>
@@ -567,15 +568,15 @@ Vir die beste resultate beveel hierdie app aan om 'n &lt;b&gt;volle APK&lt;/b&gt
     <string name="home_app_info_install_type_root_play_store">Root Play Winkel installering</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Winkel installering</string>
     <string name="home_app_info_patch_update_available">Patch opdatering beskikbaar</string>
-    <string name="home_app_info_patch_update_available_description">\'n Nuwer weergawe van patches is beskikbaar. Herpleister jou app om die nuutste verbeterings en regstellings te kry</string>
+    <string name="home_app_info_patch_update_available_description">Nuwer pleisters is beskikbaar vir hierdie weergawe. Pleister dit weer om die nuutste regstellings te kry</string>
     <string name="home_app_info_app_update_available">Toep-opdatering beskikbaar</string>
-    <string name="home_app_info_app_update_available_description">Die patch-bronne ondersteun \'n nuwer weergawe van hierdie toepassing. Pleister dit weer om na daardie weergawe oor te skakel.</string>
+    <string name="home_app_info_app_update_available_description">Die pleister-bronne ondersteun \'n nuwer weergawe van hierdie toepassing. Pleister dit weer om daarna oor te skakel</string>
     <string name="home_app_info_newest_supported_version">Nuutste ondersteunde</string>
     <string name="home_app_info_version_move">Geïnstalleer %1$s, nuutste ondersteunde %2$s</string>
     <string name="home_app_info_version_restore">Geïnstalleer %1$s, gepleister %2$s</string>
     <string name="home_app_info_app_deleted_warning">App is verwyder</string>
-    <string name="home_app_info_app_deleted_description">Hierdie app is buite Morphe verwyder. Pleister dit weer om funksionaliteit te herstel</string>
-    <string name="home_app_info_not_patched_description">\'n Ongepleisterde weergawe van hierdie app is geïnstalleer. Morphe het steeds sy vorige pleisterrekord.</string>
+    <string name="home_app_info_app_deleted_description">Die toepassing is nie meer op hierdie toestel nie. Pleister dit weer om dit terug te bring</string>
+    <string name="home_app_info_not_patched_description">\'n Weergawe sonder die kolleksies het die een wat Morphe gepatch het, vervang. Patch dit weer om hulle terug te bring</string>
     <string name="home_app_info_mount_replaced_description">\'n Ander weergawe het die gemonteerde app vervang, sodat die patch nie meer van toepassing is nie. Herstel plaas die gepleisterde weergawe terug</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play het die gemonteerde app opgedateer, sodat die patch nie meer van toepassing is nie. Herstel plaas die gepleisterde weergawe terug. Skakel die outomatiese opdatering daarvoor in Google Play af om dit gepleister te hou</string>
     <string name="app_links_title">Ondersteunde webskakels</string>
@@ -670,6 +671,8 @@ Vir die beste resultate beveel hierdie app aan om 'n &lt;b&gt;volle APK&lt;/b&gt
     <string name="patcher_split_step_finalizing">Voltooi saamgevoegde APK</string>
     <string name="patcher_conflict_title">Pakketkonflik</string>
     <string name="patcher_conflict_subtitle">Jy moet die bestaande weergawe deïnstalleer</string>
+    <string name="patcher_conflict_unremovable_subtitle">Die bestaande weergawe kan nie hierdeur gedeïnstalleer word nie</string>
+    <string name="patcher_conflict_permissions_subtitle">Ander toepassings hou die toestemmings wat dit verklaar</string>
     <string name="patcher_conflict_hint">Die gepleisterde app gebruik \'n ander sertifikaat as die geïnstalleerde weergawe. Deïnstallering sal alle app-data uitwis.</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Gebou vir %s, so dit begin dalk nie hier nie. Stoor dit om op daardie toestel te installeer</string>
@@ -883,7 +886,7 @@ Deïnstallering sal alle toepassingsdata permanent uitwis."</string>
     <string name="settings_appearance_greeting_phrases">Groetfrases</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Wys \'n begroetingboodskap</string>
     <string name="settings_appearance_repatch_notice">Herpleister-kennisgewing</string>
-    <string name="settings_appearance_repatch_notice_description">Wys \'n banier wanneer gepatchte apps opnuut gepatch kan word</string>
+    <string name="settings_appearance_repatch_notice_description">Wys \'n banier wanneer gepatchte apps opgedateer kan word</string>
     <string name="settings_appearance_more_apps_card">Meer programme-kaart</string>
     <string name="settings_appearance_more_apps_card_description">Wys \'n kaart onder die apps wat na gemeenskapspatches lei</string>
     <string name="settings_appearance_games_button">Speletjies-knoppie</string>
@@ -1112,6 +1115,10 @@ Die beeldafmetings moet soos volg wees:
     <string name="installer_action_open_shizuku">Maak Shizuku oop</string>
     <string name="installer_hint_generic">Die installasie het misluk. Probeer weer of skakel oor na \'n ander installer</string>
     <string name="installer_hint_conflict">Nog \'n app met hierdie pakketnaam is reeds geïnstalleer. Deïnstalleer dit voordat jy voortgaan</string>
+    <string name="installer_hint_conflict_system">\'n Stelseltoepassing met hierdie pakketnaam is geïnstalleer, en stelseltoepassings kan nie gedeïnstalleer word nie. Patch dit onder \'n pakketnaam van sy eie, of monteer dit met root</string>
+    <string name="installer_hint_conflict_elsewhere">\'n Anders getekende kopie van hierdie toepassing is in \'n ander profiel geïnstalleer, soos \'n werksprofiel of privaat spasie. Dit kan ook een wees wat gedeïnstalleer is terwyl die data behou is. Verwyder daardie kopie om voort te gaan</string>
+    <string name="installer_hint_conflict_permissions">Hierdie toepassings deel toestemmings met hierdie toepassing en is anders geteken: %s. Deïnstalleer hulle, of patch hierdie toepassing onder \'n pakketnaam van sy eie</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Hierdie toepassings deel toestemmings met hierdie toepassing en is anders onderteken: %s. Sommige kan nie hierdeur gedeïnstalleer word nie, so patch hierdie toepassing onder \'n pakketnaam van sy eie</string>
     <string name="installer_confirm_notification_title">Bevestig die installasie</string>
     <string name="installer_confirm_notification_text">Tik om die installasie van die gepleisterde app te voltooi</string>
     <string name="installer_external_launched">Maak %s oop…</string>

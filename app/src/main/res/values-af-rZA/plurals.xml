@@ -90,16 +90,21 @@
         <item quantity="other">%s toepassings gereed om te patsj</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s app word gekooi vir flikkers</item>
-        <item quantity="other">%s apps is gekooi vir flikkers</item>
+        <item quantity="one">%s toepassing in die tou</item>
+        <item quantity="other">%s toepassings in die tou</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s verborge notificasie, tik om dit te wys</item>
         <item quantity="other">%s verborge notificasies, tik om hulle te wys</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s app kan weer gepatch word</item>
-        <item quantity="other">%s apps kan weer gepatch word</item>
+        <item quantity="one">%s toepassing kan opgedateer word</item>
+        <item quantity="other">%s toepassings kan opgedateer word</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">Nog %s toepassing kan opgedateer word</item>
+        <item quantity="other">Nog %s toepassings kan opgedateer word</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s app oorgeslaan</item>

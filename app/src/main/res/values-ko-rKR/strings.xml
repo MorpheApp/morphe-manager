@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">앱 시작을 위해 건너뛰었습니다. 검토하려면 탭하세요</string>
     <string name="home_source_updates_title">패치 업데이트 사용 가능</string>
     <string name="home_source_updates_subtitle">탭하여 다운로드하세요</string>
-    <string name="home_repatch_available_subtitle">모두 패치 목록에 추가하려면 탭하세요</string>
+    <string name="home_repatch_available_subtitle">새 패치 또는 앱 버전</string>
+    <string name="home_repatch_available_add_subtitle">탭하여 대기열에 추가</string>
     <string name="home_update_error">업데이트 실패</string>
     <string name="home_update_error_subtitle">소스 업데이트 중 오류가 발생하였습니다</string>
     <string name="home_updating_sources">소스를 업데이트하는 중…</string>
@@ -567,15 +568,15 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="home_app_info_install_type_root_play_store">루트 Play 스토어 설치</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play 스토어 설치</string>
     <string name="home_app_info_patch_update_available">패치 업데이트 사용 가능</string>
-    <string name="home_app_info_patch_update_available_description">새 버전의 패치가 있습니다. 최신 개선 사항 및 수정 사항을 적용하려면 앱을 다시 패치하세요</string>
+    <string name="home_app_info_patch_update_available_description">이 버전에 대한 새로운 패치가 출시되었습니다. 최신 수정 사항을 적용하려면 다시 패치하세요</string>
     <string name="home_app_info_app_update_available">앱 업데이트 사용 가능</string>
     <string name="home_app_info_app_update_available_description">패치 소스가 이 앱의 최신 버전을 지원합니다. 해당 버전으로 이동하려면 다시 패치하세요</string>
     <string name="home_app_info_newest_supported_version">지원되는 최신 버전</string>
     <string name="home_app_info_version_move">설치된 버전 %1$s, 지원되는 최신 버전 %2$s</string>
     <string name="home_app_info_version_restore">%1$s 설치됨, %2$s 패치됨</string>
     <string name="home_app_info_app_deleted_warning">앱이 제거되었습니다</string>
-    <string name="home_app_info_app_deleted_description">이 앱은 Morphe 외부에서 제거되었습니다. 기능을 복원하려면 다시 패치하세요</string>
-    <string name="home_app_info_not_patched_description">이 앱의 패치되지 않은 버전이 설치되어 있습니다. Morphe는 여전히 이전 패치 기록을 보유하고 있습니다</string>
+    <string name="home_app_info_app_deleted_description">앱이 더 이상 이 기기에 없습니다. 다시 패치하여 복원하세요</string>
+    <string name="home_app_info_not_patched_description">패치가 적용되지 않은 버전이 Morphe에서 패치한 버전을 대체했습니다. 다시 패치하여 복구하세요</string>
     <string name="home_app_info_mount_replaced_description">다른 버전이 마운트된 앱을 교체하여 패치가 더 이상 적용되지 않습니다. 복원하면 패치된 버전을 다시 적용할 수 있습니다</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play에서 마운트된 앱을 업데이트하여 패치가 더 이상 적용되지 않습니다. 복원을 탭하면 패치된 버전을 다시 적용할 수 있습니다. 패치 상태를 유지하려면 Google Play에서 해당 앱의 자동 업데이트를 비활성화하세요</string>
     <string name="app_links_title">지원되는 웹 링크</string>
@@ -670,6 +671,8 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="patcher_split_step_finalizing">병합된 APK를 마무리하는 중</string>
     <string name="patcher_conflict_title">패키지 충돌</string>
     <string name="patcher_conflict_subtitle">기존 버전을 제거해야 합니다</string>
+    <string name="patcher_conflict_unremovable_subtitle">기존 버전을 여기에서 제거할 수 없습니다</string>
+    <string name="patcher_conflict_permissions_subtitle">다른 앱이 해당 앱이 선언한 권한을 보유하고 있습니다</string>
     <string name="patcher_conflict_hint">패치된 앱은 설치된 버전과 다른 인증서를 사용합니다. 제거하면 앱 데이터가 모두 삭제됩니다</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s용으로 빌드되었으므로 여기서는 시작되지 않을 수 있습니다. 해당 기기에 설치하려면 저장하세요</string>
@@ -883,7 +886,7 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="settings_appearance_greeting_phrases">인사말</string>
     <string name="settings_appearance_greeting_phrases_subtitle">인사말을 표시합니다</string>
     <string name="settings_appearance_repatch_notice">다시 패치 알림</string>
-    <string name="settings_appearance_repatch_notice_description">패치된 앱을 다시 패치할 수 있을 경우 배너를 표시합니다</string>
+    <string name="settings_appearance_repatch_notice_description">패치된 앱을 업데이트할 수 있을 때 배너를 표시합니다</string>
     <string name="settings_appearance_more_apps_card">앱 카드 더보기</string>
     <string name="settings_appearance_more_apps_card_description">앱 목록 아래에 커뮤니티 패치로 연결되는 카드를 표시합니다</string>
     <string name="settings_appearance_games_button">게임 버튼</string>
@@ -1112,6 +1115,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Shizuku 열기</string>
     <string name="installer_hint_generic">설치할 수 없습니다. 다시 시도하거나 다른 설치 프로그램으로 변경하세요</string>
     <string name="installer_hint_conflict">이 앱 패키지명을 가진 다른 앱이 이미 설치되어 있습니다. 계속하기 전에 제거하세요</string>
+    <string name="installer_hint_conflict_system">이 패키지 이름과 동일한 시스템 앱이 설치되어 있으며, 시스템 앱은 제거할 수 없습니다. 고유한 패키지 이름으로 패치하거나 루트 권한으로 마운트하십시오</string>
+    <string name="installer_hint_conflict_elsewhere">업무 프로필이나 개인 공간과 같은 다른 프로필에 서명이 다른 동일한 앱의 복사본이 설치되어 있습니다. 또한 데이터를 유지한 채 제거된 앱일 수도 있습니다. 계속하려면 해당 복사본을 제거하십시오</string>
+    <string name="installer_hint_conflict_permissions">다음 앱들이 이 앱과 권한을 공유하며 서명이 다릅니다: %s. 해당 앱들을 제거하거나, 이 앱을 고유한 패키지 이름으로 패치하십시오</string>
+    <string name="installer_hint_conflict_permissions_unremovable">다음 앱들이 이 앱과 권한을 공유하지만 서명이 다릅니다: %s. 일부 앱은 여기서 삭제할 수 없으므로, 이 앱을 고유한 패키지 이름으로 패치하십시오</string>
     <string name="installer_confirm_notification_title">설치 확인</string>
     <string name="installer_confirm_notification_text">탭하여 패치된 앱 설치를 완료하세요</string>
     <string name="installer_external_launched">%s 여는 중…</string>

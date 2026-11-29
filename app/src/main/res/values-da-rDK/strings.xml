@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Den blev sprunget over, så appen kunne starte. Tryk for at se nærmere</string>
     <string name="home_source_updates_title">Patchopdateringer tilgængelige</string>
     <string name="home_source_updates_subtitle">Tryk for at downloade dem</string>
-    <string name="home_repatch_available_subtitle">Tryk for at sætte alle i kø</string>
+    <string name="home_repatch_available_subtitle">Nye patches eller app-versioner</string>
+    <string name="home_repatch_available_add_subtitle">Tryk for at tilføje til køen</string>
     <string name="home_update_error">Opdatering mislykkedes</string>
     <string name="home_update_error_subtitle">Der opstod en fejl under opdatering af kilder</string>
     <string name="home_updating_sources">Opdaterer kilder…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Kunne ikke verificere signaturen af den installerede app, så den kan allerede være blevet patchet</string>
     <string name="home_unverified">Uverificeret</string>
     <string name="home_install_verification_pending">Kontrollerer installation…</string>
-    <string name="home_app_info_install_unverified">Morphe kan ikke bekræfte, at den installerede app er den build, den patchede. Patch igen eller geninstaller den fra den gemte APK for at gendanne dens handlinger</string>
+    <string name="home_app_info_install_unverified">Morphe kan ikke bekræfte, at dette er den build, den patchede. Patch den igen eller geninstaller den gemte APK for at bringe dens handlinger tilbage</string>
     <string name="home_app_info_no_saved_apk">Ingen gemt APK. Patchning kræver at du vælger APK-filen igen</string>
     <string name="home_version_requires_android">Kræver Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Ikke understøttet på denne enhed</string>
@@ -567,15 +568,15 @@ For de bedste resultater anbefaler denne app at patche en &lt;b&gt;fuld APK&lt;/
     <string name="home_app_info_install_type_root_play_store">Root-installation fra Play Butik</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Butik-installation</string>
     <string name="home_app_info_patch_update_available">Patchopdatering tilgængelig</string>
-    <string name="home_app_info_patch_update_available_description">En nyere version af patches er tilgængelig. Repatch din app for at få de seneste forbedringer og rettelser</string>
+    <string name="home_app_info_patch_update_available_description">Nyere patches er tilgængelige for denne version. Patch den igen for at få de nyeste rettelser</string>
     <string name="home_app_info_app_update_available">App-opdatering tilgængelig</string>
-    <string name="home_app_info_app_update_available_description">Patchkilderne understøtter en nyere version af denne app. Patch den igen for at skifte til den version.</string>
+    <string name="home_app_info_app_update_available_description">Patch-kilderne understøtter en nyere version af denne app. Patch den igen for at opgradere til den</string>
     <string name="home_app_info_newest_supported_version">Nyeste understøttede</string>
     <string name="home_app_info_version_move">Installeret %1$s, nyeste understøttede %2$s</string>
     <string name="home_app_info_version_restore">Installeret %1$s, patchet %2$s</string>
     <string name="home_app_info_app_deleted_warning">Appen blev fjernet</string>
-    <string name="home_app_info_app_deleted_description">Denne app blev fjernet udenfor Morphe. Repatch den for at gendanne funktionalitet</string>
-    <string name="home_app_info_not_patched_description">En upatchet version af denne app er installeret. Morphe har stadig sin tidligere patch-registrering</string>
+    <string name="home_app_info_app_deleted_description">Appen er ikke længere på denne enhed. Patch den igen for at bringe den tilbage</string>
+    <string name="home_app_info_not_patched_description">En version uden patches har erstattet den, Morphe patchede. Patch den igen for at bringe dem tilbage</string>
     <string name="home_app_info_mount_replaced_description">En anden version erstattede den monterede app, så patchen ikke længere gælder. Gendannelse sætter den patchede version tilbage</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play opdaterede den monterede app, så patchen ikke længere gælder. Gendannelse sætter den patchede version tilbage. Slå auto-opdatering fra for den i Google Play for at holde den patchet</string>
     <string name="app_links_title">Understøttede weblinks</string>
@@ -670,6 +671,8 @@ For de bedste resultater anbefaler denne app at patche en &lt;b&gt;fuld APK&lt;/
     <string name="patcher_split_step_finalizing">Finalisering af samlet APK</string>
     <string name="patcher_conflict_title">Pakkekonflikt</string>
     <string name="patcher_conflict_subtitle">Du skal afinstallere den eksisterende version</string>
+    <string name="patcher_conflict_unremovable_subtitle">Den eksisterende version kan ikke afinstalleres herfra</string>
+    <string name="patcher_conflict_permissions_subtitle">Andre apps har de tilladelser, den erklærer</string>
     <string name="patcher_conflict_hint">Den patchede app bruger et andet certifikat end den installerede version. Afinstallation vil slette alle app-data</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Bygget til %s, så det starter muligvis ikke her. Gem det for at installere det på den enhed</string>
@@ -883,7 +886,7 @@ Afinstallation sletter permanent alle appdata."</string>
     <string name="settings_appearance_greeting_phrases">Hilsenfraser</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Viser en hilsen</string>
     <string name="settings_appearance_repatch_notice">Meddelelse om gen-patch</string>
-    <string name="settings_appearance_repatch_notice_description">Viser et banner, når patchede apps kan genpatches</string>
+    <string name="settings_appearance_repatch_notice_description">Viser et banner, når patchede apps kan opdateres</string>
     <string name="settings_appearance_more_apps_card">Kort med flere apps</string>
     <string name="settings_appearance_more_apps_card_description">Viser et kort under apps, der fører til community-patches</string>
     <string name="settings_appearance_games_button">Spil-knap</string>
@@ -1112,6 +1115,10 @@ Størrelsesformatet skal være som følger:
     <string name="installer_action_open_shizuku">Åbn Shizuku</string>
     <string name="installer_hint_generic">Installationen mislykkedes. Prøv igen eller skift til en anden installer</string>
     <string name="installer_hint_conflict">En anden app med dette pakkenavn er allerede installeret. Fjern den før du fortsætter</string>
+    <string name="installer_hint_conflict_system">En systemapp med dette pakkenavn er installeret, og systemapps kan ikke afinstalleres. Patch den under et eget pakkenavn, eller mount den med root</string>
+    <string name="installer_hint_conflict_elsewhere">En anden signeret kopi af denne app er installeret i en anden profil, såsom en arbejdsprofil eller et privat område. Det kan også være en, der er afinstalleret, mens dataene er bevaret. Fjern den kopi for at fortsætte</string>
+    <string name="installer_hint_conflict_permissions">Disse apps deler tilladelser med denne app og er signeret forskelligt: %s. Afinstaller dem, eller patch denne app under et eget pakkenavn</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Disse apps deler tilladelser med denne app og er signeret forskelligt: %s. Nogle kan ikke afinstalleres herfra, så patch denne app under et eget pakkenavn</string>
     <string name="installer_confirm_notification_title">Bekræft installationen</string>
     <string name="installer_confirm_notification_text">Tryk for at afslutte installationen af den patchede app</string>
     <string name="installer_external_launched">Åbner %s…</string>

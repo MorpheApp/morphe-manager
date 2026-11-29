@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Kihagyva az alkalmazás elindításához. Koppints a felülvizsgálathoz</string>
     <string name="home_source_updates_title">Módosításfrissítések érhetők el</string>
     <string name="home_source_updates_subtitle">Koppints a letöltéshez</string>
-    <string name="home_repatch_available_subtitle">Koppints az összes felvételéhez a várólistára</string>
+    <string name="home_repatch_available_subtitle">Új javítások vagy alkalmazásverziók</string>
+    <string name="home_repatch_available_add_subtitle">Koppints a sorba szorításához</string>
     <string name="home_update_error">A frissítés sikertelen</string>
     <string name="home_update_error_subtitle">Hiba történt a források frissítése közben</string>
     <string name="home_updating_sources">Források frissítése…</string>
@@ -297,7 +298,7 @@ Az újrapróbáláshoz frissítsd vagy importáld újra</string>
     <string name="home_apk_use_installed_unverified">Nem sikerült ellenőrizni a telepített alkalmazás aláírását, ezért lehet, hogy az már módosítva van</string>
     <string name="home_unverified">Nem ellenőrzött</string>
     <string name="home_install_verification_pending">Telepítés ellenőrzése…</string>
-    <string name="home_app_info_install_unverified">A Morphe nem tudja megerősíteni, hogy a telepített alkalmazás az a build, amelyet módosított. Módosítsa újra, vagy telepítse újra a mentett APK-ból a műveleteinek visszaállításához.</string>
+    <string name="home_app_info_install_unverified">A Morphe nem tudja megerősíteni, hogy ez az APK az, amelyet módosított. Módosítsd újra, vagy telepítsd újra a mentett APK-t a funkciók visszaállításához</string>
     <string name="home_app_info_no_saved_apk">Nincs mentett APK. A módosításhoz újra ki kell választanod az APK-fájlt.</string>
     <string name="home_version_requires_android">Android %s+ verziót igényel</string>
     <string name="home_apk_no_compatible_versions_title">Nem támogatott ezen az eszközen</string>
@@ -568,15 +569,15 @@ A legjobb eredmény érdekében az alkalmazás javasolja a &lt;b&gt;teljes APK&l
     <string name="home_app_info_install_type_root_play_store">Root Play Áruház install</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Áruház install</string>
     <string name="home_app_info_patch_update_available">Módosításfrissítések érhetők el</string>
-    <string name="home_app_info_patch_update_available_description">Újabb módosítások érhetők el. Alkalmazd őket újra az alkalmazáson a legfrissebb javításokért és fejlesztésekért.</string>
+    <string name="home_app_info_patch_update_available_description">Ehhez a verzióhoz újabb módosítások érhetőek el. Módosítsd újra a legfrissebb javítások érdekében</string>
     <string name="home_app_info_app_update_available">Alkalmazásfrissítés érhető el</string>
-    <string name="home_app_info_app_update_available_description">A patch-források az alkalmazás újabb verzióját támogatják. Patcheld újra, hogy arra a verzióra válts.</string>
+    <string name="home_app_info_app_update_available_description">A módosítási források már támogatnak egy újabb verziót ebből az alkalmazásból. Módosítsd újra a frissítéshez</string>
     <string name="home_app_info_newest_supported_version">Legújabb támogatott</string>
     <string name="home_app_info_version_move">Telepített: %1$s, legújabb támogatott: %2$s</string>
     <string name="home_app_info_version_restore">Telepítve: %1$s, javítva: %2$s</string>
     <string name="home_app_info_app_deleted_warning">Az alkalmazást eltávolították</string>
-    <string name="home_app_info_app_deleted_description">Ezt az alkalmazást a Morphén kívül távolították el. Alkalmazd újra a módosításokat a működés helyreállításához.</string>
-    <string name="home_app_info_not_patched_description">Az alkalmazás nem javított verziója van telepítve. A Morphe még mindig tartalmazza a korábbi javítási rekordját.</string>
+    <string name="home_app_info_app_deleted_description">Az alkalmazás már nincs a készüléken. Módosítsd újra a visszaállításhoz</string>
+    <string name="home_app_info_not_patched_description">Egy módosítások nélküli verzió helyettesítette a Morphe által módosítottat. Módosítsd újra a visszaállításához</string>
     <string name="home_app_info_mount_replaced_description">Egy másik verzió váltotta fel a csatlakoztatott alkalmazást, így a javítás már nem érvényes. A visszaállítás visszahelyezi a javított verziót</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">A Google Play frissítette a csatlakoztatott alkalmazást, így a javítás már nem érvényes. A visszaállítás visszahelyezi a javított verziót. Kapcsold ki az automatikus frissítést a Google Playen, hogy javítva maradjon</string>
     <string name="app_links_title">Támogatott webes hivatkozások</string>
@@ -671,6 +672,8 @@ A legjobb eredmény érdekében az alkalmazás javasolja a &lt;b&gt;teljes APK&l
     <string name="patcher_split_step_finalizing">Egyesített APK véglegesítése</string>
     <string name="patcher_conflict_title">Csomagütközés</string>
     <string name="patcher_conflict_subtitle">El kell távolítanod a meglévő verziót</string>
+    <string name="patcher_conflict_unremovable_subtitle">A meglévő verziót nem lehet innen eltávolítani</string>
+    <string name="patcher_conflict_permissions_subtitle">Más alkalmazások rendelkeznek az általa deklarált engedélyekkel</string>
     <string name="patcher_conflict_hint">Az eltávolítás törli az alkalmazás összes adatát.</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">A %s eszközhöz készült, így lehet, hogy itt nem indul el. Mentse el, hogy telepíthesse azon az eszközön</string>
@@ -884,7 +887,7 @@ Az eltávolítás véglegesen törli az alkalmazás összes adatát."</string>
     <string name="settings_appearance_greeting_phrases">Üdvözlő szövegek</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Üdvözlő üzenet megjelenítése</string>
     <string name="settings_appearance_repatch_notice">Újrajavítási értesítés</string>
-    <string name="settings_appearance_repatch_notice_description">Riasztó sáv megjelenítése, ha a módosított alkalmazások újra módosíthatók</string>
+    <string name="settings_appearance_repatch_notice_description">Bannert jelenít meg, ha a javított alkalmazások frissíthetőek</string>
     <string name="settings_appearance_more_apps_card">További alkalmazások kártya</string>
     <string name="settings_appearance_more_apps_card_description">Kártyát jelenít az alkalmazások alatt, amely a közösségi javításokhoz vezet</string>
     <string name="settings_appearance_games_button">Játékok gomb</string>
@@ -1113,6 +1116,10 @@ A képek méreteinek a következőknek kell lennie:
     <string name="installer_action_open_shizuku">Shizuku megnyitása</string>
     <string name="installer_hint_generic">A telepítés sikertelen volt. Próbáld újra, vagy válts egy másik telepítőre</string>
     <string name="installer_hint_conflict">Ezzel a csomagnévvel már telepítve van egy másik alkalmazás. Távolítsd el, mielőtt folytatnád</string>
+    <string name="installer_hint_conflict_system">Ezzel a csomagnévvel egy rendszeralkalmazás van telepítve, a rendszeralkalmazások viszont nem törölhetők. Patcheled egy saját csomagnév alatt, vagy root jogokkal csatolja</string>
+    <string name="installer_hint_conflict_elsewhere">Az alkalmazás egy másképp aláírt példáta van telepítve egy másik profilban, például egy munka profilban vagy privát térben. Ez egy olyan példány is lehet, amely törölve lett, de az adatai megmaradtak. A folytatáshoz távolítsd el azt a példányt</string>
+    <string name="installer_hint_conflict_permissions">Ezek az alkalmazások osztják az engedélyeket ezzel az alkalmazással, de másképp vannak aláírva: %s. Töröld őket, vagy patcheled ezt az alkalmazást egy saját csomagnév alatt</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Ezek az alkalmazások megosztják az engedélyeket ezzel az alkalmazással, de más aláírásuk van: %s. Egyeseket nem lehet innen eltávolítani, ezért módosítsd ezt az alkalmazást egy saját csomagnévvel</string>
     <string name="installer_confirm_notification_title">A telepítés megerősítése</string>
     <string name="installer_confirm_notification_text">A javított alkalmazás telepítésének befejezéséhez koppintson</string>
     <string name="installer_external_launched">%s megnyitása…</string>

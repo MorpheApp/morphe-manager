@@ -69,13 +69,17 @@
         <item quantity="other">有 %s 个应用可供补丁</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="other">排队等待修补的应用 %s 个</item>
+        <item quantity="other">队列中有 %s 个应用</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="other">%s 条隐藏通知，点击显示</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="other">%s 个应用可以重新修补</item>
+        <item quantity="other">有 %s 个应用可以更新</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="other">还有 %s 个应用可以更新</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="other">已跳过 %s 个应用</item>

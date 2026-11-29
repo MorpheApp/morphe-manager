@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Se ohitettiin, jotta sovellus voisi käynnistyä. Napauta tarkistaaksesi</string>
     <string name="home_source_updates_title">Lisäosien päivitykset saatavilla</string>
     <string name="home_source_updates_subtitle">Napauta ladataksesi ne</string>
-    <string name="home_repatch_available_subtitle">Napauta lisätäksesi kaikki jonoon</string>
+    <string name="home_repatch_available_subtitle">Uusia paikkauksia tai sovellusversioita</string>
+    <string name="home_repatch_available_add_subtitle">Napauta lisätäksesi jonoon</string>
     <string name="home_update_error">Päivitys epäonnistui</string>
     <string name="home_update_error_subtitle">Päivityksessä lähteisiin meni jotain vikaa</string>
     <string name="home_updating_sources">Päivitetään lähteitä…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Sovelluksen asennetun version allekirjoitusta ei voitu vahvistaa, joten se on ehkä jo muutettu</string>
     <string name="home_unverified">Vahvistamaton</string>
     <string name="home_install_verification_pending">Tarkistetaan asennusta…</string>
-    <string name="home_app_info_install_unverified">Morphe ei voi vahvistaa, että asennettu sovellus on se koontiversio, jonka se paikkasi. Paikkaa se uudelleen tai asenna se uudelleen tallennetusta APK:sta palauttaaksesi sen toiminnot.</string>
+    <string name="home_app_info_install_unverified">Morphe ei voi vahvistaa, että tämä on sen paikkaama koontiversio. Paikkaa se uudelleen tai asenna tallennettu APK palauttaaksesi sen toiminnot</string>
     <string name="home_app_info_no_saved_apk">Ei tallennettua APK:ta. Muokkaaminen edellyttää APK-tiedoston valitsemista uudelleen.</string>
     <string name="home_version_requires_android">Vaatii Android-version %s tai uudemman</string>
     <string name="home_apk_no_compatible_versions_title">Ei tueta tällä laitteella</string>
@@ -567,15 +568,15 @@ Parhaan tuloksen saavuttamiseksi sovellus suosittelee &lt;b&gt;kokonaisen APK:n&
     <string name="home_app_info_install_type_root_play_store">Root Play Kaupan asennus</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Kaupan asennus</string>
     <string name="home_app_info_patch_update_available">Lisäosien päivitys saatavilla</string>
-    <string name="home_app_info_patch_update_available_description">Uudempi lisäosien versio on saatavilla. Muokkaa sovellusta uudestaan saadaksesi uusimmat parannukset ja korjaukset</string>
+    <string name="home_app_info_patch_update_available_description">Tälle versiolle on julkaistu uudempia paikkauksia. Paikkaa se uudelleen saadaksesi uusimmat korjaukset</string>
     <string name="home_app_info_app_update_available">Sovelluspäivitys saatavilla</string>
-    <string name="home_app_info_app_update_available_description">Patch-lähteet tukevat tämän sovelluksen uudempaa versiota. Paikkaa se uudelleen siirtyäksesi siihen versioon.</string>
+    <string name="home_app_info_app_update_available_description">Paikkauslähteet tukevat tämän sovelluksen uudempaa versiota. Paikkaa se uudelleen siirtyäksesi siihen</string>
     <string name="home_app_info_newest_supported_version">Uusin tuettu</string>
     <string name="home_app_info_version_move">Asennettu %1$s, uusin tuettu %2$s</string>
     <string name="home_app_info_version_restore">Asennettu %1$s, paikattu %2$s</string>
     <string name="home_app_info_app_deleted_warning">Sovellus poistettiin</string>
-    <string name="home_app_info_app_deleted_description">Tämä sovellus poistettiin Morphen ulkopuolelta. Muokkaa sitä uudelleen palauttaaksesi toiminnot</string>
-    <string name="home_app_info_not_patched_description">Tästä sovelluksesta on asennettu korjaamaton versio. Morphella on edelleen aiempi korjaustietue.</string>
+    <string name="home_app_info_app_deleted_description">Sovellus ei ole enää tällä laitteella. Paikkaa se uudelleen tuodaksesi sen takaisin</string>
+    <string name="home_app_info_not_patched_description">Versio ilman paikkauksia korvasi Morphen paikkaaman version. Paikkaa se uudelleen palauttaaksesi ne</string>
     <string name="home_app_info_mount_replaced_description">Toinen versio korvasi mountatun sovelluksen, joten paikkaus ei enää päde. Palautus palauttaa paikatun version takaisin</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play päivitti mountatun sovelluksen, joten paikkaus ei enää päde. Palautus palauttaa paikatun version takaisin. Poista sen automaattipäivitys käytöstä Google Play -kaupassa, jotta se pysyy paikattuna</string>
     <string name="app_links_title">Tuetut verkkolinkit</string>
@@ -670,6 +671,8 @@ Parhaan tuloksen saavuttamiseksi sovellus suosittelee &lt;b&gt;kokonaisen APK:n&
     <string name="patcher_split_step_finalizing">Viimeistellään yhdistetty APK</string>
     <string name="patcher_conflict_title">Pakettiristiriita</string>
     <string name="patcher_conflict_subtitle">Sinun on poistettava olemassa oleva versio</string>
+    <string name="patcher_conflict_unremovable_subtitle">Nykyistä versiota ei voida poistaa täältä</string>
+    <string name="patcher_conflict_permissions_subtitle">Muilla sovelluksilla on sen ilmoittamat käyttöoikeudet</string>
     <string name="patcher_conflict_hint">Korjattu sovellus käyttää eri sertifikaattia kuin asennettu versio. Poistaminen poistaa kaikki sovelluksen tiedot</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Luotu versiolle %s, joten se ei välttämättä käynnisty täällä. Tallenna se asentaaksesi sen kyseiseen laitteeseen</string>
@@ -883,7 +886,7 @@ Poistaminen poistaa pysyvästi kaikki sovelluksen tiedot."</string>
     <string name="settings_appearance_greeting_phrases">Tervehdysviestit</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Näyttää tervehdysviestin</string>
     <string name="settings_appearance_repatch_notice">Uudelleenkorjausilmoitus</string>
-    <string name="settings_appearance_repatch_notice_description">Näyttää bannerin, kun paikattuja sovelluksia voi paikata uudelleen</string>
+    <string name="settings_appearance_repatch_notice_description">Näyttää bannerin, kun paikattuja sovelluksia voi päivittää</string>
     <string name="settings_appearance_more_apps_card">Lisää sovelluksia -kortti</string>
     <string name="settings_appearance_more_apps_card_description">Näyttää sovellusten alapuolella kortin, joka johtaa yhteisön korjauksiin</string>
     <string name="settings_appearance_games_button">Pelipainike</string>
@@ -1112,6 +1115,10 @@ Kuvien mittojen on oltava seuraavat:
     <string name="installer_action_open_shizuku">Avaa Shizuku</string>
     <string name="installer_hint_generic">Asennus epäonnistui. Yritä uudelleen tai vaihda toiseen asennukseen.</string>
     <string name="installer_hint_conflict">Toinen sovellus samalla pakettinimellä on jo asennettu. Poista se ennen jatkamista.</string>
+    <string name="installer_hint_conflict_system">Järjestelmäsovellus, jolla on tämä paketin nimi, on asennettu, eikä järjestelmäsovelluksia voida poistaa. Päivitä se omalla paketin nimellään tai asenna se root-oikeuksilla</string>
+    <string name="installer_hint_conflict_elsewhere">Toinen versio tästä sovelluksesta, jolla on eri allekirjoitus, on asennettu toiseen profiiliin, kuten työprofiiliin tai yksityiseen tilaan. Kyseessä voi olla myös sovellus, joka on poistettu mutta jonka tiedot on säilytetty. Poista kyseinen kopio jatkaaksesi</string>
+    <string name="installer_hint_conflict_permissions">Nämä sovellukset jakavat käyttöoikeuksia tämän sovelluksen kanssa ja niillä on eri allekirjoitus: %s. Poista ne tai päivitä tämä sovellus omalla paketin nimellään</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Nämä sovellukset jakavat käyttöluvat tämän sovelluksen kanssa ja on allekirjoitettu eri tavalla: %s. Joitakin ei voida poistaa täältä, joten patchaa tämä sovellus omalla paketinimellään</string>
     <string name="installer_confirm_notification_title">Vahvista asennus</string>
     <string name="installer_confirm_notification_text">Napauta viimeistelläksesi paikatun sovelluksen asennuksen</string>
     <string name="installer_external_launched">Avataan %s…</string>

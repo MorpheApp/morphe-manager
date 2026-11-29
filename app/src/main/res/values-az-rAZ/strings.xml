@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Tətbiqin başladıla bilməsi üçün bu ötürüldü. Baxmaq üçün toxun</string>
     <string name="home_source_updates_title">Yamaq yenilənməsi var</string>
     <string name="home_source_updates_subtitle">Onları yükləmək üçün toxun</string>
-    <string name="home_repatch_available_subtitle">Hamısını növbəyə qoymaq üçün toxun</string>
+    <string name="home_repatch_available_subtitle">Yeni yamaqlar və ya tətbiq versiyaları</string>
+    <string name="home_repatch_available_add_subtitle">Növbəyə əlavə etmək üçün toxun</string>
     <string name="home_update_error">Yenilənmə uğursuz oldu</string>
     <string name="home_update_error_subtitle">Mənbələri yeniləyərkən nəsə səhv oldu</string>
     <string name="home_updating_sources">Mənbələr yenilənir…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Quraşdırılmış tətbiqin imzasını təsdiqləmək olmadı, mümkündür ki, artıq yamaqlanmış ola bilər</string>
     <string name="home_unverified">Təsdiqlənməmiş</string>
     <string name="home_install_verification_pending">Quraşdırmanı yoxlayır...</string>
-    <string name="home_app_info_install_unverified">Morphe quraşdırılmış tətbiqin öz yamaqladığı qurulma olduğunu təsdiqləyə bilmir. Fəaliyyətlərini bərpa etmək üçün onu saxlanılan APK-dan yenidən yamaqla yaxud quraşdır</string>
+    <string name="home_app_info_install_unverified">Morphe bunun yamaqladığı quruluş olduğunu təsdiqləyə bilmir. Fəaliyyətlərini geri qaytarmaq üçün yenidən yamaqla və ya saxlanılmış APK-nı yenidən quraşdır</string>
     <string name="home_app_info_no_saved_apk">Saxlanılan APK yoxdur. Yamaqlanma APK faylını təkrar seçmək istəyəcək</string>
     <string name="home_version_requires_android">Android %s+ tələb olunur</string>
     <string name="home_apk_no_compatible_versions_title">Bu cihazda dəstəklənmir</string>
@@ -567,15 +568,15 @@ APK-nı haradan götürəcəyinizi seçin"</string>
     <string name="home_app_info_install_type_root_play_store">Root Play Store quraşdırması</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku, Play Store quraşdırması</string>
     <string name="home_app_info_patch_update_available">Yamaq yenilənməsi var</string>
-    <string name="home_app_info_patch_update_available_description">Yamaqların daha yeni versiyası var. Ən son təkmilləşdirmələr və düzəlişlər üçün tətbiqinizi təkrar yamaqlayın</string>
+    <string name="home_app_info_patch_update_available_description">Bu versiya üçün daha yeni yamaqlar var. Ən son düzəlişləri əldə etmək üçün yenidən yamaqla</string>
     <string name="home_app_info_app_update_available">Tətbiq yeniləməsi var</string>
-    <string name="home_app_info_app_update_available_description">Yamaq mənbələri bu tətbiqin daha yeni versiyasını dəstəkləyir. Həmin versiyaya keçmək üçün onu təkrar yamaqla</string>
+    <string name="home_app_info_app_update_available_description">Yamaq mənbələri bu tətbiqin daha yeni versiyasını dəstəkləyir. Buna keçmək üçün onu təkrar yamaqla</string>
     <string name="home_app_info_newest_supported_version">Ən yeni dəstəklənən</string>
     <string name="home_app_info_version_move">%1$s quraşdırılıb, ən yeni dəstəklənən %2$s</string>
     <string name="home_app_info_version_restore">%1$s quraşdırıldı, %2$s yamaqlandı</string>
     <string name="home_app_info_app_deleted_warning">Tətbiq quraşdırması silindi</string>
-    <string name="home_app_info_app_deleted_description">Bu tətbiq Morphe xarici silindi. Funksionallığı qaytarmaq üçün onu təkrar quraşdır</string>
-    <string name="home_app_info_not_patched_description">Bu tətbiqin yamaqlanmamış versiyası quraşdırılıb. Morphe-də hələ də əvvəlki yamaq qeydi qalır</string>
+    <string name="home_app_info_app_deleted_description">Tətbiq artıq bu cihazda deyil. Geri qaytarmaq üçün yenidən yamaqla</string>
+    <string name="home_app_info_not_patched_description">Morphe-nin yamaqladığı versiya yamaqları olmayan versiya ilə əvəzləndi. Onları geri qaytarmaq üçün yenidən yamaqla</string>
     <string name="home_app_info_mount_replaced_description">Başqa versiya quraşdırılmış tətbiqi əvəzlədi, buna görə də yamaq artıq tətbiq olunmur. Bərpa yamaqlanmış versiyanı geri qaytarır</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play quraşdırılmış tətbiqi yenilədi, buna görə də yamaq artıq tətbiq olunmur. Bərpa yamaqlanmış versiyanı geri qaytarır. Yamaqlanmış qalması üçün Google Play-də onun avtomatik yenilənməsini qapat</string>
     <string name="app_links_title">Dəstəklənən veb linklər</string>
@@ -670,6 +671,8 @@ APK-nı haradan götürəcəyinizi seçin"</string>
     <string name="patcher_split_step_finalizing">Birləşdirilmiş APK tamamlanır</string>
     <string name="patcher_conflict_title">Paket ziddiyyəti</string>
     <string name="patcher_conflict_subtitle">Mövcud versiyanı silməlisiniz</string>
+    <string name="patcher_conflict_unremovable_subtitle">Mövcud versiya buradan silinə bilməz</string>
+    <string name="patcher_conflict_permissions_subtitle">Digər tətbiqlər onun elan etdiyi icazələrə malikdir</string>
     <string name="patcher_conflict_hint">Yamaqlanan tətbiq quraşdırılan versiyadan fərqli sertifikat istifadə edir. Quraşdırma ləğvi bütün tətbiq məlumatını siləcək</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s üçün qurulub, ona görə də burada başlamaya bilər. Həmin cihazda quraşdırmaq üçün saxla</string>
@@ -883,7 +886,7 @@ Quraşdırma ləğvi bütün tətbiq məlumatını qalıcı siləcək"</string>
     <string name="settings_appearance_greeting_phrases">Salamlaşma ifadələri</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Salamlama mesajını göstərir</string>
     <string name="settings_appearance_repatch_notice">Yenidən yamaqlama bildirişi</string>
-    <string name="settings_appearance_repatch_notice_description">Yamaqlanmış tətbiqlər yenidən yamaqlana bildikdə etiket göstərir</string>
+    <string name="settings_appearance_repatch_notice_description">Yamaqlanmış tətbiqlər yenilənə bildikdə etiket göstərir</string>
     <string name="settings_appearance_more_apps_card">Daha çox tətbiq kartı</string>
     <string name="settings_appearance_more_apps_card_description">Tətbiqlərin altında icma yamaqlarına yönləndirən kart göstərir</string>
     <string name="settings_appearance_games_button">Oyunlar düyməsi</string>
@@ -1111,6 +1114,10 @@ morphe_header_custom_light.png morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Shizuku-nu Aç</string>
     <string name="installer_hint_generic">Quraşdırma uğursuz oldu. Təkrar sına yaxud fərqli quraşdırıcıya keç</string>
     <string name="installer_hint_conflict">Başqa tətbiq bu paket adıyla artıq quraşdırılıb. Davam etməzdən əvvəl onu sil</string>
+    <string name="installer_hint_conflict_system">Bu paket adı ilə sistem tətbiqi quraşdırılıb və sistem tətbiqləri silinə bilmir. Onu öz paket adı ilə yamaqla və ya root ilə montajla</string>
+    <string name="installer_hint_conflict_elsewhere">Bu tətbiqin fərqli imzalanmış nüsxəsi iş profili və ya şəxsi məkan kimi başqa profildə quraşdırılıb. Bu həm də məlumatları saxlanılmaqla silinmiş nüsxə ola bilər. Davam etmək üçün həmin nüsxəni sil</string>
+    <string name="installer_hint_conflict_permissions">Bu tətbiqlər bu tətbiq ilə icazələri paylaşır və fərqli imzalanıb: %s. Onları sil və ya bu tətbiqi öz paket adı ilə yamaqla</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Bu tətbiqlər bu tətbiq ilə icazələri paylaşır və fərqli imzalanıb: %s. Bəziləri buradan silinə bilmir, ona görə də bu tətbiqi öz paket adı ilə yamaqla</string>
     <string name="installer_confirm_notification_title">Quraşdırmanı təsdiqlə</string>
     <string name="installer_confirm_notification_text">Yamaqlanmış tətbiqin quraşdırılmasını tamamlamaq üçün toxun</string>
     <string name="installer_external_launched">%s açılır…</string>

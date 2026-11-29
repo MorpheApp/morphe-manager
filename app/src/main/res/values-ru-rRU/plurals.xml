@@ -132,10 +132,10 @@
         <item quantity="other">%s приложений готовы к установке</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s приложение в очереди на исправление</item>
-        <item quantity="few">%s приложения в очереди на исправление</item>
-        <item quantity="many">%s приложений в очереди на исправление</item>
-        <item quantity="other">%s приложений в очереди на исправление</item>
+        <item quantity="one">%s приложение в очереди</item>
+        <item quantity="few">%s приложения в очереди</item>
+        <item quantity="many">%s приложений в очереди</item>
+        <item quantity="other">%s приложения в очереди</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s скрытое уведомление, нажмите, чтобы показать его</item>
@@ -144,10 +144,17 @@
         <item quantity="other">%s скрытых уведомлений, нажмите, чтобы показать их</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s приложение можно перепатчить</item>
-        <item quantity="few">%s приложения можно перепатчить</item>
-        <item quantity="many">%s приложений можно перепатчить</item>
-        <item quantity="other">%s приложений можно перепатчить</item>
+        <item quantity="one">%s приложение может быть обновлено</item>
+        <item quantity="few">%s приложения могут быть обновлены</item>
+        <item quantity="many">%s приложений могут быть обновлены</item>
+        <item quantity="other">%s приложения могут быть обновлены</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">еще %s приложение может быть обновлено</item>
+        <item quantity="few">Ещё %s приложения можно обновить</item>
+        <item quantity="many">Ещё %s приложения можно обновить</item>
+        <item quantity="other">Ещё %s приложения можно обновить</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Пропущено %s приложений</item>

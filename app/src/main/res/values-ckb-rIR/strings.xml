@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">فەرامۆشکرا تا ئەپەکە بتوانێت دەستپێبکات. پەنجە بنێ بۆ پێداچوونەوە</string>
     <string name="home_source_updates_title">نوێکردنەوەی پاتچەکان بەردەستن</string>
     <string name="home_source_updates_subtitle">کلیک بکە بۆ داگرتنیان</string>
-    <string name="home_repatch_available_subtitle">پەنجە بنێ تا هەموویان لە سڕە دابنێیت</string>
+    <string name="home_repatch_available_subtitle">پاتچە نوێیەکان یان وەشانەکانی ئەپ</string>
+    <string name="home_repatch_available_add_subtitle">کلیک بکە بۆ زیادکردن بە ڕیزبەندی</string>
     <string name="home_update_error">نوێکردنەوە شکستس هێنا</string>
     <string name="home_update_error_subtitle">لەکاتی ئەپدەیتکردنەوەی سەرچاوەکان هەڵەیەک ڕویدا</string>
     <string name="home_updating_sources">نوێکردنەوەی سەرچاوەکان...</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">نەتوانرا واژۆکەی ئەپی دامەزراو پشتڕاست بکرێتەوە، بۆیە ڕەنگە پێشتر پاتچی کرابێت</string>
     <string name="home_unverified">پشتڕاستنەکراو</string>
     <string name="home_install_verification_pending">پشکنینی دامەزراندن...</string>
-    <string name="home_app_info_install_unverified">Morphe ناتوانێت پشتڕاستی بکاتەوە کە ئەپڵیکەیشنی دامەزراوە هەمان ئەو وەشانەیە کە پاتچی کردووە. بۆ گەڕاندنەوەی کردارەکانی، دووبارە پاتچی بکەرەوە یان لە APK-ی پاشەکەوتکراوەوە دووبارە دامەزرێنەرەوە</string>
+    <string name="home_app_info_install_unverified">Morphe ناتوانێت پشتڕاستی بکاتەوە کە ئەمە ئەو وەشانەیە کە پاتچی کردووە. بۆ گەڕاندنەوەی کردارەکانی، دووبارە پاتچی بکەرەوە یان لە APK-ی پاشەکەوتکراوەوە دووبارە دامەزرێنەرەوە</string>
     <string name="home_app_info_no_saved_apk">APK پاشەکەوت نەکراوە. پینەکردن پێویستی بە دیاریکردنی فایلی APK دووبارە هەیە</string>
     <string name="home_version_requires_android">پێویستی بە ئەندرۆید %s+ هەیە</string>
     <string name="home_apk_no_compatible_versions_title">پشتگیری نەکراوە لەسەر ئەم ئامێرە</string>
@@ -568,15 +569,15 @@
     <string name="home_app_info_install_type_root_play_store">دامەزراندنی Root Play Store</string>
     <string name="home_app_info_install_type_shizuku_play_store">دامەزراندنی Shizuku Play Store</string>
     <string name="home_app_info_patch_update_available">نوێکردنەوەی پینە بەردەستە</string>
-    <string name="home_app_info_patch_update_available_description">وەشانێکی نوێتری پینەکردن بەردەستە. دووبارە پینەکردنی ئەپەکەت بۆ بەدەستهێنانی نوێترین چاکسازی و چاککردنەوەکان</string>
+    <string name="home_app_info_patch_update_available_description">پاتچی نوێتر بۆ ئەم وەشانە دەرکەوتووە. بۆ بەدەستهێنانی نوێترین چاکسازییەکان، دووبارە پاتچی بکەرەوە</string>
     <string name="home_app_info_app_update_available">نوێکردنەوەی ئەپ بەردەستە</string>
-    <string name="home_app_info_app_update_available_description">سەرچاوەکانی پاتچ پشتگیری لە وەشانێکی نوێتر-ی ئەم ئەپە دەکەن. دووبارە پاتچی بکە بۆ گواستنەوە بۆ ئەو وەشانە</string>
+    <string name="home_app_info_app_update_available_description">سەرچاوەکانی پاتچ پشتگیری وەشانێکی نوێتر لەم ئەپڵیکەیشنە دەکەن. بۆ گواستنەوە بۆ ئەو وەشانە، دووبارە پاتچی بکەرەوە</string>
     <string name="home_app_info_newest_supported_version">نوێترین پشتگیریکراو</string>
     <string name="home_app_info_version_move">دامەزراوە %1$s، نوێترین پشتگیریکراو %2$s</string>
     <string name="home_app_info_version_restore">%1$s دامەزراوە، %2$s پاتچکراوە</string>
     <string name="home_app_info_app_deleted_warning">App was uninstalled</string>
-    <string name="home_app_info_app_deleted_description">ئەم کاربەرنامەیە لە دەرەوەی Morphe سڕاوەتەوە. دووبارە بیچەوە بۆ گەڕاندنەوەی ئەرکەکان</string>
-    <string name="home_app_info_not_patched_description">وەشانێکی پاتچ نەکراوی ئەم بەرنامەیە دامەزراوە. Morphe هێشتا تۆماری پاتچی پێشووی هەیە</string>
+    <string name="home_app_info_app_deleted_description">ئەپەکە چیتر لەسەر ئەم ئامێرە نییە. دووبارە پاتچی بکەرەوە بۆ ئەوەی بیگەڕێنیتەوە</string>
+    <string name="home_app_info_not_patched_description">وەشانێکی بێ پاتچ جێگەی ئەوەی گرتووە کە Morphe پاتچی کردبوو. دووبارە پاتچی بکەرەوە بۆ ئەوەی بیگەڕێنیتەوە</string>
     <string name="home_app_info_mount_replaced_description">وەشانێکی تر جێگەی بەرنامەی بەستراوی گرتووە، بۆیە پاتچەکە چیتر کار ناکات. گەڕاندنەوە وەشانە پاتچکراوەکە دەگەڕێنێتەوە</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play بەرنامە بەستراوەکەی نوێ کردەوە، بۆیە پاتچەکە چیتر کار ناکات. گەڕاندنەوە وەشانە پاتچکراوەکە دەگەڕێنێتەوە. نوێکردنەوەی خۆکاری بۆی لە Google Play لەکار بخە بۆ ئەوەی پاتچکراو بمێنێتەوە</string>
     <string name="app_links_title">لینکەکانی وێبی پشتگیرکراو</string>
@@ -671,6 +672,8 @@
     <string name="patcher_split_step_finalizing">کۆتاییهێنان بە APK ی تێکەڵکراو</string>
     <string name="patcher_conflict_title">ناکۆکی پاکەت</string>
     <string name="patcher_conflict_subtitle">پێویستە وەشانی بەردەست لاببەیت</string>
+    <string name="patcher_conflict_unremovable_subtitle">وەشانەی ئێستا ناتوانرێت لێرەوە بسڕێتەوە</string>
+    <string name="patcher_conflict_permissions_subtitle">ئەپەکانی تر ئەو مۆڵەتانەی هەیە کە ئەم ئەپە داوای دەکات</string>
     <string name="patcher_conflict_hint">ئەپە پینەکراوەکە بڕوانامەیەکی جیاواز لە وەشانی دامەزراو بەکاردێنێت. لابردنی داتای ئەپ هەموو داتای ئەپ دەسڕێتەوە</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">بۆ %s دروستکراوە، بۆیە ڕەنگە لێرە دەستپێنەکات. بۆ ئەوەی لەسەر ئەو ئامێرە دایبنێیت، پاشکەوتی بکە</string>
@@ -884,7 +887,7 @@
     <string name="settings_appearance_greeting_phrases">دەستەواژەی بەخێرهاتن</string>
     <string name="settings_appearance_greeting_phrases_subtitle">نامەیەکی بەخێرهاتن پیشان دەدات</string>
     <string name="settings_appearance_repatch_notice">ئاگاداری دووبارە پاتچکردن</string>
-    <string name="settings_appearance_repatch_notice_description">بەنەرێکی پیشان دەدات کاتێک ئەپەکانی پاتچکراو دەتوانرێن دووبارە پاتچ بکرێنەوە</string>
+    <string name="settings_appearance_repatch_notice_description">بەنەرێکی پیشان دەدات کاتێک ئەپەکانی پاتچکراو دەکرێت نوێبکرێنەوە</string>
     <string name="settings_appearance_more_apps_card">کارتی زیاتر لە ئەپەکان</string>
     <string name="settings_appearance_more_apps_card_description">کارتێکی لەژێر ئەپەکان دەردەکەوێت کە دەبات بۆ پاتچەکانی کۆمەڵگە</string>
     <string name="settings_appearance_games_button">دوگمەی یارییەکان</string>
@@ -1113,6 +1116,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">کردنەوەی Shizuku</string>
     <string name="installer_hint_generic">دامەزراندنەکە سەرکەوتوو نەبوو. دووبارە هەوڵ بدەرەوە یان بگۆڕە بۆ دامەزراندنێکی تر</string>
     <string name="installer_hint_conflict">ئەپێکی تر بەم ناوی پاکێجەوە پێشتر دامەزراوە. پێش بەردەوامبوون بیسڕەوە</string>
+    <string name="installer_hint_conflict_system">ئەپێکی سیستەم بەم ناوە پکیجە دامەزراوە، و ئەپەکانی سیستەم ناتوانرێن بسڕێنەوە. پاتچی بکە بەناوی پکیجێکی تایبەت بە خۆی، یان بە root مۆنتی بکە</string>
+    <string name="installer_hint_conflict_elsewhere">کۆپییەکی جیازی ئەم ئەپە کە واژۆکەی جیاوازە لە پرۆفایلێکی تر دامەزراوە، وەک پرۆفایلی کار یان شوێنی تایبەت. هەروەها ڕەنگە ئەپێک بێت کە سڕاوەتەوە بەڵام داتاکانی ماون. ئەو کۆپییە بسڕەوە بۆ بەردەوامبوون</string>
+    <string name="installer_hint_conflict_permissions">ئەم ئەپانە مۆڵەتەکانیان لەگەڵ ئەم ئەپە هاوبەشە و بە شێوەیەکی جیاواز واژۆ کراون: %s. ئەوان بسڕەوە، یان ئەم ئەپە پاتچ بکە بەناوی پکیجێکی تایبەت بە خۆی</string>
+    <string name="installer_hint_conflict_permissions_unremovable">ئەم ئەپڵیکەیشنانە مۆڵەتیت لەگەڵ ئەم ئەپە دابەش دەکەن و بە شێوەیەکی جیاواز واژۆ کراون: %s. هەندێکیان ناتوانرێت لە لێرەوە بسڕێنەوە، بۆیە ئەم ئەپە لەژێر ناوێکی پاکێجی تایبەت بە خۆی پاتچ بکە</string>
     <string name="installer_confirm_notification_title">پشتڕاستکردنەوەی دامەزراندن</string>
     <string name="installer_confirm_notification_text">کلیک بکە بۆ تەواوکردنی دامەزراندنی ئەپی پاتچکراو</string>
     <string name="installer_external_launched">کردنەوەی %s…</string>

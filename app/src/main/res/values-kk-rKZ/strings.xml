@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Қолданба іске қосылуы үшін ол өткізіліп кетті. Қарау үшін басыңыз</string>
     <string name="home_source_updates_title">Патч жаңартулары қолжетімді</string>
     <string name="home_source_updates_subtitle">Жүктеу үшін басыңыз</string>
-    <string name="home_repatch_available_subtitle">Бәрін кезекке қою үшін басыңыз</string>
+    <string name="home_repatch_available_subtitle">Жаңа патчтар немесе қосымша нұсқалары</string>
+    <string name="home_repatch_available_add_subtitle">Кезекке қосу үшін түртіңіз</string>
     <string name="home_update_error">Жаңарту сәтсіз аяқталды</string>
     <string name="home_update_error_subtitle">Дереккөздерді жаңарту кезінде қате кетті</string>
     <string name="home_updating_sources">Дереккөздер жаңартылуда…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Орнатылған қолданбаның қолтаңбасын растау мүмкін болмады, сондықтан ол бұрын патчтелген болуы мүмкін</string>
     <string name="home_unverified">Расталмаған</string>
     <string name="home_install_verification_pending">Орнату тексерілуде…</string>
-    <string name="home_app_info_install_unverified">Morphe орнатылған қолданбаның патчталған нұсқа екенін растай алмайды. Әрекеттерді қалпына келтіру үшін қайта патчтаңыз немесе сақталған APK-дан қайта орнатыңыз</string>
+    <string name="home_app_info_install_unverified">Morphe бұл патчтелген нұсқа екенін растай алмайды. Оның әрекеттерін қайтару үшін оны қайта патчтеңіз немесе сақталған APK-ны қайта орнатыңыз</string>
     <string name="home_app_info_no_saved_apk">Сақталған APK жоқ. Патчтау үшін APK файлын қайта таңдау қажет</string>
     <string name="home_version_requires_android">Android %s+ қажет</string>
     <string name="home_apk_no_compatible_versions_title">Бұл құрылғыда қолдау көрсетілмейді</string>
@@ -567,15 +568,15 @@
     <string name="home_app_info_install_type_root_play_store">Root Play Store арқылы орнату</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store арқылы орнату</string>
     <string name="home_app_info_patch_update_available">Патч жаңартуы қолжетімді</string>
-    <string name="home_app_info_patch_update_available_description">Патчтардың жаңа нұсқасы қолжетімді. Соңғы жақсартулар мен түзетулерді алу үшін қолданбаны қайта патчтеңіз</string>
+    <string name="home_app_info_patch_update_available_description">Осы нұсқа үшін жаңа патчтар шықты. Соңғы түзетулерді алу үшін оны қайта патчтеңіз</string>
     <string name="home_app_info_app_update_available">Қосымшаның жаңартуы қолжетімді</string>
-    <string name="home_app_info_app_update_available_description">Патч дереккөзі қосымшаның жаңа нұсқасын қолдайды. Осы нұсқаға көшу үшін қайта патчтеңіз</string>
+    <string name="home_app_info_app_update_available_description">Патч дереккөздері бұл қолданбаның жаңа нұсқасын қолдайды. Оған көшу үшін оны қайта патчтеңіз</string>
     <string name="home_app_info_newest_supported_version">Ең соңғы қолдау көрсетілген нұсқа</string>
     <string name="home_app_info_version_move">Орнатылған: %1$s, қолдау көрсетілетін ең жаңа нұсқа: %2$s</string>
     <string name="home_app_info_version_restore">Орнатылған %1$s, патчталған %2$s</string>
     <string name="home_app_info_app_deleted_warning">Бағдарлама жойылды</string>
-    <string name="home_app_info_app_deleted_description">Бұл бағдарлама Morphe-ден тыс жерде жойылды. Функционалдықты қалпына келтіру үшін оны қайта патчтеңіз</string>
-    <string name="home_app_info_not_patched_description">Осы қолданбаның патч жасалмаған нұсқасы орнатылған. Morphe-де әлі де алдыңғы патч жазбасы бар</string>
+    <string name="home_app_info_app_deleted_description">Қолданба бұл құрылғыда енді жоқ. Оны қайтару үшін қайта патчтеңіз</string>
+    <string name="home_app_info_not_patched_description">Патчтерсіз нұсқа Morphe патчтеген нұсқаны алмастырды. Оларды қайтару үшін қайта патчтеңіз</string>
     <string name="home_app_info_mount_replaced_description">Орнатылған қолданбаны басқа нұсқа алмастырды, сондықтан патч енді қолданылмайды. Қалпына келтіру патчталған нұсқаны қайтарады</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play орнатылған қолданбаны жаңартты, сондықтан патч енді қолданылмайды. Қалпына келтіру патчталған нұсқаны қайтарады. Патчталған күйін сақтау үшін Google Play-де автожаңартуды өшіріңіз</string>
     <string name="app_links_title">Қолдау көрсетілетін веб-сілтемелер</string>
@@ -670,6 +671,8 @@
     <string name="patcher_split_step_finalizing">Біріктірілген APK аяқталуда</string>
     <string name="patcher_conflict_title">Пакеттер қақтығысы</string>
     <string name="patcher_conflict_subtitle">Қолданыстағы нұсқаны жоюыңыз керек</string>
+    <string name="patcher_conflict_unremovable_subtitle">Қазіргі нұсқаны осы жерден жою мүмкін емес</string>
+    <string name="patcher_conflict_permissions_subtitle">Басқа қолданбаларда оның декларациялаған рұқсаттары бар</string>
     <string name="patcher_conflict_hint">Патчтелген қосымша орнатылған нұсқадан өзге сертификатты қолданады. Жою барлық қосымша деректерін өшіреді</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s үшін жасалған, сондықтан мұнда іске қосылмауы мүмкін. Сол құрылғыға орнату үшін сақтап қойыңыз</string>
@@ -883,7 +886,7 @@
     <string name="settings_appearance_greeting_phrases">Сәлемдесу сөздері</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Сәлемдеме хабарламасын көрсетеді</string>
     <string name="settings_appearance_repatch_notice">Қайта патчтеу туралы хабарлама</string>
-    <string name="settings_appearance_repatch_notice_description">Патчтелген қолданбаларды қайта патчтеуге болатын кезде баннерді көрсетеді</string>
+    <string name="settings_appearance_repatch_notice_description">Патчталған қосымшаларды жаңартуға болатын кезде баннерді көрсетеді</string>
     <string name="settings_appearance_more_apps_card">Көбірек қолданбалар картасы</string>
     <string name="settings_appearance_more_apps_card_description">Қолданбалардың астында қауымдастық патчтарына бағыттайтын картаны көрсетеді</string>
     <string name="settings_appearance_games_button">Ойындар батырмасы</string>
@@ -1112,6 +1115,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Shizuku-ны ашу</string>
     <string name="installer_hint_generic">Орнату сәтсіз аяқталды. Қайта көріңіз немесе басқа орнатушыға ауысыңыз</string>
     <string name="installer_hint_conflict">Осы пакет атауымен басқа қолданба бұрыннан орнатылған. Жалғастырмас бұрын оны жойыңыз</string>
+    <string name="installer_hint_conflict_system">Осы пакет атауымен жүйелік қолданба орнатылған, ал жүйелік қолданбаларды жою мүмкін емес. Оны жеке пакет атауымен патчтеңіз немесе root арқылы орнатыңыз</string>
+    <string name="installer_hint_conflict_elsewhere">Осы қолданбаның басқаша қол қойылған көшірмесі басқа профильде, мысалы, жұмыс профилінде немесе жеке кеңістікте орнатылған. Сондай-ақ, бұл деректері сақталып, жойылған қолданба болуы мүмкін. Жалғастыру үшін сол көшірмені жойыңыз</string>
+    <string name="installer_hint_conflict_permissions">Бұл қолданбалар осы қолданбамен рұқсаттарды бөліседі және оларға басқаша қол қойылған: %s. Оларды жойыңыз немесе осы қолданбаны жеке пакет атауымен патчтеңіз</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Бұл қолданбалар осы қолданбамен рұқсаттарды бөліседі және әртүрлі қол қойылған: %s. Кейбіреулерін осы жерден жою мүмкін емес, сондықтан бұл қолданбаны жеке пакеттік атауымен патчтеңіз</string>
     <string name="installer_confirm_notification_title">Орнатуды растаңыз</string>
     <string name="installer_confirm_notification_text">Патчтелген қолданбаны орнатуды аяқтау үшін басыңыз</string>
     <string name="installer_external_launched">%s ашырылуда…</string>

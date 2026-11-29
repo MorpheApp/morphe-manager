@@ -90,16 +90,21 @@
         <item quantity="other">%s uygulama yamalanmaya hazır</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s uygulaması yama için kuyruğa alındı</item>
-        <item quantity="other">%s uygulama yama için kuyruğa alındı</item>
+        <item quantity="one">kuyrukta %s uygulama</item>
+        <item quantity="other">kuyrukta %s uygulama</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s gizli bildirim, göstermek için dokunun</item>
         <item quantity="other">%s gizli bildirim, göstermek için dokunun</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s uygulama yeniden yamalanabilir</item>
-        <item quantity="other">%s uygulama yeniden yamalanabilir</item>
+        <item quantity="one">%s uygulama güncellenebilir</item>
+        <item quantity="other">%s uygulama güncellenebilir</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">%s uygulama daha güncellenebilir</item>
+        <item quantity="other">%s uygulama daha güncellenebilir</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s uygulama atlandı</item>

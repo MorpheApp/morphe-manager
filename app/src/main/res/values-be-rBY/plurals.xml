@@ -132,10 +132,10 @@
         <item quantity="other">%s праграм, гатовых да патчынгу</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s дадатак у чарзе на патчаванне</item>
-        <item quantity="few">%s дадаткі ў чарзе на патчаванне</item>
-        <item quantity="many">%s дадаткаў у чарзе на патчаванне</item>
-        <item quantity="other">%s дадатка ў чарзе на патчаванне</item>
+        <item quantity="one">%s праграма ў чарзе</item>
+        <item quantity="few">%s праграм у чарзе</item>
+        <item quantity="many">%s праграм у чарзе</item>
+        <item quantity="other">%s праграм у чарзе</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s схаванае апавяшчэнне, націсніце, каб паказаць</item>
@@ -144,10 +144,17 @@
         <item quantity="other">%s схаванага апавяшчэння, націсніце, каб паказаць</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s дадатак можна перапатчыць</item>
-        <item quantity="few">%s дадаткі можна перапатчыць</item>
-        <item quantity="many">%s дадаткаў можна перапатчыць</item>
-        <item quantity="other">%s дадатка можна перапатчыць</item>
+        <item quantity="one">%s праграму можна абнавіць</item>
+        <item quantity="few">%s праграм можна абнавіць</item>
+        <item quantity="many">%s праграм можна абнавіць</item>
+        <item quantity="other">%s праграм можна абнавіць</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">яшчэ %s праграму можна абнавіць</item>
+        <item quantity="few">Яшчэ %s праграмаў можна абнавіць</item>
+        <item quantity="many">Яшчэ %s праграмаў можна абнавіць</item>
+        <item quantity="other">Яшчэ %s праграмаў можна абнавіць</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Прапушчана %s праграма</item>

@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Preskočeno je kako bi se aplikacija mogla pokrenuti. Dodirnite za pregled</string>
     <string name="home_source_updates_title">Dostupna ažuriranja zakrpa</string>
     <string name="home_source_updates_subtitle">Dodirnite da ih preuzmete</string>
-    <string name="home_repatch_available_subtitle">Dodirni da ih sve dodaš u red</string>
+    <string name="home_repatch_available_subtitle">Novi zakrpe ili verzije aplikacije</string>
+    <string name="home_repatch_available_add_subtitle">Dodirnite da dodate u red</string>
     <string name="home_update_error">Ažuriranje nije uspjelo</string>
     <string name="home_update_error_subtitle">Došlo je do greške prilikom ažuriranja izvora</string>
     <string name="home_updating_sources">Ažuriranje izvora…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Potpis instalirane aplikacije nije mogao biti provjeren, stoga je možda već zakrpljena</string>
     <string name="home_unverified">Neprovjereno</string>
     <string name="home_install_verification_pending">Provjera instalacije…</string>
-    <string name="home_app_info_install_unverified">Morphe ne može potvrditi da je instalirana aplikacija verzija koju je zakrplio. Ponovo je zakrpljite ili ponovo instalirajte iz sačuvanog APK-a kako biste vratili njene funkcije</string>
+    <string name="home_app_info_install_unverified">Morphe ne može potvrditi da je ovo verzija koju je zakrpio. Zakrpite je ponovo ili ponovo instalirajte sačuvani APK kako biste vratili njegove funkcije</string>
     <string name="home_app_info_no_saved_apk">Nema sačuvanog APK-a. Zakrpljivanje će zahtijevati ponovni odabir APK datoteke</string>
     <string name="home_version_requires_android">Zahtijeva Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Nije podržano na ovom uređaju</string>
@@ -567,15 +568,15 @@ Za najbolje rezultate, ova aplikacija preporučuje zakrpljivanje &lt;b&gt;punog 
     <string name="home_app_info_install_type_root_play_store">Root Play Store instalacija</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store instalacija</string>
     <string name="home_app_info_patch_update_available">Dostupno ažuriranje zakrpe</string>
-    <string name="home_app_info_patch_update_available_description">Dostupna je novija verzija zakrpa. Ponovo zakrpite svoju aplikaciju kako biste dobili najnovija poboljšanja i ispravke</string>
+    <string name="home_app_info_patch_update_available_description">Dostupni su noviji zakrpi za ovu verziju. Zakrpite je ponovo kako biste dobili najnovije ispravke</string>
     <string name="home_app_info_app_update_available">Dostupno ažuriranje aplikacije</string>
-    <string name="home_app_info_app_update_available_description">Izvori zakrpa podržavaju noviju verziju ove aplikacije. Ponovo je zakrpi kako bi prešao na tu verziju</string>
+    <string name="home_app_info_app_update_available_description">Izvori zakrpa podržavaju noviju verziju ove aplikacije. Zakrpite je ponovo kako biste prešli na nju</string>
     <string name="home_app_info_newest_supported_version">Najnovija podržana</string>
     <string name="home_app_info_version_move">Instalirano %1$s, najnovija podržana %2$s</string>
     <string name="home_app_info_version_restore">Instalirano %1$s, zakrpljeno %2$s</string>
     <string name="home_app_info_app_deleted_warning">Aplikacija je deinstalirana</string>
-    <string name="home_app_info_app_deleted_description">Ova aplikacija je deinstalirana izvan Morphe-a. Ponovo je zakrpite kako biste vratili funkcionalnost</string>
-    <string name="home_app_info_not_patched_description">Instalirana je nezakrpljena verzija ove aplikacije. Morphe još uvijek ima zapis o prethodnom zakrpljivanju</string>
+    <string name="home_app_info_app_deleted_description">Aplikacija se više ne nalazi na ovom uređaju. Zakrpite je ponovo kako biste je vratili</string>
+    <string name="home_app_info_not_patched_description">Verzija bez zakrpa je zamijenila onu koju je Morphe zakrpio. Zakrpite je ponovo kako biste ih vratili</string>
     <string name="home_app_info_mount_replaced_description">Druga verzija je zamijenila montiranu aplikaciju, pa zakrpa više ne vrijedi. Vraćanje vraća zakrpljenu verziju</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play je ažurirao montiranu aplikaciju, pa zakrpa više ne vrijedi. Vraćanje vraća zakrpljenu verziju. Isključite automatsko ažuriranje za nju u Google Play-u kako bi ostala zakrpljena</string>
     <string name="app_links_title">Podržane web veze</string>
@@ -670,6 +671,8 @@ Za najbolje rezultate, ova aplikacija preporučuje zakrpljivanje &lt;b&gt;punog 
     <string name="patcher_split_step_finalizing">Finalizacija spojenog APK-a</string>
     <string name="patcher_conflict_title">Konflikt paketa</string>
     <string name="patcher_conflict_subtitle">Morate deinstalirati postojeću verziju</string>
+    <string name="patcher_conflict_unremovable_subtitle">Postojeća verzija se ne može deinstalirati odavde</string>
+    <string name="patcher_conflict_permissions_subtitle">Druge aplikacije drže dozvole koje ona deklariše</string>
     <string name="patcher_conflict_hint">Zakrpljena aplikacija koristi drugačiji certifikat od instalirane verzije. Deinstalacija će izbrisati sve podatke aplikacije</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Napravljeno za %s, pa možda neće raditi ovdje. Spremite ga kako biste ga instalirali na taj uređaj</string>
@@ -883,7 +886,7 @@ Deinstalacija će trajno izbrisati sve podatke aplikacije"</string>
     <string name="settings_appearance_greeting_phrases">Fraze za pozdravljanje</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Prikazuje pozdravnu poruku</string>
     <string name="settings_appearance_repatch_notice">Obavještenje o ponovnom zakrpljivanju</string>
-    <string name="settings_appearance_repatch_notice_description">Prikazuje baner kada se zakrpljene aplikacije mogu ponovo zakrpliti</string>
+    <string name="settings_appearance_repatch_notice_description">Prikazuje baner kada se zakrpljene aplikacije mogu ažurirati</string>
     <string name="settings_appearance_more_apps_card">Kartica \"Više aplikacija\"</string>
     <string name="settings_appearance_more_apps_card_description">Prikazuje karticu ispod aplikacija koja vodi do zakrpa zajednice</string>
     <string name="settings_appearance_games_button">Dugme za igre</string>
@@ -1112,6 +1115,10 @@ Dimenzije slika moraju biti sljedeće:
     <string name="installer_action_open_shizuku">Otvori Shizuku</string>
     <string name="installer_hint_generic">Instalacija nije uspjela. Pokušajte ponovo ili prebacite na drugi instalater</string>
     <string name="installer_hint_conflict">Druga aplikacija sa ovim imenom paketa je već instalirana. Deinstalirajte je prije nastavka</string>
+    <string name="installer_hint_conflict_system">Sistemska aplikacija sa ovim nazivom paketa je instalirana, a sistemske aplikacije se ne mogu deinstalirati. Patch-ujte je pod sopstvenim nazivom paketa ili je montirajte pomoću root-a</string>
+    <string name="installer_hint_conflict_elsewhere">Kopija ove aplikacije sa drugačijim potpisom je instalirana u drugom profilu, kao što je poslovni profil ili privatni prostor. Također može biti jedna koja je deinstalirana, ali su podaci zadržani. Uklonite tu kopiju da biste nastavili</string>
+    <string name="installer_hint_conflict_permissions">Ove aplikacije dijele dozvole sa ovom aplikacijom i imaju drugačiji potpis: %s. Deinstalirajte ih ili patch-ujte ovu aplikaciju pod sopstvenim nazivom paketa</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Ove aplikacije dijele dozvole s ovom aplikacijom i drugačije su potpisane: %s. Neke se ne mogu deinstalirati odavde, stoga patchirajte ovu aplikaciju pod vlastitim nazivom paketa</string>
     <string name="installer_confirm_notification_title">Potvrdite instalaciju</string>
     <string name="installer_confirm_notification_text">Dodirnite da završite instalaciju zakrpljene aplikacije</string>
     <string name="installer_external_launched">Otvaranje %s…</string>

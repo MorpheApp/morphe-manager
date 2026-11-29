@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Ia dilangkau supaya aplikasi boleh dimulakan. Ketuk untuk menyemak</string>
     <string name="home_source_updates_title">Kemas kini tampalan tersedia</string>
     <string name="home_source_updates_subtitle">Ketik untuk memuat turunnya</string>
-    <string name="home_repatch_available_subtitle">Ketuk untuk memasukkan kesemuanya dalam baris gilir</string>
+    <string name="home_repatch_available_subtitle">Tampalan baharu atau versi aplikasi</string>
+    <string name="home_repatch_available_add_subtitle">Ketik untuk tambah ke dalam giliran</string>
     <string name="home_update_error">Kemas kini gagal</string>
     <string name="home_update_error_subtitle">Sesuatu tidak kena semasa mengemas kini sumber</string>
     <string name="home_updating_sources">Kemas kini sumber-sumber… </string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Tidak dapat mengesahkan tandatangan aplikasi yang dipasang, jadi ia mungkin sudah ditampal</string>
     <string name="home_unverified">Tidak disahkan</string>
     <string name="home_install_verification_pending">Menyemak pemasangan…</string>
-    <string name="home_app_info_install_unverified">Morphe tidak dapat mengesahkan bahawa aplikasi yang dipasang ialah binaan yang ditampal. Tampal semula atau pasang semula daripada APK yang disimpan untuk memulihkan tindakannya</string>
+    <string name="home_app_info_install_unverified">Morphe tidak dapat mengesahkan bahawa ini adalah binaan yang telah ditampal. Tampal semula atau pasang semula APK yang disimpan untuk mengembalikan tindakannya</string>
     <string name="home_app_info_no_saved_apk">Tiada APK tersimpan. Tampalan akan memerlukan fail APK yang dipilih semula</string>
     <string name="home_version_requires_android">Memerlukan Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Tidak disokong pada peranti ini</string>
@@ -568,15 +569,15 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="home_app_info_install_type_root_play_store">Pasang Play Store root</string>
     <string name="home_app_info_install_type_shizuku_play_store">Pasang Play Store Shizuku</string>
     <string name="home_app_info_patch_update_available">Kemas kini tampalan tersedia</string>
-    <string name="home_app_info_patch_update_available_description">Versi patch yang lebih baru tersedia. Repatch aplikasi anda untuk mendapatkan penambahbaikan dan pembaikan terkini</string>
+    <string name="home_app_info_patch_update_available_description">Tampalan yang lebih baharu telah tersedia untuk versi ini. Tampal semula untuk mendapatkan pembetulan terkini</string>
     <string name="home_app_info_app_update_available">Kemas kini aplikasi tersedia</string>
-    <string name="home_app_info_app_update_available_description">Sumber tampalan menyokong versi lebih baharu aplikasi ini. Tampal semula untuk bergerak ke versi tersebut</string>
+    <string name="home_app_info_app_update_available_description">Sumber tampalan menyokong versi aplikasi yang lebih baharu. Tampal semula untuk beralih kepadanya</string>
     <string name="home_app_info_newest_supported_version">Disokong terbaharu</string>
     <string name="home_app_info_version_move">Dipasang %1$s, disokong terbaharu %2$s</string>
     <string name="home_app_info_version_restore">Dipasang %1$s, ditampal %2$s</string>
     <string name="home_app_info_app_deleted_warning">Aplikasi telah dinyahpasangkan</string>
-    <string name="home_app_info_app_deleted_description">Aplikasi ini telah dinyahpasangkan di luar Morphe. Kembalikan ia untuk memulihkan fungsi</string>
-    <string name="home_app_info_not_patched_description">Versi tanpa tampalan aplikasi ini dipasang. Morphe masih mempunyai rekod tampalan sebelumnya</string>
+    <string name="home_app_info_app_deleted_description">Aplikasi tidak lagi berada pada peranti ini. Tampal semula untuk mengembalikannya</string>
+    <string name="home_app_info_not_patched_description">Versi tanpa tampalan telah menggantikan versi yang ditampal oleh Morphe. Tampal semula untuk mengembalikannya</string>
     <string name="home_app_info_mount_replaced_description">Versi lain telah menggantikan aplikasi yang dipasang, jadi tampalan tidak lagi terpakai. Pulihkan akan mengembalikan versi yang ditampal</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Matikan kemas kini automatik untuk aplikasi tersebut di Google Play untuk mengekalkannya ditampal</string>
     <string name="app_links_title">Pautan web disokong</string>
@@ -671,6 +672,8 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="patcher_split_step_finalizing">Menyiapkan APK gabungan</string>
     <string name="patcher_conflict_title">Konflik pakej</string>
     <string name="patcher_conflict_subtitle">Anda perlu menyahpasang versi sedia ada</string>
+    <string name="patcher_conflict_unremovable_subtitle">Versi sedia ada tidak boleh dinyahpasang dari sini</string>
+    <string name="patcher_conflict_permissions_subtitle">Aplikasi lain memegang kebenaran yang diisytiharkannya</string>
     <string name="patcher_conflict_hint">Aplikasi bertampal menggunakan sijil yang berbeza daripada versi dipasang. Nyahpasang akan memadam semua data aplikasi</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Dibina untuk %s, jadi ia mungkin tidak dapat dimulakan di sini. Simpan untuk dipasang pada peranti tersebut</string>
@@ -884,7 +887,7 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <string name="settings_appearance_greeting_phrases">Frasa ucapan</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Menunjukkan mesej ucapan</string>
     <string name="settings_appearance_repatch_notice">Notis tampalan semula</string>
-    <string name="settings_appearance_repatch_notice_description">Menunjukkan sepanduk apabila aplikasi yang ditampal boleh ditampal semula</string>
+    <string name="settings_appearance_repatch_notice_description">Menunjukkan banner apabila aplikasi yang ditampal boleh dikemas kini</string>
     <string name="settings_appearance_more_apps_card">Kad lebih banyak aplikasi</string>
     <string name="settings_appearance_more_apps_card_description">Menunjukkan kad di bawah aplikasi yang membawa ke tampalan komuniti</string>
     <string name="settings_appearance_games_button">Butang Permainan</string>
@@ -1113,6 +1116,10 @@ Dimensi gambar mestilah seperti berikut:
     <string name="installer_action_open_shizuku">Buka Shizuku</string>
     <string name="installer_hint_generic">Pemasangan gagal. Cuba lagi atau tukar kepada pemasang yang berbeza</string>
     <string name="installer_hint_conflict">Satu lagi aplikasi dengan nama pakej ini sudah dipasang. Nyahpasangnya sebelum meneruskan</string>
+    <string name="installer_hint_conflict_system">Aplikasi sistem dengan nama pakej ini telah dipasang, dan aplikasi sistem tidak boleh dinyahpasang. Tampalnya di bawah nama pakej tersendiri, atau pasangkannya dengan root</string>
+    <string name="installer_hint_conflict_elsewhere">Salinan aplikasi ini yang ditandatangani secara berbeza dipasang dalam profil lain, seperti profil kerja atau ruang peribadi. Ia juga mungkin satu yang dinyahpasang dengan datanya disimpan. Buang salinan tersebut untuk meneruskan</string>
+    <string name="installer_hint_conflict_permissions">Aplikasi ini berkongsi kebenaran dengan aplikasi ini dan ditandatangani secara berbeza: %s. Nyahpasang aplikasi tersebut, atau tampal aplikasi ini di bawah nama pakej tersendiri</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Aplikasi ini berkongsi kebenaran dengan aplikasi ini dan ditandatangani secara berbeza: %s. Sesetengah tidak boleh dinyahpasang dari sini, jadi tampal aplikasi ini di bawah nama pakejnya sendiri</string>
     <string name="installer_confirm_notification_title">Sahkan pemasangan</string>
     <string name="installer_confirm_notification_text">Ketuk untuk menyelesaikan pemasangan aplikasi bertampal</string>
     <string name="installer_external_launched">Membuka %s…</string>

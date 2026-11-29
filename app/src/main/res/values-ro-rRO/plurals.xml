@@ -111,9 +111,9 @@
         <item quantity="other">%s de aplicaţii gata de patch</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">Aplicația %s este în așteptare pentru remediere</item>
-        <item quantity="few">%s aplicații sunt în așteptare pentru remediere</item>
-        <item quantity="other">%s de aplicații sunt în așteptare pentru remediere</item>
+        <item quantity="one">%s aplicație în coadă</item>
+        <item quantity="few">%s aplicații în coadă</item>
+        <item quantity="other">%s aplicații în coadă</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s notificare ascunsă, atingeți pentru a o afișa</item>
@@ -121,9 +121,15 @@
         <item quantity="other">%s notificări ascunse, atingeți pentru a le afișa</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s aplicație poate fi re-patchuită</item>
-        <item quantity="few">%s aplicații pot fi re-patchuite</item>
-        <item quantity="other">%s de aplicații pot fi re-patchuite</item>
+        <item quantity="one">%s aplicație poate fi actualizată</item>
+        <item quantity="few">%s aplicații pot fi actualizate</item>
+        <item quantity="other">%s aplicații pot fi actualizate</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">încă %s aplicație poate fi actualizată</item>
+        <item quantity="few">încă %s aplicații pot fi actualizate</item>
+        <item quantity="other">încă %s aplicații pot fi actualizate</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">A omis %s aplicaţie</item>

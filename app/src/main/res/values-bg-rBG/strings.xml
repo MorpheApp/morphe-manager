@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Пропуснато е, за да може приложението да стартира. Докоснете за преглед</string>
     <string name="home_source_updates_title">Налични са актуализации на пачовете</string>
     <string name="home_source_updates_subtitle">Докоснете, за да ги изтеглите</string>
-    <string name="home_repatch_available_subtitle">Докоснете, за да ги добавите всички в опашката</string>
+    <string name="home_repatch_available_subtitle">Нови пачове или версии на приложението</string>
+    <string name="home_repatch_available_add_subtitle">Докоснете, за да добавите в опашката</string>
     <string name="home_update_error">Неуспешно актуализиране</string>
     <string name="home_update_error_subtitle">Възникна грешка при обновяването на източниците</string>
     <string name="home_updating_sources">Обновяне на източници…</string>
@@ -297,7 +298,7 @@
     <string name="home_apk_use_installed_unverified">Не успяхме да потвърдим подписа на инсталираното приложение, затова е възможно вече да е променено</string>
     <string name="home_unverified">Непотвърдено</string>
     <string name="home_install_verification_pending">Проверка на инсталацията…</string>
-    <string name="home_app_info_install_unverified">Morphe не може да потвърди, че инсталираното приложение е версията, която е пачнала. Пачнете го отново или го инсталирайте от запазения APK, за да възстановите действията му</string>
+    <string name="home_app_info_install_unverified">Morphe не може да потвърди, че това е версията, която е пачнала. Пачнете я отново или инсталирайте отново запазения APK, за да възстановите действията му</string>
     <string name="home_app_info_no_saved_apk">Няма запазен APK. Пачването ще изисква отново да изберете APK файл.</string>
     <string name="home_version_requires_android">Изисква Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Не се поддържа на това устройство</string>
@@ -570,15 +571,15 @@
     <string name="home_app_info_install_type_root_play_store">Инсталиране от Play Store с root</string>
     <string name="home_app_info_install_type_shizuku_play_store">Инсталиране от Play Store чрез Shizuku</string>
     <string name="home_app_info_patch_update_available">Налично е ново издание на пачовете</string>
-    <string name="home_app_info_patch_update_available_description">Налична е по-нова версия на пачовете. Пачнете отново приложението си, за да получите последните подобрения и корекции.</string>
+    <string name="home_app_info_patch_update_available_description">Има по-нови пачове за тази версия. Пачнете я отново, за да получите най-новите корекции</string>
     <string name="home_app_info_app_update_available">Налична е актуализация на приложението</string>
-    <string name="home_app_info_app_update_available_description">Източниците на кръпката поддържат по-нова версия на това приложение. Приложете отново кръпката, за да преминете към тази версия</string>
+    <string name="home_app_info_app_update_available_description">Източниците на пачовете поддържат по-нова версия на това приложение. Пачнете го отново, за да преминете към нея</string>
     <string name="home_app_info_newest_supported_version">Най-нова поддържана</string>
     <string name="home_app_info_version_move">Инсталирана %1$s, най-нова поддържана %2$s</string>
     <string name="home_app_info_version_restore">Инсталирана версия: %1$s, пачната версия: %2$s</string>
     <string name="home_app_info_app_deleted_warning">Приложението беше деинсталирано</string>
-    <string name="home_app_info_app_deleted_description">Това приложение беше деинсталирано извън Morphe. Пачнете го отново, за да възстановите функционалността</string>
-    <string name="home_app_info_not_patched_description">Инсталирана е версия без пачове на това приложение. Morphe все още има своя предишен запис за пач</string>
+    <string name="home_app_info_app_deleted_description">Приложението вече не се намира на това устройство. Пачнете го отново, за да го възстановите</string>
+    <string name="home_app_info_not_patched_description">Версия без пачове замени тази, която Morphe е пачнала. Пачнете я отново, за да ги върнете</string>
     <string name="home_app_info_mount_replaced_description">Друга версия замени монтираното приложение, така че кръпката вече не се прилага. Възстановяването връща пачнатата версия обратно</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play актуализира монтираното приложение, така че кръпката вече не се прилага. Възстановяването връща пачнатата версия. Изключете автоматичното актуализиране за него в Google Play, за да остане с кръпка</string>
     <string name="app_links_title">Поддържани уеб връзки</string>
@@ -673,6 +674,8 @@
     <string name="patcher_split_step_finalizing">Завършване на обединен APK</string>
     <string name="patcher_conflict_title">Конфликт на пакети</string>
     <string name="patcher_conflict_subtitle">Трябва да деинсталирате текущата версия</string>
+    <string name="patcher_conflict_unremovable_subtitle">Съществуващата версия не може да бъде деинсталирана оттук</string>
+    <string name="patcher_conflict_permissions_subtitle">Други приложения притежават разрешенията, които то декларира</string>
     <string name="patcher_conflict_hint">Пачнатото приложение използва различен сертификат от инсталираната версия. Деинсталирането ще изтрие всички данни на приложението.</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Създадено за %s, така че може да не стартира тук. Запазете го, за да го инсталирате на това устройство</string>
@@ -886,7 +889,7 @@
     <string name="settings_appearance_greeting_phrases">Поздравителни фрази</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Показва приветствено съобщение</string>
     <string name="settings_appearance_repatch_notice">Известие за повторно кръпване</string>
-    <string name="settings_appearance_repatch_notice_description">Показва банер, когато пачнатите приложения могат да бъдат пачнати отново</string>
+    <string name="settings_appearance_repatch_notice_description">Показва банер, когато пачнатите приложения могат да бъдат актуализирани</string>
     <string name="settings_appearance_more_apps_card">Карта \"Още приложения\"</string>
     <string name="settings_appearance_more_apps_card_description">Показва карта под приложенията, водеща към общностни пачове</string>
     <string name="settings_appearance_games_button">Бутон „Игри“</string>
@@ -1115,6 +1118,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Отваряне на Shizuku</string>
     <string name="installer_hint_generic">Инсталирането се провали. Опитайте отново или превключете на различен инсталатор.</string>
     <string name="installer_hint_conflict">Друго приложение с това име вече е инсталирано. Деинсталирайте го преди да продължите.</string>
+    <string name="installer_hint_conflict_system">Инсталирано е системно приложение с това име на пакет, а системните приложения не могат да бъдат деинсталирани. Пачвайте го под собствено име на пакет или го монтирайте с root</string>
+    <string name="installer_hint_conflict_elsewhere">В друг профил, като например работен профил или лично пространство, е инсталирано копие на това приложение с различен подпис. Може също да бъде деинсталирано приложение, чиито данни са запазени. Премахнете това копие, за да продължите</string>
+    <string name="installer_hint_conflict_permissions">Тези приложения споделят разрешения с това приложение и са подписани различно: %s. Деинсталирайте ги или пачвайте това приложение под собствено име на пакет</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Тези приложения споделят разрешения с това приложение и са подписани по различен начин: %s. Някои не могат да бъдат деинсталирани оттук, така че пачвайте това приложение под собствено име на пакет</string>
     <string name="installer_confirm_notification_title">Потвърдете инсталацията</string>
     <string name="installer_confirm_notification_text">Докоснете, за да завършите инсталирането на пачнатото приложение.</string>
     <string name="installer_external_launched">Отваряне на %s…</string>

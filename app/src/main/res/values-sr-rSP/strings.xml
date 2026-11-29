@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Прескочено је да би апликација могла да се покрене. Додирните да бисте прегледали.</string>
     <string name="home_source_updates_title">Доступна ажурирања закрпа</string>
     <string name="home_source_updates_subtitle">Запршите да их преузмете</string>
-    <string name="home_repatch_available_subtitle">Додирните да их све ставите у ред чекања</string>
+    <string name="home_repatch_available_subtitle">Нове закрпе или верзије апликација</string>
+    <string name="home_repatch_available_add_subtitle">Запршите да додате у ред</string>
     <string name="home_update_error">Ажурирање није успело</string>
     <string name="home_update_error_subtitle">Нешто је пошло по злом док се ажурирају извори</string>
     <string name="home_updating_sources">Ажурирање извора…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Нисмо могли да потврдимо потпис инсталиране апликације, тако да је она можда већ закрпљена</string>
     <string name="home_unverified">Неверификовано</string>
     <string name="home_install_verification_pending">Проверавање инсталације…</string>
-    <string name="home_app_info_install_unverified">Morphe не може да потврди да је инсталирана апликација верзија која је исправљена. Поново је исправљете или инсталирајте из сачуваног APK-а како бисте вратили њене функције</string>
+    <string name="home_app_info_install_unverified">Morphe не може да потврди да је ово верзија коју је модификовао. Поново је модификујте или поново инсталирајте сачувани APK да бисте вратили његове функције</string>
     <string name="home_app_info_no_saved_apk">Nema saćuvanog APK-a. Patching zahtijeva ponovno odabir APK datoteke</string>
     <string name="home_version_requires_android">Захтева Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Није подржано на овом уређају</string>
@@ -567,15 +568,15 @@
     <string name="home_app_info_install_type_root_play_store">Инсталирај из Play Store-а уз root приступ</string>
     <string name="home_app_info_install_type_shizuku_play_store">Инсталирај из Play Store-а преко Shizuku-а</string>
     <string name="home_app_info_patch_update_available">Доступно ажурирање закрпа</string>
-    <string name="home_app_info_patch_update_available_description">Доступна је нова верзија закрпа. Поново закрпите апликацију да бисте добили најновија побољшања и исправке</string>
+    <string name="home_app_info_patch_update_available_description">Изашли су новији модификатори за ову верзију. Поново је модификујте да бисте добили најновије исправке</string>
     <string name="home_app_info_app_update_available">Доступно ажурирање апликације</string>
-    <string name="home_app_info_app_update_available_description">Извори закрпа подржавају новију верзију ове апликације. Поново закрпите апликацију да бисте прешли на ту верзију</string>
+    <string name="home_app_info_app_update_available_description">Извори модификатора подржавају новију верзију ове апликације. Поново је модификујте да бисте прешли на њу</string>
     <string name="home_app_info_newest_supported_version">Најновија подржана</string>
     <string name="home_app_info_version_move">Инсталирана %1$s, најновија подржана %2$s</string>
     <string name="home_app_info_version_restore">Инсталирано %1$s, закрпљено %2$s</string>
     <string name="home_app_info_app_deleted_warning">Aplikacija je deinstalirana</string>
-    <string name="home_app_info_app_deleted_description">Ова апликација је деинсталирана изван Morphe-а. Ponovo je zakrpite da biste vratili funkcionalnost</string>
-    <string name="home_app_info_not_patched_description">Инсталирана је незакрпљена верзија ове апликације. Morphe и даље има свој претходни запис о закрпама</string>
+    <string name="home_app_info_app_deleted_description">Апликација се више не налази на овом уређају. Поново је модификујте да бисте је вратили</string>
+    <string name="home_app_info_not_patched_description">Верзија без модификатора је заменила ону коју је Morphe модификовао. Поново је модификујте да бисте их вратили</string>
     <string name="home_app_info_mount_replaced_description">Друга верзија је заменила монтирану апликацију, па закрпа више не важи. Враћање враћа закрпљену верзију</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play је ажурирао монтирану апликацију, па закрпа више не важи. Враћање враћа закрпљену верзију. Искључите аутоматско ажурирање за њу у Google Play-у да би остала закрпљена</string>
     <string name="app_links_title">Подржани веб линкови</string>
@@ -670,6 +671,8 @@
     <string name="patcher_split_step_finalizing">Завршавање спајања APK-а</string>
     <string name="patcher_conflict_title">Конфликт пакета</string>
     <string name="patcher_conflict_subtitle">Морате деинсталирати постојећу верзију</string>
+    <string name="patcher_conflict_unremovable_subtitle">Постојећа верзија се не може деинсталирати одавде</string>
+    <string name="patcher_conflict_permissions_subtitle">Друге апликације поседују дозволе које она декларише</string>
     <string name="patcher_conflict_hint">Modifikovana aplikacija koristi drugačiji sertifikat od instalirane verzije. Deinstalacija će obrisati sve podatke aplikacije.</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Направљено за %s, тако да можда неће радити овде. Сачувајте га како бисте га инсталирали на том уређају</string>
@@ -883,7 +886,7 @@
     <string name="settings_appearance_greeting_phrases">Почетне фразе</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Приказује поздравну поруку</string>
     <string name="settings_appearance_repatch_notice">Обавештење о поновном закрпавању</string>
-    <string name="settings_appearance_repatch_notice_description">Приказује банер када закрпљене апликације могу поново да се закрпе</string>
+    <string name="settings_appearance_repatch_notice_description">Приказује банер када закрпљене апликације могу да се ажурирају</string>
     <string name="settings_appearance_more_apps_card">Картица „Више апликација“</string>
     <string name="settings_appearance_more_apps_card_description">Приказује картицу испод апликација која води до закрпа заједнице</string>
     <string name="settings_appearance_games_button">Дугме „Игре“</string>
@@ -1112,6 +1115,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Отвори Схизуку</string>
     <string name="installer_hint_generic">Инсталација је неуспела. Покушајте поново или пребаците на други инсталатор.</string>
     <string name="installer_hint_conflict">Друга апликација са истим именом пакета је већ инсталирана. Деинсталирајте је пре наставка.</string>
+    <string name="installer_hint_conflict_system">Инсталирана је системска апликација са овим именом пакета, а системске апликације се не могу деинсталирати. Патчирајте је под сопственим именом пакета или је монтирајте помоћу root-а</string>
+    <string name="installer_hint_conflict_elsewhere">У другом профилу, као што је профил за посао или приватни простор, инсталирана је копија ове апликације са другим потписом. То такође може бити апликација која је деинсталирана, али су њене податоци задржани. Уклоните ту копију да бисте наставили</string>
+    <string name="installer_hint_conflict_permissions">Ове апликације деле дозволе са овом апликацијом и имају другачији потпис: %s. Деинсталирајте их или патчирајте ову апликацију под сопственим именом пакета</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Ове апликације деле дозволе са овом апликацијом и потписане су другачије: %s. Неке се не могу деинсталирати одавде, па за patched-ујте ову апликацију под њеним сопственим имем пакета</string>
     <string name="installer_confirm_notification_title">Потврдите инсталацију</string>
     <string name="installer_confirm_notification_text">Додирните да бисте довршили инсталацију закрпљене апликације</string>
     <string name="installer_external_launched">Отварање %s…</string>

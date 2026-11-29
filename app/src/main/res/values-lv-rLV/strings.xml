@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Tas tika izlaists, lai lietotne varētu startēt. Pieskarieties, lai pārskatītu</string>
     <string name="home_source_updates_title">Pieejami lāpījuma atjauninājumi</string>
     <string name="home_source_updates_subtitle">Krustojiet, lai lejupielādētu tos</string>
-    <string name="home_repatch_available_subtitle">Pieskarieties, lai ievietotu visas rindā</string>
+    <string name="home_repatch_available_subtitle">Jauni patči vai lietotnes versijas</string>
+    <string name="home_repatch_available_add_subtitle">Kārsties, lai pievienotu rindai</string>
     <string name="home_update_error">Atjaunināšana neizdevās</string>
     <string name="home_update_error_subtitle">Radās kļūda, atjauninot avotus</string>
     <string name="home_updating_sources">Atjaunina avotus…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Neizdevās pārbaudīt instalētās lietotnes parakstu, tāpēc tā var jau būt labota</string>
     <string name="home_unverified">Nepārbaudīts</string>
     <string name="home_install_verification_pending">Pārbauda instalāciju…</string>
-    <string name="home_app_info_install_unverified">Morphe nevar apstiprināt, ka uzstādītā lietotne ir versija, ko tā ir labojusi. Lai atjaunotu darbības, atkārtoti labojiet vai pārinstalējiet to no saglabātā APK faila</string>
+    <string name="home_app_info_install_unverified">Morphe nevar apstiprināt, ka šī ir versija, ko tā ir labojusi. Atkārtoti labojiet vai pārinstalējiet saglabāto APK failu, lai atjaunotu darbības</string>
     <string name="home_app_info_no_saved_apk">Nav saglabāta APK. Lai labotu, būs jāizvēlas APK fails vēlreiz</string>
     <string name="home_version_requires_android">Nepieciešams Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Šajā ierīcē netiek atbalstīts</string>
@@ -567,15 +568,15 @@ Lai iegūtu labākos rezultātus, šī lietotne iesaka labot &lt;b&gt;pilnu APK&
     <string name="home_app_info_install_type_root_play_store">Root Play Store instalēšana</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store instalēšana</string>
     <string name="home_app_info_patch_update_available">Pieejams patch atjauninājums</string>
-    <string name="home_app_info_patch_update_available_description">Pieejama jaunāka lāpījumu versija. Vēlreiz lāpiet lietotni, lai saņemtu jaunākos uzlabojumus un labojumus</string>
+    <string name="home_app_info_patch_update_available_description">Šai versijai ir pieejami jaunāki labojumi. Atkārtoti labojiet to, lai saņemtu jaunākos labojumus</string>
     <string name="home_app_info_app_update_available">Pieejams aplikācijas atjauninājums</string>
-    <string name="home_app_info_app_update_available_description">Lapašu avoti atbalsta jaunāku šīs lietotnes versiju. Lietojiet lapašu vēlreiz, lai pāriet uz šo versiju</string>
+    <string name="home_app_info_app_update_available_description">Labojumu avoti atbalsta šīs lietotnes jaunāku versiju. Atkārtoti labojiet to, lai pāretu uz šo versiju</string>
     <string name="home_app_info_newest_supported_version">Jaunākā atbalstītā</string>
     <string name="home_app_info_version_move">Instalēta %1$s, jaunākā atbalstītā %2$s</string>
     <string name="home_app_info_version_restore">Instalēts %1$s, patchēts %2$s</string>
     <string name="home_app_info_app_deleted_warning">Lietotne tika atinstalēta</string>
-    <string name="home_app_info_app_deleted_description">Šī lietotne tika atinstalēta ārpus Morphe. Atkārtoti labojiet to, lai atjaunotu funkcionalitāti</string>
-    <string name="home_app_info_not_patched_description">Instalēta šīs lietotnes nelabota versija. Morphe joprojām glabā iepriekšējo labošanas ierakstu</string>
+    <string name="home_app_info_app_deleted_description">Lietotne vairs nav šajā ierīcē. Atkārtoti labojiet to, lai atjaunotu tās</string>
+    <string name="home_app_info_not_patched_description">Versija bez patchiem aizstāja to, ko Morphe bija patchējis. Patchējiet to vēlreiz, lai tos atgūtu</string>
     <string name="home_app_info_mount_replaced_description">Cita versija aizstāja montēto lietotni, tāpēc lāpojums vairs nav spēkā. Atjaunošana atgriezīs lāpoto versiju</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play atjaunināja montēto lietotni, tāpēc lāpojums vairs nav spēkā. Atjaunošana atjaunos lāpoto versiju. Lai tā paliktu lāpota, Google Play izslēdziet šai lietotnei automātisko atjaunināšanu</string>
     <string name="app_links_title">Atbalstītas tīmekļa saites</string>
@@ -670,6 +671,8 @@ Lai iegūtu labākos rezultātus, šī lietotne iesaka labot &lt;b&gt;pilnu APK&
     <string name="patcher_split_step_finalizing">Pabeidz apvienotā APK izveidi</string>
     <string name="patcher_conflict_title">Paketes konflikts</string>
     <string name="patcher_conflict_subtitle">Jums nepieciešams atinstalēt esošo versiju</string>
+    <string name="patcher_conflict_unremovable_subtitle">Esošā versija šeit nav izdzēšama</string>
+    <string name="patcher_conflict_permissions_subtitle">Citi lietotnes izmanto tās deklarētās atļaujas</string>
     <string name="patcher_conflict_hint">Labotā lietotne izmanto citu sertifikātu nekā instalētā versija. Atinstalējot tiks dzēsti visi lietotnes dati</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Izveidots %s, tāpēc šeit tas var nedarboties. Saglabājiet to, lai instalētu tajā ierīcē</string>
@@ -883,7 +886,7 @@ Atinstalējot tiks neatgriezeniski dzēsti visi lietotnes dati"</string>
     <string name="settings_appearance_greeting_phrases">Sveicienu frāzes</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Rāda sveiciena ziņojumu</string>
     <string name="settings_appearance_repatch_notice">Paziņojums par atkārtotu labošanu</string>
-    <string name="settings_appearance_repatch_notice_description">Rāda baneri, ja patchētas lietotnes var patchēt vēlreiz</string>
+    <string name="settings_appearance_repatch_notice_description">Rāda baneri, ja patchētas lietotnes var atjaunināt</string>
     <string name="settings_appearance_more_apps_card">Vairāk lietotnes karte</string>
     <string name="settings_appearance_more_apps_card_description">Rāda karti zem lietotnēm, kas ved uz kopienas patchētām versijām</string>
     <string name="settings_appearance_games_button">Spēļu poga</string>
@@ -1112,6 +1115,10 @@ Attēlu izmēriem jābūt šādiem:
     <string name="installer_action_open_shizuku">Atvērt Shizuku</string>
     <string name="installer_hint_generic">Instalēšana neizdevās. Mēģiniet vēlreiz vai pārslēdzieties uz citu instalatoru</string>
     <string name="installer_hint_conflict">Citiem lietotnēm ar šo paketes nosaukumu jau ir instalēta. Pirms turpināšanas atinstalējiet to</string>
+    <string name="installer_hint_conflict_system">Iestālīta sistēmas lietotne ar šo pakaujumu nosaukumu, un sistēmas lietotnes nevar izdzēst. Pielāgojiet to ar savu pakaujumu nosaukumu vai montējiet to ar root tiesībām</string>
+    <string name="installer_hint_conflict_elsewhere">Citā profilā, piemēram, darba profilā vai privātajā telpā, ir instalēta šīs lietotnes kopija ar citu parakstu. Tā var būt arī lietotne, kas izdzēsta, bet kuras dati ir saglabāti. Lai turpinātu, izdzēsiet šo kopiju</string>
+    <string name="installer_hint_conflict_permissions">Šīs lietotnes kopīgo atļaujas ar šo lietotni un tām ir dažādi paraksti: %s. Izdzēsiet tās vai pielāgojiet šo lietotni ar savu pakaujumu nosaukumu</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Šīs lietotnes kopīgo atļaujas ar šo lietotni un tās ir parakstītas atšķirīgi: %s. Dažas no tām šeit nevar atinstalēt, tāpēc pielāgojiet šo lietotni, izmantojot tās pašu pakaujumu nosaukumu</string>
     <string name="installer_confirm_notification_title">Apstipriniet instalāciju</string>
     <string name="installer_confirm_notification_text">Pieskarieties, lai pabeigtu labotās lietotnes instalēšanu</string>
     <string name="installer_external_launched">Atver %s…</string>

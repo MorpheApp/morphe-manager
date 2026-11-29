@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Elle a été ignorée afin que l\'application puisse démarrer. Appuyez pour examiner</string>
     <string name="home_source_updates_title">Mise à jour de patchs disponible</string>
     <string name="home_source_updates_subtitle">Appuyez pour les télécharger</string>
-    <string name="home_repatch_available_subtitle">Appuyez pour toutes les mettre dans la file d\'attente</string>
+    <string name="home_repatch_available_subtitle">Nouveaux patchs ou versions d\'application</string>
+    <string name="home_repatch_available_add_subtitle">Appuyez pour ajouter à la file d\'attente</string>
     <string name="home_update_error">Mise à jour échouée</string>
     <string name="home_update_error_subtitle">Une erreur s\'est produite lors de la mise à jour des sources</string>
     <string name="home_updating_sources">Mise à jour des sources…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Impossible de vérifier la signature de l\'application installée, il est donc possible qu\'elle soit déjà patchée</string>
     <string name="home_unverified">Non vérifiée</string>
     <string name="home_install_verification_pending">Vérification de l\'installation…</string>
-    <string name="home_app_info_install_unverified">Morphe ne peut pas confirmer que l\'application installée est le build qu\'il a patché. Re-pachez-la ou réinstallez-la depuis l\'APK enregistré pour restaurer ses actions</string>
+    <string name="home_app_info_install_unverified">Morphe ne peut pas confirmer que c\'est la version qu\'il a patchée. Patchez-la à nouveau ou réinstallez l\'APK enregistré afin de restaurer ses actions</string>
     <string name="home_app_info_no_saved_apk">Aucun APK enregistré. Le patching nécessitera de sélectionner à nouveau le fichier APK</string>
     <string name="home_version_requires_android">Nécessite Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Non pris en charge sur cet appareil</string>
@@ -362,9 +363,9 @@ Choisissez d'où provient son APK"</string>
     <string name="expert_mode_reset_to_default_done">Patchs recommandés appliqués</string>
     <string name="expert_mode_selected_count">%1$s sur %2$s sélectionnés</string>
     <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
-    <string name="expert_mode_form_factor">Pour la version %s</string>
+    <string name="expert_mode_form_factor">Pour le build %s</string>
     <!-- The same for the phone build, named as a common noun rather than by its mark -->
-    <string name="expert_mode_form_factor_mobile">Pour la version téléphone</string>
+    <string name="expert_mode_form_factor_mobile">Pour le build pour téléphone</string>
     <string name="expert_mode_saved_selection">Sélection enregistrée</string>
     <string name="expert_mode_restore_saved_done">Sélection enregistrée restaurée</string>
     <string name="expert_mode_copy_from_bundle_no_patches">Aucun patch correspondant dans ce bundle</string>
@@ -517,15 +518,15 @@ Pour de meilleurs résultats, cette application recommande d'effectuer le patchi
     <string name="batch_patch_state_no_selection">Aucun sélectionné</string>
     <string name="batch_patch_no_selection">Aucun des patchs disponibles n\'est sélectionné</string>
     <string name="batch_patch_policy_install">Installer une fois terminé</string>
-    <string name="batch_patch_policy_install_description">Installe chaque application patchée une fois la file d\'attente terminée. Désactivée laisse les APK sur cet écran</string>
+    <string name="batch_patch_policy_install_description">Installe toutes les applications patchées une fois la file d\'attente terminée. Désactivée, les APK restent sur cet écran</string>
     <string name="batch_patch_policy_mount">Monter une fois terminé</string>
-    <string name="batch_patch_policy_mount_description">Monte chaque application patchée une fois la file d\'attente terminée. Désactivée laisse les APK sur cet écran</string>
+    <string name="batch_patch_policy_mount_description">Monte toutes les applications patchées une fois la file d\'attente terminée. Désactivée, les APK restent sur cet écran</string>
     <string name="batch_patch_policy_install_mount">Installer ou monter une fois terminé</string>
-    <string name="batch_patch_policy_install_mount_description">Installe ou monte toutes les applications patchées une fois la file d\'attente terminée. Désactivée laisse les APK sur cet écran</string>
+    <string name="batch_patch_policy_install_mount_description">Installe ou monte toutes les applications patchées une fois la file d\'attente terminée. Désactivée, les APK restent sur cet écran</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">Commencer</string>
     <string name="batch_patch_stop_title">Arrêter le patching par lots ?</string>
-    <string name="batch_patch_stop_description">L\'application actuelle et le reste de la file d\'attente seront annulés</string>
+    <string name="batch_patch_stop_description">L\'application actuelle ainsi que le reste de la file d\'attente seront annulés</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">Tout installer</string>
     <string name="batch_patch_install_failed">Échec de l\'installation</string>
@@ -536,7 +537,7 @@ Pour de meilleurs résultats, cette application recommande d'effectuer le patchi
     <string name="batch_queue_clear_title">Vider la file d\'attente ?</string>
     <string name="batch_queue_clear_description">Toutes les applications seront retirées de la file d\'attente</string>
     <string name="batch_queue_keep_title">Conserver la file d\'attente ?</string>
-    <string name="batch_queue_keep_description">La file d\'attente patiente sur l\'écran d\'accueil jusqu\'à ce que vous la lanciez</string>
+    <string name="batch_queue_keep_description">La file d\'attente reste en attente sur l\'écran d\'accueil jusqu\'à ce que vous la lanciez</string>
     <string name="batch_queue_keep">Conserver</string>
     <string name="shortcut_repatch_short">Re-patcher</string>
     <string name="shortcut_repatch_long">Re-patcher les applications obsolètes</string>
@@ -566,16 +567,15 @@ Pour de meilleurs résultats, cette application recommande d'effectuer le patchi
     <string name="home_app_info_install_type_root_play_store">Installation root depuis le Play Store</string>
     <string name="home_app_info_install_type_shizuku_play_store">Installation via Shizuku depuis le Play Store</string>
     <string name="home_app_info_patch_update_available">Mise à jour de patchs disponible</string>
-    <string name="home_app_info_patch_update_available_description">Une version plus récente des patchs est disponible. Re-patchez votre application pour bénéficier des dernières améliorations et corrections</string>
+    <string name="home_app_info_patch_update_available_description">Des patchs plus récents sont disponibles pour cette version. Patchez-la à nouveau pour obtenir les derniers correctifs</string>
     <string name="home_app_info_app_update_available">Mise à jour de l\'application disponible</string>
-    <string name="home_app_info_app_update_available_description">Les sources de patchs prennent en charge une version plus récente de cette application. Patchez à nouveau pour passer à cette version</string>
+    <string name="home_app_info_app_update_available_description">Les sources de patchs prennent en charge une version plus récente de cette application. Patchez à nouveau pour passer à celle-ci</string>
     <string name="home_app_info_newest_supported_version">Dernière version prise en charge</string>
     <string name="home_app_info_version_move">Version installée %1$s, dernière version prise en charge %2$s</string>
     <string name="home_app_info_version_restore">Installée : %1$s, patchée : %2$s</string>
     <string name="home_app_info_app_deleted_warning">L\'application a été désinstallée</string>
-    <string name="home_app_info_app_deleted_description">Cette application a été désinstallée en dehors de Morphe. Re-patchez-la pour restaurer les fonctionnalités
-</string>
-    <string name="home_app_info_not_patched_description">Une version non patchée de cette application est installée. Morphe conserve toujours son ancien patch</string>
+    <string name="home_app_info_app_deleted_description">L\'application n\'est plus sur cet appareil. Patchez-la à nouveau pour la restaurer</string>
+    <string name="home_app_info_not_patched_description">Une version sans les patchs a remplacé celle que Morphe a patchée. Patchez-la à nouveau pour les rétablir</string>
     <string name="home_app_info_mount_replaced_description">Une autre version a remplacé l\'application montée, donc le patch ne s\'applique plus. Restaurer remet la version patchée</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play a mis à jour l\'application montée, donc le patch ne s\'applique plus.
 Restaurer remet la version patchée. Désactive les mises à jour automatiques pour cette application dans Google Play afin de la garder patchée</string>
@@ -671,9 +671,11 @@ Restaurer remet la version patchée. Désactive les mises à jour automatiques p
     <string name="patcher_split_step_finalizing">Finalisation de la fusion de l\'APK</string>
     <string name="patcher_conflict_title">Paquet en conflit</string>
     <string name="patcher_conflict_subtitle">Vous devez désinstaller la version existante</string>
+    <string name="patcher_conflict_unremovable_subtitle">La version existante ne peut pas être désinstallée depuis ici</string>
+    <string name="patcher_conflict_permissions_subtitle">D\'autres applications détiennent les autorisations qu\'elle déclare</string>
     <string name="patcher_conflict_hint">L\'application patchée utilise un certificat différent de celui de la version installée. La désinstallation effacera toutes les données de l\'application</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
-    <string name="patcher_built_for_other_device">Conçu pour %s, il se peut qu\'il ne démarre pas ici. Enregistrez-le pour l\'installer sur cet appareil</string>
+    <string name="patcher_built_for_other_device">Conçu pour %s, il pourrait donc ne pas démarrer ici. Enregistrez-le pour l\'installer sur cet appareil</string>
     <string name="patcher_installed_conflict_title">Désinstallation nécessaire</string>
     <string name="patcher_installed_conflict_body">"Morphe signe les applications patchées avec son propre certificat, différent de celui de l'application d'origine. Android exige de supprimer la version existante avant de pouvoir installer l'application patchée.
 
@@ -884,7 +886,7 @@ La désinstallation effacera définitivement toutes les données de l'applicatio
     <string name="settings_appearance_greeting_phrases">Phrases de salutation</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Affiche un message de salutation</string>
     <string name="settings_appearance_repatch_notice">Avis de re-patch</string>
-    <string name="settings_appearance_repatch_notice_description">Affiche une bannière lorsque les applications patchées peuvent être re-patchées</string>
+    <string name="settings_appearance_repatch_notice_description">Affiche une bannière lorsque les applications patchées peuvent être mises à jour</string>
     <string name="settings_appearance_more_apps_card">Carte \'Plus d\'applications\'</string>
     <string name="settings_appearance_more_apps_card_description">Affiche une carte sous les applications permettant d\'accéder aux patchs communautaires</string>
     <string name="settings_appearance_games_button">Bouton \'Jeux\'</string>
@@ -1115,6 +1117,10 @@ Les dimensions des images doivent respecter les valeurs suivantes :
     <string name="installer_action_open_shizuku">Ouvrir Shizuku</string>
     <string name="installer_hint_generic">L\'installation a échoué. Réessayez ou choisissez un installateur différent</string>
     <string name="installer_hint_conflict">Une autre application portant ce nom de paquet est déjà installée. Désinstallez-la avant de continuer</string>
+    <string name="installer_hint_conflict_system">Une application système portant ce nom de paquet est installée, et les applications système ne peuvent pas être désinstallées. Patchez-la avec son propre nom de paquet ou montez-la avec root</string>
+    <string name="installer_hint_conflict_elsewhere">Une copie de cette application signée différemment est installée dans un autre profil, tel qu\'un profil professionnel ou un espace privé. Il peut également s\'agir d\'une copie désinstallée dont les données ont été conservées. Supprimez cette copie pour continuer</string>
+    <string name="installer_hint_conflict_permissions">Ces applications partagent des autorisations avec cette application et sont signées différemment : %s. Désinstallez-les, ou patchez cette application avec son propre nom de paquet</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Ces applications partagent des autorisations avec cette application et sont signées différemment : %s. Certaines ne peuvent pas être désinstallées depuis ici, patchez donc cette application avec son propre nom de paquet</string>
     <string name="installer_confirm_notification_title">Confirmez l\'installation</string>
     <string name="installer_confirm_notification_text">Appuyez pour terminer l\'installation de l\'application patchée</string>
     <string name="installer_external_launched">Ouverture de %s…</string>
@@ -1285,8 +1291,8 @@ Détails : %2$s"</string>
     <string name="settings_system_storage_temporary_title">Fichiers temporaires</string>
     <string name="settings_system_storage_temporary_description">Fichiers de travail créés pendant le patching</string>
     <string name="settings_system_storage_clear_all">Effacer tous les caches</string>
-    <string name="settings_system_storage_clear_all_description">Chaque cache listé ci-dessus</string>
-    <string name="settings_system_storage_clear_all_confirm">Chaque cache ci-dessus sera effacé. Les APK originaux et patchés sont conservés</string>
+    <string name="settings_system_storage_clear_all_description">Tous les caches listés ci-dessus</string>
+    <string name="settings_system_storage_clear_all_confirm">Tous les caches listés ci-dessus seront vidés. Les APK d\'origine et patchés seront conservés</string>
     <string name="settings_system_storage_cleared">%s libérés</string>
     <string name="settings_system_storage_patch_running_warning">Un patch est en cours d\'exécution et utilise ces fichiers. Les supprimer maintenant entraînera son échec</string>
     <string name="settings_system_storage_clear_anyway">Supprimer quand même</string>
@@ -1294,7 +1300,7 @@ Détails : %2$s"</string>
     <string name="settings_system_storage_open_app_info_title">Ouvrir le stockage de l\'application Android</string>
     <string name="settings_system_storage_open_app_info_description">Gérez ou effacez toutes les données de Morphe via les paramètres du système</string>
     <string name="settings_system_save_original_apks_title">Conserver les APK d\'origine</string>
-    <string name="settings_system_save_original_apks_description">Réutiliser l\'APK original lors du re-patching, sans sélectionner à nouveau le fichier</string>
+    <string name="settings_system_save_original_apks_description">Réutilise l\'APK d\'origine lors du re-patching, sans avoir à choisir à nouveau le fichier</string>
     <string name="settings_system_save_patched_apks_title">Conserver les APK patchés</string>
     <string name="settings_system_save_patched_apks_description">Conserver une copie pour l\'exporter ou la réinstaller plus tard</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->

@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Uygulamanın başlatılabilmesi için atlandı. İncelemek için dokunun</string>
     <string name="home_source_updates_title">Yama güncellemeleri mevcut</string>
     <string name="home_source_updates_subtitle">İndirmek için dokunun</string>
-    <string name="home_repatch_available_subtitle">Hepsini kuyruğa eklemek için dokunun</string>
+    <string name="home_repatch_available_subtitle">Yeni yamalar veya uygulama sürümleri</string>
+    <string name="home_repatch_available_add_subtitle">Sıraya eklemek için dokunun</string>
     <string name="home_update_error">Güncelleme başarısız</string>
     <string name="home_update_error_subtitle">Kaynaklar güncellenirken bir sorun oluştu</string>
     <string name="home_updating_sources">Kaynaklar güncelleniyor…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Yüklenen uygulamanın imzası doğrulanamadı, bu nedenle zaten yama uygulanmış olabilir</string>
     <string name="home_unverified">Doğrulanmamış</string>
     <string name="home_install_verification_pending">Kurulum kontrol ediliyor…</string>
-    <string name="home_app_info_install_unverified">Morphe, yüklü uygulamanın yamaladığı sürüm olduğunu doğrulayamıyor. İşlemleri geri yüklemek için yeniden yamalayın veya kayıtlı APK\'dan yeniden yükleyin</string>
+    <string name="home_app_info_install_unverified">Morphe bunun yamaladığı sürüm olduğunu doğrulayamıyor. İşlemleri geri getirmek için yeniden yamalayın veya kaydedilen APK\'yı yeniden yükleyin</string>
     <string name="home_app_info_no_saved_apk">Kayıtlı APK yok. Yamayı uygulayabilmek için tekrar APK dosyasını seçmeniz gerekiyor</string>
     <string name="home_version_requires_android">Android %s+ gerektiriyor</string>
     <string name="home_apk_no_compatible_versions_title">Bu cihazda desteklenmiyor</string>
@@ -567,15 +568,15 @@ En iyi sonuçlar için bu uygulama, &lt;b&gt;tam APK&lt;/b&gt; dosyasını yamal
     <string name="home_app_info_install_type_root_play_store">Root Play Store yükle</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store yükle</string>
     <string name="home_app_info_patch_update_available">Yama paketi güncellemesi mevcut</string>
-    <string name="home_app_info_patch_update_available_description">Daha yeni sürüm yamalar mevcut. En son iyileştirmeleri ve düzeltmeleri almak için uygulamayı yeniden yamalayın</string>
+    <string name="home_app_info_patch_update_available_description">Bu sürüm için daha yeni yamalar mevcut. En son düzeltmeleri almak için yeniden yamalayın</string>
     <string name="home_app_info_app_update_available">Uygulama güncellemesi mevcut</string>
-    <string name="home_app_info_app_update_available_description">Yama kaynakları bu uygulamanın daha yeni bir sürümünü destekliyor. Bu sürüme geçmek için tekrar yama uygulayın</string>
+    <string name="home_app_info_app_update_available_description">Yama kaynakları bu uygulamanın daha yeni bir sürümünü destekliyor. O sürüme geçmek için yeniden yamalayın</string>
     <string name="home_app_info_newest_supported_version">Desteklenen en yeni sürüm</string>
     <string name="home_app_info_version_move">Yüklü sürüm %1$s, desteklenen en yeni sürüm %2$s</string>
     <string name="home_app_info_version_restore">Kurulan %1$s, yamalanan %2$s</string>
     <string name="home_app_info_app_deleted_warning">Uygulama kaldırıldı</string>
-    <string name="home_app_info_app_deleted_description">Bu uygulama Morphe dışından kaldırıldı. İşlevselliği geri getirmek için yeniden yamalayın</string>
-    <string name="home_app_info_not_patched_description">Bu uygulamanın yamalanmamış bir sürümü yüklü. Morphe hâlâ önceki yama kaydına sahiptir</string>
+    <string name="home_app_info_app_deleted_description">Uygulama artık bu cihazda değil. Geri getirmek için yeniden yamalayın</string>
+    <string name="home_app_info_not_patched_description">Yamalar içermeyen bir sürüm, Morphe\'nin yamaladığını sürümün yerini aldı. Onları geri getirmek için yeniden yamalayın</string>
     <string name="home_app_info_mount_replaced_description">Başka bir sürüm bağlı uygulamanın yerini aldı, bu nedenle yama artık uygulanmıyor. Geri yükleme, yamalı sürümü geri getirir</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play bağlı uygulamayı güncelledi, bu nedenle yama artık uygulanmıyor. Geri yükleme, yamalı sürümü geri getirir. Google Play\'de bu uygulama için otomatik güncellemeyi kapatın, böylece yamalı kalır</string>
     <string name="app_links_title">Desteklenen web bağlantıları</string>
@@ -670,6 +671,8 @@ En iyi sonuçlar için bu uygulama, &lt;b&gt;tam APK&lt;/b&gt; dosyasını yamal
     <string name="patcher_split_step_finalizing">Birleştirilmiş APK son haline getiriliyor</string>
     <string name="patcher_conflict_title">Paket çakışması</string>
     <string name="patcher_conflict_subtitle">Mevcut sürümü kaldırmanız gerekiyor</string>
+    <string name="patcher_conflict_unremovable_subtitle">Mevcut sürüm buradan kaldırılamaz</string>
+    <string name="patcher_conflict_permissions_subtitle">Diğer uygulamalar, uygulamanın beyan ettiği izinlere sahip</string>
     <string name="patcher_conflict_hint">Yamalanmış uygulama, yüklü sürümden farklı bir sertifika kullanıyor. Kaldırma işlemi, tüm uygulama verilerini silecektir</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s için oluşturuldu, bu nedenle burada başlamayabilir. O cihaza yüklemek için kaydedin</string>
@@ -883,7 +886,7 @@ Kaldırma işlemi tüm uygulama verilerini kalıcı olarak silecektir"</string>
     <string name="settings_appearance_greeting_phrases">Selamlama cümleleri</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Bir karşılama mesajı gösterir</string>
     <string name="settings_appearance_repatch_notice">Yeniden yama bildirimi</string>
-    <string name="settings_appearance_repatch_notice_description">Yamalanmış uygulamalar yeniden yamalanabilir olduğunda bir başlık gösterir.</string>
+    <string name="settings_appearance_repatch_notice_description">Yamalanmış uygulamalar güncellenebildiğinde bir başlık gösterir</string>
     <string name="settings_appearance_more_apps_card">Daha fazla uygulama kartı</string>
     <string name="settings_appearance_more_apps_card_description">Uygulamaların altında topluluk yamalarına yönlendiren bir kart gösterir</string>
     <string name="settings_appearance_games_button">Oyunlar düğmesi</string>
@@ -1112,6 +1115,10 @@ Resim boyutları şu şekilde olmalıdır:
     <string name="installer_action_open_shizuku">Shizuku\'yu Aç</string>
     <string name="installer_hint_generic">Yükleme başarısız oldu. Tekrar deneyin veya farklı bir yükleyiciye geçin</string>
     <string name="installer_hint_conflict">Bu paket adıyla başka bir uygulama zaten yüklü. Devam etmeden önce onu kaldırın</string>
+    <string name="installer_hint_conflict_system">Bu paket adına sahip bir sistem uygulaması yüklü ve sistem uygulamaları kaldırılamaz. Uygulamayı kendi paket adı altında yamalayın veya root ile bağlayın</string>
+    <string name="installer_hint_conflict_elsewhere">Bu uygulamanın farklı imzalanmış bir kopyası iş profili veya gizli alan gibi başka bir profilde yüklü. Ayrıca verileri saklanarak kaldırılmış bir kopya da olabilir. Devam etmek için o kopyayı kaldırın</string>
+    <string name="installer_hint_conflict_permissions">Bu uygulamalar, bu uygulama ile izinleri paylaşıyor ve farklı imzalanmışlar: %s. Bunları kaldırın veya bu uygulamayı kendi paket adı altında yamalayın</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Bu uygulamalar bu uygulama ile izinleri paylaşıyor ve farklı şekilde imzalanmışlar: %s. Bazıları buradan kaldırılamaz, bu nedenle bu uygulamayı kendine ait bir paket adı altında yamalayın</string>
     <string name="installer_confirm_notification_title">Yüklemeyi onaylayın</string>
     <string name="installer_confirm_notification_text">Yamalı uygulamanın yüklenmesini tamamlamak için dokunun</string>
     <string name="installer_external_launched">%s açılıyor…</string>

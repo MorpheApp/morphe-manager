@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">S\'ha ometut perquè l\'aplicació pogués iniciar-se. Toca per revisar-ho</string>
     <string name="home_source_updates_title">Actualitzacions de patchs disponibles</string>
     <string name="home_source_updates_subtitle">Toca per descarregar-les</string>
-    <string name="home_repatch_available_subtitle">Toca per posar-los tots en cua</string>
+    <string name="home_repatch_available_subtitle">Nous retalls o versions de l\'app</string>
+    <string name="home_repatch_available_add_subtitle">Toca per afegir a la cua</string>
     <string name="home_update_error">Actualització fallida</string>
     <string name="home_update_error_subtitle">S\'ha produït un error mentre s\'actualitzaven les fonts</string>
     <string name="home_updating_sources">Actualitzant fonts…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">No s\'ha pogut verificar la signatura de l\'aplicació instal·lada, per la qual cosa és possible que ja estigui patxada</string>
     <string name="home_unverified">No verificada</string>
     <string name="home_install_verification_pending">Comprovant la instal·lació…</string>
-    <string name="home_app_info_install_unverified">Morphe no pot confirmar que l\'aplicació instal·lada sigui la versió que ha patxat. Torneu a aplicar el pegat o reinstal·leu-la des de l\'APK desat per restaurar les seves accions</string>
+    <string name="home_app_info_install_unverified">Morphe no pot confirmar que aquesta sigui la versió que ha patxat. Torneu a aplicar el pegat o reinstal·leu l\'APK desat per restaurar les seves accions</string>
     <string name="home_app_info_no_saved_apk">No hi ha cap APK desat. Per aplicar el patch, cal tornar a seleccionar el fitxer APK</string>
     <string name="home_version_requires_android">Requireix Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">No és compatible amb aquest dispositiu</string>
@@ -567,15 +568,15 @@ Per obtenir els millors resultats, aquesta aplicació recomana patxar un &lt;b&g
     <string name="home_app_info_install_type_root_play_store">Instal·lació de Play Store amb Root</string>
     <string name="home_app_info_install_type_shizuku_play_store">Instal·lació de Play Store amb Shizuku</string>
     <string name="home_app_info_patch_update_available">Actualització del pedaç disponible</string>
-    <string name="home_app_info_patch_update_available_description">Hi ha una versió més recent de patxes disponible. Torneu a patxar l\'aplicació per obtenir les últimes millores i correccions</string>
+    <string name="home_app_info_patch_update_available_description">Hi ha pegats més recents per a aquesta versió. Torneu a aplicar el pegat per obtenir les últimes correccions</string>
     <string name="home_app_info_app_update_available">Actualització de l\'aplicació disponible</string>
-    <string name="home_app_info_app_update_available_description">Les fonts dels paquets de correcció admeten una versió més recent d\'aquesta aplicació. Torna a aplicar el paquet per passar a aquesta versió</string>
+    <string name="home_app_info_app_update_available_description">Les fonts del pegat admeten una versió més recent d\'aquesta aplicació. Torneu a aplicar el pegat per actualitzar-la</string>
     <string name="home_app_info_newest_supported_version">Més recent suportada</string>
     <string name="home_app_info_version_move">Instal·lada %1$s, més recent suportada %2$s</string>
     <string name="home_app_info_version_restore">Instal·lat %1$s, patxat %2$s</string>
     <string name="home_app_info_app_deleted_warning">L\'aplicació s\'ha desinstal·lat</string>
-    <string name="home_app_info_app_deleted_description">Aquesta aplicació s\'ha desinstal·lat fora de Morphe. Torna a aplicar el patch per restaurar la funcionalitat</string>
-    <string name="home_app_info_not_patched_description">S\'ha instal·lat una versió d\'aquesta aplicació sense patxar. Morphe encara té el seu registre de patx anterior</string>
+    <string name="home_app_info_app_deleted_description">L\'aplicació ja no està en aquest dispositiu. Torneu a aplicar el pegat per recuperar-la</string>
+    <string name="home_app_info_not_patched_description">Una versió sense els pegats ha substituït la que Morphe ha patxat. Torneu a aplicar el pegat per restaurar-los</string>
     <string name="home_app_info_mount_replaced_description">Una altra versió ha substituït l\'aplicació muntada, per la qual cosa el patch ja no s\'aplica. Restaurar torna a posar la versió patxada</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play ha actualitzat l\'aplicació muntada, per la qual cosa el patch ja no s\'aplica. Restaurar torna a posar la versió patxada. Desactiva l\'actualització automàtica a Google Play per mantenir-la patxada</string>
     <string name="app_links_title">Enllaços web compatibles</string>
@@ -670,6 +671,8 @@ Per obtenir els millors resultats, aquesta aplicació recomana patxar un &lt;b&g
     <string name="patcher_split_step_finalizing">Finalitzant l\'APK fusionat</string>
     <string name="patcher_conflict_title">Conflicte de paquet</string>
     <string name="patcher_conflict_subtitle">Has de desinstal·lar la versió existent</string>
+    <string name="patcher_conflict_unremovable_subtitle">La versió existent no es pot desinstal·lar des d\'aquí</string>
+    <string name="patcher_conflict_permissions_subtitle">Altres aplicacions tenen els permisos que aquesta declara</string>
     <string name="patcher_conflict_hint">L\'aplicació patxada utilitza un certificat diferent de la versió instal·lada. Desinstal·lar-la esborrarà totes les dades de l\'aplicació</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Creat per a %s, així que potser no s\'iniciï aquí. Desa\'l per instal·lar-lo en aquest dispositiu</string>
@@ -883,7 +886,7 @@ Desinstal·lar-la esborrarà permanentment totes les dades de l'aplicació"</str
     <string name="settings_appearance_greeting_phrases">Frases de salutació</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Mostra un missatge de salutació</string>
     <string name="settings_appearance_repatch_notice">Avís de re-patch</string>
-    <string name="settings_appearance_repatch_notice_description">Mostra un bàner quan les aplicacions patxades es poden tornar a patxar</string>
+    <string name="settings_appearance_repatch_notice_description">Mostra un bàner quan les apps retallades es puguin actualitzar</string>
     <string name="settings_appearance_more_apps_card">Targeta de més aplicacions</string>
     <string name="settings_appearance_more_apps_card_description">Mostra una targeta sota les aplicacions que porta als patxes de la comunitat</string>
     <string name="settings_appearance_games_button">Botó de jocs</string>
@@ -1112,6 +1115,10 @@ Les dimensions de la imatge han de ser les següents:
     <string name="installer_action_open_shizuku">Obre Shizuku</string>
     <string name="installer_hint_generic">La instal·lació ha fallat. Torna-ho a intentar o canvia a un instal·lador diferent</string>
     <string name="installer_hint_conflict">Ja hi ha instal·lada una altra aplicació amb aquest nom de paquet. Desinstal·la-la abans de continuar</string>
+    <string name="installer_hint_conflict_system">Hi ha una aplicació de sistema instal·lada amb aquest nom de paquet, i les aplicacions de sistema no es poden desinstal·lar. Aplica el patch sota un nom de paquet propi o munta-ho amb root</string>
+    <string name="installer_hint_conflict_elsewhere">Hi ha una còpia d\'aquesta aplicació signada diferentment instal·lada en un altre perfil, com un perfil de treball o un espai privat. També pot ser una que s\'ha desinstal·lat mantenint les dades. Elimina aquella còpia per continuar</string>
+    <string name="installer_hint_conflict_permissions">Aquestes aplicacions comparteixen permisos amb aquesta aplicació i estan signades diferentment: %s. Desinstal·la\'les, o aplica el patch a aquesta aplicació sota un nom de paquet propi</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Aquestes aplicacions comparteixen permisos amb aquesta aplicació i estan signades de manera diferent: %s. Algunes no es poden desinstal·lar des d\'aquí, així que patcha aquesta aplicació sota un nom de paquet propi</string>
     <string name="installer_confirm_notification_title">Confirma la instal·lació</string>
     <string name="installer_confirm_notification_text">Toca per acabar de instal·lar l\'aplicació amb el patch</string>
     <string name="installer_external_launched">Obrint %s…</string>

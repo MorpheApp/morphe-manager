@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Ilova ishga tushishi uchun u o‘tkazib yuborildi. Ko‘rib chiqish uchun bosing</string>
     <string name="home_source_updates_title">Patch yangilanishlari mavjud</string>
     <string name="home_source_updates_subtitle">Ularni yuklab olish uchun bosing</string>
-    <string name="home_repatch_available_subtitle">Barchasini navbatga qo\'yish uchun bosing</string>
+    <string name="home_repatch_available_subtitle">Yangi patchlar yoki ilova versiyalari</string>
+    <string name="home_repatch_available_add_subtitle">Navbatga qo\'shish uchun bosing</string>
     <string name="home_update_error">Yangilanishda xatolik</string>
     <string name="home_update_error_subtitle">Manbalarni yangilashda xatolik yuzaga keldi</string>
     <string name="home_updating_sources">Manbalar yangilanmoqda…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">O\'rnatilgan ilovaning imzosi tasdiqlanmadi, shuning uchun u allaqachon o\'zgartirilgan bo\'lishi mumkin</string>
     <string name="home_unverified">Tasdiqlanmagan</string>
     <string name="home_install_verification_pending">Oʻrnatish tekshirilmoqda…</string>
-    <string name="home_app_info_install_unverified">Morphe oʻrnatilgan ilova u patch qilgan build ekanligini tasdiqlay olmaydi. Saqlangan APKdan qayta patch qiling yoki qayta oʻrnating, uning harakatlarini tiklash uchun.</string>
+    <string name="home_app_info_install_unverified">Morphe bu u o\'zi patch qilgan build ekanligini tasdiqlay olmaydi. Uni harakatlarini qaytarish uchun qaytadan patch qiling yoki saqlangan APKni qayta o\'rnating</string>
     <string name="home_app_info_no_saved_apk">Saqlangan APK yo\'q. Patchlash uchun APK faylini qayta tanlash kerak bo\'ladi</string>
     <string name="home_version_requires_android">Android %s+ talab qilinadi</string>
     <string name="home_apk_no_compatible_versions_title">Ushbu moslamada qo‘llab-quvvatlanmaydi</string>
@@ -567,15 +568,15 @@ Eng yaxshi natijalar uchun ushbu ilova to‘liq &lt;b&gt;APK&lt;/b&gt;ni patchla
     <string name="home_app_info_install_type_root_play_store">Root Play Store o\'rnatish</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store o\'rnatish</string>
     <string name="home_app_info_patch_update_available">Tuzatish yangilanishi mavjud</string>
-    <string name="home_app_info_patch_update_available_description">Patchlarning yangi versiyasi mavjud. So\'nggi yaxshilanish va tuzatishlarni olish uchun ilovani qayta patch qiling</string>
+    <string name="home_app_info_patch_update_available_description">Ushbu versiya uchun yangiroq patchlar chiqdi. So\'nggi tuzatishlarni olish uchun uni qaytadan patch qiling</string>
     <string name="home_app_info_app_update_available">Ilova yangilanishi mavjud</string>
-    <string name="home_app_info_app_update_available_description">Patch manbalari ushbu ilovaning yangi versiyasini qo‘llab-quvvatlaydi. Unga o‘tish uchun yana yamang</string>
+    <string name="home_app_info_app_update_available_description">Patch manbalari ushbu ilovaning yangiroq versiyasini qo\'llab-quvvatlaydi. Unga o\'tish uchun qaytadan patch qiling</string>
     <string name="home_app_info_newest_supported_version">Eng so‘nggi qo‘llab-quvvatlanadigan</string>
     <string name="home_app_info_version_move">O‘rnatilgan: %1$s, eng so‘nggi qo‘llab-quvvatlanadigan: %2$s</string>
     <string name="home_app_info_version_restore">O\'rnatildi %1$s, patchlangan %2$s</string>
     <string name="home_app_info_app_deleted_warning">Ilova o\'rnatilmagan</string>
-    <string name="home_app_info_app_deleted_description">Ushbu ilova Morphe tashqarisida o‘chirilgan. Funksiyalarni tiklash uchun uni qayta patchlang</string>
-    <string name="home_app_info_not_patched_description">Ushbu ilovaning patch qilinmagan versiyasi oʻrnatilgan. Morphe hali ham avvalgi patch yozuviga ega.</string>
+    <string name="home_app_info_app_deleted_description">Ilova endi ushbu qurilmada mavjud emas. Uni qaytarish uchun qaytadan patch qiling</string>
+    <string name="home_app_info_not_patched_description">Patchlarsiz versiya Morphe patch qilgan versiyaning o\'rnini egalladi. Ularni qaytarish uchun qaytadan patch qiling</string>
     <string name="home_app_info_mount_replaced_description">Boshqa versiya mount qilingan ilovani almashtirdi, shuning uchun patch endi qo\'llanilmaydi. Qayta tiklash patchlangan versiyani qaytaradi.</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play mount qilingan ilovani yangiladi, shuning uchun patch endi qo\'llanilmaydi. Qayta tiklash patchlangan versiyani qaytaradi. Uni patchlangan holda saqlash uchun Google Play\'da avtomatik yangilashni o\'chiring.</string>
     <string name="app_links_title">Qo‘llab-quvvatlanadigan veb havolalar</string>
@@ -670,6 +671,8 @@ Eng yaxshi natijalar uchun ushbu ilova to‘liq &lt;b&gt;APK&lt;/b&gt;ni patchla
     <string name="patcher_split_step_finalizing">Birlashtirilgan APKni yakunlash</string>
     <string name="patcher_conflict_title">Paketlar o‘rtasida ziddiyat</string>
     <string name="patcher_conflict_subtitle">Mavjud versiyani o‘chirib tashlashingiz kerak</string>
+    <string name="patcher_conflict_unremovable_subtitle">Mavjud versiyani bu yerdan o\'chirib bo\'lmaydi</string>
+    <string name="patcher_conflict_permissions_subtitle">Boshqa ilovalar u e\'lon qilgan ruxsatnomalarga ega</string>
     <string name="patcher_conflict_hint">Patchlangan ilova o‘rnatilgan versiyadan boshqa sertifikatdan foydalanadi. Ilova ma\'lumotlarini o‘chirish barcha ilova ma\'lumotlarini o‘chiradi</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s uchun yaratilgan, shuning uchun bu yerda ishga tushmasligi mumkin. Uni o\'sha qurilmaga o\'rnatish uchun saqlang</string>
@@ -883,7 +886,7 @@ O‘chirish barcha ilova ma'lumotlarini butunlay o‘chirib tashlaydi"</string>
     <string name="settings_appearance_greeting_phrases">Salomlashish iborasi</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Tabrik xabarini ko\'rsatadi.</string>
     <string name="settings_appearance_repatch_notice">Qayta yamash bildirishnomasi</string>
-    <string name="settings_appearance_repatch_notice_description">Patchlangan ilovalar qayta patchlanishi mumkin bo\'lganda banner ko\'rsatadi.</string>
+    <string name="settings_appearance_repatch_notice_description">Patchlangan ilovalarni yangilash mumkin bo\'lganda banner ko\'rsatiladi</string>
     <string name="settings_appearance_more_apps_card">Yana ko\'proq ilovalar kartasi</string>
     <string name="settings_appearance_more_apps_card_description">Ilovalar ostida hamjamiyat yamoqlariga olib boruvchi kartani ko\'rsatadi</string>
     <string name="settings_appearance_games_button">O\'yinlar tugmasi</string>
@@ -1112,6 +1115,10 @@ Rasm o‘lchamlari quyidagicha bo‘lishi kerak:
     <string name="installer_action_open_shizuku">Shizuku ochish</string>
     <string name="installer_hint_generic">O\'rnatish muvaffaqiyatsiz yakunlandi. Yana urinib ko\'ring yoki boshqa o\'rnatuvchiga o\'ting</string>
     <string name="installer_hint_conflict">Bu paket nomiga ega boshqa ilova allaqachon o\'rnatilgan. Davom etishdan oldin uni o\'chirib tashlang</string>
+    <string name="installer_hint_conflict_system">Ushbu paket nomli tizim ilovasi o\'rnatilgan va tizim ilovalarini o\'chirib bo\'lmaydi. Uni o\'zining paket nomi ostida patch qiling yoki root yordamida mount qiling</string>
+    <string name="installer_hint_conflict_elsewhere">Ushbu ilovaning boshqacha imzolangan nusxasi boshqa profilda, masalan, ish profili yoki shaxsiy hududda o\'rnatilgan. Shuningdek, u ma\'lumotlari saqlangan holda o\'chirilgan bo\'lishi mumkin. Davom etish uchun o\'sha nusxani o\'chirib tashlang</string>
+    <string name="installer_hint_conflict_permissions">Ushbu ilovalar ushbu ilova bilan ruxsatnomalarni baham ko\'radi va boshqacha imzolangan: %s. Ularni o\'chirib tashlang yoki ushbu ilovani o\'zining paket nomi ostida patch qiling</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Ushbu ilovalar ushbu ilova bilan ruxsatnomalarni baham ko\'radi va ular turlicha imzolangan: %s. Ba\'zilarini bu yerdan o\'chirib bo\'lmaydi, shuning uchun ushbu ilovani o\'zining paket nomi ostida patch qiling</string>
     <string name="installer_confirm_notification_title">O‘rnatishni tasdiqlang</string>
     <string name="installer_confirm_notification_text">Yamalgan ilovani o‘rnatishni yakunlash uchun bosing</string>
     <string name="installer_external_launched">%s ochilmoqda…</string>

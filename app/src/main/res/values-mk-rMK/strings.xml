@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Беше прескокнато за апликацијата да може да стартува. Допрете за преглед</string>
     <string name="home_source_updates_title">Достапни се ажурирања на закрпи</string>
     <string name="home_source_updates_subtitle">Допрете за да ги преземете</string>
-    <string name="home_repatch_available_subtitle">Допрете за да ги ставите сите во ред</string>
+    <string name="home_repatch_available_subtitle">Нови закрпи или верзии на апликацијата</string>
+    <string name="home_repatch_available_add_subtitle">Допрете за да додадете во редот</string>
     <string name="home_update_error">Ажурирањето не успеа</string>
     <string name="home_update_error_subtitle">Нешто тргна наопаку при ажурирањето на изворите</string>
     <string name="home_updating_sources">Ажурирање на изворите…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Не може да се провери потписот на инсталираната апликација, па затоа можеби е веќе модифицирана</string>
     <string name="home_unverified">Неверифицирано</string>
     <string name="home_install_verification_pending">Се проверува инсталацијата…</string>
-    <string name="home_app_info_install_unverified">Morphe не може да потврди дека инсталираната апликација е верзијата што ја поправи. Поправете ја повторно или инсталирајте ја повторно од зачуваната APK датотека за да ги вратите нејзините функции</string>
+    <string name="home_app_info_install_unverified">Morphe не може да потврди дека ова е верзијата што ја закрпил. Закрпете ја повторно или реинсталирајте го зачуваниот APK за да ги вратите неговите функции</string>
     <string name="home_app_info_no_saved_apk">Не се зачувани APK-а. За да закрпите ќе треба повторно да изберете APK датотека</string>
     <string name="home_version_requires_android">Бара Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Не е поддржано на овој уред</string>
@@ -566,15 +567,15 @@
     <string name="home_app_info_install_type_root_play_store">Root инсталација преку Play Store</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku инсталација преку Play Store</string>
     <string name="home_app_info_patch_update_available">Достапно ажурирање на поправките</string>
-    <string name="home_app_info_patch_update_available_description">Достапна е нова верзија на закрпи. Закрпете ја вашата апликација за да ги добиете најновите подобрувања и поправки</string>
+    <string name="home_app_info_patch_update_available_description">Достапни се понови закрпи за оваа верзија. Закрпете ја повторно за да ги добиете најновите поправки</string>
     <string name="home_app_info_app_update_available">Достапно е ажурирање на апликацијата</string>
-    <string name="home_app_info_app_update_available_description">Изворите на закрпите поддржуваат понова верзија од оваа апликација. Закрпете ја повторно за да преминете на таа верзија</string>
+    <string name="home_app_info_app_update_available_description">Изворите на закрпите поддржуваат понова верзија од оваа апликација. Закрпете ја повторно за да преминете на неа</string>
     <string name="home_app_info_newest_supported_version">Најнова поддржана</string>
     <string name="home_app_info_version_move">Инсталирано %1$s, најнова поддржана %2$s</string>
     <string name="home_app_info_version_restore">Инсталирано %1$s, закрпено %2$s</string>
     <string name="home_app_info_app_deleted_warning">Апликацијата беше деинсталирана</string>
-    <string name="home_app_info_app_deleted_description">Оваа апликација беше деинсталирана надвор од Morphe. Повторно закрпете ја за да ја вратите функционалноста</string>
-    <string name="home_app_info_not_patched_description">Инсталирана е незакрпена верзија од оваа апликација. Morphe сè уште го има претходниот запис за закрпа</string>
+    <string name="home_app_info_app_deleted_description">Апликацијата повеќе не е на овој уред. Закрпете ја повторно за да ја вратите</string>
+    <string name="home_app_info_not_patched_description">Верзија без закрпи ја замени онаа што Morphe ја закрпил. Закрпете ја повторно за да ги вратите закрпите</string>
     <string name="home_app_info_mount_replaced_description">Друга верзија ја заменија монтираната апликација, па закрпката повеќе не се применува. „Врати“ ја враќа закрпената верзија</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play ја ажурираше монтираната апликација, па закрпата повеќе не се применува. „Врати“ ја враќа закрпената верзија. Исклучете го автоматското ажурирање за неа во Google Play за да остане закрпена</string>
     <string name="app_links_title">Поддржани веб-линкви</string>
@@ -669,6 +670,8 @@
     <string name="patcher_split_step_finalizing">Финализирање на споениот APK</string>
     <string name="patcher_conflict_title">Конфликт на пакети</string>
     <string name="patcher_conflict_subtitle">Мора да ја деинсталирате постоечката верзија</string>
+    <string name="patcher_conflict_unremovable_subtitle">Постојќиот верзија не може да се деинсталира од овде</string>
+    <string name="patcher_conflict_permissions_subtitle">Други апликации ги поседуваат дозволите што таа ги декларира</string>
     <string name="patcher_conflict_hint">Закрпената апликација користи поинаков сертификат од инсталираната верзија. Отстранувањето ќе ги избрише сите податоци од апликацијата</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Создадено за %s, па можеби нема да стартува овде. Зачувајте го за да го инсталирате на тој уред</string>
@@ -882,7 +885,7 @@
     <string name="settings_appearance_greeting_phrases">Поздрави</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Прикажува порака за поздрав</string>
     <string name="settings_appearance_repatch_notice">Известување за повторно закрпување</string>
-    <string name="settings_appearance_repatch_notice_description">Прикажува банер кога зафлакираните апликации можат повторно да се зафлакираат</string>
+    <string name="settings_appearance_repatch_notice_description">Прикажува банер кога закрпените апликации можат да се ажурираат</string>
     <string name="settings_appearance_more_apps_card">Картичка за повеќе апликации</string>
     <string name="settings_appearance_more_apps_card_description">Прикажува картичка под апликациите која води до закрпи од заедницата</string>
     <string name="settings_appearance_games_button">Копче за игри</string>
@@ -1111,6 +1114,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Отвори Shizuku</string>
     <string name="installer_hint_generic">Инсталацијата не успеа. Обидете се повторно или префрлете се на друг инсталер</string>
     <string name="installer_hint_conflict">Друга апликација со ова име на пакет веќе е инсталирана. Деинсталирајте ја пред да продолжите</string>
+    <string name="installer_hint_conflict_system">Инсталирана е системска апликација со ова име на пакет, а системските апликации не можат да се деинсталираат. Пачирејте ја под сопствено име на пакет или монтирајте ја со root</string>
+    <string name="installer_hint_conflict_elsewhere">Во друг профил, како што е работен профил или приватен простор, е инсталирана копија од оваа апликација со различен потпис. Може да се работи и за деинсталирана апликација чии податоци се зачувани. Отстранете ја таа копија за да продолжите</string>
+    <string name="installer_hint_conflict_permissions">Овие апликации ги споделуваат дозволите со оваа апликација и имаат различен потпис: %s. Деинсталирајте ги или пачирејте ја оваа апликација под сопствено име на пакет</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Овие апликации ги споделуваат дозволите со оваа апликација и се потпишани различно: %s. Некои не можат да се деинсталираат од овде, па затоа закрпете ја оваа апликација под сопствено име на пакет</string>
     <string name="installer_confirm_notification_title">Потврдете ја инсталацијата</string>
     <string name="installer_confirm_notification_text">Допрете за да ја завршите инсталацијата на модифицираната апликација</string>
     <string name="installer_external_launched">Се отвора %s…</string>

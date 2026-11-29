@@ -90,16 +90,21 @@
         <item quantity="other">%s alkalmazás javításra kész</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s app sorolva a javításhoz</item>
-        <item quantity="other">%s app sorolva a javításhoz</item>
+        <item quantity="one">%s alkalmazás a sorban</item>
+        <item quantity="other">%s alkalmazás a sorban</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s rejtett értesítés, koppintson megjelenítéséhez</item>
         <item quantity="other">%s rejtett értesítés, koppintson a megjelenítésükhöz</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s alkalmazás újrafoltozható</item>
-        <item quantity="other">%s alkalmazás újrafoltozható</item>
+        <item quantity="one">%s alkalmazás frissíthető</item>
+        <item quantity="other">%s alkalmazás frissíthető</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">még %s alkalmazás frissíthető</item>
+        <item quantity="other">még %s alkalmazás frissíthető</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s alkalmazás kihagyva</item>

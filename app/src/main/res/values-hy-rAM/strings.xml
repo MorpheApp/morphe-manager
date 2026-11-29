@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Այն բաց է թողնվել, որպեսզի հավելվածը կարողանա միանալ: Հպեք՝ վերանայելու համար</string>
     <string name="home_source_updates_title">Հասանելի են պատչերի թարմացումներ</string>
     <string name="home_source_updates_subtitle">Հպեք՝ դրանք ներբեռնելու համար</string>
-    <string name="home_repatch_available_subtitle">Հպեք՝ բոլորը հերթի դնելու համար</string>
+    <string name="home_repatch_available_subtitle">Նոր փաթեթներ կամ հավելվածի տարբերակներ</string>
+    <string name="home_repatch_available_add_subtitle">Հպրեք՝ հերթին ավելացնելու համար</string>
     <string name="home_update_error">Թարմացումը ձախողվեց</string>
     <string name="home_update_error_subtitle">Աղբյուրների թարմացման ժամանակ սխալ տեղի ունեցավ</string>
     <string name="home_updating_sources">Թարմացվում են աղբյուրները…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Չհաջողվեց ստուգել տեղադրված հավելվածի ստորագրությունը, ուստի այն կարող է արդեն իսկ լինել փոփոխված</string>
     <string name="home_unverified">Չհաստատված</string>
     <string name="home_install_verification_pending">Ստուգել տեղադրումը…</string>
-    <string name="home_app_info_install_unverified">Morphe-ը չի կարող հաստատել, որ տեղադրված հավելվածը այն build-ն է, որը նա փոփոխել է: Փոփոխեք կամ վերատեղադրեք այն պահպանված APK-ից՝ գործողությունները վերականգնելու համար</string>
+    <string name="home_app_info_install_unverified">Morphe-ը չի կարող հաստատել, որ սա պատչավորված build-ն է: Պատչավորեք այն կրկին կամ վերատեղադրեք պահպանված APK-ն՝ դրա գործողությունները վերականգնելու համար</string>
     <string name="home_app_info_no_saved_apk">Պահված APK չկա: Փոփոխությունների համար կպահանջվի նորից ընտրել APK ֆայլը</string>
     <string name="home_version_requires_android">Պահանջվում է Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Այս սարքի վրա չի աջակցվի</string>
@@ -567,15 +568,15 @@
     <string name="home_app_info_install_type_root_play_store">Տեղադրում Root Play Store-ով</string>
     <string name="home_app_info_install_type_shizuku_play_store">Տեղադրում Shizuku Play Store-ով</string>
     <string name="home_app_info_patch_update_available">Հասանելի է փաթեթի թարմացում</string>
-    <string name="home_app_info_patch_update_available_description">Հասանելի է փաթեթների ավելի նոր տարբերակ: Փաթեթավորեք ձեր հավելվածը նորագույն բարելավումները և ուղղումները ստանալու համար</string>
+    <string name="home_app_info_patch_update_available_description">Այս տարբերակի համար առկա են ավելի նոր պատչեր: Պատչավորեք այն կրկին՝ վերջին ուղղումները ստանալու համար</string>
     <string name="home_app_info_app_update_available">Հասանելի է հավելվածի թարմացում</string>
-    <string name="home_app_info_app_update_available_description">Պատչի աղբյուրները աջակցում են այս հավելվածի ավելի նոր տարբերակին: Կրկին պատչավորեք այն՝ այդ տարբերակին անցնելու համար</string>
+    <string name="home_app_info_app_update_available_description">Պատչի աղբյուրները աջակցում են այս հավելվածի ավելի նոր տարբերակին: Պատչավորեք այն կրկին՝ դրան անցնելու համար</string>
     <string name="home_app_info_newest_supported_version">Ամենանոր աջակցվողը</string>
     <string name="home_app_info_version_move">Տեղադրված է %1$s, ամենանոր աջակցվողը՝ %2$s</string>
     <string name="home_app_info_version_restore">Տեղադրված է %1$s, փոփոխված է %2$s</string>
     <string name="home_app_info_app_deleted_warning">Հավելվածը հեռացվել է</string>
-    <string name="home_app_info_app_deleted_description">Այս հավելվածը հեռացվել է Morphe-ից դուրս: Վերապատչեք այն՝ գործառույթները վերականգնելու համար</string>
-    <string name="home_app_info_not_patched_description">Այս հավելվածի չփոփոխված տարբերակն տեղադրված է: Morphe-ն դեռ ունի իր նախկին փոփոխման տվյալները</string>
+    <string name="home_app_info_app_deleted_description">Հավելվածն այլևս չկա այս սարքի վրա: Կիրառեք փաթեթը նորից՝ այն վերականգնելու համար</string>
+    <string name="home_app_info_not_patched_description">Առանց փաթեթների տարբերակը փոխարինել է Morphe-ի կողմից փաթեթավորված տարբերակին: Կիրառեք փաթեթը նորից՝ դրանք վերականգնելու համար</string>
     <string name="home_app_info_mount_replaced_description">Մի այլ տարբերակը փոխարինել է տեղադրված հավելվածը, ուստի փոփոխությունը այլևս չի գործում: Վերականգնումը վերադարձնում է փոփոխված տարբերակը</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play-ը թարմացրել է տեղադրված հավելվածը, ուստի փոփոխությունը այլևս չի գործում: Վերականգնումը վերադարձնում է փոփոխված տարբերակը: Անջատեք ավտոմատ թարմացումը Google Play-ում՝ այն փոփոխված պահելու համար</string>
     <string name="app_links_title">Աջակցվող վեբ հղումներ</string>
@@ -670,6 +671,8 @@
     <string name="patcher_split_step_finalizing">Ավարտում ենք միավորված APK-ն</string>
     <string name="patcher_conflict_title">Փաթեթի կոնֆլիկտ</string>
     <string name="patcher_conflict_subtitle">Դուք պետք է հեռացնեք գոյություն ունեցող տարբերակը</string>
+    <string name="patcher_conflict_unremovable_subtitle">Գոյություն ունեցող տարբերակը հնարավոր չէ հեռացնել այստեղից</string>
+    <string name="patcher_conflict_permissions_subtitle">Այլ հավելվածներ ունեն դրա հայտարարած թույլտվությունները</string>
     <string name="patcher_conflict_hint">Թարմացված հավելվածն օգտագործում է այլ սերտիֆիկատ, քան տեղադրված տարբերակը: Հեռացումը կջնջի հավելվածի բոլոր տվյալները</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Ստեղծված է %s-ի համար, ուստի այն կարող է չաշխատել այստեղ: Պահպանեք այն տվյալ սարքի վրա տեղադրելու համար</string>
@@ -883,7 +886,7 @@
     <string name="settings_appearance_greeting_phrases">Ողջույնի արտահայտություններ</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Ցուցադրում է ողջունման հաղորդագրություն</string>
     <string name="settings_appearance_repatch_notice">Վերապատչավորման ծանուցում</string>
-    <string name="settings_appearance_repatch_notice_description">Ցուցադրում է բաններ, երբ փոփոխված հավելվածները կարող են նորից փոփոխվել</string>
+    <string name="settings_appearance_repatch_notice_description">Ցուցադրում է բանเนր, երբ փոփոխված հավելվածները կարող են թարմացվել</string>
     <string name="settings_appearance_more_apps_card">Ավելի շատ հավելվածների քարտ</string>
     <string name="settings_appearance_more_apps_card_description">Ցույց է տալիս քարտ հավելվածների տակ, որը տանում է դեպի համայնքային ուղղումները</string>
     <string name="settings_appearance_games_button">Խաղերի կոճակ</string>
@@ -1112,6 +1115,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Բացել Shizuku-ն</string>
     <string name="installer_hint_generic">Տեղադրումը ձախողվեց: Փորձեք նորից կամ անցեք այլ տեղադրողի</string>
     <string name="installer_hint_conflict">Այս փաթեթի անվան այլ հավելված արդեն տեղադրված է: Հեռացրեք այն նախքան շարունակելը</string>
+    <string name="installer_hint_conflict_system">Տեղադրված է այս փաթեթի անվան ունեցող համակարգային հավելված, իսկ համակարգային հավելվածները հնարավոր չէ հեռացնել: Փաթեթավորեք այն սեփական փաթեթի անվան տակ կամ տեղադրեք root-ով</string>
+    <string name="installer_hint_conflict_elsewhere">Այս հավելվածի այլ կերպ ստորագրված պատճենը տեղադրված է մեկ այլ պրոֆիլում, օրինակ՝ աշխատանքային պրոֆիլում կամ մասնավոր տարածքում: Այն կարող է լինել նաև հեռացված հավելված, որի տվյալները պահվել են: Շարունակելու համար հեռացրեք այդ պատճենը</string>
+    <string name="installer_hint_conflict_permissions">Այս հավելվածները կիսում են թույլտվությունները այս հավելվածի հետ և ստորագրված են այլ կերպ. %s: Հեռացրեք դրանք կամ փաթեթավորեք այս հավելվածը սեփական փաթեթի անվան տակ</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Այս հավելվածները կիսում են թույլտվությունները այս հավելվածի հետ և ստորագրված են տարբեր կերպ. %s: Որոշները հնարավոր չէ հեռացնել այստեղից, ուստի փոփոխեք այս հավելվածը սեփական փաթեթի անվան տակ</string>
     <string name="installer_confirm_notification_title">Հաստատեք տեղադրումը</string>
     <string name="installer_confirm_notification_text">Հպեք՝ փոփոխված հավելվածի տեղադրումն ավարտելու համար</string>
     <string name="installer_external_launched">Բացվում է %s…</string>

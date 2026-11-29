@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Preskočen je bil, da bi se aplikacija lahko zagnala. Dotaknite se za pregled</string>
     <string name="home_source_updates_title">Na voljo so posodobitve popravkov</string>
     <string name="home_source_updates_subtitle">Zaprte za prenos</string>
-    <string name="home_repatch_available_subtitle">Tapnite, da dodate vse v čakalno vrsto</string>
+    <string name="home_repatch_available_subtitle">Novi popravki ali različice aplikacij</string>
+    <string name="home_repatch_available_add_subtitle">Zapletite za dodajanje v vrsto</string>
     <string name="home_update_error">Posodobitev ni uspela</string>
     <string name="home_update_error_subtitle">Pri posodabljanju virov je prišlo do napake</string>
     <string name="home_updating_sources">Posodabljanje virov...</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Ni bilo mogoče preveriti podpisa nameščenega programa, zato je morda že popravljen</string>
     <string name="home_unverified">Nepotrjen</string>
     <string name="home_install_verification_pending">Preverjanje namestitve…</string>
-    <string name="home_app_info_install_unverified">Morphe ne more potrditi, da je nameščena aplikacija različica, ki jo je popravil. Ponovite popravek ali jo ponovno namestite iz shranjene datoteke APK, da obnovite njene funkcije</string>
+    <string name="home_app_info_install_unverified">Morphe ne more potrditi, da je to različica, ki jo je zakrpal. Ponovno jo zakrpalite ali ponovno namestite shranjeno datoteko APK, da vrnete njene funkcije</string>
     <string name="home_app_info_no_saved_apk">Ni shranjenega APK. Popravilo bo zahtevalo ponovno izbiro datoteke APK.</string>
     <string name="home_version_requires_android">Zahteva Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Ni podprto na tej napravi</string>
@@ -567,15 +568,15 @@ Za najboljše rezultate ta aplikacija priporoča popravljanje &lt;b&gt;polnega A
     <string name="home_app_info_install_type_root_play_store">Namestitev prek Play Store z root pravicami</string>
     <string name="home_app_info_install_type_shizuku_play_store">Namestitev prek Shizuku in Play Store</string>
     <string name="home_app_info_patch_update_available">Na voljo je posodobitev popravkov</string>
-    <string name="home_app_info_patch_update_available_description">Na voljo je novejša različica popravkov. Popravite svojo aplikacijo, da pridobite najnovejše izboljšave in popravke.</string>
+    <string name="home_app_info_patch_update_available_description">Za to različico so na voljo novejši zakrpi. Ponovno jo zakrpalite, da pridobite najnovejše popravke</string>
     <string name="home_app_info_app_update_available">Na voljo je posodobitev aplikacije</string>
-    <string name="home_app_info_app_update_available_description">Viri popravkov podpirajo novejšo različico te aplikacije. Znova zaženi popravek, da se premaknete na to različico.</string>
+    <string name="home_app_info_app_update_available_description">Viri zakrпов podpirajo novejšo različico te aplikacije. Ponovno jo zakrpalite, da preidete nanjo</string>
     <string name="home_app_info_newest_supported_version">Najnovejša podprta različica</string>
     <string name="home_app_info_version_move">Nameščena različica %1$s, najnovejša podprta različica %2$s</string>
     <string name="home_app_info_version_restore">Nameščena %1$s, popravljena %2$s</string>
     <string name="home_app_info_app_deleted_warning">Aplikacija je bila odstranjena</string>
-    <string name="home_app_info_app_deleted_description">Ta aplikacija je bila odstranjena izven aplikacije Morphe. Ponovno jo popravite, da obnovite funkcionalnost</string>
-    <string name="home_app_info_not_patched_description">Nameščena je nepopravljena različica te aplikacije. Morphe še vedno ima svoj prejšnji zapis o popravku.</string>
+    <string name="home_app_info_app_deleted_description">Aplikacije ni več na tej napravi. Ponovno jo zakrpalite, da jo vrnete</string>
+    <string name="home_app_info_not_patched_description">Različica brez zakrпов je nadomestila tisto, ki jo je Morphe zakrpal. Ponovno jo zakrpalite, da jih vrnete</string>
     <string name="home_app_info_mount_replaced_description">Druga različica je zamenjala priklopljeno aplikacijo, zato popravek ne velja več. Obnovitev vrne popravljeno različico.</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play je posodobil priklopljeno aplikacijo, zato popravek ne velja več. Obnovitev vrne popravljeno različico. Izklopite samodejno posodabljanje zanjo v Google Play, da ostane popravljena.</string>
     <string name="app_links_title">Podprte spletne povezave</string>
@@ -670,6 +671,8 @@ Za najboljše rezultate ta aplikacija priporoča popravljanje &lt;b&gt;polnega A
     <string name="patcher_split_step_finalizing">Zaključevanje združene datoteke APK</string>
     <string name="patcher_conflict_title">Konflikt paketov</string>
     <string name="patcher_conflict_subtitle">Obstoječo različico morate odstraniti</string>
+    <string name="patcher_conflict_unremovable_subtitle">Obstoječe različice ni mogoče odstraniti od Tukaj</string>
+    <string name="patcher_conflict_permissions_subtitle">Druge aplikacije imajo dovoljenja, ki jih ta aplikacija deklarira</string>
     <string name="patcher_conflict_hint">Popravljena aplikacija uporablja drug certifikat kot nameščena različica. Odstranitev bo izbrisala vse podatke aplikacije.</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Zgrajeno za %s, zato morda ne bo delovalo tukaj. Shranite datoteko, da jo namestite na tisto napravo</string>
@@ -883,7 +886,7 @@ Odstranitev bo trajno izbrisala vse podatke aplikacije."</string>
     <string name="settings_appearance_greeting_phrases">Pozdravna sporočila</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Prikaži pozdravno sporočilo</string>
     <string name="settings_appearance_repatch_notice">Obvestilo o ponovnem popravljanju</string>
-    <string name="settings_appearance_repatch_notice_description">Prikaži pasico, ko je mogoče ponovno popraviti že popravljene aplikacije</string>
+    <string name="settings_appearance_repatch_notice_description">Prikaži pasico, ko je popravljene aplikacije mogoče posodobiti</string>
     <string name="settings_appearance_more_apps_card">Ploščica Več aplikacij</string>
     <string name="settings_appearance_more_apps_card_description">Pod aplikacijami prikaže kartico, ki vodi do skupnostnih popravkov</string>
     <string name="settings_appearance_games_button">Gumb Igre</string>
@@ -1112,6 +1115,10 @@ Dimenzije slike morajo biti naslednje:
     <string name="installer_action_open_shizuku">Odprite Shizuku</string>
     <string name="installer_hint_generic">Namestitev je zatajila. Poskusite znova ali preklopite na drug namestitveni program.</string>
     <string name="installer_hint_conflict">Aplikacija z istim imenom paketa je že nameščena. Preden nadaljujete, jo odstranite.</string>
+    <string name="installer_hint_conflict_system">Kopija sistemske aplikacije s tem imenom paketa je nameščena, sistemskih aplikacij pa ni mogoče odstraniti. Popravite jo pod lastnim imenom paketa ali jo namestite s pravicami root</string>
+    <string name="installer_hint_conflict_elsewhere">V drugem profilu, npr. delovnem profilu ali zasebnem prostoru, je nameščena druga različica te aplikacije z drugim digitalnim podpisom. Lahko gre tudi za aplikacijo, ki je bila odstranjena, vendar so bili njeni podatki shranjeni. Za nadaljevanje odstranite to kopijo</string>
+    <string name="installer_hint_conflict_permissions">Te aplikacije si z to aplikacijo delijo dovoljenja in imajo drugačen podpis: %s. Odstranite jih ali popravite to aplikacijo pod lastnim imenom paketa</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Te aplikacije si delijo dovoljenja s to aplikacijo in so podpisane drugače: %s. Nekaterihtih ni mogoče odstraniti od Tukaj, zato to aplikacijo zakrpajte pod lastnim imenom paketa</string>
     <string name="installer_confirm_notification_title">Potrdi namestitev</string>
     <string name="installer_confirm_notification_text">Tapnite za dokončanje namestitve popravljene aplikacije</string>
     <string name="installer_external_launched">Odpiranje %s…</string>

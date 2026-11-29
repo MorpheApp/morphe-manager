@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">برای راه‌اندازی برنامه نادیده گرفته شد. برای بررسی ضربه بزنید</string>
     <string name="home_source_updates_title">به‌روزرسانی‌های پچ در دسترس است</string>
     <string name="home_source_updates_subtitle">برای دانلود آن‌ها ضربه بزنید</string>
-    <string name="home_repatch_available_subtitle">برای افزودن همه به صف، ضربه بزنید</string>
+    <string name="home_repatch_available_subtitle">پچ‌های جدید یا نسخه‌های جدید برنامه</string>
+    <string name="home_repatch_available_add_subtitle">برای افزودن به صف ضربه بزنید</string>
     <string name="home_update_error">به‌روزرسانی ناموفق بود</string>
     <string name="home_update_error_subtitle">هنگام به‌روزرسانی منابع مشکلی پیش آمد</string>
     <string name="home_updating_sources">در حال به‌روزرسانی منابع…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">امضای برنامهٔ نصب‌شده تأیید نشد؛ بنابراین ممکن است از قبل پچ شده باشد</string>
     <string name="home_unverified">تأییدنشده</string>
     <string name="home_install_verification_pending">در حال بررسی نصب…</string>
-    <string name="home_app_info_install_unverified">Morphe نمی‌تواند تأیید کند برنامهٔ نصب‌شده همان ساختی است که پچ کرده است. برای بازگرداندن عملکردها، آن را دوباره پچ کنید یا از APK ذخیره‌شده دوباره نصب کنید</string>
+    <string name="home_app_info_install_unverified">Morphe نمی‌تواند تأیید کند این همان ساختی است که پچ کرده است. برای بازگرداندن عملکردها، آن را دوباره پچ کنید یا APK ذخیره‌شده را دوباره نصب کنید</string>
     <string name="home_app_info_no_saved_apk">هیچ APK ذخیره شده ای وجود ندارد. پچینگ نیازمند انتخاب مجدد فایل APK است</string>
     <string name="home_version_requires_android">به Android %s یا بالاتر نیاز دارد</string>
     <string name="home_apk_no_compatible_versions_title">در این دستگاه پشتیبانی نمی‌شود</string>
@@ -567,15 +568,15 @@
     <string name="home_app_info_install_type_root_play_store">نصب از Play Store در حالت روت</string>
     <string name="home_app_info_install_type_shizuku_play_store">نصب از Play Store با Shizuku</string>
     <string name="home_app_info_patch_update_available">به‌روزرسانی پچ در دسترس است</string>
-    <string name="home_app_info_patch_update_available_description">نسخهٔ جدیدتری از پچ‌ها در دسترس است. برای دریافت آخرین بهبودها و رفع اشکال‌ها، برنامه را دوباره پچ کنید</string>
+    <string name="home_app_info_patch_update_available_description">پچ‌های جدیدتری برای این نسخه منتشر شده است. برای دریافت آخرین اصلاحات، دوباره آن را پچ کنید</string>
     <string name="home_app_info_app_update_available">به‌روزرسانی برنامه در دسترس است</string>
-    <string name="home_app_info_app_update_available_description">منابع پچ از نسخه جدیدتر این برنامه پشتیبانی می‌کنند. برای انتقال به آن نسخه، دوباره آن را پچ کنید.</string>
+    <string name="home_app_info_app_update_available_description">منابع پچ از نسخه جدیدتر این برنامه پشتیبانی می‌کنند. برای انتقال به آن، دوباره آن را پچ کنید</string>
     <string name="home_app_info_newest_supported_version">جدیدترین پشتیبانی شده</string>
     <string name="home_app_info_version_move">%1$s نصب شد، جدیدترین %2$s پشتیبانی می‌شود</string>
     <string name="home_app_info_version_restore">نصب‌شده %1$s، پچ‌شده %2$s</string>
     <string name="home_app_info_app_deleted_warning">برنامه حذف شده است</string>
-    <string name="home_app_info_app_deleted_description">این برنامه خارج از Morphe حذف شده است. برای بازگرداندن عملکرد، آن را دوباره پچ کنید</string>
-    <string name="home_app_info_not_patched_description">نسخهٔ پچ‌نشدهٔ این برنامه نصب است. Morphe همچنان سابقهٔ پچ قبلی آن را دارد</string>
+    <string name="home_app_info_app_deleted_description">برنامه دیگر روی این دستگاه نیست. برای بازگرداندن آن، دوباره آن را پچ کنید</string>
+    <string name="home_app_info_not_patched_description">نسخه‌ای بدون پچ‌ها جایگزین نسخه‌ای شده است که Morphe پچ کرده بود. برای بازگرداندن آن‌ها، دوباره آن را پچ کنید</string>
     <string name="home_app_info_mount_replaced_description">نسخهٔ دیگری جایگزین برنامهٔ نصب‌شده با روت شده است، بنابراین پچ دیگر اعمال نمی‌شود. بازیابی، نسخهٔ پچ‌شده را به جای خود برمی‌گرداند</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play برنامهٔ نصب‌شده با روت را به‌روزرسانی کرده است، بنابراین پچ دیگر اعمال نمی‌شود. بازیابی، نسخهٔ پچ‌شده را به جای خود برمی‌گرداند. برای حفظ پچ، به‌روزرسانی خودکار آن را در Google Play خاموش کنید</string>
     <string name="app_links_title">پیوندهای وب پشتیبانی‌شده</string>
@@ -670,6 +671,8 @@
     <string name="patcher_split_step_finalizing">در حال نهایی‌کردن APK ادغام‌شده</string>
     <string name="patcher_conflict_title">تداخل بسته</string>
     <string name="patcher_conflict_subtitle">باید نسخهٔ موجود را حذف کنید</string>
+    <string name="patcher_conflict_unremovable_subtitle">نسخه موجود را نمی‌توان از اینجا حذف کرد</string>
+    <string name="patcher_conflict_permissions_subtitle">برنامه‌های دیگر مجوزهایی را که این برنامه اعلام کرده است، در اختیار دارند</string>
     <string name="patcher_conflict_hint">برنامهٔ پچ‌شده از گواهی متفاوتی نسبت به نسخهٔ نصب‌شده استفاده می‌کند. حذف برنامه همهٔ داده‌های آن را پاک می‌کند</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">برای %s ساخته شده است، بنابراین ممکن است اینجا اجرا نشود. آن را برای نصب روی آن دستگاه ذخیره کنید</string>
@@ -883,7 +886,7 @@
     <string name="settings_appearance_greeting_phrases">عبارت‌های خوشامدگویی</string>
     <string name="settings_appearance_greeting_phrases_subtitle">نمایش پیام خوش‌آمدگویی</string>
     <string name="settings_appearance_repatch_notice">اعلان پچ دوباره</string>
-    <string name="settings_appearance_repatch_notice_description">نمایش بنر هنگامی که برنامه‌های پچ‌شده را می‌توان دوباره پچ کرد</string>
+    <string name="settings_appearance_repatch_notice_description">نمایش بنر هنگامی که برنامه‌های پچ‌شده قابل به‌روزرسانی باشند</string>
     <string name="settings_appearance_more_apps_card">کارت برنامه‌های بیشتر</string>
     <string name="settings_appearance_more_apps_card_description">یک کارت را زیر برنامه‌ها نمایش می‌دهد که به وصله‌های جامعه منجر می‌شود</string>
     <string name="settings_appearance_games_button">دکمهٔ بازی‌ها</string>
@@ -1112,6 +1115,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">باز کردن Shizuku</string>
     <string name="installer_hint_generic">نصب ناموفق بود. دوباره تلاش کنید یا نصب‌کنندهٔ دیگری انتخاب کنید</string>
     <string name="installer_hint_conflict">برنامهٔ دیگری با این نام بسته از قبل نصب است. پیش از ادامه آن را حذف کنید</string>
+    <string name="installer_hint_conflict_system">یک برنامه سیستمی با این نام بسته نصب شده است و برنامه‌های سیستمی قابل حذف نیستند. آن را با نام بسته‌ای مجزا پچ کنید یا با دسترسی روت مونت کنید</string>
+    <string name="installer_hint_conflict_elsewhere">نسخه‌ای از این برنامه با امضای متفاوت در پروفایل دیگری، مانند پروفایل کاری یا فضای خصوصی، نصب شده است. همچنین ممکن است نسخه‌ای باشد که حذف شده اما داده‌های آن باقی مانده است. برای ادامه، آن نسخه را پاک کنید</string>
+    <string name="installer_hint_conflict_permissions">این برنامه‌ها در مجوزها با این برنامه مشترک هستند و امضای متفاوتی دارند: %s. آن‌ها را حذف کنید یا این برنامه را با نام بسته اختصاصی پچ کنید</string>
+    <string name="installer_hint_conflict_permissions_unremovable">این برنامه‌ها مجوزهای مشترکی با این برنامه دارند اما با امضای متفاوتی ثبت شده‌اند: %s. برخی از آن‌ها را نمی‌توان از اینجا حذف کرد، بنابراین این برنامه را با نام بسته‌ای مختص به خود پچ کنید</string>
     <string name="installer_confirm_notification_title">نصب را تایید کنید</string>
     <string name="installer_confirm_notification_text">برای تکمیل نصب برنامه پچ‌شده ضربه بزنید</string>
     <string name="installer_external_launched">در حال بازکردن %s…</string>

@@ -90,16 +90,21 @@
         <item quantity="other">%s টা এপ্‌স পেচ কৰিবলৈ সাজু</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">পাচিং কৰিবলৈ %s টা এপ কিউত আছে</item>
-        <item quantity="other">পাচিং কৰিবলৈ %s টা এপ কিউত আছে</item>
+        <item quantity="one">কিউতত %s টা এপಿದೆ</item>
+        <item quantity="other">কিউতত %s টা এপি আছে</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s টা লুকাই থকা জাননী, ইয়াক দেখুৱাবলৈ টেপ কৰক</item>
         <item quantity="other">%s টা লুকাই থকা জাননী, সেইবোৰ দেখুৱাবলৈ টেপ কৰক</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s টা এপ্‌স পুনৰ পেচ কৰিব পাৰি</item>
-        <item quantity="other">%s টা এপ্‌স পুনৰ পেচ কৰিব পাৰি</item>
+        <item quantity="one">%s টা এপি আপডেট কৰিব পৰা যাব</item>
+        <item quantity="other">%s টা এপি আপডেট কৰিব পৰা যাব</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">আৰু %s টা এপি আপডেট কৰিব পৰা যাব</item>
+        <item quantity="other">আৰু %s টা এপি আপডেট কৰিব পৰা যাব</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s টা এপ্‌স বাদ দিয়া হৈছে</item>

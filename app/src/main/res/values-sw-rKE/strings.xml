@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Ilirukwa ili programu iweze kuanza. Gusa ili kupitia</string>
     <string name="home_source_updates_title">Sasisho za patch zinapatikana</string>
     <string name="home_source_updates_subtitle">Gusa ili kuzipakua</string>
-    <string name="home_repatch_available_subtitle">Gusa ili kuziongeza zote kwenye foleni</string>
+    <string name="home_repatch_available_subtitle">Mifumo mipya ya marekebisho au matoleo ya programu</string>
+    <string name="home_repatch_available_add_subtitle">Gusa ili uongeze kwenye foleni</string>
     <string name="home_update_error">Sasisho limeshindwa</string>
     <string name="home_update_error_subtitle">Kuna kitu kimeenda vibaya wakati wa kusasisha vyanzo</string>
     <string name="home_updating_sources">Inasasisha vyanzo…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Hakuwezi kuthibitishwa saini ya programu iliyosakinishwa, kwa hivyo inaweza kuwa tayari imerekebishwa</string>
     <string name="home_unverified">Hajathibitishwa</string>
     <string name="home_install_verification_pending">Inakagua usakinishaji…</string>
-    <string name="home_app_info_install_unverified">Morphe haiwezi kuthibitisha kwamba programu iliyosakinishwa ni build iliyopatchedwa. Patch tena au isakinishe upya kutoka kwa APK iliyohifadhiwa ili kurudisha utendaji wake</string>
+    <string name="home_app_info_install_unverified">Morphe haiwezi kuthibitisha kuwa huu ndio build uliyoweka patch. Weka patch tena au install upya APK iliyohifadhiwa ili kurudisha utendaji wake</string>
     <string name="home_app_info_no_saved_apk">Hakuna APK iliyohifadhiwa. Kurekebisha kutahitaji kuchagua faili ya APK tena</string>
     <string name="home_version_requires_android">Inahitaji Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Haiungwi mkono kwenye kifaa hiki</string>
@@ -567,15 +568,15 @@ Kwa matokeo bora, programu hii inapendekeza kutumia &lt;b&gt;full APK&lt;/b&gt;"
     <string name="home_app_info_install_type_root_play_store">Ufungaji wa Root Play Store</string>
     <string name="home_app_info_install_type_shizuku_play_store">Ufungaji wa Shizuku Play Store</string>
     <string name="home_app_info_patch_update_available">Sasisho la kiraka linapatikana</string>
-    <string name="home_app_info_patch_update_available_description">Toleo jipya la patches linapatikana. Patch upya programu yako ili kupata maboresho na marekebisho ya hivi punde</string>
+    <string name="home_app_info_patch_update_available_description">Kuna patch mpya kwa toleo hili. Weka patch tena ili upate marekebisho ya hivi karibuni</string>
     <string name="home_app_info_app_update_available">Sasisho la programu linapatikana</string>
-    <string name="home_app_info_app_update_available_description">Vyanzo vya patch vinasaidia toleo jipya zaidi la programu hii. Ifanyie patch tena ili kuhamia toleo hilo</string>
+    <string name="home_app_info_app_update_available_description">Vyanzo vya patch vinasaidia toleo jipya zaidi la app hii. Weka patch tena ili uhamishie toleo hilo</string>
     <string name="home_app_info_newest_supported_version">Ya hivi karibuni inayoungwa mkono</string>
     <string name="home_app_info_version_move">Imewekwa %1$s, ya hivi karibuni inayoungwa mkono %2$s</string>
     <string name="home_app_info_version_restore">Imesakinishwa %1$s, imepachikwa %2$s</string>
     <string name="home_app_info_app_deleted_warning">Programu imeondolewa</string>
-    <string name="home_app_info_app_deleted_description">Programu hii imeondolewa nje ya Morphe. Ipatche tena ili kurudisha utendaji</string>
-    <string name="home_app_info_not_patched_description">Toleo lisilofanyiwa patch la programu hii limesakinishwa. Morphe bado ina rekodi yake ya patch ya awali</string>
+    <string name="home_app_info_app_deleted_description">App haipo tena kwenye kifaa hiki. Weka patch tena ili kuirudisha</string>
+    <string name="home_app_info_not_patched_description">Toleo lisilo na patch limebadilisha lile ambalo Morphe iliweka patch. Weka patch tena ili kuzirudisha</string>
     <string name="home_app_info_mount_replaced_description">Toleo lingine limebadilisha programu iliyowekwa, hivyo patch haitumiki tena. Rudisha huweka toleo lililopatchwa nyuma</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play imesasisha programu iliyowekwa, hivyo patch haitumiki tena. Rudisha huweka toleo lililopatchwa nyuma. Zima sasisho la kiotomatiki kwa programu hii katika Google Play ili iendelee kuwa na patch</string>
     <string name="app_links_title">Viungo vya wavuti vinavyoungwa mkono</string>
@@ -670,6 +671,8 @@ Kwa matokeo bora, programu hii inapendekeza kutumia &lt;b&gt;full APK&lt;/b&gt;"
     <string name="patcher_split_step_finalizing">Inakamilisha APK iliyounganishwa</string>
     <string name="patcher_conflict_title">Mgongano wa kifurushi</string>
     <string name="patcher_conflict_subtitle">Unapaswa kuondoa toleo lililopo</string>
+    <string name="patcher_conflict_unremovable_subtitle">Toleo lililopo haliwezi kufutwa hapa</string>
+    <string name="patcher_conflict_permissions_subtitle">Programu nyingine zina ruhusa ambazo imetangaza</string>
     <string name="patcher_conflict_hint">Programu iliyorekebishwa inatumia cheti tofauti na toleo lililosakinishwa. Kufuta kutaondoa data zote za programu</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Imeundwa kwa ajili ya %s, hivyo inaweza isianze hapa. Ihifadhi iliuisakinishe kwenye kifaa hicho</string>
@@ -883,7 +886,7 @@ Kuondoa programu kutaondoa data zote za programu kabisa"</string>
     <string name="settings_appearance_greeting_phrases">Misemo ya salamu</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Inaonyesha ujumbe wa salamu</string>
     <string name="settings_appearance_repatch_notice">Taarifa ya kupatch upya</string>
-    <string name="settings_appearance_repatch_notice_description">Inaonyesha bango wakati programu zilizorekebishwa zinapoweza kurekebishwa tena</string>
+    <string name="settings_appearance_repatch_notice_description">Inaonyesha bango wakati programu zilizorekebishwa zinapoweza kusasishwa</string>
     <string name="settings_appearance_more_apps_card">Kadi ya programu zaidi</string>
     <string name="settings_appearance_more_apps_card_description">Huonyesha kadi chini ya programu inayopeleka kwenye marekebisho ya jumuiya</string>
     <string name="settings_appearance_games_button">Kitu cha michezo</string>
@@ -1112,6 +1115,10 @@ Vipimo vya picha lazima viwe kama vifuatavyo:
     <string name="installer_action_open_shizuku">Fungua Shizuku</string>
     <string name="installer_hint_generic">Usakinishaji umefeli. Jaribu tena au badilisha kwenda kwa kisakinishi kingine</string>
     <string name="installer_hint_conflict">Programu nyingine yenye jina hili la kifurushi tayari imesakinishwa. Iondoe kabla ya kuendelea</string>
+    <string name="installer_hint_conflict_system">Programu ya mfumo yenye jina hili la kifurushi imesakinishwa, na programu za mfumo haziwezi kufutwa. Ipatche chini ya jina lake binafsi la kifurushi, au iunganishe kwa root</string>
+    <string name="installer_hint_conflict_elsewhere">Nakala ya programu hii iliyosainiwa tofauti imesakinishwa katika wasifu mwingine, kama vile wasifu wa kazi au nafasi ya siri. Inaweza pia kuwa ni moja iliyofutwa huku data yake ikihifadhiwa. Ondoa nakala hiyo ili kuendelea</string>
+    <string name="installer_hint_conflict_permissions">Programu hizi zinashiriki ruhusa na programu hii na zimesainiwa tofauti: %s. Zifute, au ipatche programu hii chini ya jina lake binafsi la kifurushi</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Programu hizi zinashiriki ruhusa na programu hii na zimesainiwa tofauti: %s. Baadhi haziwezi kuondolewa hapa, hivyo fanyia programu hii patch chini ya jina lake la kifurushi</string>
     <string name="installer_confirm_notification_title">Thibitisha usakinishaji</string>
     <string name="installer_confirm_notification_text">Gusa ili kumalizia kusakinisha programu iliyorekebishwa</string>
     <string name="installer_external_launched">Inafungua %s…</string>

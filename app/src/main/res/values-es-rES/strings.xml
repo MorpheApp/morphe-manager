@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Se omitió para que la aplicación pudiera iniciarse. Pulsa para revisar</string>
     <string name="home_source_updates_title">Actualizaciones de parches disponibles</string>
     <string name="home_source_updates_subtitle">Toca para descargarlas</string>
-    <string name="home_repatch_available_subtitle">Pulsa para ponerlas todas en cola</string>
+    <string name="home_repatch_available_subtitle">Nuevos parches o versiones de la aplicación</string>
+    <string name="home_repatch_available_add_subtitle">Toca para añadir a la cola</string>
     <string name="home_update_error">La actualización falló</string>
     <string name="home_update_error_subtitle">Algo salió mal al actualizar las fuentes</string>
     <string name="home_updating_sources">Actualizando fuentes…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">No se pudo verificar la firma de la aplicación instalada, por lo que es posible que ya esté parcheada</string>
     <string name="home_unverified">No verificado</string>
     <string name="home_install_verification_pending">Comprobando instalación…</string>
-    <string name="home_app_info_install_unverified">Morphe no puede confirmar que la aplicación instalada corresponda a la compilación que parcheó. Vuelve a parchearla o reinstálala desde el APK guardado para restaurar su funcionalidad</string>
+    <string name="home_app_info_install_unverified">Morphe no puede confirmar que esta sea la compilación que parcheó. Vuelve a parchearla o reinstala el APK guardado para restaurar sus acciones</string>
     <string name="home_app_info_no_saved_apk">No hay APK guardado. Para parchear será necesario volver a seleccionar el archivo APK</string>
     <string name="home_version_requires_android">Requiere Android %s o superior</string>
     <string name="home_apk_no_compatible_versions_title">Incompatible con este dispositivo</string>
@@ -567,15 +568,15 @@ Para un mejor resultado, esta aplicación te recomienda parchear un &lt;b&gt;APK
     <string name="home_app_info_install_type_root_play_store">Instalación desde la Play Store con acceso root</string>
     <string name="home_app_info_install_type_shizuku_play_store">Instalación desde la Play Store con Shizuku</string>
     <string name="home_app_info_patch_update_available">Actualización de parches disponible</string>
-    <string name="home_app_info_patch_update_available_description">Hay disponible una versión más reciente de los parches. Vuelve a parchear tu aplicación para obtener las últimas mejoras y correcciones</string>
+    <string name="home_app_info_patch_update_available_description">Hay parches más recientes para esta versión. Vuelve a parchearla para obtener las últimas correcciones</string>
     <string name="home_app_info_app_update_available">Actualización de la aplicación disponible</string>
-    <string name="home_app_info_app_update_available_description">Las fuentes de parches son compatibles con una versión más reciente de esta aplicación. Vuelve a parchearla para pasar a esa versión</string>
+    <string name="home_app_info_app_update_available_description">Las fuentes de parches son compatibles con una versión más reciente de esta aplicación. Vuelve a parchearla para pasar a ella</string>
     <string name="home_app_info_newest_supported_version">Más reciente compatible</string>
     <string name="home_app_info_version_move">Instalada %1$s, más reciente compatible %2$s</string>
     <string name="home_app_info_version_restore">Instalada %1$s, parcheada %2$s</string>
     <string name="home_app_info_app_deleted_warning">La aplicación fue desinstalada</string>
-    <string name="home_app_info_app_deleted_description">Esta aplicación fue desinstalada fuera de Morphe. Vuelve a parchearla para restaurar su funcionalidad</string>
-    <string name="home_app_info_not_patched_description">Una versión sin parchear de esta aplicación está instalada. Morphe aún conserva su registro de parches anterior</string>
+    <string name="home_app_info_app_deleted_description">La aplicación ya no está en este dispositivo. Vuelve a parchearla para recuperarla</string>
+    <string name="home_app_info_not_patched_description">Una versión sin los parches reemplazó la que Morphe había parcheado. Parchéala de nuevo para recuperarlos</string>
     <string name="home_app_info_mount_replaced_description">Otra versión ha reemplazado la aplicación montada, por lo que el parcheo ya no se aplica. La restauración vuelve a colocar la versión parcheada</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play ha actualizado la aplicación instalada, por lo que el parcheo ya no se aplica. La restauración vuelve a instalar la versión parcheada. Desactiva la actualización automática de la aplicación en Google Play para que siga parcheada</string>
     <string name="app_links_title">Enlaces web compatibles</string>
@@ -670,6 +671,8 @@ Para un mejor resultado, esta aplicación te recomienda parchear un &lt;b&gt;APK
     <string name="patcher_split_step_finalizing">Completando el APK fusionado</string>
     <string name="patcher_conflict_title">Conflicto del paquete</string>
     <string name="patcher_conflict_subtitle">Debes desinstalar la versión existente</string>
+    <string name="patcher_conflict_unremovable_subtitle">La versión existente no se puede desinstalar desde aquí</string>
+    <string name="patcher_conflict_permissions_subtitle">Otras aplicaciones poseen los permisos que declara</string>
     <string name="patcher_conflict_hint">La aplicación parcheada utiliza un certificado diferente al de la versión instalada. Al desinstalarla, se borrarán todos los datos de la aplicación</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Creado para %s, por lo que es posible que no se inicie aquí. Guárdalo para instalarlo en ese dispositivo</string>
@@ -883,7 +886,7 @@ Al desinstalarla se borrarán permanentemente todos los datos de la aplicación"
     <string name="settings_appearance_greeting_phrases">Frases de saludo</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Muestra un mensaje de bienvenida</string>
     <string name="settings_appearance_repatch_notice">Aviso de nuevos parches</string>
-    <string name="settings_appearance_repatch_notice_description">Muestra un banner cuando las aplicaciones parcheadas se pueden volver a parchear</string>
+    <string name="settings_appearance_repatch_notice_description">Muestra un banner cuando las aplicaciones parcheadas se pueden actualizar</string>
     <string name="settings_appearance_more_apps_card">Tarjeta de Más aplicaciones</string>
     <string name="settings_appearance_more_apps_card_description">Muestra una tarjeta debajo de las aplicaciones que lleva a los parches de la comunidad</string>
     <string name="settings_appearance_games_button">Botón Juegos</string>
@@ -1112,6 +1115,10 @@ Las dimensiones de la imagen deben ser las siguientes:
     <string name="installer_action_open_shizuku">Abrir Shizuku</string>
     <string name="installer_hint_generic">La instalación falló. Vuelve a intentarlo o cambia a un instalador diferente</string>
     <string name="installer_hint_conflict">Ya existe una aplicación instalada con este nombre de paquete. Desinstálala antes de continuar</string>
+    <string name="installer_hint_conflict_system">Hay una aplicación del sistema instalada con este nombre de paquete, y las aplicaciones del sistema no se pueden desinstalar. Parcheala bajo un nombre de paquete propio o móntala con root</string>
+    <string name="installer_hint_conflict_elsewhere">Una copia de esta aplicación firmada de manera diferente está instalada en otro perfil, como un perfil de trabajo o un espacio privado. También puede ser una que fue desinstalada conservando sus datos. Elimina esa copia para continuar</string>
+    <string name="installer_hint_conflict_permissions">Estas aplicaciones comparten permisos con esta aplicación y están firmadas de manera diferente: %s. Desinstálalas o parchea esta aplicación bajo un nombre de paquete propio</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Estas aplicaciones comparten permisos con esta aplicación y están firmadas de manera diferente: %s. Algunas no se pueden desinstalar desde aquí, así que parchea esta aplicación bajo un nombre de paquete propio</string>
     <string name="installer_confirm_notification_title">Confirmar la instalación</string>
     <string name="installer_confirm_notification_text">Pulsa para terminar de instalar la aplicación parcheada</string>
     <string name="installer_external_launched">Abriendo %s…</string>

@@ -90,16 +90,21 @@
         <item quantity="other">Izinhlelo ze-app ezi-%s sezilungile uku-patch-wa</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">i-app %s ilindele uku-patch-wa</item>
-        <item quantity="other">ii-app %s zilindele uku-patch-wa</item>
+        <item quantity="one">i-app %s emugidini</item>
+        <item quantity="other">izinhlelo zokusebenza %s emugidini</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">isaziso %s esifihliwe, chofoza ukuze usibone</item>
         <item quantity="other">izaziso %s ezifihliwe, chofoza ukuze uzibone</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">Uhlelo lwe-app olu-%s lunga-patch-wa futhi</item>
-        <item quantity="other">Izinhlelo ze-app ezi-%s zinga-patch-wa futhi</item>
+        <item quantity="one">i-app %s ingavuselelwa</item>
+        <item quantity="other">izinhlelo zokusebenza %s zingavuselelwa</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">okunye i-app %s engavuselelwa</item>
+        <item quantity="other">ezinye izinhlelo zokusebenza %s ezingavuselelwa</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Kushiywe uhlelo lwe-app olu-%s</item>

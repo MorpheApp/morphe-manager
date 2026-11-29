@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">แหล่งนี้ถูกข้ามไปเพื่อให้แอปเริ่มทำงานได้ แตะเพื่อตรวจสอบ</string>
     <string name="home_source_updates_title">มีอัพเดทแพตช์ใหม่ให้ใช้งานแล้ว</string>
     <string name="home_source_updates_subtitle">แตะเพื่อดาวน์โหลด</string>
-    <string name="home_repatch_available_subtitle">แตะเพื่อจัดคิวทั้งหมด</string>
+    <string name="home_repatch_available_subtitle">แพตช์ใหม่หรือเวอร์ชันใหม่ของแอป</string>
+    <string name="home_repatch_available_add_subtitle">แตะเพื่อเพิ่มลงในคิว</string>
     <string name="home_update_error">การอัปเดตล้มเหลว</string>
     <string name="home_update_error_subtitle">เกิดข้อผิดพลาดขณะอัปเดตแหล่งที่มา</string>
     <string name="home_updating_sources">กำลังอัปเดตแหล่งที่มา…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">ไม่สามารถตรวจสอบลายเซ็นของแอปที่ติดตั้งได้ ดังนั้นจึงอาจได้รับการแพตช์แล้ว</string>
     <string name="home_unverified">ไม่ได้รับการยืนยัน</string>
     <string name="home_install_verification_pending">กำลังตรวจสอบการติดตั้ง…</string>
-    <string name="home_app_info_install_unverified">Morphe ไม่สามารถยืนยันได้ว่าแอปที่ติดตั้งนั้นเป็นรุ่นที่ได้รับการแพตช์แล้ว แพตช์หรือติดตั้งใหม่จาก APK ที่บันทึกไว้เพื่อคืนค่าการดำเนินการ</string>
+    <string name="home_app_info_install_unverified">Morphe ไม่สามารถยืนยันได้ว่านี่คือรุ่นที่ได้รับการแพตช์แล้ว ให้แพตช์อีกครั้งหรือติดตั้ง APK ที่บันทึกไว้ใหม่เพื่อนำการดำเนินการกลับมา</string>
     <string name="home_app_info_no_saved_apk">ไม่มี APK ที่ถูกบันทึก การแพตช์จะต้องเลือกไฟล์ APK อีกครั้ง</string>
     <string name="home_version_requires_android">ต้องใช้ Android %s ขึ้นไป</string>
     <string name="home_apk_no_compatible_versions_title">ไม่รองรับบนอุปกรณ์นี้</string>
@@ -567,15 +568,15 @@
     <string name="home_app_info_install_type_root_play_store">ติดตั้งจาก Play Store แบบรูท</string>
     <string name="home_app_info_install_type_shizuku_play_store">ติดตั้งจาก Play Store ด้วย Shizuku</string>
     <string name="home_app_info_patch_update_available">มีอัพเดทแพตช์ใหม่ให้ใช้งานแล้ว</string>
-    <string name="home_app_info_patch_update_available_description">มีแพตช์เวอร์ชันใหม่พร้อมใช้งานแล้ว ให้แพตช์อีกครั้งเพื่อรับการปรับปรุงและการแก้ไขสำหรับเวอร์ชันล่าสุด</string>
+    <string name="home_app_info_patch_update_available_description">มีแพตช์เวอร์ชันใหม่กว่าสำหรับเวอร์ชันนี้ แพตช์อีกครั้งเพื่อให้ได้การแก้ไขล่าสุด</string>
     <string name="home_app_info_app_update_available">มีอัปเดตแอป</string>
-    <string name="home_app_info_app_update_available_description">แหล่งแพตช์รองรับแอปเวอร์ชันที่ใหม่กว่า แพตช์อีกครั้งเพื่อย้ายไปยังเวอร์ชันนั้น</string>
+    <string name="home_app_info_app_update_available_description">แหล่งที่มาของแพตช์รองรับแอปเวอร์ชันที่ใหม่กว่า แพตช์อีกครั้งเพื่อเปลี่ยนไปใช้เวอร์ชันนั้น</string>
     <string name="home_app_info_newest_supported_version">เวอร์ชันใหม่ล่าสุดที่รองรับ</string>
     <string name="home_app_info_version_move">ติดตั้ง %1$s แล้ว เวอร์ชันใหม่ล่าสุดที่รองรับคือ %2$s</string>
     <string name="home_app_info_version_restore">ติดตั้ง %1$s แพตช์ %2$s แล้ว</string>
     <string name="home_app_info_app_deleted_warning">แอปถูกถอนการติดตั้ง</string>
-    <string name="home_app_info_app_deleted_description">แอปนี้ถูกลบออกนอก Morphe. แพตช์อีกครั้งเพื่อฟื้นฟูฟังก์ชัน</string>
-    <string name="home_app_info_not_patched_description">แอปเวอร์ชันที่ไม่ได้รับการแพตช์ถูกติดตั้งไว้ Morphe ยังคงมีบันทึกแพตช์ก่อนหน้า</string>
+    <string name="home_app_info_app_deleted_description">ไม่มีแอปนี้ในอุปกรณ์นี้แล้ว แพตช์อีกครั้งเพื่อนำกลับมา</string>
+    <string name="home_app_info_not_patched_description">เวอร์ชันที่ไม่มีแพตช์ได้เข้ามาแทนที่เวอร์ชันที่ Morphe แพตช์ไว้ ให้แพตช์อีกครั้งเพื่อนำสิ่งเหล่านั้นกลับมา</string>
     <string name="home_app_info_mount_replaced_description">แอปเวอร์ชันอื่นแทนที่แอปที่เมานต์แล้ว แพตช์จึงใช้ไม่ได้อีกต่อไป การคืนค่าจะนำเวอร์ชันที่แพตช์แล้วกลับมา</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play อัปเดตแอปที่เมานต์แล้ว แพตช์จึงใช้ไม่ได้อีกต่อไป การคืนค่าจะนำเวอร์ชันที่แพตช์แล้วกลับมา ปิดการอัปเดตอัตโนมัติสำหรับแอปนั้นใน Google Play เพื่อให้ยังคงแพตช์ไว้</string>
     <string name="app_links_title">ลิงก์เว็บที่รองรับ</string>
@@ -670,6 +671,8 @@
     <string name="patcher_split_step_finalizing">กำลังสรุปผลไฟล์ APK ที่รวมแล้ว</string>
     <string name="patcher_conflict_title">ข้อขัดแย้งของแพ็กเกจ</string>
     <string name="patcher_conflict_subtitle">คุณต้องถอนการติดตั้งเวอร์ชันที่มีอยู่ออกก่อน</string>
+    <string name="patcher_conflict_unremovable_subtitle">ไม่สามารถถอนการติดตั้งเวอร์ชันที่มีอยู่จากที่นี่ได้</string>
+    <string name="patcher_conflict_permissions_subtitle">แอปอื่นถือครองการอนุญาตที่แอปนี้ประกาศไว้</string>
     <string name="patcher_conflict_hint">แอปที่ปรับแก้แล้วใช้ใบรับรองที่แตกต่างจากเวอร์ชันที่ติดตั้ง การถอนการติดตั้งจะลบข้อมูลแอปทั้งหมด</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">สร้างขึ้นสำหรับ %s ดังนั้นอาจไม่สามารถเริ่มทำงานที่นี่ได้ ให้บันทึกเพื่อติดตั้งในอุปกรณ์นั้น</string>
@@ -883,7 +886,7 @@
     <string name="settings_appearance_greeting_phrases">วลีทักทาย</string>
     <string name="settings_appearance_greeting_phrases_subtitle">แสดงข้อความทักทาย</string>
     <string name="settings_appearance_repatch_notice">ประกาศการแพตช์ซ้ำ</string>
-    <string name="settings_appearance_repatch_notice_description">แสดงแบนเนอร์เมื่อแอปที่แพตช์แล้วสามารถแพตช์ซ้ำได้</string>
+    <string name="settings_appearance_repatch_notice_description">แสดงแบนเนอร์เมื่อแอปที่แพตช์แล้วสามารถอัปเดตได้</string>
     <string name="settings_appearance_more_apps_card">การ์ดแอปเพิ่มเติม</string>
     <string name="settings_appearance_more_apps_card_description">แสดงการ์ดใต้แอปที่นำไปสู่แพตช์ชุมชน</string>
     <string name="settings_appearance_games_button">ปุ่มเกม</string>
@@ -1112,6 +1115,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">เปิด Shizuku</string>
     <string name="installer_hint_generic">การติดตั้งล้มเหลว ลองอีกครั้งหรือเปลี่ยนไปใช้ตัวติดตั้งอื่น</string>
     <string name="installer_hint_conflict">มีแอปที่มีชื่อแพ็คเกจเดียวกันติดตั้งอยู่แล้ว. ลบแอปนั้นก่อนดำเนินการต่อไป</string>
+    <string name="installer_hint_conflict_system">มีการติดตั้งแอปของระบบที่มีชื่อแพ็กเกจนี้อยู่ และแอปของระบบไม่สามารถถอนการติดตั้งได้ ให้แพตช์โดยใช้ชื่อแพ็กเกจของตัวเอง หรือเมานต์ด้วย root</string>
+    <string name="installer_hint_conflict_elsewhere">มีการติดตั้งสำเนาของแอปนี้ที่ลงลายเซ็นต่างกันในโปรไฟล์อื่น เช่น โปรไฟล์งาน หรือพื้นที่ส่วนตัว หรืออาจเป็นสำเนาที่ถูกถอนการติดตั้งแต่ยังเก็บข้อมูลไว้ ให้ลบสำเนานั้นเพื่อดำเนินการต่อ</string>
+    <string name="installer_hint_conflict_permissions">แอปเหล่านี้ใช้การอนุญาตร่วมกับแอปนี้และมีการลงลายเซ็นต่างกัน: %s ให้ถอนการติดตั้งแอปเหล่านั้น หรือแพตช์แอปนี้โดยใช้ชื่อแพ็กเกจของตัวเอง</string>
+    <string name="installer_hint_conflict_permissions_unremovable">แอปเหล่านี้ใช้การอนุญาตร่วมกับแอปนี้และมีการลงนามที่แตกต่างกัน: %s บางแอปไม่สามารถถอนการติดตั้งจากที่นี่ได้ ดังนั้นโปรดแพตช์แอปนี้ภายใต้ชื่อแพ็กเกจของตัวเอง</string>
     <string name="installer_confirm_notification_title">ยืนยันการติดตั้ง</string>
     <string name="installer_confirm_notification_text">แตะเพื่อเสร็จสิ้นการติดตั้งแอปที่ผ่านการแพตช์</string>
     <string name="installer_external_launched">กำลังเปิด %s…</string>

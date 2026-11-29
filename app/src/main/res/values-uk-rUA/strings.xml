@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Було пропущено, щоб застосунок міг запуститися. Натисніть для перегляду</string>
     <string name="home_source_updates_title">Доступні оновлення патчів</string>
     <string name="home_source_updates_subtitle">Натисніть, щоб завантажити їх</string>
-    <string name="home_repatch_available_subtitle">Натисніть, щоб додати їх усі в чергу</string>
+    <string name="home_repatch_available_subtitle">Нові патчі або версії застосунків</string>
+    <string name="home_repatch_available_add_subtitle">Натисніть, щоб додати до черги</string>
     <string name="home_update_error">Помилка оновлення</string>
     <string name="home_update_error_subtitle">Під час оновлення джерел сталася помилка</string>
     <string name="home_updating_sources">Оновлення джерел…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Не вдалося перевірити підпис встановленого застосунку, тому він може бути вже пропатчений</string>
     <string name="home_unverified">Непідтверджено</string>
     <string name="home_install_verification_pending">Перевірка встановлення…</string>
-    <string name="home_app_info_install_unverified">Morphe не може підтвердити, що встановлений застосунок є тією самою збіркою, яку він пропатчив. Перепатчіть його або перевстановіть зі збереженого APK, щоб відновити його дії</string>
+    <string name="home_app_info_install_unverified">Morphe не може підтвердити, що це саме та збірка, яку він пропатчив. Пропатчте її знову або перевстановіть збережений файл APK, щоб повернути її дії</string>
     <string name="home_app_info_no_saved_apk">Немає збереженого файлу APK. Для патчингу потрібно буде знову вибрати файл APK</string>
     <string name="home_version_requires_android">Потрібен Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Не підтримується на цьому пристрої</string>
@@ -567,15 +568,15 @@
     <string name="home_app_info_install_type_root_play_store">Інсталятор Play Store з рут</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store</string>
     <string name="home_app_info_patch_update_available">Доступне оновлення патчів</string>
-    <string name="home_app_info_patch_update_available_description">Доступна новіша версія патчів. Перепатчіть застосунок, щоб отримати останні покращення та виправлення</string>
+    <string name="home_app_info_patch_update_available_description">Для цієї версії вийшли новіші патчі. Пропатчте її знову, щоб отримати останні виправлення</string>
     <string name="home_app_info_app_update_available">Доступне оновлення застосунку</string>
-    <string name="home_app_info_app_update_available_description">Джерела патчів підтримують новішу версію цього застосунку. Пропатчіть знову, щоб перейти на цю версію</string>
+    <string name="home_app_info_app_update_available_description">Джерела патчів підтримують новішу версію цього застосунку. Пропатчте його знову, щоб перейти на неї</string>
     <string name="home_app_info_newest_supported_version">Найновіша підтримувана</string>
     <string name="home_app_info_version_move">Встановлено %1$s, найновіша підтримувана %2$s</string>
     <string name="home_app_info_version_restore">Встановлено %1$s, пропатчено %2$s</string>
     <string name="home_app_info_app_deleted_warning">Застосунок було видалено</string>
-    <string name="home_app_info_app_deleted_description">Це застосунок було видалено поза менеджером Morphe. Перепатчіть його, щоб відновити функціональність</string>
-    <string name="home_app_info_not_patched_description">Встановлено непропатчену версію цього застосунку. Morphe все ще має попередній запис про патчинг</string>
+    <string name="home_app_info_app_deleted_description">Застосунка більше немає на цьому пристрої. Пропатчте його знову, щоб повернути</string>
+    <string name="home_app_info_not_patched_description">Версія без патчів замінила ту, яку пропатчив Morphe. Пропатчте її знову, щоб повернути патчі</string>
     <string name="home_app_info_mount_replaced_description">Інша версія замінила змонтований застосунок, тому патч більше не застосовується. Відновлення поверне пропатчену версію</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play оновив змонтований застосунок, тому патч більше не застосовується. Відновлення поверне пропатчену версію. Вимкніть для нього автооновлення в Google Play, щоб він залишався пропатченим</string>
     <string name="app_links_title">Підтримувані вебпосилання</string>
@@ -670,6 +671,8 @@
     <string name="patcher_split_step_finalizing">Завершення об\'єднаного файлу APK</string>
     <string name="patcher_conflict_title">Конфлікт пакетів</string>
     <string name="patcher_conflict_subtitle">Вам потрібно видалити наявну версію</string>
+    <string name="patcher_conflict_unremovable_subtitle">Поточну версію неможливо видалити звідси</string>
+    <string name="patcher_conflict_permissions_subtitle">Інші застосунки мають дозволи, які оголошує цей застосунок</string>
     <string name="patcher_conflict_hint">Патчений застосунок використовує інший підпис, ніж встановлена версія. Після видалення всі дані застосунку буде втрачено</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Створено для %s, тому тут може не запуститися. Збережіть файл, щоб встановити його на той пристрій</string>
@@ -883,7 +886,7 @@
     <string name="settings_appearance_greeting_phrases">Вітальні фрази</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Показує вітальне повідомлення</string>
     <string name="settings_appearance_repatch_notice">Сповіщення про перепатчинг</string>
-    <string name="settings_appearance_repatch_notice_description">Показує банер, коли пропатчені застосунки можна перепатчити</string>
+    <string name="settings_appearance_repatch_notice_description">Показує банер, коли пропатчені застосунки можна оновити</string>
     <string name="settings_appearance_more_apps_card">Картка \"Більше застосунків\"</string>
     <string name="settings_appearance_more_apps_card_description">Показує картку під застосунками, що веде до патчів спільноти</string>
     <string name="settings_appearance_games_button">Кнопка \"Ігри\"</string>
@@ -1112,6 +1115,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Відкрити Shizuku</string>
     <string name="installer_hint_generic">Не вдалося встановити. Спробуйте ще раз або перейдіть на інший інсталятор</string>
     <string name="installer_hint_conflict">Інший застосунок із такою назвою пакета вже встановлено. Видаліть його, перш ніж продовжити</string>
+    <string name="installer_hint_conflict_system">Встановлено системний застосунок з такою самою назвою пакета, а системні застосунки не можна видалити. Пропатчіть його під власною назвою пакета або змонтуйте за допомогою root</string>
+    <string name="installer_hint_conflict_elsewhere">В іншому профілі, наприклад робочому або приватному просторі, встановлено копію цього застосунку з іншим підписом. Це також може бути застосунок, видалений зі збереженням даних. Видаліть цю копію, щоб продовжити</string>
+    <string name="installer_hint_conflict_permissions">Ці застосунки мають спільні дозволи з цим застосунком і підписані інакше: %s. Видаліть їх або пропатчіть цей застосунок під власною назвою пакета</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Ці застосунки мають спільні дозволи з цим застосунком, але підписані інакше: %s. Деякі з них не можна видалити звідси, тому пропатчіть цей застосунок під власною назвою пакета</string>
     <string name="installer_confirm_notification_title">Підтвердьте встановлення</string>
     <string name="installer_confirm_notification_text">Натисніть, щоб завершити встановлення пропатченого застосунку</string>
     <string name="installer_external_launched">Відкривається %s…</string>

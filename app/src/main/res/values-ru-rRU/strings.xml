@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Он был пропущен, чтобы приложение могло запуститься. Нажмите, чтобы просмотреть</string>
     <string name="home_source_updates_title">Доступны обновления патчей</string>
     <string name="home_source_updates_subtitle">Нажмите, чтобы загрузить их</string>
-    <string name="home_repatch_available_subtitle">Нажмите, чтобы поставить их все в очередь</string>
+    <string name="home_repatch_available_subtitle">Новые патчи или версии приложений</string>
+    <string name="home_repatch_available_add_subtitle">Нажмите, чтобы добавить в очередь</string>
     <string name="home_update_error">Обновление не удалось</string>
     <string name="home_update_error_subtitle">Произошла ошибка при обновлении источников</string>
     <string name="home_updating_sources">Обновление источников…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Не удалось проверить подпись установленного приложения, поэтому оно может быть уже пропатчено</string>
     <string name="home_unverified">Непроверенный</string>
     <string name="home_install_verification_pending">Проверка установки…</string>
-    <string name="home_app_info_install_unverified">Morphe не может подтвердить, что установленное приложение является той самой сборкой, которую оно патчило. Перепатчите или переустановите его из сохраненного APK, чтобы восстановить его функции</string>
+    <string name="home_app_info_install_unverified">Morphe не может подтвердить, что это именно та сборка, которую он патчил. Примените патч снова или переустановите сохраненный APK, чтобы вернуть изменения</string>
     <string name="home_app_info_no_saved_apk">Нет сохраненного APK. Для патча нужно будет снова выбрать APK файл</string>
     <string name="home_version_requires_android">Требуется Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Не поддерживается на этом устройстве</string>
@@ -567,15 +568,15 @@
     <string name="home_app_info_install_type_root_play_store">Установить из Play Store с правами root</string>
     <string name="home_app_info_install_type_shizuku_play_store">Установить через Shizuku Play Store</string>
     <string name="home_app_info_patch_update_available">Доступно обновление патчей</string>
-    <string name="home_app_info_patch_update_available_description">Доступна более новая версия патчей. Обновите приложение, чтобы получить последние улучшения и исправления.</string>
+    <string name="home_app_info_patch_update_available_description">Для этой версии вышли новые патчи. Примените патч снова, чтобы получить последние исправления</string>
     <string name="home_app_info_app_update_available">Доступно обновление приложения</string>
-    <string name="home_app_info_app_update_available_description">Источники патчей поддерживают более новую версию этого приложения. Примените патч снова, чтобы перейти на эту версию</string>
+    <string name="home_app_info_app_update_available_description">Источники патчей поддерживают более новую версию этого приложения. Примените патч снова, чтобы перейти на нее</string>
     <string name="home_app_info_newest_supported_version">Новейшая поддерживаемая версия</string>
     <string name="home_app_info_version_move">Установлено %1$s, новейшая поддерживаемая версия %2$s</string>
     <string name="home_app_info_version_restore">Установлено %1$s, пропатчено %2$s</string>
     <string name="home_app_info_app_deleted_warning">Приложение было удалено.</string>
-    <string name="home_app_info_app_deleted_description">Это приложение было удалено вне устройства Morphe. Переустановите его, чтобы восстановить работоспособность.</string>
-    <string name="home_app_info_not_patched_description">Установлена непатченная версия этого приложения. Morphe по-прежнему имеет свою предыдущую запись о патче</string>
+    <string name="home_app_info_app_deleted_description">Приложения больше нет на этом устройстве. Примените патч снова, чтобы вернуть его</string>
+    <string name="home_app_info_not_patched_description">Версия без патчей заменила ту, которую патчил Morphe. Примените патч снова, чтобы вернуть их</string>
     <string name="home_app_info_mount_replaced_description">Другая версия заменила смонтированное приложение, поэтому патч больше не применяется. Восстановление возвращает пропатченную версию</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play обновил смонтированное приложение, поэтому патч больше не применяется. Восстановление возвращает пропатченную версию. Отключите для него автоматическое обновление в Google Play, чтобы оно оставалось пропатченным</string>
     <string name="app_links_title">Поддерживаемые веб-ссылки</string>
@@ -670,6 +671,8 @@
     <string name="patcher_split_step_finalizing">Завершение объединения APK</string>
     <string name="patcher_conflict_title">Конфликт пакетов</string>
     <string name="patcher_conflict_subtitle">Вам необходимо удалить существующую версию</string>
+    <string name="patcher_conflict_unremovable_subtitle">Существующую версию нельзя удалить отсюда</string>
+    <string name="patcher_conflict_permissions_subtitle">Другие приложения используют разрешения, которые оно заявляет</string>
     <string name="patcher_conflict_hint">Пропатченное приложение использует другой сертификат, чем установленная версия. Удаление приведет к удалению всех данных приложения</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Собрано для %s, поэтому здесь может не запуститься. Сохраните файл, чтобы установить его на то устройство</string>
@@ -883,7 +886,7 @@
     <string name="settings_appearance_greeting_phrases">Приветственные фразы</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Показывает приветственное сообщение</string>
     <string name="settings_appearance_repatch_notice">Уведомление о перепатчивании</string>
-    <string name="settings_appearance_repatch_notice_description">Показывает баннер когда пропатченные приложения могут быть перепатчены</string>
+    <string name="settings_appearance_repatch_notice_description">Показывает баннер, когда пропатченные приложения можно обновить</string>
     <string name="settings_appearance_more_apps_card">Карточка «Другие приложения»</string>
     <string name="settings_appearance_more_apps_card_description">Показывает карточку под приложениями, ведущую к патчам сообщества</string>
     <string name="settings_appearance_games_button">Кнопка игр</string>
@@ -1112,6 +1115,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Открыть Shizuku</string>
     <string name="installer_hint_generic">Установка не удалась. Повторите попытку или переключитесь на другой установщик</string>
     <string name="installer_hint_conflict">Другое приложение с таким же именем пакета уже установлено. Удалите его перед продолжением</string>
+    <string name="installer_hint_conflict_system">Установлено системное приложение с таким именем пакета, а системные приложения нельзя удалить. Патчите его под собственным именем пакета или смонтируйте с помощью root</string>
+    <string name="installer_hint_conflict_elsewhere">В другом профиле, например, в рабочем профиле или личном пространстве, установлена копия этого приложения с другой подписью. Также это может быть приложение, удаленное с сохранением данных. Удалите ту копию, чтобы продолжить</string>
+    <string name="installer_hint_conflict_permissions">Эти приложения используют те же разрешения, что и это приложение, но имеют другую подпись: %s. Удалите их или патчите это приложение под собственным именем пакета</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Эти приложения используют те же разрешения, что и это приложение, но имеют другие подписи: %s. Некоторые из них нельзя удалить отсюда, поэтому пропатчите это приложение с собственным именем пакета</string>
     <string name="installer_confirm_notification_title">Подтвердите установку</string>
     <string name="installer_confirm_notification_text">Нажмите, чтобы завершить установку пропатченного приложения</string>
     <string name="installer_external_launched">Открытие %s…</string>

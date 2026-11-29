@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">अॅप सुरू होण्यासाठी ते वगळले गेले. पुनरावलोकन करण्यासाठी टॅप करा</string>
     <string name="home_source_updates_title">पॅच अपडेट्स उपलब्ध आहेत</string>
     <string name="home_source_updates_subtitle">ते डाउनलोड करण्यासाठी टॅप करा</string>
-    <string name="home_repatch_available_subtitle">सर्वांना रांगेत जोडण्यासाठी टॅप करा</string>
+    <string name="home_repatch_available_subtitle">नवीन पॅचेस किंवा ॲप आवृत्त्या</string>
+    <string name="home_repatch_available_add_subtitle">रांगेत जोडण्यासाठी टॅप करा</string>
     <string name="home_update_error">सुधारणा अयशस्वी झाली</string>
     <string name="home_update_error_subtitle">स्त्रोत अद्यतन करताना काहीतरी चूक झाली</string>
     <string name="home_updating_sources">स्रोतांमध्ये सुधारणा करत आहे</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">इंस्टॉल केलेल्या ॲपची सही तपासता आली नाही, त्यामुळे ते आधीच बदललेले असू शकते</string>
     <string name="home_unverified">असत्यापित</string>
     <string name="home_install_verification_pending">इंस्टॉल तपासत आहे…</string>
-    <string name="home_app_info_install_unverified">Morphe हे पुष्टी करू शकत नाही की स्थापित ॲप हे तेच बिल्ड आहे जे त्याने पॅच केले होते. त्याच्या क्रिया पुनर्संचयित करण्यासाठी ते पुन्हा पॅच करा किंवा सेव्ह केलेल्या APK मधून पुन्हा स्थापित करा.</string>
+    <string name="home_app_info_install_unverified">Morphe या बिल्डवर पॅच केले आहे याची पुष्टी करू शकत नाही. त्याच्या कृती पुन्हा मिळवण्यासाठी पुन्हा पॅच करा किंवा सेव्ह केलेली APK पुन्हा इंस्टॉल करा</string>
     <string name="home_app_info_no_saved_apk">कोणतीही साठवलेली APK नाही. तुम्हाला पुन्हा एकदा APK फाईल निवडावी लागेल.</string>
     <string name="home_version_requires_android">Android %s+ आवश्यक आहे</string>
     <string name="home_apk_no_compatible_versions_title">या डिव्हाइसवर समर्थित नाही</string>
@@ -566,15 +567,15 @@
     <string name="home_app_info_install_type_root_play_store">Root Play Store वर स्थापित करा</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store वर स्थापित करा</string>
     <string name="home_app_info_patch_update_available">पॅच अपडेट उपलब्ध आहे</string>
-    <string name="home_app_info_patch_update_available_description">पॅचची नवीन आवृत्ती उपलब्ध आहे. नवीनतम सुधारणा आणि निराकरणे मिळवण्यासाठी तुमचे ॲप पुन्हा पॅच करा</string>
+    <string name="home_app_info_patch_update_available_description">या आवृत्तीसाठी नवीन पॅचेस उपलब्ध आहेत. नवीनतम फिक्सेस मिळवण्यासाठी पुन्हा पॅच करा</string>
     <string name="home_app_info_app_update_available">अॅप अपडेट उपलब्ध आहे</string>
-    <string name="home_app_info_app_update_available_description">पॅच स्रोत या अॅपच्या नवीन आवृत्तीस समर्थन देतात. त्या आवृत्तीवर जाण्यासाठी ते पुन्हा पॅच करा</string>
+    <string name="home_app_info_app_update_available_description">पॅच सोर्सेस या ॲपच्या नवीन आवृत्तीला सपोर्ट करतात. त्या आवृत्तीवर जाण्यासाठी पुन्हा पॅच करा</string>
     <string name="home_app_info_newest_supported_version">नवीनतम समर्थित</string>
     <string name="home_app_info_version_move">स्थापित %1$s, नवीनतम समर्थित %2$s</string>
     <string name="home_app_info_version_restore">%1$s स्थापित केले, %2$s पॅच केले</string>
     <string name="home_app_info_app_deleted_warning">ॲप अनइंस्टॉल केले होते</string>
-    <string name="home_app_info_app_deleted_description">हे ॲप Morphe बाहेर अनइंस्टॉल केले गेले होते. कार्यक्षमता पुनर्संचयित करण्यासाठी ते पुन्हा पॅच करा</string>
-    <string name="home_app_info_not_patched_description">या अॅपची अनपॅच केलेली आवृत्ती स्थापित आहे. Morphe कडे अजूनही त्याचा मागील पॅच रेकॉर्ड आहे.</string>
+    <string name="home_app_info_app_deleted_description">ॲप या डिव्हाइसवर उपलब्ध नाही. ते पुन्हा मिळवण्यासाठी पुन्हा पॅच करा</string>
+    <string name="home_app_info_not_patched_description">पॅच नसलेल्या आवृत्तीने Morphe ने पॅच केलेल्या आवृत्तीची जागा घेतली आहे. पॅचेस पुन्हा मिळवण्यासाठी पुन्हा पॅच करा</string>
     <string name="home_app_info_mount_replaced_description">दुसऱ्या आवृत्तीने माउंट केलेले ॲप बदलले आहे, त्यामुळे पॅच आता लागू होत नाही. रिस्टोर केल्याने पॅच केलेली आवृत्ती परत येते</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play ने माउंट केलेले ॲप अपडेट केले आहे, त्यामुळे पॅच आता लागू होत नाही. रिस्टोर केल्याने पॅच केलेली आवृत्ती परत येते. ते पॅच केलेले ठेवण्यासाठी Google Play मध्ये त्याचे ऑटो-अपडेट बंद करा</string>
     <string name="app_links_title">समर्थित वेब लिंक</string>
@@ -669,6 +670,8 @@
     <string name="patcher_split_step_finalizing">विलीन केलेले APK अंतिम करत आहे</string>
     <string name="patcher_conflict_title">पॅकेज संघर्ष</string>
     <string name="patcher_conflict_subtitle">तुम्हाला सध्याचे व्हर्जन अनइंस्टॉल करणे आवश्यक आहे</string>
+    <string name="patcher_conflict_unremovable_subtitle">विद्यमान आवृत्ती येथून अनइन्स्टॉल करता येणार नाही</string>
+    <string name="patcher_conflict_permissions_subtitle">इतर ॲप्सनी घोषित केलेल्या परवानग्या धारण केल्या आहेत</string>
     <string name="patcher_conflict_hint">पॅच केलेले ॲप इंस्टॉल केलेल्या आवृत्तीपेक्षा वेगळे प्रमाणपत्र वापरते. अनइंस्टॉल केल्याने ॲपचा सर्व डेटा पुसला जाईल.</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s साठी तयार केले आहे, त्यामुळे ते येथे सुरू होणार नाही. त्या डिव्हाइसवर इंस्टॉल करण्यासाठी ते सेव्ह करा</string>
@@ -882,7 +885,7 @@
     <string name="settings_appearance_greeting_phrases">शुभेच्छा संदेश</string>
     <string name="settings_appearance_greeting_phrases_subtitle">अभिवादन संदेश दाखवते</string>
     <string name="settings_appearance_repatch_notice">री-पॅच सूचना</string>
-    <string name="settings_appearance_repatch_notice_description">जेव्हा पॅच केलेल्या ॲप्स पुन्हा-पॅच केले जाऊ शकतात, तेव्हा एक बॅनर दाखवते</string>
+    <string name="settings_appearance_repatch_notice_description">पॅच केलेले ॲप्स अपडेट केले जाऊ शकतात तेव्हा बॅनर दर्शवा</string>
     <string name="settings_appearance_more_apps_card">अधिक ॲप्स कार्ड</string>
     <string name="settings_appearance_more_apps_card_description">ॲप्सच्या खाली एक कार्ड दाखवते जे समुदाय पॅचेसकडे घेऊन जाते</string>
     <string name="settings_appearance_games_button">गेम्स बटण</string>
@@ -1111,6 +1114,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Shizuku उघडा</string>
     <string name="installer_hint_generic">स्थापना अयशस्वी झाली. पुन्हा प्रयत्न करा किंवा दुसरा इंस्टॉलर स्विच करा</string>
     <string name="installer_hint_conflict">या पॅकेज नावाचे दुसरे ॲप आधीपासून स्थापित केलेले आहे. पुढे जाण्यापूर्वी ते अनइंस्टॉल करा</string>
+    <string name="installer_hint_conflict_system">या पॅकेज नावाचे सिस्टम ॲप इन्स्टॉल केलेले आहे आणि सिस्टम ॲप्स अनइन्स्टॉल करता येत नाहीत. ते स्वतःच्या पॅकेज नावाखाली पॅच करा किंवा रूटसह माउंट करा</string>
+    <string name="installer_hint_conflict_elsewhere">या ॲपची वेगळ्या स्वाक्षरीची प्रत दुसऱ्या प्रोफाइलमध्ये, जसे की वर्क प्रोफाइल किंवा प्रायव्हेट स्पेसमध्ये इन्स्टॉल केलेली आहे. ते डेटा जतन करून अनइन्स्टॉल केलेले ॲप देखील असू शकते. पुढे जाण्यासाठी ती प्रत काढून टाका</string>
+    <string name="installer_hint_conflict_permissions">ही ॲप्स या ॲपसोबत परवानग्या शेअर करतात आणि त्यांची स्वाक्षरी वेगळी आहे: %s. ती अनइन्स्टॉल करा किंवा हे ॲप स्वतःच्या पॅकेज नावाखाली पॅच करा</string>
+    <string name="installer_hint_conflict_permissions_unremovable">ही ॲप्स या ॲपसोबत परवानग्या शेअर करतात आणि त्यांची स्वाक्षरी वेगळी आहे: %s. काही ॲप्स येथून अनइन्स्टॉल करता येत नाहीत, त्यामुळे हे ॲप स्वतःच्या पॅकेज नावाखाली पॅच करा</string>
     <string name="installer_confirm_notification_title">स्थापनेची पुष्टी करा</string>
     <string name="installer_confirm_notification_text">पॅच केलेले अॅप स्थापित करणे पूर्ण करण्यासाठी टॅप करा</string>
     <string name="installer_external_launched">%s उघडत आहे…</string>

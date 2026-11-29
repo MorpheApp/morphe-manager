@@ -25,7 +25,7 @@
     <string name="home_app_no_hidden">কোনো লুকানো অ্যাপ নেই</string>
     <string name="home_app_hidden_apps_title">লুকানো অ্যাপ</string>
     <string name="home_app_hidden_apps_hint">লুকানো অ্যাপ দেখতে ট্যাপ করুন</string>
-    <string name="home_apps_unhide_message">অদৃশ্য করা অ্যাপগুলো হোম স্ক্রিনে ফিরে আসবে</string>
+    <string name="home_apps_unhide_message">সদৃশ করা অ্যাপগুলো হোম স্ক্রিনে ফিরে আসবে</string>
     <string name="home_app_patch_sources_description">যে উৎসগুলো টিক না দেওয়া থাকে, সেগুলো এই অ্যাপগুলো প্যাচ করা হলে অফার করা হয় না, এবং তাদের প্যাচগুলো নিজে থেকে কোনো নির্বাচনে যোগ দেয় না। প্রতিটি উৎস অন্য প্রতিটি অ্যাপের জন্য চালু থাকে।</string>
     <string name="home_app_patch_sources_mixed">%2$s-এর মধ্যে %1$s-কে অফার করা হয়েছে</string>
     <string name="home_app_patch_sources_covers">%2$s-এর মধ্যে %1$s-এর জন্য প্যাচ রয়েছে</string>
@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">অ্যাপটি চালু করার জন্য এটি এড়িয়ে যাওয়া হয়েছে। পর্যালোচনা করতে ট্যাপ করুন</string>
     <string name="home_source_updates_title">প্যাচ আপডেট পাওয়া গেছে</string>
     <string name="home_source_updates_subtitle">ডাউনলোড করতে ট্যাপ করুন</string>
-    <string name="home_repatch_available_subtitle">সবগুলো সারিবদ্ধ করতে ট্যাপ করুন</string>
+    <string name="home_repatch_available_subtitle">নতুন প্যাচ বা অ্যাপ ভার্সন</string>
+    <string name="home_repatch_available_add_subtitle">সারিতে যোগ করতে ট্যাপ করুন</string>
     <string name="home_update_error">আপডেট ব্যর্থ হয়েছে</string>
     <string name="home_update_error_subtitle">সোর্স আপডেট করার সময় কিছু ভুল হয়েছে।</string>
     <string name="home_updating_sources">সোর্স আপডেট হচ্ছে...</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">ইনস্টল করা অ্যাপের স্বাক্ষর যাচাই করা যায়নি, তাই এটি ইতোমধ্যেই প্যাচ করা থাকতে পারে</string>
     <string name="home_unverified">অপ্রমাণিত</string>
     <string name="home_install_verification_pending">ইনস্টলেশন পরীক্ষা করা হচ্ছে…</string>
-    <string name="home_app_info_install_unverified">ইনস্টল করা অ্যাপটি Morphe-এর প্যাচ করা বিল্ড কি না তা নিশ্চিত করা যাচ্ছে না। এর অ্যাকশনগুলো পুনরুদ্ধার করতে পুনরায় প্যাচ করুন অথবা সংরক্ষিত APK থেকে পুনরায় ইনস্টল করুন</string>
+    <string name="home_app_info_install_unverified">Morphe নিশ্চিত করতে পারছে না যে এটি সেই বিল্ড যা প্যাচ করা হয়েছিল। এর অ্যাকশনগুলো ফিরিয়ে আনতে এটি আবার প্যাচ করুন অথবা সেভ করা APK-টি পুনরায় ইনস্টল করুন</string>
     <string name="home_app_info_no_saved_apk">কোনো সংরক্ষিত APK নেই। প্যাচিংয়ের জন্য আবার APK ফাইল নির্বাচন করতে হবে</string>
     <string name="home_version_requires_android">Android %s+ প্রয়োজন</string>
     <string name="home_apk_no_compatible_versions_title">এই ডিভাইসে সমর্থিত নয়</string>
@@ -567,15 +568,15 @@
     <string name="home_app_info_install_type_root_play_store">রুট প্লে স্টোর ইনস্টল করুন</string>
     <string name="home_app_info_install_type_shizuku_play_store">শিজুকু প্লে স্টোর ইনস্টল করুন</string>
     <string name="home_app_info_patch_update_available">প্যাচ আপডেট উপলব্ধ আছে</string>
-    <string name="home_app_info_patch_update_available_description">প্যাচের একটি নতুন সংস্করণ উপলব্ধ। সর্বশেষ উন্নতি ও ফিক্স পেতে আপনার অ্যাপ পুনরায় প্যাচ করুন</string>
+    <string name="home_app_info_patch_update_available_description">এই ভার্সনের জন্য নতুন প্যাচ এসেছে। সর্বশেষ ফিক্সগুলো পেতে এটি আবার প্যাচ করুন</string>
     <string name="home_app_info_app_update_available">অ্যাপ আপডেট উপলব্ধ</string>
-    <string name="home_app_info_app_update_available_description">প্যাচ সোর্সগুলো এই অ্যাপের একটি নতুন ভার্সন সমর্থন করে। সেই ভার্সনে যেতে আবার প্যাচ করুন।</string>
+    <string name="home_app_info_app_update_available_description">প্যাচ সোর্সগুলো এই অ্যাপের একটি নতুন ভার্সন সমর্থন করে। সেই ভার্সনে যেতে আবার প্যাচ করুন</string>
     <string name="home_app_info_newest_supported_version">নতুনতম সমর্থিত</string>
     <string name="home_app_info_version_move">ইনস্টল করা %1$s, নতুনতম সমর্থিত %2$s</string>
     <string name="home_app_info_version_restore">ইনস্টল হয়েছে %1$s, প্যাচ করা হয়েছে %2$s</string>
     <string name="home_app_info_app_deleted_warning">অ্যাপটি আনইনস্টল করা হয়েছে</string>
-    <string name="home_app_info_app_deleted_description">এই অ্যাপটি Morphe-এর বাইরে আনইনস্টল করা হয়েছে। কার্যকারিতা ফিরিয়ে আনতে এটি আবার প্যাচ করুন</string>
-    <string name="home_app_info_not_patched_description">এই অ্যাপের একটি অ-প্যাচড সংস্করণ ইনস্টল করা আছে। Morphe এখনও তার পূর্ববর্তী প্যাচ রেকর্ড ধারণ করে।</string>
+    <string name="home_app_info_app_deleted_description">অ্যাপটি আর এই ডিভাইসে নেই। এটি ফিরিয়ে আনতে আবার প্যাচ করুন</string>
+    <string name="home_app_info_not_patched_description">প্যাচবিহীন একটি ভার্সন Morphe দ্বারা প্যাচ করা ভার্সনটিকে প্রতিস্থাপন করেছে। সেগুলি ফিরিয়ে আনতে পুনরায় প্যাচ করুন</string>
     <string name="home_app_info_mount_replaced_description">অন্য একটি সংস্করণ মাউন্ট করা অ্যাপটি প্রতিস্থাপন করেছে, তাই প্যাচটি আর প্রযোজ্য নয়। পুনরুদ্ধার করলে প্যাচ করা সংস্করণটি ফিরে আসে</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play মাউন্ট করা অ্যাপটি আপডেট করেছে, তাই প্যাচটি আর প্রযোজ্য নয়। পুনরুদ্ধার করলে প্যাচ করা সংস্করণটি ফিরে আসে। এটি প্যাচ করা রাখতে Google Play-তে এর স্বয়ংক্রিয় আপডেট বন্ধ করুন</string>
     <string name="app_links_title">সমর্থিত ওয়েব লিঙ্ক</string>
@@ -670,6 +671,8 @@
     <string name="patcher_split_step_finalizing">মার্জ করা APK ফাইনাল করা হচ্ছে</string>
     <string name="patcher_conflict_title">প্যাকেজ দ্বন্দ্ব</string>
     <string name="patcher_conflict_subtitle">আপনাকে বিদ্যমান সংস্করণটি আনইনস্টল করতে হবে</string>
+    <string name="patcher_conflict_unremovable_subtitle">বিদ্যমান সংস্করণটি এখান থেকে আনইনস্টল করা যাবে না</string>
+    <string name="patcher_conflict_permissions_subtitle">অন্যান্য অ্যাপগুলো এর ঘোষিত অনুমতিগুলো ধরে রেখেছে</string>
     <string name="patcher_conflict_hint">প্যাচ করা অ্যাপটি ইনস্টল করা সংস্করণের চেয়ে আলাদা সার্টিফিকেট ব্যবহার করে। আনইনস্টল করলে অ্যাপের সমস্ত ডেটা মুছে যাবে।</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s-এর জন্য তৈরি, তাই এটি এখানে শুরু নাও হতে পারে। ওই ডিভাইসে ইনস্টল করতে এটি সেভ করুন</string>
@@ -883,7 +886,7 @@
     <string name="settings_appearance_greeting_phrases">শুভেচ্ছা বার্তা</string>
     <string name="settings_appearance_greeting_phrases_subtitle">একটি অভিবাদন বার্তা দেখায়</string>
     <string name="settings_appearance_repatch_notice">পুনরায় প্যাচ বিজ্ঞপ্তি</string>
-    <string name="settings_appearance_repatch_notice_description">যখন প্যাচড অ্যাপগুলিকে পুনরায় প্যাচ করা যায় তখন একটি ব্যানার দেখায়</string>
+    <string name="settings_appearance_repatch_notice_description">প্যাচ করা অ্যাপগুলো আপডেট করা গেলে একটি ব্যানার দেখায়</string>
     <string name="settings_appearance_more_apps_card">আরও অ্যাপ কার্ড</string>
     <string name="settings_appearance_more_apps_card_description">অ্যাপগুলির নিচে একটি কার্ড দেখায় যা কমিউনিটি প্যাচগুলোর দিকে নিয়ে যায়</string>
     <string name="settings_appearance_games_button">গেমস বোতাম</string>
@@ -1112,6 +1115,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Shizuku খুলুন</string>
     <string name="installer_hint_generic">ইনস্টলেশন ব্যর্থ হয়েছে। আবার চেষ্টা করুন বা ভিন্ন ইনস্টলার ব্যবহার করুন</string>
     <string name="installer_hint_conflict">এই প্যাকেজ নামের আরেকটি অ্যাপ ইতিমধ্যে ইনস্টল করা আছে। এগিয়ে যাওয়ার আগে সেটি আনইনস্টল করুন</string>
+    <string name="installer_hint_conflict_system">এই প্যাকেজ নামের একটি সিস্টেম অ্যাপ ইনস্টল করা আছে, এবং সিস্টেম অ্যাপ আনইনস্টল করা যায় না। এটিকে নিজস্ব প্যাকেজ নামের অধীনে প্যাচ করুন, অথবা রুট দিয়ে মাউন্ট করুন</string>
+    <string name="installer_hint_conflict_elsewhere">এই অ্যাপটির একটি ভিন্নভাবে স্বাক্ষরিত কপি অন্য প্রোফাইলে ইনস্টল করা আছে, যেমন একটি ওয়ার্ক প্রোফাইল বা প্রাইভেট স্পেস। এটি এমন একটি অ্যাপও হতে পারে যা ডেটা রেখে আনইনস্টল করা হয়েছে। এগিয়ে যেতে সেই কপিটি সরিয়ে ফেলুন</string>
+    <string name="installer_hint_conflict_permissions">এই অ্যাপগুলো এই অ্যাপটির সাথে অনুমতি শেয়ার করে এবং ভিন্নভাবে স্বাক্ষরিত: %s। সেগুলো আনইনস্টল করুন, অথবা এই অ্যাপটিকে নিজস্ব প্যাকেজ নামের অধীনে প্যাচ করুন</string>
+    <string name="installer_hint_conflict_permissions_unremovable">এই অ্যাপগুলো এই অ্যাপটির সাথে পারমিশন শেয়ার করে এবং ভিন্নভাবে সাইন করা হয়েছে: %s। কিছু অ্যাপ এখান থেকে আনইনস্টল করা যাবে না, তাই এই অ্যাপটিকে নিজস্ব প্যাকেজ নামের অধীনে প্যাচ করুন</string>
     <string name="installer_confirm_notification_title">ইনস্টলেশন নিশ্চিত করুন</string>
     <string name="installer_confirm_notification_text">প্যাচ করা অ্যাপটি ইনস্টল শেষ করতে ট্যাপ করুন</string>
     <string name="installer_external_launched">%s খোলা হচ্ছে…</string>

@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">アプリを起動するためスキップしました。タップして確認してください</string>
     <string name="home_source_updates_title">パッチの更新が利用可能です</string>
     <string name="home_source_updates_subtitle">タップしてダウンロードしてください</string>
-    <string name="home_repatch_available_subtitle">タップしてすべてをキューに追加</string>
+    <string name="home_repatch_available_subtitle">新しいパッチまたはアプリのバージョン</string>
+    <string name="home_repatch_available_add_subtitle">タップしてキューに追加</string>
     <string name="home_update_error">更新に失敗しました</string>
     <string name="home_update_error_subtitle">ソースの更新中にエラーが発生しました</string>
     <string name="home_updating_sources">ソースを更新中…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">インストールされているアプリの署名を検証できなかったため、すでにパッチが適用されている可能性があります</string>
     <string name="home_unverified">未検証</string>
     <string name="home_install_verification_pending">インストールを確認中…</string>
-    <string name="home_app_info_install_unverified">Morphe は、インストールされているアプリがパッチ適用済みのビルドと同じものか確認できません。アクションを復元するには、再パッチするか、保存済みの APK を再インストールしてください</string>
+    <string name="home_app_info_install_unverified">Morphe は、これがパッチを適用したビルドであるか確認できません。アクションを復元するには、再度パッチを適用するか、保存済みの APK を再インストールしてください</string>
     <string name="home_app_info_no_saved_apk">保存済みの APK がありません。パッチを適用するには、 APK ファイルを再度選択してください</string>
     <string name="home_version_requires_android">Android %s 以降が必要です</string>
     <string name="home_apk_no_compatible_versions_title">このデバイスではサポートされていません</string>
@@ -567,15 +568,15 @@ APK ファイルの取得元を選択してください"</string>
     <string name="home_app_info_install_type_root_play_store">root 権限で Play ストア経由としてインストール</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku を使用して Play ストア経由としてインストール</string>
     <string name="home_app_info_patch_update_available">パッチの更新が利用可能です</string>
-    <string name="home_app_info_patch_update_available_description">新しいバージョンのパッチが利用可能です。最新の変更を反映するには、アプリを再パッチしてください</string>
+    <string name="home_app_info_patch_update_available_description">このバージョン向けに新しいパッチがリリースされています。最新の修正を適用するために、再度パッチを適用してください</string>
     <string name="home_app_info_app_update_available">アプリのアップデートが利用可能です</string>
-    <string name="home_app_info_app_update_available_description">このアプリの新しいバージョンに対応したパッチソースがあります。アプリを更新するには、再度パッチを適用してください</string>
+    <string name="home_app_info_app_update_available_description">パッチソースがこのアプリの新しいバージョンに対応しています。更新するには、再度パッチを適用してください</string>
     <string name="home_app_info_newest_supported_version">対応する最新バージョン</string>
     <string name="home_app_info_version_move">インストール済みバージョン %1$s、対応する最新バージョン %2$s</string>
     <string name="home_app_info_version_restore">インストール済み %1$s、パッチ適用済み %2$s</string>
     <string name="home_app_info_app_deleted_warning">アプリがアンインストールされました</string>
-    <string name="home_app_info_app_deleted_description">このアプリは Morphe の外でアンインストールされました。機能を復元するには、再度パッチを適用してください</string>
-    <string name="home_app_info_not_patched_description">このアプリには未パッチ版がインストールされています。Morphe には以前のパッチ履歴が残っています</string>
+    <string name="home_app_info_app_deleted_description">アプリがこのデバイスから削除されました。もう一度パッチを適用して復元してください</string>
+    <string name="home_app_info_not_patched_description">Morpheがパッチを適用したバージョンが、パッチのないバージョンに置き換えられました。もう一度パッチを適用して復元してください</string>
     <string name="home_app_info_mount_replaced_description">別のバージョンによってマウント済みアプリが置き換えられたため、パッチが適用されなくなりました。「復元」を実行すると、パッチ適用済みのバージョンに戻せます</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play ストアによってマウント済みアプリが更新されたため、パッチが適用されなくなりました。「復元」を実行すると、パッチ適用済みのバージョンに戻せます。パッチが適用された状態を維持するには、Google Play ストアで「アプリの自動更新」をオフにしてください</string>
     <string name="app_links_title">サポート対象のウェブリンク</string>
@@ -670,6 +671,8 @@ APK ファイルの取得元を選択してください"</string>
     <string name="patcher_split_step_finalizing">マージした APK を仕上げています</string>
     <string name="patcher_conflict_title">パッケージの競合</string>
     <string name="patcher_conflict_subtitle">既存のバージョンをアンインストールする必要があります</string>
+    <string name="patcher_conflict_unremovable_subtitle">既存のバージョンをここからアンインストールすることはできません</string>
+    <string name="patcher_conflict_permissions_subtitle">他のアプリが宣言されている権限を保持しています</string>
     <string name="patcher_conflict_hint">パッチを適用したアプリは、インストールされているバージョンとは異なる証明書を使用しています。アンインストールすると、すべてのアプリデータが消去されます</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s向けにビルドされているため、ここでは起動しない可能性があります。そのデバイスにインストールするために保存してください</string>
@@ -884,7 +887,7 @@ APK ファイルの取得元を選択してください"</string>
     <string name="settings_appearance_greeting_phrases">挨拶メッセージ</string>
     <string name="settings_appearance_greeting_phrases_subtitle">挨拶メッセージを表示します</string>
     <string name="settings_appearance_repatch_notice">再パッチ通知</string>
-    <string name="settings_appearance_repatch_notice_description">再パッチ可能なアプリがある場合、バナーを表示します</string>
+    <string name="settings_appearance_repatch_notice_description">パッチ済みのアプリを更新できる場合にバナーを表示します</string>
     <string name="settings_appearance_more_apps_card">その他のアプリカード</string>
     <string name="settings_appearance_more_apps_card_description">アプリ一覧の下に、コミュニティ製パッチへのリンクカードを表示します</string>
     <string name="settings_appearance_games_button">ゲームボタン</string>
@@ -1113,6 +1116,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Shizuku を開く</string>
     <string name="installer_hint_generic">インストールに失敗しました。もう一度試すか、別のインストーラーを使用してください</string>
     <string name="installer_hint_conflict">同じパッケージ名を持つ別のアプリが既にインストールされています。続行するには、アプリをアンインストールしてください</string>
+    <string name="installer_hint_conflict_system">このパッケージ名を持つシステムアプリがインストールされており、システムアプリはアンインストールできません。独自のパッケージ名でパッチを適用するか、rootでマウントしてください</string>
+    <string name="installer_hint_conflict_elsewhere">仕事用プロファイルやプライベートスペースなど、別のプロファイルに異なる署名のこのアプリのコピーがインストールされています。また、データを保持したままアンインストールされたものである可能性もあります。続行するにはそのコピーを削除してください</string>
+    <string name="installer_hint_conflict_permissions">これらのアプリはこのアプリと権限を共有しており、署名が異なります：%s。これらをアンインストールするか、独自のパッケージ名でこのアプリにパッチを適用してください</string>
+    <string name="installer_hint_conflict_permissions_unremovable">これらのアプリはこのアプリと権限を共有していますが、署名が異なります: %s。一部はここからアンインストールできないため、このアプリを独自のパッケージ名でパッチしてください</string>
     <string name="installer_confirm_notification_title">インストールを確認</string>
     <string name="installer_confirm_notification_text">タップしてパッチ適用済みアプリのインストールを完了</string>
     <string name="installer_external_launched">%s を開いています…</string>

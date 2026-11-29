@@ -69,13 +69,17 @@
         <item quantity="other">%s ແອັບ ພ້ອມທີ່ຈະແພັດຊ໌</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="other">ແອັບ %s ຢູ່ໃນຄິວເພື່ອລໍຖ້າການແພັດ</item>
+        <item quantity="other">ມີ %s ແອັບໃນຄິວ</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="other">ການແຈ້ງເຕືອນທີ່ຖືກເຊື່ອງໄວ້ %s, ແຕະເພື່ອສະແດງພວກມັນ</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="other">%s ແອັບ ສາມາດແພັດຊ໌ຄືນໃໝ່ໄດ້</item>
+        <item quantity="other">ມີ %s ແອັບທີ່ສາມາດອັບເດດໄດ້</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="other">ມີອີກ %s ແອັບທີ່ສາມາດອັບເດດໄດ້</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="other">ຂ້າມ %s ແອັບ</item>

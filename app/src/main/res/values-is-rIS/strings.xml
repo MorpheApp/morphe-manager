@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Því var sleppt svo appið gæti ræst. Snertu til að skoða</string>
     <string name="home_source_updates_title">Uppfærsleir á púðum tiltækar</string>
     <string name="home_source_updates_subtitle">Snertu til að hlaða þeim niður</string>
-    <string name="home_repatch_available_subtitle">Ýttu til að setja þau öll í biðröð</string>
+    <string name="home_repatch_available_subtitle">Nýjar plástrar eða útgáfur af appi</string>
+    <string name="home_repatch_available_add_subtitle">Ýttu til að bæta í biðröð</string>
     <string name="home_update_error">Uppfærsla mistókst</string>
     <string name="home_update_error_subtitle">Eitthvað fór úrskeiðis við uppfærslu á heimildunum</string>
     <string name="home_updating_sources">Uppfæra heimildir…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Ekki tókst að staðfesta undirritun uppsetta appsins, svo það gæti þegar verið plástrað</string>
     <string name="home_unverified">Óstaðfest</string>
     <string name="home_install_verification_pending">Athuga uppsetningu…</string>
-    <string name="home_app_info_install_unverified">Morphe getur ekki staðfest að uppsetta appið sé smíðin sem það plástraði. Endurplástraðu það eða settu það upp aftur úr vistuðum APK til að endurheimta aðgerðirnar</string>
+    <string name="home_app_info_install_unverified">Morphe getur ekki staðfest að þetta sé smíðin sem það plástraði. Plástraðu hana aftur eða settu upp vistuðu APK aftur til að endurheimta aðgerðirnar</string>
     <string name="home_app_info_no_saved_apk">Engin vistuð APK. Til að breyta þarf að velja APK-skrána aftur</string>
     <string name="home_version_requires_android">Krefst Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Ekki stutt á þessu tæki</string>
@@ -566,15 +567,15 @@ Til að ná bestum árangri mælir þetta app með því að breyta &lt;b&gt;hei
     <string name="home_app_info_install_type_root_play_store">Root Play Store uppsetning</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store uppsetning</string>
     <string name="home_app_info_patch_update_available">Breytistilling er til staðar</string>
-    <string name="home_app_info_patch_update_available_description">Nýrri útgáfa breytistillinga er tiltæk. Breyttu appinu aftur til að fá nýjustu endurbætur og lagfæringar</string>
+    <string name="home_app_info_patch_update_available_description">Nýrri plástra eru tiltæk fyrir þessa útgáfu. Plástraðu hana aftur til að fá nýjastu leiðréttingarnar</string>
     <string name="home_app_info_app_update_available">Uppfærsla á appi tiltæk</string>
-    <string name="home_app_info_app_update_available_description">Plástruppsprettur styðja nýrri útgáfu af þessu appi. Plástraðu það aftur til að færa þig yfir í þá útgáfu</string>
+    <string name="home_app_info_app_update_available_description">Plástruppsprettur styðja nýrri útgáfu af þessu appi. Plástraðu það aftur til að færa þig yfir í hana</string>
     <string name="home_app_info_newest_supported_version">Nýjasta studda útgáfan</string>
     <string name="home_app_info_version_move">Uppsett útgáfa: %1$s, nýjasta studda útgáfan: %2$s</string>
     <string name="home_app_info_version_restore">Uppsett %1$s, plástrað %2$s</string>
     <string name="home_app_info_app_deleted_warning">Appið var fjarlægt</string>
-    <string name="home_app_info_app_deleted_description">Þetta app var fjarlægt utan Morphe. Breyttu því aftur til að endurheimta virkni</string>
-    <string name="home_app_info_not_patched_description">Óplástruð útgáfa af þessu appi er uppsett. Morphe geymir enn fyrri plástrunarskrá þess</string>
+    <string name="home_app_info_app_deleted_description">Forritið er ekki lengur á þessu tæki. Patchaðu það aftur til að fá það tilbaka</string>
+    <string name="home_app_info_not_patched_description">Útgáfa án patcha kom í stað þeirrar sem Morphe patchaði. Patchaðu hana aftur til að fá þau tilbaka</string>
     <string name="home_app_info_mount_replaced_description">Önnur útgáfa kom í stað tengda forritsins, svo plástrinn á ekki lengur við. Endurheimt setur plástruðu útgáfuna aftur</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play uppfærði tengda forritið, svo plástrinn á ekki lengur við. Endurheimt setur plástruðu útgáfuna aftur. Slökktu á sjálfvirkri uppfærslu á því í Google Play til að það haldist plástrað</string>
     <string name="app_links_title">Studdir veftenglar</string>
@@ -669,6 +670,8 @@ Til að ná bestum árangri mælir þetta app með því að breyta &lt;b&gt;hei
     <string name="patcher_split_step_finalizing">Ljúka við sameinaða APK-skrá</string>
     <string name="patcher_conflict_title">Pakkaárekstur</string>
     <string name="patcher_conflict_subtitle">Þú þarft að afinstallera núverandi útgáfuna</string>
+    <string name="patcher_conflict_unremovable_subtitle">Núverandi útgáfu er ekki hægt að afstalla hérna</string>
+    <string name="patcher_conflict_permissions_subtitle">Aðrar forrit halda leyfum sem það lýsir</string>
     <string name="patcher_conflict_hint">Breytta appið notar annað vottorð en uppsetta útgáfan. Með því að fjarlægja appið eyðast öll gögn þess</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Smíðuð fyrir %s, svo hún gæti ekki rásað hér. Vistaðu hana til að uppsetja á það tæki</string>
@@ -882,7 +885,7 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <string name="settings_appearance_greeting_phrases">Kveðjusetningar</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Sýnir kveðjuskilaboð</string>
     <string name="settings_appearance_repatch_notice">Tilkynning um endurplástrun</string>
-    <string name="settings_appearance_repatch_notice_description">Sýnir borða þegar hægt er að endurplástra öpp</string>
+    <string name="settings_appearance_repatch_notice_description">Sýnir borða þegar hægt er að uppfæra plástraðar öpp</string>
     <string name="settings_appearance_more_apps_card">Kort með fleiri öppum</string>
     <string name="settings_appearance_more_apps_card_description">Sýnir kort undir öppunum sem leiðir á samfélagsplástra</string>
     <string name="settings_appearance_games_button">Leiki hnappur</string>
@@ -1111,6 +1114,10 @@ Stærð myndanna verður að vera sem hér segir:
     <string name="installer_action_open_shizuku">Opna Shizuku</string>
     <string name="installer_hint_generic">Uppsetningin mistókst. Reyndu aftur eða skiptu yfir í annað uppsetningarforrit</string>
     <string name="installer_hint_conflict">Annað forrit með þessu pakkaheiti er þegar uppsett. Fjarlægðu það áður en haldið er áfram</string>
+    <string name="installer_hint_conflict_system">Kerfisforrit með þessu pakkanafni er uppsett og kerfisforrit er ekki hægt að afstalla. Bæta það undir eigin pakkanafn eða festa það með root</string>
+    <string name="installer_hint_conflict_elsewhere">Að öðru vísi undirrituð afrit af þessu forriti er uppsett í öðrum prófíli, eins og vinnuprófíli eða einkasvæði. Það getur einnig verið eitt sem var afstallað en gögnin voru varðveitt. Fjarlæg það afrit til að halda áfram</string>
+    <string name="installer_hint_conflict_permissions">Þessi forrit deila leyfum við þetta forrit og eru undirrituð að öðru vísi: %s. Afstallaðu þau, eða bæta þetta forrit undir eigin pakkanafn</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Þessar forrit deila leyfum við þetta forrit og eru með mismunandi staðfestingu: %s. Suma er ekki hægt að afskilja hér, svo skal bæta þetta forrit undir eigin pakkanafn</string>
     <string name="installer_confirm_notification_title">Staðfestu uppsetninguna</string>
     <string name="installer_confirm_notification_text">Snertu til að ljúka við að setja upp plástraða appið</string>
     <string name="installer_external_launched">Opna %s…</string>

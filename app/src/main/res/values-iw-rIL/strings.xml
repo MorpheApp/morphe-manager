@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">המקור דולג כדי שהאפליקציה תוכל להתחיל לפעול. הקש לסקירה.‏</string>
     <string name="home_source_updates_title">עדכוני התאמה זמינים</string>
     <string name="home_source_updates_subtitle">הקישו להורדתם</string>
-    <string name="home_repatch_available_subtitle">הקש כדי להוסיף את כולם לתור</string>
+    <string name="home_repatch_available_subtitle">תיקונים חדשים או גרסאות אפליקציה</string>
+    <string name="home_repatch_available_add_subtitle">הקש להוספה לתור</string>
     <string name="home_update_error">העדכון נכשל</string>
     <string name="home_update_error_subtitle">משהו השתבש בזמן עדכון המקורות</string>
     <string name="home_updating_sources">מעדכן מקורות…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">לא ניתן לאמת את החתימה של האפליקציה המותקנת, כך שהיא עשויה להיות כבר מטופלת</string>
     <string name="home_unverified">לא מאומת</string>
     <string name="home_install_verification_pending">מתבצעת בדיקת התקנה…</string>
-    <string name="home_app_info_install_unverified">Morphe אינו יכול לאשר שהאפליקציה המותקנת היא הגרסה שתיקנה. בצע תיקון מחדש או התקן אותה שוב מ-APK השמור כדי להחזיר את פעולותיה</string>
+    <string name="home_app_info_install_unverified">Morphe אינו יכול לאשר שזו הגרסה שהיא תיקנה. תקנו אותה שוב או התקינו מחדש את ה-APK השמור כדי להחזיר את הפעולות שלה</string>
     <string name="home_app_info_no_saved_apk">אין APK שמור. תיקון ידרוש בחירה מחדש של קובץ ה-APK</string>
     <string name="home_version_requires_android">דורש Android %s+‎</string>
     <string name="home_apk_no_compatible_versions_title">לא נתמך במכשיר זה</string>
@@ -567,15 +568,15 @@
     <string name="home_app_info_install_type_root_play_store">התקנה דרך Root של חנות Play</string>
     <string name="home_app_info_install_type_shizuku_play_store">התקנה דרך Shizuku של חנות Play</string>
     <string name="home_app_info_patch_update_available">עדכון התאמה זמין</string>
-    <string name="home_app_info_patch_update_available_description">גרסה חדשה של טלאים זמינה. תקן מחדש את האפליקציה שלך כדי לקבל את השיפורים והתיקונים האחרונים</string>
+    <string name="home_app_info_patch_update_available_description">ישנם תיקונים חדשים יותר לגרסה זו. תקנו אותה שוב כדי לקבל את התיקונים העדכניים ביותר</string>
     <string name="home_app_info_app_update_available">עדכון אפליקציה זמין</string>
-    <string name="home_app_info_app_update_available_description">מקורות התיקון תומכים בגרסה חדשה יותר של אפליקציה זו. החל תיקון שוב כדי לעבור לגרסה זו.</string>
+    <string name="home_app_info_app_update_available_description">מקורות התיקון תומכים בגרסה חדשה יותר של אפליקציה זו. תקנו אותה שוב כדי לעבור אליה</string>
     <string name="home_app_info_newest_supported_version">החדשה ביותר שנתמכת</string>
     <string name="home_app_info_version_move">מותקנת %1$s, החדשה ביותר שנתמכת %2$s</string>
     <string name="home_app_info_version_restore">גרסה מותקנת: %1$s, גרסה מתוקנת: %2$s</string>
     <string name="home_app_info_app_deleted_warning">האפליקציה הוסרה</string>
-    <string name="home_app_info_app_deleted_description">האפליקציה הוסרה מחוץ ל-Morphe. התאם כדי לשחזר את הפונקציונליות</string>
-    <string name="home_app_info_not_patched_description">מותקנת גרסה לא מתוקנת של אפליקציה זו. ל-Morphe עדיין יש רשומת תיקון קודמת.</string>
+    <string name="home_app_info_app_deleted_description">האפליקציה אינה נמצאת עוד במכשיר זה. תקנו אותה שוב כדי להחזירה</string>
+    <string name="home_app_info_not_patched_description">גרסה ללא התיקונים החליפה את זו ש-Morphe תיקנה. תקנו אותה שוב כדי להחזיר אותם</string>
     <string name="home_app_info_mount_replaced_description">גרסה אחרת החליפה את האפליקציה שהורכבה, ולכן התיקון כבר לא חל. השחזור מחזיר את הגרסה המתוקנת</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play עדכן את האפליקציה שהורכבה, ולכן התיקון כבר לא חל. השחזור מחזיר את הגרסה המתוקנת. כבה את העדכון האוטומטי עבורה ב-Google Play כדי לשמור עליה מתוקנת</string>
     <string name="app_links_title">קישורי אינטרנט נתמכים</string>
@@ -670,6 +671,8 @@
     <string name="patcher_split_step_finalizing">סיום מיזוג קובץ APK</string>
     <string name="patcher_conflict_title">התנגשות חבילה</string>
     <string name="patcher_conflict_subtitle">עליך להסיר את ההתקנה של הגרסה הקיימת</string>
+    <string name="patcher_conflict_unremovable_subtitle">לא ניתן להסיר את הגרסה הקיימת מכאן</string>
+    <string name="patcher_conflict_permissions_subtitle">אפליקציות אחרות מחזיקות בהרשאות שהיא מצהירה עליהן</string>
     <string name="patcher_conflict_hint">האפליקציה שעברה תיקון משתמשת בתעודה שונה מזו של הגרסה המותקנת. הסרת ההתקנה תמחק את כל נתוני האפליקציה.</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">נבנה עבור %s, לכן ייתכן שהוא לא יופעל כאן. שמור אותו כדי להתקינו במכשיר ההוא</string>
@@ -883,7 +886,7 @@
     <string name="settings_appearance_greeting_phrases">משפטי פתיחה</string>
     <string name="settings_appearance_greeting_phrases_subtitle">מציג הודעת ברכה</string>
     <string name="settings_appearance_repatch_notice">הודעת תיקון מחדש</string>
-    <string name="settings_appearance_repatch_notice_description">מציג באנר כאשר ניתן להחזיר תיקון לאפליקציות שתוקנו</string>
+    <string name="settings_appearance_repatch_notice_description">מציג באנר כאשר ניתן לעדכן אפליקציות שעברו תיקון</string>
     <string name="settings_appearance_more_apps_card">כרטיס עוד אפליקציות</string>
     <string name="settings_appearance_more_apps_card_description">מציג כרטיס מתחת לאפליקציות המוביל לתיקוני קהילה</string>
     <string name="settings_appearance_games_button">לחצן משחקים</string>
@@ -1122,6 +1125,10 @@ drawable-xxhdpi: 387x144 פיקסלים
     <string name="installer_action_open_shizuku">פתח את Shizuku</string>
     <string name="installer_hint_generic">ההתקנה נכשלה. נסה שוב או בחר מתקין אחר</string>
     <string name="installer_hint_conflict">אפליקציה אחרת עם שם חבילה זה כבר מותקנת. הסר אותה לפני המשך</string>
+    <string name="installer_hint_conflict_system">אפליקציית מערכת עם שם חבילה זה מותקנת, ולא ניתן להסיר אפליקציות מערכת. בצע לה פאטץ\' תחת שם חבילה משלה, או רכיב אותה עם root</string>
+    <string name="installer_hint_conflict_elsewhere">עותק חתום באופן שונה של אפליקציה זו מותקן בפרופיל אחר, כגון פרופיל עבודה או מרחב פרטי. ייתכן שזו אפליקציה שהוסרה אך הנתונים שלה נשמרו. הסר את העותק ההוא כדי להמשיך</string>
+    <string name="installer_hint_conflict_permissions">אפליקציות אלו חולקות הרשאות עם אפליקציה זו וחתומות באופן שונה: %s. הסר אותן, או בצע לאפליקציה זו פאטץ\' תחת שם חבילה משלה</string>
+    <string name="installer_hint_conflict_permissions_unremovable">אפליקציות אלו חולקות הרשאות עם אפליקציה זו וחתומות באופן שונה: %s. חלקן אינן ניתנות להסרה מכאן, לכן יש לבצע פאטץ\' לאפליקציה זו תחת שם חבילה משלה</string>
     <string name="installer_confirm_notification_title">אשר את ההתקנה</string>
     <string name="installer_confirm_notification_text">הקש כדי לסיים את התקנת האפליקציה המתוקנת</string>
     <string name="installer_external_launched">פותח את %s…</string>

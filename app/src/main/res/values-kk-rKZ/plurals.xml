@@ -90,16 +90,21 @@
         <item quantity="other">%s қолданба патчтауға дайын</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s қолданба патчтау үшін кезекте тұр</item>
-        <item quantity="other">%s қолданба патчтау үшін кезекте тұр</item>
+        <item quantity="one">Кезекте %s қолданба бар</item>
+        <item quantity="other">Кезекте %s қолданба бар</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s жасырын хабарлама, көрсету үшін басыңыз</item>
         <item quantity="other">%s жасырын хабарлама, көрсету үшін басыңыз</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s қолданбаны қайта патчтауға болады</item>
-        <item quantity="other">%s қолданбаны қайта патчтауға болады</item>
+        <item quantity="one">%s қолданбаны жаңартуға болады</item>
+        <item quantity="other">%s қолданбаны жаңартуға болады</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">Тағы %s қолданбаны жаңартуға болады</item>
+        <item quantity="other">Тағы %s қолданбаны жаңартуға болады</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s қолданба өткізіліп кетті</item>

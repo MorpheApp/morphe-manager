@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Aplikazioa hasi ahal izateko saltatu da. Sakatu berrikusteko</string>
     <string name="home_source_updates_title">Patch-en eguneratzeak eskuragarri dira</string>
     <string name="home_source_updates_subtitle">Sakatu deskargatzeko</string>
-    <string name="home_repatch_available_subtitle">Sakatu denak ilaran jartzeko</string>
+    <string name="home_repatch_available_subtitle">Patch berriak edo aplikazio bertsioak</string>
+    <string name="home_repatch_available_add_subtitle">Sakatu ilaran gehitzeko</string>
     <string name="home_update_error">Eguneraketak huts egin du</string>
     <string name="home_update_error_subtitle">Arazo bat izan da iturriak eguneratzean</string>
     <string name="home_updating_sources">Iturriak eguneratzen…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Ezin izan da instalatutako aplikazioaren sinadura egiaztatu, beraz agian jada patchatuta dago</string>
     <string name="home_unverified">Egiaztatu gabe</string>
     <string name="home_install_verification_pending">Instalazioa egiaztatzen...</string>
-    <string name="home_app_info_install_unverified">Patchatu berriro edo instalatu gordetako APKtik, bere ekintzak berreskuratzeko. Morphe-k ezin du konfirmatu instalatutako aplikazioa patchatutako build-a dela</string>
+    <string name="home_app_info_install_unverified">Morphe-k ezin du konfirmatu build hau dela patchatu zuena. Patchatu berriro edo instalatu gordetako APKa bere ekintzak berreskuratzeko</string>
     <string name="home_app_info_no_saved_apk">APK gordetarik ez dago. Patchatzeak APK fitxategia berriro hautatzea eskatuko du</string>
     <string name="home_version_requires_android">Android %s+ behar du</string>
     <string name="home_apk_no_compatible_versions_title">Ez dago onartuta gailu honetan</string>
@@ -567,15 +568,15 @@ Emaitza onenak lortzeko, aplikazio honek &lt;b&gt;APK osoa&lt;/b&gt; patchatzea 
     <string name="home_app_info_install_type_root_play_store">Root Play Store bidezko instalazioa</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store bidezko instalazioa</string>
     <string name="home_app_info_patch_update_available">Patch-en eguneratzea eskuragarri dago</string>
-    <string name="home_app_info_patch_update_available_description">Patchen bertsio berriago bat dago eskuragarri. Patch-atu berriro zure aplikazioa azken hobekuntzak eta konponketak lortzeko</string>
+    <string name="home_app_info_patch_update_available_description">Bertsio honentzat patch berriagoak daude. Patchatu berriro azken konpon我们就ak lortzeko</string>
     <string name="home_app_info_app_update_available">Aplikazio eguneratze bat dago eskuragarri</string>
     <string name="home_app_info_app_update_available_description">Patch-iturriek aplikazio honen bertsio berriago bat onartzen dute. Berriz patchatu bertsio horretara pasatzeko</string>
     <string name="home_app_info_newest_supported_version">Onartutako bertsio berriena</string>
     <string name="home_app_info_version_move">Instalatua %1$s, onartutako berriena %2$s</string>
     <string name="home_app_info_version_restore">%1$s instalatuta, %2$s patchatuta</string>
     <string name="home_app_info_app_deleted_warning">Aplikazioa Morphe-tik kanpo desinstalatu da</string>
-    <string name="home_app_info_app_deleted_description">Aplikazio hau Morphe-tik kanpo desinstalatu da. Patch-atu berriro funtzionalitatea berreskuratzeko</string>
-    <string name="home_app_info_not_patched_description">Aplikazio honen bertsio patchagaririk gabea instalatuta dago. Morphe-k aurreko patch-erregistroa oraindik dauka</string>
+    <string name="home_app_info_app_deleted_description">Aplikazioa ez dago gehiago gailu honetan. Patchatu berriro berreskuratzeko</string>
+    <string name="home_app_info_not_patched_description">Patchik gabekoa bertsio batek Morphek patchatutakoa ordezkat cationic du. Berriz patchatu itzuli dira duten arte</string>
     <string name="home_app_info_mount_replaced_description">Beste bertsio batek ordezkatutako du mountatutako aplikazioa, beraz patcha ez da aplikatzen. Restore-k patchatutako bertsioa berriz jartzen du</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play-k mountatutako aplikazioa eguneratu du, beraz patcha ez da aplikatzen. Restore-k patchatutako bertsioa berriz jartzen du. Patchatuta mantentzeko, Google Play-en automatiko eguneratzeak desaktibatu aplikazio horretarako</string>
     <string name="app_links_title">Onartutako web-estekak</string>
@@ -670,6 +671,8 @@ Emaitza onenak lortzeko, aplikazio honek &lt;b&gt;APK osoa&lt;/b&gt; patchatzea 
     <string name="patcher_split_step_finalizing">Batutako APKa osatzen</string>
     <string name="patcher_conflict_title">Paketeen gatazka</string>
     <string name="patcher_conflict_subtitle">Lehendik dagoen bertsioa desinstalatu behar duzu</string>
+    <string name="patcher_conflict_unremovable_subtitle">Bada existing bertsioa, ezin da hemen ezinstalatu</string>
+    <string name="patcher_conflict_permissions_subtitle">Beste aplikazio batzuek dute deklaratzen dituen baimenak</string>
     <string name="patcher_conflict_hint">Patchatutako aplikazioak instalatutako bertsioaren ziurtagiri desberdina erabiltzen du. Desinstalatzeak aplikazioaren datu guztiak ezabatuko ditu</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s rarentzat buildatuta dago, beraz agian hemen ez dabil. Gorde gailu horretan instalatzeko</string>
@@ -883,7 +886,7 @@ Desinstalatzeak aplikazioaren datu guztiak betiko ezabatuko ditu"</string>
     <string name="settings_appearance_greeting_phrases">Agurtzeko esaldiak</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Agur-mezu bat erakusten du</string>
     <string name="settings_appearance_repatch_notice">Berriz patchatzearen abisua</string>
-    <string name="settings_appearance_repatch_notice_description">Patchatutako aplikazioak berriz patchatu daitezkeenean banner bat erakusten du</string>
+    <string name="settings_appearance_repatch_notice_description">Patchatutako aplikazioak eguneratu dazadinean banner bat erakusten du</string>
     <string name="settings_appearance_more_apps_card">Aplikazio gehiagoko txartela</string>
     <string name="settings_appearance_more_apps_card_description">Komunitateko patchetara eramaten duen txartela erakusten du aplikazioen azpian</string>
     <string name="settings_appearance_games_button">Jokoen botoia</string>
@@ -1112,6 +1115,10 @@ Irudien dimentsioak hauek izan behar dira:
     <string name="installer_action_open_shizuku">Ireki Shizuku</string>
     <string name="installer_hint_generic">Instalazioak huts egin du. Saiatu berriro edo aldatu beste instalatzaile batera</string>
     <string name="installer_hint_conflict">Pakete-izen honekin beste aplikazio bat instalatuta dago. Desinstalatu jarraitu aurretik</string>
+    <string name="installer_hint_conflict_system">Pakete-izen honekin sistema-aplikazio bat instalatuta dago, eta sistema-aplikazioak ezin dira ezinstalatu. Patchatu bertsio propio bateko pakete-izen batean, edo mountatu root-arekin</string>
+    <string name="installer_hint_conflict_elsewhere">Aplikazio honen kopia differentially sinatua instalatuta dago beste profil batean, lan-profil batean edo espazio pribatu batean. Gainera, datuak gordetuta ezinstalatu izana izan daiteke. Jarraitzeko, kendu kopia hori</string>
+    <string name="installer_hint_conflict_permissions">Aplikazio hauek baimenak partekatzen dituzte aplikazio honekin eta modu desberdinean sinatuta daude: %s. Ezinstalatu aplikazio hauek, edo patchatu aplikazio hau bertsio propio bateko pakete-izen batean</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Aplikazio hauek bideak partekatzen dituzte aplikazio honekin eta modu desberdinean sinatuta daude: %s. Batzuk ez daitezke hemen desinstalatu, beraz, patchatu aplikazio hau bere pakete izen batekin</string>
     <string name="installer_confirm_notification_title">Konfirmatu instalazioa</string>
     <string name="installer_confirm_notification_text">Sakatu patchatutako aplikazioaren instalazioa amaitzeko</string>
     <string name="installer_external_launched">%s irekitzen...</string>

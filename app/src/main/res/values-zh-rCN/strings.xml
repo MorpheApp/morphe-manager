@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">它已被跳过，以便应用能够启动。点按以查看</string>
     <string name="home_source_updates_title">补丁更新可用</string>
     <string name="home_source_updates_subtitle">点击下载</string>
-    <string name="home_repatch_available_subtitle">点击以全部排队</string>
+    <string name="home_repatch_available_subtitle">新的补丁或应用版本</string>
+    <string name="home_repatch_available_add_subtitle">点击以添加到队列</string>
     <string name="home_update_error">更新失败</string>
     <string name="home_update_error_subtitle">更新源时发生错误</string>
     <string name="home_updating_sources">正在更新源…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">无法验证已安装应用的签名，因此该应用可能已被修补</string>
     <string name="home_unverified">未验证</string>
     <string name="home_install_verification_pending">正在检查安装...</string>
-    <string name="home_app_info_install_unverified">Morphe 无法确认已安装的应用是它修补的构建版本。请从保存的 APK 重新修补或重新安装以恢复其操作。</string>
+    <string name="home_app_info_install_unverified">Morphe 无法确认这是其修补过的版本。请再次修补或重新安装保存的 APK 以恢复其功能</string>
     <string name="home_app_info_no_saved_apk">没有已保存的 APK 文件, 需要重新选择 APK 文件进行修补</string>
     <string name="home_version_requires_android">需要 Android %s+。</string>
     <string name="home_apk_no_compatible_versions_title">不支持此设备</string>
@@ -567,15 +568,15 @@
     <string name="home_app_info_install_type_root_play_store">Root Play商店安装</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play商店安装</string>
     <string name="home_app_info_patch_update_available">有可用的补丁更新</string>
-    <string name="home_app_info_patch_update_available_description">有新的修补版本可用。重新修补您的应用以获取最新改进和修复</string>
+    <string name="home_app_info_patch_update_available_description">该版本有更新的修补程序。请再次修补以获取最新的修复</string>
     <string name="home_app_info_app_update_available">应用更新可用</string>
-    <string name="home_app_info_app_update_available_description">补丁源支持此应用的更新版本。重新打补丁即可更新到该版本。</string>
+    <string name="home_app_info_app_update_available_description">修补源支持该应用的更新版本。请再次修补以进行升级</string>
     <string name="home_app_info_newest_supported_version">最新支持的版本</string>
     <string name="home_app_info_version_move">已安装 %1$s，最新支持的版本为 %2$s</string>
     <string name="home_app_info_version_restore">已安装 %1$s，已修补 %2$s</string>
     <string name="home_app_info_app_deleted_warning">应用已卸载</string>
-    <string name="home_app_info_app_deleted_description">此应用已在 Morphe 外卸载。重新安装以恢复功能</string>
-    <string name="home_app_info_not_patched_description">此应用安装的是未修补版本。Morphe仍保留其先前的补丁记录。</string>
+    <string name="home_app_info_app_deleted_description">该应用已不在本设备上。请再次修补以将其恢复</string>
+    <string name="home_app_info_not_patched_description">一个未经修补的版本替换了 Morphe 修补过的版本。请再次修补以恢复它们</string>
     <string name="home_app_info_mount_replaced_description">另一个版本替换了已挂载的应用，因此补丁不再生效。恢复会将已修补的版本还原</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play 更新了已挂载的应用，因此补丁不再生效。恢复会将已修补的版本还原。在 Google Play 中关闭该应用的自动更新，以保持其已修补状态</string>
     <string name="app_links_title">支持的网页链接</string>
@@ -670,6 +671,8 @@
     <string name="patcher_split_step_finalizing">正在完成合并后的 APK</string>
     <string name="patcher_conflict_title">包冲突</string>
     <string name="patcher_conflict_subtitle">您需要卸载现有版本</string>
+    <string name="patcher_conflict_unremovable_subtitle">无法在此卸载现有版本</string>
+    <string name="patcher_conflict_permissions_subtitle">其他应用持有其声明的权限</string>
     <string name="patcher_conflict_hint">修补后的应用使用的证书与已安装版本不同。卸载将清除所有应用数据</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">该版本为 %s 构建，因此可能无法在此处启动。请将其保存并在该设备上安装</string>
@@ -883,7 +886,7 @@
     <string name="settings_appearance_greeting_phrases">问候语</string>
     <string name="settings_appearance_greeting_phrases_subtitle">显示问候语</string>
     <string name="settings_appearance_repatch_notice">重新打补丁通知</string>
-    <string name="settings_appearance_repatch_notice_description">当已修补的应用可重新修补时显示横幅通知</string>
+    <string name="settings_appearance_repatch_notice_description">当已打补丁的应用可以更新时显示横幅</string>
     <string name="settings_appearance_more_apps_card">更多应用卡片</string>
     <string name="settings_appearance_more_apps_card_description">在应用下方显示一个指向社区补丁的卡片</string>
     <string name="settings_appearance_games_button">游戏按钮</string>
@@ -1112,6 +1115,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">打开 Shizuku</string>
     <string name="installer_hint_generic">安装失败。请重试或切换到其他安装程序</string>
     <string name="installer_hint_conflict">已安装具有相同包名的其他应用。请在继续之前卸载它</string>
+    <string name="installer_hint_conflict_system">已安装具有此包名的系统应用，且系统应用无法卸载。请在自定义包名下对其进行修补，或使用 root 权限挂载</string>
+    <string name="installer_hint_conflict_elsewhere">在另一个配置文件（如工作配置文件或私密空间）中安装了签名不同的此应用副本。也可能是卸载后保留了数据的副本。请删除该副本以继续</string>
+    <string name="installer_hint_conflict_permissions">这些应用与此应用共享权限且签名不同：%s。请卸载它们，或在自定义包名下修补此应用</string>
+    <string name="installer_hint_conflict_permissions_unremovable">这些应用与本应用共享权限但签名不同：%s。其中部分应用无法在此卸载，请尝试使用独立的包名对本应用进行补丁</string>
     <string name="installer_confirm_notification_title">确认安装</string>
     <string name="installer_confirm_notification_text">点按以完成安装修补后的应用</string>
     <string name="installer_external_launched">正在打开 %s…</string>

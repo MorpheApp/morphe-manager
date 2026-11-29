@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">تم تخطيه حتى يتمكن التطبيق من البدء. انقر للمراجعة</string>
     <string name="home_source_updates_title">تحديثات تعديل متاحة</string>
     <string name="home_source_updates_subtitle">انقر لتنزيلها</string>
-    <string name="home_repatch_available_subtitle">انقر لإدراجهم جميعًا في القائمة</string>
+    <string name="home_repatch_available_subtitle">تعديلات أو إصدارات جديدة من التطبيقات</string>
+    <string name="home_repatch_available_add_subtitle">انقر للإضافة إلى قائمة الانتظار</string>
     <string name="home_update_error">فشل التحديث</string>
     <string name="home_update_error_subtitle">حدث خطأ أثناء تحديث المصادر</string>
     <string name="home_updating_sources">جارٍ تحديث المصادر…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">تعذر التحقق من توقيع التطبيق المثبت، لذا قد يكون قد تم تعديله بالفعل</string>
     <string name="home_unverified">غير معتمد</string>
     <string name="home_install_verification_pending">جارٍ التحقق من التثبيت…</string>
-    <string name="home_app_info_install_unverified">لا يمكن لـ Morphe تأكيد أن التطبيق المثبت هو الإصدار الذي قام بتعديله. أعد تثبيته أو تعديله من ملف APK المحفوظ لاستعادة إجراءاته</string>
+    <string name="home_app_info_install_unverified">لا يمكن لـ Morphe تأكيد أن هذا هو الإصدار الذي قام بتعديله. أعد تعديله أو أعد تثبيت ملف APK المحفوظ لاستعادة إجراءاته</string>
     <string name="home_app_info_no_saved_apk">لا يوجد ملف APK محفوظ. ستتطلب عملية التعديل إعادة اختيار ملف APK</string>
     <string name="home_version_requires_android">يتطلب Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">غير مدعوم على هذا الجهاز</string>
@@ -567,15 +568,15 @@
     <string name="home_app_info_install_type_root_play_store">تثبيت من متجر Play مع صلاحيات Root</string>
     <string name="home_app_info_install_type_shizuku_play_store">تثبيت من متجر Play عبر Shizuku</string>
     <string name="home_app_info_patch_update_available">تحديث تعديل متاح</string>
-    <string name="home_app_info_patch_update_available_description">يتوفر إصدار أحدث من التعديلات. أعد تعديل التطبيق للحصول على آخر التحسينات والإصلاحات</string>
+    <string name="home_app_info_patch_update_available_description">تتوفر تعديلات أحدث لهذا الإصدار. أعد تعديله للحصول على أحدث الإصلاحات</string>
     <string name="home_app_info_app_update_available">يتوفر تحديث للتطبيق</string>
-    <string name="home_app_info_app_update_available_description">مصادر التعديل تدعم إصدارًا أحدث من هذا التطبيق. قم بتعديله مرة أخرى للانتقال إلى هذا الإصدار</string>
+    <string name="home_app_info_app_update_available_description">مصادر التعديل تدعم إصدارًا أحدث من هذا التطبيق. قم بتعديله مرة أخرى للانتقال إليه</string>
     <string name="home_app_info_newest_supported_version">أحدث إصدار مدعوم</string>
     <string name="home_app_info_version_move">المثبَّت %1$s، أحدث إصدار مدعوم %2$s</string>
     <string name="home_app_info_version_restore">الإصدار المثبّت %1$s، الإصدار المُعدل %2$s</string>
     <string name="home_app_info_app_deleted_warning">التطبيق غير مثبت</string>
-    <string name="home_app_info_app_deleted_description">تم إلغاء تثبيت هذا التطبيق من خارج Morphe. اعد تعديله لاستعادة الوظائف</string>
-    <string name="home_app_info_not_patched_description">تم تثبيت إصدار غير معدل من هذا التطبيق. لا يزال Morphe يحتفظ بسجل التعديل السابق</string>
+    <string name="home_app_info_app_deleted_description">لم يعد التطبيق موجودًا على هذا الجهاز. قم بتعديله مرة أخرى لاستعادته</string>
+    <string name="home_app_info_not_patched_description">تم استبدال النسخة التي قام Morphe بتعديلها بنسخة بدون تعديلات. قم بتعديلها مرة أخرى لاستعادتها</string>
     <string name="home_app_info_mount_replaced_description">استبدل إصدار آخر التطبيق المُركَّب، لذلك لم يعد التعديل ساريًا. تعمل الاستعادة على إعادة الإصدار المعدل إلى مكانه</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">حدّث Google Play التطبيق المُركَّب، لذلك لم يعد التعديل ساريًا. تعمل الاستعادة على إعادة الإصدار المعدل إلى مكانه. أوقِف التحديث التلقائي له في Google Play لإبقائه معدلًا</string>
     <string name="app_links_title">روابط الويب المدعومة</string>
@@ -670,6 +671,8 @@
     <string name="patcher_split_step_finalizing">تتم المعالجة النهائية لملف APK المدمج</string>
     <string name="patcher_conflict_title">تعارض الحزمة</string>
     <string name="patcher_conflict_subtitle">تحتاج إلى إلغاء تثبيت الإصدار الحالي</string>
+    <string name="patcher_conflict_unremovable_subtitle">لا يمكن إلغاء تثبيت الإصدار الحالي من هنا</string>
+    <string name="patcher_conflict_permissions_subtitle">تطبيقات أخرى تمتلك الأذونات التي يعلن عنها</string>
     <string name="patcher_conflict_hint">يستخدم التطبيق الذي تم تعديله شهادة مختلفة عن الإصدار المثبت. سيؤدي إلغاء التثبيت إلى محو جميع بيانات التطبيق</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">تم البناء لـ %s، لذا قد لا يبدأ هنا. احفظه لتثبيته على ذلك الجهاز</string>
@@ -886,7 +889,7 @@
     <string name="settings_appearance_greeting_phrases">عبارات الترحيب</string>
     <string name="settings_appearance_greeting_phrases_subtitle">يعرض رسالة ترحيب</string>
     <string name="settings_appearance_repatch_notice">إشعار إعادة التعديل</string>
-    <string name="settings_appearance_repatch_notice_description">يعرض شريطًا إعلاميًا عندما يمكن إعادة تعديل التطبيقات المعدلة</string>
+    <string name="settings_appearance_repatch_notice_description">يعرض شريطًا إعلاميًا عندما يمكن تحديث التطبيقات المعدلة</string>
     <string name="settings_appearance_more_apps_card">بطاقة المزيد من التطبيقات</string>
     <string name="settings_appearance_more_apps_card_description">يعرض بطاقة أسفل التطبيقات تؤدي إلى تعديلات المجتمع</string>
     <string name="settings_appearance_games_button">زر الألعاب</string>
@@ -1115,6 +1118,10 @@ morphe_adaptive_monochrome_custom.xml
     <string name="installer_action_open_shizuku">فتح Shizuku</string>
     <string name="installer_hint_generic">فشل التثبيت. حاول مرة أخرى أو قم بالتبديل إلى أداة تثبيت أخرى</string>
     <string name="installer_hint_conflict">يوجد تطبيق آخر بنفس اسم الحزمة مثبت بالفعل. قم بإلغاء تثبيته قبل المتابعة</string>
+    <string name="installer_hint_conflict_system">يوجد تطبيق نظام مثبت باسم الحزمة هذه، ولا يمكن إلغاء تثبيت تطبيقات النظام. قم بتعديله تحت اسم حزمة خاص به، أو قم بتثبيته باستخدام صلاحيات الروت</string>
+    <string name="installer_hint_conflict_elsewhere">هناك نسخة موقعة بشكل مختلف من هذا التطبيق مثبتة في ملف تعريف آخر، مثل ملف تعريف العمل أو مساحة خاصة. قد تكون أيضًا نسخة تم إلغاء تثبيتها مع الاحتفاظ ببياناتها. قم بإزالة تلك النسخة للمتابعة</string>
+    <string name="installer_hint_conflict_permissions">تتشارك هذه التطبيقات الأذونات مع هذا التطبيق وهي موقعة بشكل مختلف: %s. قم بإلغاء تثبيتها، أو قم بتعديل هذا التطبيق تحت اسم حزمة خاص به</string>
+    <string name="installer_hint_conflict_permissions_unremovable">تتشارك هذه التطبيقات الأذونات مع هذا التطبيق وهي موقعة بشكل مختلف: %s. لا يمكن إلغاء تثبيت بعضها من هنا، لذا قم بتعديل هذا التطبيق تحت اسم حزمة خاص به</string>
     <string name="installer_confirm_notification_title">تأكيد التثبيت</string>
     <string name="installer_confirm_notification_text">انقر لإنهاء تثبيت التطبيق المعدّل</string>
     <string name="installer_external_launched">جارٍ فتح %s…</string>

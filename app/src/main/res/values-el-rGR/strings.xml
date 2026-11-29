@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Παραλείφθηκε ώστε να μπορέσει να ξεκινήσει η εφαρμογή. Πατήστε για προβολή</string>
     <string name="home_source_updates_title">Διαθέσιμες ενημερώσεις διορθώσεων</string>
     <string name="home_source_updates_subtitle">Πατήστε για να τα κατεβάσετε</string>
-    <string name="home_repatch_available_subtitle">Πατήστε για να τα προσθέσετε όλα στην ουρά</string>
+    <string name="home_repatch_available_subtitle">Νέα patches ή εκδόσεις εφαρμογών</string>
+    <string name="home_repatch_available_add_subtitle">Πατήστε για προσθήκη στην ουρά</string>
     <string name="home_update_error">Η ενημέρωση απέτυχε</string>
     <string name="home_update_error_subtitle">Παρουσιάστηκε ένα πρόβλημα κατά την ενημέρωση των πηγών</string>
     <string name="home_updating_sources">Ενημέρωση πηγών…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Δεν ήταν δυνατό να επαληθευτεί η υπογραφή της εγκατεστημένης εφαρμογής, επομένως ενδέχεται να έχει ήδη τροποποιηθεί</string>
     <string name="home_unverified">Μη επαληθευμένο</string>
     <string name="home_install_verification_pending">Έλεγχος εγκατάστασης…</string>
-    <string name="home_app_info_install_unverified">Η Morphe δεν μπορεί να επιβεβαιώσει ότι η εγκατεστημένη εφαρμογή είναι η έκδοση που τροποποίησε. Επαναλάβετε την τροποποίηση ή επανεγκαταστήστε την από το αποθηκευμένο APK για να επαναφέρετε τις ενέργειές της</string>
+    <string name="home_app_info_install_unverified">Το Morphe δεν μπορεί να επιβεβαιώσει ότι αυτή είναι η έκδοση που τροποποίησε. Τροποποιήστε την ξανά ή επανεγκαταστήστε το αποθηκευμένο APK για να επαναφέρετε τις ενέργειές του</string>
     <string name="home_app_info_no_saved_apk">Δεν υπάρχει αποθηκευμένο APK. Η τροποποίηση κώδικα θα απαιτήσει την επιλογή του αρχείου APK ξανά</string>
     <string name="home_version_requires_android">Απαιτείται Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Δεν υποστηρίζεται σε αυτή τη συσκευή</string>
@@ -567,15 +568,15 @@
     <string name="home_app_info_install_type_root_play_store">Εγκατάσταση από το Play Store με δικαιώματα root</string>
     <string name="home_app_info_install_type_shizuku_play_store">Εγκατάσταση από το Play Store μέσω Shizuku</string>
     <string name="home_app_info_patch_update_available">Διαθέσιμη ενημέρωση τροποποιήσεων</string>
-    <string name="home_app_info_patch_update_available_description">Μια καινούρια έκδοση τροποποιήσεων είναι διαθέσιμη. Τροποποιήσετε ξανά την εφαρμογή για να λάβετε τις τελευταίες βελτιώσεις και διορθώσεις</string>
+    <string name="home_app_info_patch_update_available_description">Υπάρχουν νεότερες τροποποιήσεις για αυτήν την έκδοση. Τροποποιήστε την ξανά για να λάβετε τις τελευταίες διορθώσεις</string>
     <string name="home_app_info_app_update_available">Διαθέσιμη ενημέρωση εφαρμογής</string>
-    <string name="home_app_info_app_update_available_description">Οι πηγές τροποποιήσεων υποστηρίζουν νεότερη έκδοση αυτής της εφαρμογής. Τροποποιήστε την ξανά για να μεταβείτε σε αυτή την έκδοση</string>
+    <string name="home_app_info_app_update_available_description">Οι πηγές τροποποιήσεων υποστηρίζουν νεότερη έκδοση αυτής της εφαρμογής. Τροποποιήστε την ξανά για να μεταβείτε σε αυτήν</string>
     <string name="home_app_info_newest_supported_version">Νεότερη υποστηριζόμενη</string>
     <string name="home_app_info_version_move">Εγκατεστημένη %1$s, νεότερη υποστηριζόμενη %2$s</string>
     <string name="home_app_info_version_restore">Εγκατεστημένη %1$s, επιδιορθωμένη %2$s</string>
     <string name="home_app_info_app_deleted_warning">Η εφαρμογή έχει απεγκατασταθεί</string>
-    <string name="home_app_info_app_deleted_description">Η εφαρμογή αυτή απεγκαταστάθηκε εκτός του Morphe. Τροποποιήστε την ξανά για την επαναφορά λειτουργικότητά της</string>
-    <string name="home_app_info_not_patched_description">Μια μη τροποποιημένη έκδοση αυτής της εφαρμογής είναι εγκατεστημένη. Το Morphe εξακολουθεί να έχει το προηγούμενο αρχείο επιδιορθώσεων.</string>
+    <string name="home_app_info_app_deleted_description">Η εφαρμογή δεν βρίσκεται πλέον σε αυτή τη συσκευή. Τροποποιήστε την ξανά για να την επαναφέρετε</string>
+    <string name="home_app_info_not_patched_description">Μια έκδοση χωρίς τα patches αντικατέστησε αυτήν που είχε τροποποιήσει το Morphe. Εφαρμόστε τα patches ξανά για να τα επαναφέρετε</string>
     <string name="home_app_info_mount_replaced_description">Μια άλλη έκδοση αντικατέστησε την προσαρτημένη εφαρμογή, οπότε το patch δεν ισχύει πλέον. Η επαναφορά επαναφέρει την επιδιορθωμένη έκδοση</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Το Google Play ενημέρωσε την προσαρτημένη εφαρμογή, οπότε το patch δεν ισχύει πλέον. Η επαναφορά επαναφέρει την επιδιορθωμένη έκδοση. Απενεργοποιήστε την αυτόματη ενημέρωση για αυτήν στο Google Play για να παραμείνει επιδιορθωμένη</string>
     <string name="app_links_title">Υποστηριζόμενοι σύνδεσμοι ιστού</string>
@@ -670,6 +671,8 @@
     <string name="patcher_split_step_finalizing">Ολοκλήρωση συγχωνευμένου APK</string>
     <string name="patcher_conflict_title">Σύγκρουση πακέτου</string>
     <string name="patcher_conflict_subtitle">Πρέπει να απεγκαταστήσετε την υπάρχουσα έκδοση</string>
+    <string name="patcher_conflict_unremovable_subtitle">Η υπάρχουσα έκδοση δεν μπορεί να απεγκατασταθεί από εδώ</string>
+    <string name="patcher_conflict_permissions_subtitle">Άλλες εφαρμογές κατέχουν τα άδειες που δηλώνει</string>
     <string name="patcher_conflict_hint">Η τροποποιημένη εφαρμογή χρησιμοποιεί διαφορετικό πιστοποιητικό από την εγκατεστημένη έκδοση. Η απεγκατάσταση θα διαγράψει όλα τα δεδομένα της εφαρμογής.</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Δημιουργήθηκε για %s, οπότε ενδέχεται να μην ξεκινήσει εδώ. Αποθηκεύστε το για να το εγκαταστήσετε σε τη συσκευή εκείνη</string>
@@ -883,7 +886,7 @@
     <string name="settings_appearance_greeting_phrases">Φράσεις υποδοχής</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Εμφανίζει ένα μήνυμα χαιρετισμού</string>
     <string name="settings_appearance_repatch_notice">Ειδοποίηση επανάληψης τροποποιήσεων</string>
-    <string name="settings_appearance_repatch_notice_description">Εμφανίζει banner όταν οι διορθωμένες εφαρμογές μπορούν να επαναδιορθωθούν</string>
+    <string name="settings_appearance_repatch_notice_description">Εμφανίζει ένα banner όταν οι διορθωμένες εφαρμογές μπορούν να ενημερωθούν</string>
     <string name="settings_appearance_more_apps_card">Κάρτα περισσότερων εφαρμογών</string>
     <string name="settings_appearance_more_apps_card_description">Εμφανίζει μια κάρτα κάτω από τις εφαρμογές που οδηγεί σε κοινοτικά διορθώματα</string>
     <string name="settings_appearance_games_button">Κουμπί \"Παιχνίδια\"</string>
@@ -1112,6 +1115,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Άνοιγμα Shizuku</string>
     <string name="installer_hint_generic">Η εγκατάσταση απέτυχε. Προσπαθήστε ξανά ή χρησιμοποιήστε διαφορετικό εγκαταστάτη.</string>
     <string name="installer_hint_conflict">Άλλη εφαρμογή με το ίδιο όνομα πακέτου είναι ήδη εγκατεστημένη. Απεγκαταστήσετε την πριν συνεχίσετε.</string>
+    <string name="installer_hint_conflict_system">Είναι εγκατεστημένη μια εφαρμογή συστήματος με αυτό το όνομα πακέτου και οι εφαρμογές συστήματος δεν μπορούν να απεγκατασταθούν. Κάντε patch με ένα δικό της όνομα πακέτου ή τοποθετήστε την με root</string>
+    <string name="installer_hint_conflict_elsewhere">Μια διαφορετικά υπογεγραμμένη έκδοση αυτής της εφαρμογής είναι εγκατεστημένη σε ένα άλλο προφίλ, όπως προφίλ εργασίας ή ιδιωτικός χώρος. Μπορεί επίσης να είναι μία που απεγκαταστάθηκε διατηρώντας τα δεδομένα της. Αφαιρέστε εκείνη την έκδοση για να συνεχίσετε</string>
+    <string name="installer_hint_conflict_permissions">Αυτές οι εφαρμογές μοιράζονται άδειες με αυτήν την εφαρμογή και είναι υπογεγραμμένες διαφορετικά: %s. Απεγκαταστήστε τις ή κάντε patch σε αυτήν την εφαρμογή με ένα δικό της όνομα πακέτου</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Αυτές οι εφαρμογές μοιράζονται δικαιώματα με αυτήν την εφαρμογή και έχουν διαφορετική υπογραφή: %s. Ορισμένες δεν μπορούν να απεγκατασταθούν από εδώ, επομένως εφαρμόστε το patch σε αυτήν την εφαρμογή υπό ένα δικό της όνομα πακέτου</string>
     <string name="installer_confirm_notification_title">Επιβεβαιώστε την εγκατάσταση</string>
     <string name="installer_confirm_notification_text">Πατήστε για να ολοκληρώσετε την εγκατάσταση της τροποποιημένης εφαρμογής</string>
     <string name="installer_external_launched">Άνοιγμα του %s…</string>

@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">መተግበሪያው እንዲጀምር ተዘልሏል። ለመገምገም ይጫኑ</string>
     <string name="home_source_updates_title">የፓች ማዘመኛዎች ይገኛሉ</string>
     <string name="home_source_updates_subtitle">ለማውረድ ይጫኑ</string>
-    <string name="home_repatch_available_subtitle">ሁሉንም ወረፋ ላይ ለማስቀመጥ ይጫኑ</string>
+    <string name="home_repatch_available_subtitle">አዳዲስ ፓቾች ወይም የአፕሊኬሽን ስሪቶች</string>
+    <string name="home_repatch_available_add_subtitle">ወደ ተራው ለመጨመር ይጫኑ</string>
     <string name="home_update_error">ዝማኔ አልተሳካም</string>
     <string name="home_update_error_subtitle">ምንጮችን በሚዘምኑበት ወቅት ችግር ተፈጥሯል</string>
     <string name="home_updating_sources">ምንጮች እየተዘመኑ ነው…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">የተጫነው መተግበሪያ ፊርማ ማረጋገጥ አልተቻለም፣ ስለዚህ አስቀድሞ ተስተካክሎ ሊሆን ይችላል</string>
     <string name="home_unverified">ያልተረጋገጠ</string>
     <string name="home_install_verification_pending">ጭነት እየተረጋገጠ ነው…</string>
-    <string name="home_app_info_install_unverified">Morphe የተጫነው መተግበሪያ እርሱ የፓች ያደረገው መሆኑን ማረጋገጥ አይችልም። ተግባራቱን ለመመለስ እንደገና ፓች ያድርጉት ወይም ከተቀመጠው APK እንደገና ይጫኑት</string>
+    <string name="home_app_info_install_unverified">Morphe ይህ የፓች ያደረገው ቢልድ መሆኑን ማረጋገጥ አልቻለም። ተግባሮቹን ለመመለስ እንደገና ፓች ያድርጉት ወይም የተቀመጠውን APK እንደገና ይጫኑት</string>
     <string name="home_app_info_no_saved_apk">የተቀመጠ APK የለም። ፓቺንግ ለማድረግ እንደገና የ APK ፋይልን መምረጥ ያስፈልጋል</string>
     <string name="home_version_requires_android">Android %s+ ያስፈልገዋል</string>
     <string name="home_apk_no_compatible_versions_title">በዚህ መሳሪያ ላይ የማይሰራ</string>
@@ -567,15 +568,15 @@
     <string name="home_app_info_install_type_root_play_store">Root Play Store ጭነት</string>
     <string name="home_app_info_install_type_shizuku_play_store">የShizuku Play Store ጭነት</string>
     <string name="home_app_info_patch_update_available">የፓች ማሻሻያ ይገኛል</string>
-    <string name="home_app_info_patch_update_available_description">አዲስ የፓች ስሪት ይገኛል። የቅርብ ጊዜ ማሻሻያዎችን እና ጥገናዎችን ለማግኘት መተግበሪያዎን እንደገና ፓች ያድርጉ</string>
+    <string name="home_app_info_patch_update_available_description">ለዚህ ስሪት አዳዲስ ፓቾች ወጥተዋል። የቅርብ ጊዜ ማስተካከያዎችን ለማግኘት እንደገና ፓች ያድርጉት</string>
     <string name="home_app_info_app_update_available">የመተግበሪያ ማዘመኛ ይገኛል</string>
-    <string name="home_app_info_app_update_available_description">የፓች ምንጮች የዚህን መተግበሪያ አዲስ ስሪት ይደግፋሉ። ወደዚያ ስሪት ለመሸጋገር እንደገና ፓች ያድርጉት</string>
+    <string name="home_app_info_app_update_available_description">የፓች ምንጮቹ የዚህን መተግበሪያ አዲስ ስሪት ይደግፋሉ። ወደዚያ ለመሸጋገር እንደገና ፓች ያድርጉት</string>
     <string name="home_app_info_newest_supported_version">አዲሱ የተደገፈ</string>
     <string name="home_app_info_version_move">የተጫነው %1$s፣ አዲሱ የተደገፈ %2$s</string>
     <string name="home_app_info_version_restore">የተጫነው %1$s፣ የተስተካከለው %2$s</string>
     <string name="home_app_info_app_deleted_warning">መተግበሪያው ተራግፏል</string>
-    <string name="home_app_info_app_deleted_description">ይህ መተግበሪያ ከ Morphe ውጭ ተራግፏል። ተግባሩን ለመመለስ እንደገና ፓች ያድርጉት</string>
-    <string name="home_app_info_not_patched_description">የዚህ መተግበሪያ ያልተስተካከለ ስሪት ተጭኗል። Morphe አሁንም የቀድሞው የፓች መዝገቡ አለው</string>
+    <string name="home_app_info_app_deleted_description">መተግበሪያው በዚህ መሳሪያ ላይ የለም። ለመመለስ እንደገና ፓች ያድርጉት</string>
+    <string name="home_app_info_not_patched_description">ፓች ያልተደረገ ስሪት Morphe ፓች ያደረገውን ተክቶታል። እነሱን ለመመለስ እንደገና ፓች ያድርጉት</string>
     <string name="home_app_info_mount_replaced_description">ሌላ ስሪት የተጫነውን መተግበሪያ ተክቶታል፣ ስለዚህ ማስተካከያው ከአሁን በኋላ አይሰራም። ወደ ነበረበት መመለስ የተስተካከለውን ስሪት መልሶ ይጭናል</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play የተጫነውን መተግበሪያ አዘምኖታል፣ ስለዚህ ማስተካከያው ከአሁን በኋላ አይሰራም። ወደ ነበረበት መመለስ የተስተካከለውን ስሪት መልሶ ይጭናል። ማስተካከያው እንዲቀጥል በGoogle Play ውስጥ አውቶማቲክ ማዘመኛውን ያጥፉ</string>
     <string name="app_links_title">የሚደገፉ የድረ-ገጽ ሊንኮች</string>
@@ -670,6 +671,8 @@
     <string name="patcher_split_step_finalizing">የተዋሃደውን APK በማጠናቀቅ ላይ</string>
     <string name="patcher_conflict_title">የፓኬጅ ግጭት</string>
     <string name="patcher_conflict_subtitle">ያለውን ስሪት ማጥፋት አለብዎት</string>
+    <string name="patcher_conflict_unremovable_subtitle">ያለው ስሪት ከዚህ ሊጠፋ አይችልም</string>
+    <string name="patcher_conflict_permissions_subtitle">ሌሎች መተግበሪያዎች የሚገልጻቸውን ፈቃዶች ይዘዋል</string>
     <string name="patcher_conflict_hint">የተጠገነው መተግበሪያ ከተጫነው ስሪት የተለየ ሰርተፍኬት ይጠቀማል። ማስወገድ ሁሉንም የመተግበሪያ መረጃዎች ያጠፋል</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">ለ %s የተገነባ ነው፣ ስለዚህ እዚህ ላይ ላይጀምር ይችላል። በዚያ መሳሪያ ላይ ለመጫን ያስቀምጡት</string>
@@ -883,7 +886,7 @@
     <string name="settings_appearance_greeting_phrases">የሰላምታ ቃላት</string>
     <string name="settings_appearance_greeting_phrases_subtitle">የሰላምታ መልእክትን ያሳያል</string>
     <string name="settings_appearance_repatch_notice">እንደገና ፓች የማድረግ ማሳሰቢያ</string>
-    <string name="settings_appearance_repatch_notice_description">የተስተካከሉ መተግበሪያዎች በድጋሚ ሊስተካከሉ የሚችሉበት ጊዜ ባነር ያሳያል</string>
+    <string name="settings_appearance_repatch_notice_description">የተፓች አፕሊኬሽኖች ሊዘመኑ ሲችሉ ባነር ያሳያል</string>
     <string name="settings_appearance_more_apps_card">የተጨማሪ መተግበሪያዎች ካርድ</string>
     <string name="settings_appearance_more_apps_card_description">ወደ ማህበረሰብ ጥገናዎች የሚመራ ካርድ በመተግበሪያዎች ስር ያሳያል</string>
     <string name="settings_appearance_games_button">የጨዋታዎች ቁልፍ</string>
@@ -1112,6 +1115,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Shizukuን ክፈት</string>
     <string name="installer_hint_generic">መጫኑ አልተሳካም። እንደገና ይሞክሩ ወይም ወደ ሌላ ጫኝ ይቀይሩ</string>
     <string name="installer_hint_conflict">በዚህ የጥቅል ስም ሌላ መተግበሪያ ቀድሞ ተጭኗል። ከመቀጠልዎ በፊት ያራግፉት</string>
+    <string name="installer_hint_conflict_system">በዚህ የጥቅል ስም የሲስተም መተግበሪያ ተጭኗል፣ እና የሲስተም መተግበሪያዎች ሊጠፉ አይችሉም። በራሱ የጥቅል ስም ይጫኑት፣ ወይም በ root ይግጠሙት</string>
+    <string name="installer_hint_conflict_elsewhere">የዚህ መተግበሪያ የተለየ ፊርማ ያለው ቅጂ በሌላ ፕሮፋይል፣ ለምሳሌ በስራ ፕሮፋይል ወይም በግላዊ ቦታ ተጭኗል። እንዲሁም መረጃው ተጠብቆ የተጠፋ ሊሆን ይችላል። ለመቀጠል ያንን ቅጂ ያስወግዱ</string>
+    <string name="installer_hint_conflict_permissions">እነዚህ መተግበሪያዎች ከዚህ መተግበሪያ ጋር ፈቃዶችን ይጋራሉ እና የተለየ ፊርማ አላቸው፡ %s። እነሱን ያጥፉ፣ ወይም ይህንን መተግበሪያ በራሱ የጥቅል ስም ይጫኑት</string>
+    <string name="installer_hint_conflict_permissions_unremovable">እነዚህ መተግበሪያዎች ከዚህ መተግበሪያ ጋር ፈቃዶችን ይጋራሉ ነገር ግን የተለያየ ፊርማ አላቸው፦ %s። አንዳንዶቹን ከዚህ ማስወገድ አይቻልም፣ ስለዚህ ይህንን መተግበሪያ በራሱ የጥቅል ስም ስር ይጫኑት</string>
     <string name="installer_confirm_notification_title">የመጫን ሂደቱን ያረጋግጡ</string>
     <string name="installer_confirm_notification_text">የተፓች የተደረገውን መተግበሪያ መጫን ለመጨረስ ይጫኑ</string>
     <string name="installer_external_launched">%s እየተከፈተ ነው…</string>

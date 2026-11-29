@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Byl přeskočen, aby se aplikace mohla spustit. Klepnutím zobrazíte podrobnosti</string>
     <string name="home_source_updates_title">Dostupné aktualizace záplat</string>
     <string name="home_source_updates_subtitle">Klepnutím je stáhnete</string>
-    <string name="home_repatch_available_subtitle">Klepněte pro zařazení všech do fronty</string>
+    <string name="home_repatch_available_subtitle">Nové záplaty nebo verze aplikací</string>
+    <string name="home_repatch_available_add_subtitle">Klepnutím přidáte do fronty</string>
     <string name="home_update_error">Aktualizace selhala</string>
     <string name="home_update_error_subtitle">Při aktualizaci zdrojů došlo k chybě</string>
     <string name="home_updating_sources">Probíhá aktualizace zdrojů…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Nepodařilo se ověřit podpis nainstalované aplikace, takže může být již záplatovaná</string>
     <string name="home_unverified">Neověřené</string>
     <string name="home_install_verification_pending">Kontroluji instalaci…</string>
-    <string name="home_app_info_install_unverified">Morphe nemůže potvrdit, že nainstalovaná aplikace je verzí, kterou záplatoval. Pro obnovení funkcí ji znovu záplatujte nebo přeinstalujte z uloženého APK.</string>
+    <string name="home_app_info_install_unverified">Morphe nemůže potvrdit, že tato verze byla záplatována. Pro obnovení funkcí ji znovu záplatujte nebo přeinstalujte z uloženého APK</string>
     <string name="home_app_info_no_saved_apk">Není uložené žádné APK. Pro záplatování bude potřeba vybrat soubor APK znovu</string>
     <string name="home_version_requires_android">Vyžaduje Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Není podporováno na tomto zařízení</string>
@@ -567,15 +568,15 @@ Pro nejlepší výsledky doporučujeme záplatovat &lt;b&gt;úplný APK&lt;/b&gt
     <string name="home_app_info_install_type_root_play_store">Instalace z Obchodu Play s root přístupem</string>
     <string name="home_app_info_install_type_shizuku_play_store">Instalace z Obchodu Play přes Shizuku</string>
     <string name="home_app_info_patch_update_available">Je k dispozici novější verze záplat.</string>
-    <string name="home_app_info_patch_update_available_description">Je k dispozici novější verze záplat. Znovu záplatujte aplikaci, abyste získali nejnovější vylepšení a opravy.</string>
+    <string name="home_app_info_patch_update_available_description">Pro tuto verzi jsou k dispozici novější záplaty. Znovu ji záplatujte, abyste získali nejnovější opravy</string>
     <string name="home_app_info_app_update_available">Aktualizace aplikace je k dispozici</string>
-    <string name="home_app_info_app_update_available_description">Zdroje záplat podporují novější verzi této aplikace. Záplatujte ji znovu, abyste přešli na tuto verzi.</string>
+    <string name="home_app_info_app_update_available_description">Zdroje záplat podporují novější verzi této aplikace. Znovu ji záplatujte, abyste na ni přešli</string>
     <string name="home_app_info_newest_supported_version">Nejnovější podporovaná</string>
     <string name="home_app_info_version_move">Nainstalováno %1$s, nejnovější podporovaná %2$s</string>
     <string name="home_app_info_version_restore">Nainstalováno %1$s, záplatováno %2$s</string>
     <string name="home_app_info_app_deleted_warning">Aplikace byla odinstalována</string>
-    <string name="home_app_info_app_deleted_description">Tato aplikace byla odinstalována mimo Morphe. Znovu ji záplatujte, abyste obnovili funkčnost</string>
-    <string name="home_app_info_not_patched_description">Je nainstalována nezáplatovaná verze této aplikace. Morphe má stále svůj předchozí záznam o záplatě</string>
+    <string name="home_app_info_app_deleted_description">Aplikace již v tomto zařízení není. Znovu ji záplatujte, abyste ji obnovili</string>
+    <string name="home_app_info_not_patched_description">Verze bez záplat nahradila tu, kterou Morphe záplatoval. Znovu ji záplatujte, abyste je obnovili</string>
     <string name="home_app_info_mount_replaced_description">Jiná verze nahradila připojenou aplikaci, takže záplata už neplatí. Obnovení vrátí záplatovanou verzi zpět</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play aktualizoval připojenou aplikaci, takže záplata už neplatí. Obnovení vrátí záplatovanou verzi zpět. Vypněte pro ni v Google Play automatickou aktualizaci, aby zůstala záplatovaná</string>
     <string name="app_links_title">Podporované webové odkazy</string>
@@ -670,6 +671,8 @@ Pro nejlepší výsledky doporučujeme záplatovat &lt;b&gt;úplný APK&lt;/b&gt
     <string name="patcher_split_step_finalizing">Finalizování sloučeného APK</string>
     <string name="patcher_conflict_title">Konflikt balíčku</string>
     <string name="patcher_conflict_subtitle">Musíte odinstalovat stávající verzi</string>
+    <string name="patcher_conflict_unremovable_subtitle">Aktuální verzi zde nelze odinstalovat</string>
+    <string name="patcher_conflict_permissions_subtitle">Ostatní aplikace drží oprávnění, která tato deklaruje</string>
     <string name="patcher_conflict_hint">Záplatovaná aplikace používá jiný certifikát než nainstalovaná verze. Odinstalování smaže všechna data aplikace.</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Sestaveno pro %s, takže zde nemusí spustit. Uložte jej pro instalaci na daném zařízení</string>
@@ -883,7 +886,7 @@ Odinstalace trvale smaže všechna data aplikace"</string>
     <string name="settings_appearance_greeting_phrases">Pozdravné fráze</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Zobrazuje uvítací zprávu</string>
     <string name="settings_appearance_repatch_notice">Oznámení o opětovném záplatování</string>
-    <string name="settings_appearance_repatch_notice_description">Zobrazuje banner, když lze záplatované aplikace znovu záplatovat</string>
+    <string name="settings_appearance_repatch_notice_description">Zobrazuje banner, když lze záplatované aplikace aktualizovat</string>
     <string name="settings_appearance_more_apps_card">Karta Více aplikací</string>
     <string name="settings_appearance_more_apps_card_description">Zobrazí kartu pod aplikacemi, která vede ke komunitním záplatám</string>
     <string name="settings_appearance_games_button">Tlačítko Hry</string>
@@ -1112,6 +1115,10 @@ Rozměry obrázků musí být následující:
     <string name="installer_action_open_shizuku">Otevřít Shizuku</string>
     <string name="installer_hint_generic">Instalace selhala. Zkuste to znovu nebo přepněte na jiný instalátor</string>
     <string name="installer_hint_conflict">Jiná aplikace s tímto názvem balíčku je již nainstalována. Před pokračováním ji odinstalujte</string>
+    <string name="installer_hint_conflict_system">Je instalována systémová aplikace s tímto názvem balíčku a systémové aplikace nelze odinstalovat. Patchujte ji pod vlastním názvem balíčku nebo ji připojte pomocí root</string>
+    <string name="installer_hint_conflict_elsewhere">V jiném profilu, například v pracovním profilu nebo v privátním prostoru, je instalována kopie této aplikace s jiným podpisem. Může jít také o aplikaci odinstalovanou s ponecháním dat. Chcete-li pokračovat, odstraňte tuto kopii</string>
+    <string name="installer_hint_conflict_permissions">Tyto aplikace sdílejí oprávnění s touto aplikací a jsou podepsány jinak: %s. Odinstalujte je nebo patchujte tuto aplikaci pod vlastním názvem balíčku</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Tyto aplikace sdílejí oprávnění s touto aplikací a jsou podepsány jinak: %s. Některé nelze odtud odinstalovat, aplikaci tedy patchujte pod jejím vlastním názvem balíčku</string>
     <string name="installer_confirm_notification_title">Potvrďte instalaci</string>
     <string name="installer_confirm_notification_text">Klepnutím dokončíte instalaci záplatované aplikace</string>
     <string name="installer_external_launched">Otevírám %s…</string>

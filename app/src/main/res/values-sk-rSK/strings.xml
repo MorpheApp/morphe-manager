@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Bol preskočený, aby sa aplikácia mohla spustiť. Klepnutím zobrazíte.</string>
     <string name="home_source_updates_title">Sú dostupné aktualizácie záplaty</string>
     <string name="home_source_updates_subtitle">Ťuknutím ich stiahnete</string>
-    <string name="home_repatch_available_subtitle">Klepnutím zaradíte všetky do frontu</string>
+    <string name="home_repatch_available_subtitle">Nové záplaty alebo verzie aplikácií</string>
+    <string name="home_repatch_available_add_subtitle">Ťuknite na pridanie do fronty</string>
     <string name="home_update_error">Aktualizácia zlyhala</string>
     <string name="home_update_error_subtitle">Pri aktualizácii zdrojov došlo k chybe</string>
     <string name="home_updating_sources">Aktualizácia zdrojov…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Nepodarilo sa overiť podpis nainštalovanej aplikácie, takže môže byť už zaplátaná</string>
     <string name="home_unverified">Neoverené</string>
     <string name="home_install_verification_pending">Overenie inštalácie…</string>
-    <string name="home_app_info_install_unverified">Morphe nemôže potvrdiť, že nainštalovaná aplikácia je verzia, ktorú zaplátal. Opätovne ju zaplátajte alebo nainštalujte z uloženého APK, aby ste obnovili jej funkcie</string>
+    <string name="home_app_info_install_unverified">Morphe nemôže potvrdiť, že ide o verziu, ktorú zaplátal. Opätovne ju zaplátajte alebo nainštalujte uložený APK, aby ste obnovili jej funkcie</string>
     <string name="home_app_info_no_saved_apk">Nie je uložený žiadny súbor APK. Na zaplátanie bude potrebné znova vybrať APK súbor</string>
     <string name="home_version_requires_android">Vyžaduje Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Nepodporované na tomto zariadení</string>
@@ -567,15 +568,15 @@ Pre najlepšie výsledky sa odporúča záplatovať &lt;b&gt;úplný APK&lt;/b&g
     <string name="home_app_info_install_type_root_play_store">Inštalácia cez Root Play Store</string>
     <string name="home_app_info_install_type_shizuku_play_store">Inštalácia cez Shizuku Play Store</string>
     <string name="home_app_info_patch_update_available">Je dostupná aktualizácia záplaty</string>
-    <string name="home_app_info_patch_update_available_description">Je dostupná novšia verzia záplat. Znovu zaplátajte aplikácie aby ste získali najnovšie vylepšenia a opravy.</string>
+    <string name="home_app_info_patch_update_available_description">Pre túto verziu sú k dispozícii novšie záplaty. Opätovne ju zaplátajte, aby ste získali najnovšie opravy</string>
     <string name="home_app_info_app_update_available">Aktualizácia aplikácie je dostupná</string>
-    <string name="home_app_info_app_update_available_description">Zdroje záplat podporujú novejšiu verziu tejto aplikácie. Znovu ju záplatujte, aby ste prešli na túto verziu.</string>
+    <string name="home_app_info_app_update_available_description">Zdroje záplat podporujú novšiu verziu tejto aplikácie. Opätovne ju zaplátajte, aby ste na ňu prešli</string>
     <string name="home_app_info_newest_supported_version">Najnovšia podporovaná</string>
     <string name="home_app_info_version_move">Nainštalovaná %1$s, najnovšia podporovaná %2$s</string>
     <string name="home_app_info_version_restore">Nainštalovaná verzia: %1$s, upravená verzia: %2$s</string>
     <string name="home_app_info_app_deleted_warning">Aplikácia bola odinštalovaná</string>
-    <string name="home_app_info_app_deleted_description">Táto aplikácia bola odinštalovaná mimo Morphe. Znovu ju zaplátajte aby ste obnovili jej funkčnosť</string>
-    <string name="home_app_info_not_patched_description">Nainštalovaná je nezapatchovaná verzia tejto aplikácie. Morphe má stále svoj predchádzajúci záznam o oprave</string>
+    <string name="home_app_info_app_deleted_description">Aplikácia už nie je v tomto zariadení. Opätovne ju zaplátajte, aby ste ju obnovili</string>
+    <string name="home_app_info_not_patched_description">Verzia bez záplat nahradila tú, ktorú Morphe zaplátal. Opätovne ju zaplátajte, aby ste ich obnovili</string>
     <string name="home_app_info_mount_replaced_description">Iná verzia nahradila pripojenú aplikáciu, takže oprava už neplatí. Obnovenie vráti upravenú verziu späť</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play aktualizoval pripojenú aplikáciu, takže oprava už neplatí. Obnovenie vráti upravenú verziu späť. Vypnite pre ňu automatické aktualizácie v Google Play, aby zostala upravená</string>
     <string name="app_links_title">Podporované webové odkazy</string>
@@ -670,6 +671,8 @@ Pre najlepšie výsledky sa odporúča záplatovať &lt;b&gt;úplný APK&lt;/b&g
     <string name="patcher_split_step_finalizing">Finalizujem zlúčené APK</string>
     <string name="patcher_conflict_title">Konflikt balíkov</string>
     <string name="patcher_conflict_subtitle">Musíte odinštalovať existujúcu verziu</string>
+    <string name="patcher_conflict_unremovable_subtitle">Existujúca verzia sa odtiaľ nedá odinštalovať</string>
+    <string name="patcher_conflict_permissions_subtitle">Ostaté aplikácie držia oprávnenia, ktoré táto deklaruje</string>
     <string name="patcher_conflict_hint">Upravená aplikácia používa iný certifikát ako nainštalovaná verzia. Odinštalovaním sa vymažú všetky údaje aplikácie.</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Vytvorené pre %s, takže sa tu nemusí spustiť. Uložte to s cieľom nainštalovať na danom zariadení</string>
@@ -883,7 +886,7 @@ Odinštalovanie trvalo vymaže všetky údaje aplikácie."</string>
     <string name="settings_appearance_greeting_phrases">Pozdravné frázy</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Zobrazuje privítaciu správu</string>
     <string name="settings_appearance_repatch_notice">Upozornenie na opätovné záplatovanie</string>
-    <string name="settings_appearance_repatch_notice_description">Zobrazuje banner, keď je možné znovu opraviť opravené aplikácie</string>
+    <string name="settings_appearance_repatch_notice_description">Zobrazí banner, keď je možné aktualizovať zaplatované aplikácie</string>
     <string name="settings_appearance_more_apps_card">Karta Ďalšie aplikácie</string>
     <string name="settings_appearance_more_apps_card_description">Zobrazí kartu pod aplikáciami, ktorá vedie k záplatám komunity</string>
     <string name="settings_appearance_games_button">Tlačidlo Games</string>
@@ -1112,6 +1115,10 @@ Rozmery obrázka musia byť nasledovné:
     <string name="installer_action_open_shizuku">Otvoriť Shizuku</string>
     <string name="installer_hint_generic">Inštalácia zlyhala. Skúste to znova alebo s iným inštalátorom</string>
     <string name="installer_hint_conflict">Už je nainštalovaná iná aplikácia s týmto názvom balíka. Pred pokračovaním ju odinštalujte</string>
+    <string name="installer_hint_conflict_system">Je nainštalovaná systémová aplikácia s týmto názvom balíka a systémové aplikácie sa nedajú odinštalovať. Upravte ju pod vlastným názvom balíka alebo ju namontujte pomocou rootov</string>
+    <string name="installer_hint_conflict_elsewhere">V inom profile, napríklad v pracovnom profile alebo súkromnom priestore, je nainštalovaná inak podpísaná kopia tejto aplikácie. Môže ísť aj o aplikáciu, ktorá bola odinštalovaná, ale jej údaje boli zachovávané. Ak chcete pokračovať, odstráňte túto kópiu</string>
+    <string name="installer_hint_conflict_permissions">Tieto aplikácie zdieľajú oprávnenia s touto aplikáciou a sú podpísané inak: %s. Odinštalujte ich alebo upravte túto aplikáciu pod vlastným názvom balíka</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Tieto aplikácie zdieľajú povolenia s touto aplikáciou a sú podpísané inak: %s. Niektoré sa odtiaľ nedajú odinštalovať, takže zaplatujte túto aplikáciu pod jej vlastným názvom balíka</string>
     <string name="installer_confirm_notification_title">Potvrďte inštaláciu</string>
     <string name="installer_confirm_notification_text">Ťuknite pre dokončenie inštalácie upravenej aplikácie</string>
     <string name="installer_external_launched">Otvára sa %s...</string>

@@ -58,7 +58,8 @@
     <string name="home_held_back_subtitle">Den ble hoppet over slik at appen kunne starte. Trykk for å se gjennom</string>
     <string name="home_source_updates_title">Patch-oppdateringer tilgjengelig</string>
     <string name="home_source_updates_subtitle">Trykk for å laste dem ned</string>
-    <string name="home_repatch_available_subtitle">Trykk for å legge alle i kø</string>
+    <string name="home_repatch_available_subtitle">Nye patcher eller app-versjoner</string>
+    <string name="home_repatch_available_add_subtitle">Trykk for å legge til i køen</string>
     <string name="home_update_error">Oppdatering mislyktes</string>
     <string name="home_update_error_subtitle">Noe gikk galt under oppdatering av kilder</string>
     <string name="home_updating_sources">Oppdaterer kilder…</string>
@@ -296,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Kunne ikke verifisere signaturen til den installerte appen, så den kan allerede være patchet</string>
     <string name="home_unverified">Uverifisert</string>
     <string name="home_install_verification_pending">Sjekker installasjon…</string>
-    <string name="home_app_info_install_unverified">Morphe kan ikke bekrefte at den installerte appen er bygget den patchet. Repatcher eller installer den på nytt fra den lagrede APK-en for å gjenopprette handlingene.</string>
+    <string name="home_app_info_install_unverified">Morphe kan ikke bekrefte at dette er builden som ble patchet. Patch den på nytt eller installer den lagrede APK-filen på nytt for å få tilbake funksjonene</string>
     <string name="home_app_info_no_saved_apk">Ingen lagret APK. Patching krever at du velger APK-filen på nytt</string>
     <string name="home_version_requires_android">Krever Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Ikke støttes på denne enheten</string>
@@ -567,15 +568,15 @@ For de beste resultatene anbefaler denne appen å patche en &lt;b&gt;full APK-fi
     <string name="home_app_info_install_type_root_play_store">Root-installasjon fra Play Butikk</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Butikk-installasjon</string>
     <string name="home_app_info_patch_update_available">Patch-oppdatering tilgjengelig</string>
-    <string name="home_app_info_patch_update_available_description">En nyere versjon av patcher er tilgjengelig. Patch appen din på nytt for å få de nyeste forbedringene og reparasjonene</string>
+    <string name="home_app_info_patch_update_available_description">Nyere patcher er tilgjengelige for denne versjonen. Patch den på nytt for å få de nyeste rettelsene</string>
     <string name="home_app_info_app_update_available">App-oppdatering tilgjengelig</string>
-    <string name="home_app_info_app_update_available_description">Patch-kildene støtter en nyere versjon av denne appen. Patch den på nytt for å gå over til den versjonen.</string>
+    <string name="home_app_info_app_update_available_description">Patch-kildene støtter en nyere versjon av denne appen. Patch den på nytt for å oppgradere</string>
     <string name="home_app_info_newest_supported_version">Nyeste støttede</string>
     <string name="home_app_info_version_move">Installert %1$s, nyeste støttede %2$s</string>
     <string name="home_app_info_version_restore">Installert %1$s, patchet %2$s</string>
     <string name="home_app_info_app_deleted_warning">Appen ble avinstallert</string>
-    <string name="home_app_info_app_deleted_description">Denne appen ble avinstallert utenfor Morphe. Patch den på nytt for å gjenopprette funksjonaliteten</string>
-    <string name="home_app_info_not_patched_description">En uoppdatert versjon av denne appen er installert. Morphe har fortsatt sin tidligere patchregistrering</string>
+    <string name="home_app_info_app_deleted_description">Appen er ikke lenger på denne enheten. Patch den på nytt for å få den tilbake</string>
+    <string name="home_app_info_not_patched_description">En versjon uten patcher har erstattet den Morphe patchet. Patch den på nytt for å få dem tilbake</string>
     <string name="home_app_info_mount_replaced_description">En annen versjon erstattet den monterte appen, så patchen gjelder ikke lenger. Gjenoppretting setter den patchede versjonen tilbake</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play oppdaterte den monterte appen, så patchen gjelder ikke lenger. Gjenoppretting setter den patchede versjonen tilbake. Slå av automatisk oppdatering for den i Google Play for å holde den patchet</string>
     <string name="app_links_title">Støttede nettlenker</string>
@@ -670,6 +671,8 @@ For de beste resultatene anbefaler denne appen å patche en &lt;b&gt;full APK-fi
     <string name="patcher_split_step_finalizing">Fullfører sammenslått APK</string>
     <string name="patcher_conflict_title">Pakkekonflikt</string>
     <string name="patcher_conflict_subtitle">Du må avinstallere den eksisterende versjonen</string>
+    <string name="patcher_conflict_unremovable_subtitle">Den eksisterende versjonen kan ikke avinstalleres herfra</string>
+    <string name="patcher_conflict_permissions_subtitle">Andre apper innehar tillatelsene den deklarerer</string>
     <string name="patcher_conflict_hint">Den patchede appen bruker et annet sertifikat enn den installerte versjonen. Avinstallering vil slette alle appdata</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Bygget for %s, så det starter kanskje ikke her. Lagre det for å installere på den enheten</string>
@@ -883,7 +886,7 @@ Avinstallering vil permanent slette alle appdata"</string>
     <string name="settings_appearance_greeting_phrases">Hilsenfraser</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Viser en hilsen</string>
     <string name="settings_appearance_repatch_notice">Varsel om å lappe på nytt</string>
-    <string name="settings_appearance_repatch_notice_description">Viser en banner når patched apper kan patches på nytt</string>
+    <string name="settings_appearance_repatch_notice_description">Viser et banner når patchede apper kan oppdateres</string>
     <string name="settings_appearance_more_apps_card">Flere apper-kort</string>
     <string name="settings_appearance_more_apps_card_description">Viser et kort under appene som fører til fellesskapspatcher</string>
     <string name="settings_appearance_games_button">Spillknapp</string>
@@ -1112,6 +1115,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Åpne Shizuku</string>
     <string name="installer_hint_generic">Installeringen mislyktes. Prøv igjen eller bytt til et annet installasjonsprogram</string>
     <string name="installer_hint_conflict">En annen app med dette pakkenavnet er allerede installert. Avinstaller den før du fortsetter</string>
+    <string name="installer_hint_conflict_system">En systemapp med dette pakkenavnet er installert, og systemapper kan ikke avinstalleres. Patch den under et eget pakkenavn, eller monter den med root</string>
+    <string name="installer_hint_conflict_elsewhere">En kopi av denne appen med en annen signatur er installert i en annen profil, som en arbeidsprofil eller et privat område. Det kan også være en app som er avinstallert, men hvor dataene er beholdt. Fjern den kopien for å fortsette</string>
+    <string name="installer_hint_conflict_permissions">Disse appene deler tillatelser med denne appen og er signert annerledes: %s. Avinstaller dem, eller patch denne appen under et eget pakkenavn</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Disse appene deler tillatelser med denne appen og er signert forskjellig: %s. Noen kan ikke avinstalleres herfra, så patch denne appen under et eget pakkenavn</string>
     <string name="installer_confirm_notification_title">Bekreft installasjonen</string>
     <string name="installer_confirm_notification_text">Trykk for å fullføre installasjonen av den patchede appen</string>
     <string name="installer_external_launched">Åpner %s…</string>
