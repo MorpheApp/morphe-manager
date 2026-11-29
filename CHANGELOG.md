@@ -1,3 +1,16 @@
+## [2.9.0-dev.6](https://github.com/MorpheApp/morphe-manager/compare/v2.9.0-dev.5...v2.9.0-dev.6) (2026-11-29)
+
+### Features
+
+* Tell app update and queue alerts apart on the home screen ([b9c4734](https://github.com/MorpheApp/morphe-manager/commit/b9c47347312cc3e7338d5fe97e5b46ac4a43a9ab))
+
+### Bug Fixes
+
+* Compare an install only with versions of its own build ([a976bc0](https://github.com/MorpheApp/morphe-manager/commit/a976bc09ceee49885bf6cd1e0ef6108ee8329b57))
+* Name the same device build in the helper request and web search ([86b30b4](https://github.com/MorpheApp/morphe-manager/commit/86b30b4237b263a20d3d5bea7221d237a49686de))
+* Reword the app info messages about patch and install state ([4d91362](https://github.com/MorpheApp/morphe-manager/commit/4d91362224cc819b01acc3437b821bc21d42373d))
+* Tell download helpers the form factor, build code, min SDK, app color and search link ([6661169](https://github.com/MorpheApp/morphe-manager/commit/66611693ecb99293de009f5ee8ee2b897094bd2b))
+
 ## [2.9.0-dev.5](https://github.com/MorpheApp/morphe-manager/compare/v2.9.0-dev.4...v2.9.0-dev.5) (2026-11-28)
 
 ### Bug Fixes
