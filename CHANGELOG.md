@@ -1,3 +1,14 @@
+## [2.9.0-dev.8](https://github.com/MorpheApp/morphe-manager/compare/v2.9.0-dev.7...v2.9.0-dev.8) (2026-11-29)
+
+### Features
+
+* Say why batch patching cannot fetch an APK for an app ([8a91df6](https://github.com/MorpheApp/morphe-manager/commit/8a91df6ef3fdf9368807aa46ec82a8bef50693fd))
+
+### Bug Fixes
+
+* Draw the plain patching progress bar in the app's color ([a883fe7](https://github.com/MorpheApp/morphe-manager/commit/a883fe797f44afa40649c32b884312f8024db931))
+* Keep saved patch selections when sources or patches go away ([d421900](https://github.com/MorpheApp/morphe-manager/commit/d421900b0b842cbf452659d77f3c951f9621be6a))
+
 ## [2.9.0-dev.7](https://github.com/MorpheApp/morphe-manager/compare/v2.9.0-dev.6...v2.9.0-dev.7) (2026-11-29)
 
 ### Bug Fixes
