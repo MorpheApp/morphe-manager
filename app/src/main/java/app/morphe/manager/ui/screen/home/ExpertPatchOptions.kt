@@ -125,10 +125,9 @@ internal fun resolveOptionKind(option: Option<*>, value: Any?): OptionKind {
                 option.description.contains("file path", ignoreCase = true) -> OptionKind.FilePath
 
         // Path/folder string without presets: folder picker + optional creator buttons
-        isString && option.key != "customName" && (
+        isString && (
                 option.key.contains("icon",   ignoreCase = true) ||
                         option.key.contains("header", ignoreCase = true) ||
-                        option.key.contains("custom", ignoreCase = true) ||
                         option.description.contains("folder",    ignoreCase = true) ||
                         option.description.contains("image",     ignoreCase = true) ||
                         option.description.contains("mipmap",    ignoreCase = true) ||
