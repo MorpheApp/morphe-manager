@@ -9,6 +9,8 @@
     <string name="home_app_status_newer_patches">新补丁</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">电视</string>
+    <!-- Named beside the other marks when one app has a build for a phone and for another device -->
+    <string name="form_factor_mobile">手机</string>
     <string name="form_factor_automotive">汽车</string>
     <string name="home_no_patches_available">没有可用的补丁</string>
     <string name="home_app_hide_title">隐藏此应用？</string>
@@ -56,7 +58,8 @@
     <string name="home_held_back_subtitle">它已被跳过，以便应用能够启动。点按以查看</string>
     <string name="home_source_updates_title">补丁更新可用</string>
     <string name="home_source_updates_subtitle">点击下载</string>
-    <string name="home_repatch_available_subtitle">点击以全部排队</string>
+    <string name="home_repatch_available_subtitle">新的补丁或应用版本</string>
+    <string name="home_repatch_available_add_subtitle">点击以添加到队列</string>
     <string name="home_update_error">更新失败</string>
     <string name="home_update_error_subtitle">更新源时发生错误</string>
     <string name="home_updating_sources">正在更新源…</string>
@@ -294,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">无法验证已安装应用的签名，因此该应用可能已被修补</string>
     <string name="home_unverified">未验证</string>
     <string name="home_install_verification_pending">正在检查安装...</string>
-    <string name="home_app_info_install_unverified">Morphe 无法确认已安装的应用是它修补的构建版本。请从保存的 APK 重新修补或重新安装以恢复其操作。</string>
+    <string name="home_app_info_install_unverified">Morphe 无法确认这是其修补过的版本。请再次修补或重新安装保存的 APK 以恢复其功能</string>
     <string name="home_app_info_no_saved_apk">没有已保存的 APK 文件, 需要重新选择 APK 文件进行修补</string>
     <string name="home_version_requires_android">需要 Android %s+。</string>
     <string name="home_apk_no_compatible_versions_title">不支持此设备</string>
@@ -359,6 +362,10 @@
     <string name="expert_mode_recommended">推荐的补丁</string>
     <string name="expert_mode_reset_to_default_done">已应用推荐补丁</string>
     <string name="expert_mode_selected_count">已从%2$s中选择%1$s项</string>
+    <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
+    <string name="expert_mode_form_factor">适用于 %s 版本</string>
+    <!-- The same for the phone build, named as a common noun rather than by its mark -->
+    <string name="expert_mode_form_factor_mobile">适用于手机版本</string>
     <string name="expert_mode_saved_selection">已保存的选项</string>
     <string name="expert_mode_restore_saved_done">已保存的选择已恢复</string>
     <string name="expert_mode_copy_from_bundle_no_patches">此包中没有匹配的补丁</string>
@@ -377,6 +384,11 @@
     <string name="home_invalid_signature_title">未经验证的 APK</string>
     <string name="home_invalid_signature_message">您选择的 APK，对于 &lt;b&gt;%s&lt;/b&gt;，签名证书不匹配。它可能已被修改或来自不受信任的来源</string>
     <string name="home_invalid_signature_badge">此 APK 可能不是原始版本</string>
+    <string name="home_invalid_signature_broken_message">您为 &lt;b&gt;%s&lt;/b&gt; 选择的 APK 签名检查失败。该文件可能已损坏或尚未完全下载，请重新下载或选择另一个文件</string>
+    <string name="home_invalid_signature_broken_badge">此 APK 可能已损坏或不完整</string>
+    <string name="home_invalid_signature_expected">预期证书</string>
+    <string name="home_invalid_signature_actual">APK 证书</string>
+    <string name="home_invalid_signature_none">无效签名</string>
     <string name="home_split_apk_warning_title">检测到拆分 APK</string>
     <string name="home_split_apk_warning_message">"此文件是 APK 捆绑包
 (&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;).
@@ -484,7 +496,8 @@
     <string name="batch_patch_preparing_next">正在准备下一个应用…</string>
     <string name="batch_patch_progress_counter">正在修补 %2$s 个中的 %1$s 个</string>
     <string name="batch_patch_summary">%1$s 已修补，%2$s 个失败，%3$s 个已跳过</string>
-    <string name="batch_patch_saved_hint">已修补的应用程序已保存。现在安装它们，或稍后从设置中的已修补 APK 列表中安装</string>
+    <string name="batch_patch_saved_hint">已保存修补后的 APK。现在安装或稍后从主屏幕安装</string>
+    <string name="batch_patch_not_kept_hint">修补后的 APK 不会被保留。请在关闭此屏幕前安装或导出</string>
     <string name="batch_patch_multiple_sources">某些应用程序将来自多个来源的补丁组合在一起，这可能会导致冲突</string>
     <string name="batch_patch_needs_apk">没有可用的 APK，请附加一个文件</string>
     <string name="batch_patch_wrong_package">附加的文件属于 %s</string>
@@ -499,22 +512,26 @@
     <string name="batch_patch_apk_selected">已选择APK</string>
     <string name="batch_patch_auto_download_stopped">自动下载 APK 已停止</string>
     <string name="batch_patch_auto_download_stop">停止下载</string>
-    <string name="batch_patch_auto_download_kept">下载的 APK 无法使用，因此保留上一个版本</string>
+    <string name="batch_patch_auto_download_kept">为 %s 下载的 APK 无法使用，因此保留了之前的版本</string>
+    <string name="batch_patch_auto_skip_unverifiable">未自动下载，因为下载的 APK 无法与应用的签名进行校验</string>
+    <string name="batch_patch_auto_skip_ignored">未自动下载，因为该版本被忽略</string>
+    <string name="batch_patch_auto_skip_stock_newer">未自动下载，因为挂载需要支持版本的原版应用，而已安装的版本较新</string>
+    <string name="batch_patch_auto_skip_install_newer">未自动下载，因为该设备上已修补的应用版本较新，Android 无法在其上安装旧版本</string>
     <string name="batch_patch_edit_patches">选择补丁</string>
     <string name="batch_patch_state_no_apk">没有 APK</string>
     <string name="batch_patch_state_no_patches">没有补丁</string>
     <string name="batch_patch_state_no_selection">未选择任何项</string>
     <string name="batch_patch_no_selection">未选择任何可用补丁</string>
     <string name="batch_patch_policy_install">完成时安装</string>
-    <string name="batch_patch_policy_install_description">队列完成后立即安装每个已修补的应用程序。关闭后，APK 将保留以供以后使用</string>
+    <string name="batch_patch_policy_install_description">队列完成后安装每个修补后的应用。关闭则将 APK 保留在本屏幕上</string>
     <string name="batch_patch_policy_mount">完成后挂载</string>
-    <string name="batch_patch_policy_mount_description">队列完成后挂载每个已修补的应用。关闭则保留 APK 以备后用</string>
+    <string name="batch_patch_policy_mount_description">队列完成后挂载每个修补后的应用。关闭则将 APK 保留在本屏幕上</string>
     <string name="batch_patch_policy_install_mount">完成后安装或挂载</string>
-    <string name="batch_patch_policy_install_mount_description">队列完成后，将安装或挂载每个已修补的应用。关闭则保留 APK 以供稍后使用。</string>
+    <string name="batch_patch_policy_install_mount_description">队列完成后安装或挂载每个经过补丁的应用。关闭后 APK 将保留在此屏幕上</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">开始</string>
     <string name="batch_patch_stop_title">停止批量修补？</string>
-    <string name="batch_patch_stop_description">正在修补的应用以及所有排队等待的操作都将被取消</string>
+    <string name="batch_patch_stop_description">当前应用及队列中的其余部分将被取消</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">全部安装</string>
     <string name="batch_patch_install_failed">安装失败</string>
@@ -525,7 +542,7 @@
     <string name="batch_queue_clear_title">是否清空队列？</string>
     <string name="batch_queue_clear_description">所有应用将从队列中移除</string>
     <string name="batch_queue_keep_title">保留队列？</string>
-    <string name="batch_queue_keep_description">已排队的应用将在主屏幕上等待稍后启动</string>
+    <string name="batch_queue_keep_description">队列将在主屏幕上等待，直到您启动它</string>
     <string name="batch_queue_keep">保留</string>
     <string name="shortcut_repatch_short">重新修补</string>
     <string name="shortcut_repatch_long">重新修补过时的应用程序</string>
@@ -555,15 +572,15 @@
     <string name="home_app_info_install_type_root_play_store">Root Play商店安装</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play商店安装</string>
     <string name="home_app_info_patch_update_available">有可用的补丁更新</string>
-    <string name="home_app_info_patch_update_available_description">有新的修补版本可用。重新修补您的应用以获取最新改进和修复</string>
+    <string name="home_app_info_patch_update_available_description">该版本有更新的修补程序。请再次修补以获取最新的修复</string>
     <string name="home_app_info_app_update_available">应用更新可用</string>
-    <string name="home_app_info_app_update_available_description">补丁源支持此应用的更新版本。重新打补丁即可更新到该版本。</string>
+    <string name="home_app_info_app_update_available_description">修补源支持该应用的更新版本。请再次修补以进行升级</string>
     <string name="home_app_info_newest_supported_version">最新支持的版本</string>
     <string name="home_app_info_version_move">已安装 %1$s，最新支持的版本为 %2$s</string>
     <string name="home_app_info_version_restore">已安装 %1$s，已修补 %2$s</string>
     <string name="home_app_info_app_deleted_warning">应用已卸载</string>
-    <string name="home_app_info_app_deleted_description">此应用已在 Morphe 外卸载。重新安装以恢复功能</string>
-    <string name="home_app_info_not_patched_description">此应用安装的是未修补版本。Morphe仍保留其先前的补丁记录。</string>
+    <string name="home_app_info_app_deleted_description">该应用已不在本设备上。请再次修补以将其恢复</string>
+    <string name="home_app_info_not_patched_description">一个未经修补的版本替换了 Morphe 修补过的版本。请再次修补以恢复它们</string>
     <string name="home_app_info_mount_replaced_description">另一个版本替换了已挂载的应用，因此补丁不再生效。恢复会将已修补的版本还原</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play 更新了已挂载的应用，因此补丁不再生效。恢复会将已修补的版本还原。在 Google Play 中关闭该应用的自动更新，以保持其已修补状态</string>
     <string name="app_links_title">支持的网页链接</string>
@@ -658,7 +675,11 @@
     <string name="patcher_split_step_finalizing">正在完成合并后的 APK</string>
     <string name="patcher_conflict_title">包冲突</string>
     <string name="patcher_conflict_subtitle">您需要卸载现有版本</string>
+    <string name="patcher_conflict_unremovable_subtitle">无法在此卸载现有版本</string>
+    <string name="patcher_conflict_permissions_subtitle">其他应用持有其声明的权限</string>
     <string name="patcher_conflict_hint">修补后的应用使用的证书与已安装版本不同。卸载将清除所有应用数据</string>
+    <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
+    <string name="patcher_built_for_other_device">该版本为 %s 构建，因此可能无法在此处启动。请将其保存并在该设备上安装</string>
     <string name="patcher_installed_conflict_title">需要卸载</string>
     <string name="patcher_installed_conflict_body">"Morphe 使用自己的证书对已打补丁的应用进行签名，该证书与原始证书不同。Android 要求在安装已打补丁的应用之前，移除现有版本。
 
@@ -754,7 +775,7 @@
     <string name="plugin_activity_dialog_body">需要用户交互才能继续使用此插件</string>
     <string name="patcher_process_killed_message">系统在修补程序完成之前停止，通常是为了释放内存。关闭其他应用并重试</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">Morphe 在补丁更新完成前已关闭，因此没有任何内容被更新。请重试</string>
+    <string name="patcher_interrupted_message">Morphe 在补丁完成前被关闭。请重试</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">补丁程序在完成前崩溃。如果再次发生，请关闭 %1$s 并附带日志报告问题</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -863,14 +884,17 @@
     <string name="settings_appearance_translations_info_title">某些语言的翻译可能缺失或不完整</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">界面缩放</string>
-    <!-- Settings - Appearance Tab - Home Screen Section -->
+    <!-- Settings - Appearance Tab - Screens Section -->
     <string name="settings_appearance_home_screen">主屏幕</string>
+    <string name="settings_appearance_screens">屏幕</string>
     <string name="settings_appearance_greeting_phrases">问候语</string>
     <string name="settings_appearance_greeting_phrases_subtitle">显示问候语</string>
     <string name="settings_appearance_repatch_notice">重新打补丁通知</string>
-    <string name="settings_appearance_repatch_notice_description">当已修补的应用可重新修补时显示横幅通知</string>
+    <string name="settings_appearance_repatch_notice_description">当已打补丁的应用可以更新时显示横幅</string>
     <string name="settings_appearance_more_apps_card">更多应用卡片</string>
     <string name="settings_appearance_more_apps_card_description">在应用下方显示一个指向社区补丁的卡片</string>
+    <string name="settings_appearance_games_button">游戏按钮</string>
+    <string name="settings_appearance_games_button_description">在补丁更新期间和结果界面显示一个进入小游戏的按钮</string>
     <string name="settings_appearance_app_card_colors">卡片颜色</string>
     <string name="settings_appearance_app_card_colors_default">默认</string>
     <string name="settings_appearance_app_card_colors_default_description">为每个应用和来源赋予专属颜色</string>
@@ -1095,6 +1119,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">打开 Shizuku</string>
     <string name="installer_hint_generic">安装失败。请重试或切换到其他安装程序</string>
     <string name="installer_hint_conflict">已安装具有相同包名的其他应用。请在继续之前卸载它</string>
+    <string name="installer_hint_conflict_system">已安装具有此包名的系统应用，且系统应用无法卸载。请在自定义包名下对其进行修补，或使用 root 权限挂载</string>
+    <string name="installer_hint_conflict_elsewhere">在另一个配置文件（如工作配置文件或私密空间）中安装了签名不同的此应用副本。也可能是卸载后保留了数据的副本。请删除该副本以继续</string>
+    <string name="installer_hint_conflict_permissions">这些应用与此应用共享权限且签名不同：%s。请卸载它们，或在自定义包名下修补此应用</string>
+    <string name="installer_hint_conflict_permissions_unremovable">这些应用与本应用共享权限但签名不同：%s。其中部分应用无法在此卸载，请尝试使用独立的包名对本应用进行补丁</string>
     <string name="installer_confirm_notification_title">确认安装</string>
     <string name="installer_confirm_notification_text">点按以完成安装修补后的应用</string>
     <string name="installer_external_launched">正在打开 %s…</string>
@@ -1241,7 +1269,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_apks_delete_all_confirm">这将永久删除此处显示的已保存 APK 文件</string>
     <string name="settings_system_apks_delete_selected_title">删除选中的 APK？</string>
     <string name="settings_system_apks_delete_selected_confirm">这将永久删除选中的 APK 文件</string>
-    <string name="settings_system_apks_deleted_all">已成功删除 APK</string>
+    <string name="settings_system_apks_deleted_all">APK 已删除</string>
     <string name="settings_system_apks_delete_failed">一些 APK 安装包无法被删除</string>
     <string name="settings_system_apks_export_zip_success">已导出的 APK</string>
     <string name="settings_system_apks_export_zip_failed">导出选定的 APK 失败</string>
@@ -1264,8 +1292,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_storage_temporary_title">临时文件</string>
     <string name="settings_system_storage_temporary_description">在补丁过程中创建的工作文件</string>
     <string name="settings_system_storage_clear_all">清除所有缓存</string>
-    <string name="settings_system_storage_clear_all_description">一次性释放所有可回收的缓存空间</string>
-    <string name="settings_system_storage_clear_all_confirm">这将清除缓存的网络响应、已暂存的安装程序副本和临时文件。原始 APK 和已修补的 APK 将被保留</string>
+    <string name="settings_system_storage_clear_all_description">上方列出的所有缓存</string>
+    <string name="settings_system_storage_clear_all_confirm">上方的所有缓存将被清除。原始和补丁后的 APK 将被保留</string>
     <string name="settings_system_storage_cleared">已释放 %s</string>
     <string name="settings_system_storage_patch_running_warning">正在运行补丁并使用这些文件。现在清除它们将导致失败</string>
     <string name="settings_system_storage_clear_anyway">无论如何都要清除</string>
@@ -1273,14 +1301,14 @@ morphe_header_custom_dark.png
     <string name="settings_system_storage_open_app_info_title">打开 Android 应用存储空间</string>
     <string name="settings_system_storage_open_app_info_description">通过系统设置管理或清除所有 Morphe 数据</string>
     <string name="settings_system_save_original_apks_title">保留原始APK</string>
-    <string name="settings_system_save_original_apks_description">保存修改前APK，以便在无需再次选择文件的情况下重复修补</string>
+    <string name="settings_system_save_original_apks_description">重新打补丁时重复使用原始 APK，无需再次选择文件</string>
     <string name="settings_system_save_patched_apks_title">保留已修补的APK</string>
-    <string name="settings_system_save_patched_apks_description">保存已修补APK的副本，以便以后导出或从管理器重新安装</string>
+    <string name="settings_system_save_patched_apks_description">保留一份副本以供以后导出或重新安装</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">已修补 APK</string>
     <string name="settings_system_patched_apks_empty">尚未保存任何已修补 APK</string>
     <string name="settings_system_patched_apks_delete_title">是否要删除已保存的修补 APK？</string>
-    <string name="settings_system_patched_apks_deleted">已成功删除修补 APK</string>
+    <string name="settings_system_patched_apks_deleted">已删除已打补丁的 APK</string>
     <string name="settings_system_patched_apks_delete_all_title">删除所有已修补的 APK？</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">原始 APK</string>

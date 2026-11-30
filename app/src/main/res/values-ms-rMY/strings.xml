@@ -9,6 +9,8 @@
     <string name="home_app_status_newer_patches">Tampalan baharu</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
+    <!-- Named beside the other marks when one app has a build for a phone and for another device -->
+    <string name="form_factor_mobile">Telefon</string>
     <string name="form_factor_automotive">Automotif</string>
     <string name="home_no_patches_available">Tiada tampalan tersedia</string>
     <string name="home_app_hide_title">Sorokkan aplikasi ini?</string>
@@ -56,7 +58,8 @@
     <string name="home_held_back_subtitle">Ia dilangkau supaya aplikasi boleh dimulakan. Ketuk untuk menyemak</string>
     <string name="home_source_updates_title">Kemas kini tampalan tersedia</string>
     <string name="home_source_updates_subtitle">Ketik untuk memuat turunnya</string>
-    <string name="home_repatch_available_subtitle">Ketuk untuk memasukkan kesemuanya dalam baris gilir</string>
+    <string name="home_repatch_available_subtitle">Tampalan baharu atau versi aplikasi</string>
+    <string name="home_repatch_available_add_subtitle">Ketik untuk tambah ke dalam giliran</string>
     <string name="home_update_error">Kemas kini gagal</string>
     <string name="home_update_error_subtitle">Sesuatu tidak kena semasa mengemas kini sumber</string>
     <string name="home_updating_sources">Kemas kini sumber-sumber… </string>
@@ -294,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Tidak dapat mengesahkan tandatangan aplikasi yang dipasang, jadi ia mungkin sudah ditampal</string>
     <string name="home_unverified">Tidak disahkan</string>
     <string name="home_install_verification_pending">Menyemak pemasangan…</string>
-    <string name="home_app_info_install_unverified">Morphe tidak dapat mengesahkan bahawa aplikasi yang dipasang ialah binaan yang ditampal. Tampal semula atau pasang semula daripada APK yang disimpan untuk memulihkan tindakannya</string>
+    <string name="home_app_info_install_unverified">Morphe tidak dapat mengesahkan bahawa ini adalah binaan yang telah ditampal. Tampal semula atau pasang semula APK yang disimpan untuk mengembalikan tindakannya</string>
     <string name="home_app_info_no_saved_apk">Tiada APK tersimpan. Tampalan akan memerlukan fail APK yang dipilih semula</string>
     <string name="home_version_requires_android">Memerlukan Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Tidak disokong pada peranti ini</string>
@@ -359,6 +362,10 @@ Pilih dari mana untuk mengambil APK tersebut"</string>
     <string name="expert_mode_recommended">Tampalan yang disyorkan</string>
     <string name="expert_mode_reset_to_default_done">Tampalan disyorkan digunakan</string>
     <string name="expert_mode_selected_count">%1$s daripada %2$s dipilih</string>
+    <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
+    <string name="expert_mode_form_factor">Untuk binaan %s</string>
+    <!-- The same for the phone build, named as a common noun rather than by its mark -->
+    <string name="expert_mode_form_factor_mobile">Untuk binaan telefon</string>
     <string name="expert_mode_saved_selection">Pemilihan yang disimpan</string>
     <string name="expert_mode_restore_saved_done">Pemilihan yang disimpan telah dipulihkan</string>
     <string name="expert_mode_copy_from_bundle_no_patches">Tiada tampalan sepadan dalam bundle ini</string>
@@ -377,6 +384,11 @@ Pilih dari mana untuk mengambil APK tersebut"</string>
     <string name="home_invalid_signature_title">APK tidak terverifikasi</string>
     <string name="home_invalid_signature_message">APK yang anda pilih untuk &lt;b&gt;%s&lt;/b&gt; mempunyai tanda tangan yang tidak sama dengan sertifikasi tanda tangan. Ia berkemungkinan telah di ubah suai atau dari sumber tidak boleh dipercayai</string>
     <string name="home_invalid_signature_badge">APK ini berkemungkinan adalah bukan yang asli</string>
+    <string name="home_invalid_signature_broken_message">APK yang anda pilih untuk &lt;b&gt;%s&lt;/b&gt; gagal pemeriksaan tandatangannya. Ia mungkin rosak atau belum dimuat turun sepenuhnya, jadi muat turun semula atau pilih fail lain</string>
+    <string name="home_invalid_signature_broken_badge">APK ini mungkin rosak atau tidak lengkap</string>
+    <string name="home_invalid_signature_expected">Sijil yang dijangkakan</string>
+    <string name="home_invalid_signature_actual">Sijil APK</string>
+    <string name="home_invalid_signature_none">Tiada tandatangan sah</string>
     <string name="home_split_apk_warning_title">APK terpisah dikesan</string>
     <string name="home_split_apk_warning_message">"Ini ialah bundle APK
 (&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;).
@@ -485,7 +497,8 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="batch_patch_preparing_next">Menyediakan aplikasi seterusnya…</string>
     <string name="batch_patch_progress_counter">Menampal %1$s daripada %2$s</string>
     <string name="batch_patch_summary">%1$s ditampal, %2$s gagal, %3$s dilangkau</string>
-    <string name="batch_patch_saved_hint">Aplikasi bertampal disimpan. Pasang sekarang, atau kemudian daripada senarai APK bertampal dalam tetapan</string>
+    <string name="batch_patch_saved_hint">APK yang telah ditampal telah disimpan. Pasang sekarang atau kemudian dari skrin utama</string>
+    <string name="batch_patch_not_kept_hint">APK yang telah ditampal tidak disimpan. Pasang atau eksport sebelum menutup skrin ini</string>
     <string name="batch_patch_multiple_sources">Sesetengah aplikasi menggabungkan tampalan daripada lebih daripada satu sumber, yang boleh menyebabkan konflik</string>
     <string name="batch_patch_needs_apk">Tiada APK tersedia, lampirkan fail</string>
     <string name="batch_patch_wrong_package">Fail yang dilampirkan kepunyaan %s</string>
@@ -500,22 +513,26 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="batch_patch_apk_selected">APK dipilih</string>
     <string name="batch_patch_auto_download_stopped">Muat turun APK automatik dihentikan</string>
     <string name="batch_patch_auto_download_stop">Hentikan muat turun</string>
-    <string name="batch_patch_auto_download_kept">APK yang dimuat turun tidak dapat digunakan, jadi APK sebelumnya dikekalkan</string>
+    <string name="batch_patch_auto_download_kept">APK yang dimuat turun untuk %s tidak dapat digunakan, jadi APK sebelumnya dikekalkan</string>
+    <string name="batch_patch_auto_skip_unverifiable">Tidak dimuat turun secara automatik, kerana APK yang dimuat turun tidak dapat disemak dengan tandatangan apl</string>
+    <string name="batch_patch_auto_skip_ignored">Tidak dimuat turun secara automatik, kerana versi ini diabaikan</string>
+    <string name="batch_patch_auto_skip_stock_newer">Tidak dimuat turun secara automatik, kerana pemasangan memerlukan apl stok pada versi yang disokong dan versi yang dipasang adalah lebih baharu</string>
+    <string name="batch_patch_auto_skip_install_newer">Tidak dimuat turun secara automatik, kerana apl yang ditampal pada peranti ini adalah lebih baharu dan Android tidak boleh memasang versi yang lebih lama di atasnya</string>
     <string name="batch_patch_edit_patches">Pilih tampalan</string>
     <string name="batch_patch_state_no_apk">Tiada APK</string>
     <string name="batch_patch_state_no_patches">Tiada tampalan</string>
     <string name="batch_patch_state_no_selection">Tiada yang dipilih</string>
     <string name="batch_patch_no_selection">Tiada satu pun tampalan yang tersedia dipilih</string>
     <string name="batch_patch_policy_install">Pasang apabila selesai</string>
-    <string name="batch_patch_policy_install_description">Memasang setiap aplikasi bertampal sejurus selepas baris gilir selesai. Mati menyimpan APK untuk kemudian</string>
+    <string name="batch_patch_policy_install_description">Pasang setiap aplikasi yang telah ditampal sebaik sahaja giliran selesai. Jika dimatikan, APK akan kekal di skrin ini</string>
     <string name="batch_patch_policy_mount">Mount apabila selesai</string>
-    <string name="batch_patch_policy_mount_description">Pasang setiap aplikasi yang telah ditampal sebaik sahaja giliran selesai. Jika dimatikan, APK disimpan untuk kemudian hari</string>
+    <string name="batch_patch_policy_mount_description">Pasang setiap aplikasi yang telah ditampal sebaik sahaja giliran selesai. Jika dimatikan, APK akan kekal di skrin ini</string>
     <string name="batch_patch_policy_install_mount">Pasang atau lekapkan apabila selesai</string>
-    <string name="batch_patch_policy_install_mount_description">Memasang atau melekapkan setiap aplikasi yang telah ditampal sebaik sahaja giliran selesai. Jika dimatikan, APK disimpan untuk kemudian hari</string>
+    <string name="batch_patch_policy_install_mount_description">Memasang atau melekapkan setiap aplikasi yang telah ditampal sebaik sahaja giliran selesai. Jika dimatikan, APK ditinggalkan pada skrin ini</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">Mula</string>
     <string name="batch_patch_stop_title">Hentikan tampalan kelompok?</string>
-    <string name="batch_patch_stop_description">Aplikasi yang sedang dipatch sekarang dan semua yang masih dalam giliran akan dibatalkan</string>
+    <string name="batch_patch_stop_description">Aplikasi semasa dan baki giliran akan dibatalkan</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">Pasang semua</string>
     <string name="batch_patch_install_failed">Pemasangan gagal</string>
@@ -526,7 +543,7 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="batch_queue_clear_title">Kosongkan giliran?</string>
     <string name="batch_queue_clear_description">Semua aplikasi akan dialih keluar daripada giliran</string>
     <string name="batch_queue_keep_title">Kekalkan baris gilir?</string>
-    <string name="batch_queue_keep_description">Aplikasi yang dalam baris gilir akan menunggu di skrin utama untuk dimulakan kemudian</string>
+    <string name="batch_queue_keep_description">Giliran menunggu di skrin utama sehingga anda memulakannya</string>
     <string name="batch_queue_keep">Kekalkan</string>
     <string name="shortcut_repatch_short">Tampal semula</string>
     <string name="shortcut_repatch_long">Tampal semula aplikasi lapuk</string>
@@ -556,15 +573,15 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="home_app_info_install_type_root_play_store">Pasang Play Store root</string>
     <string name="home_app_info_install_type_shizuku_play_store">Pasang Play Store Shizuku</string>
     <string name="home_app_info_patch_update_available">Kemas kini tampalan tersedia</string>
-    <string name="home_app_info_patch_update_available_description">Versi patch yang lebih baru tersedia. Repatch aplikasi anda untuk mendapatkan penambahbaikan dan pembaikan terkini</string>
+    <string name="home_app_info_patch_update_available_description">Tampalan yang lebih baharu telah tersedia untuk versi ini. Tampal semula untuk mendapatkan pembetulan terkini</string>
     <string name="home_app_info_app_update_available">Kemas kini aplikasi tersedia</string>
-    <string name="home_app_info_app_update_available_description">Sumber tampalan menyokong versi lebih baharu aplikasi ini. Tampal semula untuk bergerak ke versi tersebut</string>
+    <string name="home_app_info_app_update_available_description">Sumber tampalan menyokong versi aplikasi yang lebih baharu. Tampal semula untuk beralih kepadanya</string>
     <string name="home_app_info_newest_supported_version">Disokong terbaharu</string>
     <string name="home_app_info_version_move">Dipasang %1$s, disokong terbaharu %2$s</string>
     <string name="home_app_info_version_restore">Dipasang %1$s, ditampal %2$s</string>
     <string name="home_app_info_app_deleted_warning">Aplikasi telah dinyahpasangkan</string>
-    <string name="home_app_info_app_deleted_description">Aplikasi ini telah dinyahpasangkan di luar Morphe. Kembalikan ia untuk memulihkan fungsi</string>
-    <string name="home_app_info_not_patched_description">Versi tanpa tampalan aplikasi ini dipasang. Morphe masih mempunyai rekod tampalan sebelumnya</string>
+    <string name="home_app_info_app_deleted_description">Aplikasi tidak lagi berada pada peranti ini. Tampal semula untuk mengembalikannya</string>
+    <string name="home_app_info_not_patched_description">Versi tanpa tampalan telah menggantikan versi yang ditampal oleh Morphe. Tampal semula untuk mengembalikannya</string>
     <string name="home_app_info_mount_replaced_description">Versi lain telah menggantikan aplikasi yang dipasang, jadi tampalan tidak lagi terpakai. Pulihkan akan mengembalikan versi yang ditampal</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Matikan kemas kini automatik untuk aplikasi tersebut di Google Play untuk mengekalkannya ditampal</string>
     <string name="app_links_title">Pautan web disokong</string>
@@ -659,7 +676,11 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="patcher_split_step_finalizing">Menyiapkan APK gabungan</string>
     <string name="patcher_conflict_title">Konflik pakej</string>
     <string name="patcher_conflict_subtitle">Anda perlu menyahpasang versi sedia ada</string>
+    <string name="patcher_conflict_unremovable_subtitle">Versi sedia ada tidak boleh dinyahpasang dari sini</string>
+    <string name="patcher_conflict_permissions_subtitle">Aplikasi lain memegang kebenaran yang diisytiharkannya</string>
     <string name="patcher_conflict_hint">Aplikasi bertampal menggunakan sijil yang berbeza daripada versi dipasang. Nyahpasang akan memadam semua data aplikasi</string>
+    <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
+    <string name="patcher_built_for_other_device">Dibina untuk %s, jadi ia mungkin tidak dapat dimulakan di sini. Simpan untuk dipasang pada peranti tersebut</string>
     <string name="patcher_installed_conflict_title">Nyahpasang diperlukan</string>
     <string name="patcher_installed_conflict_body">"Morphe menandatangani aplikasi bertampal dengan sijilnya sendiri, yang berbeza daripada yang asal. Android memerlukan versi sedia ada dialih keluar sebelum aplikasi bertampal boleh dipasang.
 
@@ -755,7 +776,7 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <string name="plugin_activity_dialog_body">Interaksi pengguna diperlukan untuk meneruskan dengan pemalam ini</string>
     <string name="patcher_process_killed_message">Sistem menghentikan patcher sebelum ia selesai, biasanya untuk mengosongkan memori. Tutup aplikasi lain dan cuba lagi</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">Morphe telah ditutup sebelum penampalan selesai, jadi tiada apa yang ditampal. Cuba lagi</string>
+    <string name="patcher_interrupted_message">Morphe telah ditutup sebelum penampalan selesai. Cuba lagi</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">Penampal terhenti secara tiba-tiba sebelum selesai. Jika ini berlaku lagi, matikan %1$s dan laporkan isu tersebut bersama log</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -864,14 +885,17 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <string name="settings_appearance_translations_info_title">Terjemahan untuk sesetengah bahasa mungkin kurang atau tidak lengkap</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Skala antara muka</string>
-    <!-- Settings - Appearance Tab - Home Screen Section -->
+    <!-- Settings - Appearance Tab - Screens Section -->
     <string name="settings_appearance_home_screen">Skrin utama</string>
+    <string name="settings_appearance_screens">Skrin</string>
     <string name="settings_appearance_greeting_phrases">Frasa ucapan</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Menunjukkan mesej ucapan</string>
     <string name="settings_appearance_repatch_notice">Notis tampalan semula</string>
-    <string name="settings_appearance_repatch_notice_description">Menunjukkan sepanduk apabila aplikasi yang ditampal boleh ditampal semula</string>
+    <string name="settings_appearance_repatch_notice_description">Menunjukkan banner apabila aplikasi yang ditampal boleh dikemas kini</string>
     <string name="settings_appearance_more_apps_card">Kad lebih banyak aplikasi</string>
     <string name="settings_appearance_more_apps_card_description">Menunjukkan kad di bawah aplikasi yang membawa ke tampalan komuniti</string>
+    <string name="settings_appearance_games_button">Butang Permainan</string>
+    <string name="settings_appearance_games_button_description">Menunjukkan butang ke mini-permainan semasa menampal dan pada hasil</string>
     <string name="settings_appearance_app_card_colors">Warna kad</string>
     <string name="settings_appearance_app_card_colors_default">Lalai</string>
     <string name="settings_appearance_app_card_colors_default_description">Berikan setiap apl dan sumber warna tersendiri</string>
@@ -1096,6 +1120,10 @@ Dimensi gambar mestilah seperti berikut:
     <string name="installer_action_open_shizuku">Buka Shizuku</string>
     <string name="installer_hint_generic">Pemasangan gagal. Cuba lagi atau tukar kepada pemasang yang berbeza</string>
     <string name="installer_hint_conflict">Satu lagi aplikasi dengan nama pakej ini sudah dipasang. Nyahpasangnya sebelum meneruskan</string>
+    <string name="installer_hint_conflict_system">Aplikasi sistem dengan nama pakej ini telah dipasang, dan aplikasi sistem tidak boleh dinyahpasang. Tampalnya di bawah nama pakej tersendiri, atau pasangkannya dengan root</string>
+    <string name="installer_hint_conflict_elsewhere">Salinan aplikasi ini yang ditandatangani secara berbeza dipasang dalam profil lain, seperti profil kerja atau ruang peribadi. Ia juga mungkin satu yang dinyahpasang dengan datanya disimpan. Buang salinan tersebut untuk meneruskan</string>
+    <string name="installer_hint_conflict_permissions">Aplikasi ini berkongsi kebenaran dengan aplikasi ini dan ditandatangani secara berbeza: %s. Nyahpasang aplikasi tersebut, atau tampal aplikasi ini di bawah nama pakej tersendiri</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Aplikasi ini berkongsi kebenaran dengan aplikasi ini dan ditandatangani secara berbeza: %s. Sesetengah tidak boleh dinyahpasang dari sini, jadi tampal aplikasi ini di bawah nama pakejnya sendiri</string>
     <string name="installer_confirm_notification_title">Sahkan pemasangan</string>
     <string name="installer_confirm_notification_text">Ketuk untuk menyelesaikan pemasangan aplikasi bertampal</string>
     <string name="installer_external_launched">Membuka %s…</string>
@@ -1242,7 +1270,7 @@ Butiran: %2$s"</string>
     <string name="settings_system_apks_delete_all_confirm">Ini akan memadam fail APK yang disimpan secara kekal seperti yang ditunjukkan di sini</string>
     <string name="settings_system_apks_delete_selected_title">Padam APK yang dipilih?</string>
     <string name="settings_system_apks_delete_selected_confirm">Ini akan memadam fail APK yang dipilih secara kekal</string>
-    <string name="settings_system_apks_deleted_all">APKs telah padam dengan jayanya</string>
+    <string name="settings_system_apks_deleted_all">APK dipadamkan</string>
     <string name="settings_system_apks_delete_failed">Sesetengah fail APK tidak dapat dipadam</string>
     <string name="settings_system_apks_export_zip_success">APK terpilih dieksport</string>
     <string name="settings_system_apks_export_zip_failed">Gagal mengeksport APK terpilih</string>
@@ -1265,8 +1293,8 @@ Butiran: %2$s"</string>
     <string name="settings_system_storage_temporary_title">Fail sementara</string>
     <string name="settings_system_storage_temporary_description">Fail kerja yang dicipta semasa tampalan</string>
     <string name="settings_system_storage_clear_all">Kosongkan semua cache</string>
-    <string name="settings_system_storage_clear_all_description">Membebaskan semua ruang cache yang boleh diperoleh semula sekaligus</string>
-    <string name="settings_system_storage_clear_all_confirm">Ini membersihkan respons rangkaian cache, salinan pemasang berperingkat dan fail sementara. APK asal dan bertampal dikekalkan</string>
+    <string name="settings_system_storage_clear_all_description">Setiap cache yang disenaraikan di atas</string>
+    <string name="settings_system_storage_clear_all_confirm">Setiap cache di atas akan dikosongkan. APK asal dan yang telah ditampal akan disimpan</string>
     <string name="settings_system_storage_cleared">Membebaskan %s</string>
     <string name="settings_system_storage_patch_running_warning">Tampalan sedang berjalan dan menggunakan fail ini. Membersihkannya sekarang akan menyebabkan kegagalan</string>
     <string name="settings_system_storage_clear_anyway">Bersihkan juga</string>
@@ -1274,14 +1302,14 @@ Butiran: %2$s"</string>
     <string name="settings_system_storage_open_app_info_title">Buka storan aplikasi Android</string>
     <string name="settings_system_storage_open_app_info_description">Urus atau kosongkan semua data Morphe melalui tetapan sistem</string>
     <string name="settings_system_save_original_apks_title">Simpan APK asal</string>
-    <string name="settings_system_save_original_apks_description">Simpan APK pra-tampalan supaya boleh digunakan semula untuk tampalan semula tanpa memilih fail itu lagi</string>
+    <string name="settings_system_save_original_apks_description">Gunakan semula APK asal semasa menampal semula, tanpa perlu memilih fail sekali lagi</string>
     <string name="settings_system_save_patched_apks_title">Simpan APK bertampal</string>
-    <string name="settings_system_save_patched_apks_description">Simpan salinan APK bertampal untuk dieksport kemudian atau dipasang semula daripada pengurus</string>
+    <string name="settings_system_save_patched_apks_description">Simpan satu salinan untuk dieksport atau dipasang semula kemudian</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">APK yang ditampal</string>
     <string name="settings_system_patched_apks_empty">Tiada APK yang ditampal disimpan lagi</string>
     <string name="settings_system_patched_apks_delete_title">Padam APK yang ditampal?</string>
-    <string name="settings_system_patched_apks_deleted">APK yang ditampal telah dipadam dengan jayanya</string>
+    <string name="settings_system_patched_apks_deleted">APK yang telah ditampal dipadamkan</string>
     <string name="settings_system_patched_apks_delete_all_title">Padam semua APK bertampal?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">APK asal</string>

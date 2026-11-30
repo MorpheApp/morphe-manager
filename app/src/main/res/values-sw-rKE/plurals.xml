@@ -89,21 +89,34 @@
         <item quantity="one">Programu %s iko tayari kurekebishwa</item>
         <item quantity="other">Programu %s ziko tayari kurekebishwa</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">Programu %s itaachwa hadi itakapokuwa na APK inayoweza kufanyiwa patch</item>
+        <item quantity="other">Programu %s zitaachwa hadi zitakapokuwa na APK zinazoweza kufanyiwa patch</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">programu %s imewekwa kwenye foleni kwa ajili ya patching</item>
-        <item quantity="other">programu %s zimewekwa kwenye foleni kwa ajili ya patching</item>
+        <item quantity="one">programu %s kwenye foleni</item>
+        <item quantity="other">programu %s kwenye foleni</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">taarifa %s iliyofichwa, gusa ili kuionyesha</item>
         <item quantity="other">taarifa %s zilizofichwa, gusa ili kuzionyesha</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">Programu %s inaweza kurekebishwa tena</item>
-        <item quantity="other">Programu %s zinaweza kurekebishwa tena</item>
+        <item quantity="one">programu %s inaweza kusasishwa</item>
+        <item quantity="other">programu %s zinaweza kusasishwa</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">programu nyingine %s inaweza kusasishwa</item>
+        <item quantity="other">programu nyingine %s zinaweza kusasishwa</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Ruka programu %s</item>
         <item quantity="other">Ruka programu %s</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Imeingizwa, isipokuwa machaguo ya chanzo %s ambayo hayakuongezwa kwenye kifaa hiki</item>
+        <item quantity="other">Imeingizwa, isipokuwa machaguo ya vyanzo %s ambayo hayakuongezwa kwenye kifaa hiki</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Ondolewa patch %s iliyopitwa na wakati kutoka kwenye uteuzi ulihifadhiwa</item>

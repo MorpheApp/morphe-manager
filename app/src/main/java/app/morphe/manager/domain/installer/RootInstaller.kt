@@ -12,9 +12,9 @@ import android.os.SystemClock
 import android.util.Log
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.patcher.split.SplitApkInspector
-import app.morphe.manager.patcher.split.SplitApkPreparer
 import app.morphe.manager.util.PLAY_STORE_INSTALLER_PACKAGE
 import app.morphe.manager.util.PM
+import app.morphe.patcher.apk.SplitArchive
 import com.topjohnwu.superuser.Shell
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -588,12 +588,12 @@ class RootInstaller(
         val extractDir = app.cacheDir.resolve("stock-splits-$packageName")
 
         try {
-            val modules = if (SplitApkPreparer.isSplitArchive(stockApp)) {
+            val modules = if (SplitArchive.isSplitArchive(stockApp)) {
                 withContext(Dispatchers.IO) {
                     extractDir.deleteRecursively()
                     extractDir.mkdirs()
                     ZipFile(stockApp).use { zip ->
-                        SplitApkPreparer.splitModuleEntries(zip).map { entry ->
+                        SplitArchive.modules(zip).map { entry ->
                             extractDir.resolve(entry.name).also { module ->
                                 zip.getInputStream(entry).use { input -> module.outputStream().use { input.copyTo(it) } }
                             }
@@ -916,8 +916,8 @@ class RootInstaller(
         /** Where [installPackage] copies the APK to, a directory system_server is allowed to read. */
         private const val INSTALL_TEMP_DIR = "/data/local/tmp/morphe-install"
 
-        /** The scripts the root manager runs, which have to be executable. */
-        private val MODULE_SCRIPTS = listOf("service.sh", "post-fs-data.sh")
+        /** The scripts the root manager runs, which have to be executable. action.sh opens the app from the module list. */
+        private val MODULE_SCRIPTS = listOf("service.sh", "post-fs-data.sh", "action.sh")
         private val MODULE_FILES = MODULE_SCRIPTS + "module.prop"
         private const val STOCK_PATHS_FILE = "stock-paths.txt"
 

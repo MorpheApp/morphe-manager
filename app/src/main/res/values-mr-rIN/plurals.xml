@@ -89,21 +89,34 @@
         <item quantity="one">%s ॲप पॅच करण्यासाठी तयार आहे</item>
         <item quantity="other">%s ॲप्स पॅच करण्यासाठी तयार आहेत</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">जोपर्यंत patching साठी APK उपलब्ध होत नाही, तोपर्यंत %s app वगळले जाईल</item>
+        <item quantity="other">जोपर्यंत patching साठी APK उपलब्ध होत नाही, तोपर्यंत %s apps वगळले जातील</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">पॅचिंगसाठी %s ॲप रांगेत आहे</item>
-        <item quantity="other">पॅचिंगसाठी %s ॲप्स रांगेत आहेत</item>
+        <item quantity="one">रांगेत %s ॲप आहे</item>
+        <item quantity="other">रांगेत %s ॲप्स आहेत</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s लपलेली सूचना, ती पाहण्यासाठी टॅप करा</item>
         <item quantity="other">%s लपलेल्या सूचना, त्या पाहण्यासाठी टॅप करा</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s अॅप पुन्हा पॅच केले जाऊ शकते</item>
-        <item quantity="other">%s अॅप्स पुन्हा पॅच केले जाऊ शकतात</item>
+        <item quantity="one">%s ॲप अपडेट केले जाऊ शकते</item>
+        <item quantity="other">%s ॲप्स अपडेट केले जाऊ शकतात</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">आणखी %s ॲप अपडेट केले जाऊ शकते</item>
+        <item quantity="other">आणखी %s ॲप्स अपडेट केले जाऊ शकतात</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s ॲप वगळले</item>
         <item quantity="other">%s ॲप्स वगळले</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">इंपोर्ट केले, फक्त या डिव्हाइसवर न जोडलेल्या %s सोर्सच्या निवडी वगळून</item>
+        <item quantity="other">इंपोर्ट केले, फक्त या डिव्हाइसवर न जोडलेल्या %s सोर्सेसच्या निवडी वगळून</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">जतन केलेल्या निवडीमधून %s जुन्या सुधारणा काढल्या आहेत.</item>

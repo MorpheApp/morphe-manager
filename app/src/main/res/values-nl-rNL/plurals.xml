@@ -89,21 +89,34 @@
         <item quantity="one">%s app klaar om te patchen</item>
         <item quantity="other">%s apps klaar om te patchen</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s app wordt overgeslagen tot er een APK is waarmee deze kan worden gepatcht</item>
+        <item quantity="other">%s apps worden overgeslagen tot er een APK is waarmee ze kunnen worden gepatcht</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s app in de wachtrij voor patchen</item>
-        <item quantity="other">%s apps in de wachtrij voor patchen</item>
+        <item quantity="one">%s app in de wachtrij</item>
+        <item quantity="other">%s apps in de wachtrij</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s verborgen melding, tik om deze te tonen</item>
         <item quantity="other">%s verborgen meldingen, tik om ze te tonen</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s app kan opnieuw worden gepatcht</item>
-        <item quantity="other">%s apps kunnen opnieuw worden gepatcht</item>
+        <item quantity="one">%s app kan worden bijgewerkt</item>
+        <item quantity="other">%s apps kunnen worden bijgewerkt</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">nog %s app kan worden bijgewerkt</item>
+        <item quantity="other">nog %s apps kunnen worden bijgewerkt</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s app overgeslagen</item>
         <item quantity="other">%s apps overgeslagen</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Geïmporteerd, behalve de selecties van %s bron die niet op dit apparaat is toegevoegd</item>
+        <item quantity="other">Geïmporteerd, behalve de selecties van %s bronnen die niet op dit apparaat zijn toegevoegd</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">%s verouderde patch uit opgeslagen selectie verwijderd</item>

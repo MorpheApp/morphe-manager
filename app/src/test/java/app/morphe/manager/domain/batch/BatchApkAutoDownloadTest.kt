@@ -7,6 +7,7 @@ package app.morphe.manager.domain.batch
 
 import app.morphe.manager.domain.bundles.BundledAppTarget
 import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.SupportedAbi
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -19,6 +20,13 @@ import kotlin.test.assertTrue
  * a choice they made, while a wrong no leaves an app behind the version its patches support.
  */
 class BatchApkAutoDownloadTest {
+    private fun BatchPatchItem.autoDownloadWanted(
+        newest: BundledAppTarget?,
+        canVerifySignature: Boolean,
+        ignoredVersion: String? = null,
+        patchedVersion: String? = null
+    ) = autoDownload(newest, canVerifySignature, ignoredVersion, patchedVersion) == AutoDownload.FETCH
+
     @Test
     fun `an app without an APK is always worth a download`() {
         assertTrue(item(BatchItemState.NEEDS_APK).autoDownloadWanted(target("20.0"), canVerifySignature = true))
@@ -41,10 +49,54 @@ class BatchApkAutoDownloadTest {
     }
 
     @Test
-    fun `an app past the newest version is never downgraded`() {
+    fun `an app the pass cannot fetch for says why`() {
+        val mismatch = item(BatchItemState.VERSION_MISMATCH, source = saved("21.0"))
+        val mounted = item(BatchItemState.VERSION_MISMATCH, source = saved("21.0"), useMount = true)
+        val missing = item(BatchItemState.NEEDS_APK)
+
+        assertEquals(AutoDownload.STOCK_NEWER, mounted.autoDownload(target("20.0"), canVerifySignature = true))
+        assertEquals(
+            AutoDownload.INSTALL_NEWER,
+            mismatch.autoDownload(target("20.0"), canVerifySignature = true, patchedVersion = "21.0")
+        )
+        assertEquals(AutoDownload.UNVERIFIABLE, missing.autoDownload(target("20.0"), canVerifySignature = false))
+        assertEquals(
+            AutoDownload.IGNORED_VERSION,
+            missing.autoDownload(target("20.0"), canVerifySignature = true, ignoredVersion = "20.0")
+        )
+        // A choice made by hand is the user's own, so there is nothing to tell them
+        assertEquals(
+            AutoDownload.SKIP,
+            item(BatchItemState.NEEDS_APK, selectionEdited = true).autoDownload(target("20.0"), canVerifySignature = true)
+        )
+    }
+
+    @Test
+    fun `an app past the newest version its patches accept is never downgraded`() {
         val current = item(BatchItemState.READY, source = saved("21.0"))
 
         assertFalse(current.autoDownloadWanted(target("20.0"), canVerifySignature = true))
+    }
+
+    @Test
+    fun `a version mismatch past the newest is swapped for the supported version`() {
+        val current = item(BatchItemState.VERSION_MISMATCH, source = saved("21.0"))
+
+        assertTrue(current.autoDownloadWanted(target("20.0"), canVerifySignature = true))
+        // A patched install no newer than the download is rebuilt over in place
+        assertTrue(current.autoDownloadWanted(target("20.0"), canVerifySignature = true, patchedVersion = "19.0"))
+        assertTrue(current.autoDownloadWanted(target("20.0"), canVerifySignature = true, patchedVersion = "20.0"))
+    }
+
+    @Test
+    fun `a version mismatch past the newest is kept where installing would go back a version`() {
+        val unmounted = item(BatchItemState.VERSION_MISMATCH, source = saved("21.0"))
+        val mounted = item(BatchItemState.VERSION_MISMATCH, source = saved("21.0"), useMount = true)
+
+        // Android refuses an older build over the newer patched install without wiping its data
+        assertFalse(unmounted.autoDownloadWanted(target("20.0"), canVerifySignature = true, patchedVersion = "21.0"))
+        // A mount has to match the stock app, which stays at the newer version
+        assertFalse(mounted.autoDownloadWanted(target("20.0"), canVerifySignature = true))
     }
 
     @Test
@@ -149,10 +201,9 @@ class BatchApkAutoDownloadTest {
         codes: Set<Int>? = null,
         bundleUid: Int = 0
     ) = BundledAppTarget(
-        target = AppTarget(version = version),
+        target = AppTarget(version = version, versionCodes = codes?.let { SupportedAbi.entries.zip(it).toMap() }),
         bundleUid = bundleUid,
-        bundleName = "Test",
-        buildCodes = codes
+        bundleName = "Test"
     )
 
     private fun saved(version: String, versionCode: Long? = null) =
@@ -164,7 +215,8 @@ class BatchApkAutoDownloadTest {
         selectionEdited: Boolean = false,
         forceVersionMismatch: Boolean = false,
         bundleUids: List<Int> = emptyList(),
-        chosenBundleUid: Int? = null
+        chosenBundleUid: Int? = null,
+        useMount: Boolean = false
     ) = BatchPatchItem(
         target = BatchTarget(packageName = "com.example.app"),
         appName = "Example",
@@ -175,6 +227,7 @@ class BatchApkAutoDownloadTest {
             BatchBundleRef(uid, "Test", version = null, patchNames = emptySet(), renamingPatchNames = emptySet())
         },
         state = state,
+        useMount = useMount,
         selectionEdited = selectionEdited,
         forceVersionMismatch = forceVersionMismatch,
         chosenBundleUid = chosenBundleUid

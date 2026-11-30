@@ -89,21 +89,34 @@
         <item quantity="one">%s tətbiq yamaqlanmağa hazırdır</item>
         <item quantity="other">%s tətbiq yamaqlanmağa hazırdır</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s tətbiq yamaqlana biləcəyi APK-nı əldə edənə qədər kənarda qalacaq</item>
+        <item quantity="other">%s tətbiq yamaqlana biləcəyi APK-nı əldə edənə qədər kənarda qalacaq</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s tətbiq yamaqlama üçün növbələndi</item>
-        <item quantity="other">%s tətbiq yamaqlama üçün növbələndi</item>
+        <item quantity="one">növbədə %s tətbiq</item>
+        <item quantity="other">növbədə %s tətbiq</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s gizli bildiriş, göstərmək üçün toxun</item>
         <item quantity="other">%s gizli bildiriş, onları göstərmək üçün toxun</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s tətbiq yenidən yamaqlana bilər</item>
-        <item quantity="other">%s tətbiq yenidən yamaqlana bilər</item>
+        <item quantity="one">%s tətbiq yenilənə bilər</item>
+        <item quantity="other">%s tətbiq yenilənə bilər</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">Daha %s tətbiq yenilənə bilər</item>
+        <item quantity="other">Daha %s tətbiq yenilənə bilər</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s tətbiq ötürüldü</item>
         <item quantity="other">%s tətbiq ötürüldü</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">İdxal edildi, bu cihazda əlavə olunmamış %s mənbəyinin seçimləri istisna olmaqla</item>
+        <item quantity="other">İdxal edildi, bu cihazda əlavə olunmamış %s mənbə seçimləri istisna olmaqla</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Saxlanılan seçimdən %s köhnəlmiş yamaq silindi</item>

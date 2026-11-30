@@ -89,21 +89,34 @@
         <item quantity="one">%s app tilbúið til að flikka</item>
         <item quantity="other">%s app tilbúið til að flikka</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s forrit verður skiljið eftir þar til það er með APK sem hægt er að bæta úr</item>
+        <item quantity="other">%s forrit verða skiljuf eftir þar til þau eru með APK sem hægt er að bæta úr</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">Forritið %s í biðröð fyrir viðgerð</item>
-        <item quantity="other">Forritin %s í biðröð fyrir viðgerð</item>
+        <item quantity="one">%s app í biðröð</item>
+        <item quantity="other">%s apps í biðröð</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s falin tilkynning, ýttu til að sýna hana</item>
         <item quantity="other">%s falnar tilkynningar, ýttu til að sýna þær</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">Hægt er að endurplástra %s app</item>
-        <item quantity="other">Hægt er að endurplástra %s öpp</item>
+        <item quantity="one">%s app getur verið uppfært</item>
+        <item quantity="other">%s apps geta verið uppfærð</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">%s app til viðbót getur verið uppfært</item>
+        <item quantity="other">%s apps til viðbót geta verið uppfærð</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Hlétt af %s app</item>
         <item quantity="other">Hlétt af %s app</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Innflutt, nema val á %s uppsprettu sem var ekki bætt við á þessu tæki</item>
+        <item quantity="other">Innflutt, nema val á %s uppsprettum sem voru ekki bættar við á þessu tæki</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Fjarlægði %s úreldna flákann frá vistaðri vali</item>

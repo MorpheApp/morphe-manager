@@ -131,11 +131,17 @@
         <item quantity="many">%s aplikacji gotowych do modyfikacji</item>
         <item quantity="other">%s aplikacji gotowych do modyfikacji</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s aplikacja zostanie pominięta, dopóki nie będzie miała pliku APK do zmodyfikowania</item>
+        <item quantity="few">%s aplikacje zostaną pominięte, dopóki nie będą miały pliku APK do zmodyfikowania</item>
+        <item quantity="many">%s aplikacji zostanie pominiętych, dopóki nie będą miały pliku APK do zmodyfikowania</item>
+        <item quantity="other">%s aplikacji zostanie pominiętych, dopóki nie będą miały pliku APK do zmodyfikowania</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s aplikacja w kolejce do zmodyfikowania</item>
-        <item quantity="few">%s aplikacje w kolejce do zmodyfikowania</item>
-        <item quantity="many">%s aplikacji w kolejce do zmodyfikowania</item>
-        <item quantity="other">%s aplikacji w kolejce do zmodyfikowania</item>
+        <item quantity="one">%s aplikacja w kolejce</item>
+        <item quantity="few">%s aplikacje w kolejce</item>
+        <item quantity="many">%s aplikacji w kolejce</item>
+        <item quantity="other">%s aplikacji w kolejce</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s ukryte powiadomienie, dotknij, aby je pokazać</item>
@@ -144,16 +150,29 @@
         <item quantity="other">%s ukrytych powiadomień, dotknij, aby je pokazać</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s aplikacja może zostać ponownie zmodyfikowana</item>
-        <item quantity="few">%s aplikacje mogą zostać ponownie zmodyfikowane</item>
-        <item quantity="many">%s aplikacji może zostać ponownie zmodyfikowanych</item>
-        <item quantity="other">%s aplikacji może zostać ponownie zmodyfikowanych</item>
+        <item quantity="one">%s aplikację można zaktualizować</item>
+        <item quantity="few">%s aplikacje można zaktualizować</item>
+        <item quantity="many">%s aplikacji można zaktualizować</item>
+        <item quantity="other">%s aplikacji można zaktualizować</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">Jeszcze %s aplikację można zaktualizować</item>
+        <item quantity="few">Jeszcze %s aplikacje można zaktualizować</item>
+        <item quantity="many">Jeszcze %s aplikacji można zaktualizować</item>
+        <item quantity="other">Jeszcze %s aplikacji można zaktualizować</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Pominięto %s aplikację</item>
         <item quantity="few">Pominięto %s aplikacje</item>
         <item quantity="many">Pominięto %s aplikacji</item>
         <item quantity="other">Pominięto %s aplikacji</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Zaimportowano z wyjątkiem wyborów z %s źródła niedodanego na tym urządzeniu</item>
+        <item quantity="few">Zaimportowano z wyjątkiem wyborów z %s źródeł niedodanych na tym urządzeniu</item>
+        <item quantity="many">Zaimportowano z wyjątkiem wyborów z %s źródeł niedodanych na tym urządzeniu</item>
+        <item quantity="other">Zaimportowano z wyjątkiem wyborów z %s źródeł niedodanych na tym urządzeniu</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Usunięto %s przestarzałą modyfikację z zapisanych wyborów</item>

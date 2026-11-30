@@ -89,21 +89,34 @@
         <item quantity="one">%s app är redo att modifieras</item>
         <item quantity="other">%s appar är redo att modifieras</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s app kommer att utelämnas tills den har en APK som den kan patchas från</item>
+        <item quantity="other">%s appar kommer att utelämnas tills de har en APK som de kan patchas från</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s app i kö för modifiering</item>
-        <item quantity="other">%s appar i kö för modifiering</item>
+        <item quantity="one">%s app i kön</item>
+        <item quantity="other">%s appar i kön</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s dold avisering, tryck för att visa den</item>
         <item quantity="other">%s dolda aviseringar, tryck för att visa dem</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s app kan modifieras igen</item>
-        <item quantity="other">%s appar kan modifieras igen</item>
+        <item quantity="one">%s app kan uppdateras</item>
+        <item quantity="other">%s appar kan uppdateras</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">%s app till kan uppdateras</item>
+        <item quantity="other">%s appar till kan uppdateras</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Hoppade över %s app</item>
         <item quantity="other">Hoppade över %s appar</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importerad, förutom urval från %s källa som inte lagts till på den här enheten</item>
+        <item quantity="other">Importerad, förutom urval från %s källor som inte lagts till på den här enheten</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Tog bort %s inaktuellt tillägg från det sparade urvalet</item>

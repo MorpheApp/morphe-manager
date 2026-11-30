@@ -9,6 +9,8 @@
     <string name="home_app_status_newer_patches">Ama-patch amasha</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">iTV</string>
+    <!-- Named beside the other marks when one app has a build for a phone and for another device -->
+    <string name="form_factor_mobile">Ucingo</string>
     <string name="form_factor_automotive">Izimoto</string>
     <string name="home_no_patches_available">Azikho izigaba ezitholakalayo</string>
     <string name="home_app_hide_title">Fihla lolu hlelo?</string>
@@ -56,7 +58,8 @@
     <string name="home_held_back_subtitle">Kushiywe ukuze i-app ikwazi ukuqala. Thinta ukuze ubuyekeze</string>
     <string name="home_source_updates_title">Kutholakala ukuvuselelwa kwe-Patch</string>
     <string name="home_source_updates_subtitle">Thinta ukuze uzilande</string>
-    <string name="home_repatch_available_subtitle">Thinta ukuze uzifake zonke ohlwini</string>
+    <string name="home_repatch_available_subtitle">Ama-patch amasha noma izinguqulo zezinhlelo</string>
+    <string name="home_repatch_available_add_subtitle">Thinta ukuze wengeze ohlwini</string>
     <string name="home_update_error">Ukubuyekeza kwephutha</string>
     <string name="home_update_error_subtitle">Kukhona okuhambe kabi ngenkathi kuvuselelwa imithombo</string>
     <string name="home_updating_sources">Kuvuselelwa imithombo…</string>
@@ -294,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Akukwazeki ukuqinisekisa isigayini se-app efakwe, ngakho kungenzeka iselungisiwe</string>
     <string name="home_unverified">Akukaqinisekiswa</string>
     <string name="home_install_verification_pending">Kuhlola ukufakwa…</string>
-    <string name="home_app_info_install_unverified">iMorphe ayikwazi ukuqinisekisa ukuthi i-app efakwe iyilo lolo lwakhiwo elililungisile. Lungisa futhi noma uyifake futhi usebenzisa i-APK egcinwe ukuze ubuyise izenzo zayo</string>
+    <string name="home_app_info_install_unverified">UMorphe awukwazi ukuqinisekisa ukuthi lona yilo build ayiliphetshile. Liphetsha futhi noma ufake kabusha i-APK egcinwe ukuze ubuyise izenzo zayo</string>
     <string name="home_app_info_no_saved_apk">Ayikho i-APK egciniwe. Ukulungisa kuzadinga ukukhetha ifayela le-APK futhi</string>
     <string name="home_version_requires_android">Kudingeka i-Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Ayisekelwa kuleli device</string>
@@ -359,6 +362,10 @@ Khetha ukuthi uthathe i-APK yayo kuphi"</string>
     <string name="expert_mode_recommended">Ama-patch anconyelwayo</string>
     <string name="expert_mode_reset_to_default_done">Izipathi ezinekilwayo sezifakwe</string>
     <string name="expert_mode_selected_count">%1$s kwe-%2$s ukhethiwe</string>
+    <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
+    <string name="expert_mode_form_factor">Kwe-build ey-%s</string>
+    <!-- The same for the phone build, named as a common noun rather than by its mark -->
+    <string name="expert_mode_form_factor_mobile">Kwe-build yocingo</string>
     <string name="expert_mode_saved_selection">Ukukhetha okugcinwe</string>
     <string name="expert_mode_restore_saved_done">Ukukhetha okugcinwe sekubuyiselwe</string>
     <string name="expert_mode_copy_from_bundle_no_patches">Azikho ama-patch ahambisana naleyo bundle</string>
@@ -377,6 +384,11 @@ Khetha ukuthi uthathe i-APK yayo kuphi"</string>
     <string name="home_invalid_signature_title">i-APK engaqinisekiswanga</string>
     <string name="home_invalid_signature_message">i-APK oyikhethile ku-&lt;b&gt;%s&lt;/b&gt; ayihambisani nesitifiketi sesayina esilindelekile. Kungenzeka ishintshiwe noma ivela emthombeni ongathenjwa</string>
     <string name="home_invalid_signature_badge">Le i-APK kungenzeka ukuthi ayiyona eyokuqala</string>
+    <string name="home_invalid_signature_broken_message">I-APK owukhethile ku-&lt;b&gt;%s&lt;/b&gt; uhluleko ekuhlolweni kwesigxiviso sayo. Kungenzeka ukuthi onakele noma awukashayelwa ngokuphelele, ngakho yilandela futhi noma ukhethe olunye ifayela</string>
+    <string name="home_invalid_signature_broken_badge">Le-APK kungenzeka ukuthi onakele noma ayiphelele</string>
+    <string name="home_invalid_signature_expected">Isitifiketi esilindelekile</string>
+    <string name="home_invalid_signature_actual">Isitifiketi se-APK</string>
+    <string name="home_invalid_signature_none">Alikho isayina esemthethweni</string>
     <string name="home_split_apk_warning_title">Kutholwe i-Split APK</string>
     <string name="home_split_apk_warning_message">"Leli fayela yi-APK bundle
 (&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;).
@@ -484,7 +496,8 @@ Ukuze uthole imiphumela engcono kakhulu, lolu hlelo luhlanganisa ukulungisa i-&l
     <string name="batch_patch_preparing_next">Kulungiswa i-app elandelayo...</string>
     <string name="batch_patch_progress_counter">Kuphethwa u-%1$s we-%2$s</string>
     <string name="batch_patch_summary">%1$s kulungisiwe, %2$s kuhlulekile, %3$s kushiyiwe</string>
-    <string name="batch_patch_saved_hint">I-apps ezipatchwe zisondelwe. Zifake manje, noma kamuva kusuhlu lwe-APK ezipatchwe kuzilungiselelo</string>
+    <string name="batch_patch_saved_hint">Ama-APK e-patched agciniwe. Afake manje noma kamuva kusukela esikrinini sasekhaya</string>
+    <string name="batch_patch_not_kept_hint">Ama-APK e-patched awagcinwa. Afake noma uwexporte ngaphambi kokuvala lolu skrini</string>
     <string name="batch_patch_multiple_sources">Izinhlelo ezithile zihlanganisa ama-patch avelela emithonjeni engaphezu kweyodwa, okungabangela ukungqubuzana</string>
     <string name="batch_patch_needs_apk">Alikho i-APK etholakalayo, namathisela ifayela</string>
     <string name="batch_patch_wrong_package">Ifayela elinamathiselwe lingelika %s</string>
@@ -499,22 +512,26 @@ Ukuze uthole imiphumela engcono kakhulu, lolu hlelo luhlanganisa ukulungisa i-&l
     <string name="batch_patch_apk_selected">APK ikhethiwe</string>
     <string name="batch_patch_auto_download_stopped">Ukulanda ama-APK ngokuzenzakalelayo kumiswe</string>
     <string name="batch_patch_auto_download_stop">Misa ukulanda</string>
-    <string name="batch_patch_auto_download_kept">I-APK elandwe ayikwazanga ukusetshenziswa, ngakho eyadlula isagcinwe</string>
+    <string name="batch_patch_auto_download_kept">I-APK edownloadwe ka %s ibengakwazi ukusetshenziswa, ngakho okwamanqamu kugcinwe</string>
+    <string name="batch_patch_auto_skip_unverifiable">Ayidalandwa ngokuzenzakalelayo, njengoba i-APK edalandwe ingenzeki ukuba ihlolwe ngokwesigingisigi se-app</string>
+    <string name="batch_patch_auto_skip_ignored">Ayidalandwa ngokuzenzakalelayo, njengoba le nguqulo inganakiwe</string>
+    <string name="batch_patch_auto_skip_stock_newer">Ayidalandwa ngokuzenzakalelayo, njengoba i-mount idinga i-app yase-stock kwinguqulo esekelwayo kanti efakisiwe isha kakhulu</string>
+    <string name="batch_patch_auto_skip_install_newer">Ayidalandwa ngokuzenzakalelayo, njengoba i-app e-patched kuleli device isha kakhulu futhi i-Android ingenzeki ukufaka inguqulo endala phezu kwayo</string>
     <string name="batch_patch_edit_patches">Khetha ama-patch</string>
     <string name="batch_patch_state_no_apk">Ayikho i-APK</string>
     <string name="batch_patch_state_no_patches">Ayikho imiphephelo</string>
     <string name="batch_patch_state_no_selection">Akukho okukhethiwe</string>
     <string name="batch_patch_no_selection">Akukho okunye kwama-patch atholakalayo okukhethiwe</string>
     <string name="batch_patch_policy_install">Faka lapho kuqedile</string>
-    <string name="batch_patch_policy_install_description">Ifaka yonke i-app ephephelwe ngemuva kokuba i-queue iqedile. Ukucisha kugcina ama-APK ukuze asetshenziswe kamuva</string>
+    <string name="batch_patch_policy_install_description">Ifaka yonke i-app e-patched lapho uhlu seluqedile. Ukuyicima kushiya ama-APK kulolu skrini</string>
     <string name="batch_patch_policy_mount">Mount-a lapho seqedile</string>
-    <string name="batch_patch_policy_mount_description">I-mount-a yonke i-app e-patched lapho uhlu seluqedile. Ukuyicima kugcina ama-APK ukuze asetshenziswe kamuva</string>
+    <string name="batch_patch_policy_mount_description">I-mount-a yonke i-app e-patched lapho uhlu seluqedile. Ukuyicima kushiya ama-APK kulesi sikhonzi</string>
     <string name="batch_patch_policy_install_mount">Faka noma u-mount-e lapho seqedile</string>
-    <string name="batch_patch_policy_install_mount_description">Ifaka noma i-mount-a yonke i-app e-patched lapho uhlu seluqedile. Ukucisha kugcina ama-APK ukuze asetshenziswe kamuva</string>
+    <string name="batch_patch_policy_install_mount_description">Ifaka noma i-mount-a yonke i-app e-patched lapho uhlu seluqedile. Ukucisha kushiya ama-APK kulesi sikrini</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">Qala</string>
     <string name="batch_patch_stop_title">Yemisa ukuphephela ngama-batch?</string>
-    <string name="batch_patch_stop_description">Uhlelo lokusebenza oluphethwa manje nakho konke okusasele emgqeni kuzocishwa</string>
+    <string name="batch_patch_stop_description">I-app yamanje neze uhlu kuzocishwa</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">Faka zonke</string>
     <string name="batch_patch_install_failed">Ukufaka kwephuthelwe</string>
@@ -525,7 +542,7 @@ Ukuze uthole imiphumela engcono kakhulu, lolu hlelo luhlanganisa ukulungisa i-&l
     <string name="batch_queue_clear_title">Sula umsizi?</string>
     <string name="batch_queue_clear_description">Zonke izinhlelo zizosuswa ohlwini</string>
     <string name="batch_queue_keep_title">Gcina uhlu?</string>
-    <string name="batch_queue_keep_description">Izinhlelo ezilindile zizolinda esikrinini sasekhaya ukuze zaqale kamuva</string>
+    <string name="batch_queue_keep_description">Uhlu luzolinda esikrinini sasekhaya kuze kube yilapho uluqalisa</string>
     <string name="batch_queue_keep">Gcina</string>
     <string name="shortcut_repatch_short">Phephela futhi</string>
     <string name="shortcut_repatch_long">Phinda u-patch izinhlelo ezindala</string>
@@ -555,15 +572,15 @@ Ukuze uthole imiphumela engcono kakhulu, lolu hlelo luhlanganisa ukulungisa i-&l
     <string name="home_app_info_install_type_root_play_store">Ukufaka kwe-Root Play Store</string>
     <string name="home_app_info_install_type_shizuku_play_store">Ukufaka kwe-Shizuku Play Store</string>
     <string name="home_app_info_patch_update_available">Kukhona ukuvuselelwa kwe-patch</string>
-    <string name="home_app_info_patch_update_available_description">Kukhona inguqulo entsha yezilungiso. Lungisa futhi uhlelo lwakho ukuze uthole uthuthuko kanye nezixazululo zakamuva</string>
+    <string name="home_app_info_patch_update_available_description">Kukhona ama-patch amasha ale version. Liphetsha futhi ukuze uthole ukulungiswa kwamanje</string>
     <string name="home_app_info_app_update_available">Kukhona ukuvuselelwa kohlelo lwe-app</string>
-    <string name="home_app_info_app_update_available_description">Imithombo ye-patch isekela inguqulo entsha yale app. I-patch futhi ukuze uye kuleyo nguqulo</string>
+    <string name="home_app_info_app_update_available_description">Imithombo ye-patch isekela i-version entsha yale app. Liphetsha futhi ukuze uye kuyo</string>
     <string name="home_app_info_newest_supported_version">Okusekelwe okusha kakhulu</string>
     <string name="home_app_info_version_move">Efakiwe %1$s, okusekelwe okusha kakhulu %2$s</string>
     <string name="home_app_info_version_restore">Kufakwe %1$s, kunqunywe %2$s</string>
     <string name="home_app_info_app_deleted_warning">I-App isisuswe</string>
-    <string name="home_app_info_app_deleted_description">Le app isisuswe ngaphandle kwe-Morphe. I-patch-e phinda ukuze ubuyisele imisebenzi yayo</string>
-    <string name="home_app_info_not_patched_description">Kufakwe inguqulo engalungiswanga yalo hlelo. IMorphe isenalo irekhodi lalo lokuLungisa kwangaphambilini</string>
+    <string name="home_app_info_app_deleted_description">I-app ayisasekho kule device. Liphetsha futhi ukuze uyibuyise</string>
+    <string name="home_app_info_not_patched_description">I-version engenama-patch ithathile indawo yaleyo uMorphe ayiphetshile. Liphetsha futhi ukuze ubuyise</string>
     <string name="home_app_info_mount_replaced_description">Omunye uhlobo uthathe indawo yohlelo olufakwe, ngakho i-patch ayisasebenzi. Ukubuyisela kubeka uhlobo olunqunywe endaweni</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">I-Google Play iqhube uhlelo olufakwe, ngakho i-patch ayisasebenzi. Ukubuyisela kubeka uhlobo olunqunywe endaweni. Cima ukuvuselelwa ngokuzenzakalelayo kulo ku-Google Play ukuze luhlale lunqunywe</string>
     <string name="app_links_title">Izixhumanisi zewebhu ezisekelwe</string>
@@ -658,7 +675,11 @@ Ukuze uthole imiphumela engcono kakhulu, lolu hlelo luhlanganisa ukulungisa i-&l
     <string name="patcher_split_step_finalizing">Kuqedwa i-APK ehlanganisiwe</string>
     <string name="patcher_conflict_title">Ukungqubuzana kwephakheji</string>
     <string name="patcher_conflict_subtitle">Kudingeka ususe uhlobo olukhona</string>
+    <string name="patcher_conflict_unremovable_subtitle">Inguqulo ekhona ayikwazi ukususwa lapha</string>
+    <string name="patcher_conflict_permissions_subtitle">Izinhlelo ezihleliwe eziningi zinemvume ezishayelwe yona</string>
     <string name="patcher_conflict_hint">Uhlelo olulungisiwe lusebenzisa isitifiketi esihlukile kunenguqulwana efakile. Ukususa kuzosula yonke idatha yohlelo</string>
+    <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
+    <string name="patcher_built_for_other_device">Yakhelwe i-%s, ngakho kungenzeka ingaqali lapha. Yigcine ukuze uyifake kulelo device</string>
     <string name="patcher_installed_conflict_title">Kudingeka ukususa uhlelo</string>
     <string name="patcher_installed_conflict_body">"I-Morphe isayina izinhlelo ezilungisiwe ngesitifiketi sayo, esihlukile kwesokuqala. I-Android idinga ukususa inguqulwana esikhona ngaphambi kokuba uhlelo olulungisiwe lufakwe.
 
@@ -754,7 +775,7 @@ Ukususa kuzosula uphakade yonke idatha yohlelo"</string>
     <string name="plugin_activity_dialog_body">Kudingeka ukuhlanganyela komsebenzisi ukuze kuqhubekwe nalolu plugin</string>
     <string name="patcher_process_killed_message">Uhlelo lusimise i-patcher ngaphambi kokuba iqedele, imvamisa ukuze kukhululwe inkumbulo. Vala ezinye izinhlelo uzame futhi</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">uMorphe uvaliwe ngaphambi kokuba uku-patchi kuqedele, ngakho akukho okulungisiwe. Zama futhi</string>
+    <string name="patcher_interrupted_message">I-Morphe ivaliwe ngaphambi kokuba i-patching iqedele. Zama futhi</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">I-patcher iye yahluleka ngaphambi kokuba iqedele. Uma kwenzeka futhi, vala u-%1$s bese ubika inkinga ngokusebenzisa i-log</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -863,14 +884,17 @@ Ukususa kuzosula uphakade yonke idatha yohlelo"</string>
     <string name="settings_appearance_translations_info_title">Izihumushi zezinye izilimi zingase zibe khona noma zingaphelele</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Isayizi ye-interface</string>
-    <!-- Settings - Appearance Tab - Home Screen Section -->
+    <!-- Settings - Appearance Tab - Screens Section -->
     <string name="settings_appearance_home_screen">Isikrini sasekhaya</string>
+    <string name="settings_appearance_screens">Izikrini</string>
     <string name="settings_appearance_greeting_phrases">Amazwi okubingelela</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Kukhombisa umlayezo wokubingelela</string>
     <string name="settings_appearance_repatch_notice">Isaziso sokuphinda ufake i-patch</string>
-    <string name="settings_appearance_repatch_notice_description">Kukhombisa ibhena lapho izinhlelo ezipatshwe zingapatshwa kabusha</string>
+    <string name="settings_appearance_repatch_notice_description">Ikhombisa ibhena lapho izinhlelo eziphathwe zingaqhubezelwa</string>
     <string name="settings_appearance_more_apps_card">Ikhadi lezinhlelo eziningi</string>
     <string name="settings_appearance_more_apps_card_description">Ikhombisa ikhadi ngaphansi kwe-apps eliqondisa kuma-community patches</string>
+    <string name="settings_appearance_games_button">Inkinobho yezimidlalo</string>
+    <string name="settings_appearance_games_button_description">Ikhombisa inkinobho eyezimidlalo emincane ngesikhathi kulungiswa nasekupheleni</string>
     <string name="settings_appearance_app_card_colors">Imibala yamakadi</string>
     <string name="settings_appearance_app_card_colors_default">Okujwayelekile</string>
     <string name="settings_appearance_app_card_colors_default_description">Nika i-app ngayinye nomthombo umbala wawo owakhe</string>
@@ -1095,6 +1119,10 @@ Ubukhulu bemiyalo yemifanekiso kumele kube kanje:
     <string name="installer_action_open_shizuku">Vula i-Shizuku</string>
     <string name="installer_hint_generic">Ukufaka kuhleleke. Zama futhi noma ushintshe uye kokunye ufaka-ohlelo</string>
     <string name="installer_hint_conflict">Kukhona olunye uhlelo olunegama lephakheji elifanayo seluvele lufakiwe. Lususe ngaphambi kokuba uqhubeke</string>
+    <string name="installer_hint_conflict_system">Uhlelo lwesistimu olunalo le gama le-package lufakile, futhi izinhlelo zesistimu azikwazi ukususwa. Luyipatche ngaphansi kwegama lalo le-package, noma ulifake usebenzisa i-root</string>
+    <string name="installer_hint_conflict_elsewhere">Kukhona ukopi yalolu hlelo esayiniwe ngendlela eyahlukile efakile kwelinye iphrofayili, njengephrofayili yomsebenzi noma indawo eyimfihlo. Kungaba wukuthi kususiwe kodwa idatha yalo isasele. Susa leyo khopi ukuze uqhubeke</string>
+    <string name="installer_hint_conflict_permissions">Lezi zinhlelo zihlanganyela imvume nalolu hlelo futhi zisayiniwe ngendlela eyahlukile: %s. Zisuse, noma lupatche lolu hlelo ngaphansi kwegama lalo le-package</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Lezi zinhlelo zabelana ngemvume nale nhlelo futhi zisayiniwe ngendlela ehlukile: %s. Ezletshe ngeke zisuswe lapha, ngakho lungisa le nhlelo ngaphansi kwegama lephakheji layo</string>
     <string name="installer_confirm_notification_title">Qinisekisa ukufakwa</string>
     <string name="installer_confirm_notification_text">Thinta ukuqedela ukufaka i-app elungisiwe</string>
     <string name="installer_external_launched">Kuvulwa u-%s…</string>
@@ -1241,7 +1269,7 @@ Imininingwane: %2$s"</string>
     <string name="settings_system_apks_delete_all_confirm">Lokhu kuzosusa phukudze amafaila e-APK asindiswe akhonyiswe lapha</string>
     <string name="settings_system_apks_delete_selected_title">Suse ama-APK akhethiwe?</string>
     <string name="settings_system_apks_delete_selected_confirm">Lokhu kuzosusa phukudze amafaila e-APK akhethiwe</string>
-    <string name="settings_system_apks_deleted_all">Ama-APK asuswe ngempumelelo</string>
+    <string name="settings_system_apks_deleted_all">Ama-APK asusiwe</string>
     <string name="settings_system_apks_delete_failed">Amanye amafaili e-APK awakwazi ukusulwa</string>
     <string name="settings_system_apks_export_zip_success">Ama-APK akhethiwe akhiphiwe</string>
     <string name="settings_system_apks_export_zip_failed">Kuhlulekile ukukhipha ama-APK akhethiwe</string>
@@ -1264,8 +1292,8 @@ Imininingwane: %2$s"</string>
     <string name="settings_system_storage_temporary_title">Amafaili wesikhashana</string>
     <string name="settings_system_storage_temporary_description">Amafaili okusebenza adalwe ngesikhathi kwenziwa i-patching</string>
     <string name="settings_system_storage_clear_all">Sula zonke izikhala ze-cache</string>
-    <string name="settings_system_storage_clear_all_description">Kukhulula konke isikhala se-cache esingabuyiselwa kanye</string>
-    <string name="settings_system_storage_clear_all_confirm">Lokhu kusula izimpendulo zenetwork ezigcinwe (cached), ikhopikho zika-installer ezilungiselelwe, kanye namafayela wesikhashana. Ama-APK ayingqayizivele kanye alaphiwe agcinwa</string>
+    <string name="settings_system_storage_clear_all_description">Yonke i-cache eliseliswe ngenhla</string>
+    <string name="settings_system_storage_clear_all_confirm">Yonke i-cache engenhla izocishelwa. Ama-APK aqala kanye nalawa ahlelwe agcinwe</string>
     <string name="settings_system_storage_cleared">Kukhululwe %s</string>
     <string name="settings_system_storage_patch_running_warning">Kukhona i-patch esebenza futhi isebenzisa lezi zifayela. Ukuzisula manje kuzokwenza kuhluleke</string>
     <string name="settings_system_storage_clear_anyway">Sula noma kanjani</string>
@@ -1273,14 +1301,14 @@ Imininingwane: %2$s"</string>
     <string name="settings_system_storage_open_app_info_title">Vula isimo sokugcina i-app ye-Android</string>
     <string name="settings_system_storage_open_app_info_description">Phatha noma usule yonke idatha ye-Morphe ngokusebenzisa izilungiselelo zesistimu</string>
     <string name="settings_system_save_original_apks_title">Gcina ama-APK ayingqayizivele</string>
-    <string name="settings_system_save_original_apks_description">Londoloza i-APK engakapatchi ukuze isetshenziswe futhi ekupatcheni kabusha ngaphandle kokukhetha ifayela futhi</string>
+    <string name="settings_system_save_original_apks_description">Phinda usebenzise i-APK yokuqala lapho uphinda uhlela, ngaphandle kokukhetha ifayela futhi</string>
     <string name="settings_system_save_patched_apks_title">Gcina ama-APK apatchiwe</string>
-    <string name="settings_system_save_patched_apks_description">Londoloza ikhophi ye-APK epatchiwe ukuze iyithunyelwe phuma noma ifakwe kabusha kusukela kumenejer</string>
+    <string name="settings_system_save_patched_apks_description">Gcina ikhophi ukuze uyikhiphe noma uyifake futhi kamuva</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">Ama-APK alungisiwe</string>
     <string name="settings_system_patched_apks_empty">Ayikho ama-APK alungisiwe agciniwe okwamanje</string>
     <string name="settings_system_patched_apks_delete_title">Sisuze i-APK elungisiwe?</string>
-    <string name="settings_system_patched_apks_deleted">I-APK elungisiwe isuswe ngempumelelo</string>
+    <string name="settings_system_patched_apks_deleted">I-APK ehlelwe isusulwe</string>
     <string name="settings_system_patched_apks_delete_all_title">Sulashe zonke izi-APK eziphathwe?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">Ama-APK ayoqala</string>

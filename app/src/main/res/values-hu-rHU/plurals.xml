@@ -89,21 +89,34 @@
         <item quantity="one">%s alkalmazás javításra kész</item>
         <item quantity="other">%s alkalmazás javításra kész</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s alkalmazást lesz kihagyni, amíg nincs olyan APK-ja, amelyből patchelhető</item>
+        <item quantity="other">%s alkalmazást lesz kihagyni, amíg nincs olyan APK-juk, amelyből patchelhésők</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s app sorolva a javításhoz</item>
-        <item quantity="other">%s app sorolva a javításhoz</item>
+        <item quantity="one">%s alkalmazás a sorban</item>
+        <item quantity="other">%s alkalmazás a sorban</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s rejtett értesítés, koppintson megjelenítéséhez</item>
         <item quantity="other">%s rejtett értesítés, koppintson a megjelenítésükhöz</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s alkalmazás újrafoltozható</item>
-        <item quantity="other">%s alkalmazás újrafoltozható</item>
+        <item quantity="one">%s alkalmazás frissíthető</item>
+        <item quantity="other">%s alkalmazás frissíthető</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">még %s alkalmazás frissíthető</item>
+        <item quantity="other">még %s alkalmazás frissíthető</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s alkalmazás kihagyva</item>
         <item quantity="other">%s alkalmazás kihagyva</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importálva, kivéve a %s forrás kijelöléseit, amelyek nem kerültek hozzáadásra ezen a eszközön</item>
+        <item quantity="other">Importálva, kivéve a %s forrás kijelöléseit, amelyek nem kerültek hozzáadásra ezen a eszközön</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">%s elavult módosítás eltávolítva a mentett kiválasztásból</item>

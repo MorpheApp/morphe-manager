@@ -131,11 +131,17 @@
         <item quantity="many">%s programų paruošta pataisymui</item>
         <item quantity="other">%s programų paruošta pataisymui</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s programėlė bus praleista, kol jos bus APK, iš kurios galima bus atlikti pataisymą</item>
+        <item quantity="few">%s programėlės bus praleistos, kol jos bus APK, iš kurios galima bus atlikti pataisymą</item>
+        <item quantity="many">%s programėlių bus praleistos, kol jos bus APK, iš kurios galima bus atlikti pataisymą</item>
+        <item quantity="other">%s programėlių bus praleistos, kol jos bus APK, iš kurios galima bus atlikti pataisymą</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s app queued for patching</item>
-        <item quantity="few">%s apps queued for patching</item>
-        <item quantity="many">%s apps queued for patching</item>
-        <item quantity="other">%s apps queued for patching</item>
+        <item quantity="one">%s programa eilėje</item>
+        <item quantity="few">%s programos eilėje</item>
+        <item quantity="many">%s programų eilėje</item>
+        <item quantity="other">%s programos eilėje</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s paslėptas pranešimas, bakstelėkite norėdami jį rodyti</item>
@@ -144,16 +150,29 @@
         <item quantity="other">%s paslėptų pranešimų, bakstelėkite norėdami juos rodyti</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s programa gali būti pataisyta iš naujo</item>
-        <item quantity="few">%s programos gali būti pataisytos iš naujo</item>
-        <item quantity="many">%s programų gali būti pataisyta iš naujo</item>
-        <item quantity="other">%s programų gali būti pataisyta iš naujo</item>
+        <item quantity="one">%s programą galima atnaujinti</item>
+        <item quantity="few">%s programas galima atnaujinti</item>
+        <item quantity="many">%s programų galima atnaujinti</item>
+        <item quantity="other">%s programas galima atnaujinti</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">dar %s programą galima atnaujinti</item>
+        <item quantity="few">dar %s programėles galima atnaujinti</item>
+        <item quantity="many">dar %s programėlių galima atnaujinti</item>
+        <item quantity="other">dar %s programėlių galima atnaujinti</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Praleista %s programa</item>
         <item quantity="few">Praleistos %s programos</item>
         <item quantity="many">Praleista %s programų</item>
         <item quantity="other">Praleista %s programų</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importuota, išskyrus %s šaltinio pasirinkimus, kurie nepridėta į šį įrenginį</item>
+        <item quantity="few">Importuota, išskyrus %s šaltinių pasirinkimus, kurie nepridėta į šį įrenginį</item>
+        <item quantity="many">Importuota, išskyrus %s šaltinių pasirinkimus, kurie nepridėta į šį įrenginį</item>
+        <item quantity="other">Importuota, išskyrus %s šaltinių pasirinkimus, kurie nepridėta į šį įrenginį</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Pašalinta %s pasenusi pataisa iš išsaugotų pasirinkimų</item>

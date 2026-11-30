@@ -10,8 +10,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 /**
- * Deleting a source cascades the applied patches away, so the record written at patch time is the
- * only attribution left. Whatever this returns is shown to the user, never an internal uid.
+ * A deleted source is no longer loaded, and a reset cascades its applied patches away, so the record
+ * written at patch time can be the only attribution left. Whatever this returns is shown to the
+ * user, never an internal uid.
  */
 class AppliedBundleAttributionTest {
     private fun recorded(
@@ -29,13 +30,11 @@ class AppliedBundleAttributionTest {
         sourceTitle: String? = null,
         bundleName: String? = null,
         bundleVersion: String? = null,
-        storedVersion: String? = null,
         recorded: SelectionPayload.BundleSelection? = recorded()
     ) = resolveAppliedBundleAttribution(
         sourceTitle = sourceTitle,
         bundleName = bundleName,
         bundleVersion = bundleVersion,
-        storedVersion = storedVersion,
         recorded = recorded,
         fallbackTitle = FALLBACK
     )
@@ -61,7 +60,7 @@ class AppliedBundleAttributionTest {
         val attribution = resolve(
             sourceTitle = "Hoodles renamed",
             bundleName = "Hoodles",
-            storedVersion = "1.41.0"
+            recorded = recorded(bundleVersion = "1.41.0")
         )
 
         assertEquals("Hoodles renamed", attribution.title)

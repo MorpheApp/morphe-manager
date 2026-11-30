@@ -131,11 +131,17 @@
         <item quantity="few">%s aplikacije so pripravljene za popravljanje</item>
         <item quantity="other">%s aplikacij je pripravljenih za popravljanje</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s aplikacije bo izpuščena, dokler nima APK datoteke, iz katere bi bilo mogoče opraviti popravek</item>
+        <item quantity="two">%s aplikaciji bo izpuščeno, dokler nimata APK datoteke, iz katere bi bilo mogoče opraviti popravek</item>
+        <item quantity="few">%s aplikacij bo izpuščenih, dokler nimajo APK datoteke, iz katere bi bilo mogoče opraviti popravek</item>
+        <item quantity="other">%s aplikacij bo izpuščenih, dokler nimajo APK datoteke, iz katere bi bilo mogoče opraviti popravek</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s aplikacija čakajo na popravljanje</item>
-        <item quantity="two">%s aplikaciji čakata na popravljanje</item>
-        <item quantity="few">%s aplikacije čakajo na popravljanje</item>
-        <item quantity="other">%s aplikacij čakajo na popravljanje</item>
+        <item quantity="one">%s aplikacija v vrstici</item>
+        <item quantity="two">%s aplikacij v vrstici</item>
+        <item quantity="few">%s aplikacij v vrstici</item>
+        <item quantity="other">%s aplikacij v vrstici</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s skrito obvestilo, tapnite za prikaz</item>
@@ -144,16 +150,29 @@
         <item quantity="other">%s skritih obvestil, kliknite za prikaz</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s aplikacija se lahko ponovno popravi</item>
-        <item quantity="two">%s aplikaciji se lahko ponovno popravita</item>
-        <item quantity="few">%s aplikacije se lahko ponovno popravijo</item>
-        <item quantity="other">%s aplikacij se lahko ponovno popravi</item>
+        <item quantity="one">%s aplikacija se lahko posodobi</item>
+        <item quantity="two">%s aplikacij se lahko posodobi</item>
+        <item quantity="few">%s aplikacij se lahko posodobi</item>
+        <item quantity="other">%s aplikacij se lahko posodobi</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">še %s aplikacija se lahko posodobi</item>
+        <item quantity="two">še %s aplikaciji se lahko posodobi</item>
+        <item quantity="few">še %s aplikacije se lahko posodobi</item>
+        <item quantity="other">še %s aplikacij se lahko posodobi</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Preskočena %s aplikacija</item>
         <item quantity="two">Preskočeni %s aplikaciji</item>
         <item quantity="few">Preskočene %s aplikacije</item>
         <item quantity="other">Preskočenih %s aplikacij</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Uvoženo, razen izbir %s vira, ki niso dodane na tej napravi</item>
+        <item quantity="two">Uvoženo, razen izbir %s virov, ki niso dodane na tej napravi</item>
+        <item quantity="few">Uvoženo, razen izbir %s virov, ki niso dodane na tej napravi</item>
+        <item quantity="other">Uvoženo, razen izbir %s virov, ki niso dodane na tej napravi</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Odstranjena %s zastarela posodobitev iz shranjenega izbora</item>

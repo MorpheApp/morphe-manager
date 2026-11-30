@@ -6,12 +6,7 @@
 package app.morphe.manager.patcher.patch
 
 import app.morphe.patcher.patch.Patch
-
-/** Whether the patch applies to [packageName], which a universal patch does to every package. */
-fun Patch.compatibleWith(packageName: String) =
-    compatibility.let { targets ->
-        targets == null || targets.any { it.packageName == null || it.packageName == packageName }
-    }
+import app.morphe.patcher.patch.appliesTo
 
 /** Compatible package names, sorted, or empty for a universal patch. */
 fun Patch.compatibilityKey() =
@@ -23,7 +18,7 @@ fun Patch.compatibilityKey() =
  * shows the same way.
  */
 fun Collection<Patch>.keyedFor(packageName: String): Map<String, Patch> {
-    val relevant = filter { it.compatibleWith(packageName) }
+    val relevant = filter { it.appliesTo(packageName) }
     return uniqueKeys(relevant, { it.name.orEmpty() }, { it.compatibilityKey() })
         .zip(relevant)
         .toMap()

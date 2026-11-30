@@ -131,11 +131,17 @@
         <item quantity="many">%s aplikace připraveny k opravě</item>
         <item quantity="other">%s aplikace připraveny k opravě</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s aplikace bude vynechána, dokud nebude mít APK, ze kterého lze provést patchování</item>
+        <item quantity="few">%s aplikací bude vynecháno, dokud nebudou mít APK, ze kterého lze provést patchování</item>
+        <item quantity="many">%s aplikací bude vynecháno, dokud nebudou mít APK, ze kterého lze provést patchování</item>
+        <item quantity="other">%s aplikací bude vynecháno, dokud nebudou mít APK, ze kterého lze provést patchování</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">Aplikace %s čeká na aktualizaci</item>
-        <item quantity="few">Aplikace %s čekají na aktualizaci</item>
-        <item quantity="many">Aplikace %s čekají na aktualizaci</item>
-        <item quantity="other">Aplikace %s čeká na aktualizaci</item>
+        <item quantity="one">%s aplikace ve frontě</item>
+        <item quantity="few">%s aplikace ve frontě</item>
+        <item quantity="many">%s aplikací ve frontě</item>
+        <item quantity="other">%s aplikací ve frontě</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s skryté upozornění, klepnutím zobrazit</item>
@@ -144,16 +150,29 @@
         <item quantity="other">%s skrytých upozornění, klepnutím zobrazit</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s aplikace může být znovu opravena</item>
-        <item quantity="few">%s aplikace mohou být znovu opraveny</item>
-        <item quantity="many">%s aplikací může být znovu opraveno</item>
-        <item quantity="other">%s aplikací může být znovu opraveno</item>
+        <item quantity="one">%s aplikace může být aktualizována</item>
+        <item quantity="few">%s aplikací může být aktualizováno</item>
+        <item quantity="many">%s aplikací může být aktualizováno</item>
+        <item quantity="other">%s aplikací může být aktualizováno</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">ještě %s aplikace může být aktualizována</item>
+        <item quantity="few">%s dalších aplikací lze aktualizovat</item>
+        <item quantity="many">%s dalších aplikací lze aktualizovat</item>
+        <item quantity="other">%s dalších aplikací lze aktualizovat</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Přeskočena %s aplikace</item>
         <item quantity="few">Přeskočeny %s aplikace</item>
         <item quantity="many">Přeskočeny %s aplikace</item>
         <item quantity="other">Přeskočeny %s aplikace</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importováno, s vynecháním výběrů z %s zdroje, který není v tomto zařízení přidán</item>
+        <item quantity="few">Importováno, s vynecháním výběrů z %s zdrojů, kteří nejsou v tomto zařízení přidáni</item>
+        <item quantity="many">Importováno, s vynecháním výběrů z %s zdrojů, kteří nejsou v tomto zařízení přidáni</item>
+        <item quantity="other">Importováno, s vynecháním výběrů z %s zdrojů, kteří nejsou v tomto zařízení přidáni</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Odstranil %s zastaralou záplatu ze seznamu uložených</item>

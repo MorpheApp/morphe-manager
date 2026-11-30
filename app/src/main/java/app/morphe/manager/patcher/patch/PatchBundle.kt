@@ -13,58 +13,18 @@ package app.morphe.manager.patcher.patch
 import android.os.Build
 import android.os.Parcelable
 import app.morphe.patcher.patch.Patch
+import app.morphe.patcher.patch.PatchBundleManifest
 import app.morphe.patcher.patch.loadPatchesFromDex
 import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
 import java.io.File
-import java.io.IOException
 import java.util.jar.JarFile
 
 @Parcelize
 data class PatchBundle(val patchesJar: String) : Parcelable {
-    /**
-     * The [java.util.jar.Manifest] of [patchesJar].
-     */
+    /** What [patchesJar] declares about itself, null when it has no readable manifest. */
     @IgnoredOnParcel
-    private val manifest by lazy {
-        try {
-            JarFile(patchesJar).use { it.manifest }
-        } catch (_: IOException) {
-            null
-        }
-    }
-
-    @IgnoredOnParcel
-    val manifestAttributes by lazy {
-        if (manifest != null)
-            ManifestAttributes(
-                name = readManifestAttribute("Name"),
-                version = readManifestAttribute("Version"),
-                description = readManifestAttribute("Description"),
-                source = readManifestAttribute("Source"),
-                author = readManifestAttribute("Author"),
-                contact = readManifestAttribute("Contact"),
-                website = readManifestAttribute("Website"),
-                license = readManifestAttribute("License"),
-                patcherVersion = readManifestAttribute("Patcher-Version"),
-            ) else
-            null
-    }
-
-    private fun readManifestAttribute(name: String) = manifest?.mainAttributes?.getValue(name)
-        ?.takeIf { it.isNotBlank() } // If empty, set it to null instead.
-
-    data class ManifestAttributes(
-        val name: String?,
-        val version: String?,
-        val description: String?,
-        val source: String?,
-        val author: String?,
-        val contact: String?,
-        val website: String?,
-        val license: String?,
-        val patcherVersion: String?
-    )
+    val manifest by lazy { PatchBundleManifest.of(File(patchesJar)) }
 
     object Loader {
         /** Every patch [bundle] declares, read from its dex into this process. */

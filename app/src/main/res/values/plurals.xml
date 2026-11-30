@@ -89,21 +89,34 @@
         <item quantity="one">%s app ready to patch</item>
         <item quantity="other">%s apps ready to patch</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s app will be left out until it has an APK it can be patched from</item>
+        <item quantity="other">%s apps will be left out until they have an APK they can be patched from</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s app queued for patching</item>
-        <item quantity="other">%s apps queued for patching</item>
+        <item quantity="one">%s app in the queue</item>
+        <item quantity="other">%s apps in the queue</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s hidden notification, tap to show it</item>
         <item quantity="other">%s hidden notifications, tap to show them</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s app can be re-patched</item>
-        <item quantity="other">%s apps can be re-patched</item>
+        <item quantity="one">%s app can be updated</item>
+        <item quantity="other">%s apps can be updated</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">%s more app can be updated</item>
+        <item quantity="other">%s more apps can be updated</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Skipped %s app</item>
         <item quantity="other">Skipped %s apps</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Imported, except for the selections of %s source not added on this device</item>
+        <item quantity="other">Imported, except for the selections of %s sources not added on this device</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Removed %s outdated patch from saved selection</item>

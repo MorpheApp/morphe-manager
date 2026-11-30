@@ -89,21 +89,34 @@
         <item quantity="one">%s апп патлах бэлэн боллоо</item>
         <item quantity="other">%s апп патлах бэлэн боллоо</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s аппликейшн патч хийх боломжтой APK файлгүй тул хасагдах болно</item>
+        <item quantity="other">%s аппликейшн патч хийх боломжтой APK файлгүй тул хасагдах болно</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s апп нөөцлөлтөд байна</item>
-        <item quantity="other">%s апп нөөцлөлтөд байна</item>
+        <item quantity="one">Дарааллын %s апп байна</item>
+        <item quantity="other">Дарааллын %s апп байна</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s нууцлагдсан мэдэгдэл, харахын тулд дарна уу</item>
         <item quantity="other">%s нууцлагдсан мэдэгдэл, харахын тулд дарна уу</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s апп-ыг дахин патлах боломжтой</item>
-        <item quantity="other">%s апп-ыг дахин патлах боломжтой</item>
+        <item quantity="one">%s апп шинэчлэх боломжтой</item>
+        <item quantity="other">%s апп шинэчлэх боломжтой</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">Одоогоор %s апп нэмж шинэчлэх боломжтой</item>
+        <item quantity="other">Одоогоор %s апп нэмж шинэчлэх боломжтой</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s апп алгасав</item>
         <item quantity="other">%s апп алгасав</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Импорт хийгдлээ, харин энэ төхөөрөмж дээр нэмэгдээгүй %s эх сурвалжийн сонголтууд хасагдсан болно</item>
+        <item quantity="other">Импорт хийгдлээ, харин энэ төхөөрөмж дээр нэмэгдээгүй %s эх сурвалжнуудын сонголтууд хасагдсан болно</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Хадгалагдсан сонголтоос %s хуучирсан патчийг устгалаа</item>

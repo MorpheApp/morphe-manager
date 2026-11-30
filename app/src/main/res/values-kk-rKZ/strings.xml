@@ -9,6 +9,8 @@
     <string name="home_app_status_newer_patches">Жаңа патчтар</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">ТВ</string>
+    <!-- Named beside the other marks when one app has a build for a phone and for another device -->
+    <string name="form_factor_mobile">Телефон</string>
     <string name="form_factor_automotive">Автомобильдік</string>
     <string name="home_no_patches_available">Қолжетімді патчтар жоқ</string>
     <string name="home_app_hide_title">Бұл бағдарламаны жасыру керек пе?</string>
@@ -56,7 +58,8 @@
     <string name="home_held_back_subtitle">Қолданба іске қосылуы үшін ол өткізіліп кетті. Қарау үшін басыңыз</string>
     <string name="home_source_updates_title">Патч жаңартулары қолжетімді</string>
     <string name="home_source_updates_subtitle">Жүктеу үшін басыңыз</string>
-    <string name="home_repatch_available_subtitle">Бәрін кезекке қою үшін басыңыз</string>
+    <string name="home_repatch_available_subtitle">Жаңа патчтар немесе қосымша нұсқалары</string>
+    <string name="home_repatch_available_add_subtitle">Кезекке қосу үшін түртіңіз</string>
     <string name="home_update_error">Жаңарту сәтсіз аяқталды</string>
     <string name="home_update_error_subtitle">Дереккөздерді жаңарту кезінде қате кетті</string>
     <string name="home_updating_sources">Дереккөздер жаңартылуда…</string>
@@ -294,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Орнатылған қолданбаның қолтаңбасын растау мүмкін болмады, сондықтан ол бұрын патчтелген болуы мүмкін</string>
     <string name="home_unverified">Расталмаған</string>
     <string name="home_install_verification_pending">Орнату тексерілуде…</string>
-    <string name="home_app_info_install_unverified">Morphe орнатылған қолданбаның патчталған нұсқа екенін растай алмайды. Әрекеттерді қалпына келтіру үшін қайта патчтаңыз немесе сақталған APK-дан қайта орнатыңыз</string>
+    <string name="home_app_info_install_unverified">Morphe бұл патчтелген нұсқа екенін растай алмайды. Оның әрекеттерін қайтару үшін оны қайта патчтеңіз немесе сақталған APK-ны қайта орнатыңыз</string>
     <string name="home_app_info_no_saved_apk">Сақталған APK жоқ. Патчтау үшін APK файлын қайта таңдау қажет</string>
     <string name="home_version_requires_android">Android %s+ қажет</string>
     <string name="home_apk_no_compatible_versions_title">Бұл құрылғыда қолдау көрсетілмейді</string>
@@ -359,6 +362,10 @@
     <string name="expert_mode_recommended">Ұсынылатын патчтар</string>
     <string name="expert_mode_reset_to_default_done">Ұсынылған патчтер қолданылды</string>
     <string name="expert_mode_selected_count">%2$s ішінен %1$s таңдалды</string>
+    <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
+    <string name="expert_mode_form_factor">%s нұсқасы үшін</string>
+    <!-- The same for the phone build, named as a common noun rather than by its mark -->
+    <string name="expert_mode_form_factor_mobile">Телефон нұсқасы үшін</string>
     <string name="expert_mode_saved_selection">Сақталған таңдау</string>
     <string name="expert_mode_restore_saved_done">Сақталған таңдау қалпына келтірілді</string>
     <string name="expert_mode_copy_from_bundle_no_patches">Бұл жиынтықта сәйкес келетін патчтар жоқ</string>
@@ -377,6 +384,11 @@
     <string name="home_invalid_signature_title">Расталмаған APK</string>
     <string name="home_invalid_signature_message">&lt;b&gt;%s&lt;/b&gt; үшін таңдалған APK күтілетін қолтаңба сертификатына сәйкес келмейді. Ол өзгертілген болуы мүмкін немесе сенімсіз дереккөзден алынған</string>
     <string name="home_invalid_signature_badge">Бұл APK түпнұсқа емес болуы мүмкін</string>
+    <string name="home_invalid_signature_broken_message">&lt;b&gt;%s&lt;/b&gt; үшін таңдалған APK қолқолтаңбасынан өтпейді. Ол зақымданған болуы мүмкін немесе әлі толық жүктелмеген, сондықтан оны қайта жүктеңіз немесе басқа файлды таңдаңыз</string>
+    <string name="home_invalid_signature_broken_badge">Бұл APK зақымдануы немесе толық емес болуы мүмкін</string>
+    <string name="home_invalid_signature_expected">Күтілетін сертификат</string>
+    <string name="home_invalid_signature_actual">APK сертификаты</string>
+    <string name="home_invalid_signature_none">Жарамды қолтаңба жоқ</string>
     <string name="home_split_apk_warning_title">Бөлінген APK анықталды</string>
     <string name="home_split_apk_warning_message">"Бұл файл APK пакеті
 (&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;).
@@ -484,7 +496,8 @@
     <string name="batch_patch_preparing_next">Келесі қолданба дайындалуда…</string>
     <string name="batch_patch_progress_counter">%2$s-тің %1$s бөлігі патчталуда</string>
     <string name="batch_patch_summary">%1$s патчтелді, %2$s сәтсіз аяқталды, %3$s өткізілді</string>
-    <string name="batch_patch_saved_hint">Патчтелген қолданбалар сақталды. Оларды қазір немесе кейінірек параметрлердегі патчтелген APK тізімінен орнатыңыз</string>
+    <string name="batch_patch_saved_hint">Патчтелген APK-лар сақталды. Оларды қазір немесе кейінірек басты экраннан орнатыңыз</string>
+    <string name="batch_patch_not_kept_hint">Патчтелген APK-лар сақталмайды. Осы экранды жаппас бұрын оларды орнатыңыз немесе экспорттаңыз</string>
     <string name="batch_patch_multiple_sources">Кейбір қолданбалар бірнеше дереккөзден патчтарды біріктіреді, бұл қақтығыстарға әкелуі мүмкін</string>
     <string name="batch_patch_needs_apk">APK қолжетімді емес, файлды тіркеңіз</string>
     <string name="batch_patch_wrong_package">Тіркелген файл %s пакетіне жатады</string>
@@ -499,22 +512,26 @@
     <string name="batch_patch_apk_selected">APK таңдалды</string>
     <string name="batch_patch_auto_download_stopped">APK файлдарын автоматты түрде жүктеу тоқтатылды</string>
     <string name="batch_patch_auto_download_stop">Жүктеуді тоқтату</string>
-    <string name="batch_patch_auto_download_kept">Жүктелген APK файлын қолдану мүмкін болмады, сондықтан алдыңғысы сақталды</string>
+    <string name="batch_patch_auto_download_kept">%s үшін жүктелген APK-ны пайдалану мүмкін болмады, сондықтан алдыңғысы сақталды</string>
+    <string name="batch_patch_auto_skip_unverifiable">Автоматты түрде жүктелмеді, себебі жүктелген APK қолданбаның қолтаңбасына сәйкес тексерілмейді</string>
+    <string name="batch_patch_auto_skip_ignored">Автоматты түрде жүктелмеді, себебі бұл нұсқа ескерілмеді</string>
+    <string name="batch_patch_auto_skip_stock_newer">Автоматты түрде жүктелмеді, себебі mount үшін қолдау көрсетілетін нұсқадағы стандартты қолданба қажет, ал орнатылған нұсқа жаңарақ</string>
+    <string name="batch_patch_auto_skip_install_newer">Автоматты түрде жүктелмеді, себебі бұл құрылғыдағы паттелген қолданба жаңарақ және Android оның үстіне ескі нұсқаны орната алмайды</string>
     <string name="batch_patch_edit_patches">Патчтарды таңдау</string>
     <string name="batch_patch_state_no_apk">APK жоқ</string>
     <string name="batch_patch_state_no_patches">Патчтар жоқ</string>
     <string name="batch_patch_state_no_selection">Ештеңе таңдалмады</string>
     <string name="batch_patch_no_selection">Қолжетімді патчтардың ешқайсысы таңдалмаған</string>
     <string name="batch_patch_policy_install">Аяқталғанда орнату</string>
-    <string name="batch_patch_policy_install_description">Кезек аяқталған бойда әрбір патчталған қолданбаны орнатады. Өшіру APK-ларды кейінірек қолдану үшін сақтайды</string>
+    <string name="batch_patch_policy_install_description">Кезек аяқталғаннан кейін әрбір патчтелген қолданбаны орнатады. Өшіру күйінде APK-лар осы экранда қалады</string>
     <string name="batch_patch_policy_mount">Аяқталғанда монтаждау</string>
-    <string name="batch_patch_policy_mount_description">Кезек аяқталған соң әрбір патчтелген қолданбаны монтаждайды. Өшіру APK файлдарын кейінірек пайдалану үшін сақтайды</string>
+    <string name="batch_patch_policy_mount_description">Кезек аяқталғаннан кейін әрбір патчтелген қолданбаны монтаждайды. Өшіру APK-ларды осы экранда қалдырады</string>
     <string name="batch_patch_policy_install_mount">Аяқталғанда орнату немесе монтаждау</string>
-    <string name="batch_patch_policy_install_mount_description">Кезек аяқталғаннан кейін әрбір патчтелген қолданбаны орнатады немесе монтаждайды. Өшіру APK-ларды кейінірек пайдалану үшін сақтайды</string>
+    <string name="batch_patch_policy_install_mount_description">Кезек аяқталғаннан кейін әрбір патчтелген қолданбаны орнатады немесе монтаждайды. Өшіру APK-ларды осы экранда қалдырады</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">Бастау</string>
     <string name="batch_patch_stop_title">Топтық патчтауды тоқтату?</string>
-    <string name="batch_patch_stop_description">Қазіргі уақытта патч жасалып жатқан бағдарлама және кезекте тұрған барлық әрекеттер тоқтатылады</string>
+    <string name="batch_patch_stop_description">Ағымдағы қолданба және кезектің қалған бөлігі тоқтатылады</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">Барлығын орнату</string>
     <string name="batch_patch_install_failed">Орнату сәтсіз аяқталды</string>
@@ -525,7 +542,7 @@
     <string name="batch_queue_clear_title">Кезекті тазалау керек пе?</string>
     <string name="batch_queue_clear_description">Барлық қосымшалар кезектен жойылады</string>
     <string name="batch_queue_keep_title">Кезекті сақтау керек пе?</string>
-    <string name="batch_queue_keep_description">Кезектегі қосымшалар кейінірек іске қосылу үшін басты экранда күтеді</string>
+    <string name="batch_queue_keep_description">Кезек сіз оны бастағанға дейін басты экранда күтеді</string>
     <string name="batch_queue_keep">Сақтау</string>
     <string name="shortcut_repatch_short">Қайта патчтау</string>
     <string name="shortcut_repatch_long">Ескірген қолданбаларды қайта патчтеу</string>
@@ -555,15 +572,15 @@
     <string name="home_app_info_install_type_root_play_store">Root Play Store арқылы орнату</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store арқылы орнату</string>
     <string name="home_app_info_patch_update_available">Патч жаңартуы қолжетімді</string>
-    <string name="home_app_info_patch_update_available_description">Патчтардың жаңа нұсқасы қолжетімді. Соңғы жақсартулар мен түзетулерді алу үшін қолданбаны қайта патчтеңіз</string>
+    <string name="home_app_info_patch_update_available_description">Осы нұсқа үшін жаңа патчтар шықты. Соңғы түзетулерді алу үшін оны қайта патчтеңіз</string>
     <string name="home_app_info_app_update_available">Қосымшаның жаңартуы қолжетімді</string>
-    <string name="home_app_info_app_update_available_description">Патч дереккөзі қосымшаның жаңа нұсқасын қолдайды. Осы нұсқаға көшу үшін қайта патчтеңіз</string>
+    <string name="home_app_info_app_update_available_description">Патч дереккөздері бұл қолданбаның жаңа нұсқасын қолдайды. Оған көшу үшін оны қайта патчтеңіз</string>
     <string name="home_app_info_newest_supported_version">Ең соңғы қолдау көрсетілген нұсқа</string>
     <string name="home_app_info_version_move">Орнатылған: %1$s, қолдау көрсетілетін ең жаңа нұсқа: %2$s</string>
     <string name="home_app_info_version_restore">Орнатылған %1$s, патчталған %2$s</string>
     <string name="home_app_info_app_deleted_warning">Бағдарлама жойылды</string>
-    <string name="home_app_info_app_deleted_description">Бұл бағдарлама Morphe-ден тыс жерде жойылды. Функционалдықты қалпына келтіру үшін оны қайта патчтеңіз</string>
-    <string name="home_app_info_not_patched_description">Осы қолданбаның патч жасалмаған нұсқасы орнатылған. Morphe-де әлі де алдыңғы патч жазбасы бар</string>
+    <string name="home_app_info_app_deleted_description">Қолданба бұл құрылғыда енді жоқ. Оны қайтару үшін қайта патчтеңіз</string>
+    <string name="home_app_info_not_patched_description">Патчтерсіз нұсқа Morphe патчтеген нұсқаны алмастырды. Оларды қайтару үшін қайта патчтеңіз</string>
     <string name="home_app_info_mount_replaced_description">Орнатылған қолданбаны басқа нұсқа алмастырды, сондықтан патч енді қолданылмайды. Қалпына келтіру патчталған нұсқаны қайтарады</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play орнатылған қолданбаны жаңартты, сондықтан патч енді қолданылмайды. Қалпына келтіру патчталған нұсқаны қайтарады. Патчталған күйін сақтау үшін Google Play-де автожаңартуды өшіріңіз</string>
     <string name="app_links_title">Қолдау көрсетілетін веб-сілтемелер</string>
@@ -658,7 +675,11 @@
     <string name="patcher_split_step_finalizing">Біріктірілген APK аяқталуда</string>
     <string name="patcher_conflict_title">Пакеттер қақтығысы</string>
     <string name="patcher_conflict_subtitle">Қолданыстағы нұсқаны жоюыңыз керек</string>
+    <string name="patcher_conflict_unremovable_subtitle">Қазіргі нұсқаны осы жерден жою мүмкін емес</string>
+    <string name="patcher_conflict_permissions_subtitle">Басқа қолданбаларда оның декларациялаған рұқсаттары бар</string>
     <string name="patcher_conflict_hint">Патчтелген қосымша орнатылған нұсқадан өзге сертификатты қолданады. Жою барлық қосымша деректерін өшіреді</string>
+    <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
+    <string name="patcher_built_for_other_device">%s үшін жасалған, сондықтан мұнда іске қосылмауы мүмкін. Сол құрылғыға орнату үшін сақтап қойыңыз</string>
     <string name="patcher_installed_conflict_title">Жою қажет</string>
     <string name="patcher_installed_conflict_body">"Morphe патчтелген қолданбаларды түпнұсқадан өзгеше өз сертификатымен қол қояды. Патчтелген қолданбаны орнату үшін Android қолданбаның қолданыстағы нұсқасын жоюды талап етеді.
 
@@ -754,7 +775,7 @@
     <string name="plugin_activity_dialog_body">Осы плагинді қолдануды жалғастыру үшін пайдаланушының әрекеті қажет</string>
     <string name="patcher_process_killed_message">Жүйе патчерді аяқталғанға дейін тоқтатты, әдетте бұл жадыны босату үшін жасалады. Басқа қолданбаларды жауып, қайта көріңіз</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">Патчтау аяқталмай тұрып Morphe жабылды, сондықтан ештеңе патчталмады. Қайта көріңіз</string>
+    <string name="patcher_interrupted_message">Morphe патчтеу аяқталмас бұрын жабылды. Қайта көріңіз</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">Патчер аяқталмай тұрып істен шықты. Егер бұл қайталанатын болса, %1$s бөлімін өшіріп, мәселені логпен бірге хабарлаңыз</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -863,14 +884,17 @@
     <string name="settings_appearance_translations_info_title">Кейбір тілдер үшін аудармалар жоқ болуы мүмкін немесе толық емес</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Интерфейс масштабы</string>
-    <!-- Settings - Appearance Tab - Home Screen Section -->
+    <!-- Settings - Appearance Tab - Screens Section -->
     <string name="settings_appearance_home_screen">Басты экран</string>
+    <string name="settings_appearance_screens">Экрандар</string>
     <string name="settings_appearance_greeting_phrases">Сәлемдесу сөздері</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Сәлемдеме хабарламасын көрсетеді</string>
     <string name="settings_appearance_repatch_notice">Қайта патчтеу туралы хабарлама</string>
-    <string name="settings_appearance_repatch_notice_description">Патчтелген қолданбаларды қайта патчтеуге болатын кезде баннерді көрсетеді</string>
+    <string name="settings_appearance_repatch_notice_description">Патчталған қосымшаларды жаңартуға болатын кезде баннерді көрсетеді</string>
     <string name="settings_appearance_more_apps_card">Көбірек қолданбалар картасы</string>
     <string name="settings_appearance_more_apps_card_description">Қолданбалардың астында қауымдастық патчтарына бағыттайтын картаны көрсетеді</string>
+    <string name="settings_appearance_games_button">Ойындар батырмасы</string>
+    <string name="settings_appearance_games_button_description">Патчинг кезінде және нәтижеде шағын ойындарға батырманы көрсетеді</string>
     <string name="settings_appearance_app_card_colors">Карточка түстері</string>
     <string name="settings_appearance_app_card_colors_default">Әдепкі</string>
     <string name="settings_appearance_app_card_colors_default_description">Әрбір қосымша мен дереккөзге жеке түс беріңіз</string>
@@ -1095,6 +1119,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Shizuku-ны ашу</string>
     <string name="installer_hint_generic">Орнату сәтсіз аяқталды. Қайта көріңіз немесе басқа орнатушыға ауысыңыз</string>
     <string name="installer_hint_conflict">Осы пакет атауымен басқа қолданба бұрыннан орнатылған. Жалғастырмас бұрын оны жойыңыз</string>
+    <string name="installer_hint_conflict_system">Осы пакет атауымен жүйелік қолданба орнатылған, ал жүйелік қолданбаларды жою мүмкін емес. Оны жеке пакет атауымен патчтеңіз немесе root арқылы орнатыңыз</string>
+    <string name="installer_hint_conflict_elsewhere">Осы қолданбаның басқаша қол қойылған көшірмесі басқа профильде, мысалы, жұмыс профилінде немесе жеке кеңістікте орнатылған. Сондай-ақ, бұл деректері сақталып, жойылған қолданба болуы мүмкін. Жалғастыру үшін сол көшірмені жойыңыз</string>
+    <string name="installer_hint_conflict_permissions">Бұл қолданбалар осы қолданбамен рұқсаттарды бөліседі және оларға басқаша қол қойылған: %s. Оларды жойыңыз немесе осы қолданбаны жеке пакет атауымен патчтеңіз</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Бұл қолданбалар осы қолданбамен рұқсаттарды бөліседі және әртүрлі қол қойылған: %s. Кейбіреулерін осы жерден жою мүмкін емес, сондықтан бұл қолданбаны жеке пакеттік атауымен патчтеңіз</string>
     <string name="installer_confirm_notification_title">Орнатуды растаңыз</string>
     <string name="installer_confirm_notification_text">Патчтелген қолданбаны орнатуды аяқтау үшін басыңыз</string>
     <string name="installer_external_launched">%s ашырылуда…</string>
@@ -1241,7 +1269,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_apks_delete_all_confirm">Бұл жерде көрсетілген сақталған APK файлдарын біржола жояды</string>
     <string name="settings_system_apks_delete_selected_title">Таңдалған APK файлдарын жою керек пе?</string>
     <string name="settings_system_apks_delete_selected_confirm">Бұл таңдалған APK файлдарын біржола жояды</string>
-    <string name="settings_system_apks_deleted_all">APK файлдары сәтті жойылды</string>
+    <string name="settings_system_apks_deleted_all">APK-лар жойылды</string>
     <string name="settings_system_apks_delete_failed">Кейбір APK файлдарын жою мүмкін болмады</string>
     <string name="settings_system_apks_export_zip_success">Таңдалған APK файлдары экспортталды</string>
     <string name="settings_system_apks_export_zip_failed">Таңдалған APK-ларды экспорттау сәтсіз аяқталды</string>
@@ -1264,8 +1292,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_storage_temporary_title">Уақытша файлдар</string>
     <string name="settings_system_storage_temporary_description">Патштау кезінде жасалған жұмыс файлдары</string>
     <string name="settings_system_storage_clear_all">Барлық кэшті тазалау</string>
-    <string name="settings_system_storage_clear_all_description">Қайтарылатын барлық кэш кеңістігін бірден босатады</string>
-    <string name="settings_system_storage_clear_all_confirm">Бұл кэштелген желілік жауаптарды, орнатушының сатылы көшірмелерін және уақытша файлдарды тазартады. Түпнұсқа және патчтелген APK-лар сақталады</string>
+    <string name="settings_system_storage_clear_all_description">Жоғарыда тізілген барлық кэш</string>
+    <string name="settings_system_storage_clear_all_confirm">Жоғарыдағы барлық кэш тазаланады. Түпнұсқа және патчтелген APK-лар сақталады</string>
     <string name="settings_system_storage_cleared">Босатылды %s</string>
     <string name="settings_system_storage_patch_running_warning">Патч жұмыс істеп тұр және осы файлдарды қолданады. Оларды қазір тазалау қателікке әкеледі</string>
     <string name="settings_system_storage_clear_anyway">Бәрібір тазалау</string>
@@ -1273,14 +1301,14 @@ morphe_header_custom_dark.png
     <string name="settings_system_storage_open_app_info_title">Android қолданбасының қоймасын ашу</string>
     <string name="settings_system_storage_open_app_info_description">Жүйелік параметрлер арқылы Morphe деректерін басқарыңыз немесе бәрін тазалаңыз</string>
     <string name="settings_system_save_original_apks_title">Түпнұсқа APK-ларды сақтау</string>
-    <string name="settings_system_save_original_apks_description">Файлды қайта таңдамай, қайта патчтеу үшін қолдануға болатындай етіп, патчтеу алдындағы APK-ны сақтаңыз</string>
+    <string name="settings_system_save_original_apks_description">Қайта патчтеу кезінде файлды қайта таңдамай-ақ, түпнұсқа APK-ны қайта пайдаланыңыз</string>
     <string name="settings_system_save_patched_apks_title">Патчтелген APK-ларды сақтау</string>
-    <string name="settings_system_save_patched_apks_description">Кейінірек экспорттау немесе менеджерден қайта орнату үшін патчтелген APK-ның көшірмесін сақтаңыз</string>
+    <string name="settings_system_save_patched_apks_description">Кейінірек экспорттау немесе қайта орнату үшін көшірмесін сақтаңыз</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">Патчтелген APK-лар</string>
     <string name="settings_system_patched_apks_empty">Әлі патчтелген APK-лар сақталмады</string>
     <string name="settings_system_patched_apks_delete_title">Патчтелген APK-ны жою?</string>
-    <string name="settings_system_patched_apks_deleted">Патчтелген APK сәтті жойылды</string>
+    <string name="settings_system_patched_apks_deleted">Патчтелген APK жойылды</string>
     <string name="settings_system_patched_apks_delete_all_title">Барлық патчтелген APK-ларды жою?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">Түпнұсқа APK-лар</string>

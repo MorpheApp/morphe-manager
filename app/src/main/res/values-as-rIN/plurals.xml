@@ -89,21 +89,34 @@
         <item quantity="one">%s টা এপ পেচ কৰিবলৈ সাজু</item>
         <item quantity="other">%s টা এপ্‌স পেচ কৰিবলৈ সাজু</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">যেতিয়ালৈকে ইয়াৰ এটা APK নাপায় য\'ৰ পৰা ইয়াৰ পেচ কৰিব পৰা যায়, তেতিয়ালৈকে %s এপটো বাদ দিয়া হ\'ব</item>
+        <item quantity="other">যেতিয়ালৈকে ইয়াৰ এনেকুৱা APK নাপায় য\'ৰ পৰা সেইবোৰৰ পেচ কৰিব পৰা যায়, তেতিয়ালৈকে %s এপবোৰ বাদ দিয়া হ\'ব</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">পাচিং কৰিবলৈ %s টা এপ কিউত আছে</item>
-        <item quantity="other">পাচিং কৰিবলৈ %s টা এপ কিউত আছে</item>
+        <item quantity="one">কিউতত %s টা এপಿದೆ</item>
+        <item quantity="other">কিউতত %s টা এপি আছে</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s টা লুকাই থকা জাননী, ইয়াক দেখুৱাবলৈ টেপ কৰক</item>
         <item quantity="other">%s টা লুকাই থকা জাননী, সেইবোৰ দেখুৱাবলৈ টেপ কৰক</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s টা এপ্‌স পুনৰ পেচ কৰিব পাৰি</item>
-        <item quantity="other">%s টা এপ্‌স পুনৰ পেচ কৰিব পাৰি</item>
+        <item quantity="one">%s টা এপি আপডেট কৰিব পৰা যাব</item>
+        <item quantity="other">%s টা এপি আপডেট কৰিব পৰা যাব</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">আৰু %s টা এপি আপডেট কৰিব পৰা যাব</item>
+        <item quantity="other">আৰু %s টা এপি আপডেট কৰিব পৰা যাব</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s টা এপ্‌স বাদ দিয়া হৈছে</item>
         <item quantity="other">%s টা এপ্‌স বাদ দিয়া হৈছে</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">আমদানি কৰা হৈছে, কেৱল এই ডিভাইচত যোগ কৰা হোৱা %s উৎসৰ নিৰ্বাচনবোৰৰ বাদে</item>
+        <item quantity="other">আমদানি কৰা হৈছে, কেৱল এই ডিভাইচত যোগ কৰা হোৱা %s উৎসৰ নিৰ্বাচনবোৰৰ বাদে</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">সেভ কৰা চয়নৰ পৰা %s টা পুৰনা প্যাচ আঁতৰাই দিয়া হৈছে</item>

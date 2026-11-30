@@ -89,21 +89,34 @@
         <item quantity="one">Uhlelo lwe-app olu-%s selulungele uku-patch-wa</item>
         <item quantity="other">Izinhlelo ze-app ezi-%s sezilungile uku-patch-wa</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">I-app eyodwa (%s) iyohlala ishiywe kuze kube yilapho inama-APK engalungiswa ngawo</item>
+        <item quantity="other">Ama-app amaningi (%s) ayohlala eshiywe kuze kube yilapho enama-APK angalungiswa ngawo</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">i-app %s ilindele uku-patch-wa</item>
-        <item quantity="other">ii-app %s zilindele uku-patch-wa</item>
+        <item quantity="one">i-app %s emugidini</item>
+        <item quantity="other">izinhlelo zokusebenza %s emugidini</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">isaziso %s esifihliwe, chofoza ukuze usibone</item>
         <item quantity="other">izaziso %s ezifihliwe, chofoza ukuze uzibone</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">Uhlelo lwe-app olu-%s lunga-patch-wa futhi</item>
-        <item quantity="other">Izinhlelo ze-app ezi-%s zinga-patch-wa futhi</item>
+        <item quantity="one">i-app %s ingavuselelwa</item>
+        <item quantity="other">izinhlelo zokusebenza %s zingavuselelwa</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">okunye i-app %s engavuselelwa</item>
+        <item quantity="other">ezinye izinhlelo zokusebenza %s ezingavuselelwa</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Kushiywe uhlelo lwe-app olu-%s</item>
         <item quantity="other">Kushiywe izinhlelo ze-app ezi-%s</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Kungeniwe, ngaphandle kwezikhetho ze %s source ezingazange zengezwe kuleli device</item>
+        <item quantity="other">Kungeniwe, ngaphandle kwezikhetho ze %s sources ezingazange zengezwe kuleli device</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Kususwe i-%s patch endala ekhethweni esigcinwe</item>

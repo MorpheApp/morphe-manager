@@ -17,7 +17,6 @@ import android.content.ClipData
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.ActivityInfo
-import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
 import android.net.Uri
@@ -35,6 +34,7 @@ import app.morphe.manager.util.AOSP_INSTALLER_PACKAGE
 import app.morphe.manager.util.AOSP_INSTALLER_PACKAGE_LEGACY
 import app.morphe.manager.util.APK_MIMETYPE
 import app.morphe.manager.util.PLAY_STORE_INSTALLER_PACKAGE
+import app.morphe.manager.util.isSystemApp
 import java.io.File
 
 private const val TAG = "Morphe InstallerManager"
@@ -449,16 +449,9 @@ class InstallerManager(
         )
 
     private fun resolveDefaultInstallerComponent(): ComponentName? {
-        fun isSystemApp(packageName: String): Boolean {
-            val info = runCatching { packageManager.getApplicationInfo(packageName, 0) }.getOrNull()
-                ?: return false
-            val flags = ApplicationInfo.FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP
-            return info.flags and flags != 0
-        }
-
         val candidates = queryInstallerActivities()
             .filter(::isInstallerCandidate)
-            .filter { isSystemApp(it.activityInfo.packageName) }
+            .filter { it.activityInfo.applicationInfo.isSystemApp }
 
         if (candidates.isEmpty()) return null
 

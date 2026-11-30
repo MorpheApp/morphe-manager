@@ -13,7 +13,6 @@ package app.morphe.manager.domain.repository
 import android.util.Log
 import app.morphe.manager.data.room.AppDatabase
 import app.morphe.manager.data.room.options.Option
-import app.morphe.manager.data.room.options.OptionGroup
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.util.Options
@@ -22,13 +21,6 @@ import kotlinx.coroutines.flow.map
 
 class PatchOptionsRepository(db: AppDatabase) {
     private val dao = db.optionDao()
-
-    private suspend fun getOrCreateGroup(bundleUid: Int, packageName: String) =
-        dao.getGroupId(bundleUid, packageName) ?: OptionGroup(
-            uid = AppDatabase.generateUid(),
-            patchBundle = bundleUid,
-            packageName = packageName
-        ).also { dao.createOptionGroup(it) }.uid
 
     /**
      * Get options for a specific bundle and package
@@ -61,17 +53,26 @@ class PatchOptionsRepository(db: AppDatabase) {
             )
         }
 
-    /**
-     * Save options for multiple bundles for a package
-     */
-    suspend fun saveOptions(packageName: String, options: Options) =
-        dao.updateOptions(options.entries.associate { (sourceUid, bundlePatchOptions) ->
-            val groupId = getOrCreateGroup(sourceUid, packageName)
+    /** Per bundle, the patches with options stored for [packageName], whether loaded or not. */
+    suspend fun getStoredPatchNames(packageName: String): Map<Int, Set<String>> =
+        dao.getOptions(packageName).mapValues { (_, options) -> options.mapTo(mutableSetOf(), Option::patchName) }
 
-            groupId to bundlePatchOptions.serializedOptions { patchName, key, serialized ->
-                Option(groupId, patchName, key, serialized)
-            }
+    /**
+     * Save options for multiple bundles for a package, replacing what each of them had.
+     *
+     * @param keeping Per bundle, patches whose stored options stay as they are. Their rows are
+     *   carried over as stored, since the patches may not be loaded to read them against.
+     */
+    suspend fun saveOptions(packageName: String, options: Options, keeping: Map<Int, Set<String>> = emptyMap()) {
+        val stored = if (keeping.isEmpty()) emptyMap() else dao.getOptions(packageName)
+        dao.replaceOptions(packageName, options.entries.associate { (sourceUid, bundlePatchOptions) ->
+            val kept = keeping[sourceUid].orEmpty() - bundlePatchOptions.keys
+
+            sourceUid to bundlePatchOptions.serializedOptions { patchName, key, serialized ->
+                Option(sourceUid, packageName, patchName, key, serialized)
+            } + stored[sourceUid].orEmpty().filter { it.patchName in kept }
         })
+    }
 
     /**
      * Get all packages that have saved options for any bundle

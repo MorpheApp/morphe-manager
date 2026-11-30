@@ -89,21 +89,34 @@
         <item quantity="one">%s aplikazioa patching egiteko prest</item>
         <item quantity="other">%s aplikazioak patching egiteko prest</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s aplikazioa kanpoan geratuko da patchatzeko APK bat izan arte</item>
+        <item quantity="other">%s aplikazioak kanpoan geratuko dira patchatzeko APK bat izan arte</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s aplikazioa patching-erako pausedatuta</item>
-        <item quantity="other">%s aplikazioak patching-erako pausedatuta</item>
+        <item quantity="one">%s aplikazio ilaran</item>
+        <item quantity="other">%s aplikazio ilaran</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s jakinarazpen ezkutuko, sakatu erakusteko</item>
         <item quantity="other">%s jakinarazpen ezkutuko, sakatu erakusteko</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s aplikazioa berriro patchatu daiteke</item>
-        <item quantity="other">%s aplikazioak berriro patchatu daitezke</item>
+        <item quantity="one">%s aplikazio eguneratu daiteke</item>
+        <item quantity="other">%s aplikazio eguneratu daitezke</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">%s aplikazio gehiago eguneratu daiteke</item>
+        <item quantity="other">%s aplikazio gehiago eguneratu daitezke</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s aplikazioa bostatu da</item>
         <item quantity="other">%s aplikazioak bostatu dira</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importatu egin da, gailu honetan gehitu gabeko %s iturriko aukerak izanik</item>
+        <item quantity="other">Importatu egin da, gailu honetan gehitu gabeko %s iturrien aukerak izanik</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">%s patch zaharkatu kenduta 保存 gabeko hautaketik</item>

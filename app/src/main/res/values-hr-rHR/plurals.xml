@@ -110,10 +110,15 @@
         <item quantity="few">%s aplikacije spremne za patchanje</item>
         <item quantity="other">%s aplikacija spremno za patchanje</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s aplikacija će biti izostavljena dok ne bude imala APK iz kojeg se može zakrpiti</item>
+        <item quantity="few">%s aplikacija će biti izostavljene dok ne budu imale APK iz kojeg se mogu zakrpiti</item>
+        <item quantity="other">%s aplikacija će biti izostavljene dok ne budu imale APK iz kojeg se mogu zakrpiti</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s aplikacija u redu za zakrpljivanje</item>
-        <item quantity="few">%s aplikacije u redu za zakrpljivanje</item>
-        <item quantity="other">%s aplikacija u redu za zakrpljivanje</item>
+        <item quantity="one">%s aplikacija u redu čekanja</item>
+        <item quantity="few">%s aplikacije u redu čekanja</item>
+        <item quantity="other">%s aplikacija u redu čekanja</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s skrivljena obavijest, dodirnite da je prikažete</item>
@@ -121,14 +126,25 @@
         <item quantity="other">%s skrivljenih obavijesti, dodirnite da ih prikažete</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s aplikacija može biti ponovno patchana</item>
-        <item quantity="few">%s aplikacije mogu biti ponovno patchane</item>
-        <item quantity="other">%s aplikacija može biti ponovno patchano</item>
+        <item quantity="one">%s aplikacija može biti ažurirana</item>
+        <item quantity="few">%s aplikacije mogu biti ažurirane</item>
+        <item quantity="other">%s aplikacija može biti ažurirano</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">Još %s aplikacija može biti ažurirana</item>
+        <item quantity="few">Još %s aplikacije mogu biti ažurirane</item>
+        <item quantity="other">Još %s aplikacija može biti ažurirano</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Preskočena %s aplikacija</item>
         <item quantity="few">Preskočeno %s aplikacija</item>
         <item quantity="other">Preskočeno %s aplikacija</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Uvezeno, osim odabira iz %s izvora koji nije dodan na ovaj uređaj</item>
+        <item quantity="few">Uvezeno, osim odabira iz %s izvora koji nisu dodani na ovaj uređaj</item>
+        <item quantity="other">Uvezeno, osim odabira iz %s izvora koji nisu dodani na ovaj uređaj</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Uklonjen je %s zastario patch iz spremljenog odabira</item>

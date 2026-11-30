@@ -9,6 +9,8 @@
     <string name="home_app_status_newer_patches">Nye patches</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
+    <!-- Named beside the other marks when one app has a build for a phone and for another device -->
+    <string name="form_factor_mobile">Telefon</string>
     <string name="form_factor_automotive">Bil</string>
     <string name="home_no_patches_available">Ingen patches tilgængelige</string>
     <string name="home_app_hide_title">Skjul denne app?</string>
@@ -56,7 +58,8 @@
     <string name="home_held_back_subtitle">Den blev sprunget over, så appen kunne starte. Tryk for at se nærmere</string>
     <string name="home_source_updates_title">Patchopdateringer tilgængelige</string>
     <string name="home_source_updates_subtitle">Tryk for at downloade dem</string>
-    <string name="home_repatch_available_subtitle">Tryk for at sætte alle i kø</string>
+    <string name="home_repatch_available_subtitle">Nye patches eller app-versioner</string>
+    <string name="home_repatch_available_add_subtitle">Tryk for at tilføje til køen</string>
     <string name="home_update_error">Opdatering mislykkedes</string>
     <string name="home_update_error_subtitle">Der opstod en fejl under opdatering af kilder</string>
     <string name="home_updating_sources">Opdaterer kilder…</string>
@@ -294,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Kunne ikke verificere signaturen af den installerede app, så den kan allerede være blevet patchet</string>
     <string name="home_unverified">Uverificeret</string>
     <string name="home_install_verification_pending">Kontrollerer installation…</string>
-    <string name="home_app_info_install_unverified">Morphe kan ikke bekræfte, at den installerede app er den build, den patchede. Patch igen eller geninstaller den fra den gemte APK for at gendanne dens handlinger</string>
+    <string name="home_app_info_install_unverified">Morphe kan ikke bekræfte, at dette er den build, den patchede. Patch den igen eller geninstaller den gemte APK for at bringe dens handlinger tilbage</string>
     <string name="home_app_info_no_saved_apk">Ingen gemt APK. Patchning kræver at du vælger APK-filen igen</string>
     <string name="home_version_requires_android">Kræver Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Ikke understøttet på denne enhed</string>
@@ -359,6 +362,10 @@ Vælg, hvor dens APK skal hentes fra"</string>
     <string name="expert_mode_recommended">Anbefalede patches</string>
     <string name="expert_mode_reset_to_default_done">Anbefalede patches anvendt</string>
     <string name="expert_mode_selected_count">%1$s ud af %2$s valgt</string>
+    <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
+    <string name="expert_mode_form_factor">Til %s-buildet</string>
+    <!-- The same for the phone build, named as a common noun rather than by its mark -->
+    <string name="expert_mode_form_factor_mobile">Til telefon-buildet</string>
     <string name="expert_mode_saved_selection">Gemt valg</string>
     <string name="expert_mode_restore_saved_done">Gemt valg er gendannet</string>
     <string name="expert_mode_copy_from_bundle_no_patches">Ingen matchende patches i denne pakke</string>
@@ -377,6 +384,11 @@ Vælg, hvor dens APK skal hentes fra"</string>
     <string name="home_invalid_signature_title">Uverificeret APK</string>
     <string name="home_invalid_signature_message">Den APK du valgte for &lt;b&gt;%s&lt;/b&gt;, stemmer ikke overens med det forventede signeringscertifikat. Den kan være ændret eller fra en utroværdig kilde</string>
     <string name="home_invalid_signature_badge">Denne APK er muligvis ikke den originale</string>
+    <string name="home_invalid_signature_broken_message">Den APK, du valgte til &lt;b&gt;%s&lt;/b&gt;, fejler i sin signaturkontrol. Den er sandsynligvis beskadiget eller blev ikke downloadet fuldstændigt, så download den igen eller vælg en anden fil</string>
+    <string name="home_invalid_signature_broken_badge">Denne APK kan være beskadiget eller ufuldstændig</string>
+    <string name="home_invalid_signature_expected">Forventet certifikat</string>
+    <string name="home_invalid_signature_actual">APK\'ens certifikat</string>
+    <string name="home_invalid_signature_none">Ingen gyldig signatur</string>
     <string name="home_split_apk_warning_title">Opdelt APK opdaget</string>
     <string name="home_split_apk_warning_message">"Denne fil er en APK-pakke
 (&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;).
@@ -484,7 +496,8 @@ For de bedste resultater anbefaler denne app at patche en &lt;b&gt;fuld APK&lt;/
     <string name="batch_patch_preparing_next">Forbereder den næste app…</string>
     <string name="batch_patch_progress_counter">Patcher %1$s af %2$s</string>
     <string name="batch_patch_summary">%1$s patchet, %2$s mislykkedes, %3$s sprunget over</string>
-    <string name="batch_patch_saved_hint">De patchede apps er gemt. Installer dem nu, eller senere fra listen over patchede APK\'er i indstillingerne</string>
+    <string name="batch_patch_saved_hint">Patchede APK\'er er gemt. Installer dem nu eller senere fra startskærmen</string>
+    <string name="batch_patch_not_kept_hint">Patchede APK\'er gemmes ikke. Installer eller eksporter dem, før du lukker denne skærm</string>
     <string name="batch_patch_multiple_sources">Nogle apps kombinerer patches fra mere end én kilde, hvilket kan forårsage konflikter</string>
     <string name="batch_patch_needs_apk">Ingen APK tilgængelig, vedhæft en fil</string>
     <string name="batch_patch_wrong_package">Den vedhæftede fil tilhører %s</string>
@@ -499,22 +512,26 @@ For de bedste resultater anbefaler denne app at patche en &lt;b&gt;fuld APK&lt;/
     <string name="batch_patch_apk_selected">APK valgt</string>
     <string name="batch_patch_auto_download_stopped">Automatiske APK-downloads er stoppet</string>
     <string name="batch_patch_auto_download_stop">Stop downloads</string>
-    <string name="batch_patch_auto_download_kept">Den downloadede APK kunne ikke bruges, så den forrige bevares</string>
+    <string name="batch_patch_auto_download_kept">Den downloadede APK til %s kunne ikke bruges, så den forrige beholdes</string>
+    <string name="batch_patch_auto_skip_unverifiable">Ikke downloadet automatisk, da en downloadet APK ikke kan kontrolleres mod appens signatur</string>
+    <string name="batch_patch_auto_skip_ignored">Ikke downloadet automatisk, da denne version ignoreres</string>
+    <string name="batch_patch_auto_skip_stock_newer">Ikke downloadet automatisk, da et mount kræver stock-appen i den understøttede version, og den installerede er nyere</string>
+    <string name="batch_patch_auto_skip_install_newer">Ikke downloadet automatisk, da den patchede app på denne enhed er nyere, og Android ikke kan installere en ældre version over den</string>
     <string name="batch_patch_edit_patches">Vælg patches</string>
     <string name="batch_patch_state_no_apk">Ingen APK</string>
     <string name="batch_patch_state_no_patches">Ingen patches</string>
     <string name="batch_patch_state_no_selection">Ingen valgt</string>
     <string name="batch_patch_no_selection">Ingen af de tilgængelige patches er valgt</string>
     <string name="batch_patch_policy_install">Installer når færdig</string>
-    <string name="batch_patch_policy_install_description">Installerer hver patchede app lige efter køen er afsluttet. Fra giver mulighed for senere installation af APK\'er</string>
+    <string name="batch_patch_policy_install_description">Installerer hver patchet app, når køen er færdig. Slået fra lader APK\'erne blive på denne skærm</string>
     <string name="batch_patch_policy_mount">Monter når færdig</string>
-    <string name="batch_patch_policy_mount_description">Monterer hver patchet app, når køen er færdig. Slået fra beholder APK\'erne til senere</string>
+    <string name="batch_patch_policy_mount_description">Monterer hver patchet app, når køen er færdig. Slået fra lader APK\'erne blive på denne skærm</string>
     <string name="batch_patch_policy_install_mount">Installer eller monter når færdig</string>
-    <string name="batch_patch_policy_install_mount_description">Installerer eller monterer hver patchet app, når køen er færdig. Fra beholder APK\'erne til senere</string>
+    <string name="batch_patch_policy_install_mount_description">Installerer eller monterer hver patchet app, når køen er færdig. Slået fra efterlader APK\'erne på denne skærm</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">Start</string>
     <string name="batch_patch_stop_title">Stop batch-patchning?</string>
-    <string name="batch_patch_stop_description">Den app, der lige nu patches, og alt, der stadig står i kø, vil blive annulleret</string>
+    <string name="batch_patch_stop_description">Den nuværende app og resten af køen vil blive annulleret</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">Installer alle</string>
     <string name="batch_patch_install_failed">Installation mislykkedes</string>
@@ -525,7 +542,7 @@ For de bedste resultater anbefaler denne app at patche en &lt;b&gt;fuld APK&lt;/
     <string name="batch_queue_clear_title">Ryd køen?</string>
     <string name="batch_queue_clear_description">Alle apps vil blive fjernet fra køen</string>
     <string name="batch_queue_keep_title">Behold køen?</string>
-    <string name="batch_queue_keep_description">De køede apps vil vente på startskærmen på at blive startet senere</string>
+    <string name="batch_queue_keep_description">Køen venter på startskærmen, indtil du starter den</string>
     <string name="batch_queue_keep">Behold</string>
     <string name="shortcut_repatch_short">Genpatch</string>
     <string name="shortcut_repatch_long">Genpatch forældede apps</string>
@@ -555,15 +572,15 @@ For de bedste resultater anbefaler denne app at patche en &lt;b&gt;fuld APK&lt;/
     <string name="home_app_info_install_type_root_play_store">Root-installation fra Play Butik</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Butik-installation</string>
     <string name="home_app_info_patch_update_available">Patchopdatering tilgængelig</string>
-    <string name="home_app_info_patch_update_available_description">En nyere version af patches er tilgængelig. Repatch din app for at få de seneste forbedringer og rettelser</string>
+    <string name="home_app_info_patch_update_available_description">Nyere patches er tilgængelige for denne version. Patch den igen for at få de nyeste rettelser</string>
     <string name="home_app_info_app_update_available">App-opdatering tilgængelig</string>
-    <string name="home_app_info_app_update_available_description">Patchkilderne understøtter en nyere version af denne app. Patch den igen for at skifte til den version.</string>
+    <string name="home_app_info_app_update_available_description">Patch-kilderne understøtter en nyere version af denne app. Patch den igen for at opgradere til den</string>
     <string name="home_app_info_newest_supported_version">Nyeste understøttede</string>
     <string name="home_app_info_version_move">Installeret %1$s, nyeste understøttede %2$s</string>
     <string name="home_app_info_version_restore">Installeret %1$s, patchet %2$s</string>
     <string name="home_app_info_app_deleted_warning">Appen blev fjernet</string>
-    <string name="home_app_info_app_deleted_description">Denne app blev fjernet udenfor Morphe. Repatch den for at gendanne funktionalitet</string>
-    <string name="home_app_info_not_patched_description">En upatchet version af denne app er installeret. Morphe har stadig sin tidligere patch-registrering</string>
+    <string name="home_app_info_app_deleted_description">Appen er ikke længere på denne enhed. Patch den igen for at bringe den tilbage</string>
+    <string name="home_app_info_not_patched_description">En version uden patches har erstattet den, Morphe patchede. Patch den igen for at bringe dem tilbage</string>
     <string name="home_app_info_mount_replaced_description">En anden version erstattede den monterede app, så patchen ikke længere gælder. Gendannelse sætter den patchede version tilbage</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play opdaterede den monterede app, så patchen ikke længere gælder. Gendannelse sætter den patchede version tilbage. Slå auto-opdatering fra for den i Google Play for at holde den patchet</string>
     <string name="app_links_title">Understøttede weblinks</string>
@@ -658,7 +675,11 @@ For de bedste resultater anbefaler denne app at patche en &lt;b&gt;fuld APK&lt;/
     <string name="patcher_split_step_finalizing">Finalisering af samlet APK</string>
     <string name="patcher_conflict_title">Pakkekonflikt</string>
     <string name="patcher_conflict_subtitle">Du skal afinstallere den eksisterende version</string>
+    <string name="patcher_conflict_unremovable_subtitle">Den eksisterende version kan ikke afinstalleres herfra</string>
+    <string name="patcher_conflict_permissions_subtitle">Andre apps har de tilladelser, den erklærer</string>
     <string name="patcher_conflict_hint">Den patchede app bruger et andet certifikat end den installerede version. Afinstallation vil slette alle app-data</string>
+    <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
+    <string name="patcher_built_for_other_device">Bygget til %s, så det starter muligvis ikke her. Gem det for at installere det på den enhed</string>
     <string name="patcher_installed_conflict_title">Afinstallation påkrævet</string>
     <string name="patcher_installed_conflict_body">"Morphe signerer patchede apps med sit eget certifikat, hvilket adskiller sig fra det originale. Android kræver, at den eksisterende version fjernes, før den patchede app kan installeres.
 
@@ -754,7 +775,7 @@ Afinstallation sletter permanent alle appdata."</string>
     <string name="plugin_activity_dialog_body">Brugerinteraktion er nødvendig for at fortsætte med dette plugin</string>
     <string name="patcher_process_killed_message">Systemet stoppede patcheren, før den var færdig, typisk for at frigøre hukommelse. Luk andre apps, og prøv igen</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">Morphe blev lukket, før patchningen var færdig, så intet blev patchet. Prøv igen</string>
+    <string name="patcher_interrupted_message">Morphe blev lukket, før patchningen var færdig. Prøv igen</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">Patcheren gik ned, før den blev færdig. Hvis det sker igen, skal du slå %1$s fra og rapportere problemet med loggen</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -863,14 +884,17 @@ Afinstallation sletter permanent alle appdata."</string>
     <string name="settings_appearance_translations_info_title">Oversættelser for visse sprog kan mangle eller være ufærdige</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Interface-skala</string>
-    <!-- Settings - Appearance Tab - Home Screen Section -->
+    <!-- Settings - Appearance Tab - Screens Section -->
     <string name="settings_appearance_home_screen">Startskærm</string>
+    <string name="settings_appearance_screens">Skærme</string>
     <string name="settings_appearance_greeting_phrases">Hilsenfraser</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Viser en hilsen</string>
     <string name="settings_appearance_repatch_notice">Meddelelse om gen-patch</string>
-    <string name="settings_appearance_repatch_notice_description">Viser et banner, når patchede apps kan genpatches</string>
+    <string name="settings_appearance_repatch_notice_description">Viser et banner, når patchede apps kan opdateres</string>
     <string name="settings_appearance_more_apps_card">Kort med flere apps</string>
     <string name="settings_appearance_more_apps_card_description">Viser et kort under apps, der fører til community-patches</string>
+    <string name="settings_appearance_games_button">Spil-knap</string>
+    <string name="settings_appearance_games_button_description">Viser en knap til minispillene under patching og på resultatet</string>
     <string name="settings_appearance_app_card_colors">Kortfarver</string>
     <string name="settings_appearance_app_card_colors_default">Standard</string>
     <string name="settings_appearance_app_card_colors_default_description">Giv hver app og kilde sin egen farve</string>
@@ -1095,6 +1119,10 @@ Størrelsesformatet skal være som følger:
     <string name="installer_action_open_shizuku">Åbn Shizuku</string>
     <string name="installer_hint_generic">Installationen mislykkedes. Prøv igen eller skift til en anden installer</string>
     <string name="installer_hint_conflict">En anden app med dette pakkenavn er allerede installeret. Fjern den før du fortsætter</string>
+    <string name="installer_hint_conflict_system">En systemapp med dette pakkenavn er installeret, og systemapps kan ikke afinstalleres. Patch den under et eget pakkenavn, eller mount den med root</string>
+    <string name="installer_hint_conflict_elsewhere">En anden signeret kopi af denne app er installeret i en anden profil, såsom en arbejdsprofil eller et privat område. Det kan også være en, der er afinstalleret, mens dataene er bevaret. Fjern den kopi for at fortsætte</string>
+    <string name="installer_hint_conflict_permissions">Disse apps deler tilladelser med denne app og er signeret forskelligt: %s. Afinstaller dem, eller patch denne app under et eget pakkenavn</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Disse apps deler tilladelser med denne app og er signeret forskelligt: %s. Nogle kan ikke afinstalleres herfra, så patch denne app under et eget pakkenavn</string>
     <string name="installer_confirm_notification_title">Bekræft installationen</string>
     <string name="installer_confirm_notification_text">Tryk for at afslutte installationen af den patchede app</string>
     <string name="installer_external_launched">Åbner %s…</string>
@@ -1241,7 +1269,7 @@ Detaljer: %2$s"</string>
     <string name="settings_system_apks_delete_all_confirm">Dette vil permanent slette de gemte APK-filer, der vises her</string>
     <string name="settings_system_apks_delete_selected_title">Slet valgte APK\'er?</string>
     <string name="settings_system_apks_delete_selected_confirm">Dette vil permanent slette de valgte APK-filer</string>
-    <string name="settings_system_apks_deleted_all">APK\'er slettet korrekt</string>
+    <string name="settings_system_apks_deleted_all">APK\'er slettet</string>
     <string name="settings_system_apks_delete_failed">Nogle APK-filer kunne ikke slettes</string>
     <string name="settings_system_apks_export_zip_success">Valgte APK\'er eksporteret</string>
     <string name="settings_system_apks_export_zip_failed">Eksportering af valgte APK\'er mislykkedes</string>
@@ -1264,8 +1292,8 @@ Detaljer: %2$s"</string>
     <string name="settings_system_storage_temporary_title">Midlertidige filer</string>
     <string name="settings_system_storage_temporary_description">Arbejdsfiler, der er oprettet under patching</string>
     <string name="settings_system_storage_clear_all">Ryd alle caches</string>
-    <string name="settings_system_storage_clear_all_description">Frigør alt gendanvendeligt cachelager på én gang</string>
-    <string name="settings_system_storage_clear_all_confirm">Dette rydder cachelagrede netværkssvar, mellemlagrede installationskopier og midlertidige filer. Originale og patchede APK\'er bevares</string>
+    <string name="settings_system_storage_clear_all_description">Hver cache angivet ovenfor</string>
+    <string name="settings_system_storage_clear_all_confirm">Alle ovenstående caches vil blive ryddet. Originale og patched APK\'er bevares</string>
     <string name="settings_system_storage_cleared">Frigivet %s</string>
     <string name="settings_system_storage_patch_running_warning">En patch kører og bruger disse filer. Rydning af dem nu vil gøre det mislykket</string>
     <string name="settings_system_storage_clear_anyway">Ryd alligevel</string>
@@ -1273,14 +1301,14 @@ Detaljer: %2$s"</string>
     <string name="settings_system_storage_open_app_info_title">Åbn Android-appens lager</string>
     <string name="settings_system_storage_open_app_info_description">Administrer eller ryd alle Morphe-data via systemindstillinger</string>
     <string name="settings_system_save_original_apks_title">Gem originale APK\'er</string>
-    <string name="settings_system_save_original_apks_description">Gem den præ-patch APK, så den kan genbruges til repatching uden at skulle vælge filen igen</string>
+    <string name="settings_system_save_original_apks_description">Genbrug den originale APK ved gen-patchning, uden at skulle vælge filen igen</string>
     <string name="settings_system_save_patched_apks_title">Gem patchede APK\'er</string>
-    <string name="settings_system_save_patched_apks_description">Gem en kopi af den patchede APK til senere eksport eller geninstallation fra manageren</string>
+    <string name="settings_system_save_patched_apks_description">Behold en kopi til eksport eller geninstallation senere</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">Patchet APK\'er</string>
     <string name="settings_system_patched_apks_empty">Ingen patchet APK\'er er gemt endnu</string>
     <string name="settings_system_patched_apks_delete_title">Slet patchet APK? </string>
-    <string name="settings_system_patched_apks_deleted">App slettet</string>
+    <string name="settings_system_patched_apks_deleted">Patched APK slettet</string>
     <string name="settings_system_patched_apks_delete_all_title">Slet alle patchede APK\'er?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">Originale APK-er</string>

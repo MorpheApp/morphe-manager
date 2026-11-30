@@ -23,6 +23,7 @@ import app.morphe.manager.domain.installer.RootInstaller
 import app.morphe.manager.domain.manager.*
 import app.morphe.manager.domain.repository.*
 import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFAULT_SOURCE_UID
+import app.morphe.manager.patcher.patch.ApkFormFactorResolver
 import app.morphe.manager.patcher.patch.BundleAppMetadata
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.ui.model.*
@@ -608,6 +609,13 @@ class HomeApps(
                     installedApp.currentPackageName in installedPackages
             val isInstallStatePending = installedApp != null && trackedSnapshot == null
             val isInstalledOnDevice = trackedPresentation?.isPatched == true
+            // Measured against its own build only, as the versions of another build of the
+            // package say nothing about whether this one is behind
+            val installedBuild = bundleMeta?.formFactors?.let { declared ->
+                val apk = trackedSnapshot?.installedPackageInfo?.applicationInfo?.sourceDir?.let(::File)
+                    ?: savedPatchedApk
+                apk?.let { ApkFormFactorResolver.installedBuild(declared, it) }
+            }
             // Until the first check lands, a card keeps the badge it was cached with
             val hasUpdate = installedApp != null && if (updatesMap != null) {
                 installedApp.currentPackageName in updatesMap
@@ -653,14 +661,15 @@ class HomeApps(
                 // the sources the install was patched from, which a rebuild goes back to
                 versionStatus = versionStatus(
                     installedVersion = packageInfo?.versionName ?: installedApp?.version,
-                    supported = compatibleVersions[packageName].orEmpty().supportedFor(
+                    supported = compatibleVersions[packageName].orEmpty().forBuild(installedBuild).supportedFor(
                         installedApp?.let { patchedFrom[it.currentPackageName] }.orEmpty()
                     ),
                     ignoredVersion = ignoredVersions[packageName]
                 ),
                 patchCount = 0,
                 isClone = slot.isClone,
-                formFactor = bundleMeta?.formFactor
+                formFactors = bundleMeta?.formFactors.orEmpty(),
+                installedFormFactor = installedBuild
             )
         }
 
@@ -1004,9 +1013,7 @@ class HomeApps(
 
         val currentVersionByUid: Map<Int, String?> = sources.associate { it.uid to it.version }
 
-        val storedVersionsByApp = installedApps.associateWith { app ->
-            installedAppRepository.getBundleVersionsForApp(app.currentPackageName)
-        }
+        val storedVersionsByApp = installedApps.associateWith { it.bundleVersions }
 
         // A changelog only refines the badge of an app whose bundle is newer than the one it was
         // patched with, so no other bundle's changelog is worth downloading

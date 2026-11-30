@@ -89,21 +89,34 @@
         <item quantity="one">%s ilova yangilanishga tayyor</item>
         <item quantity="other">%s ta ilova yangilanishga tayyor</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s ilova, u patch qilinishi mumkin bo\"lgan APK fayliga ega bo\"lmaguncha, chiqarib tashlanadi</item>
+        <item quantity="other">%s ilovalar, ular patch qilinishi mumkin bo\"lgan APK fayliga ega bo\"lmaguncha, chiqarib tashlanadi</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s ta ilova yamoqlash uchun navbatga qo\'yilgan</item>
-        <item quantity="other">%s ta ilova yamoqlash uchun navbatga qo\'yilgan</item>
+        <item quantity="one">Navbatda %s ta ilova</item>
+        <item quantity="other">Navbatda %s ta ilova</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s ta yashirilgan bildirishnoma, uni ko\'rsatish uchun teging</item>
         <item quantity="other">%s ta yashirilgan bildirishnoma, ularni ko\'rsatish uchun teging</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s ta ilova qayta yamoqlanishi mumkin</item>
-        <item quantity="other">%s ta ilova qayta yamoqlanishi mumkin</item>
+        <item quantity="one">%s ta ilovani yangilash mumkin</item>
+        <item quantity="other">%s ta ilovani yangilash mumkin</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">Yana %s ta ilovani yangilash mumkin</item>
+        <item quantity="other">Yana %s ta ilovani yangilash mumkin</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s ilova o‘tkazib yuborildi</item>
         <item quantity="other">%s ta ilova o‘tkazib yuborildi</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Import qilindi, faqat ushbu qurilmaga qo\"shilmagan %s manbaning tanlovlari bundan mustasno</item>
+        <item quantity="other">Import qilindi, faqat ushbu qurilmaga qo\"shilmagan %s manbalarning tanlovlari bundan mustasno</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Saqlangan tanlamadan %s eskirgan tuzatish oʻchirildi</item>

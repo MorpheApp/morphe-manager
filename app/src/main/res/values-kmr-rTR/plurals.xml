@@ -89,21 +89,34 @@
         <item quantity="one">%s app pêşniyar kirin bo paqijkirinê</item>
         <item quantity="other">%s appan pêşniyar kirin bo paqijkirinê</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s app dê hatin paşguh kirin heta ku APKyek hebe ku ew bi wê bê patched kirin</item>
+        <item quantity="other">%s app dê hatin paşguh kirin heta ku APKyek hebin ku ew bi wan bê patched kirin</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s sepan di rêza pêçanê de ye</item>
-        <item quantity="other">%s sepan di rêza pêçanê de ne</item>
+        <item quantity="one">%s app di rêzê de ye</item>
+        <item quantity="other">%s app di rêzê de ne</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s agahdariya veşartî, bikirtîne da ku xuya bibe</item>
         <item quantity="other">%s agahdariyên veşartî, bikirtîne da ku xuya bibin</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s app dikare ji nû ve were nûkirin</item>
-        <item quantity="other">%s appan dikarin ji nû ve werin nûkirin</item>
+        <item quantity="one">%s app dikare were nûkirin</item>
+        <item quantity="other">%s app dikarin werin nûkirin</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">%s appên din dikarin werin nûkirin</item>
+        <item quantity="other">%s appên din dikarin werin nûkirin</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s app derbas kirin</item>
         <item quantity="other">%s appan derbas kirin</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Hatî împortkirin, ji bilî hilbijartinên %s çavkaniyê yên ku li ser vê ampirê nehatine zêdekirin</item>
+        <item quantity="other">Hatî împortkirin, ji bilî hilbijartinên %s çavkaniyên ku li ser vê ampirê nehatine zêdekirin</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">%s çaresera qeyî ji hejmara dane yê parastî hate rakirin</item>

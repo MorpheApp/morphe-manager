@@ -131,11 +131,17 @@
         <item quantity="many">%s праграм, гатовых да патчынгу</item>
         <item quantity="other">%s праграм, гатовых да патчынгу</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s праграма будзе прапушчана, пакуль для яе не з\'явіцца APK, з якога можна будзе зрабіць патч</item>
+        <item quantity="few">%s праграм будуць прапушчаны, пакуль для іх не з\'явяцься APK, з якіх можна будзе зрабіць патч</item>
+        <item quantity="many">%s праграм будуць прапушчаны, пакуль для іх не з\'явяцься APK, з якіх можна будзе зрабіць патч</item>
+        <item quantity="other">%s праграм будуць прапушчаны, пакуль для іх не з\'явяцься APK, з якіх можна будзе зрабіць патч</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s дадатак у чарзе на патчаванне</item>
-        <item quantity="few">%s дадаткі ў чарзе на патчаванне</item>
-        <item quantity="many">%s дадаткаў у чарзе на патчаванне</item>
-        <item quantity="other">%s дадатка ў чарзе на патчаванне</item>
+        <item quantity="one">%s праграма ў чарзе</item>
+        <item quantity="few">%s праграм у чарзе</item>
+        <item quantity="many">%s праграм у чарзе</item>
+        <item quantity="other">%s праграм у чарзе</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s схаванае апавяшчэнне, націсніце, каб паказаць</item>
@@ -144,16 +150,29 @@
         <item quantity="other">%s схаванага апавяшчэння, націсніце, каб паказаць</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s дадатак можна перапатчыць</item>
-        <item quantity="few">%s дадаткі можна перапатчыць</item>
-        <item quantity="many">%s дадаткаў можна перапатчыць</item>
-        <item quantity="other">%s дадатка можна перапатчыць</item>
+        <item quantity="one">%s праграму можна абнавіць</item>
+        <item quantity="few">%s праграм можна абнавіць</item>
+        <item quantity="many">%s праграм можна абнавіць</item>
+        <item quantity="other">%s праграм можна абнавіць</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">яшчэ %s праграму можна абнавіць</item>
+        <item quantity="few">Яшчэ %s праграмаў можна абнавіць</item>
+        <item quantity="many">Яшчэ %s праграмаў можна абнавіць</item>
+        <item quantity="other">Яшчэ %s праграмаў можна абнавіць</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Прапушчана %s праграма</item>
         <item quantity="few">Прапушчана %s праграмы</item>
         <item quantity="many">Прапушчана %s праграм</item>
         <item quantity="other">Прапушчана %s праграм</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Імпартавана, за выключэннем выбараў з %s крыніцы, якая не дададзена на гэтай прыладнасці</item>
+        <item quantity="few">Імпартавана, за выключэннем выбараў з %s крыніц, якія не дададзены на гэтай прыладнасці</item>
+        <item quantity="many">Імпартавана, за выключэннем выбараў з %s крыніц, якія не дададзены на гэтай прыладнасці</item>
+        <item quantity="other">Імпартавана, за выключэннем выбараў з %s крыніц, якія не дададзены на гэтай прыладнасці</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Выдалены %s састарэлы патч з захаванага выбару</item>

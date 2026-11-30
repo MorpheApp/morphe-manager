@@ -110,10 +110,15 @@
         <item quantity="two">%s אפליקציות מוכנות לתיקון</item>
         <item quantity="other">%s אפליקציות מוכנות לתיקון</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s אפליקציה תושמט עד שיהיה לה APK שניתן להחיל עליו תיקון</item>
+        <item quantity="two">%s אפליקציות יושמטו עד שיהיה להן APK שניתן להחיל עליו תיקון</item>
+        <item quantity="other">%s אפליקציות יושמטו עד שיהיה להן APK שניתן להחיל עליו תיקון</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">אפליקציה %s נמצאת בתור להתקנת תיקון</item>
-        <item quantity="two">שתי אפליקציות %s נמצאות בתור להתקנת תיקון</item>
-        <item quantity="other">אפליקציות %s נמצאות בתור להתקנת תיקון</item>
+        <item quantity="one">%s אפליקציה בתור</item>
+        <item quantity="two">%s אפליקציות בתור</item>
+        <item quantity="other">%s אפליקציות בתור</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s התראה מוסתרת, לחץ כדי להציג אותה</item>
@@ -121,9 +126,15 @@
         <item quantity="other">%s התראות מוסתרות, לחץ כדי להציג אותן</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s אפליקציה ניתנת לתיקון מחדש</item>
-        <item quantity="two">%s אפליקציות נתתות לתיקון מחדש</item>
-        <item quantity="other">%s אפליפשריות נותות לתיקון מחדש</item>
+        <item quantity="one">ניתן לעדכן %s אפליקציה</item>
+        <item quantity="two">ניתן לעדכן %s אפליקציות</item>
+        <item quantity="other">ניתן לעדכן %s אפליקציות</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">ניתן לעדכן %s אפליקציות נוספות</item>
+        <item quantity="two">ניתן לעדכן %s אפליקציות נוספות</item>
+        <item quantity="other">ניתן לעדכן %s אפליקציות נוספות</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">דילוג על %s אפליקציה</item>

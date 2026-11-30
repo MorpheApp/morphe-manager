@@ -9,6 +9,8 @@
     <string name="home_app_status_newer_patches">নতুন প্যাচসমূহ</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">টিভি</string>
+    <!-- Named beside the other marks when one app has a build for a phone and for another device -->
+    <string name="form_factor_mobile">ফোন</string>
     <string name="form_factor_automotive">অটোমোটিভ</string>
     <string name="home_no_patches_available">কোনো পেচ উপলব্ধ নহয়</string>
     <string name="home_app_hide_title">এই এপটো লুকুৱাবনে?</string>
@@ -56,7 +58,8 @@
     <string name="home_held_back_subtitle">এপটো আৰম্ভ কৰিবলৈ ইয়াক বাদ দিয়া হৈছে। পৰীক্ষা কৰিবলৈ টেপ কৰক</string>
     <string name="home_source_updates_title">পেচ আপডেট উপলব্ধ</string>
     <string name="home_source_updates_subtitle">বোৰ ডাউনলোড কৰিবলৈ টেপ কৰক</string>
-    <string name="home_repatch_available_subtitle">সকলোবোৰ কিউ কৰিবলৈ ট্যাপ কৰক</string>
+    <string name="home_repatch_available_subtitle">নতুন পেচ বা এপ্লিকেচনৰ সংস্কৰণসমূহ</string>
+    <string name="home_repatch_available_add_subtitle">কিউত যোগ কৰিবলৈ টেপ কৰক</string>
     <string name="home_update_error">আপডেট বিফল হৈছে</string>
     <string name="home_update_error_subtitle">উৎসসমূহ আপডেট কৰাৰ সময়ত কিবা ভুল হৈছে</string>
     <string name="home_updating_sources">উৎসসমূহ আপডেট কৰা হৈছে…</string>
@@ -294,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">ইনষ্টল কৰা এপটোৰ স্বাক্ষৰ যাচাই কৰিব পৰা নগ’ল, গতিকে ই ইতিমধ্যে পেচ কৰা হৈ থাকিব পাৰে</string>
     <string name="home_unverified">যাচাই কৰা হোৱা নাই</string>
     <string name="home_install_verification_pending">স্থাপন পৰীক্ষা কৰা হৈছে…</string>
-    <string name="home_app_info_install_unverified">ইনষ্টল কৰা এপটোই ই প্যাচ কৰা বিল্ডটো নেকি Morphe নিশ্চিত কৰিব নোৱাৰে। ইয়াৰ কাৰ্যসমূহ পুনৰুদ্ধাৰ কৰিবলৈ ইয়াক পুনৰ প্যাচ কৰক বা সংৰক্ষিত APK ৰ পৰা পুনৰ ইনষ্টল কৰক</string>
+    <string name="home_app_info_install_unverified">Morphe-এ এইটো সেই build নে যেটো patch কৰা হৈছিল সেয়া নিশ্চিত কৰিব নোৱাৰে। ইয়াৰ action-বোৰ ঘূৰাই আনিবলৈ ইয়াক পুনৰ patch কৰক বা সংৰক্ষিত APK-টো reinstall কৰক</string>
     <string name="home_app_info_no_saved_apk">কোনো APK সংৰক্ষিত হোৱা নাই। পেচিং কৰিবলৈ পুনৰ APK ফাইলটো বাছি ল’ব লাগিব</string>
     <string name="home_version_requires_android">Android %s+ প্ৰয়োজন</string>
     <string name="home_apk_no_compatible_versions_title">এই ডিভাইচটোত সমৰ্থন কৰা হোৱা নাই</string>
@@ -359,6 +362,10 @@
     <string name="expert_mode_recommended">সুপাৰিছ কৰা পেচসমূহ</string>
     <string name="expert_mode_reset_to_default_done">সুপৰিশ কৰা patch সমূহ প্ৰয়োগ কৰা হৈছে</string>
     <string name="expert_mode_selected_count">%2$s ৰ ভিতৰত %1$s টা চয়ন কৰা হৈছে</string>
+    <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
+    <string name="expert_mode_form_factor">%s বিল্ডৰ বাবে</string>
+    <!-- The same for the phone build, named as a common noun rather than by its mark -->
+    <string name="expert_mode_form_factor_mobile">ফোন বিল্ডৰ বাবে</string>
     <string name="expert_mode_saved_selection">সংৰক্ষিত নিৰ্বাচন</string>
     <string name="expert_mode_restore_saved_done">সংৰক্ষিত নিৰ্বাচন পুনৰুদ্ধাৰ কৰা হৈছে</string>
     <string name="expert_mode_copy_from_bundle_no_patches">এই বান্ডেলটোত কোনো মিল থকা পেচ নাই</string>
@@ -377,6 +384,11 @@
     <string name="home_invalid_signature_title">অনিৰীক্ষিত APK</string>
     <string name="home_invalid_signature_message">আপুনি &lt;b&gt;%s&lt;/b&gt; ৰ বাবে বাচনি কৰা APK টো প্ৰত্যাশিত ছাইনিং চাৰ্টিফিকেটৰ সৈতে মিল নাই। ইয়াক সলনি কৰা হৈ থাকিব পাৰে বা কোনো অবিশ্বাস্য উৎসৰ পৰা আহি থাকিব পাৰে</string>
     <string name="home_invalid_signature_badge">এই APK টো মূলটো নহ\'ব পাৰে</string>
+    <string name="home_invalid_signature_broken_message">আপুনি &lt;b&gt;%s&lt;/b&gt; ৰ বাবে নিৰ্বাচন কৰা APK টোৰ ছিগনেচাৰ চেক বিফল হৈছে। ই সম্ভৱত নষ্ট হৈছে বা এতিয়াও সম্পূৰ্ণৰূপে ডাউনলোড হোৱা নাই, গতিকে ইয়াক পুনৰ ডাউনলোড কৰক বা আন এটা ফাইল বাচুন কৰক</string>
+    <string name="home_invalid_signature_broken_badge">এই APK টো সম্ভৱত নষ্ট হৈছে বা অসম্পূৰ্ণ</string>
+    <string name="home_invalid_signature_expected">প্ৰত্যাশিত চাৰ্টিফিকেট</string>
+    <string name="home_invalid_signature_actual">APK ৰ চাৰ্টিফিকেট</string>
+    <string name="home_invalid_signature_none">কোনো বৈধ স্বাক্ষৰ নাই</string>
     <string name="home_split_apk_warning_title">Split APK ধৰা পৰিছে</string>
     <string name="home_split_apk_warning_message">"এই ফাইলটো এটা APK বান্ডেল
 (&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;)।
@@ -484,7 +496,8 @@
     <string name="batch_patch_preparing_next">পৰৱৰ্তী এপটো প্ৰস্তুত কৰা হৈছে…</string>
     <string name="batch_patch_progress_counter">%2$s ৰ ভিতৰত %1$s পেচিং হৈছে</string>
     <string name="batch_patch_summary">%1$s প্যাচ কৰা হৈছে, %2$s বিফল হৈছে, %3$s বাদ দিয়া হৈছে</string>
-    <string name="batch_patch_saved_hint">প্যাচ কৰা এপসমূহ সংৰক্ষণ কৰা হৈছে। সেইবোৰ এতিয়াই ইনষ্টল কৰক, অথবা পিছত ছেটিংছৰ patched APK তালিকাত পৰা ইনষ্টল কৰক</string>
+    <string name="batch_patch_saved_hint">প্যাচ কৰা APK সমূহ সংৰক্ষিত হৈছে। সেইবোৰ এতিয়াই বা পিছত হোম স্ক্ৰীনৰ পৰা ഇൻষ্টল কৰক</string>
+    <string name="batch_patch_not_kept_hint">প্যাচ কৰা APK সমূহ সংৰক্ষিত নহয়। এই স্ক্ৰীনটো বন্ধ কৰাৰ আগতে সেইবোৰ ഇൻষ্টল বা এক্সপৰ্ট কৰক</string>
     <string name="batch_patch_multiple_sources">কিছুমান এপে একাধিক উৎসৰ পৰা প্যাচ সংগ্ৰহ কৰে, যাৰ ফলত সংঘাত সৃষ্টি হ’ব পাৰে</string>
     <string name="batch_patch_needs_apk">কোনো APK উপলব্ধ নহয়, এটা ফাইল সংলগ্ন কৰক</string>
     <string name="batch_patch_wrong_package">সংলগ্ন কৰা ফাইলটো %s ৰ অন্তৰ্গত</string>
@@ -499,22 +512,26 @@
     <string name="batch_patch_apk_selected">APK চয়ন কৰা হৈছে</string>
     <string name="batch_patch_auto_download_stopped">স্বয়ংক্ৰিয় APK ডাউনলোড বন্ধ কৰা হৈছে</string>
     <string name="batch_patch_auto_download_stop">ডাউনলোড বন্ধ কৰক</string>
-    <string name="batch_patch_auto_download_kept">ডাউনলোড কৰা APKটো ব্যৱহাৰ কৰিব পৰা নগ\'ল, সেয়েহে আগৰটো ৰখা হৈছে</string>
+    <string name="batch_patch_auto_download_kept">%s ৰ বাবে ডাউনলোড কৰা APK টো ব্যৱহাৰ কৰিব পৰা নগ\'ল, সেয়েহে আগৰটো সংৰক্ষিত কৰা হৈছে</string>
+    <string name="batch_patch_auto_skip_unverifiable">স্বয়ংক্রিয়ভাৱে ডাউনলোড কৰা হোৱা নাই, কাৰণ ডাউনলোড কৰা APKটো এপৰ চেগনেচাৰৰ সৈতে পৰীক্ষা কৰিব নোৱাৰি</string>
+    <string name="batch_patch_auto_skip_ignored">স্বয়ংক্রিয়ভাৱে ডাউনলোড কৰা হোৱা নাই, কাৰণ এই সংস্কৰণটো আওকাণ কৰা হৈছে</string>
+    <string name="batch_patch_auto_skip_stock_newer">স্বয়ংক্রিয়ভাৱে ডাউনলোড কৰা হোৱা নাই, কাৰণ এটা মাউণ্টৰ বাবে সমৰ্থিত সংস্কৰণৰ ষ্টক এপৰ প্ৰয়োজন আৰু সংস্থাপিতটো নতুনকৈ আছে</string>
+    <string name="batch_patch_auto_skip_install_newer">স্বয়ংক্রিয়ভাৱে ডাউনলোড কৰা হোৱা নাই, কাৰণ এই ডিভাইচত থকা পেচড এপটো নতুন আৰু অ্যান্ড্রয়েডই ইয়াৰ ওপৰত পুৰণি সংস্কৰণ সংস্থাপন কৰিব নোৱাৰে</string>
     <string name="batch_patch_edit_patches">প্যাচসমূহ বাছনি কৰক</string>
     <string name="batch_patch_state_no_apk">কোনো APK নাই</string>
     <string name="batch_patch_state_no_patches">কোনো প্যাচ নাই</string>
     <string name="batch_patch_state_no_selection">কোনো এটাও চয়ন কৰা হোৱা নাই</string>
     <string name="batch_patch_no_selection">উপলব্ধ কোনোটি প্যাচেই চয়ন কৰা হোৱা নাই</string>
     <string name="batch_patch_policy_install">সম্পূৰ্ণ হোৱাৰ পিছত ইনষ্টল কৰক</string>
-    <string name="batch_patch_policy_install_description">কিউ শেষ হোৱাৰ লগে লগে প্ৰতিটো পেচড এপ ইনস্টল কৰে। বন্ধ কৰি ৰাখিলে APK বোৰ পিছৰ বাবে সংৰক্ষিত থাকে</string>
+    <string name="batch_patch_policy_install_description">কিউ শেষ হোৱাৰ পিছত প্ৰতিটো প্যাচ কৰা এপ ইনষ্টল কৰে। অফ কৰিলে APK সমূহ এই স্ক্ৰীনতে থাকিব</string>
     <string name="batch_patch_policy_mount">সম্পূৰ্ণ হোৱাৰ পিছত মাউন্ট কৰক</string>
-    <string name="batch_patch_policy_mount_description">কিউটো শেষ হোৱাৰ পিছত প্ৰতিটো প্যাচ কৰা এপ মাউন্ট কৰে। বন্ধ কৰি ৰাখিলে APK বোৰ পিছৰ বাবে থাকিব</string>
+    <string name="batch_patch_policy_mount_description">কিউ শেষ হোৱাৰ পিছত প্ৰতিটো প্যাচ কৰা এপ মাউন্ট কৰে। অফ কৰিলে APK সমূহ এই স্ক্ৰীনতে থাকিব</string>
     <string name="batch_patch_policy_install_mount">সম্পূৰ্ণ হোৱাৰ পিছত সংস্থাপন বা মাউন্ট কৰক</string>
-    <string name="batch_patch_policy_install_mount_description">কিউ শেষ হোৱাৰ পিছত প্ৰতিটো পেচড এপ ইন্সটল বা মাউণ্ট কৰে। অফ কৰি ৰাখিলে APK বোৰ পিছৰ বাবে থাকিব</string>
+    <string name="batch_patch_policy_install_mount_description">কিউ শেষ হোৱাৰ পিছত প্ৰতিটো পেচড এপ ইনষ্টল বা মাউন্ট কৰে। Off কৰি থৈతే APK বোৰ এই স্ক্ৰীনত থাকিব</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">আৰম্ভ কৰক</string>
     <string name="batch_patch_stop_title">ব্যাচ পেচিং বন্ধ কৰিবনে?</string>
-    <string name="batch_patch_stop_description">বৰ্তমান প্যাচ কৰা হৈ থকা এপটো আৰু কিউত থকা সকলোবোৰ বাতিল কৰা হ\'ব</string>
+    <string name="batch_patch_stop_description">বৰ্তমানৰ এপটো আৰু কিউৰ বাকী অংশটো বাতিল কৰা হ\'ব</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">সকলো ইনস্টল কৰক</string>
     <string name="batch_patch_install_failed">ইনষ্টলেচন বিফল হৈছে</string>
@@ -525,7 +542,7 @@
     <string name="batch_queue_clear_title">কিউটো মচি পেলাব নেকি?</string>
     <string name="batch_queue_clear_description">সকলো এপ্স কিউৰ পৰা আঁতৰাই দিয়া হ\'ব</string>
     <string name="batch_queue_keep_title">কিউটো ৰাখিবনে?</string>
-    <string name="batch_queue_keep_description">কিউত থকা এপবোৰে পিছত আৰম্ভ কৰিবলৈ হোম স্ক্ৰীনত অপেক্ষা কৰিব</string>
+    <string name="batch_queue_keep_description">আপুনি আৰম্ভ নকৰা পর্যন্ত কিউটো হোম স্ক্ৰীনত অপেক্ষা কৰিব</string>
     <string name="batch_queue_keep">ৰাখক</string>
     <string name="shortcut_repatch_short">পুনৰ-পেচ</string>
     <string name="shortcut_repatch_long">আউটডেটেড এপবোৰ পুনৰ-পেচ কৰক</string>
@@ -555,15 +572,15 @@
     <string name="home_app_info_install_type_root_play_store">Root Play Store ইন্সটল</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store ইন্সটল</string>
     <string name="home_app_info_patch_update_available">প্যাচ আপডেট উপলব্ধ</string>
-    <string name="home_app_info_patch_update_available_description">পেচৰ এটা নতুন সংস্কৰণ উপলব্ধ হৈছে। শেহতীয়া উন্নতি আৰু সমাধানসমূহ পাবলৈ আপোনাৰ এপটো পুনৰ পেচ কৰক</string>
+    <string name="home_app_info_patch_update_available_description">এই version-টোৰ বাবে নতুন patch উপলব্ধ হৈছে। শেহতীয়া fix-বোৰ পাবলৈ ইয়াক পুনৰ patch কৰক</string>
     <string name="home_app_info_app_update_available">এপ আপডেট উপলব্ধ</string>
-    <string name="home_app_info_app_update_available_description">পেচ উৎসসমূহে এই এপৰ এটা নতুন সংস্কৰণ সমৰ্থন কৰে। সেই সংস্কৰণলৈ যাবলৈ ইয়াক পুনৰ পেচ কৰক</string>
+    <string name="home_app_info_app_update_available_description">Patch source-বোৰে এই app-টোৰ এটা নতুন version সমৰ্থন কৰে। সেই version-লৈ যাবলৈ ইয়াক পুনৰ patch কৰক</string>
     <string name="home_app_info_newest_supported_version">সৰ্বশেষ সমৰ্থিত</string>
     <string name="home_app_info_version_move">ইনষ্টল কৰা হৈছে %1$s, নতুনকৈ সমৰ্থিত %2$s</string>
     <string name="home_app_info_version_restore">ইনষ্টল কৰা হৈছে %1$s, পেচ কৰা হৈছে %2$s</string>
     <string name="home_app_info_app_deleted_warning">এপটো আনইনষ্টল কৰা হৈছে</string>
-    <string name="home_app_info_app_deleted_description">এই এপটো Morphe-ৰ বাহিৰত আনইনষ্টল কৰা হৈছে। কাৰ্যক্ষমতা পুনৰুদ্ধাৰ কৰিবলৈ ইয়াক পুনৰ পেচ কৰক</string>
-    <string name="home_app_info_not_patched_description">এই এপৰ এটা আনপেচড সংস্কৰণ স্থাপন কৰা হৈছে। Morphe ৰত ইয়াৰ পূৰ্বৰ পেচ ৰেকৰ্ডটো এতিয়াও আছে</string>
+    <string name="home_app_info_app_deleted_description">App-টো এই device-ত আৰু নাই। ইয়াক ঘূৰাই আনিবলৈ পুনৰ patch কৰক</string>
+    <string name="home_app_info_not_patched_description">Patch নথকা এটা version-এ Morphe-এ patch কৰা version-টোৰ ঠাই লৈছে। সেইবোৰ ঘূৰাই আনিবলৈ ইয়াক পুনৰ patch কৰক</string>
     <string name="home_app_info_mount_replaced_description">আন এটা সংস্কৰণে মাউণ্ট কৰা এপটো প্ৰতিস্থাপন কৰিছে, সেয়েহে পেচটো আৰু প্ৰযোজ্য নহয়। পুনৰুদ্ধাৰ কৰিলে পেচ কৰা সংস্কৰণটো ঘূৰাই আনে</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play-এ মাউণ্ট কৰা এপটো আপডেট কৰিছে, সেয়েহে পেচটো আৰু প্ৰযোজ্য নহয়। পুনৰুদ্ধাৰ কৰিলে পেচ কৰা সংস্কৰণটো ঘূৰাই আনে। ইয়াক পেচ কৰি ৰাখিবলৈ Google Play-ত ইয়াৰ অটো-আপডেট বন্ধ কৰক</string>
     <string name="app_links_title">সমৰ্থিত ৱেব লিংকসমূহ</string>
@@ -658,7 +675,11 @@
     <string name="patcher_split_step_finalizing">মিলোৱা APK চূড়ান্ত কৰা হৈছে</string>
     <string name="patcher_conflict_title">পেকেজ সংঘাত</string>
     <string name="patcher_conflict_subtitle">আপুনি বিদ্যমান সংস্কৰণটো আনইনষ্টল কৰিব লাগিব</string>
+    <string name="patcher_conflict_unremovable_subtitle">বিদ্যমান সংস্কৰণটো ইয়াৰ পৰা আনইনষ্টল কৰিব নোৱাৰি</string>
+    <string name="patcher_conflict_permissions_subtitle">অন্যান্য এপ্লিকেচনসমূহে ইয়াৰ ঘোষণা কৰা অনুমতিসমূহ ধৰি ৰাখিছে</string>
     <string name="patcher_conflict_hint">পেচ কৰা এপটোৱে সংস্থাপন কৰা সংস্কৰণতকৈ বেলেগ চাৰ্টিফিকেট ব্যৱহাৰ কৰে। আন-ইনষ্টল কৰিলে এপটোৰ সকলো ডাটা মচি যাব</string>
+    <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
+    <string name="patcher_built_for_other_device">%s ৰ বাবে নিৰ্মিত, সেয়ে ই ইয়াত আৰম্ভ নহ’বও পাৰে। সেই ডিভাইচত সংস্থাপন কৰিবলৈ ইয়াক সংৰক্ষণ কৰক</string>
     <string name="patcher_installed_conflict_title">আন-ইনষ্টল কৰাটো প্ৰয়োজনীয়</string>
     <string name="patcher_installed_conflict_body">"Morphe-এ ইয়াৰ নিজৰ চাৰ্টিফিকেটৰ দ্বাৰা পেচড এপবোৰ চাইন কৰে, যিটো মূলটোতকৈ পৃথক। পেচড এপটো ইনষ্টল কৰাৰ আগতে Android-এ বিদ্যমান সংস্কৰণটো আঁতৰ কৰাৰ প্ৰয়োজনীয়তা জনায়।
 
@@ -754,7 +775,7 @@
     <string name="plugin_activity_dialog_body">এই প্লাগইনটোৰ সৈতে আগবাঢ়িবলৈ ব্যৱহাৰকাৰীৰ অন্তৰ্ক্ৰিয়াৰ প্ৰয়োজন</string>
     <string name="patcher_process_killed_message">চিষ্টেমটোৱে প্যাচাৰটো সম্পূৰ্ণ হোৱাৰ আগতেই বন্ধ কৰি দিছে, সাধাৰণতে মেমৰী খালী কৰিবলৈ। আন এপৰিকেচনবোৰ বন্ধ কৰি পুনৰ চেষ্টা কৰক</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">প্যাচিং শেষ হোৱাৰ আগতেই Morphe বন্ধ কৰা হৈছিল, সেয়ে একোৱেই প্যাচ কৰা হোৱা নাই। পুনৰ চেষ্টা কৰক</string>
+    <string name="patcher_interrupted_message">পেচিং শেষ হোৱাৰ আগতেই Morphe বন্ধ হৈছিল। পুনৰ চেষ্টা কৰক</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">পেচাৰটো সম্পূৰ্ণ হোৱাৰ আগতেই ক্ৰাশ কৰিছে। যদি ই পুনৰ ঘটে, তেন্তে %1$s অফ কৰক আৰু লগৰ সৈতে সমস্যাটোৰ ৰিপৰ্ট কৰক</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -863,14 +884,17 @@
     <string name="settings_appearance_translations_info_title">কিছু ভাষাৰ অনুবাদ অনুপস্থিত বা অসম্পূৰ্ণ হ\'ব পাৰে</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">ইণ্টাৰফেচ স্কেল</string>
-    <!-- Settings - Appearance Tab - Home Screen Section -->
+    <!-- Settings - Appearance Tab - Screens Section -->
     <string name="settings_appearance_home_screen">হোম স্ক্ৰীন</string>
+    <string name="settings_appearance_screens">স্ক্ৰীনসমূহ</string>
     <string name="settings_appearance_greeting_phrases">অভিবাদনৰ বাক্যাংশ</string>
     <string name="settings_appearance_greeting_phrases_subtitle">এটি সম্ভাষণ বাৰ্তা দেখুৱায়</string>
     <string name="settings_appearance_repatch_notice">পুনৰ-পেচ জাননী</string>
-    <string name="settings_appearance_repatch_notice_description">পেচড এপবোৰ পুনৰ পেচ কৰিব পৰা হ\'লে এটা বেনাৰ দেখুৱায়</string>
+    <string name="settings_appearance_repatch_notice_description">পেচ কৰা এপ্লিকেচনসমূহ আপডেট কৰিব পৰাকৈ এটা বেনাৰ দেখুৱাব</string>
     <string name="settings_appearance_more_apps_card">আৰু অধিক এপ কাৰ্ড</string>
     <string name="settings_appearance_more_apps_card_description">এপবোৰৰ তলত এটা কাৰ্ড দেখুৱায় যিয়ে কমিউনিটি পেচবোৰলৈ লৈ যায়</string>
+    <string name="settings_appearance_games_button">গেম্ছ বুটাম</string>
+    <string name="settings_appearance_games_button_description">পেচিং কৰাৰ সময়ত আৰু ফলাফলত মিনি-গেম্ছৰ বাবে এটা বুটাম দেখুৱায়</string>
     <string name="settings_appearance_app_card_colors">কাৰ্ডৰ ৰং</string>
     <string name="settings_appearance_app_card_colors_default">ডিফল্ট</string>
     <string name="settings_appearance_app_card_colors_default_description">প্ৰতিটো এপ আৰু উৎসৰ বাবে নিজা ৰং নিৰ্ধাৰণ কৰক</string>
@@ -1095,6 +1119,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Shizuku খোলক</string>
     <string name="installer_hint_generic">ইনষ্টলেচন বিফল হৈছে। পুনৰ চেষ্টা কৰক বা অন্য ইনষ্টলাৰত পৰিৱৰ্তন কৰক</string>
     <string name="installer_hint_conflict">এই পেকেজ নামৰ আন এটা এপ ইতিমধ্যে ইনষ্টল কৰা হৈছে। আগবাঢ়ি যোৱাৰ আগতে ইয়াক আনইনষ্টল কৰক</string>
+    <string name="installer_hint_conflict_system">এই পেকেজ নামটোৰ সৈতে এটা চিষ্টেম এপ ইনস্টল কৰা হৈছে, আৰু চিষ্টেম এপসমূহ আনইনষ্টল কৰিব নোৱাৰি। ইয়াক ইয়াৰ নিজস্ব পেকেজ নামৰ অধীনত পেচ কৰক, অথবা ৰুটৰ সহায়ত মাউণ্ট কৰক</string>
+    <string name="installer_hint_conflict_elsewhere">এই এপৰ এটা পৃথককৈ স্বাক্ষৰিত কপি অন্য প্ৰফাইলত ইনস্টল কৰা হৈছে, যেনে কামৰ প্ৰফাইল বা ব্যক্তিগত স্থান। ই এনেকুৱা এটা এপো হ\'ব পাৰে যিটো ইয়াৰ ডাটা ৰাখি আনইনষ্টল কৰা হৈছে। আগবাঢ়িবলৈ সেই কপিটো আঁতৰাওক</string>
+    <string name="installer_hint_conflict_permissions">এই এপসমূহৰ সৈতে অনুমতিসমূহ ভাগ-বতৰা কৰা হৈছে আৰু সেইবোৰ পৃথককৈ স্বাক্ষৰিত: %s। সেইবোৰ আনইনষ্টল কৰক, অথবা এই এপটো ইয়াৰ নিজস্ব পেকেজ নামৰ অধীনত পেচ কৰক</string>
+    <string name="installer_hint_conflict_permissions_unremovable">এই এপ্‌সমূহৰ এই এপটোৰ সৈতে পাৰমিছনসমূহ ভাগ কৰা হৈছে আৰু সেইবোৰ ভিন্নকৈ ছাইন কৰা হৈছে: %s। কিছুমান এপ ইয়াৰ পৰা আনইনষ্টল কৰিব নোৱাৰি, সেয়েহে এই এপটোক ইয়াৰ নিজস্ব পেকেজ নেমৰ অধীনত পেচ কৰক</string>
     <string name="installer_confirm_notification_title">ইনষ্টলেচনটো নিশ্চিত কৰক</string>
     <string name="installer_confirm_notification_text">পেচ কৰা এপটোৰ ইনষ্টলেচন সম্পূৰ্ণ কৰিবলৈ টেপ কৰক</string>
     <string name="installer_external_launched">%s খোলা হৈছে…</string>
@@ -1241,7 +1269,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_apks_delete_all_confirm">ইয়াৰ দ্বাৰা ইয়াত দেখুওৱা সংৰক্ষিত APK ফাইলসমূহ স্থায়ীভাৱে মচি পেলোৱা হ\'ব</string>
     <string name="settings_system_apks_delete_selected_title">নিৰ্বাচিত APK-সমূহ মচি পেলাবনে?</string>
     <string name="settings_system_apks_delete_selected_confirm">ইয়াৰ দ্বাৰা নিৰ্বাচিত APK ফাইলসমূহ স্থায়ীভাৱে মচি পেলোৱা হ\'ব</string>
-    <string name="settings_system_apks_deleted_all">APKসমূহ সফলতাৰে মচি পেলালে</string>
+    <string name="settings_system_apks_deleted_all">APK বোৰ মচি পেলোৱা হৈছে</string>
     <string name="settings_system_apks_delete_failed">কিছুমান APK ফাইল মচি পেলাব নোৱাৰিল</string>
     <string name="settings_system_apks_export_zip_success">নিৰ্বাচিত APKসমূহ ৰপ্তন কৰা হ\'ল</string>
     <string name="settings_system_apks_export_zip_failed">নিৰ্বাচিত APKসমূহ ৰপ্তন কৰাত বিফল হ\'ল</string>
@@ -1264,8 +1292,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_storage_temporary_title">সাময়িক ফাইলসমূহ</string>
     <string name="settings_system_storage_temporary_description">প্যাচিং কৰাৰ সময়ত সৃষ্টি হোৱা কৰ্মৰত ফাইলবোৰ</string>
     <string name="settings_system_storage_clear_all">সকলো কেচ পৰিষ্কাৰ কৰক</string>
-    <string name="settings_system_storage_clear_all_description">পুনৰুদ্ধাৰযোগ্য সকলো কেচ স্পেচ একেলগে খালী কৰে</string>
-    <string name="settings_system_storage_clear_all_confirm">ইয়াৰ দ্বাৰা কেচত জমা হোৱা নেটৱৰ্ক উত্তৰ, ষ্টেজড ইনষ্টলাৰ কপি আৰু সাময়িক ফাইলবোৰ পৰিষ্কাৰ কৰা হয়। মূল আৰু পেচড APK বোৰ ৰখা হয়</string>
+    <string name="settings_system_storage_clear_all_description">ওপৰত তালিকাভুক্ত প্ৰতিটো কেচ</string>
+    <string name="settings_system_storage_clear_all_confirm">ওপৰৰ প্ৰতিটো কেচ মুছা হ\'ব। মূল আৰু পেচড APK বোৰ ৰখা হ\'ব</string>
     <string name="settings_system_storage_cleared">%s খালী কৰা হ\'ল</string>
     <string name="settings_system_storage_patch_running_warning">এটা পেচ চলি আছে আৰু ই এই ফাইলসমূহ ব্যৱহাৰ কৰিছে। এতিয়া এইবোৰ মুছিলে ই বিফল হ\'ব</string>
     <string name="settings_system_storage_clear_anyway">যিকোনো উপায়ে মচি পেলাও</string>
@@ -1273,14 +1301,14 @@ morphe_header_custom_dark.png
     <string name="settings_system_storage_open_app_info_title">Android এপ ষ্টোৰেজ খোলক</string>
     <string name="settings_system_storage_open_app_info_description">চিষ্টেম ছেটিংছৰ জৰিয়তে সকলো Morphe ডাটা পৰিচালনা বা মুছক</string>
     <string name="settings_system_save_original_apks_title">মূল APKসমূহ সংৰক্ষিত কৰক</string>
-    <string name="settings_system_save_original_apks_description">প্ৰি-পেচ APK সংৰক্ষিত কৰক যাতে ফাইলটো পুনৰ নিৰ্বাচন নকৰাকৈ ইয়াক ৰিপেচিংৰ বাবে পুনৰ ব্যৱহাৰ কৰিব পাৰি</string>
+    <string name="settings_system_save_original_apks_description">ফাইলটো পুনৰ নিৰ্বাচন নকৰাকৈ ৰিপেচিংৰ সময়ত মূল APKটো পুনৰ ব্যৱহাৰ কৰক</string>
     <string name="settings_system_save_patched_apks_title">পেচড APK সমূহ সংৰক্ষণ কৰক</string>
-    <string name="settings_system_save_patched_apks_description">পিছত ৰপ্তন বা মেনেজাৰৰ পৰা পুনৰ সংস্থাপনৰ বাবে পেচড APK ৰ এটা প্ৰতিলিপি সংৰক্ষণ কৰক</string>
+    <string name="settings_system_save_patched_apks_description">পিছত এক্সপৰ্ট বা পুনৰ সংস্থাপন কৰিবলৈ এটা কপি ৰাখক</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">পেচড APKs</string>
     <string name="settings_system_patched_apks_empty">এতিয়ালৈকে কোনো patched APK সংৰক্ষণ কৰা হোৱা নাই</string>
     <string name="settings_system_patched_apks_delete_title">Patched APK মচি পেলাবনে?</string>
-    <string name="settings_system_patched_apks_deleted">Patched APK সফলভাৱে মচি পেলোৱা হ\'ল</string>
+    <string name="settings_system_patched_apks_deleted">পেচ কৰা APKটো মচি পেলোৱা হৈছে</string>
     <string name="settings_system_patched_apks_delete_all_title">সকলো পেচড APK মচি পেলাব নেকি?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">মূল APK বোৰ</string>

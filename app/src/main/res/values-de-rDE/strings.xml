@@ -9,6 +9,8 @@
     <string name="home_app_status_newer_patches">Neue Patches</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">Fernseher</string>
+    <!-- Named beside the other marks when one app has a build for a phone and for another device -->
+    <string name="form_factor_mobile">Telefon</string>
     <string name="form_factor_automotive">Auto</string>
     <string name="home_no_patches_available">Keine Patches verfügbar</string>
     <string name="home_app_hide_title">Diese App ausblenden?</string>
@@ -56,7 +58,8 @@
     <string name="home_held_back_subtitle">Sie wurde übersprungen, damit die App starten konnte. Zum Überprüfen tippen</string>
     <string name="home_source_updates_title">Updates für Patches verfügbar</string>
     <string name="home_source_updates_subtitle">Zum Herunterladen tippen</string>
-    <string name="home_repatch_available_subtitle">Tippen, um alle in die Warteschlange zu stellen</string>
+    <string name="home_repatch_available_subtitle">Neue Patches oder App-Versionen</string>
+    <string name="home_repatch_available_add_subtitle">Tippen, um zur Warteschlange hinzuzufügen</string>
     <string name="home_update_error">Update fehlgeschlagen</string>
     <string name="home_update_error_subtitle">Bei der Aktualisierung der Quellen ist ein Fehler aufgetreten</string>
     <string name="home_updating_sources">Quellen werden aktualisiert…</string>
@@ -294,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Die Signatur der installierten App konnte nicht verifiziert werden. Sie ist möglicherweise bereits gepatcht.</string>
     <string name="home_unverified">Unbestätigt</string>
     <string name="home_install_verification_pending">Installation wird überprüft…</string>
-    <string name="home_app_info_install_unverified">Morphe kann nicht bestätigen, dass die installierte App die Version ist, die gepatcht wurde. Patche sie erneut oder installiere sie aus der gespeicherten APK neu, um die Funktionen wiederherzustellen</string>
+    <string name="home_app_info_install_unverified">Morphe kann nicht bestätigen, dass dies die Version ist, die gepatcht wurde. Patche sie erneut oder installiere die gespeicherte APK neu, um die Funktionen wiederherzustellen</string>
     <string name="home_app_info_no_saved_apk">Keine gespeicherte APK. Das Patchen erfordert die erneute Auswahl der APK-Datei</string>
     <string name="home_version_requires_android">Benötigt Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Wird auf diesem Gerät nicht unterstützt</string>
@@ -359,6 +362,10 @@ Wähle aus, woher die APK bezogen werden soll"</string>
     <string name="expert_mode_recommended">Empfohlene Patches</string>
     <string name="expert_mode_reset_to_default_done">Empfohlene Patches angewendet</string>
     <string name="expert_mode_selected_count">%1$s von %2$s ausgewählt</string>
+    <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
+    <string name="expert_mode_form_factor">Für den %s-Build</string>
+    <!-- The same for the phone build, named as a common noun rather than by its mark -->
+    <string name="expert_mode_form_factor_mobile">Für den Telefon-Build</string>
     <string name="expert_mode_saved_selection">Gespeicherte Auswahl</string>
     <string name="expert_mode_restore_saved_done">Gespeicherte Auswahl wiederhergestellt</string>
     <string name="expert_mode_copy_from_bundle_no_patches">Keine übereinstimmenden Patches in diesem Bundle</string>
@@ -377,6 +384,11 @@ Wähle aus, woher die APK bezogen werden soll"</string>
     <string name="home_invalid_signature_title">Unverifizierte APK</string>
     <string name="home_invalid_signature_message">Die ausgewählte APK für &lt;b&gt;%s&lt;/b&gt; passt nicht zu dem erwarteten Signaturzertifikat. Möglicherweise wurde sie modifiziert oder stammt aus einer nicht vertrauenswürdigen Quelle</string>
     <string name="home_invalid_signature_badge">Diese APK ist möglicherweise nicht die Originalversion</string>
+    <string name="home_invalid_signature_broken_message">Die für &lt;b&gt;%s&lt;/b&gt; ausgewählte APK ist in der Signaturprüfung fehlgeschlagen. Sie ist wahrscheinlich beschädigt oder wurde noch nicht vollständig heruntergeladen, laden Sie sie daher erneut herunter oder wählen Sie eine andere Datei aus</string>
+    <string name="home_invalid_signature_broken_badge">Diese APK ist möglicherweise beschädigt oder unvollständig</string>
+    <string name="home_invalid_signature_expected">Erwartetes Zertifikat</string>
+    <string name="home_invalid_signature_actual">Zertifikat der APK</string>
+    <string name="home_invalid_signature_none">Keine gültige Signatur</string>
     <string name="home_split_apk_warning_title">Split-APK erkannt</string>
     <string name="home_split_apk_warning_message">"Diese Datei ist ein APK-Bundle
 (&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;).
@@ -484,7 +496,8 @@ Für optimale Ergebnisse empfiehlt diese App, eine &lt;b&gt;vollständige APK&lt
     <string name="batch_patch_preparing_next">Nächste App wird vorbereitet…</string>
     <string name="batch_patch_progress_counter">Patche %1$s von %2$s</string>
     <string name="batch_patch_summary">%1$s gepatcht, %2$s fehlgeschlagen, %3$s übersprungen</string>
-    <string name="batch_patch_saved_hint">Die gepatchten Apps sind gespeichert. Installiere sie jetzt oder später über die Liste der gepatchten APKs in den Einstellungen</string>
+    <string name="batch_patch_saved_hint">Gepatchte APKs sind gespeichert. Installiere sie jetzt oder später über den Startbildschirm</string>
+    <string name="batch_patch_not_kept_hint">Gepatchte APKs werden nicht behalten. Installiere oder exportiere sie, bevor du diesen Bildschirm schließt</string>
     <string name="batch_patch_multiple_sources">Einige Apps kombinieren Patches aus mehr als einer Quelle, was zu Konflikten führen kann</string>
     <string name="batch_patch_needs_apk">Keine APK verfügbar, Datei anhängen</string>
     <string name="batch_patch_wrong_package">Die angehängte Datei gehört zu %s</string>
@@ -499,22 +512,26 @@ Für optimale Ergebnisse empfiehlt diese App, eine &lt;b&gt;vollständige APK&lt
     <string name="batch_patch_apk_selected">APK ausgewählt</string>
     <string name="batch_patch_auto_download_stopped">Automatische APK-Downloads gestoppt</string>
     <string name="batch_patch_auto_download_stop">Downloads stoppen</string>
-    <string name="batch_patch_auto_download_kept">Die heruntergeladene APK konnte nicht verwendet werden, daher wird die vorherige beibehalten</string>
+    <string name="batch_patch_auto_download_kept">Die für %s heruntergeladene APK konnte nicht verwendet werden, daher wird die vorherige behalten</string>
+    <string name="batch_patch_auto_skip_unverifiable">Nicht automatisch heruntergeladen, da eine heruntergeladene APK nicht gegen die Signatur der App geprüft werden kann</string>
+    <string name="batch_patch_auto_skip_ignored">Nicht automatisch heruntergeladen, da diese Version ignoriert wird</string>
+    <string name="batch_patch_auto_skip_stock_newer">Nicht automatisch heruntergeladen, da für ein Mount die Stock-App in der unterstützten Version benötigt wird und die installierte Version neuer ist</string>
+    <string name="batch_patch_auto_skip_install_newer">Nicht automatisch heruntergeladen, da die gepatchte App auf diesem Gerät neuer ist und Android keine ältere Version darüber installieren kann</string>
     <string name="batch_patch_edit_patches">Patches auswählen</string>
     <string name="batch_patch_state_no_apk">Keine APK</string>
     <string name="batch_patch_state_no_patches">Keine Patches</string>
     <string name="batch_patch_state_no_selection">Keine ausgewählt</string>
     <string name="batch_patch_no_selection">Keines der verfügbaren Patches ist ausgewählt</string>
     <string name="batch_patch_policy_install">Nach Abschluss installieren</string>
-    <string name="batch_patch_policy_install_description">Installiert jede gepatchte App direkt nach Abschluss der Warteschlange. Aus deaktiviert behält die APKs für später bei</string>
+    <string name="batch_patch_policy_install_description">Installiert jede gepatchte App, sobald die Warteschlange abgeschlossen ist. Deaktiviert bleiben die APKs auf diesem Bildschirm</string>
     <string name="batch_patch_policy_mount">Nach Abschluss mounten</string>
-    <string name="batch_patch_policy_mount_description">Mountet jede gepatchte App, sobald die Warteschlange beendet ist. „Aus“ bewahrt die APKs für später auf</string>
+    <string name="batch_patch_policy_mount_description">Mountet jede gepatchte App, sobald die Warteschlange abgeschlossen ist. Deaktiviert bleiben die APKs auf diesem Bildschirm</string>
     <string name="batch_patch_policy_install_mount">Nach Abschluss installieren oder mounten</string>
-    <string name="batch_patch_policy_install_mount_description">Installiert oder mountet jede gepatchte App, sobald die Warteschlange abgearbeitet ist. Bei Aus bleiben die APKs für später erhalten.</string>
+    <string name="batch_patch_policy_install_mount_description">Installiert oder mountet jede gepatchte App, sobald die Warteschlange beendet ist. \"Aus\" lässt die APKs auf diesem Bildschirm</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">Start</string>
     <string name="batch_patch_stop_title">Batch-Patchen anhalten?</string>
-    <string name="batch_patch_stop_description">Die gerade gepatchte App und alles, was noch in der Warteschlange steht, wird abgebrochen</string>
+    <string name="batch_patch_stop_description">Die aktuelle App und der Rest der Warteschlange werden abgebrochen</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">Alle installieren</string>
     <string name="batch_patch_install_failed">Installation fehlgeschlagen</string>
@@ -525,7 +542,7 @@ Für optimale Ergebnisse empfiehlt diese App, eine &lt;b&gt;vollständige APK&lt
     <string name="batch_queue_clear_title">Warteschlange löschen?</string>
     <string name="batch_queue_clear_description">Alle Apps werden aus der Warteschlange entfernt</string>
     <string name="batch_queue_keep_title">Warteschlange beibehalten?</string>
-    <string name="batch_queue_keep_description">Die in der Warteschlange stehenden Apps warten auf dem Startbildschirm, um später gestartet zu werden</string>
+    <string name="batch_queue_keep_description">Die Warteschlange wartet auf dem Startbildschirm, bis Sie sie starten</string>
     <string name="batch_queue_keep">Beibehalten</string>
     <string name="shortcut_repatch_short">Neu patchen</string>
     <string name="shortcut_repatch_long">Veraltete Apps neu patchen</string>
@@ -555,15 +572,15 @@ Für optimale Ergebnisse empfiehlt diese App, eine &lt;b&gt;vollständige APK&lt
     <string name="home_app_info_install_type_root_play_store">Root Play Store installieren</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store installieren</string>
     <string name="home_app_info_patch_update_available">Patch-Update verfügbar</string>
-    <string name="home_app_info_patch_update_available_description">Eine neuere Version von Patches ist verfügbar. Repatchen Sie Ihre App, um die neuesten Verbesserungen und Fehlerbehebungen zu erhalten</string>
+    <string name="home_app_info_patch_update_available_description">Für diese Version sind neuere Patches verfügbar. Patche sie erneut, um die neuesten Fixes zu erhalten</string>
     <string name="home_app_info_app_update_available">App-Update verfügbar</string>
-    <string name="home_app_info_app_update_available_description">Die Patch-Quellen unterstützen eine neuere Version dieser App. Patche die App erneut, um zu dieser Version zu wechseln.</string>
+    <string name="home_app_info_app_update_available_description">Die Patch-Quellen unterstützen eine neuere Version dieser App. Patche sie erneut, um zu dieser Version zu wechseln</string>
     <string name="home_app_info_newest_supported_version">Neueste unterstützte Version</string>
     <string name="home_app_info_version_move">Installiert: %1$s, neueste unterstützte Version: %2$s</string>
     <string name="home_app_info_version_restore">Installiert %1$s, gepatcht %2$s</string>
     <string name="home_app_info_app_deleted_warning">App wurde deinstalliert</string>
-    <string name="home_app_info_app_deleted_description">Diese App wurde außerhalb von Morphe deinstalliert. Repatchen Sie sie, um die Funktionalität wiederherzustellen</string>
-    <string name="home_app_info_not_patched_description">Eine ungepatchte Version dieser App ist installiert. Morphe hat immer noch seinen vorherigen Patch-Datensatz</string>
+    <string name="home_app_info_app_deleted_description">Die App befindet sich nicht mehr auf diesem Gerät. Patche sie erneut, um sie wiederherzustellen</string>
+    <string name="home_app_info_not_patched_description">Eine Version ohne die Patches hat die ersetzt, die Morphe gepatcht hat. Patche sie erneut, um sie wiederherzustellen</string>
     <string name="home_app_info_mount_replaced_description">Eine andere Version hat die gemountete App ersetzt, daher ist der Patch nicht mehr anwendbar. Durch Wiederherstellen wird die gepatchte Version wiederhergestellt</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play hat die gemountete App aktualisiert, daher ist der Patch nicht mehr anwendbar. Durch Wiederherstellen wird die gepatchte Version wiederhergestellt. Deaktiviere automatische Updates für die App in Google Play, damit sie gepatcht bleibt</string>
     <string name="app_links_title">Unterstützte Weblinks</string>
@@ -658,8 +675,12 @@ Für optimale Ergebnisse empfiehlt diese App, eine &lt;b&gt;vollständige APK&lt
     <string name="patcher_split_step_finalizing">Zusammengeführte APK wird fertiggestellt</string>
     <string name="patcher_conflict_title">Paketkonflikt</string>
     <string name="patcher_conflict_subtitle">Du musst die vorhandene Version deinstallieren</string>
+    <string name="patcher_conflict_unremovable_subtitle">Die bestehende Version kann von hier aus nicht deinstalliert werden</string>
+    <string name="patcher_conflict_permissions_subtitle">Andere Apps besitzen die von ihr erklärten Berechtigungen</string>
     <string name="patcher_conflict_hint">Die gepatchte App verwendet ein anderes Zertifikat als die installierte Version. Die Deinstallation löscht alle App-Daten.
 </string>
+    <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
+    <string name="patcher_built_for_other_device">Erstellt für %s, daher startet es hier möglicherweise nicht. Zum Installieren auf diesem Gerät speichern</string>
     <string name="patcher_installed_conflict_title">Deinstallation erforderlich</string>
     <string name="patcher_installed_conflict_body">"Morphe signiert gepatchte Apps mit seinem eigenen Zertifikat, welches sich von dem des Originals unterscheidet. Unter Android muss die vorhandene Version entfernt werden, bevor die gepatchte App installiert werden kann.
 
@@ -755,7 +776,7 @@ Durch die Deinstallation werden alle App-Daten dauerhaft gelöscht"</string>
     <string name="plugin_activity_dialog_body">Benutzerinteraktion ist erforderlich, um dieses Plugin fortzusetzen</string>
     <string name="patcher_process_killed_message">Das System hat den Patcher gestoppt, bevor er fertig war, in der Regel um Speicher freizugeben. Schließe andere Apps und versuche es erneut</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">Morphe wurde geschlossen, bevor das Patchen abgeschlossen war, daher wurde nichts gepatcht. Versuchen Sie es erneut</string>
+    <string name="patcher_interrupted_message">Morphe wurde geschlossen, bevor das Patchen abgeschlossen war. Versuchen Sie es erneut</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">Der Patcher ist abgestürzt, bevor er fertig war. Falls dies erneut passiert, schalte %1$s aus und melde das Problem mit dem Log</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -864,14 +885,17 @@ Durch die Deinstallation werden alle App-Daten dauerhaft gelöscht"</string>
     <string name="settings_appearance_translations_info_title">Für einige Sprachen können Übersetzungen fehlen oder unvollständig sein</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Interface-Skalierung</string>
-    <!-- Settings - Appearance Tab - Home Screen Section -->
+    <!-- Settings - Appearance Tab - Screens Section -->
     <string name="settings_appearance_home_screen">Startbildschirm</string>
+    <string name="settings_appearance_screens">Bildschirme</string>
     <string name="settings_appearance_greeting_phrases">Begrüßungsnachricht</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Zeigt eine Grußnachricht an</string>
     <string name="settings_appearance_repatch_notice">Hinweis zum erneuten Patchen</string>
-    <string name="settings_appearance_repatch_notice_description">Zeigt ein Banner an, wenn gepatchte Apps erneut gepatcht werden können</string>
+    <string name="settings_appearance_repatch_notice_description">Zeigt ein Banner an, wenn gepatchte Apps aktualisiert werden können</string>
     <string name="settings_appearance_more_apps_card">Karte „Weitere Apps“</string>
     <string name="settings_appearance_more_apps_card_description">Zeigt unter den Apps eine Karte an, die zu Community-Patches führt</string>
+    <string name="settings_appearance_games_button">Spiele-Button</string>
+    <string name="settings_appearance_games_button_description">Zeigt einen Button zu den Minispielen während des Patchvorgangs und im Ergebnis an</string>
     <string name="settings_appearance_app_card_colors">Farben der App-Karten</string>
     <string name="settings_appearance_app_card_colors_default">Standard</string>
     <string name="settings_appearance_app_card_colors_default_description">Weise jeder App und Quelle eine eigene Farbe zu</string>
@@ -1096,6 +1120,10 @@ Die Bildgrößen müssen wie folgt sein:
     <string name="installer_action_open_shizuku">Shizuku öffnen</string>
     <string name="installer_hint_generic">Die Installation ist fehlgeschlagen. Versuchen Sie es erneut oder wechslen Sie zu einem anderen Installer</string>
     <string name="installer_hint_conflict">Eine andere App mit diesem Paketnamen ist bereits installiert. Deinstalliere Sie sie bevor Sie fortfahren</string>
+    <string name="installer_hint_conflict_system">Eine System-App mit diesem Paketnamen ist installiert, und System-Apps können nicht deinstalliert werden. Patchen Sie diese unter einem eigenen Paketnamen oder mounten Sie sie mit Root</string>
+    <string name="installer_hint_conflict_elsewhere">Eine anders signierte Kopie dieser App ist in einem anderen Profil installiert, z. B. in einem Arbeitsprofil oder einem privaten Bereich. Es kann sich auch um eine deinstallierte App handeln, deren Daten beibehalten wurden. Entfernen Sie diese Kopie, um fortzufahren</string>
+    <string name="installer_hint_conflict_permissions">Diese Apps teilen sich Berechtigungen mit dieser App und sind anders signiert: %s. Deinstallieren Sie diese oder patchen Sie diese App unter einem eigenen Paketnamen</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Diese Apps teilen sich Berechtigungen mit dieser App und sind anders signiert: %s. Einige können von hier aus nicht deinstalliert werden, daher patchen Sie diese App unter einem eigenen Paketnamen</string>
     <string name="installer_confirm_notification_title">Installation bestätigen</string>
     <string name="installer_confirm_notification_text">Tippen, um die Installation der gepatchten App abzuschließen</string>
     <string name="installer_external_launched">Öffne %s…</string>
@@ -1242,7 +1270,7 @@ Details: %2$s"</string>
     <string name="settings_system_apks_delete_all_confirm">Dies löscht die hier gezeigten gespeicherten APK-Dateien dauerhaft.</string>
     <string name="settings_system_apks_delete_selected_title">Ausgewählte APKs löschen?</string>
     <string name="settings_system_apks_delete_selected_confirm">Dies löscht die ausgewählten APK-Dateien dauerhaft.</string>
-    <string name="settings_system_apks_deleted_all">APKs erfolgreich gelöscht</string>
+    <string name="settings_system_apks_deleted_all">APKs gelöscht</string>
     <string name="settings_system_apks_delete_failed">Einige APK-Dateien konnten nicht gelöscht werden</string>
     <string name="settings_system_apks_export_zip_success">Ausgewählte APKs exportiert</string>
     <string name="settings_system_apks_export_zip_failed">Exportieren der ausgewählten APKs fehlgeschlagen</string>
@@ -1265,8 +1293,8 @@ Details: %2$s"</string>
     <string name="settings_system_storage_temporary_title">Temporäre Dateien</string>
     <string name="settings_system_storage_temporary_description">Arbeitsdateien, die beim Patchen erstellt wurden</string>
     <string name="settings_system_storage_clear_all">Alle Caches löschen</string>
-    <string name="settings_system_storage_clear_all_description">Gibt den gesamten freigebbaren Cache-Speicher auf einmal frei</string>
-    <string name="settings_system_storage_clear_all_confirm">Dadurch werden zwischengespeicherte Netzwerkantworten, gestufte Installer-Kopien und temporäre Dateien gelöscht. Originale und gepatchte APKs werden beibehalten</string>
+    <string name="settings_system_storage_clear_all_description">Jeder oben aufgeführte Cache</string>
+    <string name="settings_system_storage_clear_all_confirm">Jeder oben aufgeführte Cache wird geleert. Originale und gepatchte APKs bleiben erhalten</string>
     <string name="settings_system_storage_cleared">Freigegeben: %s</string>
     <string name="settings_system_storage_patch_running_warning">Ein Patch wird ausgeführt und verwendet diese Dateien. Sie jetzt zu löschen, führt zu einem Fehler</string>
     <string name="settings_system_storage_clear_anyway">Trotzdem löschen</string>
@@ -1274,14 +1302,14 @@ Details: %2$s"</string>
     <string name="settings_system_storage_open_app_info_title">Android-App-Speicher öffnen</string>
     <string name="settings_system_storage_open_app_info_description">Verwalte oder lösche alle Morphe-Daten über die Systemeinstellungen</string>
     <string name="settings_system_save_original_apks_title">Originale APKs beibehalten</string>
-    <string name="settings_system_save_original_apks_description">Speichere die APK vor dem Patch, damit sie ohne erneutes Auswählen der Datei für erneutes Patchen wiederverwendet werden kann</string>
+    <string name="settings_system_save_original_apks_description">Verwende die ursprüngliche APK beim erneuten Patchen wieder, ohne die Datei erneut auszuwählen</string>
     <string name="settings_system_save_patched_apks_title">Gepatchte APKs beibehalten</string>
-    <string name="settings_system_save_patched_apks_description">Speichere eine Kopie der gepatchten APK für späteren Export oder die Neuinstallation über den Manager</string>
+    <string name="settings_system_save_patched_apks_description">Behalte eine Kopie zum Exportieren oder für eine spätere Neuinstallation</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">Gepatchte APKs</string>
     <string name="settings_system_patched_apks_empty">Bisher keine gepatchten APKs gespeichert</string>
     <string name="settings_system_patched_apks_delete_title">Gepatchte APK löschen?</string>
-    <string name="settings_system_patched_apks_deleted">Gepatchte APK erfolgreich gelöscht</string>
+    <string name="settings_system_patched_apks_deleted">Gepatchte APK gelöscht</string>
     <string name="settings_system_patched_apks_delete_all_title">Alle gepatchten APKs löschen?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">Originale APKs</string>

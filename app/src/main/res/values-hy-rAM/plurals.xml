@@ -89,21 +89,34 @@
         <item quantity="one">%s հավելված պատրաստ է կարկատման</item>
         <item quantity="other">%s հավելվածներ պատրաստ են կարկատման</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s հավելվածը կմնա անտեսված, մինչև այն ունենա APK, որից կարելի է կատարել փատչինգ</item>
+        <item quantity="other">%s հավելվածները կմնան անտեսված, մինչև դրանք ունենան APK, որից կարելի է կատարել փատչինգ</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s հավելված հերթագրված է կարկատման համար</item>
-        <item quantity="other">%s հավելվածներ հերթագրված են կարկատման համար</item>
+        <item quantity="one">%s հավելված հերթում է</item>
+        <item quantity="other">%s հավելվածներ հերթում են</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s թաքցված ծանուցում, հպեք՝ այն ցույց տալու համար</item>
         <item quantity="other">%s թաքցված ծանուցումներ, հպեք՝ դրանք ցույց տալու համար</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s հավելված կարող է վերակարկատվել</item>
-        <item quantity="other">%s հավելվածներ կարող են վերակարկատվել</item>
+        <item quantity="one">%s հավելված կարող է թարմացվել</item>
+        <item quantity="other">%s հավելվածներ կարող են թարմացվել</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">%s հավելված էլ կարող է թարմացվել</item>
+        <item quantity="other">%s էլ հավելվածներ կարող են թարմացվել</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Բաց թողնվեց %s հավելված</item>
         <item quantity="other">Բաց թողնվեցին %s հավելվածներ</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Ներմուծված է, բացառությամբ %s աղբյուրի ընտրությունների, որը չի ավելացվել այս սարքի վրա</item>
+        <item quantity="other">Ներմուծված է, բացառությամբ %s աղբյուրների ընտրությունների, որոնք չեն ավելացվել այս սարքի վրա</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Պահված ընտրությունից հեռացվեց %s հնացած կարկատան</item>

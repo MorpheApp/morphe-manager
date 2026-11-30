@@ -89,21 +89,34 @@
         <item quantity="one">%s приложение е готово за поправяне</item>
         <item quantity="other">%s приложения са готови за поправяне</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s приложение ще бъде пропуснато, докато няма APK, от което да бъде пачнато</item>
+        <item quantity="other">%s приложения ще бъдат пропуснати, докато нямат APK, от които да бъдат пачнати</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">Приложението %s е опашано за патчиране</item>
-        <item quantity="other">Приложенията %s са опашани за патчиране</item>
+        <item quantity="one">%s приложение в опашката</item>
+        <item quantity="other">%s приложения в опашката</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s скрита известие, докоснете, за да я покажете</item>
         <item quantity="other">%s скрити известия, докоснете, за да ги покажете</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s приложение може да бъде повторно пачвано</item>
-        <item quantity="other">%s приложения могат да бъдат повторно пачвани</item>
+        <item quantity="one">%s приложение може да бъде актуализирано</item>
+        <item quantity="other">%s приложения могат да бъдат актуализирани</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">още %s приложение може да бъде актуализирано</item>
+        <item quantity="other">още %s приложения могат да бъдат актуализирани</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Пропуснато %s приложение</item>
         <item quantity="other">Пропуснати %s приложения</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Импортирано, с изключение на селекциите от %s източник, който не е добавен на това устройство</item>
+        <item quantity="other">Импортирано, с изключение на селекциите от %s източника, които не са добавени на това устройство</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Изтрит %s излишен пач от запазения избор</item>

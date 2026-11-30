@@ -13,8 +13,9 @@ package app.morphe.manager.data.room.options
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
+import app.morphe.manager.data.room.bundles.PatchBundleEntity
 import app.morphe.manager.patcher.patch.Option
-import app.morphe.manager.patcher.patch.coerceOptionValue
+import app.morphe.patcher.patch.coerceOptionValue
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -28,18 +29,23 @@ import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.longOrNull
 import kotlin.reflect.KClass
 
+/**
+ * One option value the saved configuration of an app holds for a patch of one source. Only values
+ * the user set have a row, every other option keeps the default its patch declares.
+ */
 @Entity(
     tableName = "options",
-    primaryKeys = ["group", "patch_name", "key"],
+    primaryKeys = ["patch_bundle", "package_name", "patch_name", "key"],
     foreignKeys = [ForeignKey(
-        OptionGroup::class,
+        PatchBundleEntity::class,
         parentColumns = ["uid"],
-        childColumns = ["group"],
+        childColumns = ["patch_bundle"],
         onDelete = ForeignKey.CASCADE
     )]
 )
 data class Option(
-    @ColumnInfo(name = "group") val group: Int,
+    @ColumnInfo(name = "patch_bundle") val patchBundle: Int,
+    @ColumnInfo(name = "package_name") val packageName: String,
     @ColumnInfo(name = "patch_name") val patchName: String,
     @ColumnInfo(name = "key") val key: String,
     @ColumnInfo(name = "value") val value: SerializedValue // Encoded as JSON

@@ -173,13 +173,21 @@
         <item quantity="many">%s تطبيق جاهز للتعديل</item>
         <item quantity="other">%s تطبيق جاهز للتعديل</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="zero">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التعديل منه</item>
+        <item quantity="one">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التعديل منه</item>
+        <item quantity="two">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التعديل منه</item>
+        <item quantity="few">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التعديل منه</item>
+        <item quantity="many">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التعديل منه</item>
+        <item quantity="other">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التعديل منه</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="zero">%s تطبيق في قائمة الانتظار للتعديل</item>
-        <item quantity="one">%s تطبيق جاهز للتعديل</item>
-        <item quantity="two">%s تطبيقين جاهزين للتعديل</item>
-        <item quantity="few">%s تطبيقات جاهزة للتعديل</item>
-        <item quantity="many">%s تطبيق جاهز للتعديل</item>
-        <item quantity="other">%s تطبيقًا جاهزًا للتعديل</item>
+        <item quantity="zero">%s تطبيقات في قائمة الانتظار</item>
+        <item quantity="one">%s تطبيق في قائمة الانتظار</item>
+        <item quantity="two">%s تطبيقين في قائمة الانتظار</item>
+        <item quantity="few">%s تطبيقات في قائمة الانتظار</item>
+        <item quantity="many">%s تطبيقًا في قائمة الانتظار</item>
+        <item quantity="other">%s تطبيق في قائمة الانتظار</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="zero">%s إشعارات مخفية، انقر لعرضها</item>
@@ -190,12 +198,21 @@
         <item quantity="other">%s إشعارات مخفية، انقر لعرضها</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="zero">%s تطبيق يمكن إعادة تعديله</item>
-        <item quantity="one">%s تطبيق يمكن إعادة تعديله</item>
-        <item quantity="two">%s تطبيق يمكن إعادة تعديله</item>
-        <item quantity="few">%s تطبيق يمكن إعادة تعديله</item>
-        <item quantity="many">%s تطبيقات يمكن إعادة تعديلها</item>
-        <item quantity="other">%s تطبيق يمكن إعادة تعديله</item>
+        <item quantity="zero">%s تطبيق يمكن تحديثه</item>
+        <item quantity="one">%s تطبيق يمكن تحديثه</item>
+        <item quantity="two">%s تطبيقين يمكن تحديثهما</item>
+        <item quantity="few">%s تطبيقات يمكن تحديثها</item>
+        <item quantity="many">%s تطبيقًا يمكن تحديثها</item>
+        <item quantity="other">%s تطبيقات يمكن تحديثها</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="zero">يمكن تحديث %s تطبيقات أخرى</item>
+        <item quantity="one">يمكن تحديث %s تطبيق إضافي</item>
+        <item quantity="two">يمكن تحديث %s تطبيقين آخرين</item>
+        <item quantity="few">يمكن تحديث %s تطبيقات أخرى</item>
+        <item quantity="many">يمكن تحديث %s تطبيقاً آخر</item>
+        <item quantity="other">يمكن تحديث %s تطبيقات أخرى</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="zero">تم تخطي %s تطبيق</item>
@@ -204,6 +221,14 @@
         <item quantity="few">تم تخطي %s تطبيق</item>
         <item quantity="many">تم تخطي %s تطبيق</item>
         <item quantity="other">تم تخطي %s تطبيق</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="zero">تم الاستيراد، باستثناء اختيارات %s من المصادر التي لم تُضف إلى هذا الجهاز</item>
+        <item quantity="one">تم الاستيراد، باستثناء اختيارات %s مصدر واحد لم يُضف إلى هذا الجهاز</item>
+        <item quantity="two">تم الاستيراد، باستثناء اختيارات %s مصدرين لم يُضافا إلى هذا الجهاز</item>
+        <item quantity="few">تم الاستيراد، باستثناء اختيارات %s من المصادر التي لم تُضف إلى هذا الجهاز</item>
+        <item quantity="many">تم الاستيراد، باستثناء اختيارات %s من المصادر التي لم تُضف إلى هذا الجهاز</item>
+        <item quantity="other">تم الاستيراد، باستثناء اختيارات %s من المصادر التي لم تُضف إلى هذا الجهاز</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="zero">تمت إزالة %s تعديل قديم من التحديد المحفوظ</item>

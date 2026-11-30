@@ -89,21 +89,34 @@
         <item quantity="one">%s қолданба патчтауға дайын</item>
         <item quantity="other">%s қолданба патчтауға дайын</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s қолданба патч жасауға болатын APK файлы пайда болғанша тізімнен тыс қалады</item>
+        <item quantity="other">%s қолданба патч жасауға болатын APK файлдары пайда болғанша тізімнен тыс қалады</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s қолданба патчтау үшін кезекте тұр</item>
-        <item quantity="other">%s қолданба патчтау үшін кезекте тұр</item>
+        <item quantity="one">Кезекте %s қолданба бар</item>
+        <item quantity="other">Кезекте %s қолданба бар</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s жасырын хабарлама, көрсету үшін басыңыз</item>
         <item quantity="other">%s жасырын хабарлама, көрсету үшін басыңыз</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s қолданбаны қайта патчтауға болады</item>
-        <item quantity="other">%s қолданбаны қайта патчтауға болады</item>
+        <item quantity="one">%s қолданбаны жаңартуға болады</item>
+        <item quantity="other">%s қолданбаны жаңартуға болады</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">Тағы %s қолданбаны жаңартуға болады</item>
+        <item quantity="other">Тағы %s қолданбаны жаңартуға болады</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s қолданба өткізіліп кетті</item>
         <item quantity="other">%s қолданба өткізіліп кетті</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Импортталды, тек осы құрылғыға қосылмаған %s дереккөзінің таңдауларын қоспағанда</item>
+        <item quantity="other">Импортталды, тек осы құрылғыға қосылмаған %s дереккөздердің таңдауларын қоспағанда</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Сақталған таңдаудан %s ескірген патч жойылды</item>

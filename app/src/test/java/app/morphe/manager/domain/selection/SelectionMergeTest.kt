@@ -3,7 +3,7 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.domain.batch
+package app.morphe.manager.domain.selection
 
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchInfo
@@ -18,7 +18,7 @@ import kotlin.test.assertEquals
  * without ever asking. It has to answer exactly as the expert dialog does, or the same app comes
  * out of the queue patched differently than it would have been from the home screen.
  */
-class BatchSelectionMergeTest {
+class SelectionMergeTest {
     private val installer = InstallerType.STANDARD
     private val architecture = ApkArchitecture.UNIVERSAL
 
@@ -167,6 +167,85 @@ class MergeNewlyAddedTest {
                 validated = emptyMap(),
                 known = mapOf(1 to setOf("Opt-in"))
             )
+        )
+    }
+}
+
+/**
+ * Builds of one app for different devices share a saved configuration, and a run for one build
+ * offers only its own patches. What the user chose for the other build has to survive that run.
+ */
+class KeepingOtherBuildsTest {
+    private val stored = mapOf(1 to setOf("Shared", "TV only"))
+    private val otherBuild = mapOf(1 to setOf("TV only"))
+
+    @Test
+    fun `a run for one build keeps what was chosen for the other`() {
+        assertEquals(
+            mapOf(1 to setOf("Phone only", "TV only")),
+            keepingStored(mapOf(1 to setOf("Phone only")), stored, otherBuild)
+        )
+    }
+
+    @Test
+    fun `a patch of the other build left unchosen stays unchosen`() {
+        assertEquals(
+            mapOf(1 to setOf("Shared")),
+            keepingStored(mapOf(1 to setOf("Shared")), mapOf(1 to setOf("Shared")), otherBuild)
+        )
+    }
+
+    @Test
+    fun `a source the run takes nothing from still keeps the other build's choice`() {
+        assertEquals(mapOf(1 to setOf("TV only")), keepingStored(emptyMap(), stored, otherBuild))
+    }
+
+    @Test
+    fun `without another build the selection is saved as it is`() {
+        assertEquals(mapOf(1 to setOf("Shared")), keepingStored(mapOf(1 to setOf("Shared")), stored, emptyMap()))
+    }
+}
+
+/**
+ * A source can go without a patch for a while, such as a stable release lacking one a prerelease
+ * added. What the user chose for it has to outlive the runs made in between.
+ */
+class PatchesToKeepTest {
+    private val carried = mapOf(1 to setOf("Kept", "Shared"))
+
+    @Test
+    fun `a saved patch the source lacks now is kept`() {
+        assertEquals(
+            mapOf(1 to setOf("Prerelease only")),
+            patchesToKeep(carried, emptyMap(), mapOf(1 to setOf("Kept", "Prerelease only")))
+        )
+    }
+
+    @Test
+    fun `patches of another build are kept along with the missing ones`() {
+        assertEquals(
+            mapOf(1 to setOf("TV only", "Gone")),
+            patchesToKeep(carried, mapOf(1 to setOf("TV only")), mapOf(1 to setOf("Gone")))
+        )
+    }
+
+    @Test
+    fun `a source outside the run keeps nothing apart`() {
+        assertEquals(emptyMap(), patchesToKeep(carried, emptyMap(), mapOf(2 to setOf("Elsewhere"))))
+    }
+
+    @Test
+    fun `a selection the source fully carries keeps nothing apart`() {
+        assertEquals(emptyMap(), patchesToKeep(carried, emptyMap(), mapOf(1 to setOf("Kept"))))
+    }
+
+    @Test
+    fun `a missing patch the user had selected goes back into the selection`() {
+        val kept = patchesToKeep(carried, emptyMap(), mapOf(1 to setOf("Kept", "Prerelease only")))
+
+        assertEquals(
+            mapOf(1 to setOf("Shared", "Prerelease only")),
+            keepingStored(mapOf(1 to setOf("Shared")), mapOf(1 to setOf("Kept", "Prerelease only")), kept)
         )
     }
 }

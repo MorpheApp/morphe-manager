@@ -89,9 +89,13 @@
         <item quantity="one">%s app klar for patching</item>
         <item quantity="other">%s apper klare for patching</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s app vil bli utelatt til den har en APK den kan patches fra</item>
+        <item quantity="other">%s apper vil bli utelatt til de har en APK de kan patches fra</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s app køet for patching</item>
-        <item quantity="other">%s apps køet for patching</item>
+        <item quantity="one">%s app i køen</item>
+        <item quantity="other">%s apper i køen</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s skjult varsling, trykk for å vise den</item>
@@ -101,9 +105,18 @@
         <item quantity="one">%s app kan patches på nytt</item>
         <item quantity="other">%s apper kan patches på nytt</item>
     </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">%s app til kan patches på nytt</item>
+        <item quantity="other">%s apper til kan patches på nytt</item>
+    </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Hoppet over %s app</item>
         <item quantity="other">Hoppet over %s apper</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importert, bortsett fra utvalgene fra %s kilde som ikke er lagt til på denne enheten</item>
+        <item quantity="other">Importert, bortsett fra utvalgene fra %s kilder som ikke er lagt til på denne enheten</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Fjernet %s utdatert patch fra lagret valg</item>

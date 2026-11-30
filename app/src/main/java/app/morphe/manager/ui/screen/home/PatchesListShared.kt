@@ -190,69 +190,73 @@ internal fun PatchGroupHeader(
     val lastSelectedCount = remember { mutableIntStateOf(selectedCount) }
     if (selectedCount > 0) lastSelectedCount.intValue = selectedCount
     val shownSelectedCount = lastSelectedCount.intValue
+    val fill = appAccentCardFill(accentColor)
 
-    HomeGlassCategoryRow(
-        title = title,
-        count = pluralStringResource(R.plurals.patch_count, count, count.toString()),
-        onClick = onToggle,
-        leading = leading ?: {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                modifier = Modifier.size(24.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        },
-        trailing = {
-            // One slot for both, so the chevron holds its place as the badge comes and goes
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                AnimatedVisibility(
-                    visible = selectedCount > 0,
-                    enter = Animations.expandHorizFadeIn,
-                    exit = Animations.shrinkHorizFadeOut
-                ) {
-                    val selectedLabel = pluralStringResource(
-                        R.plurals.expert_mode_selected_count,
-                        shownSelectedCount,
-                        shownSelectedCount.toString()
-                    )
-                    StatusBadge(
-                        text = shownSelectedCount.toString(),
-                        icon = MaterialSymbols.Rounded.Check,
-                        tone = SemanticTone.Primary,
-                        // The bare number is meaningless read out, and the row merges its children
-                        modifier = Modifier
-                            .padding(end = Defaults.SpaceSmall)
-                            .clearAndSetSemantics { contentDescription = selectedLabel }
-                    )
-                }
-                AnimatedVisibility(
-                    visible = onToggle != null,
-                    enter = Animations.expandHorizFadeIn,
-                    exit = Animations.shrinkHorizFadeOut
-                ) {
-                    ExpandChevron(
-                        expanded = isExpanded,
-                        modifier = Modifier.size(24.dp),
-                        announced = true
-                    )
-                }
-            }
-        },
-        shape = shape,
-        color = appAccentCardFill(accentColor),
-        borderColor = accentColor?.let { appAccentBorder(it) },
-        below = badges?.let { content ->
-            {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
-                    verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
-                    content = content
+    // Handed to the badges in the row, so they wear the block's color, or none, as its fill does
+    ProvideCardAccent(accentColor, fill ?: GlassButtonDefaults.containerColor()) {
+        HomeGlassCategoryRow(
+            title = title,
+            count = pluralStringResource(R.plurals.patch_count, count, count.toString()),
+            onClick = onToggle,
+            leading = leading ?: {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    modifier = Modifier.size(24.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-            }
-        },
-        modifier = modifier
-    )
+            },
+            trailing = {
+                // One slot for both, so the chevron holds its place as the badge comes and goes
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    AnimatedVisibility(
+                        visible = selectedCount > 0,
+                        enter = Animations.expandHorizFadeIn,
+                        exit = Animations.shrinkHorizFadeOut
+                    ) {
+                        val selectedLabel = pluralStringResource(
+                            R.plurals.expert_mode_selected_count,
+                            shownSelectedCount,
+                            shownSelectedCount.toString()
+                        )
+                        StatusBadge(
+                            text = shownSelectedCount.toString(),
+                            icon = MaterialSymbols.Rounded.Check,
+                            tone = SemanticTone.Primary,
+                            // The bare number is meaningless read out, and the row merges its children
+                            modifier = Modifier
+                                .padding(end = Defaults.SpaceSmall)
+                                .clearAndSetSemantics { contentDescription = selectedLabel }
+                        )
+                    }
+                    AnimatedVisibility(
+                        visible = onToggle != null,
+                        enter = Animations.expandHorizFadeIn,
+                        exit = Animations.shrinkHorizFadeOut
+                    ) {
+                        ExpandChevron(
+                            expanded = isExpanded,
+                            modifier = Modifier.size(24.dp),
+                            announced = true
+                        )
+                    }
+                }
+            },
+            shape = shape,
+            color = fill,
+            borderColor = accentColor?.let { appAccentBorder(it) },
+            below = badges?.let { content ->
+                {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
+                        verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
+                        content = content
+                    )
+                }
+            },
+            modifier = modifier
+        )
+    }
 }
 
 /**

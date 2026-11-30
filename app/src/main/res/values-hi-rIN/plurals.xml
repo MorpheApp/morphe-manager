@@ -89,21 +89,34 @@
         <item quantity="one">%s ऐप पैच करने के लिए तैयार है</item>
         <item quantity="other">%s ऐप्स पैच करने के लिए तैयार हैं</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s ऐप को तब तक बाहर रखा जाएगा जब तक कि उसके पास ऐसा APK न हो जिससे उसे पैच किया जा सके</item>
+        <item quantity="other">%s ऐप्स को तब तक बाहर रखा जाएगा जब तक कि उनके पास ऐसा APK न हो जिससे उन्हें पैच किया जा सके</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">पैचिंग के लिए %s ऐप कतार में</item>
-        <item quantity="other">पैचिंग के लिए %s ऐप्स कतार में</item>
+        <item quantity="one">कतार में %s ऐप है</item>
+        <item quantity="other">कतार में %s ऐप्स हैं</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s छिपी हुई सूचना, इसे दिखाने के लिए टैप करें</item>
         <item quantity="other">%s छिपी हुई सूचनाएं, उन्हें दिखाने के लिए टैप करें</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s ऐप को फिर से पैच किया जा सकता है</item>
-        <item quantity="other">%s ऐप्स को फिर से पैच किए जा सकते हैं</item>
+        <item quantity="one">%s ऐप अपडेट किया जा सकता है</item>
+        <item quantity="other">%s ऐप्स अपडेट किए जा सकते हैं</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">%s और ऐप अपडेट किया जा सकता है</item>
+        <item quantity="other">%s और ऐप्स अपडेट किए जा सकते हैं</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s ऐप छोड़ दिया गया</item>
         <item quantity="other">%s ऐप्स छोड़ दिए गए</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">इम्पोर्ट किया गया, सिवाय %s स्रोत के चयन के जो इस डिवाइस पर नहीं जोड़े गए हैं</item>
+        <item quantity="other">इम्पोर्ट किया गया, सिवाय %s स्रोतों के चयन के जो इस डिवाइस पर नहीं जोड़े गए हैं</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">सेव किए गए चयन में से %s पुराना पैच हटा दिया गया</item>

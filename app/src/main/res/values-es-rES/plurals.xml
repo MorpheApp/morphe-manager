@@ -89,21 +89,34 @@
         <item quantity="one">%s aplicación lista para parchear</item>
         <item quantity="other">%s aplicaciones listas para parchear</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s aplicación quedará excluida hasta que tenga un APK desde el cual se pueda parchear</item>
+        <item quantity="other">%s aplicaciones quedarán excluidas hasta que tengan un APK desde el cual se puedan parchear</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s app en cola para parcheo</item>
-        <item quantity="other">%s apps en cola para parcheo</item>
+        <item quantity="one">%s aplicación en la cola</item>
+        <item quantity="other">%s aplicaciones en la cola</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s notificación oculta, toca para mostrarla</item>
         <item quantity="other">%s notificaciones ocultas, toca para mostrarlas</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s aplicación puede volver a parchearse</item>
-        <item quantity="other">%s aplicaciones pueden volver a parchearse</item>
+        <item quantity="one">%s aplicación puede actualizarse</item>
+        <item quantity="other">%s aplicaciones pueden actualizarse</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">%s aplicación más puede actualizarse</item>
+        <item quantity="other">%s aplicaciones más pueden actualizarse</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s aplicación omitida</item>
         <item quantity="other">%s aplicaciones omitidas</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importado, excepto por las selecciones de %s fuente no añadida en este dispositivo</item>
+        <item quantity="other">Importado, excepto por las selecciones de %s fuentes no añadidas en este dispositivo</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Eliminado %s parche obsoleto de la selección guardada</item>

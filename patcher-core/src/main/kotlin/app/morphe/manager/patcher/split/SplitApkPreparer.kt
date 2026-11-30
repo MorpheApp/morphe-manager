@@ -13,22 +13,16 @@ package app.morphe.manager.patcher.split
 import app.morphe.manager.patcher.DeviceConfig
 import app.morphe.manager.patcher.logger.Logger
 import app.morphe.manager.patcher.logger.toPatcherLogger
-import app.morphe.manager.patcher.util.Abi
-import app.morphe.manager.patcher.util.NativeLibs
 import app.morphe.patcher.apk.ApkMerger
-import com.reandroid.arsc.chunk.xml.AndroidManifestBlock
+import app.morphe.patcher.apk.SplitArchive
+import app.morphe.patcher.apk.TargetDevice
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runInterruptible
 import kotlinx.serialization.Serializable
 import java.io.File
 import java.io.FileInputStream
-import java.io.IOException
-import java.nio.file.Files
-import java.util.Locale
 import java.util.zip.CRC32
 import java.util.zip.ZipEntry
-import java.util.zip.ZipFile
-import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
 
 @Serializable
@@ -92,28 +86,6 @@ object SplitApkPreparer {
         }
     }
 
-    // Recognized split archive container extensions
-    private val SUPPORTED_EXTENSIONS = setOf("apks", "apkm", "xapk")
-
-    // Ordered highest → lowest, matching Android's density fallback direction
-    private val DENSITY_ORDER = listOf("xxxhdpi", "xxhdpi", "xhdpi", "hdpi", "tvdpi", "mdpi", "ldpi")
-
-    // Upper bound in dpi of every bucket but the highest, as android.util.DisplayMetrics defines them
-    private val DENSITY_BUCKETS = listOf(
-        120 to "ldpi",
-        160 to "mdpi",
-        213 to "tvdpi",
-        240 to "hdpi",
-        320 to "xhdpi",
-        480 to "xxhdpi"
-    )
-
-    /** Returns `true` if [file] is a split APK bundle. */
-    fun isSplitArchive(file: File?): Boolean =
-        // Only an archive without a known extension is opened to look for modules
-        file != null && file.exists() &&
-                (file.extension.lowercase(Locale.ROOT) in SUPPORTED_EXTENSIONS || hasEmbeddedApkEntries(file))
-
     /**
      * If [source] is a split APK bundle, extracts all modules into [workspace], merges them into
      * a single APK and returns a [PreparationResult] pointing to the merged file.
@@ -130,64 +102,35 @@ object SplitApkPreparer {
         skipUnneededSplits: Boolean = false,
         onEvent: ((SplitPreparationEvent) -> Unit)? = null
     ): PreparationResult {
-        if (!isSplitArchive(source)) {
+        if (!SplitArchive.isSplitArchive(source)) {
             return PreparationResult(source, merged = false)
         }
 
-        workspace.mkdirs()
         val workingDir = File(workspace, "split-${System.currentTimeMillis()}")
-        val modulesDir = workingDir.resolve("modules").also { it.mkdirs() }
-        val mergedApk = workingDir.resolve("${source.nameWithoutExtension}-merged.apk")
-
         return try {
-            val sourceSize = source.length()
-            logger.info("Preparing split APK bundle from ${source.name} (size=${sourceSize} bytes)")
-            val entries = extractSplitEntries(
-                source,
-                modulesDir,
-                device.takeIf { skipUnneededSplits },
-                logger,
-                onEvent
-            )
-            logger.info("Extracted ${entries.size} split modules: ${entries.joinToString { it.name }}")
-            logger.info("Module sizes: ${entries.joinToString { "${it.name}=${it.file.length()} bytes" }}")
-            Merger.merge(
-                apkDir = modulesDir.toPath(),
-                outputApk = mergedApk,
-                logger = logger,
-                onEvent = onEvent
-            )
-
-            // Patches read the OBB files of the bundle, which are not part of the merged APK.
-            // Most patches never read them, so a bundle whose OBB cannot be extracted is still
-            // patched, and a patch that needs it fails on its own
-            val obbDir = workingDir.resolve("obb")
-            val obbFiles = try {
-                runInterruptible(Dispatchers.IO) {
-                    ApkMerger(logger.toPatcherLogger()).extractObbFiles(source, obbDir)
-                }
-            } catch (e: IOException) {
-                logger.warn("Failed to extract the OBB files, patching without them: $e")
-                obbDir.deleteRecursively()
-                emptyMap()
+            logger.info("Preparing split APK bundle from ${source.name} (size=${source.length()} bytes)")
+            val merged = runInterruptible(Dispatchers.Default) {
+                ApkMerger(logger.toPatcherLogger()).mergeBundle(
+                    bundleFile = source,
+                    workDir = workingDir,
+                    device = device.takeIf { skipUnneededSplits }?.toTargetDevice(),
+                    onStep = { step -> onEvent?.invoke(step.toEvent()) }
+                )
             }
-            if (obbFiles.isNotEmpty()) {
+            if (merged.obbFiles.isNotEmpty()) {
                 logger.info(
-                    "Extracted ${obbFiles.size} OBB files: " +
-                            obbFiles.entries.joinToString { (path, file) -> "$path=${file.length()} bytes" }
+                    "Extracted ${merged.obbFiles.size} OBB files: " +
+                            merged.obbFiles.entries.joinToString { (path, file) -> "$path=${file.length()} bytes" }
                 )
             }
 
             onEvent?.invoke(SplitPreparationEvent.Finalizing)
 
-            logger.info(
-                "Split APK merged to ${mergedApk.absolutePath} " +
-                        "(modules=${entries.size}, mergedSize=${mergedApk.length()} bytes)"
-            )
+            logger.info("Split APK merged to ${merged.apk.absolutePath} (mergedSize=${merged.apk.length()} bytes)")
             PreparationResult(
-                file = mergedApk,
+                file = merged.apk,
                 merged = true,
-                obbFiles = obbFiles
+                obbFiles = merged.obbFiles
             ) {
                 workingDir.deleteRecursively()
             }
@@ -197,259 +140,13 @@ object SplitApkPreparer {
         }
     }
 
-    /**
-     * ABIs [file] ships native libraries for, named as they would appear under lib/ once merged.
-     *
-     * Answered from the module names where the archive has ABI splits, which keeps it a question
-     * of reading the archive's index rather than unpacking every split in it. A bundle built for
-     * a single ABI ships no such split, so there the modules themselves have to be opened.
-     */
-    fun splitArchiveAbis(file: File): List<String> =
-        runCatching {
-            ZipFile(file).use { zip ->
-                val modules = splitModuleEntries(zip).toList()
+    private fun DeviceConfig.toTargetDevice() = TargetDevice(supportedAbis, localeTags, densityDpi)
 
-                modules.mapNotNull { Abi.namedIn(it.name) }.distinct().ifEmpty {
-                    modules
-                        .flatMap { module ->
-                            zip.getInputStream(module).use(NativeLibs::extractAbisFromStream)
-                        }
-                        .distinct()
-                }
-            }
-        }.getOrDefault(emptyList())
-
-    // Split module entries are always at the root of the archive (no path separator).
-    // Nested .apk files (e.g. res/raw/) are embedded resources, not split modules.
-    fun splitModuleEntries(zip: ZipFile): Sequence<ZipEntry> =
-        zip.entries().asSequence().filter { entry ->
-            !entry.isDirectory &&
-                    !entry.name.contains('/') &&
-                    entry.name.endsWith(".apk", ignoreCase = true)
-        }
-
-    private fun hasEmbeddedApkEntries(file: File): Boolean =
-        runCatching {
-            ZipFile(file).use { zip -> splitModuleEntries(zip).any() }
-        }.getOrDefault(false)
-
-    private data class ExtractedModule(val name: String, val file: File)
-
-    // Returns the set of name tokens for the device's primary ABI, the most preferred one
-    private fun supportedAbiTokens(device: DeviceConfig): Set<String> =
-        device.supportedAbis.firstOrNull()?.let(Abi::tokensOf).orEmpty()
-
-    // Returns true if [moduleName] is a native-library split for an ABI that is NOT in [supportedTokens].
-    // Modules that don't look like ABI splits at all are kept (return false)
-    private fun shouldSkipModule(
-        moduleName: String,
-        supportedTokens: Set<String>
-    ): Boolean {
-        if (!isAbiSplit(moduleName)) return false
-        val lower = moduleName.lowercase(Locale.ROOT)
-        return supportedTokens.none { lower.contains(it) }
+    private fun ApkMerger.Step.toEvent() = when (this) {
+        ApkMerger.Step.Extracting -> SplitPreparationEvent.Extracting
+        is ApkMerger.Step.Merging -> SplitPreparationEvent.Merging(moduleName)
+        ApkMerger.Step.Writing -> SplitPreparationEvent.Writing
     }
-
-    // Returns true if [moduleName] is a locale or density config split that does not match the
-    // current device. ABI splits are intentionally excluded here - they are handled separately
-    // by [shouldSkipModule]
-    private fun shouldSkipModuleForDevice(
-        moduleName: String,
-        localeTokens: Set<String>,
-        densityQualifier: String
-    ): Boolean {
-        val qualifiers = splitConfigQualifiers(moduleName)
-        if (qualifiers.isEmpty()) return false
-        if (isAbiSplit(moduleName)) return false
-
-        for (qualifier in qualifiers) {
-            if (isDensityQualifier(qualifier)) {
-                if (qualifier != densityQualifier) return true
-                continue
-            }
-            val localeQualifier = parseLocaleQualifier(qualifier) ?: continue
-            if (!matchesLocaleQualifier(localeQualifier, localeTokens)) {
-                return true
-            }
-        }
-        return false
-    }
-
-    private fun isAbiSplit(moduleName: String): Boolean = Abi.namedIn(moduleName) != null
-
-    // Extracts the qualifier tokens from a config split module name
-    private fun splitConfigQualifiers(moduleName: String): List<String> {
-        val normalized = moduleName.lowercase(Locale.ROOT).removeSuffix(".apk")
-        val splitIndex = normalized.indexOf("split_config.")
-        val configIndex = normalized.indexOf("config.")
-        val startIndex = when {
-            splitIndex != -1 -> splitIndex + "split_config.".length
-            configIndex != -1 -> configIndex + "config.".length
-            else -> return emptyList()
-        }
-        val tail = normalized.substring(startIndex)
-        return tail.split('.').filter { it.isNotBlank() }
-    }
-
-    private fun isDensityQualifier(token: String): Boolean = token in DENSITY_ORDER
-
-    private data class LocaleQualifier(val language: String, val region: String?)
-
-    private fun parseLocaleQualifier(rawToken: String): LocaleQualifier? {
-        val token = rawToken.replace('-', '_')
-        val parts = token.split('_').filter { it.isNotBlank() }
-        if (parts.isEmpty()) return null
-        val language = parts[0]
-        if (language.length !in 2..3 || !language.all { it.isLetter() }) return null
-        val region = parts.getOrNull(1)
-            ?.removePrefix("r")
-            ?.takeIf { it.length in 2..3 && it.all { ch -> ch.isLetterOrDigit() } }
-        return LocaleQualifier(language.lowercase(Locale.ROOT), region?.lowercase(Locale.ROOT))
-    }
-
-    private fun matchesLocaleQualifier(
-        qualifier: LocaleQualifier,
-        localeTokens: Set<String>
-    ): Boolean {
-        val language = qualifier.language
-        val region = qualifier.region
-        return if (region == null) {
-            localeTokens.contains(language)
-        } else {
-            localeTokens.contains("${language}_r$region") ||
-                    localeTokens.contains("${language}_$region") ||
-                    localeTokens.contains("${language}-$region")
-        }
-    }
-
-    // Returns all locale tokens for the system's active locale list, covering language,
-    // language+region, and language+script variants
-    private fun deviceLocaleTokens(device: DeviceConfig): Set<String> =
-        device.localeTags
-            .map(Locale::forLanguageTag)
-            .flatMap(::buildLocaleTokens)
-            .map { it.lowercase(Locale.ROOT) }
-            .toSet()
-
-    private fun buildLocaleTokens(locale: Locale): Set<String> {
-        val tokens = LinkedHashSet<String>()
-        val language = locale.language.lowercase(Locale.ROOT)
-        if (language.isBlank()) return tokens
-        tokens.add(language)
-        val region = locale.country.lowercase(Locale.ROOT)
-        if (region.isNotBlank()) {
-            tokens.add("${language}_r$region")
-            tokens.add("${language}_$region")
-            tokens.add("${language}-$region")
-        }
-        val script = locale.script.lowercase(Locale.ROOT)
-        if (script.isNotBlank()) {
-            tokens.add("${language}_$script")
-            tokens.add("${language}-$script")
-        }
-        return tokens
-    }
-
-    // Maps the system's screen density to the closest standard density qualifier string
-    private fun deviceDensityQualifier(device: DeviceConfig): String =
-        DENSITY_BUCKETS.firstOrNull { (maxDpi, _) -> device.densityDpi <= maxDpi }?.second ?: "xxxhdpi"
-
-    // Returns the best density qualifier available in [moduleNames] for [deviceQualifier].
-    // If the exact bucket is absent, falls back to the nearest lower density,
-    // then to the nearest higher one as a last resort
-    private fun resolveEffectiveDensityQualifier(
-        moduleNames: List<String>,
-        deviceQualifier: String
-    ): String {
-        val available = moduleNames
-            .flatMap { splitConfigQualifiers(it) }
-            .filter { isDensityQualifier(it) }
-            .toSet()
-        if (available.isEmpty() || deviceQualifier in available) return deviceQualifier
-        val deviceIndex = DENSITY_ORDER.indexOf(deviceQualifier)
-        for (i in deviceIndex + 1 until DENSITY_ORDER.size) {
-            val candidate = DENSITY_ORDER[i]
-            if (candidate in available) return candidate
-        }
-        for (i in deviceIndex - 1 downTo 0) {
-            val candidate = DENSITY_ORDER[i]
-            if (candidate in available) return candidate
-        }
-        return deviceQualifier
-    }
-
-    // Decided from the archive's index, so the unneeded splits are never unpacked. A name is only
-    // a hint: an .xapk names its base after the package, which can read like a config split, so
-    // a module whose manifest declares no split is kept whatever its name says
-    internal fun unneededModules(zip: ZipFile, entries: List<ZipEntry>, device: DeviceConfig): Set<String> {
-        val names = entries.map { it.name }
-        val supportedTokens = supportedAbiTokens(device)
-        val localeTokens = deviceLocaleTokens(device)
-        val effectiveDensity = resolveEffectiveDensityQualifier(names, deviceDensityQualifier(device))
-        return entries
-            .filter { entry ->
-                val unneeded = shouldSkipModule(entry.name, supportedTokens) ||
-                        shouldSkipModuleForDevice(
-                            moduleName = entry.name,
-                            localeTokens = localeTokens,
-                            densityQualifier = effectiveDensity
-                        )
-                unneeded && !isBaseModule(zip, entry)
-            }
-            .mapTo(LinkedHashSet()) { it.name }
-    }
-
-    /**
-     * Whether the manifest of the module in [entry] declares no split. The module is streamed
-     * rather than extracted, which stops early as build tools write the manifest first.
-     */
-    fun isBaseModule(zip: ZipFile, entry: ZipEntry): Boolean =
-        runCatching {
-            ZipInputStream(zip.getInputStream(entry)).use { module ->
-                generateSequence { module.nextEntry }
-                    .firstOrNull { it.name == "AndroidManifest.xml" }
-                    ?.let { !AndroidManifestBlock.load(module).isSplit }
-            }
-        }.getOrNull() == true
-
-    // Modules the device has no use for are skipped only when [skipUnneededFor] names the device
-    private suspend fun extractSplitEntries(
-        source: File,
-        targetDir: File,
-        skipUnneededFor: DeviceConfig?,
-        logger: Logger,
-        onEvent: ((SplitPreparationEvent) -> Unit)? = null
-    ): List<ExtractedModule> =
-        runInterruptible(Dispatchers.IO) {
-            val extracted = mutableListOf<ExtractedModule>()
-            ZipFile(source).use { zip ->
-                val allEntries = splitModuleEntries(zip).toList()
-
-                if (allEntries.isEmpty()) {
-                    throw IOException("Split archive does not contain any APK entries.")
-                }
-
-                val skipped = skipUnneededFor?.let { unneededModules(zip, allEntries, it) }.orEmpty()
-                if (skipped.isNotEmpty()) {
-                    logger.info("Skipping ${skipped.size} unneeded split modules: ${skipped.joinToString()}")
-                }
-                val apkEntries = allEntries.filterNot { it.name in skipped }
-
-                onEvent?.invoke(SplitPreparationEvent.Extracting)
-                apkEntries.forEach { entry ->
-                    val entryName = entry.name.substringAfterLast('/')
-                    val destination = targetDir.resolve(entryName)
-                    destination.parentFile?.mkdirs()
-                    zip.getInputStream(entry).use { input ->
-                        Files.newOutputStream(destination.toPath()).use { output ->
-                            input.copyTo(output)
-                        }
-                    }
-                    extracted += ExtractedModule(destination.name, destination)
-                }
-            }
-            extracted
-        }
 
     /**
      * Result of [prepareIfNeeded].

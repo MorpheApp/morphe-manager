@@ -13,18 +13,24 @@ package app.morphe.manager.data.room.selection
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
+import app.morphe.manager.data.room.bundles.PatchBundleEntity
 
+/**
+ * One patch the saved selection of an app takes from one source. A source with no rows for an app
+ * has nothing saved for it.
+ */
 @Entity(
     tableName = "selected_patches",
-    primaryKeys = ["selection", "patch_name"],
+    primaryKeys = ["patch_bundle", "package_name", "patch_name"],
     foreignKeys = [ForeignKey(
-        PatchSelection::class,
+        PatchBundleEntity::class,
         parentColumns = ["uid"],
-        childColumns = ["selection"],
+        childColumns = ["patch_bundle"],
         onDelete = ForeignKey.CASCADE
     )]
 )
 data class SelectedPatch(
-    @ColumnInfo(name = "selection") val selection: Int,
+    @ColumnInfo(name = "patch_bundle") val patchBundle: Int,
+    @ColumnInfo(name = "package_name") val packageName: String,
     @ColumnInfo(name = "patch_name") val patchName: String
 )

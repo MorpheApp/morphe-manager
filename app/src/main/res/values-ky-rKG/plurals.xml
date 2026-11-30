@@ -89,21 +89,34 @@
         <item quantity="one">%s тиркеме патчтоого даяр</item>
         <item quantity="other">%s тиркеме патчтоого даяр</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s колдонмосунда патчтоо үчүн APK жок болгонго чейин ал калтырылат</item>
+        <item quantity="other">%s колдонмолорунда патчтоо үчүн APK жок болгонго чейин алар калтырылат</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s колдонмо патчинг үчүн кезекте</item>
-        <item quantity="other">%s колдонмо патчинг үчүн кезекте</item>
+        <item quantity="one">кезекте %s тиркеме</item>
+        <item quantity="other">кезекте %s тиркеме</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s жашыруун билдирүү, көрсөтүү үчүн басыңыз</item>
         <item quantity="other">%s жашыруун билдирүү, аларды көрсөтүү үчүн басыңыз</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s тиркемени кайра патчтоого болот</item>
-        <item quantity="other">%s тиркемени кайра патчтоого болот</item>
+        <item quantity="one">%s тиркемени жаңыртоло аласыз</item>
+        <item quantity="other">%s тиркемени жаңыртоло аласыз</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">дагы %s тиркемени жаңыртоло аласыз</item>
+        <item quantity="other">дагы %s тиркемени жаңыртоло аласыз</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s тиркеме өткөрүлүп кетти</item>
         <item quantity="other">%s тиркеме өткөрүлүп кетти</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Импортталды, бул түзүлүшкө кошулбаган %s булактын тандоолорунан тышкары</item>
+        <item quantity="other">Импортталды, бул түзүлүшкө кошулбаган %s булактардын тандоолорунан тышкары</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Сакталган тандоодон %s эскирген патч алынды</item>

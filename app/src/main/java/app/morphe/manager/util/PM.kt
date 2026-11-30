@@ -27,14 +27,18 @@ import android.provider.Settings
 import android.util.Log
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.core.content.pm.PackageInfoCompat
+import app.morphe.manager.domain.apk.ApkIdentity
 import app.morphe.manager.domain.apk.ApkSignatureCache
+import app.morphe.patcher.apk.ApkManifest
 import app.morphe.patcher.apk.ApkUtils
+import app.morphe.patcher.patch.FormFactor
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import java.io.File
 import java.io.IOException
+import java.io.InputStream
 import java.security.MessageDigest
 
 @SuppressLint("QueryPermissionsNeeded")
@@ -46,6 +50,9 @@ class PM(
 ) {
     private companion object {
         const val TAG = "Morphe PM"
+
+        // Declares the permissions of the platform, whose redeclaration the system drops instead of refusing
+        const val PLATFORM_PACKAGE = "android"
 
         // Other managers whose installs are always patched.
         // Morphe's own id comes from the application at runtime so debug builds are covered too.
@@ -82,6 +89,85 @@ class PM(
             null
         }
 
+    // Also finds packages not installed for this user: in another profile or user, archived, or
+    // uninstalled with their data kept, whose signers the system holds all the same
+    private fun knownPackageFlags(flags: Int): Long {
+        val archived = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            PackageManager.MATCH_ARCHIVED_PACKAGES
+        } else {
+            0L
+        }
+        return (flags or PackageManager.MATCH_UNINSTALLED_PACKAGES).toLong() or archived
+    }
+
+    /** [getPackageInfo] that also finds the package where it is not installed for this user. */
+    @Suppress("DEPRECATION")
+    fun getKnownPackageInfo(packageName: String, flags: Int = 0): PackageInfo? =
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                app.packageManager.getPackageInfo(packageName, PackageInfoFlags.of(knownPackageFlags(flags)))
+            } else {
+                app.packageManager.getPackageInfo(packageName, knownPackageFlags(flags).toInt())
+            }
+        } catch (_: NameNotFoundException) {
+            null
+        }
+
+    @Suppress("DEPRECATION", "QueryPermissionsNeeded")
+    private fun getKnownPackagesWithPermissions(): List<PackageInfo> {
+        val flags = knownPackageFlags(PackageManager.GET_PERMISSIONS)
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            app.packageManager.getInstalledPackages(PackageInfoFlags.of(flags))
+        } else {
+            app.packageManager.getInstalledPackages(flags.toInt())
+        }
+    }
+
+    /** Who holds [packageName] on this device, or null when the system knows no such package. */
+    fun packageOwner(packageName: String): PackageOwner? {
+        val info = getKnownPackageInfo(packageName)?.applicationInfo ?: return null
+        val archived = Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM && info.isArchived
+        return when {
+            info.isSystemApp -> PackageOwner.SYSTEM
+            archived || info.flags and ApplicationInfo.FLAG_INSTALLED != 0 -> PackageOwner.USER
+            else -> PackageOwner.ELSEWHERE
+        }
+    }
+
+    /**
+     * The apps other than the one in [apk] that declare a permission it declares while signed unlike it,
+     * which the system refuses to install it beside. Removing the app holding a permission hands it to the
+     * next one, so each counts. A permission of the platform itself is no conflict.
+     *
+     * @param apkInfo [apk] read with [PackageManager.GET_PERMISSIONS].
+     */
+    fun foreignPermissionHolders(apkInfo: PackageInfo, apk: File): List<PackageInfo> {
+        val packageName = apkInfo.packageName
+        val held = apkInfo.permissions.orEmpty().mapNotNull { permission ->
+            permissionHolder(permission.name)
+                ?.takeIf { it != packageName && it != PLATFORM_PACKAGE }
+                ?.let { permission.name to it }
+        }
+        if (held.isEmpty()) return emptyList()
+
+        val signer = getArchiveSignature(apk) ?: return emptyList()
+        val contested = held.filter { (_, holder) -> getSignature(holder) != signer }.mapTo(HashSet()) { it.first }
+        if (contested.isEmpty()) return emptyList()
+
+        return getKnownPackagesWithPermissions().filter { info ->
+            info.packageName != packageName &&
+                    info.permissions?.any { it.name in contested } == true &&
+                    getSignature(info.packageName) != signer
+        }
+    }
+
+    private fun permissionHolder(permission: String): String? =
+        try {
+            app.packageManager.getPermissionInfo(permission, 0).packageName
+        } catch (_: NameNotFoundException) {
+            null
+        }
+
     /**
      * [file] read as a package, its label and icon loadable. [flags] widens what is parsed, which
      * leaves out components by default, as parsing them is the slow part of a large APK.
@@ -102,9 +188,36 @@ class PM(
         return pkgInfo
     }
 
+    /**
+     * Package and version of [file] from [packageInfo], or from its manifest when the platform
+     * refuses it for requiring a newer Android.
+     *
+     * @param resolveLabel Whether a read of the manifest also looks up [ApkIdentity.label].
+     */
+    fun getApkIdentity(
+        file: File,
+        packageInfo: PackageInfo? = getPackageInfo(file),
+        resolveLabel: Boolean = false
+    ): ApkIdentity? =
+        packageInfo?.let { ApkIdentity(it.packageName, it.versionName, getVersionCode(it)) }
+            ?: newerSdkApkIdentity(file, resolveLabel)
+
+    // Only an APK held back by its minimum Android version is read past the platform, so any other
+    // file the platform refuses is still not taken for an app
+    private fun newerSdkApkIdentity(file: File, resolveLabel: Boolean): ApkIdentity? {
+        val manifest = try {
+            ApkManifest.of(file, resolveLabel)
+        } catch (_: Exception) {
+            return null
+        }
+        val minSdk = manifest.minSdkVersion ?: return null
+        if (minSdk <= Build.VERSION.SDK_INT) return null
+        return ApkIdentity(manifest.packageName, manifest.versionName, manifest.versionCode, manifest.label)
+    }
+
     /** [getPackageInfo] of [file], failing when the archive cannot be read as an app. */
-    fun requirePackageInfo(file: File): PackageInfo =
-        checkNotNull(getPackageInfo(file)) { "Failed to load application info" }
+    fun requirePackageInfo(file: File, flags: Int = PackageManager.GET_META_DATA): PackageInfo =
+        checkNotNull(getPackageInfo(file, flags)) { "Failed to load application info" }
 
     @Suppress("DEPRECATION", "QueryPermissionsNeeded")
     fun getInstalledPackages(flags: Int = 0): List<PackageInfo> =
@@ -120,9 +233,24 @@ class PM(
 
     fun getVersionCode(packageInfo: PackageInfo) = PackageInfoCompat.getLongVersionCode(packageInfo)
 
-    fun canLaunch(pkg: String) = app.packageManager.getLaunchIntentForPackage(pkg) != null
+    /** The device this is, told by the same features an APK's own form factor is read from. */
+    fun deviceFormFactor(): FormFactor = with(app.packageManager) {
+        when {
+            hasSystemFeature(PackageManager.FEATURE_WATCH) -> FormFactor.WEARABLE
+            hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE) -> FormFactor.AUTOMOTIVE
+            hasSystemFeature(PackageManager.FEATURE_LEANBACK) -> FormFactor.TV
+            else -> FormFactor.MOBILE
+        }
+    }
 
-    fun launch(pkg: String) = app.packageManager.getLaunchIntentForPackage(pkg)?.let {
+    // A TV build opens only from the TV launcher, yet a phone can still start it
+    private fun launchIntent(pkg: String) = with(app.packageManager) {
+        getLaunchIntentForPackage(pkg) ?: getLeanbackLaunchIntentForPackage(pkg)
+    }
+
+    fun canLaunch(pkg: String) = launchIntent(pkg) != null
+
+    fun launch(pkg: String) = launchIntent(pkg)?.let {
         it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         app.startActivity(it)
     }
@@ -130,7 +258,7 @@ class PM(
     fun canInstallPackages() = app.packageManager.canRequestPackageInstalls()
 
     /**
-     * Returns the first signing certificate of an installed package, or null if not found.
+     * Returns the first signing certificate of [packageName] wherever the system holds it, or null if not found.
      */
     @Suppress("DEPRECATION")
     fun getSignature(packageName: String): Signature? {
@@ -139,7 +267,7 @@ class PM(
         } else {
             PackageManager.GET_SIGNATURES
         }
-        return getPackageInfo(packageName, flags)?.firstSigner()
+        return getKnownPackageInfo(packageName, flags)?.firstSigner()
     }
 
     /**
@@ -405,24 +533,34 @@ private fun ByteArray.toHex(): String = joinToString("") { byte -> "%02x".format
 /** SHA-256 fingerprint of an encoded certificate, alike from the platform, the APK signer or a keystore. */
 fun ByteArray.sha256Fingerprint(): String = MessageDigest.getInstance("SHA-256").digest(this).toHex()
 
+/**
+ * A short form of a [sha256Fingerprint] for people to compare, its first 8 bytes in groups of
+ * four. The same form `PatchBundleSignature.fingerprint` gives a patch bundle key, which hashes
+ * the key itself first, so the two read alike side by side.
+ */
+fun shortFingerprint(fingerprint: String): String = fingerprint.take(16).chunked(4).joinToString(" ")
+
+/** Reads this stream to its end, handing each chunk to [onChunk] as it goes, and returns its SHA-256. */
+inline fun InputStream.sha256Digest(onChunk: (buffer: ByteArray, read: Int) -> Unit = { _, _ -> }): ByteArray {
+    val digest = MessageDigest.getInstance("SHA-256")
+    val buffer = ByteArray(256 * 1024)
+    while (true) {
+        val read = read(buffer)
+        if (read == -1) break
+        digest.update(buffer, 0, read)
+        onChunk(buffer, read)
+    }
+    return digest.digest()
+}
+
 /** SHA-256 of this file, or null when it cannot be read. Stops reading as soon as its caller is canceled. */
 suspend fun File.sha256OrNull(): String? {
     if (!isFile) return null
-    val digest = MessageDigest.getInstance("SHA-256")
-    try {
-        inputStream().use { input ->
-            val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-            while (true) {
-                currentCoroutineContext().ensureActive()
-                val read = input.read(buffer)
-                if (read < 0) break
-                digest.update(buffer, 0, read)
-            }
-        }
+    return try {
+        inputStream().use { input -> input.sha256Digest { _, _ -> currentCoroutineContext().ensureActive() } }.toHex()
     } catch (_: IOException) {
-        return null
+        null
     }
-    return digest.digest().toHex()
 }
 
 /** Opens the system screen that lets the user grant the "install unknown apps" permission. */
@@ -434,4 +572,22 @@ object RequestInstallAppsContract : ActivityResultContract<String, Boolean>(), K
     override fun parseResult(resultCode: Int, intent: Intent?): Boolean {
         return pm.canInstallPackages()
     }
+}
+
+/**
+ * Whether the app ships on the system image. An update keeps it one, as uninstalling only goes back
+ * to the copy on the image, so a package of another signer can never take its place.
+ */
+val ApplicationInfo.isSystemApp: Boolean get() = flags and ApplicationInfo.FLAG_SYSTEM != 0
+
+/** Who holds a package on this device, which decides whether uninstalling it here makes way for another signer. */
+enum class PackageOwner {
+    /** Installed or archived for this user, which uninstalling here removes. */
+    USER,
+
+    /** Shipped on the system image, which no uninstall removes. */
+    SYSTEM,
+
+    /** Installed only in another profile or user, or uninstalled with its data kept. */
+    ELSEWHERE
 }

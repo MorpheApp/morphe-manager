@@ -33,7 +33,7 @@ data class SelectionSet(
 
 /**
  * One patch a [SelectionSet] selects from one source. A source the set has no rows for is one it
- * leaves unused, and deleting a source takes its rows along.
+ * leaves unused, and a removed source keeps its rows for when it is added back.
  */
 @Entity(
     tableName = "selection_set_patches",

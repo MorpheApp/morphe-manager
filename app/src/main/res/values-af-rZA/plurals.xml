@@ -89,21 +89,34 @@
         <item quantity="one">%s app gereed om te patsj</item>
         <item quantity="other">%s toepassings gereed om te patsj</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s-toepassing sal uitgelaat word totdat dit \'n APK het waaruit dit gepatch kan word</item>
+        <item quantity="other">%s-toepassings sal uitgelaat word totdat hulle \'n APK het waaruit hulle gepatch kan word</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s app word gekooi vir flikkers</item>
-        <item quantity="other">%s apps is gekooi vir flikkers</item>
+        <item quantity="one">%s toepassing in die tou</item>
+        <item quantity="other">%s toepassings in die tou</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s verborge notificasie, tik om dit te wys</item>
         <item quantity="other">%s verborge notificasies, tik om hulle te wys</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s app kan weer gepatch word</item>
-        <item quantity="other">%s apps kan weer gepatch word</item>
+        <item quantity="one">%s toepassing kan opgedateer word</item>
+        <item quantity="other">%s toepassings kan opgedateer word</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">Nog %s toepassing kan opgedateer word</item>
+        <item quantity="other">Nog %s toepassings kan opgedateer word</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s app oorgeslaan</item>
         <item quantity="other">%s toepassings oorgeslaan</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Geïmporteer, behalwe vir die seleksies van %s bron wat nie op hierdie toestel bygevoeg is nie</item>
+        <item quantity="other">Geïmporteer, behalwe vir die seleksies van %s bronne wat nie op hierdie toestel bygevoeg is nie</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Verwyder %s veroudered verandering van spaar seleksie</item>

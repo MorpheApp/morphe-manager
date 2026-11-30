@@ -89,21 +89,34 @@
         <item quantity="one">%s აპლიკაცია მზად არის დასაპაჩად</item>
         <item quantity="other">%s აპლიკაცია მზად არის დასაპაჩად</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s აპლიკაცია იქნება გამოტოვებული, სანამ მას არ ექნება APK, რომლიდანაც შესაძლებელი იქნება პატჩის დადება</item>
+        <item quantity="other">%s აპლიკაცია იქნება გამოტოვებული, სანამ მათ არ ექნებათ APK, რომლიდანაც შესაძლებელი იქნება პატჩის დადება</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s აპლიკაცია რიგშია დასაპაჩად</item>
-        <item quantity="other">%s აპლიკაცია რიგშია დასაპაჩად</item>
+        <item quantity="one">%s აპლიკაციაა რიგში</item>
+        <item quantity="other">%s აპლიკაციაა რიგში</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s დამალული შეტყობინება, შეეხეთ საჩვენებლად</item>
         <item quantity="other">%s დამალული შეტყობინება, შეეხეთ საჩვენებლად</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s აპლიკაცია შეიძლება ხელახლა დაპაჩდეს</item>
-        <item quantity="other">%s აპლიკაცია შეიძლება ხელახლა დაპაჩდეს</item>
+        <item quantity="one">%s აპლიკაციის განახლებაა შესაძლებელი</item>
+        <item quantity="other">%s აპლიკაციის განახლებაა შესაძლებელი</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">კიდევ %s აპლიკაციის განახლებაა შესაძლებელი</item>
+        <item quantity="other">კიდევ %s აპლიკაციის განახლებაა შესაძლებელი</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">გამოტოვდა %s აპლიკაცია</item>
         <item quantity="other">გამოტოვდა %s აპლიკაცია</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">იმპორტირებულია, გარდა %s წყაროს იმ არჩევანისა, რომელიც არ დამატებულა ამ მოწყობილობაზე</item>
+        <item quantity="other">იმპორტირებულია, გარდა %s წყაროს იმ არჩევანისა, რომელიც არ დამატებულა ამ მოწყობილობაზე</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">შენახული არჩევანიდან ამოღებულია %s მოძველებული პაჩი</item>

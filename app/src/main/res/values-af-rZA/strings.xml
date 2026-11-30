@@ -9,6 +9,8 @@
     <string name="home_app_status_newer_patches">Nuwe regstellings</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
+    <!-- Named beside the other marks when one app has a build for a phone and for another device -->
+    <string name="form_factor_mobile">Foon</string>
     <string name="form_factor_automotive">Outomobiel</string>
     <string name="home_no_patches_available">Geen veranderinge beskikbaar</string>
     <string name="home_app_hide_title">Versteek hierdie program?</string>
@@ -56,7 +58,8 @@
     <string name="home_held_back_subtitle">Dit is oorgeslaan sodat die app kon begin. Tik om te hersien.</string>
     <string name="home_source_updates_title">Patch-opdaterings beskikbaar</string>
     <string name="home_source_updates_subtitle">Tik om hulle af te laai</string>
-    <string name="home_repatch_available_subtitle">Tik om hulle almal in die tou te plaas</string>
+    <string name="home_repatch_available_subtitle">Nuwe patches of app-weergawes</string>
+    <string name="home_repatch_available_add_subtitle">Tik om by die tou te voeg</string>
     <string name="home_update_error">Opdatering het misluk</string>
     <string name="home_update_error_subtitle">Iets het fout geloop tydens die opdatering van bronne</string>
     <string name="home_updating_sources">Opdatering van oorspronge…</string>
@@ -294,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Kon nie die handtekening van die geïnstalleerde app verifieer nie, dus is dit moontlik reeds gepleister</string>
     <string name="home_unverified">Ongeverifieer</string>
     <string name="home_install_verification_pending">Kontroleer installasie…</string>
-    <string name="home_app_info_install_unverified">Morphe kan nie bevestig dat die geïnstalleerde toepassing die weergawe is wat dit gepleister het nie. Herpleister of herinstalleer dit vanaf die gestoorde APK om sy aksies te herstel.</string>
+    <string name="home_app_info_install_unverified">Morphe kan nie bevestig dat dit die weergawe is wat dit gepleister het nie. Pleister dit weer of herinstalleer die gestoorde APK om sy aksies te herstel</string>
     <string name="home_app_info_no_saved_apk">Geen gestoorde APK nie. Verandering sal vereis dat jy die APK vyl weer kies</string>
     <string name="home_version_requires_android">Vereis Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Nie op hierdie toestel ondersteun nie</string>
@@ -359,6 +362,10 @@ Kies waar om die APK vandaan te kry"</string>
     <string name="expert_mode_recommended">Aanbevole patches</string>
     <string name="expert_mode_reset_to_default_done">Aanbevole pleisters toegepas</string>
     <string name="expert_mode_selected_count">%1$s van %2$s gekies</string>
+    <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
+    <string name="expert_mode_form_factor">Vir die %s-bou</string>
+    <!-- The same for the phone build, named as a common noun rather than by its mark -->
+    <string name="expert_mode_form_factor_mobile">Vir die foonbou</string>
     <string name="expert_mode_saved_selection">Gestoorde keuse</string>
     <string name="expert_mode_restore_saved_done">Gestoorde keuse herstel</string>
     <string name="expert_mode_copy_from_bundle_no_patches">Geen ooreenstemmende patches in hierdie bundel nie</string>
@@ -377,6 +384,11 @@ Kies waar om die APK vandaan te kry"</string>
     <string name="home_invalid_signature_title">Ongeverifieerde APK</string>
     <string name="home_invalid_signature_message">Die APK wat jy vir &lt;b&gt;%s&lt;/b&gt; gekies het, stem nie ooreen met die verwagte handtekeningsertifikaat nie. Dit is moontlik dat dit verander is of van \'n onbetroubare bron af kom</string>
     <string name="home_invalid_signature_badge">Hierdie APK is moontlik nie die oorspronklike een nie</string>
+    <string name="home_invalid_signature_broken_message">Die APK wat jy vir &lt;b&gt;%s&lt;/b&gt; gekies het, druis nie die handtekeningkontrole nie. Dit is waarskynlik beskadig of is nog nie volledig afgelaai nie, so laai dit weer af of kies \'n ander lêer</string>
+    <string name="home_invalid_signature_broken_badge">Hierdie APK is moontlik beskadig of onvolledig</string>
+    <string name="home_invalid_signature_expected">Verwagte sertifikaat</string>
+    <string name="home_invalid_signature_actual">Sertifikaat van die APK</string>
+    <string name="home_invalid_signature_none">Geen geldige handtekening nie</string>
     <string name="home_split_apk_warning_title">APK-pakket opgespoor</string>
     <string name="home_split_apk_warning_message">"Hierdie lêer is 'n APK-bundel
 (&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;).
@@ -484,7 +496,8 @@ Vir die beste resultate beveel hierdie app aan om 'n &lt;b&gt;volle APK&lt;/b&gt
     <string name="batch_patch_preparing_next">Besig om die volgende app voor te berei…</string>
     <string name="batch_patch_progress_counter">Patch tans %1$s van %2$s</string>
     <string name="batch_patch_summary">%1$s gepleister, %2$s misluk, %3$s oorgeslaan</string>
-    <string name="batch_patch_saved_hint">Die gepleisterde programme is gestoor. Installeer hulle nou, of later vanaf die lys van gepleisterde APK\'s in instellings</string>
+    <string name="batch_patch_saved_hint">Gepleisterde APK\'s is gestoor. Installeer hulle nou of later vanaf die tuisskerm</string>
+    <string name="batch_patch_not_kept_hint">Gepleisterde APK\'s word nie gehou nie. Installeer of eksporteer hulle voordat u hierdie skerm sluit</string>
     <string name="batch_patch_multiple_sources">Sommige programme kombineer pleisters van meer as een bron, wat konflik kan veroorsaak</string>
     <string name="batch_patch_needs_apk">Geen APK beskikbaar nie, voeg \'n lêr by</string>
     <string name="batch_patch_wrong_package">Die aangehegte lêr behoort aan %s</string>
@@ -499,22 +512,26 @@ Vir die beste resultate beveel hierdie app aan om 'n &lt;b&gt;volle APK&lt;/b&gt
     <string name="batch_patch_apk_selected">APK gekies</string>
     <string name="batch_patch_auto_download_stopped">Outomatiese APK-aflaai gestop</string>
     <string name="batch_patch_auto_download_stop">Stop aflaai</string>
-    <string name="batch_patch_auto_download_kept">Die afgelaaide APK kon nie gebruik word nie, dus word die vorige een behou</string>
+    <string name="batch_patch_auto_download_kept">Die APK wat vir %s afgelaai is, kon nie gebruik word nie, dus word die vorige een gehou</string>
+    <string name="batch_patch_auto_skip_unverifiable">Nie outomaties afgelaai nie, aangesien \'n afgelaaide APK nie teen die toepassing se handtekening nagegaan kan word nie</string>
+    <string name="batch_patch_auto_skip_ignored">Nie outomaties afgelaai nie, aangesien hierdie weergawe geïgnoreer word</string>
+    <string name="batch_patch_auto_skip_stock_newer">Nie outomaties afgelaai nie, aangesien \'n mount die oorspronklike toepassing by die ondersteunde weergawe benodig en die geïnstalleerde een nuwer is</string>
+    <string name="batch_patch_auto_skip_install_newer">Nie outomaties afgelaai nie, aangesien die gepatchte toepassing op hierdie toestel nuwer is en Android nie \'n ouer weergawe daaroor kan installeer nie</string>
     <string name="batch_patch_edit_patches">Kies pleisters</string>
     <string name="batch_patch_state_no_apk">Geen APK</string>
     <string name="batch_patch_state_no_patches">Geen pleisters</string>
     <string name="batch_patch_state_no_selection">Geen gekies nie</string>
     <string name="batch_patch_no_selection">Geen van die beskikbare patches is gekies nie</string>
     <string name="batch_patch_policy_install">Installeer wanneer voltooi</string>
-    <string name="batch_patch_policy_install_description">Installeer elke gepleisterde program direk nadat die tou voltooi is. Af hou die APK\'s vir later</string>
+    <string name="batch_patch_policy_install_description">Installeer elke gepleisterde app sodra die ry klaar is. \'Af\' laat die APK\'s op hierdie skerm</string>
     <string name="batch_patch_policy_mount">Monteer wanneer klaar</string>
-    <string name="batch_patch_policy_mount_description">Monteer elke gepatchte app sodra die ry klaar is. \'Af\' hou die APK\'s vir later</string>
+    <string name="batch_patch_policy_mount_description">Monteer elke gepatchte app sodra die ry klaar is. \'Af\' laat die APK\'s op hierdie skerm</string>
     <string name="batch_patch_policy_install_mount">Installeer of monteer wanneer klaar</string>
-    <string name="batch_patch_policy_install_mount_description">Installeer of monteer elke gepatchte app sodra die ry klaar is. \"Af\" hou die APK\'s vir later</string>
+    <string name="batch_patch_policy_install_mount_description">Installeer of monteer elke gepatchte app sodra die ry klaar is. \"Af\" laat die APK\'s op hierdie skerm</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">Begin</string>
     <string name="batch_patch_stop_title">Stop groepspleistering?</string>
-    <string name="batch_patch_stop_description">Die app wat nou gepatch word en alles wat nog in die ry wag, sal gekanselleer word</string>
+    <string name="batch_patch_stop_description">Die huidige app en die res van die ry sal gekanselleer word</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">Installeer alles</string>
     <string name="batch_patch_install_failed">Installasie misluk</string>
@@ -525,7 +542,7 @@ Vir die beste resultate beveel hierdie app aan om 'n &lt;b&gt;volle APK&lt;/b&gt
     <string name="batch_queue_clear_title">Maak die waglys skoon?</string>
     <string name="batch_queue_clear_description">Alle apps sal uit die waglys verwyder word</string>
     <string name="batch_queue_keep_title">Hou die tou?</string>
-    <string name="batch_queue_keep_description">Die tou-toepassings sal op die tuisskerm wag om later gestart te word</string>
+    <string name="batch_queue_keep_description">Die ry wag op die tuisskerm totdat jy dit begin</string>
     <string name="batch_queue_keep">Hou</string>
     <string name="shortcut_repatch_short">Her-pleister</string>
     <string name="shortcut_repatch_long">Her-pleister verouderde programme</string>
@@ -555,15 +572,15 @@ Vir die beste resultate beveel hierdie app aan om 'n &lt;b&gt;volle APK&lt;/b&gt
     <string name="home_app_info_install_type_root_play_store">Root Play Winkel installering</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Winkel installering</string>
     <string name="home_app_info_patch_update_available">Patch opdatering beskikbaar</string>
-    <string name="home_app_info_patch_update_available_description">\'n Nuwer weergawe van patches is beskikbaar. Herpleister jou app om die nuutste verbeterings en regstellings te kry</string>
+    <string name="home_app_info_patch_update_available_description">Nuwer pleisters is beskikbaar vir hierdie weergawe. Pleister dit weer om die nuutste regstellings te kry</string>
     <string name="home_app_info_app_update_available">Toep-opdatering beskikbaar</string>
-    <string name="home_app_info_app_update_available_description">Die patch-bronne ondersteun \'n nuwer weergawe van hierdie toepassing. Pleister dit weer om na daardie weergawe oor te skakel.</string>
+    <string name="home_app_info_app_update_available_description">Die pleister-bronne ondersteun \'n nuwer weergawe van hierdie toepassing. Pleister dit weer om daarna oor te skakel</string>
     <string name="home_app_info_newest_supported_version">Nuutste ondersteunde</string>
     <string name="home_app_info_version_move">Geïnstalleer %1$s, nuutste ondersteunde %2$s</string>
     <string name="home_app_info_version_restore">Geïnstalleer %1$s, gepleister %2$s</string>
     <string name="home_app_info_app_deleted_warning">App is verwyder</string>
-    <string name="home_app_info_app_deleted_description">Hierdie app is buite Morphe verwyder. Pleister dit weer om funksionaliteit te herstel</string>
-    <string name="home_app_info_not_patched_description">\'n Ongepleisterde weergawe van hierdie app is geïnstalleer. Morphe het steeds sy vorige pleisterrekord.</string>
+    <string name="home_app_info_app_deleted_description">Die toepassing is nie meer op hierdie toestel nie. Pleister dit weer om dit terug te bring</string>
+    <string name="home_app_info_not_patched_description">\'n Weergawe sonder die kolleksies het die een wat Morphe gepatch het, vervang. Patch dit weer om hulle terug te bring</string>
     <string name="home_app_info_mount_replaced_description">\'n Ander weergawe het die gemonteerde app vervang, sodat die patch nie meer van toepassing is nie. Herstel plaas die gepleisterde weergawe terug</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play het die gemonteerde app opgedateer, sodat die patch nie meer van toepassing is nie. Herstel plaas die gepleisterde weergawe terug. Skakel die outomatiese opdatering daarvoor in Google Play af om dit gepleister te hou</string>
     <string name="app_links_title">Ondersteunde webskakels</string>
@@ -658,7 +675,11 @@ Vir die beste resultate beveel hierdie app aan om 'n &lt;b&gt;volle APK&lt;/b&gt
     <string name="patcher_split_step_finalizing">Voltooi saamgevoegde APK</string>
     <string name="patcher_conflict_title">Pakketkonflik</string>
     <string name="patcher_conflict_subtitle">Jy moet die bestaande weergawe deïnstalleer</string>
+    <string name="patcher_conflict_unremovable_subtitle">Die bestaande weergawe kan nie hierdeur gedeïnstalleer word nie</string>
+    <string name="patcher_conflict_permissions_subtitle">Ander toepassings hou die toestemmings wat dit verklaar</string>
     <string name="patcher_conflict_hint">Die gepleisterde app gebruik \'n ander sertifikaat as die geïnstalleerde weergawe. Deïnstallering sal alle app-data uitwis.</string>
+    <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
+    <string name="patcher_built_for_other_device">Gebou vir %s, so dit begin dalk nie hier nie. Stoor dit om op daardie toestel te installeer</string>
     <string name="patcher_installed_conflict_title">Deïnstallering vereis</string>
     <string name="patcher_installed_conflict_body">"Morphe teken gepleisterde toepassings met sy eie sertifikaat, wat verskil van die oorspronklike. Android vereis om die bestaande weergawe te verwyder voordat die gepleisterde toepassing geïnstalleer kan word.
 
@@ -754,7 +775,7 @@ Deïnstallering sal alle toepassingsdata permanent uitwis."</string>
     <string name="plugin_activity_dialog_body">Gebruikers interaksie is vereis om met hierdie inprop voort te gaan</string>
     <string name="patcher_process_killed_message">Die stelsel het die patcher gestop voordat dit voltooi is, gewoonlik om geheue vry te stel. Maak ander programme toe en probeer weer</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">Morphe is toegemaak voordat die kollewerk voltooi is, so niks is gepatch nie. Probeer weer</string>
+    <string name="patcher_interrupted_message">Morphe is gesluit voordat patching voltooi is. Probeer weer</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">Die patcher het omgeval voordat dit klaar was. As dit weer gebeur, skakel %1$s af en rapporteer die probleem met die log</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -863,14 +884,17 @@ Deïnstallering sal alle toepassingsdata permanent uitwis."</string>
     <string name="settings_appearance_translations_info_title">Vertalings vir sommige tale is dalk ontbrekend of onvoltooid</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Koppelvlak-skaal</string>
-    <!-- Settings - Appearance Tab - Home Screen Section -->
+    <!-- Settings - Appearance Tab - Screens Section -->
     <string name="settings_appearance_home_screen">Tuisskerm</string>
+    <string name="settings_appearance_screens">Skerms</string>
     <string name="settings_appearance_greeting_phrases">Groetfrases</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Wys \'n begroetingboodskap</string>
     <string name="settings_appearance_repatch_notice">Herpleister-kennisgewing</string>
-    <string name="settings_appearance_repatch_notice_description">Wys \'n banier wanneer gepatchte apps opnuut gepatch kan word</string>
+    <string name="settings_appearance_repatch_notice_description">Wys \'n banier wanneer gepatchte apps opgedateer kan word</string>
     <string name="settings_appearance_more_apps_card">Meer programme-kaart</string>
     <string name="settings_appearance_more_apps_card_description">Wys \'n kaart onder die apps wat na gemeenskapspatches lei</string>
+    <string name="settings_appearance_games_button">Speletjies-knoppie</string>
+    <string name="settings_appearance_games_button_description">Wys \'n knoppie na die mini-speletjies terwyl daar gepatch word en op die resultaat</string>
     <string name="settings_appearance_app_card_colors">Kaartkleure</string>
     <string name="settings_appearance_app_card_colors_default">Verstek</string>
     <string name="settings_appearance_app_card_colors_default_description">Gee elke toepassing en bron sy eie kleur</string>
@@ -1095,6 +1119,10 @@ Die beeldafmetings moet soos volg wees:
     <string name="installer_action_open_shizuku">Maak Shizuku oop</string>
     <string name="installer_hint_generic">Die installasie het misluk. Probeer weer of skakel oor na \'n ander installer</string>
     <string name="installer_hint_conflict">Nog \'n app met hierdie pakketnaam is reeds geïnstalleer. Deïnstalleer dit voordat jy voortgaan</string>
+    <string name="installer_hint_conflict_system">\'n Stelseltoepassing met hierdie pakketnaam is geïnstalleer, en stelseltoepassings kan nie gedeïnstalleer word nie. Patch dit onder \'n pakketnaam van sy eie, of monteer dit met root</string>
+    <string name="installer_hint_conflict_elsewhere">\'n Anders getekende kopie van hierdie toepassing is in \'n ander profiel geïnstalleer, soos \'n werksprofiel of privaat spasie. Dit kan ook een wees wat gedeïnstalleer is terwyl die data behou is. Verwyder daardie kopie om voort te gaan</string>
+    <string name="installer_hint_conflict_permissions">Hierdie toepassings deel toestemmings met hierdie toepassing en is anders geteken: %s. Deïnstalleer hulle, of patch hierdie toepassing onder \'n pakketnaam van sy eie</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Hierdie toepassings deel toestemmings met hierdie toepassing en is anders onderteken: %s. Sommige kan nie hierdeur gedeïnstalleer word nie, so patch hierdie toepassing onder \'n pakketnaam van sy eie</string>
     <string name="installer_confirm_notification_title">Bevestig die installasie</string>
     <string name="installer_confirm_notification_text">Tik om die installasie van die gepleisterde app te voltooi</string>
     <string name="installer_external_launched">Maak %s oop…</string>
@@ -1241,7 +1269,7 @@ Besonderhede: %2$s"</string>
     <string name="settings_system_apks_delete_all_confirm">Dit sal die gestoorde APK-lêers wat hier gewys word permanent uitvee.</string>
     <string name="settings_system_apks_delete_selected_title">Geselekteerde APK\'s uitvee?</string>
     <string name="settings_system_apks_delete_selected_confirm">Dit sal die geselekteerde APK-lêers permanent uitvee.</string>
-    <string name="settings_system_apks_deleted_all">APK\'s suksesvol uitgevee</string>
+    <string name="settings_system_apks_deleted_all">APK\'s geskrap</string>
     <string name="settings_system_apks_delete_failed">Sommige APK-lêers kon nie verwyder word nie</string>
     <string name="settings_system_apks_export_zip_success">Geselekteerde APK\'s uitgevoer</string>
     <string name="settings_system_apks_export_zip_failed">Kon nie die geselekteerde APK\'s uitvoer nie</string>
@@ -1264,8 +1292,8 @@ Besonderhede: %2$s"</string>
     <string name="settings_system_storage_temporary_title">Tydelike lêers</string>
     <string name="settings_system_storage_temporary_description">Werklêers wat tydens pleistering geskep word</string>
     <string name="settings_system_storage_clear_all">Maak alle kasgeheue vry</string>
-    <string name="settings_system_storage_clear_all_description">Maak alle herwinnbare kasruimte op een slag vry</string>
-    <string name="settings_system_storage_clear_all_confirm">Dit vee die gekasde netwerkantwoorde, tussengestoorde installeerderkopieë en tydelike lêers uit. Oorspronklike en gepleisterde APK\'s word behou.</string>
+    <string name="settings_system_storage_clear_all_description">Elke kas gelys hierbo</string>
+    <string name="settings_system_storage_clear_all_confirm">Elke kas hierbo sal skoongemaak word. Oorspronklike en gepleisterde APKs word behou</string>
     <string name="settings_system_storage_cleared">%s vrygemaak</string>
     <string name="settings_system_storage_patch_running_warning">\'n Patch loop tans en gebruik hierdie lêers. As jy dit nou skoonmaak, sal dit misluk</string>
     <string name="settings_system_storage_clear_anyway">Maak tog skoon</string>
@@ -1273,14 +1301,14 @@ Besonderhede: %2$s"</string>
     <string name="settings_system_storage_open_app_info_title">Maak Android-appberging oop</string>
     <string name="settings_system_storage_open_app_info_description">Bestuur of vee alle Morphe-data uit via stelselinstellings</string>
     <string name="settings_system_save_original_apks_title">Behou die oorspronklike APK\'s</string>
-    <string name="settings_system_save_original_apks_description">Stoor die APK voor pleistering, sodat dit weer vir herpleistering gebruik kan word sonder om die lêer weer te kies</string>
+    <string name="settings_system_save_original_apks_description">Hergebruik die oorspronklike APK wanneer jy herpleister, sonder om die lêer weer te kies</string>
     <string name="settings_system_save_patched_apks_title">Behou gepleisterde APK\'s</string>
-    <string name="settings_system_save_patched_apks_description">Stoor \'n kopie van die gepleisterde APK vir latere uitvoer of herinstallasie vanaf die bestuurder</string>
+    <string name="settings_system_save_patched_apks_description">Hou \'n kopie om later uit te voer of te herinstalleer</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">Gepleisterde APK\'s</string>
     <string name="settings_system_patched_apks_empty">Geen gepleisterde APK\'s gestoor nie</string>
     <string name="settings_system_patched_apks_delete_title">Verwyder gepleisterde APK?</string>
-    <string name="settings_system_patched_apks_deleted">Gepleisterde APK suksesvol verwyder</string>
+    <string name="settings_system_patched_apks_deleted">Gepleisterde APK verwyder</string>
     <string name="settings_system_patched_apks_delete_all_title">Alle gepleisterde APK\'s verwyder?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">Oorspronklike APK\'s</string>

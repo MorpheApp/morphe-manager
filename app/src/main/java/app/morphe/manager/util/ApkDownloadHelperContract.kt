@@ -37,8 +37,10 @@ object ApkDownloadHelperContract {
     /**
      * Bumped whenever the extras below change in a way helpers have to react to.
      * Version 2 added the installed-app result, so a helper can tell whether Morphe accepts one.
+     * Version 3 added [EXTRA_FORM_FACTOR], [EXTRA_DEVICE_VERSION_CODE], [EXTRA_MIN_SDK],
+     * [EXTRA_APP_COLOR] and [EXTRA_WEB_SEARCH_URL].
      */
-    const val PROTOCOL_VERSION = 2
+    const val PROTOCOL_VERSION = 3
 
     const val EXTRA_PROTOCOL_VERSION = "app.morphe.manager.extra.PROTOCOL_VERSION"
 
@@ -51,11 +53,33 @@ object ApkDownloadHelperContract {
     const val EXTRA_PACKAGE_NAME = "app.morphe.manager.extra.PACKAGE_NAME"
     const val EXTRA_APP_NAME = "app.morphe.manager.extra.APP_NAME"
 
+    /**
+     * Accent color of the app as the patch bundle declares it, as an `int` in 0xAARRGGBB form with
+     * full alpha, ready to use as an Android color. Absent when the bundle declares none. Lets a
+     * helper theme its screen to match the app Morphe shows.
+     */
+    const val EXTRA_APP_COLOR = "app.morphe.manager.extra.APP_COLOR"
+
     /** Version the user asked for. Absent when any compatible version will do. */
     const val EXTRA_VERSION_NAME = "app.morphe.manager.extra.VERSION_NAME"
 
     /** Build codes of [EXTRA_VERSION_NAME] as a `long[]`. Empty when the bundle declares none. */
     const val EXTRA_VERSION_CODES = "app.morphe.manager.extra.VERSION_CODES"
+
+    /**
+     * Build code of [EXTRA_VERSION_NAME] for the first of [EXTRA_SUPPORTED_ABIS] the bundle
+     * declares one for, as a `long`. Absent when it declares none, in which case any of
+     * [EXTRA_VERSION_CODES] may be right. Providers list one build per ABI, so this is the one
+     * that runs on the device.
+     */
+    const val EXTRA_DEVICE_VERSION_CODE = "app.morphe.manager.extra.DEVICE_VERSION_CODE"
+
+    /**
+     * Lowest Android API level [EXTRA_VERSION_NAME] runs on, as an `int`, as the bundle declares
+     * it. Absent when it declares none. A helper can use it to skip a build the device cannot
+     * install, which Morphe would otherwise reject after the download.
+     */
+    const val EXTRA_MIN_SDK = "app.morphe.manager.extra.MIN_SDK"
 
     /** Other version names Morphe can patch, for when the requested one is no longer available. */
     const val EXTRA_COMPATIBLE_VERSION_NAMES = "app.morphe.manager.extra.COMPATIBLE_VERSION_NAMES"
@@ -66,6 +90,14 @@ object ApkDownloadHelperContract {
     /** Archive format the patch bundle expects, one of the `FILE_TYPE_` constants. */
     const val EXTRA_FILE_TYPE = "app.morphe.manager.extra.FILE_TYPE"
 
+    /**
+     * Device the build of the app is for, one of the `FORM_FACTOR_` constants. Always present,
+     * and [FORM_FACTOR_MOBILE] when the patch bundle does not name one. Providers list builds
+     * for TV, wearables and cars apart from the phone build, so a helper that ignores this can
+     * hand back the wrong one.
+     */
+    const val EXTRA_FORM_FACTOR = "app.morphe.manager.extra.FORM_FACTOR"
+
     /** Whether a split archive is acceptable. False when the bundle requires a plain APK. */
     const val EXTRA_ALLOW_SPLIT_ARCHIVE = "app.morphe.manager.extra.ALLOW_SPLIT_ARCHIVE"
 
@@ -75,8 +107,19 @@ object ApkDownloadHelperContract {
      */
     const val EXTRA_STOCK_INSTALL_REQUIRED = "app.morphe.manager.extra.STOCK_INSTALL_REQUIRED"
 
-    /** Web search Morphe would have opened, so a helper can fall back to it. */
+    /**
+     * Plain search engine query for the app, with nothing narrowing it to a build. Meant as the
+     * last resort when [EXTRA_WEB_SEARCH_URL] leads nowhere.
+     */
     const val EXTRA_FALLBACK_WEB_URL = "app.morphe.manager.extra.FALLBACK_WEB_URL"
+
+    /**
+     * Morphe's web-search URL for the requested build, the one Morphe opens itself. It names the
+     * build code for the device ABI and the form factor where the bundle declares them, and
+     * answers with a redirect to a download page, so a helper has to follow redirects. Always
+     * present. Prefer it to [EXTRA_FALLBACK_WEB_URL].
+     */
+    const val EXTRA_WEB_SEARCH_URL = "app.morphe.manager.extra.WEB_SEARCH_URL"
 
     // Archive formats for EXTRA_FILE_TYPE. Kept separate from APK_EXTENSIONS because helpers are
     // built against these strings, so they must stay stable even if Morphe accepts new extensions
@@ -84,6 +127,12 @@ object ApkDownloadHelperContract {
     const val FILE_TYPE_APKM = "apkm"
     const val FILE_TYPE_APKS = "apks"
     const val FILE_TYPE_XAPK = "xapk"
+
+    // Device types for EXTRA_FORM_FACTOR. Spelled out for the same reason as the file types
+    const val FORM_FACTOR_MOBILE = "mobile"
+    const val FORM_FACTOR_TV = "tv"
+    const val FORM_FACTOR_WEARABLE = "wearable"
+    const val FORM_FACTOR_AUTOMOTIVE = "automotive"
 
     /**
      * Set by a helper that handed the user to an app store instead of downloading a file,
@@ -151,13 +200,18 @@ object ApkDownloadHelperContract {
         callerPackage: String,
         packageName: String,
         appName: String,
+        appColor: Int?,
         versionName: String?,
         versionCodes: LongArray,
+        deviceVersionCode: Long?,
+        minSdk: Int?,
         compatibleVersionNames: List<String>,
         supportedAbis: Array<String>,
+        formFactor: String,
         fileType: String?,
         allowSplitArchive: Boolean,
         stockInstallRequired: Boolean,
+        webSearchUrl: String,
         fallbackWebUrl: String
     ) = Intent(ACTION_DOWNLOAD_ORIGINAL_APK).apply {
         setComponent(component)
@@ -166,13 +220,18 @@ object ApkDownloadHelperContract {
         putExtra(EXTRA_CALLER_PACKAGE, callerPackage)
         putExtra(EXTRA_PACKAGE_NAME, packageName)
         putExtra(EXTRA_APP_NAME, appName)
+        appColor?.let { putExtra(EXTRA_APP_COLOR, it) }
         versionName?.let { putExtra(EXTRA_VERSION_NAME, it) }
         putExtra(EXTRA_VERSION_CODES, versionCodes)
+        deviceVersionCode?.let { putExtra(EXTRA_DEVICE_VERSION_CODE, it) }
+        minSdk?.let { putExtra(EXTRA_MIN_SDK, it) }
         putStringArrayListExtra(EXTRA_COMPATIBLE_VERSION_NAMES, ArrayList(compatibleVersionNames))
         putExtra(EXTRA_SUPPORTED_ABIS, supportedAbis)
+        putExtra(EXTRA_FORM_FACTOR, formFactor)
         fileType?.let { putExtra(EXTRA_FILE_TYPE, it) }
         putExtra(EXTRA_ALLOW_SPLIT_ARCHIVE, allowSplitArchive)
         putExtra(EXTRA_STOCK_INSTALL_REQUIRED, stockInstallRequired)
+        putExtra(EXTRA_WEB_SEARCH_URL, webSearchUrl)
         putExtra(EXTRA_FALLBACK_WEB_URL, fallbackWebUrl)
     }
 

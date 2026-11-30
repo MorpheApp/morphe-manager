@@ -89,21 +89,34 @@
         <item quantity="one">Η εφαρμογή %s είναι έτοιμη για ενημέρωση</item>
         <item quantity="other">Οι εφαρμογές %s είναι έτοιμες για ενημέρωση</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s εφαρμογή θα παραλειφθεί μέχρι να έχει ένα APK από το οποίο μπορεί να γίνει patch</item>
+        <item quantity="other">%s εφαρμογές θα παραλειφθούν μέχρι να έχουν ένα APK από το οποίο μπορούν να γίνει patch</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">Η εφαρμογή %s έχει τεθεί σε αναμονή για επιδιόρθωση</item>
-        <item quantity="other">Οι εφαρμογές %s έχουν τεθεί σε αναμονή για επιδιόρθωση</item>
+        <item quantity="one">%s εφαρμογή στην ουρά</item>
+        <item quantity="other">%s εφαρμογές στην ουρά</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s κρυφή ειδοποίηση, πατήστε για να την εμφανίσετε</item>
         <item quantity="other">%s κρυφές ειδοποιήσεις, πατήστε για να τις εμφανίσετε</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s εφαρμογή μπορεί να τροποποιηθεί ξανά</item>
-        <item quantity="other">%s εφαρμογές μπορούν να τροποποιηθούν ξανά</item>
+        <item quantity="one">%s εφαρμογή μπορεί να ενημερωθεί</item>
+        <item quantity="other">%s εφαρμογές μπορούν να ενημερωθούν</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">άλλη %s εφαρμογή μπορεί να ενημερωθεί</item>
+        <item quantity="other">άλλες %s εφαρμογές μπορούν να ενημερωθούν</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Παραλείφθηκε %s εφαρμογή</item>
         <item quantity="other">Παραλείφθηκαν %s εφαρμογές</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Εισαγώγηκε, εκτός από τις επιλογές %s πηγής που δεν προστέθηκαν σε αυτή τη συσκευή</item>
+        <item quantity="other">Εισαγώγηκε, εκτός από τις επιλογές %s πηγών που δεν προστέθηκαν σε αυτή τη συσκευή</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Αφαιρέθηκε %s παλιά τροποποίηση από την αποθηκευμένη επιλογή</item>

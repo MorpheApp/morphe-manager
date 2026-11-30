@@ -11,9 +11,10 @@ import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.data.room.AppDatabase
 import app.morphe.manager.data.room.apps.original.OriginalApk
 import app.morphe.manager.domain.manager.PreferencesManager
-import app.morphe.manager.patcher.split.SplitApkPreparer
 import app.morphe.manager.patcher.util.NativeLibs
 import app.morphe.manager.util.FilenameUtils
+import app.morphe.manager.util.PM
+import app.morphe.patcher.apk.SplitArchive
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -93,7 +94,8 @@ internal fun retainOriginalApk(source: File, target: File, moveSource: Boolean) 
 class OriginalApkRepository(
     db: AppDatabase,
     fs: Filesystem,
-    private val prefs: PreferencesManager
+    private val prefs: PreferencesManager,
+    private val pm: PM
 ) {
     private val dao = db.originalApkDao()
     // Use permanent directory from Filesystem instead of temporary directory
@@ -112,10 +114,31 @@ class OriginalApkRepository(
         val existing = get(packageName)?.takeIf { it.version == version } ?: return@withContext false
         val saved = File(existing.filePath).takeIf { it.exists() } ?: return@withContext false
         when {
-            SplitApkPreparer.isSplitArchive(saved) -> true
-            SplitApkPreparer.isSplitArchive(file) -> false
+            SplitArchive.isSplitArchive(saved) -> true
+            SplitArchive.isSplitArchive(file) -> false
             else -> NativeLibs.hasSigningBlock(saved) || !NativeLibs.hasSigningBlock(file)
         }
+    }
+
+    /**
+     * Keeps [sourceFile] as the original of [packageName] unless that version is kept already,
+     * see [saveOriginalApk]. Recorded under the file's own version, which a patch may have
+     * renamed in the patched build, or [fallbackVersion] where it declares none, as an archive.
+     *
+     * @return The kept file, null where nothing was saved.
+     */
+    suspend fun saveIfNotKept(
+        packageName: String,
+        sourceFile: File,
+        fallbackVersion: String,
+        moveSource: Boolean,
+        forMount: Boolean
+    ): File? {
+        val version = withContext(Dispatchers.IO) {
+            pm.getPackageInfo(sourceFile)?.versionName?.takeUnless { it.isBlank() }
+        } ?: fallbackVersion
+        if (hasOriginal(packageName, version, sourceFile)) return null
+        return saveOriginalApk(packageName, version, sourceFile, moveSource, forMount)
     }
 
     /**
@@ -149,7 +172,7 @@ class OriginalApkRepository(
 
             // A split archive is kept only for a mount or for its OBB files, both of which need it whole
             val strips = !forMount && prefs.stripUnusedNativeLibs.get() &&
-                !SplitApkPreparer.isSplitArchive(sourceFile)
+                !SplitArchive.isSplitArchive(sourceFile)
             val stripped = strips && runCatching {
                 stripThroughStaging(sourceFile, targetFile, Build.SUPPORTED_ABIS.toList())
             }.onFailure {

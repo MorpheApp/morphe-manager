@@ -89,21 +89,34 @@
         <item quantity="one">%s መተግበሪያ ለመጠገን ዝግጁ ነው</item>
         <item quantity="other">%s መተግበሪያዎች ለመጠገን ዝግጁ ናቸው</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s መተግበሪያ ሊስተካከል የሚችል APK እስካላገኘ ድረስ ይቀራል</item>
+        <item quantity="other">%s መተግበሪያዎች ሊስተካከሉ የሚችሉ APK እስካላገኙ ድረስ ይቀራሉ</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s መተግበሪያ ለጥገና ተሰልፏል</item>
-        <item quantity="other">%s መተግበሪያዎች ለጥገና ተሰልፈዋል</item>
+        <item quantity="one">%s መተግበሪያ በወረፋ ውስጥ አለ</item>
+        <item quantity="other">%s መተግበሪያዎች በወረፋ ውስጥ አሉ</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s የተሰወረ ማሳወቂያ፣ ለማሳየት ይጫኑ</item>
         <item quantity="other">%s የተሰወሩ ማሳወቂያዎች፣ ለማሳየት ይጫኑ</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s መተግበሪያ እንደገና ሊጠገን ይችላል</item>
-        <item quantity="other">%s መተግበሪያዎች እንደገና ሊጠገኑ ይችላሉ</item>
+        <item quantity="one">%s መተግበሪያ ሊዘመን ይችላል</item>
+        <item quantity="other">%s መተግበሪያዎች ሊዘመኑ ይችላሉ</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">%s ተጨማሪ መተግበሪያ ሊዘመን ይችላል</item>
+        <item quantity="other">%s ተጨማሪ መተግበሪያዎች ሊዘመኑ ይችላሉ</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s መተግበሪያ ተለፍቷል</item>
         <item quantity="other">%s መተግበሪያዎች ተለፍተዋል</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">በዚህ መሳሪያ ላይ ካልተጨመሩት የ%s ምንጭ ምርጫዎች ውጭ ተካተተ</item>
+        <item quantity="other">በዚህ መሳሪያ ላይ ካልተጨመሩት የ%s ምንጮች ምርጫዎች ውጭ ተካተተ</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">%s ጊዜ ያለፈበት ፓች ከተቀመጠው ምርጫ ውስጥ ተሰርዟል</item>

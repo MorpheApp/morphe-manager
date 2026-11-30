@@ -9,6 +9,8 @@
     <string name="home_app_status_newer_patches">Mga bagong patch</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
+    <!-- Named beside the other marks when one app has a build for a phone and for another device -->
+    <string name="form_factor_mobile">Telepono</string>
     <string name="form_factor_automotive">Automotibo</string>
     <string name="home_no_patches_available">Walang patch na magagamit</string>
     <string name="home_app_hide_title">Itago ang aplikasyong ito?</string>
@@ -56,7 +58,8 @@
     <string name="home_held_back_subtitle">Nilaktawan ito para makapagsimula ang app. I-tap upang suriin</string>
     <string name="home_source_updates_title">Magagamit ang mga update sa patch</string>
     <string name="home_source_updates_subtitle">I-tap upang i-download ang mga ito</string>
-    <string name="home_repatch_available_subtitle">I-tap para i-queue lahat</string>
+    <string name="home_repatch_available_subtitle">Mga bagong patch o bersyon ng app</string>
+    <string name="home_repatch_available_add_subtitle">I-tap para idagdag sa queue</string>
     <string name="home_update_error">Nabigo ang pag-update</string>
     <string name="home_update_error_subtitle">Mayroong kamalian habang ina-update ang mga source</string>
     <string name="home_updating_sources">Ina-update ang mga mapagkukunan…</string>
@@ -294,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Hindi mapatunayan ang lagda ng naka-install na app, kaya maaaring na-patch na ito</string>
     <string name="home_unverified">Hindi na-verify</string>
     <string name="home_install_verification_pending">Sinusuri ang pag-install…</string>
-    <string name="home_app_info_install_unverified">Hindi makumpirma ng Morphe na ang naka-install na app ay ang build na na-patch nito. I-repatch o i-reinstall ito mula sa naka-save na APK upang maibalik ang mga aksyon nito.</string>
+    <string name="home_app_info_install_unverified">Hindi makumpirma ng Morphe na ito ang build na ni-patch nito. I-patch itong muli o i-reinstall ang na-save na APK para maibalik ang mga action nito</string>
     <string name="home_app_info_no_saved_apk">Walang nakaimbak na APK. Ang pag-patch na ito ay mangangailangan ng muling pagpili ng APK file</string>
     <string name="home_version_requires_android">Nangangailangan ng Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Hindi suportado sa aparatong ito</string>
@@ -359,6 +362,10 @@ Pumili kung saan kukunin ang APK nito"</string>
     <string name="expert_mode_recommended">Mga inirerekomendang patch</string>
     <string name="expert_mode_reset_to_default_done">Na-apply ang mga inirerekomendang patch</string>
     <string name="expert_mode_selected_count">%1$s sa %2$s ang napili</string>
+    <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
+    <string name="expert_mode_form_factor">Para sa %s build</string>
+    <!-- The same for the phone build, named as a common noun rather than by its mark -->
+    <string name="expert_mode_form_factor_mobile">Para sa phone build</string>
     <string name="expert_mode_saved_selection">Naka-save na pagpili</string>
     <string name="expert_mode_restore_saved_done">Naibalik ang nakasave na pagpili</string>
     <string name="expert_mode_copy_from_bundle_no_patches">Walang katugmang mga patch sa bundle na ito</string>
@@ -377,6 +384,11 @@ Pumili kung saan kukunin ang APK nito"</string>
     <string name="home_invalid_signature_title">Hindi beripikadong APK</string>
     <string name="home_invalid_signature_message">Ang APK na pinili mo para sa &lt;b&gt;%s&lt;/b&gt; ay hindi tumutugma sa inaasahang certificate ng paglagda. Maaaring ito ay binago o mula sa hindi pinagkakatiwalaang pinagmulan</string>
     <string name="home_invalid_signature_badge">Maaaring hindi ang orihinal ang APK na ito</string>
+    <string name="home_invalid_signature_broken_message">Ang APK na pinili mo para sa &lt;b&gt;%s&lt;/b&gt; ay nabigong pumasa sa signature check. Maaaring sira ito o hindi pa lubos na na-download, kaya i-download itong muli o pumili ng ibang file</string>
+    <string name="home_invalid_signature_broken_badge">Maaaring sira o hindi kumpleto ang APK na ito</string>
+    <string name="home_invalid_signature_expected">Inaasahang sertipiko</string>
+    <string name="home_invalid_signature_actual">Sertipiko ng APK</string>
+    <string name="home_invalid_signature_none">Walang valid na lagda</string>
     <string name="home_split_apk_warning_title">Natuklasan ang nahati na APK</string>
     <string name="home_split_apk_warning_message">"Ang file na ito ay isang APK bundle
 (&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;).
@@ -484,7 +496,8 @@ Para sa pinakamahusay na resulta, nirerekomenda ng app na ito na i-patch ang isa
     <string name="batch_patch_preparing_next">Inihahanda ang susunod na app…</string>
     <string name="batch_patch_progress_counter">Pag-patch ng %1$s mula sa %2$s</string>
     <string name="batch_patch_summary">%1$s na-patch, %2$s nabigo, %3$s nilaktawan</string>
-    <string name="batch_patch_saved_hint">Nai-save ang mga na-patch na app. I-install ngayon, o mamaya mula sa listahan ng na-patch na APK sa mga setting</string>
+    <string name="batch_patch_saved_hint">Naka-save ang mga patched APK. I-install ang mga ito ngayon o mamaya mula sa home screen</string>
+    <string name="batch_patch_not_kept_hint">Hindi itinatabi ang mga patched APK. I-install o i-export ang mga ito bago isara ang screen na ito</string>
     <string name="batch_patch_multiple_sources">Ang ilang app ay pinagsasama ang mga patch mula sa higit sa isang source, na maaaring magdulot ng mga conflict</string>
     <string name="batch_patch_needs_apk">Walang available na APK, mag-attach ng file</string>
     <string name="batch_patch_wrong_package">Ang naka-attach na file ay pagmamay-ari ng %s</string>
@@ -499,22 +512,26 @@ Para sa pinakamahusay na resulta, nirerekomenda ng app na ito na i-patch ang isa
     <string name="batch_patch_apk_selected">Napili na ang APK</string>
     <string name="batch_patch_auto_download_stopped">Huminto ang mga automatic APK download</string>
     <string name="batch_patch_auto_download_stop">Itigil ang mga download</string>
-    <string name="batch_patch_auto_download_kept">Hindi magamit ang na-download na APK, kaya pinanatili ang nauna</string>
+    <string name="batch_patch_auto_download_kept">Hindi magamit ang APK na na-download para sa %s, kaya ang nauna ay pinanatili</string>
+    <string name="batch_patch_auto_skip_unverifiable">Hindi awtomatikong na-download, dahil ang na-download na APK ay hindi maaaring suriin laban sa signature ng app</string>
+    <string name="batch_patch_auto_skip_ignored">Hindi awtomatikong na-download, dahil binabalewala ang bersyong ito</string>
+    <string name="batch_patch_auto_skip_stock_newer">Hindi awtomatikong na-download, dahil ang isang mount ay nangangailangan ng stock app sa suportadong bersyon at ang nakainstall ay mas bago</string>
+    <string name="batch_patch_auto_skip_install_newer">Hindi awtomatikong na-download, dahil ang patched app sa device na ito ay mas bago at hindi makakapag-install ang Android ng mas lumang bersyon sa ibabaw nito</string>
     <string name="batch_patch_edit_patches">Pumili ng mga patch</string>
     <string name="batch_patch_state_no_apk">Walang APK</string>
     <string name="batch_patch_state_no_patches">Walang mga patch</string>
     <string name="batch_patch_state_no_selection">Walang napili</string>
     <string name="batch_patch_no_selection">Walang napiling available na patch</string>
     <string name="batch_patch_policy_install">I-install kapag tapos na</string>
-    <string name="batch_patch_policy_install_description">I-i-install ang bawat na-patch na app pagkatapos ng queue. Off ay nagpapanatili sa mga APK para sa ibang pagkakataon</string>
+    <string name="batch_patch_policy_install_description">I-install ang bawat patched app kapag natapos na ang queue. Ang Off ay nag-iiwan ng mga APK sa screen na ito</string>
     <string name="batch_patch_policy_mount">I-mount kapag tapos na</string>
-    <string name="batch_patch_policy_mount_description">I-ma-mount ang bawat patched app kapag natapos na ang queue. Ang Off ay nagpapanatili ng mga APK para sa susunod</string>
+    <string name="batch_patch_policy_mount_description">I-ma-mount ang bawat patched app kapag natapos na ang queue. Ang Off ay nag-iiwan ng mga APK sa screen na ito</string>
     <string name="batch_patch_policy_install_mount">I-install o i-mount kapag natapos na</string>
-    <string name="batch_patch_policy_install_mount_description">I-install o i-mount ang bawat na-patch na app kapag natapos na ang queue. Kapag Off, itatago ang mga APK para sa ibang pagkakataon.</string>
+    <string name="batch_patch_policy_install_mount_description">I-i-install o i-ma-mount ang bawat patched app kapag natapos na ang queue. Ang Off ay nag-iiwan ng mga APK sa screen na ito</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">Simula</string>
     <string name="batch_patch_stop_title">Itigil ang batch patching?</string>
-    <string name="batch_patch_stop_description">Ibabatalin ang app na inipapatch ngayon at lahat pa rin ng nasa pila</string>
+    <string name="batch_patch_stop_description">Ang kasalukuyang app at ang natitira sa queue ay kakanselahin</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">I-install lahat</string>
     <string name="batch_patch_install_failed">Nabigong i-install</string>
@@ -525,7 +542,7 @@ Para sa pinakamahusay na resulta, nirerekomenda ng app na ito na i-patch ang isa
     <string name="batch_queue_clear_title">Linisin ang pila?</string>
     <string name="batch_queue_clear_description">Aalisin lahat ng app mula sa pila</string>
     <string name="batch_queue_keep_title">Panatilihin ang queue?</string>
-    <string name="batch_queue_keep_description">Ang mga naka-queue na app ay maghihintay sa home screen para masimulan mamaya</string>
+    <string name="batch_queue_keep_description">Naghihintay ang queue sa home screen hanggang sa simulan mo ito</string>
     <string name="batch_queue_keep">Panatilihin</string>
     <string name="shortcut_repatch_short">I-re-patch</string>
     <string name="shortcut_repatch_long">I-re-patch ang mga hindi napapanahong app</string>
@@ -555,15 +572,15 @@ Para sa pinakamahusay na resulta, nirerekomenda ng app na ito na i-patch ang isa
     <string name="home_app_info_install_type_root_play_store">I-install mula sa Play Store gamit ang Root</string>
     <string name="home_app_info_install_type_shizuku_play_store">I-install mula sa Play Store gamit ang Shizuku</string>
     <string name="home_app_info_patch_update_available">Magagamit ang isang update sa patch</string>
-    <string name="home_app_info_patch_update_available_description">Magagamit sa bagong bersyon ang mga patch. Ire-patch ang aplikasyon upang makuha ang mga pinakabagong pagpapabuti at mga pag-aayos</string>
+    <string name="home_app_info_patch_update_available_description">May mga mas bagong patch para sa version na ito. I-patch itong muli para makuha ang pinakabagong mga fix</string>
     <string name="home_app_info_app_update_available">May available na update sa app.</string>
     <string name="home_app_info_app_update_available_description">May mas bagong version ng app na sinusuportahan ng patch sources. I-patch ulit ito para makapag-update sa version na iyon</string>
     <string name="home_app_info_newest_supported_version">Pinakabagong suportado</string>
     <string name="home_app_info_version_move">Naka-install ang %1$s, pinakabagong suportado ang %2$s.</string>
     <string name="home_app_info_version_restore">Naka-install %1$s, na-patch %2$s</string>
     <string name="home_app_info_app_deleted_warning">Binura ang aplikasyon </string>
-    <string name="home_app_info_app_deleted_description">Binura ang aplikasyong ito sa labas ng Morphe. Ire-patch ito upang maibalik ang kanyang punksyonalidad</string>
-    <string name="home_app_info_not_patched_description">Naka-install ang hindi na-patch na bersyon ng app na ito. Mayroon pa ring dating patch record ang Morphe</string>
+    <string name="home_app_info_app_deleted_description">Wala na ang app sa device na ito. I-patch itong muli para maibalik ito</string>
+    <string name="home_app_info_not_patched_description">Isang version na walang mga patch ang pumalit sa ni-patch ng Morphe. I-patch itong muli para maibalik ang mga ito</string>
     <string name="home_app_info_mount_replaced_description">Pinalitan ng ibang bersyon ang naka-mount na app, kaya hindi na naaangkop ang patch. Ibinabalik ng Restore ang na-patch na bersyon</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">In-update ng Google Play ang naka-mount na app, kaya hindi na naaangkop ang patch. Ibinabalik ng Restore ang na-patch na bersyon. I-off ang auto-update para dito sa Google Play upang manatiling naka-patch</string>
     <string name="app_links_title">Mga sinusuportahang web link</string>
@@ -658,7 +675,11 @@ Para sa pinakamahusay na resulta, nirerekomenda ng app na ito na i-patch ang isa
     <string name="patcher_split_step_finalizing">Tinapos ang pinagsamang APK</string>
     <string name="patcher_conflict_title">Salungatan sa pakete</string>
     <string name="patcher_conflict_subtitle">Kailangan mong burahin ang umiiral na bersyon</string>
+    <string name="patcher_conflict_unremovable_subtitle">Hindi ma-uninstall ang kasalukuyang bersyon mula rito</string>
+    <string name="patcher_conflict_permissions_subtitle">May ibang mga app na humahawak sa mga permission na dineklara nito</string>
     <string name="patcher_conflict_hint">Gumagamit ang patched app ng ibang certificate kaysa sa naka-install na bersyon. Ang pag-uninstall ay magbubura ng lahat ng data ng app.</string>
+    <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
+    <string name="patcher_built_for_other_device">Binuo para sa %s, kaya maaaring hindi ito mag-start dito. I-save ito para i-install sa device na iyon</string>
     <string name="patcher_installed_conflict_title">Kinakailangan ang pag-uninstall</string>
     <string name="patcher_installed_conflict_body">"Nilalagdaan ng Morphe ang mga patched app gamit ang sarili nitong sertipiko, na naiiba sa orihinal. Kinakailangan ng Android na alisin ang kasalukuyang bersyon bago mai-install ang patched app.
 
@@ -754,7 +775,7 @@ Ang pag-uninstall ay permanenteng bubura sa lahat ng data ng app."</string>
     <string name="plugin_activity_dialog_body">Kinakailangan ng pakikipag-ugnayan sa tagagamit upang magpatuloy sa plugin na ito</string>
     <string name="patcher_process_killed_message">Itinigil ng system ang patcher bago ito matapos, upang magkaroon ng sapat na memory. Isara ang ibang apps at subukan ulit</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">Naisara ang Morphe bago matapos ang patching, kaya walang na-patch. Subukan muli</string>
+    <string name="patcher_interrupted_message">Nagsara ang Morphe bago natapos ang patching. Subukan muli</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">Nag-crash ang patcher bago ito natapos. Kung mangyari itong muli, i-off ang %1$s at i-report ang isyu kasama ang log</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -863,14 +884,17 @@ Ang pag-uninstall ay permanenteng bubura sa lahat ng data ng app."</string>
     <string name="settings_appearance_translations_info_title">Maaaring nawawala o hindi kumpleto ang pagsasalin-wika para sa ibang wika</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Sukat ng interface</string>
-    <!-- Settings - Appearance Tab - Home Screen Section -->
+    <!-- Settings - Appearance Tab - Screens Section -->
     <string name="settings_appearance_home_screen">Home screen</string>
+    <string name="settings_appearance_screens">Mga Screen</string>
     <string name="settings_appearance_greeting_phrases">Mga pagbati</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Nagpapakita ng mensahe ng pagbati</string>
     <string name="settings_appearance_repatch_notice">Paunawa sa muling pag-patch</string>
-    <string name="settings_appearance_repatch_notice_description">Nagpapakita ng banner kapag maaaring i-patch muli ang mga patched apps</string>
+    <string name="settings_appearance_repatch_notice_description">Nagpapakita ng banner kapag maaaring i-update ang mga patched app</string>
     <string name="settings_appearance_more_apps_card">Card ng higit pang mga aplikasyon</string>
     <string name="settings_appearance_more_apps_card_description">Nagpapakita ng card sa ilalim ng mga app na humahantong sa mga community patch</string>
+    <string name="settings_appearance_games_button">Button ng mga Laro</string>
+    <string name="settings_appearance_games_button_description">Nagpapakita ng button para sa mga mini-game habang nagpa-patch at sa resulta</string>
     <string name="settings_appearance_app_card_colors">Mga kulay ng card</string>
     <string name="settings_appearance_app_card_colors_default">Awtomatiko</string>
     <string name="settings_appearance_app_card_colors_default_description">Bigyan ang bawat app at source ng sarili nitong kulay</string>
@@ -1095,6 +1119,10 @@ Dapat ang mga sumusunod na sukat ng larawan ay:
     <string name="installer_action_open_shizuku">Buksan ang Shizuku</string>
     <string name="installer_hint_generic">Nabigo ang pag-install. Subukan muli o lumipat sa ibang installer</string>
     <string name="installer_hint_conflict">Naka-install na ang isa pang aplikasyon na may ganitong pangalan ng pakete. Burahin muna bago magpatuloy</string>
+    <string name="installer_hint_conflict_system">May nakainstall na system app na may ganitong package name, at ang mga system app ay hindi maaaring i-uninstall. I-patch ito sa ilalim ng sarili nitong package name, o i-mount ito gamit ang root</string>
+    <string name="installer_hint_conflict_elsewhere">May nakainstall na kopyang may ibang signature ng app na ito sa ibang profile, gaya ng work profile o private space. Maaari rin itong isang na-uninstall na app ngunit nanatili ang data nito. Alisin ang kopyang iyon upang magpatuloy</string>
+    <string name="installer_hint_conflict_permissions">Ang mga app na ito ay may shared permissions sa app na ito at may ibang signature: %s. I-uninstall ang mga ito, o i-patch ang app na ito sa ilalim ng sarili nitong package name</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Ang mga app na ito ay may shared permissions sa app na ito at magkaiba ang signature: %s. Ang ilan ay hindi maaaring i-uninstall mula rito, kaya i-patch ang app na ito gamit ang sarili nitong package name</string>
     <string name="installer_confirm_notification_title">Kumpirmahin ang pag-install</string>
     <string name="installer_confirm_notification_text">I-tap para tapusin ang pag-install ng na-patch na app</string>
     <string name="installer_external_launched">Binubuksan ang %s…</string>
@@ -1241,7 +1269,7 @@ Mga Detalye: %2$s"</string>
     <string name="settings_system_apks_delete_all_confirm">Permanenteng buburahin nito ang mga naka-save na APK file na ipinapakita dito</string>
     <string name="settings_system_apks_delete_selected_title">Burahin ang mga napiling APK?</string>
     <string name="settings_system_apks_delete_selected_confirm">Permanenteng buburahin nito ang mga napiling APK file</string>
-    <string name="settings_system_apks_deleted_all">Matagumpay na nabura ang mga APK</string>
+    <string name="settings_system_apks_deleted_all">Nabura ang mga APK</string>
     <string name="settings_system_apks_delete_failed">Hindi matanggal ang ilang APK file</string>
     <string name="settings_system_apks_export_zip_success">Na-export ang mga napiling APK</string>
     <string name="settings_system_apks_export_zip_failed">Nabigo ang pag-export ng mga napiling APK</string>
@@ -1264,8 +1292,8 @@ Mga Detalye: %2$s"</string>
     <string name="settings_system_storage_temporary_title">Mga pansamantalang file</string>
     <string name="settings_system_storage_temporary_description">Mga working file na ginawa habang nagpe-patch</string>
     <string name="settings_system_storage_clear_all">I-clear ang lahat ng cache</string>
-    <string name="settings_system_storage_clear_all_description">Nililinis ang lahat ng puwedeng mabawi na espasyo ng cache nang sabay-sabay</string>
-    <string name="settings_system_storage_clear_all_confirm">Ito ay magcle-clear ng mga na-cache na tugon ng network, mga kopya ng installer na naka-stage, at mga pansamantalang file. Ang orihinal at na-patch na mga APK ay mananatili</string>
+    <string name="settings_system_storage_clear_all_description">Lahat ng cache na nakalista sa itaas</string>
+    <string name="settings_system_storage_clear_all_confirm">Lahat ng cache sa itaas ay buburahin. Mananatili ang mga orihinal at patched na APK</string>
     <string name="settings_system_storage_cleared">Napalaya ang %s</string>
     <string name="settings_system_storage_patch_running_warning">Isinasagawa ang patch at ginagamit ang mga file na ito. Kung lilinisin ngayon, mabibigo ito</string>
     <string name="settings_system_storage_clear_anyway">Linisin pa rin</string>
@@ -1273,14 +1301,14 @@ Mga Detalye: %2$s"</string>
     <string name="settings_system_storage_open_app_info_title">Buksan ang storage ng Android app</string>
     <string name="settings_system_storage_open_app_info_description">Pamahalaan o i-clear ang lahat ng data ng Morphe sa pamamagitan ng mga setting ng system</string>
     <string name="settings_system_save_original_apks_title">Panatilihin ang orihinal na mga APK</string>
-    <string name="settings_system_save_original_apks_description">I-save ang pre-patch na APK upang magamit muli para sa pag-patch nang hindi na kailangang piliin muli ang file</string>
+    <string name="settings_system_save_original_apks_description">Gamiting muli ang orihinal na APK kapag nag-papatch muli, nang hindi na kailangang piliin ang file muli</string>
     <string name="settings_system_save_patched_apks_title">Panatilihin ang mga naka-patch na APK</string>
-    <string name="settings_system_save_patched_apks_description">I-save ang kopya ng naka-patch na APK para sa ibang pagkakataon na i-export o i-reinstall mula sa manager</string>
+    <string name="settings_system_save_patched_apks_description">Magtabi ng kopya para i-export o i-reinstall sa huli</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">Na-patch na mga APK</string>
     <string name="settings_system_patched_apks_empty">Wala pang naka-patch na APK</string>
     <string name="settings_system_patched_apks_delete_title">Burahin ang naka-patch na APK?</string>
-    <string name="settings_system_patched_apks_deleted">Matagumpay na nabura ang naka-patch na APK</string>
+    <string name="settings_system_patched_apks_deleted">Naka-patch na APK ay binura</string>
     <string name="settings_system_patched_apks_delete_all_title">Burahin ang lahat ng naka-patch na APK?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">Mga orihinal na APK</string>

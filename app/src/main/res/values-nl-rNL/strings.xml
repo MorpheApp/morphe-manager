@@ -9,6 +9,8 @@
     <string name="home_app_status_newer_patches">Nieuwe patches</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
+    <!-- Named beside the other marks when one app has a build for a phone and for another device -->
+    <string name="form_factor_mobile">Telefoon</string>
     <string name="form_factor_automotive">Auto</string>
     <string name="home_no_patches_available">Geen patches beschikbaar</string>
     <string name="home_app_hide_title">Deze app verbergen?</string>
@@ -56,7 +58,8 @@
     <string name="home_held_back_subtitle">Dit is overgeslagen zodat de app kon starten. Tik om te bekijken</string>
     <string name="home_source_updates_title">Patch-updates beschikbaar</string>
     <string name="home_source_updates_subtitle">Tik om ze te downloaden</string>
-    <string name="home_repatch_available_subtitle">Tik om ze allemaal in de wachtrij te zetten</string>
+    <string name="home_repatch_available_subtitle">Nieuwe patches of app-versies</string>
+    <string name="home_repatch_available_add_subtitle">Tik om toe te voegen aan de wachtrij</string>
     <string name="home_update_error">Update mislukt</string>
     <string name="home_update_error_subtitle">Er is iets misgegaan tijdens het bijwerken van bronnen</string>
     <string name="home_updating_sources">Bronnen worden bijgewerkt…</string>
@@ -294,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Kon de handtekening van de geïnstalleerde app niet verifiëren, dus deze is mogelijk al gepatcht</string>
     <string name="home_unverified">Ongeverifieerd</string>
     <string name="home_install_verification_pending">Installatie controleren…</string>
-    <string name="home_app_info_install_unverified">Morphe kan niet bevestigen dat de geïnstalleerde app de build is die is gepatcht. Patch deze opnieuw of installeer deze opnieuw vanuit de opgeslagen APK om de acties te herstellen</string>
+    <string name="home_app_info_install_unverified">Morphe kan niet bevestigen dat dit de build is die is gepatcht. Patch deze opnieuw of installeer de opgeslagen APK opnieuw om de acties terug te brengen</string>
     <string name="home_app_info_no_saved_apk">Er is geen APK opgeslagen. Om de patch uit te voeren, moet u het APK opnieuw selecteren</string>
     <string name="home_version_requires_android">Vereist Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Niet ondersteund voor dit apparaat</string>
@@ -359,6 +362,10 @@ Kies waar de APK vandaan moet worden gehaald"</string>
     <string name="expert_mode_recommended">Aanbevolen patches</string>
     <string name="expert_mode_reset_to_default_done">Aanbevolen patches toegepast</string>
     <string name="expert_mode_selected_count">%1$s van %2$s geselecteerd</string>
+    <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
+    <string name="expert_mode_form_factor">Voor de %s-build</string>
+    <!-- The same for the phone build, named as a common noun rather than by its mark -->
+    <string name="expert_mode_form_factor_mobile">Voor de telefoonbuild</string>
     <string name="expert_mode_saved_selection">Opgeslagen selectie</string>
     <string name="expert_mode_restore_saved_done">Opgeslagen selectie hersteld</string>
     <string name="expert_mode_copy_from_bundle_no_patches">Geen bijpassende patches in deze bundel</string>
@@ -377,6 +384,11 @@ Kies waar de APK vandaan moet worden gehaald"</string>
     <string name="home_invalid_signature_title">Onbevestigd APK</string>
     <string name="home_invalid_signature_message">Het APK-bestand dat u hebt geselecteerd voor &lt;b&gt;%s&lt;/b&gt; komt niet overeen met het verwachte ondertekeningscertificaat. Het kan gewijzigd zijn of afkomstig zijn van een onbetrouwbare bron</string>
     <string name="home_invalid_signature_badge">Dit APK-bestand is mogelijk niet het origineel</string>
+    <string name="home_invalid_signature_broken_message">De APK die u hebt geselecteerd voor &lt;b&gt;%s&lt;/b&gt; is niet geslaagd voor de handtekeningcontrole. Deze is waarschijnlijk beschadigd of nog niet volledig gedownload, download hem dus opnieuw of kies een ander bestand</string>
+    <string name="home_invalid_signature_broken_badge">Deze APK is mogelijk beschadigd of onvolledig</string>
+    <string name="home_invalid_signature_expected">Verwacht certificaat</string>
+    <string name="home_invalid_signature_actual">Certificaat van de APK</string>
+    <string name="home_invalid_signature_none">Geen geldige handtekening</string>
     <string name="home_split_apk_warning_title">Gesplitst APK gedetecteerd</string>
     <string name="home_split_apk_warning_message">"Dit bestand is een APK-bundel
 (&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;).
@@ -484,7 +496,8 @@ Voor de beste resultaten beveelt deze app aan om een &lt;b&gt;volledig APK&lt;/b
     <string name="batch_patch_preparing_next">De volgende app wordt voorbereid…</string>
     <string name="batch_patch_progress_counter">Patchen van %1$s van %2$s</string>
     <string name="batch_patch_summary">%1$s gepatcht, %2$s mislukt, %3$s overgeslagen</string>
-    <string name="batch_patch_saved_hint">De gepatchte apps zijn opgeslagen. Installeer ze nu, of later vanuit de lijst met gepatchte APK\'s in de instellingen</string>
+    <string name="batch_patch_saved_hint">Gepatchte APK\'s zijn opgeslagen. Installeer ze nu of later vanaf het startscherm</string>
+    <string name="batch_patch_not_kept_hint">Gepatchte APK\'s worden niet bewaard. Installeer of exporteer ze voordat u dit scherm sluit</string>
     <string name="batch_patch_multiple_sources">Sommige apps combineren patches uit meer dan één bron, wat conflicten kan veroorzaken</string>
     <string name="batch_patch_needs_apk">Geen APK beschikbaar, voeg een bestand toe</string>
     <string name="batch_patch_wrong_package">Het bijgevoegde bestand behoort tot %s</string>
@@ -499,22 +512,26 @@ Voor de beste resultaten beveelt deze app aan om een &lt;b&gt;volledig APK&lt;/b
     <string name="batch_patch_apk_selected">APK geselecteerd</string>
     <string name="batch_patch_auto_download_stopped">Automatische APK-downloads zijn gestopt</string>
     <string name="batch_patch_auto_download_stop">Downloads stoppen</string>
-    <string name="batch_patch_auto_download_kept">De gedownloade APK kon niet worden gebruikt, dus de vorige is behouden</string>
+    <string name="batch_patch_auto_download_kept">De APK die is gedownload voor %s kon niet worden gebruikt, dus de vorige wordt bewaard</string>
+    <string name="batch_patch_auto_skip_unverifiable">Niet automatisch gedownload, aangezien een gedownloade APK niet kan worden gecontroleerd op de handtekening van de app</string>
+    <string name="batch_patch_auto_skip_ignored">Niet automatisch gedownload, aangezien deze versie wordt genegeerd</string>
+    <string name="batch_patch_auto_skip_stock_newer">Niet automatisch gedownload, aangezien een mount de stock-app in de ondersteunde versie nodig heeft en de geïnstalleerde versie nieuwer is</string>
+    <string name="batch_patch_auto_skip_install_newer">Niet automatisch gedownload, aangezien de gepatchte app op dit apparaat nieuwer is en Android geen oudere versie eroverheen kan installeren</string>
     <string name="batch_patch_edit_patches">Patches kiezen</string>
     <string name="batch_patch_state_no_apk">Geen APK</string>
     <string name="batch_patch_state_no_patches">Geen patches</string>
     <string name="batch_patch_state_no_selection">Niets geselecteerd</string>
     <string name="batch_patch_no_selection">Geen van de beschikbare patches is geselecteerd</string>
     <string name="batch_patch_policy_install">Installeren na afronding</string>
-    <string name="batch_patch_policy_install_description">Installeert elke gepatchte app direct na het afronden van de wachtrij. Uitgeschakeld bewaart de APK\'s voor later</string>
+    <string name="batch_patch_policy_install_description">Installeert elke gepatchte app zodra de wachtrij is voltooid. Uit laat de APK\'s op dit scherm staan</string>
     <string name="batch_patch_policy_mount">Koppelen wanneer voltooid</string>
-    <string name="batch_patch_policy_mount_description">Koppelt elke gepatchte app zodra de wachtrij is voltooid. Uitgeschakeld bewaart de APK\'s voor later</string>
+    <string name="batch_patch_policy_mount_description">Koppelt elke gepatchte app zodra de wachtrij is voltooid. Uit laat de APK\'s op dit scherm staan</string>
     <string name="batch_patch_policy_install_mount">Installeren of koppelen wanneer voltooid</string>
-    <string name="batch_patch_policy_install_mount_description">Installeert of koppelt elke gepatchte app zodra de wachtrij is voltooid. Uit bewaart de APK\'s voor later</string>
+    <string name="batch_patch_policy_install_mount_description">Installeert of koppelt elke gepatchte app zodra de wachtrij is voltooid. Uit laat de APK\'s op dit scherm</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">Start</string>
     <string name="batch_patch_stop_title">Batch patchen stoppen?</string>
-    <string name="batch_patch_stop_description">De app die momenteel wordt gepatcht en alle nog in de wachtrij staande taken worden geannuleerd</string>
+    <string name="batch_patch_stop_description">De huidige app en de rest van de wachtrij worden geannuleerd</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">Alles installeren</string>
     <string name="batch_patch_install_failed">Installatie mislukt</string>
@@ -525,7 +542,7 @@ Voor de beste resultaten beveelt deze app aan om een &lt;b&gt;volledig APK&lt;/b
     <string name="batch_queue_clear_title">Wachtrij wissen?</string>
     <string name="batch_queue_clear_description">Alle apps worden uit de wachtrij verwijderd</string>
     <string name="batch_queue_keep_title">Wachtrij behouden?</string>
-    <string name="batch_queue_keep_description">De apps in de wachtrij wachten op het startscherm om later te worden gestart</string>
+    <string name="batch_queue_keep_description">De wachtrij wacht op het startscherm tot u deze start</string>
     <string name="batch_queue_keep">Behouden</string>
     <string name="shortcut_repatch_short">Opnieuw patchen</string>
     <string name="shortcut_repatch_long">Oude apps opnieuw patchen</string>
@@ -555,15 +572,15 @@ Voor de beste resultaten beveelt deze app aan om een &lt;b&gt;volledig APK&lt;/b
     <string name="home_app_info_install_type_root_play_store">Root Play Store installeren</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store installeren</string>
     <string name="home_app_info_patch_update_available">Patchupdate beschikbaar</string>
-    <string name="home_app_info_patch_update_available_description">Er is een nieuwere versie van patches beschikbaar. Repatch uw app om de laatste verbeteringen en correcties te krijgen</string>
+    <string name="home_app_info_patch_update_available_description">Er zijn nieuwere patches beschikbaar voor deze versie. Patch deze opnieuw om de nieuwste fixes te krijgen</string>
     <string name="home_app_info_app_update_available">App-update beschikbaar</string>
-    <string name="home_app_info_app_update_available_description">De patchbronnen ondersteunen een nieuwere versie van deze app. Pas de patch opnieuw toe om naar die versie over te stappen.</string>
+    <string name="home_app_info_app_update_available_description">De patchbronnen ondersteunen een nieuwere versie van deze app. Patch deze opnieuw om over te stappen</string>
     <string name="home_app_info_newest_supported_version">Nieuwste ondersteunde versie</string>
     <string name="home_app_info_version_move">Geïnstalleerd %1$s, nieuwste ondersteunde versie %2$s</string>
     <string name="home_app_info_version_restore">Geïnstalleerd %1$s, gepatcht %2$s</string>
     <string name="home_app_info_app_deleted_warning">App is verwijderd</string>
-    <string name="home_app_info_app_deleted_description">Deze app is buiten Morphe verwijderd. Installeer de patch om de functionaliteit te herstellen</string>
-    <string name="home_app_info_not_patched_description">Er is een niet-gepatchte versie van deze app geïnstalleerd. Morphe heeft nog steeds de eerdere patchgegevens.</string>
+    <string name="home_app_info_app_deleted_description">De app staat niet meer op dit apparaat. Patch deze opnieuw om deze terug te brengen</string>
+    <string name="home_app_info_not_patched_description">Een versie zonder patches heeft de versie die Morphe heeft gepatcht vervangen. Patch deze opnieuw om ze terug te brengen</string>
     <string name="home_app_info_mount_replaced_description">Een andere versie heeft de gemounte app vervangen, dus de patch is niet meer van toepassing. Herstellen zet de gepatchte versie terug</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play heeft de gemounte app bijgewerkt, waardoor de patch niet meer van toepassing is. Herstellen zet de gepatchte versie terug. Schakel automatische updates voor de app uit in Google Play om deze gepatcht te houden</string>
     <string name="app_links_title">Ondersteunde weblinks</string>
@@ -658,7 +675,11 @@ Voor de beste resultaten beveelt deze app aan om een &lt;b&gt;volledig APK&lt;/b
     <string name="patcher_split_step_finalizing">Finalisatie van het samengevoegde APK</string>
     <string name="patcher_conflict_title">Pakketconflict</string>
     <string name="patcher_conflict_subtitle">Je moet de bestaande versie verwijderen</string>
+    <string name="patcher_conflict_unremovable_subtitle">De bestaande versie kan hier niet worden verwijderd</string>
+    <string name="patcher_conflict_permissions_subtitle">Andere apps hebben de machtigingen die het declareert</string>
     <string name="patcher_conflict_hint">De aangepaste app gebruikt een ander certificaat dan de geïnstalleerde versie. Door het verwijderen worden alle app-gegevens gewist.</string>
+    <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
+    <string name="patcher_built_for_other_device">Gebouwd voor %s, dus het start hier mogelijk niet. Sla het op om op dat apparaat te installeren</string>
     <string name="patcher_installed_conflict_title">Vereiste deïnstallatie</string>
     <string name="patcher_installed_conflict_body">"Morphe ondertekent gepatchte apps met zijn eigen certificaat, dat verschilt van het origineel. Android vereist dat de bestaande versie wordt verwijderd voordat de gepatchte app kan worden geïnstalleerd.
 
@@ -754,7 +775,7 @@ Deïnstalleren wist alle app-gegevens permanent."</string>
     <string name="plugin_activity_dialog_body">Gebruikersinteractie is vereist om te kunnen doorgaan met deze plugin</string>
     <string name="patcher_process_killed_message">Het systeem heeft de patcher gestopt voordat deze klaar was, meestal om geheugen vrij te maken. Sluit andere apps en probeer opnieuw</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">Morphe werd gesloten voordat het patchen was voltooid, dus er is niets gepatcht. Probeer het opnieuw</string>
+    <string name="patcher_interrupted_message">Morphe werd gesloten voordat het patchen was voltooid. Probeer het opnieuw</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">De patcher is gecrasht voordat deze klaar was. Als dit opnieuw gebeurt, schakel %1$s uit en rapporteer het probleem met het logboek</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -863,14 +884,17 @@ Deïnstalleren wist alle app-gegevens permanent."</string>
     <string name="settings_appearance_translations_info_title">Vertalingen voor sommige talen kunnen ontbreken of onvolledig zijn</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Interfaceschaal</string>
-    <!-- Settings - Appearance Tab - Home Screen Section -->
+    <!-- Settings - Appearance Tab - Screens Section -->
     <string name="settings_appearance_home_screen">Startscherm</string>
+    <string name="settings_appearance_screens">Schermen</string>
     <string name="settings_appearance_greeting_phrases">Begroetingszinnen</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Toont een begroetingsbericht</string>
     <string name="settings_appearance_repatch_notice">Melding over opnieuw patchen</string>
-    <string name="settings_appearance_repatch_notice_description">Toont een banner wanneer gepatchte apps opnieuw kunnen worden gepatcht</string>
+    <string name="settings_appearance_repatch_notice_description">Toont een banner wanneer gepatchte apps kunnen worden bijgewerkt</string>
     <string name="settings_appearance_more_apps_card">Kaart Meer apps</string>
     <string name="settings_appearance_more_apps_card_description">Toont een kaart onder de apps die leidt naar community-patches</string>
+    <string name="settings_appearance_games_button">Games-knop</string>
+    <string name="settings_appearance_games_button_description">Toont een knop naar de mini-games tijdens het patchen en op het resultaat</string>
     <string name="settings_appearance_app_card_colors">Kaartkleuren</string>
     <string name="settings_appearance_app_card_colors_default">Standaard</string>
     <string name="settings_appearance_app_card_colors_default_description">Geef elke app en bron een eigen kleur</string>
@@ -1095,6 +1119,10 @@ De afbeeldingsafmetingen moeten als volgt zijn:
     <string name="installer_action_open_shizuku">Shizuku openen</string>
     <string name="installer_hint_generic">De installatie is mislukt. Probeer het opnieuw of schakel over naar een ander installatieprogramma</string>
     <string name="installer_hint_conflict">Een andere app met hetzelfde pakketnaam is al geïnstalleerd. Verwijder deze voordat u doorgaat</string>
+    <string name="installer_hint_conflict_system">Een systeem-app met deze pakketnaam is geïnstalleerd, en systeem-apps kunnen niet worden verwijderd. Patch het onder een eigen pakketnaam, of mount het met root</string>
+    <string name="installer_hint_conflict_elsewhere">Een anders ondertekende kopie van deze app is geïnstalleerd in een ander profiel, zoals een werkprofiel of privéruimte. Het kan ook een app zijn die is verwijderd terwijl de gegevens zijn behouden. Verwijder die kopie om door te gaan</string>
+    <string name="installer_hint_conflict_permissions">Deze apps delen machtigingen met deze app en zijn anders ondertekend: %s. Verwijder ze, of patch deze app onder een eigen pakketnaam</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Deze apps delen machtigingen met deze app en zijn anders ondertekend: %s. Sommige kunnen hier niet worden verwijderd, patch deze app dus onder een eigen pakketnaam</string>
     <string name="installer_confirm_notification_title">Bevestig de installatie</string>
     <string name="installer_confirm_notification_text">Tik om de installatie van de gepatchte app te voltooien</string>
     <string name="installer_external_launched">%s wordt geopend…</string>
@@ -1241,7 +1269,7 @@ Details: %2$s"</string>
     <string name="settings_system_apks_delete_all_confirm">Dit verwijdert de opgeslagen APK-bestanden die hier worden weergegeven permanent.</string>
     <string name="settings_system_apks_delete_selected_title">Geselecteerde APK\'s verwijderen?</string>
     <string name="settings_system_apks_delete_selected_confirm">Dit verwijdert de geselecteerde APK-bestanden permanent.</string>
-    <string name="settings_system_apks_deleted_all">APK\'s zijn succesvol verwijderd.</string>
+    <string name="settings_system_apks_deleted_all">APK\'s verwijderd</string>
     <string name="settings_system_apks_delete_failed">Sommige APK-bestanden konden niet worden verwijderd</string>
     <string name="settings_system_apks_export_zip_success">Geselecteerde APK\'s geëxporteerd</string>
     <string name="settings_system_apks_export_zip_failed">Kon geselecteerde APK\'s niet exporteren</string>
@@ -1264,8 +1292,8 @@ Details: %2$s"</string>
     <string name="settings_system_storage_temporary_title">Tijdelijke bestanden</string>
     <string name="settings_system_storage_temporary_description">Werkbestanden die tijdens het patchen zijn gemaakt</string>
     <string name="settings_system_storage_clear_all">Alle caches wissen</string>
-    <string name="settings_system_storage_clear_all_description">Maakt alle terugwinbare cache ruimte in één keer vrij</string>
-    <string name="settings_system_storage_clear_all_confirm">Hiermee worden gecachte netwerkantwoorden, staged installatiekopieën en tijdelijke bestanden gewist. Originele en gepatchte APK\'s worden bewaard</string>
+    <string name="settings_system_storage_clear_all_description">Elke hierboven vermelde cache</string>
+    <string name="settings_system_storage_clear_all_confirm">Alle bovenstaande caches worden gewist. Originele en gepatchte APK\'s worden bewaard</string>
     <string name="settings_system_storage_cleared">%s vrijgemaakt</string>
     <string name="settings_system_storage_patch_running_warning">Er wordt een patch uitgevoerd en deze bestanden gebruikt. Het nu wissen zal de bewerking laten mislukken</string>
     <string name="settings_system_storage_clear_anyway">Toch wissen</string>
@@ -1273,9 +1301,9 @@ Details: %2$s"</string>
     <string name="settings_system_storage_open_app_info_title">Open Android-app opslag</string>
     <string name="settings_system_storage_open_app_info_description">Beheer of wis alle Morphe-gegevens via de systeeminstellingen</string>
     <string name="settings_system_save_original_apks_title">Bewaar originele APK\'s</string>
-    <string name="settings_system_save_original_apks_description">Bewaar de APK vóór het patchen, zodat deze opnieuw kan worden gebruikt voor het opnieuw patchen zonder het bestand opnieuw te selecteren</string>
+    <string name="settings_system_save_original_apks_description">Hergebruik de originele APK bij het opnieuw patchen, zonder het bestand opnieuw te selecteren</string>
     <string name="settings_system_save_patched_apks_title">Bewaar gepatchte APK\'s</string>
-    <string name="settings_system_save_patched_apks_description">Bewaar een kopie van de gepatchte APK voor later exporteren of opnieuw installeren vanuit de manager</string>
+    <string name="settings_system_save_patched_apks_description">Bewaar een kopie om later te exporteren of opnieuw te installeren</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">Gepatchte APK\'s</string>
     <string name="settings_system_patched_apks_empty">Nog geen gepatchte APK\'s opgeslagen</string>

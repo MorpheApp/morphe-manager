@@ -9,6 +9,8 @@
     <string name="home_app_status_newer_patches">ახალი პატჩები</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">ტელევიზორი</string>
+    <!-- Named beside the other marks when one app has a build for a phone and for another device -->
+    <string name="form_factor_mobile">ტელეფონი</string>
     <string name="form_factor_automotive">ავტომობილი</string>
     <string name="home_no_patches_available">პატჩები ხელმისაწვდომი არ არის</string>
     <string name="home_app_hide_title">ამის დამალვა?</string>
@@ -56,7 +58,8 @@
     <string name="home_held_back_subtitle">ის გამოტოვდა, რათა აპლიკაცია შეძლებოდა ჩართვა. გადახედვისთვის დააჭირეთ</string>
     <string name="home_source_updates_title">პატჩის განახლებები ხელმისაწვდომია</string>
     <string name="home_source_updates_subtitle">დააჭირეთ მათ გადმოსაწერად</string>
-    <string name="home_repatch_available_subtitle">დააჭირეთ ყველას რიგში დასაყენებლად</string>
+    <string name="home_repatch_available_subtitle">ახალი პატჩები ან აპლიკაციის ვერსიები</string>
+    <string name="home_repatch_available_add_subtitle">დააკლიკეთ რიგში დასამატებლად</string>
     <string name="home_update_error">განახლება ვერ მოხერხდა</string>
     <string name="home_update_error_subtitle">წყაროების განახლებისას მოხდა შეცდომა</string>
     <string name="home_updating_sources">წყაროების განახლება…</string>
@@ -294,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">ინსტალირებული აპლიკაციის ხელმოწერის ვერიფიკაცია ვერ მოხერხდა, ამიტომ ის შესაძლოა უკვე იყოს პატჩირებული</string>
     <string name="home_unverified">დაუდასტურებელი</string>
     <string name="home_install_verification_pending">ინსტალაციის შემოწმება...</string>
-    <string name="home_app_info_install_unverified">Morphe ვერ ადასტურებს, რომ ინსტალირებული აპლიკაცია არის სწორედ ის ვერსია, რომელიც მან დაპატჩა. ხელახლა დააპატჩეთ ან დააინსტალირეთ ის შენახული APK-დან ფუნქციების აღსადგენად</string>
+    <string name="home_app_info_install_unverified">Morphe ვერ ადასტურებს, რომ ეს არის ის ვერსია, რომელიც მან დაპატჩა. დააპატჩეთ იგი ხელახლა ან გადააინსტალირეთ შენახული APK, რათა აღადგინოთ მისი ფუნქციები</string>
     <string name="home_app_info_no_saved_apk">შენახული APK არ არის. პატჩინგისთვის დაგჭირდებათ APK ფაილის ხელახლა არჩევა</string>
     <string name="home_version_requires_android">საჭიროა Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">ამ მოწყობილობაზე არ არის მხარდაჭერილი</string>
@@ -359,6 +362,10 @@
     <string name="expert_mode_recommended">რეკომენდებული პატჩები</string>
     <string name="expert_mode_reset_to_default_done">გამოყენებულია რეკომენდებული პატჩები</string>
     <string name="expert_mode_selected_count">%1$s შერჩეულია %2$s-დან</string>
+    <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
+    <string name="expert_mode_form_factor">%s ბილდისთვის</string>
+    <!-- The same for the phone build, named as a common noun rather than by its mark -->
+    <string name="expert_mode_form_factor_mobile">ტელეფონის ბილდისთვის</string>
     <string name="expert_mode_saved_selection">შენახული არჩევანი</string>
     <string name="expert_mode_restore_saved_done">აღდგენილია შენახული არჩევანი</string>
     <string name="expert_mode_copy_from_bundle_no_patches">ამ ბანდელში შესაბამისი პატჩები არ მოიპოვება</string>
@@ -377,6 +384,11 @@
     <string name="home_invalid_signature_title">უვერიფიცირებელი APK</string>
     <string name="home_invalid_signature_message">&lt;b&gt;%s&lt;/b&gt;-ისთვის არჩეული APK არ შეესაბამება მოსალოდნელ ხელმოწერის სერტიფიკატს. შესაძლოა იგი იყოს შეცვლილი ან მოდიფიცირებული არასანდო წყაროდან</string>
     <string name="home_invalid_signature_badge">ეს APK შესაძლოა არ იყოს ორიგინალი</string>
+    <string name="home_invalid_signature_broken_message">&lt;b&gt;%s&lt;/b&gt;თვის თქვენ მიერ არჩეულ APK-ს ხელმოწერის შემოწმება ვერ მოხერხდა. ის სავარაუდოდ დაზიანებულია ან ჯერ კიდევ არ არის სრულად ჩამოტვირთული, ამიტომ ჩამოტვირთეთ ის ხელახლა ან აირჩიეთ სხვა ფაილი</string>
+    <string name="home_invalid_signature_broken_badge">ეს APK შესაძლოა იყოს დაზიანებული ან არასრული</string>
+    <string name="home_invalid_signature_expected">მოსალოდნელი სერტიფიკატი</string>
+    <string name="home_invalid_signature_actual">APK-ს სერტიფიკატი</string>
+    <string name="home_invalid_signature_none">ვალიდური ხელმოწერა არ მოიძებნა</string>
     <string name="home_split_apk_warning_title">აღმოჩენილია Split APK</string>
     <string name="home_split_apk_warning_message">"ეს ფაილი არის APK ბანდლი
 (&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;).
@@ -484,7 +496,8 @@
     <string name="batch_patch_preparing_next">შემდეგი აპლიკაციის მომზადება…</string>
     <string name="batch_patch_progress_counter">პატჩირება %1$s %2$s-დან</string>
     <string name="batch_patch_summary">%1$s პატჩირებული, %2$s ჩავარდნილი, %3$s გამოტოვებული</string>
-    <string name="batch_patch_saved_hint">პატჩირებული აპლიკაციები შენახულია. დააინსტალირეთ ისინი ახლავე, ან მოგვიანებით პარამეტრებში, პატჩირებული APK-ების სიიდან</string>
+    <string name="batch_patch_saved_hint">შესწორებული APK-ები შენახულია. დააინსტალირეთ ისინი ახლა ან მოგვიანებით მთავარი ეკრანიდან</string>
+    <string name="batch_patch_not_kept_hint">შესწორებული APK-ები არ ინახება. დააინსტალირეთ ან მოახდინეთ მათი ექსპორტი ამ ეკრანის დახურვამდე</string>
     <string name="batch_patch_multiple_sources">ზოგიერთი აპლიკაცია აერთიანებს პატჩებს რამდენიმე წყაროსგან, რასაც შესაძლოა კონფლიქტები გამოიწვიოს</string>
     <string name="batch_patch_needs_apk">APK არ არის ხელმისაწვდომი, მიაბით ფაილი</string>
     <string name="batch_patch_wrong_package">მიბმული ფაილი ეკუთვნის %s-ს</string>
@@ -499,22 +512,26 @@
     <string name="batch_patch_apk_selected">APK არჩეულია</string>
     <string name="batch_patch_auto_download_stopped">APK-ის ავტომატური ჩამოტვირთვები შეჩერდა</string>
     <string name="batch_patch_auto_download_stop">ჩამოტვირთვების შეჩერება</string>
-    <string name="batch_patch_auto_download_kept">ჩამოტვირთული APK-ის გამოყენება ვერ მოხერხდა, ამიტომ შენახულია წინა ვერსია</string>
+    <string name="batch_patch_auto_download_kept">%s-ისთვის გადმოწერილი APK-ის გამოყენება ვერ მოხერხდა, ამიტომ შენარჩუნებულია წინა ვერსია</string>
+    <string name="batch_patch_auto_skip_unverifiable">ავტომატურად არ ჩაიტვირთა, რადგან ჩამოტვირთული APK-ის შემოწმება არ არის შესაძლებელი აპლიკაციის ხელმოწერასთან შედარებით</string>
+    <string name="batch_patch_auto_skip_ignored">ავტომატურად არ ჩაიტვირთა, რადგან ეს ვერსია იგნორირებულია</string>
+    <string name="batch_patch_auto_skip_stock_newer">ავტომატურად არ ჩაიტვირთა, რადგან mount-ისთვის საჭიროა ორიგინალი აპლიკაცია მხარდაჭერილ ვერსიაში, ხოლო დაინსტალირებული ვერსია უფრო ახალია</string>
+    <string name="batch_patch_auto_skip_install_newer">ავტომატურად არ ჩაიტვირთა, რადგან ამ მოწყობილობაზე დაინსტალირებული პატჩირებული აპლიკაცია უფრო ახალია და Android-ს არ შეუძლია მასზე ძველი ვერსიის დაინსტალირება</string>
     <string name="batch_patch_edit_patches">აირჩიეთ პატჩები</string>
     <string name="batch_patch_state_no_apk">APK არ არის</string>
     <string name="batch_patch_state_no_patches">პატჩები არ არის</string>
     <string name="batch_patch_state_no_selection">არაფერი არ არის არჩეული</string>
     <string name="batch_patch_no_selection">არცერთი ხელმისაწვდომი პატჩი არ არის არჩეული</string>
     <string name="batch_patch_policy_install">დააინსტალირეთ დასრულების შემდეგ</string>
-    <string name="batch_patch_policy_install_description">ინსტალირებს ყველა პატჩირებულ აპლიკაციას რიგის დასრულებისთანავე. გამორთვრის შემთხვევაში APK ფაილები შენახული იქნება მოგვიანებით გამოყენებისთვის</string>
+    <string name="batch_patch_policy_install_description">ინსტალირებს ყველა პატჩირებულ აპლიკაციას რიგის დასრულების შემდეგ. გამორთვის შემთხვევაში APK-ები დარჩება ამ ეკრანზე</string>
     <string name="batch_patch_policy_mount">დამონტაჟება დასრულების შემდეგ</string>
-    <string name="batch_patch_policy_mount_description">ამონტაჟებს ყველა პატჩირებულ აპლიკაციას რიგის დასრულების შემდეგ. გამორთვის შემთხვევაში APK-ები შეინახება მოგვიანებით გამოყენებისთვის</string>
+    <string name="batch_patch_policy_mount_description">ამონტაჟებს ყველა პატჩირებულ აპლიკაციას რიგის დასრულების შემდეგ. გამორთვის შემთხვევაში APK-ები რჩება ამ ეკრანზე</string>
     <string name="batch_patch_policy_install_mount">ინსტალაცია ან დამონტაჟება დასრულების შემდეგ</string>
-    <string name="batch_patch_policy_install_mount_description">ინსტალირებს ან ამონტაჟებს ყველა პატჩირებულ აპლიკაციას რიგის დასრულების შემდეგ. გამორთვის შემთხვევაში APK-ები შეინახება მოგვიანებით გამოყენებისთვის</string>
+    <string name="batch_patch_policy_install_mount_description">ინსტალირებს ან ამონტაჟებს ყველა პატჩირებულ აპლიკაციას რიგის დასრულების შემდეგ. გამორთვის შემთხვევაში APK-ები დარჩება ამ ეკრანზე</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">დაწყება</string>
     <string name="batch_patch_stop_title">გააჩეროთ მასიური პატჩინგი?</string>
-    <string name="batch_patch_stop_description">აპლიკაცია, რომელიც ამჟამად პატჩდება და ყველაფერი, რაც ჯერ კიდევ რიგშია, გაუქმდება</string>
+    <string name="batch_patch_stop_description">მიმდინარე აპლიკაცია და რიგის დანარჩენი ნაწილი გაუქმდება</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">ყველას ინსტალირება</string>
     <string name="batch_patch_install_failed">ინსტალირება ჩაიშალა</string>
@@ -525,7 +542,7 @@
     <string name="batch_queue_clear_title">გსურთ რიგის გასუფთავება?</string>
     <string name="batch_queue_clear_description">ყველა აპლიკაცია ამოიშლება რიგიდან</string>
     <string name="batch_queue_keep_title">შეინახოთ რიგი?</string>
-    <string name="batch_queue_keep_description">რიგში ჩადგმული აპლიკაციები დაელოდებიან მთავარ ეკრანზე მოგვიანებით გაშვებას</string>
+    <string name="batch_queue_keep_description">რიგი ელოდება მთავარ ეკრანზე, სანამ მას გა uruchebთ</string>
     <string name="batch_queue_keep">შენახვა</string>
     <string name="shortcut_repatch_short">გადაპატჩვა</string>
     <string name="shortcut_repatch_long">მოძველებული აპლიკაციების გადაპატჩვა</string>
@@ -555,15 +572,15 @@
     <string name="home_app_info_install_type_root_play_store">Root Play Store ინსტალაცია</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store-ის ინსტალაცია</string>
     <string name="home_app_info_patch_update_available">პატჩის განახლება ხელმისაწვდომია</string>
-    <string name="home_app_info_patch_update_available_description">პატჩების უფრო ახალი ვერსია ხელმისაწვდომია. ხელახლა დააპატჩეთ თქვენი აპლიკაცია უახლესი გაუმჯობესებებისა და შესწორებების მისაღებად</string>
+    <string name="home_app_info_patch_update_available_description">ამ ვერსიისთვის ხელმისაწვდომია უფრო ახალი პატჩები. დააპატჩეთ იგი ხელახლა ბოლო შესწორებების მისაღებად</string>
     <string name="home_app_info_app_update_available">აპლიკაციის განახლება ხელმისაწვდომია</string>
-    <string name="home_app_info_app_update_available_description">პატჩის წყაროები ამ აპლიკაციის უფრო ახალ ვერსიას უჭერენ მხარს. დააპატჩეთ ხელახლა ამ ვერსიაზე გადასასვლელად</string>
+    <string name="home_app_info_app_update_available_description">პატჩის წყაროები ამ აპლიკაციის უფრო ახალ ვერსიას უჭერენ მხარს. გადასასვლელად დააპატჩეთ იგი ხელახლა</string>
     <string name="home_app_info_newest_supported_version">უახლესი მხარდაჭერილი</string>
     <string name="home_app_info_version_move">ინსტალირებულია %1$s, უახლესი მხარდაჭერილი %2$s</string>
     <string name="home_app_info_version_restore">ინსტალირებულია %1$s, პატჩირებულია %2$s</string>
     <string name="home_app_info_app_deleted_warning">აპლიკაცია წაიშალა</string>
-    <string name="home_app_info_app_deleted_description">ეს აპლიკაცია წაიშალა Morphe-ს გარეთ. ფუნქციონალის აღსადგენად, ხელახლა დააპაჩეთ იგი</string>
-    <string name="home_app_info_not_patched_description">აპლიკაციის დაუპატჩებელი ვერსიაა ინსტალირებული. Morphe-ს კვლავ აქვს მისი წინა პატჩის ჩანაწერი</string>
+    <string name="home_app_info_app_deleted_description">აპლიკაცია აღარ არის ამ მოწყობილობაზე. მისი აღსადგენად დააპატჩეთ იგი ხელახლა</string>
+    <string name="home_app_info_not_patched_description">პატჩების გარეშე ვერსიამ ჩაანაცვლა ის ვერსია, რომელიც Morphe-მა დაპატჩა. მათი აღსადგენად დააპატჩეთ იგი ხელახლა</string>
     <string name="home_app_info_mount_replaced_description">სამონტაჟო აპლიკაცია სხვა ვერსიამ ჩაანაცვლა, ამიტომ პატჩი აღარ მოქმედებს. აღდგენა დააბრუნებს პატჩირებულ ვერსიას</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play-მ განაახლა დაინსტალირებული აპლიკაცია, ამიტომ პატჩი აღარ მოქმედებს. აღდგენა დააბრუნებს პატჩირებულ ვერსიას. რათა აპლიკაცია დარჩეს პატჩირებული, გამორთეთ მისი ავტომატური განახლება Google Play-ში</string>
     <string name="app_links_title">მხარდაჭერილი ვებ-ბმულები</string>
@@ -658,7 +675,11 @@
     <string name="patcher_split_step_finalizing">გაერთიანებული APK-ს დასრულება</string>
     <string name="patcher_conflict_title">პაკეტების კონფლიქტი</string>
     <string name="patcher_conflict_subtitle">თქვენ უნდა წაშალოთ არსებული ვერსია</string>
+    <string name="patcher_conflict_unremovable_subtitle">არსებული ვერსიის წაშლა აქედან შეუძლებელია</string>
+    <string name="patcher_conflict_permissions_subtitle">სხვა აპლიკაციებს გააჩნიათ მისი დეკლარირებული ნებართვები</string>
     <string name="patcher_conflict_hint">პატჩირებული აპლიკაცია იყენებს განსხვავებულ სერტიფიკატს, ვიდრე დაინსტალირებული ვერსია. დეინსტალაცია წაშლის აპლიკაციის ყველა მონაცემს</string>
+    <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
+    <string name="patcher_built_for_other_device">შექმნილია %s-ისთვის, ამიტომ შესაძლოა აქ არ ჩაირთოს. შეინახეთ ამ მოწყობილობაზე დასაინსტალირებლად</string>
     <string name="patcher_installed_conflict_title">საჭიროა დეინსტალაცია</string>
     <string name="patcher_installed_conflict_body">"Morphe პატჩირებულ აპლიკაციებს თავისი სერტიფიკატით ხელმოწერს, რომელიც განსხვავდება ორიგინალისგან. Android მოითხოვს არსებული ვერსიის წაშლას, სანამ პატჩირებული აპლიკაცია დაინსტალირდება.
 
@@ -754,7 +775,7 @@
     <string name="plugin_activity_dialog_body">ამ პლაგინის გამოსაყენებლად საჭიროა მომხმარებლის ინტერაქცია</string>
     <string name="patcher_process_killed_message">სისტემამ შეაჩერა პატჩერის მუშაობა დასრულებამდე, როგორც წესი, მეხსიერების გასათავისუფლებლად. დახურეთ სხვა აპლიკაციები და სცადეთ ხელახლა</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">Morphe დაიხურა პატჩინგის დასრულებამდე, ამიტომ არაფერი განახლდა. სცადეთ ხელახლა</string>
+    <string name="patcher_interrupted_message">Morphe დაიხურა პატჩინგის დასრულებამდე. სცადეთ თავიდან</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">Patcher გაითიშა დასრულებამდე. თუ ეს კვლავ მოხდება, გამორთეთ %1$s და შეგვატყობინეთ პრობლემის შესახებ ლოგის თანხლებით</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -863,14 +884,17 @@
     <string name="settings_appearance_translations_info_title">ზოგიერთი ენის თარგმანები შესაძლოა იყოს გამოტოვებული ან არასრული</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">ინტერფეისის მასშტაბი</string>
-    <!-- Settings - Appearance Tab - Home Screen Section -->
+    <!-- Settings - Appearance Tab - Screens Section -->
     <string name="settings_appearance_home_screen">მთავარი ეკრანი</string>
+    <string name="settings_appearance_screens">ეკრანები</string>
     <string name="settings_appearance_greeting_phrases">მისალმების ფრაზები</string>
     <string name="settings_appearance_greeting_phrases_subtitle">აჩვენებს მისალმების შეტყობინებას</string>
     <string name="settings_appearance_repatch_notice">ხელახალი პატჩირების შეტყობინება</string>
-    <string name="settings_appearance_repatch_notice_description">აჩვენებს ბანერს, როდესაც დაპატჩული აპლიკაციების ხელახალი პატჩირებაა შესაძლებელი</string>
+    <string name="settings_appearance_repatch_notice_description">აჩვენებს ბანერს, როდესაც პატჩირებული აპლიკაციების განახლებაა შესაძლებელი</string>
     <string name="settings_appearance_more_apps_card">მეტი აპლიკაციის ბარათი</string>
     <string name="settings_appearance_more_apps_card_description">აჩვენებს ბარათს აპლიკაციების ქვემოთ, რომელიც მიდის საზოგადოების პატჩებისკენ</string>
+    <string name="settings_appearance_games_button">თამაშების ღილაკი</string>
+    <string name="settings_appearance_games_button_description">აჩვენებს მინი-თამაშების ღილაკს განახლებისას და შედეგების გვერდზე</string>
     <string name="settings_appearance_app_card_colors">ბარათების ფერები</string>
     <string name="settings_appearance_app_card_colors_default">ნაგულისხმები</string>
     <string name="settings_appearance_app_card_colors_default_description">მიანიჭეთ თითოეულ აპლიკაციას და წყაროს საკუთარი ფერი</string>
@@ -1095,6 +1119,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">გახსენით Shizuku</string>
     <string name="installer_hint_generic">ინსტალაცია ჩაიშალა. სცადეთ ხელახლა ან გამოიყენეთ სხვა ინსტალატორი</string>
     <string name="installer_hint_conflict">ამ პაკეტის სახელით სხვა აპლიკაცია უკვე დაინსტალირებულია. გააგრძელებამდე წაშალეთ იგი</string>
+    <string name="installer_hint_conflict_system">ინსტალირებულია სისტემური აპლიკაცია ამ პაკეტის სახელით, ხოლო სისტემური აპლიკაციების წაშლა შეუძლებელია. მოახდინეთ მისი პატჩინგი საკუთარი პაკეტის სახელით, ან დაამაუნთეთ root-ით</string>
+    <string name="installer_hint_conflict_elsewhere">ამ აპლიკაციის სხვაგვარად సంతაბური ასლი ინსტალირებულია სხვა პროფილში, მაგალითად, სამუშაო პროფილში ან პირად სივრცეში. ასევე, შესაძლოა ის იყოს წაშლილი აპლიკაცია, რომლის მონაცემებიც შენახულია. გააგრძელისთვის წაშალეთ აღნიშნული ასლი</string>
+    <string name="installer_hint_conflict_permissions">ეს აპლიკაციები ამ აპლიკაციასთან ნებართვებს ჰყოფენ და სხვაგვარად არიან సంతაბური: %s. წაშალეთ ისინი, ან მოახდინეთ ამ აპლიკაციის პატჩინგი საკუთარი პაკეტის სახელით</string>
+    <string name="installer_hint_conflict_permissions_unremovable">ამ აპლიკაციებს გაზიარებული ნებართვები აქვთ ამ აპლიკაციასთან და განსხვავებულად არიან ხელმოწერილი: %s. ზოგიერთი მათგანი აქიდან წაშლა შეუძლებელია, ამიტომ დაპატჩეთ ეს აპლიკაცია საკუთარი პაკეტის სახელით</string>
     <string name="installer_confirm_notification_title">დაადასტურეთ ინსტალაცია</string>
     <string name="installer_confirm_notification_text">დააჭირეთ პატჩირებული აპლიკაციის ინსტალაციის დასასრულებლად</string>
     <string name="installer_external_launched">იხსნება %s…</string>
@@ -1241,7 +1269,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_apks_delete_all_confirm">ეს სამუდამოდ წაშლის აქ ჩვენებულ შენახულ APK ფაილებს</string>
     <string name="settings_system_apks_delete_selected_title">წაშალოთ არჩეული APK-ები?</string>
     <string name="settings_system_apks_delete_selected_confirm">ეს სამუდამოდ წაშლის არჩეულ APK ფაილებს</string>
-    <string name="settings_system_apks_deleted_all">APK-ები წარმატებით წაიშალა</string>
+    <string name="settings_system_apks_deleted_all">APK-ები წაიშალა</string>
     <string name="settings_system_apks_delete_failed">ზოგიერთი APK ფაილის წაშლა ვერ მოხერხდა</string>
     <string name="settings_system_apks_export_zip_success">არჩეული APK-ები ექსპორტირებულია</string>
     <string name="settings_system_apks_export_zip_failed">არჩეული APK-ების ექსპორტი ვერ მოხერხდა</string>
@@ -1264,8 +1292,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_storage_temporary_title">დროებითი ფაილები</string>
     <string name="settings_system_storage_temporary_description">პატჩინგის დროს შექმნილი სამუშაო ფაილები</string>
     <string name="settings_system_storage_clear_all">ყველა ქეშის გასუფთავება</string>
-    <string name="settings_system_storage_clear_all_description">ერთიანად გაათავისუფლებს ქეშის ყველა აღდგენად ადგილს</string>
-    <string name="settings_system_storage_clear_all_confirm">ეს წაშლის ქეშირებულ ქსელურ პასუხებს, ინსტალატორის მომზადებულ ასლებს და დროებით ფაილებს. ორიგინალი და პატჩირებული APK-ები შენარჩუნდება</string>
+    <string name="settings_system_storage_clear_all_description">ყველა ზემოთ ჩამოთვლილი ქეში</string>
+    <string name="settings_system_storage_clear_all_confirm">ყველა ზემოთ მოცემული ქეში გასუფთავდება. ორიგინალი და პატჩირებული APK-ები შენარჩუნდება</string>
     <string name="settings_system_storage_cleared">გათავისუფლებულია %s</string>
     <string name="settings_system_storage_patch_running_warning">მუშაობს პატჩი, რომელიც იყენებს ამ ფაილებს. მათი წაშლა ახლა გამოიწვევს შეცდომას</string>
     <string name="settings_system_storage_clear_anyway">გასუფთავება მაინც</string>
@@ -1273,14 +1301,14 @@ morphe_header_custom_dark.png
     <string name="settings_system_storage_open_app_info_title">გახსენით Android-ის აპლიკაციის მეხსიერება</string>
     <string name="settings_system_storage_open_app_info_description">მართეთ ან წაშალეთ Morphe-ის ყველა მონაცემი სისტემური პარამეტრების მეშვეობით</string>
     <string name="settings_system_save_original_apks_title">ორიგინალი APK-ების შენახვა</string>
-    <string name="settings_system_save_original_apks_description">შეინახეთ პატჩირებამდე არსებული APK, რათა მისი ხელახალი გამოყენება იყოს შესაძლებელი პატჩირებისას ფაილის ხელახალი არჩევის გარეშე</string>
+    <string name="settings_system_save_original_apks_description">გამოიყენეთ ორიგინალი APK ხელახალი პატჩინგისას, ფაილის ხელახალი არჩევის გარეშე</string>
     <string name="settings_system_save_patched_apks_title">პატჩირებული APK-ების შენახვა</string>
-    <string name="settings_system_save_patched_apks_description">შეინახეთ პატჩირებული APK-ის ასლი მოგვიანებით ექსპორტისთვის ან მენეჯერიდან ხელახალი ინსტალაციისთვის</string>
+    <string name="settings_system_save_patched_apks_description">შეინახეთ ასლი მოგვიანებით ექსპორტისთვის ან ხელახალი ინსტალაციისთვის</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">პატჩირებული APK-ები</string>
     <string name="settings_system_patched_apks_empty">პატჩირებული APK-ები ჯერ არ არის შენახული</string>
     <string name="settings_system_patched_apks_delete_title">წაშალოთ შესწორებული APK?</string>
-    <string name="settings_system_patched_apks_deleted">შესწორებული APK წარმატებით წაიშალა</string>
+    <string name="settings_system_patched_apks_deleted">მოდიფიცირებული APK წაშლილია</string>
     <string name="settings_system_patched_apks_delete_all_title">წაშალოს ყველა პატჩირებული APK?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">ორიგინალი APK-ები</string>

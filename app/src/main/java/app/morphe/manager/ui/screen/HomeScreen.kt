@@ -25,6 +25,7 @@ import app.morphe.manager.domain.batch.BatchTarget
 import app.morphe.manager.domain.manager.*
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.ui.model.HomeAppItem
+import app.morphe.manager.ui.model.HomeAppStatus
 import app.morphe.manager.ui.model.navigation.Patcher
 import app.morphe.manager.ui.screen.home.*
 import app.morphe.manager.ui.screen.settings.SettingsPage
@@ -37,6 +38,7 @@ import app.morphe.manager.ui.screen.shared.MainPage
 import app.morphe.manager.ui.screen.shared.MainPagerScaffold
 import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.ui.screen.shared.rememberInstallQueue
+import app.morphe.manager.ui.screen.shared.rememberFloatingBarsRegion
 import app.morphe.manager.ui.screen.shared.turnTo
 import app.morphe.manager.ui.screen.sources.LocalNetworkSourceAccess
 import app.morphe.manager.ui.screen.sources.SourcesPage
@@ -253,7 +255,8 @@ fun HomeScreen(
     }
 
     // Sources on a home server are out of reach on Android 17 until the local network is allowed
-    LocalNetworkSourceAccess(homeViewModel.patchBundleRepository)
+    val allSources by homeViewModel.patchBundleRepository.sources.collectAsStateWithLifecycle()
+    LocalNetworkSourceAccess(allSources, onGranted = homeViewModel.sources::retryLocalNetworkSources)
 
     val blockedSources by homeViewModel.patchBundleRepository.blockedSources.collectAsStateWithLifecycle(emptyMap())
     val pendingSourceUpdates by homeViewModel.patchBundleRepository.pendingUpdates.collectAsStateWithLifecycle()
@@ -305,13 +308,16 @@ fun HomeScreen(
         metadataErrors = AlertState.about(metadataFetchErrors.keys) { openPage(MainPage.SOURCES) },
         // By the versions waiting, so a newer release brings a swiped one back
         sourceUpdates = AlertState.about(pendingSourceUpdates.map { (uid, version) -> "$uid:$version" }) {
-            homeViewModel.downloadPendingUpdates()
+            homeViewModel.sources.downloadPendingUpdates()
         },
         // By what each app would be rebuilt for, so a newer version or another app brings a
         // swiped one back
-        repatchAvailable = AlertState.about(
-            repatchableApps.takeIf { showRepatchNotice }.orEmpty().map { "${it.id}:${it.status}" }
-        ) { startBatchPatch(repatchableApps) },
+        repatchAvailable = RepatchAlertState(
+            alert = AlertState.about(
+                repatchableApps.takeIf { showRepatchNotice }.orEmpty().map { "${it.id}:${it.status}" }
+            ) { startBatchPatch(repatchableApps) },
+            patchesOnly = repatchableApps.all { it.status == HomeAppStatus.NewerPatches }
+        ),
         // Reopened on its own apps, so the batch screen keeps the run instead of
         // planning a new one. A queue left by an earlier process is only stored
         batchQueue = BatchQueueAlertState(batchRun, savedBatchQueue) {
@@ -335,6 +341,7 @@ fun HomeScreen(
     // How far down the alerts reach under the header, which the lists keep clear of. Read only
     // where a list is laid out, so the cards easing in and out do not recompose the screen
     val alertsHeight = remember { mutableStateOf(0.dp) }
+    val alertsFocus = rememberFloatingBarsRegion()
 
     MainPagerScaffold(
         pagerState = pagerState,
@@ -364,7 +371,8 @@ fun HomeScreen(
                     modifier = Modifier
                         .widthIn(max = Defaults.ContentMaxWidth)
                         .align(Alignment.TopCenter)
-                        .padding(top = alertsTop),
+                        .padding(top = alertsTop)
+                        .then(alertsFocus.modifier),
                     onHeightChange = { alertsHeight.value = it }
                 )
             }
@@ -493,6 +501,7 @@ fun HomeScreen(
                     bottomBarHeight = bottomBarHeight,
                     alerts = alerts,
                     alertsHeight = { alertsHeight.value },
+                    alertsFocus = alertsFocus,
                     onboardingState = onboardingState,
                     onHeaderHeightChange = { pageHeaderHeights[MainPage.APPS] = it }
                 )

@@ -9,6 +9,8 @@
     <string name="home_app_status_newer_patches">پچ‌های جدید</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">تلویزیون</string>
+    <!-- Named beside the other marks when one app has a build for a phone and for another device -->
+    <string name="form_factor_mobile">تلفن</string>
     <string name="form_factor_automotive">خودرویی</string>
     <string name="home_no_patches_available">هیچ پچی در دسترس نیست</string>
     <string name="home_app_hide_title">این برنامه پنهان شود؟ </string>
@@ -56,7 +58,8 @@
     <string name="home_held_back_subtitle">برای راه‌اندازی برنامه نادیده گرفته شد. برای بررسی ضربه بزنید</string>
     <string name="home_source_updates_title">به‌روزرسانی‌های پچ در دسترس است</string>
     <string name="home_source_updates_subtitle">برای دانلود آن‌ها ضربه بزنید</string>
-    <string name="home_repatch_available_subtitle">برای افزودن همه به صف، ضربه بزنید</string>
+    <string name="home_repatch_available_subtitle">پچ‌های جدید یا نسخه‌های جدید برنامه</string>
+    <string name="home_repatch_available_add_subtitle">برای افزودن به صف ضربه بزنید</string>
     <string name="home_update_error">به‌روزرسانی ناموفق بود</string>
     <string name="home_update_error_subtitle">هنگام به‌روزرسانی منابع مشکلی پیش آمد</string>
     <string name="home_updating_sources">در حال به‌روزرسانی منابع…</string>
@@ -294,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">امضای برنامهٔ نصب‌شده تأیید نشد؛ بنابراین ممکن است از قبل پچ شده باشد</string>
     <string name="home_unverified">تأییدنشده</string>
     <string name="home_install_verification_pending">در حال بررسی نصب…</string>
-    <string name="home_app_info_install_unverified">Morphe نمی‌تواند تأیید کند برنامهٔ نصب‌شده همان ساختی است که پچ کرده است. برای بازگرداندن عملکردها، آن را دوباره پچ کنید یا از APK ذخیره‌شده دوباره نصب کنید</string>
+    <string name="home_app_info_install_unverified">Morphe نمی‌تواند تأیید کند این همان ساختی است که پچ کرده است. برای بازگرداندن عملکردها، آن را دوباره پچ کنید یا APK ذخیره‌شده را دوباره نصب کنید</string>
     <string name="home_app_info_no_saved_apk">هیچ APK ذخیره شده ای وجود ندارد. پچینگ نیازمند انتخاب مجدد فایل APK است</string>
     <string name="home_version_requires_android">به Android %s یا بالاتر نیاز دارد</string>
     <string name="home_apk_no_compatible_versions_title">در این دستگاه پشتیبانی نمی‌شود</string>
@@ -359,6 +362,10 @@
     <string name="expert_mode_recommended">پچ‌های پیشنهادی</string>
     <string name="expert_mode_reset_to_default_done">پچ‌های پیشنهادی اعمال شدند</string>
     <string name="expert_mode_selected_count">%1$s از %2$s انتخاب شده است</string>
+    <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
+    <string name="expert_mode_form_factor">برای بیلد %s</string>
+    <!-- The same for the phone build, named as a common noun rather than by its mark -->
+    <string name="expert_mode_form_factor_mobile">برای بیلد گوشی</string>
     <string name="expert_mode_saved_selection">انتخاب ذخیره شده</string>
     <string name="expert_mode_restore_saved_done">انتخاب ذخیره‌شده بازیابی شد</string>
     <string name="expert_mode_copy_from_bundle_no_patches">پچ منطبقی در این بسته وجود ندارد</string>
@@ -377,6 +384,11 @@
     <string name="home_invalid_signature_title">تأییدنشده APK</string>
     <string name="home_invalid_signature_message">فایل APK که برای &lt;b&gt;%s&lt;/b&gt; انتخاب کرده‌اید، با گواهی امضای موردانتظار مطابقت ندارد. ممکن است این فایل APK نسخهٔ اصلی نباشد.</string>
     <string name="home_invalid_signature_badge">ممکن است این APK نسخه اصلی نباشد</string>
+    <string name="home_invalid_signature_broken_message">فایل APK انتخاب‌شده برای &lt;b&gt;%s&lt;/b&gt; در بررسی امضا شکست خورد. احتمالا این فایل آسیب دیده یا هنوز به‌طور کامل دانلود نشده است، بنابراین دوباره آن را دانلود کنید یا فایل دیگری را انتخاب کنید</string>
+    <string name="home_invalid_signature_broken_badge">این APK ممکن است آسیب دیده یا ناقص باشد</string>
+    <string name="home_invalid_signature_expected">گواهینامه مورد انتظار</string>
+    <string name="home_invalid_signature_actual">گواهینامه APK</string>
+    <string name="home_invalid_signature_none">امضای معتبری یافت نشد</string>
     <string name="home_split_apk_warning_title">برنامه تقسیم‌شده شناسایی شد</string>
     <string name="home_split_apk_warning_message">"این فایل یک باندل APK است
 (&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;).
@@ -484,7 +496,8 @@
     <string name="batch_patch_preparing_next">در حال آماده‌سازی برنامهٔ بعدی…</string>
     <string name="batch_patch_progress_counter">در حال پچ کردن %1$s از %2$s</string>
     <string name="batch_patch_summary">%1$s پچ شد، %2$s شکست خورد، %3$s رد شد</string>
-    <string name="batch_patch_saved_hint">برنامه‌های پچ‌شده ذخیره شدند. همین حالا نصبشان کنید یا بعداً از فهرست APKهای پچ‌شده در تنظیمات نصب کنید</string>
+    <string name="batch_patch_saved_hint">APKهای پچ‌شده ذخیره شدند. همین حالا یا بعداً از صفحه اصلی آن‌ها را نصب کنید</string>
+    <string name="batch_patch_not_kept_hint">APKهای پچ‌شده ذخیره نمی‌شوند. پیش از بستن این صفحه، آن‌ها را نصب یا خروجی بگیرید</string>
     <string name="batch_patch_multiple_sources">بعضی برنامه‌ها پچ‌هایی را از بیش از یک منبع ترکیب می‌کنند که ممکن است باعث تداخل شود</string>
     <string name="batch_patch_needs_apk">APKای در دسترس نیست؛ یک فایل پیوست کنید</string>
     <string name="batch_patch_wrong_package">فایل پیوست‌شده متعلق به %s است</string>
@@ -499,22 +512,26 @@
     <string name="batch_patch_apk_selected">APK انتخاب شده است</string>
     <string name="batch_patch_auto_download_stopped">دانلود خودکار APKها متوقف شد</string>
     <string name="batch_patch_auto_download_stop">توقف دانلودها</string>
-    <string name="batch_patch_auto_download_kept">APK دانلود شده قابل استفاده نبود، بنابراین نسخه قبلی حفظ شد</string>
+    <string name="batch_patch_auto_download_kept">APK دانلود شده برای %s قابل استفاده نبود، بنابراین نسخه قبلی حفظ شد</string>
+    <string name="batch_patch_auto_skip_unverifiable">به‌طور خودکار دانلود نشد، زیرا یک APK دانلودشده را نمی‌توان با امضای برنامه بررسی کرد</string>
+    <string name="batch_patch_auto_skip_ignored">به‌طور خودکار دانلود نشد، زیرا این نسخه نادیده گرفته شده است</string>
+    <string name="batch_patch_auto_skip_stock_newer">به‌طور خودکار دانلود نشد، زیرا برای مانت کردن به نسخه پشتیبانی‌شده برنامه استوک نیاز است و نسخه نصب‌شده جدیدتر است</string>
+    <string name="batch_patch_auto_skip_install_newer">به‌طور خودکار دانلود نشد، زیرا برنامه پچ‌شده روی این دستگاه جدیدتر است و اندروید نمی‌تواند نسخه‌ای قدیمی‌تر را روی آن نصب کند</string>
     <string name="batch_patch_edit_patches">انتخاب پچ‌ها</string>
     <string name="batch_patch_state_no_apk">بدون APK</string>
     <string name="batch_patch_state_no_patches">بدون پچ</string>
     <string name="batch_patch_state_no_selection">هیچ‌کدام انتخاب نشده‌اند</string>
     <string name="batch_patch_no_selection">هیچ‌یک از پچ‌های موجود انتخاب نشده‌اند</string>
     <string name="batch_patch_policy_install">پس از پایان نصب شود</string>
-    <string name="batch_patch_policy_install_description">هر برنامهٔ پچ‌شده را بلافاصله پس از پایان صف نصب می‌کند. خاموش‌کردن آن APKها را برای بعد نگه می‌دارد</string>
+    <string name="batch_patch_policy_install_description">هر برنامهٔ پچ‌شده را پس از پایان صف نصب می‌کند. خاموش‌کردن آن، APKها را در این صفحه باقی می‌گذارد</string>
     <string name="batch_patch_policy_mount">پس از پایان مونت شود</string>
-    <string name="batch_patch_policy_mount_description">هر برنامهٔ پچ‌شده را پس از پایان صف مونت می‌کند. خاموش‌کردن آن APKها را برای بعد نگه می‌دارد</string>
+    <string name="batch_patch_policy_mount_description">هر برنامهٔ پچ‌شده را پس از پایان صف مونت می‌کند. خاموش‌کردن آن، APKها را در این صفحه باقی می‌گذارد</string>
     <string name="batch_patch_policy_install_mount">پس از پایان نصب یا مونت شود</string>
-    <string name="batch_patch_policy_install_mount_description">هر برنامهٔ پچ‌شده را پس از پایان صف نصب یا مانت می‌کند. خاموش‌کردن آن APKها را برای بعد نگه می‌دارد</string>
+    <string name="batch_patch_policy_install_mount_description">هر برنامهٔ پچ‌شده را پس از پایان صف نصب یا مونت می‌کند. خاموش‌کردن آن APKها را در این صفحه نگه می‌دارد</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">آغاز</string>
     <string name="batch_patch_stop_title">پچ‌کردن گروهی متوقف شود؟</string>
-    <string name="batch_patch_stop_description">برنامه‌ای که هم‌اکنون در حال پچ است و همهٔ موارد باقی‌مانده در صف لغو می‌شوند</string>
+    <string name="batch_patch_stop_description">برنامهٔ فعلی و بقیهٔ صف لغو خواهند شد</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">نصب همه</string>
     <string name="batch_patch_install_failed">نصب ناموفق بود</string>
@@ -525,7 +542,7 @@
     <string name="batch_queue_clear_title">صف پاک شود؟</string>
     <string name="batch_queue_clear_description">تمام برنامه‌ها از صف حذف خواهند شد</string>
     <string name="batch_queue_keep_title">صف حفظ شود؟</string>
-    <string name="batch_queue_keep_description">برنامه‌های موجود در صف در صفحه اصلی منتظر می‌مانند تا بعداً اجرا شوند</string>
+    <string name="batch_queue_keep_description">صف در صفحهٔ اصلی منتظر می‌ماند تا آن را شروع کنید</string>
     <string name="batch_queue_keep">حفظ</string>
     <string name="shortcut_repatch_short">دوباره پچ کن</string>
     <string name="shortcut_repatch_long">دوباره پچ‌کردن برنامه‌های قدیمی</string>
@@ -555,15 +572,15 @@
     <string name="home_app_info_install_type_root_play_store">نصب از Play Store در حالت روت</string>
     <string name="home_app_info_install_type_shizuku_play_store">نصب از Play Store با Shizuku</string>
     <string name="home_app_info_patch_update_available">به‌روزرسانی پچ در دسترس است</string>
-    <string name="home_app_info_patch_update_available_description">نسخهٔ جدیدتری از پچ‌ها در دسترس است. برای دریافت آخرین بهبودها و رفع اشکال‌ها، برنامه را دوباره پچ کنید</string>
+    <string name="home_app_info_patch_update_available_description">پچ‌های جدیدتری برای این نسخه منتشر شده است. برای دریافت آخرین اصلاحات، دوباره آن را پچ کنید</string>
     <string name="home_app_info_app_update_available">به‌روزرسانی برنامه در دسترس است</string>
-    <string name="home_app_info_app_update_available_description">منابع پچ از نسخه جدیدتر این برنامه پشتیبانی می‌کنند. برای انتقال به آن نسخه، دوباره آن را پچ کنید.</string>
+    <string name="home_app_info_app_update_available_description">منابع پچ از نسخه جدیدتر این برنامه پشتیبانی می‌کنند. برای انتقال به آن، دوباره آن را پچ کنید</string>
     <string name="home_app_info_newest_supported_version">جدیدترین پشتیبانی شده</string>
     <string name="home_app_info_version_move">%1$s نصب شد، جدیدترین %2$s پشتیبانی می‌شود</string>
     <string name="home_app_info_version_restore">نصب‌شده %1$s، پچ‌شده %2$s</string>
     <string name="home_app_info_app_deleted_warning">برنامه حذف شده است</string>
-    <string name="home_app_info_app_deleted_description">این برنامه خارج از Morphe حذف شده است. برای بازگرداندن عملکرد، آن را دوباره پچ کنید</string>
-    <string name="home_app_info_not_patched_description">نسخهٔ پچ‌نشدهٔ این برنامه نصب است. Morphe همچنان سابقهٔ پچ قبلی آن را دارد</string>
+    <string name="home_app_info_app_deleted_description">برنامه دیگر روی این دستگاه نیست. برای بازگرداندن آن، دوباره آن را پچ کنید</string>
+    <string name="home_app_info_not_patched_description">نسخه‌ای بدون پچ‌ها جایگزین نسخه‌ای شده است که Morphe پچ کرده بود. برای بازگرداندن آن‌ها، دوباره آن را پچ کنید</string>
     <string name="home_app_info_mount_replaced_description">نسخهٔ دیگری جایگزین برنامهٔ نصب‌شده با روت شده است، بنابراین پچ دیگر اعمال نمی‌شود. بازیابی، نسخهٔ پچ‌شده را به جای خود برمی‌گرداند</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play برنامهٔ نصب‌شده با روت را به‌روزرسانی کرده است، بنابراین پچ دیگر اعمال نمی‌شود. بازیابی، نسخهٔ پچ‌شده را به جای خود برمی‌گرداند. برای حفظ پچ، به‌روزرسانی خودکار آن را در Google Play خاموش کنید</string>
     <string name="app_links_title">پیوندهای وب پشتیبانی‌شده</string>
@@ -658,7 +675,11 @@
     <string name="patcher_split_step_finalizing">در حال نهایی‌کردن APK ادغام‌شده</string>
     <string name="patcher_conflict_title">تداخل بسته</string>
     <string name="patcher_conflict_subtitle">باید نسخهٔ موجود را حذف کنید</string>
+    <string name="patcher_conflict_unremovable_subtitle">نسخه موجود را نمی‌توان از اینجا حذف کرد</string>
+    <string name="patcher_conflict_permissions_subtitle">برنامه‌های دیگر مجوزهایی را که این برنامه اعلام کرده است، در اختیار دارند</string>
     <string name="patcher_conflict_hint">برنامهٔ پچ‌شده از گواهی متفاوتی نسبت به نسخهٔ نصب‌شده استفاده می‌کند. حذف برنامه همهٔ داده‌های آن را پاک می‌کند</string>
+    <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
+    <string name="patcher_built_for_other_device">برای %s ساخته شده است، بنابراین ممکن است اینجا اجرا نشود. آن را برای نصب روی آن دستگاه ذخیره کنید</string>
     <string name="patcher_installed_conflict_title">حذف لازم است</string>
     <string name="patcher_installed_conflict_body">"Morphe برنامه‌های پچ‌شده را با گواهی خودش امضا می‌کند که با گواهی اصلی متفاوت است. Android پیش از نصب برنامهٔ پچ‌شده، حذف نسخهٔ موجود را الزامی می‌کند.
 
@@ -754,7 +775,7 @@
     <string name="plugin_activity_dialog_body">برای ادامهٔ کار این افزونه، تعامل کاربر لازم است</string>
     <string name="patcher_process_killed_message">سیستم قبل از اتمام فرایند پچر آن را متوقف کرد، معمولاً برای آزادسازی حافظه. برنامه‌های دیگر را ببندید و دوباره تلاش کنید</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">Morphe قبل از اتمام وصله کردن بسته شد، بنابراین هیچ چیزی وصله نشد. دوباره تلاش کنید</string>
+    <string name="patcher_interrupted_message">Morphe پیش از پایان پچ‌کردن بسته شد. دوباره تلاش کنید</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">پچر پیش از اتمام کرش کرد. اگر دوباره اتفاق افتاد، %1$s را خاموش کرده و مشکل را همراه با لاگ گزارش دهید</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -863,14 +884,17 @@
     <string name="settings_appearance_translations_info_title">ترجمهٔ بعضی زبان‌ها ممکن است ناقص یا موجود نباشد</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">مقیاس رابط کاربری</string>
-    <!-- Settings - Appearance Tab - Home Screen Section -->
+    <!-- Settings - Appearance Tab - Screens Section -->
     <string name="settings_appearance_home_screen">صفحهٔ اصلی</string>
+    <string name="settings_appearance_screens">صفحه‌ها</string>
     <string name="settings_appearance_greeting_phrases">عبارت‌های خوشامدگویی</string>
     <string name="settings_appearance_greeting_phrases_subtitle">نمایش پیام خوش‌آمدگویی</string>
     <string name="settings_appearance_repatch_notice">اعلان پچ دوباره</string>
-    <string name="settings_appearance_repatch_notice_description">نمایش بنر هنگامی که برنامه‌های پچ‌شده را می‌توان دوباره پچ کرد</string>
+    <string name="settings_appearance_repatch_notice_description">نمایش بنر هنگامی که برنامه‌های پچ‌شده قابل به‌روزرسانی باشند</string>
     <string name="settings_appearance_more_apps_card">کارت برنامه‌های بیشتر</string>
     <string name="settings_appearance_more_apps_card_description">یک کارت را زیر برنامه‌ها نمایش می‌دهد که به وصله‌های جامعه منجر می‌شود</string>
+    <string name="settings_appearance_games_button">دکمهٔ بازی‌ها</string>
+    <string name="settings_appearance_games_button_description">نمایش دکمه‌ای برای مینی‌بازی‌ها هنگام وصله کردن و در صفحهٔ نتیجه</string>
     <string name="settings_appearance_app_card_colors">رنگ کارت برنامه‌ها</string>
     <string name="settings_appearance_app_card_colors_default">پیش‌فرض</string>
     <string name="settings_appearance_app_card_colors_default_description">برای هر برنامه و منبع، رنگ مخصوص به خود را تعیین کنید</string>
@@ -1095,6 +1119,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">باز کردن Shizuku</string>
     <string name="installer_hint_generic">نصب ناموفق بود. دوباره تلاش کنید یا نصب‌کنندهٔ دیگری انتخاب کنید</string>
     <string name="installer_hint_conflict">برنامهٔ دیگری با این نام بسته از قبل نصب است. پیش از ادامه آن را حذف کنید</string>
+    <string name="installer_hint_conflict_system">یک برنامه سیستمی با این نام بسته نصب شده است و برنامه‌های سیستمی قابل حذف نیستند. آن را با نام بسته‌ای مجزا پچ کنید یا با دسترسی روت مونت کنید</string>
+    <string name="installer_hint_conflict_elsewhere">نسخه‌ای از این برنامه با امضای متفاوت در پروفایل دیگری، مانند پروفایل کاری یا فضای خصوصی، نصب شده است. همچنین ممکن است نسخه‌ای باشد که حذف شده اما داده‌های آن باقی مانده است. برای ادامه، آن نسخه را پاک کنید</string>
+    <string name="installer_hint_conflict_permissions">این برنامه‌ها در مجوزها با این برنامه مشترک هستند و امضای متفاوتی دارند: %s. آن‌ها را حذف کنید یا این برنامه را با نام بسته اختصاصی پچ کنید</string>
+    <string name="installer_hint_conflict_permissions_unremovable">این برنامه‌ها مجوزهای مشترکی با این برنامه دارند اما با امضای متفاوتی ثبت شده‌اند: %s. برخی از آن‌ها را نمی‌توان از اینجا حذف کرد، بنابراین این برنامه را با نام بسته‌ای مختص به خود پچ کنید</string>
     <string name="installer_confirm_notification_title">نصب را تایید کنید</string>
     <string name="installer_confirm_notification_text">برای تکمیل نصب برنامه پچ‌شده ضربه بزنید</string>
     <string name="installer_external_launched">در حال بازکردن %s…</string>
@@ -1241,7 +1269,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_apks_delete_all_confirm">فایل‌های APK ذخیره‌شدهٔ نمایش‌داده‌شده برای همیشه حذف می‌شوند</string>
     <string name="settings_system_apks_delete_selected_title">APKهای انتخاب‌شده حذف شوند؟</string>
     <string name="settings_system_apks_delete_selected_confirm">فایل‌های APK انتخاب‌شده برای همیشه حذف می‌شوند</string>
-    <string name="settings_system_apks_deleted_all">APKها با موفقیت حذف شدند</string>
+    <string name="settings_system_apks_deleted_all">APKها حذف شدند</string>
     <string name="settings_system_apks_delete_failed">حذف بعضی فایل‌های APK ممکن نشد</string>
     <string name="settings_system_apks_export_zip_success">از APKهای انتخاب‌شده خروجی گرفته شد</string>
     <string name="settings_system_apks_export_zip_failed">خروجی‌گرفتن از APKهای انتخاب‌شده ناموفق بود</string>
@@ -1264,8 +1292,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_storage_temporary_title">فایل‌های موقت</string>
     <string name="settings_system_storage_temporary_description">فایل‌های کاری ایجادشده هنگام پچ‌کردن</string>
     <string name="settings_system_storage_clear_all">پاک‌کردن همهٔ کش‌ها</string>
-    <string name="settings_system_storage_clear_all_description">همهٔ فضای قابل‌بازیابی کش را یک‌جا آزاد می‌کند</string>
-    <string name="settings_system_storage_clear_all_confirm">پاسخ‌های کش‌شدهٔ شبکه، نسخه‌های آماده‌شدهٔ نصب‌کننده و فایل‌های موقت پاک می‌شوند. APKهای اصلی و پچ‌شده نگه داشته می‌شوند</string>
+    <string name="settings_system_storage_clear_all_description">تمام کش‌های لیست شده در بالا</string>
+    <string name="settings_system_storage_clear_all_confirm">تمام کش‌های بالا پاک خواهند شد. APKهای اصلی و پچ‌شده حفظ می‌شوند</string>
     <string name="settings_system_storage_cleared">%s آزاد شد</string>
     <string name="settings_system_storage_patch_running_warning">یک پچ در حال اجرا است و از این فایل‌ها استفاده می‌کند. پاک کردن آن‌ها اکنون باعث شکست عملیات می‌شود</string>
     <string name="settings_system_storage_clear_anyway">در هر صورت پاک کن</string>
@@ -1273,14 +1301,14 @@ morphe_header_custom_dark.png
     <string name="settings_system_storage_open_app_info_title">بازکردن فضای ذخیره‌سازی برنامهٔ Android</string>
     <string name="settings_system_storage_open_app_info_description">همهٔ داده‌های Morphe را از طریق تنظیمات سیستم مدیریت یا پاک کنید</string>
     <string name="settings_system_save_original_apks_title">نگه‌داشتن APKهای اصلی</string>
-    <string name="settings_system_save_original_apks_description">APK پیش از پچ را ذخیره می‌کند تا برای پچ‌کردن دوباره، بدون انتخاب مجدد فایل، استفاده شود</string>
+    <string name="settings_system_save_original_apks_description">استفاده مجدد از APK اصلی هنگام پچ‌کردن دوباره، بدون انتخاب مجدد فایل</string>
     <string name="settings_system_save_patched_apks_title">نگه‌داشتن APKهای پچ‌شده</string>
-    <string name="settings_system_save_patched_apks_description">یک نسخه از APK پچ‌شده را برای خروجی‌گرفتن یا نصب دوباره از مدیر ذخیره می‌کند</string>
+    <string name="settings_system_save_patched_apks_description">نگه داشتن یک نسخه برای خروجی گرفتن یا نصب مجدد در آینده</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">APKهای پچ‌شده</string>
     <string name="settings_system_patched_apks_empty">هنوز APK پچ‌شده‌ای ذخیره نشده است</string>
     <string name="settings_system_patched_apks_delete_title">APK پچ‌شده حذف شود؟</string>
-    <string name="settings_system_patched_apks_deleted">APK پچ‌شده با موفقیت حذف شد</string>
+    <string name="settings_system_patched_apks_deleted">APK پچ‌شده حذف شد</string>
     <string name="settings_system_patched_apks_delete_all_title">همهٔ APKهای پچ‌شده حذف شوند؟</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">APKهای اصلی</string>

@@ -9,6 +9,8 @@
     <string name="home_app_status_newer_patches">नवीन पॅचेस</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">टीव्ही</string>
+    <!-- Named beside the other marks when one app has a build for a phone and for another device -->
+    <string name="form_factor_mobile">फोन</string>
     <string name="form_factor_automotive">ऑटोमोटिव</string>
     <string name="home_no_patches_available">सुधारणा उपलब्ध नाहीत</string>
     <string name="home_app_hide_title">हे ॲप लपवायचे का</string>
@@ -56,7 +58,8 @@
     <string name="home_held_back_subtitle">अॅप सुरू होण्यासाठी ते वगळले गेले. पुनरावलोकन करण्यासाठी टॅप करा</string>
     <string name="home_source_updates_title">पॅच अपडेट्स उपलब्ध आहेत</string>
     <string name="home_source_updates_subtitle">ते डाउनलोड करण्यासाठी टॅप करा</string>
-    <string name="home_repatch_available_subtitle">सर्वांना रांगेत जोडण्यासाठी टॅप करा</string>
+    <string name="home_repatch_available_subtitle">नवीन पॅचेस किंवा ॲप आवृत्त्या</string>
+    <string name="home_repatch_available_add_subtitle">रांगेत जोडण्यासाठी टॅप करा</string>
     <string name="home_update_error">सुधारणा अयशस्वी झाली</string>
     <string name="home_update_error_subtitle">स्त्रोत अद्यतन करताना काहीतरी चूक झाली</string>
     <string name="home_updating_sources">स्रोतांमध्ये सुधारणा करत आहे</string>
@@ -294,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">इंस्टॉल केलेल्या ॲपची सही तपासता आली नाही, त्यामुळे ते आधीच बदललेले असू शकते</string>
     <string name="home_unverified">असत्यापित</string>
     <string name="home_install_verification_pending">इंस्टॉल तपासत आहे…</string>
-    <string name="home_app_info_install_unverified">Morphe हे पुष्टी करू शकत नाही की स्थापित ॲप हे तेच बिल्ड आहे जे त्याने पॅच केले होते. त्याच्या क्रिया पुनर्संचयित करण्यासाठी ते पुन्हा पॅच करा किंवा सेव्ह केलेल्या APK मधून पुन्हा स्थापित करा.</string>
+    <string name="home_app_info_install_unverified">Morphe या बिल्डवर पॅच केले आहे याची पुष्टी करू शकत नाही. त्याच्या कृती पुन्हा मिळवण्यासाठी पुन्हा पॅच करा किंवा सेव्ह केलेली APK पुन्हा इंस्टॉल करा</string>
     <string name="home_app_info_no_saved_apk">कोणतीही साठवलेली APK नाही. तुम्हाला पुन्हा एकदा APK फाईल निवडावी लागेल.</string>
     <string name="home_version_requires_android">Android %s+ आवश्यक आहे</string>
     <string name="home_apk_no_compatible_versions_title">या डिव्हाइसवर समर्थित नाही</string>
@@ -359,6 +362,10 @@
     <string name="expert_mode_recommended">सुचवलेले पॅचेस</string>
     <string name="expert_mode_reset_to_default_done">शिफारस केलेले पॅच लागू केले</string>
     <string name="expert_mode_selected_count">%2$s पैकी %1$s निवडले</string>
+    <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
+    <string name="expert_mode_form_factor">%s बिल्डसाठी</string>
+    <!-- The same for the phone build, named as a common noun rather than by its mark -->
+    <string name="expert_mode_form_factor_mobile">फोन बिल्डसाठी</string>
     <string name="expert_mode_saved_selection">जतन केलेली निवड</string>
     <string name="expert_mode_restore_saved_done">जतन केलेली निवड पुनर्स्थापित केली</string>
     <string name="expert_mode_copy_from_bundle_no_patches">या बंडलमध्ये जुळणारे पॅच नाहीत</string>
@@ -377,6 +384,11 @@
     <string name="home_invalid_signature_title">अवैध APK</string>
     <string name="home_invalid_signature_message">&lt;b&gt;%s&lt;/b&gt; साठी तुम्ही निवडलेला APK अपेक्षित स्वाक्षरी प्रमाणपत्राशी जुळत नाही. ते सुधारित केलेले किंवा अविश्वसनीय स्त्रोताकडून असू शकते</string>
     <string name="home_invalid_signature_badge">हा APK मूळ नसू शकतो</string>
+    <string name="home_invalid_signature_broken_message">तुम्ही &lt;b&gt;%s&lt;/b&gt; साठी निवडलेली APK स्वाक्षरी तपासणीत (signature check) अयशस्वी झाली आहे. ती कदाचित खराब झाली आहे किंवा अजून पूर्णपणे डाउनलोड झालेली नाही, त्यामुळे ती पुन्हा डाउनलोड करा किंवा दुसरी फाईल निवडा</string>
+    <string name="home_invalid_signature_broken_badge">ही APK खराब झालेली किंवा अपूर्ण असू शकते</string>
+    <string name="home_invalid_signature_expected">अपेक्षित प्रमाणपत्र</string>
+    <string name="home_invalid_signature_actual">APK चे प्रमाणपत्र</string>
+    <string name="home_invalid_signature_none">कोणतीही वैध स्वाक्षरी नाही</string>
     <string name="home_split_apk_warning_title">स्प्लिट APK आढळला</string>
     <string name="home_split_apk_warning_message">"ही फाइल APK bundle आहे (&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;). 
 
@@ -483,7 +495,8 @@
     <string name="batch_patch_preparing_next">पुढील ॲप तयार करत आहे…</string>
     <string name="batch_patch_progress_counter">%2$s पैकी %1$s पॅचिंग करत आहे</string>
     <string name="batch_patch_summary">%1$s पॅच केले, %2$s अयशस्वी, %3$s वगळले</string>
-    <string name="batch_patch_saved_hint">पॅच केलेले ॲप्स सेव्ह झाले आहेत. ते आता इंस्टॉल करा किंवा सेटिंग्जमधील पॅच केलेल्या APK सूचीमधून नंतर इंस्टॉल करा.</string>
+    <string name="batch_patch_saved_hint">पॅच केलेले APK जतन केले आहेत. ते आता किंवा नंतर होम स्क्रीनवरून इंस्टॉल करा</string>
+    <string name="batch_patch_not_kept_hint">पॅच केलेले APK ठेवले जात नाहीत. ही स्क्रीन बंद करण्यापूर्वी ते इंस्टॉल किंवा एक्सपोर्ट करा</string>
     <string name="batch_patch_multiple_sources">काही ॲप्स एकापेक्षा जास्त स्रोतांकडून पॅच एकत्र करतात, ज्यामुळे संघर्ष होऊ शकतात.</string>
     <string name="batch_patch_needs_apk">APK उपलब्ध नाही, फाइल जोडा</string>
     <string name="batch_patch_wrong_package">जोडलेली फाइल %s शी संबंधित आहे.</string>
@@ -498,22 +511,26 @@
     <string name="batch_patch_apk_selected">APK निवडली</string>
     <string name="batch_patch_auto_download_stopped">स्वयंचलित APK डाउनलोड थांबवले</string>
     <string name="batch_patch_auto_download_stop">डाउनलोड थांबवा</string>
-    <string name="batch_patch_auto_download_kept">डाउनलोड केलेले APK वापरता आले नाही, त्यामुळे मागील APK ठेवले आहे</string>
+    <string name="batch_patch_auto_download_kept">%s साठी डाउनलोड केलेले APK वापरता आले नाही, त्यामुळे मागील APK ठेवला आहे</string>
+    <string name="batch_patch_auto_skip_unverifiable">स्वयंचलितपणे डाउनलोड केले नाही, कारण डाउनलोड केलेल्या APK ची पडताळणी ॲपच्या सिग्नेचरशी करता येत नाही</string>
+    <string name="batch_patch_auto_skip_ignored">स्वयंचलितपणे डाउनलोड केले नाही, कारण ही आवृत्ती दुर्लक्षित केली आहे</string>
+    <string name="batch_patch_auto_skip_stock_newer">स्वयंचलितपणे डाउनलोड केले नाही, कारण माउंटसाठी समर्थित आवृत्तीमधील स्टॉक ॲपची आवश्यकता आहे आणि इंस्टॉल केलेले ॲप नवीन आहे</string>
+    <string name="batch_patch_auto_skip_install_newer">स्वयंचलितपणे डाउनलोड केले नाही, कारण या डिव्हाइसवरील पॅच केलेले ॲप नवीन आहे आणि अँड्रॉइड त्यावर जुनी आवृत्ती इंस्टॉल करू शकत नाही</string>
     <string name="batch_patch_edit_patches">पॅच निवडा</string>
     <string name="batch_patch_state_no_apk">APK नाही</string>
     <string name="batch_patch_state_no_patches">पॅच नाहीत</string>
     <string name="batch_patch_state_no_selection">काहीही निवडले नाही</string>
     <string name="batch_patch_no_selection">उपलब्ध पॅचेसपैकी एकही निवडलेला नाही</string>
     <string name="batch_patch_policy_install">पूर्ण झाल्यावर इंस्टॉल करा</string>
-    <string name="batch_patch_policy_install_description">रांग पूर्ण झाल्यावर लगेच प्रत्येक पॅच केलेले ॲप इंस्टॉल करते. बंद केल्यास APK नंतरसाठी जतन केले जातात.</string>
+    <string name="batch_patch_policy_install_description">रांग पूर्ण झाल्यावर प्रत्येक पॅच केलेले ॲप इंस्टॉल करते. \'बंद\' केल्यास APK या स्क्रीनवर राहतात</string>
     <string name="batch_patch_policy_mount">पूर्ण झाल्यावर माउंट करा</string>
-    <string name="batch_patch_policy_mount_description">रांग पूर्ण झाल्यावर प्रत्येक पॅच केलेले ॲप माउंट करते. \'बंद\' केल्यास APK नंतरसाठी जतन केले जातात</string>
+    <string name="batch_patch_policy_mount_description">रांग पूर्ण झाल्यावर प्रत्येक पॅच केलेले ॲप माउंट करते. \'बंद\' केल्यास APKs या स्क्रीनवर राहतात</string>
     <string name="batch_patch_policy_install_mount">पूर्ण झाल्यावर इंस्टॉल किंवा माउंट करा</string>
-    <string name="batch_patch_policy_install_mount_description">रांग पूर्ण झाल्यावर प्रत्येक पॅच केलेले ॲप इंस्टॉल किंवा माउंट करते. \'बंद\' केल्यास APK नंतरसाठी जतन केले जातात</string>
+    <string name="batch_patch_policy_install_mount_description">रांग पूर्ण झाल्यावर प्रत्येक पॅच केलेले ॲप इंस्टॉल किंवा माउंट करते. \'बंद\' केल्यास APK या स्क्रीनवर राहतात</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">सुरू करा</string>
     <string name="batch_patch_stop_title">बॅच पॅचिंग थांबवायचे?</string>
-    <string name="batch_patch_stop_description">सध्या पॅच केले जाणारे ॲप आणि रांगेत असलेले सर्व पॅचेस रद्द केले जातील</string>
+    <string name="batch_patch_stop_description">सध्याचे ॲप आणि रांगेतील उर्वरित प्रक्रिया रद्द केल्या जातील</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">सर्व इंस्टॉल करा</string>
     <string name="batch_patch_install_failed">इंस्टॉल करण्यात अयशस्वी</string>
@@ -524,7 +541,7 @@
     <string name="batch_queue_clear_title">रांग रिकामी करायची?</string>
     <string name="batch_queue_clear_description">सर्व ॲप्स रांगेतून काढून टाकले जातील</string>
     <string name="batch_queue_keep_title">रांग ठेवायची आहे का?</string>
-    <string name="batch_queue_keep_description">रांगेतील ॲप्स नंतर सुरू करण्यासाठी होम स्क्रीनवर थांबतील</string>
+    <string name="batch_queue_keep_description">तुम्ही सुरुवात करेपर्यंत रांग होम स्क्रीनवर प्रतीक्षा करेल</string>
     <string name="batch_queue_keep">ठेवा</string>
     <string name="shortcut_repatch_short">पुन्हा पॅच करा</string>
     <string name="shortcut_repatch_long">जुने झालेले ॲप्स पुन्हा पॅच करा</string>
@@ -554,15 +571,15 @@
     <string name="home_app_info_install_type_root_play_store">Root Play Store वर स्थापित करा</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store वर स्थापित करा</string>
     <string name="home_app_info_patch_update_available">पॅच अपडेट उपलब्ध आहे</string>
-    <string name="home_app_info_patch_update_available_description">पॅचची नवीन आवृत्ती उपलब्ध आहे. नवीनतम सुधारणा आणि निराकरणे मिळवण्यासाठी तुमचे ॲप पुन्हा पॅच करा</string>
+    <string name="home_app_info_patch_update_available_description">या आवृत्तीसाठी नवीन पॅचेस उपलब्ध आहेत. नवीनतम फिक्सेस मिळवण्यासाठी पुन्हा पॅच करा</string>
     <string name="home_app_info_app_update_available">अॅप अपडेट उपलब्ध आहे</string>
-    <string name="home_app_info_app_update_available_description">पॅच स्रोत या अॅपच्या नवीन आवृत्तीस समर्थन देतात. त्या आवृत्तीवर जाण्यासाठी ते पुन्हा पॅच करा</string>
+    <string name="home_app_info_app_update_available_description">पॅच सोर्सेस या ॲपच्या नवीन आवृत्तीला सपोर्ट करतात. त्या आवृत्तीवर जाण्यासाठी पुन्हा पॅच करा</string>
     <string name="home_app_info_newest_supported_version">नवीनतम समर्थित</string>
     <string name="home_app_info_version_move">स्थापित %1$s, नवीनतम समर्थित %2$s</string>
     <string name="home_app_info_version_restore">%1$s स्थापित केले, %2$s पॅच केले</string>
     <string name="home_app_info_app_deleted_warning">ॲप अनइंस्टॉल केले होते</string>
-    <string name="home_app_info_app_deleted_description">हे ॲप Morphe बाहेर अनइंस्टॉल केले गेले होते. कार्यक्षमता पुनर्संचयित करण्यासाठी ते पुन्हा पॅच करा</string>
-    <string name="home_app_info_not_patched_description">या अॅपची अनपॅच केलेली आवृत्ती स्थापित आहे. Morphe कडे अजूनही त्याचा मागील पॅच रेकॉर्ड आहे.</string>
+    <string name="home_app_info_app_deleted_description">ॲप या डिव्हाइसवर उपलब्ध नाही. ते पुन्हा मिळवण्यासाठी पुन्हा पॅच करा</string>
+    <string name="home_app_info_not_patched_description">पॅच नसलेल्या आवृत्तीने Morphe ने पॅच केलेल्या आवृत्तीची जागा घेतली आहे. पॅचेस पुन्हा मिळवण्यासाठी पुन्हा पॅच करा</string>
     <string name="home_app_info_mount_replaced_description">दुसऱ्या आवृत्तीने माउंट केलेले ॲप बदलले आहे, त्यामुळे पॅच आता लागू होत नाही. रिस्टोर केल्याने पॅच केलेली आवृत्ती परत येते</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play ने माउंट केलेले ॲप अपडेट केले आहे, त्यामुळे पॅच आता लागू होत नाही. रिस्टोर केल्याने पॅच केलेली आवृत्ती परत येते. ते पॅच केलेले ठेवण्यासाठी Google Play मध्ये त्याचे ऑटो-अपडेट बंद करा</string>
     <string name="app_links_title">समर्थित वेब लिंक</string>
@@ -657,7 +674,11 @@
     <string name="patcher_split_step_finalizing">विलीन केलेले APK अंतिम करत आहे</string>
     <string name="patcher_conflict_title">पॅकेज संघर्ष</string>
     <string name="patcher_conflict_subtitle">तुम्हाला सध्याचे व्हर्जन अनइंस्टॉल करणे आवश्यक आहे</string>
+    <string name="patcher_conflict_unremovable_subtitle">विद्यमान आवृत्ती येथून अनइन्स्टॉल करता येणार नाही</string>
+    <string name="patcher_conflict_permissions_subtitle">इतर ॲप्सनी घोषित केलेल्या परवानग्या धारण केल्या आहेत</string>
     <string name="patcher_conflict_hint">पॅच केलेले ॲप इंस्टॉल केलेल्या आवृत्तीपेक्षा वेगळे प्रमाणपत्र वापरते. अनइंस्टॉल केल्याने ॲपचा सर्व डेटा पुसला जाईल.</string>
+    <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
+    <string name="patcher_built_for_other_device">%s साठी तयार केले आहे, त्यामुळे ते येथे सुरू होणार नाही. त्या डिव्हाइसवर इंस्टॉल करण्यासाठी ते सेव्ह करा</string>
     <string name="patcher_installed_conflict_title">अनइंस्टॉल करणे आवश्यक आहे</string>
     <string name="patcher_installed_conflict_body">"Morphe पॅच केलेल्या ॲप्सवर स्वतःच्या प्रमाणपत्राने स्वाक्षरी करते, जे मूळ प्रमाणपत्रापेक्षा वेगळे आहे. पॅच केलेले ॲप स्थापित करण्यापूर्वी Android ला विद्यमान आवृत्ती काढणे आवश्यक आहे.
 
@@ -753,7 +774,7 @@
     <string name="plugin_activity_dialog_body">या प्लगइनसह पुढे जाण्यासाठी वापरकर्त्याच्या इंटरॅक्शनची आवश्यकता आहे</string>
     <string name="patcher_process_killed_message">सिस्टमने पॅचर पूर्ण होण्यापूर्वीच थांबवले, सहसा मेमरी मोकळी करण्यासाठी. इतर अ‍ॅप्स बंद करा आणि पुन्हा प्रयत्न करा</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">पॅचिंग पूर्ण होण्यापूर्वी Morphe बंद झाले, त्यामुळे काहीही पॅच झाले नाही. पुन्हा प्रयत्न करा</string>
+    <string name="patcher_interrupted_message">पॅचिंग पूर्ण होण्यापूर्वी Morphe बंद झाले होते. पुन्हा प्रयत्न करा</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">पॅचर पूर्ण होण्यापूर्वी क्रॅश झाले. जर असे पुन्हा घडले, तर %1$s बंद करा आणि लॉगसह समस्या कळवा</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -862,14 +883,17 @@
     <string name="settings_appearance_translations_info_title">काही भाषांसाठी भाषांतरे गहाळ किंवा अपूर्ण असू शकतात</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">इंटरफेस स्केल</string>
-    <!-- Settings - Appearance Tab - Home Screen Section -->
+    <!-- Settings - Appearance Tab - Screens Section -->
     <string name="settings_appearance_home_screen">मुख्य स्क्रीन</string>
+    <string name="settings_appearance_screens">स्क्रीन्ज</string>
     <string name="settings_appearance_greeting_phrases">शुभेच्छा संदेश</string>
     <string name="settings_appearance_greeting_phrases_subtitle">अभिवादन संदेश दाखवते</string>
     <string name="settings_appearance_repatch_notice">री-पॅच सूचना</string>
-    <string name="settings_appearance_repatch_notice_description">जेव्हा पॅच केलेल्या ॲप्स पुन्हा-पॅच केले जाऊ शकतात, तेव्हा एक बॅनर दाखवते</string>
+    <string name="settings_appearance_repatch_notice_description">पॅच केलेले ॲप्स अपडेट केले जाऊ शकतात तेव्हा बॅनर दर्शवा</string>
     <string name="settings_appearance_more_apps_card">अधिक ॲप्स कार्ड</string>
     <string name="settings_appearance_more_apps_card_description">ॲप्सच्या खाली एक कार्ड दाखवते जे समुदाय पॅचेसकडे घेऊन जाते</string>
+    <string name="settings_appearance_games_button">गेम्स बटण</string>
+    <string name="settings_appearance_games_button_description">पॅचिंग दरम्यान आणि रिझल्टवर मिनी-गेम्ससाठी बटण दर्शवते</string>
     <string name="settings_appearance_app_card_colors">कार्डचे रंग</string>
     <string name="settings_appearance_app_card_colors_default">डीफॉल्ट</string>
     <string name="settings_appearance_app_card_colors_default_description">प्रत्येक ॲप आणि स्त्रोताला स्वतःचा वेगळा रंग द्या</string>
@@ -1094,6 +1118,10 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Shizuku उघडा</string>
     <string name="installer_hint_generic">स्थापना अयशस्वी झाली. पुन्हा प्रयत्न करा किंवा दुसरा इंस्टॉलर स्विच करा</string>
     <string name="installer_hint_conflict">या पॅकेज नावाचे दुसरे ॲप आधीपासून स्थापित केलेले आहे. पुढे जाण्यापूर्वी ते अनइंस्टॉल करा</string>
+    <string name="installer_hint_conflict_system">या पॅकेज नावाचे सिस्टम ॲप इन्स्टॉल केलेले आहे आणि सिस्टम ॲप्स अनइन्स्टॉल करता येत नाहीत. ते स्वतःच्या पॅकेज नावाखाली पॅच करा किंवा रूटसह माउंट करा</string>
+    <string name="installer_hint_conflict_elsewhere">या ॲपची वेगळ्या स्वाक्षरीची प्रत दुसऱ्या प्रोफाइलमध्ये, जसे की वर्क प्रोफाइल किंवा प्रायव्हेट स्पेसमध्ये इन्स्टॉल केलेली आहे. ते डेटा जतन करून अनइन्स्टॉल केलेले ॲप देखील असू शकते. पुढे जाण्यासाठी ती प्रत काढून टाका</string>
+    <string name="installer_hint_conflict_permissions">ही ॲप्स या ॲपसोबत परवानग्या शेअर करतात आणि त्यांची स्वाक्षरी वेगळी आहे: %s. ती अनइन्स्टॉल करा किंवा हे ॲप स्वतःच्या पॅकेज नावाखाली पॅच करा</string>
+    <string name="installer_hint_conflict_permissions_unremovable">ही ॲप्स या ॲपसोबत परवानग्या शेअर करतात आणि त्यांची स्वाक्षरी वेगळी आहे: %s. काही ॲप्स येथून अनइन्स्टॉल करता येत नाहीत, त्यामुळे हे ॲप स्वतःच्या पॅकेज नावाखाली पॅच करा</string>
     <string name="installer_confirm_notification_title">स्थापनेची पुष्टी करा</string>
     <string name="installer_confirm_notification_text">पॅच केलेले अॅप स्थापित करणे पूर्ण करण्यासाठी टॅप करा</string>
     <string name="installer_external_launched">%s उघडत आहे…</string>
@@ -1240,7 +1268,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_apks_delete_all_confirm">हे येथे दाखवलेल्या जतन केलेल्या APK फाइल्स कायमच्या हटवतील</string>
     <string name="settings_system_apks_delete_selected_title">निवडलेले APKs हटवायचे?</string>
     <string name="settings_system_apks_delete_selected_confirm">हे निवडलेल्या APK फाइल्स कायमच्या हटवतील</string>
-    <string name="settings_system_apks_deleted_all">APKs यशस्वीरित्या हटवले</string>
+    <string name="settings_system_apks_deleted_all">APK हटवले</string>
     <string name="settings_system_apks_delete_failed">काही APK फाइल्स हटवल्या जाऊ शकल्या नाहीत</string>
     <string name="settings_system_apks_export_zip_success">निवडलेले APK निर्यात केले</string>
     <string name="settings_system_apks_export_zip_failed">निवडलेले APK निर्यात करण्यात अयशस्वी</string>
@@ -1263,8 +1291,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_storage_temporary_title">अस्थायी फाइल्स</string>
     <string name="settings_system_storage_temporary_description">पॅचिंग दरम्यान तयार केलेल्या कार्यरत फाइल्स</string>
     <string name="settings_system_storage_clear_all">सर्व कॅशे साफ करा</string>
-    <string name="settings_system_storage_clear_all_description">एकाच वेळी सर्व पुनर्प्राप्त करण्यायोग्य कॅशे जागा मोकळी करते</string>
-    <string name="settings_system_storage_clear_all_confirm">हे कॅशे केलेले नेटवर्क प्रतिसाद, स्टेज केलेले इंस्टॉलर प्रती आणि अस्थायी फाइल्स साफ करते. मूळ आणि पॅच केलेले APK ठेवले जातात</string>
+    <string name="settings_system_storage_clear_all_description">वर सूचीबद्ध केलेला प्रत्येक कॅशे</string>
+    <string name="settings_system_storage_clear_all_confirm">वरील प्रत्येक कॅशे साफ केला जाईल. मूळ आणि पॅच केलेले APKs ठेवले जातील</string>
     <string name="settings_system_storage_cleared">मोकळी जागा %s</string>
     <string name="settings_system_storage_patch_running_warning">एक पॅच चालू आहे आणि या फायलींचा वापर करत आहे. त्या आता हटवल्यास प्रक्रिया अयशस्वी होईल</string>
     <string name="settings_system_storage_clear_anyway">तरीही हटवा</string>
@@ -1272,14 +1300,14 @@ morphe_header_custom_dark.png
     <string name="settings_system_storage_open_app_info_title">Android ॲप स्टोरेज उघडा</string>
     <string name="settings_system_storage_open_app_info_description">सिस्टम सेटिंग्जद्वारे सर्व Morphe डेटा व्यवस्थापित किंवा साफ करा</string>
     <string name="settings_system_save_original_apks_title">मूळ APKs ठेवा</string>
-    <string name="settings_system_save_original_apks_description">पॅचिंगपूर्वीची APK फाइल पुन्हा निवडावी लागू नये म्हणून जतन करा, जेणेकरून ती पुन्हा पॅचिंगसाठी वापरता येईल</string>
+    <string name="settings_system_save_original_apks_description">फाइल पुन्हा न निवडता, पुन्हा पॅचिंग करताना मूळ APK चा पुनर्वापर करा</string>
     <string name="settings_system_save_patched_apks_title">पॅच केलेले APKs ठेवा</string>
-    <string name="settings_system_save_patched_apks_description">नंतर निर्यात करण्यासाठी किंवा व्यवस्थापकातून पुन्हा स्थापित करण्यासाठी पॅच केलेल्या APK ची एक प्रत जतन करा.</string>
+    <string name="settings_system_save_patched_apks_description">नंतर एक्सपोर्ट करण्यासाठी किंवा पुन्हा इंस्टॉल करण्यासाठी एक प्रत ठेवा</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">पॅच केलेले APK</string>
     <string name="settings_system_patched_apks_empty">अद्याप कोणतेही पॅच केलेले APK जतन केलेले नाहीत</string>
     <string name="settings_system_patched_apks_delete_title">पॅच केलेले APK डिलीट करायचे?</string>
-    <string name="settings_system_patched_apks_deleted">पॅच केलेले APK यशस्वीरित्या डिलीट केले</string>
+    <string name="settings_system_patched_apks_deleted">पॅच केलेला APK हटवला</string>
     <string name="settings_system_patched_apks_delete_all_title">सर्व पॅच केलेले APKs हटवायचे?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">मूळ APK</string>

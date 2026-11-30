@@ -14,7 +14,6 @@ import android.app.Application
 import android.database.SQLException
 import android.util.Log
 import androidx.annotation.StringRes
-import app.morphe.manager.BuildConfig
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.NetworkInfo
 import app.morphe.manager.data.redux.Action
@@ -35,9 +34,12 @@ import app.morphe.manager.patcher.patch.BundleAppMetadata
 import app.morphe.manager.patcher.patch.PatchBundle
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchInfo
+import app.morphe.manager.patcher.patch.formFactorsOf
 import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.ui.viewmodel.BundleSnapshot
 import app.morphe.manager.util.*
+import app.morphe.patcher.currentPatcherVersion
+import app.morphe.patcher.patch.FormFactor
 import io.ktor.client.plugins.ResponseException
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.mutate
@@ -162,9 +164,26 @@ class PatchBundleRepository(
         combine(appMetadata, allAppMetadata, BundleAppMetadata::displayNames)
             .stateIn(scope, SharingStarted.Eagerly, emptyMap())
 
-    fun scopedBundleInfoFlow(packageName: String, version: String?, versionCode: Long? = null) = enabledBundlesInfoFlow.map {
-        it.map { (_, bundleInfo) ->
-            bundleInfo.forPackage(packageName, version, versionCode)
+    /**
+     * The enabled sources scoped to [packageName] at [version].
+     *
+     * [readFormFactor] reads the build the APK is for, see
+     * [app.morphe.manager.patcher.patch.ApkFormFactorResolver]. It narrows the patches only when
+     * the sources tell builds of the package apart, see [formFactorsOf], and is not called for any
+     * other app, which spares nearly every run reading the APK. The sources are counted together,
+     * as a TV patch in one source and the phone patches of another split the app just the same.
+     */
+    fun scopedBundleInfoFlow(
+        packageName: String,
+        version: String?,
+        versionCode: Long? = null,
+        readFormFactor: (suspend () -> FormFactor?)? = null
+    ) = enabledBundlesInfoFlow.map { bundles ->
+        val narrowTo = readFormFactor
+            ?.takeIf { bundles.values.asSequence().flatMap { it.patches }.formFactorsOf(packageName).size > 1 }
+            ?.invoke()
+        bundles.map { (_, bundleInfo) ->
+            bundleInfo.forPackage(packageName, version, versionCode, narrowTo)
         }
     }
 
@@ -176,9 +195,14 @@ class PatchBundleRepository(
      * selection is answered for by the sources it was made from, whether the app has since
      * been kept from one.
      */
-    fun offeredBundleInfoFlow(packageName: String, version: String?, versionCode: Long? = null) =
+    fun offeredBundleInfoFlow(
+        packageName: String,
+        version: String?,
+        versionCode: Long? = null,
+        readFormFactor: (suspend () -> FormFactor?)? = null
+    ) =
         combine(
-            scopedBundleInfoFlow(packageName, version, versionCode),
+            scopedBundleInfoFlow(packageName, version, versionCode, readFormFactor),
             sourceMuteRepository.mutedFor(packageName)
         ) { bundles, muted ->
             bundles.withoutMutedSources(muted) { it.uid }
@@ -192,9 +216,10 @@ class PatchBundleRepository(
         packageName: String,
         version: String?,
         versionCode: Long?,
+        readFormFactor: suspend () -> FormFactor?,
         chosenBundleUid: Int?
     ): List<PatchBundleInfo.Scoped> =
-        offeredBundleInfoFlow(packageName, version, versionCode).first()
+        offeredBundleInfoFlow(packageName, version, versionCode, readFormFactor).first()
             .filter { it.enabled }
             .let { offered -> offered.filter { it.uid == chosenBundleUid }.ifEmpty { offered } }
 
@@ -509,7 +534,7 @@ class PatchBundleRepository(
             val ready = state as? BundleState.Ready ?: return@dispatchAction state
             val nameChanges = ready.sources.mapNotNull { (_, src) ->
                 if (!src.isNameOutOfDate) return@mapNotNull null
-                val newName = src.patchBundle?.manifestAttributes?.name?.takeIf { it != src.name }
+                val newName = src.patchBundle?.manifest?.name?.takeIf { it != src.name }
                     ?: return@mapNotNull null
 
                 src.uid to newName
@@ -577,26 +602,26 @@ class PatchBundleRepository(
             try {
                 src.uid to PatchBundleInfo.Global(
                     name = src.displayTitle,
-                    version = bundle.manifestAttributes?.version,
+                    version = bundle.manifest?.version,
                     uid = src.uid,
                     enabled = src.enabled,
                     patches = readPatches(src.uid, src.patchesJarFile, bundle),
-                    patcherVersion = bundle.manifestAttributes?.patcherVersion,
+                    patcherVersion = bundle.manifest?.patcherVersion,
+                    requiresNewerPatcher = bundle.manifest?.requiresNewerPatcher() == true,
                 )
             } catch (error: Throwable) {
                 failures += src.uid to error
-                val requiredPatcher = bundle.manifestAttributes?.patcherVersion
                 if (error is PatchBundleHeldBackException) {
                     // The bundle took the process down with it, so the launch it would break is
                     // worth more than the patches it carries
                     Log.e(LOG_TAG, "Held back bundle ${src.name}", error)
-                } else if (requiredPatcher != null && isPatcherOutdated(requiredPatcher)) {
+                } else if (bundle.manifest?.requiresNewerPatcher() == true) {
                     // Loading fails with linkage errors when the bundle uses patcher APIs this
                     // manager does not have. Spell it out so logs are not just a NoSuchMethodError
                     Log.e(
                         LOG_TAG,
-                        "Failed to load bundle ${src.name}: it requires patcher $requiredPatcher, " +
-                                "but this manager ships ${BuildConfig.PATCHER_VERSION}. Update the manager",
+                        "Failed to load bundle ${src.name}: it requires patcher ${bundle.manifest?.patcherVersion}, " +
+                                "but this manager ships ${currentPatcherVersion.orEmpty()}. Update the manager",
                         error
                     )
                 } else {
@@ -753,7 +778,12 @@ class PatchBundleRepository(
          */
         keepName: Boolean = false
     ): PatchBundleEntity {
-        val resolvedUid = uid ?: generateUid()
+        // A source added back takes the uid it had, and with it what the user saved for it. A new
+        // one avoids the uids of removed sources too, whose rows would otherwise come along
+        val resolvedUid = uid
+            ?: source.takeIf { it is Source.Remote || it is Source.GitHubPullRequest }
+                ?.let { dao.removedUidOf(it.toString()) }
+            ?: dao.allUids().toSet().let { taken -> generateSequence { generateUid() }.first { it !in taken } }
         val existingProps = dao.getProps(resolvedUid)
         val normalizedDisplayName = displayName?.takeUnless { it.isBlank() }
             ?: existingProps?.displayName?.takeUnless { it.isBlank() }
@@ -1176,7 +1206,7 @@ class PatchBundleRepository(
                                     }
                                     reportProgress(0, BundleImportPhase.Downloading, bytesTotal = copyTotal)
 
-                                    sha256Of(input) { buffer, read ->
+                                    input.sha256Digest { buffer, read ->
                                         output.write(buffer, 0, read)
                                         copyRead += read
                                         reportProgress(0, BundleImportPhase.Downloading, copyRead, copyTotal)
@@ -1193,7 +1223,7 @@ class PatchBundleRepository(
                     }
 
                     val manifestName = runCatching {
-                        PatchBundle(tempFile.absolutePath).manifestAttributes?.name
+                        PatchBundle(tempFile.absolutePath).manifest?.name
                     }.getOrNull()?.takeUnless { it.isBlank() }
 
                     val uid = targetUid ?: localUidOf(precomputedDigest)
@@ -1253,19 +1283,6 @@ class PatchBundleRepository(
         return importedUid
     }
 
-    /** Reads [input] to its end, handing each chunk to [onChunk] as it goes, and returns its SHA-256. */
-    private inline fun sha256Of(input: InputStream, onChunk: (buffer: ByteArray, read: Int) -> Unit = { _, _ -> }): ByteArray {
-        val sha256 = MessageDigest.getInstance("SHA-256")
-        val buffer = ByteArray(256 * 1024)
-        while (true) {
-            val read = input.read(buffer)
-            if (read == -1) break
-            sha256.update(buffer, 0, read)
-            onChunk(buffer, read)
-        }
-        return sha256.digest()
-    }
-
     /** The uid a local source is saved under, derived from the SHA-256 of its file's contents. */
     private fun localUidOf(contentDigest: ByteArray): Int {
         val digest = MessageDigest.getInstance("SHA-256").digest(contentDigest)
@@ -1281,7 +1298,7 @@ class PatchBundleRepository(
      * @param manifestName The bundle name the file's manifest declares, which a new version keeps.
      */
     suspend fun checkLocal(manifestName: String?, createStream: suspend () -> InputStream): LocalFileCheck {
-        val uid = localUidOf(withContext(Dispatchers.IO) { createStream().use { sha256Of(it) } })
+        val uid = localUidOf(withContext(Dispatchers.IO) { createStream().use { it.sha256Digest() } })
         val sources = (store.state.value as? BundleState.Ready)?.sources ?: persistentMapOf()
         if (uid in sources) return LocalFileCheck.Duplicate
 
@@ -1524,7 +1541,7 @@ class PatchBundleRepository(
     }
 
     /** Suspends until the sources have been read from the database for the first time. */
-    private suspend fun awaitReady(): BundleState.Ready =
+    suspend fun awaitReady(): BundleState.Ready =
         bundleState.filterIsInstance<BundleState.Ready>().first()
 
     /** Returns the blocklist key for a normalized bundle URL, or null for hosts other than a [CodeHost]. */
@@ -1605,30 +1622,28 @@ class PatchBundleRepository(
     }
 
     /**
-     * Suspends until any currently active update job completes.
-     */
-    private suspend fun awaitCurrentUpdateJob() {
-        val job = updateJobMutex.withLock { updateJob }
-        job?.join()
-    }
-
-    /**
      * Same as [updateCheck] but suspends until the update job fully completes.
-     * Waits for any in-progress update to finish first, then runs its own update directly.
+     * Waits for any in-progress update to finish first, then runs its own one as [updateJob].
      *
      * @param reportUpToDate False for a check whose caller already shows it ran, which then ends
      *   without a progress result when nothing was new.
      */
     suspend fun updateCheckAndAwait(allowUnsafeNetwork: Boolean = false, reportUpToDate: Boolean = true) {
         awaitReady()
-        awaitCurrentUpdateJob()
-        performRemoteUpdateWithResult(
-            UpdateRequest(
-                target = UpdateTarget(allEnabled = true),
-                allowUnsafeNetwork = allowUnsafeNetwork,
-                reportUpToDate = reportUpToDate,
-            )
+        val request = UpdateRequest(
+            target = UpdateTarget(allEnabled = true),
+            allowUnsafeNetwork = allowUnsafeNetwork,
+            reportUpToDate = reportUpToDate,
         )
+        // Run as the one update job, since two updates of a source share its staging file
+        while (true) {
+            val (job, ours) = updateJobMutex.withLock {
+                updateJob?.takeIf { it.isActive }?.let { it to false }
+                    ?: (launchRemoteUpdateJob(request) to true)
+            }
+            job.join()
+            if (ours) return
+        }
     }
 
     /**
@@ -1749,26 +1764,34 @@ class PatchBundleRepository(
                 }
                 queued = true
             } else {
-                activeUpdateRequest = request
-                updateJob = scope.launch {
-                    try {
-                        performRemoteUpdateWithResult(request)
-                    } finally {
-                        updateJobMutex.withLock {
-                            updateJob = null
-                            activeUpdateRequest = null
-                        }
-                        val next = drainPendingUpdateRequests()
-                        if (next != null) {
-                            startRemoteUpdateJob(next)
-                        }
-                    }
-                }
+                launchRemoteUpdateJob(request)
             }
         }
         if (queued) {
             enqueueUpdateRequest(request)
         }
+    }
+
+    /**
+     * Starts [request] as [updateJob], which then takes up the requests queued meanwhile.
+     * Call it with [updateJobMutex] held and no job active.
+     */
+    private fun launchRemoteUpdateJob(request: UpdateRequest): Job {
+        activeUpdateRequest = request
+        return scope.launch {
+            try {
+                performRemoteUpdateWithResult(request)
+            } finally {
+                updateJobMutex.withLock {
+                    updateJob = null
+                    activeUpdateRequest = null
+                }
+                val next = drainPendingUpdateRequests()
+                if (next != null) {
+                    startRemoteUpdateJob(next)
+                }
+            }
+        }.also { updateJob = it }
     }
 
     private suspend fun performRemoteUpdateWithResult(request: UpdateRequest) = coroutineScope {
@@ -1917,7 +1940,7 @@ class PatchBundleRepository(
                 updated.forEach { (src, downloadResult) ->
                     if (dao.getProps(src.uid) == null) return@forEach
                     val rawName = runCatching {
-                        PatchBundle(src.patchesJarFile.absolutePath).manifestAttributes?.name
+                        PatchBundle(src.patchesJarFile.absolutePath).manifest?.name
                     }.getOrNull()?.trim().takeUnless { it.isNullOrBlank() } ?: src.name
                     val name = if (src.uid == DEFAULT_SOURCE_UID) rawName else ensureUniqueName(rawName, src.uid)
                     val now = System.currentTimeMillis()

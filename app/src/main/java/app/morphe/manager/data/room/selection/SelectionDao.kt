@@ -16,17 +16,16 @@ import androidx.room.Insert
 import androidx.room.MapColumn
 import androidx.room.Query
 import androidx.room.Transaction
+import app.morphe.manager.data.room.bundles.LIVE_BUNDLE_UIDS
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 @Dao
 abstract class SelectionDao {
     /** Get all selections for a package grouped by bundle. */
-    @Transaction
     @Query(
-        "SELECT patch_bundle, patch_name FROM patch_selections" +
-                " LEFT JOIN selected_patches ON uid = selected_patches.selection" +
-                " WHERE package_name = :packageName"
+        "SELECT patch_bundle, patch_name FROM selected_patches" +
+                " WHERE package_name = :packageName AND patch_bundle IN $LIVE_BUNDLE_UIDS"
     )
     abstract suspend fun getAllSelectionsForPackage(packageName: String): Map<@MapColumn("patch_bundle") Int, List<@MapColumn(
         "patch_name"
@@ -36,13 +35,10 @@ abstract class SelectionDao {
      * Get summary of selections per package and bundle.
      * Returns: Map<PackageName, Map<BundleUid, PatchCount>>.
      */
-    @Transaction
     @Query(
-        "SELECT ps.package_name, ps.patch_bundle, COUNT(sp.patch_name) as patch_count " +
-                "FROM patch_selections ps " +
-                "INNER JOIN selected_patches sp ON ps.uid = sp.selection " +
-                "GROUP BY ps.package_name, ps.patch_bundle " +
-                "HAVING patch_count > 0"
+        "SELECT package_name, patch_bundle, COUNT(*) AS patch_count FROM selected_patches" +
+                " WHERE patch_bundle IN $LIVE_BUNDLE_UIDS" +
+                " GROUP BY package_name, patch_bundle"
     )
     abstract fun getSelectionsSummaryRawFlow(): Flow<List<SelectionSummaryItem>>
 
@@ -56,70 +52,49 @@ abstract class SelectionDao {
     }
 
     /** Export selection for a specific bundle. */
-    @Transaction
-    @Query(
-        "SELECT package_name, patch_name FROM patch_selections" +
-                " LEFT JOIN selected_patches ON uid = selected_patches.selection" +
-                " WHERE patch_bundle = :bundleUid"
-    )
+    @Query("SELECT package_name, patch_name FROM selected_patches WHERE patch_bundle = :bundleUid")
     abstract suspend fun exportSelection(bundleUid: Int): Map<@MapColumn("package_name") String, List<@MapColumn(
         "patch_name"
     ) String>>
 
     /** Export selection for a specific package and bundle. */
-    @Transaction
-    @Query(
-        "SELECT sp.patch_name FROM patch_selections ps" +
-                " INNER JOIN selected_patches sp ON ps.uid = sp.selection" +
-                " WHERE ps.package_name = :packageName AND ps.patch_bundle = :bundleUid"
-    )
+    @Query("SELECT patch_name FROM selected_patches WHERE package_name = :packageName AND patch_bundle = :bundleUid")
     abstract suspend fun exportSelectionForPackageAndBundle(packageName: String, bundleUid: Int): List<String>
 
-    @Query("SELECT uid FROM patch_selections WHERE patch_bundle = :bundleUid AND package_name = :packageName")
-    abstract suspend fun getSelectionId(bundleUid: Int, packageName: String): Int?
-
-    @Insert
-    abstract suspend fun createSelection(selection: PatchSelection)
-
-    @Query("SELECT DISTINCT patch_bundle FROM patch_selections")
+    @Query("SELECT DISTINCT patch_bundle FROM selected_patches WHERE patch_bundle IN $LIVE_BUNDLE_UIDS")
     abstract suspend fun getAllBundleUids(): List<Int>
 
-    @Transaction
-    @Query("DELETE FROM patch_selections WHERE patch_bundle = :uid")
+    @Query("DELETE FROM selected_patches WHERE patch_bundle = :uid")
     abstract suspend fun resetForPatchBundle(uid: Int)
 
-    @Transaction
-    @Query("DELETE FROM patch_selections WHERE package_name = :packageName")
+    @Query("DELETE FROM selected_patches WHERE package_name = :packageName")
     abstract suspend fun resetForPackage(packageName: String)
 
-    @Transaction
-    @Query("DELETE FROM patch_selections WHERE package_name = :packageName AND patch_bundle = :bundleUid")
+    @Query("DELETE FROM selected_patches WHERE package_name = :packageName AND patch_bundle = :bundleUid")
     abstract suspend fun resetForPackageAndBundle(packageName: String, bundleUid: Int)
 
-    @Transaction
-    @Query("DELETE FROM patch_selections")
+    @Query("DELETE FROM selected_patches")
     abstract suspend fun reset()
 
     @Insert
-    protected abstract suspend fun selectPatches(patches: List<SelectedPatch>)
+    protected abstract suspend fun insertSelected(patches: List<SelectedPatch>)
 
-    @Query("DELETE FROM selected_patches WHERE selection = :selectionId")
-    protected abstract suspend fun clearSelection(selectionId: Int)
-
-    /** Delete patch_selection rows that have no selected patches (orphaned rows). */
-    @Query(
-        "DELETE FROM patch_selections WHERE uid NOT IN" +
-                " (SELECT DISTINCT selection FROM selected_patches)"
-    )
-    protected abstract suspend fun deleteEmptySelections()
-
+    /** Replaces what [packageName] takes from each bundle in [selections]. One given no patches is cleared. */
     @Transaction
-    open suspend fun updateSelections(selections: Map<Int, Set<String>>) {
-        selections.forEach { (selectionUid, patches) ->
-            clearSelection(selectionUid)
-            selectPatches(patches.map { SelectedPatch(selectionUid, it) })
+    open suspend fun replaceSelections(packageName: String, selections: Map<Int, Set<String>>) {
+        selections.forEach { (bundleUid, patches) ->
+            resetForPackageAndBundle(packageName, bundleUid)
+            insertSelected(patches.map { SelectedPatch(bundleUid, packageName, it) })
         }
-        deleteEmptySelections()
+    }
+
+    /** Replaces what every app takes from [bundleUid] with [selections], keyed by package. */
+    @Transaction
+    open suspend fun replaceForBundle(bundleUid: Int, selections: Map<String, Collection<String>>) {
+        resetForPatchBundle(bundleUid)
+        insertSelected(selections.flatMap { (packageName, patches) ->
+            patches.distinct().map { SelectedPatch(bundleUid, packageName, it) }
+        })
     }
 
     // Seen patches (full bundle snapshot at patch time)

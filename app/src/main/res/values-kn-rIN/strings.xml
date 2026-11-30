@@ -1,7 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Home Screen -->
+    <string name="home_other_apps">ಇತರ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು</string>
+    <string name="home_other_apps_action">ಇತರ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="home_not_patched_yet">ಇನ್ನೂ ಪ್ಯಾಚ್ ಮಾಡಿಲ್ಲ</string>
+    <string name="home_unpatched_version_installed">ಪ್ಯಾಚ್ ಮಾಡದ ಆವೃತ್ತಿ ಸ್ಥಾಪಿಸಲಾಗಿದೆ</string>
+    <string name="home_app_status_newer_version">%s ಗೆ ನವೀಕರಿಸಿ</string>
+    <string name="home_app_status_newer_patches">ಹೊಸ ಪ್ಯಾಚ್‌ಗಳು
+</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
+    <string name="form_factor_tv">ಟಿವಿ</string>
+    <!-- Named beside the other marks when one app has a build for a phone and for another device -->
+    <string name="form_factor_mobile">ಫೋನ್</string>
+    <string name="form_factor_automotive">ಆಟೋಮೋಟಿವ್</string>
+    <string name="home_no_patches_available">ಯಾವುದೇ ಪ್ಯಾಚ್‌ಗಳು ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="home_app_hide_title">ಈ ಅಪ್ಲಿಕೇಶನ್ ಮರೆಮಾಡಬೇಕೇ?</string>
+    <string name="home_more_apps_title">ಹೆಚ್ಚಿನ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Appearance > Home screen", built from the names on those screens. -->
     <!-- Shown under the app a link was opened for -->
     <!-- Shown when the link was opened for the universal patches of a source, which no app is added with -->
@@ -52,6 +66,8 @@
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
     <!-- %s is the name of the app whose APK was just downloaded -->
     <!-- Home Screen - Dialog 4: Expert Mode Dialog -->
+    <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
+    <!-- The same for the phone build, named as a common noun rather than by its mark -->
     <!-- Home Screen - Home Sub-Dialogs -->
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <!-- "Build" here refers to a specific compiled version of the app (versionCode) -->
@@ -84,6 +100,7 @@
     <!-- Fastest read or write rate reached while patching, in data per second -->
     <!-- Value of "Libraries": the libraries this device cannot use were dropped from the patched APK -->
     <!-- Value of "Libraries": every library was left in the patched APK -->
+    <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <!-- Patcher Screen - Patcher Steps -->
     <!-- Patcher Screen - Patcher Tasks -->
     <!-- Battery optimization pre-flight dialog -->
@@ -109,7 +126,7 @@
     <!-- Settings - Appearance Tab - Theme -->
     <!-- Settings - Appearance Tab - Language Selector -->
     <!-- Settings - Appearance Tab - Interface Scale -->
-    <!-- Settings - Appearance Tab - Home Screen Section -->
+    <!-- Settings - Appearance Tab - Screens Section -->
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <!-- %s is the name of the icon picked -->
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->

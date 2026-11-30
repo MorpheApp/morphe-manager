@@ -89,21 +89,34 @@
         <item quantity="one">%s aplicació lista per a l\'aplicació del patx</item>
         <item quantity="other">%s aplicacions listes per a l\'aplicació del patx</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">L\'app %s quedarà fora fins que tingui un APK des del qual es pugui aplicar el pegat</item>
+        <item quantity="other">Les %s apps quedaran fora fins que tinguin un APK des del qual es puguin aplicar els pegats</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s app en cola per a l\'actualització</item>
-        <item quantity="other">%s apps en cola per a l\'actualització</item>
+        <item quantity="one">%s aplicació a la cua</item>
+        <item quantity="other">%s aplicacions a la cua</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s notificació oculta, toca per mostrar-la</item>
         <item quantity="other">%s notificacions ocultes, toca per mostrar-les</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">Es pot tornar a aplicar el patch a %s aplicació</item>
-        <item quantity="other">Es pot tornar a aplicar el patch a %s aplicacions</item>
+        <item quantity="one">%s aplicació es pot actualitzar</item>
+        <item quantity="other">%s aplicacions es poden actualitzar</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">%s aplicació més es pot actualitzar</item>
+        <item quantity="other">%s aplicacions més es poden actualitzar</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">S\'ha ometut %s aplicació</item>
         <item quantity="other">S\'han ometut %s aplicacions</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importat, excepte per a les seleccions d\'%s font no afegida a aquest dispositiu</item>
+        <item quantity="other">Importat, excepte per a les seleccions de %s fonts no afegides a aquest dispositiu</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">S\'ha eliminat %s patch obsolet de la selecció desada</item>

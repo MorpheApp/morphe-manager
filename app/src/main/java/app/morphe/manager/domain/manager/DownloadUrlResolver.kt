@@ -14,7 +14,6 @@ import app.morphe.manager.util.KnownApps
 import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.util.MORPHE_API_URL
 import app.morphe.patcher.patch.FormFactor
-import app.morphe.patcher.patch.SupportedAbi
 import io.ktor.http.encodeURLPath
 import kotlinx.coroutines.withTimeoutOrNull
 import java.net.URI
@@ -79,17 +78,17 @@ class DownloadUrlResolver(private val releaseAPI: ReleaseAPI) {
     /**
      * The unfollowed API URL, standing in for the destination until [resolve] has one.
      *
-     * @param target The source version [version] comes from. Its build code for the ABI of this
-     *   device and its form factor, other than a phone, are added to the query, so the API answers
-     *   with that build. Ignored when it is for another version.
+     * @param target The source version [version] comes from. Its build code for the most preferred
+     *   ABI of this device it declares one for and its form factor, other than a phone, are added
+     *   to the query, so the API answers with that build. Ignored when it is for another version.
      */
     fun apiSearchUrl(packageName: String, version: String?, target: BundledAppTarget? = null): String {
-        val abi = Build.SUPPORTED_ABIS.first()
-        val parts = mutableListOf(packageName, version ?: "any", abi)
-        if (target != null && version != null && target.target.version == version) {
-            supportedAbi(abi)?.let { target.abiBuildCodes?.get(it) }?.let { parts += it.toString() }
-            target.formFactor?.takeIf { it != FormFactor.MOBILE }?.let { parts += it.name.lowercase() }
-        }
+        val forVersion = target?.takeIf { version != null && it.target.version == version }
+        val build = forVersion?.abiBuild(Build.SUPPORTED_ABIS)
+        // The API reads the build code as the build of the architecture before it
+        val parts = mutableListOf(packageName, version ?: "any", build?.abi ?: Build.SUPPORTED_ABIS.first())
+        build?.let { parts += it.versionCode.toString() }
+        forVersion?.formFactor?.takeIf { it != FormFactor.MOBILE }?.let { parts += it.name.lowercase() }
         val query = parts.joinToString("~").encodeURLPath()
         return "$MORPHE_API_URL/v2/web-search/$query"
     }
@@ -124,15 +123,6 @@ class DownloadUrlResolver(private val releaseAPI: ReleaseAPI) {
         // Enough for the API pointing at itself and a site or two moving the page, while still
         // ending a redirect loop
         const val MAX_REDIRECTS = 5
-
-        /** The patcher's name for an ABI of [Build.SUPPORTED_ABIS], or null for one it has none for. */
-        fun supportedAbi(abi: String): SupportedAbi? = when (abi) {
-            "arm64-v8a" -> SupportedAbi.ARM64_V8A
-            "armeabi-v7a", "armeabi" -> SupportedAbi.ARMEABI_V7A
-            "x86_64" -> SupportedAbi.X86_64
-            "x86" -> SupportedAbi.X86
-            else -> null
-        }
 
         val RESOLVE_TIMEOUT = 8.seconds
 

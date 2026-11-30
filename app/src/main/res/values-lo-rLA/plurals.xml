@@ -68,17 +68,27 @@
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s ແອັບ ພ້ອມທີ່ຈະແພັດຊ໌</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="other">%s ແອັບ ຈະຖືກເວັ້ນໄວ້ ຈົນກວ່າພວກມັນຈະມີ APK ທີ່ສາມາດປັບປຸງໄດ້</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="other">ແອັບ %s ຢູ່ໃນຄິວເພື່ອລໍຖ້າການແພັດ</item>
+        <item quantity="other">ມີ %s ແອັບໃນຄິວ</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="other">ການແຈ້ງເຕືອນທີ່ຖືກເຊື່ອງໄວ້ %s, ແຕະເພື່ອສະແດງພວກມັນ</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="other">%s ແອັບ ສາມາດແພັດຊ໌ຄືນໃໝ່ໄດ້</item>
+        <item quantity="other">ມີ %s ແອັບທີ່ສາມາດອັບເດດໄດ້</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="other">ມີອີກ %s ແອັບທີ່ສາມາດອັບເດດໄດ້</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="other">ຂ້າມ %s ແອັບ</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="other">ນຳເຂົ້າແລ້ວ, ຍົກເວັ້ນແຫຼ່ງຂໍ້ມູນ %s ບາງສ່ວນທີ່ບໍ່ໄດ້ຖືກເພີ່ມເຂົ້າໃນອຸປະກອນນີ້</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="other">ລຶບ %s ແພັດທີ່ຫຼ້າສະໄໝອອກຈາກການເລືອກທີ່ບັນທຶກໄວ້</item>

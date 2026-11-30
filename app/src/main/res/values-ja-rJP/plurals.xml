@@ -68,8 +68,11 @@
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s 個のアプリがパッチ適用可能です</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="other">%s 個のアプリは、パッチ適用可能な APK が用意されるまで対象外となります</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="other">%s 個のアプリがパッチ適用待ちです</item>
+        <item quantity="other">キューに %s 個のアプリがあります</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="other">%s 件の非表示通知があります。タップして表示します</item>
@@ -77,8 +80,15 @@
     <plurals name="repatch_available_count">
         <item quantity="other">%s 個のアプリが再パッチ可能です</item>
     </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="other">さらに %s 個のアプリが更新可能です</item>
+    </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="other">%s 個のアプリをスキップしました</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="other">このデバイスに追加されていない %s 件のソースの選択項目を除き、インポートされました</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="other">保存済みセレクションから互換性を失った %s 個のパッチを削除しました</item>

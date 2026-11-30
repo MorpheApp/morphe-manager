@@ -9,6 +9,8 @@
     <string name="home_app_status_newer_patches">Các bản vá mới</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
+    <!-- Named beside the other marks when one app has a build for a phone and for another device -->
+    <string name="form_factor_mobile">Điện thoại</string>
     <string name="form_factor_automotive">Màn hình ô tô</string>
     <string name="home_no_patches_available">Không có bản vá nào</string>
     <string name="home_app_hide_title">Ẩn ứng dụng này?</string>
@@ -56,7 +58,8 @@
     <string name="home_held_back_subtitle">Nguồn này đã bị bỏ qua để ứng dụng có thể khởi động. Nhấn để xem lại</string>
     <string name="home_source_updates_title">Đã có các bản cập nhật vá lỗi</string>
     <string name="home_source_updates_subtitle">Nhấn để tải chúng xuống</string>
-    <string name="home_repatch_available_subtitle">Nhấn để xếp tất cả vào hàng đợi</string>
+    <string name="home_repatch_available_subtitle">Các bản vá hoặc phiên bản ứng dụng mới</string>
+    <string name="home_repatch_available_add_subtitle">Nhấn để thêm vào hàng chờ</string>
     <string name="home_update_error">Không thể cập nhật</string>
     <string name="home_update_error_subtitle">Đã xảy ra lỗi trong khi cập nhật nguồn</string>
     <string name="home_updating_sources">Đang cập nhật nguồn…</string>
@@ -294,7 +297,7 @@
     <string name="home_apk_use_installed_unverified">Không thể xác minh chữ ký của ứng dụng đã cài đặt, vì vậy ứng dụng có thể đã được vá</string>
     <string name="home_unverified">Chưa xác minh</string>
     <string name="home_install_verification_pending">Đang kiểm tra cài đặt…</string>
-    <string name="home_app_info_install_unverified">Morphe không thể xác nhận rằng ứng dụng đã cài là bản được vá bởi Morphe. Hãy vá lại hoặc cài đặt lại từ APK đã lưu để khôi phục những gì đã vá</string>
+    <string name="home_app_info_install_unverified">Morphe không thể xác nhận đây là bản build mà nó đã vá. Hãy vá lại hoặc cài đặt lại APK đã lưu để khôi phục các tính năng của nó</string>
     <string name="home_app_info_no_saved_apk">Chưa lưu APK nào. Bạn sẽ phải chọn lại APK khi vá</string>
     <string name="home_version_requires_android">Yêu cầu Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Không hỗ trợ trên thiết bị này</string>
@@ -359,6 +362,10 @@ Chọn nơi lấy tệp APK của nó"</string>
     <string name="expert_mode_recommended">Các bản vá được đề xuất</string>
     <string name="expert_mode_reset_to_default_done">Đã áp dụng các bản vá đề xuất</string>
     <string name="expert_mode_selected_count">Đã chọn %1$s/%2$s</string>
+    <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
+    <string name="expert_mode_form_factor">Cho bản build %s</string>
+    <!-- The same for the phone build, named as a common noun rather than by its mark -->
+    <string name="expert_mode_form_factor_mobile">Cho bản build điện thoại</string>
     <string name="expert_mode_saved_selection">Lựa chọn đã lưu</string>
     <string name="expert_mode_restore_saved_done">Đã khôi phục bản vá đã chọn</string>
     <string name="expert_mode_copy_from_bundle_no_patches">Không tìm thấy bản vá phù hợp trong gói này</string>
@@ -377,6 +384,11 @@ Chọn nơi lấy tệp APK của nó"</string>
     <string name="home_invalid_signature_title">APK chưa xác minh</string>
     <string name="home_invalid_signature_message">Tệp APK bạn chọn cho &lt;b&gt;%s&lt;/b&gt; không khớp với chữ ký dự kiến. Nó có thể đã bị chỉnh sửa hoặc đến từ một nguồn không đáng tin</string>
     <string name="home_invalid_signature_badge">Không phải APK gốc</string>
+    <string name="home_invalid_signature_broken_message">APK bạn đã chọn cho &lt;b&gt;%s&lt;/b&gt; không vượt qua kiểm tra chữ ký. Có thể tệp này bị hỏng hoặc chưa được tải xuống đầy đủ, vì vậy hãy tải lại hoặc chọn tệp khác</string>
+    <string name="home_invalid_signature_broken_badge">APK này có thể bị hỏng hoặc không đầy đủ</string>
+    <string name="home_invalid_signature_expected">Chứng chỉ mong đợi</string>
+    <string name="home_invalid_signature_actual">Chứng chỉ của APK</string>
+    <string name="home_invalid_signature_none">Không có chữ ký hợp lệ</string>
     <string name="home_split_apk_warning_title">Phát hiện APK chia nhỏ</string>
     <string name="home_split_apk_warning_message">"Đây là gói APK chia nhỏ
 (&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;).
@@ -484,7 +496,8 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="batch_patch_preparing_next">Đang chuẩn bị ứng dụng tiếp theo…</string>
     <string name="batch_patch_progress_counter">Đang vá %1$s trên %2$s</string>
     <string name="batch_patch_summary">%1$s đã vá, %2$s thất bại, %3$s bị bỏ qua</string>
-    <string name="batch_patch_saved_hint">Đã lưu các ứng dụng đã vá. Bạn có thể cài đặt ngay hoặc cài đặt khi khác từ danh sách APK đã vá trong phần Cài đặt</string>
+    <string name="batch_patch_saved_hint">Các APK đã vá đã được lưu. Hãy cài đặt chúng ngay bây giờ hoặc sau đó từ màn hình chính</string>
+    <string name="batch_patch_not_kept_hint">Các APK đã vá không được lưu lại. Hãy cài đặt hoặc xuất chúng trước khi đóng màn hình này</string>
     <string name="batch_patch_multiple_sources">Một số ứng dụng sử dụng bản vá từ nhiều nguồn khác nhau, điều này có thể dẫn đến xung đột</string>
     <string name="batch_patch_needs_apk">Không tìm thấy APK, hãy chọn một tệp đính kèm</string>
     <string name="batch_patch_wrong_package">Tệp đính kèm đã chọn thuộc về %s</string>
@@ -499,22 +512,26 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="batch_patch_apk_selected">Đã chọn APK</string>
     <string name="batch_patch_auto_download_stopped">Đã dừng tự động tải xuống APK</string>
     <string name="batch_patch_auto_download_stop">Dừng tải xuống</string>
-    <string name="batch_patch_auto_download_kept">APK đã tải xuống không thể sử dụng được, nên bản trước đó được giữ lại</string>
+    <string name="batch_patch_auto_download_kept">APK được tải xuống cho %s không thể sử dụng được, vì vậy bản trước đó sẽ được giữ lại</string>
+    <string name="batch_patch_auto_skip_unverifiable">Không được tải xuống tự động, vì APK đã tải xuống không thể được kiểm tra so với chữ ký của ứng dụng</string>
+    <string name="batch_patch_auto_skip_ignored">Không được tải xuống tự động, vì phiên bản này bị bỏ qua</string>
+    <string name="batch_patch_auto_skip_stock_newer">Không được tải xuống tự động, vì một bản mount cần ứng dụng gốc ở phiên bản được hỗ trợ và bản đã cài đặt mới hơn</string>
+    <string name="batch_patch_auto_skip_install_newer">Không được tải xuống tự động, vì ứng dụng đã vá trên thiết bị này mới hơn và Android không thể cài đặt phiên bản cũ hơn đè lên</string>
     <string name="batch_patch_edit_patches">Chọn bản vá</string>
     <string name="batch_patch_state_no_apk">Không có APK</string>
     <string name="batch_patch_state_no_patches">Không có bản vá</string>
     <string name="batch_patch_state_no_selection">Không có gì được chọn</string>
     <string name="batch_patch_no_selection">Không có bản vá nào khả dụng được chọn</string>
     <string name="batch_patch_policy_install">Cài đặt khi hoàn tất</string>
-    <string name="batch_patch_policy_install_description">Tự động cài đặt tất cả ứng dụng đã vá ngay sau khi hàng chờ hoàn tất. Nếu tắt, các APK sẽ được giữ lại để cài đặt sau</string>
+    <string name="batch_patch_policy_install_description">Cài đặt mọi ứng dụng đã vá sau khi hàng đợi kết thúc. Tắt sẽ để các APK lại trên màn hình này</string>
     <string name="batch_patch_policy_mount">Gắn khi hoàn tất</string>
-    <string name="batch_patch_policy_mount_description">Gắn mọi ứng dụng đã vá sau khi hàng đợi hoàn tất. Tắt để giữ các APK cho lần sau.</string>
+    <string name="batch_patch_policy_mount_description">Gắn mọi ứng dụng đã vá sau khi hàng đợi kết thúc. Tắt sẽ để các APK lại trên màn hình này</string>
     <string name="batch_patch_policy_install_mount">Cài đặt hoặc gắn khi hoàn tất</string>
-    <string name="batch_patch_policy_install_mount_description">Cài đặt hoặc gắn mọi ứng dụng đã vá sau khi hàng đợi hoàn tất. Tắt để giữ các APK cho lần sau.</string>
+    <string name="batch_patch_policy_install_mount_description">Cài đặt hoặc gắn mọi ứng dụng đã vá sau khi hàng đợi kết thúc. Tắt sẽ để các APK ở màn hình này</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">Bắt đầu</string>
     <string name="batch_patch_stop_title">Dừng vá hàng loạt?</string>
-    <string name="batch_patch_stop_description">Ứng dụng đang được vá hiện tại và mọi tác vụ còn lại trong hàng chờ sẽ bị hủy bỏ</string>
+    <string name="batch_patch_stop_description">Ứng dụng hiện tại và phần còn lại của hàng đợi sẽ bị hủy</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">Cài đặt tất cả</string>
     <string name="batch_patch_install_failed">Cài đặt thất bại</string>
@@ -525,7 +542,7 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="batch_queue_clear_title">Xóa hàng đợi?</string>
     <string name="batch_queue_clear_description">Tất cả ứng dụng sẽ bị xóa khỏi hàng đợi</string>
     <string name="batch_queue_keep_title">Giữ hàng chờ?</string>
-    <string name="batch_queue_keep_description">Các ứng dụng trong hàng chờ sẽ đợi trên màn hình chính để khởi chạy sau</string>
+    <string name="batch_queue_keep_description">Hàng đợi chờ trên màn hình chính cho đến khi bạn bắt đầu</string>
     <string name="batch_queue_keep">Giữ</string>
     <string name="shortcut_repatch_short">Vá lại</string>
     <string name="shortcut_repatch_long">Vá lại các ứng dụng đã cũ</string>
@@ -555,15 +572,15 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="home_app_info_install_type_root_play_store">Cài đặt từ Cửa hàng Play (Root)</string>
     <string name="home_app_info_install_type_shizuku_play_store">Cài đặt từ Cửa hàng Play (Shizuku)</string>
     <string name="home_app_info_patch_update_available"> Đã có bản vá mới</string>
-    <string name="home_app_info_patch_update_available_description">Đã có bản vá mới. Hãy vá lại ứng dụng để áp dụng các cải tiến và bản sửa lỗi mới nhất</string>
+    <string name="home_app_info_patch_update_available_description">Đã có các bản vá mới hơn cho phiên bản này. Hãy vá lại để nhận các bản sửa lỗi mới nhất</string>
     <string name="home_app_info_app_update_available">Có bản cập nhật ứng dụng</string>
-    <string name="home_app_info_app_update_available_description">Các nguồn bản vá hỗ trợ phiên bản mới hơn của ứng dụng này. Hãy vá lại để chuyển sang phiên bản đó.</string>
+    <string name="home_app_info_app_update_available_description">Các nguồn bản vá hỗ trợ phiên bản mới hơn của ứng dụng này. Hãy vá lại để chuyển sang phiên bản đó</string>
     <string name="home_app_info_newest_supported_version">Mới nhất được hỗ trợ</string>
     <string name="home_app_info_version_move">Đã cài %1$s, mới nhất được hỗ trợ %2$s</string>
     <string name="home_app_info_version_restore">Đã cài đặt %1$s, đã vá %2$s</string>
     <string name="home_app_info_app_deleted_warning">Ứng dụng đã bị gỡ cài đặt</string>
-    <string name="home_app_info_app_deleted_description">Ứng dụng này đã bị gỡ bên ngoài Morphe. Hãy vá lại để khôi phục chức năng</string>
-    <string name="home_app_info_not_patched_description">Bạn đang cài đặt phiên bản chưa vá của ứng dụng. Đừng lo, Morphe vẫn còn lưu bản đã vá trước đó</string>
+    <string name="home_app_info_app_deleted_description">Ứng dụng không còn trên thiết bị này. Hãy vá lại để mang nó trở lại</string>
+    <string name="home_app_info_not_patched_description">Một phiên bản không có các bản vá đã thay thế phiên bản mà Morphe đã vá. Hãy vá lại để mang chúng trở lại</string>
     <string name="home_app_info_mount_replaced_description">Một phiên bản khác đã thay thế ứng dụng đã gắn, do đó bản vá không còn tác dụng nữa. Khôi phục sẽ đưa phiên bản đã vá trở lại</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play đã cập nhật ứng dụng đã gắn, do đó bản vá không còn tác dụng nữa. Khôi phục sẽ đưa phiên bản đã vá trở lại. Tắt tính năng tự động cập nhật cho ứng dụng đó trong Google Play để giữ nó được vá</string>
     <string name="app_links_title">Liên kết web được hỗ trợ</string>
@@ -658,7 +675,11 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="patcher_split_step_finalizing">Đang hoàn thiện APK đã gộp</string>
     <string name="patcher_conflict_title">Phát hiện xung đột</string>
     <string name="patcher_conflict_subtitle">Bạn cần gỡ cài đặt phiên bản hiện có</string>
+    <string name="patcher_conflict_unremovable_subtitle">Phiên bản hiện tại không thể gỡ cài đặt từ đây</string>
+    <string name="patcher_conflict_permissions_subtitle">Các ứng dụng khác đang nắm giữ các quyền mà nó khai báo</string>
     <string name="patcher_conflict_hint">Ứng dụng đã vá dùng chứng chỉ khác với phiên bản đã cài đặt. Gỡ cài đặt sẽ xóa tất cả dữ liệu ứng dụng</string>
+    <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
+    <string name="patcher_built_for_other_device">Được build cho %s, nên có thể không khởi chạy được ở đây. Hãy lưu lại để cài đặt trên thiết bị đó</string>
     <string name="patcher_installed_conflict_title">Cần phải gỡ cài đặt</string>
     <string name="patcher_installed_conflict_body">"Morphe ký các ứng dụng đã vá bằng chứng chỉ của riêng mình, khác với bản gốc. Android yêu cầu xóa phiên bản hiện tại trước khi có thể cài đặt ứng dụng đã vá.
 
@@ -754,7 +775,7 @@ Gỡ cài đặt sẽ xóa vĩnh viễn toàn bộ dữ liệu ứng dụng"</st
     <string name="plugin_activity_dialog_body">Bạn vẫn cần tự thao tác để tải ứng dụng</string>
     <string name="patcher_process_killed_message">Hệ thống đã dừng trình vá trước khi hoàn tất, thường là để giải phóng bộ nhớ. Đóng các ứng dụng khác và thử lại</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">Morphe đã bị đóng trước khi hoàn tất vá lỗi, vì vậy không có nội dung nào được vá. Hãy thử lại</string>
+    <string name="patcher_interrupted_message">Morphe đã bị đóng trước khi quá trình vá hoàn tất. Hãy thử lại</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">Trình vá đã bị sự cố trước khi hoàn tất. Nếu điều này xảy ra lần nữa, hãy tắt %1$s và báo cáo sự cố cùng với nhật ký</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -863,14 +884,17 @@ Gỡ cài đặt sẽ xóa vĩnh viễn toàn bộ dữ liệu ứng dụng"</st
     <string name="settings_appearance_translations_info_title">Một số ngôn ngữ có thể bị thiếu hoặc chưa hoàn thiện</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Tỷ lệ giao diện</string>
-    <!-- Settings - Appearance Tab - Home Screen Section -->
+    <!-- Settings - Appearance Tab - Screens Section -->
     <string name="settings_appearance_home_screen">Trang chủ</string>
+    <string name="settings_appearance_screens">Màn hình</string>
     <string name="settings_appearance_greeting_phrases">Thông điệp</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Hiển thị lời chào</string>
     <string name="settings_appearance_repatch_notice">Thông báo vá lại</string>
-    <string name="settings_appearance_repatch_notice_description">Hiển thị banner khi các ứng dụng đã vá có thể được vá lại</string>
+    <string name="settings_appearance_repatch_notice_description">Hiển thị biểu ngữ khi các ứng dụng đã vá có thể cập nhật</string>
     <string name="settings_appearance_more_apps_card">Thẻ Thêm ứng dụng</string>
     <string name="settings_appearance_more_apps_card_description">Hiển thị một thẻ bên dưới các ứng dụng dẫn đến các bản vá cộng đồng</string>
+    <string name="settings_appearance_games_button">Nút Trò chơi</string>
+    <string name="settings_appearance_games_button_description">Hiển thị nút dẫn đến các trò chơi nhỏ trong khi đang vá lỗi và trên kết quả</string>
     <string name="settings_appearance_app_card_colors">Màu thẻ</string>
     <string name="settings_appearance_app_card_colors_default">Mặc định</string>
     <string name="settings_appearance_app_card_colors_default_description">Gán cho mỗi ứng dụng và nguồn một màu riêng</string>
@@ -1096,6 +1120,10 @@ Kích thước hình ảnh yêu cầu:
     <string name="installer_action_open_shizuku">Mở Shizuku</string>
     <string name="installer_hint_generic">Không thể cài đặt. Thử lại hoặc đổi sang trình cài đặt khác</string>
     <string name="installer_hint_conflict">Đã cài đặt ứng dụng khác với cùng tên gói. Hãy gỡ cài ứng dụng đó trước khi tiếp tục</string>
+    <string name="installer_hint_conflict_system">Một ứng dụng hệ thống với tên gói này đã được cài đặt, và ứng dụng hệ thống không thể gỡ cài đặt. Hãy patch nó dưới một tên gói riêng, hoặc mount nó bằng quyền root</string>
+    <string name="installer_hint_conflict_elsewhere">Một bản sao của ứng dụng này với chữ ký khác đã được cài đặt trong một hồ sơ khác, chẳng hạn như hồ sơ công việc hoặc không gian riêng tư. Đó cũng có thể là một bản đã gỡ cài đặt nhưng vẫn giữ lại dữ liệu. Hãy xóa bản sao đó để tiếp tục</string>
+    <string name="installer_hint_conflict_permissions">Các ứng dụng này chia sẻ quyền với ứng dụng này và có chữ ký khác: %s. Hãy gỡ cài đặt chúng, hoặc patch ứng dụng này dưới một tên gói riêng</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Các ứng dụng này chia sẻ quyền với ứng dụng này và được ký khác nhau: %s. Một số ứng dụng không thể gỡ cài đặt từ đây, vì vậy hãy vá ứng dụng này bằng một tên gói riêng biệt</string>
     <string name="installer_confirm_notification_title">Xác nhận cài đặt</string>
     <string name="installer_confirm_notification_text">Chạm để hoàn tất cài đặt ứng dụng đã vá</string>
     <string name="installer_external_launched">Đang mở %s…</string>
@@ -1244,7 +1272,7 @@ Chi tiết: %2$s"</string>
     <string name="settings_system_apks_delete_all_confirm">Thao tác này sẽ xóa vĩnh viễn các tệp APK đã lưu được hiển thị ở đây</string>
     <string name="settings_system_apks_delete_selected_title">Xóa các tệp APK đã chọn?</string>
     <string name="settings_system_apks_delete_selected_confirm">Thao tác này sẽ xóa vĩnh viễn các tệp APK đã chọn</string>
-    <string name="settings_system_apks_deleted_all">Đã xóa các tệp APK thành công</string>
+    <string name="settings_system_apks_deleted_all">Các APK đã bị xóa</string>
     <string name="settings_system_apks_delete_failed">Một số APK không thể xóa được</string>
     <string name="settings_system_apks_export_zip_success">Đã xuất APK đã chọn</string>
     <string name="settings_system_apks_export_zip_failed">Không thể xuất các APK đã chọn</string>
@@ -1267,8 +1295,8 @@ Chi tiết: %2$s"</string>
     <string name="settings_system_storage_temporary_title">Tệp tạm thời</string>
     <string name="settings_system_storage_temporary_description">Các tệp làm việc được tạo trong quá trình vá</string>
     <string name="settings_system_storage_clear_all">Xóa tất cả bộ nhớ đệm</string>
-    <string name="settings_system_storage_clear_all_description">Giải phóng toàn bộ dung lượng bộ nhớ đệm có thể dọn dẹp</string>
-    <string name="settings_system_storage_clear_all_confirm">Thao tác này sẽ xóa phản hồi mạng đã lưu vào bộ nhớ đệm, các tệp và bản sao APK tạm thời. Các tệp APK gốc và APK đã vá vẫn được giữ lại</string>
+    <string name="settings_system_storage_clear_all_description">Mọi bộ nhớ đệm được liệt kê ở trên</string>
+    <string name="settings_system_storage_clear_all_confirm">Mọi bộ nhớ đệm ở trên sẽ bị xóa. Các APK gốc và đã vá được giữ lại</string>
     <string name="settings_system_storage_cleared">Đã xóa %s</string>
     <string name="settings_system_storage_patch_running_warning">Đang chạy bản vá và sử dụng các tệp này. Xóa chúng ngay bây giờ sẽ khiến nó thất bại</string>
     <string name="settings_system_storage_clear_anyway">Dù sao vẫn xóa</string>
@@ -1276,14 +1304,14 @@ Chi tiết: %2$s"</string>
     <string name="settings_system_storage_open_app_info_title">Mở cài đặt lưu trữ ứng dụng</string>
     <string name="settings_system_storage_open_app_info_description">Mở Cài đặt hệ thống để quản lý hoặc xóa toàn bộ dữ liệu Morphe</string>
     <string name="settings_system_save_original_apks_title">Giữ lại APK gốc</string>
-    <string name="settings_system_save_original_apks_description">Lưu APK trước khi vá để có thể tái sử dụng mà không cần chọn lại tệp</string>
+    <string name="settings_system_save_original_apks_description">Tái sử dụng APK gốc khi vá lại mà không cần chọn lại tệp</string>
     <string name="settings_system_save_patched_apks_title">Giữ lại APK đã vá</string>
-    <string name="settings_system_save_patched_apks_description">Lưu một bản sao của APK đã vá để xuất hoặc cài đặt lại sau này từ trình quản lý</string>
+    <string name="settings_system_save_patched_apks_description">Giữ một bản sao để xuất hoặc cài đặt lại sau này</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">APK đã vá</string>
     <string name="settings_system_patched_apks_empty">Chưa có tệp APK đã vá nào được lưu</string>
     <string name="settings_system_patched_apks_delete_title">Xóa APK đã vá?</string>
-    <string name="settings_system_patched_apks_deleted">Đã xóa APK đã vá thành công</string>
+    <string name="settings_system_patched_apks_deleted">Đã xóa APK đã vá</string>
     <string name="settings_system_patched_apks_delete_all_title">Xóa tất cả các APK đã vá?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">APK gốc</string>

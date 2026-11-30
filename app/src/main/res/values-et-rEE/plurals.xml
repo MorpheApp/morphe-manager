@@ -89,21 +89,34 @@
         <item quantity="one">%s rakendus on paikamiseks valmis</item>
         <item quantity="other">%s rakendust on paikamiseks valmis</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s rakendus jääb välja, kuni sellel on APK, millega saab seda paigutada</item>
+        <item quantity="other">%s rakendust jääb välja, kuni neil on APK, millega saab neid paigutada</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s rakendus on paikamise järjekorras</item>
-        <item quantity="other">%s rakendust on paikamisei järjekorras</item>
+        <item quantity="one">%s rakendus järjekoras</item>
+        <item quantity="other">%s rakendust järjekoras</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s peidetud teavitus, puuduta näitamiseks</item>
         <item quantity="other">%s peidetud teavitust, puuduta näitamiseks</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s rakendus on võimalik uuesti paigata</item>
-        <item quantity="other">%s rakendust on võimalik uuesti paigata</item>
+        <item quantity="one">%s rakendust on võimalik uuendada</item>
+        <item quantity="other">%s rakendust on võimalik uuendada</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">veel %s rakendust on võimalik uuendada</item>
+        <item quantity="other">veel %s rakendust on võimalik uuendada</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s rakendus jäeti vahele</item>
         <item quantity="other">%s rakendust jäeti vahele</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importeeritud, välja arvatud %s allika valikud, mida sellele seadmele ei lisatud</item>
+        <item quantity="other">Importeeritud, välja arvatud %s allikate valikud, mida sellele seadmele ei lisatud</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Eemaldati %s aegunud paik salvestatud valikust</item>

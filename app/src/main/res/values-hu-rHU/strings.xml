@@ -9,6 +9,8 @@
     <string name="home_app_status_newer_patches">Új módosítások</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
+    <!-- Named beside the other marks when one app has a build for a phone and for another device -->
+    <string name="form_factor_mobile">Telefon</string>
     <string name="form_factor_automotive">Autó</string>
     <string name="home_no_patches_available">Nincsenek elérhető módosítások</string>
     <string name="home_app_hide_title">Elrejted az alkalmazást?</string>
@@ -56,7 +58,8 @@
     <string name="home_held_back_subtitle">Kihagyva az alkalmazás elindításához. Koppints a felülvizsgálathoz</string>
     <string name="home_source_updates_title">Módosításfrissítések érhetők el</string>
     <string name="home_source_updates_subtitle">Koppints a letöltéshez</string>
-    <string name="home_repatch_available_subtitle">Koppints az összes felvételéhez a várólistára</string>
+    <string name="home_repatch_available_subtitle">Új javítások vagy alkalmazásverziók</string>
+    <string name="home_repatch_available_add_subtitle">Koppints a sorba szorításához</string>
     <string name="home_update_error">A frissítés sikertelen</string>
     <string name="home_update_error_subtitle">Hiba történt a források frissítése közben</string>
     <string name="home_updating_sources">Források frissítése…</string>
@@ -295,7 +298,7 @@ Az újrapróbáláshoz frissítsd vagy importáld újra</string>
     <string name="home_apk_use_installed_unverified">Nem sikerült ellenőrizni a telepített alkalmazás aláírását, ezért lehet, hogy az már módosítva van</string>
     <string name="home_unverified">Nem ellenőrzött</string>
     <string name="home_install_verification_pending">Telepítés ellenőrzése…</string>
-    <string name="home_app_info_install_unverified">A Morphe nem tudja megerősíteni, hogy a telepített alkalmazás az a build, amelyet módosított. Módosítsa újra, vagy telepítse újra a mentett APK-ból a műveleteinek visszaállításához.</string>
+    <string name="home_app_info_install_unverified">A Morphe nem tudja megerősíteni, hogy ez az APK az, amelyet módosított. Módosítsd újra, vagy telepítsd újra a mentett APK-t a funkciók visszaállításához</string>
     <string name="home_app_info_no_saved_apk">Nincs mentett APK. A módosításhoz újra ki kell választanod az APK-fájlt.</string>
     <string name="home_version_requires_android">Android %s+ verziót igényel</string>
     <string name="home_apk_no_compatible_versions_title">Nem támogatott ezen az eszközen</string>
@@ -360,6 +363,10 @@ Válaszd ki, honnan szerezd be az APK-t"</string>
     <string name="expert_mode_recommended">Ajánlott javítások</string>
     <string name="expert_mode_reset_to_default_done">A javasolt patch-ek alkalmazva</string>
     <string name="expert_mode_selected_count">%1$s/%2$s módosítás kiválasztva</string>
+    <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
+    <string name="expert_mode_form_factor">A %s buildhez</string>
+    <!-- The same for the phone build, named as a common noun rather than by its mark -->
+    <string name="expert_mode_form_factor_mobile">A telefon buildhez</string>
     <string name="expert_mode_saved_selection">Mentett kiválasztás</string>
     <string name="expert_mode_restore_saved_done">A mentett kijelölés visszaállítva</string>
     <string name="expert_mode_copy_from_bundle_no_patches">Nincs megfelelő patch ehhez a csomaghoz</string>
@@ -378,6 +385,11 @@ Válaszd ki, honnan szerezd be az APK-t"</string>
     <string name="home_invalid_signature_title">Nem ellenőrzött APK</string>
     <string name="home_invalid_signature_message">Az &lt;b&gt;%s&lt;/b&gt; kiválasztott APK nem egyezik a várt aláírási tanúsítvánnyal. Lehetséges, hogy módosították vagy nem megbízható forrásból származik</string>
     <string name="home_invalid_signature_badge">Lehet, hogy ez nem az eredeti APK.</string>
+    <string name="home_invalid_signature_broken_message">A &lt;b&gt;%s&lt;/b&gt; alkalmazáshoz választott APK aláírás-ellenőrzése sikertelen. Valószínűleg sérült, vagy nem töltődött le teljesen, ezért töltse le újra, vagy válasszon egy másik fájlt</string>
+    <string name="home_invalid_signature_broken_badge">Ez az APK sérült vagy nem teljes lehet</string>
+    <string name="home_invalid_signature_expected">Várった tanúsítvány</string>
+    <string name="home_invalid_signature_actual">Az APK tanúsítványa</string>
+    <string name="home_invalid_signature_none">Nincs érvényes aláírás</string>
     <string name="home_split_apk_warning_title">Osztott APK észlelve</string>
     <string name="home_split_apk_warning_message">"Ez a fájl egy APK csomag
 (&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;).
@@ -485,7 +497,8 @@ A legjobb eredmény érdekében az alkalmazás javasolja a &lt;b&gt;teljes APK&l
     <string name="batch_patch_preparing_next">A következő alkalmazás előkészítése…</string>
     <string name="batch_patch_progress_counter">%1$s patchelése a %2$s-ból</string>
     <string name="batch_patch_summary">%1$s javítva, %2$s sikertelen, %3$s kihagyva</string>
-    <string name="batch_patch_saved_hint">A javított alkalmazások elmentve. Telepítse őket most, vagy később a javított APK listából a beállításokban</string>
+    <string name="batch_patch_saved_hint">A módosított APK-k mentve vannak. Telepítsd őket most, vagy később a kezdőképernyőről</string>
+    <string name="batch_patch_not_kept_hint">A módosított APK-kat nem őrizzük meg. Telepítsd vagy exportáld őket a képernyő bezárása előtt</string>
     <string name="batch_patch_multiple_sources">Néhány alkalmazás több forrásból származó javításokat kombinál, ami konfliktusokat okozhat</string>
     <string name="batch_patch_needs_apk">Nincs elérhető APK, csatoljon egy fájlt</string>
     <string name="batch_patch_wrong_package">A csatolt fájl a(z) %s alkalmazáshoz tartozik</string>
@@ -500,22 +513,26 @@ A legjobb eredmény érdekében az alkalmazás javasolja a &lt;b&gt;teljes APK&l
     <string name="batch_patch_apk_selected">APK kiválasztva</string>
     <string name="batch_patch_auto_download_stopped">Az automatikus APK letöltések leállítva</string>
     <string name="batch_patch_auto_download_stop">Letöltések leállítása</string>
-    <string name="batch_patch_auto_download_kept">A letöltött APK nem használható volt, ezért az előző megmaradt</string>
+    <string name="batch_patch_auto_download_kept">A %s számára letöltött APK nem volt használható, ezért az előző megmaradt</string>
+    <string name="batch_patch_auto_skip_unverifiable">Nem letöltve automatikusan, mivel a letöltött APK nem ellenőrizhető az alkalmazás aláírásával</string>
+    <string name="batch_patch_auto_skip_ignored">Nem letöltve automatikusan, mivel ez a verzió figyelmen marad</string>
+    <string name="batch_patch_auto_skip_stock_newer">Nem letöltve automatikusan, mivel a csatoláshoz a támogatott verziójú gyári alkalmazás szükséges, a telepített viszont újabb</string>
+    <string name="batch_patch_auto_skip_install_newer">Nem letöltve automatikusan, mivel ezen a készüléken a módosított alkalmazás újabb, és az Android nem tud régi verziót telepíteni rá</string>
     <string name="batch_patch_edit_patches">Válassza ki a javításokat</string>
     <string name="batch_patch_state_no_apk">Nincs APK</string>
     <string name="batch_patch_state_no_patches">Nincs javítás</string>
     <string name="batch_patch_state_no_selection">Egyik sem kiválasztva</string>
     <string name="batch_patch_no_selection">A rendelkezésre álló javítások közül egyik sem lett kiválasztva</string>
     <string name="batch_patch_policy_install">Telepítés a befejezés után</string>
-    <string name="batch_patch_policy_install_description">Minden javított alkalmazás a soron következő befejezése után azonnal települ. A kikapcsolás esetén az APK-k későbbre megmaradnak</string>
+    <string name="batch_patch_policy_install_description">Telepíti minden módosított alkalmazást a sor befejezése után. A kikapcsolás esetén az APK-k ezen a képernyőn maradnak</string>
     <string name="batch_patch_policy_mount">Helyezze csatolítással a befejezés után</string>
-    <string name="batch_patch_policy_mount_description">Minden módosított alkalmazást csatolít, amint a sor befejeződik. A kikapcsolás megőrzi az APK-kat későbbi időpontra</string>
+    <string name="batch_patch_policy_mount_description">Kicsatol minden módosított alkalmazást a sor befejezése után. A kikapcsolás esetén az APK-k ezen a képernyőn maradnak</string>
     <string name="batch_patch_policy_install_mount">Telepítse vagy csatolítsa a befejezés után</string>
-    <string name="batch_patch_policy_install_mount_description">Telepíti vagy csatolja minden módosított alkalmazást a sor befejezése után. A Kikapcsolva beállítással az APK-k később lesznek kezelve</string>
+    <string name="batch_patch_policy_install_mount_description">Telepíti vagy csatolja minden módosított alkalmazást a sor befejezése után. A kikapcsolás esetén az APK-k ezen a képernyőn maradnak</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">Indítás</string>
     <string name="batch_patch_stop_title">Megállítsa a csoportos javítást?</string>
-    <string name="batch_patch_stop_description">A jelenleg javított app és a sorban várakozó összes többi művelet megszakad</string>
+    <string name="batch_patch_stop_description">Az aktuális alkalmazás és a sor fennmaradó elemei törölésre kerülnek</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">Mindet telepítse</string>
     <string name="batch_patch_install_failed">A telepítés sikertelen</string>
@@ -526,7 +543,7 @@ A legjobb eredmény érdekében az alkalmazás javasolja a &lt;b&gt;teljes APK&l
     <string name="batch_queue_clear_title">Várólista törlése?</string>
     <string name="batch_queue_clear_description">Minden alkalmazás eltávolításra kerül a várólistáról</string>
     <string name="batch_queue_keep_title">Tartsd meg a sorot?</string>
-    <string name="batch_queue_keep_description">A sorban várakozó alkalmazások a kezdőképernyőn maradnak, hogy később belelehessen kezdeni őket</string>
+    <string name="batch_queue_keep_description">A sor a kezdőképernyőn vár, amíg elindítod</string>
     <string name="batch_queue_keep">Megtartás</string>
     <string name="shortcut_repatch_short">Újra javítás</string>
     <string name="shortcut_repatch_long">Régi alkalmazások újra javítása</string>
@@ -556,15 +573,15 @@ A legjobb eredmény érdekében az alkalmazás javasolja a &lt;b&gt;teljes APK&l
     <string name="home_app_info_install_type_root_play_store">Root Play Áruház install</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Áruház install</string>
     <string name="home_app_info_patch_update_available">Módosításfrissítések érhetők el</string>
-    <string name="home_app_info_patch_update_available_description">Újabb módosítások érhetők el. Alkalmazd őket újra az alkalmazáson a legfrissebb javításokért és fejlesztésekért.</string>
+    <string name="home_app_info_patch_update_available_description">Ehhez a verzióhoz újabb módosítások érhetőek el. Módosítsd újra a legfrissebb javítások érdekében</string>
     <string name="home_app_info_app_update_available">Alkalmazásfrissítés érhető el</string>
-    <string name="home_app_info_app_update_available_description">A patch-források az alkalmazás újabb verzióját támogatják. Patcheld újra, hogy arra a verzióra válts.</string>
+    <string name="home_app_info_app_update_available_description">A módosítási források már támogatnak egy újabb verziót ebből az alkalmazásból. Módosítsd újra a frissítéshez</string>
     <string name="home_app_info_newest_supported_version">Legújabb támogatott</string>
     <string name="home_app_info_version_move">Telepített: %1$s, legújabb támogatott: %2$s</string>
     <string name="home_app_info_version_restore">Telepítve: %1$s, javítva: %2$s</string>
     <string name="home_app_info_app_deleted_warning">Az alkalmazást eltávolították</string>
-    <string name="home_app_info_app_deleted_description">Ezt az alkalmazást a Morphén kívül távolították el. Alkalmazd újra a módosításokat a működés helyreállításához.</string>
-    <string name="home_app_info_not_patched_description">Az alkalmazás nem javított verziója van telepítve. A Morphe még mindig tartalmazza a korábbi javítási rekordját.</string>
+    <string name="home_app_info_app_deleted_description">Az alkalmazás már nincs a készüléken. Módosítsd újra a visszaállításhoz</string>
+    <string name="home_app_info_not_patched_description">Egy módosítások nélküli verzió helyettesítette a Morphe által módosítottat. Módosítsd újra a visszaállításához</string>
     <string name="home_app_info_mount_replaced_description">Egy másik verzió váltotta fel a csatlakoztatott alkalmazást, így a javítás már nem érvényes. A visszaállítás visszahelyezi a javított verziót</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">A Google Play frissítette a csatlakoztatott alkalmazást, így a javítás már nem érvényes. A visszaállítás visszahelyezi a javított verziót. Kapcsold ki az automatikus frissítést a Google Playen, hogy javítva maradjon</string>
     <string name="app_links_title">Támogatott webes hivatkozások</string>
@@ -659,7 +676,11 @@ A legjobb eredmény érdekében az alkalmazás javasolja a &lt;b&gt;teljes APK&l
     <string name="patcher_split_step_finalizing">Egyesített APK véglegesítése</string>
     <string name="patcher_conflict_title">Csomagütközés</string>
     <string name="patcher_conflict_subtitle">El kell távolítanod a meglévő verziót</string>
+    <string name="patcher_conflict_unremovable_subtitle">A meglévő verziót nem lehet innen eltávolítani</string>
+    <string name="patcher_conflict_permissions_subtitle">Más alkalmazások rendelkeznek az általa deklarált engedélyekkel</string>
     <string name="patcher_conflict_hint">Az eltávolítás törli az alkalmazás összes adatát.</string>
+    <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
+    <string name="patcher_built_for_other_device">A %s eszközhöz készült, így lehet, hogy itt nem indul el. Mentse el, hogy telepíthesse azon az eszközön</string>
     <string name="patcher_installed_conflict_title">Eltávolítás szükséges</string>
     <string name="patcher_installed_conflict_body">"A Morphe saját tanúsítvánnyal írja alá a javított alkalmazásokat, ami eltér az eredetitől. Az Androidnak el kell távolítani a meglévő verziót, mielőtt a javított alkalmazást telepíteni lehet.
 
@@ -755,7 +776,7 @@ Az eltávolítás véglegesen törli az alkalmazás összes adatát."</string>
     <string name="plugin_activity_dialog_body">A bővítmény használatához felhasználói beavatkozásra van szükség</string>
     <string name="patcher_process_killed_message">A rendszer leállította a javítót mielőtt befejezte, általában a memória felszabadítása érdekében. Zárja be a többi alkalmazást, és próbálja újra</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">A Morphe bezáratása miatt a javítás nem fejeződött be, így semmi sem került javítva. Próbálja újra</string>
+    <string name="patcher_interrupted_message">A Morphe lezárult a módosítás befejezése előtt. Próbáld újra</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">A patchelő összeomlott a befejezés előtt. Ha ez újra előfordul, kapcsold ki a(z) %1$s opciót, és jelezd a hibát a naplóval</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -864,14 +885,17 @@ Az eltávolítás véglegesen törli az alkalmazás összes adatát."</string>
     <string name="settings_appearance_translations_info_title">Egyes nyelvek fordításai hiányozhatnak vagy hiányosak lehetnek</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Felület mérete</string>
-    <!-- Settings - Appearance Tab - Home Screen Section -->
+    <!-- Settings - Appearance Tab - Screens Section -->
     <string name="settings_appearance_home_screen">Kezdőképernyő</string>
+    <string name="settings_appearance_screens">Képernyők</string>
     <string name="settings_appearance_greeting_phrases">Üdvözlő szövegek</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Üdvözlő üzenet megjelenítése</string>
     <string name="settings_appearance_repatch_notice">Újrajavítási értesítés</string>
-    <string name="settings_appearance_repatch_notice_description">Riasztó sáv megjelenítése, ha a módosított alkalmazások újra módosíthatók</string>
+    <string name="settings_appearance_repatch_notice_description">Bannert jelenít meg, ha a javított alkalmazások frissíthetőek</string>
     <string name="settings_appearance_more_apps_card">További alkalmazások kártya</string>
     <string name="settings_appearance_more_apps_card_description">Kártyát jelenít az alkalmazások alatt, amely a közösségi javításokhoz vezet</string>
+    <string name="settings_appearance_games_button">Játékok gomb</string>
+    <string name="settings_appearance_games_button_description">Gombot jelenít a mini-játékokhoz a patchelés során és az eredménynél</string>
     <string name="settings_appearance_app_card_colors">Kártyaszínek</string>
     <string name="settings_appearance_app_card_colors_default">Alapértelmezett</string>
     <string name="settings_appearance_app_card_colors_default_description">Adjon egy saját színt minden alkalmazásnak és forrásnak</string>
@@ -1096,6 +1120,10 @@ A képek méreteinek a következőknek kell lennie:
     <string name="installer_action_open_shizuku">Shizuku megnyitása</string>
     <string name="installer_hint_generic">A telepítés sikertelen volt. Próbáld újra, vagy válts egy másik telepítőre</string>
     <string name="installer_hint_conflict">Ezzel a csomagnévvel már telepítve van egy másik alkalmazás. Távolítsd el, mielőtt folytatnád</string>
+    <string name="installer_hint_conflict_system">Ezzel a csomagnévvel egy rendszeralkalmazás van telepítve, a rendszeralkalmazások viszont nem törölhetők. Patcheled egy saját csomagnév alatt, vagy root jogokkal csatolja</string>
+    <string name="installer_hint_conflict_elsewhere">Az alkalmazás egy másképp aláírt példáta van telepítve egy másik profilban, például egy munka profilban vagy privát térben. Ez egy olyan példány is lehet, amely törölve lett, de az adatai megmaradtak. A folytatáshoz távolítsd el azt a példányt</string>
+    <string name="installer_hint_conflict_permissions">Ezek az alkalmazások osztják az engedélyeket ezzel az alkalmazással, de másképp vannak aláírva: %s. Töröld őket, vagy patcheled ezt az alkalmazást egy saját csomagnév alatt</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Ezek az alkalmazások megosztják az engedélyeket ezzel az alkalmazással, de más aláírásuk van: %s. Egyeseket nem lehet innen eltávolítani, ezért módosítsd ezt az alkalmazást egy saját csomagnévvel</string>
     <string name="installer_confirm_notification_title">A telepítés megerősítése</string>
     <string name="installer_confirm_notification_text">A javított alkalmazás telepítésének befejezéséhez koppintson</string>
     <string name="installer_external_launched">%s megnyitása…</string>
@@ -1242,7 +1270,7 @@ Részletek: %2$s"</string>
     <string name="settings_system_apks_delete_all_confirm">Ez véglegesen törli a megjelenített APK fájlokat.</string>
     <string name="settings_system_apks_delete_selected_title">Kiválasztott APK-k törlése?</string>
     <string name="settings_system_apks_delete_selected_confirm">Ez véglegesen törli a kiválasztott APK fájlokat.</string>
-    <string name="settings_system_apks_deleted_all">Az APK-k sikeresen törölve lettek.</string>
+    <string name="settings_system_apks_deleted_all">APK-k törölve</string>
     <string name="settings_system_apks_delete_failed">Néhány APK-fájl törlése sikertelen.</string>
     <string name="settings_system_apks_export_zip_success">A kiválasztott APK-k exportálva</string>
     <string name="settings_system_apks_export_zip_failed">A kiválasztott APK-k exportálása sikertelen</string>
@@ -1265,8 +1293,8 @@ Részletek: %2$s"</string>
     <string name="settings_system_storage_temporary_title">Ideiglenes fájlok</string>
     <string name="settings_system_storage_temporary_description">A módosítás során létrehozott munkafájlok</string>
     <string name="settings_system_storage_clear_all">Az összes gyorsítótár törlése</string>
-    <string name="settings_system_storage_clear_all_description">Egyszerre törli az összes visszanyerhető gyorsítótár-területet</string>
-    <string name="settings_system_storage_clear_all_confirm">Ez törli a gyorsítótárazott hálózati válaszokat, a telepítők által használt példányokat és az ideiglenes fájlokat. Az eredeti és a módosított APK-k megőrizve maradnak</string>
+    <string name="settings_system_storage_clear_all_description">Minden fent felsorolt gyorsítótár</string>
+    <string name="settings_system_storage_clear_all_confirm">Minden fenti gyorsítótár törölve lesz. Az eredeti és a módosított APK-k megmaradnak</string>
     <string name="settings_system_storage_cleared">Felszabadítva: %s</string>
     <string name="settings_system_storage_patch_running_warning">Egy javítás fut, és ezeket a fájlokat használja. Ha most törli őket, a javítás hibával leáll</string>
     <string name="settings_system_storage_clear_anyway">Töröljen mindent</string>
@@ -1274,14 +1302,14 @@ Részletek: %2$s"</string>
     <string name="settings_system_storage_open_app_info_title">Android alkalmazástár megnyitása</string>
     <string name="settings_system_storage_open_app_info_description">Morphe adatok kezelése vagy törlése a rendszerbeállításokon keresztül</string>
     <string name="settings_system_save_original_apks_title">Tartsd meg az eredeti APK fájlokat</string>
-    <string name="settings_system_save_original_apks_description">Mentsd el a patch-elés előtti APK fájlt, hogy újrahasználd a későbbi patch-elésekhez anélkül, hogy újra ki kellene választanod a fájlt.</string>
+    <string name="settings_system_save_original_apks_description">Használja újra az eredeti APK-t a مجátomáskor, anélkül hogy újra ki kellene választania a fájlt</string>
     <string name="settings_system_save_patched_apks_title">Tartsd meg a patch-elt APK fájlokat</string>
-    <string name="settings_system_save_patched_apks_description">Mentsd el a patch-elt APK fájl egy másolatát későbbi exportáláshoz vagy a kezelőből való újratelepítéshez.</string>
+    <string name="settings_system_save_patched_apks_description">Tartson egy másolatot a későbbi exportáláshoz vagy újratelepítéshez</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">Módosított APK-k</string>
     <string name="settings_system_patched_apks_empty">Még nincsenek mentett módosított APK-k</string>
     <string name="settings_system_patched_apks_delete_title">Törlöd a módosított APK-t?</string>
-    <string name="settings_system_patched_apks_deleted">A módosított APK sikeresen törölve</string>
+    <string name="settings_system_patched_apks_deleted">Módosított APK törölve</string>
     <string name="settings_system_patched_apks_delete_all_title">Törlöm az összes módosított APK-t?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">Eredeti APK-k</string>

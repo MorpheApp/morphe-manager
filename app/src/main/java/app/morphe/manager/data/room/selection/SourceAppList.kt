@@ -15,7 +15,8 @@ import app.morphe.manager.data.room.bundles.PatchBundleEntity
  * The apps a source has listed so far, kept for a source that leaves out the apps it adds later.
  *
  * Only such sources have a row. Every other source brings whatever its patches name, so an app
- * it starts supporting reaches the home screen on its own. Deleting a source takes its row along.
+ * it starts supporting reaches the home screen on its own. A removed source keeps its row for when
+ * it is added back.
  */
 @Entity(
     tableName = "source_app_lists",

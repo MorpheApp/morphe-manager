@@ -89,21 +89,34 @@
         <item quantity="one">%s application prête à être patcher</item>
         <item quantity="other">%s applications prêtes à être patcher</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">%s application sera ignorée tant qu\'elle ne disposera pas d\'un APK à partir duquel elle pourra être patchée</item>
+        <item quantity="other">%s applications seront ignorées tant qu\'elles ne disposeront pas d\'un APK à partir duquel elles pourront être patchées</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">%s application en attente de patching</item>
-        <item quantity="other">%s applications en attente de patching</item>
+        <item quantity="one">%s application dans la file d\'attente</item>
+        <item quantity="other">%s applications dans la file d\'attente</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s notification masquée, appuyez pour l\'afficher</item>
         <item quantity="other">%s notifications masquées, appuyez pour les afficher</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s application peut être re-patchée</item>
-        <item quantity="other">%s applications peuvent être re-patchées</item>
+        <item quantity="one">%s application peut être mise à jour</item>
+        <item quantity="other">%s applications peuvent être mises à jour</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">%s application supplémentaire peut être mise à jour</item>
+        <item quantity="other">%s applications supplémentaires peuvent être mises à jour</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one"> %s application passée</item>
         <item quantity="other"> %s applications passées</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importé, à l\'exception des sélections de %s source non ajoutée sur cet appareil</item>
+        <item quantity="other">Importé, à l\'exception des sélections de %s sources non ajoutées sur cet appareil</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">​%s patch obsolète a été supprimé de la sélection enregistrée</item>

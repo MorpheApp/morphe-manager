@@ -38,7 +38,9 @@ import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import app.morphe.manager.patcher.patch.PatchSourceRef
 import app.morphe.manager.ui.screen.shared.*
+import app.morphe.manager.ui.screen.home.mark
 import app.morphe.manager.ui.viewmodel.InstallViewModel.InstallState
+import app.morphe.patcher.patch.FormFactor
 import app.morphe.manager.ui.viewmodel.labelRes
 import app.morphe.manager.util.withVersionPrefix
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -124,7 +126,11 @@ private fun installStatus(
         tone = SemanticTone.Error,
         icon = MaterialSymbols.RoundedFilled.Priority_high,
         label = R.string.patcher_conflict_title,
-        subtitle = R.string.patcher_conflict_subtitle
+        subtitle = when {
+            installState.permissionHolders.isNotEmpty() -> R.string.patcher_conflict_permissions_subtitle
+            !installState.canUninstall -> R.string.patcher_conflict_unremovable_subtitle
+            else -> R.string.patcher_conflict_subtitle
+        }
     )
     installState is InstallState.Error -> ResultStatus(
         tone = SemanticTone.Error,
@@ -222,6 +228,9 @@ class InstallResultActions(
 
 /**
  * Patching success screen.
+ *
+ * @param foreignFormFactor The device the patched APK is built for when it is not this one. Saving
+ *   then leads the actions, as the APK is meant to be carried over, while installing stays offered.
  */
 @Composable
 fun PatchingSuccess(
@@ -231,6 +240,7 @@ fun PatchingSuccess(
     usingMountInstall: Boolean,
     installActions: InstallResultActions,
     excludedPatches: List<String> = emptyList(),
+    foreignFormFactor: FormFactor? = null,
     isExpertMode: Boolean = false,
     onConfigureAppLinks: (() -> Unit)? = null,
     onHomeClick: () -> Unit,
@@ -246,6 +256,12 @@ fun PatchingSuccess(
         status = status,
         summary = summary,
         notices = {
+            val foreignMark = foreignFormFactor?.mark()
+            ResultNotice(
+                text = foreignMark?.let { stringResource(R.string.patcher_built_for_other_device, stringResource(it.label)) },
+                tone = SemanticTone.Warning,
+                icon = foreignMark?.icon ?: MaterialSymbols.Rounded.Warning
+            )
             ResultNotice(
                 text = (installState as? InstallState.Error)?.message,
                 tone = SemanticTone.Error,
@@ -254,7 +270,9 @@ fun PatchingSuccess(
                 overflowAction = NoticeAction(stringResource(R.string.patcher_error_details), installActions.onShowInstallError)
             )
             ResultNotice(
-                text = stringResource(R.string.patcher_conflict_hint).takeIf { installState is InstallState.Conflict },
+                text = (installState as? InstallState.Conflict)?.let {
+                    it.hint(R.string.patcher_conflict_hint).let { hint -> stringResource(hint.res, *hint.args.toTypedArray()) }
+                },
                 tone = SemanticTone.Error,
                 icon = MaterialSymbols.Rounded.Warning
             )
@@ -277,6 +295,8 @@ fun PatchingSuccess(
                 installState = installState,
                 failed = status.failed,
                 usingMountInstall = usingMountInstall,
+                // Only until an install is started anyway, which then reports in the leading button
+                leadsWithSave = foreignFormFactor != null && installState is InstallState.Ready,
                 actions = installActions,
                 onSave = onSaveClick,
                 onShare = onShareClick,
@@ -728,6 +748,7 @@ private fun InstallActions(
     installState: InstallState,
     failed: Boolean,
     usingMountInstall: Boolean,
+    leadsWithSave: Boolean,
     actions: InstallResultActions,
     onSave: () -> Unit,
     onShare: () -> Unit,
@@ -736,7 +757,10 @@ private fun InstallActions(
     val isInstalling = installState is InstallState.Installing
     val isInstalled = installState is InstallState.Installed
     val isError = installState is InstallState.Error
-    val conflictPackageName = (installState as? InstallState.Conflict)?.packageName
+    // A conflict no uninstall here clears offers none
+    val conflictPackageName = (installState as? InstallState.Conflict)
+        ?.takeIf { it.canUninstall }
+        ?.packageName
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -749,58 +773,84 @@ private fun InstallActions(
             val saveInteraction = remember { MutableInteractionSource() }
             val shareInteraction = remember { MutableInteractionSource() }
 
-            ResultActionButton(
-                modifier = Modifier.buttonGroupItem(installInteraction, enabled = !isInstalling),
-                interactionSource = installInteraction,
-                shape = ConnectedShapes.Pill.leading,
-                text = stringResource(
-                    when {
-                        isInstalling -> if (usingMountInstall) {
-                            installState.stage?.labelRes ?: R.string.mounting_ellipsis
-                        } else {
-                            R.string.installing_ellipsis
-                        }
-                        isInstalled -> R.string.open
-                        conflictPackageName != null -> R.string.uninstall
-                        isError -> R.string.retry
-                        usingMountInstall -> R.string.mount
-                        else -> R.string.install
-                    }
-                ),
-                icon = when {
-                    isInstalled -> MaterialSymbols.Rounded.Open_in_new.autoMirrored
-                    conflictPackageName != null -> MaterialSymbols.RoundedFilled.Delete_forever
-                    isError -> MaterialSymbols.RoundedFilled.Refresh
-                    usingMountInstall -> MaterialSymbols.Rounded.Link
-                    else -> MaterialSymbols.Rounded.Install_mobile
-                },
-                failed = failed,
-                busy = isInstalling,
-                onClick = {
-                    when {
-                        isInstalled -> actions.onOpen()
-                        conflictPackageName != null -> actions.onUninstall(conflictPackageName)
-                        else -> actions.onInstall()
-                    }
-                }
-            )
-            // Square as the install button is tall, named by a tooltip since a label would take
-            // the room the install button's own needs
-            PatcherActionButton(
-                onClick = onSave,
-                icon = MaterialSymbols.Rounded.Save,
-                text = stringResource(R.string.save),
-                enabled = !isSaving,
-                showProgress = isSaving,
-                shape = ConnectedShapes.Pill.middle,
-                interactionSource = saveInteraction,
-                modifier = Modifier.buttonGroupItem(
-                    saveInteraction,
-                    enabled = !isSaving,
-                    width = PatcherActionHeight,
-                    minWidth = Defaults.MinTouchTarget
+            if (leadsWithSave) {
+                // Built to be carried over to another device, so keeping the file comes first
+                ResultActionButton(
+                    modifier = Modifier.buttonGroupItem(saveInteraction, enabled = !isSaving),
+                    interactionSource = saveInteraction,
+                    shape = ConnectedShapes.Pill.leading,
+                    text = stringResource(R.string.save),
+                    icon = MaterialSymbols.Rounded.Save,
+                    failed = failed,
+                    busy = isSaving,
+                    onClick = onSave
                 )
-            )
+                PatcherActionButton(
+                    onClick = actions.onInstall,
+                    icon = if (usingMountInstall) MaterialSymbols.Rounded.Link else MaterialSymbols.Rounded.Install_mobile,
+                    text = stringResource(if (usingMountInstall) R.string.mount else R.string.install),
+                    shape = ConnectedShapes.Pill.middle,
+                    interactionSource = installInteraction,
+                    modifier = Modifier.buttonGroupItem(
+                        installInteraction,
+                        width = PatcherActionHeight,
+                        minWidth = Defaults.MinTouchTarget
+                    )
+                )
+            } else {
+                ResultActionButton(
+                    modifier = Modifier.buttonGroupItem(installInteraction, enabled = !isInstalling),
+                    interactionSource = installInteraction,
+                    shape = ConnectedShapes.Pill.leading,
+                    text = stringResource(
+                        when {
+                            isInstalling -> if (usingMountInstall) {
+                                installState.stage?.labelRes ?: R.string.mounting_ellipsis
+                            } else {
+                                R.string.installing_ellipsis
+                            }
+                            isInstalled -> R.string.open
+                            conflictPackageName != null -> R.string.uninstall
+                            isError -> R.string.retry
+                            usingMountInstall -> R.string.mount
+                            else -> R.string.install
+                        }
+                    ),
+                    icon = when {
+                        isInstalled -> MaterialSymbols.Rounded.Open_in_new.autoMirrored
+                        conflictPackageName != null -> MaterialSymbols.RoundedFilled.Delete_forever
+                        isError -> MaterialSymbols.RoundedFilled.Refresh
+                        usingMountInstall -> MaterialSymbols.Rounded.Link
+                        else -> MaterialSymbols.Rounded.Install_mobile
+                    },
+                    failed = failed,
+                    busy = isInstalling,
+                    onClick = {
+                        when {
+                            isInstalled -> actions.onOpen()
+                            conflictPackageName != null -> actions.onUninstall(conflictPackageName)
+                            else -> actions.onInstall()
+                        }
+                    }
+                )
+                // Square as the install button is tall, named by a tooltip since a label would take
+                // the room the install button's own needs
+                PatcherActionButton(
+                    onClick = onSave,
+                    icon = MaterialSymbols.Rounded.Save,
+                    text = stringResource(R.string.save),
+                    enabled = !isSaving,
+                    showProgress = isSaving,
+                    shape = ConnectedShapes.Pill.middle,
+                    interactionSource = saveInteraction,
+                    modifier = Modifier.buttonGroupItem(
+                        saveInteraction,
+                        enabled = !isSaving,
+                        width = PatcherActionHeight,
+                        minWidth = Defaults.MinTouchTarget
+                    )
+                )
+            }
             PatcherActionButton(
                 onClick = onShare,
                 icon = MaterialSymbols.Rounded.Share,

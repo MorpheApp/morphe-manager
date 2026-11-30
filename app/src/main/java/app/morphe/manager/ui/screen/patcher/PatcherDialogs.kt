@@ -35,6 +35,7 @@ import app.morphe.manager.ui.model.RenameWarning
 import app.morphe.manager.ui.screen.home.ManagerChangelogDialog
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.util.*
+import app.morphe.patcher.currentPatcherVersion
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import com.composables.icons.materialsymbols.roundedfilled.Content_copy
@@ -579,7 +580,7 @@ private fun diagnosticSections(errorInfo: PatcherErrorInfo?): List<List<Pair<Str
         val stats = context.deviceStats()
         val environment = buildList {
             add(managerLabel to BuildConfig.VERSION_NAME)
-            add(patcherLabel to BuildConfig.PATCHER_VERSION)
+            add(patcherLabel to currentPatcherVersion.orEmpty())
             // Stripping silently changes what ends up in the output APK, so a report that
             // leaves it out cannot explain a library that went missing
             errorInfo?.stripsNativeLibs?.let { strips ->

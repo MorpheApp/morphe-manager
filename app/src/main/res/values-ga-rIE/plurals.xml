@@ -152,12 +152,19 @@
         <item quantity="many">%s aipeanna réidh le paisteáil</item>
         <item quantity="other">%s aipeanna réidh le paisteáil</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="one">Fágfar an %s aip ar lár go dtí go mbeidh comhad APK ar fáil ar féidir í a phaisteáil uaidh.</item>
+        <item quantity="two">Fágfar %s aip ar lár go dtí go mbeidh comhad APK ar fáil ar féidir í a phaisteáil uaidh.</item>
+        <item quantity="few">Fágfar %s aip ar lár go dtí go mbeidh comhad APK ar fáil ar féidir í a phaisteáil uaidh.</item>
+        <item quantity="many">Fágfar %s aip ar lár go dtí go mbeidh comhad APK ar fáil ar féidir í a phaisteáil uaidh.</item>
+        <item quantity="other">Fágfar %s aip ar lár go dtí go mbeidh comhad APK ar fáil ar féidir í a phaisteáil uaidh.</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">Cuardaíonn %s aip le paisteáil</item>
-        <item quantity="two">Cuardaíonn %s aipeanna le paisteáil</item>
-        <item quantity="few">Cuardaíonn %s aipeanna le paisteáil</item>
-        <item quantity="many">Cuardaíonn %s aipeanna le paisteáil</item>
-        <item quantity="other">Cuardaíonn %s aipeanna le paisteáil</item>
+        <item quantity="one">%s aip sa scuaine</item>
+        <item quantity="two">%s aip sa scuaine</item>
+        <item quantity="few">%s aip sa scuaine</item>
+        <item quantity="many">%s aip sa scuaine</item>
+        <item quantity="other">%s aip sa scuaine</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">Faoi cheil %s fógra, tapáil chun é a thaispeáint</item>
@@ -167,11 +174,19 @@
         <item quantity="other">Faoi cheil %s fógra, tapáil chun iad a thaispeáint</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">Is féidir %s aip a phaisteáil arís</item>
-        <item quantity="two">Is féidir %s aip a phaisteáil arís</item>
-        <item quantity="few">Is féidir %s aip a phaisteáil arís</item>
-        <item quantity="many">Is féidir %s aip a phaisteáil arís</item>
-        <item quantity="other">Is féidir %s aip a phaisteáil arís</item>
+        <item quantity="one">Is féidir an aip %s a nuashonrú</item>
+        <item quantity="two">Is féidir an aip %s a nuashonrú</item>
+        <item quantity="few">Is féidir an aip %s a nuashonrú</item>
+        <item quantity="many">Is féidir an aip %s a nuashonrú</item>
+        <item quantity="other">Is féidir an aip %s a nuashonrú</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="one">Is féidir %s aip eile a nuashonrú</item>
+        <item quantity="two">Is féidir %s aip eile a nuashonrú</item>
+        <item quantity="few">Is féidir %s aip eile a nuashonrú</item>
+        <item quantity="many">Is féidir %s aip eile a nuashonrú</item>
+        <item quantity="other">Is féidir %s aip eile a nuashonrú</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Scipeáladh %s aip</item>
@@ -179,6 +194,13 @@
         <item quantity="few">Scipeáladh %s aipanna</item>
         <item quantity="many">Scipeáladh %s aipanna</item>
         <item quantity="other">Scipeáladh %s aipanna</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Iompórtáilte, ach amháin na roghanna ón bhfoinse %s nár cuireadh leis an bhfeiste seo</item>
+        <item quantity="two">Iompórtáilte, ach amháin na roghanna ó fhoinsí %s nár cuireadh leis an bhfeiste seo</item>
+        <item quantity="few">Iompórtáilte, ach amháin na roghanna ó fhoinsí %s nár cuireadh leis an bhfeiste seo</item>
+        <item quantity="many">Iompórtáilte, ach amháin na roghanna ó fhoinsí %s nár cuireadh leis an bhfeiste seo</item>
+        <item quantity="other">Iompórtáilte, ach amháin na roghanna ó fhoinsí %s nár cuireadh leis an bhfeiste seo</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Baineadh %s paiste atá as dáta ón rogha sábháilte</item>

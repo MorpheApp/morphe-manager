@@ -29,16 +29,14 @@ enum class InstallType(val stringResource: Int) {
 }
 
 /**
- * Simplified payload for storing patch selection configuration.
+ * The patches an install was built with, by source. It is the only record of them, so it names
+ * each source too, for when that source is gone.
  */
 @Serializable
 data class SelectionPayload(
     val bundles: List<BundleSelection>
 ) {
-    /**
-     * [bundleName] and [bundleVersion] are the source as it was when the app was patched. They
-     * outlive its deletion, which cascades the applied patches away along with their attribution.
-     */
+    /** [bundleName] and [bundleVersion] are the source as it was when the app was patched. */
     @Serializable
     data class BundleSelection(
         val bundleUid: Int,

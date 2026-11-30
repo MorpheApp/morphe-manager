@@ -7,6 +7,7 @@ package app.morphe.manager.ui.screen
 
 import android.view.HapticFeedbackConstants
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
@@ -36,8 +37,6 @@ import app.morphe.manager.R
 import app.morphe.manager.data.room.apps.installed.trackingKey
 import app.morphe.manager.domain.batch.*
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.usesPrerelease
-import app.morphe.manager.domain.manager.PreferencesManager
-import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.ui.screen.home.*
 import app.morphe.manager.ui.screen.patcher.ExpertPatchingInProgress
 import app.morphe.manager.ui.screen.patcher.PatcherErrorDialog
@@ -61,7 +60,6 @@ import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
-import org.koin.compose.koinInject
 import kotlin.time.Duration.Companion.milliseconds
 
 /**
@@ -81,8 +79,6 @@ fun BatchPatcherScreen(
     onDeclineTour: () -> Unit = {},
     viewModel: BatchPatcherViewModel = koinViewModel(),
     installViewModel: InstallViewModel = koinViewModel(),
-    prefs: PreferencesManager = koinInject(),
-    patchBundleRepository: PatchBundleRepository = koinInject(),
     onAppStateChanged: (String) -> Unit = {},
     onBackgroundSpeedChange: (Float) -> Unit = {},
     onPatchingCompleted: () -> Unit = {},
@@ -144,8 +140,8 @@ fun BatchPatcherScreen(
     }
     val installRequests: List<InstallQueueRequest> = installRequestsByItem.values.toList()
 
-    val useExpertMode by prefs.useExpertMode.getAsState()
-    val autoDownloadApkHelpers by prefs.autoDownloadApkHelpersInBatch.getAsState()
+    val useExpertMode by viewModel.useExpertMode.getAsState()
+    val autoDownloadApkHelpers by viewModel.autoDownloadApkHelpers.getAsState()
 
     // The app last patched keeps its name and color on the progress once the queue moves past it
     val shownPackageName = rememberLatest(current?.activeItem?.packageName)
@@ -354,7 +350,7 @@ fun BatchPatcherScreen(
                 // an APK, pointed at a queued app. Continuing hands off the link and then opens the
                 // file picker
                 QueueDialog.ApkSearch -> held(viewModel.apkSearch)?.let { search ->
-                    val bundleMetadata by patchBundleRepository.appMetadata.collectAsStateWithLifecycle()
+                    val bundleMetadata by viewModel.appMetadata.collectAsStateWithLifecycle()
                     val metadata = bundleMetadata[search.item.packageName]
 
                     DownloadInstructionsDialog(
@@ -384,14 +380,15 @@ fun BatchPatcherScreen(
                             viewModel.dismissAttachPrompt()
                             attachApkTo(item.id)
                         },
-                        onUseInstalledApp = null
+                        onUseInstalledApp = null,
+                        downloadedApk = viewModel.downloadedApk
                     )
                 }
 
                 // The same dialog the single-app flow uses, pointed at one queued app instead of the
                 // patcher, so the queue never has to grow a second patch list
                 QueueDialog.Edit -> held(viewModel.edit)?.let { edit ->
-                    val sources by patchBundleRepository.sources.collectAsStateWithLifecycle()
+                    val sources by viewModel.sources.collectAsStateWithLifecycle()
                     val sourcesByUid = remember(sources) { sources.associateBy { it.uid } }
                     ExpertModeDialog(
                         packageName = edit.packageName,
@@ -459,7 +456,7 @@ fun BatchPatcherScreen(
         appChangelogs.values.filter { it.update != null }.associateBy { it.app.trackingKey }
     }
     var changelogRequest by remember { mutableStateOf<BundleChangelogRequest?>(null) }
-    val changelogSources by patchBundleRepository.sources.collectAsStateWithLifecycle()
+    val changelogSources by viewModel.sources.collectAsStateWithLifecycle()
     BundleChangelogHost(
         request = changelogRequest,
         sources = changelogSources,
@@ -494,55 +491,57 @@ fun BatchPatcherScreen(
         // patcher fades in on its own to soften the switch
         val appear = remember { MutableTransitionState(false).apply { targetState = true } }
 
+        // The progress takes the app's color from here, as it does from a single run's screen
         AnimatedVisibility(visibleState = appear, enter = Animations.fadeIn) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .statusBarsPadding()
-            ) {
-                if (shownRun == null) {
-                    BatchRunHeader(state = current)
+            ProvideAccent(rememberAppColor(shownPackageName)) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .statusBarsPadding()
+                ) {
+                    if (shownRun == null) {
+                        BatchRunHeader(state = current)
 
-                    // Between apps: the previous run is over and the next has not started, so
-                    // there are no live steps to show
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        PulsingLogoWithCaption(
-                            caption = stringResource(R.string.batch_patch_preparing_next)
-                        )
-                    }
-                } else {
-                    // Paced as that of a single run is
-                    val displayProgress = rememberDisplayedPatchProgress(run = shownRun, succeeded = null)
-                    // Each app ramps the background up from rest
-                    PatchingBackgroundSpeedEffect(
-                        active = true,
-                        progress = { displayProgress.target },
-                        onSpeedChange = onBackgroundSpeedChange,
-                        run = shownRun
-                    )
-
-                    if (useExpertMode) {
-                        ExpertPatchingInProgress(
-                            progress = { displayProgress.value },
-                            patchesProgress = shownRun.patchesProgress,
-                            patchProgress = shownRun,
-                            packageName = shownPackageName,
-                            queueHeader = { BatchRunHeader(state = current) },
-                            onCancelClick = { showCancelDialog = true },
-                            onGamesClick = onOpenGames
-                        )
+                        // Between apps: the previous run is over and the next has not started, so
+                        // there are no live steps to show
+                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            PulsingLogoWithCaption(
+                                caption = stringResource(R.string.batch_patch_preparing_next)
+                            )
+                        }
                     } else {
-                        val longStepWarning by shownRun.showLongStepWarning.collectAsStateWithLifecycle()
-                        SimplePatchingInProgress(
-                            progress = { displayProgress.value },
-                            patchesProgress = shownRun.patchesProgress,
-                            patchProgress = shownRun,
-                            packageName = shownPackageName,
-                            showLongStepWarning = longStepWarning,
-                            queueHeader = { BatchRunHeader(state = current) },
-                            onCancelClick = { showCancelDialog = true },
-                            onGamesClick = onOpenGames
+                        // Paced as that of a single run is
+                        val displayProgress = rememberDisplayedPatchProgress(run = shownRun, succeeded = null)
+                        // Each app ramps the background up from rest
+                        PatchingBackgroundSpeedEffect(
+                            active = true,
+                            progress = { displayProgress.target },
+                            onSpeedChange = onBackgroundSpeedChange,
+                            run = shownRun
                         )
+
+                        if (useExpertMode) {
+                            ExpertPatchingInProgress(
+                                progress = { displayProgress.value },
+                                patchesProgress = shownRun.patchesProgress,
+                                patchProgress = shownRun,
+                                packageName = shownPackageName,
+                                queueHeader = { BatchRunHeader(state = current) },
+                                onCancelClick = { showCancelDialog = true },
+                                onGamesClick = onOpenGames
+                            )
+                        } else {
+                            val longStepWarning by shownRun.showLongStepWarning.collectAsStateWithLifecycle()
+                            SimplePatchingInProgress(
+                                progress = { displayProgress.value },
+                                patchesProgress = shownRun.patchesProgress,
+                                patchProgress = shownRun,
+                                showLongStepWarning = longStepWarning,
+                                queueHeader = { BatchRunHeader(state = current) },
+                                onCancelClick = { showCancelDialog = true },
+                                onGamesClick = onOpenGames
+                            )
+                        }
                     }
                 }
             }
@@ -659,12 +658,41 @@ fun BatchPatcherScreen(
                     }
                 }
 
-                // Nothing was installed yet, so say where the APKs went
-                if (current.phase == BatchPhase.FINISHED && current.patchedItems.isNotEmpty()) {
+                // Start runs what it can, so the apps it would leave behind are counted up front
+                // rather than found unpatched afterwards. Moot while nothing would run at all
+                if (current.phase == BatchPhase.PREFLIGHT &&
+                    (viewModel.canStart(current) || viewModel.autoStartPending)
+                ) {
+                    val leftOut = viewModel.leftOut(current).size
+                    if (leftOut > 0) {
+                        item(key = "left_out") {
+                            Notice(
+                                text = pluralStringResource(
+                                    R.plurals.batch_patch_left_out_count,
+                                    leftOut,
+                                    leftOut.toString()
+                                ),
+                                icon = MaterialSymbols.Rounded.Info,
+                                tone = SemanticTone.Warning,
+                                density = NoticeDensity.Compact,
+                                modifier = Modifier.animateItem()
+                            )
+                        }
+                    }
+                }
+
+                // Says where the APKs still to install went, which is nowhere once the run is
+                // left when retention is off
+                if (current.phase == BatchPhase.FINISHED && installRequests.isNotEmpty()) {
+                    val allKept = current.patchedItems.all {
+                        it.installOutcome == BatchInstallOutcome.INSTALLED || it.patchedBuild?.kept == true
+                    }
                     item(key = "saved_hint") {
                         Footnote(
-                            text = stringResource(R.string.batch_patch_saved_hint),
-                            icon = MaterialSymbols.Rounded.Save,
+                            text = stringResource(
+                                if (allKept) R.string.batch_patch_saved_hint else R.string.batch_patch_not_kept_hint
+                            ),
+                            icon = if (allKept) MaterialSymbols.Rounded.Save else MaterialSymbols.Rounded.Info,
                             modifier = Modifier.animateItem()
                         )
                     }
@@ -675,6 +703,7 @@ fun BatchPatcherScreen(
                     BatchItemCard(
                         item = item,
                         editable = current.phase == BatchPhase.PREFLIGHT,
+                        autoDownloadSkip = viewModel.autoDownloadSkip(item),
                         onSelectApk = { viewModel.beginApkChoice(item) },
                         onToggleExcluded = { viewModel.toggleExcluded(item.id) },
                         onForceVersion = { viewModel.forceVersion(item.id) },
@@ -865,6 +894,7 @@ private fun BatchPolicyCard(
 private fun BatchItemCard(
     item: BatchPatchItem,
     editable: Boolean,
+    autoDownloadSkip: AutoDownload?,
     onSelectApk: () -> Unit,
     onToggleExcluded: () -> Unit,
     onForceVersion: () -> Unit,
@@ -998,6 +1028,15 @@ private fun BatchItemCard(
                             color = MaterialTheme.colorScheme.error,
                             maxLines = 3,
                             overflow = TextOverflow.Ellipsis
+                        )
+                    }
+
+                    // Why Start will not fetch the APK this app is waiting for
+                    autoDownloadSkip?.reasonRes?.takeIf { editable }?.let { reason ->
+                        Text(
+                            text = stringResource(reason),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = dialogSecondaryTextColor()
                         )
                     }
                 }
@@ -1147,6 +1186,16 @@ private fun BatchItemCard(
     }
 }
 
+/** What the card says about an app the automatic pass leaves, null where there is nothing to say. */
+private val AutoDownload.reasonRes: Int?
+    @StringRes get() = when (this) {
+        AutoDownload.FETCH, AutoDownload.SKIP -> null
+        AutoDownload.UNVERIFIABLE -> R.string.batch_patch_auto_skip_unverifiable
+        AutoDownload.IGNORED_VERSION -> R.string.batch_patch_auto_skip_ignored
+        AutoDownload.STOCK_NEWER -> R.string.batch_patch_auto_skip_stock_newer
+        AutoDownload.INSTALL_NEWER -> R.string.batch_patch_auto_skip_install_newer
+    }
+
 /** Second detail line: either why the app cannot run, or what it will be patched from. */
 @Composable
 private fun itemDetails(item: BatchPatchItem): String = when (item.state) {
@@ -1163,7 +1212,10 @@ private fun itemDetails(item: BatchPatchItem): String = when (item.state) {
         item.version.orEmpty()
     )
 
-    BatchItemState.UNVERIFIED_SIGNATURE -> stringResource(R.string.home_invalid_signature_badge)
+    BatchItemState.UNVERIFIED_SIGNATURE -> stringResource(
+        if (item.brokenSignature) R.string.home_invalid_signature_broken_badge
+        else R.string.home_invalid_signature_badge
+    )
 
     // The patch is what the user can deselect, while the error itself is left to the dialog
     BatchItemState.FAILED -> item.failedPatch?.let { stringResource(R.string.failed_to_execute_patch, it) }

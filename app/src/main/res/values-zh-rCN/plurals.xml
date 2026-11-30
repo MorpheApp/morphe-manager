@@ -68,17 +68,27 @@
     <plurals name="batch_patch_ready_count">
         <item quantity="other">有 %s 个应用可供补丁</item>
     </plurals>
+    <plurals name="batch_patch_left_out_count">
+        <item quantity="other">%s 个应用将被排除，直到它们拥有可用于补丁的 APK</item>
+    </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="other">排队等待修补的应用 %s 个</item>
+        <item quantity="other">队列中有 %s 个应用</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="other">%s 条隐藏通知，点击显示</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="other">%s 个应用可以重新修补</item>
+        <item quantity="other">有 %s 个应用可以更新</item>
+    </plurals>
+    <!-- Shown beside a waiting queue, counting the apps not in it yet -->
+    <plurals name="repatch_available_more_count">
+        <item quantity="other">还有 %s 个应用可以更新</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="other">已跳过 %s 个应用</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="other">已导入，但有 %s 个来源未在此设备上添加</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="other">从保存的选择中移除了 %s 个过期补丁</item>

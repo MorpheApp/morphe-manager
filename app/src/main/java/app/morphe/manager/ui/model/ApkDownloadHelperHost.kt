@@ -12,8 +12,10 @@ import android.os.Build
 import app.morphe.manager.domain.bundles.BundledAppTarget
 import app.morphe.manager.domain.bundles.offered
 import app.morphe.manager.patcher.patch.BundleAppMetadata
+import app.morphe.manager.patcher.patch.appIconArgbOf
 import app.morphe.manager.util.ApkDownloadHelperContract
 import app.morphe.patcher.patch.ApkFileType
+import app.morphe.patcher.patch.FormFactor
 
 /**
  * The patching flow an APK download helper is asked on behalf of.
@@ -71,6 +73,7 @@ internal fun createApkDownloadHelperRequest(
     compatible: List<BundledAppTarget>,
     metadata: BundleAppMetadata?,
     stockInstallRequired: Boolean,
+    webSearchUrl: String,
     fallbackWebUrl: String
 ): Intent {
     val apkFileType = metadata?.apkFileType
@@ -87,21 +90,61 @@ internal fun createApkDownloadHelperRequest(
         callerPackage = callerPackage,
         packageName = packageName,
         appName = appName,
+        appColor = metadata?.appIconColor?.let(::appIconArgbOf),
         versionName = versionName,
         versionCodes = versionCodes,
+        deviceVersionCode = helperDeviceVersionCode(compatible, versionName, Build.SUPPORTED_ABIS),
+        minSdk = helperMinSdk(compatible, versionName),
         // Narrowed the same way the picker is: a helper told an experimental version is
         // acceptable would hand back the very one the user chose to hide
         compatibleVersionNames = compatible.offered()
             .mapNotNull { it.target.version }
             .distinct(),
         supportedAbis = Build.SUPPORTED_ABIS,
+        formFactor = helperFormFactor(compatible, versionName),
         fileType = apkFileType?.toHelperFileType(),
         // Mirrors processSelectedApp - only a required plain APK rules split archives out
         allowSplitArchive = !(apkFileType?.isApk == true && apkFileType.isRequired),
         stockInstallRequired = stockInstallRequired,
+        webSearchUrl = webSearchUrl,
         fallbackWebUrl = fallbackWebUrl
     )
 }
+
+/**
+ * The device the requested build is for. A target that names none is a phone app, and so is a
+ * request with no matching target, since there is nothing to say it is anything else.
+ */
+internal fun helperFormFactor(compatible: List<BundledAppTarget>, versionName: String?): String {
+    val forVersion = compatible.filter { it.target.version == versionName }
+    return when (forVersion.ifEmpty { compatible }.firstNotNullOfOrNull { it.formFactor }) {
+        FormFactor.TV -> ApkDownloadHelperContract.FORM_FACTOR_TV
+        FormFactor.WEARABLE -> ApkDownloadHelperContract.FORM_FACTOR_WEARABLE
+        FormFactor.AUTOMOTIVE -> ApkDownloadHelperContract.FORM_FACTOR_AUTOMOTIVE
+        FormFactor.MOBILE, null -> ApkDownloadHelperContract.FORM_FACTOR_MOBILE
+    }
+}
+
+/**
+ * Build code of [versionName] for the device, picked as [BundledAppTarget.abiBuild] picks it so
+ * the code matches the one in the web-search link. Null when the bundle declares none.
+ */
+internal fun helperDeviceVersionCode(
+    compatible: List<BundledAppTarget>,
+    versionName: String?,
+    abis: Array<String>
+): Long? =
+    compatible
+        .filter { it.target.version == versionName }
+        .firstNotNullOfOrNull { it.abiBuild(abis) }
+        ?.versionCode
+        ?.toLong()
+
+/** The lowest API level the bundle declares for [versionName], or null when it declares none. */
+internal fun helperMinSdk(compatible: List<BundledAppTarget>, versionName: String?): Int? =
+    compatible
+        .filter { it.target.version == versionName }
+        .firstNotNullOfOrNull { it.target.minSdk }
 
 /** The archive format a bundle asks for, named the way the helper protocol spells it. */
 private fun ApkFileType.toHelperFileType() = when {
