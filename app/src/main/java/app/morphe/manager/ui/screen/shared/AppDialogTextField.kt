@@ -292,7 +292,6 @@ fun AppDialogDropdownTextField(
                                 input = when {
                                     !state.isFocused -> null
                                     input != null -> input
-                                    presetName != null -> ""
                                     else -> value
                                 }
                             }

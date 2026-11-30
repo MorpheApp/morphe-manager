@@ -43,10 +43,26 @@ class OptionKindTest {
         assertEquals(OptionKind.StringDropdown, kindOf(typeOf<String>(), presets = mapOf("A" to "a")))
     }
 
-    private fun kindOf(type: KType, presets: Map<String, Any?>? = null) = resolveOptionKind(
+    @Test
+    fun `a string option with custom in key is a text field and not a folder path`() {
+        assertEquals(OptionKind.StringText, kindOf(typeOf<String>(), key = "customPackageName"))
+        assertEquals(OptionKind.StringText, kindOf(typeOf<String>(), key = "custom-package-name"))
+        assertEquals(OptionKind.StringText, kindOf(typeOf<String>(), key = "customName"))
+        assertEquals(OptionKind.StringText, kindOf(typeOf<String>(), key = "custom-server-url"))
+    }
+
+    @Test
+    fun `a legacy path option with icon or header in key is a path`() {
+        assertEquals(OptionKind.Path, kindOf(typeOf<String>(), key = "customIcon"))
+        assertEquals(OptionKind.Path, kindOf(typeOf<String>(), key = "customHeader"))
+        assertEquals(OptionKind.Path, kindOf(typeOf<String>(), key = "iconPath"))
+        assertEquals(OptionKind.Path, kindOf(typeOf<String>(), key = "headerPath"))
+    }
+
+    private fun kindOf(type: KType, presets: Map<String, Any?>? = null, key: String = "key") = resolveOptionKind(
         Option(
             title = "Title",
-            key = "key",
+            key = key,
             description = "",
             required = false,
             type = type,
