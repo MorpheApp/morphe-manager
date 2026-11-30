@@ -1,3 +1,9 @@
+## [2.9.1-dev.1](https://github.com/MorpheApp/morphe-manager/compare/v2.9.0...v2.9.1-dev.1) (2026-11-30)
+
+### Bug Fixes
+
+* Narrow patches to a build only by their own source's form factors ([dee6b79](https://github.com/MorpheApp/morphe-manager/commit/dee6b79f5e249a01082e261eb3fe9512122d274e))
+
 ## [2.9.0](https://github.com/MorpheApp/morphe-manager/compare/v2.8.0...v2.9.0) (2026-11-30)
 
 ### Features
