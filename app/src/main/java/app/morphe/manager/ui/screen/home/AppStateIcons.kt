@@ -5,6 +5,7 @@
 
 package app.morphe.manager.ui.screen.home
 
+import android.content.res.Resources
 import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.vector.ImageVector
 import app.morphe.manager.R
@@ -47,6 +48,17 @@ internal fun Set<FormFactor>.marks(installed: FormFactor? = null): List<FormFact
 }
 
 /** How a single device is named and drawn, the phone included. */
+/**
+ * [other] naming this build, or [phone] for a phone build, which reads as "the phone build"
+ * rather than with the capitalized label of its mark.
+ */
+internal fun FormFactor.buildText(resources: Resources, @StringRes phone: Int, @StringRes other: Int): String =
+    if (this == FormFactor.MOBILE) {
+        resources.getString(phone)
+    } else {
+        resources.getString(other, resources.getString(mark().label))
+    }
+
 internal fun FormFactor.mark(): FormFactorMark = when (this) {
     FormFactor.MOBILE -> FormFactorMark(R.string.form_factor_mobile, MaterialSymbols.Rounded.Phone_android)
     FormFactor.TV -> FormFactorMark(R.string.form_factor_tv, MaterialSymbols.Rounded.Tv)

@@ -77,15 +77,17 @@ sealed class PatchBundleInfo {
         /**
          * Create a [PatchBundleInfo.Scoped] that only contains information about patches that are relevant for a specific [packageName].
          *
-         * @param formFactor The build of [packageName] the patches are for, see [PatchInfo.narrowedTo].
-         *   Null keeps the patches of every build.
+         * @param apkFormFactor The build of [packageName] the patches are for, see [PatchInfo.narrowedTo].
+         *   Null keeps the patches of every build, and so does a source that does not split the
+         *   app into builds, see [splitsBuildsOf].
          */
         fun forPackage(
             packageName: String,
             version: String?,
             versionCode: Long? = null,
-            formFactor: FormFactor? = null
+            apkFormFactor: FormFactor? = null
         ): Scoped {
+            val formFactor = apkFormFactor?.takeIf { patches.splitsBuildsOf(packageName) }
             val narrowed = patches.map { if (formFactor == null) it else it.narrowedTo(packageName, formFactor) }
             val forThisPackage = narrowed.filter { it.compatibleWith(packageName) }
             // Selections are stored per app, so a name only has to be unique within this list
@@ -255,6 +257,15 @@ class VersionSupport(bundles: List<PatchBundleInfo.Scoped>) {
 
     /** Whether any patch could be applied at all, the version aside. */
     val hasPatches = supporting.isNotEmpty() || isMismatch || bundles.any { it.universal.isNotEmpty() }
+
+    /**
+     * The build of the APK when the sources have patches only for other builds of the app.
+     * Null whenever [hasPatches], or when they have none for any build.
+     */
+    val missingBuild: FormFactor? =
+        if (hasPatches) null else bundles.firstNotNullOfOrNull { bundle ->
+            bundle.formFactor?.takeIf { bundle.otherBuildPatches.isNotEmpty() }
+        }
 
     /** Sources marking the version experimental, none once one supports it as stable. */
     val experimentalUids: Set<Int> = when {

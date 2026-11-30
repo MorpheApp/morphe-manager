@@ -235,6 +235,14 @@ fun Sequence<PatchInfo>.formFactorsOf(packageName: String): Set<FormFactor> =
         .filter { it.packageName == packageName }
         .mapNotNullTo(mutableSetOf()) { it.formFactor }
 
+/**
+ * Whether one source's patches split [packageName] into builds. Each source is asked on its own:
+ * one that never names a form factor still declares [FormFactor.MOBILE], so counting the sources
+ * together would let a TV patch of one strip every patch of a TV-only source that left it out.
+ */
+fun List<PatchInfo>.splitsBuildsOf(packageName: String): Boolean =
+    asSequence().formFactorsOf(packageName).size > 1
+
 /** Compatible package names, sorted, or empty for a universal patch. */
 private fun PatchInfo.compatibilityKey() =
     compatiblePackages?.mapNotNull { it.packageName }?.sorted()?.joinToString().orEmpty()

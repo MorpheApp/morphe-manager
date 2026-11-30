@@ -22,6 +22,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -44,7 +45,6 @@ import app.morphe.manager.util.Options
 import app.morphe.manager.util.PatchSelectionUtils.hasCustomizedOptions
 import app.morphe.manager.util.PatchSelectionUtils.hasMissingRequiredOptions
 import app.morphe.manager.util.PatchSelectionUtils.hasUniversalToEnable
-import app.morphe.patcher.patch.FormFactor
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.delay
@@ -344,13 +344,11 @@ fun DialogHostScope.ExpertModeDialog(
                     stringResource(R.string.expert_mode_selected_count, totalSelectedCount, totalPatchesCount),
                     // Named only where the app has builds for several devices, so a list shorter
                     // than the one another build gets is not taken for missing patches
-                    narrowedTo?.let { formFactor ->
-                        if (formFactor == FormFactor.MOBILE) {
-                            stringResource(R.string.expert_mode_form_factor_mobile)
-                        } else {
-                            stringResource(R.string.expert_mode_form_factor, stringResource(formFactor.mark().label))
-                        }
-                    },
+                    narrowedTo?.buildText(
+                        LocalResources.current,
+                        phone = R.string.expert_mode_form_factor_mobile,
+                        other = R.string.expert_mode_form_factor
+                    ),
                     allPatchesInfo.singleOrNull()?.first?.name
                 ).joinToString("\n"),
                 search = search,

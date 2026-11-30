@@ -58,7 +58,7 @@ class FormFactorNarrowingTest {
     @Test
     fun `a TV build is offered the TV patches only`() {
         val scoped = bundle(phoneOnly, tvOnly, both, anyBuild, universal)
-            .forPackage(APP, "5.0", formFactor = FormFactor.TV)
+            .forPackage(APP, "5.0", apkFormFactor = FormFactor.TV)
 
         assertEquals(listOf("TV", "Both", "Any build", "Universal"), scoped.patches.map { it.name })
         assertEquals(listOf("TV", "Both", "Any build"), scoped.compatible.map { it.name })
@@ -66,8 +66,8 @@ class FormFactorNarrowingTest {
 
     @Test
     fun `the versions of a patch for both builds are those of the build in hand`() {
-        val tvScoped = bundle(both).forPackage(APP, "2.0", formFactor = FormFactor.TV)
-        val phoneScoped = bundle(both).forPackage(APP, "2.0", formFactor = FormFactor.MOBILE)
+        val tvScoped = bundle(both).forPackage(APP, "2.0", apkFormFactor = FormFactor.TV)
+        val phoneScoped = bundle(both).forPackage(APP, "2.0", apkFormFactor = FormFactor.MOBILE)
 
         assertEquals(listOf("Both"), tvScoped.incompatible.map { it.name })
         assertEquals(listOf("Both"), phoneScoped.compatible.map { it.name })
@@ -102,8 +102,37 @@ class FormFactorNarrowingTest {
     }
 
     @Test
+    fun `a source that does not split the app keeps its patches for every build`() {
+        // A TV source that left the form factor out declares the phone build all the same
+        val scoped = bundle(phoneOnly, anyBuild).forPackage(APP, "2.0", apkFormFactor = FormFactor.TV)
+
+        assertEquals(listOf("Phone", "Any build"), scoped.patches.map { it.name })
+        assertEquals(null, scoped.formFactor)
+        assertEquals(emptySet(), scoped.otherBuildPatches)
+    }
+
+    @Test
+    fun `a source splits the app only by its own form factors`() {
+        assertTrue(listOf(phoneOnly, tvOnly).splitsBuildsOf(APP))
+        assertTrue(listOf(both).splitsBuildsOf(APP))
+        assertFalse(listOf(phoneOnly, anyBuild, universal).splitsBuildsOf(APP))
+        assertFalse(listOf(both).splitsBuildsOf(OTHER_APP))
+    }
+
+    @Test
+    fun `an APK with patches only for another build names that build`() {
+        val tvScoped = bundle(phoneOnly).forPackage(APP, "2.0", apkFormFactor = FormFactor.TV)
+        val wearScoped = bundle(phoneOnly, tvOnly).forPackage(APP, "2.0", apkFormFactor = FormFactor.WEARABLE)
+        val phoneScoped = bundle(phoneOnly, tvOnly).forPackage(APP, "2.0", apkFormFactor = FormFactor.MOBILE)
+
+        assertEquals(null, VersionSupport(listOf(tvScoped)).missingBuild)
+        assertEquals(FormFactor.WEARABLE, VersionSupport(listOf(wearScoped)).missingBuild)
+        assertEquals(null, VersionSupport(listOf(phoneScoped)).missingBuild)
+    }
+
+    @Test
     fun `the patches only another build gets are named so what was saved for them is kept`() {
-        val tvScoped = bundle(phoneOnly, tvOnly, both, universal).forPackage(APP, "5.0", formFactor = FormFactor.TV)
+        val tvScoped = bundle(phoneOnly, tvOnly, both, universal).forPackage(APP, "5.0", apkFormFactor = FormFactor.TV)
         val unnarrowed = bundle(phoneOnly, tvOnly).forPackage(APP, "5.0")
 
         assertEquals(setOf("Phone"), tvScoped.otherBuildPatches)
@@ -113,7 +142,7 @@ class FormFactorNarrowingTest {
     @Test
     fun `a patch of another build named like one of this build is not kept apart`() {
         val tvTwin = patch("Phone", entry(FormFactor.TV))
-        val tvScoped = bundle(phoneOnly, tvTwin).forPackage(APP, null, formFactor = FormFactor.TV)
+        val tvScoped = bundle(phoneOnly, tvTwin).forPackage(APP, null, apkFormFactor = FormFactor.TV)
 
         assertEquals(emptySet(), tvScoped.otherBuildPatches)
     }

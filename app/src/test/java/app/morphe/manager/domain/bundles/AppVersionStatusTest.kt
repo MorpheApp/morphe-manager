@@ -100,14 +100,25 @@ class AppVersionStatusTest {
     @Test
     fun `an install is measured against the versions of its own build`() {
         val targets = listOf(
-            BundledAppTarget(target("26.11.09.3"), bundleUid = 0, bundleName = "Source", formFactor = FormFactor.TV),
-            BundledAppTarget(target("26.11.09.1"), bundleUid = 0, bundleName = "Source", formFactor = FormFactor.MOBILE)
+            split(target("26.11.09.3"), FormFactor.TV),
+            split(target("26.11.09.1"), FormFactor.MOBILE)
         )
 
         assertNull(versionStatus("26.11.09.1", targets.forBuild(FormFactor.MOBILE).supportedFor(setOf(0))))
         assertNull(versionStatus("26.11.09.3", targets.forBuild(FormFactor.TV).supportedFor(setOf(0))))
         // An APK that was not read is measured against every build, as before
         assertNotNull(versionStatus("26.11.09.1", targets.forBuild(null).supportedFor(setOf(0))))
+    }
+
+    @Test
+    fun `a source that does not split the app is measured against whatever the build`() {
+        val targets = listOf(
+            BundledAppTarget(target("22.1"), bundleUid = 0, bundleName = "TV source", formFactor = FormFactor.TV),
+            BundledAppTarget(target("7.14"), bundleUid = 1, bundleName = "Other source", formFactor = FormFactor.MOBILE)
+        )
+
+        assertEquals(targets, targets.forBuild(FormFactor.TV))
+        assertEquals(targets, targets.forBuild(FormFactor.MOBILE))
     }
 
     @Test
@@ -118,6 +129,14 @@ class AppVersionStatusTest {
     }
 
     private fun target(version: String?) = AppTarget(version = version)
+
+    private fun split(target: AppTarget, formFactor: FormFactor) = BundledAppTarget(
+        target,
+        bundleUid = 0,
+        bundleName = "Source",
+        formFactor = formFactor,
+        splitsBuilds = true
+    )
 
     private fun bundled(version: String?) =
         BundledAppTarget(target = target(version), bundleUid = 0, bundleName = "Source")

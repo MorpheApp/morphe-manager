@@ -37,6 +37,7 @@ import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchNamesByU
 import app.morphe.manager.patcher.runtime.PatcherProcesses
 import app.morphe.manager.ui.model.*
 import app.morphe.manager.ui.model.navigation.Patcher
+import app.morphe.manager.ui.screen.home.buildText
 import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
 import app.morphe.manager.util.PatchSelectionUtils.restrictTo
@@ -748,8 +749,14 @@ class PatchFlow(
         val support = VersionSupport(bundles)
 
         if (!support.hasPatches) {
-            // Truly no patches exist for this package in any enabled bundle
-            messages.show(R.string.home_no_patches_available)
+            // Named, so patches kept for another build of the app are not taken for missing ones
+            messages.show(
+                support.missingBuild?.buildText(
+                    app.resources,
+                    phone = R.string.home_no_patches_for_phone_build,
+                    other = R.string.home_no_patches_for_build
+                ) ?: app.getString(R.string.home_no_patches_available)
+            )
             selectedApp.discard()
             endRun()
             return
