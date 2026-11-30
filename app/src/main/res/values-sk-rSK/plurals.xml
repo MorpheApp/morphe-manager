@@ -168,6 +168,12 @@
         <item quantity="many">Preskočené %s aplikácie</item>
         <item quantity="other">Preskočené %s aplikácie</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importovano, okrem výberov z %s zdroja, ktorý nie je v tomto zariadení pridaný</item>
+        <item quantity="few">Importovano, okrem výberov z %s zdrojov, ktoré nie sú v tomto zariadení pridané</item>
+        <item quantity="many">Importovano, okrem výberov z %s zdrojov, ktoré nie sú v tomto zariadení pridané</item>
+        <item quantity="other">Importovano, okrem výberov z %s zdrojov, ktoré nie sú v tomto zariadení pridané</item>
+    </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Odstránená %s zastaralá záplata z uloženého výberu</item>
         <item quantity="few">Odstránené %s zastaralé záplaty z uloženého výberu</item>

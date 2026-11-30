@@ -90,8 +90,8 @@
         <item quantity="other">%s applications prêtes à être patcher</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
-        <item quantity="one">L\'application %s sera laissée de côté tant qu\'elle n\'aura pas d\'APK à partir duquel elle peut être patchée</item>
-        <item quantity="other">%s applications seront laissées de côté tant qu\'elles n\'auront pas d\'APK à partir duquel elles peuvent être patchées</item>
+        <item quantity="one">%s application sera ignorée tant qu\'elle ne disposera pas d\'un APK à partir duquel elle pourra être patchée</item>
+        <item quantity="other">%s applications seront ignorées tant qu\'elles ne disposeront pas d\'un APK à partir duquel elles pourront être patchées</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s application dans la file d\'attente</item>

@@ -114,6 +114,10 @@
         <item quantity="one">%s بەرنامە پشتگوێ خرا</item>
         <item quantity="other">%s ئەپ بەجێهێژرا</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">هاوێنرا، جگە لە هەڵبژاردنەکانی %s سەرچاوە کە لەم ئامێرەدا نەزیادکراوە</item>
+        <item quantity="other">هاوێنرا، جگە لە هەڵبژاردنەکانی %s سەرچاوە کە لەم ئامێرەدا نەزیادکراون</item>
+    </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">سڕینەوەی %s پینەی بەسەرچوو لە هەڵبژاردنی پاشەکەوتکراوەوە</item>
         <item quantity="other">سڕینەوەی %s پینەکانی بەسەرچوو لە هەڵبژاردنی پاشەکەوتکراوەوە</item>

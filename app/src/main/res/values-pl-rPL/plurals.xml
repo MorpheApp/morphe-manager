@@ -132,10 +132,10 @@
         <item quantity="other">%s aplikacji gotowych do modyfikacji</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
-        <item quantity="one">%s aplikacja zostanie pominięta, dopóki nie będzie posiadała pliku APK, z którego można ją spatchować</item>
-        <item quantity="few">%s aplikacje zostaną pominięte, dopóki nie będą posiadały pliku APK, z którego można je spatchować</item>
-        <item quantity="many">%s aplikacji zostanie pominiętych, dopóki nie będą posiadały pliku APK, z którego można je spatchować</item>
-        <item quantity="other">%s aplikacji zostanie pominiętych, dopóki nie będą posiadały pliku APK, z którego można je spatchować</item>
+        <item quantity="one">%s aplikacja zostanie pominięta, dopóki nie będzie miała pliku APK do zmodyfikowania</item>
+        <item quantity="few">%s aplikacje zostaną pominięte, dopóki nie będą miały pliku APK do zmodyfikowania</item>
+        <item quantity="many">%s aplikacji zostanie pominiętych, dopóki nie będą miały pliku APK do zmodyfikowania</item>
+        <item quantity="other">%s aplikacji zostanie pominiętych, dopóki nie będą miały pliku APK do zmodyfikowania</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s aplikacja w kolejce</item>
@@ -167,6 +167,12 @@
         <item quantity="few">Pominięto %s aplikacje</item>
         <item quantity="many">Pominięto %s aplikacji</item>
         <item quantity="other">Pominięto %s aplikacji</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Zaimportowano z wyjątkiem wyborów z %s źródła niedodanego na tym urządzeniu</item>
+        <item quantity="few">Zaimportowano z wyjątkiem wyborów z %s źródeł niedodanych na tym urządzeniu</item>
+        <item quantity="many">Zaimportowano z wyjątkiem wyborów z %s źródeł niedodanych na tym urządzeniu</item>
+        <item quantity="other">Zaimportowano z wyjątkiem wyborów z %s źródeł niedodanych na tym urządzeniu</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Usunięto %s przestarzałą modyfikację z zapisanych wyborów</item>

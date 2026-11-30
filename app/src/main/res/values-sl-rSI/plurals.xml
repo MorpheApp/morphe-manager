@@ -168,6 +168,12 @@
         <item quantity="few">Preskočene %s aplikacije</item>
         <item quantity="other">Preskočenih %s aplikacij</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Uvoženo, razen izbir %s vira, ki niso dodane na tej napravi</item>
+        <item quantity="two">Uvoženo, razen izbir %s virov, ki niso dodane na tej napravi</item>
+        <item quantity="few">Uvoženo, razen izbir %s virov, ki niso dodane na tej napravi</item>
+        <item quantity="other">Uvoženo, razen izbir %s virov, ki niso dodane na tej napravi</item>
+    </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Odstranjena %s zastarela posodobitev iz shranjenega izbora</item>
         <item quantity="two">Odstranjena %s zastarela popravka iz shranjenega izbora</item>

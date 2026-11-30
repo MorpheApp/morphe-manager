@@ -114,6 +114,10 @@
         <item quantity="one">Ruka programu %s</item>
         <item quantity="other">Ruka programu %s</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Imeingizwa, isipokuwa machaguo ya chanzo %s ambayo hayakuongezwa kwenye kifaa hiki</item>
+        <item quantity="other">Imeingizwa, isipokuwa machaguo ya vyanzo %s ambayo hayakuongezwa kwenye kifaa hiki</item>
+    </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Ondolewa patch %s iliyopitwa na wakati kutoka kwenye uteuzi ulihifadhiwa</item>
         <item quantity="other">Ondolewa patch %s zilizopitwa na wakati kutoka kwenye uteuzi ulihifadhiwa</item>

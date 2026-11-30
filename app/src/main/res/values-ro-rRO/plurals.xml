@@ -141,6 +141,11 @@
         <item quantity="few">A omis %s aplicaţii</item>
         <item quantity="other">A omis %s de aplicaţii</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importat, cu excepția selecțiilor din %s sursă neadăugată pe acest dispozitiv</item>
+        <item quantity="few">Importat, cu excepția selecțiilor din %s surse neadăugate pe acest dispozitiv</item>
+        <item quantity="other">Importat, cu excepția selecțiilor din %s surse neadăugate pe acest dispozitiv</item>
+    </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">A fost eliminat %s patch vechi din selecție salvată</item>
         <item quantity="few">Eliminat %s patch-uri vechi din selecție salvată</item>

@@ -114,6 +114,10 @@
         <item quantity="one">%s aplicación omitida</item>
         <item quantity="other">%s aplicaciones omitidas</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importado, excepto por las selecciones de %s fuente no añadida en este dispositivo</item>
+        <item quantity="other">Importado, excepto por las selecciones de %s fuentes no añadidas en este dispositivo</item>
+    </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Eliminado %s parche obsoleto de la selección guardada</item>
         <item quantity="other">Eliminados %s parches obsoletos de la selección guardada</item>

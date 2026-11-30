@@ -114,6 +114,10 @@
         <item quantity="one">%s aplicativo ignorado</item>
         <item quantity="other">%s apps ignorados</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importado, exceto pelas seleções de %s fonte não adicionada neste dispositivo</item>
+        <item quantity="other">Importado, exceto pelas seleções de %s fontes não adicionadas neste dispositivo</item>
+    </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Removido %s patch desatualizado da seleção salva</item>
         <item quantity="other">Removidos %s patches desatualizados da seleção salva</item>

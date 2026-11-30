@@ -196,11 +196,11 @@
         <item quantity="other">Scipeáladh %s aipanna</item>
     </plurals>
     <plurals name="settings_system_import_skipped_sources">
-        <item quantity="one">Iompórtáilte, seachas roghnaí ó %s anrainne nach bhfuil curtha leis an ggléas seo</item>
-        <item quantity="two">Iompórtáilte, seachas roghnaí ó %s anrainne nach bhfuil curtha leis an ggléas seo</item>
-        <item quantity="few">Iompórtáilte, seachas roghnaí ó %s anrainne nach bhfuil curtha leis an ggléas seo</item>
-        <item quantity="many">Iompórtáilte, seachas roghnaí ó %s anrainne nach bhfuil curtha leis an ggléas seo</item>
-        <item quantity="other">Iompórtáilte, seachas roghnaí ó %s anrainne nach bhfuil curtha leis an ggléas seo</item>
+        <item quantity="one">Iompórtáilte, ach amháin na roghanna ón bhfoinse %s nár cuireadh leis an bhfeiste seo</item>
+        <item quantity="two">Iompórtáilte, ach amháin na roghanna ó fhoinsí %s nár cuireadh leis an bhfeiste seo</item>
+        <item quantity="few">Iompórtáilte, ach amháin na roghanna ó fhoinsí %s nár cuireadh leis an bhfeiste seo</item>
+        <item quantity="many">Iompórtáilte, ach amháin na roghanna ó fhoinsí %s nár cuireadh leis an bhfeiste seo</item>
+        <item quantity="other">Iompórtáilte, ach amháin na roghanna ó fhoinsí %s nár cuireadh leis an bhfeiste seo</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Baineadh %s paiste atá as dáta ón rogha sábháilte</item>

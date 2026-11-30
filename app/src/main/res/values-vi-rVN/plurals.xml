@@ -87,6 +87,9 @@
     <plurals name="batch_skipped_summary">
         <item quantity="other">Đã bỏ qua %s ứng dụng</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="other">Đã nhập, ngoại trừ các lựa chọn từ %s nguồn không được thêm vào trên thiết bị này</item>
+    </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="other">Đã loại bỏ %s bản vá lỗi thời khỏi danh sách bản vá đã lưu</item>
     </plurals>

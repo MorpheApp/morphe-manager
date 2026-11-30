@@ -26,5 +26,9 @@
         <item quantity="one">இன்னும் %s செயலியைப் புதுப்பிக்க முடியும்</item>
         <item quantity="other">இன்னும் %s செயலிகளைப் புதுப்பிக்க முடியும்</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">இறக்குமதி செய்யப்பட்டது, இந்த சாதனத்தில் சேர்க்கப்படாத %s மூலத்தின் தேர்வுகளைத் தவிர</item>
+        <item quantity="other">இறக்குமதி செய்யப்பட்டது, இந்த சாதனத்தில் சேர்க்கப்படாத %s மூலங்களின் தேர்வுகளைத் தவிர</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
 </resources>

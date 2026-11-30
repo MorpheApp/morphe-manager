@@ -141,6 +141,11 @@
         <item quantity="one">Izlaista %s lietotne</item>
         <item quantity="other">Izlaistas %s lietotnes</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="zero">Importēts, izņemot %s avotu atlases, kas nav pievienotas šai ierīcei</item>
+        <item quantity="one">Importēts, izņemot %s avota atlasi, kas nav pievienota šai ierīcei</item>
+        <item quantity="other">Importēts, izņemot %s avotu atlases, kas nav pievienotas šai ierīcei</item>
+    </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="zero">No saglabātās atlases izremoved %s novecojuši patchi</item>
         <item quantity="one">No saglabātās atlases izremoved %s novecojušu patchu</item>

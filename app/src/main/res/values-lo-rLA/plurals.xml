@@ -87,6 +87,9 @@
     <plurals name="batch_skipped_summary">
         <item quantity="other">ຂ້າມ %s ແອັບ</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="other">ນຳເຂົ້າແລ້ວ, ຍົກເວັ້ນແຫຼ່ງຂໍ້ມູນ %s ບາງສ່ວນທີ່ບໍ່ໄດ້ຖືກເພີ່ມເຂົ້າໃນອຸປະກອນນີ້</item>
+    </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="other">ລຶບ %s ແພັດທີ່ຫຼ້າສະໄໝອອກຈາກການເລືອກທີ່ບັນທຶກໄວ້</item>
     </plurals>

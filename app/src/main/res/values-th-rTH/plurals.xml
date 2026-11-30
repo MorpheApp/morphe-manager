@@ -87,6 +87,9 @@
     <plurals name="batch_skipped_summary">
         <item quantity="other">ข้ามแอป %s แอปแล้ว</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="other">นำเข้าแล้ว ยกเว้นแหล่งที่มา %s รายการที่เลือกซึ่งไม่ได้เพิ่มในอุปกรณ์นี้</item>
+    </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="other">ลบ %s แพตช์เก่าไปจากตัวเลือกที่ถูกบันทึกไว้แล้ว</item>
     </plurals>

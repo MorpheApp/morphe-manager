@@ -69,7 +69,7 @@
         <item quantity="other">%s 個のアプリがパッチ適用可能です</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
-        <item quantity="other">パッチを適用できるAPKが用意されるまで、%s個のアプリが除外されます</item>
+        <item quantity="other">%s 個のアプリは、パッチ適用可能な APK が用意されるまで対象外となります</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="other">キューに %s 個のアプリがあります</item>
@@ -88,7 +88,7 @@
         <item quantity="other">%s 個のアプリをスキップしました</item>
     </plurals>
     <plurals name="settings_system_import_skipped_sources">
-        <item quantity="other">インポートされました。ただし、このデバイスに追加されなかった%s個のソース選択肢は除きます</item>
+        <item quantity="other">このデバイスに追加されていない %s 件のソースの選択項目を除き、インポートされました</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="other">保存済みセレクションから互換性を失った %s 個のパッチを削除しました</item>

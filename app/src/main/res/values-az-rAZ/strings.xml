@@ -513,6 +513,10 @@ APK-nı haradan götürəcəyinizi seçin"</string>
     <string name="batch_patch_auto_download_stopped">Avtomatik APK yükləmələri dayandırıldı</string>
     <string name="batch_patch_auto_download_stop">Yükləmələri dayandır</string>
     <string name="batch_patch_auto_download_kept">%s üçün yüklənilmiş APK istifadə edilə bilmədi, ona görə də əvvəlki saxlanıldı</string>
+    <string name="batch_patch_auto_skip_unverifiable">Avtomatik yüklənilmir, çünki yüklənilmiş APK tətbiqin imzasına qarşı yoxlanıla bilmir</string>
+    <string name="batch_patch_auto_skip_ignored">Avtomatik yüklənilmir, çünki bu versiya nəzərə alınmır</string>
+    <string name="batch_patch_auto_skip_stock_newer">Avtomatik yüklənilmir, çünki montajlama əsas tətbiqin dəstəklənən versiyasını tələb edir və quraşdırılmış versiya daha yenidir</string>
+    <string name="batch_patch_auto_skip_install_newer">Avtomatik yüklənilmir, çünki bu cihazdakı yamaqlanmış tətbiq daha yenidir və Android onun üzərinə köhnə versiyanı quraşdıra bilmir</string>
     <string name="batch_patch_edit_patches">Yamaqları seç</string>
     <string name="batch_patch_state_no_apk">APK Yoxdur</string>
     <string name="batch_patch_state_no_patches">Yamaq yoxdur</string>

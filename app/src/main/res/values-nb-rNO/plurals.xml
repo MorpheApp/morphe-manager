@@ -114,6 +114,10 @@
         <item quantity="one">Hoppet over %s app</item>
         <item quantity="other">Hoppet over %s apper</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Importert, bortsett fra utvalgene fra %s kilde som ikke er lagt til på denne enheten</item>
+        <item quantity="other">Importert, bortsett fra utvalgene fra %s kilder som ikke er lagt til på denne enheten</item>
+    </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Fjernet %s utdatert patch fra lagret valg</item>
         <item quantity="other">Fjernet %s utdaterte patcher fra lagret valg</item>

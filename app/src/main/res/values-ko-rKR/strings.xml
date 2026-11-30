@@ -25,7 +25,7 @@
     <string name="home_app_no_hidden">숨겨진 앱이 없습니다</string>
     <string name="home_app_hidden_apps_title">숨겨진 앱</string>
     <string name="home_app_hidden_apps_hint">숨기기를 해제하려면 탭하세요</string>
-    <string name="home_apps_unhide_message">숨겨진 앱이 홈 화면으로 돌아갑니다</string>
+    <string name="home_apps_unhide_message">숨겨진 앱을 해제하면 홈 화면으로 돌아갑니다</string>
     <string name="home_app_patch_sources_description">체크하지 않은 소스는 해당 앱을 패치할 때 선택 항목으로 제공되지 않으며, 해당 소스의 패치는 자동으로 선택 목록에 포함되지 않습니다. 각 소스의 설정은 다른 모든 앱에서도 그대로 유지됩니다</string>
     <string name="home_app_patch_sources_mixed">%2$s 개 중 %1$s 개에 제공됨</string>
     <string name="home_app_patch_sources_covers">%2$s 개 중 %1$s 개에 대한 패치가 있습니다</string>
@@ -1406,7 +1406,7 @@ morphe_header_custom_dark.png
     <string name="contributors_6_months">6개월</string>
     <string name="contributors_3_months">3개월</string>
     <!-- People who donate to Morphe -->
-    <string name="supporters">후원자</string>
+    <string name="supporters">후원해 주신 분들</string>
     <string name="supporters_description">Open Collective 후원자</string>
     <string name="supporters_become">후원자가 되세요</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->

@@ -114,6 +114,10 @@
         <item quantity="one">%s ilova o‘tkazib yuborildi</item>
         <item quantity="other">%s ta ilova o‘tkazib yuborildi</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Import qilindi, faqat ushbu qurilmaga qo\"shilmagan %s manbaning tanlovlari bundan mustasno</item>
+        <item quantity="other">Import qilindi, faqat ushbu qurilmaga qo\"shilmagan %s manbalarning tanlovlari bundan mustasno</item>
+    </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Saqlangan tanlamadan %s eskirgan tuzatish oʻchirildi</item>
         <item quantity="other">Saqlangan tanlamadan %s ta eskirgan tuzatish oʻchirildi</item>

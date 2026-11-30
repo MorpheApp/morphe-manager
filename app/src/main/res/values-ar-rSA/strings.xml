@@ -513,7 +513,7 @@
     <string name="batch_patch_auto_download_stopped">توقفت تنزيلات ملفات APK التلقائية</string>
     <string name="batch_patch_auto_download_stop">إيقاف التنزيلات</string>
     <string name="batch_patch_auto_download_kept">تعذر استخدام ملف APK الذي تم تنزيله لـ %s، لذا تم الاحتفاظ بالملف السابق</string>
-    <string name="batch_patch_auto_skip_unverifiable">لم يتم التنزيل تلقائيًا، حيث لا يمكن التحقق من ملف APK الذي تم تنزيله مقابل توقيع التطبيق</string>
+    <string name="batch_patch_auto_skip_unverifiable">لم يتم التنزيل تلقائيًا، إذ لا يمكن التحقق من ملف APK الذي تم تنزيله بمطابقته مع توقيع التطبيق</string>
     <string name="batch_patch_auto_skip_ignored">لم يتم التنزيل تلقائيًا، لأن هذا الإصدار تم تجاهله</string>
     <string name="batch_patch_auto_skip_stock_newer">لم يتم التنزيل تلقائيًا، لأن عملية التثبيت تتطلب التطبيق الأصلي بالإصدار المدعوم، والإصدار المثبت أحدث</string>
     <string name="batch_patch_auto_skip_install_newer">لم يتم التنزيل تلقائيًا، لأن التطبيق المعدل على هذا الجهاز أحدث ولا يمكن لنظام Android تثبيت إصدار أقدم فوقه</string>

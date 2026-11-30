@@ -147,14 +147,14 @@
     <!-- Halloween greetings, shown instead of the ones above around October 31 -->
     <!-- Pun on "Trick or treat" -->
     <string name="home_greeting_halloween_1">Trik atau tambalan?</string>
-    <string name="home_greeting_halloween_2">Tidak ada hantu di dalam APK-APK ini, kami sudah memeriksanya</string>
-    <string name="home_greeting_halloween_3">Musim seram, tambalan baru</string>
+    <string name="home_greeting_halloween_2">Tidak ada hantu di dalam APK ini, kami sudah memeriksanya</string>
+    <string name="home_greeting_halloween_3">Musim seram, tambalan segar</string>
     <!-- Pun on "Something wicked this way comes", a line from Shakespeare's Macbeth -->
     <string name="home_greeting_halloween_4">Sesuatu yang jahat menambal ke sini</string>
     <!-- Winter holiday greetings, shown instead of the ones above from late December to early January -->
     <string name="home_greeting_winter_1">Selamat hari libur, tambalan baru</string>
     <!-- Pun on the song "Let It Snow! Let It Snow! Let It Snow!" -->
-    <string name="home_greeting_winter_2">Biarkan salju turun, biarkan menambal</string>
+    <string name="home_greeting_winter_2">Biarkan salju, biarkan menambal</string>
     <string name="home_greeting_winter_3">Tahun baru, tambalan baru</string>
     <!-- Pun on "Dashing through the snow", the opening line of "Jingle Bells" -->
     <string name="home_greeting_winter_4">Menambal di tengah salju</string>

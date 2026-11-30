@@ -514,10 +514,10 @@ Aby uzyskać najlepszy efekt, zalecamy zmodyfikowanie &lt;b&gt;pełnego pliku AP
     <string name="batch_patch_auto_download_stopped">Zatrzymano automatyczne pobieranie plików APK</string>
     <string name="batch_patch_auto_download_stop">Zatrzymaj pobieranie</string>
     <string name="batch_patch_auto_download_kept">Nie udało się użyć pliku APK pobranego dla %s, więc zachowano poprzedni</string>
-    <string name="batch_patch_auto_skip_unverifiable">Nie pobrano automatycznie, ponieważ pobranego pliku APK nie można zweryfikować z podpisem aplikacji</string>
+    <string name="batch_patch_auto_skip_unverifiable">Nie pobrano automatycznie, ponieważ pobranego pliku APK nie można sprawdzić pod kątem podpisu aplikacji</string>
     <string name="batch_patch_auto_skip_ignored">Nie pobrano automatycznie, ponieważ ta wersja jest ignorowana</string>
-    <string name="batch_patch_auto_skip_stock_newer">Nie pobrano automatycznie, ponieważ do montowania wymagana jest oryginalna aplikacja w obsługiwanej wersji, a zainstalowana jest nowsza</string>
-    <string name="batch_patch_auto_skip_install_newer">Nie pobrano automatycznie, ponieważ zmodyfikowana aplikacja na tym urządzeniu jest nowsza i Android nie może zainstalować starszej wersji ponad nią</string>
+    <string name="batch_patch_auto_skip_stock_newer">Nie pobrano automatycznie, ponieważ montowanie wymaga oryginalnej aplikacji w obsługiwanej wersji, a zainstalowana wersja jest nowsza</string>
+    <string name="batch_patch_auto_skip_install_newer">Nie pobrano automatycznie, ponieważ zmodyfikowana aplikacja na tym urządzeniu jest nowsza, a Android nie może zainstalować na niej starszej wersji</string>
     <string name="batch_patch_edit_patches">Wybierz modyfikacje</string>
     <string name="batch_patch_state_no_apk">Brak pliku APK</string>
     <string name="batch_patch_state_no_patches">Brak modyfikacji</string>
@@ -573,15 +573,15 @@ Aby uzyskać najlepszy efekt, zalecamy zmodyfikowanie &lt;b&gt;pełnego pliku AP
     <string name="home_app_info_install_type_root_play_store">Instalacja root ze Sklepu Play</string>
     <string name="home_app_info_install_type_shizuku_play_store">Instalacja Shizuku ze Sklepu Play</string>
     <string name="home_app_info_patch_update_available">Dostępna aktualizacja modyfikacji</string>
-    <string name="home_app_info_patch_update_available_description">Dostępne są nowsze modyfikacje dla tej wersji. Zmodyfikuj ją ponownie, aby otrzymać najnowsze poprawki</string>
+    <string name="home_app_info_patch_update_available_description">Dla tej wersji dostępne są nowsze modyfikacje. Zmodyfikuj ją ponownie, aby otrzymać najnowsze poprawki</string>
     <string name="home_app_info_app_update_available">Dostępna aktualizacja aplikacji</string>
-    <string name="home_app_info_app_update_available_description">Źródła modyfikacji obsługują nowszą wersję tej aplikacji. Zmodyfikuj ją ponownie, aby zaktualizować</string>
+    <string name="home_app_info_app_update_available_description">Źródła modyfikacji obsługują nowszą wersję tej aplikacji. Zmodyfikuj ją ponownie, aby na nią przejść</string>
     <string name="home_app_info_newest_supported_version">Najnowsza obsługiwana</string>
     <string name="home_app_info_version_move">Zainstalowana %1$s, najnowsza obsługiwana %2$s</string>
     <string name="home_app_info_version_restore">Zainstalowano %1$s, zmodyfikowano %2$s</string>
     <string name="home_app_info_app_deleted_warning">Aplikacja została odinstalowana</string>
-    <string name="home_app_info_app_deleted_description">Aplikacja nie znajduje się już na tym urządzeniu. Zmodyfikuj ją ponownie, aby ją przywrócić</string>
-    <string name="home_app_info_not_patched_description">Wersja bez patchy zastąpiła tę, którą Morphe spatchował. Spatchuj ją ponownie, aby je przywrócić</string>
+    <string name="home_app_info_app_deleted_description">Tej aplikacji nie ma już na tym urządzeniu. Zmodyfikuj ją ponownie, aby ją przywrócić</string>
+    <string name="home_app_info_not_patched_description">Wersja bez modyfikacji zastąpiła tę zmodyfikowaną przez Morphe. Zmodyfikuj ją ponownie, aby je przywrócić</string>
     <string name="home_app_info_mount_replaced_description">Inna wersja zastąpiła zamontowaną aplikację, dlatego modyfikacja przestała działać. Użycie opcji Przywróć przywraca zmodyfikowaną wersję</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Sklep Play zaktualizował zamontowaną aplikację, dlatego modyfikacja przestała działać. Użycie opcji Przywróć przywraca zmodyfikowaną wersję. Wyłącz dla niej automatyczne aktualizacje w Sklepie Play, aby zachować modyfikację</string>
     <string name="app_links_title">Obsługiwane linki internetowe</string>
@@ -1091,7 +1091,7 @@ Wymagane są następujące wymiary obrazów:
 - drawable-xxxhdpi: 512x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Ukryj skrót Shorts</string>
-    <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Usuwa Shorts z menu długiego naciśnięcia w launcherze</string>
+    <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Usuwa Shorts z menu przytrzymania w launcherze</string>
     <string name="settings_advanced_patch_options_hide_shorts_widget">Ukryj widżet Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_widget_description">Usuwa przycisk Shorts z widżetu launchera</string>
     <!-- Settings - System Tab - Installer Section -->

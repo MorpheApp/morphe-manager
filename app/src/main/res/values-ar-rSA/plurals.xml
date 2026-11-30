@@ -174,12 +174,12 @@
         <item quantity="other">%s تطبيق جاهز للتعديل</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
-        <item quantity="zero">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التصحيح منه</item>
-        <item quantity="one">سيتم استبعاد تطبيق %s حتى يتوفر له ملف APK يمكن التصحيح منه</item>
-        <item quantity="two">سيتم استبعاد تطبيقين %s حتى يتوفر لهما ملف APK يمكن التصحيح منه</item>
-        <item quantity="few">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التصحيح منه</item>
-        <item quantity="many">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التصحيح منه</item>
-        <item quantity="other">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التصحيح منه</item>
+        <item quantity="zero">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التعديل منه</item>
+        <item quantity="one">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التعديل منه</item>
+        <item quantity="two">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التعديل منه</item>
+        <item quantity="few">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التعديل منه</item>
+        <item quantity="many">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التعديل منه</item>
+        <item quantity="other">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التعديل منه</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="zero">%s تطبيقات في قائمة الانتظار</item>

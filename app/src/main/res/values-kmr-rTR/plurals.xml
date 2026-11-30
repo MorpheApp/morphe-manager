@@ -114,6 +114,10 @@
         <item quantity="one">%s app derbas kirin</item>
         <item quantity="other">%s appan derbas kirin</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Hatî împortkirin, ji bilî hilbijartinên %s çavkaniyê yên ku li ser vê ampirê nehatine zêdekirin</item>
+        <item quantity="other">Hatî împortkirin, ji bilî hilbijartinên %s çavkaniyên ku li ser vê ampirê nehatine zêdekirin</item>
+    </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">%s çaresera qeyî ji hejmara dane yê parastî hate rakirin</item>
         <item quantity="other">%s çareserên qeyî ji hejmara dane yê parastî hate rakirin</item>

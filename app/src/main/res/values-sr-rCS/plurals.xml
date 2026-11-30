@@ -141,6 +141,11 @@
         <item quantity="few">Preskočene %s aplikacije</item>
         <item quantity="other">Preskočene %s aplikacija</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Uvezeno, osim izbora za %s izvor koji nije dodat na ovom uređaju</item>
+        <item quantity="few">Uvezeno, osim izbora za %s izvora koji nisu dodati na ovom uređaju</item>
+        <item quantity="other">Uvezeno, osim izbora za %s izvora koji nisu dodati na ovom uređaju</item>
+    </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Uklonio %s zastarjeo patch iz spremljenog odabira</item>
         <item quantity="few">Uklonio %s zastarjele patches iz spremljenog odabira</item>

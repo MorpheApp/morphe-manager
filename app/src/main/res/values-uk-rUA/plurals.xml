@@ -168,6 +168,12 @@
         <item quantity="many">Пропущено %s застосунків</item>
         <item quantity="other">Пропущено %s застосунку</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Імпортовано, крім вибору для %s джерела, яке не додано на цьому пристрої</item>
+        <item quantity="few">Імпортовано, крім вибору для %s джерел, які не додано на цьому пристрої</item>
+        <item quantity="many">Імпортовано, крім вибору для %s джерел, які не додано на цьому пристрої</item>
+        <item quantity="other">Імпортовано, крім вибору для %s джерела, що не додано на цьому пристрої</item>
+    </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Видалено %s застарілий патч зі збереженого вибору</item>
         <item quantity="few">Видалено %s застарілі патчі зі збереженого вибору</item>

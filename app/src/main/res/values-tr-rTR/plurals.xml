@@ -94,8 +94,8 @@
         <item quantity="other">%s uygulama, yamalanabilecekleri bir APK\'ları olana kadar dışarıda bırakılacak</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">kuyrukta %s uygulama</item>
-        <item quantity="other">kuyrukta %s uygulama</item>
+        <item quantity="one">Kuyrukta %s uygulama</item>
+        <item quantity="other">Kuyrukta %s uygulama</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s gizli bildirim, göstermek için dokunun</item>
@@ -113,6 +113,10 @@
     <plurals name="batch_skipped_summary">
         <item quantity="one">%s uygulama atlandı</item>
         <item quantity="other">%s uygulama atlandı</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">İçe aktarıldı, ancak bu cihaza eklenmeyen %s kaynağın seçimleri hariç</item>
+        <item quantity="other">İçe aktarıldı, ancak bu cihaza eklenmeyen %s kaynağın seçimleri hariç</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Kaydedilmiş seçimden %s eskimiş yama kaldırıldı</item>

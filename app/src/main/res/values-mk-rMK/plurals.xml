@@ -114,6 +114,10 @@
         <item quantity="one">Пропуштена %s апликација</item>
         <item quantity="other">Пропуштени %s апликации</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Импортирано, освен за селекциите одн %s извор кој не е додаден на овој уред</item>
+        <item quantity="other">Импортирано, освен за селекциите од %s извори кои не се додадени на овој уред</item>
+    </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Отстранета %s застарена поправка од зачуваниот избор</item>
         <item quantity="other">Отстранети се %s застарени поправки од чуваната селекција</item>

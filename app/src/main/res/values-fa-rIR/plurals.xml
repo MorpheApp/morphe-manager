@@ -114,6 +114,10 @@
         <item quantity="one">%s برنامه رد شد</item>
         <item quantity="other">%s برنامه رد شد</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">وارد شد، به جز موارد مربوط به %s منبع که در این دستگاه اضافه نشده است</item>
+        <item quantity="other">وارد شد، به جز موارد مربوط به %s منبع که در این دستگاه اضافه نشده‌اند</item>
+    </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">%s پچ منسوخ از انتخاب ذخیره‌شده حذف شد</item>
         <item quantity="other">%s پچ منسوخ از انتخاب ذخیره‌شده حذف شد</item>

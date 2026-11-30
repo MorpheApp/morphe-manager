@@ -114,6 +114,10 @@
         <item quantity="one">%s апп алгасав</item>
         <item quantity="other">%s апп алгасав</item>
     </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">Импорт хийгдлээ, харин энэ төхөөрөмж дээр нэмэгдээгүй %s эх сурвалжийн сонголтууд хасагдсан болно</item>
+        <item quantity="other">Импорт хийгдлээ, харин энэ төхөөрөмж дээр нэмэгдээгүй %s эх сурвалжнуудын сонголтууд хасагдсан болно</item>
+    </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
         <item quantity="one">Хадгалагдсан сонголтоос %s хуучирсан патчийг устгалаа</item>
         <item quantity="other">Хадгалагдсан сонголтоос %s хуучирсан патчуудыг устгалаа</item>
