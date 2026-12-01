@@ -119,9 +119,7 @@ internal fun LazyListScope.groupedAppCards(
         val headerKey = "category_${group.id ?: "uncategorized"}"
         item(key = headerKey, contentType = HEADER_CONTENT_TYPE) {
             // Long-press is gated while any other footer mode is already using the slot
-            val isFooterBusy = state.isMultiSelectMode ||
-                    state.isReorderMode ||
-                    state.isCategoryReorderMode
+            val isFooterBusy = state.isMultiSelectMode || state.isReordering
             val headerLongPress: (() -> Unit)? = when {
                 isFooterBusy -> null
                 group.editable -> { -> state.activeCategoryId = group.id }

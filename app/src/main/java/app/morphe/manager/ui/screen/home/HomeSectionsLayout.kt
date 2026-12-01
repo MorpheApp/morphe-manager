@@ -49,7 +49,6 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.delay
 import org.koin.compose.koinInject
-import sh.calvin.reorderable.rememberReorderableLazyListState
 import kotlin.time.Duration.Companion.milliseconds
 
 internal fun HomeCategoryGroup.selectionKey(): String =
@@ -547,7 +546,7 @@ internal fun MainAppsSection(
 
     // Rows above the cards, which the reorder indices count
     val leadingItemCount = if (header != null) 1 else 0
-    val reorderableState = rememberReorderableLazyListState(listState) { from, to ->
+    val reorderableState = rememberPageReorderState(listState, insets.top, footerBarOverlap) { from, to ->
         moveReorderOrder(from.index - leadingItemCount, to.index - leadingItemCount)
     }
     fun headerGroupAtListIndex(listIndex: Int): HomeCategoryGroup? {
@@ -574,19 +573,19 @@ internal fun MainAppsSection(
     // Two reorder states share `listState`: app cards drag only in isReorderMode,
     // category headers drag only in CUSTOM view via editable headers. They are never
     // active at the same time, so the shared list state does not double-handle drags.
-    val categoryReorderableState = rememberReorderableLazyListState(listState) { from, to ->
-        val fromGroup = headerGroupAtListIndex(from.index) ?: return@rememberReorderableLazyListState
-        val toGroup = headerGroupAtListIndex(to.index) ?: return@rememberReorderableLazyListState
-        if (fromGroup.selectionKey() == toGroup.selectionKey()) return@rememberReorderableLazyListState
+    val categoryReorderableState = rememberPageReorderState(listState, insets.top, footerBarOverlap) { from, to ->
+        val fromGroup = headerGroupAtListIndex(from.index) ?: return@rememberPageReorderState
+        val toGroup = headerGroupAtListIndex(to.index) ?: return@rememberPageReorderState
+        if (fromGroup.selectionKey() == toGroup.selectionKey()) return@rememberPageReorderState
 
         when (appGrouping) {
             HomeAppCategoryViewMode.SOURCES -> {
-                val fromUid = fromGroup.sourceUid ?: return@rememberReorderableLazyListState
-                val toUid = toGroup.sourceUid ?: return@rememberReorderableLazyListState
+                val fromUid = fromGroup.sourceUid ?: return@rememberPageReorderState
+                val toUid = toGroup.sourceUid ?: return@rememberPageReorderState
                 val orderedUids = state.localSourceGroupOrder.toMutableList()
                 val fromPosition = orderedUids.indexOf(fromUid)
                 val toPosition = orderedUids.indexOf(toUid)
-                if (fromPosition == -1 || toPosition == -1) return@rememberReorderableLazyListState
+                if (fromPosition == -1 || toPosition == -1) return@rememberPageReorderState
 
                 val moved = orderedUids.removeAt(fromPosition)
                 orderedUids.add(toPosition.coerceIn(0, orderedUids.size), moved)
@@ -594,12 +593,12 @@ internal fun MainAppsSection(
             }
 
             HomeAppCategoryViewMode.CUSTOM -> {
-                val fromId = fromGroup.id ?: return@rememberReorderableLazyListState
-                val toId = toGroup.id ?: return@rememberReorderableLazyListState
+                val fromId = fromGroup.id ?: return@rememberPageReorderState
+                val toId = toGroup.id ?: return@rememberPageReorderState
                 val orderedIds = state.localCategoryOrder.toMutableList()
                 val fromPosition = orderedIds.indexOf(fromId)
                 val toPosition = orderedIds.indexOf(toId)
-                if (fromPosition == -1 || toPosition == -1) return@rememberReorderableLazyListState
+                if (fromPosition == -1 || toPosition == -1) return@rememberPageReorderState
 
                 val moved = orderedIds.removeAt(fromPosition)
                 orderedIds.add(toPosition.coerceIn(0, orderedIds.size), moved)
@@ -617,7 +616,7 @@ internal fun MainAppsSection(
                 consumed: Offset,
                 available: Offset,
                 source: NestedScrollSource
-            ): Offset = if (state.isMultiSelectMode || state.isReorderMode || state.isCategoryReorderMode) {
+            ): Offset = if (state.isMultiSelectMode || state.isReordering) {
                 available
             } else {
                 Offset.Zero
@@ -957,6 +956,7 @@ internal fun MainAppsSection(
                         // Lifted clear of whichever bar covers the bottom of the list
                         ScrollToTopButton(
                             listState = listState,
+                            enabled = !state.isReordering,
                             extraBottomPadding = footerBarOverlap
                         )
                     }

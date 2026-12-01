@@ -6,17 +6,25 @@
 package app.morphe.manager.ui.screen.shared
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.LazyListItemInfo
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import app.morphe.manager.R
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
+import kotlinx.coroutines.CoroutineScope
 import org.koin.compose.koinInject
+import sh.calvin.reorderable.ReorderableLazyListState
+import sh.calvin.reorderable.rememberReorderableLazyListState
 
 /**
  * A list being dragged into a new order, and the ways out of it: [onDone] keeps the new order,
@@ -29,6 +37,22 @@ internal class ListReorder(
     val onReset: (() -> Unit)? = null,
     val onCancel: (() -> Unit)? = null
 )
+
+/**
+ * Reorder state for a list that runs on under its page's header and bars, [top] and [bottom] deep.
+ * A drag scrolls the list once it nears their edges rather than the screen's, where the finger
+ * would already be over them.
+ */
+@Composable
+internal fun rememberPageReorderState(
+    listState: LazyListState,
+    top: Dp,
+    bottom: Dp,
+    onMove: suspend CoroutineScope.(from: LazyListItemInfo, to: LazyListItemInfo) -> Unit
+): ReorderableLazyListState {
+    val edges = remember(top, bottom) { PaddingValues(top = top, bottom = bottom) }
+    return rememberReorderableLazyListState(listState, edges, onMove = onMove)
+}
 
 /**
  * The page header's controls while [reorder] is under way, in place of its own, so the whole page

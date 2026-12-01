@@ -47,11 +47,15 @@ private val RestingHideDelay = 3.seconds
 /**
  * Floating "scroll to top" button for a LazyColumn, shown while the user scrolls back up from
  * further down. Place inside a Box that overlays the list.
+ *
+ * @param enabled False while the rows' trailing edge holds drag handles, which the button would
+ *   cover, turning a grab of the last handle into a jump to the top.
  */
 @Composable
 fun BoxScope.ScrollToTopButton(
     listState: LazyListState,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     firstVisibleItemThreshold: Int = 3,
     extraBottomPadding: Dp = 0.dp
 ) {
@@ -61,7 +65,7 @@ fun BoxScope.ScrollToTopButton(
     ScrollToTopButtonImpl(
         scrollable = listState,
         scrollDeltas = remember(listState) { listState.scrollDeltas() },
-        awayFromTop = awayFromTop,
+        awayFromTop = enabled && awayFromTop,
         scrollToTop = { listState.animateScrollToTop() },
         modifier = modifier.align(Alignment.BottomEnd),
         extraBottomPadding = extraBottomPadding
