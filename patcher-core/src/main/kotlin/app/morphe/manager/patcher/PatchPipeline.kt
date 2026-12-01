@@ -16,6 +16,7 @@ import app.morphe.manager.patcher.split.SplitApkPreparer
 import app.morphe.manager.patcher.split.SplitPreparationEvent
 import app.morphe.manager.patcher.util.NativeLibs
 import app.morphe.patcher.patch.Patch
+import app.morphe.patcher.patch.narrowingFormFactor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
@@ -48,8 +49,13 @@ class PatchPipeline(
     }
 
     private suspend fun selectedPatches(): List<Patch> {
+        val input = File(request.inputFile)
         val selected = request.bundles.flatMap { bundle ->
-            val patches = loadPatches(bundle).keyedFor(request.packageName)
+            val loaded = loadPatches(bundle)
+            // Read from the APK and asked of each source on its own, as the app did for the list
+            val formFactor = loaded.narrowingFormFactor(request.packageName, input)
+            formFactor?.let { logger.info("Source ${bundle.uid}: patches of the ${it.name.lowercase()} build") }
+            val patches = loaded.keyedFor(request.packageName, formFactor)
             patches.applyPatchOptions(
                 bundle.options.mapValues { (_, options) -> options.mapValues { (_, value) -> optionValueFromJson(value) } },
                 logger

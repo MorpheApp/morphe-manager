@@ -243,16 +243,12 @@ fun Sequence<PatchInfo>.formFactorsOf(packageName: String): Set<FormFactor> =
 fun List<PatchInfo>.splitsBuildsOf(packageName: String): Boolean =
     asSequence().formFactorsOf(packageName).size > 1
 
-/** Compatible package names, sorted, or empty for a universal patch. */
-private fun PatchInfo.compatibilityKey() =
-    compatiblePackages?.mapNotNull { it.packageName }?.sorted()?.joinToString().orEmpty()
-
 /**
  * Selection keys for [patches], in the same order, given the way the patcher keys the patches
  * themselves in [keyedFor], so a selection resolves to the patch it was made against.
  */
 fun uniqueNames(patches: List<PatchInfo>): List<String> =
-    uniqueKeys(patches, PatchInfo::name) { it.compatibilityKey() }
+    uniqueKeys(patches, PatchInfo::name) { patch -> patch.compatiblePackages?.map { it.packageName } }
 
 @Immutable
 data class CompatiblePackage(
