@@ -1,3 +1,9 @@
+## [2.9.1-dev.3](https://github.com/MorpheApp/morphe-manager/compare/v2.9.1-dev.2...v2.9.1-dev.3) (2026-12-01)
+
+### Bug Fixes
+
+* Install right away when the conflicting app is already gone ([204de05](https://github.com/MorpheApp/morphe-manager/commit/204de054305ec6cfc62cd63c078c9db5095ad331))
+
 ## [2.9.1-dev.2](https://github.com/MorpheApp/morphe-manager/compare/v2.9.1-dev.1...v2.9.1-dev.2) (2026-12-01)
 
 ### Bug Fixes
