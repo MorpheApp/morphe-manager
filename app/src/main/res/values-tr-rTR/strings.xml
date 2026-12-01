@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Telefon</string>
     <string name="form_factor_automotive">Otomotiv</string>
     <string name="home_no_patches_available">Yama mevcut değil</string>
+    <string name="home_no_patches_for_build">Bu uygulamanın %s sürümü için yama yok</string>
+    <string name="home_no_patches_for_phone_build">Bu uygulamanın telefon sürümü için yama yok</string>
     <string name="home_app_hide_title">Uygulama gizlensin mi?</string>
     <string name="home_more_apps_title">Daha fazla uygulama</string>
     <string name="home_more_apps_hide_title">Bu kart gizlensin mi?</string>

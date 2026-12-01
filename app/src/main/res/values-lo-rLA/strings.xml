@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">ໂທລະສັບ</string>
     <string name="form_factor_automotive">ຍານພາຫະນະ</string>
     <string name="home_no_patches_available">ບໍ່ມີຊຸດແພດພ້ອມໃຊ້</string>
+    <string name="home_no_patches_for_build">ບໍ່ມີ patch ສຳລັບ build %s ຂອງແອັບນີ້</string>
+    <string name="home_no_patches_for_phone_build">ບໍ່ມີ patch ສຳລັບ build ໂທລະສັບຂອງແອັບນີ້</string>
     <string name="home_app_hide_title">ເຊື່ອງແອັບນີ້ບໍ?</string>
     <string name="home_more_apps_title">ແອັບເພີ່ມເຕີມ</string>
     <string name="home_more_apps_hide_title">ເຊື່ອງບັດນີ້ບໍ?</string>

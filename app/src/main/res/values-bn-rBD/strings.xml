@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">ফোন</string>
     <string name="form_factor_automotive">অটোমোটিভ</string>
     <string name="home_no_patches_available">কোনো প্যাচ পাওয়া যায়নি</string>
+    <string name="home_no_patches_for_build">এই অ্যাপটির %s বিল্ডের জন্য কোনো প্যাচ নেই</string>
+    <string name="home_no_patches_for_phone_build">এই অ্যাপটির ফোন বিল্ডের জন্য কোনো প্যাচ নেই</string>
     <string name="home_app_hide_title">এই অ্যাপটি লুকিয়ে রাখবেন?</string>
     <string name="home_more_apps_title">আরও অ্যাপ</string>
     <string name="home_more_apps_hide_title">এই কার্ডটি লুকিয়ে রাখবেন?</string>

@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Телефон</string>
     <string name="form_factor_automotive">Автомобилен</string>
     <string name="home_no_patches_available">Няма достъпни патчове</string>
+    <string name="home_no_patches_for_build">Няма пачове за версия %s на това приложение</string>
+    <string name="home_no_patches_for_phone_build">Няма пачове за телефонната версия на това приложение</string>
     <string name="home_app_hide_title">Скриване на това приложение?</string>
     <string name="home_more_apps_title">Още приложения</string>
     <string name="home_more_apps_hide_title">Скриване на тази карта?</string>

@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Telefon</string>
     <string name="form_factor_automotive">Avtomobil</string>
     <string name="home_no_patches_available">Yamaqlar əlçatan deyil</string>
+    <string name="home_no_patches_for_build">Bu tətbiqin %s quruluşu üçün yamaqlar yoxdur</string>
+    <string name="home_no_patches_for_phone_build">Bu tətbiqin telefon quruluşu üçün yamaqları yoxdur</string>
     <string name="home_app_hide_title">Bu tətbiq gizlədilsin?</string>
     <string name="home_more_apps_title">Daha çox tətbiq</string>
     <string name="home_more_apps_hide_title">Bu kartı gizlətsin?</string>

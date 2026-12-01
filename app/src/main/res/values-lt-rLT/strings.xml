@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Telefonas</string>
     <string name="form_factor_automotive">Automobiliai</string>
     <string name="home_no_patches_available">Nėra prieinamų pataisų</string>
+    <string name="home_no_patches_for_build">Šios programėlės %s versijai nėra pataikymų</string>
+    <string name="home_no_patches_for_phone_build">Šios programėlės telefono versijai nėra pataikymų</string>
     <string name="home_app_hide_title">Paslėpti šią programą?</string>
     <string name="home_more_apps_title">Daugiau programų</string>
     <string name="home_more_apps_hide_title">Paslėpti šią kortelę?</string>

@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Telefón</string>
     <string name="form_factor_automotive">Automobil</string>
     <string name="home_no_patches_available">Neboli nájdené žiadne záplaty</string>
+    <string name="home_no_patches_for_build">Pre build %s tejto aplikácie nie sú k dispozícii žiadne záplaty</string>
+    <string name="home_no_patches_for_phone_build">Pre build tejto aplikácie pre telefón nie sú k dispozícii žiadne záplaty</string>
     <string name="home_app_hide_title">Skryť túto aplikáciu?</string>
     <string name="home_more_apps_title">Ďalšie aplikácie</string>
     <string name="home_more_apps_hide_title">Skryť túto kartu?</string>

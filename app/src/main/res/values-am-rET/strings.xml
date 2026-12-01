@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">ስልክ</string>
     <string name="form_factor_automotive">የመኪና</string>
     <string name="home_no_patches_available">የሚገኙ ፓቾች የሉም</string>
+    <string name="home_no_patches_for_build">ለዚህ መተግበሪያ %s ቢልድ ምንም ፓቾች የሉም</string>
+    <string name="home_no_patches_for_phone_build">ለዚህ መተግበሪያ የስልክ ቢልድ ምንም ፓቾች የሉም</string>
     <string name="home_app_hide_title">ይህንን መተግበሪያ ይደብቁ?</string>
     <string name="home_more_apps_title">ተጨማሪ መተግበሪያዎች</string>
     <string name="home_more_apps_hide_title">ይህንን ካርድ ደብቅ?</string>

@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Điện thoại</string>
     <string name="form_factor_automotive">Màn hình ô tô</string>
     <string name="home_no_patches_available">Không có bản vá nào</string>
+    <string name="home_no_patches_for_build">Không có bản vá nào cho bản build %s của ứng dụng này</string>
+    <string name="home_no_patches_for_phone_build">Không có bản vá nào cho bản build điện thoại của ứng dụng này</string>
     <string name="home_app_hide_title">Ẩn ứng dụng này?</string>
     <string name="home_more_apps_title">Thêm ứng dụng</string>
     <string name="home_more_apps_hide_title">Ẩn thẻ này?</string>

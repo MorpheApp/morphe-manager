@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">スマートフォン</string>
     <string name="form_factor_automotive">Automotive</string>
     <string name="home_no_patches_available">利用可能なパッチはありません</string>
+    <string name="home_no_patches_for_build">このアプリの%sビルド用のパッチはありません</string>
+    <string name="home_no_patches_for_phone_build">このアプリの電話ビルド用のパッチはありません</string>
     <string name="home_app_hide_title">このアプリを非表示にしますか？</string>
     <string name="home_more_apps_title">その他のアプリ</string>
     <string name="home_more_apps_hide_title">このカードを非表示にしますか？</string>

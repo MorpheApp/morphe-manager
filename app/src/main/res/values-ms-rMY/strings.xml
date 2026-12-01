@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Telefon</string>
     <string name="form_factor_automotive">Automotif</string>
     <string name="home_no_patches_available">Tiada tampalan tersedia</string>
+    <string name="home_no_patches_for_build">Tiada tampalan untuk binaan %s aplikasi ini</string>
+    <string name="home_no_patches_for_phone_build">Tiada tampalan untuk binaan telefon aplikasi ini</string>
     <string name="home_app_hide_title">Sorokkan aplikasi ini?</string>
     <string name="home_more_apps_title">Lebih banyak aplikasi</string>
     <string name="home_more_apps_hide_title">Sorokkan kad ini?</string>

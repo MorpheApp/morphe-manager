@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Ucingo</string>
     <string name="form_factor_automotive">Izimoto</string>
     <string name="home_no_patches_available">Azikho izigaba ezitholakalayo</string>
+    <string name="home_no_patches_for_build">Azikho izipathi ze-build ye-%s yalo hlelo</string>
+    <string name="home_no_patches_for_phone_build">Azikho izipathi ze-build yefoni yalo hlelo</string>
     <string name="home_app_hide_title">Fihla lolu hlelo?</string>
     <string name="home_more_apps_title">Ezinye izinhlelo</string>
     <string name="home_more_apps_hide_title">Fihla le khadi?</string>

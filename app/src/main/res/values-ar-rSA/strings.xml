@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">الجوّال</string>
     <string name="form_factor_automotive">Automotive</string>
     <string name="home_no_patches_available">لا توجد تعديلات متاحة</string>
+    <string name="home_no_patches_for_build">لا توجد تعديلات لإصدار %s من هذا التطبيق</string>
+    <string name="home_no_patches_for_phone_build">لا توجد تعديلات لإصدار الهاتف من هذا التطبيق</string>
     <string name="home_app_hide_title">إخفاء هذا التطبيق؟</string>
     <string name="home_more_apps_title">المزيد من التطبيقات</string>
     <string name="home_more_apps_hide_title">إخفاء هذه البطاقة؟</string>

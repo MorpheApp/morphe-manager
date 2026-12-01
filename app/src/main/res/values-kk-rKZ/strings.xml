@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Телефон</string>
     <string name="form_factor_automotive">Автомобильдік</string>
     <string name="home_no_patches_available">Қолжетімді патчтар жоқ</string>
+    <string name="home_no_patches_for_build">Осы қолданбаның %s нұсқасы үшін патчтар жоқ</string>
+    <string name="home_no_patches_for_phone_build">Осы қолданбаның телефон нұсқасы үшін патчтар жоқ</string>
     <string name="home_app_hide_title">Бұл бағдарламаны жасыру керек пе?</string>
     <string name="home_more_apps_title">Көбірек қолданбалар</string>
     <string name="home_more_apps_hide_title">Бұл картаны жасыру керек пе?</string>

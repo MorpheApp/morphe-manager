@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Telefon</string>
     <string name="form_factor_automotive">Bil</string>
     <string name="home_no_patches_available">Ingen patcher tilgjengelig</string>
+    <string name="home_no_patches_for_build">Ingen patcher for %s-versjonen av denne appen</string>
+    <string name="home_no_patches_for_phone_build">Ingen patcher for telefonversjonen av denne appen</string>
     <string name="home_app_hide_title">Skjul denne appen?</string>
     <string name="home_more_apps_title">Flere apper</string>
     <string name="home_more_apps_hide_title">Skjul dette kortet?</string>

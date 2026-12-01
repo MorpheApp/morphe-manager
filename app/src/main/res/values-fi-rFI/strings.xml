@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Puhelin</string>
     <string name="form_factor_automotive">Ajoneuvo</string>
     <string name="home_no_patches_available">Lisäosia ei ole saatavilla</string>
+    <string name="home_no_patches_for_build">Tälle sovelluksen %s-versiolle ei ole korjauksia</string>
+    <string name="home_no_patches_for_phone_build">Tälle sovelluksen puhelinversiolle ei ole korjauksia</string>
     <string name="home_app_hide_title">Piilota tämä sovellus?</string>
     <string name="home_more_apps_title">Lisää sovelluksia</string>
     <string name="home_more_apps_hide_title">Piilotetaanko tämä kortti?</string>

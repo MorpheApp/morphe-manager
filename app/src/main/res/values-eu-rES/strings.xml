@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Telefonoa</string>
     <string name="form_factor_automotive">Automobila</string>
     <string name="home_no_patches_available">Ez dago patchingik eskuragarri</string>
+    <string name="home_no_patches_for_build">Ez dagoenik patchik aplikazio honen %s builderako</string>
+    <string name="home_no_patches_for_phone_build">Ez dagoenik patchik aplikazio honen telefono builderako</string>
     <string name="home_app_hide_title">Ezkutatu aplikazio hau ?</string>
     <string name="home_more_apps_title">Aplikazio gehiago</string>
     <string name="home_more_apps_hide_title">Ezkutatu txartel hau?</string>

@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">โทรศัพท์</string>
     <string name="form_factor_automotive">ยานยนต์</string>
     <string name="home_no_patches_available">ไม่มีแพตช์ที่ใช้งานได้</string>
+    <string name="home_no_patches_for_build">ไม่มีแพตช์สำหรับบิลด์ %s ของแอปนี้</string>
+    <string name="home_no_patches_for_phone_build">ไม่มีแพตช์สำหรับบิลด์โทรศัพท์ของแอปนี้</string>
     <string name="home_app_hide_title">ซ่อนแอปนี้หรือไม่?</string>
     <string name="home_more_apps_title">แอปเพิ่มเติม</string>
     <string name="home_more_apps_hide_title">ซ่อนการ์ดนี้หรือไม่?</string>

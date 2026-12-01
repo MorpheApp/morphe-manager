@@ -90,8 +90,8 @@
         <item quantity="other">%s rakendust on paikamiseks valmis</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
-        <item quantity="one">%s rakendus jääb välja, kuni sellel on APK, millega saab seda paigutada</item>
-        <item quantity="other">%s rakendust jääb välja, kuni neil on APK, millega saab neid paigutada</item>
+        <item quantity="one">%s rakendus jääb välja, kuni sellel on APK, millega saab seda parandada</item>
+        <item quantity="other">%s rakendust jääb välja, kuni neil on APK, millega saab neid parandada</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s rakendus järjekoras</item>
@@ -102,7 +102,7 @@
         <item quantity="other">%s peidetud teavitust, puuduta näitamiseks</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s rakendust on võimalik uuendada</item>
+        <item quantity="one">%s rakendus on võimalik uuendada</item>
         <item quantity="other">%s rakendust on võimalik uuendada</item>
     </plurals>
     <!-- Shown beside a waiting queue, counting the apps not in it yet -->

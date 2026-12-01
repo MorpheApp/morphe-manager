@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Telefon</string>
     <string name="form_factor_automotive">Autó</string>
     <string name="home_no_patches_available">Nincsenek elérhető módosítások</string>
+    <string name="home_no_patches_for_build">Nincsenek patchei ennek az alkalmazásnak a %s buildjének</string>
+    <string name="home_no_patches_for_phone_build">Nincsenek patchei ennek az alkalmazásnak a telefonos buildjének</string>
     <string name="home_app_hide_title">Elrejted az alkalmazást?</string>
     <string name="home_more_apps_title">További alkalmazások</string>
     <string name="home_more_apps_hide_title">Elrejted ezt a kártyát?</string>
