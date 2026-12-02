@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-02T16:36:48",
-  "description": "## [2.10.0](https://github.com/MorpheApp/morphe-manager/compare/v2.9.0...v2.10.0) (2026-12-02)\n\n### Features\n\n* Run the patcher JVM on the bionic OpenJDK of Termux ([#1565](https://github.com/MorpheApp/morphe-manager/issues/1565)) ([24ed6b7](https://github.com/MorpheApp/morphe-manager/commit/24ed6b71f1a4e7aa83d04f6034ee5f1380e15d05))\n\n### Bug Fixes\n\n* Apply the patch of the build being patched when names repeat ([e0931b8](https://github.com/MorpheApp/morphe-manager/commit/e0931b868f7912af63267917593daccdfef833d0))\n* Install right away when the conflicting app is already gone ([204de05](https://github.com/MorpheApp/morphe-manager/commit/204de054305ec6cfc62cd63c078c9db5095ad331))\n* Narrow patches to a build only by their own source's form factors ([dee6b79](https://github.com/MorpheApp/morphe-manager/commit/dee6b79f5e249a01082e261eb3fe9512122d274e))\n* Stop reorder drags from jumping the list to the top ([b78d567](https://github.com/MorpheApp/morphe-manager/commit/b78d5671652829021fcf56d4d4d940e9a38685e6))",
-  "download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.10.0/morphe-manager-2.10.0.apk",
-  "signature_download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.10.0/morphe-manager-2.10.0.apk.asc",
-  "version": "2.10.0"
+  "created_at": "2026-12-02T20:53:14",
+  "description": "## [2.10.1](https://github.com/MorpheApp/morphe-manager/compare/v2.10.0...v2.10.1) (2026-12-02)\n\n### Bug Fixes\n\n* Update Patcher dependency ([6101559](https://github.com/MorpheApp/morphe-manager/commit/6101559508908610fee24b676cd4cb94ee80a8f3))",
+  "download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.10.1/morphe-manager-2.10.1.apk",
+  "signature_download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.10.1/morphe-manager-2.10.1.apk.asc",
+  "version": "2.10.1"
 }
