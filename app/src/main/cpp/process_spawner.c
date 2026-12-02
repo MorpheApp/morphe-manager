@@ -1,8 +1,7 @@
 // Starts the JVM that patches as a process of the patcher service and waits for it to end.
 //
-// The JVM is built for the GNU C library, which Android's own cannot load into the service, so the
-// loader of that library runs it as a program of its own. The service hands it the pipes of the run
-// and outlives it, as nothing but the end of its process stops a JVM.
+// Apart from ART, the JVM has the signals and the address space of a process to itself. The service
+// hands it the pipes of the run and outlives it, as nothing but the end of its process stops a JVM.
 #include <errno.h>
 #include <fcntl.h>
 #include <jni.h>

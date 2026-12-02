@@ -4,8 +4,8 @@ Everything about a patching run that does not need Android. The app runs it in t
 process of `PatcherService`, started by `PatcherProcesses` for every run, on one of two VMs:
 
 - JVM, the default: an embedded HotSpot with a heap of a third of the RAM (2-3 GB, at most 40% of it below 5 GB; half of it
-  within 1-1.5 GB in a 32-bit process), which starts at 512 MB. BellSoft's Liberica 25 for Linux on every
-  ABI, which runs as a child process of `:patcher`.
+  within 1-1.5 GB in a 32-bit process), which starts at 512 MB. The OpenJDK 25 that Termux builds for
+  Android on every ABI, which runs as a child process of `:patcher`.
 - ART, the runtime of the process itself, within the heap Android gives the app. Used when the
   setting is off, on 32-bit x86, and when the JVM fails to start.
 
@@ -15,27 +15,19 @@ preload bundles and start the run, and `HostEvent` for what the run reports.
 
 ## Pitfalls
 
-- **A JVM for the GNU C library**: the runtime is built for Linux, which bionic cannot load, so
-  `PatcherService` starts it as a child process (`spawnProcess` in `jvm_launcher.cpp`) with
-  glibc's loader: `libglibc_loader.so --library-path glibc:lib:lib/server bin/java ...`. An app
-  targeting API 29 or later may not execute files of its data directory, so the loader ships as
-  a native library (`PrepareGlibcTask`, `useLegacyPackaging`), and maps the launcher, the JVM and
-  the rest of glibc from `no_backup/jvm`, which mapping still allows. The child keeps the pipes
-  of the run under the same numbers, its output goes to logcat as `EmbeddedJvm`, and it is killed
-  once the thread that started it ends (`PR_SET_PDEATHSIG`). That thread waits for it, reports an
-  end the host could not, such as a kill by the system, and ends `:patcher` with the exit status
-  of the JVM, so the process still ends with the run. `run-as` runs as `runas_app`, which may
-  execute from the data directory, so it cannot show what the app itself may do.
-- **Seccomp**: the child inherits the filter Android puts on an app, which ends the process with
-  `SIGSYS` (exit status 159) on any system call bionic never makes. Every stock glibc makes
-  `set_robust_list` on its start, newer ones `rseq`, `clone3`, `statx` and the calls of 64-bit
-  time too, so the runtime takes glibc from termux-pacman, which builds it for Android and
-  answers those as a kernel without them would. Its 32-bit ARM build makes `ftruncate` in place
-  of `ftruncate64` though, which Android allows there alone, so the app takes its glibc from
-  [MorpheApp/morphe-jvm](https://github.com/MorpheApp/morphe-jvm), termux-pacman's recipes with
-  that changed, which also keeps the packages termux-pacman replaces. None of this shows from a shell,
-  which has no filter: a blocked call is found with a preloaded `SIGSYS` handler that logs
-  `si_syscall`.
+- **Started from the native libraries**: `PatcherService` starts the JVM as a child process
+  (`spawnProcess` in `process_spawner.c`) with the launcher of the runtime, `bin/java`. An app
+  targeting API 29 or later may not execute files of its data directory, so the launcher ships as
+  the native library `libjava_exec.so` (`PrepareEmbeddedJvmTask`, `useLegacyPackaging`), and maps
+  the JVM from `no_backup/jvm`, which mapping still allows. `LD_LIBRARY_PATH` points to the `lib/`
+  of the runtime, and the launcher finds the runtime from where it loaded `libjli.so`. `lib/server`
+  must stay out of it, or the launcher starts itself again to take it out, which Android refuses.
+  The child keeps the pipes of the run under the same numbers, its output goes to logcat as
+  `EmbeddedJvm`, and it is killed once the thread that started it ends (`PR_SET_PDEATHSIG`). That
+  thread waits for it, reports an end the host could not, such as a kill by the system, and ends
+  `:patcher` with the exit status of the JVM, so the process still ends with the run. `run-as` runs
+  as `runas_app`, which may execute from the data directory, so it cannot show what the app itself
+  may do.
 - **`ManagerApplication.onCreate` runs in `:patcher` too**, and returns right away there.
   Otherwise, Firebase crashes the process.
 - **One JVM per process**: HotSpot cannot be stopped or started again. The process ends with the
@@ -74,21 +66,20 @@ preload bundles and start the run, and `HostEvent` for what the run reports.
 
 ## The runtime in the APK
 
-`buildSrc/PrepareEmbeddedJvmTask` turns [Liberica](https://github.com/bell-sw/Liberica) for Linux
-into `jvm/<abi>.zip.xz` for every ABI of `embeddedJvms`, with the GNU C library of
-[termux-pacman](https://github.com/termux-pacman/glibc-packages) that `PrepareGlibcTask` takes from
-its packages. Each is pinned by SHA-256 in `app/build.gradle.kts`. termux-pacman keeps only the
-latest build of a package, so the build fails on its URL once it moves on.
+`buildSrc/PrepareEmbeddedJvmTask` turns the runtimes of
+[MorpheApp/morphe-jvm](https://github.com/MorpheApp/morphe-jvm), the `openjdk-25` package of
+[Termux](https://github.com/termux/termux-packages) with the patches Morphe needs and the libraries
+of Termux it links against (`libandroid-spawn.so`, `libc++_shared.so`, `libz.so.1`), into
+`jvm/<abi>.zip.xz` for every ABI of `embeddedJvms`. Each is pinned by SHA-256 in
+`app/build.gradle.kts`. Termux keeps only the latest build of a package, so morphe-jvm releases them.
 
 - A 64-bit process runs 25 with compact object headers, which leave the largest runs room for
   about 8% more than 17 did.
-- Liberica rather than an Android build of OpenJDK: on 32-bit ARM every Android build of 25
-  (AngelAuraMC's, Termux's 25.0.5 and 25.0.5.1) never gets past loading the patches, as one
-  thread loops in compiled code and the VM never reaches a safepoint again. C1 alone does it as
-  well, and `-Xint` does not but takes minutes for what 17 did in seconds. Liberica, the same 25
-  on the same phones, does not loop, so it is the Android port rather than the JIT. With C2 it
-  patched TikTok with Hushfeed on a Redmi 9 in 187 s where the client VM of 17 took 240 s, and
-  compiled the dex files in 58 s where it took 69 s.
+- On 32-bit ARM every build of 25 made with clang (AngelAuraMC's, Termux's) never got past loading
+  the patches: a byte CAS on the flags of a method's profile went to the word before them, as clang
+  takes the header of `DataLayout` as 8-byte aligned, and looped without reaching a safepoint.
+  morphe-jvm patches it. Until then the app ran Liberica for Linux on the GNU C library, which
+  patched as fast: TikTok took 169 s on it and 173 s on the patched build on a Redmi 9.
 - The host jar is built for 17 and shrunk against it, so it runs on 25.
 
 - Runtimes and the host jar are zips of stored entries, compressed whole with xz, which takes
@@ -107,20 +98,18 @@ latest build of a package, so the build fails on its URL once it moves on.
 - The host jar leaves out the Android frameworks of ARSCLib (`frameworks/android/*.apk`), which
   the APK carries for patching inside the app. `JvmInstallation` copies them from the APK into
   the host jar as it unpacks it, and the run falls back to the app if there are none.
-- Every runtime ships the server VM (`lib/server`) alone, and leaves out the client VM.
+- Every runtime ships the server VM (`lib/server`), the only one Termux builds.
 
-- The build's own classes are relinked (`jimage extract`, `jmod`, `jlink`), not swapped for
-  another JDK's, as a build may carry changes of its own in them.
-- `java.base` is packed last with `--hash-modules`, as the hashes it carries no longer match.
-  The pattern avoids `*` and `?`, which the JDK launchers on Windows expand as file names.
+- The modules are linked from the `jmods/` of the build, not another JDK's, as an Android build
+  carries changes of its own in them.
 - The JDK that links has to be the same feature release as the build, so 25 is a toolchain of
   the build.
-- The `legal/` notices of every linked module go into the archive, as the GPL requires them to
-  travel with the binaries. The license itself is listed in `app/licenses/licenses.json`,
+- The `legal/` notices of every linked module and of the libraries of Termux go into the archive,
+  as the GPL requires them to travel with the binaries. The license itself is listed in `app/licenses/licenses.json`,
   since Licensee only finds Gradle dependencies on its own.
 
-To change the JDK, glibc or an ABI, edit `libericaVersion` or `embeddedJvms`. `EMBEDDED_JVM_ID`
-changes with it, and the app unpacks the runtime again.
+To change the runtime or an ABI, edit `embeddedJvmRelease` and the SHA-256 of `embeddedJvms`.
+`EMBEDDED_JVM_ID` changes with it, and the app unpacks the runtime again.
 
 A new event of a run has to be added to `PatchingListener`, `HostEvent`, `HostMain`,
 `PatcherProcesses.PatcherProcess.relay` and `ProgressReporter`.
@@ -140,13 +129,19 @@ adb exec-out run-as app.morphe.manager.debug cat files/gc.log > gc.log
   `-Xlog:gc*`, goes to logcat with the tag `EmbeddedJvm`, a line each. A file with an absolute
   path keeps it apart, such as
   `-Xlog:gc*:file=/data/user/0/app.morphe.manager.debug/files/gc.log`.
-- **GC**: `-Xlog:gc+init` shows the collector the VM chose. G1 (the default) paused for about 3%
-  of a YouTube run. ParallelGC paused for 5-8% and SerialGC for more, as both fall back to full
-  collections once the 450-650M kept alive fills the old space. A 32-bit process is told to use G1
-  as well, as a small device could get SerialGC. On a computer, TikTok, which keeps 750M alive,
-  patched within 900M on G1, while ParallelGC ran out of heap at 940M and SerialGC went through 15
-  full collections there. With the marking threshold and pause goal the app passes, it took about
-  293s on a Galaxy J6 Prime (4x A53, 1410M), 328s with the pause goal alone and 312s on SerialGC.
+- **GC**: `-Xlog:gc+init` shows the collector the VM chose. A 64-bit process keeps G1, the default.
+  It paused for about 3% of a YouTube run, ParallelGC for 5-8% and SerialGC for more, as both fall
+  back to full collections once the 450-650M kept alive fills the old space. On a Galaxy S24, TikTok
+  patched about as fast on ParallelGC as on G1 (medians of 17.1s and 17.5s).
+  A 32-bit process gets ParallelGC from a heap of 1280M, and G1 below that, with a later marking
+  threshold and a long pause goal. TikTok on a Galaxy J6 (4x A53), with an AOT cache and
+  tiered compilation:
+
+  | Heap | ParallelGC | G1 | SerialGC |
+  |---|---|---|---|
+  | 1410M | 199-204s | 215-217s | 221s |
+  | 1280M | 203s | | |
+  | 1024M | out of memory | 212s | |
 - **AOT cache**: the JVM keeps a JDK 25 AOT cache in `cache/jvm-aot`, named after the
   runtime and the host jar. The first run records with `-XX:AOTMode=record`. Once it ends, the app
   waits for its JVM to write the configuration as it exits, then makes the cache in a JVM of its
@@ -157,7 +152,9 @@ adb exec-out run-as app.morphe.manager.debug cat files/gc.log > gc.log
   The runtime and the host jar stay in `no_backup/jvm`: the cache is only valid for the files it
   was made with, so unpacking them again would void it anyway.
 - **JIT**: without an AOT cache, the app passes `-XX:TieredStopAtLevel=1` in a 64-bit process, so
-  only C1 compiles. A 32-bit process keeps C2, whose long runs gain the most from it.
+  only C1 compiles. 32-bit ARM compiles with C2 alone unless told otherwise, so a 32-bit process
+  gets `-XX:+TieredCompilation`, which took TikTok on the J6 from 239s to 216s on the same
+  collector. C1 alone took 277s there. The code cache stayed under 20M of its 64M.
 - **Object headers**: the app passes `-XX:+UseCompactObjectHeaders` in a 64-bit process (a
   32-bit JVM does not have the flag), which shrinks every object header from
   12 to 8 bytes. Runs of a split YouTube bundle were about 4% faster with it, mostly in compiling

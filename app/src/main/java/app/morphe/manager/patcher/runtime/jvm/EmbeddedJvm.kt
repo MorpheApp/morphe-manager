@@ -6,12 +6,12 @@
 package app.morphe.manager.patcher.runtime.jvm
 
 /**
- * Starts the HotSpot JVM that patches as a process of its own, as it is built for the GNU C library,
- * which Android's cannot load into the calling process.
+ * Starts the HotSpot JVM that patches as a process of its own, which keeps its signals and address
+ * space apart from those of ART.
  */
 internal object EmbeddedJvm {
     init {
-        System.loadLibrary("jvm_launcher")
+        System.loadLibrary("process_spawner")
     }
 
     /**
