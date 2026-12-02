@@ -79,8 +79,7 @@ of Termux it links against (`libandroid-spawn.so`, `libc++_shared.so`, `libz.so.
   the patches: a byte CAS on the flags of a method's profile went to the word before them, as clang
   takes the header of `DataLayout` as 8-byte aligned, and looped without reaching a safepoint.
   morphe-jvm patches it. Until then the app ran Liberica for Linux on the GNU C library, which
-  patched as fast: TikTok with Hushfeed took 169 s on it and 173 s on the patched build on a
-  Redmi 9.
+  patched as fast: TikTok took 169 s on it and 173 s on the patched build on a Redmi 9.
 - The host jar is built for 17 and shrunk against it, so it runs on 25.
 
 - Runtimes and the host jar are zips of stored entries, compressed whole with xz, which takes
@@ -130,13 +129,19 @@ adb exec-out run-as app.morphe.manager.debug cat files/gc.log > gc.log
   `-Xlog:gc*`, goes to logcat with the tag `EmbeddedJvm`, a line each. A file with an absolute
   path keeps it apart, such as
   `-Xlog:gc*:file=/data/user/0/app.morphe.manager.debug/files/gc.log`.
-- **GC**: `-Xlog:gc+init` shows the collector the VM chose. G1 (the default) paused for about 3%
-  of a YouTube run. ParallelGC paused for 5-8% and SerialGC for more, as both fall back to full
-  collections once the 450-650M kept alive fills the old space. A 32-bit process is told to use G1
-  as well, as a small device could get SerialGC. On a computer, TikTok, which keeps 750M alive,
-  patched within 900M on G1, while ParallelGC ran out of heap at 940M and SerialGC went through 15
-  full collections there. With the marking threshold and pause goal the app passes, it took about
-  293s on a Galaxy J6 Prime (4x A53, 1410M), 328s with the pause goal alone and 312s on SerialGC.
+- **GC**: `-Xlog:gc+init` shows the collector the VM chose. A 64-bit process keeps G1, the default.
+  It paused for about 3% of a YouTube run, ParallelGC for 5-8% and SerialGC for more, as both fall
+  back to full collections once the 450-650M kept alive fills the old space. On a Galaxy S24, TikTok
+  patched about as fast on ParallelGC as on G1 (medians of 17.1s and 17.5s).
+  A 32-bit process gets ParallelGC from a heap of 1280M, and G1 below that, with a later marking
+  threshold and a long pause goal. TikTok on a Galaxy J6 (4x A53), with an AOT cache and
+  tiered compilation:
+
+  | Heap | ParallelGC | G1 | SerialGC |
+  |---|---|---|---|
+  | 1410M | 199-204s | 215-217s | 221s |
+  | 1280M | 203s | | |
+  | 1024M | out of memory | 212s | |
 - **AOT cache**: the JVM keeps a JDK 25 AOT cache in `cache/jvm-aot`, named after the
   runtime and the host jar. The first run records with `-XX:AOTMode=record`. Once it ends, the app
   waits for its JVM to write the configuration as it exits, then makes the cache in a JVM of its
@@ -147,7 +152,9 @@ adb exec-out run-as app.morphe.manager.debug cat files/gc.log > gc.log
   The runtime and the host jar stay in `no_backup/jvm`: the cache is only valid for the files it
   was made with, so unpacking them again would void it anyway.
 - **JIT**: without an AOT cache, the app passes `-XX:TieredStopAtLevel=1` in a 64-bit process, so
-  only C1 compiles. A 32-bit process keeps C2, whose long runs gain the most from it.
+  only C1 compiles. 32-bit ARM compiles with C2 alone unless told otherwise, so a 32-bit process
+  gets `-XX:+TieredCompilation`, which took TikTok on the J6 from 239s to 216s on the same
+  collector. C1 alone took 277s there. The code cache stayed under 20M of its 64M.
 - **Object headers**: the app passes `-XX:+UseCompactObjectHeaders` in a 64-bit process (a
   32-bit JVM does not have the flag), which shrinks every object header from
   12 to 8 bytes. Runs of a split YouTube bundle were about 4% faster with it, mostly in compiling
