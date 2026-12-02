@@ -78,9 +78,9 @@ of Termux it links against (`libandroid-spawn.so`, `libc++_shared.so`, `libz.so.
 - On 32-bit ARM every build of 25 made with clang (AngelAuraMC's, Termux's) never got past loading
   the patches: a byte CAS on the flags of a method's profile went to the word before them, as clang
   takes the header of `DataLayout` as 8-byte aligned, and looped without reaching a safepoint.
-  morphe-jvm patches it. Until then the app ran Liberica for Linux on the GNU C library. With
-  SerialGC, the patched build patched TikTok with Hushfeed on a Redmi 9 in 194 s (patch 141 s,
-  compile 45 s), where Liberica took 254 s.
+  morphe-jvm patches it. Until then the app ran Liberica for Linux on the GNU C library, which
+  patched as fast: TikTok with Hushfeed took 169 s on it and 173 s on the patched build on a
+  Redmi 9.
 - The host jar is built for 17 and shrunk against it, so it runs on 25.
 
 - Runtimes and the host jar are zips of stored entries, compressed whole with xz, which takes
