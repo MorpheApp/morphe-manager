@@ -13,6 +13,8 @@
     <string name="form_factor_wearable" translatable="false">Wear OS</string>
     <string name="form_factor_automotive">Automotive</string>
     <string name="home_no_patches_available">No patches available</string>
+    <string name="home_no_patches_for_build">No patches for the %s build of this app</string>
+    <string name="home_no_patches_for_phone_build">No patches for the phone build of this app</string>
     <string name="home_app_hide_title">Hide this app?</string>
     <string name="home_more_apps_title">More apps</string>
     <string name="home_more_apps_hide_title">Hide this card?</string>

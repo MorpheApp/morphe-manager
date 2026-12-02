@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">手機</string>
     <string name="form_factor_automotive">汽車</string>
     <string name="home_no_patches_available">沒有可用的修補程式</string>
+    <string name="home_no_patches_for_build">此應用程式的 %s 版本沒有補丁</string>
+    <string name="home_no_patches_for_phone_build">此應用程式的手機版本沒有補丁</string>
     <string name="home_app_hide_title">要隱藏這個應用程式嗎？</string>
     <string name="home_more_apps_title">更多應用程式</string>
     <string name="home_more_apps_hide_title">要隱藏此卡片嗎？</string>
@@ -1393,7 +1395,7 @@ morphe_header_custom_dark.png
     <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The patched apps say "Patches" in the same place -->
     <string name="about_component">管理員</string>
     <string name="about_update_available">可用更新：%s</string>
-    <string name="about_up_to_date">已追上</string>
+    <string name="about_up_to_date">最新版本</string>
     <string name="about_links">官方連結</string>
     <string name="about_link_donate">捐贈</string>
     <string name="about_link_website">網站</string>

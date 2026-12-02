@@ -145,103 +145,48 @@ val translationTags = translations.joinToString(prefix = "{", postfix = "}") { (
     "\"$tag\""
 }
 
-/** The release of BellSoft's Liberica that every ABI embeds, the same build for each. */
-val libericaVersion = "25.0.5.1+5"
-
-/** The feature release of [libericaVersion], which the JDK that links its image has to match. */
-val libericaFeature = libericaVersion.substringBefore('.').toInt()
-
 /**
- * The release of MorpheApp/morphe-jvm the packages of the GNU C library come from: termux-pacman's
- * recipes with what Android needs on top, and the packages of termux-pacman kept as they built them.
+ * The release of MorpheApp/morphe-jvm the runtimes come from: the OpenJDK that Termux builds for
+ * Android, with the patches Morphe needs on top.
  */
-val glibcRelease = "gpkg-3"
+val embeddedJvmRelease = "jdk-25.0.5.1-1"
+
+/** The feature release of [embeddedJvmRelease], which the JDK that links its image has to match. */
+val embeddedJvmFeature = embeddedJvmRelease.removePrefix("jdk-").substringBefore('.').toInt()
 
 /**
- * The JVM the app embeds for one ABI: Liberica for Linux, pinned by [sha256], which runs on the
- * GNU C library as termux-pacman builds it for Android, see [glibcPackages] and [glibcRelease].
+ * The JVM the app embeds for one ABI, the runtime of [embeddedJvmRelease] for it, pinned by [sha256].
  *
- * @param platform The platform of the Liberica build, as its file names it.
- * @param jmodPlatform The platform its modules are linked for, as jmod names it.
- * @param termuxArch The architecture of the termux-pacman packages, as their repository names it.
- * @param glibcPackages The packages of the GNU C library, each pinned by its SHA-256.
- * @param loader The dynamic loader of the GNU C library, which starts the JVM.
+ * @param arch The architecture of the runtime, as Termux names it.
  */
-data class EmbeddedJvm(
-    val platform: String,
-    val sha256: String,
-    val jmodPlatform: String,
-    val termuxArch: String,
-    val glibcPackages: Map<String, String>,
-    val loader: String
-) {
-    val url get() = "https://github.com/bell-sw/Liberica/releases/download/$libericaVersion/bellsoft-jre$libericaVersion-$platform.tar.gz"
-
-    val glibcUrls get() = glibcPackages.mapKeys { (name, _) -> "https://github.com/MorpheApp/morphe-jvm/releases/download/$glibcRelease/$name-$termuxArch.pkg.tar.xz" }
+data class EmbeddedJvm(val arch: String, val sha256: String) {
+    val url get() = "https://github.com/MorpheApp/morphe-jvm/releases/download/$embeddedJvmRelease/openjdk-$arch.tar.xz"
 }
 
 /**
  * The JVM the app embeds for patching per ABI it ships one for. A 32 bit x86 device patches inside
  * the app instead.
  *
- * Liberica rather than an Android build of OpenJDK: on 32-bit ARM every Android build of 25 loops
- * for good on loading the patches, while Liberica patches there about a fifth faster than the
- * client VM of 17 did. Android's C library cannot load a build for Linux, so the JVM runs as a
- * process of its own, started by the loader of the GNU C library, which ships as a native library.
- *
- * Android ends an app's process, and the processes it starts, on any system call its own C library
- * never makes, which every other build of glibc makes from its start on, such as set_robust_list,
- * rseq and clone3. termux-pacman builds it for Android, answering those as a kernel without them
- * would, or with the call bionic makes in their place. Its repository only keeps the latest build
- * of each package, so the app takes them from a release of its own, see [glibcRelease].
+ * The OpenJDK of Termux, built for Android, runs as a process of its own, see JvmInstallation. On
+ * 32-bit ARM every build of 25 made with clang loops for good once it profiles, which morphe-jvm
+ * patches, see its README.
  */
 val embeddedJvms = mapOf(
-    "arm64-v8a" to EmbeddedJvm(
-        platform = "linux-aarch64",
-        sha256 = "335eb057b9b9d7e2c2d62c86b3c042be3974808f9592af608542f949accdb3fa",
-        jmodPlatform = "linux-aarch64",
-        termuxArch = "aarch64",
-        glibcPackages = mapOf(
-            "glibc-2.44-0" to "a190d90f0d097465a49d7467d630da69f9be38dfb5d838cd46e258c3c1d762fb",
-            "zlib-glibc-1.3.2-0" to "823322a4dfaccf77ead5935941320c53cf25f73d113253c53382ac6f42d7868b",
-            "gcc-libs-glibc-14.2.1-1" to "9316728ceeb23c320756aa0bb03460f9767b6efdc44a478c86f7fcc44c6e11ec"
-        ),
-        loader = "ld-linux-aarch64.so.1"
-    ),
-    "armeabi-v7a" to EmbeddedJvm(
-        platform = "linux-arm32-vfp-hflt",
-        sha256 = "40285dd2d6f8562be9296bb0ef505ca2b1e655ed07248ade110d46cff8ec28de",
-        jmodPlatform = "linux-arm",
-        termuxArch = "arm",
-        glibcPackages = mapOf(
-            "glibc-2.44-0" to "29a2580243674498bb7fb56a66590a599924d2599a7b50d88f6d1b1fc918bf06",
-            "zlib-glibc-1.3.2-0" to "f0489608b9ae7249c72df983b8ed5ee61d9ef0052e5d3398eca139275d1485a0",
-            "gcc-libs-glibc-14.2.1-1" to "5b253b412651218f7478de4b747d8f851dc9609e1f218246d841e44caa81613a"
-        ),
-        loader = "ld-linux-armhf.so.3"
-    ),
-    "x86_64" to EmbeddedJvm(
-        platform = "linux-amd64",
-        sha256 = "b76a06e75c1910e96eeb32232a14e260b1d374b9433b7e9e3525a65b70cde731",
-        jmodPlatform = "linux-amd64",
-        termuxArch = "x86_64",
-        glibcPackages = mapOf(
-            "glibc-2.44-0" to "b0bca2eb75d84b14a752df801b3ea40cb60ccb17410d33657a257b0f72e7e470",
-            "zlib-glibc-1.3.2-0" to "aea6ba84be3801808bd5bd06fddf6e304ceaea75a5e73d5248bf99406b0b88bb",
-            "gcc-libs-glibc-14.2.1-1" to "5f7fd3600a4ac83357c91cd30641eae488c9afc1e2549e62429cafa4d0badf5a"
-        ),
-        loader = "ld-linux-x86-64.so.2"
-    )
+    "arm64-v8a" to EmbeddedJvm(arch = "aarch64", sha256 = "6706c3d07b5c9d378bc55f2d7f4fd7073106e1852a994237e6a1cf40b10b347e"),
+    "armeabi-v7a" to EmbeddedJvm(arch = "arm", sha256 = "2919d1d34df22d968f2554435ed7927ae8603e744e9d05f113d0634d77d34da7"),
+    "x86_64" to EmbeddedJvm(arch = "x86_64", sha256 = "139563de162d0030863d6098dc7a05036761b84e19b81409bd3df2b1654a5e3f")
 )
 
 /**
- * What of a build the linked modules need: the server VM, the launcher the loader starts it
- * through, the native libraries of the modules and their configuration.
+ * What of a build the linked modules need: the server VM, the native libraries of the modules, the
+ * libraries of Termux they link against with their notices, and their configuration.
  */
 val embeddedJvmFiles = listOf(
-    "bin/java", "lib/libjli.so", "lib/server/libjvm.so",
+    "lib/libjli.so", "lib/server/libjvm.so",
     "lib/libjava.so", "lib/libjimage.so", "lib/libzip.so", "lib/libnet.so", "lib/libnio.so",
     "lib/libverify.so", "lib/libmanagement.so", "lib/libsyslookup.so",
+    "lib/libandroid-spawn.so", "lib/libc++_shared.so", "lib/libz.so.1",
+    "legal/libandroid-spawn", "legal/libc++", "legal/zlib",
     "lib/jvm.cfg", "lib/tzdb.dat", "lib/security", "conf"
 )
 
@@ -256,53 +201,17 @@ val embeddedJvmModules = listOf(
     "java.management"
 )
 
-/** The name the dynamic loader of the GNU C library ships under, as a native library of the app. */
-val glibcLoaderLibrary = "libglibc_loader.so"
-
 /**
- * The locale the JVM takes its character set from, as glibc reports ASCII in the C locale, in which
- * the JVM cannot open a path with any other character. Only its LC_CTYPE goes into the runtime.
+ * The name the launcher of the JVM, bin/java of a build, ships under as a native library of the app,
+ * the only files Android lets an app execute.
  */
-val glibcLocale = "C.UTF-8"
-
-/**
- * The locales the glibc of [glibcRelease] compiled, pinned by its SHA-256, one archive for every
- * ABI. termux-pacman's package leaves compiling them to the device, so morphe-jvm releases them.
- */
-val glibcLocales = mapOf(
-    "https://github.com/MorpheApp/morphe-jvm/releases/download/$glibcRelease/glibc-2.44-0-locales.tar.xz" to
-            "f06cefef77dd85daafe300d0ed36051393311b9810afe0e6d9a4b21750081774"
-)
+val embeddedJvmLauncherLibrary = "libjava_exec.so"
 
 /** Where downloaded builds are kept between builds, as they rarely change. */
 val embeddedJvmDownloads = File(gradle.gradleUserHomeDir, "caches/morphe-embedded-jvm")
 
-/** llvm-strip of the NDK the app builds its native code with. */
-val ndkStripTool = androidComponents.sdkComponents.ndkDirectory.map { ndk ->
-    val bin = ndk.dir("toolchains/llvm/prebuilt").asFile.listFiles()!!.single().resolve("bin")
-    ndk.file(bin.listFiles()!!.single { it.nameWithoutExtension == "llvm-strip" }.relativeTo(ndk.asFile).invariantSeparatorsPath)
-}
-
 /** The task name part of an ABI, such as Arm64v8a. */
 fun abiTaskName(abi: String) = abi.replace("-", "").replace("_", "").replaceFirstChar(Char::uppercase)
-
-val prepareGlibcTasks = embeddedJvms.mapValues { (abi, build) ->
-    tasks.register<PrepareGlibcTask>("prepareGlibc${abiTaskName(abi)}") {
-        group = "build"
-        description = "Takes the GNU C library the embedded JVM for $abi runs on."
-        packages.set(build.glibcUrls + glibcLocales)
-        libraryDirectory.set("data/data/com.termux/files/usr/glibc/lib")
-        // What the linked modules and the launcher link against, and libgcc_s, which that zlib does
-        libraries.set(listOf("libc.so.6", "libm.so.6", "libdl.so.2", "libpthread.so.0", "librt.so.1", "libz.so.1", "libgcc_s.so.1"))
-        localeFiles.set(listOf("$glibcLocale/LC_CTYPE"))
-        loader.set(build.loader)
-        this.abi.set(abi)
-        loaderLibraryName.set(glibcLoaderLibrary)
-        downloadCache.set(embeddedJvmDownloads)
-        runtimeFiles.set(layout.buildDirectory.dir("intermediates/embeddedJvm/glibc/$abi"))
-        nativeLibraries.set(layout.buildDirectory.dir("generated/glibcLoader/$abi"))
-    }
-}
 
 val embeddedJvmTasks = embeddedJvms.map { (abi, build) ->
     tasks.register<PrepareEmbeddedJvmTask>("prepareEmbeddedJvm${abiTaskName(abi)}") {
@@ -310,15 +219,16 @@ val embeddedJvmTasks = embeddedJvms.map { (abi, build) ->
         description = "Links the embedded JVM for $abi."
         url.set(build.url)
         sha256.set(build.sha256)
-        targetPlatform.set(build.jmodPlatform)
+        arch.set(build.arch)
         modules.set(embeddedJvmModules)
         runtimeFiles.set(embeddedJvmFiles)
-        additionalFiles.from(prepareGlibcTasks.getValue(abi).flatMap { it.runtimeFiles })
-        stripTool.set(ndkStripTool)
-        jdk.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(libericaFeature)) })
+        this.abi.set(abi)
+        launcherLibraryName.set(embeddedJvmLauncherLibrary)
+        jdk.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(embeddedJvmFeature)) })
         downloadCache.set(embeddedJvmDownloads)
         outputArchive.set(layout.buildDirectory.file("intermediates/embeddedJvm/$abi.zip.xz"))
         outputImage.set(layout.buildDirectory.file("intermediates/embeddedJvm/$abi.modules"))
+        nativeLibraries.set(layout.buildDirectory.dir("generated/embeddedJvmLauncher/$abi"))
     }
 }
 
@@ -326,8 +236,8 @@ val embeddedJvmTasks = embeddedJvms.map { (abi, build) ->
 val embeddedJvmAbis = embeddedJvms.keys.joinToString(prefix = "{", postfix = "}") { abi -> "\"$abi\"" }
 
 /** Changes with whatever goes into the runtime, which the app then unpacks again. */
-val embeddedJvmId = (embeddedJvms.values.flatMap { build -> listOf(build.sha256) + build.glibcPackages.values } +
-        glibcLocales.values + embeddedJvmFiles + embeddedJvmModules).hashCode().toUInt().toString(16)
+val embeddedJvmId = (embeddedJvms.values.map { it.sha256 } + embeddedJvmFiles + embeddedJvmModules)
+    .hashCode().toUInt().toString(16)
 
 /** Assets the embedded JVM runs from, read by JvmInstallation. */
 val embeddedJvmAssets = tasks.register<EmbeddedJvmAssetsTask>("embeddedJvmAssets") {
@@ -369,8 +279,7 @@ android {
 
         buildConfigField("String[]", "EMBEDDED_JVM_ABIS", embeddedJvmAbis)
         buildConfigField("String", "EMBEDDED_JVM_ID", "\"$embeddedJvmId\"")
-        buildConfigField("String", "GLIBC_LOADER_LIBRARY", "\"$glibcLoaderLibrary\"")
-        buildConfigField("String", "GLIBC_LOCALE", "\"$glibcLocale\"")
+        buildConfigField("String", "EMBEDDED_JVM_LAUNCHER_LIBRARY", "\"$embeddedJvmLauncherLibrary\"")
 
         // The launcher is plain C, which needs no C++ runtime
         @Suppress("UnstableApiUsage")
@@ -628,8 +537,8 @@ androidComponents {
         variant.sources.kotlin?.addGeneratedSourceDirectory(generateLauncherIcons, GenerateLauncherIconsTask::kotlinDirectory)
         variant.sources.manifests.addGeneratedManifestFile(generateLauncherIcons, GenerateLauncherIconsTask::manifestFile)
         variant.sources.assets?.addGeneratedSourceDirectory(embeddedJvmAssets, EmbeddedJvmAssetsTask::outputDirectory)
-        prepareGlibcTasks.values.forEach { task ->
-            variant.sources.jniLibs?.addGeneratedSourceDirectory(task, PrepareGlibcTask::nativeLibraries)
+        embeddedJvmTasks.forEach { task ->
+            variant.sources.jniLibs?.addGeneratedSourceDirectory(task, PrepareEmbeddedJvmTask::nativeLibraries)
         }
 
         val variantName = variant.name.replaceFirstChar(Char::uppercase)

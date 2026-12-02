@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Guthán</string>
     <string name="form_factor_automotive">Feithicleach</string>
     <string name="home_no_patches_available">Níl aon phaistí ar fáil</string>
+    <string name="home_no_patches_for_build">Níl aon phaistí ann don tógáil %s den aip seo</string>
+    <string name="home_no_patches_for_phone_build">Níl aon phaistí ann don tógáil fón den aip seo</string>
     <string name="home_app_hide_title">Folaigh an aip seo?</string>
     <string name="home_more_apps_title">Tuilleadh aipeanna</string>
     <string name="home_more_apps_hide_title">Folaigh an cárta seo?</string>

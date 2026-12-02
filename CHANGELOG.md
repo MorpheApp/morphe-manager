@@ -1,3 +1,22 @@
+## [2.9.1-dev.3](https://github.com/MorpheApp/morphe-manager/compare/v2.9.1-dev.2...v2.9.1-dev.3) (2026-12-01)
+
+### Bug Fixes
+
+* Install right away when the conflicting app is already gone ([204de05](https://github.com/MorpheApp/morphe-manager/commit/204de054305ec6cfc62cd63c078c9db5095ad331))
+
+## [2.9.1-dev.2](https://github.com/MorpheApp/morphe-manager/compare/v2.9.1-dev.1...v2.9.1-dev.2) (2026-12-01)
+
+### Bug Fixes
+
+* Apply the patch of the build being patched when names repeat ([e0931b8](https://github.com/MorpheApp/morphe-manager/commit/e0931b868f7912af63267917593daccdfef833d0))
+* Stop reorder drags from jumping the list to the top ([b78d567](https://github.com/MorpheApp/morphe-manager/commit/b78d5671652829021fcf56d4d4d940e9a38685e6))
+
+## [2.9.1-dev.1](https://github.com/MorpheApp/morphe-manager/compare/v2.9.0...v2.9.1-dev.1) (2026-11-30)
+
+### Bug Fixes
+
+* Narrow patches to a build only by their own source's form factors ([dee6b79](https://github.com/MorpheApp/morphe-manager/commit/dee6b79f5e249a01082e261eb3fe9512122d274e))
+
 ## [2.9.0](https://github.com/MorpheApp/morphe-manager/compare/v2.8.0...v2.9.0) (2026-11-30)
 
 ### Features

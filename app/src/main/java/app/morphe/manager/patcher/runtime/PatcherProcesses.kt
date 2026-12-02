@@ -257,7 +257,7 @@ class PatcherProcesses(
     private suspend fun startHost(vm: PatcherVm, heapLimitMb: Int): PatcherProcess {
         val installed = if (vm == PatcherVm.JVM) installation.install() else null
         val aot = installed?.let { aotUse(it) } ?: AotUse.NONE
-        val tuning = installed?.let { jvmTuning(aot.options(it)) }.orEmpty()
+        val tuning = installed?.let { jvmTuning(aot.options(it), heapLimitMb) }.orEmpty()
         val launch = installed?.let { jvmLaunch(it, tuning, heapLimitMb) }
         val aotRecord = installed.takeIf { aot == AotUse.RECORD }
         try {
@@ -317,7 +317,7 @@ class PatcherProcesses(
         return StartedHost(started, commandsSink, events)
     }
 
-    private fun jvmLaunch(installed: JvmInstallation.Installed, tuning: List<String>, heapLimitMb: Int = jvmHeapLimitMb) = JvmLaunch(
+    private fun jvmLaunch(installed: JvmInstallation.Installed, tuning: List<String>, heapLimitMb: Int) = JvmLaunch(
         command = installed.command,
         environment = installed.environment,
         options = jvmOptions(installed) + tuning,
@@ -347,8 +347,11 @@ class PatcherProcesses(
      * Makes the AOT cache from what a run recorded, in a JVM of its own that exits once the cache
      * is written, which takes about 2 seconds on a recent phone. A failure is left on record, and
      * after [AOT_ATTEMPTS] of them runs go on without a cache instead of each recording again.
+     *
+     * @param heapLimitMb The heap of the run that recorded, which the JVM making the cache gets as
+     *                    well, so both are tuned alike.
      */
-    private suspend fun createAotCache(installed: JvmInstallation.Installed) {
+    private suspend fun createAotCache(installed: JvmInstallation.Installed, heapLimitMb: Int) {
         val configuration = installed.aotConfiguration
         val staging = installed.aotStaging.apply { delete() }
         try {
@@ -368,8 +371,10 @@ class PatcherProcesses(
                         "-XX:AOTConfiguration=$configuration",
                         "-XX:AOTCache=$staging",
                         AOT_LOG_ERRORS_ONLY
-                    )
-                )
+                    ),
+                    heapLimitMb
+                ),
+                heapLimitMb
             )
             PatcherConnection.connect(app).use { connection ->
                 // The JVM exits once it wrote the cache, and its process with it
@@ -414,11 +419,11 @@ class PatcherProcesses(
     )
 
     /**
-     * The options that tune the JVM to the process, then [aot], the options of the AOT cache, and
-     * last those of a debug build, so a debug build can override any flag by giving it again.
-     * Every process runs JDK 25, see embeddedJvms of the app.
+     * The options that tune the JVM to the process and its heap of [heapLimitMb], then [aot], the
+     * options of the AOT cache, and last those of a debug build, so a debug build can override any
+     * flag by giving it again. Every process runs JDK 25, see embeddedJvms of the app.
      */
-    private suspend fun jvmTuning(aot: List<String>) = (if (Process.is64Bit()) listOfNotNull(
+    private suspend fun jvmTuning(aot: List<String>, heapLimitMb: Int) = (if (Process.is64Bit()) listOfNotNull(
         // C1 only for a run that neither starts from an AOT cache nor records for one. Most runs
         // are too short for C2 to pay off then, and its compiles take cores the run needs. With
         // the profiles of the cache, C2 compiles early enough to pay off on short runs as well,
@@ -430,9 +435,23 @@ class PatcherProcesses(
         // the headers it was made with
         "-XX:+UseCompactObjectHeaders"
     ) else listOf(
-        // The JVM picks SerialGC on a device with little RAM or a single core. A large app fills most of the
-        // heap a 32-bit process gets, and collectors with generations of a fixed size then collect all of
-        // it over and over. C2 stays on, as the runs that take long on 32-bit phones gain the most from it
+        // Off by default on 32-bit ARM, which leaves C2 alone to compile. With C1 as well, code runs
+        // compiled much sooner and C2 compiles less of it, which patched TikTok about 10% faster
+        "-XX:+TieredCompilation"
+    ) + collector32Bit(heapLimitMb)) + compilerThreads() + aot + debugOptions()
+
+    /**
+     * The collector of a 32-bit process with a heap of [heapLimitMb]. Left to itself, the JVM would
+     * pick G1, or SerialGC on a device with little RAM or a single core.
+     */
+    private fun collector32Bit(heapLimitMb: Int) = if (heapLimitMb >= PARALLEL_GC_MINIMUM_HEAP_MB) listOf(
+        // On a 4 core phone with a 1410MB heap, the parallel collector patched TikTok about 7% faster
+        // than G1 and 10% faster than SerialGC. It paused as long as G1 in all, while the run itself
+        // went faster and took less memory
+        "-XX:+UseParallelGC"
+    ) else listOf(
+        // The generations of the parallel collector have a fixed share of the heap, which leaves a
+        // large app too little in a small one: TikTok ran out of memory in 1024MB, and patched on G1
         "-XX:+UseG1GC",
         // What patching keeps alive soon takes more than the default threshold of 45%, and from then on
         // marking would keep a core busy to find little to free, as it would with an adaptive threshold
@@ -440,20 +459,18 @@ class PatcherProcesses(
         "-XX:-G1UseAdaptiveIHOP",
         // Nothing waits on a pause, and fewer but longer ones copy less of what stays alive
         "-XX:MaxGCPauseMillis=2000"
-    )) + compilerThreads() + aot + debugOptions()
+    )
 
     /**
      * A fixed number of compiler threads, all started with the JVM. On its own the JVM starts with
      * one and adds more only as compiles queue up, which comes too late for a run that lasts
-     * seconds to minutes. The 32-bit JVM has no C1, so code runs interpreted until C2 compiles it,
-     * and it never added a second C2 thread: three on a 4 core phone patched TikTok about 9% faster
-     * and YouTube about 6%. On an 8 core 64-bit phone three patched TikTok about 11% faster than
-     * the default of four started as needed, and YouTube about as fast. A 64-bit JVM compiles with
-     * both C1 and C2, which takes at least two threads.
+     * seconds to minutes. On an 8 core 64-bit phone three patched TikTok about 11% faster than
+     * the default of four started as needed, and YouTube about as fast. On a 4 core 32-bit phone
+     * three patched TikTok about 10% faster than the default. The JVM compiles with both C1 and
+     * C2, which takes at least two threads.
      */
     private fun compilerThreads(): List<String> {
-        val minimum = if (Process.is64Bit()) 2 else 1
-        val threads = (java.lang.Runtime.getRuntime().availableProcessors() - 1).coerceIn(minimum, 3)
+        val threads = (java.lang.Runtime.getRuntime().availableProcessors() - 1).coerceIn(2, 3)
         return listOf("-XX:CICompilerCount=$threads", "-XX:-UseDynamicNumberOfCompilerThreads")
     }
 
@@ -543,7 +560,7 @@ class PatcherProcesses(
             val details = logged + jvmEnded?.output.orEmpty()
             throw HostNotStartedException(
                 "The patcher $vm $cause" + if (details.isNotEmpty()) ":\n${details.joinToString("\n")}" else "",
-                heapNotReserved = details.any { line -> HEAP_NOT_RESERVED.any { it in line } }
+                heapNotReserved = details.any { HEAP_NOT_RESERVED in it }
             )
         }
 
@@ -756,7 +773,7 @@ class PatcherProcesses(
                     while (isAlive) delay(EXIT_RECORD_POLL)
                 } ?: Log.w(LOG_TAG, "The patcher JVM recording for the AOT cache did not exit in time")
                 connection.close()
-                createAotCache(installed)
+                createAotCache(installed, started.heapLimitMb)
             } finally {
                 aotRecording.set(false)
             }
@@ -864,6 +881,10 @@ class PatcherProcesses(
         const val HEAP_LIMIT_32_BIT_MINIMUM_MB = 1024
         const val HEAP_LIMIT_32_BIT_MAXIMUM_MB = 1536
 
+        // The smallest heap of a 32-bit process that gets the parallel collector, see collector32Bit.
+        // A device with 3 GB of RAM gets about 1400MB, one with 2 GB the minimum
+        const val PARALLEL_GC_MINIMUM_HEAP_MB = 1280
+
         // Generous because a slow device on a cold start can take many seconds to start a process
         val CONNECT_TIMEOUT = 30.seconds
 
@@ -873,9 +894,8 @@ class PatcherProcesses(
         // HotSpot prints the stacks within a second, unless no thread reaches a safepoint
         val THREAD_DUMP_WAIT = 2.seconds
 
-        // What HotSpot reports for a heap it found no room for, such as "Could not reserve enough space for 1433600KB object heap".
-        // A heap at the edge of a 32-bit address space may instead leave glibc malloc no room and abort the JVM with its own message
-        val HEAP_NOT_RESERVED = listOf("Could not reserve enough space", "corrupted size vs. prev_size")
+        // What HotSpot reports for a heap it found no room for, such as "Could not reserve enough space for 1433600KB object heap"
+        const val HEAP_NOT_RESERVED = "Could not reserve enough space"
 
         val EXIT_RECORD_TIMEOUT = 2.seconds
         val EXIT_RECORD_POLL = 200.milliseconds

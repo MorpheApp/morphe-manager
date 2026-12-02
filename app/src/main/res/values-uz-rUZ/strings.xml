@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Telefon</string>
     <string name="form_factor_automotive">Avtomobillar</string>
     <string name="home_no_patches_available">Hozircha patch yo\'q</string>
+    <string name="home_no_patches_for_build">Ushbu ilovaning %s versiyasi uchun patchlar mavjud emas</string>
+    <string name="home_no_patches_for_phone_build">Ushbu ilovaning telefon versiyasi uchun patchlar mavjud emas</string>
     <string name="home_app_hide_title">Ushbu ilovani yashirasizmi?</string>
     <string name="home_more_apps_title">Yana ko\'proq ilovalar</string>
     <string name="home_more_apps_hide_title">Ushbu kartani yashirasizmi?</string>

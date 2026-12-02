@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">फोन</string>
     <string name="form_factor_automotive">ऑटोमोटिव</string>
     <string name="home_no_patches_available">सुधारणा उपलब्ध नाहीत</string>
+    <string name="home_no_patches_for_build">या ॲपच्या %s बिल्डसाठी कोणतेही पॅचेस नाहीत</string>
+    <string name="home_no_patches_for_phone_build">या ॲपच्या फोन बिल्डसाठी कोणतेही पॅचेस नाहीत</string>
     <string name="home_app_hide_title">हे ॲप लपवायचे का</string>
     <string name="home_more_apps_title">अधिक ॲप्स</string>
     <string name="home_more_apps_hide_title">हे कार्ड लपवायचे का?</string>

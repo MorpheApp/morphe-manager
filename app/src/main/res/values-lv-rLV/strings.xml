@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Tālrunis</string>
     <string name="form_factor_automotive">Autovietnišana</string>
     <string name="home_no_patches_available">Nav pieejamu labojumu</string>
+    <string name="home_no_patches_for_build">Šīs lietotnes %s buildam nav žiadru patchu</string>
+    <string name="home_no_patches_for_phone_build">Šīs lietotnes tālruņa buildam nav žiadru patchu</string>
     <string name="home_app_hide_title">Paslēpt šo lietotni?</string>
     <string name="home_more_apps_title">Vairāk lietotnes</string>
     <string name="home_more_apps_hide_title">Paslēpt šo karti?</string>

@@ -6,6 +6,7 @@
 package app.morphe.manager.patcher.patch
 
 import app.morphe.patcher.patch.Compatibility
+import app.morphe.patcher.patch.FormFactor
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import kotlin.test.Test
@@ -48,11 +49,25 @@ class PatchKeysTest {
     }
 
     @Test
+    fun `same-named patches of other builds are left out rather than told apart`() {
+        fun build(formFactor: FormFactor) = patch(name = "Ads") {
+            compatibleWith(Compatibility(packageName = app, name = app, formFactor = formFactor))
+        }
+        val phone = build(FormFactor.MOBILE)
+        val tv = build(FormFactor.TV)
+
+        val keyed = listOf(phone, tv).keyedFor(app, FormFactor.TV)
+
+        assertEquals(setOf("Ads"), keyed.keys)
+        assertSame(tv, keyed["Ads"])
+    }
+
+    @Test
     fun `a suffix already taken by a patch of that name is skipped`() {
         val keys = uniqueKeys(
             listOf("Ads", "Ads", "Ads (2)"),
             name = { it },
-            compatibilityKey = { "" }
+            packageNames = { null }
         )
 
         assertEquals(listOf("Ads", "Ads (3)", "Ads (2)"), keys)

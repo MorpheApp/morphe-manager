@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Telefon</string>
     <string name="form_factor_automotive">Otomotîv</string>
     <string name="home_no_patches_available">Patch tune ne.</string>
+    <string name="home_no_patches_for_build">Ji bo avahiya %s ya vê sepanê tu patch nîn in</string>
+    <string name="home_no_patches_for_phone_build">Ji bo avahiya telefona vê sepanê tu patch nîn in</string>
     <string name="home_app_hide_title">Ev app veşêre?</string>
     <string name="home_more_apps_title">Zêde sepan</string>
     <string name="home_more_apps_hide_title">Vê kartê veşêrî?</string>

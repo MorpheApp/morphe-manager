@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Simu</string>
     <string name="form_factor_automotive">Gari</string>
     <string name="home_no_patches_available">Hakuna viraka vinavyopatikana</string>
+    <string name="home_no_patches_for_build">Hakuna viraka kwa toleo la %s la programu hii</string>
+    <string name="home_no_patches_for_phone_build">Hakuna viraka kwa toleo la simu la programu hii</string>
     <string name="home_app_hide_title">Ficha programu hii?</string>
     <string name="home_more_apps_title">Programu zaidi</string>
     <string name="home_more_apps_hide_title">Ficha kadi hii?</string>

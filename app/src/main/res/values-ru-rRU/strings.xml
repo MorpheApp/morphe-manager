@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Телефонный</string>
     <string name="form_factor_automotive">Автомобильный</string>
     <string name="home_no_patches_available">Нет доступных патчей</string>
+    <string name="home_no_patches_for_build">Нет патчей для сборки %s этого приложения</string>
+    <string name="home_no_patches_for_phone_build">Нет патчей для телефонной сборки этого приложения</string>
     <string name="home_app_hide_title">Скрыть это приложение?</string>
     <string name="home_more_apps_title">Другие приложения</string>
     <string name="home_more_apps_hide_title">Скрыть эту карточку?</string>

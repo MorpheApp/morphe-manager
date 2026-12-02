@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">ტელეფონი</string>
     <string name="form_factor_automotive">ავტომობილი</string>
     <string name="home_no_patches_available">პატჩები ხელმისაწვდომი არ არის</string>
+    <string name="home_no_patches_for_build">ამ აპლიკაციის %s ბილდისთვის პატჩები არ არსებობს</string>
+    <string name="home_no_patches_for_phone_build">ამ აპლიკაციის ტელეფონის ბილდისთვის პატჩები არ არსებობს</string>
     <string name="home_app_hide_title">ამის დამალვა?</string>
     <string name="home_more_apps_title">მეტი აპლიკაცია</string>
     <string name="home_more_apps_hide_title">ამ ბარათის დამალვა?</string>

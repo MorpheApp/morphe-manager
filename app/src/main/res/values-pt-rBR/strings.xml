@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Telefone</string>
     <string name="form_factor_automotive">Automóveis</string>
     <string name="home_no_patches_available">No patches available</string>
+    <string name="home_no_patches_for_build">Não há modificações para a build %s deste aplicativo</string>
+    <string name="home_no_patches_for_phone_build">Não há modificações para a build de telefone deste aplicativo</string>
     <string name="home_app_hide_title">Ocultar este aplicativo?</string>
     <string name="home_more_apps_title">Mais apps</string>
     <string name="home_more_apps_hide_title">Quer ocultar este cartão?</string>

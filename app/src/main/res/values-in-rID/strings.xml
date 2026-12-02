@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Ponsel</string>
     <string name="form_factor_automotive">Otomotif</string>
     <string name="home_no_patches_available">Tidak ada tambalan yang tersedia</string>
+    <string name="home_no_patches_for_build">Tidak ada tambalan untuk build %s dari aplikasi ini</string>
+    <string name="home_no_patches_for_phone_build">Tidak ada tambalan untuk build ponsel dari aplikasi ini</string>
     <string name="home_app_hide_title">Sembunyikan aplikasi ini?</string>
     <string name="home_more_apps_title">Lebih banyak aplikasi</string>
     <string name="home_more_apps_hide_title">Sembunyikan kartu ini?</string>

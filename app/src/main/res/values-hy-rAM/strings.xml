@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Հեռախոս</string>
     <string name="form_factor_automotive">Ավտոմոբիլային</string>
     <string name="home_no_patches_available">Հասանելի փոփոխություններ չկան</string>
+    <string name="home_no_patches_for_build">Այս հավելվածի %s build-ի համար patch-եր չկան</string>
+    <string name="home_no_patches_for_phone_build">Այս հավելվածի հեռախոսի build-ի համար patch-եր չկան</string>
     <string name="home_app_hide_title">Թաքցնե՞լ այս հավելվածը։</string>
     <string name="home_more_apps_title">Ավելի շատ հավելվածներ</string>
     <string name="home_more_apps_hide_title">Թաքցնե՞լ այս քարտը։</string>

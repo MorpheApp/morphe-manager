@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Sími</string>
     <string name="form_factor_automotive">Ökutæki</string>
     <string name="home_no_patches_available">Engar breytistillingar eru til staðar</string>
+    <string name="home_no_patches_for_build">Engar plökkunir fyrir %s útgáfu þessa forrits</string>
+    <string name="home_no_patches_for_phone_build">Engar plökkunir fyrir símaútgáfu þessa forrits</string>
     <string name="home_app_hide_title">Fela þetta app?</string>
     <string name="home_more_apps_title">Fleiri öpp</string>
     <string name="home_more_apps_hide_title">Fela þetta kort?</string>

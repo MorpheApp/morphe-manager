@@ -66,7 +66,7 @@ class JvmInstallation(private val app: Application) {
                 val hostJar = root.resolve("host-${BuildConfig.VERSION_CODE}-${BuildConfig.BUILD_ID}.jar")
                 if (!hostJar.isFile) unpackHost(hostJar)
 
-                val installed = Installed(home, hostJar, aotDir, glibcLoader())
+                val installed = Installed(home, hostJar, aotDir, launcher())
                 // Whatever an earlier version of the app unpacked or recorded is of no use to this one
                 val keep = setOf(home, hostJar)
                 root.listFiles()?.filter { it !in keep }?.forEach { it.deleteRecursively() }
@@ -82,11 +82,11 @@ class JvmInstallation(private val app: Application) {
     }
 
     /**
-     * The loader of the GNU C library, a native library of the app, which the system unpacked with
-     * the app, the only files Android lets an app execute.
+     * The launcher of the runtime, a native library of the app, which the system unpacked with the
+     * app, the only files Android lets an app execute.
      */
-    private fun glibcLoader() = File(app.applicationInfo.nativeLibraryDir, BuildConfig.GLIBC_LOADER_LIBRARY)
-        .takeIf { it.isFile } ?: throw IOException("The app ships no ${BuildConfig.GLIBC_LOADER_LIBRARY}")
+    private fun launcher() = File(app.applicationInfo.nativeLibraryDir, BuildConfig.EMBEDDED_JVM_LAUNCHER_LIBRARY)
+        .takeIf { it.isFile } ?: throw IOException("The app ships no ${BuildConfig.EMBEDDED_JVM_LAUNCHER_LIBRARY}")
 
     // Unpacked beside the destination and renamed into place, so a half unpacked runtime left by
     // a process that died midway is never taken for a complete one
@@ -179,35 +179,25 @@ class JvmInstallation(private val app: Application) {
 
     /**
      * @param aotDir Where the files of the AOT cache are kept, see [aotCache].
-     * @param glibcLoader The loader of the GNU C library the runtime is built for, see [command].
+     * @param launcher The launcher of the runtime, see [command].
      */
     class Installed(
         val home: File,
         val hostJar: File,
         val aotDir: File,
-        private val glibcLoader: File
+        private val launcher: File
     ) {
-        /**
-         * The command that starts the JVM as a process of its own: the launcher of the runtime,
-         * run by the loader of the GNU C library it is built for, which finds the libraries of both.
-         */
-        val command: List<String>
-            get() {
-                val libraries = listOf(GLIBC_DIR, "lib", "lib/server").joinToString(":") { home.resolve(it).path }
-                return listOf(glibcLoader.path, "--library-path", libraries, home.resolve(LAUNCHER_PATH).path)
-            }
+        /** The command that starts the JVM as a process of its own. */
+        val command get() = listOf(launcher.path)
 
         /**
-         * The environment the JVM starts with: the app's own, with UTF-8 as the character set of
-         * the C library. In the C locale an app is left in, glibc reports ASCII, which the JVM then
-         * names files in, so no path with any other character can be found. Only the character
-         * set is taken from the locale the runtime ships, numbers and dates stay as C has them.
+         * The environment the JVM starts with: the app's own, with the libraries of the runtime
+         * where the dynamic linker looks first. Running from the app's native libraries, the
+         * launcher finds the runtime from where it loaded libjli. Only the directory without the
+         * VM goes there, as the launcher would otherwise start itself again to take it out, which
+         * Android does not let it.
          */
-        val environment: Map<String, String>
-            get() = System.getenv() - LOCALE_OVERRIDE + mapOf(
-                "LOCPATH" to home.resolve(LOCALE_DIR).path,
-                "LC_CTYPE" to BuildConfig.GLIBC_LOCALE
-            )
+        val environment get() = System.getenv() + (LIBRARY_PATH to home.resolve(LIBRARY_DIR).path)
 
         /**
          * The AOT cache of this runtime and host: the classes of a run loaded and linked, and its
@@ -242,12 +232,7 @@ class JvmInstallation(private val app: Application) {
         const val IMAGE_PATH = "lib/modules"
         const val BASE_SUFFIX = ".base"
         const val FRAMEWORKS_DIR = "frameworks/"
-        const val GLIBC_DIR = "glibc"
-        const val LAUNCHER_PATH = "bin/java"
-        const val LOCALE_DIR = "$GLIBC_DIR/locale"
-
-        // Takes the place of every other locale variable, LC_CTYPE included
-        const val LOCALE_OVERRIDE = "LC_ALL"
-
+        const val LIBRARY_PATH = "LD_LIBRARY_PATH"
+        const val LIBRARY_DIR = "lib"
     }
 }

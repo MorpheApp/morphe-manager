@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Телефон</string>
     <string name="form_factor_automotive">Автомобил</string>
     <string name="home_no_patches_available">Нема поправки достапно</string>
+    <string name="home_no_patches_for_build">Нема закрпи за %s верзијата на оваа апликација</string>
+    <string name="home_no_patches_for_phone_build">Нема закрпи за верзијата на оваа апликација за телефон</string>
     <string name="home_app_hide_title">Скриј ја оваа апликација?</string>
     <string name="home_more_apps_title">Повеќе апликации</string>
     <string name="home_more_apps_hide_title">Да ја сокриете оваа картичка?</string>

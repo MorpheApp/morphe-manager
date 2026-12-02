@@ -54,7 +54,7 @@ class PatcherService : Service() {
                 "-Xmx${heapLimitMb}m",
                 // The heap starts this large rather than at the 64th of the RAM HotSpot starts with, so
                 // the collector runs less often while the heap grows to what a large run needs. That
-                // matters most on slow devices, and for the serial collector of a 32-bit JVM, which
+                // matters most on slow devices, and for the parallel collector of a 32-bit JVM, which
                 // has no concurrent phases and stops the run for each collection
                 "-Xms${minOf(INITIAL_HEAP_MB, heapLimitMb)}m",
                 // A cap on the code cache, reserved apart from the heap in address space a 32-bit heap needs more

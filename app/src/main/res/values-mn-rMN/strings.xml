@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Утас</string>
     <string name="form_factor_automotive">Автомашин</string>
     <string name="home_no_patches_available">Боломжтой патч байхгүй байна</string>
+    <string name="home_no_patches_for_build">Энэхүү аппликейшны %s хувилбарт тохирох патч байхгүй байна</string>
+    <string name="home_no_patches_for_phone_build">Энэхүү аппликейшны утасны хувилбарт тохирох патч байхгүй байна</string>
     <string name="home_app_hide_title">Энэ апп-ыг нуух уу?</string>
     <string name="home_more_apps_title">Илүү олон апп</string>
     <string name="home_more_apps_hide_title">Энэхүү картыг нуух уу?</string>

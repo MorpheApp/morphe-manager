@@ -58,13 +58,16 @@
     <!-- "Buckle up" referring to fastening your vehicle seat belt. A light-hearted joke to build excitement -->
     <string name="home_greeting_3">సిద్ధమవ్వండి, ఇది ప్యాచ్ చేసే వేళ</string>
     <!-- Sarcastic joke about blocking ads, intentionally over-the-top -->
+    <string name="home_greeting_4">మరో రోజు, మరో ప్రకటన లేని కళాఖండం</string>
     <!-- "Watch ads" refers to watching video ads in unpatched apps -->
     <!-- Friendly, slightly mischievous joke about controlling app behavior -->
+    <string name="home_greeting_6">మీ ఆప్లకు క్రమశిక్షణ నేర్పిద్దామా</string>
     <!-- Whimsical forecast-style joke, not meant literally -->
     <!-- From mediocrity to amazing -->
     <!-- Playful exaggeration, making patching feel heroic -->
     <!-- Light sarcasm, casual and tech-savvy humor -->
     <!-- Morning greetings (5:00–11:59) -->
+    <string name="home_greeting_morning_2">శుభోదయం! అప్లు వాటికవే ప్యాచ్ అవ్వవు </string>
     <!-- Afternoon greetings (12:00–16:59) -->
     <!-- Evening greetings (17:00–21:59) -->
     <string name="home_greeting_evening_1">శుభ సాయంకాలం! సాయంకాలంలో ప్యాచులే వేరు</string>

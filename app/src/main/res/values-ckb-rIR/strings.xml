@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">مۆبایل</string>
     <string name="form_factor_automotive">ئۆتۆمبێل</string>
     <string name="home_no_patches_available">هیچ پینەیەک بەردەست نیە</string>
+    <string name="home_no_patches_for_build">هیچ پاتچێک بۆ بિલ્دی %s ی ئەم ئەپە نییە</string>
+    <string name="home_no_patches_for_phone_build">هیچ پاتچێک بۆ بિલ્دی مۆبایلی ئەم ئەپە نییە</string>
     <string name="home_app_hide_title">شاردنەوەی ئەم ئەپە ؟</string>
     <string name="home_more_apps_title">ئەپەکانی تر</string>
     <string name="home_more_apps_hide_title">ئەم کارتە بشارینەوە؟</string>

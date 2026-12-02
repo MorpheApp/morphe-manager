@@ -1189,6 +1189,8 @@ class InstallViewModel(
         packageName: String,
         installAfterUninstall: Boolean
     ) {
+        // Removed outside the manager since the conflict came up, the retry rebuilds what is left of it
+        if (installAfterUninstall && withContext(Dispatchers.IO) { pm.packageOwner(packageName) } != PackageOwner.USER) return
         if (installAfterUninstall && shouldUseShizukuUninstallForPendingInstall()) {
             installState = InstallState.Installing()
             when (val result = sessionInstaller.uninstallShizuku(packageName)) {

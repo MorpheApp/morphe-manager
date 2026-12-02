@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Telefon</string>
     <string name="form_factor_automotive">Auto</string>
     <string name="home_no_patches_available">Keine Patches verfügbar</string>
+    <string name="home_no_patches_for_build">Keine Patches für den %s-Build dieser App</string>
+    <string name="home_no_patches_for_phone_build">Keine Patches für den Telefon-Build dieser App</string>
     <string name="home_app_hide_title">Diese App ausblenden?</string>
     <string name="home_more_apps_title">Weitere Apps</string>
     <string name="home_more_apps_hide_title">Diese Karte ausblenden?</string>

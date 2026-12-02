@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Телефон</string>
     <string name="form_factor_automotive">Аўтамабілі</string>
     <string name="home_no_patches_available">Няма даступных патчаў</string>
+    <string name="home_no_patches_for_build">Няма патчаў для зборкі %s гэтага праграмы</string>
+    <string name="home_no_patches_for_phone_build">Няма патчаў для тэлефоннай зборкі гэтай праграмы</string>
     <string name="home_app_hide_title">Схаваць гэтую праграму?</string>
     <string name="home_more_apps_title">Больш праграм</string>
     <string name="home_more_apps_hide_title">Схаваць гэтую картку?</string>

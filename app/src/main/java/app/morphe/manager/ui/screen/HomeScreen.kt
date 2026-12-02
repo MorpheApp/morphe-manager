@@ -366,8 +366,9 @@ fun HomeScreen(
                 val alertsTop by animateDpAsState(targetValue = alertsTopTarget, label = "alertsTop")
                 NotificationsOverlay(
                     alerts = alerts,
-                    // Only an update under way follows to the other pages
-                    showAlerts = pagerState.currentPage == MainPage.APPS.ordinal,
+                    // Only an update under way follows to the other pages. A selection or a reorder
+                    // leaves the whole list to the cards being picked or dragged
+                    showAlerts = pagerState.currentPage == MainPage.APPS.ordinal && !sectionState.isEditing,
                     modifier = Modifier
                         .widthIn(max = Defaults.ContentMaxWidth)
                         .align(Alignment.TopCenter)

@@ -4,7 +4,7 @@
     <string name="home_other_apps">Άλλες εφαρμογές</string>
     <string name="home_other_apps_action">Επιλογή άλλων εφαρμογών</string>
     <string name="home_not_patched_yet">Δεν τροποποιήθηκε ακόμη</string>
-    <string name="home_unpatched_version_installed">Εγκαταστάθηκε η μη τροποποιημένη έκδοση</string>
+    <string name="home_unpatched_version_installed">Εγκαταστάθηκε μη τροποποιημένη έκδοση</string>
     <string name="home_app_status_newer_version">Ενημέρωση σε %s</string>
     <string name="home_app_status_newer_patches">Νέες τροποποιήσεις</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
@@ -13,81 +13,83 @@
     <string name="form_factor_mobile">Τηλέφωνο</string>
     <string name="form_factor_automotive">Αυτοκίνητο</string>
     <string name="home_no_patches_available">Δεν υπάρχουν διαθέσιμες τροποποιήσεις</string>
-    <string name="home_app_hide_title"> Απόκρυψη αυτής της εφαρμογής;</string>
+    <string name="home_no_patches_for_build">Δεν υπάρχουν διορθώσεις για την έκδοση %s αυτής της εφαρμογής</string>
+    <string name="home_no_patches_for_phone_build">Δεν υπάρχουν διορθώσεις για την έκδοση τηλεφώνου αυτής της εφαρμογής</string>
+    <string name="home_app_hide_title">Απόκρυψη εφαρμογής;</string>
     <string name="home_more_apps_title">Περισσότερες εφαρμογές</string>
-    <string name="home_more_apps_hide_title">Απόκρυψη αυτής της κάρτας;</string>
+    <string name="home_more_apps_hide_title">Απόκρυψη κάρτας;</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Appearance > Home screen", built from the names on those screens. -->
-    <string name="home_more_apps_hide_message">Μπορείτε να το επαναφέρετε ανά πάσα στιγμή στο %1$s</string>
-    <string name="home_app_hide_message">Αυτή η εφαρμογή θα αποκρυφθεί από την αρχική οθόνη. Μπορείτε να την επαναφέρετε αργότερα από τις κρυφές εφαρμογές χρησιμοποιώντας το κουμπί στο κάτω μέρος της λίστας</string>
+    <string name="home_more_apps_hide_message">Μπορείτε να την επαναφέρετε ανά πάσα στιγμή στις %1$s</string>
+    <string name="home_app_hide_message">Αυτή η εφαρμογή θα αποκρυφθεί από την αρχική οθόνη. Μπορείτε να την επαναφέρετε αργότερα από τις κρυμμένες εφαρμογές πατώντας το κουμπί στο κάτω μέρος της λίστας</string>
     <string name="home_app_will_be_hidden">Αυτή η εφαρμογή θα αποκρυφθεί</string>
-    <string name="home_app_hidden_named">%s κρυφές</string>
-    <string name="home_app_shown_named">%s εμφανείς</string>
+    <string name="home_app_hidden_named">Το %s αποκρύπτεται</string>
+    <string name="home_app_shown_named">Το %s εμφανίζεται</string>
     <string name="home_app_no_hidden">Καμία κρυμμένη εφαρμογή</string>
-    <string name="home_app_hidden_apps_title">Κρυφές εφαρμογές</string>
+    <string name="home_app_hidden_apps_title">Κρυμμένες εφαρμογές</string>
     <string name="home_app_hidden_apps_hint">Πατήστε για επανεμφάνιση</string>
-    <string name="home_apps_unhide_message">Οι κρυμένες εφαρμογές επιστρέφουν στην οθόνη έναρξης</string>
-    <string name="home_app_patch_sources_description">Οι πηγές που δεν είναι επιλεγμένες δεν προσφέρονται όταν αυτές οι εφαρμογές διορθώνονται, και οι διορθώσεις αυτών των πηγών δεν συμπεριλαμβάνονται ποτέ από μόνες τους σε μια επιλογή. Κάθε πηγή παραμένει ενεργή για κάθε άλλη εφαρμογή.</string>
-    <string name="home_app_patch_sources_mixed">Προσφέρεται σε %1$s από %2$s</string>
+    <string name="home_apps_unhide_message">Αυτές οι εφαρμογές θα επιστρέψουν στην αρχική οθόνη</string>
+    <string name="home_app_patch_sources_description">Οι μη επιλεγμένες πηγές δεν εμφανίζονται κατά την τροποποίηση αυτών των εφαρμογών, ενώ οι διορθώσεις τους δεν συμπεριλαμβάνονται ποτέ από μόνες τους σε μια επιλογή. Κάθε πηγή παραμένει ενεργή για κάθε άλλη εφαρμογή</string>
+    <string name="home_app_patch_sources_mixed">Προσφέρεται για %1$s από %2$s</string>
     <string name="home_app_patch_sources_covers">Έχει τροποποιήσεις για %1$s από %2$s</string>
-    <string name="home_app_patch_sources_last">Κάθε εφαρμογή χρειάζεται να της μείνει τουλάχιστον μία πηγή για να τροποποιηθεί.</string>
-    <string name="android_11_bug_dialog_title">Σφάλμα Android 11</string>
-    <string name="android_11_bug_dialog_description">Πρέπει να χορηγηθεί εκ των προτέρων η άδεια εγκατάστασης της εφαρμογής, προκειμένου να αποφευχθεί ένα σφάλμα στο σύστημα Android 11 που θα επηρεάσει αρνητικά την εμπειρία του χρήστη</string>
+    <string name="home_app_patch_sources_last">Απαιτείται τουλάχιστον μία πηγή τροποποιήσεων για κάθε εφαρμογή</string>
+    <string name="android_11_bug_dialog_title">Σφάλμα του Android 11</string>
+    <string name="android_11_bug_dialog_description">Πρέπει να χορηγηθεί εκ των προτέρων η άδεια εγκατάστασης της εφαρμογής, προκειμένου να αποφευχθεί ένα σφάλμα στο σύστημα Android 11 που θα επηρεάσει αρνητικά την εμπειρία χρήστη</string>
     <string name="deep_link_add_source_title">Προσθήκη πηγής</string>
     <string name="deep_link_add_source_message">Θέλετε να προσθέσετε αυτή την πηγή τροποποιήσεων στο Morphe;</string>
-    <string name="deep_link_add_source_warning">Προσθέστε μόνο πηγές που εμπιστεύεστε</string>
+    <string name="deep_link_add_source_warning">Να προσθέτετε μόνο τις πηγές που εμπιστεύεστε</string>
     <!-- Shown under the app a link was opened for -->
     <string name="deep_link_add_source_only_app">Προστέθηκε μόνο αυτή η εφαρμογή. Μπορείτε να προσθέσετε άλλες εφαρμογές από τη λίστα εφαρμογών της πηγής</string>
     <!-- Shown when the link was opened for the universal patches of a source, which no app is added with -->
-    <string name="deep_link_add_source_only_universal">Προσθέτονται μόνο οι καθολικές επιδιορθώσεις. Μπορείτε να προσθέσετε εφαρμογές από τη λίστα εφαρμογών της πηγής</string>
+    <string name="deep_link_add_source_only_universal">Προστέθηκαν μόνο οι καθολικές τροποποιήσεις. Μπορείτε να προσθέσετε εφαρμογές από τη λίστα εφαρμογών της πηγής</string>
     <!-- Asked when the link names an app of a source that is already added -->
     <string name="deep_link_add_source_app_back">Αυτή η πηγή έχει ήδη προστεθεί. Να προστεθεί αυτή η εφαρμογή από την υπάρχουσα πηγή;</string>
     <!-- Asked when a .mpp file opened from a file manager is another version of a local source, %s being its name -->
-    <string name="mpp_import_update_message">Αυτή είναι μια νέα έκδοση του %s. Θέλετε να την ενημερώσετε;</string>
-    <string name="mpp_import_unreadable">Αυτό το αρχείο δεν μπορεί να διαβαστεί</string>
-    <string name="incoming_file_not_patch_source">Αυτό το αρχείο δεν είναι πηγή διορθώματος</string>
+    <string name="mpp_import_update_message">Αυτή είναι μια νέα έκδοση του %s. Θέλετε να το ενημερώσετε;</string>
+    <string name="mpp_import_unreadable">Δεν είναι δυνατή η ανάγνωση αυτού του αρχείου</string>
+    <string name="incoming_file_not_patch_source">Αυτό το αρχείο δεν αποτελεί πηγή τροποποιήσεων</string>
     <!-- Home Screen - Update Notifications -->
-    <string name="home_update_available">Διαθέσιμη ενημέρωση του Morphe</string>
+    <string name="home_update_available">Διατίθεται ενημέρωση του Morphe</string>
     <string name="home_update_available_subtitle">Νέα έκδοση έτοιμη για εγκατάσταση</string>
-    <string name="home_blocked_source_title">Ανιχνεύτηκε αποκλεισμένη πηγή ενημερώσεων</string>
-    <string name="home_blocked_source_subtitle">Πατήστε για να ελέγξετε και να καταργήσετε</string>
-    <string name="home_metadata_errors_title">Ορισμένες πηγές ενημερώσεων δεν είναι διαθέσιμες</string>
-    <string name="home_metadata_errors_subtitle">Πατήστε για να ελέγξετε τις πηγές</string>
-    <string name="home_outdated_manager_title">Η εφαρμογή Morphe είναι παλιά</string>
+    <string name="home_blocked_source_title">Εντοπίστηκε αποκλεισμένη πηγή τροποποιήσεων</string>
+    <string name="home_blocked_source_subtitle">Πατήστε για έλεγχο και αφαίρεση</string>
+    <string name="home_metadata_errors_title">Ορισμένες πηγές τροποποιήσεων δεν είναι διαθέσιμες</string>
+    <string name="home_metadata_errors_subtitle">Πατήστε για έλεγχο των πηγών</string>
+    <string name="home_outdated_manager_title">Το Morphe δεν είναι ενημερωμένο</string>
     <string name="home_outdated_manager_subtitle">Ορισμένες πηγές τροποποιήσεων απαιτούν νεότερη έκδοση</string>
-    <string name="home_held_back_title">Μια πηγή τροποποιήσεων προκάλεσε σφάλμα στο Morphe</string>
-    <string name="home_held_back_subtitle">Παραλείφθηκε ώστε να μπορέσει να ξεκινήσει η εφαρμογή. Πατήστε για προβολή</string>
-    <string name="home_source_updates_title">Διαθέσιμες ενημερώσεις διορθώσεων</string>
-    <string name="home_source_updates_subtitle">Πατήστε για να τα κατεβάσετε</string>
-    <string name="home_repatch_available_subtitle">Νέα patches ή εκδόσεις εφαρμογών</string>
+    <string name="home_held_back_title">Μια πηγή τροποποιήσεων προκάλεσε κατάρρευση του Morphe</string>
+    <string name="home_held_back_subtitle">Παραλείφθηκε ώστε να μπορέσει να ξεκινήσει η εφαρμογή. Πατήστε για έλεγχο</string>
+    <string name="home_source_updates_title">Διατίθενται ενημερώσεις τροποποιήσεων</string>
+    <string name="home_source_updates_subtitle">Πατήστε για λήψη</string>
+    <string name="home_repatch_available_subtitle">Νέες τροποποιήσεις ή εκδόσεις εφαρμογών</string>
     <string name="home_repatch_available_add_subtitle">Πατήστε για προσθήκη στην ουρά</string>
     <string name="home_update_error">Η ενημέρωση απέτυχε</string>
-    <string name="home_update_error_subtitle">Παρουσιάστηκε ένα πρόβλημα κατά την ενημέρωση των πηγών</string>
+    <string name="home_update_error_subtitle">Κάτι πήγε στραβά κατά την ενημέρωση των πηγών</string>
     <string name="home_updating_sources">Ενημέρωση πηγών…</string>
     <string name="home_update_success">Η ενημέρωση πηγών ολοκληρώθηκε</string>
     <string name="home_update_success_subtitle">Οι πηγές σας είναι ενημερωμένες</string>
-    <string name="home_sources_are_loading">Οι πηγές φορτώνονται, παρακαλώ περιμένετε…</string>
+    <string name="home_sources_are_loading">Οι πηγές φορτώνονται, περιμένετε…</string>
     <string name="home_search_apps">Αναζήτηση εφαρμογών</string>
     <string name="list_options_title">Ταξινόμηση και φιλτράρισμα</string>
-    <string name="list_options_state_description">Ταξινομημένο κατά %1$s, φιλτραρισμένο κατά %2$s</string>
+    <string name="list_options_state_description">Ταξινόμηση κατά %1$s, φιλτράρισμα κατά %2$s</string>
     <!-- Orders every sortable list offers -->
-    <string name="list_sort_manual">Χειροκίνητο</string>
+    <string name="list_sort_manual">Χειροκίνητα</string>
     <string name="list_sort_name_asc">Όνομα (Α–Ω)</string>
     <string name="list_sort_name_desc">Όνομα (Ω–Α)</string>
     <string name="home_app_filter_all">Όλα</string>
-    <string name="home_app_filter_not_patched">Δεν τροποποιήθηκε</string>
+    <string name="home_app_filter_not_patched">Μη τροποποιημένα</string>
     <string name="home_app_filter_clones">Κλώνοι</string>
-    <string name="home_app_grouping_none">Κανένα</string>
-    <string name="home_app_sort_manual_hint">Κρατήστε πατημένη μια εφαρμογή και στη συνέχεια πατήστε το κουμπί αναδιάταξης</string>
-    <string name="home_app_sort_recommended">Συνιστάται</string>
-    <string name="home_app_sort_updates_first">Ενημερώσεις πρώτα</string>
-    <string name="home_app_sort_recently_patched">Πρόσφατα επιδιορθωμένα</string>
+    <string name="home_app_grouping_none">Καμία</string>
+    <string name="home_app_sort_manual_hint">Πατήστε παρατεταμένα μια εφαρμογή και, στη συνέχεια, πατήστε το κουμπί αναδιάταξης</string>
+    <string name="home_app_sort_recommended">Προτεινόμενη</string>
+    <string name="home_app_sort_updates_first">Πρώτα οι ενημερώσεις</string>
+    <string name="home_app_sort_recently_patched">Πρόσφατες τροποποιήσεις</string>
     <string name="home_no_apps_title">Καμία διαθέσιμη εφαρμογή</string>
     <string name="home_no_apps_subtitle">Προσθέστε μια πηγή τροποποιήσεων ή ενεργοποιήστε μια υπάρχουσα στο %s</string>
-    <string name="home_no_apps_search_subtitle">Καμία εφαρμογή δεν ταιριάζει με το \"%s\"</string>
-    <string name="home_all_apps_hidden_title">Όλες οι εφαρμογές είναι κρυφές</string>
+    <string name="home_no_apps_search_subtitle">Καμία εφαρμογή δεν αντιστοιχεί στο «%s»</string>
+    <string name="home_all_apps_hidden_title">Όλες οι εφαρμογές είναι κρυμμένες</string>
     <string name="home_all_apps_hidden_subtitle">Έχετε αποκρύψει όλες τις εφαρμογές από την αρχική οθόνη</string>
-    <string name="home_no_apps_filter_title">Καμία εφαρμογή δεν ταιριάζει με αυτό το φίλτρο</string>
-    <string name="home_no_apps_filter_subtitle">Τίποτα δεν ταιριάζει με %s</string>
+    <string name="home_no_apps_filter_title">Καμία εφαρμογή δεν αντιστοιχεί σε αυτό το φίλτρο</string>
+    <string name="home_no_apps_filter_subtitle">Δεν ταιριάζει τίποτα στο «%s»</string>
     <string name="home_category_add">Προσθήκη κατηγορίας</string>
     <string name="home_category_all_apps">Όλες οι εφαρμογές</string>
     <string name="home_app_grouping_categories">Κατηγορίες</string>
@@ -95,14 +97,14 @@
     <string name="home_category_new_title">Νέα κατηγορία</string>
     <string name="home_category_rename_title">Μετονομασία κατηγορίας</string>
     <string name="home_category_name">Όνομα κατηγορίας</string>
-    <string name="home_category_name_description">Η αρχική οθόνη ομαδοποιεί τις εφαρμογές της κάτω από αυτό το όνομα</string>
+    <string name="home_category_name_description">Η αρχική οθόνη ομαδοποιεί τις εφαρμογές της υπό αυτό το όνομα</string>
     <string name="home_category_move_to">Μετακίνηση στην κατηγορία</string>
     <string name="home_category_move_selected_title">Μετακίνηση επιλεγμένων εφαρμογών</string>
     <!-- %s is the name of the category -->
-    <string name="home_category_delete_title">Διαγραφή %s;</string>
+    <string name="home_category_delete_title">Διαγραφή της κατηγορίας «%s»;</string>
     <!-- %s is the name of the category the apps fall back to -->
-    <string name="home_category_delete_moves_apps">Οι εφαρμογές της μεταφέρονται πίσω στο &lt;b&gt;%s&lt;/b&gt;</string>
-    <string name="home_category_actions_unavailable">Δεν είναι διαθέσιμες ενέργειες για αυτήν την κατηγορία</string>
+    <string name="home_category_delete_moves_apps">Οι εφαρμογές της θα επιστρέψουν στην κατηγορία &lt;b&gt;%s&lt;/b&gt;</string>
+    <string name="home_category_actions_unavailable">Δεν διατίθενται ενέργειες για αυτήν την κατηγορία</string>
     <!-- Home Screen - Home Greetings -->
     <string name="home_greeting_1">Ποια εφαρμογή θέλετε να τροποποιήσετε;</string>
     <!-- Humorous hype message with light nostalgia -->
@@ -110,7 +112,7 @@
     <!-- "Buckle up" referring to fastening your vehicle seat belt. A light-hearted joke to build excitement -->
     <string name="home_greeting_3">Προσδεθείτε, ώρα για τροποποίηση</string>
     <!-- Sarcastic joke about blocking ads, intentionally over-the-top -->
-    <string name="home_greeting_4">Aκόμα μια μέρα, ακόμα ένα αριστούργημα χωρίς διαφημίσεις</string>
+    <string name="home_greeting_4">Νέα μέρα, νέο αριστούργημα χωρίς διαφημίσεις</string>
     <!-- "Watch ads" refers to watching video ads in unpatched apps -->
     <string name="home_greeting_5">Θέλετε να βλέπετε διαφημίσεις; Ούτε εγώ</string>
     <!-- Friendly, slightly mischievous joke about controlling app behavior -->
@@ -120,101 +122,101 @@
     <!-- From mediocrity to amazing -->
     <string name="home_greeting_8">Έτοιμοι να αλλάξετε το απογοητευτικό σε εκπληκτικό;</string>
     <!-- Playful exaggeration, making patching feel heroic -->
-    <string name="home_greeting_9">Σώζουμε εφαρμογές από τον εαυτό τους από σήμερα</string>
+    <string name="home_greeting_9">Από σήμερα, σώζουμε τις εφαρμογές από τον ίδιο τους τον εαυτό</string>
     <!-- Light sarcasm, casual and tech-savvy humor -->
-    <string name="home_greeting_10">Τροφοδοτούμενοι από καφεΐνη και καλές τροποποιήσεις</string>
+    <string name="home_greeting_10">Με τη δύναμη της καφεΐνης και των καλών τροποποιήσεων</string>
     <!-- Morning greetings (5:00–11:59) -->
-    <string name="home_greeting_morning_1">Ανέβα και κάνε ενημέρωση</string>
-    <string name="home_greeting_morning_2">Καλημέρα! Οι εφαρμογές δεν θα κάνουν ενημερώσεις μόνες τους</string>
+    <string name="home_greeting_morning_1">Καλημερούδια με τροποποιήσεις</string>
+    <string name="home_greeting_morning_2">Καλημέρα! Οι εφαρμογές δεν θα τροποποιηθούν από μόνες τους</string>
     <!-- Afternoon greetings (12:00–16:59) -->
-    <string name="home_greeting_afternoon_1">Απογευματινή υπνηλία; Κάνε μια ενημέρωση</string>
-    <string name="home_greeting_afternoon_2">Το μεσημεριανό σνακ και μετά οι ενημερώσεις είναι άλλο πράγμα</string>
-    <string name="home_greeting_afternoon_3">Η απογευματινή βάρδια: έκδοση ενημερώσεων</string>
+    <string name="home_greeting_afternoon_1">Μεσημεριανή βαρεμάρα; Τροποποιήστε κάτι</string>
+    <string name="home_greeting_afternoon_2">Οι τροποποιήσεις μετά το μεσημεριανό είναι άλλο πράγμα</string>
+    <string name="home_greeting_afternoon_3">Απογευματινή βάρδια: έκδοση τροποποιήσεων</string>
     <!-- Evening greetings (17:00–21:59) -->
-    <string name="home_greeting_evening_1">Καλησπέρα! Οι ενημερώσεις το βράδυ είναι άλλο πράγμα</string>
-    <string name="home_greeting_evening_2">Χαλαρώνεις; Κάνε πρώτα μια ενημέρωση εφαρμογής</string>
-    <string name="home_greeting_evening_3">Τελειώνεις τη δουλειά; Κάνε μια ενημέρωση πρώτα</string>
+    <string name="home_greeting_evening_1">Καλησπέρα! Οι βραδινές τροποποιήσεις είναι άλλο πράγμα</string>
+    <string name="home_greeting_evening_2">Χαλαρώνετε; Τροποποιήστε πρώτα μια εφαρμογή</string>
+    <string name="home_greeting_evening_3">Τέλος βάρδιας; Τροποποιήστε πρώτα κάτι</string>
     <!-- Late night greetings (22:00–23:59) -->
-    <string name="home_greeting_late_night_1">Είσαι ακόμα ξύπνιος; Εξίσου ξύπνιες είναι και οι εφαρμογές που χρειάζονται ενημέρωση</string>
-    <string name="home_greeting_late_night_2">Βραδινή συνεδρία ενημερώσεων; Σεβασμός</string>
-    <string name="home_greeting_late_night_3">Λειτουργία νυχτοπούλιου: ενεργοποιημένη</string>
+    <string name="home_greeting_late_night_1">Δεν κοιμάστε ακόμα; Ούτε οι εφαρμογές που χρειάζονται τροποποίηση</string>
+    <string name="home_greeting_late_night_2">Τροποποιήσεις αργά το βράδυ; Τα σέβη μας</string>
+    <string name="home_greeting_late_night_3">Λειτουργία νυχτοπουλιού: ενεργοποιημένη</string>
     <!-- Super late night greetings (0:00–4:59) -->
-    <string name="home_greeting_super_late_1">Ώρα αιχμής για ενημερώσεις… υποτίθεται</string>
-    <string name="home_greeting_super_late_2">Δεν μπορείς να κοιμηθείς; Κάνε μια ενημέρωση</string>
-    <string name="home_greeting_super_late_3">Σε αυτό το σημείο, καλύτερα να μείνεις ξύπνιος και να κάνεις ενημερώσεις</string>
-    <string name="home_greeting_super_late_4">Εσύ και οι servers, και οι δύο ξύπνιοι</string>
-    <string name="home_greeting_super_late_5">Νυχτερινός και παραγωγικός</string>
+    <string name="home_greeting_super_late_1">Η τέλεια ώρα για τροποποιήσεις… υποτίθεται</string>
+    <string name="home_greeting_super_late_2">Δεν μπορείτε να κοιμηθείτε; Τροποποιήστε κάτι</string>
+    <string name="home_greeting_super_late_3">Τέτοια ώρα, δεν έχει νόημα ο ύπνος· κάντε τροποποιήσεις</string>
+    <string name="home_greeting_super_late_4">Εσείς και οι διακομιστές, ξάγρυπνοι παρέα</string>
+    <string name="home_greeting_super_late_5">Η νύχτα μάς βρίσκει παραγωγικούς</string>
     <!-- Halloween greetings, shown instead of the ones above around October 31 -->
     <!-- Pun on "Trick or treat" -->
-    <string name="home_greeting_halloween_1">Κόλπο ή ενημέρωση;</string>
-    <string name="home_greeting_halloween_2">Κανένα φάντασμα σε αυτά τα APK, το ελέγξαμε</string>
-    <string name="home_greeting_halloween_3">Τρομακτική σεζόν, φρέσκες ενημερώσεις</string>
+    <string name="home_greeting_halloween_1">Φάρσα ή τροποποίηση;</string>
+    <string name="home_greeting_halloween_2">Δεν βρήκαμε φαντάσματα σε αυτά τα APK, τα ελέγξαμε</string>
+    <string name="home_greeting_halloween_3">Τρομακτική σεζόν, φρέσκες τροποποιήσεις</string>
     <!-- Pun on "Something wicked this way comes", a line from Shakespeare's Macbeth -->
-    <string name="home_greeting_halloween_4">Κάτι τρομερό έρχεται με ενημερώσεις</string>
+    <string name="home_greeting_halloween_4">Κάτι τρομερό έρχεται με τροποποιήσεις</string>
     <!-- Winter holiday greetings, shown instead of the ones above from late December to early January -->
-    <string name="home_greeting_winter_1">Καλές γιορτές, φρέσκες ενημερώσεις</string>
+    <string name="home_greeting_winter_1">Καλές γιορτές, φρέσκες τροποποιήσεις</string>
     <!-- Pun on the song "Let It Snow! Let It Snow! Let It Snow!" -->
-    <string name="home_greeting_winter_2">Ας χιονίσει, ας ενημερώσει</string>
-    <string name="home_greeting_winter_3">Νέα χρονιά, νέες ενημερώσεις</string>
+    <string name="home_greeting_winter_2">Ας χιονίσει, ας τροποποιήσει</string>
+    <string name="home_greeting_winter_3">Νέα χρονιά, νέες τροποποιήσεις</string>
     <!-- Pun on "Dashing through the snow", the opening line of "Jingle Bells" -->
-    <string name="home_greeting_winter_4">Με ενημερώσεις μέσα στο χιόνι</string>
+    <string name="home_greeting_winter_4">Άστρο φωτεινό θα βγει... τροποποιημένο</string>
     <!-- New Year greetings, shown instead of the ones above on December 31 and January 1 -->
     <string name="home_greeting_new_year_1">Καλή χρονιά!</string>
-    <string name="home_greeting_new_year_2">Αντίστροφη μέτρηση για φρέσκες ενημερώσεις</string>
+    <string name="home_greeting_new_year_2">Αντίστροφη μέτρηση για νέες τροποποιήσεις</string>
     <string name="home_greeting_new_year_3">Νέα χρονιά, ίδιες εφαρμογές χωρίς διαφημίσεις</string>
     <!-- Pun on the saying "Out with the old, in with the new" -->
     <string name="home_greeting_new_year_4">Έξω οι παλιές εκδόσεις, μέσα οι νέες</string>
     <!-- Home Screen - Sources Management -->
     <string name="sources_management_title">Πηγές τροποποιήσεων</string>
-    <string name="sources_search">Αναζήτηση πηγών και επιδιορθώσεων</string>
+    <string name="sources_search">Αναζήτηση πηγών και τροποποιήσεων</string>
     <!-- Which sources the sources page lists, each with what it keeps -->
     <string name="sources_filter_issues">Απαιτούν προσοχή</string>
     <string name="sources_sort_manual_hint">Πατήστε παρατεταμένα μια πηγή για να την αναδιατάξετε</string>
     <string name="sources_sort_last_updated">Τελευταία ενημέρωση</string>
-    <string name="sources_sort_enabled_first">Ενεργοποιημένες πρώτα</string>
-    <string name="sources_patches_source_disabled_hint">Αυτή η πηγή είναι απενεργοποιημένη. Τα patches της παρατίθενται για αναφορά και δεν εφαρμόζονται.</string>
+    <string name="sources_sort_enabled_first">Πρώτα οι ενεργοποιημένες</string>
+    <string name="sources_patches_source_disabled_hint">Αυτή η πηγή είναι απενεργοποιημένη. Οι τροποποιήσεις της παρατίθενται αποκλειστικά για αναφορά και δεν εφαρμόζονται</string>
     <string name="sources_management_open_in_browser">Άνοιγμα σε πρόγραμμα περιήγησης</string>
     <string name="sources_management_report_issue">Αναφορά προβλήματος</string>
     <string name="sources_management_export_patches">Εξαγωγή αρχείου τροποποιήσεων</string>
     <string name="sources_management_export_patches_success">Το αρχείο τροποποιήσεων αποθηκεύτηκε</string>
-    <string name="sources_management_export_patches_failed">Απέτυχε η εξαγωγή του αρχείου τροποποιήσεων</string>
-    <string name="sources_management_failed_to_open_url">Απέτυχε το άνοιγμα της διεύθυνσης URL</string>
+    <string name="sources_management_export_patches_failed">Αποτυχία εξαγωγής του αρχείου τροποποιήσεων</string>
+    <string name="sources_management_failed_to_open_url">Αποτυχία ανοίγματος της διεύθυνσης URL</string>
     <string name="sources_apps">Εφαρμογές</string>
-    <string name="sources_apps_description">Οι επιλεγμένες εφαρμογές προέρχονται από αυτή την πηγή. Πατήστε μια εφαρμογή για να την εξαιρέσετε ή να την επαναφέρετε, σύρετε για να δείτε τα patches της. Μια εφαρμογή χωρίς πηγή απομακρύνεται από την αρχική οθόνη, εκτός εάν την έχετε κάνει patch</string>
+    <string name="sources_apps_description">Οι επιλεγμένες εφαρμογές προέρχονται από αυτήν την πηγή. Πατήστε μια εφαρμογή για να την εξαιρέσετε ή να την επαναφέρετε, σύρετέ τη για να δείτε τις τροποποιήσεις της. Οι εφαρμογές χωρίς πηγή αφαιρούνται από την αρχική οθόνη, εκτός αν τις έχετε τροποποιήσει</string>
     <string name="sources_apps_brought">Παρέχονται από αυτήν την πηγή</string>
     <string name="sources_apps_left_out">Εξαιρούνται από αυτήν την πηγή</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
-    <string name="sources_apps_stays_patched">Κρατείται ως διαμορφωμένη χειροκίνητα</string>
+    <string name="sources_apps_stays_patched">Διατηρείται ως τροποποιημένη</string>
     <!-- Marks an app (not a patch) the source started supporting since its app list was last opened -->
     <string name="sources_apps_new">Νέο</string>
-    <string name="sources_apps_new_apps">Φέρτε νέες εφαρμογές</string>
+    <string name="sources_apps_new_apps">Συμπερίληψη νέων εφαρμογών</string>
     <!-- Under the Bring new apps switch in a source's app list, whichever way it is set. "It" is the patch source -->
-    <string name="sources_apps_new_apps_description">Οι εφαρμογές που προστίθενται αργότερα εμφανίζονται στην αρχική οθόνη</string>
-    <string name="sources_management_prerelease_toggle">Ενημερώσεις πριν την κυκλοφορία</string>
-    <string name="sources_management_prerelease_toggle_description">Λάβετε πρόωρη πρόσβαση σε νέες πειραματικές εκδόσεις τροποποιήσεων</string>
-    <string name="sources_prerelease_warning_title">Ενεργοποίηση επιδιορθώσεων προ-έκδοσης;</string>
-    <string name="sources_prerelease_warning_message">Οι εκδόσεις προ-έκδοσης είναι ακόμη υπό ανάπτυξη. Οι επιδιορθώσεις ενδέχεται να αποτύχουν ή να χαλάσουν την εφαρμογή, και οι λειτουργίες μπορεί να αλλάξουν χωρίς προειδοποίηση</string>
-    <string name="expert_mode_unstable_notice">Οι διορθώσεις προ-κυκλοφορίας ή οι πειραματικές ενδέχεται να είναι ασταθείς</string>
+    <string name="sources_apps_new_apps_description">Οι εφαρμογές που προστίθενται αργότερα, εμφανίζονται στην αρχική οθόνη</string>
+    <string name="sources_management_prerelease_toggle">Πρώιμες τροποποιήσεις</string>
+    <string name="sources_management_prerelease_toggle_description">Λάβετε πρόωρη πρόσβαση σε νέες, πειραματικές εκδόσεις των τροποποιήσεων</string>
+    <string name="sources_prerelease_warning_title">Ενεργοποίηση πρώιμων τροποποιήσεων;</string>
+    <string name="sources_prerelease_warning_message">Οι πρώιμες εκδόσεις είναι ακόμη υπό ανάπτυξη. Οι τροποποιήσεις ενδέχεται να αποτύχουν ή να χαλάσουν την εφαρμογή, ενώ οι λειτουργίες μπορεί να αλλάζουν χωρίς προειδοποίηση</string>
+    <string name="expert_mode_unstable_notice">Οι πρώιμες ή πειραματικές τροποποιήσεις ενδέχεται να είναι ασταθείς</string>
     <string name="sources_management_experimental_versions_toggle">Πειραματικές εκδόσεις εφαρμογών</string>
-    <string name="sources_management_experimental_versions_toggle_description">Εμφανίζει και επιδιορθώνει πειραματικούς στόχους εφαρμογής</string>
+    <string name="sources_management_experimental_versions_toggle_description">Εμφανίζει και τροποποιεί πειραματικές εκδόσεις εφαρμογών</string>
     <!-- Actions of the panel for several selected sources at once -->
-    <string name="sources_management_prerelease_enable">Ενεργοποίηση προεκδόσεων τροποποιήσεων</string>
-    <string name="sources_management_prerelease_disable">Απενεργοποίηση προεκδόσεων τροποποιήσεων</string>
-    <string name="sources_management_experimental_versions_enable">Ενεργοποίηση πειραματικών εκδόσεων της εφαρμογής</string>
-    <string name="sources_management_experimental_versions_disable">Απενεργοποίηση πειραματικών εκδόσεων της εφαρμογής</string>
+    <string name="sources_management_prerelease_enable">Ενεργοποίηση πρώιμων τροποποιήσεων</string>
+    <string name="sources_management_prerelease_disable">Απενεργοποίηση πρώιμων τροποποιήσεων</string>
+    <string name="sources_management_experimental_versions_enable">Ενεργοποίηση πειραματικών εκδόσεων εφαρμογής</string>
+    <string name="sources_management_experimental_versions_disable">Απενεργοποίηση πειραματικών εκδόσεων εφαρμογής</string>
     <string name="sources_management_already_exists">Αυτή η πηγή έχει ήδη προστεθεί</string>
-    <string name="sources_management_invalid_url">Μη έγκυρη διεύθυνση URL πηγής. Παρακαλώ ελέγξτε τη διεύθυνση και προσπαθήστε ξανά</string>
-    <string name="sources_management_blocked">Η πηγή ενημερώσεων είναι αποκλεισμένη και δεν μπορεί να προστεθεί</string>
-    <string name="sources_management_source_blocked_badge">Αποκλεισμένο</string>
-    <string name="sources_management_metadata_unavailable">Μεταδεδομένα μη διαθέσιμα</string>
-    <string name="sources_management_bundle_missing_badge">Δεν έχει ληφθεί</string>
-    <string name="sources_management_metadata_unavailable_hint">Το απομακρυσμένο αρχείο μεταδεδομένων δεν είναι διαθέσιμο. Η επιδιόρθωση με το εγκατεστημένο πακέτο εξακολουθεί να λειτουργεί, αλλά η αυτόματη ενημέρωση είναι απενεργοποιημένη για αυτήν την πηγή</string>
-    <string name="sources_management_metadata_unavailable_hint_missing">Το πακέτο επιδιόρθωσης δεν κατέβηκε. Η διεύθυνση URL της πηγής ενδέχεται να είναι λανθασμένη ή το αρχείο να μην υπάρχει</string>
-    <string name="sources_management_metadata_unavailable_hint_missing_editable">Το πακέτο διορθώσεων δεν μπορούσε να ληφθεί. Η διεύθυνση URL της πηγής ενδέχεται να είναι λανθασμένη ή το αρχείο δεν υπάρχει. Πατήστε για να την αλλάξετε</string>
+    <string name="sources_management_invalid_url">Μη έγκυρη διεύθυνση URL πηγής. Ελέγξτε τη διεύθυνση και δοκιμάστε ξανά</string>
+    <string name="sources_management_blocked">Η πηγή τροποποιήσεων είναι αποκλεισμένη και δεν μπορεί να προστεθεί</string>
+    <string name="sources_management_source_blocked_badge">Αποκλεισμένη</string>
+    <string name="sources_management_metadata_unavailable">Μη διαθέσιμα μεταδεδομένα</string>
+    <string name="sources_management_bundle_missing_badge">Δεν έχει γίνει λήψη</string>
+    <string name="sources_management_metadata_unavailable_hint">Το απομακρυσμένο αρχείο μεταδεδομένων δεν είναι διαθέσιμο. Η τροποποίηση με την εγκατεστημένη δέσμη εξακολουθεί να λειτουργεί, αλλά η αυτόματη ενημέρωση είναι απενεργοποιημένη για αυτήν την πηγή</string>
+    <string name="sources_management_metadata_unavailable_hint_missing">Δεν ήταν δυνατή η λήψη της δέσμης τροποποιήσεων. Η διεύθυνση URL της πηγής ενδέχεται να είναι λανθασμένη ή το αρχείο να μην υπάρχει</string>
+    <string name="sources_management_metadata_unavailable_hint_missing_editable">Δεν ήταν δυνατή η λήψη της δέσμης τροποποιήσεων. Η διεύθυνση URL της πηγής ενδέχεται να είναι λανθασμένη ή το αρχείο να μην υπάρχει. Πατήστε για να την αλλάξετε</string>
     <string name="sources_management_outdated_manager_badge">Ενημέρωση Morphe</string>
-    <string name="sources_management_outdated_manager_hint">Αυτή η πηγή είναι κατασκευασμένη για το patcher %1$s, αλλά η Morphe %2$s περιλαμβάνει το patcher %3$s. Ενημερώστε την Morphe για να το χρησιμοποιήσετε</string>
-    <string name="sources_management_held_back_badge">Σφάλμα</string>
-    <string name="sources_management_held_back_hint">Αυτή η πηγή προκάλεσε σφάλμα στο Morphe κατά τη φόρτωση, οπότε παραλείπεται. Ενημερώστε την ή εισάγετέ την ξανά για να δοκιμάσετε ξανά.</string>
+    <string name="sources_management_outdated_manager_hint">Αυτή η πηγή έχει δημιουργηθεί για το πρόγραμμα τροποποίησης %1$s, αλλά το Morphe %2$s περιλαμβάνει το %3$s. Ενημερώστε το Morphe για να τη χρησιμοποιήσετε</string>
+    <string name="sources_management_held_back_badge">Προέκυψε κατάρρευση</string>
+    <string name="sources_management_held_back_hint">Αυτή η πηγή προκάλεσε την κατάρρευση του Morphe κατά τη φόρτωση, οπότε παραλείπεται. Ενημερώστε την ή εισαγάγετέ την εκ νέου για να δοκιμάσετε ξανά</string>
     <string name="sources_management_signed_by">Υπογεγραμμένο από</string>
     <string name="sources_management_signing_key_changed_badge">Αλλαγή κλειδιού</string>
     <string name="sources_management_signing_key_changed_hint">Η τελευταία έκδοση δεν είναι υπογεγραμμένη με το κλειδί που χρησιμοποιούσε αυτή η πηγή προηγουμένως, επομένως δεν εγκαταστάθηκε. Πατήστε για να την ελέγξετε</string>
@@ -223,57 +225,57 @@
     <string name="sources_management_source_updating">Ενημέρωση πηγής</string>
     <!-- Home Screen - Sources Dialogs -->
     <string name="sources_dialog_display_name">Εμφανιζόμενο όνομα</string>
-    <string name="sources_dialog_rename">Αλλαγή ονόματος πηγής τροποποίησης</string>
-    <string name="sources_dialog_renamed">Μετονομάστηκε σε %s</string>
-    <string name="sources_dialog_change_url">Αλλαγή της πηγής λήψης των διορθώσεων</string>
-    <string name="sources_dialog_duplicate_name_error">Μια πηγή τροποποίησης με το ίδιο όνομα υπάρχει ήδη</string>
-    <string name="sources_dialog_missing_error">Ανεπιτυχής ενημέρωση της πηγής τροποποίησης</string>
-    <string name="sources_dialog_add_source">Προσθήκη πηγής τροποποίησης</string>
-    <string name="sources_dialog_delete_confirm_body">Αυτό δεν μπορεί να αναιρεθεί</string>
+    <string name="sources_dialog_rename">Μετονομασία πηγής τροποποιήσεων</string>
+    <string name="sources_dialog_renamed">Μετονομάστηκε σε «%s»</string>
+    <string name="sources_dialog_change_url">Αλλαγή της προέλευσης λήψεων της πηγής τροποποιήσεων</string>
+    <string name="sources_dialog_duplicate_name_error">Υπάρχει ήδη μια πηγή τροποποιήσεων με αυτό το όνομα</string>
+    <string name="sources_dialog_missing_error">Αδυναμία ενημέρωσης αυτής της πηγής τροποποιήσεων</string>
+    <string name="sources_dialog_add_source">Προσθήκη πηγής τροποποιήσεων</string>
+    <string name="sources_dialog_delete_confirm_body">Δεν είναι δυνατή η αναίρεση αυτής της ενέργειας</string>
     <string name="sources_dialog_remote">Απομακρυσμένη</string>
-    <string name="sources_dialog_remote_url">URL Πηγής</string>
-    <string name="sources_dialog_remote_url_hint">Ένα αποθετήριο ή ένας σύνδεσμος προς ένα .json πακέτο τροποποιήσεων. Επικολλήστε πολλά ταυτόχρονα για να τα προσθέσετε όλα.</string>
-    <string name="sources_dialog_paste_no_links">Δεν βρέθηκαν σύνδεσμοι στο πρόχειρο.</string>
+    <string name="sources_dialog_remote_url">URL πηγής</string>
+    <string name="sources_dialog_remote_url_hint">Ένα αποθετήριο ή σύνδεσμος προς ένα .json δέσμης τροποποιήσεων. Επικολλήστε πολλά ταυτόχρονα για να τα προσθέσετε όλα</string>
+    <string name="sources_dialog_paste_no_links">Δεν βρέθηκαν σύνδεσμοι στο πρόχειρο</string>
     <string name="sources_dialog_local">Τοπική</string>
-    <string name="sources_dialog_local_files">Επιλέξτε αρχεία πηγής τροποποιήσεων.</string>
+    <string name="sources_dialog_local_files">Επιλογή αρχείων πηγής τροποποιήσεων</string>
     <string name="sources_dialog_local_invalid_extension">Το αρχείο πρέπει να έχει επέκταση .mpp</string>
     <!-- %s is the name of the local source that another version of the same bundle replaces -->
-    <string name="sources_dialog_local_updates">Ενημερώσεις %s</string>
+    <string name="sources_dialog_local_updates">Ενημερώσεις του %s</string>
     <string name="sources_dialog_url_valid">Έγκυρο αποθετήριο ή διεύθυνση URL JSON</string>
-    <string name="sources_dialog_url_invalid">Το URL πρέπει να οδηγεί σε ένα αποθετήριο GitHub, GitLab ή Codeberg ή σε ένα αρχείο .json</string>
+    <string name="sources_dialog_url_invalid">Το URL πρέπει να οδηγεί σε αποθετήριο GitHub, GitLab ή Codeberg, ή σε αρχείο .json</string>
     <string name="sources_dialog_preinstalled">Προεγκατεστημένες</string>
-    <string name="sources_dialog_community">Κοινοτικά patches</string>
+    <string name="sources_dialog_community">Τροποποιήσεις κοινότητας</string>
     <string name="sources_dialog_choose_apps">Επιλογή εφαρμογών</string>
-    <string name="sources_dialog_choose_apps_description">Επιλέξτε ποιες από τις εφαρμογές της θα κρατήσετε μόλις φορτωθεί η πηγή.</string>
+    <string name="sources_dialog_choose_apps_description">Επιλέξτε ποιες από τις εφαρμογές της θα διατηρηθούν μόλις φορτωθεί η πηγή</string>
     <!-- Shown before leaving Morphe for the community patches website. The sources listed there are not reviewed by Morphe -->
-    <string name="sources_dialog_community_notice_title">Πηγές patches τρίτων</string>
-    <string name="sources_dialog_community_notice_message">"Οι πηγές των κοινοτικών διορθώσεων δημιουργούνται και συντηρούνται από τους ίδιους τους δημιουργούς τους. Το Morphe δεν ελέγχει ή επαληθεύει διορθώσεις τρίτων και δεν είναι υπεύθυνο για το περιεχόμενό τους ή για το τι κάνουν στη συσκευή σας"</string>
-    <string name="sources_update_success">Ενημέρωση επιτυχής</string>
+    <string name="sources_dialog_community_notice_title">Τρίτες πηγές τροποποιήσεων</string>
+    <string name="sources_dialog_community_notice_message">"Οι πηγές τροποποιήσεων κοινότητας δημιουργούνται και συντηρούνται από τους ίδιους τους δημιουργούς τους. Το Morphe δεν ελέγχει, ούτε επαληθεύει, τροποποιήσεις τρίτων και δεν είναι υπεύθυνο για το περιεχόμενό τους ή για το τι κάνουν στη συσκευή σας"</string>
+    <string name="sources_update_success">Επιτυχής ενημέρωση</string>
     <string name="sources_update_unavailable">Καμία διαθέσιμη ενημέρωση</string>
     <string name="sources_download_fail">Αποτυχία λήψης πηγών: %s</string>
-    <string name="sources_download_fail_named">Το \'%s\' δεν μπόρεσε να ενημερωθεί. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο και προσπαθήστε ξανά</string>
-    <string name="sources_download_endpoint_not_found">\'%s\': δεν βρέθηκαν μεταδεδομένα ενημέρωσης</string>
+    <string name="sources_download_fail_named">Δεν ήταν δυνατή η ενημέρωση του «%s». Ελέγξτε τη σύνδεσή σας στο διαδίκτυο και δοκιμάστε ξανά</string>
+    <string name="sources_download_endpoint_not_found">«%s»: δεν βρέθηκαν μεταδεδομένα τροποποίησης</string>
     <!-- Shown on Android 17 when the Nearby devices permission, which covers the local network, is refused while a source is hosted there -->
-    <string name="sources_local_network_denied">Οι πηγές στο τοπικό σας δίκτυο δεν μπορούν να ενημερωθούν χωρίς την άδεια για Συσκευές πλησίον</string>
-    <string name="sources_signing_key_changed_named">Το \'%s\' δεν ενημερώθηκε επειδή η τελευταία του έκδοση δεν είναι υπογεγραμμένη με το κλειδί που χρησιμοποιούσε προηγουμένως</string>
+    <string name="sources_local_network_denied">Δεν είναι δυνατή η ενημέρωση των πηγών στο τοπικό σας δίκτυο χωρίς την άδεια για κοντινές συσκευές</string>
+    <string name="sources_signing_key_changed_named">Το «%s» δεν ενημερώθηκε επειδή η τελευταία του έκδοση δεν είναι υπογεγραμμένη με το κλειδί που χρησιμοποιούσε προηγουμένως</string>
     <string name="sources_signing_key_changed_local">Το αρχείο δεν είναι υπογεγραμμένο με το κλειδί που χρησιμοποιούσε αυτή η πηγή προηγουμένως. Για να το εμπιστευτείτε, διαγράψτε την πηγή και προσθέστε ξανά το αρχείο</string>
-    <string name="sources_signing_key_trust_title">Να εμπιστευτείτε το νέο κλειδί;</string>
-    <string name="sources_signing_key_trust_message">Η τελευταία έκδοση είναι υπογεγραμμένη με διαφορετικό κλειδί. Είτε ο προγραμματιστής αντικατέστησε το κλειδί του, είτε κάποιος άλλος δημοσίευσε αυτή την έκδοση. Εμπιστευτείτε την μόνο εάν ο προγραμματιστής έχει ανακοινώσει ένα νέο κλειδί</string>
-    <string name="sources_signing_key_trust_message_unsigned">Η τελευταία έκδοση δεν είναι υπογεγραμμένη. Είτε ο προγραμματιστής σταμάτησε να υπογράφει τις εκδόσεις, είτε κάποιος άλλος δημοσίευσε αυτή την έκδοση. Εμπιστευτείτε την μόνο εάν ο προγραμματιστής το έχει ανακοινώσει</string>
-    <string name="sources_signing_key_trusted">Εμπιστευμένο κλειδί</string>
+    <string name="sources_signing_key_trust_title">Να θεωρείται έμπιστο το νέο κλειδί;</string>
+    <string name="sources_signing_key_trust_message">Η τελευταία έκδοση είναι υπογεγραμμένη με διαφορετικό κλειδί. Είτε ο προγραμματιστής αντικατέστησε το κλειδί του, είτε κάποιος άλλος δημοσίευσε αυτήν την έκδοση. Εμπιστευτείτε τη μόνο αν ο προγραμματιστής έχει ανακοινώσει ένα νέο κλειδί</string>
+    <string name="sources_signing_key_trust_message_unsigned">Η τελευταία έκδοση δεν είναι υπογεγραμμένη. Είτε ο προγραμματιστής σταμάτησε να υπογράφει τις εκδόσεις, είτε κάποιος άλλος δημοσίευσε αυτήν την έκδοση. Εμπιστευτείτε τη μόνο αν ο προγραμματιστής το έχει ανακοινώσει</string>
+    <string name="sources_signing_key_trusted">Έμπιστο κλειδί</string>
     <string name="sources_signing_key_new">Νέο κλειδί</string>
-    <string name="sources_patch_expert_badge">Ειδικός</string>
+    <string name="sources_patch_expert_badge">Για έμπειρους χρήστες</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Expert mode", built from the names on those screens. -->
-    <string name="sources_patch_expert_badge_tooltip">Ενεργοποιήστε το %1$s για να συμπεριλάβετε αυτή την τροποποίηση χειροκίνητα</string>
+    <string name="sources_patch_expert_badge_tooltip">Ενεργοποιήστε τη ρύθμιση «%1$s» για να συμπεριλάβετε αυτήν την τροποποίηση χειροκίνητα</string>
     <!-- Home Screen - Dialog 1: APK Availability -->
     <string name="home_apk_availability_title">Χρειάζεστε βοήθεια για να βρείτε το APK;</string>
     <string name="home_apk_availability_dialog_simple">Για την τροποποίηση του &lt;b&gt;%s&lt;/b&gt;, χρειάζεστε τη μη τροποποιημένη έκδοση του APK:</string>
-    <string name="home_apk_availability_dialog_expert">Για την τροποποίηση του &lt;b&gt;%s&lt;/b&gt;, χρειάζεστε τις μη τροποποιημένες εκδόσεις του APK:</string>
+    <string name="home_apk_availability_dialog_expert">Για την τροποποίηση του &lt;b&gt;%s&lt;/b&gt;, χρειάζεστε ένα μη τροποποιημένο APK των εκδόσεων:</string>
     <string name="home_apk_availability_recommended_label">Συνιστάται</string>
     <string name="home_apk_availability_unpatched_label">Μη τροποποιημένο</string>
     <string name="home_apk_availability_incompatible_label">Ασύμβατο</string>
     <!-- %1$s is the app name, %2$s the version of the unpatched app installed on the device, such as v21.18.164 -->
-    <string name="home_apk_availability_newer_original">Το αρχικό %1$s σε αυτή τη συσκευή είναι %2$s, νεότερο από αυτό που υποστηρίζουν τα patches</string>
+    <string name="home_apk_availability_newer_original">Η αρχική εφαρμογή «%1$s» αυτής της συσκευής είναι στην έκδοση %2$s, νεότερη από αυτή που υποστηρίζουν οι τροποποιήσεις</string>
     <string name="home_apk_availability_find">Ναι, βοηθήστε με να το βρω</string>
     <string name="home_apk_availability_have">Όχι, το έχω ήδη</string>
     <string name="home_apk_helper_download">Χρησιμοποιήστε μια βοηθητική εφαρμογή</string>
@@ -283,48 +285,48 @@
     <string name="home_apk_helper_description">Το Morphe θα ζητήσει από τη βοηθητική εφαρμογή παρακάτω να κατεβάσει το αρχικό APK και να παραδώσει το αρχείο</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_apk_helper_continue">Άνοιγμα βοηθού</string>
-    <string name="home_apk_helper_warning">Συνεχίστε μόνο εάν εμπιστεύεστε αυτή τη βοηθητική εφαρμογή. Η Morphe ελέγχει το πακέτο, την έκδοση και την υπογραφή όποιου κι αν λάβει περιεχόμενο πριν από την εφαρμογή διορθώσεων</string>
-    <string name="home_apk_helper_warning_unverified">Συνεχίστε μόνο εάν εμπιστεύεστε αυτή τη βοηθητική εφαρμογή. Η Morphe δεν μπορεί να επαληθεύσει την υπογραφή αυτού του APK, επομένως ένα τροποποιημένο αρχείο δεν θα ανιχνευθεί</string>
+    <string name="home_apk_helper_warning">Προχωρήστε μόνο αν εμπιστεύεστε αυτήν τη βοηθητική εφαρμογή. Το Morphe ελέγχει το πακέτο, την έκδοση και την υπογραφή αυτού που λαμβάνει πριν από την τροποποίηση</string>
+    <string name="home_apk_helper_warning_unverified">Προχωρήστε μόνο αν εμπιστεύεστε αυτήν τη βοηθητική εφαρμογή. Το Morphe δεν μπορεί να επαληθεύσει την υπογραφή αυτού του APK, επομένως δεν θα ήταν δυνατός ο εντοπισμός ενός τροποποιημένου αρχείου</string>
     <string name="home_apk_helper_no_result">Η βοηθητική εφαρμογή δεν επέστρεψε ένα APK</string>
     <string name="home_apk_helper_no_access">Η βοηθητική εφαρμογή δεν επέτρεψε την πρόσβαση στο APK που επέστρεψε</string>
-    <string name="home_apk_helper_no_package">Η βοηθητική εφαρμογή δεν ανέφερε ποια εγκατεστημένη εφαρμογή να χρησιμοποιηθεί</string>
+    <string name="home_apk_helper_no_package">Η βοηθητική εφαρμογή δεν ανέφερε ποια εγκατεστημένη εφαρμογή πρέπει να χρησιμοποιηθεί</string>
     <string name="home_apk_helper_wrong_package">Η βοηθητική εφαρμογή επέστρεψε μια διαφορετική εφαρμογή από αυτή που τροποποιείται</string>
-    <string name="home_apk_helper_installed_unavailable">Ο Morphe δεν μπόρεσε να χρησιμοποιήσει την εγκατεστημένη εφαρμογή</string>
+    <string name="home_apk_helper_installed_unavailable">Το Morphe δεν μπόρεσε να χρησιμοποιήσει την εγκατεστημένη εφαρμογή</string>
     <string name="home_apk_helper_installed_incompatible">Η εγκατεστημένη έκδοση δεν μπορεί να τροποποιηθεί</string>
-    <string name="home_apk_use_saved_copy">Χρήση αποθηκευμένου αντίγραφου</string>
+    <string name="home_apk_use_saved_copy">Χρήση αποθηκευμένου αντιγράφου</string>
     <string name="home_apk_use_installed_app">Χρήση εγκατεστημένης εφαρμογής</string>
-    <string name="home_apk_use_saved_unsupported">Τα patches δεν υποστηρίζουν αυτό το αποθηκευμένο αντίγραφο. Η εφαρμογή του patch θα ζητήσει επιβεβαίωση ή επιλέξτε άλλο APK.</string>
-    <string name="home_apk_use_installed_unverified">Δεν ήταν δυνατό να επαληθευτεί η υπογραφή της εγκατεστημένης εφαρμογής, επομένως ενδέχεται να έχει ήδη τροποποιηθεί</string>
+    <string name="home_apk_use_saved_unsupported">Οι τροποποιήσεις δεν υποστηρίζουν αυτό το αποθηκευμένο αντίγραφο. Η διαδικασία τροποποίησης θα σας ζητήσει να κάνετε επιβεβαίωση, διαφορετικά μπορείτε να επιλέξετε ένα άλλο APK</string>
+    <string name="home_apk_use_installed_unverified">Δεν ήταν δυνατή η επαλήθευση της υπογραφής της εγκατεστημένης εφαρμογής, επομένως ενδέχεται να έχει ήδη τροποποιηθεί</string>
     <string name="home_unverified">Μη επαληθευμένο</string>
     <string name="home_install_verification_pending">Έλεγχος εγκατάστασης…</string>
-    <string name="home_app_info_install_unverified">Το Morphe δεν μπορεί να επιβεβαιώσει ότι αυτή είναι η έκδοση που τροποποίησε. Τροποποιήστε την ξανά ή επανεγκαταστήστε το αποθηκευμένο APK για να επαναφέρετε τις ενέργειές του</string>
-    <string name="home_app_info_no_saved_apk">Δεν υπάρχει αποθηκευμένο APK. Η τροποποίηση κώδικα θα απαιτήσει την επιλογή του αρχείου APK ξανά</string>
+    <string name="home_app_info_install_unverified">Το Morphe δεν μπορεί να επιβεβαιώσει ότι αυτή είναι η έκδοση που τροποποίησε. Τροποποιήστε την ξανά ή εγκαταστήστε εκ νέου το αποθηκευμένο APK για να επαναφέρετε τις ενέργειές του</string>
+    <string name="home_app_info_no_saved_apk">Δεν υπάρχει αποθηκευμένο APK. Η διαδικασία τροποποίησης θα απαιτήσει την εκ νέου επιλογή του αρχείου APK</string>
     <string name="home_version_requires_android">Απαιτείται Android %s+</string>
-    <string name="home_apk_no_compatible_versions_title">Δεν υποστηρίζεται σε αυτή τη συσκευή</string>
-    <string name="home_apk_no_compatible_versions_message">&lt;b&gt;%1$s&lt;/b&gt; δεν έχει υποστηριζόμενες εκδόσεις για Android %2$s (API %3$s). Όλες οι δηλωμένες εκδόσεις απαιτούν μια υψηλότερη έκδοση Android</string>
+    <string name="home_apk_no_compatible_versions_title">Δεν υποστηρίζεται σε αυτήν τη συσκευή</string>
+    <string name="home_apk_no_compatible_versions_message">Το &lt;b&gt;%1$s&lt;/b&gt; δεν διαθέτει υποστηριζόμενες εκδόσεις για το Android %2$s (API %3$s). Όλες οι δηλωμένες εκδόσεις απαιτούν νεότερη έκδοση του Android</string>
     <!-- Home Screen - Dialog 2: Download Instructions -->
-    <string name="home_download_instructions_title">Λήψη του αρχικού APK</string>
-    <string name="home_download_instructions_finding">Εντοπισμός της σελίδας λήψης…</string>
-    <string name="home_download_instructions_step1">Πατήστε το παρακάτω κουμπί \'%s\'</string>
+    <string name="home_download_instructions_title">Κάντε λήψη του αρχικού APK</string>
+    <string name="home_download_instructions_finding">Εύρεση της σελίδας λήψης…</string>
+    <string name="home_download_instructions_step1">Πατήστε το κουμπί «%s» παρακάτω</string>
     <string name="home_download_instructions_step2_part1">Κάντε κύλιση της ιστοσελίδας προς τα κάτω και πατήστε</string>
-    <string name="home_download_instructions_step2_apkcube">Κυλήστε προς τα κάτω στη σελίδα, επιλέξτε την έκδοση &lt;b&gt;%s&lt;/b&gt; και πατήστε</string>
-    <string name="home_download_instructions_step2_generic">Κάντε κύλιση προς τα κάτω στην ιστοσελίδα και πατήστε το κουμπί λήψης της</string>
-    <string name="home_download_instructions_step2_variant">Κάντε κύλιση προς τα κάτω στην ιστοσελίδα και πατήστε το κουμπί λήψης της πρώτης &lt;b&gt;παραλλαγής APK&lt;/b&gt;</string>
+    <string name="home_download_instructions_step2_apkcube">Κάντε κύλιση της ιστοσελίδας προς τα κάτω, επιλέξτε την έκδοση &lt;b&gt;%s&lt;/b&gt; και πατήστε</string>
+    <string name="home_download_instructions_step2_generic">Κάντε κύλιση της ιστοσελίδας προς τα κάτω και πατήστε το κουμπί λήψης</string>
+    <string name="home_download_instructions_step2_variant">Κάντε κύλιση της ιστοσελίδας προς τα κάτω και πατήστε το κουμπί λήψης για την πρώτη &lt;b&gt;παραλλαγή του APK&lt;/b&gt;</string>
     <string name="home_download_instructions_step2_search">Ανοίξτε ένα αποτέλεσμα αναζήτησης από έναν ιστότοπο που εμπιστεύεστε</string>
-    <string name="home_download_instructions_step2_search_note">Το Morphe δεν μπορεί να εγγυηθεί για αυτούς τους ιστότοπους. Παραλείψτε όσους προσφέρουν το δικό τους κατάστημα εφαρμογών αντί για αρχείο APK</string>
-    <string name="home_download_instructions_step3_search">Σε αυτόν τον ιστότοπο, κατεβάστε το APK της έκδοσης &lt;b&gt;%s&lt;/b&gt;, όχι τη νεότερη</string>
-    <string name="home_download_instructions_step3_search_any">Σε αυτόν τον ιστότοπο, κατεβάστε το APK της εφαρμογής. &lt;b&gt;Οποιαδήποτε έκδοση&lt;/b&gt; μπορεί να τροποποιηθεί</string>
-    <string name="home_download_instructions_step2_github">Στο τμήμα &lt;b&gt;Assets&lt;/b&gt; της έκδοσης &lt;b&gt;%s&lt;/b&gt;, πατήστε το αρχείο που λήγει σε &lt;b&gt;.apk&lt;/b&gt;</string>
-    <string name="home_download_instructions_step2_github_latest">Στο τμήμα &lt;b&gt;Assets&lt;/b&gt; της νεότερης έκδοσης, πατήστε το αρχείο που λήγει σε &lt;b&gt;.apk&lt;/b&gt;</string>
+    <string name="home_download_instructions_step2_search_note">Το Morphe δεν μπορεί να εγγυηθεί την εγκυρότητα αυτών των ιστοτόπων. Παραλείψτε όσους προσφέρουν το δικό τους κατάστημα εφαρμογών αντί για αρχείο APK</string>
+    <string name="home_download_instructions_step3_search">Σε αυτόν τον ιστότοπο, κάντε λήψη του APK με την έκδοση &lt;b&gt;%s&lt;/b&gt;, όχι τη νεότερη</string>
+    <string name="home_download_instructions_step3_search_any">Σε αυτόν τον ιστότοπο, κάντε λήψη του APK της εφαρμογής. Μπορεί να τροποποιηθεί &lt;b&gt;οποιαδήποτε έκδοση&lt;/b&gt;</string>
+    <string name="home_download_instructions_step2_github">Στην ενότητα &lt;b&gt;Assets&lt;/b&gt; της έκδοσης &lt;b&gt;%s&lt;/b&gt;, πατήστε το αρχείο με κατάληξη &lt;b&gt;.apk&lt;/b&gt;</string>
+    <string name="home_download_instructions_step2_github_latest">Στην ενότητα &lt;b&gt;Assets&lt;/b&gt; της νεότερης έκδοσης, πατήστε το αρχείο με κατάληξη &lt;b&gt;.apk&lt;/b&gt;</string>
     <string name="home_download_instructions_step2_github_note">Εάν υπάρχουν πολλά αρχεία APK, επιλέξτε αυτό που ονομάζεται %s ή το καθολικό</string>
-    <string name="home_download_instructions_download_button_toast">Πατήστε λήψη στην ιστοσελίδα, και όχι εδώ 😊</string>
-    <string name="home_download_instructions_download_button_toast_2">Εξαιρετικά! Τώρα κάντε κλικ στο «Συνέχεια» και επισκεφθείτε την ιστοσελίδα 👆</string>
-    <string name="home_download_instructions_download_button_toast_3">Η εξάσκηση φέρνει την τελειότητα και πλησιάζεις 💪</string>
-    <string name="home_download_instructions_download_button_toast_4">Κι όχι εδώ… κι όχι εδώ… 🙈</string>
-    <string name="home_download_instructions_download_button_toast_5">Εντάξει, σέβομαι την αφοσίωση 🫡</string>
-    <string name="home_download_instructions_download_button_toast_6">Είσαι πλέον επίσημος δοκιμαστής κουμπιού Morphe 🏅</string>
-    <string name="home_download_instructions_step3">Περιμένετε μέχρι να ολοκληρωθεί η λήψη, και &lt;b&gt;μην εγκαταστήσετε&lt;/b&gt; το APK</string>
-    <string name="home_download_instructions_step3_mount">Περιμένετε μέχρι να ολοκληρωθεί η λήψη, και μετά &lt;b&gt;εγκαταστήστε το APK&lt;/b&gt;</string>
+    <string name="home_download_instructions_download_button_toast">Πατήστε λήψη στον ιστότοπο, όχι εδώ 😊</string>
+    <string name="home_download_instructions_download_button_toast_2">Εξαιρετικά! Τώρα επιλέξτε «Συνέχεια» και μεταβείτε στον ιστότοπο 👆</string>
+    <string name="home_download_instructions_download_button_toast_3">Η εξάσκηση φέρνει την τελειότητα, είστε στον σωστό δρόμο 💪</string>
+    <string name="home_download_instructions_download_button_toast_4">Ακόμα να φανεί… ούτε τώρα… 🙈</string>
+    <string name="home_download_instructions_download_button_toast_5">Αυτό θα πει αφοσίωση 🫡</string>
+    <string name="home_download_instructions_download_button_toast_6">Είστε πλέον επίσημος δοκιμαστής για τα κουμπιά του Morphe 🏅</string>
+    <string name="home_download_instructions_step3">Περιμένετε μέχρι να ολοκληρωθεί η λήψη και &lt;b&gt;μην εγκαταστήσετε&lt;/b&gt; το APK</string>
+    <string name="home_download_instructions_step3_mount">Περιμένετε μέχρι να ολοκληρωθεί η λήψη και, στη συνέχεια, &lt;b&gt;εγκαταστήστε το APK&lt;/b&gt;</string>
     <string name="home_download_instructions_step4">Μετά την ολοκλήρωση της λήψης, επιστρέψτε στο Morphe</string>
     <string name="home_download_instructions_step4_mount">Μετά την εγκατάσταση του πρωτότυπου APK, επιστρέψτε στο Morphe</string>
     <string name="home_download_instructions_continue_to">Συνεχίστε στη %s</string>
@@ -334,7 +336,7 @@
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
     <!-- %s is the name of the app whose APK was just downloaded -->
     <string name="home_file_picker_prompt_app_title">Επιλέξτε το APK του %s</string>
-    <string name="home_file_picker_prompt_where">Οι περιηγητές συνήθως το αποθηκεύουν στον φάκελο Λήψεις</string>
+    <string name="home_file_picker_prompt_where">Τα προγράμματα περιήγησης το αποθηκεύουν συνήθως στον φάκελο λήψεων</string>
     <string name="home_file_picker_prompt_open_apk">Άνοιγμα αρχείου APK</string>
     <string name="home_recommended_version">Προτεινόμενη έκδοση</string>
     <string name="home_selected_version">Επιλεγμένη έκδοση</string>
@@ -361,7 +363,7 @@
     <string name="expert_mode_universal_all_warning_message">Οι καθολικές επιδιορθώσεις δεν δοκιμάζονται μαζί. Η ενεργοποίηση όλων ταυτόχρονα μπορεί να προκαλέσει συγκρούσεις, αποτυχία επιδιόρθωσης ή σφάλματα</string>
     <string name="expert_mode_recommended">Συνιστώμενες τροποποιήσεις</string>
     <string name="expert_mode_reset_to_default_done">Εφαρμόστηκαν οι προτεινόμενες διορθώσεις</string>
-    <string name="expert_mode_selected_count">%1$s από τα %2$s επιλέχθηκαν</string>
+    <string name="expert_mode_selected_count">Έχετε επιλέξει %1$s από %2$s</string>
     <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
     <string name="expert_mode_form_factor">Για την έκδοση %s</string>
     <!-- The same for the phone build, named as a common noun rather than by its mark -->
@@ -369,29 +371,29 @@
     <string name="expert_mode_saved_selection">Αποθηκευμένη επιλογή</string>
     <string name="expert_mode_restore_saved_done">Επαναφορά επιλεγμένων αποθηκευμένων στοιχείων</string>
     <string name="expert_mode_copy_from_bundle_no_patches">Δεν βρέθηκαν αντίστοιχες τροποποιήσεις σε αυτό το πακέτο</string>
-    <string name="expert_mode_no_results">Δε βρέθηκαν τροποποιήσεις </string>
+    <string name="expert_mode_no_results">Δεν βρέθηκαν τροποποιήσεις</string>
     <string name="expert_mode_selected_only">Μόνο επιλεγμένες τροποποιήσεις</string>
     <string name="expert_mode_selected_only_on">Εμφάνιση μόνο επιλεγμένων επιδιορθώσεων</string>
     <string name="expert_mode_selected_only_off">Εμφάνιση όλων των επιδιορθώσεων</string>
     <string name="expert_mode_universal_patches">Γενικές τροποποιήσεις </string>
     <string name="expert_mode_new_patches">Νέο</string>
     <string name="expert_mode_options_customized">Προσαρμοσμένο</string>
-    <string name="expert_mode_patch_required_by_installer">Απαραίτητο για τον επιλεγμένο στόχο εγκατάστασης</string>
-    <string name="expert_mode_patch_unavailable_for_installer">Δεν είναι διαθέσιμο για τον επιλεγμένο στόχο εγκατάστασης</string>
-    <string name="expert_mode_multiple_sources_warning_title">Επιλέχτηκαν πολλαπλές πηγές τροποποιήσεων</string>
-    <string name="expert_mode_multiple_sources_warning_conflict">Τα patches από διαφορετικές πηγές δεν είναι σχεδιασμένα να λειτουργούν μαζί και ενδέχεται να παρουσιάσουν συγκρούς ή να προκαλέσουν δυσλειτουργία στην εφαρμογή</string>
+    <string name="expert_mode_patch_required_by_installer">Απαιτείται για τον επιλεγμένο προορισμό εγκατάστασης</string>
+    <string name="expert_mode_patch_unavailable_for_installer">Δεν διατίθεται για τον επιλεγμένο προορισμό εγκατάστασης</string>
+    <string name="expert_mode_multiple_sources_warning_title">Επιλέχθηκαν πολλαπλές πηγές τροποποιήσεων</string>
+    <string name="expert_mode_multiple_sources_warning_conflict">Οι τροποποιήσεις από διαφορετικές πηγές δεν είναι σχεδιασμένα να συνεργάζονται μεταξύ τους και ενδέχεται να παρουσιάσουν διενέξεις ή να προκαλέσουν δυσλειτουργία στην εφαρμογή</string>
     <!-- Home Screen - Home Sub-Dialogs -->
     <string name="home_invalid_signature_title">Μη επαληθευμένο APK</string>
     <string name="home_invalid_signature_message">Το APK που επιλέξατε για το &lt;b&gt;%s&lt;/b&gt; δεν ταιριάζει με το αναμενόμενο πιστοποιητικό υπογραφής. Μπορεί να έχει τροποποιηθεί ή να προέρχεται από μη αξιόπιστη πηγή</string>
     <string name="home_invalid_signature_badge">Αυτό το APK μπορεί να μην είναι το πρωτότυπο</string>
-    <string name="home_invalid_signature_broken_message">Το APK που επιλέξατε για το &lt;b&gt;%s&lt;/b&gt; απέτυχε στον έλεγχο υπογραφής. Πιθανότατα είναι κατεστραμμένο ή δεν έχει ληφθεί πλήρως, επομένως κατεβάστε το ξανά ή επιλέξτε άλλο αρχείο</string>
-    <string name="home_invalid_signature_broken_badge">Αυτό το APK ενδέχεται να είναι κατεστραμμένο ή ελλιπές</string>
+    <string name="home_invalid_signature_broken_message">Το APK που επιλέξατε για το &lt;b&gt;%s&lt;/b&gt; απέτυχε στον έλεγχο υπογραφής. Πιθανότατα είναι κατεστραμμένο ή δεν έχει γίνει ακόμα πλήρης λήψη του, επομένως κάντε ξανά λήψη ή επιλέξτε άλλο αρχείο</string>
+    <string name="home_invalid_signature_broken_badge">Αυτό το APK ενδέχεται να είναι κατεστραμμένο ή ατελές</string>
     <string name="home_invalid_signature_expected">Αναμενόμενο πιστοποιητικό</string>
     <string name="home_invalid_signature_actual">Πιστοποιητικό του APK</string>
     <string name="home_invalid_signature_none">Καμία έγκυρη υπογραφή</string>
-    <string name="home_split_apk_warning_title">Ανιχνεύθηκε διαχωρισμένο APK</string>
-    <string name="home_split_apk_warning_message">"Αυτό το αρχείο είναι ένα πακέτο APK
-(&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;).
+    <string name="home_split_apk_warning_title">Εντοπίστηκε διαχωρισμένο APK</string>
+    <string name="home_split_apk_warning_message">"Αυτό το αρχείο είναι δέσμη APK
+(&lt;b&gt;APKM/APKS/XAPK&lt;/b&gt;).
 
 Για καλύτερα αποτελέσματα, αυτή η εφαρμογή συνιστά την τροποποίηση ενός &lt;b&gt;πλήρους APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Επιλέξτε ένα άλλο APK</string>
@@ -402,30 +404,30 @@
 
 🔧 Αναμένετε ιδιόρρυθμη συμπεριφορά της εφαρμογής ή μη προσδιορισμένα σφάλματα καθώς οι τροποποιήσεις βελτιώνονται για αυτήν την έκδοση της εφαρμογής"</string>
     <string name="home_dialog_unsupported_version_dialog_title">Μη υποστηριγμένη έκδοση</string>
-    <string name="home_dialog_unsupported_version_dialog_description">Αυτό το APK δεν είναι μια συνιστώμενη έκδοση εφαρμογής. Η συνέχεια μπορεί να οδηγήσει σε μη λειτουργική εφαρμογή</string>
+    <string name="home_dialog_unsupported_version_dialog_description">Αυτό το APK δεν είναι μια συνιστώμενη έκδοση της εφαρμογής. Συνεχίζοντας με αυτή, το τελικό αποτέλεσμα ενδέχεται να μην είναι λειτουργικό</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
-    <string name="home_dialog_unsupported_version_dialog_proceed">Συνέχεια παρ’ όλα αυτά</string>
+    <string name="home_dialog_unsupported_version_dialog_proceed">Συνέχεια ούτως ή άλλως</string>
     <string name="home_dialog_unsupported_version_compatible_versions">Συμβατές εκδόσεις:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Μη υποστηριζόμενο</string>
     <string name="home_version_copy">Αντιγραφή έκδοσης</string>
     <string name="home_version_copied">Η έκδοση αντιγράφηκε</string>
     <!-- "Build" here refers to a specific compiled version of the app (versionCode) -->
-    <string name="home_dialog_unsupported_version_build">Δημιουργία %s</string>
-    <string name="home_dialog_unsupported_version_build_mismatch_description">Αυτή είναι μια διαφορετική έκδοση της ίδιας έκδοσης. Τα patches απαιτούν μια συγκεκριμένη έκδοση</string>
-    <string name="home_dialog_wrong_package_title">Επιλέχθηκε λάθος πακέτο</string>
+    <string name="home_dialog_unsupported_version_build">Έκδοση δομής %s</string>
+    <string name="home_dialog_unsupported_version_build_mismatch_description">Αυτή είναι μια διαφορετική δομή της ίδιας έκδοσης. Οι τροποποιήσεις απαιτούν μια συγκεκριμένη έκδοση δομής</string>
+    <string name="home_dialog_wrong_package_title">Επιλέχθηκε εσφαλμένο πακέτο</string>
     <string name="home_dialog_wrong_package_description">Το επιλεγμένο APK δεν είναι για την εφαρμογή που επιθυμείτε να τροποποιήσετε</string>
     <string name="home_dialog_expected_package">Αναμενόμενο πακέτο:</string>
     <string name="home_dialog_selected_package">Επιλεγμένο πακέτο:</string>
-    <string name="home_outdated_patches_dialog_title">Οι τροποποιήσεις μπορεί να είναι απαρχαιωμένες</string>
-    <string name="home_outdated_patches_dialog_message">Διαθέμουν νεότερα patches αλλά δεν έχουν ληφθεί ακόμα</string>
-    <string name="home_outdated_patches_dialog_warning">Η τροποποίηση με απαρχαιωμένες εκδόσεις των τροποποιήσεων μπορεί να καταλήξει σε ένα κατεστραμμένο πρόγραμμα</string>
-    <string name="home_outdated_patches_dialog_update_and_patch">Ενημέρωση &amp; τροποποίηση</string>
-    <string name="home_low_disk_space_dialog_title">Λιγοστός εναπομείνων αποθηκευτικός χώρος</string>
+    <string name="home_outdated_patches_dialog_title">Οι τροποποιήσεις μπορεί να είναι παρωχημένες</string>
+    <string name="home_outdated_patches_dialog_message">Διατίθενται νεότερες τροποποιήσεις, αλλά δεν έχουν ληφθεί ακόμα</string>
+    <string name="home_outdated_patches_dialog_warning">Η τροποποίηση με παρωχημένες εκδόσεις των τροποποιήσεων μπορεί να έχει ως αποτέλεσμα μια μη λειτουργική εφαρμογή</string>
+    <string name="home_outdated_patches_dialog_update_and_patch">Ενημέρωση και τροποποίηση</string>
+    <string name="home_low_disk_space_dialog_title">Ανεπαρκής χώρος στον δίσκο</string>
     <!-- "%1$s" is the free storage and "%2$s" the amount patching needs, both in gigabytes. -->
-    <string name="home_low_disk_space_dialog_message">Μόνο %1$s GB ελεύθερου χώρου αποθήκευσης είναι διαθέσιμα. Η τροποποίηση απαιτεί τουλάχιστον %2$s GB ελεύθερου χώρου για να λειτουργήσει σωστά.</string>
-    <string name="home_low_disk_space_dialog_warning">Η συνέχιση μπορεί να οδηγήσει σε σφάλμα \"αρχείο δε βρέθηκε\" ή σε διεφθαρμένη APK</string>
-    <string name="home_simple_bundle_select_title">Επιλογή αρχείου πηγής τροποποιήσεων</string>
-    <string name="home_simple_bundle_select_remember">Να χρησιμοποιείται πάντα αυτή η πηγή για αυτήν την εφαρμογή.</string>
+    <string name="home_low_disk_space_dialog_message">Απομένουν μόνο %1$s GB ελεύθερου χώρου αποθήκευσης. Η τροποποίηση απαιτεί τουλάχιστον %2$s GB ελεύθερου χώρου για να λειτουργήσει σωστά.</string>
+    <string name="home_low_disk_space_dialog_warning">Συνεχίζοντας, ενδέχεται να λάβετε το σφάλμα «Το αρχείο δεν βρέθηκε» ή ένα κατεστραμμένο APK</string>
+    <string name="home_simple_bundle_select_title">Επιλογή πηγής τροποποιήσεων</string>
+    <string name="home_simple_bundle_select_remember">Να χρησιμοποιείται πάντα αυτή η πηγή για αυτήν την εφαρμογή</string>
     <!-- Color picker -->
     <string name="custom_color">Προσαρμοσμένο χρώμα</string>
     <string name="color_picker_shade">Κορεσμός και φωτεινότητα</string>
@@ -465,58 +467,58 @@
     <string name="adaptive_icon_reset_transform">Επαναφορά θέσης και κλίμακας</string>
     <string name="adaptive_icon_no_transparency_warning">Αυτή η εικόνα δεν έχει διαφανή pixel, οπότε τα θεματικά εικονίδια και τα εικονίδια ειδοποιήσεων διατηρούν το λογότυπο Morphe</string>
     <string name="adaptive_icon_created_success">Το προσαρμοστικό εικονίδιο δημιουργήθηκε με επιτυχία</string>
-    <string name="adaptive_icon_creation_failed">Απέτυχε η δημιουργία του προσαρμοστικού εικονιδίου</string>
+    <string name="adaptive_icon_creation_failed">Αποτυχία δημιουργίας προσαρμοστικού εικονιδίου</string>
     <string name="adaptive_icon_guide">Οδηγός δημιουργίας εικονιδίου</string>
     <string name="adaptive_icon_guide_png_title">Χρησιμοποιήστε ένα PNG με διαφανές φόντο</string>
-    <string name="adaptive_icon_guide_png_body">Ένα λογότυπο σε διαφανές φόντο λειτουργεί καλύτερα, με το χρώμα φόντου να επιλέγεται παρακάτω. Μια εικόνα χωρίς διαφάνεια γεμίζει αντί αυτού ολόκληρο το εικονίδιο και τότε τα θεματικά εικονίδια και τα εικονίδια ειδοποιήσεων διατηρούν το λογότυπο Morphe.</string>
+    <string name="adaptive_icon_guide_png_body">Ένα λογότυπο σε διαφανές φόντο λειτουργεί καλύτερα, με το χρώμα φόντου να επιλέγεται παρακάτω. Αντιθέτως, μια εικόνα χωρίς διαφάνεια γεμίζει ολόκληρο το εικονίδιο και τότε τα θεματικά εικονίδια και τα εικονίδια ειδοποιήσεων διατηρούν το λογότυπο του Morphe.</string>
     <string name="adaptive_icon_guide_safe_zones_title">Ασφαλείς ζώνες</string>
-    <string name="adaptive_icon_guide_safe_zones_body">Το περίγραμμα δείχνει το σχήμα του εικονιδίου του launcher σας και ό,τι βρίσκεται έξω από αυτό αποκόπτεται. Άλλα launcher χρησιμοποιούν άλλα σχήματα, γι\' αυτό κρατήστε τις σημαντικές λεπτομέρειες μέσα στον διακεκομμένο κύκλο, ο οποίος εμφανίζεται σε όλα τα σχήματα.</string>
+    <string name="adaptive_icon_guide_safe_zones_body">Το περίγραμμα δείχνει το σχήμα του εικονιδίου στον εκκινητή σας, με ό,τι βρίσκεται έξω από αυτό να αποκόπτεται. Άλλοι εκκινητές χρησιμοποιούν άλλα σχήματα, οπότε κρατήστε τις σημαντικές λεπτομέρειες μέσα στον διακεκομμένο κύκλο, ο οποίος εμφανίζεται σε όλα τα σχήματα.</string>
     <string name="adaptive_icon_guide_notification_title">Εικονίδιο ειδοποίησης</string>
-    <string name="adaptive_icon_guide_notification_body">Κόβεται από το ορατό τμήμα της εικόνας και έχει το ίδιο μέγεθος με τα άλλα εικονίδια της γραμμής κατάστασης, όποιο περιθώριο κι αν έχει το αρχείο. Ρυθμίστε το με το ρυθμιστικό κάτω από την προεπισκόπηση. Το Android το εμφανίζει σε ένα μόνο χρώμα.</string>
+    <string name="adaptive_icon_guide_notification_body">Κόβεται από το ορατό τμήμα της εικόνας και έχει το ίδιο μέγεθος με τα άλλα εικονίδια της γραμμής κατάστασης, όποιο περιθώριο κι αν έχει το αρχείο. Προσαρμόστε το με το ρυθμιστικό κάτω από την προεπισκόπηση. Το Android το εμφανίζει με ένα μόνο χρώμα.</string>
     <string name="adaptive_icon_guide_monochrome_title">Θεματικό εικονίδιο</string>
-    <string name="adaptive_icon_guide_monochrome_body">Κόβεται από την εικόνα με την ίδια θέση και το ίδιο μέγεθος με το εικονίδιο του launcher. Σε Android 13 και νεότερες εκδόσεις, τα launcher που έχουν ενεργοποιημένα τα θεματικά εικονίδια το χρωματίζουν με βάση την ταπετσαρία.</string>
+    <string name="adaptive_icon_guide_monochrome_body">Κόβεται από την εικόνα με την ίδια θέση και μέγεθος με το εικονίδιο του εκκινητή. Στο Android 13 και νεότερες εκδόσεις, οι εκκινητές με ενεργοποιημένα τα θεματικά εικονίδια το χρωματίζουν με βάση την ταπετσαρία.</string>
     <string name="notification_icon_preview">Ειδοποίηση</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Δημιουργία προσαρμοσμένης επικεφαλίδας</string>
-    <string name="header_creator_light_theme">Επικεφαλίδα φωτεινού θέματος</string>
-    <string name="header_creator_dark_theme">Επικεφαλίδα σκοτεινού θέματος</string>
-    <string name="header_creator_success">Η επικεφαλίδα δημιουργήθηκε επιτυχώς</string>
-    <string name="header_creator_failed">Αποτυχία δημιουργίας της επικεφαλίδας</string>
-    <string name="header_creator_guide">Οδηγός δημιουργίας κεφαλίδας</string>
+    <string name="header_creator_light_theme">Επικεφαλίδα ανοιχτόχρωμου θέματος</string>
+    <string name="header_creator_dark_theme">Επικεφαλίδα σκουρόχρωμου θέματος</string>
+    <string name="header_creator_success">Επιτυχής δημιουργία επικεφαλίδας</string>
+    <string name="header_creator_failed">Αποτυχία δημιουργίας επικεφαλίδας</string>
+    <string name="header_creator_guide">Οδηγός δημιουργίας επικεφαλίδας</string>
     <string name="header_creator_guide_image_title">Απαιτήσεις εικόνας</string>
-    <string name="header_creator_guide_image_body">Ένα PNG με διαφανές φόντο εναρμονίζεται με τη γραμμή εφαρμογής. Τα περιθώρια γύρω από το λογότυπο στο αρχείο αγνοούνται, οπότε ξεκινάει με το μέγεθος και τη θέση του βασικού λογότυπου.</string>
-    <string name="header_creator_guide_themes_title">Φωτεινά και σκοτεινά θέματα</string>
-    <string name="header_creator_guide_themes_body">Οι περισσότερες εφαρμογές απαιτούν ξεχωριστές εικόνες για τα θέματα φωτός και σκούρου. Ορισμένες εφαρμογές (όπως το YouTube Music) χρησιμοποιούν μόνο το σκούρο θέμα, επομένως εμφανίζεται μόνο αυτή η ενότητα.</string>
+    <string name="header_creator_guide_image_body">Ένα αρχείο PNG με διαφανές φόντο εναρμονίζεται με τη γραμμή της εφαρμογής. Τα περιθώρια γύρω από το λογότυπο στο αρχείο αγνοούνται, οπότε ξεκινάει με το μέγεθος και τη θέση του βασικού λογότυπου.</string>
+    <string name="header_creator_guide_themes_title">Ανοιχτόχρωμα και σκουρόχρωμα θέματα</string>
+    <string name="header_creator_guide_themes_body">Οι περισσότερες εφαρμογές απαιτούν ξεχωριστές εικόνες για τα ανοιχτόχρωμα και τα σκουρόχρωμα θέματα. Ορισμένες εφαρμογές (όπως το YouTube Music) χρησιμοποιούν μόνο το σκουρόχρωμο θέμα, επομένως εμφανίζεται μόνο η αντίστοιχη ενότητα.</string>
     <string name="header_creator_guide_positioning_title">Τοποθέτηση και κλιμάκωση</string>
     <string name="header_creator_guide_positioning_body">Σύρετε και τσιμπήστε την εικόνα στον επεξεργαστή ή αλλάξτε το μέγεθός της με το ρυθμιστικό. Το διακεκομμένο πλαίσιο δείχνει πού βρίσκεται το βασικό λογότυπο και εμφανίζονται οδηγοί όταν η εικόνα ευθυγραμμίζεται με αυτό.</string>
     <!-- Batch patching -->
-    <string name="batch_patch_action">Τροποποίηση επιλέχθηκε</string>
+    <string name="batch_patch_action">Επιλέχθηκε τροποποίηση</string>
     <string name="batch_patch_title">Μαζική τροποποίηση</string>
     <string name="batch_patch_planning">Προετοιμασία της ουράς…</string>
     <string name="batch_patch_preparing_next">Προετοιμασία της επόμενης εφαρμογής…</string>
     <string name="batch_patch_progress_counter">Τροποποίηση %1$s από %2$s</string>
-    <string name="batch_patch_summary">%1$s επιδιορθώθηκε, %2$s απέτυχε, %3$s παρακάμφθηκαν</string>
+    <string name="batch_patch_summary">Τροποποιήσεις: %1$s, αποτυχίες: %2$s, παραλείψεις: %3$s</string>
     <string name="batch_patch_saved_hint">Τα τροποποιημένα APK αποθηκεύτηκαν. Εγκαταστήστε τα τώρα ή αργότερα από την αρχική οθόνη</string>
-    <string name="batch_patch_not_kept_hint">Τα τροποποιημένα APK δεν διατηρούνται. Εγκαταστήστε ή εξάγετε τα πριν κλείσετε αυτή την οθόνη</string>
-    <string name="batch_patch_multiple_sources">Ορισμένες εφαρμογές συνδυάζουν διορθώσεις από περισσότερες από μία πηγές, κάτι που μπορεί να προκαλέσει συγκρούσεις</string>
-    <string name="batch_patch_needs_apk">Δεν είναι διαθέσιμο APK, επισυνάψτε ένα αρχείο</string>
-    <string name="batch_patch_wrong_package">Το επισυναπτόμενο αρχείο ανήκει στο %s</string>
-    <string name="batch_patch_version_mismatch">Η έκδοση %s δεν υποστηρίζεται από τις διορθώσεις</string>
+    <string name="batch_patch_not_kept_hint">Τα τροποποιημένα APK δεν διατηρούνται. Εγκαταστήστε ή εξαγάγετέ τα πριν κλείσετε αυτήν την οθόνη</string>
+    <string name="batch_patch_multiple_sources">Ορισμένες εφαρμογές συνδυάζουν τροποποιήσεις από περισσότερες από μία πηγές, κάτι που μπορεί να προκαλέσει διενέξεις</string>
+    <string name="batch_patch_needs_apk">Δεν υπάρχουν διαθέσιμα APK, επισυνάψτε ένα αρχείο</string>
+    <string name="batch_patch_wrong_package">Το συνημμένο αρχείο ανήκει στο %s</string>
+    <string name="batch_patch_version_mismatch">Η έκδοση %s δεν υποστηρίζεται από τις τροποποιήσεις</string>
     <string name="batch_patch_source_saved">Αποθηκεύτηκε το αρχικό</string>
-    <string name="batch_patch_source_installed">Εγκατεστημένη εφαρμογή</string>
-    <string name="batch_patch_source_file">Επισυναπτόμενο αρχείο</string>
-    <string name="batch_patch_source_unavailable">Το APK δεν μπόρεσε να προετοιμαστεί</string>
-    <string name="batch_patch_force_version">Διόρθωση ούτως ή άλλως</string>
-    <string name="batch_patch_force_version_done">Προστέθηκε στην ουρά ούτως ή άλλως, η εφαρμογή μπορεί να χαλάσει</string>
+    <string name="batch_patch_source_installed">Η εφαρμογή εγκαταστάθηκε</string>
+    <string name="batch_patch_source_file">Συνημμένο αρχείο</string>
+    <string name="batch_patch_source_unavailable">Δεν ήταν δυνατή η προετοιμασία του APK</string>
+    <string name="batch_patch_force_version">Τροποποίηση ούτως ή άλλως</string>
+    <string name="batch_patch_force_version_done">Προστέθηκε στην ουρά ούτως ή άλλως, η εφαρμογή μπορεί να δυσλειτουργήσει</string>
     <string name="batch_patch_accept_signature_done">Προστέθηκε στην ουρά ούτως ή άλλως, το APK δεν επαληθεύτηκε</string>
     <string name="batch_patch_apk_selected">Επιλέχτηκε APK</string>
-    <string name="batch_patch_auto_download_stopped">Οι αυτόματες λήψεις APK σταμάτησαν</string>
-    <string name="batch_patch_auto_download_stop">Διακοπή λήψεις</string>
-    <string name="batch_patch_auto_download_kept">Το APK που λήφθηκε για το %s δεν μπορούσε να χρησιμοποιηθεί, επομένως διατηρείται το προηγούμενο</string>
-    <string name="batch_patch_auto_skip_unverifiable">Δεν λήφθηκε αυτόματα, καθώς ένα ληφθέν APK δεν μπορεί να ελεγχθεί έναντι της υπογραφής της εφαρμογής</string>
-    <string name="batch_patch_auto_skip_ignored">Δεν λήφθηκε αυτόματα, καθώς αυτή η έκδοση αγνοείται</string>
-    <string name="batch_patch_auto_skip_stock_newer">Δεν λήφθηκε αυτόματα, καθώς ένα mount απαιτεί την αρχική εφαρμογή στην υποστηριζόμενη έκδοση και η εγκατεστημένη είναι νεότερη</string>
-    <string name="batch_patch_auto_skip_install_newer">Δεν λήφθηκε αυτόματα, καθώς η τροποποιημένη εφαρμογή σε αυτή τη συσκευή είναι νεότερη και το Android δεν μπορεί να εγκαταστήσει παλαιότερη έκδοση πάνω της</string>
+    <string name="batch_patch_auto_download_stopped">Διακόπηκαν οι αυτόματες λήψεις APK</string>
+    <string name="batch_patch_auto_download_stop">Διακοπή λήψεων</string>
+    <string name="batch_patch_auto_download_kept">Δεν ήταν δυνατή η χρήση του ληφθέντος APK για το %s, επομένως διατηρείται το προηγούμενο</string>
+    <string name="batch_patch_auto_skip_unverifiable">Δεν έγινε αυτόματη λήψη, καθώς δεν είναι δυνατή η σύγκριση ενός ληφθέντος APK με την υπογραφή της εφαρμογής</string>
+    <string name="batch_patch_auto_skip_ignored">Δεν έγινε αυτόματη λήψη, καθώς αυτή η έκδοση έχει παραλειφθεί</string>
+    <string name="batch_patch_auto_skip_stock_newer">Δεν έγινε αυτόματη λήψη, καθώς μια προσάρτηση απαιτεί η εργοστασιακή εφαρμογή να βρίσκεται στην υποστηριζόμενη έκδοση, ενώ η εγκατεστημένη βρίσκεται σε νεότερη</string>
+    <string name="batch_patch_auto_skip_install_newer">Δεν έγινε αυτόματη λήψη, καθώς η τροποποιημένη εφαρμογή σε αυτήν τη συσκευή είναι νεότερη και το Android δεν μπορεί να την αντικαταστήσει με παλαιότερη έκδοση</string>
     <string name="batch_patch_edit_patches">Επιλέξτε διορθώσεις</string>
     <string name="batch_patch_state_no_apk">Δεν υπάρχει APK</string>
     <string name="batch_patch_state_no_patches">Δεν υπάρχουν διορθώσεις</string>
@@ -553,45 +555,45 @@
     <string name="home_app_info_uninstall_removes_data">Η εφαρμογή και τα δεδομένα της αφαιρούνται από αυτή τη συσκευή</string>
     <string name="batch_uninstall_confirm_body">Οι επιλεγμένες εφαρμογές θα διαγραφούν οριστικά από τη συσκευή σας</string>
     <string name="home_app_info_remove_app_warning">Αυτό θα διαγράψει οριστικά:</string>
-    <string name="home_app_info_delete_item_database">Την καταχωρημένη βάση δεδομένων</string>
-    <string name="home_app_info_delete_item_patched_apk">Το τροποποιημένο APK αρχείο</string>
-    <string name="home_app_info_delete_item_original_apk">Το πρωτότυπο APK αρχείο</string>
-    <string name="home_app_info_delete_preservation_note">Οι επιλεγμένες τροποποιήσεις και οι ρυθμίσεις σου θα διατηρηθούν για μελλοντική τροποποίηση</string>
+    <string name="home_app_info_delete_item_database">Την καταχώριση της βάσης δεδομένων</string>
+    <string name="home_app_info_delete_item_patched_apk">Το τροποποιημένο αρχείο APK</string>
+    <string name="home_app_info_delete_item_original_apk">Το πρωτότυπο αρχείο APK</string>
+    <string name="home_app_info_delete_preservation_note">Οι επιλεγμένες τροποποιήσεις και οι ρυθμίσεις σας θα διατηρηθούν για μελλοντικές τροποποιήσεις</string>
     <string name="home_app_info_patches_name_default">Τροποποιήσεις</string>
     <string name="home_app_info_patches_name_fallback">Χωρίς όνομα</string>
     <string name="home_app_info_patches_source_removed">Διαγράφηκε η πηγή τροποποίησης</string>
     <string name="home_app_info_patches_replace_fail">Αποτυχία εισαγωγής τροποποιήσεων: %s</string>
-    <string name="home_app_info_repatch_no_original_apk">Δε βρέθηκε το πρωτότυπο APK. Δεν είναι δυνατή η τροποποίηση αυτής της εφαρμογής</string>
+    <string name="home_app_info_repatch_no_original_apk">Δεν βρέθηκε το πρωτότυπο APK. Δεν είναι δυνατή η εκ νέου τροποποίηση αυτής της εφαρμογής</string>
     <string name="home_app_info_original_package_name">Αρχικό όνομα πακέτου</string>
     <string name="home_app_info_applied_patches">Εφαρμοσμένες τροποποιήσεις</string>
-    <string name="home_app_info_patch_source_used">Χρησιμοποιούμενη πηγή τροποποίησης</string>
-    <string name="home_app_info_install_type_custom_installer">Προσαρμοσμένος εγκαταστάτης</string>
-    <string name="home_app_info_install_type_system_installer">Εγκαταστάτης συστήματος</string>
-    <string name="home_app_info_install_type_play_store">Εγκατάσταση από το Play Store</string>
+    <string name="home_app_info_patch_source_used">Χρησιμοποιημένη πηγή τροποποιήσεων</string>
+    <string name="home_app_info_install_type_custom_installer">Προσαρμοσμένο πρόγραμμα εγκατάστασης</string>
+    <string name="home_app_info_install_type_system_installer">Πρόγραμμα εγκατάστασης συστήματος</string>
+    <string name="home_app_info_install_type_play_store">Εγκατάσταση ως εφαρμογή του Play Store</string>
     <string name="home_app_info_install_type_root">Εγκατάσταση root</string>
-    <string name="home_app_info_install_type_root_play_store">Εγκατάσταση από το Play Store με δικαιώματα root</string>
-    <string name="home_app_info_install_type_shizuku_play_store">Εγκατάσταση από το Play Store μέσω Shizuku</string>
+    <string name="home_app_info_install_type_root_play_store">Εγκατάσταση ως εφαρμογή του Play Store μέσω root</string>
+    <string name="home_app_info_install_type_shizuku_play_store">Εγκατάσταση ως εφαρμογή του Play Store μέσω Shizuku</string>
     <string name="home_app_info_patch_update_available">Διαθέσιμη ενημέρωση τροποποιήσεων</string>
     <string name="home_app_info_patch_update_available_description">Υπάρχουν νεότερες τροποποιήσεις για αυτήν την έκδοση. Τροποποιήστε την ξανά για να λάβετε τις τελευταίες διορθώσεις</string>
     <string name="home_app_info_app_update_available">Διαθέσιμη ενημέρωση εφαρμογής</string>
-    <string name="home_app_info_app_update_available_description">Οι πηγές τροποποιήσεων υποστηρίζουν νεότερη έκδοση αυτής της εφαρμογής. Τροποποιήστε την ξανά για να μεταβείτε σε αυτήν</string>
-    <string name="home_app_info_newest_supported_version">Νεότερη υποστηριζόμενη</string>
-    <string name="home_app_info_version_move">Εγκατεστημένη %1$s, νεότερη υποστηριζόμενη %2$s</string>
-    <string name="home_app_info_version_restore">Εγκατεστημένη %1$s, επιδιορθωμένη %2$s</string>
+    <string name="home_app_info_app_update_available_description">Οι πηγές τροποποιήσεων υποστηρίζουν μια νεότερη έκδοση αυτής της εφαρμογής. Τροποποιήστε την ξανά για να μεταβείτε σε αυτή</string>
+    <string name="home_app_info_newest_supported_version">Νεότερη υποστηριζόμενη έκδοση</string>
+    <string name="home_app_info_version_move">Εγκατεστημένη: %1$s, νεότερη υποστηριζόμενη: %2$s</string>
+    <string name="home_app_info_version_restore">Εγκατεστημένη: %1$s, τροποποιημένη: %2$s</string>
     <string name="home_app_info_app_deleted_warning">Η εφαρμογή έχει απεγκατασταθεί</string>
-    <string name="home_app_info_app_deleted_description">Η εφαρμογή δεν βρίσκεται πλέον σε αυτή τη συσκευή. Τροποποιήστε την ξανά για να την επαναφέρετε</string>
-    <string name="home_app_info_not_patched_description">Μια έκδοση χωρίς τα patches αντικατέστησε αυτήν που είχε τροποποιήσει το Morphe. Εφαρμόστε τα patches ξανά για να τα επαναφέρετε</string>
-    <string name="home_app_info_mount_replaced_description">Μια άλλη έκδοση αντικατέστησε την προσαρτημένη εφαρμογή, οπότε το patch δεν ισχύει πλέον. Η επαναφορά επαναφέρει την επιδιορθωμένη έκδοση</string>
-    <string name="home_app_info_mount_replaced_by_play_store_description">Το Google Play ενημέρωσε την προσαρτημένη εφαρμογή, οπότε το patch δεν ισχύει πλέον. Η επαναφορά επαναφέρει την επιδιορθωμένη έκδοση. Απενεργοποιήστε την αυτόματη ενημέρωση για αυτήν στο Google Play για να παραμείνει επιδιορθωμένη</string>
+    <string name="home_app_info_app_deleted_description">Η εφαρμογή δεν βρίσκεται πλέον σε αυτήν τη συσκευή. Τροποποιήστε την ξανά για να την επαναφέρετε</string>
+    <string name="home_app_info_not_patched_description">Μια έκδοση χωρίς τροποποιήσεις αντικατέστησε αυτήν που είχε τροποποιήσει το Morphe. Εφαρμόστε τις τροποποιήσεις ξανά για να τις επαναφέρετε</string>
+    <string name="home_app_info_mount_replaced_description">Μια άλλη έκδοση αντικατέστησε την προσαρτημένη εφαρμογή, οπότε η τροποποίηση δεν ισχύει πλέον. Η λειτουργίας επαναφοράς ανακτά την τροποποιημένη έκδοση</string>
+    <string name="home_app_info_mount_replaced_by_play_store_description">Το Google Play ενημέρωσε την προσαρτημένη εφαρμογή, οπότε η τροποποίηση δεν ισχύει πλέον. Η λειτουργία επαναφοράς ανακτά την τροποποιημένη έκδοση. Απενεργοποιήστε την αυτόματη ενημέρωση για αυτήν την εφαρμογή στο Google Play, ώστε να παραμένει τροποποιημένη</string>
     <string name="app_links_title">Υποστηριζόμενοι σύνδεσμοι ιστού</string>
-    <string name="app_links_description">Σε Android 12+, οι σύνδεσμοι προς υποστηριζόμενους τομείς ανοίγουν στο πρόγραμμα περιήγησης από προεπιλογή, εκτός εάν έχουν εγκριθεί</string>
+    <string name="app_links_description">Στο Android 12+, οι σύνδεσμοι προς υποστηριζόμενους τομείς ανοίγουν στο πρόγραμμα περιήγησης από προεπιλογή, εκτός αν έχουν εγκριθεί</string>
     <string name="app_links_unverified_banner_title">Μη επαληθευμένοι σύνδεσμοι ιστού</string>
-    <string name="app_links_unverified_banner_description">Οι υποστηριζόμενοι σύνδεσμοι ιστού ανοίγουν αυτήν τη στιγμή στο πρόγραμμα περιήγησής σας αντί για αυτήν την εφαρμογή</string>
+    <string name="app_links_unverified_banner_description">Οι υποστηριζόμενοι σύνδεσμοι ιστού ανοίγουν αυτήν τη στιγμή στο πρόγραμμα περιήγησής σας, αντί για την εφαρμογή</string>
     <string name="app_links_enable_auto">Αυτόματη ενεργοποίηση</string>
     <string name="app_links_enable_auto_in_progress">Ενεργοποίηση συνδέσμων…</string>
     <string name="app_links_disable_all_in_progress">Απενεργοποίηση συνδέσμων…</string>
     <string name="app_links_open_settings">Άνοιγμα ρυθμίσεων συνδέσμων</string>
-    <string name="app_links_repair_success">Οι σύνδεσμοι εφαρμογής ενεργοποιήθηκαν με επιτυχία</string>
+    <string name="app_links_repair_success">Επιτυχής ενεργοποίηση συνδέσμων εφαρμογής</string>
     <string name="app_links_repair_failed">Αποτυχία αυτόματης ενεργοποίησης των συνδέσμων εφαρμογής</string>
     <string name="app_links_disable_success">Οι σύνδεσμοι εφαρμογής απενεργοποιήθηκαν</string>
     <string name="app_links_disable_failed">Απέτυχε η απενεργοποίηση των συνδέσμων εφαρμογής</string>
@@ -600,20 +602,20 @@
     <string name="app_links_fix">Διόρθωση συνδέσμων</string>
     <string name="app_links_allow_shizuku">Επιτρέψτε την πρόσβαση στο Shizuku</string>
     <string name="app_links_shizuku_permission_hint">Επιτρέψτε στο Morphe να χρησιμοποιήσει το Shizuku για να ενεργοποιήσει αυτούς τους συνδέσμους για εσάς</string>
-    <string name="app_links_shizuku_not_running_hint">Ξεκινήστε το Shizuku για να επιτρέψετε στο Morphe να ενεργοποιήσει αυτούς τους συνδέσμους για εσάς</string>
+    <string name="app_links_shizuku_not_running_hint">Ανοίξτε το Shizuku για να επιτρέψετε στο Morphe να ενεργοποιήσει αυτούς τους συνδέσμους για εσάς</string>
     <string name="configure">Διαμόρφωση</string>
     <string name="patcher_rename_title">Αυτό θα εγκαταστήσει έναν κλώνο</string>
-    <string name="patcher_rename_description">Οι τροποποιήσεις δημιούργησαν αυτήν την εφαρμογή με δικό τους όνομα πακέτου, οπότε η εγκατάστασή της προσθέτει ένα κλώνο δίπλα στο <b>%s</b> αντί να την ενημερώσει</string>
+    <string name="patcher_rename_description">Οι τροποποιήσεις δημιούργησαν αυτήν την εφαρμογή με δικό τους όνομα πακέτου, οπότε η εγκατάστασή της προσθέτει ένα κλώνο δίπλα στο &lt;b&gt;%s&lt;/b&gt;, αντί να το ενημερώσει</string>
     <string name="patcher_rename_result_package">Θα εγκατασταθεί ως</string>
-    <string name="patcher_rename_replaces">Μια εφαρμογή είναι ήδη εγκατεστημένη με αυτό το όνομα και θα αντικατασταθεί</string>
+    <string name="patcher_rename_replaces">Έχει ήδη εγκατασταθεί μια εφαρμογή με αυτό το όνομα και θα αντικατασταθεί</string>
     <string name="home_app_info_apk_size">Μέγεθος APK</string>
     <string name="home_app_info_cpu_arch">Αρχιτεκτονική CPU</string>
     <!-- Home Screen - Root Mode -->
-    <string name="root_install_apk_required">Η λειτουργία root απαιτεί το πρωτότυπο APK να είναι εγκατεστημένο στη συσκευή πριν τροποποιηθεί</string>
-    <string name="root_pre_patch_installer_title">Επιλέξτε λειτουργία τροποποίησης</string>
-    <string name="root_pre_patch_installer_description">Η συσκευή σας έχει πρόσβαση root. Επιλέξτε αν η εφαρμογή θα τροποποιηθεί για προσάρτηση root ή τυπική εγκατάσταση</string>
+    <string name="root_install_apk_required">Η λειτουργία root απαιτεί να είναι εγκατεστημένο το πρωτότυπο APK στη συσκευή πριν από την τροποποίηση</string>
+    <string name="root_pre_patch_installer_title">Επιλογή λειτουργίας τροποποίησης</string>
+    <string name="root_pre_patch_installer_description">Διαθέτετε πρόσβαση root στη συσκευή σας. Επιλέξτε αν η εφαρμογή θα τροποποιηθεί για προσάρτηση root ή τυπική εγκατάσταση</string>
     <string name="root_pre_patch_installer_mount_title">Λειτουργία προσάρτησης root</string>
-    <string name="root_pre_patch_installer_mount_description">Τροποποιεί για προσάρτηση root, και στη συνέχεια προσαρτά το APK πάνω από την αντίστοιχη εργοστασιακή εφαρμογή. Δεν απαιτείται GmsCore</string>
+    <string name="root_pre_patch_installer_mount_description">Τροποποιεί την εφαρμογή για προσάρτηση root και, στη συνέχεια, προσαρτά το APK αντικαθιστώντας την αντίστοιχη εργοστασιακή εφαρμογή. Δεν απαιτείται το GmsCore</string>
     <string name="root_mount_module_unmount_warning">Αν το KernelSU έχει ενεργοποιημένη την επιλογή «Unmount modules by default», ανοίξτε το KernelSU &gt; Superuser &gt; την εφαρμογή που έχετε προσαρτήσει &gt; Profile &gt; Custom και απενεργοποιήστε το «Unmount modules». Διαφορετικά, το προσαρτημένο επιδιορθωμένο APK μπορεί να μην ενεργοποιηθεί, ακόμα κι αν το Morphe δείχνει ότι είναι προσαρτημένο</string>
     <string name="root_pre_patch_installer_standard_title">Τυπική Εγκατάσταση</string>
     <string name="root_pre_patch_installer_standard_description">Τροποποιεί την εφαρμογή ως κανονικό APK με υποστήριξη GmsCore. Η ρύθμιση του εγκαταστάτη σας χρησιμοποιείται μετά την τροποποίηση</string>
@@ -634,14 +636,14 @@
     <string name="patcher_field_source">Πηγή</string>
     <string name="patcher_field_split">Διαχωρισμένο APK</string>
     <string name="patcher_field_manager">Διαχειριστής</string>
-    <string name="patcher_field_runtime">Χρόνος εκτέλεσης</string>
+    <string name="patcher_field_runtime">Περιβάλλον εκτέλεσης</string>
     <!-- Native code libraries (.so files) packed inside the APK -->
     <string name="patcher_field_libraries">Βιβλιοθήκες</string>
     <string name="patcher_field_android">Android</string>
     <string name="patcher_field_device">Συσκευή</string>
     <!-- Free and total RAM of the device, never its storage -->
     <string name="patcher_field_memory">Μνήμη</string>
-    <string name="patcher_field_storage">Αποθήκευση</string>
+    <string name="patcher_field_storage">Αποθηκευτικός χώρος</string>
     <!-- Size of the patched APK, once patching finished -->
     <string name="patcher_field_output_size">Μέγεθος εξόδου</string>
     <!-- How long patching took -->
@@ -657,47 +659,47 @@
     <!-- Value of "Libraries": every library was left in the patched APK -->
     <string name="patcher_field_value_kept">διατηρήθηκαν</string>
     <string name="patcher_logs_waiting">Αναμονή για έξοδο καταγραφής…</string>
-    <string name="patcher_logs_lost">Η έξοδος καταγραφής δεν διατηρείται κατά την επανεκκίνηση της εφαρμογής</string>
-    <string name="patcher_long_step_warning">Αυτό το βήμα μπορεί να διαρκέσει λίγο. Παρακαλώ περιμένετε…</string>
+    <string name="patcher_logs_lost">Η έξοδος καταγραφής δεν διατηρείται μετά την επανεκκίνηση της εφαρμογής</string>
+    <string name="patcher_long_step_warning">Αυτό το βήμα μπορεί να διαρκέσει αρκετή ώρα. Περιμένετε…</string>
     <string name="patcher_installing_subtitle">Σχεδόν έτοιμο για δράση! 🎸</string>
     <string name="patcher_success_title">Ολοκληρώθηκε! 🎉</string>
     <string name="patcher_success_subtitle">Η εφαρμογή σας έχει τροποποιηθεί και εγκατασταθεί!</string>
-    <string name="patcher_mounted_subtitle">Η εφαρμογή σας είναι επιδιορθωμένη και προσαρτημένη!</string>
+    <string name="patcher_mounted_subtitle">Η εφαρμογή σας έχει τροποποιηθεί και προσαρτηθεί!</string>
     <string name="patcher_complete_title">Η τροποποίηση ολοκληρώθηκε! ✨</string>
     <string name="patcher_failed_title">Ωχ! Κάτι πήγε στραβά</string>
-    <string name="patcher_failed_dialog_title">Απέτυχε η τροποποίηση</string>
+    <string name="patcher_failed_dialog_title">Η τροποποίηση απέτυχε</string>
     <string name="patcher_error_details">Λεπτομέρειες σφάλματος</string>
-    <string name="patcher_change_patches">Αλλαγή patches</string>
+    <string name="patcher_change_patches">Αλλαγή τροποποιήσεων</string>
     <string name="patcher_unknown_error">Παρουσιάστηκε άγνωστο σφάλμα</string>
     <string name="patcher_split_step_extracting">Εξαγωγή διαχωρισμένων APK</string>
-    <string name="patcher_split_step_merging">Συγχώνευση %s</string>
+    <string name="patcher_split_step_merging">Συγχώνευση του %s</string>
     <string name="patcher_split_step_writing">Εγγραφή συγχωνευμένου APK</string>
     <string name="patcher_split_step_finalizing">Ολοκλήρωση συγχωνευμένου APK</string>
-    <string name="patcher_conflict_title">Σύγκρουση πακέτου</string>
+    <string name="patcher_conflict_title">Διένεξη πακέτων</string>
     <string name="patcher_conflict_subtitle">Πρέπει να απεγκαταστήσετε την υπάρχουσα έκδοση</string>
     <string name="patcher_conflict_unremovable_subtitle">Η υπάρχουσα έκδοση δεν μπορεί να απεγκατασταθεί από εδώ</string>
-    <string name="patcher_conflict_permissions_subtitle">Άλλες εφαρμογές κατέχουν τα άδειες που δηλώνει</string>
+    <string name="patcher_conflict_permissions_subtitle">Άλλες εφαρμογές κατέχουν τα δικαιώματα που δηλώνει</string>
     <string name="patcher_conflict_hint">Η τροποποιημένη εφαρμογή χρησιμοποιεί διαφορετικό πιστοποιητικό από την εγκατεστημένη έκδοση. Η απεγκατάσταση θα διαγράψει όλα τα δεδομένα της εφαρμογής.</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
-    <string name="patcher_built_for_other_device">Δημιουργήθηκε για %s, οπότε ενδέχεται να μην ξεκινήσει εδώ. Αποθηκεύστε το για να το εγκαταστήσετε σε τη συσκευή εκείνη</string>
+    <string name="patcher_built_for_other_device">Δημιουργήθηκε για %s, οπότε ενδέχεται να μην λειτουργεί εδώ. Αποθηκεύστε το για να το εγκαταστήσετε σε κατάλληλη συσκευή</string>
     <string name="patcher_installed_conflict_title">Απαιτείται απεγκατάσταση</string>
-    <string name="patcher_installed_conflict_body">"Η Morphe υπογράφει τις τροποποιημένες εφαρμογές με το δικό της πιστοποιητικό, το οποίο διαφέρει από το αρχικό. Το Android απαιτεί την κατάργηση της υπάρχουσας έκδοσης πριν από την εγκατάσταση της τροποποιημένης εφαρμογής.
+    <string name="patcher_installed_conflict_body">"Το Morphe υπογράφει τις τροποποιημένες εφαρμογές με το δικό του πιστοποιητικό, το οποίο διαφέρει από το αρχικό. Το Android απαιτεί την αφαίρεση της υπάρχουσας έκδοσης πριν από την εγκατάσταση της τροποποιημένης εφαρμογής.
 
-Η απεγκατάσταση θα διαγράψει οριστικά όλα τα δεδομένα της εφαρμογής."</string>
+Η απεγκατάσταση θα διαγράψει οριστικά όλα τα δεδομένα της εφαρμογής"</string>
     <string name="patcher_install_error_title">Σφάλμα εγκατάστασης</string>
     <string name="patcher_mount_error_title">Σφάλμα προσάρτησης</string>
-    <string name="patcher_install_error_subtitle">Δοκιμάστε να απεγκαταστήσετε και να εγκαταστήσετε ξανά</string>
+    <string name="patcher_install_error_subtitle">Δοκιμάστε να την απεγκαταστήσετε και να την εγκαταστήσετε ξανά</string>
     <string name="patcher_ready_to_mount_subtitle">Πατήστε το παρακάτω κουμπί για προσάρτηση</string>
-    <string name="patcher_patches_excluded_for_installer">Δεν είναι διαθέσιμο για αυτήν τη μέθοδο εγκατάστασης και εξαιρέθηκε: %s</string>
+    <string name="patcher_patches_excluded_for_installer">Δεν διατίθεται για αυτήν τη μέθοδο εγκατάστασης και εξαιρέθηκε: %s</string>
     <string name="patcher_storage_permission_dialog_title">Δεν είναι δυνατή η πρόσβαση στη διαδρομή αποθηκευτικού χώρου</string>
     <string name="patcher_incompatible_patcher_title">Απαιτείται ενημέρωση</string>
-    <string name="patcher_incompatible_patcher_description">Η πηγή &lt;b&gt;%1$s&lt;/b&gt; απαιτεί τον patcher &lt;b&gt;%2$s&lt;/b&gt; ή νεότερο. Ενημερώστε το Morphe για να τον χρησιμοποιήσει</string>
-    <string name="patcher_storage_permission_description_api30">Μία ή περισσότερες επιλογές τροποποιήσεων πηγαίνουν σε διαδρομές που το Morphe δεν μπορεί να διαβάσει. Δώστε άδεια αποθήκευσης και πατήστε το κουμπί, στη συνέχεια η διαδικασία τροποποίησης θα ξεκινήσει αυτόματα</string>
+    <string name="patcher_incompatible_patcher_description">Η πηγή &lt;b&gt;%1$s&lt;/b&gt; απαιτεί το πρόγραμμα τροποποίησης &lt;b&gt;%2$s&lt;/b&gt; ή νεότερο. Ενημερώστε το Morphe για να το χρησιμοποιήσει</string>
+    <string name="patcher_storage_permission_description_api30">Μία ή περισσότερες επιλογές τροποποιήσεων οδηγούν σε διαδρομές που το Morphe δεν μπορεί να διαβάσει. Παραχωρήστε το δικαίωμα πρόσβασης στον αποθηκευτικό χώρο και πατήστε το κουμπί. Η διαδικασία τροποποίησης θα ξεκινήσει αυτόματα</string>
     <string name="patcher_storage_permission_description_legacy">Μία ή περισσότερες επιλογές τροποποιήσεων πηγαίνουν σε διαδρομές που δεν είναι προσβάσιμες. Ενημερώστε τις διαδρομές στις επιλογές τροποποιήσεων και δοκιμάστε ξανά</string>
-    <string name="patcher_storage_permission_grant">Επιτρέψτε την πρόσβαση στον αποθηκευτικό χώρο</string>
-    <string name="patcher_storage_permission_denied_warning">Δεν επιτράπηκε η άδεια αποθήκευσης. Δώστε την άδεια για να χρησιμοποιήσετε αυτήν τη διαδρομή, ή μετακίνησε τα αρχεία στον ιδιωτικό χώρο αποθήκευσης της εφαρμογής</string>
-    <string name="patcher_storage_permission_open_settings">Άνοιγμα ρυθμίσεων αποθήκευσης χώρου</string>
-    <string name="patcher_storage_badge_denied">Δεν επιτράπηκε η άδεια</string>
+    <string name="patcher_storage_permission_grant">Παραχώρηση δικαιώματος αποθήκευσης</string>
+    <string name="patcher_storage_permission_denied_warning">Δεν επιτράπηκε η άδεια πρόσβασης στον αποθηκευτικό χώρο. Δώστε την άδεια για να χρησιμοποιήσετε αυτήν τη διαδρομή ή μετακινήστε τα αρχεία στον ιδιωτικό κατάλογο της εφαρμογής</string>
+    <string name="patcher_storage_permission_open_settings">Άνοιγμα ρυθμίσεων αποθήκευσης</string>
+    <string name="patcher_storage_badge_denied">Δεν επιτράπηκε η πρόσβαση</string>
     <string name="patcher_storage_badge_missing">Δεν βρέθηκε</string>
     <string name="patcher_storage_badge_rejected">Μη χρησιμοποιήσιμο</string>
     <string name="batch_patch_option_paths_skipped">Λείπουν τα αρχεία επιλογών τροποποίησης και θα παραλειφθούν: %1$s</string>
@@ -725,44 +727,44 @@
     <string name="patcher_task_indexing_classes">Ευρετηρίαση κλάσεων</string>
     <string name="patcher_task_compiling_dex">Μεταγλώττιση αρχείων DEX</string>
     <string name="patcher_task_compiling_resources">Μεταγλώττιση πόρων</string>
-    <string name="patcher_task_writing_apk">Γραφή αρχείου APK</string>
+    <string name="patcher_task_writing_apk">Εγγραφή αρχείου APK</string>
     <!-- Battery optimization pre-flight dialog -->
-    <string name="battery_optimization_dialog_title">Προστασία επιδιόρθωσης παρασκηνίου</string>
-    <string name="battery_optimization_dialog_description">Ορισμένες συσκευές ενδέχεται να σταματήσουν το πρόγραμμα επιδιόρθωσης όταν η εφαρμογή ελαχιστοποιηθεί. Επιτρέψτε στο Morphe να εκτελείται χωρίς περιορισμούς μπαταρίας για να διασφαλίσετε ότι η επιδιόρθωση ολοκληρώνεται αξιόπιστα</string>
+    <string name="battery_optimization_dialog_title">Προστασία τροποποίησης παρασκηνίου</string>
+    <string name="battery_optimization_dialog_description">Ορισμένες συσκευές ενδέχεται να σταματήσουν το πρόγραμμα τροποποίησης όταν η εφαρμογή είναι ελαχιστοποιημένη. Επιτρέψτε στο Morphe να εκτελείται χωρίς περιορισμούς μπαταρίας, ώστε να διασφαλίσετε ότι η τροποποίηση θα ολοκληρώνεται αξιόπιστα</string>
     <string name="battery_optimization_not_now">Όχι τώρα</string>
     <!-- Patcher Screen - Patcher Worker -->
     <string name="patcher_notification_title">Τροποποίηση σε εξέλιξη…</string>
-    <string name="patcher_notification_text">Πατήστε για να επιστρέψετε στο πρόγραμμα τροποποίησης</string>
+    <string name="patcher_notification_text">Πατήστε για επιστροφή στο πρόγραμμα τροποποίησης</string>
     <string name="patcher_stop_title">Διακοπή τροποποίησης;</string>
     <string name="patcher_stop_discards">Η πρόοδος μέχρι στιγμής απορρίπτεται και δεν εγκαθίσταται τίποτα</string>
     <!-- Keeps the run going, the way out of a dialog that asks whether to stop it -->
     <string name="patcher_keep_patching">Συνέχεια τροποποίησης</string>
     <!-- Patcher Screen - Patcher Messages -->
-    <string name="patcher_message_1">Μεταμορφώνοντας την εφαρμογή σας σε κάτι καταπληκτικό… 🏆</string>
-    <string name="patcher_message_2">Διδάσκοντας νέα κόλπα σε παλιές εφαρμογές… 🎩</string>
-    <string name="patcher_message_3">Κάνοντας ψηφιακή βελτίωση στην εφαρμογή σας… 🔧</string>
-    <string name="patcher_message_4">Παρασκευάζοντας ψηφιακή μαγεία… ☕</string>
+    <string name="patcher_message_1">Η εφαρμογή σας μεταμορφώνεται σε κάτι απίθανο… 🏆</string>
+    <string name="patcher_message_2">Εκμάθηση νέων κόλπων σε παλιές εφαρμογές… 🎩</string>
+    <string name="patcher_message_3">Εκτέλεση ψηφιακού σέρβις στην εφαρμογή σας… 🔧</string>
+    <string name="patcher_message_4">Παρασκευή ψηφιακής μαγείας… ☕</string>
     <string name="patcher_message_5">Συνιστάται διάλειμμα για καφέ… ☕</string>
-    <string name="patcher_message_6">Κοίτα έξω, ο καιρός είναι ωραίος… 🌤️</string>
-    <string name="patcher_message_7">Ρυθμίζοντας τα 1 και 0… 🤖</string>
+    <string name="patcher_message_6">Κοιτάξτε έξω, έχει καλό καιρό… 🌤️</string>
+    <string name="patcher_message_7">Ρύθμιση των 1 και 0… 🤖</string>
     <string name="patcher_message_8">Ξεμπέρδεμα ψηφιακών σπαγγέτι… 🍝</string>
     <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
-    <string name="patcher_message_9">Διόρθωση σφαλμάτων στην μη τροποποιημένη εφαρμογή… 🪲</string>
+    <string name="patcher_message_9">Διόρθωση σφαλμάτων στη μη τροποποιημένη εφαρμογή… 🪲</string>
     <string name="patcher_message_10">Οι σπουδαίες τροποποιήσεις αξίζουν την αναμονή… ⏳</string>
-    <string name="patcher_message_11">Γυαλίζοντας τα πίξελ μέχρι να λάμψουν… 💎</string>
-    <string name="patcher_message_12">Παρακαλώ παραμείνετε καθιστοί μέχρι ο πιλότος να σβήσει την πινακίδα \"Τροποποίηση σε εξέλιξη\"... 💺✈️</string>
-    <string name="patcher_message_13">Ετοιμάζουμε την τροποποιημένη σας εφαρμογή, ζεστή και φρέσκια... 🍳</string>
+    <string name="patcher_message_11">Γυάλισμα των pixel μέχρι να λάμπουν… 💎</string>
+    <string name="patcher_message_12">Παραμείνετε στις θέσεις σας μέχρι ο κυβερνήτης να σβήσει την ένδειξη «Τροποποίηση σε εξέλιξη»… 💺✈️</string>
+    <string name="patcher_message_13">Προετοιμασία εφαρμογής, με φρέσκες και λαχταριστές τροποποιήσεις… 🍳</string>
     <!-- "bytecode" can be translated from "the app code" -->
-    <string name="patcher_message_14">Διαπραγματεύοντας ευγενικά με το bytecode… 🤝</string>
+    <string name="patcher_message_14">Ευγενείς διαπραγματεύσεις με τον κώδικα… 🤝</string>
     <!-- Space flight communications callout. -->
-    <string name="patcher_message_15">Όλα τα συστήματα είναι λειτουργικά... η τροχιά τροποποίησης είναι σταθερή... 🚀</string>
-    <string name="patcher_message_16">Εξάγοντας επιπλέον ενέργεια, σαν χυμό από ψηφιακό λεμόνι... 🍋</string>
-    <string name="patcher_message_17">Ενθαρρύνοντας την εφαρμογή να αποδεχτεί τον νέο, καλύτερο εαυτό της... 🌱</string>
+    <string name="patcher_message_15">Όλα τα συστήματα είναι λειτουργικά… σταθερή τροχιά τροποποίησης… 🚀</string>
+    <string name="patcher_message_16">Στύψιμο και της τελευταίας σταγόνας ισχύος, σαν χυμό από ψηφιακά λεμόνια… 🍋</string>
+    <string name="patcher_message_17">Ενδυνάμωση της εφαρμογής για να αποδεχτεί τον νέο, καλύτερο εαυτό της… 🌱</string>
     <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
     <string name="patcher_message_18">Αλλάζοντας την υπέρθεση της εφαρμογής από μη τροποποιημένη σε τροποποιημένη... 📦⚛️</string>
     <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
-    <string name="patcher_message_19">Η εφαρμογή σας έχει πυρετό, και η μόνη συνταγή είναι περισσότερες τροποποιήσεις... 🩺🔔</string>
-    <string name="patcher_message_20">Αφαίρεση ανοησιών. Παρακαλούμε περιμένετε… 🗑️</string>
+    <string name="patcher_message_19">Η εφαρμογή σας έχει πυρετό και το μόνο φάρμακο είναι περισσότερες τροποποιήσεις… 🩺🔔</string>
+    <string name="patcher_message_20">Αφαίρεση περιττών στοιχείων. Περιμένετε… 🗑️</string>
     <!-- Expert patcher Screen -->
     <string name="patching_app">Τροποποίηση εφαρμογής</string>
     <string name="memory_usage">Χρήση μνήμης</string>
@@ -770,20 +772,20 @@
     <string name="storage_io_usage">I/O αποθήκευσης</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Εφαρμογή τροποποιήσεων</string>
-    <string name="failed_to_execute_patch">Απέτυχε η εφαρμογή του %s</string>
+    <string name="failed_to_execute_patch">Αποτυχία εφαρμογής του %s</string>
     <string name="patched_app_save_failed_toast">Αποτυχία αποθήκευσης της τροποποιημένης εφαρμογής</string>
-    <string name="plugin_activity_dialog_body">Απαιτείται αλληλεπίδραση χρήστη για να συνεχίσετε με αυτό το πρόσθετο.</string>
-    <string name="patcher_process_killed_message">Το σύστημα σταμάτησε τον patcher πριν ολοκληρωθεί, συνήθως για να ελευθερώσει μνήμη. Κλείστε άλλες εφαρμογές και δοκιμάστε ξανά</string>
+    <string name="plugin_activity_dialog_body">Απαιτείται αλληλεπίδραση με τον χρήστη για να προχωρήσει η διαδικασία με αυτό το πρόσθετο</string>
+    <string name="patcher_process_killed_message">Το σύστημα διέκοψε το πρόγραμμα τροποποίησης πριν τελειώσει, το οποίο γίνεται συνήθως για απελευθέρωση μνήμης. Κλείστε άλλες εφαρμογές και δοκιμάστε ξανά</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
     <string name="patcher_interrupted_message">Το Morphe έκλεισε πριν ολοκληρωθεί η τροποποίηση. Δοκιμάστε ξανά</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
-    <string name="patcher_process_crashed_message">Ο τροποποιητής κατέρρευσε πριν ολοκληρωθεί. Εάν συμβεί ξανά, απενεργοποιήστε το %1$s και αναφέρετε το πρόβλημα με το αρχείο καταγραφής</string>
+    <string name="patcher_process_crashed_message">Το πρόγραμμα τροποποίησης κατέρρευσε πριν τελειώσει. Εάν αυτό συμβεί ξανά, απενεργοποιήστε την επιλογή %1$s και αναφέρετε το πρόβλημα με το αρχείο καταγραφής</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
-    <string name="patcher_out_of_memory_message">Ο patcher εξάντλησε τη μνήμη με σωρό μνήμης %1$s MB. Αυτή η εφαρμογή είναι πολύ μεγάλη για τις επιλεγμένες τροποποιήσεις. Δοκιμάστε να τροποποιήσετε με λιγότερες πηγές τροποποιήσεων ή επιλέξτε λιγότερες τροποποιήσεις</string>
+    <string name="patcher_out_of_memory_message">Το πρόγραμμα τροποποίησης εξάντλησε τη μνήμη με έναν σωρό μνήμης %1$s MB. Αυτή η εφαρμογή είναι πολύ μεγάλη για τις επιλεγμένες τροποποιήσεις. Δοκιμάστε να τροποποιήσετε με λιγότερες πηγές ή επιλέξτε λιγότερες τροποποιήσεις</string>
     <string name="install_app_success">Επιτυχής εγκατάσταση</string>
-    <string name="install_app_fail">Απέτυχε η εγκατάσταση της εφαρμογής: %s</string>
+    <string name="install_app_fail">Αποτυχία εγκατάστασης εφαρμογής: %s</string>
     <string name="install_ignore_signature">Εγκατάσταση ούτως ή άλλως</string>
-    <string name="install_ignore_signature_description">Διατηρεί τα δεδομένα της εφαρμογής, αλλά λειτουργεί μόνο εάν μια ενότητα root απενεργοποιήσει την επαλήθευση υπογραφής του Android</string>
+    <string name="install_ignore_signature_description">Διατηρεί τα δεδομένα της εφαρμογής, αλλά λειτουργεί μόνο αν μια μονάδα root απενεργοποιήσει την επαλήθευση υπογραφής του Android</string>
     <string name="uninstall_app_fail">Αποτυχία απεγκατάστασης της εφαρμογής: %s</string>
     <string name="uninstall_app_unverified">Παρέμεινε στη θέση του: Η Morphe δεν μπόρεσε να επαληθεύσει ότι η εγκατεστημένη εφαρμογή είναι η έκδοση που επιδιόρθωσε</string>
     <string name="launch_app_unverified">Η Morphe δεν μπόρεσε να επαληθεύσει ότι η εγκατεστημένη εφαρμογή είναι η έκδοση που επιδιόρθωσε</string>
@@ -817,24 +819,24 @@
     <string name="mini_game_lives">Ζωές</string>
     <string name="mini_game_flags">Σημαίες</string>
     <string name="mini_game_2048_picker_subtitle">Σύρετε τα πλακίδια για να τα συγχωνεύσετε</string>
-    <string name="mini_game_flappy_picker_subtitle">Πατήστε για να πετάξετε ανάμεσα από τους σωλήνες</string>
+    <string name="mini_game_flappy_picker_subtitle">Πατήστε για να πετάξετε ανάμεσα στους σωλήνες</string>
     <string name="mini_game_flappy_tap_to_start">Πατήστε για να πετάξετε</string>
     <string name="mini_game_snake_picker_subtitle">Φάτε φαγητό, μην χτυπήσετε τον εαυτό σας</string>
     <string name="mini_game_snake_swipe_to_start">Σύρετε για να ξεκινήσετε</string>
     <string name="mini_game_dino_picker_subtitle">Πατήστε για να πηδήξετε πάνω από τους κάκτους</string>
     <string name="mini_game_dino_tap_to_start">Πατήστε για να τρέξετε</string>
-    <string name="mini_game_blocks_picker_subtitle">Ταίριαξε τα σχήματα, καθάρισε τις γραμμές</string>
-    <string name="mini_game_blocks_tap_to_start">Πατήστε για περιστροφή, σύρετε για μετακίνηση, σύρετε προς τα κάτω για να αφήσετε</string>
+    <string name="mini_game_blocks_picker_subtitle">Ταιριάξτε τα σχήματα, καθαρίστε τις γραμμές</string>
+    <string name="mini_game_blocks_tap_to_start">Πατήστε για περιστροφή, σύρετε για μετακίνηση, σύρετε προς τα κάτω για απόθεση</string>
     <string name="mini_game_bricks_picker_subtitle">Χτύπα την μπάλα, καθάρισε τον τοίχο</string>
-    <string name="mini_game_bricks_tap_to_start">Σύρε για να στοχεύσεις, πάτησε για να εκτοξεύσεις</string>
+    <string name="mini_game_bricks_tap_to_start">Σύρετε για στόχευση, πατήστε για εκτόξευση</string>
     <string name="mini_game_miner_picker_subtitle">Πατήστε για άνοιγμα, κρατήστε για σήμανση</string>
-    <string name="mini_game_pairs_picker_subtitle">Αναποδογυρίστε τις κάρτες, βρείτε το ζευγάρι</string>
+    <string name="mini_game_pairs_picker_subtitle">Αναποδογυρίστε τις κάρτες, βρείτε τα ζευγάρια</string>
     <!-- Settings -->
     <string name="appearance">Εμφάνιση</string>
     <string name="system">Σύστημα</string>
     <!-- Settings - Appearance Tab - Background animation -->
-    <string name="settings_appearance_background">Κινούμενο σχέδιο ταπετσαρίας</string>
-    <string name="settings_appearance_background_description">Το animation που αναπαράγεται πίσω από τις οθόνες της εφαρμογής</string>
+    <string name="settings_appearance_background">Εφέ κίνησης ταπετσαρίας</string>
+    <string name="settings_appearance_background_description">Το εφέ κίνησης πίσω από τις οθόνες της εφαρμογής</string>
     <string name="settings_appearance_background_circles">Κύκλοι</string>
     <string name="settings_appearance_background_rings">Δακτύλιοι</string>
     <string name="settings_appearance_background_mesh">Πλέγμα</string>
@@ -852,13 +854,13 @@
     <string name="settings_appearance_background_random_interval_daily">Καθημερινά</string>
     <string name="settings_appearance_background_random_interval_3days">Κάθε 3 ημέρες</string>
     <string name="settings_appearance_parallax_effect">Εφέ παράλλαξης</string>
-    <string name="settings_appearance_parallax_effect_description">Ομαλή μετατόπιση φόντου όταν αλλάξει κλίση η συσκευή</string>
+    <string name="settings_appearance_parallax_effect_description">Ομαλή μετατόπιση φόντου όταν αλλάζει κλίση η συσκευή</string>
     <string name="settings_appearance_seasonal_themes">Εποχιακά θέματα</string>
     <string name="settings_appearance_seasonal_themes_description">Γιορτινά φόντα και χαιρετισμοί στις γιορτές</string>
     <!-- %1$s is a holiday background name, such as Halloween. %2$s is a date, such as November 1 -->
-    <string name="settings_appearance_seasonal_background_notice">Το φόντο %1$s είναι ενεργό έως τις %2$s όσο τα εποχιακά θέματα είναι ενεργά</string>
+    <string name="settings_appearance_seasonal_background_notice">Το φόντο «%1$s» είναι ενεργό έως τις %2$s όσο τα εποχιακά θέματα είναι ενεργά</string>
     <!-- Settings - Appearance Tab - Theme -->
-    <string name="settings_appearance_display">Οθόνη</string>
+    <string name="settings_appearance_display">Προβολή</string>
     <string name="settings_appearance_effects">Εφέ</string>
     <string name="settings_appearance_theme">Θέμα</string>
     <string name="settings_appearance_theme_mode">Λειτουργία θέματος</string>
@@ -867,14 +869,14 @@
     <string name="settings_appearance_dark">Σκοτεινό</string>
     <string name="settings_appearance_dynamic">Material You</string>
     <string name="settings_appearance_monochrome">Μονόχρωμο</string>
-    <string name="settings_appearance_color_style">Στυλ χρώματος</string>
+    <string name="settings_appearance_color_style">Στιλ χρώματος</string>
     <string name="settings_appearance_accent_color">Χρώμα έμφασης</string>
-    <string name="settings_appearance_pure_black">Αληθινό μαύρο</string>
-    <string name="settings_appearance_pure_black_description">Χρησιμοποιεί αληθινά μαύρα φόντα</string>
+    <string name="settings_appearance_pure_black">Απόλυτο μαύρο</string>
+    <string name="settings_appearance_pure_black_description">Χρησιμοποιεί απόλυτα μαύρο φόντο</string>
     <string name="settings_appearance_color_accents">Χρώματα εφαρμογών και πηγών</string>
     <string name="settings_appearance_color_accents_description">Χρησιμοποιεί τα χρώματα κάθε εφαρμογής και πηγής αντί για το χρώμα έμφασης</string>
     <string name="settings_appearance_outlines">Περιγράμματα</string>
-    <string name="settings_appearance_outlines_description">Σχεδιάζει ένα λεπτό περίγραμμα γύρω από κάρτες, πάνελ και κουμπιά</string>
+    <string name="settings_appearance_outlines_description">Σχεδιάζει ένα λεπτό περίγραμμα γύρω από κάρτες, τους πίνακες και τα κουμπιά</string>
     <string name="settings_appearance_blur">Θάμπωμα</string>
     <string name="settings_appearance_blur_description">Θολώνει το περιεχόμενο που κυλά κάτω από τις κεφαλίδες, τις μπάρες και τα παράθυρα</string>
     <!-- Settings - Appearance Tab - Language Selector -->
@@ -883,39 +885,39 @@
     <string name="settings_appearance_translate">Βοηθήστε στη μετάφραση του Morphe</string>
     <string name="settings_appearance_translations_info_title">Οι μεταφράσεις για ορισμένες γλώσσες μπορεί να λείπουν ή να μην είναι ολοκληρωμένες</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
-    <string name="settings_appearance_ui_scale">Κλίμακα διεπαφής</string>
+    <string name="settings_appearance_ui_scale">Κλίμακα γραφικού περιβάλλοντος</string>
     <!-- Settings - Appearance Tab - Screens Section -->
     <string name="settings_appearance_home_screen">Αρχική οθόνη</string>
     <string name="settings_appearance_screens">Οθόνες</string>
     <string name="settings_appearance_greeting_phrases">Φράσεις υποδοχής</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Εμφανίζει ένα μήνυμα χαιρετισμού</string>
-    <string name="settings_appearance_repatch_notice">Ειδοποίηση επανάληψης τροποποιήσεων</string>
-    <string name="settings_appearance_repatch_notice_description">Εμφανίζει ένα banner όταν οι διορθωμένες εφαρμογές μπορούν να ενημερωθούν</string>
+    <string name="settings_appearance_repatch_notice">Ειδοποίηση νέων τροποποιήσεων</string>
+    <string name="settings_appearance_repatch_notice_description">Εμφανίζει ένα μήνυμα όταν υπάρχουν ενημερώσεις για τροποποιημένες εφαρμογές</string>
     <string name="settings_appearance_more_apps_card">Κάρτα περισσότερων εφαρμογών</string>
-    <string name="settings_appearance_more_apps_card_description">Εμφανίζει μια κάρτα κάτω από τις εφαρμογές που οδηγεί σε κοινοτικά διορθώματα</string>
-    <string name="settings_appearance_games_button">Κουμπί \"Παιχνίδια\"</string>
-    <string name="settings_appearance_games_button_description">Εμφανίζει ένα κουμπί για τα μίνι παιχνίδια κατά την εφαρμογή διορθώσεων και στο αποτέλεσμα</string>
+    <string name="settings_appearance_more_apps_card_description">Εμφανίζει μια κάρτα κάτω από τις εφαρμογές, η οποία οδηγεί σε τροποποιήσεις από την κοινότητα</string>
+    <string name="settings_appearance_games_button">Κουμπί παιχνιδιών</string>
+    <string name="settings_appearance_games_button_description">Εμφανίζει ένα κουμπί για τα μίνι παιχνίδια κατά την τροποποίηση, καθώς και στο αποτέλεσμα</string>
     <string name="settings_appearance_app_card_colors">Χρώματα καρτών</string>
     <string name="settings_appearance_app_card_colors_default">Προεπιλογή</string>
     <string name="settings_appearance_app_card_colors_default_description">Δώστε σε κάθε εφαρμογή και πηγή το δικό της χρώμα</string>
-    <string name="settings_appearance_app_card_colors_accent">Απόχρωση</string>
+    <string name="settings_appearance_app_card_colors_accent">Έμφαση</string>
     <string name="settings_appearance_app_card_colors_accent_description">Χρήση του χρώματος έμφασης της εφαρμογής για τις κάρτες εφαρμογών και πηγών</string>
     <string name="settings_appearance_app_card_colors_gradient">Διαβάθμιση</string>
-    <string name="settings_appearance_app_card_colors_gradient_description">Χρήση ενός προσαρμοσμένου κλίματος χρωμάτων για τις κάρτες εφαρμογών, με συγχώνευση σε ένα χρώμα για τις κάρτες πηγών</string>
-    <string name="settings_appearance_app_card_colors_solid">Μονόχρωμο</string>
+    <string name="settings_appearance_app_card_colors_gradient_description">Χρήση μιας προσαρμοσμένης διαβάθμισης χρωμάτων για τις κάρτες εφαρμογών, με συγχώνευση σε ένα χρώμα για τις κάρτες πηγών</string>
+    <string name="settings_appearance_app_card_colors_solid">Αμιγές</string>
     <string name="settings_appearance_app_card_colors_solid_description">Χρήση ενός προσαρμοσμένου χρώματος για τις κάρτες εφαρμογών και πηγών</string>
     <string name="settings_appearance_app_card_colors_start">Αρχικό χρώμα</string>
     <string name="settings_appearance_app_card_colors_middle">Μεσαίο χρώμα</string>
     <string name="settings_appearance_app_card_colors_end">Τελικό χρώμα</string>
-    <string name="settings_appearance_app_card_colors_solid_color">Μονόχρωμο χρώμα</string>
-    <string name="settings_appearance_app_card_colors_bundle">Χρώματα θέματος εφαρμογής</string>
+    <string name="settings_appearance_app_card_colors_solid_color">Αμιγές χρώμα</string>
+    <string name="settings_appearance_app_card_colors_bundle">Συνοδευτικά χρώματα εφαρμογών</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Χρήση του χρώματος της κάθε εφαρμογής ή πηγής εδώ, με αυτόματη σκίαση για προσαρμογή</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Εικονίδιο εφαρμογής</string>
-    <string name="settings_appearance_app_icon_selector_description">Πώς φαίνεται το Morphe στην αρχική οθόνη και στο συρτάρι εφαρμογών</string>
+    <string name="settings_appearance_app_icon_selector_description">Τρόπος εμφάνισης του Morphe στην αρχική οθόνη και στο συρτάρι εφαρμογών</string>
     <string name="settings_appearance_app_icon_default">Προεπιλογή</string>
     <string name="settings_appearance_app_icon_light_2">Ουρανός</string>
-    <string name="settings_appearance_app_icon_light_3">Δύση ηλίου </string>
+    <string name="settings_appearance_app_icon_light_3">Ηλιοβασίλεμα</string>
     <string name="settings_appearance_app_icon_light_4">Λεβάντα</string>
     <string name="settings_appearance_app_icon_light_5">Παγετώνας</string>
     <string name="settings_appearance_app_icon_light_6">Ομίχλη</string>
@@ -934,107 +936,107 @@
     <string name="settings_appearance_app_icon_mark_color">Χρώμα</string>
     <string name="settings_appearance_app_icon_mark_white">Λευκό</string>
     <string name="settings_appearance_app_icon_mark_black">Μαύρο</string>
-    <string name="settings_appearance_app_icon_change_dialog_title">Αλλαγή εικονιδίου της εφαρμογής;</string>
+    <string name="settings_appearance_app_icon_change_dialog_title">Αλλαγή εικονιδίου εφαρμογής;</string>
     <!-- %s is the name of the icon picked -->
     <string name="settings_appearance_app_icon_change_restarts">Το Morphe επανεκκινείται για να αλλάξει σε &lt;b&gt;%s&lt;/b&gt;</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="settings_appearance_app_icon_change_dialog_confirm">Αλλαγή εικονιδίου</string>
     <!-- Settings - Advanced Tab - Updates Section -->
-    <string name="settings_advanced_updates_manager_prereleases">Ενημερώσεις προ-έκδοσης</string>
+    <string name="settings_advanced_updates_manager_prereleases">Πρώιμες ενημερώσεις</string>
     <!-- "Morphe" here is the app itself, not the patches. Do not translate this as pre-release patches -->
-    <string name="settings_advanced_updates_manager_prereleases_description">Πρόωρη πρόσβαση σε νέες εκδόσεις του Morphe</string>
-    <string name="settings_advanced_updates_prerelease_warning_title">Ενεργοποίηση ενημερώσεων προ-έκδοσης;</string>
+    <string name="settings_advanced_updates_manager_prereleases_description">Πρώιμη πρόσβαση σε νέες εκδόσεις του Morphe</string>
+    <string name="settings_advanced_updates_prerelease_warning_title">Ενεργοποίηση πρώιμων ενημερώσεων;</string>
     <!-- Shown before pre-release updates are turned on for the app itself. Patches have their own toggle in each patch source -->
-    <string name="settings_advanced_updates_prerelease_warning_message">"Οι εκδόσεις προ-έκδοσης του Morphe είναι ακόμη υπό ανάπτυξη και μπορεί να είναι ασταθείς.
+    <string name="settings_advanced_updates_prerelease_warning_message">"Οι πρώιμες εκδόσεις του Morphe είναι ακόμη υπό ανάπτυξη και μπορεί να είναι ασταθείς.
 
-Οι επιδιορθώσεις δεν επηρεάζονται: ενεργοποιήστε τις επιδιορθώσεις προ-έκδοσης για κάθε πηγή στη λίστα πηγών επιδιορθώσεων"</string>
+Οι τροποποιήσεις δεν επηρεάζονται: ενεργοποιήστε τις πρώιμες τροποποιήσεις για κάθε πηγή στη λίστα πηγών τροποποιήσεων"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Αυτόματες ενημερώσεις</string>
-    <string name="settings_auto_updates_description">Τι κάνει το Morphe σχετικά με τις ενημερώσεις όταν ανοίγει. Μια σύρση προς τα κάτω για ανανέωση ελέγχει πάντα</string>
-    <string name="settings_auto_updates_download">Λήψη αυτόματα</string>
-    <string name="settings_auto_updates_download_description">Ελέγχει για ενημερώσεις όταν ανοίγει το Morphe και ληφθεί ενημερώσεις patch σε οποιοδήποτε δίκτυο</string>
+    <string name="settings_auto_updates_description">Ο τρόπος με τον οποίο ενεργεί το Morphe, όσον αφορά τις ενημερώσεις, όταν ανοίγει. Μπορείτε πάντα να κάνετε έλεγχο με τράβηγμα προς τα κάτω</string>
+    <string name="settings_auto_updates_download">Αυτόματη λήψη</string>
+    <string name="settings_auto_updates_download_description">Έλεγχος για ενημερώσεις κατά το άνοιγμα του Morphe και λήψη ενημερώσεων τροποποιήσεων σε οποιοδήποτε δίκτυο</string>
     <string name="settings_auto_updates_wifi_only">Λήψη μόνο μέσω Wi-Fi</string>
-    <string name="settings_auto_updates_wifi_only_description">Σε δεδομένα κινητής τηλεφωνίας, ελέγχει και εμφανίζει μόνο τα διαθέσιμα</string>
+    <string name="settings_auto_updates_wifi_only_description">Με δεδομένα κινητής, ελέγχει και απλώς εμφανίζει ό,τι είναι διαθέσιμο</string>
     <string name="settings_auto_updates_check_only">Μόνο έλεγχος</string>
-    <string name="settings_auto_updates_check_only_description">Εμφανίζει τις διαθέσιμες ενημερώσεις και τις κατεβάζει μόλις πατήσετε</string>
-    <string name="settings_auto_updates_off">Μη συναντήστε έλεγχο</string>
+    <string name="settings_auto_updates_check_only_description">Εμφανίζει τις διαθέσιμες ενημερώσεις και κάνει λήψη τους μόλις τις πατήσετε</string>
+    <string name="settings_auto_updates_off">Χωρίς έλεγχο</string>
     <string name="settings_auto_updates_off_description">Ελέγχει μόνο όταν σέρνετε προς τα κάτω για ανανέωση</string>
     <string name="settings_advanced_updates_background_notifications">Ειδοποιήσεις ενημερώσεων παρασκηνίου</string>
     <string name="settings_advanced_updates_background_notifications_description">Περιοδικός έλεγχος για ενημερώσεις στο παρασκήνιο και ειδοποίηση όταν υπάρχουν διαθέσιμες</string>
     <string name="settings_advanced_updates_background_notifications_description_fcm">Λάβετε άμεσες ειδοποιήσεις push για νέες εκδόσεις, ακόμα και όταν η εφαρμογή είναι κλειστή</string>
     <string name="settings_system_notifications_categories">Κατηγορίες ειδοποιήσεων</string>
-    <string name="settings_system_notifications_categories_description">Επιλέξτε στις ρυθμίσεις του συστήματος ποιες ενημερώσεις σας ειδοποιούν</string>
+    <string name="settings_system_notifications_categories_description">Επιλέξτε στις ρυθμίσεις συστήματος για ποιες ενημερώσεις θέλετε να λαμβάνετε ειδοποιήσεις</string>
     <string name="settings_advanced_update_interval">Συχνότητα ελέγχου</string>
     <string name="settings_advanced_update_interval_hourly">Ανά ώρα</string>
     <string name="settings_advanced_update_interval_daily">Ημερησίως</string>
     <string name="settings_advanced_update_interval_weekly">Εβδομαδιαία</string>
     <string name="settings_advanced_update_interval_monthly">Μηνιαία</string>
     <string name="settings_advanced_update_interval_battery_warning">Οι έλεγχοι στο παρασκήνιο ενδέχεται να μην εκτελούνται αξιόπιστα σε συσκευές που περιορίζουν τις εφαρμογές παρασκηνίου, όπως Xiaomi, Huawei, Samsung και OnePlus</string>
-    <string name="settings_advanced_external_batch_patch">Επιτρέψτε εξωτερικούς ενεργοποιητές</string>
-    <string name="settings_advanced_external_batch_patch_description">Επιτρέπει σε αυτοματοποιημένες εφαρμογές να ξεκινούν μαζική διόρθωση</string>
+    <string name="settings_advanced_external_batch_patch">Να επιτρέπονται εξωτερικά εναύσματα</string>
+    <string name="settings_advanced_external_batch_patch_description">Επιτρέπει σε εφαρμογές αυτοματοποίησης να ξεκινούν μαζική τροποποίηση</string>
     <string name="external_batch_patch_title">Έναρξη ομαδικής διόρθωσης;</string>
-    <string name="external_batch_patch_description">Το %s θέλει να κάνει το Morphe να διορθώσει και να εγκαταστήσει εφαρμογές</string>
-    <string name="external_batch_patch_trust_caller">Να επιτρέπεται πάντα αυτήν την εφαρμογή</string>
+    <string name="external_batch_patch_description">Το %s ζητά από το Morphe να τροποποιεί και να εγκαθιστά εφαρμογές</string>
+    <string name="external_batch_patch_trust_caller">Να επιτρέπεται πάντα σε αυτήν την εφαρμογή</string>
     <string name="external_batch_patch_unknown_caller">Μια άγνωστη εφαρμογή</string>
     <!-- Notification content -->
-    <string name="notification_bundle_update_title">Νέες τροποποιήσεις διαθέσιμες</string>
-    <string name="notification_update_text">Η έκδοση %s είναι έτοιμη για λήψη</string>
-    <string name="notification_bundle_update_text_unversioned">Πατήστε για να ανοίξετε το Morphe και να ενημερώσετε</string>
+    <string name="notification_bundle_update_title">Διατίθενται νέες τροποποιήσεις</string>
+    <string name="notification_update_text">Η έκδοση %s είναι έτοιμη προς λήψη</string>
+    <string name="notification_bundle_update_text_unversioned">Πατήστε για άνοιγμα του Morphe και ενημέρωση</string>
     <string name="notification_permission_dialog_title">Να επιτρέπονται ειδοποιήσεις</string>
-    <string name="notification_permission_dialog_description">Το Morphe χρειάζεται άδεια ειδοποιήσεων για να σας ειδοποιεί όταν είναι διαθέσιμες ενημερώσεις στο παρασκήνιο</string>
-    <string name="notification_post_patch_dialog_title">Θα θέλατε να ειδοποιηθείτε όταν υπάρξουν διαθέσιμες ενημερώσεις;</string>
+    <string name="notification_permission_dialog_description">Το Morphe χρειάζεται την άδειά σας για να σας ειδοποιεί όταν διατίθενται ενημερώσεις στο παρασκήνιο</string>
+    <string name="notification_post_patch_dialog_title">Θα θέλατε να ειδοποιείστε όταν υπάρχουν διαθέσιμες ενημερώσεις;</string>
     <string name="notification_channel_manager_updates">Ενημερώσεις Morphe</string>
     <string name="notification_channel_manager_updates_description">Ειδοποιήσεις για νέες εκδόσεις του Morphe</string>
-    <string name="notification_channel_patch_updates">Ενημερώσεις επιδιόρθωσης</string>
-    <string name="notification_channel_patch_updates_description">Ειδοποιήσεις για νέες εκδόσεις επιδιόρθωσης</string>
-    <string name="notification_channel_patcher_description">Εμφανίζεται όταν το Morphe ενημερώνει μια εφαρμογή στο παρασκήνιο</string>
+    <string name="notification_channel_patch_updates">Ενημερώσεις τροποποιήσεων</string>
+    <string name="notification_channel_patch_updates_description">Ειδοποιήσεις για νέες εκδόσεις τροποποιήσεων</string>
+    <string name="notification_channel_patcher_description">Εμφανίζεται όταν το Morphe τροποποιεί μια εφαρμογή στο παρασκήνιο</string>
     <string name="notification_channel_patching_results">Αποτελέσματα τροποποίησης</string>
     <string name="notification_channel_patching_results_description">Όταν η τροποποίηση ολοκληρωθεί ή μια εγκατάσταση σας περιμένει ενώ το Morphe βρίσκεται στο παρασκήνιο</string>
     <string name="notification_channel_mounted_apps">Προσαρτημένες εφαρμογές</string>
-    <string name="notification_channel_mounted_apps_description">Όταν μια άλλη έκδοση αντικατέστησε μια προσαρτημένη εφαρμογή και το patch της δεν εφαρμόζεται πλέον</string>
-    <string name="notification_mount_replaced_title">%1$s δεν είναι πλέον επιδιορθωμένο</string>
-    <string name="notification_mount_replaced_text">v%1$s αντικατέστησε την επιδιορθωμένη v%2$s. Ανοίξτε το Morphe για να την επαναφέρετε</string>
+    <string name="notification_channel_mounted_apps_description">Όταν μια άλλη έκδοση αντικατέστησε μια προσαρτημένη εφαρμογή και η τροποποίησή της δεν ισχύει πλέον</string>
+    <string name="notification_mount_replaced_title">Το %1$s δεν είναι πλέον τροποποιημένο</string>
+    <string name="notification_mount_replaced_text">Η έκδοση %1$s αντικατέστησε την τροποποιημένη έκδοση %2$s. Ανοίξτε το Morphe για να την επαναφέρετε</string>
     <!-- Settings - Advanced Tab - Expert settings Section -->
     <string name="settings_advanced_expert_mode">Εξειδικευμένη λειτουργία</string>
-    <string name="settings_advanced_expert_mode_description">Ξεκλειδώνει ρυθμίσεις προχωρημένης διόρθωσης και επιλογές patch</string>
-    <string name="settings_advanced_expert_mode_dialog_title">Ενεργοποίηση της λειτουργίας εξειδικευμένου χρήστη;</string>
-    <string name="settings_advanced_expert_mode_dialog_message">Η λειτουργία εξειδικευμένου χρήστη δίνει περισσότερο έλεγχο για την εφαρμογή των τροποποιήσεων, αλλά η λάθος ρύθμιση στη λειτουργία αυτή μπορεί να προκαλέσει τη δυσλειτουργικότητα της εφαρμογής</string>
+    <string name="settings_advanced_expert_mode_description">Ξεκλειδώνει σύνθετες ρυθμίσεις και επιλογές τροποποίησης</string>
+    <string name="settings_advanced_expert_mode_dialog_title">Ενεργοποίηση εξειδικευμένης λειτουργίας;</string>
+    <string name="settings_advanced_expert_mode_dialog_message">Η εξειδικευμένη λειτουργία δίνει περισσότερο έλεγχο όσον αφορά τον τρόπο εφαρμογής των τροποποιήσεων, αλλά τυχόν εσφαλμένες ρυθμίσεις στη λειτουργία αυτή μπορεί να οδηγήσουν σε μη λειτουργικές εφαρμογές</string>
     <string name="settings_advanced_strip_unused_libs">Βελτιστοποίηση για αρχιτεκτονική συσκευής</string>
-    <string name="settings_advanced_strip_unused_libs_description">Αφαιρεί μη χρησιμοποιημένες native βιβλιοθήκες και APK splits από patched εφαρμογές και αποθηκευμένα αρχικά αρχεία</string>
+    <string name="settings_advanced_strip_unused_libs_description">Αφαιρεί περιττές εγγενείς βιβλιοθήκες και APK split από τις τροποποιημένες εφαρμογές και τα αποθηκευμένα αρχικά αρχεία</string>
     <!-- Settings - Advanced Tab - GitHub PAT Settings -->
-    <string name="settings_advanced_github_pat_summary">Ξεκλειδώνει τις πηγές αιτήσεων ενσωμάτωσης και τα ιδιωτικά αποθετήρια</string>
-    <string name="settings_advanced_github_pat_description">Για αιτήσεις ενσωμάτωσης, ιδιωτικά αποθετήρια και μεγαλύτερο όριο ρυθμού GitHub</string>
-    <string name="settings_advanced_github_pat_configured">Διαμορφωμένο κλειδί</string>
+    <string name="settings_advanced_github_pat_summary">Ξεκλειδώνει τις πηγές αιτημάτων ενσωμάτωσης και τα ιδιωτικά αποθετήρια</string>
+    <string name="settings_advanced_github_pat_description">Για αιτήματα ενσωμάτωσης, ιδιωτικά αποθετήρια και μεγαλύτερο όριο ρυθμού για το GitHub</string>
+    <string name="settings_advanced_github_pat_configured">Διαμορφωμένο διακριτικό</string>
     <string name="settings_advanced_github_pat_create">Δημιουργήστε ένα διακριτικό στο GitHub</string>
     <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">Ανοίγει το GitHub με την εμβέλεια %s ήδη επιλεγμένη</string>
-    <string name="settings_advanced_github_pat_checking">Έλεγχος με GitHub…</string>
+    <string name="settings_advanced_github_pat_create_description">Ανοίγει το GitHub με την ενότητα «%s» ήδη επιλεγμένη</string>
+    <string name="settings_advanced_github_pat_checking">Διασταύρωση με το GitHub…</string>
     <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">Συνδεδεμένο στο GitHub ως %s</string>
-    <string name="settings_advanced_github_pat_rejected">Το GitHub απέρριψε αυτό το διακριτικό. Μπορεί να έχει λήξει ή να έχει ανακληθεί</string>
-    <string name="settings_advanced_github_pat_unreachable">Αδυναμία επικοινωνίας με GitHub για έλεγχο αυτού του διακριτικού</string>
+    <string name="settings_advanced_github_pat_account">Έχετε συνδεθεί στο GitHub ως %s</string>
+    <string name="settings_advanced_github_pat_rejected">Το GitHub απέρριψε αυτό το διακριτικό. Μπορεί να έχει λήξει ή ανακληθεί</string>
+    <string name="settings_advanced_github_pat_unreachable">Δεν ήταν δυνατή η επικοινωνία με το GitHub για τον έλεγχο αυτού του διακριτικού</string>
     <string name="settings_advanced_github_pat_export_include_label">Συμπερίληψη στις ρυθμίσεις εξαγωγής</string>
     <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
     <string name="settings_advanced_github_pat_export_include_supporting">Προσθέτει αυτό το PAT στις εξαγόμενες ρυθμίσεις του Morphe</string>
     <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">Δεν πρέπει να μοιράζεστε το PAT. Εάν το συμπεριλάβετε στις εξαγόμενες ρυθμίσεις, διατηρήστε το αρχείο ιδιωτικό διότι περιέχει το κλειδί</string>
+    <string name="settings_advanced_github_pat_export_warning">Δεν πρέπει να μοιράζεστε το PAT σας. Εάν το συμπεριλάβετε στις εξαγόμενες ρυθμίσεις, διατηρήστε το αρχείο ιδιωτικό διότι περιέχει το διακριτικό</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Επιλογές τροποποιήσεων</string>
-    <string name="settings_advanced_patch_options_restart_message">Η αλλαγή στις ρυθμίσεις των τροποποιήσεων απαιτεί την τροποποίηση της εφαρμογής ξανά για να εφαρμοστούν</string>
-    <string name="settings_advanced_patch_options_expert_mode_notice">Στη λειτουργία εξειδικευμένου χρήστη οι ρυθμίσεις των τροποποιήσεων θα είναι διαθέσιμες κατά τη διάρκεια της τροποποίησης</string>
+    <string name="settings_advanced_patch_options_restart_message">Εφόσον αλλάξετε τις επιλογές τροποποίησης, απαιτείται εκ νέου τροποποίηση της εφαρμογής για να τεθούν σε ισχύ</string>
+    <string name="settings_advanced_patch_options_expert_mode_notice">Στην εξειδικευμένη λειτουργία, οι επιλογές τροποποιήσεων θα είναι διαθέσιμες κατά τη διάρκεια της τροποποίησης</string>
     <string name="settings_advanced_patch_options_loading">Φόρτωση επιλογών τροποποίησης…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Περιμένετε μέχρι να ενημερωθεί η πηγή τροποποιήσεων</string>
     <string name="settings_advanced_patch_options_load_error">Αποτυχία φόρτωσης επιλογών τροποποίησης</string>
-    <string name="settings_advanced_patch_options_no_available">Δεν υπάρχουν διαθέσιμες επιλογές για αυτή την τροποποίηση </string>
+    <string name="settings_advanced_patch_options_no_available">Δεν διατίθενται επιλογές για αυτήν την τροποποίηση</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Προσαρμοσμένη επωνυμία</string>
     <string name="settings_advanced_patch_options_custom_branding_description">Αλλαγή του εμφανιζόμενου ονόματος εφαρμογής</string>
     <string name="settings_advanced_patch_options_custom_branding_app_name">Όνομα εφαρμογής</string>
     <string name="settings_advanced_patch_options_custom_branding_app_name_hint">Εισαγωγή προσαρμοσμένου ονόματος</string>
-    <string name="settings_advanced_patch_options_path_gone">Αυτός ο φάκελος δεν μπορεί να διαβαστεί πλέον. Επιλέξτε τον ξανά ή αφαιρέστε τη διαδρομή, αλλιώς η τροποποίηση θα σταματήσει και θα σας ρωτήσει σχετικά.</string>
+    <string name="settings_advanced_patch_options_path_gone">Δεν είναι πλέον δυνατή η ανάγνωση αυτού του φακέλου. Επιλέξτε τον ξανά ή αφαιρέστε τη διαδρομή, αλλιώς η τροποποίηση θα σταματήσει και θα τον ζητήσει</string>
     <string name="settings_advanced_patch_options_custom_branding_app_icon">Εικονίδιο εφαρμογής</string>
-    <string name="settings_advanced_patch_options_custom_branding_app_icon_description">Το εικονίδιο με το οποίο τροποποιείται η εφαρμογή, το οποίο χρησιμοποιείται επίσης εκεί όπου δεν μπορεί να αλλάξει αργότερα, όπως στο Android Auto</string>
-    <string name="settings_advanced_patch_options_custom_branding_app_icon_needs_folder">Το προσαρμοσμένο εικονίδιο της εφαρμογής χρειάζεται έναν φάκελο με εικόνες εικονιδίων.</string>
+    <string name="settings_advanced_patch_options_custom_branding_app_icon_description">Το εικονίδιο με το οποίο τροποποιείται η εφαρμογή. Χρησιμοποιείται επίσης όπου δεν μπορεί να αλλάξει αργότερα, όπως στο Android Auto</string>
+    <string name="settings_advanced_patch_options_custom_branding_app_icon_needs_folder">Το προσαρμοσμένο εικονίδιο της εφαρμογής χρειάζεται έναν φάκελο με αρχεία εικονιδίων</string>
     <string name="settings_advanced_patch_options_custom_branding_custom_icon">Προσαρμοσμένο εικονίδιο</string>
     <string name="settings_advanced_patch_options_custom_branding_custom_icon_instruction">"Φάκελος με εικόνες για χρήση ως προσαρμοσμένο εικονίδιο.
 
@@ -1090,25 +1092,25 @@ morphe_header_custom_dark.png
 - drawable-xxxhdpi: 512x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Απόκρυψη συντόμευσης Shorts</string>
-    <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Διαγραφή Shorts από το μενού παρατεταμένου πατήματος</string>
+    <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Αφαίρει τα Shorts από το μενού παρατεταμένου πατήματος</string>
     <string name="settings_advanced_patch_options_hide_shorts_widget">Απόκρυψη γραφικού στοιχείου Shorts</string>
-    <string name="settings_advanced_patch_options_hide_shorts_widget_description">Διαγραφή του κουμπιού Shorts από το γραφικό στοιχείο εκκίνησης </string>
+    <string name="settings_advanced_patch_options_hide_shorts_widget_description">Αφαιρεί το κουμπί Shorts από το γραφικό στοιχείο</string>
     <!-- Settings - System Tab - Installer Section -->
     <string name="installer">Εγκαταστάτης</string>
-    <string name="installer_settings_title">Προεπιλεγμένος εγκαταστάτης</string>
+    <string name="installer_settings_title">Προεπιλεγμένο πρόγραμμα εγκατάστασης</string>
     <string name="settings_installation">Εγκατάσταση</string>
     <string name="installer_title">Επιλέξτε εγκαταστάτη</string>
-    <string name="installer_internal_description">Χρησιμοποιεί τον ενσωματωμένο εγκαταστάτη πακέτων Android</string>
-    <string name="installer_play_store_description">Χρησιμοποιεί το συστημικό πρόγραμμα εγκατάστασης και ορίζει το Google Play Store ως πηγή εγκατάστασης</string>
-    <string name="installer_root_description">Εγκαθίσταται σιωπηλά με root</string>
+    <string name="installer_internal_description">Χρησιμοποιεί το πρόγραμμα εγκατάστασης πακέτων του Android</string>
+    <string name="installer_play_store_description">Χρησιμοποιεί το πρόγραμμα εγκατάστασης του συστήματος και ορίζει το Google Play Store ως πηγή εγκατάστασης</string>
+    <string name="installer_root_description">Κάνει σιωπηλή εγκατάσταση με πρόσβαση root</string>
     <string name="installer_root_play_store_description">Εγκαθιστά αθόρυβα με δικαιώματα root και ορίζει το Google Play Store ως πηγή εγκατάστασης</string>
-    <string name="installer_shizuku_description">Εγκαθίσταται αθόρυβα χρησιμοποιώντας Shizuku ή Sui</string>
-    <string name="installer_shizuku_play_store_description">Εγκαθιστά αθόρυβα μέσω Shizuku ή Sui και ορίζει το Google Play Store ως πηγή εγκατάστασης</string>
+    <string name="installer_shizuku_description">Κάνει σιωπηλή εγκατάσταση μέσω του Shizuku ή του Sui</string>
+    <string name="installer_shizuku_play_store_description">Κάνει σιωπηλή εγκατάσταση μέσω του Shizuku ή του Sui και ορίζει το Google Play Store ως πηγή εγκατάστασης</string>
     <string name="installer_option_none">Χωρίς εφεδρεία</string>
-    <string name="installer_none_description">Δεν έχει ρυθμιστεί εφεδρικός εγκαταστάτης</string>
+    <string name="installer_none_description">Δεν έχει ρυθμιστεί εφεδρικό πρόγραμμα εγκατάστασης</string>
     <string name="installer_status_requires_root">Απαιτείται πρόσβαση root</string>
     <string name="installer_status_not_supported">Δεν υποστηρίζεται για αυτή την ενέργεια.</string>
-    <string name="installer_status_shizuku_not_installed">Εγκαταστήστε το Shizuku ή Sui για να χρησιμοποιήσετε αυτή την επιλογή.</string>
+    <string name="installer_status_shizuku_not_installed">Εγκαταστήστε το Shizuku ή το Sui για να χρησιμοποιήσετε αυτήν την επιλογή</string>
     <string name="installer_status_shizuku_not_running">Εκκινήστε το Shizuku ή Sui και προσπαθήστε ξανά.</string>
     <string name="installer_status_shizuku_permission">Δώστε άδεια στο Morphe από την εφαρμογή Shizuku</string>
     <string name="installer_mount_warning_install">Ο τρόπος τροποποίησης είναι ορισμένος σε root mount. Αυτή η αποθηκευμένη εφαρμογή δεν εγκαταστάθηκε χρησιμοποιώντας mount</string>
@@ -1126,33 +1128,33 @@ morphe_header_custom_dark.png
     <string name="installer_confirm_notification_title">Επιβεβαιώστε την εγκατάσταση</string>
     <string name="installer_confirm_notification_text">Πατήστε για να ολοκληρώσετε την εγκατάσταση της τροποποιημένης εφαρμογής</string>
     <string name="installer_external_launched">Άνοιγμα του %s…</string>
-    <string name="installer_external_timeout">Το %s δεν επιβεβαίωσε την εγκατάσταση. Ελέγξτε την άλλη εφαρμογή και προσπαθήστε ξανά</string>
+    <string name="installer_external_timeout">Το %s δεν επιβεβαίωσε την εγκατάσταση. Ελέγξτε την άλλη εφαρμογή και δοκιμάστε ξανά</string>
     <string name="installer_external_success">Το %s ανέφερε μια επιτυχή εγκατάσταση</string>
-    <string name="installer_unavailable_title">%s μη διαθέσιμο</string>
-    <string name="installer_unavailable_message">Ο προτιμώμενος εγκαταστάτης σας (%s) είναι αυτή τη στιγμή μη διαθέσιμος. Μπορείτε να διορθώσετε αυτό το πρόβλημα και να προσπαθήσετε ξανά, ή να χρησιμοποιήσετε τον καθιερωμένο εγκαταστάτη</string>
-    <string name="installer_unavailable_shizuku_hint">Βεβαιωθείτε ότι το Shizuku τρέχει και ότι η άδεια έχει δοθεί σε αυτή την εφαρμογή.</string>
-    <string name="installer_choose_another">Επιλέξτε άλλο εγκαταστάτη</string>
-    <string name="installer_play_store_warning_title">Εγκατάσταση ως Play Store;</string>
-    <string name="installer_play_store_warning_message">Η εφαρμογή που έχει διορθωθεί θα καταγραφεί ως εγκατεστημένη από το Google Play Store. Αυτό μπορεί να βοηθήσει υπηρεσίες όπως το Android Auto να την αναγνωρίσουν ως εφαρμογή του Play Store, αλλά δεν είναι εγγυημένο για κάθε εφαρμογή ή συσκευή. Η συμπεριφορά ενδέχεται να διαφέρει ανάλογα με την έκδοση Android, το ROM, τη μάρκα της συσκευής και τους ελέγχους της συγκεκριμένης εφαρμογής.</string>
-    <string name="installer_play_store_warning_risk">Το Play Store ενδέχεται να προσφέρει ενημερώσεις για την τροποποιημένη εφαρμογή. Η εγκατάσταση αυτής της ενημέρωσης θα αντικαταστήσει το τροποποιημένο APK με την αρχική έκδοση και θα αφαιρέσει τις τροποποιήσεις. Εάν σας ζητηθεί να ενημερώσετε, πατήστε το μενού με τις τρεις τελείες στην σελίδα της εφαρμογής στο Play Store και επιλέξτε \"Απενεργοποίηση ενημερώσεων\".</string>
-    <string name="installer_play_store_warning_continue">Κατανοώ, συνέχισε</string>
-    <string name="installer_play_store_mode">Εγκατάσταση ως Play Store</string>
+    <string name="installer_unavailable_title">Το %s δεν είναι διαθέσιμο</string>
+    <string name="installer_unavailable_message">Το προτιμώμενο πρόγραμμα εγκατάστασης (%s) δεν είναι διαθέσιμο αυτήν τη στιγμή. Μπορείτε είτε να διορθώσετε αυτό το πρόβλημα και να δοκιμάσετε ξανά είτε να χρησιμοποιήσετε το τυπικό πρόγραμμα εγκατάστασης</string>
+    <string name="installer_unavailable_shizuku_hint">Βεβαιωθείτε ότι το Shizuku εκτελείται και ότι η άδεια έχει δοθεί σε αυτήν την εφαρμογή</string>
+    <string name="installer_choose_another">Επιλογή άλλου προγράμματος εγκατάστασης</string>
+    <string name="installer_play_store_warning_title">Εγκατάσταση ως εφαρμογή του Play Store;</string>
+    <string name="installer_play_store_warning_message">Η τροποποιημένη εφαρμογή θα καταγραφεί ως εγκατεστημένη από το Google Play Store. Αυτό μπορεί να βοηθήσει υπηρεσίες όπως το Android Auto να την αναγνωρίζουν ως εφαρμογή του Play Store, αλλά δεν είναι εγγυημένο για κάθε εφαρμογή ή συσκευή. Η συμπεριφορά ενδέχεται να διαφέρει ανάλογα με την έκδοση του Android, τη ROM, τη μάρκα της συσκευής και τους ελέγχους της εκάστοτε εφαρμογής</string>
+    <string name="installer_play_store_warning_risk">Το Play Store ενδέχεται να προσφέρει ενημερώσεις για την τροποποιημένη εφαρμογή. Η εγκατάσταση τέτοιων ενημερώσεων αντικαθιστά το τροποποιημένο APK με την αρχική έκδοση και αφαιρεί τις τροποποιήσεις. Εάν σας ζητηθεί να κάνετε ενημέρωση, πατήστε το μενού τριών κουκκίδων στη σελίδα της εφαρμογής στο Play Store και επιλέξτε «Απενεργοποίηση ενημερώσεων»</string>
+    <string name="installer_play_store_warning_continue">Το κατάλαβα, συνέχεια</string>
+    <string name="installer_play_store_mode">Εγκατάσταση ως εφαρμογή του Play Store</string>
     <string name="installer_play_store_mode_description">Ορίζει το Google Play Store ως πηγή εγκατάστασης</string>
     <string name="settings_section_patch_mode">Τρόπος τροποποίησης</string>
     <string name="settings_patch_mode_ask">Ερώτηση κάθε φορά</string>
-    <string name="settings_patch_mode_ask_description">Ρωτά πριν από την τροποποίηση κάθε εφαρμογής εάν θα γίνει τροποποίηση για root mount ή τυπική εγκατάσταση</string>
+    <string name="settings_patch_mode_ask_description">Ερώτηση πριν από την τροποποίηση κάθε εφαρμογής για το εάν θα γίνει τροποποίηση για προσάρτηση root ή τυπική εγκατάσταση</string>
     <string name="settings_section_after_patching">Μετά την τροποποίηση</string>
     <string name="settings_after_patching_install">Αυτόματη εγκατάσταση</string>
-    <string name="settings_after_patching_ask">Ρώτησε ποιον εγκαταστάτη</string>
-    <string name="settings_after_patching_ask_description">Ερώτηση για τον εγκαταστάτη</string>
+    <string name="settings_after_patching_ask">Ερώτηση για επιλογή προγράμματος εγκατάστασης</string>
+    <string name="settings_after_patching_ask_description">Ρωτά ποιο πρόγραμμα εγκατάστασης θα χρησιμοποιηθεί κάθε φορά που εγκαθίσταται μια εφαρμογή</string>
     <string name="settings_after_patching_manual">Χειροκίνητη εγκατάσταση</string>
-    <string name="settings_after_patching_manual_description">Εγκαθίσταται με τον προεπιλεγμένο εγκαταστάτη μόλις πατήσετε Εγκατάσταση</string>
+    <string name="settings_after_patching_manual_description">Κάνει εγκατάσταση με το προεπιλεγμένο πρόγραμμα εγκατάστασης μόλις πατήσετε «Εγκατάσταση»</string>
     <string name="settings_nomount_only">Μόνο NoMount</string>
     <string name="settings_nomount_only_description">Προσαρτά εφαρμογές μόνο με NoMount και δεν επιστρέφει ποτέ σε bind mount, ώστε να παραμένουν μη προσαρτημένες χωρίς αυτό</string>
-    <string name="settings_auto_install_with_shizuku_description">Εγκαθιστά ή προσαρτά το επιδιορθωμένο APK μόλις ολοκληρωθεί η επιδιόρθωση</string>
-    <string name="settings_auto_uninstall_with_shizuku">Αυτόματη απεγκατάσταση σε περίπτωση σύγκρουσης</string>
-    <string name="settings_auto_uninstall_with_shizuku_description">Απεγκαθιστά την υπάρχουσα εφαρμογή σε σύγκρουση υπογραφής. Αυτό μπορεί να αφαιρέσει δεδομένα εφαρμογής</string>
-    <string name="settings_ignore_install_target_rules">Αγνόηση απαιτήσεων στόχου εγκατάστασης</string>
+    <string name="settings_auto_install_with_shizuku_description">Εγκαθιστά ή προσαρτά το τροποποιημένο APK μόλις ολοκληρωθεί η τροποποίηση</string>
+    <string name="settings_auto_uninstall_with_shizuku">Αυτόματη απεγκατάσταση σε περίπτωση διένεξης</string>
+    <string name="settings_auto_uninstall_with_shizuku_description">Απεγκαθιστά την υπάρχουσα εφαρμογή σε περίπτωση διένεξης των υπογραφών. Αυτό ενδέχεται να διαγράψει τα δεδομένα της εφαρμογής</string>
+    <string name="settings_ignore_install_target_rules">Παράβλεψη απαιτήσεων προορισμού εγκατάστασης</string>
     <string name="settings_ignore_install_target_rules_description">Επιτρέπει την απενεργοποίηση τροποποιήσεων που απαιτεί ο στόχος εγκατάστασης και την ενεργοποίηση εκείνων που αποκλείει. Η τροποποιημένη εφαρμογή ενδέχεται να μην λειτουργεί</string>
     <string name="settings_auto_uninstall_warning_title">Ενεργοποίηση αυτόματης απεγκατάστασης;</string>
     <string name="settings_auto_uninstall_warning_message">Εάν το Android αναφέρει μια σύγκρουση υπογραφών κατά την αυτόματη εγκατάσταση του Shizuku, το Morphe θα απεγκαταστήσει την υπάρχουσα εφαρμογή πριν εγκαταστήσει το διορθωμένο APK.</string>
@@ -1161,7 +1163,7 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_title">Κατάσταση Shizuku</string>
     <string name="installer_shizuku_status_ready">Έτοιμο</string>
     <string name="installer_shizuku_status_issue">Απαιτείται προσοχή</string>
-    <string name="installer_shizuku_status_supported">Υποστηριζόμενο</string>
+    <string name="installer_shizuku_status_supported">Υποστηρίζεται</string>
     <string name="installer_shizuku_status_running">Εκτελείται</string>
     <string name="installer_shizuku_status_permission">Άδεια</string>
     <string name="installer_shizuku_status_mode">Λειτουργία</string>
@@ -1182,12 +1184,12 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Performance Section -->
     <string name="settings_system_battery_optimization">Βελτιστοποίηση μπαταρίας</string>
     <string name="settings_system_battery_optimization_description">Διατηρεί τον επεξεργαστή ενεργό όταν η εφαρμογή είναι ελαχιστοποιημένη</string>
-    <string name="settings_system_process_runtime">Χρόνος εκτέλεσης Patcher</string>
-    <string name="settings_system_jvm_runtime_enable">Ενεργοποίηση ενσωματωμένης JVM</string>
-    <string name="settings_system_jvm_runtime_description">Τροποποιήσεις στη δική της Java VM του Morphe, η οποία μπορεί να χρησιμοποιήσει περισσότερη μνήμη. Απενεργοποιήστε για να χρησιμοποιήσετε το runtime του Android</string>
+    <string name="settings_system_process_runtime">Περιβάλλον εκτέλεσης τροποποίησης</string>
+    <string name="settings_system_jvm_runtime_enable">Χρήση ενσωματωμένου VM</string>
+    <string name="settings_system_jvm_runtime_description">Εκτελεί τις τροποποιήσεις στην εικονική μηχανή Java του Morphe, η οποία μπορεί να χρησιμοποιήσει περισσότερη μνήμη. Απενεργοποιήστε το για να χρησιμοποιείται το περιβάλλον εκτέλεσης του Android</string>
     <string name="settings_system_jvm_runtime_unavailable">Απαιτείται συσκευή ARM ή x86 64-bit</string>
     <string name="settings_system_patcher_completion_sound">Ήχος ολοκλήρωσης</string>
-    <string name="settings_system_patcher_completion_sound_description">Αναπαράγει έναν διακριτό τόνο για επιτυχία ή αποτυχία κατά την ολοκλήρωση της επιδιόρθωσης</string>
+    <string name="settings_system_patcher_completion_sound_description">Αναπαράγει έναν διακριτό τόνο για επιτυχία ή αποτυχία κατά την ολοκλήρωση της τροποποίησης</string>
     <!-- Settings - System Tab - Notifications Section -->
     <string name="settings_system_notifications">Ειδοποιήσεις</string>
     <string name="settings_system_notifications_description">Πώς σας ενημερώνει η Morphe</string>
@@ -1198,7 +1200,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_notifications_sound_pick_ringtone">Ήχοι συστήματος</string>
     <string name="settings_system_notifications_sound_pick_file">Επιλογή από αρχεία</string>
     <string name="settings_system_notifications_sound_reset">Επαναφορά στις προεπιλογές</string>
-    <string name="settings_system_notifications_ringtone_picker_title">Επιλέξτε τόνο</string>
+    <string name="settings_system_notifications_ringtone_picker_title">Επιλογή τόνου</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Κλειδί υπογραφής</string>
     <string name="settings_system_signing_key_description">Δημιουργεί αντίγραφο ασφαλείας ή επαναφέρει το κλειδί που υπογράφει τις διορθωμένες εφαρμογές</string>
@@ -1207,7 +1209,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_signing_key_created">Δημιουργήθηκε %s</string>
     <string name="settings_system_signing_key_fingerprint">Αποτύπωμα SHA-256</string>
     <string name="settings_system_backup_appearance_description">Θέμα, χρώματα και γλώσσα</string>
-    <string name="settings_system_backup_home_description">Ομάδες, κρυφές εφαρμογές, ταξινόμηση και διακόπτες</string>
+    <string name="settings_system_backup_home_description">Ομάδες, κρυμμένες εφαρμογές, ταξινόμηση και διακόπτες</string>
     <string name="settings_system_backup_patching">Επιδιόρθωση και εγκατάσταση</string>
     <string name="settings_system_backup_patching_description">Εγκαταστάτης, επιδιορθωτής και αποθηκευμένα APK</string>
     <string name="settings_system_backup_updates_description">Προεκδόσεις και έλεγχοι ενημερώσεων</string>
@@ -1435,13 +1437,13 @@ morphe_header_custom_dark.png
     <string name="settings">Ρυθμίσεις</string>
     <string name="apps">Εφαρμογές</string>
     <!-- Sections the settings page lists, each opening a page of its own. A summary names what the section holds -->
-    <string name="settings_section_patcher">Patch</string>
+    <string name="settings_section_patcher">Πρόγραμμα τροποποίησης</string>
     <string name="settings_section_updates">Ενημερώσεις</string>
     <string name="settings_section_patching">Τροποποίηση</string>
-    <string name="settings_section_appearance_summary">Πώς φαίνεται το Morphe</string>
-    <string name="settings_section_patch_options_summary">Τι διαμορφώνει η απλή λειτουργία στις εφαρμογές</string>
+    <string name="settings_section_appearance_summary">Τρόπος εμφάνισης του Morphe</string>
+    <string name="settings_section_patch_options_summary">Καθορίστε με ποιους τρόπους τροποποιεί η απλή λειτουργία τις εφαρμογές</string>
     <string name="settings_section_general">Γενικά</string>
-    <string name="settings_section_patcher_summary">Πώς επιδιορθώνονται οι εφαρμογές σε αυτή τη συσκευή</string>
+    <string name="settings_section_patcher_summary">Επιλογές για τη διαδικασία τροποποίησης των εφαρμογών σε αυτήν τη συσκευή</string>
     <string name="settings_section_help_info">Βοήθεια &amp; πληροφορίες</string>
     <string name="settings_section_about_summary">Περισσότερα για το Morphe και αναζήτηση βοήθειας</string>
     <string name="settings_section_local_files">Αρχεία</string>
@@ -1491,7 +1493,7 @@ morphe_header_custom_dark.png
     <string name="not_installed">Δεν είναι εγκατεστημένο</string>
     <string name="view">Προβολή</string>
     <string name="search">Αναζήτηση</string>
-    <string name="search_no_results">Δε βρέθηκαν αποτελέσματα</string>
+    <string name="search_no_results">Δεν βρέθηκαν αποτελέσματα</string>
     <string name="sort">Ταξινόμηση</string>
     <string name="any_version">Οποιαδήποτε</string>
     <string name="enabled">Ενεργοποιημένο</string>
@@ -1555,8 +1557,8 @@ morphe_header_custom_dark.png
     <string name="update">Ενημέρωση</string>
     <string name="allow">Επιτρέψτε</string>
     <string name="hide">Απόκρυψη</string>
-    <string name="hidden">Κρυφό</string>
-    <string name="unhide">Εμφάνιση</string>
+    <string name="hidden">Κρυμμένες</string>
+    <string name="unhide">Επανεμφάνιση</string>
     <string name="show_all">Εμφάνιση όλων</string>
     <string name="ignore">Αγνόηση</string>
     <string name="stop_ignoring">Σταματήστε να αγνοείτε</string>
@@ -1571,7 +1573,7 @@ morphe_header_custom_dark.png
     <string name="importing_ellipsis">Εισαγωγή…</string>
     <string name="imported_successfully">Η εισαγωγή ολοκληρώθηκε επιτυχώς</string>
     <string name="changelog">Προβολή αρχείων αλλαγών</string>
-    <string name="changelog_for_app">Αλλαγές για %s</string>
+    <string name="changelog_for_app">Αλλαγές για το %s</string>
     <string name="changelog_general_changes">Γενικές αλλαγές</string>
     <string name="whats_new">Τι νέο</string>
     <string name="changelog_description">Τι νέο υπάρχει σε αυτήν την έκδοση</string>

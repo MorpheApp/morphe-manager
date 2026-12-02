@@ -20,13 +20,13 @@
     </plurals>
     <!-- How many files and folders a folder holds, under its name in the file picker -->
     <plurals name="file_picker_item_count">
-        <item quantity="one">%s αντικείμενο</item>
-        <item quantity="other">%s αντικείμενα</item>
+        <item quantity="one">%s στοιχείο</item>
+        <item quantity="other">%s στοιχεία</item>
     </plurals>
     <!-- Button that confirms the files checked in the file picker -->
     <plurals name="file_picker_select_count">
-        <item quantity="one">Επίλεξε %s αρχείο</item>
-        <item quantity="other">Επίλεξε %s αρχεία</item>
+        <item quantity="one">Επιλογή %s αρχείου</item>
+        <item quantity="other">Επιλογή %s αρχείων</item>
     </plurals>
     <!-- Button that adds every source waiting in the add source dialog -->
     <plurals name="sources_dialog_add_count">
@@ -34,24 +34,24 @@
         <item quantity="other">Προσθήκη %s πηγών</item>
     </plurals>
     <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Πηγές ενημερώσεων για %s εφαρμογή</item>
-        <item quantity="other">Πηγές ενημερώσεων για %s εφαρμογές</item>
+        <item quantity="one">Πηγές τροποποιήσεων για %s εφαρμογή</item>
+        <item quantity="other">Πηγές τροποποιήσεων για %s εφαρμογές</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">%s πηγή κρύβεται για αυτή την εφαρμογή. Επιλέξτε την εφαρμογή στην καρτέλα Εφαρμογές και ανοίξτε τις Τροποποιημένες πηγές για να την επαναφέρετε</item>
-        <item quantity="other">%s πηγές κρύβονται για αυτή την εφαρμογή. Επιλέξτε την εφαρμογή στην καρτέλα Εφαρμογές και ανοίξτε τις Τροποποιημένες πηγές για να τις επαναφέρετε</item>
+        <item quantity="one">Αποκρύπτεται %s πηγή για αυτήν την εφαρμογή. Επιλέξτε την εφαρμογή στην καρτέλα «Εφαρμογές» και ανοίξτε τις πηγές τροποποιήσεων για να την επαναφέρετε</item>
+        <item quantity="other">Αποκρύπτονται %s πηγές για αυτήν την εφαρμογή. Επιλέξτε την εφαρμογή στην καρτέλα «Εφαρμογές» και ανοίξτε τις πηγές τροποποιήσεων για να τις επαναφέρετε</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
-        <item quantity="one">%s κρυφή πηγή. Πατήστε για εμφάνιση</item>
-        <item quantity="other">%s κρυφές πηγές. Πατήστε για εμφάνιση</item>
+        <item quantity="one">%s κρυμμένη πηγή. Πατήστε για εμφάνιση</item>
+        <item quantity="other">%s κρυμμένες πηγές. Πατήστε για εμφάνιση</item>
     </plurals>
     <plurals name="source_count">
         <item quantity="one">%s πηγή</item>
         <item quantity="other">%s πηγές</item>
     </plurals>
     <plurals name="selection_set_count">
-        <item quantity="one">%s σετ</item>
-        <item quantity="other">%s σετ</item>
+        <item quantity="one">%s σύνολο</item>
+        <item quantity="other">%s σύνολα</item>
     </plurals>
     <plurals name="package_count">
         <item quantity="one">%s πακέτο</item>
@@ -66,8 +66,8 @@
         <item quantity="other">%s αρχεία APK</item>
     </plurals>
     <plurals name="batch_install_summary">
-        <item quantity="one">Εγκαταστάθηκε η εφαρμογή %s</item>
-        <item quantity="other">Εγκαταστάθηκαν οι εφαρμογές %s</item>
+        <item quantity="one">Εγκαταστάθηκε %s εφαρμογή</item>
+        <item quantity="other">Εγκαταστάθηκαν %s εφαρμογές</item>
     </plurals>
     <plurals name="batch_mount_summary">
         <item quantity="one">Προσαρτήθηκε %s εφαρμογή</item>
@@ -78,69 +78,69 @@
         <item quantity="other">Επανεγκαταστάθηκαν %s εφαρμογές</item>
     </plurals>
     <plurals name="batch_uninstall_summary">
-        <item quantity="one">Καταργήθηκε %s εφαρμογή</item>
-        <item quantity="other">Καταργήθηκαν %s εφαρμογές</item>
+        <item quantity="one">Απεγκαταστάθηκε %s εφαρμογή</item>
+        <item quantity="other">Απεγκαταστάθηκαν %s εφαρμογές</item>
     </plurals>
     <plurals name="batch_uninstall_confirm_title">
-        <item quantity="one">Κατάργηση της εφαρμογής %s;</item>
-        <item quantity="other">Κατάργηση των εφαρμογών %s;</item>
+        <item quantity="one">Απεγκατάσταση %s εφαρμογής;</item>
+        <item quantity="other">Απεγκατάσταση %s εφαρμογών;</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
-        <item quantity="one">Η εφαρμογή %s είναι έτοιμη για ενημέρωση</item>
-        <item quantity="other">Οι εφαρμογές %s είναι έτοιμες για ενημέρωση</item>
+        <item quantity="one">%s εφαρμογή είναι έτοιμη προς ενημέρωση</item>
+        <item quantity="other">%s εφαρμογές είναι έτοιμες προς ενημέρωση</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
-        <item quantity="one">%s εφαρμογή θα παραλειφθεί μέχρι να έχει ένα APK από το οποίο μπορεί να γίνει patch</item>
-        <item quantity="other">%s εφαρμογές θα παραλειφθούν μέχρι να έχουν ένα APK από το οποίο μπορούν να γίνει patch</item>
+        <item quantity="one">%s εφαρμογή θα παραλείπεται μέχρι να αποκτήσει ένα APK με δυνατότητα τροποποίησης</item>
+        <item quantity="other">%s εφαρμογές θα παραλείπονται μέχρι να αποκτήσουν ένα APK με δυνατότητα τροποποίησης</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s εφαρμογή στην ουρά</item>
         <item quantity="other">%s εφαρμογές στην ουρά</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
-        <item quantity="one">%s κρυφή ειδοποίηση, πατήστε για να την εμφανίσετε</item>
-        <item quantity="other">%s κρυφές ειδοποιήσεις, πατήστε για να τις εμφανίσετε</item>
+        <item quantity="one">%s κρυμμένη ειδοποίηση, πατήστε για εμφάνιση</item>
+        <item quantity="other">%s κρυμμένες ειδοποιήσεις, πατήστε για εμφάνιση</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="one">%s εφαρμογή μπορεί να ενημερωθεί</item>
-        <item quantity="other">%s εφαρμογές μπορούν να ενημερωθούν</item>
+        <item quantity="one">Μπορεί να ενημερωθεί %s εφαρμογή</item>
+        <item quantity="other">Μπορούν να ενημερωθούν %s εφαρμογές</item>
     </plurals>
     <!-- Shown beside a waiting queue, counting the apps not in it yet -->
     <plurals name="repatch_available_more_count">
-        <item quantity="one">άλλη %s εφαρμογή μπορεί να ενημερωθεί</item>
-        <item quantity="other">άλλες %s εφαρμογές μπορούν να ενημερωθούν</item>
+        <item quantity="one">Μπορεί να ενημερωθεί %s ακόμη εφαρμογή</item>
+        <item quantity="other">Μπορούν να ενημερωθούν %s ακόμη εφαρμογές</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Παραλείφθηκε %s εφαρμογή</item>
         <item quantity="other">Παραλείφθηκαν %s εφαρμογές</item>
     </plurals>
     <plurals name="settings_system_import_skipped_sources">
-        <item quantity="one">Εισαγώγηκε, εκτός από τις επιλογές %s πηγής που δεν προστέθηκαν σε αυτή τη συσκευή</item>
-        <item quantity="other">Εισαγώγηκε, εκτός από τις επιλογές %s πηγών που δεν προστέθηκαν σε αυτή τη συσκευή</item>
+        <item quantity="one">Έγινε εισαγωγή, εκτός από τις επιλογές %s πηγής που δεν προστέθηκαν σε αυτήν τη συσκευή</item>
+        <item quantity="other">Έγινε εισαγωγή, εκτός από τις επιλογές %s πηγών που δεν προστέθηκαν σε αυτήν τη συσκευή</item>
     </plurals>
     <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Αφαιρέθηκε %s παλιά τροποποίηση από την αποθηκευμένη επιλογή</item>
-        <item quantity="other">Αφαιρέθηκαν %s παλιές τροποποιήσεις από τις αποθηκευμένες επιλογές</item>
+        <item quantity="one">Αφαιρέθηκε %s παρωχημένη τροποποίηση από την αποθηκευμένη επιλογή</item>
+        <item quantity="other">Αφαιρέθηκαν %s παρωχημένες τροποποιήσεις από την αποθηκευμένη επιλογή</item>
     </plurals>
     <plurals name="sources_management_subtitle">
-        <item quantity="one">%s πηγή εγκαταστάθηκε</item>
-        <item quantity="other">%s πηγές εγκαταστάθηκαν</item>
+        <item quantity="one">%s εγκατεστημένη πηγή</item>
+        <item quantity="other">%s εγκατεστημένες πηγές</item>
     </plurals>
     <plurals name="home_apps_hidden_count">
-        <item quantity="one">Κρύβεται %s εφαρμογή</item>
-        <item quantity="other">Κρύβονται %s εφαρμογές</item>
+        <item quantity="one">Αποκρύπτεται %s εφαρμογή</item>
+        <item quantity="other">Αποκρύπτονται %s εφαρμογές</item>
     </plurals>
     <plurals name="home_apps_shown_count">
-        <item quantity="one">Δείχνεται %s εφαρμογή</item>
-        <item quantity="other">Δείχνονται %s εφαρμογές</item>
+        <item quantity="one">Εμφανίζεται %s εφαρμογή</item>
+        <item quantity="other">Εμφανίζονται %s εφαρμογές</item>
     </plurals>
     <plurals name="home_apps_unhide_title">
-        <item quantity="one">Απόκρυψη εφαρμογής %s;</item>
-        <item quantity="other">Απόκρυψη εφαρμογών %s;</item>
+        <item quantity="one">Επανεμφάνιση %s εφαρμογής;</item>
+        <item quantity="other">Επανεμφάνιση %s εφαρμογών;</item>
     </plurals>
     <plurals name="home_app_show_hidden_count">
-        <item quantity="one">%s κρυφή εφαρμογή</item>
-        <item quantity="other">%s κρυφές εφαρμογές</item>
+        <item quantity="one">%s κρυμμένη εφαρμογή</item>
+        <item quantity="other">%s κρυμμένες εφαρμογές</item>
     </plurals>
     <plurals name="home_category_app_count">
         <item quantity="one">%s εφαρμογή</item>
@@ -148,11 +148,11 @@
     </plurals>
     <plurals name="expert_mode_selected_count">
         <item quantity="one">%s επιλεγμένη</item>
-        <item quantity="other">%s επιλεγμένη</item>
+        <item quantity="other">%s επιλεγμένες</item>
     </plurals>
     <plurals name="expert_mode_copy_from_bundle_done">
-        <item quantity="one">Αντιγράφηκε %s επιλογή από την επιλεγμένη δέσμη</item>
-        <item quantity="other">Αντιγράφηκαν %s επιλογές από την επιλεγμένη δέσμη</item>
+        <item quantity="one">Αντιγράφηκε %s τροποποίηση από την επιλεγμένη δέσμη</item>
+        <item quantity="other">Αντιγράφηκαν %s τροποποιήσεις από την επιλεγμένη δέσμη</item>
     </plurals>
     <plurals name="core_count">
         <item quantity="one">%s πυρήνας</item>
@@ -163,8 +163,8 @@
         <item quantity="other">%s δυνατότητες</item>
     </plurals>
     <plurals name="changelog_fix_count">
-        <item quantity="one">%s επιδιόρθωση</item>
-        <item quantity="other">%s επιδιορθώσεις</item>
+        <item quantity="one">%s διόρθωση</item>
+        <item quantity="other">%s διορθώσεις</item>
     </plurals>
     <plurals name="changelog_performance_count">
         <item quantity="one">%s βελτιστοποίηση</item>
@@ -184,8 +184,8 @@
         <item quantity="other">%s νέες εκδόσεις</item>
     </plurals>
     <plurals name="app_links_count_enabled">
-        <item quantity="one">%d σύνδεσμος ενεργοποιήθηκε</item>
-        <item quantity="other">%d σύνδεσμοι ενεργοποιήθηκαν</item>
+        <item quantity="one">%d ενεργοποιημένος σύνδεσμος</item>
+        <item quantity="other">%d ενεργοποιημένοι σύνδεσμοι</item>
     </plurals>
     <plurals name="app_links_count_unverified">
         <item quantity="one">%d μη επαληθευμένος σύνδεσμος</item>

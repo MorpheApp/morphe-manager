@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Telefon</string>
     <string name="form_factor_automotive">Automobilový</string>
     <string name="home_no_patches_available">Žádné záplaty k dispozici</string>
+    <string name="home_no_patches_for_build">Pro verzi %s této aplikace nejsou žádné záplaty</string>
+    <string name="home_no_patches_for_phone_build">Pro telefonní verzi této aplikace nejsou žádné záplaty</string>
     <string name="home_app_hide_title">Skrýt tuto aplikaci?</string>
     <string name="home_more_apps_title">Více aplikací</string>
     <string name="home_more_apps_hide_title">Skrýt tuto kartu?</string>

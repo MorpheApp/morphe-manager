@@ -98,6 +98,10 @@ internal class HomeAppsSectionState(
     val isEditing: Boolean
         get() = isMultiSelectMode || isReorderMode || isCategoryBarVisible
 
+    /** True while cards or group headers are being dragged into a new order. */
+    val isReordering: Boolean
+        get() = isReorderMode || isCategoryReorderMode
+
     val isCategoryBarVisible: Boolean
         get() = activeCategoryId != null || activeSourceUid != null || isCategoryReorderMode
 

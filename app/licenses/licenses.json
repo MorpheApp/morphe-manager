@@ -12,9 +12,9 @@
       "name": "Bouncy Castle Licence",
       "url": "https://www.bouncycastle.org/licence.html"
     },
-    "GCC-exception-3.1": {
-      "name": "GCC Runtime Library exception 3.1",
-      "url": "https://spdx.org/licenses/GCC-exception-3.1.html"
+    "BSD-2-Clause": {
+      "name": "BSD 2-Clause \"Simplified\" License",
+      "url": "https://spdx.org/licenses/BSD-2-Clause.html"
     },
     "GPL-2.0-with-classpath-exception": {
       "name": "GNU General Public License v2.0 with Classpath Exception",
@@ -24,13 +24,9 @@
       "name": "GNU General Public License v3.0 only",
       "url": "https://spdx.org/licenses/GPL-3.0-only.html"
     },
-    "GPL-3.0-or-later": {
-      "name": "GNU General Public License v3.0 or later",
-      "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
-    },
-    "LGPL-2.1-or-later": {
-      "name": "GNU Lesser General Public License v2.1 or later",
-      "url": "https://spdx.org/licenses/LGPL-2.1-or-later.html"
+    "LLVM-exception": {
+      "name": "LLVM Exception",
+      "url": "https://spdx.org/licenses/LLVM-exception.html"
     },
     "MIT": {
       "name": "MIT License",
@@ -50,27 +46,27 @@
     },
     {
       "name": "OpenJDK",
-      "description": "The Java runtime that patching runs in, built for Linux by BellSoft (Liberica). Its source is at https://github.com/openjdk/jdk25u and https://github.com/bell-sw/Liberica",
+      "description": "The Java runtime that patching runs in, built for Android by Termux with the patches of Morphe. Its source is at https://github.com/openjdk/jdk25u, https://github.com/termux/termux-packages and https://github.com/MorpheApp/morphe-jvm",
       "website": "https://openjdk.org",
       "licenses": ["GPL-2.0-with-classpath-exception"]
     },
     {
-      "name": "GNU C Library",
-      "description": "The C library the Java runtime runs on, as termux-pacman builds it for Android. Its source is at https://sourceware.org/glibc and https://github.com/termux-pacman/glibc-packages",
-      "website": "https://www.gnu.org/software/libc",
-      "licenses": ["LGPL-2.1-or-later"]
+      "name": "libandroid-spawn",
+      "description": "posix_spawn for Android versions without it, which the Java runtime links against, as Termux builds it. Its source is at https://github.com/termux/termux-packages",
+      "website": "https://github.com/termux/termux-packages/tree/master/packages/libandroid-spawn",
+      "licenses": ["BSD-2-Clause"]
+    },
+    {
+      "name": "libc++",
+      "description": "The C++ standard library of the Android NDK, which libandroid-spawn links against. Its source is at https://github.com/llvm/llvm-project",
+      "website": "https://libcxx.llvm.org",
+      "licenses": ["Apache-2.0", "LLVM-exception"]
     },
     {
       "name": "zlib",
-      "description": "The compression library the Java runtime links against, as termux-pacman builds it. Its source is at https://github.com/termux-pacman/glibc-packages",
+      "description": "The compression library the Java runtime links against, as Termux builds it. Its source is at https://github.com/madler/zlib",
       "website": "https://zlib.net",
       "licenses": ["Zlib"]
-    },
-    {
-      "name": "GCC runtime library",
-      "description": "libgcc_s, which that zlib links against, as termux-pacman builds it. Its source is at https://gcc.gnu.org and https://github.com/termux-pacman/glibc-packages",
-      "website": "https://gcc.gnu.org",
-      "licenses": ["GPL-3.0-or-later", "GCC-exception-3.1"]
     },
     {
       "name": "ARSCLib",

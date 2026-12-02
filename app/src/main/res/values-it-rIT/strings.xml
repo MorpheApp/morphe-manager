@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Telefono</string>
     <string name="form_factor_automotive">Automobile</string>
     <string name="home_no_patches_available">Nessuna modifica disponibile</string>
+    <string name="home_no_patches_for_build">Nessuna patch per la build %s di questa app</string>
+    <string name="home_no_patches_for_phone_build">Nessuna patch per la build per telefono di questa app</string>
     <string name="home_app_hide_title">Nascondere questa app?</string>
     <string name="home_more_apps_title">Altre applicazioni</string>
     <string name="home_more_apps_hide_title">Nascondere questa scheda?</string>
@@ -38,9 +40,9 @@
     <!-- Shown under the app a link was opened for -->
     <string name="deep_link_add_source_only_app">Solo questa app è stata aggiunta. Puoi aggiungere altre app dall\'elenco delle app della sorgente</string>
     <!-- Shown when the link was opened for the universal patches of a source, which no app is added with -->
-    <string name="deep_link_add_source_only_universal">Sono aggiunte solo le patch universali. Puoi aggiungere app dall\'elenco app della fonte</string>
+    <string name="deep_link_add_source_only_universal">Solo le patch universali sono state aggiunte. Puoi aggiungere app dall\'elenco app della fonte</string>
     <!-- Asked when the link names an app of a source that is already added -->
-    <string name="deep_link_add_source_app_back">Questa origine è già stata aggiunta. Vuoi aggiungere questa app dall\'origine esistente?</string>
+    <string name="deep_link_add_source_app_back">Questa sorgente è già stata aggiunta. Vuoi aggiungere questa app dalla sorgente esistente?</string>
     <!-- Asked when a .mpp file opened from a file manager is another version of a local source, %s being its name -->
     <string name="mpp_import_update_message">Questa è una nuova versione di %s. Vuoi aggiornarla?</string>
     <string name="mpp_import_unreadable">Questo file non può essere letto</string>

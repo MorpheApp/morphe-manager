@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">手机</string>
     <string name="form_factor_automotive">汽车</string>
     <string name="home_no_patches_available">没有可用的补丁</string>
+    <string name="home_no_patches_for_build">此应用的 %s 版本没有补丁</string>
+    <string name="home_no_patches_for_phone_build">此应用的手机版本没有补丁</string>
     <string name="home_app_hide_title">隐藏此应用？</string>
     <string name="home_more_apps_title">更多应用</string>
     <string name="home_more_apps_hide_title">隐藏此卡片？</string>

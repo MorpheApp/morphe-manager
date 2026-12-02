@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">スマートフォン</string>
     <string name="form_factor_automotive">Automotive</string>
     <string name="home_no_patches_available">利用可能なパッチはありません</string>
+    <string name="home_no_patches_for_build">このアプリの %s ビルド向けパッチはありません</string>
+    <string name="home_no_patches_for_phone_build">このアプリのスマートフォン向けビルドにはパッチはありません</string>
     <string name="home_app_hide_title">このアプリを非表示にしますか？</string>
     <string name="home_more_apps_title">その他のアプリ</string>
     <string name="home_more_apps_hide_title">このカードを非表示にしますか？</string>
@@ -58,7 +60,7 @@
     <string name="home_held_back_subtitle">アプリを起動するためスキップしました。タップして確認してください</string>
     <string name="home_source_updates_title">パッチの更新が利用可能です</string>
     <string name="home_source_updates_subtitle">タップしてダウンロードしてください</string>
-    <string name="home_repatch_available_subtitle">新しいパッチまたはアプリのバージョン</string>
+    <string name="home_repatch_available_subtitle">新しいパッチまたはアプリのバージョンがあります</string>
     <string name="home_repatch_available_add_subtitle">タップしてキューに追加</string>
     <string name="home_update_error">更新に失敗しました</string>
     <string name="home_update_error_subtitle">ソースの更新中にエラーが発生しました</string>

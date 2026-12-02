@@ -11,6 +11,7 @@ import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.patcher.patch.PatchBundleInfo
+import app.morphe.manager.patcher.patch.splitsBuildsOf
 import app.morphe.manager.util.AppCoroutineScope
 import app.morphe.patcher.apk.Abi
 import app.morphe.patcher.patch.AppTarget
@@ -30,8 +31,13 @@ data class BundledAppTarget(
     val target: AppTarget,
     val bundleUid: Int,
     val bundleName: String,
-    /** Device form factor of the app. Null when the bundle does not say, which is a phone app. */
+    /**
+     * Device form factor of the build this version is for. Null when the bundle does not say,
+     * which covers every build, as does a version the bundle names for several builds.
+     */
     val formFactor: FormFactor? = null,
+    /** Whether the source tells builds of the app apart, see [splitsBuildsOf]. */
+    val splitsBuilds: Boolean = false,
     /** Whether the source this version comes from is set to use experimental app versions. */
     val experimentalEnabled: Boolean = false,
     /** How many patches the source has for this app, universal ones aside. */
@@ -134,7 +140,7 @@ fun List<BundledAppTarget>.supportedFor(patchedFrom: Set<Int>): AppTarget? =
  * to a build. Null, for an APK that was not read or could not be, keeps them all.
  */
 fun List<BundledAppTarget>.forBuild(formFactor: FormFactor?): List<BundledAppTarget> =
-    if (formFactor == null) this else filter { formFactor.isCoveredBy(it.formFactor) }
+    if (formFactor == null) this else filter { !it.splitsBuilds || formFactor.isCoveredBy(it.formFactor) }
 
 /** [recommended] together with the source suggesting it, for a pick that has to name one. */
 fun List<BundledAppTarget>.recommendedEntry(): BundledAppTarget? =
@@ -230,8 +236,8 @@ class AppVersionCatalog(
     ): Map<String, List<BundledAppTarget>> {
         // packageName → bundleUid → version → AppTarget
         val targetsByPackage = mutableMapOf<String, MutableMap<Int, MutableMap<String, AppTarget>>>()
-        // packageName → bundleUid → form factor
-        val formFactors = mutableMapOf<String, MutableMap<Int, FormFactor>>()
+        // packageName → bundleUid → version → the build it is for, null once several name it
+        val versionBuilds = mutableMapOf<String, MutableMap<Int, MutableMap<String, FormFactor?>>>()
         // bundleUid → packageName → patches
         val patchCounts = mutableMapOf<Int, Map<String, Int>>()
 
@@ -245,9 +251,13 @@ class AppVersionCatalog(
                     val bundleMap = targetsByPackage
                         .getOrPut(packageName) { mutableMapOf() }
                         .getOrPut(bundleUid) { mutableMapOf() }
-                    pkg.formFactor?.let { formFactors.getOrPut(packageName) { mutableMapOf() }[bundleUid] = it }
+                    val builds = versionBuilds
+                        .getOrPut(packageName) { mutableMapOf() }
+                        .getOrPut(bundleUid) { mutableMapOf() }
 
                     pkg.versions?.forEach { version ->
+                        // A version named for several builds covers them all
+                        builds[version] = pkg.formFactor?.takeIf { version !in builds || builds[version] == it }
                         val isExperimental = pkg.experimentalVersions?.contains(version) == true
                         // If a version appears in multiple patches of the same bundle, prefer stable
                         if (version !in bundleMap || !isExperimental) {
@@ -270,7 +280,8 @@ class AppVersionCatalog(
                 byBundle.entries
                     .sortedBy { sourceOrder[it.key] }
                     .flatMap { (uid, versionMap) ->
-                        val formFactor = formFactors[packageName]?.get(uid)
+                        val builds = versionBuilds[packageName]?.get(uid).orEmpty()
+                        val splitsBuilds = bundleInfo[uid]?.patches?.splitsBuildsOf(packageName) == true
                         val patchCount = patchCounts[uid]?.get(packageName) ?: 0
                         versionMap.values
                             .sortedDescending()
@@ -279,7 +290,8 @@ class AppVersionCatalog(
                                     target = target,
                                     bundleUid = uid,
                                     bundleName = bundleNames[uid] ?: "Bundle $uid",
-                                    formFactor = formFactor,
+                                    formFactor = target.version?.let(builds::get),
+                                    splitsBuilds = splitsBuilds,
                                     experimentalEnabled = uid.toString() in experimentalEnabledUids,
                                     patchCount = patchCount
                                 )

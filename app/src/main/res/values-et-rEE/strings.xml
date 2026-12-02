@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">Telefon</string>
     <string name="form_factor_automotive">Auto</string>
     <string name="home_no_patches_available">Parandused pole saadaval</string>
+    <string name="home_no_patches_for_build">Selle rakenduse %s versiooni jaoks ei ole parandusi</string>
+    <string name="home_no_patches_for_phone_build">Selle rakenduse telefoni versiooni jaoks ei ole parandusi</string>
     <string name="home_app_hide_title">Kas peidata see rakendus?</string>
     <string name="home_more_apps_title">Veel rakendusi</string>
     <string name="home_more_apps_hide_title">Kas peidame selle kaardi?</string>
@@ -58,8 +60,8 @@
     <string name="home_held_back_subtitle">Jäeti vahele, et rakendus saaks käivituda. Puuduta ülevaatamiseks</string>
     <string name="home_source_updates_title">Parandusuuendused on saadaval</string>
     <string name="home_source_updates_subtitle">Puudutage, et neid alla laadida</string>
-    <string name="home_repatch_available_subtitle">Uued paigad või rakenduse versioonid</string>
-    <string name="home_repatch_available_add_subtitle">Puudutage, et lisada järjekorda</string>
+    <string name="home_repatch_available_subtitle">Uued parandused või rakenduse versioonid</string>
+    <string name="home_repatch_available_add_subtitle">Puudutage järjekorda lisamiseks</string>
     <string name="home_update_error">Uuendamine ebaõnnestus</string>
     <string name="home_update_error_subtitle">Allikate uuendamise käigus tekis viga</string>
     <string name="home_updating_sources">Allikate uuendamine…</string>
@@ -572,7 +574,7 @@ Parimate tulemuste saamiseks soovitab see rakendus kasutada &lt;b&gt;täielikku 
     <string name="home_app_info_install_type_root_play_store">Root Play Store\'i installimine</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store\'i installimine</string>
     <string name="home_app_info_patch_update_available">Paiga uuendus on saadaval</string>
-    <string name="home_app_info_patch_update_available_description">Selle versiooni jaoks on saadaval uuemad paigad. Paika uuesti, et saada uusimad parandused</string>
+    <string name="home_app_info_patch_update_available_description">Selle versiooni jaoks on saadaval uuemad parandused. Paranda uuesti, et saada uusimad parandused</string>
     <string name="home_app_info_app_update_available">Rakenduse uuendus saadaval</string>
     <string name="home_app_info_app_update_available_description">Paigaallikad toetavad rakenduse uuemat versiooni. Paika uuesti, et sellele üle minna</string>
     <string name="home_app_info_newest_supported_version">Uusim toetatud</string>
@@ -580,7 +582,7 @@ Parimate tulemuste saamiseks soovitab see rakendus kasutada &lt;b&gt;täielikku 
     <string name="home_app_info_version_restore">Installitud %1$s, paigatud %2$s</string>
     <string name="home_app_info_app_deleted_warning">Rakendus on eemaldatud</string>
     <string name="home_app_info_app_deleted_description">Rakendus ei ole enam selles seadmes. Paika uuesti, et see tagasi tuua</string>
-    <string name="home_app_info_not_patched_description">Versioon ilma lappidekõigiga asendas selle, mille Morphe lappis. Paigaldage lapid uuesti, et need tagasi tuua</string>
+    <string name="home_app_info_not_patched_description">Morphe\'i parandatud versiooni asendas parandusteta versioon. Paigake see uuesti, et need tagasi tuua</string>
     <string name="home_app_info_mount_replaced_description">Haagitud rakenduse asendas teine versioon, mistõttu paik ei kehti enam. Taastamine paneb paigatud versiooni tagasi</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play uuendas paigatud rakendust, mistõttu paik ei kehti enam. Taastamine paneb paigatud versiooni tagasi. Paigatuna hoidmiseks lülita Google Play\'s selle automaatuuendused välja</string>
     <string name="app_links_title">Toetatud veebilingid</string>
@@ -676,7 +678,7 @@ Parimate tulemuste saamiseks soovitab see rakendus kasutada &lt;b&gt;täielikku 
     <string name="patcher_conflict_title">Paketi konflikt</string>
     <string name="patcher_conflict_subtitle">Pead olemasoleva versiooni eemaldama</string>
     <string name="patcher_conflict_unremovable_subtitle">Olemasolevat versiooni ei saa siit kustutada</string>
-    <string name="patcher_conflict_permissions_subtitle">Teised rakendused kasutavad selle poolt deklareritud lube</string>
+    <string name="patcher_conflict_permissions_subtitle">Teised rakendused kasutavad selle poolt deklareritud lubasid</string>
     <string name="patcher_conflict_hint">Paigatud rakendus kasutab erinevat sertifikaati kui installitud versioon. Eemaldamine kustutab kõik rakenduse andmed</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Koostatud seadmele %s, seega ei prugu see siin käivituda. Salvestage see, et installida vastavale seadmele</string>
@@ -890,7 +892,7 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
     <string name="settings_appearance_greeting_phrases">Tervituslaused</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Kuvab tervitussõnumi</string>
     <string name="settings_appearance_repatch_notice">Uuesti paikamise teavitus</string>
-    <string name="settings_appearance_repatch_notice_description">Kuvab teavituse, kui paigatud rakendusi saab uuendada</string>
+    <string name="settings_appearance_repatch_notice_description">Kuvab teavituse, kui parandatud rakendusi saab uuendada</string>
     <string name="settings_appearance_more_apps_card">Kaart \'Rohkem rakendusi\'</string>
     <string name="settings_appearance_more_apps_card_description">Näitab rakenduste all kaarti, mis viib kogukonna paikade juurde</string>
     <string name="settings_appearance_games_button">Mängude nupp</string>
@@ -1120,9 +1122,9 @@ Piltide mõõtmed peavad olema järgmised:
     <string name="installer_hint_generic">Installimine ebaõnnestus. Proovi uuesti või vali teine installija</string>
     <string name="installer_hint_conflict">Selle paketinimega rakendus on juba installitud. Eemalda see enne jätkamist</string>
     <string name="installer_hint_conflict_system">Selle paketi nimega on installitud süsteemirakendus ja süsteemirakendusi ei saa kustutada. Paigutage see omaenda paketi nime alla või kasutage root-õigustega ühendamist</string>
-    <string name="installer_hint_conflict_elsewhere">Teise digitaalse allkirjaga koopia sellest rakendusest on installitud teise profiili, näiteks tööprofiili või privaatse ala, alla. See võib olla ka rakendus, mis on kustutatud, kuid whose andmed on säilitatud. Jätkamiseks eemaldage see koopia</string>
+    <string name="installer_hint_conflict_elsewhere">Teise digitaalse allkirjaga koopia sellest rakendusest on installitud teise profiili, näiteks tööprofiili või privaatse ala, alla. See võib olla ka selline, mis on eemaldatud, kuid mille andmed on alles jäetud. Jätkamiseks eemaldage see koopia</string>
     <string name="installer_hint_conflict_permissions">Need rakendused jagavad selle rakendusega lube ja on allkirjastatud teisiti: %s. Kustutage need või paigutage see rakendus omaenda paketi nime alla</string>
-    <string name="installer_hint_conflict_permissions_unremovable">Needel rakendustel on selle rakendusega ühised lubadused, kuid need on allkirjastatud erinevalt: %s. Mõneid ei saa siit uninstallida, seega paigutage see rakendus omaenda paketi nime alla</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Need rakendused jagavad selle rakendusega õigusi ja on allkirjastatud erinevalt: %s. Mõneid ei saa siit uninstallida, seega paigandage see rakendus omaenda paketi nime alla</string>
     <string name="installer_confirm_notification_title">Kinnita installimine</string>
     <string name="installer_confirm_notification_text">Puuduta, et lõpetada paigatud rakenduse installimine</string>
     <string name="installer_external_launched">Avatakse %s…</string>

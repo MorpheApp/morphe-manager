@@ -8,6 +8,8 @@
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
     <string name="form_factor_mobile">தொலைபேசி</string>
     <string name="form_factor_automotive">ஆட்டோமோட்டிவ்</string>
+    <string name="home_no_patches_for_build">இந்த ஆப்பின் %s பில்டிற்கு பேட்ச்கள் எதுவும் இல்லை</string>
+    <string name="home_no_patches_for_phone_build">இந்த ஆப்பின் போன் பில்டிற்கு பேட்ச்கள் எதுவும் இல்லை</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Appearance > Home screen", built from the names on those screens. -->
     <string name="home_more_apps_hide_message">உங்களால் இதை எப்போது வேண்டுமானாலும் %1$s மூலம் மீண்டும் கொண்டு வர முடியும்</string>
     <!-- Shown under the app a link was opened for -->

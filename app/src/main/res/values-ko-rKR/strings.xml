@@ -13,6 +13,8 @@
     <string name="form_factor_mobile">폰</string>
     <string name="form_factor_automotive">오토모티브</string>
     <string name="home_no_patches_available">사용 가능한 패치 없음</string>
+    <string name="home_no_patches_for_build">이 앱의 %s 빌드에 대한 패치가 없습니다</string>
+    <string name="home_no_patches_for_phone_build">이 앱의 휴대폰 빌드에 대한 패치가 없습니다</string>
     <string name="home_app_hide_title">이 앱을 숨기시겠습니까?</string>
     <string name="home_more_apps_title">앱 더보기</string>
     <string name="home_more_apps_hide_title">이 카드를 숨기시겠습니까?</string>

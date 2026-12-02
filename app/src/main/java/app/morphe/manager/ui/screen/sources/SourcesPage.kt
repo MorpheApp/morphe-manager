@@ -66,7 +66,6 @@ import com.composables.icons.materialsymbols.roundedfilled.*
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import sh.calvin.reorderable.ReorderableItem
-import sh.calvin.reorderable.rememberReorderableLazyListState
 import java.util.Locale
 
 /** Enough placeholder rows to fill the page on open without implying a count. */
@@ -330,12 +329,6 @@ private fun SourcesPageContent(
         }
     }
     val haptic = LocalHapticFeedback.current
-    val reorderableState = rememberReorderableLazyListState(listState) { from, to ->
-        val newOrder = localOrder.toMutableList()
-        val moved = newOrder.removeAt(from.index)
-        newOrder.add(to.index, moved)
-        localOrder = newOrder
-    }
 
     // A step of the reorder without the drag, which a screen reader moves a source by instead
     fun moveSource(uid: Int, by: Int) {
@@ -497,6 +490,12 @@ private fun SourcesPageContent(
     ) { insets ->
         // Clear of whichever floats over the list's lower edge, the navigation or the options
         val listBottom = maxOf(bottomBarHeight, insets.bottom)
+        val reorderableState = rememberPageReorderState(listState, insets.top, listBottom) { from, to ->
+            val newOrder = localOrder.toMutableList()
+            val moved = newOrder.removeAt(from.index)
+            newOrder.add(to.index, moved)
+            localOrder = newOrder
+        }
         // Bundle cards, running on under the header and the navigation floating over the page
         val listRowResizing = remember { ListRowResizing() }
         CompositionLocalProvider(LocalListRowResizing provides listRowResizing) {
@@ -661,7 +660,11 @@ private fun SourcesPageContent(
             alphabetMode = alphabetScrollMode
         )
 
-        ScrollToTopButton(listState = listState, extraBottomPadding = listBottom)
+        ScrollToTopButton(
+            listState = listState,
+            enabled = !state.isReordering,
+            extraBottomPadding = listBottom
+        )
     }
 
     // Delete confirmation dialog: one source is shown as itself, several are listed by name
