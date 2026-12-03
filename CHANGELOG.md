@@ -1,3 +1,9 @@
+## [2.10.2](https://github.com/MorpheApp/morphe-manager/compare/v2.10.1...v2.10.2) (2026-12-03)
+
+### Bug Fixes
+
+* Update smali dependency ([8618ce1](https://github.com/MorpheApp/morphe-manager/commit/8618ce192e6b86bdd5fc715a4ba5e348d9bf34ba))
+
 ## [2.10.1](https://github.com/MorpheApp/morphe-manager/compare/v2.10.0...v2.10.1) (2026-12-02)
 
 ### Bug Fixes
