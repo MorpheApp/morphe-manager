@@ -174,6 +174,10 @@ with a **Mount** chip and offers **Remount** and **Unmount**, an unmounted one o
   when NoMount is missing or its redirect fails the app stays unmounted instead of being bind
   mounted. The setting applies to an app the next time it is mounted or installed, and a stock
   APK mounted over the system copy before stays there until the next reboot.
+- **Treat Wheel** hides the mount from every app but the patched one, so no other app sees it.
+  Morphe's module declares itself to Treat Wheel, so with it installed and its ReVanced mount
+  hiding on, there is nothing to set up. Modules written before this change get the declaration
+  the next time the app is installed or updated with root mount.
 - Root mount only handles apps that were patched in root mount mode. Standard patched APKs go
   through the default installer.
 
