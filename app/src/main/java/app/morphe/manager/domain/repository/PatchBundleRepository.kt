@@ -251,6 +251,14 @@ class PatchBundleRepository(
     private val bundleUpdateProgressFlow = MutableStateFlow<BundleUpdateProgress?>(null)
     val bundleUpdateProgress: StateFlow<BundleUpdateProgress?> = bundleUpdateProgressFlow.asStateFlow()
 
+    /**
+     * Whether an update of the sources is running, for what only waits it out and has no use for
+     * [bundleUpdateProgress] changing with every chunk downloaded.
+     */
+    val isUpdatingBundles: StateFlow<Boolean> = bundleUpdateProgress
+        .map { it?.result == BundleUpdateResult.None }
+        .stateIn(scope, SharingStarted.Eagerly, false)
+
     /** Takes down the result of the last update, see [showFinished]. */
     private var bundleUpdateAutoClearJob: Job? = null
 

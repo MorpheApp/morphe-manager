@@ -23,7 +23,6 @@ import app.morphe.manager.R
 import app.morphe.manager.data.room.apps.installed.trackingKey
 import app.morphe.manager.domain.batch.BatchTarget
 import app.morphe.manager.domain.manager.*
-import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.model.HomeAppStatus
 import app.morphe.manager.ui.model.navigation.Patcher
@@ -68,7 +67,6 @@ fun HomeScreen(
     homeViewModel: HomeViewModel = koinViewModel(),
     prefs: PreferencesManager = koinInject(),
     homeAppButtonPrefs: HomeAppButtonPreferences = koinInject(),
-    bundleUpdateProgress: PatchBundleRepository.BundleUpdateProgress?,
     onboardingState: OnboardingState? = null,
     appInfoTriggerPackage: String? = null,
     onAppInfoTriggerHandled: () -> Unit = {},
@@ -263,12 +261,14 @@ fun HomeScreen(
         }
     }
 
-    val sourceList by homeViewModel.sourceList.state.collectAsStateWithLifecycle()
+    val sourceSummary by homeViewModel.sourceList.summary.collectAsStateWithLifecycle()
 
     // Sources on a home server are out of reach on Android 17 until the local network is allowed
-    LocalNetworkSourceAccess(sourceList.sources, onGranted = homeViewModel.sources::retryLocalNetworkSources)
+    LocalNetworkSourceAccess(sourceSummary.remoteEndpoints, onGranted = homeViewModel.sources::retryLocalNetworkSources)
 
     val pendingSourceUpdates by homeViewModel.patchBundleRepository.pendingUpdates.collectAsStateWithLifecycle()
+    // Kept as a state for the update card to read, so the screen does not recompose with each chunk
+    val bundleUpdateProgress = homeViewModel.bundleUpdateProgress.collectAsStateWithLifecycle()
 
     // Manager update details dialog
     DialogHost(visible = showUpdateDetailsDialog.value) {
@@ -303,12 +303,12 @@ fun HomeScreen(
         ) { showUpdateDetailsDialog.value = true },
         // Sources built for a newer patcher than this manager ships. They cannot be loaded or patched
         // with until the app is updated, so surface it instead of leaving the source silently broken
-        outdatedManager = AlertState.about(sourceList.outdatedManager, onShow = openSourceIssues),
+        outdatedManager = AlertState.about(sourceSummary.outdatedManager, onShow = openSourceIssues),
         // Reading these took the process down, so they are skipped until the file changes. Nothing
         // else on this screen would explain why their patches are suddenly gone
-        heldBackSources = AlertState.about(sourceList.heldBack, onShow = openSourceIssues),
-        blockedSources = AlertState.about(sourceList.blocked.keys, onShow = openSourceIssues),
-        metadataErrors = AlertState.about(sourceList.metadataFetchErrors.keys, onShow = openSourceIssues),
+        heldBackSources = AlertState.about(sourceSummary.heldBack, onShow = openSourceIssues),
+        blockedSources = AlertState.about(sourceSummary.blocked, onShow = openSourceIssues),
+        metadataErrors = AlertState.about(sourceSummary.unreachable, onShow = openSourceIssues),
         // By the versions waiting, so a newer release brings a swiped one back
         sourceUpdates = AlertState.about(pendingSourceUpdates.map { (uid, version) -> "$uid:$version" }) {
             homeViewModel.sources.downloadPendingUpdates()
@@ -334,7 +334,7 @@ fun HomeScreen(
         bundleUpdate = BundleUpdateState(
             visible = homeViewModel.showBundleUpdateSnackbar,
             status = homeViewModel.snackbarStatus,
-            progress = bundleUpdateProgress,
+            progress = bundleUpdateProgress::value,
             waitingForNetwork = bundleDownloadWaiting
         )
     )
@@ -385,7 +385,6 @@ fun HomeScreen(
         when (page) {
             MainPage.SOURCES -> SourcesPage(
                 homeViewModel = homeViewModel,
-                list = sourceList,
                 bottomBarHeight = bottomBarHeight,
                 state = sourcesPageState,
                 onboardingState = onboardingState,

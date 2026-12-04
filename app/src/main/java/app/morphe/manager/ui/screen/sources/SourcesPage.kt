@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.*
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -50,7 +51,6 @@ private val SourceShimmerRows = (0 until 4).toList()
  * actions, searched from the page's header, sorted and filtered from a panel docked under the list,
  * and long-pressed into a selection acted on at once or dragged into order.
  *
- * @param list The sources with what their cards show.
  * @param bottomBarHeight Height of the navigation floating over the page, which the list ends clear of.
  * @param state The panels docked under the list, held by the screen, whose navigation gives way to them.
  * @param onboardingState Set while the tour runs, which points into the first source.
@@ -61,7 +61,6 @@ private val SourceShimmerRows = (0 until 4).toList()
 @Composable
 fun SourcesPage(
     homeViewModel: HomeViewModel,
-    list: SourceListState,
     bottomBarHeight: Dp,
     state: SourcesPageState,
     onboardingState: OnboardingState? = null,
@@ -90,6 +89,9 @@ fun SourcesPage(
     LaunchedEffect(state.isAddingSource) {
         if (!state.isAddingSource) homeViewModel.sources.clearPickedBundles()
     }
+
+    // Read here rather than by the screen, so an update recomposes this page alone
+    val list by homeViewModel.sourceList.state.collectAsStateWithLifecycle()
 
     SourcesPageContent(
         list = list,

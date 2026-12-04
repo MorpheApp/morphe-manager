@@ -6,6 +6,7 @@
 package app.morphe.manager.ui.viewmodel
 
 import app.morphe.manager.domain.bundles.PatchBundleSource
+import app.morphe.manager.domain.bundles.RemotePatchBundle
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.isHeldBack
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.manager.SourceBundleSortMode
@@ -22,6 +23,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -147,6 +149,19 @@ class SourceListState internal constructor(
     }
 }
 
+/**
+ * What the home screen reads of the sources: the ones each alert is about, and the links the local
+ * network permission is asked for.
+ */
+data class HomeSourceSummary(
+    val outdatedManager: Set<Int> = emptySet(),
+    val heldBack: Set<Int> = emptySet(),
+    val blocked: Set<Int> = emptySet(),
+    val unreachable: Set<Int> = emptySet(),
+    /** Links of the enabled remote sources. */
+    val remoteEndpoints: Set<String> = emptySet()
+)
+
 /** What the bundles say of each source, read off their patches once per change of the bundles. */
 private class SourceCatalog(
     bundleState: PatchBundleRepository.BundleState,
@@ -250,6 +265,20 @@ class HomeSourceList(
             search = search
         )
     }.stateIn(scope, SharingStarted.Eagerly, SourceListState())
+
+    // Apart from the list, as it changes with every source an update starts and finishes, and the
+    // whole home screen would recompose with it
+    val summary: StateFlow<HomeSourceSummary> = state.map { list ->
+        HomeSourceSummary(
+            outdatedManager = list.outdatedManager,
+            heldBack = list.heldBack,
+            blocked = list.blocked.keys,
+            unreachable = list.metadataFetchErrors.keys,
+            remoteEndpoints = list.sources.filterIsInstance<RemotePatchBundle>()
+                .filter { it.enabled }
+                .mapTo(mutableSetOf()) { it.endpoint }
+        )
+    }.stateIn(scope, SharingStarted.Eagerly, HomeSourceSummary())
 
     fun setSortMode(mode: SourceBundleSortMode) {
         scope.launch { prefs.sourceBundleSortMode.update(mode.name) }

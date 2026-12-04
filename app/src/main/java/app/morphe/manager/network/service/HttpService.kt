@@ -298,7 +298,7 @@ class HttpService(
                 val current = totalRead.get()
                 val byteDelta = abs(current - lastReportedBytes.get())
                 val timeDelta = now - lastReportedAt.get()
-                if (!force && byteDelta < PROGRESS_MIN_BYTES && timeDelta < PROGRESS_INTERVAL_MS) return
+                if (!force && (byteDelta < PROGRESS_MIN_BYTES || timeDelta < PROGRESS_INTERVAL_MS)) return
                 val prevTime = lastReportedAt.get()
                 if (lastReportedAt.compareAndSet(prevTime, now)) {
                     lastReportedBytes.set(current)
@@ -485,7 +485,7 @@ class HttpService(
             if (onProgress == null) return
             val now = System.currentTimeMillis()
             val delta = bytesRead - lastReportedBytes
-            if (!force && delta < PROGRESS_MIN_BYTES && now - lastReportedAt < PROGRESS_INTERVAL_MS) return
+            if (!force && (delta < PROGRESS_MIN_BYTES || now - lastReportedAt < PROGRESS_INTERVAL_MS)) return
             lastReportedBytes = bytesRead
             lastReportedAt = now
             onProgress(bytesRead, contentLength)
