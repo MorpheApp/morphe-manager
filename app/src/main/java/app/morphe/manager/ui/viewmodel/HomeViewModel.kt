@@ -46,7 +46,12 @@ enum class BundleUpdateStatus {
 /** What the patches dialog of an app lists: each source's patches for it, and the name the source goes by. */
 class AppPatchesPreview(
     val patchesByBundle: Map<Int, List<PatchInfo>>,
-    val bundleNames: Map<Int, String>
+    val bundleNames: Map<Int, String>,
+    /**
+     * The package the app opens as on the device, patched or not, or null when it is not there or
+     * has nothing to open. Lets the user see what the app already does before patching it.
+     */
+    val launchPackage: String?
 )
 
 /**
@@ -350,17 +355,11 @@ class HomeViewModel(
         }
         AppPatchesPreview(
             patchesByBundle = patchesByBundle,
-            bundleNames = patchesByBundle.keys.associateWith { uid -> bundleInfo[uid]?.name ?: uid.toString() }
+            bundleNames = patchesByBundle.keys.associateWith { uid -> bundleInfo[uid]?.name ?: uid.toString() },
+            launchPackage = (item.installedApp?.currentPackageName ?: packageName)
+                .takeIf { item.isInstalledOnDevice && pm.canLaunch(it) }
         )
     }
-
-    /**
-     * The package [item] opens as on the device, patched or not, or null when it is not there or
-     * has nothing to open. Lets the user see what the app already does before patching it.
-     */
-    fun launchablePackage(item: HomeAppItem): String? =
-        (item.installedApp?.currentPackageName ?: item.packageName)
-            .takeIf { item.isInstalledOnDevice && pm.canLaunch(it) }
 
     fun openApp(packageName: String) = pm.launch(packageName)
 

@@ -137,14 +137,13 @@ fun HomeDialogs(
         val preview by produceState<AppPatchesPreview?>(initialValue = null, item.packageName) {
             value = homeViewModel.patchesPreview(item)
         }
-        val launchPackage = remember(item) { homeViewModel.launchablePackage(item) }
         AppPatchesDialog(
             item = item,
             patchesByBundle = preview?.patchesByBundle.orEmpty(),
             bundleNames = preview?.bundleNames.orEmpty(),
             isLoading = preview == null,
             onDismiss = { patchesItem.value = null },
-            onOpenApp = launchPackage?.let { { homeViewModel.openApp(it) } }
+            onOpenApp = preview?.launchPackage?.let { { homeViewModel.openApp(it) } }
         )
     }
 }
