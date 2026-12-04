@@ -1,3 +1,19 @@
+## [2.11.0-dev.1](https://github.com/MorpheApp/morphe-manager/compare/v2.10.3-dev.1...v2.11.0-dev.1) (2026-12-04)
+
+### Features
+
+* Open the sources needing attention from home alerts ([9eb119e](https://github.com/MorpheApp/morphe-manager/commit/9eb119ebf1c5080ef77ac753b9a5deff5c05677c))
+
+### Performance Improvements
+
+* Keep source changes from recomposing every home dialog ([9880649](https://github.com/MorpheApp/morphe-manager/commit/9880649ecc32414332ae915a40027c58d5864211))
+* Keep source updates from recomposing the whole home screen ([1737fff](https://github.com/MorpheApp/morphe-manager/commit/1737fff43f22124ca246b8a256bf7001dea300b5))
+* Look up whether an app can be opened off the main thread ([f634bfd](https://github.com/MorpheApp/morphe-manager/commit/f634bfd8c93f73087489191e3be915bd76fe1eec))
+
+### Bug Fixes
+
+* Keep source search results at the top and ignore stray spaces ([2e3b2f2](https://github.com/MorpheApp/morphe-manager/commit/2e3b2f2c57fa5abf8287e6a4c07452e3824f3820))
+
 ## [2.10.3-dev.1](https://github.com/MorpheApp/morphe-manager/compare/v2.10.2...v2.10.3-dev.1) (2026-12-04)
 
 ### Bug Fixes
