@@ -22,25 +22,21 @@ import app.morphe.manager.domain.bundles.APIPatchBundle
 import app.morphe.manager.domain.bundles.PatchBundleSource
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.usesPrerelease
 import app.morphe.manager.domain.bundles.RemotePatchBundle
-import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository.RemoteUrlCheck
-import app.morphe.manager.domain.repository.appsBrought
-import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.patcher.patch.appIconColorOf
 import app.morphe.manager.ui.screen.home.*
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.SourceAppsViewModel
+import app.morphe.manager.ui.viewmodel.SourcePatches
 import app.morphe.manager.util.*
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
-import java.util.Locale
 
 /**
  * Asks before a source takes a release that is not signed by the key it trusts.
@@ -177,19 +173,16 @@ fun DialogHostScope.BundlePatchesDialog(
     onDismissRequest: () -> Unit,
     src: PatchBundleSource,
     initialQuery: String = "",
-    initialApp: String? = null
+    initialApp: String? = null,
+    viewModel: SourceAppsViewModel = koinViewModel()
 ) {
-    val patchBundleRepository: PatchBundleRepository = koinInject()
     val messages = koinInject<UserMessages>()
-    // Read across every source rather than the enabled ones alone: a disabled source is one the
-    // user is still deciding about, and what it holds is what that decision is made on
-    val patches by remember(src.uid) {
-        patchBundleRepository.allBundlesInfoFlow.mapNotNull { it[src.uid]?.patches }
-    }.collectAsStateWithLifecycle(emptyList())
+    val patches by remember(src.uid) { viewModel.sourcePatches(src.uid) }.collectAsStateWithLifecycle(null)
+    val patchCount = patches?.count ?: 0
 
     val universalTitle = stringResource(R.string.expert_mode_universal_patches)
-    val sections = remember(patches, universalTitle) { patchesByApp(patches, universalTitle) }
-    val appCount = sections.count { it.packageName != null }
+    val sections = remember(patches, universalTitle) { patches?.let { patchSections(it, universalTitle) }.orEmpty() }
+    val appCount = patches?.byApp?.size ?: 0
     val expertBadgeTooltip = stringResource(
         R.string.sources_patch_expert_badge_tooltip,
         settingsPath(R.string.settings_advanced_expert_mode)
@@ -199,12 +192,12 @@ fun DialogHostScope.BundlePatchesDialog(
         icon = { modifier -> BundleIcon(bundle = src, modifier = modifier) },
         title = src.displayTitle,
         subtitle = listOfNotNull(
-            pluralStringResource(R.plurals.patch_count, patches.size, patches.size.toString()),
+            pluralStringResource(R.plurals.patch_count, patchCount, patchCount.toString()),
             pluralStringResource(R.plurals.home_category_app_count, appCount, appCount.toString())
                 .takeIf { appCount > 1 }
         ).joinToString(" · "),
         sections = sections,
-        isLoading = patches.isEmpty(),
+        isLoading = patchCount == 0,
         saveStateKey = "bundle_${src.uid}",
         onDismiss = onDismissRequest,
         initialQuery = initialQuery,
@@ -226,27 +219,16 @@ fun DialogHostScope.BundlePatchesDialog(
     )
 }
 
-/**
- * [patches] as one block per app, by name, then the universal ones. A patch for several apps joins
- * the block of each, so every block holds all that its app can be patched with.
- */
-private fun patchesByApp(patches: List<PatchInfo>, universalTitle: String): List<PatchListSection> {
-    val sorted = patches.sortedBy { it.displayName }
-    val (universal, specific) = sorted.partition { it.isUniversal }
-    val apps = specific
-        .flatMap { it.compatiblePackages.orEmpty() }
-        .filter { it.packageName != null }
-        .distinctBy { it.packageName }
-        .sortedBy { (it.displayName ?: it.packageName)?.lowercase() }
-
-    return buildList {
-        apps.forEach { app ->
+/** [patches] as the list's blocks, the universal ones last under [universalTitle]. */
+private fun patchSections(patches: SourcePatches, universalTitle: String): List<PatchListSection> =
+    buildList {
+        patches.byApp.forEach { (app, appPatches) ->
             val packageName = app.packageName ?: return@forEach
             add(
                 PatchListSection(
                     key = packageName,
                     title = app.displayName ?: packageName,
-                    patches = specific.filter { patch -> patch.names(packageName) },
+                    patches = appPatches,
                     packageName = packageName,
                     // Tinted after the app's own icon, so each block reads as that app at a glance
                     accentColor = app.appIconColor?.let(::appIconColorOf),
@@ -256,6 +238,7 @@ private fun patchesByApp(patches: List<PatchInfo>, universalTitle: String): List
                 )
             )
         }
+        val universal = patches.universal
         if (universal.isNotEmpty()) {
             add(
                 PatchListSection(
@@ -275,7 +258,6 @@ private fun patchesByApp(patches: List<PatchInfo>, universalTitle: String): List
             )
         }
     }
-}
 
 /**
  * What a changelog dialog shows: the source it reads, the version "new" is measured from,
@@ -612,59 +594,25 @@ fun DialogHostScope.SourceAppsDialog(
     initialQuery: String = "",
     viewModel: SourceAppsViewModel = koinViewModel()
 ) {
-    val patchBundleRepository: PatchBundleRepository = koinInject()
-    val installedAppRepository: InstalledAppRepository = koinInject()
-
-    // Every source, so a disabled one still lists what it would bring once switched back on
-    val bundleInfo by patchBundleRepository.allBundlesInfoFlow.collectAsStateWithLifecycle(emptyMap())
-    val appMetadata by patchBundleRepository.allAppMetadata.collectAsStateWithLifecycle()
-    // Null until read, so the list is never ordered or counted as if nothing were left out
-    val keptFrom by viewModel.keptFrom.collectAsStateWithLifecycle(null)
-    // Null until read, so the switch never shows the default before the stored answer
-    val unseenNewApps by viewModel.unseenNewApps.collectAsStateWithLifecycle(null)
-    val newApps = unseenNewApps?.get(src.uid).orEmpty()
-    // A patched app keeps its home card whichever sources bring it, so leaving it out does not move it
-    val installedApps by remember { installedAppRepository.getAll() }.collectAsStateWithLifecycle(emptyList())
-    val patchedApps = remember(installedApps) { installedApps.mapTo(mutableSetOf()) { it.originalPackageName } }
-
-    val sourceInfo = bundleInfo[src.uid]
-    val listedApps = sourceInfo?.listedApps.orEmpty()
-    // By the rule the home screen applies, so a tick here is a card there
-    val broughtApps = remember(sourceInfo, keptFrom) {
-        keptFrom?.let { sourceInfo?.appsBrought(it) }.orEmpty()
-    }
-    // The apps brought when the list opened, taken once both are read. A snapshot rather than a
-    // live read, so an app ticked or unticked here keeps its place instead of jumping away
-    val broughtAtOpen = remember(sourceInfo != null && keptFrom != null) { broughtApps }
-    // What each app gets from this source, so the choice is not made on a name alone
-    val patchCounts = remember(sourceInfo) { sourceInfo?.patchCountsByApp().orEmpty() }
-    // New apps lead, as they are what the user came back for, then the brought ones, which a source
-    // of hundreds of apps is usually opened again to change
-    val apps = remember(listedApps, appMetadata, newApps, broughtAtOpen) {
-        listedApps
-            .map { packageName -> packageName to (appMetadata[packageName]?.displayName ?: packageName) }
-            .sortedWith(
-                compareBy(
-                    { (packageName, _) -> packageName !in newApps },
-                    { (packageName, _) -> packageName !in broughtAtOpen },
-                    { (_, label) -> label.lowercase(Locale.ROOT) }
-                )
-            )
-    }
+    // Null until what is kept from the source is read
+    val state by remember(src.uid) { viewModel.sourceApps(src.uid) }.collectAsStateWithLifecycle(null)
+    val apps = state?.apps.orEmpty()
+    val broughtApps = state?.brought.orEmpty()
+    val isSourceRead = state?.isSourceRead == true
 
     // Searchable until the source is read, so a query carried over is not dropped before the
     // apps it was looking for arrive
     val search = rememberSearchFieldState(
-        searchable = sourceInfo == null || apps.size > 1,
+        searchable = !isSourceRead || apps.size > 1,
         initialQuery = initialQuery
     )
     val filtered = remember(apps, search.query) {
-        apps.filter { (packageName, label) -> appMatchesQuery(packageName, label, search.query) }
+        apps.filter { appMatchesQuery(it.packageName, it.label, search.query) }
     }
 
     // Scoped to the search, so bringing or leaving out all never reaches apps out of view
     val allFilteredBrought = remember(filtered, broughtApps) {
-        filtered.all { (packageName, _) -> packageName in broughtApps }
+        filtered.all { it.packageName in broughtApps }
     }
 
     fun bring(packageNames: Collection<String>, brought: Boolean) =
@@ -672,7 +620,7 @@ fun DialogHostScope.SourceAppsDialog(
 
     // The new apps have been seen once the list closes, so the source card stops counting them
     fun dismiss() {
-        if (newApps.isNotEmpty()) viewModel.markNewAppsSeen(src.uid)
+        if (state?.hasNewApps == true) viewModel.markNewAppsSeen(src.uid)
         onDismissRequest()
     }
 
@@ -694,7 +642,7 @@ fun DialogHostScope.SourceAppsDialog(
             ListDialogHeader(
                 icon = { modifier -> BundleIcon(bundle = src, modifier = modifier) },
                 title = src.displayTitle,
-                subtitle = if (keptFrom == null) {
+                subtitle = if (state == null) {
                     pluralStringResource(R.plurals.home_category_app_count, apps.size, apps.size.toString())
                 } else {
                     stringResource(R.string.expert_mode_selected_count, broughtApps.size, apps.size)
@@ -714,8 +662,8 @@ fun DialogHostScope.SourceAppsDialog(
                         // Only the apps that change, so a few left out of hundreds write a few rows
                         onClick = {
                             bring(
-                                filtered.mapNotNull { (packageName, _) ->
-                                    packageName.takeIf { (it in broughtApps) == allFilteredBrought }
+                                filtered.mapNotNull { app ->
+                                    app.packageName.takeIf { (it in broughtApps) == allFilteredBrought }
                                 },
                                 brought = !allFilteredBrought
                             )
@@ -753,13 +701,14 @@ fun DialogHostScope.SourceAppsDialog(
                 )
             }
 
-            unseenNewApps?.let { lists ->
+            // Not before it is read, so the switch never shows the default before the stored answer
+            state?.let { state ->
                 item(key = "new_apps") {
-                    val bringsNewApps = src.uid !in lists
+                    val bringsNewApps = state.bringsNewApps
                     SettingsSwitchItem(
                         checked = bringsNewApps,
                         onToggle = {
-                            viewModel.setBringsNewApps(src.uid, !bringsNewApps, listedApps)
+                            viewModel.setBringsNewApps(src.uid, !bringsNewApps, state.listedApps)
                         },
                         icon = MaterialSymbols.Rounded.Auto_awesome,
                         title = stringResource(R.string.sources_apps_new_apps),
@@ -770,7 +719,7 @@ fun DialogHostScope.SourceAppsDialog(
                 }
             }
 
-            if (sourceInfo != null && filtered.isEmpty() && search.query.isNotBlank()) {
+            if (isSourceRead && filtered.isEmpty() && search.query.isNotBlank()) {
                 item(key = "empty_state") {
                     EmptyState(
                         message = stringResource(R.string.search_no_results),
@@ -780,10 +729,10 @@ fun DialogHostScope.SourceAppsDialog(
                 }
             }
 
-            items(items = filtered, key = { (packageName, _) -> packageName }) { (packageName, label) ->
+            items(items = filtered, key = { it.packageName }) { app ->
+                val packageName = app.packageName
                 val brought = packageName in broughtApps
-                val gradientColors = appMetadata[packageName]?.gradientColors
-                    ?: AppCardColorDefaults.defaultGradientColors
+                val gradientColors = app.metadata?.gradientColors ?: AppCardColorDefaults.defaultGradientColors
 
                 // The card's mark and dimming tell whether the source brings it, so they mean nothing else
                 SelectableCard(
@@ -800,23 +749,23 @@ fun DialogHostScope.SourceAppsDialog(
                             selected = brought,
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            val patchCount = patchCounts[packageName] ?: 0
+                            val patchCount = app.patchCount
                             AppCardContent(
                                 packageName = packageName,
                                 packageInfo = null,
-                                displayName = label,
+                                displayName = app.label,
                                 subtitle = AppCardLine(
                                     listOfNotNull(
                                         pluralStringResource(R.plurals.patch_count, patchCount, patchCount.toString()),
                                         // Left out, it would be gone from the home screen but for its install
                                         stringResource(R.string.sources_apps_stays_patched)
-                                            .takeIf { !brought && packageName in patchedApps }
+                                            .takeIf { !brought && app.isPatched }
                                     ).joinToString(" · ")
                                 )
                             ) {
-                                FormFactorTags(appMetadata[packageName]?.formFactors.orEmpty())
+                                FormFactorTags(app.metadata?.formFactors.orEmpty())
                                 // Shown until the list is closed once, so it has to catch the eye
-                                if (packageName in newApps) {
+                                if (app.isNew) {
                                     StatusBadge(
                                         text = stringResource(R.string.sources_apps_new),
                                         tone = SemanticTone.Primary

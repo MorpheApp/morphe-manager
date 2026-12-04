@@ -35,6 +35,7 @@ import app.morphe.manager.ui.screen.shared.CopySelectionCandidate
 import app.morphe.manager.util.ApkDownloadHelperContract
 import app.morphe.manager.util.AppDataResolver
 import app.morphe.manager.util.AppDataSource
+import app.morphe.manager.util.PM
 import app.morphe.manager.util.hasGooglePlayServices
 import app.morphe.manager.util.syncFcmTopics
 import app.morphe.manager.worker.ScheduleInterval
@@ -67,7 +68,10 @@ data class SelectionApp(
 @Immutable
 data class ApkDownloadHelperApp(
     val packageName: String,
-    val label: String
+    val label: String,
+    // Version and install source are what tell two helpers apart, null where the system has none
+    val versionName: String? = null,
+    val installerLabel: String? = null
 )
 
 class SettingsViewModel(
@@ -80,6 +84,7 @@ class SettingsViewModel(
     private val optionsRepository: PatchOptionsRepository,
     private val patchBundleRepository: PatchBundleRepository,
     private val appDataResolver: AppDataResolver,
+    private val pm: PM,
     private val api: ReleaseAPI,
     private val appContext: Context,
     jvmInstallation: JvmInstallation,
@@ -266,7 +271,18 @@ class SettingsViewModel(
         _apkDownloadHelpers.value = withContext(Dispatchers.IO) {
             ApkDownloadHelperContract.findHelpers(appContext)
                 .distinctBy { it.componentName.packageName }
-                .map { ApkDownloadHelperApp(packageName = it.componentName.packageName, label = it.label) }
+                .map { helper ->
+                    val packageName = helper.componentName.packageName
+                    val installer = pm.getInstallerPackageName(packageName)
+                    ApkDownloadHelperApp(
+                        packageName = packageName,
+                        label = helper.label,
+                        versionName = pm.getPackageInfo(packageName)?.versionName,
+                        installerLabel = installer?.let { pm.getApplicationInfo(it) }
+                            ?.loadLabel(pm.application.packageManager)?.toString()
+                            ?: installer
+                    )
+                }
         }
     }
 

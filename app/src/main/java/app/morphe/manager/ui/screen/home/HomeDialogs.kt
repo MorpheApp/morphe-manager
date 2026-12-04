@@ -37,7 +37,6 @@ import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.usesPrerel
 import app.morphe.manager.domain.bundles.recommended
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository.LocalFileCheck
-import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.ui.model.HomeAppItem
@@ -54,7 +53,6 @@ import app.morphe.manager.util.*
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import org.koin.androidx.compose.koinViewModel
-import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
 
 /**
@@ -96,25 +94,16 @@ fun HomeDialogs(
     }
 
     // Deep link: Add source confirmation dialog
-    DialogHost(target = homeViewModel.sources.deepLinkPendingSource) { source ->
-        val sourceMuteRepository: SourceMuteRepository = koinInject()
-        val appMetadata by homeViewModel.patchBundleRepository.allAppMetadata.collectAsStateWithLifecycle()
-        val keptFrom by sourceMuteRepository.mutedSources.collectAsStateWithLifecycle(emptyMap())
-        // Read again as the sources load, since a link that starts the app arrives before they do
-        val sources by homeViewModel.patchBundleRepository.sources.collectAsStateWithLifecycle()
-        val existingUid = remember(source, sources) {
-            homeViewModel.patchBundleRepository.existingSourceUid(source.url)
-        }
-        val app = source.scope as? SourceScope.App
+    val deepLinkOffer by homeViewModel.sources.deepLinkOffer.collectAsStateWithLifecycle()
+    DialogHost(target = deepLinkOffer) { offer ->
         DeepLinkAddSourceDialog(
-            url = source.url,
-            name = source.name,
-            scope = source.scope,
-            // The source is not read yet, so a name another source knows wins over the one the link gives
-            appName = app?.let { appMetadata[it.packageName]?.displayName ?: it.appName ?: it.packageName },
-            appGradientColors = app?.let { appMetadata[it.packageName]?.gradientColors },
-            isAdded = existingUid != null,
-            isAppLeftOut = app != null && existingUid != null && existingUid in keptFrom[app.packageName].orEmpty(),
+            url = offer.source.url,
+            name = offer.source.name,
+            scope = offer.source.scope,
+            appName = offer.appName,
+            appGradientColors = offer.appGradientColors,
+            isAdded = offer.isAdded,
+            isAppLeftOut = offer.isAppLeftOut,
             onConfirm = homeViewModel.sources::confirmDeepLinkSource,
             onDismiss = { homeViewModel.sources.dismissDeepLinkSource() }
         )
