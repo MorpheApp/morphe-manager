@@ -120,14 +120,7 @@ fun HomeDialogs(
         )
     }
 
-    // App list of a source just added with "Choose apps" on
-    val sources by homeViewModel.patchBundleRepository.sources.collectAsStateWithLifecycle()
-    DialogHost(target = sources.firstOrNull { it.uid == homeViewModel.sources.sourceAppsDialogUid }) { source ->
-        SourceAppsDialog(
-            onDismissRequest = homeViewModel.sources::dismissSourceApps,
-            src = source
-        )
-    }
+    AddedSourceAppsDialog(homeViewModel)
 
     // Rename bundle dialog
     DialogHost(target = homeViewModel.sources.bundleToRename?.takeIf { homeViewModel.sources.showRenameBundleDialog }) { bundle ->
@@ -686,6 +679,21 @@ private fun SourceIcon(
                 )
             }
         }
+    }
+}
+
+/**
+ * App list of a source just added with "Choose apps" on. A composable of its own, so the sources
+ * changing as they update recompose this alone rather than every dialog of the home screen.
+ */
+@Composable
+private fun AddedSourceAppsDialog(homeViewModel: HomeViewModel) {
+    val sources by homeViewModel.patchBundleRepository.sources.collectAsStateWithLifecycle()
+    DialogHost(target = sources.firstOrNull { it.uid == homeViewModel.sources.sourceAppsDialogUid }) { source ->
+        SourceAppsDialog(
+            onDismissRequest = homeViewModel.sources::dismissSourceApps,
+            src = source
+        )
     }
 }
 
