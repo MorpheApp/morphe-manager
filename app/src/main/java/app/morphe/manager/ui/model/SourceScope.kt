@@ -30,7 +30,7 @@ sealed interface SourceScope {
     /** The app [packageName] alone, which the link calls [appName]. */
     data class App(val packageName: String, val appName: String?) : SourceScope {
         override val keptApps = setOf(packageName)
-        override fun isMetBy(source: PatchBundleInfo) = packageName in source.listedApps()
+        override fun isMetBy(source: PatchBundleInfo) = packageName in source.listedApps
     }
 
     /** The patches for any app alone, which name no app and so bring none to the home screen. */

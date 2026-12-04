@@ -286,7 +286,7 @@ class HomeSources(
                     val bundle = info[uid] ?: return@removeAll false
                     loaded[uid] = bundle
                     // Universal patches put no app on the home screen, so there would be nothing to list
-                    if (options.chooseApps && bundle.listedApps().isNotEmpty()) sourceAppsQueue += uid
+                    if (options.chooseApps && bundle.listedApps.isNotEmpty()) sourceAppsQueue += uid
                     true
                 }
                 pending.isEmpty()

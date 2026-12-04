@@ -67,6 +67,9 @@ class HomeViewModel(
     /** The patch sources: adding, importing and changing them, and the dialogs that go with it. */
     val sources: HomeSources = get { parametersOf(viewModelScope, apps) }
 
+    /** The sources as their page lists them, with what their cards show. */
+    val sourceList: HomeSourceList = get { parametersOf(viewModelScope) }
+
     val availablePatches = patchBundleRepository.bundleInfoFlow.map { it.values.sumOf { bundle -> bundle.patches.size } }
     val bundleUpdateProgress = patchBundleRepository.bundleUpdateProgress
 

@@ -628,7 +628,7 @@ fun DialogHostScope.SourceAppsDialog(
     val patchedApps = remember(installedApps) { installedApps.mapTo(mutableSetOf()) { it.originalPackageName } }
 
     val sourceInfo = bundleInfo[src.uid]
-    val listedApps = remember(sourceInfo) { sourceInfo?.listedApps().orEmpty() }
+    val listedApps = sourceInfo?.listedApps.orEmpty()
     // By the rule the home screen applies, so a tick here is a card there
     val broughtApps = remember(sourceInfo, keptFrom) {
         keptFrom?.let { sourceInfo?.appsBrought(it) }.orEmpty()
