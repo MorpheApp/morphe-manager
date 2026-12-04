@@ -107,8 +107,8 @@ fun HeaderBar(
             {
                 if (search != null && fieldShown.value) {
                     ListSearchField(
-                        value = search.query,
-                        onValueChange = { search.query = it },
+                        value = search.text,
+                        onValueChange = { search.text = it },
                         label = label,
                         // Only a field opened here takes the keyboard, not one restored open
                         requestFocus = remember { !restoredOpen },

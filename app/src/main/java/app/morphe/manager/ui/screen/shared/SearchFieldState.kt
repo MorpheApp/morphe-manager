@@ -21,28 +21,35 @@ class SearchFieldState internal constructor(initialQuery: String = "") {
     var visible by mutableStateOf(initialQuery.isNotBlank())
         private set
 
-    var query by mutableStateOf(initialQuery)
+    /** What the field shows, exactly as typed. */
+    var text by mutableStateOf(initialQuery)
+
+    /**
+     * The [text] lists are matched against, without the surrounding spaces that a keyboard leaves
+     * after a picked suggestion.
+     */
+    val query: String get() = text.trim()
 
     /** Whether the query currently narrows the list. */
-    val isFiltering: Boolean get() = query.isNotBlank()
+    val isFiltering: Boolean get() = query.isNotEmpty()
 
     fun toggle() {
         if (visible) collapse() else visible = true
     }
 
     fun collapse() {
-        query = ""
+        text = ""
         visible = false
     }
 
     internal companion object {
         /** Keeps an open field and its query across a trip to another screen and back. */
         val Saver = listSaver<SearchFieldState, Any>(
-            save = { listOf(it.visible, it.query) },
-            restore = { (visible, query) ->
+            save = { listOf(it.visible, it.text) },
+            restore = { (visible, text) ->
                 SearchFieldState().apply {
                     this.visible = visible as Boolean
-                    this.query = query as String
+                    this.text = text as String
                 }
             }
         )

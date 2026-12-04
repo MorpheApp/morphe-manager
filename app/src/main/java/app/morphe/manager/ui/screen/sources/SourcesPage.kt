@@ -263,11 +263,13 @@ private fun SourcesPageContent(
     val sourceSortMode = SourceBundleSortMode.fromPreference(sortModePreference)
     val isManualSort = sourceSortMode == SourceBundleSortMode.MANUAL
     // The list otherwise holds on to whichever source led it, which a new order leaves somewhere
-    // in the middle, so a new order starts the list over from its top. Requested in the pass that
-    // brings the order, so the list is laid out from the top at once rather than a frame later
-    val listedSortMode = remember { mutableListOf(sourceSortMode) }
-    if (listedSortMode[0] != sourceSortMode) {
-        listedSortMode[0] = sourceSortMode
+    // in the middle, so a new order starts the list over from its top. A search ranks its results,
+    // so every new query is a new order too. Requested in the pass that brings the order, so the
+    // list is laid out from the top at once rather than a frame later
+    val listedOrder = remember { mutableListOf(sourceSortMode to search.query) }
+    val order = sourceSortMode to search.query
+    if (listedOrder[0] != order) {
+        listedOrder[0] = order
         listState.requestScrollToItem(0)
     }
     val orderedSources = remember(localOrder, sources, sourceSortMode) {
