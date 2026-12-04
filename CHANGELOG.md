@@ -1,3 +1,10 @@
+## [2.10.3-dev.1](https://github.com/MorpheApp/morphe-manager/compare/v2.10.2...v2.10.3-dev.1) (2026-12-04)
+
+### Bug Fixes
+
+* Accept an offset in source manifest release times ([787d451](https://github.com/MorpheApp/morphe-manager/commit/787d4511be02fc1691d43c6d5306f36721412dad))
+* Keep a single mount layer over root installed apps ([509579e](https://github.com/MorpheApp/morphe-manager/commit/509579e2c68d72a780e805afde25d7f631fc4d8a))
+
 ## [2.10.2](https://github.com/MorpheApp/morphe-manager/compare/v2.10.1...v2.10.2) (2026-12-03)
 
 ### Bug Fixes
