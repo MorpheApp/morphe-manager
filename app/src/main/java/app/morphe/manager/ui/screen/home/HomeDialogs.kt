@@ -38,7 +38,6 @@ import app.morphe.manager.domain.bundles.recommended
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository.LocalFileCheck
 import app.morphe.manager.patcher.patch.PatchBundleInfo
-import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.model.NewSourceOptions
 import app.morphe.manager.ui.model.SourceScope
@@ -133,34 +132,17 @@ fun HomeDialogs(
 
     // Patches preview dialog (swipe-right on home app card)
     DialogHost(target = patchesItem.value) { item ->
-        // Cards without bundle metadata were patched via "Other apps" with universal patches -
-        // show what was actually applied instead of an empty "available" list
-        val isUniversalOnly = remember(item.packageName) {
-            item.installedApp != null &&
-                    item.packageName !in homeViewModel.bundleAppMetadataFlow.value
-        }
-        // Null until the applied patches are read back, which the dialog shows as loading
-        // rather than as a list that happens to be empty
-        val patchesByBundle: Map<Int, List<PatchInfo>>? = if (isUniversalOnly) {
-            produceState<Map<Int, List<PatchInfo>>?>(initialValue = null, item.packageName) {
-                value = homeViewModel.getAppliedPatchesForPackage(item.packageName)
-            }.value
-        } else {
-            remember(item.packageName) {
-                homeViewModel.getPatchesForPackage(item.packageName)
-            }
-        }
-        val bundleNames = remember(patchesByBundle) {
-            patchesByBundle.orEmpty().keys.associateWith { uid ->
-                homeViewModel.getBundleDisplayName(uid) ?: uid.toString()
-            }
+        // Null until read, which the dialog shows as loading rather than as a list that happens
+        // to be empty
+        val preview by produceState<AppPatchesPreview?>(initialValue = null, item.packageName) {
+            value = homeViewModel.patchesPreview(item)
         }
         val launchPackage = remember(item) { homeViewModel.launchablePackage(item) }
         AppPatchesDialog(
             item = item,
-            patchesByBundle = patchesByBundle.orEmpty(),
-            bundleNames = bundleNames,
-            isLoading = patchesByBundle == null,
+            patchesByBundle = preview?.patchesByBundle.orEmpty(),
+            bundleNames = preview?.bundleNames.orEmpty(),
+            isLoading = preview == null,
             onDismiss = { patchesItem.value = null },
             onOpenApp = launchPackage?.let { { homeViewModel.openApp(it) } }
         )
@@ -683,8 +665,8 @@ private fun SourceIcon(
 }
 
 /**
- * App list of a source just added with "Choose apps" on. A composable of its own, so the sources
- * changing as they update recompose this alone rather than every dialog of the home screen.
+ * App list of a source just added with "Choose apps" on. Kept apart from the other dialogs, so the
+ * sources changing as they update recompose this alone rather than every dialog of the home screen.
  */
 @Composable
 private fun AddedSourceAppsDialog(homeViewModel: HomeViewModel) {

@@ -18,9 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
-import app.morphe.manager.domain.bundles.APIPatchBundle
 import app.morphe.manager.domain.bundles.PatchBundleSource
-import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.usesPrerelease
 import app.morphe.manager.domain.bundles.RemotePatchBundle
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository.RemoteUrlCheck
@@ -32,9 +30,9 @@ import app.morphe.manager.ui.viewmodel.SourcePatches
 import app.morphe.manager.util.*
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
@@ -297,17 +295,10 @@ fun BundleChangelogHost(
 }
 
 /**
- * Changelog dialog for a bundle.
- *
- * Prerelease channel: entries from the last stable release onwards.
- * Stable: entries newer than the installed version, plus the installed version itself, with
- * no prerelease builds, as each release already sums up the builds that led to it.
- * A [sinceVersion] replaces both baselines with the caller's own, see
- * [RemotePatchBundle.fetchChangelogSince], and [subject] narrows every entry to the bullets
- * for one app.
+ * Changelog dialog for a bundle, showing what [RemotePatchBundle.fetchChangelog] reads for
+ * [sinceVersion] and [subject], with older releases loaded on request.
  *
  * Fetched once and cached; cache invalidated on channel switch.
- * Falls back to GitHub Release info if CHANGELOG.md is unavailable.
  */
 @Composable
 fun DialogHostScope.BundleChangelogDialog(
@@ -317,109 +308,18 @@ fun DialogHostScope.BundleChangelogDialog(
     subject: ChangelogSubject? = null
 ) {
     val generalChangesHeading = stringResource(R.string.changelog_general_changes)
-    var state: BundleChangelogState by remember { mutableStateOf(BundleChangelogState.Loading) }
-    var olderState: OlderBundleState by remember { mutableStateOf(OlderBundleState.Idle) }
     val scope = rememberCoroutineScope()
-    // 0 = waiting for dialog enter; incremented to trigger fetch, again on retry
-    var fetchTrigger by remember { mutableIntStateOf(0) }
-
-    LaunchedEffect(fetchTrigger) {
-        if (fetchTrigger == 0) return@LaunchedEffect
-        state = BundleChangelogState.Loading
-        state = withContext(Dispatchers.Default) {
-            try {
-                val shownEntries = if (sinceVersion != null) {
-                    // A caller's baseline asks what changed since it, not including it
-                    src.fetchChangelogSince(sinceVersion)
-                } else {
-                    val allEntries = src.fetchChannelChangelogEntries()
-                    if (src.usesPrerelease) {
-                        // Prerelease: from the last stable release onwards
-                        val lastStable = allEntries.firstOrNull { !it.isPrerelease }
-                        if (lastStable != null)
-                            ChangelogParser.entriesNewerThan(allEntries, lastStable.version) + lastStable
-                        else allEntries.take(30)
-                    } else {
-                        // Stable: from the installed version onwards
-                        val installed = src.installedVersionSignature
-                        ChangelogParser.entriesNewerThan(allEntries, installed) +
-                                listOfNotNull(installed?.let { ChangelogParser.findVersion(allEntries, it) })
-                    }
-                }
-                val entries = ChangelogParser.entriesFor(shownEntries, subject, generalChangesHeading)
-
-                // APIPatchBundle has endpoint="api" - use SOURCE_REPO_URL directly
-                val repoUrl = when (src) {
-                    is APIPatchBundle -> SOURCE_REPO_URL
-                    else -> RemotePatchBundle.inferPageUrlFromEndpoint(src.endpoint)
-                }
-                val latestPageUrl = entries.firstOrNull()?.version?.let { version ->
-                    repoUrl?.let { releasePageUrl(it, version) }
-                }
-
-                if (entries.isNotEmpty() || subject != null) {
-                    BundleChangelogState.Entries(
-                        entries = entries,
-                        latestPageUrl = latestPageUrl
-                    )
-                } else {
-                    // Fallback: CHANGELOG.md unavailable - use latest release info from API
-                    val asset = src.fetchLatestReleaseInfo()
-                    val fallbackEntries = listOf(
-                        ChangelogEntry(
-                            version = asset.version,
-                            date = null,
-                            content = asset.description.sanitizePatchChangelogMarkdown()
-                        )
-                    )
-                    BundleChangelogState.Entries(
-                        entries = fallbackEntries,
-                        latestPageUrl = asset.pageUrl
-                    )
-                }
-            } catch (t: Throwable) {
-                BundleChangelogState.Error(t)
-            }
-        }
+    val changelog = remember {
+        BundleChangelogLoader(src, sinceVersion, subject, generalChangesHeading, scope)
     }
-
-    val loadOlder: () -> Unit = load@{
-        if (olderState is OlderBundleState.Loading || olderState is OlderBundleState.Loaded) return@load
-        val shownEntries = (state as? BundleChangelogState.Entries)?.entries.orEmpty()
-        val shownVersions = shownEntries.mapTo(HashSet()) { it.version.normalizeVersion() }
-        val oldestShown = shownEntries.lastOrNull()?.version
-        olderState = OlderBundleState.Loading
-        scope.launch {
-            olderState = withContext(Dispatchers.Default) {
-                runCatching {
-                    // History is the stable timeline, led on the prerelease channel by the dev
-                    // builds of the cycle under way, which only its own changelog lists. The stable
-                    // one keeps every merged dev build too, and those are left out
-                    val history = src.fetchChannelChangelogEntries().filter { it.isPrerelease } +
-                            src.fetchFullChangelogEntries().filterNot { it.isPrerelease }
-                    val filtered = history.filter {
-                        // Skip versions already shown above
-                        it.version.normalizeVersion() !in shownVersions
-                                // A dev changelog lagging behind the stable one must not put newer
-                                // releases under the earlier ones
-                                && (oldestShown == null || !isNewerVersion(oldestShown, it.version))
-                    }
-                    OlderBundleState.Loaded(
-                        ChangelogParser.entriesFor(filtered, subject, generalChangesHeading)
-                    )
-                }.getOrElse {
-                    // Kept apart from Idle, so the list waits for a retry instead of loading again
-                    OlderBundleState.Failed
-                }
-            }
-        }
-    }
+    val state = changelog.state
+    val olderState = changelog.olderState
 
     val older = OlderReleases(
         entries = (olderState as? OlderBundleState.Loaded)?.entries,
         isLoading = olderState is OlderBundleState.Loading,
         isFailed = olderState is OlderBundleState.Failed,
-        onLoad = loadOlder
+        onLoad = changelog::loadOlder
     )
 
     ListDialog(
@@ -427,7 +327,7 @@ fun DialogHostScope.BundleChangelogDialog(
         accentColor = rememberSourceHeaderColor(src),
         // Start fetch only after the dialog enter animation completes so the shimmer
         // is always visible first, even when data is cached and would resolve instantly
-        onEntered = { if (fetchTrigger == 0) fetchTrigger = 1 },
+        onEntered = changelog::start,
         // Releases show only their versions, so the header names whose they are, and which app
         // they were narrowed to. It stays the same through loading, so nothing shifts once the
         // entries arrive
@@ -461,7 +361,7 @@ fun DialogHostScope.BundleChangelogDialog(
                         actions = listOf(
                             DialogAction(
                                 text = stringResource(R.string.retry),
-                                onClick = { fetchTrigger++ },
+                                onClick = changelog::load,
                                 icon = MaterialSymbols.Rounded.Refresh
                             ),
                             DialogAction(
@@ -556,6 +456,65 @@ private sealed interface BundleChangelogState {
     data class Error(val throwable: Throwable) : BundleChangelogState
 }
 
+/**
+ * What a [BundleChangelogDialog] shows and loads, for as long as the dialog is up. The notes are
+ * read for [src] as it was when the dialog opened, so an update landing underneath does not
+ * reset them.
+ */
+@Stable
+private class BundleChangelogLoader(
+    private val src: RemotePatchBundle,
+    private val sinceVersion: String?,
+    private val subject: ChangelogSubject?,
+    private val generalChangesHeading: String,
+    private val scope: CoroutineScope
+) {
+    var state: BundleChangelogState by mutableStateOf(BundleChangelogState.Loading)
+        private set
+    var olderState: OlderBundleState by mutableStateOf(OlderBundleState.Idle)
+        private set
+
+    private var started = false
+
+    /** Loads the changelog the first time only, after the dialog has come in. */
+    fun start() {
+        if (started) return
+        started = true
+        load()
+    }
+
+    /** Loads the changelog, again after it failed. */
+    fun load() {
+        state = BundleChangelogState.Loading
+        scope.launch {
+            state = try {
+                src.fetchChangelog(sinceVersion, subject, generalChangesHeading)
+                    .let { BundleChangelogState.Entries(it.entries, it.latestPageUrl) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                BundleChangelogState.Error(t)
+            }
+        }
+    }
+
+    fun loadOlder() {
+        if (olderState is OlderBundleState.Loading || olderState is OlderBundleState.Loaded) return
+        val shown = (state as? BundleChangelogState.Entries)?.entries.orEmpty()
+        olderState = OlderBundleState.Loading
+        scope.launch {
+            olderState = try {
+                OlderBundleState.Loaded(src.fetchOlderChangelog(shown, subject, generalChangesHeading))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Throwable) {
+                // Kept apart from Idle, so the list waits for a retry instead of loading again
+                OlderBundleState.Failed
+            }
+        }
+    }
+}
+
 private sealed interface OlderBundleState {
     data object Idle : OlderBundleState
     data object Loading : OlderBundleState
@@ -563,15 +522,6 @@ private sealed interface OlderBundleState {
     /** [entries] are full-history stable entries, already filtered to exclude what's shown above. */
     data class Loaded(val entries: List<ChangelogEntry>) : OlderBundleState
 }
-
-private val doubleBracketLinkRegex = Regex("""\[\[([^]]+)]\(([^)]+)\)]""")
-
-private fun String.sanitizePatchChangelogMarkdown(): String =
-    doubleBracketLinkRegex.replace(this) { match ->
-        val label = match.groupValues[1]
-        val link = match.groupValues[2]
-        "[\\[$label\\]]($link)"
-    }
 
 /**
  * Which of the apps a source brings the user wants from it.

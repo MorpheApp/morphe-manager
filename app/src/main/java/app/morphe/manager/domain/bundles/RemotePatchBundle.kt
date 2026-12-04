@@ -42,6 +42,23 @@ data class PatchBundleDownloadResult(
 
 typealias PatchBundleDownloadProgress = (bytesRead: Long, bytesTotal: Long?) -> Unit
 
+/** A source's changelog as its dialog shows it, see [RemotePatchBundle.fetchChangelog]. */
+data class BundleChangelog(
+    /** Newest first. */
+    val entries: List<ChangelogEntry>,
+    /** The release page of the newest of [entries]. */
+    val latestPageUrl: String?
+)
+
+private val doubleBracketLinkRegex = Regex("""\[\[([^]]+)]\(([^)]+)\)]""")
+
+private fun String.sanitizePatchChangelogMarkdown(): String =
+    doubleBracketLinkRegex.replace(this) { match ->
+        val label = match.groupValues[1]
+        val link = match.groupValues[2]
+        "[\\[$label\\]]($link)"
+    }
+
 /** What a remote bundle reaches its source with, handed to it by whoever builds the bundle. */
 class RemoteBundleServices(
     val http: HttpService,
@@ -163,7 +180,11 @@ sealed class RemotePatchBundle(
      * their own server instead of an unrelated repository.
      */
     open val browsePageUrl: String
-        get() = inferPageUrlFromEndpoint(endpoint) ?: manifestPageUrl ?: endpoint
+        get() = repositoryUrl ?: manifestPageUrl ?: endpoint
+
+    /** The repository of a source on a [CodeHost], which its release pages are found under. */
+    open val repositoryUrl: String?
+        get() = inferPageUrlFromEndpoint(endpoint)
 
     /**
      * Where the "report an issue" action takes the user: the repository's issues page.
@@ -234,6 +255,87 @@ sealed class RemotePatchBundle(
      * Cached separately from [fetchChangelogEntries] with the `|full` suffix.
      */
     open suspend fun fetchFullChangelogEntries(): List<ChangelogEntry> = emptyList()
+
+    /**
+     * What the changelog of this source shows, narrowed to [subject] with [generalChangesHeading]
+     * over the bullets that name no app.
+     *
+     * Prerelease channel: entries from the last stable release onwards.
+     * Stable: entries newer than the installed version, plus the installed version itself, with
+     * no prerelease builds, as each release already sums up the builds that led to it.
+     * A [sinceVersion] replaces both baselines with the caller's own, see [fetchChangelogSince].
+     * Falls back to the latest release's own notes if CHANGELOG.md is unavailable.
+     */
+    suspend fun fetchChangelog(
+        sinceVersion: String?,
+        subject: ChangelogSubject?,
+        generalChangesHeading: String
+    ): BundleChangelog = withContext(Dispatchers.Default) {
+        val shownEntries = if (sinceVersion != null) {
+            // A caller's baseline asks what changed since it, not including it
+            fetchChangelogSince(sinceVersion)
+        } else {
+            val allEntries = fetchChannelChangelogEntries()
+            if (usesPrerelease) {
+                // Prerelease: from the last stable release onwards
+                val lastStable = allEntries.firstOrNull { !it.isPrerelease }
+                if (lastStable != null)
+                    ChangelogParser.entriesNewerThan(allEntries, lastStable.version) + lastStable
+                else allEntries.take(30)
+            } else {
+                // Stable: from the installed version onwards
+                val installed = installedVersionSignature
+                ChangelogParser.entriesNewerThan(allEntries, installed) +
+                        listOfNotNull(installed?.let { ChangelogParser.findVersion(allEntries, it) })
+            }
+        }
+        val entries = ChangelogParser.entriesFor(shownEntries, subject, generalChangesHeading)
+        if (entries.isNotEmpty() || subject != null) {
+            BundleChangelog(
+                entries = entries,
+                latestPageUrl = entries.firstOrNull()?.version?.let { version ->
+                    repositoryUrl?.let { releasePageUrl(it, version) }
+                }
+            )
+        } else {
+            val asset = fetchLatestReleaseInfo()
+            BundleChangelog(
+                entries = listOf(
+                    ChangelogEntry(
+                        version = asset.version,
+                        date = null,
+                        content = asset.description.sanitizePatchChangelogMarkdown()
+                    )
+                ),
+                latestPageUrl = asset.pageUrl
+            )
+        }
+    }
+
+    /**
+     * The releases before those [fetchChangelog] gave as [shown], narrowed as it narrows them.
+     * History is the stable timeline, led on the prerelease channel by the dev builds of the
+     * cycle under way, which only its own changelog lists. The stable one keeps every merged dev
+     * build too, and those are left out.
+     */
+    suspend fun fetchOlderChangelog(
+        shown: List<ChangelogEntry>,
+        subject: ChangelogSubject?,
+        generalChangesHeading: String
+    ): List<ChangelogEntry> = withContext(Dispatchers.Default) {
+        val shownVersions = shown.mapTo(HashSet()) { it.version.normalizeVersion() }
+        val oldestShown = shown.lastOrNull()?.version
+        val history = fetchChannelChangelogEntries().filter { it.isPrerelease } +
+                fetchFullChangelogEntries().filterNot { it.isPrerelease }
+        val older = history.filter {
+            // Skip versions already shown above
+            it.version.normalizeVersion() !in shownVersions
+                    // A dev changelog lagging behind the stable one must not put newer
+                    // releases under the earlier ones
+                    && (oldestShown == null || !isNewerVersion(oldestShown, it.version))
+        }
+        ChangelogParser.entriesFor(older, subject, generalChangesHeading)
+    }
 
     /** Drops every cached read for this source, so the next one goes to the network. */
     fun clearChangelogCache() {
@@ -458,7 +560,7 @@ class APIPatchBundle(
         .let { it.copy(publicKey = it.publicKey ?: SOURCE_SIGNING_KEY) }
 
     // The endpoint is the API identifier rather than a browsable URL
-    override val browsePageUrl: String get() = SOURCE_REPO_URL
+    override val repositoryUrl: String get() = SOURCE_REPO_URL
 
     override val issuesPageUrl: String get() = "$SOURCE_REPO_URL/issues"
 
