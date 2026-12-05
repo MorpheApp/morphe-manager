@@ -11,10 +11,10 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.provider.Settings
 import androidx.annotation.RequiresApi
 import androidx.core.net.toUri
-import androidx.core.os.bundleOf
 
 /** Opens the system app info screen for Morphe. */
 fun Context.openAppDetailsSettings() {
@@ -71,7 +71,7 @@ fun Context.openAppOpenByDefaultSettings(targetPackageName: String): Boolean {
                 Intent(Settings.ACTION_APP_OPEN_BY_DEFAULT_SETTINGS, uri)
                     // One UI 4 reads the screen's fragment arguments without a null check and
                     // crashes when the intent carries none, so they are passed as Settings itself does
-                    .putExtra(SETTINGS_FRAGMENT_ARGS, bundleOf(SETTINGS_ARG_PACKAGE to targetPackageName))
+                    .putExtra(SETTINGS_FRAGMENT_ARGS, Bundle().apply { putString(SETTINGS_ARG_PACKAGE, targetPackageName) })
             )) ||
             startSettings(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, uri))
 }
