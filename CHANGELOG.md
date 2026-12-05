@@ -1,3 +1,9 @@
+## [2.11.0-dev.2](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.1...v2.11.0-dev.2) (2026-12-05)
+
+### Bug Fixes
+
+* Size the app name placeholder by its line height ([#1587](https://github.com/MorpheApp/morphe-manager/issues/1587)) ([0b85227](https://github.com/MorpheApp/morphe-manager/commit/0b85227b898ca649b5a5db7cfe5ff4c4ce166773))
+
 ## [2.11.0-dev.1](https://github.com/MorpheApp/morphe-manager/compare/v2.10.3-dev.1...v2.11.0-dev.1) (2026-12-04)
 
 ### Features
