@@ -39,6 +39,7 @@ val viewModelModule = module {
     // flow its version data
     factoryOf(::HomeApps)
     factoryOf(::HomeSources)
+    factoryOf(::HomeSourceList)
     factoryOf(::PatchFlow)
     factoryOf(::PatchFlowApks)
 }

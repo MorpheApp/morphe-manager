@@ -27,7 +27,6 @@ import app.morphe.manager.data.room.bundles.PatchBundleEntity
 import app.morphe.manager.data.room.bundles.PatchBundleProperties
 import app.morphe.manager.data.room.bundles.Source
 import app.morphe.manager.domain.bundles.*
-import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.isHeldBack
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.network.utils.APIError
 import app.morphe.manager.patcher.patch.BundleAppMetadata
@@ -103,19 +102,6 @@ class PatchBundleRepository(
         }?.toMap() ?: emptyMap()
     }
     val allBundlesInfoFlow = store.state.map { (it as? BundleState.Ready)?.info ?: persistentMapOf() }
-
-    /**
-     * Sources built for a newer patcher than this manager ships. Answered here rather than on
-     * screen, as reading what a source requires opens its patches.jar.
-     */
-    val outdatedManagerSources = sourceUidsWhere { it.requiresManagerUpdate }
-
-    /** Sources skipped for having taken the process down while being read. */
-    val heldBackSources = sourceUidsWhere { it.isHeldBack }
-
-    private fun sourceUidsWhere(predicate: (PatchBundleSource) -> Boolean): StateFlow<Set<Int>> = sources
-        .map { list -> list.filter(predicate).mapTo(mutableSetOf()) { it.uid } }
-        .stateIn(scope, SharingStarted.Eagerly, emptySet())
 
     /**
      * Sources that appear on the remote blocklist, keyed by source uid.
@@ -259,13 +245,19 @@ class PatchBundleRepository(
         return covering.size - covering.withoutMutedSources(muted) { it.uid }.size
     }
 
-    val patchCountsFlow = allBundlesInfoFlow.map { it.mapValues { (_, info) -> info.patches.size } }
-
     private val metadataFetchErrorsFlow = MutableStateFlow<Map<Int, Throwable>>(emptyMap())
     val metadataFetchErrors: StateFlow<Map<Int, Throwable>> = metadataFetchErrorsFlow.asStateFlow()
 
     private val bundleUpdateProgressFlow = MutableStateFlow<BundleUpdateProgress?>(null)
     val bundleUpdateProgress: StateFlow<BundleUpdateProgress?> = bundleUpdateProgressFlow.asStateFlow()
+
+    /**
+     * Whether an update of the sources is running, for what only waits it out and has no use for
+     * [bundleUpdateProgress] changing with every chunk downloaded.
+     */
+    val isUpdatingBundles: StateFlow<Boolean> = bundleUpdateProgress
+        .map { it?.result == BundleUpdateResult.None }
+        .stateIn(scope, SharingStarted.Eagerly, false)
 
     /** Takes down the result of the last update, see [showFinished]. */
     private var bundleUpdateAutoClearJob: Job? = null

@@ -25,11 +25,20 @@ import app.morphe.manager.ui.model.NewSourceOptions
 import app.morphe.manager.ui.model.SourceScope
 import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
+import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -73,13 +82,48 @@ class HomeSources(
         sourceAppsQueue = sourceAppsQueue.drop(1)
     }
 
-    // Deep link: pending source to add via confirmation dialog
-    var deepLinkPendingSource by mutableStateOf<MainViewModel.DeepLinkSource?>(null)
-        private set
+    /** A source a deep link named, with what its confirmation shows beside the link itself. */
+    data class DeepLinkOffer(
+        val source: MainViewModel.DeepLinkSource,
+        /** The app a link for one app names. */
+        val appName: String?,
+        val appGradientColors: List<Color>?,
+        val isAdded: Boolean,
+        /** Whether the source is here but kept from the app the link names. */
+        val isAppLeftOut: Boolean
+    )
+
+    private val pendingDeepLink = MutableStateFlow<MainViewModel.DeepLinkSource?>(null)
+
+    /**
+     * The source a deep link named, waiting on confirmation. Read again as the sources load, since a
+     * link that starts the app arrives before they do.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val deepLinkOffer: StateFlow<DeepLinkOffer?> = pendingDeepLink.flatMapLatest { source ->
+        if (source == null) return@flatMapLatest flowOf(null)
+        combine(
+            patchBundleRepository.sources,
+            patchBundleRepository.allAppMetadata,
+            sourceMuteRepository.mutedSources
+        ) { _, appMetadata, keptFrom ->
+            val existingUid = patchBundleRepository.existingSourceUid(source.url)
+            val app = source.scope as? SourceScope.App
+            val metadata = app?.let { appMetadata[it.packageName] }
+            DeepLinkOffer(
+                source = source,
+                // The source is not read yet, so a name another source knows wins over the one the link gives
+                appName = app?.let { metadata?.displayName ?: it.appName ?: it.packageName },
+                appGradientColors = metadata?.gradientColors,
+                isAdded = existingUid != null,
+                isAppLeftOut = app != null && existingUid != null && existingUid in keptFrom[app.packageName].orEmpty()
+            )
+        }
+    }.stateIn(coroutineScope, SharingStarted.Eagerly, null)
 
     /** Asks whether to add the source a deep link named, instead of adding it silently. */
     fun offerDeepLinkSource(source: MainViewModel.DeepLinkSource) {
-        deepLinkPendingSource = source
+        pendingDeepLink.value = source
     }
 
     /**
@@ -286,7 +330,7 @@ class HomeSources(
                     val bundle = info[uid] ?: return@removeAll false
                     loaded[uid] = bundle
                     // Universal patches put no app on the home screen, so there would be nothing to list
-                    if (options.chooseApps && bundle.listedApps().isNotEmpty()) sourceAppsQueue += uid
+                    if (options.chooseApps && bundle.listedApps.isNotEmpty()) sourceAppsQueue += uid
                     true
                 }
                 pending.isEmpty()
@@ -412,8 +456,8 @@ class HomeSources(
      * brought back to the source rather than the source being refused as a duplicate.
      */
     fun confirmDeepLinkSource(options: NewSourceOptions) {
-        val source = deepLinkPendingSource ?: return
-        deepLinkPendingSource = null
+        val source = pendingDeepLink.value ?: return
+        pendingDeepLink.value = null
         val scope = source.scope
         val existingUid = patchBundleRepository.existingSourceUid(source.url)
         if (scope is SourceScope.App && existingUid != null) {
@@ -425,7 +469,7 @@ class HomeSources(
 
     /** User dismissed the deep link confirmation dialog. */
     fun dismissDeepLinkSource() {
-        deepLinkPendingSource = null
+        pendingDeepLink.value = null
     }
 
     /**

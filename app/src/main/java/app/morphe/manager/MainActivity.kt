@@ -584,7 +584,6 @@ private fun MorpheManager(vm: MainViewModel) {
             predictivePopExitTransition = { Animations.predictiveBackExit }
         ) {
             screen<HomeScreen> { entry ->
-                val bundleUpdateProgress by homeViewModel.bundleUpdateProgress.collectAsStateWithLifecycle(null)
                 val appInfoTriggerPackage by entry.savedStateHandle.getStateFlow<String?>("app_info_trigger_package", null)
                     .collectAsStateWithLifecycle()
 
@@ -613,7 +612,6 @@ private fun MorpheManager(vm: MainViewModel) {
                         }
                     },
                     homeViewModel = homeViewModel,
-                    bundleUpdateProgress = bundleUpdateProgress,
                     appInfoTriggerPackage = appInfoTriggerPackage,
                     onAppInfoTriggerHandled = {
                         entry.savedStateHandle["app_info_trigger_package"] = null

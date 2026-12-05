@@ -43,6 +43,17 @@ enum class BundleUpdateStatus {
     Error     // Error occurred
 }
 
+/** What the patches dialog of an app lists: each source's patches for it, and the name the source goes by. */
+class AppPatchesPreview(
+    val patchesByBundle: Map<Int, List<PatchInfo>>,
+    val bundleNames: Map<Int, String>,
+    /**
+     * The package the app opens as on the device, patched or not, or null when it is not there or
+     * has nothing to open. Lets the user see what the app already does before patching it.
+     */
+    val launchPackage: String?
+)
+
 /**
  * The home screen: its app list, the sources and their updates, and the patch flow its apps are
  * patched through, see [PatchFlow].
@@ -66,6 +77,9 @@ class HomeViewModel(
 
     /** The patch sources: adding, importing and changing them, and the dialogs that go with it. */
     val sources: HomeSources = get { parametersOf(viewModelScope, apps) }
+
+    /** The sources as their page lists them, with what their cards show. */
+    val sourceList: HomeSourceList = get { parametersOf(viewModelScope) }
 
     val availablePatches = patchBundleRepository.bundleInfoFlow.map { it.values.sumOf { bundle -> bundle.patches.size } }
     val bundleUpdateProgress = patchBundleRepository.bundleUpdateProgress
@@ -266,7 +280,7 @@ class HomeViewModel(
         }
     }
 
-    /** Checks the sources and the manager for updates, as a notification asked to. */
+    /** Checks the sources and the manager for updates, when a notification asks for it. */
     suspend fun checkForUpdates() {
         patchBundleRepository.updateCheck()
         checkForManagerUpdates()
@@ -301,14 +315,6 @@ class HomeViewModel(
     /** What the sources call each app, see [PatchBundleRepository.appDisplayNames]. */
     val appDisplayNamesFlow: StateFlow<Map<String, String>> = patchBundleRepository.appDisplayNames
 
-    /**
-     * Snapshot of all bundle info (including disabled) as a [StateFlow] for synchronous reads.
-     * Used by [getPatchesForPackage] which is called from Compose (non-suspend context).
-     */
-    private val allBundlesInfoState: StateFlow<Map<Int, PatchBundleInfo.Global>> =
-        patchBundleRepository.allBundlesInfoFlow
-            .stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
-
     private val patchSourcesState: StateFlow<Map<Int, PatchBundleSource>> =
         patchBundleRepository.sources
             .map { list -> list.associateBy { it.uid } }
@@ -318,53 +324,42 @@ class HomeViewModel(
     fun getPatchSource(uid: Int): PatchBundleSource? = patchSourcesState.value[uid]
 
     /**
-     * Returns all patches available for [packageName] across all enabled bundles.
-     * Groups them as Map<BundleUid, List<PatchInfo>> for the swipe-right patches dialog.
+     * What the patches dialog of [item] lists: the patches every enabled source has for it. A card
+     * without bundle metadata was patched via "Other apps" with universal patches, which no source
+     * names the app for, so it shows what was actually applied instead of an empty list. Applied
+     * names that reference bundles no longer available are dropped.
      */
-    fun getPatchesForPackage(packageName: String): Map<Int, List<PatchInfo>> {
-        val bundleInfo = allBundlesInfoState.value
-        return buildMap {
-            bundleInfo
-                .filter { (_, info) -> info.enabled }
-                .forEach { (uid, info) ->
-                    val patches = info.forPackage(packageName, null).patches
-                    if (patches.isNotEmpty()) put(uid, patches)
-                }
+    suspend fun patchesPreview(item: HomeAppItem): AppPatchesPreview = withContext(Dispatchers.Default) {
+        val packageName = item.packageName
+        val bundleInfo = patchBundleRepository.allBundlesInfoFlow.first()
+        val universalOnly = item.installedApp != null && packageName !in bundleAppMetadataFlow.value
+        val patchesByBundle = if (universalOnly) {
+            val applied = installedAppRepository.get(packageName)?.appliedPatches.orEmpty()
+            applied.entries.mapNotNull { (uid, patchNames) ->
+                if (patchNames.isEmpty()) return@mapNotNull null
+                val patchInfos = bundleInfo[uid]?.forPackage(packageName, null)?.patches
+                    ?.filter { it.name in patchNames }
+                    ?.sortedBy { it.name }
+                    ?: return@mapNotNull null
+                if (patchInfos.isEmpty()) null else uid to patchInfos
+            }.toMap()
+        } else {
+            buildMap {
+                bundleInfo
+                    .filter { (_, info) -> info.enabled }
+                    .forEach { (uid, info) ->
+                        val patches = info.forPackage(packageName, null).patches
+                        if (patches.isNotEmpty()) put(uid, patches)
+                    }
+            }
         }
+        AppPatchesPreview(
+            patchesByBundle = patchesByBundle,
+            bundleNames = patchesByBundle.keys.associateWith { uid -> bundleInfo[uid]?.name ?: uid.toString() },
+            launchPackage = (item.installedApp?.currentPackageName ?: packageName)
+                .takeIf { item.isInstalledOnDevice && pm.canLaunch(it) }
+        )
     }
-
-    /**
-     * Returns patches actually applied to [packageName], grouped as Map<BundleUid, List<PatchInfo>>.
-     * Used by the swipe-right dialog for cards patched via "Other apps" (universal patches),
-     * where getPatchesForPackage would return empty because no bundle declares them compatible.
-     * Names that reference bundles no longer available are silently dropped.
-     */
-    suspend fun getAppliedPatchesForPackage(packageName: String): Map<Int, List<PatchInfo>> {
-        val bundleInfo = allBundlesInfoState.value
-        val applied = installedAppRepository.get(packageName)?.appliedPatches.orEmpty()
-        return applied.entries.mapNotNull { (uid, patchNames) ->
-            if (patchNames.isEmpty()) return@mapNotNull null
-            val patchInfos = bundleInfo[uid]?.forPackage(packageName, null)?.patches
-                ?.filter { it.name in patchNames }
-                ?.sortedBy { it.name }
-                ?: return@mapNotNull null
-            if (patchInfos.isEmpty()) null else uid to patchInfos
-        }.toMap()
-    }
-
-    /**
-     * Returns the display name of the bundle with [uid], or null.
-     */
-    fun getBundleDisplayName(uid: Int): String? =
-        allBundlesInfoState.value[uid]?.name
-
-    /**
-     * The package [item] opens as on the device, patched or not, or null when it is not there or
-     * has nothing to open. Lets the user see what the app already does before patching it.
-     */
-    fun launchablePackage(item: HomeAppItem): String? =
-        (item.installedApp?.currentPackageName ?: item.packageName)
-            .takeIf { item.isInstalledOnDevice && pm.canLaunch(it) }
 
     fun openApp(packageName: String) = pm.launch(packageName)
 

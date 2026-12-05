@@ -34,12 +34,14 @@ sealed class PatchBundleInfo {
 
     /**
      * The apps named by this bundle's own patches, which are the ones it puts on the home screen.
-     * Universal patches name none and put nothing there.
+     * Universal patches name none and put nothing there. Read off the patches once, as the home
+     * screen, the sources page and every search walk it.
      */
-    fun listedApps(): Set<String> =
+    val listedApps: Set<String> by lazy {
         patches.flatMapTo(mutableSetOf()) { patch ->
             patch.compatiblePackages.orEmpty().mapNotNull { it.packageName }
         }
+    }
 
     /** How many of the bundle's own patches each of [listedApps] gets, universal ones aside. */
     fun patchCountsByApp(): Map<String, Int> = buildMap {

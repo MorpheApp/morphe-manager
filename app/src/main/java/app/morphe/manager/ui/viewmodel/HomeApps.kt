@@ -1094,7 +1094,7 @@ class HomeApps(
      */
     private suspend fun changelogSubject(app: InstalledApp, bundleUid: Int): ChangelogSubject? = withContext(Dispatchers.IO) {
         val bundlesInfo = patchBundleRepository.allBundlesInfoFlow.first()
-        if (bundlesInfo[bundleUid]?.listedApps()?.singleOrNull() == app.originalPackageName) return@withContext null
+        if (bundlesInfo[bundleUid]?.listedApps?.singleOrNull() == app.originalPackageName) return@withContext null
         val appNames = resolveChangelogNames(app.originalPackageName).ifEmpty { return@withContext null }
         changelogSubject(app, bundleUid, appNames, bundlesInfo, patchBundleRepository.allAppMetadata.value)
     }
@@ -1110,7 +1110,7 @@ class HomeApps(
         patchNames = app.selectionPayload?.bundles
             ?.find { it.bundleUid == bundleUid }?.patches.orEmpty().toSet(),
         packageName = app.originalPackageName,
-        otherAppNames = bundlesInfo[bundleUid]?.listedApps().orEmpty()
+        otherAppNames = bundlesInfo[bundleUid]?.listedApps.orEmpty()
             .minus(app.originalPackageName)
             .mapNotNullTo(mutableSetOf()) { appMetadata[it]?.displayName }
     )
@@ -1150,4 +1150,4 @@ internal fun outdatedBundleUids(
 
 /** The app each single-app bundle lists, by bundle uid. */
 internal fun soleAppByUid(bundles: Map<Int, PatchBundleInfo>): Map<Int, String> =
-    bundles.mapNotNull { (uid, info) -> info.listedApps().singleOrNull()?.let { uid to it } }.toMap()
+    bundles.mapNotNull { (uid, info) -> info.listedApps.singleOrNull()?.let { uid to it } }.toMap()

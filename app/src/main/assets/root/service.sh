@@ -59,9 +59,14 @@ resolve_apk_from_path() {
 
 # The command is set apart with -- because toybox nsenter would otherwise take mount's
 # and umount's options as its own.
+# Where zygote's /data is a slave of the root one, the root mount already reached it, and a second
+# layer would take two unmounts to lift, which hiding modules do only once.
 mount_in_zygote_namespaces() {
+  mount_source="${base_path#/data}"
   for zpid in $(pidof zygote64) $(pidof zygote); do
-    if nsenter -t "$zpid" -m -- mount -o bind "$base_path" "$stock_path" 2>/dev/null; then
+    if grep -qF " $mount_source $stock_path " "/proc/$zpid/mountinfo"; then
+      log_msg "Mount propagated to zygote namespace: $zpid"
+    elif nsenter -t "$zpid" -m -- mount -o bind "$base_path" "$stock_path" 2>/dev/null; then
       log_msg "Mounted in zygote namespace: $zpid"
     else
       log_msg "Failed to mount in zygote namespace: $zpid"
