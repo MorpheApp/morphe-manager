@@ -43,7 +43,7 @@ data class InstalledAppPickerItem(
     val packageInfo: PackageInfo,
     val isSystemApp: Boolean,
     val info: InstalledApkInfo,
-    /** Whether the enabled sources, or the unreviewed catalog advisory, offer patches for it. */
+    /** Whether the enabled sources offer patches for it. */
     val availability: InstalledAppPatchAvailability
 )
 
