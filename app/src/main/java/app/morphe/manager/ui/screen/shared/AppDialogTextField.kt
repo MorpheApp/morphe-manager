@@ -9,6 +9,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -16,12 +19,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
@@ -48,9 +50,30 @@ private fun morpheDialogTextFieldColors(textColor: Color) = OutlinedTextFieldDef
     unfocusedPlaceholderColor = textColor.copy(alpha = 0.4f)
 )
 
+/** The buttons at the end of a dialog field, kept clear of its border. */
+@Composable
+private fun FieldActions(content: @Composable RowScope.() -> Unit) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall),
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.padding(end = Defaults.SpaceExtraSmall),
+        content = content
+    )
+}
+
+@Composable
+private fun FieldActionButton(onClick: () -> Unit, icon: ImageVector, contentDescription: String) {
+    TooltipIconButton(
+        onClick = onClick,
+        icon = icon,
+        contentDescription = contentDescription,
+        modifier = Modifier.size(40.dp)
+    )
+}
+
 /**
  * Styled [OutlinedTextField] for dialogs with proper theming.
- * Supports password visibility toggle and clear button.
+ * Supports a clear button and folder or file pickers.
  */
 @Composable
 fun AppDialogTextField(
@@ -64,14 +87,12 @@ fun AppDialogTextField(
     isError: Boolean = false,
     singleLine: Boolean = true,
     enabled: Boolean = true,
-    isPassword: Boolean = false,
     showClearButton: Boolean = false,
     onFolderPickerClick: (() -> Unit)? = null,
     onFilePickerClick: (() -> Unit)? = null,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default
 ) {
-    var passwordVisible by rememberSaveable { mutableStateOf(false) }
     // Text set from outside, such as a prefilled name, takes the cursor after it rather than before
     var fieldValue by remember { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
     val shownValue = fieldValue.takeIf { it.text == value } ?: TextFieldValue(value, TextRange(value.length))
@@ -87,56 +108,32 @@ fun AppDialogTextField(
             placeholder = placeholder,
             leadingIcon = leadingIcon,
             trailingIcon = {
-                if (isPassword || showClearButton || onFolderPickerClick != null || onFilePickerClick != null) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall),
-                        modifier = Modifier.padding(end = Defaults.SpaceExtraSmall)
-                    ) {
-                        // Password visibility toggle
-                        if (isPassword) {
-                            TooltipIconButton(
-                                onClick = { passwordVisible = !passwordVisible },
-                                icon = if (passwordVisible) {
-                                    MaterialSymbols.Rounded.Visibility_off
-                                } else {
-                                    MaterialSymbols.Rounded.Visibility
-                                },
-                                contentDescription = if (passwordVisible) {
-                                    stringResource(R.string.settings_system_hide_password_field)
-                                } else {
-                                    stringResource(R.string.settings_system_show_password_field)
-                                },
-                                modifier = Modifier.size(40.dp)
-                            )
-                        }
-
+                if (showClearButton || onFolderPickerClick != null || onFilePickerClick != null) {
+                    FieldActions {
                         // Clear button
                         if (showClearButton && value.isNotBlank()) {
-                            TooltipIconButton(
+                            FieldActionButton(
                                 onClick = { onValueChange("") },
                                 icon = MaterialSymbols.Rounded.Close,
-                                contentDescription = stringResource(R.string.clear),
-                                modifier = Modifier.size(40.dp)
+                                contentDescription = stringResource(R.string.clear)
                             )
                         }
 
                         // Folder picker button
                         if (onFolderPickerClick != null) {
-                            TooltipIconButton(
+                            FieldActionButton(
                                 onClick = onFolderPickerClick,
                                 icon = MaterialSymbols.Rounded.Folder_open,
-                                contentDescription = stringResource(R.string.select_folder),
-                                modifier = Modifier.size(40.dp)
+                                contentDescription = stringResource(R.string.select_folder)
                             )
                         }
 
                         // File picker button
                         if (onFilePickerClick != null) {
-                            TooltipIconButton(
+                            FieldActionButton(
                                 onClick = onFilePickerClick,
                                 icon = MaterialSymbols.Rounded.Draft.autoMirrored,
-                                contentDescription = stringResource(R.string.select_file),
-                                modifier = Modifier.size(40.dp)
+                                contentDescription = stringResource(R.string.select_file)
                             )
                         }
                     }
@@ -144,16 +141,71 @@ fun AppDialogTextField(
                     trailingIcon?.invoke()
                 }
             },
-            visualTransformation = if (isPassword && !passwordVisible) {
-                PasswordVisualTransformation()
-            } else {
-                VisualTransformation.None
-            },
             isError = isError,
             singleLine = singleLine,
             enabled = enabled,
             keyboardOptions = keyboardOptions,
             keyboardActions = keyboardActions,
+            modifier = modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(Defaults.CornerMedium),
+            colors = morpheDialogTextFieldColors(dialogTextColor())
+        )
+    }
+}
+
+/**
+ * Styled [OutlinedSecureTextField] for dialogs, keeping what is typed hidden until its toggle
+ * shows it.
+ */
+@Composable
+fun AppDialogPasswordField(
+    state: TextFieldState,
+    modifier: Modifier = Modifier,
+    label: @Composable (TextFieldLabelScope.() -> Unit)? = null,
+    placeholder: @Composable (() -> Unit)? = null,
+    leadingIcon: @Composable (() -> Unit)? = null,
+    isError: Boolean = false,
+    enabled: Boolean = true,
+    showClearButton: Boolean = false
+) {
+    var passwordVisible by rememberSaveable { mutableStateOf(false) }
+
+    TextFieldLine {
+        OutlinedSecureTextField(
+            state = state,
+            label = label,
+            placeholder = placeholder,
+            leadingIcon = leadingIcon,
+            trailingIcon = {
+                FieldActions {
+                    // Password visibility toggle
+                    FieldActionButton(
+                        onClick = { passwordVisible = !passwordVisible },
+                        icon = if (passwordVisible) {
+                            MaterialSymbols.Rounded.Visibility_off
+                        } else {
+                            MaterialSymbols.Rounded.Visibility
+                        },
+                        contentDescription = if (passwordVisible) {
+                            stringResource(R.string.settings_system_hide_password_field)
+                        } else {
+                            stringResource(R.string.settings_system_show_password_field)
+                        }
+                    )
+
+                    // Clear button
+                    if (showClearButton && state.text.isNotBlank()) {
+                        FieldActionButton(
+                            onClick = { state.clearText() },
+                            icon = MaterialSymbols.Rounded.Close,
+                            contentDescription = stringResource(R.string.clear)
+                        )
+                    }
+                }
+            },
+            isError = isError,
+            enabled = enabled,
+            textObfuscationMode = if (passwordVisible) TextObfuscationMode.Visible else TextObfuscationMode.Hidden,
             modifier = modifier.fillMaxWidth(),
             shape = RoundedCornerShape(Defaults.CornerMedium),
             colors = morpheDialogTextFieldColors(dialogTextColor())
@@ -231,28 +283,22 @@ fun AppDialogDropdownTextField(
                 leadingIcon = leadingIcon,
                 singleLine = singleLine,
                 trailingIcon = {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall),
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(end = Defaults.SpaceExtraSmall)
-                    ) {
+                    FieldActions {
                         // Folder picker button
                         if (onFolderPickerClick != null) {
-                            TooltipIconButton(
+                            FieldActionButton(
                                 onClick = onFolderPickerClick,
                                 icon = MaterialSymbols.Rounded.Folder_open,
-                                contentDescription = stringResource(R.string.select_folder),
-                                modifier = Modifier.size(40.dp)
+                                contentDescription = stringResource(R.string.select_folder)
                             )
                         }
 
                         // Clear button, hidden while the field already shows nothing
                         if (showClearButton && displayValue.isNotBlank()) {
-                            TooltipIconButton(
+                            FieldActionButton(
                                 onClick = { changeInput("") },
                                 icon = MaterialSymbols.Rounded.Close,
-                                contentDescription = stringResource(R.string.clear),
-                                modifier = Modifier.size(40.dp)
+                                contentDescription = stringResource(R.string.clear)
                             )
                         }
 

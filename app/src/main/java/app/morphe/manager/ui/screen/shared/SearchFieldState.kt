@@ -6,6 +6,8 @@
 package app.morphe.manager.ui.screen.shared
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -21,8 +23,11 @@ class SearchFieldState internal constructor(initialQuery: String = "") {
     var visible by mutableStateOf(initialQuery.isNotBlank())
         private set
 
+    /** What the field edits, its cursor and selection included. */
+    val textField = TextFieldState(initialQuery)
+
     /** What the field shows, exactly as typed. */
-    var text by mutableStateOf(initialQuery)
+    val text: String get() = textField.text.toString()
 
     /**
      * The [text] lists are matched against, without the surrounding spaces that a keyboard leaves
@@ -38,7 +43,7 @@ class SearchFieldState internal constructor(initialQuery: String = "") {
     }
 
     fun collapse() {
-        text = ""
+        textField.clearText()
         visible = false
     }
 
@@ -47,10 +52,7 @@ class SearchFieldState internal constructor(initialQuery: String = "") {
         val Saver = listSaver<SearchFieldState, Any>(
             save = { listOf(it.visible, it.text) },
             restore = { (visible, text) ->
-                SearchFieldState().apply {
-                    this.visible = visible as Boolean
-                    this.text = text as String
-                }
+                SearchFieldState(text as String).apply { this.visible = visible as Boolean }
             }
         )
     }
