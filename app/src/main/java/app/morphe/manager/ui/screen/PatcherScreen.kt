@@ -282,6 +282,20 @@ private fun PatcherScreenContent(
         )
     }
 
+    // What the run logged, opened from the result that says how it went
+    val runReport = patcherViewModel.runReport
+    var showReport by rememberSaveable { mutableStateOf(false) }
+    DialogHost(visible = showReport && runReport != null) {
+        runReport?.let { report ->
+            PatchRunReportDialog(
+                title = stringResource(R.string.patcher_report_title),
+                packageName = patcherViewModel.packageName,
+                report = report,
+                onDismiss = { showReport = false }
+            )
+        }
+    }
+
     // Cancel patching confirmation dialog
     DialogHost(visible = showCancelDialog) {
         ConfirmDialog(
@@ -435,8 +449,6 @@ private fun PatcherScreenContent(
                             packageName = patcherViewModel.packageName,
                             patcherSucceeded = patcherSucceeded,
                             onCancelClick = { showCancelDialog = true },
-                            resultButton = resultButton(shownInstallState, installedPackageName, usingMountInstall),
-                            onResultClick = { patcherViewModel.showSuccess() },
                             onGamesClick = onOpenGames
                         )
                     } else {
@@ -473,10 +485,10 @@ private fun PatcherScreenContent(
                             }
                         ),
                         excludedPatches = excludedPatches,
+                        warningCount = runReport?.warnings?.size,
+                        onReportClick = { showReport = true },
                         foreignFormFactor = foreignFormFactor,
-                        isExpertMode = useExpertMode,
                         onConfigureAppLinks = { showAppLinksDialog = true }.takeIf { linksOpenInBrowser },
-                        onLogsClick = patcherViewModel::hideSuccessScreen,
                         onHomeClick = onBackClick,
                         onSaveClick = {
                             if (!isSaving) {
@@ -502,6 +514,7 @@ private fun PatcherScreenContent(
                         failedPatch = patcherViewModel.patchRun.failedPatch,
                         onHomeClick = onBackClick,
                         onErrorClick = { shownFailure = PatcherFailure.PATCHING },
+                        onReportClick = { showReport = true }.takeIf { runReport != null },
                         // Simple mode keeps no selection of its own to return to
                         onChangePatchesClick = onChangePatches.takeIf { useExpertMode },
                         onGamesClick = onOpenGames

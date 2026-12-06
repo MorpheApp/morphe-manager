@@ -8,6 +8,7 @@ package app.morphe.manager.domain.batch
 import android.os.Parcelable
 import app.morphe.manager.patcher.patch.PatchSourceRef
 import app.morphe.manager.ui.model.PatchRunProgress
+import app.morphe.manager.ui.model.PatchRunReport
 import app.morphe.manager.ui.model.producesClone
 import app.morphe.manager.util.ApkExportData
 import app.morphe.manager.util.ExportNameFormatter
@@ -169,6 +170,8 @@ data class BatchBundleRef(
  *   them anymore. The app is still patched without them, so one queued app cannot hold up the run.
  * @param restoreState State to return to when the user un-excludes the item.
  * @param patchedBuild Populated after a successful run with the retained patched APK.
+ * @param report What the run logged, kept once the run itself is gone so the summary can tell an
+ *   app patched in full from one whose patches warned they could not do their work.
  * @param installOutcome Set once the user installs from the summary, so a failure is visible
  *   on the app it belongs to rather than only in a message that is gone a moment later.
  */
@@ -207,6 +210,7 @@ data class BatchPatchItem(
     val unreadableOptionPaths: List<PathValidationResult> = emptyList(),
     val restoreState: BatchItemState? = null,
     val patchedBuild: PatchedBuild? = null,
+    val report: PatchRunReport? = null,
     val installOutcome: BatchInstallOutcome? = null,
     val installMessage: String? = null,
     /** Package the app ended up under, which patching may have renamed. */
@@ -219,6 +223,9 @@ data class BatchPatchItem(
     val configurationKey get() = target.id
 
     val patchCount get() = selection.values.sumOf { it.size }
+
+    /** Warnings of the run that patched this app, none for one that failed or has not run. */
+    val warnings get() = report?.warnings?.takeIf { state == BatchItemState.SUCCEEDED }.orEmpty()
     val version get() = source?.version
 
     /**
@@ -279,7 +286,10 @@ enum class BatchPhase {
  * [app.morphe.manager.domain.batch.BatchPatchCoordinator] on every state change.
  *
  * @param activeRun Live step, log and progress state of the app being patched right now.
- *   The batch screen hands it to the same patching screens the single-app flow uses.
+ *   The batch screen hands it to the same patching screens the single-app flow uses. A run that
+ *   is over stays until the next app's replaces it, so the screen has no gap to fill between apps.
+ * @param preparingNext Set while [activeRun] is over and the queue is getting the next app ready,
+ *   which a finished run's own steps have no way to say.
  * @param finishedInForeground Whether a Morphe screen was in focus when the queue finished, so the
  *   screen celebrates only an end the user saw rather than one they come back to.
  */
@@ -289,6 +299,7 @@ data class BatchRunState(
     val policy: BatchInstallPolicy,
     val activeIndex: Int? = null,
     val activeRun: PatchRunProgress? = null,
+    val preparingNext: Boolean = false,
     val finishedInForeground: Boolean = false,
     /** Set once the summary started installing on its own, which a reopened summary must not repeat. */
     val autoInstallStarted: Boolean = false,
@@ -305,6 +316,9 @@ data class BatchRunState(
     val targets get() = items.map { it.target }
     val succeeded get() = items.count { it.state == BatchItemState.SUCCEEDED }
     val failed get() = items.count { it.state == BatchItemState.FAILED }
+
+    /** Apps patched with warnings, which count as [succeeded] all the same. */
+    val warned get() = items.count { it.warnings.isNotEmpty() }
     val skipped get() = items.count { it.state.needsAttention || it.state == BatchItemState.EXCLUDED }
 
     /** Number of items already processed by the queue, which is how far along its progress is. */

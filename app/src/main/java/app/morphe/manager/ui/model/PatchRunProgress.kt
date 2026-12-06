@@ -41,6 +41,24 @@ data class IoSample(val readKbPerSec: Int, val writeKbPerSec: Int) {
     val totalKbPerSec get() = readKbPerSec + writeKbPerSec
 }
 
+/**
+ * What a patcher run leaves to read once its live state is gone: a patch that cannot do its work
+ * on the app it is given says so in a warning and still succeeds, so the outcome alone hides it.
+ *
+ * @param warnings The warnings among [log], but for those of an attempt the run abandoned and
+ *   started over from, which the attempt that counted gave again.
+ * @param log Every entry the run logged, as its log panel listed them.
+ */
+@Immutable
+data class PatchRunReport(
+    val warnings: List<String>,
+    val log: List<Pair<LogLevel, String>>
+)
+
+/** Log entries as plain text, for the clipboard. */
+fun List<Pair<LogLevel, String>>.toLogText(): String =
+    joinToString(separator = "\n") { (level, message) -> "[${level.name}] $message" }
+
 /** Live state of one patcher run, as consumed by the patching screens. */
 interface PatchProgressSource {
     val steps: List<Step>
@@ -99,6 +117,15 @@ class PatchRunProgress(
     private val accumulator = LogItemAccumulator(targetList = logItems, maxItems = DISPLAYED_LOG_ITEMS_LIMIT)
     private val logChannel = Channel<Pair<LogLevel, String>>(Channel.UNLIMITED)
     private var consumerJob: Job? = null
+
+    /**
+     * What [report] is made of. Kept apart from [logs], which is filled on the main thread some
+     * time after an entry is recorded and so can miss the last of them when the run ends.
+     */
+    private val recordedLog = ArrayList<Pair<LogLevel, String>>()
+
+    /** Where in [recordedLog] the attempt that counts starts, past any the run abandoned. */
+    private var attemptStart = 0
 
     init {
         consumerJob = scope.launch(Dispatchers.Main.immediate) {
@@ -211,6 +238,14 @@ class PatchRunProgress(
         } / parts.values.sum()
     }
 
+    /** What the run logged so far, see [PatchRunReport]. */
+    fun report(): PatchRunReport = synchronized(recordedLog) {
+        PatchRunReport(
+            warnings = recordedLog.drop(attemptStart).filter { it.first == LogLevel.WARN }.map { it.second },
+            log = recordedLog.toList()
+        )
+    }
+
     /** Logger handed to the patcher worker. */
     val logger = object : Logger() {
         override fun log(level: LogLevel, message: String) = record(level, message)
@@ -280,6 +315,7 @@ class PatchRunProgress(
      * a split archive is a property of the input rather than of the attempt, so that is kept too.
      */
     fun onRestart() {
+        synchronized(recordedLog) { attemptStart = recordedLog.size }
         scope.launch(Dispatchers.Main) {
             completedPatches = 0
             failedPatch = null
@@ -438,6 +474,7 @@ class PatchRunProgress(
 
         if (level == LogLevel.TRACE) return
 
+        synchronized(recordedLog) { recordedLog.add(level to message) }
         logChannel.trySend(level to message)
     }
 

@@ -415,6 +415,7 @@ class BatchPatchCoordinator(
                             phase = BatchPhase.FINISHED,
                             activeIndex = null,
                             activeRun = null,
+                            preparingNext = false,
                             finishedInForeground = ManagerApplication.isInForeground
                         )
                     }
@@ -431,7 +432,9 @@ class BatchPatchCoordinator(
         runJob = null
         foregroundHold?.close()
         markRemainingCancelled()
-        _state.update { it.copy(phase = BatchPhase.FINISHED, activeIndex = null, activeRun = null) }
+        _state.update {
+            it.copy(phase = BatchPhase.FINISHED, activeIndex = null, activeRun = null, preparingNext = false)
+        }
     }
 
     /**
@@ -615,7 +618,7 @@ class BatchPatchCoordinator(
             )
         }
         runProgress.startStallWatch()
-        _state.update { it.copy(activeIndex = index, activeRun = runProgress) }
+        _state.update { it.copy(activeIndex = index, activeRun = runProgress, preparingNext = false) }
 
         val selectedApp = withContext(Dispatchers.IO) { materialize(item) }
         if (selectedApp == null) {
@@ -626,6 +629,7 @@ class BatchPatchCoordinator(
                     message = app.getString(R.string.batch_patch_source_unavailable)
                 )
             }
+            markRunOver()
             return
         }
 
@@ -664,8 +668,11 @@ class BatchPatchCoordinator(
 
         try {
             val finished = workManager.getWorkInfoByIdFlow(workId).first { it?.state?.isFinished == true }
+            // The run stays as the active one, over as it is, until the next app has its own. Said
+            // ahead of retaining the APKs, which takes seconds the run has no step for
+            markRunOver()
             // The notification is the queue's again now that the worker is done, saying what comes next
-            val preparingNext = _state.value?.runnable?.isNotEmpty() == true
+            val preparingNext = _state.value?.preparingNext == true
             foregroundHold?.update(
                 OngoingContent(
                     app.getText(R.string.batch_patch_title),
@@ -702,9 +709,9 @@ class BatchPatchCoordinator(
             withContext(NonCancellable) {
                 activeWorkId = null
                 runProgress.finish()
-                // Retaining the APKs takes seconds, and this run has nothing left to show but
-                // completed steps. The screen switches to its between-apps state instead
-                _state.update { it.copy(activeIndex = null, activeRun = null) }
+                // The log goes with the run, so what the summary has to say of it is taken now
+                val report = runProgress.report()
+                updateItem(index) { it.copy(report = report) }
                 withContext(Dispatchers.IO) { cleanupInput(item, selectedApp, succeeded) }
             }
         }
@@ -872,6 +879,11 @@ class BatchPatchCoordinator(
                 forMount = item.useMount
             )
         }.onFailure { Log.w(TAG, "Failed to save original APK for ${item.packageName}", it) }
+    }
+
+    /** Marks the active run as over, with more apps to come or not. */
+    private fun markRunOver() {
+        _state.update { it.copy(preparingNext = it.runnable.isNotEmpty()) }
     }
 
     private fun markRemainingCancelled() {

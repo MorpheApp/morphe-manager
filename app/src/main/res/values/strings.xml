@@ -690,6 +690,9 @@ For the best results, this app recommends patching a &lt;b&gt;full APK&lt;/b&gt;
     <string name="patcher_failed_title">Oops! Something went wrong</string>
     <string name="patcher_failed_dialog_title">Patching failed</string>
     <string name="patcher_error_details">Error details</string>
+    <string name="patcher_report_title">Patching report</string>
+    <string name="patcher_report_warnings">Warnings</string>
+    <string name="patcher_patched_without_warnings">Patched without warnings</string>
     <string name="patcher_change_patches">Change patches</string>
     <string name="patcher_unknown_error">Unknown error occurred</string>
     <string name="patcher_split_step_extracting">Extracting split APKs</string>
