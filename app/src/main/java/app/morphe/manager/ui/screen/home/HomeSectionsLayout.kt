@@ -6,6 +6,7 @@
 package app.morphe.manager.ui.screen.home
 
 import android.annotation.SuppressLint
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateDpAsState
@@ -116,6 +117,7 @@ class HomeChromeActions(
  * The apps page of the main screen: the list of apps under the page's header, opened by the
  * greeting, with the bars of a selection or a reorder docked over its lower edge.
  *
+ * @param wordmarkDecoration What the wordmark in the header wears, see [HomeHeader].
  * @param state The list's selection and reorder, held by the screen, whose navigation gives way to
  *   the docked bars.
  * @param bottomBarHeight Height of the navigation floating over the page, which the list ends clear of.
@@ -130,6 +132,7 @@ internal fun SectionsLayout(
     appActions: HomeAppActions,
     chromeActions: HomeChromeActions,
     greetingMessage: String?,
+    @DrawableRes wordmarkDecoration: Int?,
     state: HomeAppsSectionState,
     bottomBarHeight: Dp,
     alerts: HomeAlerts,
@@ -164,6 +167,7 @@ internal fun SectionsLayout(
                 sortOpen = state.isListOptionsOpen,
                 onSortClick = { state.isListOptionsOpen = !state.isListOptionsOpen },
                 onPatchFileClick = chromeActions.onOtherAppsClick,
+                wordmarkDecoration = wordmarkDecoration,
                 reorder = footerBar.content?.listReorder(),
                 tour = onboardingState
             )

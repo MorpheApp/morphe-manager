@@ -65,7 +65,7 @@ class PreferencesManager(
     /** Whether the hidden Matrix background has been found and taken. */
     val matrixBackgroundUnlocked = booleanPreference("matrix_background_unlocked", false)
 
-    /** Whether a running [SeasonalEvent] dresses up the background and the home greetings. */
+    /** Whether a running [SeasonalEvent] dresses up the background, the home greetings and the wordmark. */
     val seasonalThemes = booleanPreference("seasonal_themes", true)
 
     val pureBlackTheme = booleanPreference("pure_black_theme", false)

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A Santa hat on the M of the Morphe wordmark, in the wordmark's viewport grown by half its
+     height on every side, see MorpheWordmark -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="161dp"
+    android:height="64dp"
+    android:viewportWidth="534"
+    android:viewportHeight="212">
+
+    <!-- Drawn upright over the top of the M's last stroke, then grown, tipped toward the rest of the name and pulled down on it -->
+    <group
+        android:pivotX="12"
+        android:rotation="14"
+        android:scaleX="1.55"
+        android:scaleY="1.55"
+        android:translateX="125"
+        android:translateY="64">
+        <path
+            android:fillColor="#E53935"
+            android:pathData="M-1,-2 C-1,-19 7,-30 19,-31 C29,-32 36,-26 39,-18 C34,-23 29,-22 27,-16 C26,-11 26,-6 26,-2 Z" />
+        <!-- The fur is outlined, so it does not melt into a light background -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:strokeColor="#CFD8E3"
+            android:strokeWidth="0.8"
+            android:pathData="M33.5,-15 a5.5,5.5 0 1 0 11,0 a5.5,5.5 0 1 0 -11,0 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:strokeColor="#CFD8E3"
+            android:strokeWidth="0.8"
+            android:pathData="M0,-7 H25 A5,5 0 0 1 25,3 H0 A5,5 0 0 1 0,-7 Z" />
+    </group>
+</vector>

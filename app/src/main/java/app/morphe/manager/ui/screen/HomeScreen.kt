@@ -501,6 +501,7 @@ fun HomeScreen(
                         onHideMoreAppsCard = { scope.launch { prefs.showMoreAppsCard.update(false) } }
                     ),
                     greetingMessage = greetingMessage,
+                    wordmarkDecoration = seasonalEvent?.wordmarkDecoration,
                     state = sectionState,
                     bottomBarHeight = bottomBarHeight,
                     alerts = alerts,

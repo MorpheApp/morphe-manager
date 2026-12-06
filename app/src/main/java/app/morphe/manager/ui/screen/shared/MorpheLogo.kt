@@ -21,10 +21,13 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.Constraints
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.createBitmap
 import app.morphe.manager.R
+import kotlin.math.roundToInt
 
 /**
  * The Morphe launcher logo in its own colors, for the white circle Morphe itself is shown in: the
@@ -46,11 +49,15 @@ fun MorpheLauncherLogo(modifier: Modifier = Modifier) {
 /**
  * The Morphe wordmark: the logo's M in its own colors, then the rest of the name in [textColor],
  * so it reads on whatever the theme lays under it.
+ *
+ * @param decoration Drawn over the mark, such as a hat for a holiday, in the mark's viewport grown
+ *   by [WORDMARK_BLEED] on every side. It reaches past the mark without taking any room.
  */
 @Composable
 fun MorpheWordmark(
     modifier: Modifier = Modifier,
-    textColor: Color = MaterialTheme.colorScheme.onSurface
+    textColor: Color = MaterialTheme.colorScheme.onSurface,
+    @DrawableRes decoration: Int? = null
 ) {
     // Both halves share one viewport, so laid over each other they line up as the one mark
     Box(modifier = modifier.aspectRatio(WORDMARK_ASPECT_RATIO)) {
@@ -65,11 +72,29 @@ fun MorpheWordmark(
             colorFilter = ColorFilter.tint(textColor),
             modifier = Modifier.matchParentSize()
         )
+        if (decoration != null) {
+            Image(
+                painter = rememberPlatformPainter(decoration),
+                contentDescription = null,
+                modifier = Modifier
+                    .matchParentSize()
+                    .layout { measurable, constraints ->
+                        val bleed = (constraints.maxHeight * WORDMARK_BLEED).roundToInt()
+                        val placeable = measurable.measure(
+                            Constraints.fixed(constraints.maxWidth + 2 * bleed, constraints.maxHeight + 2 * bleed)
+                        )
+                        layout(constraints.maxWidth, constraints.maxHeight) { placeable.place(-bleed, -bleed) }
+                    }
+            )
+        }
     }
 }
 
 /** Width over height of the wordmark's viewport, cut to the edges of the letters. */
 private const val WORDMARK_ASPECT_RATIO = 428f / 106f
+
+/** How far a decoration's viewport reaches past the wordmark's on every side, as a share of its height. */
+private const val WORDMARK_BLEED = 0.5f
 
 /**
  * Painter for a vector of the Morphe branding, loaded as a platform drawable since `painterResource` cannot

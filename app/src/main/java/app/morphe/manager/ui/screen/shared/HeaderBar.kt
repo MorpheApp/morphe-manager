@@ -27,6 +27,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
@@ -164,7 +165,11 @@ fun HeaderBar(
             fun centered(h: Int) = (height - h) / 2
 
             navigationP?.placeRelativeWithLayer(shift, centered(navigationP.height)) { alpha = fade }
-            titleP?.placeRelativeWithLayer(navigationWidth + shift, centered(titleP.height)) { alpha = fade }
+            titleP?.placeRelativeWithLayer(navigationWidth + shift, centered(titleP.height)) {
+                alpha = fade
+                // A buffer of the title's own size would cut off what it draws past its bounds
+                compositingStrategy = CompositingStrategy.ModulateAlpha
+            }
             actionsP?.placeRelativeWithLayer(
                 width - controlsWidth + shift,
                 centered(actionsP.height)
