@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-05T17:51:12",
-  "description": "## [2.11.0-dev.2](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.1...v2.11.0-dev.2) (2026-12-05)\n\n### Bug Fixes\n\n* Size the app name placeholder by its line height ([#1587](https://github.com/MorpheApp/morphe-manager/issues/1587)) ([0b85227](https://github.com/MorpheApp/morphe-manager/commit/0b85227b898ca649b5a5db7cfe5ff4c4ce166773))",
-  "download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.11.0-dev.2/morphe-manager-2.11.0-dev.2.apk",
-  "signature_download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.11.0-dev.2/morphe-manager-2.11.0-dev.2.apk.asc",
-  "version": "2.11.0-dev.2"
+  "created_at": "2026-12-06T17:56:12",
+  "description": "## [2.11.0-dev.3](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.2...v2.11.0-dev.3) (2026-12-06)\n\n### Features\n\n* Report patch warnings after patching and keep the queue screen in place ([6504616](https://github.com/MorpheApp/morphe-manager/commit/650461675b949700c57f0045bcfa68adc7ac3d80))",
+  "download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.11.0-dev.3/morphe-manager-2.11.0-dev.3.apk",
+  "signature_download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.11.0-dev.3/morphe-manager-2.11.0-dev.3.apk.asc",
+  "version": "2.11.0-dev.3"
 }
