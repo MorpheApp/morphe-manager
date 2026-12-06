@@ -147,28 +147,6 @@ private fun installStatus(
     )
 }
 
-/**
- * The way back to the result screen from the logs, told as that screen's own status and as briefly
- * as the bar allows, so a failure reads as one word whatever went wrong.
- */
-fun resultButton(
-    installState: InstallState,
-    installedPackageName: String?,
-    usingMountInstall: Boolean
-): ResultButton {
-    val status = installStatus(installState, installedPackageName, usingMountInstall)
-    return ResultButton(
-        label = if (status.failed) R.string.failed else status.label,
-        icon = status.icon,
-        tone = when (status.tone) {
-            SemanticTone.Neutral -> BottomActionTone.Neutral
-            SemanticTone.Error -> BottomActionTone.Destructive
-            else -> BottomActionTone.Accent
-        },
-        busy = installState is InstallState.Installing
-    )
-}
-
 /** The app's color for a result the app wears, as the install button does, or the tone's own. */
 @Composable
 private fun ResultStatus.color(): Color =
@@ -231,6 +209,9 @@ class InstallResultActions(
  *
  * @param foreignFormFactor The device the patched APK is built for when it is not this one. Saving
  *   then leads the actions, as the APK is meant to be carried over, while installing stays offered.
+ * @param warningCount How many warnings the run logged, null for a run whose log is gone. A patch
+ *   that cannot do its work on this app warns and still succeeds, so the result says how the run
+ *   went and [onReportClick] opens its log.
  */
 @Composable
 fun PatchingSuccess(
@@ -240,17 +221,18 @@ fun PatchingSuccess(
     usingMountInstall: Boolean,
     installActions: InstallResultActions,
     excludedPatches: List<String> = emptyList(),
+    warningCount: Int? = null,
+    onReportClick: () -> Unit = {},
     foreignFormFactor: FormFactor? = null,
-    isExpertMode: Boolean = false,
     onConfigureAppLinks: (() -> Unit)? = null,
     onHomeClick: () -> Unit,
-    onLogsClick: () -> Unit,
     onSaveClick: () -> Unit,
     onShareClick: () -> Unit,
     isSaving: Boolean,
     onGamesClick: (() -> Unit)? = null
 ) {
     val status = installStatus(installState, installedPackageName, usingMountInstall)
+    val warned = warningCount != null && warningCount > 0
 
     ResultScreen(
         status = status,
@@ -261,6 +243,18 @@ fun PatchingSuccess(
                 text = foreignMark?.let { stringResource(R.string.patcher_built_for_other_device, stringResource(it.label)) },
                 tone = SemanticTone.Warning,
                 icon = foreignMark?.icon ?: MaterialSymbols.Rounded.Warning
+            )
+            ResultNotice(
+                text = warningCount?.let { count ->
+                    if (warned) {
+                        pluralStringResource(R.plurals.patcher_patched_with_warnings, count, count.toString())
+                    } else {
+                        stringResource(R.string.patcher_patched_without_warnings)
+                    }
+                },
+                tone = if (warned) SemanticTone.Warning else SemanticTone.Neutral,
+                icon = if (warned) MaterialSymbols.Rounded.Warning else MaterialSymbols.Rounded.Article.autoMirrored,
+                action = NoticeAction(stringResource(R.string.patcher_report_title), onReportClick)
             )
             ResultNotice(
                 text = (installState as? InstallState.Error)?.message,
@@ -307,8 +301,6 @@ fun PatchingSuccess(
             PatcherBottomActionBar(
                 horizontalPadding = horizontalPadding,
                 showCancelButton = false,
-                showLogsButton = isExpertMode,
-                onLogsClick = onLogsClick,
                 onHomeClick = onHomeClick,
                 onGamesClick = onGamesClick
             )
@@ -327,6 +319,7 @@ fun PatchingFailed(
     failedPatch: String?,
     onHomeClick: () -> Unit,
     onErrorClick: () -> Unit,
+    onReportClick: (() -> Unit)? = null,
     onChangePatchesClick: (() -> Unit)? = null,
     onGamesClick: (() -> Unit)? = null
 ) {
@@ -345,6 +338,13 @@ fun PatchingFailed(
                 icon = MaterialSymbols.Rounded.Error,
                 maxLines = ERROR_NOTICE_LINES,
                 action = NoticeAction(stringResource(R.string.patcher_error_details), onErrorClick)
+            )
+            // The error names what failed, while what led up to it is in the log of the run
+            ResultNotice(
+                text = stringResource(R.string.patcher_report_title).takeIf { onReportClick != null },
+                tone = SemanticTone.Neutral,
+                icon = MaterialSymbols.Rounded.Article.autoMirrored,
+                onClick = onReportClick
             )
         },
         // A run is often failed by one patch, and going back to the selection drops it without
@@ -717,7 +717,8 @@ private fun ResultNotice(
     icon: ImageVector,
     maxLines: Int = Int.MAX_VALUE,
     overflowAction: NoticeAction? = null,
-    action: NoticeAction? = null
+    action: NoticeAction? = null,
+    onClick: (() -> Unit)? = null
 ) {
     AnimatedVisibility(
         visible = text != null,
@@ -734,7 +735,8 @@ private fun ResultNotice(
             icon = icon,
             maxLines = maxLines,
             overflowAction = overflowAction,
-            action = action
+            action = action,
+            onClick = onClick
         )
     }
 }

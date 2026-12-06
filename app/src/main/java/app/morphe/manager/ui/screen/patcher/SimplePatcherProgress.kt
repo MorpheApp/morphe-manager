@@ -35,6 +35,9 @@ import kotlin.time.Duration.Companion.seconds
  *
  * Shows an Animated message, circular progress indicator with percentage and patch count, and
  * progress message.
+ *
+ * @param stepLabel Shown in place of the step the run is on, for a queue to say what it is busy
+ *   with once the run it shows is over.
  */
 @Composable
 fun SimplePatchingInProgress(
@@ -43,6 +46,7 @@ fun SimplePatchingInProgress(
     patchProgress: PatchProgressSource,
     showLongStepWarning: Boolean = false,
     queueHeader: (@Composable () -> Unit)? = null,
+    stepLabel: String? = null,
     onCancelClick: () -> Unit,
     onGamesClick: (() -> Unit)? = null
 ) {
@@ -86,6 +90,7 @@ fun SimplePatchingInProgress(
                 showLongStepWarning = showLongStepWarning,
                 patchProgress = patchProgress,
                 queueHeader = queueHeader,
+                stepLabel = stepLabel,
                 onCancelClick = onCancelClick,
                 onGamesClick = onGamesClick
             )
@@ -115,6 +120,7 @@ private fun AdaptiveProgressContent(
     showLongStepWarning: Boolean,
     patchProgress: PatchProgressSource,
     queueHeader: (@Composable () -> Unit)? = null,
+    stepLabel: String?,
     onCancelClick: () -> Unit,
     onGamesClick: (() -> Unit)?
 ) {
@@ -150,6 +156,7 @@ private fun AdaptiveProgressContent(
                     ProgressDetailsSection(
                         showLongStepWarning = showLongStepWarning,
                         patchProgress = patchProgress,
+                        stepLabel = stepLabel,
                         windowSize = windowSize
                     )
                 }
@@ -201,6 +208,7 @@ private fun AdaptiveProgressContent(
             ProgressDetailsSection(
                 showLongStepWarning = showLongStepWarning,
                 patchProgress = patchProgress,
+                stepLabel = stepLabel,
                 windowSize = windowSize
             )
         }
@@ -229,6 +237,7 @@ private fun ProgressMessageSection(currentMessage: Int) {
 private fun ProgressDetailsSection(
     showLongStepWarning: Boolean,
     patchProgress: PatchProgressSource,
+    stepLabel: String?,
     windowSize: WindowSize
 ) {
     Column(
@@ -252,6 +261,7 @@ private fun ProgressDetailsSection(
         // Current step indicator
         CurrentStepIndicator(
             patchProgress = patchProgress,
+            stepLabel = stepLabel,
             windowSize = windowSize
         )
     }
@@ -340,6 +350,7 @@ private fun CircularProgressWithStats(
 @Composable
 fun CurrentStepIndicator(
     patchProgress: PatchProgressSource,
+    stepLabel: String? = null,
     windowSize: WindowSize
 ) {
     // Keyed on the run: a queue swaps in a new source without leaving composition
@@ -357,7 +368,7 @@ fun CurrentStepIndicator(
     }
 
     CrossfadeText(
-        text = currentStep?.name,
+        text = stepLabel ?: currentStep?.name,
         transitionSpec = Animations.fadeCrossfade(400),
         style = stepStyle,
         color = stepColor,

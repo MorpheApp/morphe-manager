@@ -102,7 +102,8 @@ data class RepatchAlertState(val alert: AlertState, val patchesOnly: Boolean)
 data class BundleUpdateState(
     val visible: Boolean,
     val status: BundleUpdateStatus,
-    val progress: PatchBundleRepository.BundleUpdateProgress?,
+    // Read by the card alone, as it changes with every chunk downloaded
+    val progress: () -> PatchBundleRepository.BundleUpdateProgress?,
     /** Whether a download is held up by the device being offline. */
     val waitingForNetwork: Boolean
 )
@@ -788,9 +789,10 @@ private val BundleUpdateStatus.tone: SemanticTone
 @Composable
 private fun BundleUpdateCard(
     status: BundleUpdateStatus,
-    progress: PatchBundleRepository.BundleUpdateProgress?,
+    progress: () -> PatchBundleRepository.BundleUpdateProgress?,
     waitingForNetwork: Boolean
 ) {
+    val progress = progress()
     val sourcesByUid = rememberSourcesByUid()
 
     val downloadFraction = progress?.bytesTotal

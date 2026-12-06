@@ -89,6 +89,21 @@
         <item quantity="one">%s app ready to patch</item>
         <item quantity="other">%s apps ready to patch</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s warning</item>
+        <item quantity="other">%s warnings</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Patched with %s warning. Some patches may not have been applied</item>
+        <item quantity="other">Patched with %s warnings. Some patches may not have been applied</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s app was patched with warnings</item>
+        <item quantity="other">%s apps were patched with warnings</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s app will be left out until it has an APK it can be patched from</item>
         <item quantity="other">%s apps will be left out until they have an APK they can be patched from</item>

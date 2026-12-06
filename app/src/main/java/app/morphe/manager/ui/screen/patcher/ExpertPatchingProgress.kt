@@ -23,6 +23,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -371,6 +372,9 @@ internal class LogItemAccumulator(
  *
  * Shows a horizontal linear progress bar, step pipeline, and real-time log
  * output sourced directly from [PatchProgressSource.logs].
+ *
+ * @param stepLabel Shown in place of the step the run is on, for a queue to say what it is busy
+ *   with once the run it shows is over.
  */
 @Composable
 fun ExpertPatchingInProgress(
@@ -380,22 +384,14 @@ fun ExpertPatchingInProgress(
     packageName: String? = null,
     patcherSucceeded: Boolean? = null,
     queueHeader: (@Composable () -> Unit)? = null,
+    stepLabel: String? = null,
     onCancelClick: () -> Unit,
-    resultButton: ResultButton? = null,
-    onResultClick: () -> Unit = {},
     onGamesClick: (() -> Unit)? = null
 ) {
     val (completed, total) = patchesProgress
-    val rawLogs = patchProgress.logs
-    val initialIndex = (rawLogs.size - 1).coerceAtLeast(0)
+    val initialIndex = (patchProgress.logs.size - 1).coerceAtLeast(0)
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = initialIndex)
     val windowSize = rememberWindowSize()
-    val copyToClipboard = rememberCopyToClipboard()
-
-    // Formats all raw log entries as plain text for clipboard
-    fun buildLogsText(): String = rawLogs.joinToString(separator = "\n") { (level, message) ->
-        "[${level.name}] $message"
-    }
 
     LaunchedEffect(patchProgress, patcherSucceeded) {
         var lastScrollTime = 0L
@@ -430,15 +426,9 @@ fun ExpertPatchingInProgress(
             horizontalPadding = horizontalPadding,
             showCancelButton = patcherSucceeded == null,
             showHomeButton = false,
-            resultButton = resultButton?.takeIf { patcherSucceeded == true },
-            showCopyLogsButton = true,
             onCancelClick = onCancelClick,
-            onResultClick = onResultClick,
-            // A run that is over has its way on in the result button instead
-            onGamesClick = onGamesClick?.takeIf { patcherSucceeded == null },
-            onCopyLogsClick = {
-                copyToClipboard(buildLogsText())
-            }
+            // A run that is over is on its way to the result screen
+            onGamesClick = onGamesClick?.takeIf { patcherSucceeded == null }
         )
     }
 
@@ -451,7 +441,8 @@ fun ExpertPatchingInProgress(
             patchProgress = patchProgress,
             packageName = packageName,
             patcherSucceeded = patcherSucceeded,
-            showScreenLabel = queueHeader == null
+            showScreenLabel = queueHeader == null,
+            stepLabel = stepLabel
         )
     }
     val logPanel: @Composable (Modifier) -> Unit = { panelModifier ->
@@ -556,7 +547,8 @@ private fun ExpertProgressHeader(
     patchProgress: PatchProgressSource,
     packageName: String? = null,
     patcherSucceeded: Boolean? = null,
-    showScreenLabel: Boolean = true
+    showScreenLabel: Boolean = true,
+    stepLabel: String? = null
 ) {
     // Keyed on the run: a queue swaps in a new source without leaving composition
     val currentStep by remember(patchProgress) {
@@ -600,7 +592,8 @@ private fun ExpertProgressHeader(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     CrossfadeText(
-                        text = runningTask?.let { stringResource(it.labelRes) }
+                        text = stepLabel
+                            ?: runningTask?.let { stringResource(it.labelRes) }
                             ?: currentStep?.name
                             ?: stringResource(R.string.patcher_success_title),
                         style = MaterialTheme.typography.labelLarge,
@@ -712,6 +705,15 @@ private fun ExpertLogPanel(
     val appAccent = LocalAccent.current
     val dotColor = appAccent ?: MorpheBrandTeal
 
+    // A queue swaps in the run of its next app, whose log eases in where the last one stood
+    // rather than replacing it at once. A slow device has no CPU time to spare for that
+    val logAlpha = remember { Animatable(1f) }
+    LaunchedEffect(patchProgress) {
+        if (isSlowPatchingDevice) return@LaunchedEffect
+        logAlpha.snapTo(0f)
+        logAlpha.animateTo(1f, tween(Defaults.ANIMATION_DURATION))
+    }
+
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(Defaults.CornerLarge),
@@ -723,6 +725,7 @@ private fun ExpertLogPanel(
             state = listState,
             modifier = Modifier
                 .fillMaxSize()
+                .graphicsLayer { alpha = logAlpha.value }
                 .verticalScrollFade(listState),
             contentPadding = PaddingValues(vertical = PatcherCardMargin)
         ) {
@@ -773,7 +776,7 @@ private fun ExpertLogPanel(
  * Dispatches a [LogItem] to the appropriate composable.
  */
 @Composable
-private fun LogItemContent(item: LogItem) {
+internal fun LogItemContent(item: LogItem) {
     when (item) {
         is LogItem.StartBanner -> StartBannerCard(item)
         is LogItem.SuccessSummary -> SuccessSummaryCard(item)

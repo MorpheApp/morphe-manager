@@ -159,12 +159,6 @@ class PatcherViewModel(
     var showSuccessScreen: Boolean by mutableStateOf(false)
         private set
 
-    fun showSuccess() {
-        showSuccessScreen = true
-    }
-
-    fun hideSuccessScreen() { showSuccessScreen = false }
-
     var isPatching: Boolean by mutableStateOf(true)
         private set
 
@@ -526,13 +520,21 @@ class PatcherViewModel(
         get() = failureMessage.ifBlank {
             patchRun.logs
                 .filterNot { (_, message) -> SummarisedLogPrefixes.any { message.startsWith(it) } }
-                .joinToString("\n") { (level, message) -> "[$level] $message" }
+                .toLogText()
         }
     val patchesProgress get() = patchRun.patchesProgress
 
     private val workManager = WorkManager.getInstance(app)
     private val _patcherSucceeded = MutableStateFlow<Boolean?>(null)
     val patcherSucceeded: StateFlow<Boolean?> = _patcherSucceeded.asStateFlow()
+
+    /**
+     * What the run logged, taken once it is over: a patch may warn up to its last moment. Null
+     * until then, and for a run whose log died with its process.
+     */
+    var runReport: PatchRunReport? by mutableStateOf(null)
+        private set
+
     private var observeWorkerJob: Job? = null
 
     private var patcherWorkerId: ParcelUuid?
@@ -995,6 +997,7 @@ class PatcherViewModel(
                                     patchingCompletedAt = System.currentTimeMillis()
                                     patchingCompletedInForeground = _patcherSucceeded.subscriptionCount.value > 0
                                     isPatching = false
+                                    runReport = patchRun.report()
                                     _patcherSucceeded.value = true
                                     scheduleSuccessScreen()
                                     scheduleAutoInstallIfNeeded()
@@ -1007,6 +1010,7 @@ class PatcherViewModel(
                         patchRun.stopStallWatch()
                         releaseForeground()
                         isPatching = false
+                        runReport = patchRun.report()
                         _patcherSucceeded.value = false
                         showSuccessScreen = true
                         _patchingFailedChannel.trySend(Unit)
@@ -1038,7 +1042,7 @@ class PatcherViewModel(
 
     private fun scheduleSuccessScreen() = viewModelScope.launch {
         delay(successScreenDelay)
-        showSuccess()
+        showSuccessScreen = true
     }
 
     // An install outlives this screen and reads output.apk until it is done

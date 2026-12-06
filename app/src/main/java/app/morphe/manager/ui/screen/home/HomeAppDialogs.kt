@@ -24,8 +24,6 @@ import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
-import app.morphe.manager.domain.repository.PatchBundleRepository
-import app.morphe.manager.domain.repository.appsToKeepFrom
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.patcher.patch.appColorFor
 import app.morphe.manager.ui.model.HomeAppItem
@@ -35,7 +33,6 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
-import java.util.Locale
 
 /**
  * Dialog that shows available patches for a specific app, one block per source they come from.
@@ -395,38 +392,11 @@ fun DialogHostScope.AppPatchSourcesDialog(
     onDismiss: () -> Unit,
     viewModel: SourceAppsViewModel = koinViewModel()
 ) {
-    val patchBundleRepository: PatchBundleRepository = koinInject()
-
     val messages = koinInject<UserMessages>()
     val lastSourceMessage = stringResource(R.string.home_app_patch_sources_last)
 
-    val bundleInfo by patchBundleRepository.bundleInfoFlow.collectAsStateWithLifecycle(emptyMap())
-    val sourcesByUid = rememberSourcesByUid()
-    // Keyed by app, the way every rule below asks the question
-    val keptFrom by viewModel.keptFrom.collectAsStateWithLifecycle(emptyMap())
-
-    // Which sources have anything to offer each app. A universal patch names no app, so the source
-    // carrying it reaches every one of them
-    val coveredBy: Map<String, Set<Int>> = remember(bundleInfo, packages) {
-        packages.associateWith { packageName ->
-            bundleInfo.entries.mapNotNullTo(mutableSetOf()) { (uid, info) ->
-                uid.takeIf {
-                    info.patches.any { it.compatibleWith(packageName) }
-                }
-            }
-        }
-    }
-
-    // Read the other way round for the list, and named the way the source list names them
-    val rows = remember(coveredBy, keptFrom, sourcesByUid, packages) {
-        coveredBy.values.flatten().distinct()
-            .map { uid ->
-                val reaches = packages.filter { uid in coveredBy[it].orEmpty() }
-                val held = reaches.count { uid in keptFrom[it].orEmpty() }
-                Triple(uid, sourcesByUid[uid]?.displayTitle ?: uid.toString(), held to reaches.size)
-            }
-            .sortedBy { (_, title, _) -> title.lowercase(Locale.ROOT) }
-    }
+    val appSources by remember(packages) { viewModel.appSources(packages) }.collectAsStateWithLifecycle(null)
+    val rows = appSources?.rows.orEmpty()
 
     AppDialog(
         onDismissRequest = onDismiss,
@@ -449,11 +419,13 @@ fun DialogHostScope.AppPatchSourcesDialog(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(SegmentGap)
         ) {
-            itemsIndexed(items = rows, key = { _, (uid, _, _) -> uid }) { index, (uid, title, counts) ->
+            itemsIndexed(items = rows, key = { _, row -> row.uid }) { index, row ->
                 val segment = ListSegment.of(index, rows.size)
-                val (held, reaches) = counts
+                val uid = row.uid
+                val held = row.heldFrom
+                val reaches = row.reaches
                 // Worn the way the source list wears it, so a source reads as the same one there
-                val accentColor = sourcesByUid[uid]?.let { rememberBundleAccent(it) }
+                val accentColor = row.source?.let { rememberBundleAccent(it) }
                 val state = when (held) {
                     0 -> ToggleableState.On
                     reaches -> ToggleableState.Off
@@ -466,7 +438,7 @@ fun DialogHostScope.AppPatchSourcesDialog(
                         // Anything but "offered to all of them" is answered by offering it to all
                         // of them, so one tap always has a result the row can show
                         if (state == ToggleableState.On) {
-                            val reached = appsToKeepFrom(uid, packages, coveredBy, keptFrom)
+                            val reached = appSources?.appsToKeepFrom(uid).orEmpty()
                             // Refusing to leave an app with nothing to patch from would otherwise
                             // read as a checkbox that does nothing
                             if (reached.isEmpty()) {
@@ -489,10 +461,10 @@ fun DialogHostScope.AppPatchSourcesDialog(
                     IconTextRow(
                         modifier = Modifier.weight(1f),
                         // Drawn the way the source list draws it, so a source is recognized at a glance
-                        leadingContent = sourcesByUid[uid]?.let { source ->
+                        leadingContent = row.source?.let { source ->
                             { BundleIcon(bundle = source, modifier = Modifier.size(40.dp)) }
                         },
-                        title = title,
+                        title = row.title,
                         // Two things the box alone cannot say: that the selected apps disagree, and
                         // that a source only has patches for some of them, which is what decides how
                         // far a tap on it reaches

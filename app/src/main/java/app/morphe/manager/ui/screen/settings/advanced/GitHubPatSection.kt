@@ -9,6 +9,7 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -103,7 +104,7 @@ private fun DialogHostScope.GitHubPatDialog(
     onSave: (String, Boolean) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val pat = rememberSaveable { mutableStateOf(currentPat) }
+    val pat = rememberTextFieldState(currentPat)
     val includeInExport = rememberSaveable { mutableStateOf(currentIncludeInExport) }
     // Tagged with the token it was made for, so editing the field leaves it behind
     val lastCheck = remember { mutableStateOf<Pair<String, GitHubPatCheck>?>(null) }
@@ -111,7 +112,7 @@ private fun DialogHostScope.GitHubPatDialog(
     val scope = rememberCoroutineScope()
     val openUrl = rememberOpenUrl()
 
-    val token = pat.value.trim()
+    val token = pat.text.trim().toString()
     val check = lastCheck.value?.takeIf { it.first == token }?.second
 
     suspend fun runCheck(): GitHubPatCheck {
@@ -156,14 +157,12 @@ private fun DialogHostScope.GitHubPatDialog(
             verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
-                AppDialogTextField(
-                    value = pat.value,
-                    onValueChange = { pat.value = it },
+                AppDialogPasswordField(
+                    state = pat,
                     label = { Text(stringResource(R.string.settings_advanced_github_pat)) },
                     placeholder = { Text("ghp_xxxxxxxxxxxxxxx") },
                     leadingIcon = { Icon(imageVector = MaterialSymbols.Rounded.Key, contentDescription = null) },
                     isError = check == GitHubPatCheck.Rejected,
-                    isPassword = true,
                     showClearButton = true
                 )
                 GitHubPatCheckFooter(check = check, checking = checking.value)

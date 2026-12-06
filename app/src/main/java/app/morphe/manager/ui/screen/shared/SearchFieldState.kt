@@ -6,6 +6,8 @@
 package app.morphe.manager.ui.screen.shared
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -21,29 +23,36 @@ class SearchFieldState internal constructor(initialQuery: String = "") {
     var visible by mutableStateOf(initialQuery.isNotBlank())
         private set
 
-    var query by mutableStateOf(initialQuery)
+    /** What the field edits, its cursor and selection included. */
+    val textField = TextFieldState(initialQuery)
+
+    /** What the field shows, exactly as typed. */
+    val text: String get() = textField.text.toString()
+
+    /**
+     * The [text] lists are matched against, without the surrounding spaces that a keyboard leaves
+     * after a picked suggestion.
+     */
+    val query: String get() = text.trim()
 
     /** Whether the query currently narrows the list. */
-    val isFiltering: Boolean get() = query.isNotBlank()
+    val isFiltering: Boolean get() = query.isNotEmpty()
 
     fun toggle() {
         if (visible) collapse() else visible = true
     }
 
     fun collapse() {
-        query = ""
+        textField.clearText()
         visible = false
     }
 
     internal companion object {
         /** Keeps an open field and its query across a trip to another screen and back. */
         val Saver = listSaver<SearchFieldState, Any>(
-            save = { listOf(it.visible, it.query) },
-            restore = { (visible, query) ->
-                SearchFieldState().apply {
-                    this.visible = visible as Boolean
-                    this.query = query as String
-                }
+            save = { listOf(it.visible, it.text) },
+            restore = { (visible, text) ->
+                SearchFieldState(text as String).apply { this.visible = visible as Boolean }
             }
         )
     }
