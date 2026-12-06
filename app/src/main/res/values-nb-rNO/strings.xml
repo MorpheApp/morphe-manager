@@ -669,6 +669,9 @@ For de beste resultatene anbefaler denne appen å patche en &lt;b&gt;full APK-fi
     <string name="patcher_failed_title">Oops! Noe gikk galt</string>
     <string name="patcher_failed_dialog_title">Patchingen mislyktes</string>
     <string name="patcher_error_details">Feildetaljer</string>
+    <string name="patcher_report_title">Patching-rapport</string>
+    <string name="patcher_report_warnings">Advarsler</string>
+    <string name="patcher_patched_without_warnings">Patchet uten advarsler</string>
     <string name="patcher_change_patches">Endre patcher</string>
     <string name="patcher_unknown_error">Ukjent feil oppstod</string>
     <string name="patcher_split_step_extracting">Utpakking av delte APK-er</string>

@@ -669,6 +669,9 @@ Eng yaxshi natijalar uchun ushbu ilova to‘liq &lt;b&gt;APK&lt;/b&gt;ni patchla
     <string name="patcher_failed_title">Afsus! Biron bir narsa noto‘g‘ri ketdi</string>
     <string name="patcher_failed_dialog_title">Patchlash muvaffaqiyatsiz yakunlandi</string>
     <string name="patcher_error_details">Xato tafsilotlari</string>
+    <string name="patcher_report_title">Patching hisoboti</string>
+    <string name="patcher_report_warnings">Ogohlantirishlar</string>
+    <string name="patcher_patched_without_warnings">Ogohlantirishlarsiz patch qilindi</string>
     <string name="patcher_change_patches">Yamoqlarni o‘zgartirish</string>
     <string name="patcher_unknown_error">Noma’lum xatolik sodir bo‘ldi</string>
     <string name="patcher_split_step_extracting">Split APKlarni chiqarish</string>

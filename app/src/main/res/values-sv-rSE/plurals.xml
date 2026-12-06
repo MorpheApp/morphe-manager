@@ -89,6 +89,21 @@
         <item quantity="one">%s app är redo att modifieras</item>
         <item quantity="other">%s appar är redo att modifieras</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s varning</item>
+        <item quantity="other">%s varningar</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Patchad med %s varning. Vissa patchar kan ha utelämnats</item>
+        <item quantity="other">Patchad med %s varningar. Vissa patchar kan ha utelämnats</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s app patchades med varningar</item>
+        <item quantity="other">%s appar patchades med varningar</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s app kommer att utelämnas tills den har en APK som den kan patchas från</item>
         <item quantity="other">%s appar kommer att utelämnas tills de har en APK som de kan patchas från</item>

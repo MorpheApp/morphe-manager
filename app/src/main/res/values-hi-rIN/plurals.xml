@@ -89,6 +89,21 @@
         <item quantity="one">%s ऐप पैच करने के लिए तैयार है</item>
         <item quantity="other">%s ऐप्स पैच करने के लिए तैयार हैं</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s चेतावनी</item>
+        <item quantity="other">%s चेतावनियाँ</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">%s चेतावनी के साथ पैच किया गया। हो सकता है कि कुछ पैच लागू न हुए हों</item>
+        <item quantity="other">%s चेतावनियों के साथ पैच किया गया। हो सकता है कि कुछ पैच लागू न हुए हों</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s ऐप को चेतावनियों के साथ पैच किया गया था</item>
+        <item quantity="other">%s ऐप्स को चेतावनियों के साथ पैच किया गया था</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s ऐप को तब तक बाहर रखा जाएगा जब तक कि उसके पास ऐसा APK न हो जिससे उसे पैच किया जा सके</item>
         <item quantity="other">%s ऐप्स को तब तक बाहर रखा जाएगा जब तक कि उनके पास ऐसा APK न हो जिससे उन्हें पैच किया जा सके</item>

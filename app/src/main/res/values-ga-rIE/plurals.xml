@@ -152,6 +152,30 @@
         <item quantity="many">%s aipeanna réidh le paisteáil</item>
         <item quantity="other">%s aipeanna réidh le paisteáil</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s rabhadh</item>
+        <item quantity="two">%s rabhadh</item>
+        <item quantity="few">%s rabhadh</item>
+        <item quantity="many">%s rabhadh</item>
+        <item quantity="other">%s rabhadh</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Pátáite le rabhadh %s. Seans go bhfuil roinnt pátáí nach bhfuil cur i bhfeidhm orthu</item>
+        <item quantity="two">Pátáite le %s rabhadh. Seans go bhfuil roinnt pátáí nach bhfuil cur i bhfeidhm orthu</item>
+        <item quantity="few">Pátáite le %s rabhadh. Seans go bhfuil roinnt pátáí nach bhfuil cur i bhfeidhm orthu</item>
+        <item quantity="many">Pátáite le %s rabhadh. Seans go bhfuil roinnt pátáí nach bhfuil cur i bhfeidhm orthu</item>
+        <item quantity="other">Pátáite le %s rabhadh. Seans go bhfuil roinnt pátáí nach bhfuil cur i bhfeidhm orthu</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">Pátáiteodh app %s le rabhadh</item>
+        <item quantity="two">bhí %s app pátáite le rabhadtaí</item>
+        <item quantity="few">bhí %s app pátáite le rabhadtaí</item>
+        <item quantity="many">bhí %s app pátáite le rabhadtaí</item>
+        <item quantity="other">bhí %s app pátáite le rabhadtaí</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">Fágfar an %s aip ar lár go dtí go mbeidh comhad APK ar fáil ar féidir í a phaisteáil uaidh.</item>
         <item quantity="two">Fágfar %s aip ar lár go dtí go mbeidh comhad APK ar fáil ar féidir í a phaisteáil uaidh.</item>

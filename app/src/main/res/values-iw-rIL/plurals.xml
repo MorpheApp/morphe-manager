@@ -110,6 +110,24 @@
         <item quantity="two">%s אפליקציות מוכנות לתיקון</item>
         <item quantity="other">%s אפליקציות מוכנות לתיקון</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s אזהרה אחת</item>
+        <item quantity="two">%s אזהרות</item>
+        <item quantity="other">%s אזהרות</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">טופל עם %s אזהרה. ייתכן שחלק מהתיקונים לא הוחלו</item>
+        <item quantity="two">עובד עם %s אזהרות. ייתכן שחלק מהתיקונים לא הוחלו</item>
+        <item quantity="other">עובד עם %s אזהרות. ייתכן שחלק מהתיקונים לא הוחלו</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s אפליקציה טופלה עם אזהרות</item>
+        <item quantity="two">%s אפליקציות תוקנו עם אזהרות</item>
+        <item quantity="other">%s אפליקציות תוקנו עם אזהרות</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s אפליקציה תושמט עד שיהיה לה APK שניתן להחיל עליו תיקון</item>
         <item quantity="two">%s אפליקציות יושמטו עד שיהיה להן APK שניתן להחיל עליו תיקון</item>

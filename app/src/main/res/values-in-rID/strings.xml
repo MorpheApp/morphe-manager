@@ -669,6 +669,9 @@ Untuk hasil terbaik, aplikasi ini merekomendasikan untuk menambal &lt;b&gt;APK l
     <string name="patcher_failed_title">Oops! Terjadi kesalahan</string>
     <string name="patcher_failed_dialog_title">Gagal menambal</string>
     <string name="patcher_error_details">Detail kesalahan</string>
+    <string name="patcher_report_title">Laporan penambalan</string>
+    <string name="patcher_report_warnings">Peringatan</string>
+    <string name="patcher_patched_without_warnings">Ditambal tanpa peringatan</string>
     <string name="patcher_change_patches">Ganti tambalan</string>
     <string name="patcher_unknown_error">Terjadi kesalahan yang tidak diketahui</string>
     <string name="patcher_split_step_extracting">Mengekstrak APK yang terpisah</string>

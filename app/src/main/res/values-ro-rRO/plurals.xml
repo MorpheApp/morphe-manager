@@ -110,6 +110,24 @@
         <item quantity="few">%s aplicaţii gata de patch</item>
         <item quantity="other">%s de aplicaţii gata de patch</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s avertisment</item>
+        <item quantity="few">%s avertismente</item>
+        <item quantity="other">%s avertismente</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Patch-uit cu %s avertisment. Unele patch-uri s-ar putea să nu fi fost aplicate</item>
+        <item quantity="few">Patch-uit cu %s avertismente. Unele patch-uri s-ar putea să nu fi fost aplicate</item>
+        <item quantity="other">Patch-uit cu %s avertismente. Unele patch-uri s-ar putea să nu fi fost aplicate</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s aplicație a fost patch-uită cu avertismente</item>
+        <item quantity="few">%s aplicații au fost patch-uite cu avertismente</item>
+        <item quantity="other">%s aplicații au fost patch-uite cu avertismente</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s aplicație va fi exclusă până când va avea un APK din care poate fi patch-uită</item>
         <item quantity="few">%s aplicații vor fi excluse până când vor avea un APK din care pot fi patch-uite</item>

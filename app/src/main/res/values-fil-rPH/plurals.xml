@@ -89,6 +89,21 @@
         <item quantity="one">Ang %s app ay handa nang i-patch</item>
         <item quantity="other">Ang %s apps ay handa nang i-patch</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s babala</item>
+        <item quantity="other">%s babala</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Na-patch na may %s babala. Maaaring may ilang patch na hindi nailapat</item>
+        <item quantity="other">Na-patch na may %s babala. Maaaring may ilang patch na hindi nailapat</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s app ang na-patch na may mga babala</item>
+        <item quantity="other">%s app ang na-patch na may mga babala</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s app ang hindi maisasama hangga\'t wala itong APK na maaaring i-patch</item>
         <item quantity="other">%s apps ang hindi maisasama hangga\'t wala silang APK na maaaring i-patch</item>

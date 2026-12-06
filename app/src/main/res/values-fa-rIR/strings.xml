@@ -669,6 +669,9 @@
     <string name="patcher_failed_title">اوه، مشکلی پیش آمد</string>
     <string name="patcher_failed_dialog_title">پچ‌کردن ناموفق بود</string>
     <string name="patcher_error_details">جزئیات خطا</string>
+    <string name="patcher_report_title">گزارش پچ کردن</string>
+    <string name="patcher_report_warnings">هشدارها</string>
+    <string name="patcher_patched_without_warnings">بدون هشدار پچ شد</string>
     <string name="patcher_change_patches">تغییر پچ‌ها</string>
     <string name="patcher_unknown_error">خطای ناشناخته‌ای رخ داد</string>
     <string name="patcher_split_step_extracting">در حال استخراج APKهای تکه‌ای</string>

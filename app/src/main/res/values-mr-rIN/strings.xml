@@ -668,6 +668,9 @@
     <string name="patcher_failed_title">अरेरे! काहीतरी गडबड झाली</string>
     <string name="patcher_failed_dialog_title">पॅचिंग अयशस्वी झाले</string>
     <string name="patcher_error_details">त्रुटी तपशील</string>
+    <string name="patcher_report_title">पॅचिंग रिपोर्ट</string>
+    <string name="patcher_report_warnings">इशारे</string>
+    <string name="patcher_patched_without_warnings">कोणत्याही इशाऱ्याशिवाय पॅच केले</string>
     <string name="patcher_change_patches">पॅच बदला</string>
     <string name="patcher_unknown_error">अज्ञात एरर आली आहे</string>
     <string name="patcher_split_step_extracting">स्प्लिट APK काढत आहे</string>

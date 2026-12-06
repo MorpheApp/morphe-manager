@@ -669,6 +669,9 @@ Lai iegūtu labākos rezultātus, šī lietotne iesaka labot &lt;b&gt;pilnu APK&
     <string name="patcher_failed_title">Ups! Kaut kas nogāja greizi</string>
     <string name="patcher_failed_dialog_title">Labošana neizdevās</string>
     <string name="patcher_error_details">Kļūdas detaļas</string>
+    <string name="patcher_report_title">Labošanas ziņojums</string>
+    <string name="patcher_report_warnings">Brīdinājumi</string>
+    <string name="patcher_patched_without_warnings">Labots bez brīdinājumiem</string>
     <string name="patcher_change_patches">Mainīt patchus</string>
     <string name="patcher_unknown_error">Notika nezināma kļūda</string>
     <string name="patcher_split_step_extracting">Izvelk sadalītos APK</string>

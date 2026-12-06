@@ -669,6 +669,9 @@ Pro nejlepší výsledky doporučujeme záplatovat &lt;b&gt;úplný APK&lt;/b&gt
     <string name="patcher_failed_title">Jejda! Něco se pokazilo</string>
     <string name="patcher_failed_dialog_title">Záplatování selhalo</string>
     <string name="patcher_error_details">Podrobnosti chyby</string>
+    <string name="patcher_report_title">Zpráva o záplatování</string>
+    <string name="patcher_report_warnings">Varování</string>
+    <string name="patcher_patched_without_warnings">Záplaty aplikovány bez varování</string>
     <string name="patcher_change_patches">Změnit záplaty</string>
     <string name="patcher_unknown_error">Došlo k neznámé chybě</string>
     <string name="patcher_split_step_extracting">Extrahování rozdělených APK</string>

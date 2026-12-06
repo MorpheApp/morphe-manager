@@ -669,6 +669,9 @@ Ukuze uthole imiphumela engcono kakhulu, lolu hlelo luhlanganisa ukulungisa i-&l
     <string name="patcher_failed_title">Hhayi bo! Kukhona okungahambanga kahle</string>
     <string name="patcher_failed_dialog_title">Ukupatcher kwephuleke</string>
     <string name="patcher_error_details">Imininingwane yephutha</string>
+    <string name="patcher_report_title">Umbiko wokulungisa</string>
+    <string name="patcher_report_warnings">Izixwayiso</string>
+    <string name="patcher_patched_without_warnings">Kulungiswe ngaphandle kwezixwayiso</string>
     <string name="patcher_change_patches">Shintsha ama-patches</string>
     <string name="patcher_unknown_error">Kwenzeke iphutha elingaziwa</string>
     <string name="patcher_split_step_extracting">Kukhiphelwa ama-split APKs</string>

@@ -669,6 +669,9 @@
     <string name="patcher_failed_title">Ой! Бир нерсе ката кетти</string>
     <string name="patcher_failed_dialog_title">Патчтоо катасы</string>
     <string name="patcher_error_details">Катанын чоо-жайлары</string>
+    <string name="patcher_report_title">Патчтоо отчету</string>
+    <string name="patcher_report_warnings">Эскертүүлөр</string>
+    <string name="patcher_patched_without_warnings">Эскертүүлөрсүз патчталды</string>
     <string name="patcher_change_patches">Патчтарды өзгөртүү</string>
     <string name="patcher_unknown_error">Белгисиз ката кетти</string>
     <string name="patcher_split_step_extracting">Бөлүнгөн APK-ларды чыгаруу</string>

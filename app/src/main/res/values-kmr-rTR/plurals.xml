@@ -89,6 +89,21 @@
         <item quantity="one">%s app pêşniyar kirin bo paqijkirinê</item>
         <item quantity="other">%s appan pêşniyar kirin bo paqijkirinê</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s hişyarî</item>
+        <item quantity="other">%s hişyariyên</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Bi %s hişyariyê hat patchkirin. Dibêje ku hin patch nehatine sepandin</item>
+        <item quantity="other">Bi %s hişyariyên hat patchkirin. Dibêje ku hin patch nehatine sepandin</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s app bi hişyariyan hat patchkirin</item>
+        <item quantity="other">%s app bi hişyariyan hatin patchkirin</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s app dê hatin paşguh kirin heta ku APKyek hebe ku ew bi wê bê patched kirin</item>
         <item quantity="other">%s app dê hatin paşguh kirin heta ku APKyek hebin ku ew bi wan bê patched kirin</item>

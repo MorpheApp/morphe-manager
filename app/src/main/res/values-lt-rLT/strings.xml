@@ -669,6 +669,9 @@ Norint gauti geriausią rezultatą, ši programa rekomenduoja pataisyti &lt;b&gt
     <string name="patcher_failed_title">Oops! Kažkas nepavyko</string>
     <string name="patcher_failed_dialog_title">Pataisyti nepavyko</string>
     <string name="patcher_error_details">Klaidos išsami informacija</string>
+    <string name="patcher_report_title">Taisymo ataskaita</string>
+    <string name="patcher_report_warnings">Įspėjimai</string>
+    <string name="patcher_patched_without_warnings">Taisoma be įspėjimų</string>
     <string name="patcher_change_patches">Keisti pataisas</string>
     <string name="patcher_unknown_error">Įvyko nežinoma klaida.</string>
     <string name="patcher_split_step_extracting">Išskleidžiami išskaldyti APK failai</string>

@@ -669,6 +669,9 @@
     <string name="patcher_failed_title">ኦፕስ! የሆነ ስህተት ተከስቷል</string>
     <string name="patcher_failed_dialog_title">ፓቺንግ አልተሳካም</string>
     <string name="patcher_error_details">የስህተቱ ዝርዝሮች</string>
+    <string name="patcher_report_title">የፓቺንግ ሪፖርት</string>
+    <string name="patcher_report_warnings">ማስጠንቀቂያዎች</string>
+    <string name="patcher_patched_without_warnings">ያለ ማስጠንቀቂያ ፓች ተደርጓል</string>
     <string name="patcher_change_patches">ፓቾችን ይቀይሩ</string>
     <string name="patcher_unknown_error">ያልታወቀ ስህተት ተከስቷል</string>
     <string name="patcher_split_step_extracting">የተከፋፈሉ APKዎችን በማውጣት ላይ</string>

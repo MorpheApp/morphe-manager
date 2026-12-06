@@ -89,6 +89,21 @@
         <item quantity="one">%s app klar for patching</item>
         <item quantity="other">%s apper klare for patching</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s advarsel</item>
+        <item quantity="other">%s advarsler</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Patchet med %s advarsel. Noen patcher ble kanskje ikke brukt</item>
+        <item quantity="other">Patchet med %s advarsler. Noen patcher ble kanskje ikke brukt</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s app ble patchet med advarsler</item>
+        <item quantity="other">%s apper ble patchet med advarsler</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s app vil bli utelatt til den har en APK den kan patches fra</item>
         <item quantity="other">%s apper vil bli utelatt til de har en APK de kan patches fra</item>

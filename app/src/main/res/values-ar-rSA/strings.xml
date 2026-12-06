@@ -669,6 +669,9 @@
     <string name="patcher_failed_title">عفوًا! حدث خطأ ما</string>
     <string name="patcher_failed_dialog_title">فشل التعديل</string>
     <string name="patcher_error_details">تفاصيل الخطأ</string>
+    <string name="patcher_report_title">تقرير التعديل</string>
+    <string name="patcher_report_warnings">تحذيرات</string>
+    <string name="patcher_patched_without_warnings">تم التعديل بدون تحذيرات</string>
     <string name="patcher_change_patches">تغيير التعديلات</string>
     <string name="patcher_unknown_error">حدث خطأ غير معروف</string>
     <string name="patcher_split_step_extracting">استخراج ملفات APK المقسمة</string>

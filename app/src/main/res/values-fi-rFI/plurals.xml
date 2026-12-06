@@ -89,6 +89,21 @@
         <item quantity="one">%s sovellus valmis päivitykseen</item>
         <item quantity="other">%s sovellusta valmis päivitykseen</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s varoitus</item>
+        <item quantity="other">%s varoitusta</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Muokattu %s varoituksella. Jotkin muokkaukset ei ehkä olet applying</item>
+        <item quantity="other">Muokattu %s varoituksella. Jotkin muokkaukset ei ehkä olet applying</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s sovellus muokattiin varoituksilla</item>
+        <item quantity="other">%s sovellusta muokattiin varoituksilla</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s sovellus jätetään pois, kunnes sillä on APK, josta se voidaan päivittää</item>
         <item quantity="other">%s sovellusta jätetään pois, kunnes niillä on APK, josta ne voidaan päivittää</item>

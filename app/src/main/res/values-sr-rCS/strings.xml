@@ -669,6 +669,9 @@ Za najbolje rezultate, ova aplikacija preporučuje zakrpljivanje &lt;b&gt;celog 
     <string name="patcher_failed_title">Ups! Nešto je pošlo po zlu</string>
     <string name="patcher_failed_dialog_title">Zakrpljivanje nije uspelo</string>
     <string name="patcher_error_details">Detalji greške</string>
+    <string name="patcher_report_title">Izveštaj o zakrpljivanju</string>
+    <string name="patcher_report_warnings">Upozorenja</string>
+    <string name="patcher_patched_without_warnings">Zakrpljeno bez upozorenja</string>
     <string name="patcher_change_patches">Promeni zakrpe</string>
     <string name="patcher_unknown_error">Dogodila se nepoznata greška</string>
     <string name="patcher_split_step_extracting">Ekstrahovanje split APK-ova</string>

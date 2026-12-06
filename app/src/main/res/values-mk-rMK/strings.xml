@@ -668,6 +668,9 @@
     <string name="patcher_failed_title">Опа! Нешто се случи</string>
     <string name="patcher_failed_dialog_title">Крпењето не успеа</string>
     <string name="patcher_error_details">Детали за грешката</string>
+    <string name="patcher_report_title">Извештај за закрпување</string>
+    <string name="patcher_report_warnings">Предупредувања</string>
+    <string name="patcher_patched_without_warnings">Закрпено без предупредувања</string>
     <string name="patcher_change_patches">Променете ги закрпите</string>
     <string name="patcher_unknown_error">Се случи непозната грешка</string>
     <string name="patcher_split_step_extracting">Екстракција на поделени APK-и</string>

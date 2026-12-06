@@ -89,6 +89,21 @@
         <item quantity="one">%s апп патлах бэлэн боллоо</item>
         <item quantity="other">%s апп патлах бэлэн боллоо</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s анхааруулга</item>
+        <item quantity="other">%s анхааруулга</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">%s анхааруулгатайгаар патчлагдсан. Зарим патчууд хэрэглэгдээгүй байж болзошгүй</item>
+        <item quantity="other">%s анхааруулгатайгаар патчлагдсан. Зарим патчууд хэрэглэгдээгүй байж болзошгүй</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s апп анхааруулгатайгаар патчлагдсан</item>
+        <item quantity="other">%s апп анхааруулгатайгаар патчлагдсан</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s аппликейшн патч хийх боломжтой APK файлгүй тул хасагдах болно</item>
         <item quantity="other">%s аппликейшн патч хийх боломжтой APK файлгүй тул хасагдах болно</item>

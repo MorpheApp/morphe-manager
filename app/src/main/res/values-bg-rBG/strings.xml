@@ -672,6 +672,9 @@
     <string name="patcher_failed_title">Опа! Нещо се обърка</string>
     <string name="patcher_failed_dialog_title">Пачването не успя</string>
     <string name="patcher_error_details">Подробности за грешката</string>
+    <string name="patcher_report_title">Отчет за пачване</string>
+    <string name="patcher_report_warnings">Предупреждения</string>
+    <string name="patcher_patched_without_warnings">Пачнато без предупреждения</string>
     <string name="patcher_change_patches">Смяна на пачове</string>
     <string name="patcher_unknown_error">Възникна неизвестна грешка</string>
     <string name="patcher_split_step_extracting">Извличане на разделени APK файлове</string>

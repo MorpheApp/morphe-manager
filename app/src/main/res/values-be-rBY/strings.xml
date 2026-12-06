@@ -670,6 +670,9 @@
     <string name="patcher_failed_title">Ой! Штосьці пайшло не так</string>
     <string name="patcher_failed_dialog_title">Патчынг няўдалы</string>
     <string name="patcher_error_details">Падрабязнасці памылкі</string>
+    <string name="patcher_report_title">Справазвод пра патчаванне</string>
+    <string name="patcher_report_warnings">Папярэджанні</string>
+    <string name="patcher_patched_without_warnings">Патчавана без папярэджанняў</string>
     <string name="patcher_change_patches">Змяніць патчы</string>
     <string name="patcher_unknown_error">Адбылася невядомая памылка</string>
     <string name="patcher_split_step_extracting">Выманне падзеленых APK</string>

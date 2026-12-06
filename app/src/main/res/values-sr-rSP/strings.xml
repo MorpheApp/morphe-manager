@@ -669,6 +669,9 @@
     <string name="patcher_failed_title">Упс! Дошло је до грешке</string>
     <string name="patcher_failed_dialog_title">Закрпљивање није успело</string>
     <string name="patcher_error_details">Детаљи грешке</string>
+    <string name="patcher_report_title">Извештај о закрпљивању</string>
+    <string name="patcher_report_warnings">Упозорења</string>
+    <string name="patcher_patched_without_warnings">Закрпљено без упозорења</string>
     <string name="patcher_change_patches">Промени закрпе</string>
     <string name="patcher_unknown_error">Дошло је до непознате грешке</string>
     <string name="patcher_split_step_extracting">Екстракција подељених APK-ова</string>

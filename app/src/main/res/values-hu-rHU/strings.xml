@@ -670,6 +670,9 @@ A legjobb eredmény érdekében az alkalmazás javasolja a &lt;b&gt;teljes APK&l
     <string name="patcher_failed_title">Hoppá! Valami hiba történt</string>
     <string name="patcher_failed_dialog_title">A javítás sikertelen</string>
     <string name="patcher_error_details">Hiba részletei</string>
+    <string name="patcher_report_title">Módosítási jelentés</string>
+    <string name="patcher_report_warnings">Figyelmeztetések</string>
+    <string name="patcher_patched_without_warnings">Sikeresen módosítva, figyelmeztetések nélkül</string>
     <string name="patcher_change_patches">Patchok módosítása</string>
     <string name="patcher_unknown_error">Ismeretlen hiba történt</string>
     <string name="patcher_split_step_extracting">Osztott APK-k kibontása</string>

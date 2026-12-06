@@ -669,6 +669,9 @@ APK ファイルの取得元を選択してください"</string>
     <string name="patcher_failed_title">おっと！何か問題が発生したようです</string>
     <string name="patcher_failed_dialog_title">パッチに失敗しました</string>
     <string name="patcher_error_details">エラーの詳細</string>
+    <string name="patcher_report_title">パッチ適用レポート</string>
+    <string name="patcher_report_warnings">警告</string>
+    <string name="patcher_patched_without_warnings">警告なしでパッチを適用しました</string>
     <string name="patcher_change_patches">パッチを変更</string>
     <string name="patcher_unknown_error">不明なエラーが発生しました</string>
     <string name="patcher_split_step_extracting">分割 APK の抽出中</string>

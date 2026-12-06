@@ -669,6 +669,9 @@ Parhaan tuloksen saavuttamiseksi sovellus suosittelee &lt;b&gt;kokonaisen APK:n&
     <string name="patcher_failed_title">Hups! Jotain meni vikaan</string>
     <string name="patcher_failed_dialog_title">Paikkaus epäonnistui</string>
     <string name="patcher_error_details">Virheen tiedot</string>
+    <string name="patcher_report_title">Paikkausraportti</string>
+    <string name="patcher_report_warnings">Varoitukset</string>
+    <string name="patcher_patched_without_warnings">Paikattu ilman varoituksia</string>
     <string name="patcher_change_patches">Vaihda paikkauksia</string>
     <string name="patcher_unknown_error">Tapahtui tuntematon virhe</string>
     <string name="patcher_split_step_extracting">Ositettujen APK-tiedostojen purkaminen</string>

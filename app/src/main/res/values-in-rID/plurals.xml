@@ -68,6 +68,18 @@
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s aplikasi siap ditambal</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="other">%s peringatan</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="other">Dipatch dengan %s peringatan. Beberapa patch mungkin tidak diterapkan</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="other">%s aplikasi dipatch dengan peringatan</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="other">%s aplikasi akan ditinggalkan sampai mereka memiliki APK yang dapat dipatch</item>
     </plurals>

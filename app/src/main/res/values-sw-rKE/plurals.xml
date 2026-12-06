@@ -89,6 +89,21 @@
         <item quantity="one">Programu %s iko tayari kurekebishwa</item>
         <item quantity="other">Programu %s ziko tayari kurekebishwa</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">onyo %s</item>
+        <item quantity="other">onyo %s</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Imerekebishwa kwa onyo %s. Baadhi ya marekebisho huenda hayajatumika</item>
+        <item quantity="other">Imerekebishwa kwa onyo %s. Baadhi ya marekebisho huenda hayajatumika</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">programu %s ilirekebishwa kwa onyo</item>
+        <item quantity="other">programu %s zilirekebishwa kwa onyo</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">Programu %s itaachwa hadi itakapokuwa na APK inayoweza kufanyiwa patch</item>
         <item quantity="other">Programu %s zitaachwa hadi zitakapokuwa na APK zinazoweza kufanyiwa patch</item>

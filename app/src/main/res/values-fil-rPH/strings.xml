@@ -669,6 +669,9 @@ Para sa pinakamahusay na resulta, nirerekomenda ng app na ito na i-patch ang isa
     <string name="patcher_failed_title">Oops! Nagkaproblema</string>
     <string name="patcher_failed_dialog_title">Nabigo ang pag-patch</string>
     <string name="patcher_error_details">Mga detalye ng error</string>
+    <string name="patcher_report_title">Ulat ng pag-patch</string>
+    <string name="patcher_report_warnings">Mga babala</string>
+    <string name="patcher_patched_without_warnings">Na-patch nang walang mga babala</string>
     <string name="patcher_change_patches">Baguhin ang mga patch</string>
     <string name="patcher_unknown_error">May hindi kilalang pagkakamali na naganap</string>
     <string name="patcher_split_step_extracting">Kinukuha ang mga hati-hati na APK</string>

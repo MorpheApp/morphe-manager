@@ -669,6 +669,9 @@ Per obtenir els millors resultats, aquesta aplicació recomana patxar un &lt;b&g
     <string name="patcher_failed_title">Ups! S\'ha produït un error</string>
     <string name="patcher_failed_dialog_title">Error en l\'aplicació del patch</string>
     <string name="patcher_error_details">Detalls de l\'error</string>
+    <string name="patcher_report_title">Informe de patxat</string>
+    <string name="patcher_report_warnings">Advertències</string>
+    <string name="patcher_patched_without_warnings">Patxat sense advertències</string>
     <string name="patcher_change_patches">Canvia els pegats</string>
     <string name="patcher_unknown_error">S\'ha produït un error desconegut</string>
     <string name="patcher_split_step_extracting">Extraient APKs dividits</string>

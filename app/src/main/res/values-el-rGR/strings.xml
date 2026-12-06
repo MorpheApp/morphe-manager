@@ -669,6 +669,9 @@
     <string name="patcher_failed_title">Ωχ! Κάτι πήγε στραβά</string>
     <string name="patcher_failed_dialog_title">Η τροποποίηση απέτυχε</string>
     <string name="patcher_error_details">Λεπτομέρειες σφάλματος</string>
+    <string name="patcher_report_title">Αναφορά τροποποίησης</string>
+    <string name="patcher_report_warnings">Προειδοποιήσεις</string>
+    <string name="patcher_patched_without_warnings">Τροποποιήθηκε χωρίς προειδοποιήσεις</string>
     <string name="patcher_change_patches">Αλλαγή τροποποιήσεων</string>
     <string name="patcher_unknown_error">Παρουσιάστηκε άγνωστο σφάλμα</string>
     <string name="patcher_split_step_extracting">Εξαγωγή διαχωρισμένων APK</string>

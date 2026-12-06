@@ -89,6 +89,21 @@
         <item quantity="one">%s aplikazioa patching egiteko prest</item>
         <item quantity="other">%s aplikazioak patching egiteko prest</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s abisua</item>
+        <item quantity="other">%s abisua</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">%s abusarekin patching egin da. Baliteke patching batzuk aplikatu ez izatea</item>
+        <item quantity="other">%s abusarekin patching egin da. Baliteke patching batzuk aplikatu ez izatea</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s aplikazioa abisuekin patching egin da</item>
+        <item quantity="other">%s aplikazioa abisuekin patching egin da</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s aplikazioa kanpoan geratuko da patchatzeko APK bat izan arte</item>
         <item quantity="other">%s aplikazioak kanpoan geratuko dira patchatzeko APK bat izan arte</item>

@@ -89,6 +89,21 @@
         <item quantity="one">Uhlelo lwe-app olu-%s selulungele uku-patch-wa</item>
         <item quantity="other">Izinhlelo ze-app ezi-%s sezilungile uku-patch-wa</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">isixwayiso %s</item>
+        <item quantity="other">izixwayiso %s</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Kufakwe isixwayiso %s. Kungenzeka ukuthi ezinye iziqiniseko azifakwanga</item>
+        <item quantity="other">Kufakwe izixwayiso %s. Kungenzeka ukuthi ezinye iziqiniseko azifakwanga</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">I-app %s ifakwe izixwayiso</item>
+        <item quantity="other">Ama-app %s afakwe izixwayiso</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">I-app eyodwa (%s) iyohlala ishiywe kuze kube yilapho inama-APK engalungiswa ngawo</item>
         <item quantity="other">Ama-app amaningi (%s) ayohlala eshiywe kuze kube yilapho enama-APK angalungiswa ngawo</item>

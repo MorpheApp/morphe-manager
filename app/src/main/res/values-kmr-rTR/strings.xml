@@ -669,6 +669,9 @@ Ji bo encamên çêtir, ev app pêşniyar dike ku APKya &lt;b&gt;tam&lt;/b&gt; w
     <string name="patcher_failed_title">Ooops! Tiştek çêû.</string>
     <string name="patcher_failed_dialog_title">Patchkirin têk çû</string>
     <string name="patcher_error_details">Hûrgiliyên çewtiyê</string>
+    <string name="patcher_report_title">Raporta patchkirinê</string>
+    <string name="patcher_report_warnings">Hişyariyên</string>
+    <string name="patcher_patched_without_warnings">Bêyî hişyariyên hat patchkirin</string>
     <string name="patcher_change_patches">Patchan biguherîne</string>
     <string name="patcher_unknown_error">Xetalî nenas çê bû</string>
     <string name="patcher_split_step_extracting">Derxistina APKyên split</string>

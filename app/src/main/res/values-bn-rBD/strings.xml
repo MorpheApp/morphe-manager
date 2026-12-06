@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Home Screen -->
-    <string name="home_other_apps">অন্যান্য অ্যাপস</string>
-    <string name="home_other_apps_action">অন্যান্য অ্যাপ নির্বাচন করুন</string>
-    <string name="home_not_patched_yet">এখনো প্যাচ করা হয়নি</string>
-    <string name="home_unpatched_version_installed">অ-প্যাচড সংস্করণ ইনস্টল করা হয়েছে</string>
+    <string name="home_other_apps">অন্যান্য অ্যাপসমূহ</string>
+    <string name="home_other_apps_action">অন্য অ্যাপগুলো নির্বাচন করুন</string>
+    <string name="home_not_patched_yet">এখনও প্যাচ করা হয়নি</string>
+    <string name="home_unpatched_version_installed">প্যাচ না করা সংস্করণটি ইনস্টল করা হয়েছে</string>
     <string name="home_app_status_newer_version">%s-এ আপডেট করুন</string>
-    <string name="home_app_status_newer_patches">নতুন প্যাচগুলি</string>
+    <string name="home_app_status_newer_patches">নতুন প্যাচগুলো</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">টিভি</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
     <string name="form_factor_mobile">ফোন</string>
     <string name="form_factor_automotive">অটোমোটিভ</string>
-    <string name="home_no_patches_available">কোনো প্যাচ পাওয়া যায়নি</string>
+    <string name="home_no_patches_available">কোনো প্যাচ উপলভ্য নয়</string>
     <string name="home_no_patches_for_build">এই অ্যাপটির %s বিল্ডের জন্য কোনো প্যাচ নেই</string>
     <string name="home_no_patches_for_phone_build">এই অ্যাপটির ফোন বিল্ডের জন্য কোনো প্যাচ নেই</string>
     <string name="home_app_hide_title">এই অ্যাপটি লুকিয়ে রাখবেন?</string>
@@ -20,15 +20,15 @@
     <string name="home_more_apps_hide_title">এই কার্ডটি লুকিয়ে রাখবেন?</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Appearance > Home screen", built from the names on those screens. -->
     <string name="home_more_apps_hide_message">আপনি যেকোনো সময়  এটি %1$s  এর মধ্যে ফিরিয়ে আনতে পারবেন</string>
-    <string name="home_app_hide_message">এই অ্যাপটি হোম স্ক্রীন থেকে লুকানো হবে। পরে তালিকার নিচে থাকা বোতাম ব্যবহার করে লুকানো অ্যাপ থেকে এটি পুনরুদ্ধার করতে পারবেন</string>
-    <string name="home_app_will_be_hidden">এ অ্যাপটি লুকিয়ে রাখা হবে</string>
+    <string name="home_app_hide_message">এই অ্যাপটি হোম স্ক্রীন থেকে লুকানো হবে। পরবর্তীতে তালিকার নিচে থাকা বাটন ব্যবহার করে লুকানো অ্যাপগুলো থেকে এটি পুনরুদ্ধার করতে পারবেন</string>
+    <string name="home_app_will_be_hidden">এই অ্যাপটি লুকিয়ে রাখা হবে</string>
     <string name="home_app_hidden_named">%s লুকানো</string>
     <string name="home_app_shown_named">%s প্রদর্শিত</string>
     <string name="home_app_no_hidden">কোনো লুকানো অ্যাপ নেই</string>
     <string name="home_app_hidden_apps_title">লুকানো অ্যাপ</string>
-    <string name="home_app_hidden_apps_hint">লুকানো অ্যাপ দেখতে ট্যাপ করুন</string>
-    <string name="home_apps_unhide_message">সদৃশ করা অ্যাপগুলো হোম স্ক্রিনে ফিরে আসবে</string>
-    <string name="home_app_patch_sources_description">যে উৎসগুলো টিক না দেওয়া থাকে, সেগুলো এই অ্যাপগুলো প্যাচ করা হলে অফার করা হয় না, এবং তাদের প্যাচগুলো নিজে থেকে কোনো নির্বাচনে যোগ দেয় না। প্রতিটি উৎস অন্য প্রতিটি অ্যাপের জন্য চালু থাকে।</string>
+    <string name="home_app_hidden_apps_hint">লুকানো অবস্থা থেকে সরাতে ট্যাপ করুন</string>
+    <string name="home_apps_unhide_message">লুকানো অবস্থা থেকে সরিয়ে আনা অ্যাপগুলো হোম স্ক্রিনে ফিরে আসে</string>
+    <string name="home_app_patch_sources_description">যেসব সোর্সের পাশে টিক চিহ্ন থাকে না, সেই অ্যাপগুলো প্যাচ করার সময় সেগুলো আর দেওয়া হয় না; তাছাড়া, এগুলোর প্যাচ কখনোই নিজে থেকে কোনো সিলেকশনে যুক্ত হয় না। তবে অন্য প্রতিটি অ্যাপের ক্ষেত্রে এই সোর্সগুলো চালু থাকে।</string>
     <string name="home_app_patch_sources_mixed">%2$s-এর মধ্যে %1$s-কে অফার করা হয়েছে</string>
     <string name="home_app_patch_sources_covers">%2$s-এর মধ্যে %1$s-এর জন্য প্যাচ রয়েছে</string>
     <string name="home_app_patch_sources_last">প্রতিটি অ্যাপের প্যাচ করার জন্য একটি উৎস অবশিষ্ট থাকা প্রয়োজন।</string>
@@ -669,6 +669,9 @@
     <string name="patcher_failed_title">ওহ! কিছু একটা ভুল হয়েছে</string>
     <string name="patcher_failed_dialog_title">প্যাচিং ব্যর্থ হয়েছে</string>
     <string name="patcher_error_details">ত্রুটির বিবরণ</string>
+    <string name="patcher_report_title">প্যাচিং রিপোর্ট</string>
+    <string name="patcher_report_warnings">সতর্কবার্তা</string>
+    <string name="patcher_patched_without_warnings">কোনো সতর্কবার্তা ছাড়াই প্যাচ করা হয়েছে</string>
     <string name="patcher_change_patches">প্যাচ পরিবর্তন করুন</string>
     <string name="patcher_unknown_error">অজানা ত্রুটি ঘটেছে</string>
     <string name="patcher_split_step_extracting">স্প্লিট APK এক্সট্রাক্ট করা হচ্ছে</string>

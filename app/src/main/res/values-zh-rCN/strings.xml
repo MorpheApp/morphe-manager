@@ -165,7 +165,7 @@
     <string name="home_greeting_new_year_2">倒计时迎接全新补丁</string>
     <string name="home_greeting_new_year_3">新的一年，一如既往的无广告应用</string>
     <!-- Pun on the saying "Out with the old, in with the new" -->
-    <string name="home_greeting_new_year_4">旧版本不去，新版本不来</string>
+    <string name="home_greeting_new_year_4">辞旧版，迎新版</string>
     <!-- Home Screen - Sources Management -->
     <string name="sources_management_title">补丁源</string>
     <string name="sources_search">搜索源和补丁</string>
@@ -197,7 +197,7 @@
     <string name="sources_prerelease_warning_title">启用预发布补丁？</string>
     <string name="sources_prerelease_warning_message">预发布版本仍在开发中。补丁可能导致应用崩溃或行为异常，且功能可能随时更改，恕不另行通知。</string>
     <string name="expert_mode_unstable_notice">预发布或实验性补丁可能不稳定</string>
-    <string name="sources_management_experimental_versions_toggle">实验版应用版本</string>
+    <string name="sources_management_experimental_versions_toggle">实验性应用版本</string>
     <string name="sources_management_experimental_versions_toggle_description">显示并修补实验性应用目标</string>
     <!-- Actions of the panel for several selected sources at once -->
     <string name="sources_management_prerelease_enable">启用预发布补丁</string>
@@ -669,6 +669,9 @@
     <string name="patcher_failed_title">哎呀！出现错误</string>
     <string name="patcher_failed_dialog_title">补丁失败</string>
     <string name="patcher_error_details">错误详情</string>
+    <string name="patcher_report_title">修补报告</string>
+    <string name="patcher_report_warnings">警告</string>
+    <string name="patcher_patched_without_warnings">修补完成，无警告</string>
     <string name="patcher_change_patches">更改补丁</string>
     <string name="patcher_unknown_error">发生未知错误</string>
     <string name="patcher_split_step_extracting">提取拆分 APK</string>
@@ -692,7 +695,7 @@
     <string name="patcher_ready_to_mount_subtitle">按下方按钮挂载</string>
     <string name="patcher_patches_excluded_for_installer">不适用于此安装方法并已排除：%s</string>
     <string name="patcher_storage_permission_dialog_title">无法访问存储路径</string>
-    <string name="patcher_incompatible_patcher_title">更新要求</string>
+    <string name="patcher_incompatible_patcher_title">需要更新</string>
     <string name="patcher_incompatible_patcher_description">源 &lt;b&gt;%1$s&lt;/b&gt; 需要修补程序 &lt;b&gt;%2$s&lt;/b&gt; 或更高版本。更新 Morphe 以使用它</string>
     <string name="patcher_storage_permission_description_api30">一个或多个补丁选项指向Morphe无法读取的路径。授予存储访问权限并点击按钮，然后补丁将自动开始</string>
     <string name="patcher_storage_permission_description_legacy">一个或多个补丁选项指向无法访问的路径。更新补丁选项中的路径，然后重试</string>
@@ -743,7 +746,7 @@
     <string name="patcher_message_1">正在将您的应用塑造成令人赞叹的样子… 🏆</string>
     <string name="patcher_message_2">教旧应用新技巧… 🎩</string>
     <string name="patcher_message_3">正在为您的应用进行数字调优… 🔧</string>
-    <string name="patcher_message_4">正在醸造数字魔法… ☕</string>
+    <string name="patcher_message_4">数字魔法酿造中… ☕</string>
     <string name="patcher_message_5">建议休息一下… ☕</string>
     <string name="patcher_message_6">看看外面，天气真好… 🌤️</string>
     <string name="patcher_message_7">正在调整1和0… 🤖</string>
@@ -1273,7 +1276,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_apks_delete_selected_confirm">这将永久删除选中的 APK 文件</string>
     <string name="settings_system_apks_deleted_all">APK 已删除</string>
     <string name="settings_system_apks_delete_failed">一些 APK 安装包无法被删除</string>
-    <string name="settings_system_apks_export_zip_success">已导出的 APK</string>
+    <string name="settings_system_apks_export_zip_success">选择的  APK 已导出</string>
     <string name="settings_system_apks_export_zip_failed">导出选定的 APK 失败</string>
     <!-- Settings - System Tab - Storage Management screen -->
     <string name="settings_system_storage_management_title">存储管理</string>
@@ -1439,7 +1442,7 @@ morphe_header_custom_dark.png
     <!-- Sections the settings page lists, each opening a page of its own. A summary names what the section holds -->
     <string name="settings_section_patcher">修补程序</string>
     <string name="settings_section_updates">更新</string>
-    <string name="settings_section_patching">修补中</string>
+    <string name="settings_section_patching">修补</string>
     <string name="settings_section_appearance_summary">Morphe 外观</string>
     <string name="settings_section_patch_options_summary">简单模式使用什么修补应用</string>
     <string name="settings_section_general">常规</string>

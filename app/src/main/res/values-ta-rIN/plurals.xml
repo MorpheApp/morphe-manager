@@ -9,6 +9,21 @@
     <!-- How many files and folders a folder holds, under its name in the file picker -->
     <!-- Button that confirms the files checked in the file picker -->
     <!-- Button that adds every source waiting in the add source dialog -->
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s எச்சரிக்கை</item>
+        <item quantity="other">%s எச்சரிக்கைகள்</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">%s எச்சரிக்கையுடன் பேட்ச் செய்யப்பட்டது. சில பேட்ச்கள் பயன்படுத்தப்பட்டிருக்காது</item>
+        <item quantity="other">%s எச்சரிக்கைகளுடன் பேட்ச் செய்யப்பட்டது. சில பேட்ச்கள் பயன்படுத்தப்பட்டிருக்காது</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s ஆப் எச்சரிக்கைகளுடன் பேட்ச் செய்யப்பட்டது</item>
+        <item quantity="other">%s ஆப்ஸ்கள் எச்சரிக்கைகளுடன் பேட்ச் செய்யப்பட்டன</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">பேட்ச் செய்யக்கூடிய APK கிடைக்கும் வரை %s ஆப் தவிர்க்கப்படும்</item>
         <item quantity="other">பேட்ச் செய்யக்கூடிய APK கிடைக்கும் வரை %s ஆப்ஸ்கள் தவிர்க்கப்படும்</item>

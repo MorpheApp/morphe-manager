@@ -669,6 +669,9 @@ Parimate tulemuste saamiseks soovitab see rakendus kasutada &lt;b&gt;täielikku 
     <string name="patcher_failed_title">Ups! Midagi läks valesti</string>
     <string name="patcher_failed_dialog_title">Paikamine nurjus</string>
     <string name="patcher_error_details">Vea üksikasjad</string>
+    <string name="patcher_report_title">Paikamise aru</string>
+    <string name="patcher_report_warnings">Hoiatused</string>
+    <string name="patcher_patched_without_warnings">Paigatud ilma hoiatusiteta</string>
     <string name="patcher_change_patches">Muuda paiku</string>
     <string name="patcher_unknown_error">Tekkis tundmatu viga</string>
     <string name="patcher_split_step_extracting">Split APK-de väljavõtmine</string>

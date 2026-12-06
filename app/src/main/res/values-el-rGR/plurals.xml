@@ -89,6 +89,21 @@
         <item quantity="one">%s εφαρμογή είναι έτοιμη προς ενημέρωση</item>
         <item quantity="other">%s εφαρμογές είναι έτοιμες προς ενημέρωση</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s προειδοποίηση</item>
+        <item quantity="other">%s προειδοποιήσεις</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Εφαρμόστηκε με %s προειδοποίηση. Ορισμένα πακέτα ενδέχεται να μην έχουν εφαρμοστεί</item>
+        <item quantity="other">Εφαρμόστηκε με %s προειδοποιήσεις. Ορισμένα πακέτα ενδέχεται να μην έχουν εφαρμοστεί</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s εφαρμογή εφαρμόστηκε με προειδοποιήσεις</item>
+        <item quantity="other">%s εφαρμογές εφαρμόστηκαν με προειδοποιήσεις</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s εφαρμογή θα παραλείπεται μέχρι να αποκτήσει ένα APK με δυνατότητα τροποποίησης</item>
         <item quantity="other">%s εφαρμογές θα παραλείπονται μέχρι να αποκτήσουν ένα APK με δυνατότητα τροποποίησης</item>

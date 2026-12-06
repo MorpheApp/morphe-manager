@@ -89,6 +89,21 @@
         <item quantity="one">%s հավելված պատրաստ է կարկատման</item>
         <item quantity="other">%s հավելվածներ պատրաստ են կարկատման</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s զգուշացում</item>
+        <item quantity="other">%s զգուշացում</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Փոփոխվել է %s զգուշացմամբ: Հնարավոր է՝ որոշ փոփոխություններ չեն կիրառվել</item>
+        <item quantity="other">Փոփոխվել է %s զգուշացմամբ: Հնարավոր է՝ որոշ փոփոխություններ չեն կիրառվել</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s հավելվածը փոփոխվել է զգուշացումներով</item>
+        <item quantity="other">%s հավելվածներ են փոփոխվել զգուշացումներով</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s հավելվածը կմնա անտեսված, մինչև այն ունենա APK, որից կարելի է կատարել փատչինգ</item>
         <item quantity="other">%s հավելվածները կմնան անտեսված, մինչև դրանք ունենան APK, որից կարելի է կատարել փատչինգ</item>

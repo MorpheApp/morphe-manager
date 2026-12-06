@@ -668,6 +668,9 @@ Til að ná bestum árangri mælir þetta app með því að breyta &lt;b&gt;hei
     <string name="patcher_failed_title">Afsakið! Eitthvað fór úrskeiðis</string>
     <string name="patcher_failed_dialog_title">Breytingin mistókst</string>
     <string name="patcher_error_details">Villuupplýsingar</string>
+    <string name="patcher_report_title">Skýrsla um plástrun</string>
+    <string name="patcher_report_warnings">Ávaringar</string>
+    <string name="patcher_patched_without_warnings">Plástrað án ávaringa</string>
     <string name="patcher_change_patches">Breyta plástrum</string>
     <string name="patcher_unknown_error">Óþekkt villa kom upp</string>
     <string name="patcher_split_step_extracting">Útdráttur á klofnum APK-skrám</string>

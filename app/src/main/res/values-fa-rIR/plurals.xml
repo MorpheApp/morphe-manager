@@ -89,6 +89,21 @@
         <item quantity="one">%s برنامه آمادهٔ پچ است</item>
         <item quantity="other">%s برنامه آمادهٔ پچ است</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s هشدار</item>
+        <item quantity="other">%s هشدار</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">با %s هشدار پچ شد. ممکن است برخی از پچ‌ها اعمال نشده باشند</item>
+        <item quantity="other">با %s هشدار پچ شد. ممکن است برخی از پچ‌ها اعمال نشده باشند</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s اپلیکیشن با هشدار پچ شد</item>
+        <item quantity="other">%s اپلیکیشن با هشدار پچ شدند</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s برنامه تا زمانی که یک APK برای پچ شدن داشته باشد، کنار گذاشته خواهد شد</item>
         <item quantity="other">%s برنامه تا زمانی که یک APK برای پچ شدن داشته باشند، کنار گذاشته خواهند شد</item>

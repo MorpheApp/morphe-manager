@@ -669,6 +669,9 @@
     <string name="patcher_failed_title">אופס! משהו השתבש</string>
     <string name="patcher_failed_dialog_title">התיקון נכשל</string>
     <string name="patcher_error_details">פרטי שגיאה</string>
+    <string name="patcher_report_title">דו\"ח תיקון</string>
+    <string name="patcher_report_warnings">אזהרות</string>
+    <string name="patcher_patched_without_warnings">תוקן ללא אזהרות</string>
     <string name="patcher_change_patches">שנה תיקונים</string>
     <string name="patcher_unknown_error">אירעה שגיאה לא ידועה</string>
     <string name="patcher_split_step_extracting">חילוץ קבצי APK מפוצלים</string>

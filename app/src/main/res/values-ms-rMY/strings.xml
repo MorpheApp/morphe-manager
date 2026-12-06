@@ -670,6 +670,9 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="patcher_failed_title">Oops! Ada sesuatu yang tidak kena</string>
     <string name="patcher_failed_dialog_title">Tampalan gagal</string>
     <string name="patcher_error_details">Butiran ralat</string>
+    <string name="patcher_report_title">Laporan penampalan</string>
+    <string name="patcher_report_warnings">Amaran</string>
+    <string name="patcher_patched_without_warnings">Ditampal tanpa amaran</string>
     <string name="patcher_change_patches">Tukar tampalan</string>
     <string name="patcher_unknown_error">Ralat yang tidak diketahui berlaku</string>
     <string name="patcher_split_step_extracting">Mengekstrak APK berpecah</string>

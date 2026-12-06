@@ -68,6 +68,18 @@
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s 개의 앱을 패치할 준비 완료</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="other">%s개의 경고</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="other">%s개의 경고와 함께 패치되었습니다. 일부 패치가 적용되지 않았을 수 있습니다</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="other">%s개의 앱이 경고와 함께 패치되었습니다</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="other">패치 가능한 APK가 생길 때까지 %s개의 앱이 제외됩니다</item>
     </plurals>

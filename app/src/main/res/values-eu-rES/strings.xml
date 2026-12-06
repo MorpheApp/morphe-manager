@@ -669,6 +669,9 @@ Emaitza onenak lortzeko, aplikazio honek &lt;b&gt;APK osoa&lt;/b&gt; patchatzea 
     <string name="patcher_failed_title">Ene! Zerbait gaizki atera da</string>
     <string name="patcher_failed_dialog_title">Patching huts egin du</string>
     <string name="patcher_error_details">Errorearen xehetasunak</string>
+    <string name="patcher_report_title">Patching txostena</string>
+    <string name="patcher_report_warnings">Abisuak</string>
+    <string name="patcher_patched_without_warnings">Patchatuta abisurik gabe</string>
     <string name="patcher_change_patches">Aldatu patchak</string>
     <string name="patcher_unknown_error">Errore ezezagun bat gertatu da</string>
     <string name="patcher_split_step_extracting">APK banatuak ateratzen</string>

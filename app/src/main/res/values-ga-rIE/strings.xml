@@ -669,6 +669,9 @@ Chun na torthaí is fearr a fháil, molann an aip seo paiste a chur ar &lt;b&gt;
     <string name="patcher_failed_title">Úps! Chuaigh rud éigin mícheart.</string>
     <string name="patcher_failed_dialog_title">Theip ar phaisteáil</string>
     <string name="patcher_error_details">Sonraí earráide</string>
+    <string name="patcher_report_title">Tuairisc paisteála</string>
+    <string name="patcher_report_warnings">Rabhadhanna</string>
+    <string name="patcher_patched_without_warnings">Paisteáilte gan rabhadhanna</string>
     <string name="patcher_change_patches">Athraigh paistí</string>
     <string name="patcher_unknown_error">Tharla earráid anaithnid</string>
     <string name="patcher_split_step_extracting">Ag baint APKanna scoilte</string>

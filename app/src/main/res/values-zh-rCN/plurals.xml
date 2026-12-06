@@ -68,6 +68,18 @@
     <plurals name="batch_patch_ready_count">
         <item quantity="other">有 %s 个应用可供补丁</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="other">%s 个警告</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="other">补丁已应用，但有 %s 个警告。某些补丁可能未生效</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="other">%s 个应用在打补丁时出现警告</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="other">%s 个应用将被排除，直到它们拥有可用于补丁的 APK</item>
     </plurals>

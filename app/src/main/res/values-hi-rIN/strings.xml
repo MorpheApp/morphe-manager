@@ -669,6 +669,9 @@
     <string name="patcher_failed_title">उफ़! कुछ गलत हो गया</string>
     <string name="patcher_failed_dialog_title">पैचिंग विफल रही</string>
     <string name="patcher_error_details">गड़बड़ी का विवरण</string>
+    <string name="patcher_report_title">पैचिंग रिपोर्ट</string>
+    <string name="patcher_report_warnings">चेतावनी</string>
+    <string name="patcher_patched_without_warnings">बिना किसी चेतावनी के पैच किया गया</string>
     <string name="patcher_change_patches">पैच बदलें</string>
     <string name="patcher_unknown_error">अज्ञात त्रुटि हुई</string>
     <string name="patcher_split_step_extracting">स्प्लिट APK निकाल रहे हैं</string>

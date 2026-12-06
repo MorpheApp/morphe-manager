@@ -89,6 +89,21 @@
         <item quantity="one">%s app tilbúið til að flikka</item>
         <item quantity="other">%s app tilbúið til að flikka</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s viðvörun</item>
+        <item quantity="other">%s viðvörunir</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Bætt við með %s viðvörun. Sumir pátchar voru mögulega ekki beittir</item>
+        <item quantity="other">Bætt við með %s viðvörunum. Sumir pátchar voru mögulega ekki beittir</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s forrit var bætt við með viðvörunum</item>
+        <item quantity="other">%s forrit voru bætt við með viðvörunum</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s forrit verður skiljið eftir þar til það er með APK sem hægt er að bæta úr</item>
         <item quantity="other">%s forrit verða skiljuf eftir þar til þau eru með APK sem hægt er að bæta úr</item>

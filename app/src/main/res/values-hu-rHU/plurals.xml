@@ -89,6 +89,21 @@
         <item quantity="one">%s alkalmazás javításra kész</item>
         <item quantity="other">%s alkalmazás javításra kész</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s figyelmeztetés</item>
+        <item quantity="other">%s figyelmeztetés</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">%s figyelmeztetéssel módosítva. Egyes módosítások esetleg nem kerültek alkalmazásra</item>
+        <item quantity="other">%s figyelmeztetéssel módosítva. Egyes módosítások esetleg nem kerültek alkalmazásra</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s alkalmazást figyelmeztetésekkel módosították</item>
+        <item quantity="other">%s alkalmazást figyelmeztetésekkel módosították</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s alkalmazást lesz kihagyni, amíg nincs olyan APK-ja, amelyből patchelhető</item>
         <item quantity="other">%s alkalmazást lesz kihagyni, amíg nincs olyan APK-juk, amelyből patchelhésők</item>

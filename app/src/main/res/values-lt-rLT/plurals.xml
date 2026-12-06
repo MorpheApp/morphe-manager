@@ -131,6 +131,27 @@
         <item quantity="many">%s programų paruošta pataisymui</item>
         <item quantity="other">%s programų paruošta pataisymui</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s įspėjimas</item>
+        <item quantity="few">%s įspėjimai</item>
+        <item quantity="many">%s įspėjimų</item>
+        <item quantity="other">%s įspėjimų</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Surengta su %s įspėjimu. Kai kurie pataisai gali būti nepritaikyti</item>
+        <item quantity="few">Surengta su %s įspėjimais. Kai kurie pataisai gali būti nepritaikyti</item>
+        <item quantity="many">Surengta su %s įspėjimais. Kai kurie pataisai gali būti nepritaikyti</item>
+        <item quantity="other">Sureguliuota su %s įspėjimais. Kai kurie pataisai gali būti nepritaikyti</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s programėlė sureguliuota su įspėjimais</item>
+        <item quantity="few">%s programėlės sureguliuotos su įspėjimais</item>
+        <item quantity="many">%s programėlių sureguliuota su įspėjimais</item>
+        <item quantity="other">%s programėlių sureguliuota su įspėjimais</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s programėlė bus praleista, kol jos bus APK, iš kurios galima bus atlikti pataisymą</item>
         <item quantity="few">%s programėlės bus praleistos, kol jos bus APK, iš kurios galima bus atlikti pataisymą</item>

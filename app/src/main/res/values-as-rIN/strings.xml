@@ -669,6 +669,9 @@
     <string name="patcher_failed_title">অহো! কিবা এটা ভুল হৈছে</string>
     <string name="patcher_failed_dialog_title">পেচিং বিফল হৈছে</string>
     <string name="patcher_error_details">ত্ৰুটিৰ বিৱৰণ</string>
+    <string name="patcher_report_title">পেচিং ৰিপৰ্ট</string>
+    <string name="patcher_report_warnings">সতৰ্কবাণীসমূহ</string>
+    <string name="patcher_patched_without_warnings">সতৰ্কবাণী অবিহনে পেচ কৰা হৈছে</string>
     <string name="patcher_change_patches">পেচসমূহ সলনি কৰক</string>
     <string name="patcher_unknown_error">অচিনাকী ত্ৰুটি ঘটিছে</string>
     <string name="patcher_split_step_extracting">বিভক্ত APK সমূহ নিষ্কাশন কৰা হৈছে</string>

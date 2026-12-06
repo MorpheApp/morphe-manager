@@ -173,6 +173,33 @@
         <item quantity="many">%s تطبيق جاهز للتعديل</item>
         <item quantity="other">%s تطبيق جاهز للتعديل</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="zero">%s تحذيرات</item>
+        <item quantity="one">%s تحذير</item>
+        <item quantity="two">%s تحذيران</item>
+        <item quantity="few">%s تحذيرات</item>
+        <item quantity="many">%s تحذيراً</item>
+        <item quantity="other">%s تحذيرات</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="zero">تم التعديل مع %s تحذير. قد لا يكون قد تم تطبيق بعض التعديلات</item>
+        <item quantity="one">تم التعديل مع %s تحذير. قد لا يكون قد تم تطبيق بعض التعديلات</item>
+        <item quantity="two">تم التعديل مع %s تحذيرين. قد لا يكون قد تم تطبيق بعض التعديلات</item>
+        <item quantity="few">تم التعديل مع %s تحذيرات. قد لا يكون قد تم تطبيق بعض التعديلات</item>
+        <item quantity="many">تم التعديل مع %s تحذيراً. قد لا يكون قد تم تطبيق بعض التعديلات</item>
+        <item quantity="other">تم التعديل مع %s تحذيرات. قد لا تكون بعض التعديلات قد طُبقت</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="zero">%s تطبيقات تم تعديلها مع تحذيرات</item>
+        <item quantity="one">%s تطبيق تم تعديله مع تحذيرات</item>
+        <item quantity="two">%s تطبيقان تم تعديلهما مع تحذيرات</item>
+        <item quantity="few">تم تعديل %s تطبيقات مع تحذيرات</item>
+        <item quantity="many">تم تعديل %s تطبيقاً مع تحذيرات</item>
+        <item quantity="other">تم تعديل %s تطبيق مع تحذيرات</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="zero">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التعديل منه</item>
         <item quantity="one">سيتم استبعاد %s من التطبيقات حتى يتوفر لها ملف APK يمكن التعديل منه</item>

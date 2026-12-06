@@ -89,6 +89,21 @@
         <item quantity="one">%s tətbiq yamaqlanmağa hazırdır</item>
         <item quantity="other">%s tətbiq yamaqlanmağa hazırdır</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s xəbərdarlıq</item>
+        <item quantity="other">%s xəbərdarlıq</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">%s xəbərdarlıqla yamandı. Bəzi yamalar tətbiq edilməmiş ola bilər</item>
+        <item quantity="other">%s xəbərdarlıqla yamandı. Bəzi yamalar tətbiq edilməmiş ola bilər</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s tətbiq xəbərdarlıqlarla yamandı</item>
+        <item quantity="other">%s tətbiq xəbərdarlıqlarla yamandı</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s tətbiq yamaqlana biləcəyi APK-nı əldə edənə qədər kənarda qalacaq</item>
         <item quantity="other">%s tətbiq yamaqlana biləcəyi APK-nı əldə edənə qədər kənarda qalacaq</item>

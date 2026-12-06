@@ -669,6 +669,9 @@ Restaurer remet la version patchée. Désactive les mises à jour automatiques p
     <string name="patcher_failed_title">Oups ! Quelque chose s\'est mal passé</string>
     <string name="patcher_failed_dialog_title">Échec du patching</string>
     <string name="patcher_error_details">Détails de l\'erreur</string>
+    <string name="patcher_report_title">Rapport de patchage</string>
+    <string name="patcher_report_warnings">Avertissements</string>
+    <string name="patcher_patched_without_warnings">Patché sans avertissements</string>
     <string name="patcher_change_patches">Changer les patchs</string>
     <string name="patcher_unknown_error">Une erreur inconnue s\'est produite</string>
     <string name="patcher_split_step_extracting">Extraction des APK fractionnés</string>

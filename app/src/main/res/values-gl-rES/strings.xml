@@ -670,6 +670,9 @@ Elixe outro APK</string>
     <string name="patcher_failed_title">Ups! Algo saíu mal</string>
     <string name="patcher_failed_dialog_title">O parcheo fallou</string>
     <string name="patcher_error_details">Detalles do erro</string>
+    <string name="patcher_report_title">Informe de parcheo</string>
+    <string name="patcher_report_warnings">Advertencias</string>
+    <string name="patcher_patched_without_warnings">Parcheado sen advertencias</string>
     <string name="patcher_change_patches">Cambiar parches</string>
     <string name="patcher_unknown_error">Ocorreu un erro descoñecido</string>
     <string name="patcher_split_step_extracting">Extraíndose APKs divididos</string>

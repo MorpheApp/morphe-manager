@@ -110,6 +110,24 @@
         <item quantity="few">%s апликације спремне за закрпу</item>
         <item quantity="other">%s апликација спремних за закрпу</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s упозорење</item>
+        <item quantity="few">%s упозорења</item>
+        <item quantity="other">%s упозорења</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Пачировано са %s упозорењем. Неки пачови можда нису примењени</item>
+        <item quantity="few">Пачировано са %s упозорењима. Неки пачови можда нису примењени</item>
+        <item quantity="other">Пачировано са %s упозорења. Неки пачови можда нису примењени</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s апликација је пачирована са упозорењима</item>
+        <item quantity="few">%s апликација је исправљено са упозорењима</item>
+        <item quantity="other">%s апликација је исправљено са упозорењима</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s апликација ће бити занемарена све док не буде имала APK из којего се може направити патч</item>
         <item quantity="few">%s апликација ће бити занемарена све док не буду имале APK из којег се може направити патч</item>

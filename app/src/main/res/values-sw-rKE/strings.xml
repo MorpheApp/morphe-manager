@@ -669,6 +669,9 @@ Kwa matokeo bora, programu hii inapendekeza kutumia &lt;b&gt;full APK&lt;/b&gt;"
     <string name="patcher_failed_title">Oops! Kitu fulani kimeenda vibaya</string>
     <string name="patcher_failed_dialog_title">Kupatch kumeshindwa</string>
     <string name="patcher_error_details">Maelezo ya hitilafu</string>
+    <string name="patcher_report_title">Ripoti ya urekebishaji</string>
+    <string name="patcher_report_warnings">Onyo</string>
+    <string name="patcher_patched_without_warnings">Iliyorekebishwa bila onyo</string>
     <string name="patcher_change_patches">Badilisha patch</string>
     <string name="patcher_unknown_error">Kosa lisilojulikana limetokea</string>
     <string name="patcher_split_step_extracting">Inatoa APK zilizogawanywa</string>

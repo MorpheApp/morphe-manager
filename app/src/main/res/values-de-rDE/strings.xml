@@ -669,6 +669,9 @@ Für optimale Ergebnisse empfiehlt diese App, eine &lt;b&gt;vollständige APK&lt
     <string name="patcher_failed_title">Hoppla! Da ist etwas schiefgelaufen</string>
     <string name="patcher_failed_dialog_title">Patch-Vorgang fehlgeschlagen</string>
     <string name="patcher_error_details">Fehlerdetails</string>
+    <string name="patcher_report_title">Patch-Bericht</string>
+    <string name="patcher_report_warnings">Warnungen</string>
+    <string name="patcher_patched_without_warnings">Ohne Warnungen gepatcht</string>
     <string name="patcher_change_patches">Patches ändern</string>
     <string name="patcher_unknown_error">Ein unbekannter Fehler ist aufgetreten</string>
     <string name="patcher_split_step_extracting">Extrahiere Split-APKs</string>

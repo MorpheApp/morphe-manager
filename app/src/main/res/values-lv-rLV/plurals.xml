@@ -110,6 +110,24 @@
         <item quantity="one">%s lietotne gatava patchošanai</item>
         <item quantity="other">%s lietotnes gatavas patchošanai</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="zero">%s brīdinājumi</item>
+        <item quantity="one">%s brīdinājums</item>
+        <item quantity="other">%s brīdinājumi</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="zero">Pielāgots ar %s brīdinājumiem. Daži pielāgojumi var nebūt piemērti</item>
+        <item quantity="one">Pielāgots ar %s brīdinājumu. Daži pielāgojumi var nebūt piemērti</item>
+        <item quantity="other">Pielāgots ar %s brīdinājumiem. Daži pielāgojumi var nebūt piemērti</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="zero">%s lietotnes tika pielāgotas ar brīdinājumiem</item>
+        <item quantity="one">%s lietotne tika patched ar brīdinājumiem</item>
+        <item quantity="other">%s lietotnes tika patched ar brīdinājumiem</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="zero">%s lietotnes tiks izlaistas, līdz tām būs APK, no kuras tās varēs patched</item>
         <item quantity="one">%s lietotne tiks izlaista, līdz tai būs APK, no kuras tā varēs patched</item>

@@ -669,6 +669,9 @@ För bästa resultat rekommenderar den här appen att du modifierar en &lt;b&gt;
     <string name="patcher_failed_title">Hoppsan! Något gick fel</string>
     <string name="patcher_failed_dialog_title">Modifieringen misslyckades</string>
     <string name="patcher_error_details">Feluppgifter</string>
+    <string name="patcher_report_title">Modifieringsrapport</string>
+    <string name="patcher_report_warnings">Varningar</string>
+    <string name="patcher_patched_without_warnings">Modifierad utan varningar</string>
     <string name="patcher_change_patches">Ändra tillägg</string>
     <string name="patcher_unknown_error">Okänt fel uppstod</string>
     <string name="patcher_split_step_extracting">Extraherar delade APK-filer</string>

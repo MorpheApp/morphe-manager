@@ -669,6 +669,9 @@ For de bedste resultater anbefaler denne app at patche en &lt;b&gt;fuld APK&lt;/
     <string name="patcher_failed_title">Ups! Noget gik galt</string>
     <string name="patcher_failed_dialog_title">Patch mislykkedes</string>
     <string name="patcher_error_details">Fejloplysninger</string>
+    <string name="patcher_report_title">Patch-rapport</string>
+    <string name="patcher_report_warnings">Advarsler</string>
+    <string name="patcher_patched_without_warnings">Patchet uden advarsler</string>
     <string name="patcher_change_patches">Skift patches</string>
     <string name="patcher_unknown_error">Ukendt fejl opstod</string>
     <string name="patcher_split_step_extracting">Udpakker split-APK\'er</string>

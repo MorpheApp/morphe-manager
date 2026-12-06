@@ -110,6 +110,24 @@
         <item quantity="few">%s aplikacije spremne za patchanje</item>
         <item quantity="other">%s aplikacija spremno za patchanje</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s upozorenje</item>
+        <item quantity="few">%s upozorenja</item>
+        <item quantity="other">%s upozorenja</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Zakrpljeno s %s upozorenjem. Neki zakrpe možda nisu primijenjene</item>
+        <item quantity="few">Zakrpljeno s %s upozorenjima. Neki zakrpe možda nisu primijenjene</item>
+        <item quantity="other">Zakrpljeno s %s upozorenjima. Neki zakrpe možda nisu primijenjene</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s aplikacija je zakrpljena uz upozorenja</item>
+        <item quantity="few">%s aplikacije su zakrpljene uz upozorenja</item>
+        <item quantity="other">%s aplikacija je zakrpljeno uz upozorenja</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s aplikacija će biti izostavljena dok ne bude imala APK iz kojeg se može zakrpiti</item>
         <item quantity="few">%s aplikacija će biti izostavljene dok ne budu imale APK iz kojeg se mogu zakrpiti</item>

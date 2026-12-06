@@ -89,6 +89,21 @@
         <item quantity="one">%s መተግበሪያ ለመጠገን ዝግጁ ነው</item>
         <item quantity="other">%s መተግበሪያዎች ለመጠገን ዝግጁ ናቸው</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s ማስጠንቀቂያ</item>
+        <item quantity="other">%s ማስጠንቀቂያዎች</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">በ%s ማስጠንቀቂያ ተስተካክሏል። አንዳንድ ማስተካከያዎች ላይተገበሩ ይችላሉ</item>
+        <item quantity="other">በ%s ማስጠንቀቂያዎች ተስተካክሏል። አንዳንድ ማስተካከያዎች ላይተገበሩ ይችላሉ</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s መተግበሪያ በማስጠንቀቂያዎች ተስተካክሏል</item>
+        <item quantity="other">%s መተግበሪያዎች በማስጠንቀቂያዎች ተስተካክለዋል</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s መተግበሪያ ሊስተካከል የሚችል APK እስካላገኘ ድረስ ይቀራል</item>
         <item quantity="other">%s መተግበሪያዎች ሊስተካከሉ የሚችሉ APK እስካላገኙ ድረስ ይቀራሉ</item>

@@ -89,6 +89,21 @@
         <item quantity="one">%s অ্যাপ প্যাচ করার জন্য প্রস্তুত</item>
         <item quantity="other">%s অ্যাপ প্যাচ করার জন্য প্রস্তুত</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s সতর্কবার্তা</item>
+        <item quantity="other">%s সতর্কবার্তা</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">%s সতর্কবার্তাসহ প্যাচ করা হয়েছে। কিছু প্যাচ প্রয়োগ করা নাও হতে পারে</item>
+        <item quantity="other">%s সতর্কবার্তাসহ প্যাচ করা হয়েছে। কিছু প্যাচ প্রয়োগ করা নাও হতে পারে</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s টি অ্যাপ সতর্কবার্তাসহ প্যাচ করা হয়েছে</item>
+        <item quantity="other">%s টি অ্যাপ সতর্কবার্তাসহ প্যাচ করা হয়েছে</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">যতক্ষণ না এর একটি APK থাকে যা থেকে প্যাচ করা সম্ভব, ততক্ষণ %s অ্যাপটি বাদ দেওয়া হবে</item>
         <item quantity="other">যতক্ষণ না তাদের এমন APK থাকে যা থেকে প্যাচ করা সম্ভব, ততক্ষণ %s অ্যাপগুলি বাদ দেওয়া হবে</item>

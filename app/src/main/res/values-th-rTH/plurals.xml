@@ -54,7 +54,7 @@
         <item quantity="other">ติดตั้ง %s แอปแล้ว</item>
     </plurals>
     <plurals name="batch_mount_summary">
-        <item quantity="other">ติดตั้งแอป %s แอปแล้ว</item>
+        <item quantity="other">เมานต์ %s แอปแล้ว</item>
     </plurals>
     <plurals name="batch_reinstall_summary">
         <item quantity="other">ติดตั้งใหม่ %s แอปแล้ว</item>
@@ -67,6 +67,18 @@
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s แอปพร้อมสำหรับการแพตช์</item>
+    </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="other">คำเตือน %s รายการ</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="other">แพตช์แล้วโดยมีคำเตือน %s รายการ แพตช์บางส่วนอาจไม่ถูกนำไปใช้</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="other">แอป %s แอปถูกแพตช์พร้อมคำเตือน</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="other">แอป %s รายการจะถูกข้ามไปจนกว่าจะมี APK ที่สามารถใช้แพตช์ได้</item>

@@ -68,6 +68,18 @@
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s 個のアプリがパッチ適用可能です</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="other">%s 個の警告</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="other">%s 個の警告付きでパッチを適用しました。一部のパッチが適用されていない可能性があります</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="other">%s 個のアプリに警告付きでパッチを適用しました</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="other">%s 個のアプリは、パッチ適用可能な APK が用意されるまで対象外となります</item>
     </plurals>

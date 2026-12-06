@@ -131,6 +131,27 @@
         <item quantity="many">%s aplikace připraveny k opravě</item>
         <item quantity="other">%s aplikace připraveny k opravě</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s varování</item>
+        <item quantity="few">%s varování</item>
+        <item quantity="many">%s varování</item>
+        <item quantity="other">%s varování</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Upraveno s %s varováním. Některé opravy nemusely být aplikovány</item>
+        <item quantity="few">Upraveno s %s varováními. Některé opravy nemusely být aplikovány</item>
+        <item quantity="many">Upraveno s %s varováními. Některé opravy nemusely být aplikovány</item>
+        <item quantity="other">Upraveno s %s varováními. Některé opravy nemusely být aplikovány</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s aplikace byla upravena s varováními</item>
+        <item quantity="few">%s aplikace byly upraveny s varováními</item>
+        <item quantity="many">%s aplikací bylo upraveno s varováními</item>
+        <item quantity="other">%s aplikací bylo upraveno s varováními</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s aplikace bude vynechána, dokud nebude mít APK, ze kterého lze provést patchování</item>
         <item quantity="few">%s aplikací bude vynecháno, dokud nebudou mít APK, ze kterého lze provést patchování</item>

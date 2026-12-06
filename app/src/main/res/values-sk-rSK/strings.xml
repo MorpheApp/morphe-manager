@@ -669,6 +669,9 @@ Pre najlepšie výsledky sa odporúča záplatovať &lt;b&gt;úplný APK&lt;/b&g
     <string name="patcher_failed_title">Ups! Niečo sa pokazilo</string>
     <string name="patcher_failed_dialog_title">Oprava zlyhala</string>
     <string name="patcher_error_details">Podrobnosti chyby</string>
+    <string name="patcher_report_title">Správa o plátovaní</string>
+    <string name="patcher_report_warnings">Upozornenia</string>
+    <string name="patcher_patched_without_warnings">Plátované bez upozornení</string>
     <string name="patcher_change_patches">Zmeniť záplaty</string>
     <string name="patcher_unknown_error">Vyskytla sa neznáma chyba</string>
     <string name="patcher_split_step_extracting">Extrahujem rozdelené APK</string>

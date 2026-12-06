@@ -669,6 +669,9 @@ Vir die beste resultate beveel hierdie app aan om 'n &lt;b&gt;volle APK&lt;/b&gt
     <string name="patcher_failed_title">Oeps! Iets het fout geloop</string>
     <string name="patcher_failed_dialog_title">Patcher het misluk</string>
     <string name="patcher_error_details">Foutbesonderhede</string>
+    <string name="patcher_report_title">Patching-verslag</string>
+    <string name="patcher_report_warnings">Waarskuwings</string>
+    <string name="patcher_patched_without_warnings">Gepatch sonder waarskuwings</string>
     <string name="patcher_change_patches">Verander patches</string>
     <string name="patcher_unknown_error">Onbekende fout het voorgekom</string>
     <string name="patcher_split_step_extracting">Ekstraheer gesplitte APK\'s</string>

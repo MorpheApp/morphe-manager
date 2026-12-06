@@ -89,6 +89,21 @@
         <item quantity="one">%s апликација спремна за закрпување</item>
         <item quantity="other">%s апликации спремни за закрпување</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s предупредување</item>
+        <item quantity="other">%s предупредувања</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Крпењето е завршено со %s предупредување. Некои крпења можеби не се применети</item>
+        <item quantity="other">Крпењето е завршено со %s предупредувања. Некои крпења можеби не се применети</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s апликација беше закрпена со предупредувања</item>
+        <item quantity="other">%s апликации беа закрпени со предупредувања</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s апликација ќе биде исклучена додека нема APK од кој може да се направи закрпа</item>
         <item quantity="other">%s апликации ќе бидат исклучени додека немаат APK од кој можат да се направат закрпи</item>

@@ -89,6 +89,21 @@
         <item quantity="one">%s app gereed om te patsj</item>
         <item quantity="other">%s toepassings gereed om te patsj</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s waarskuwing</item>
+        <item quantity="other">%s waarskuwings</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Gepatch met %s waarskuwing. Sommige patches is moontlik nie toegepas nie</item>
+        <item quantity="other">Gepatch met %s waarskuwings. Sommige patches is moontlik nie toegepas nie</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s app is met waarskuwings gepatch</item>
+        <item quantity="other">%s apps is met waarskuwings gepatch</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s-toepassing sal uitgelaat word totdat dit \'n APK het waaruit dit gepatch kan word</item>
         <item quantity="other">%s-toepassings sal uitgelaat word totdat hulle \'n APK het waaruit hulle gepatch kan word</item>

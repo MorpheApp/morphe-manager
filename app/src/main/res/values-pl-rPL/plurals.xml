@@ -131,6 +131,27 @@
         <item quantity="many">%s aplikacji gotowych do modyfikacji</item>
         <item quantity="other">%s aplikacji gotowych do modyfikacji</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s ostrzeżenie</item>
+        <item quantity="few">%s ostrzeżenia</item>
+        <item quantity="many">%s ostrzeżeń</item>
+        <item quantity="other">%s ostrzeżenia</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Poprawiono z %s ostrzeżeniem. Niektóre poprawki mogły nie zostać zastosowane</item>
+        <item quantity="few">Złatowano z %s ostrzeżeniami. Niektóre łaty mogły nie zostać zastosowane</item>
+        <item quantity="many">Złatowano z %s ostrzeżeniami. Niektóre łaty mogły nie zostać zastosowane</item>
+        <item quantity="other">Złatowano z %s ostrzeżeniem. Niektóre łaty mogły nie zostać zastosowane</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s aplikacja została złatowana z ostrzeżeniami</item>
+        <item quantity="few">%s aplikacje zostały złatowane z ostrzeżeniami</item>
+        <item quantity="many">%s aplikacji zostało złatowanych z ostrzeżeniami</item>
+        <item quantity="other">%s aplikacji zostało złatowanych z ostrzeżeniami</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s aplikacja zostanie pominięta, dopóki nie będzie miała pliku APK do zmodyfikowania</item>
         <item quantity="few">%s aplikacje zostaną pominięte, dopóki nie będą miały pliku APK do zmodyfikowania</item>

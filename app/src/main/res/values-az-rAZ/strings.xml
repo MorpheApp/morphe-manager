@@ -669,6 +669,9 @@ APK-nı haradan götürəcəyinizi seçin"</string>
     <string name="patcher_failed_title">Vay! Nəsə səhv baş verdi</string>
     <string name="patcher_failed_dialog_title">Yamaqlanma uğursuz oldu</string>
     <string name="patcher_error_details">Xəta təfərrüatları</string>
+    <string name="patcher_report_title">Yamaqlama hesabatı</string>
+    <string name="patcher_report_warnings">Xəbərdarlıqlar</string>
+    <string name="patcher_patched_without_warnings">Xəbərdarlıqlar olmadan yamaqlandı</string>
     <string name="patcher_change_patches">Yamaqları dəyişdir</string>
     <string name="patcher_unknown_error">Bilinməyən xəta baş verdi</string>
     <string name="patcher_split_step_extracting">Ayrılmış APK-lar çıxarılır</string>

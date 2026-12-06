@@ -669,6 +669,9 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="patcher_failed_title">Ui, có lỗi xảy ra rồi!</string>
     <string name="patcher_failed_dialog_title">Vá thất bại</string>
     <string name="patcher_error_details">Chi tiết lỗi</string>
+    <string name="patcher_report_title">Báo cáo vá lỗi</string>
+    <string name="patcher_report_warnings">Cảnh báo</string>
+    <string name="patcher_patched_without_warnings">Đã vá mà không có cảnh báo</string>
     <string name="patcher_change_patches">Thay đổi bản vá</string>
     <string name="patcher_unknown_error">Đã xảy ra lỗi không xác định</string>
     <string name="patcher_split_step_extracting">Đang giải nén các APK chia nhỏ</string>

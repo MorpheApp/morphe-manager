@@ -670,6 +670,9 @@ Aby uzyskać najlepszy efekt, zalecamy zmodyfikowanie &lt;b&gt;pełnego pliku AP
     <string name="patcher_failed_title">Ups! Coś poszło nie tak</string>
     <string name="patcher_failed_dialog_title">Błąd modyfikacji</string>
     <string name="patcher_error_details">Szczegóły błędu</string>
+    <string name="patcher_report_title">Raport z modyfikowania</string>
+    <string name="patcher_report_warnings">Ostrzeżenia</string>
+    <string name="patcher_patched_without_warnings">Zmodyfikowano bez ostrzeżeń</string>
     <string name="patcher_change_patches">Zmień modyfikacje</string>
     <string name="patcher_unknown_error">Wystąpił nieznany błąd</string>
     <string name="patcher_split_step_extracting">Wyodrębnianie podzielonych plików APK</string>

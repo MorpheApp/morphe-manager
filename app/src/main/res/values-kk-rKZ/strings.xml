@@ -669,6 +669,9 @@
     <string name="patcher_failed_title">Қате кетті! Бірдеңе дұрыс болмады</string>
     <string name="patcher_failed_dialog_title">Патчтау сәтсіз аяқталды</string>
     <string name="patcher_error_details">Қате туралы мәліметтер</string>
+    <string name="patcher_report_title">Патчтеу есебі</string>
+    <string name="patcher_report_warnings">Ескертулер</string>
+    <string name="patcher_patched_without_warnings">Ескертусіз патчтелді</string>
     <string name="patcher_change_patches">Патчтарды өзгерту</string>
     <string name="patcher_unknown_error">Белгісіз қате орын алды</string>
     <string name="patcher_split_step_extracting">Бөлінген APK файлдарын шығару</string>

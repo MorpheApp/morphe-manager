@@ -671,6 +671,9 @@ Za najbolje rezultate,  patchanje ove aplikacija preporučuje &lt;b&gt;cijeli AP
     <string name="patcher_failed_title">Ups! Nešto je pošlo po zlu</string>
     <string name="patcher_failed_dialog_title">Patchanje nije uspjelo</string>
     <string name="patcher_error_details">Detalji pogreške</string>
+    <string name="patcher_report_title">Izvještaj o patchanju</string>
+    <string name="patcher_report_warnings">Upozorenja</string>
+    <string name="patcher_patched_without_warnings">Patchano bez upozorenja</string>
     <string name="patcher_change_patches">Promijeni patcheve</string>
     <string name="patcher_unknown_error">Došlo je do nepoznate pogreške</string>
     <string name="patcher_split_step_extracting">Izdvajanje podijeljenih APK-ova</string>

@@ -669,6 +669,9 @@
     <string name="patcher_failed_title">Վայ! Ինչ-որ բան սխալ գնաց</string>
     <string name="patcher_failed_dialog_title">Պատչավորումը ձախողվեց</string>
     <string name="patcher_error_details">Սխալի մանրամասները</string>
+    <string name="patcher_report_title">Փոփոխման հաշվետվություն</string>
+    <string name="patcher_report_warnings">Զգուշացումներ</string>
+    <string name="patcher_patched_without_warnings">Փոփոխվել է առանց զգուշացումների</string>
     <string name="patcher_change_patches">Փոխել պատչերը</string>
     <string name="patcher_unknown_error">Տեղի է ունեցել անհայտ սխալ</string>
     <string name="patcher_split_step_extracting">Հանում ենք split APK-ները</string>

@@ -669,6 +669,9 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="patcher_failed_title">Өө! Алдаа гарлаа</string>
     <string name="patcher_failed_dialog_title">Нэвлэлт амжилтгүй боллоо</string>
     <string name="patcher_error_details">Алдааны дэлгэрэнгүй</string>
+    <string name="patcher_report_title">Патчлах тайлан болно</string>
+    <string name="patcher_report_warnings">Анхааруулга</string>
+    <string name="patcher_patched_without_warnings">Анхааруулгагүйгээр патчлагдсан</string>
     <string name="patcher_change_patches">Патчуудыг өөрчлөх</string>
     <string name="patcher_unknown_error">Тодорхойгүй алдаа гарлаа</string>
     <string name="patcher_split_step_extracting">Хэсэгчилсэн APK-нуудыг задалж байна</string>

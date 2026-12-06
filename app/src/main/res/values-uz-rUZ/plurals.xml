@@ -89,6 +89,21 @@
         <item quantity="one">%s ilova yangilanishga tayyor</item>
         <item quantity="other">%s ta ilova yangilanishga tayyor</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s ta ogohlantirish</item>
+        <item quantity="other">%s ta ogohlantirish</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">%s ta ogohlantirish bilan patchlandi. Ba\'zi patchlar qo\'llanilmagan bo\'lishi mumkin</item>
+        <item quantity="other">%s ta ogohlantirish bilan patchlandi. Ba\'zi patchlar qo\'llanilmagan bo\'lishi mumkin</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s ta ilova ogohlantirishlar bilan patchlandi</item>
+        <item quantity="other">%s ta ilova ogohlantirishlar bilan patchlandi</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s ilova, u patch qilinishi mumkin bo\"lgan APK fayliga ega bo\"lmaguncha, chiqarib tashlanadi</item>
         <item quantity="other">%s ilovalar, ular patch qilinishi mumkin bo\"lgan APK fayliga ega bo\"lmaguncha, chiqarib tashlanadi</item>

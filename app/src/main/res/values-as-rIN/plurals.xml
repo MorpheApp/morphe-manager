@@ -89,6 +89,21 @@
         <item quantity="one">%s টা এপ পেচ কৰিবলৈ সাজু</item>
         <item quantity="other">%s টা এপ্‌স পেচ কৰিবলৈ সাজু</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s সতৰ্কবাণী</item>
+        <item quantity="other">%s সতৰ্কবাণী</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">%s সতৰ্কবাণীৰ সৈতে পেচড কৰা হৈছে। কিছুমান পেচ প্ৰয়োগ নকৰা হৈ থাকিব পাৰে</item>
+        <item quantity="other">%s সতৰ্কবাণীৰ সৈতে পেচড কৰা হৈছে। কিছুমান পেচ প্ৰয়োগ নকৰা হৈ থাকিব পাৰে</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s টা এপ সতৰ্কবাণীৰ সৈতে পেচড কৰা হৈছে</item>
+        <item quantity="other">%s টা এপ সতৰ্কবাণীৰ সৈতে পেচড কৰা হৈছে</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">যেতিয়ালৈকে ইয়াৰ এটা APK নাপায় য\'ৰ পৰা ইয়াৰ পেচ কৰিব পৰা যায়, তেতিয়ালৈকে %s এপটো বাদ দিয়া হ\'ব</item>
         <item quantity="other">যেতিয়ালৈকে ইয়াৰ এনেকুৱা APK নাপায় য\'ৰ পৰা সেইবোৰৰ পেচ কৰিব পৰা যায়, তেতিয়ালৈকে %s এপবোৰ বাদ দিয়া হ\'ব</item>

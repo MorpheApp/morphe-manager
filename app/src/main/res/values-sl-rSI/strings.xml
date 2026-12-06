@@ -669,6 +669,9 @@ Za najboljše rezultate ta aplikacija priporoča popravljanje &lt;b&gt;polnega A
     <string name="patcher_failed_title">Ojoj! Nekaj je šlo narobe</string>
     <string name="patcher_failed_dialog_title">Popravljanje je spodletelo</string>
     <string name="patcher_error_details">Podrobnosti napake</string>
+    <string name="patcher_report_title">Poročilo o popravjanju</string>
+    <string name="patcher_report_warnings">Opozorila</string>
+    <string name="patcher_patched_without_warnings">Popravljeno brez opozoril</string>
     <string name="patcher_change_patches">Spremeni popravke</string>
     <string name="patcher_unknown_error">Prišlo je do neznane napake</string>
     <string name="patcher_split_step_extracting">Izvlečenje razdeljenih datotek APK</string>

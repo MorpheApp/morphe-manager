@@ -669,6 +669,9 @@ Para un mejor resultado, esta aplicación te recomienda parchear un &lt;b&gt;APK
     <string name="patcher_failed_title">¡Ups! Algo salió mal</string>
     <string name="patcher_failed_dialog_title">Error al aplicar el parche</string>
     <string name="patcher_error_details">Detalles del error</string>
+    <string name="patcher_report_title">Informe de parcheo</string>
+    <string name="patcher_report_warnings">Advertencias</string>
+    <string name="patcher_patched_without_warnings">Parcheado sin advertencias</string>
     <string name="patcher_change_patches">Cambiar parches</string>
     <string name="patcher_unknown_error">Ocurrió un error desconocido</string>
     <string name="patcher_split_step_extracting">Extrayendo APKs divididos</string>

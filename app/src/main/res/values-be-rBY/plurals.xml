@@ -131,6 +131,27 @@
         <item quantity="many">%s праграм, гатовых да патчынгу</item>
         <item quantity="other">%s праграм, гатовых да патчынгу</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s папярэджэнне</item>
+        <item quantity="few">%s папярэджэнні</item>
+        <item quantity="many">%s папярэджэнняў</item>
+        <item quantity="other">%s папярэджэнняў</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">Прапатчана з %s папярэджаннем. Некаторыя патчы, магчыма, не былі прымененыя</item>
+        <item quantity="few">Прапатчана з %s папярэджэннямі. Некаторыя патчы, магчыма, не былі прымененыя</item>
+        <item quantity="many">Прапатчана з %s папярэджаннямі. Некаторыя патчы, магчыма, не былі прымененыя</item>
+        <item quantity="other">Патчана з %s папярэджаннімі. Некаторыя патчы, магчыма, не былі прымененыя</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s праграма была патчана з папярэджаннімі</item>
+        <item quantity="few">%s праграмы былі патчаны з папярэджаннімі</item>
+        <item quantity="many">%s праграм было патчана з папярэджаннімі</item>
+        <item quantity="other">%s праграмы былі патчаны з папярэджаннімі</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s праграма будзе прапушчана, пакуль для яе не з\'явіцца APK, з якога можна будзе зрабіць патч</item>
         <item quantity="few">%s праграм будуць прапушчаны, пакуль для іх не з\'явяцься APK, з якіх можна будзе зрабіць патч</item>

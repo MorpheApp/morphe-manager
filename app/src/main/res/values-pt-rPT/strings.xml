@@ -669,6 +669,9 @@ Para obteres os melhores resultados, este ficheiro recomenda a modificação de 
     <string name="patcher_failed_title">Ups! Algo correu mal</string>
     <string name="patcher_failed_dialog_title">Erro ao aplicar modificações</string>
     <string name="patcher_error_details">Detalhes do erro</string>
+    <string name="patcher_report_title">Relatório de Patching</string>
+    <string name="patcher_report_warnings">Avisos</string>
+    <string name="patcher_patched_without_warnings">Patcheado sem avisos</string>
     <string name="patcher_change_patches">Alterar patches</string>
     <string name="patcher_unknown_error">Ocorreu um erro desconhecido</string>
     <string name="patcher_split_step_extracting">A extrair APKs divididos</string>

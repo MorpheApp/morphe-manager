@@ -669,6 +669,9 @@
     <string name="patcher_failed_title">ოი! რაღაც შეცდომა მოხდა</string>
     <string name="patcher_failed_dialog_title">პატჩინგი ჩაიშალა</string>
     <string name="patcher_error_details">შეცდომის დეტალები</string>
+    <string name="patcher_report_title">პატჩინგის ანგარიში</string>
+    <string name="patcher_report_warnings">გაფრთხილებები</string>
+    <string name="patcher_patched_without_warnings">პატჩინგი تمتაღვზავდა გაფრთხილებების გარეშე</string>
     <string name="patcher_change_patches">პატჩების შეცვლა</string>
     <string name="patcher_unknown_error">მოხდა უცნობი შეცდომა</string>
     <string name="patcher_split_step_extracting">გაყოფილი APK-ების ექსტრაქცია</string>

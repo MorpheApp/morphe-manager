@@ -89,6 +89,21 @@
         <item quantity="one">%s қолданба патчтауға дайын</item>
         <item quantity="other">%s қолданба патчтауға дайын</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s ескерту</item>
+        <item quantity="other">%s ескерту</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">%s ескертумен патчталды. Кейбір патчтар қолданылмауы мүмкін</item>
+        <item quantity="other">%s ескертумен патчталды. Кейбір патчтар қолданылмауы мүмкін</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s қолданба ескертулермен патчталды</item>
+        <item quantity="other">%s қолданба ескертулермен патчталды</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s қолданба патч жасауға болатын APK файлы пайда болғанша тізімнен тыс қалады</item>
         <item quantity="other">%s қолданба патч жасауға болатын APK файлдары пайда болғанша тізімнен тыс қалады</item>

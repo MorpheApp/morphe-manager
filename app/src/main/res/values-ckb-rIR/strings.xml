@@ -670,6 +670,9 @@
     <string name="patcher_failed_title">ئۆپس! هەڵەیەک ڕوویدا</string>
     <string name="patcher_failed_dialog_title">پاتچکردن سەرکەوتوو نەبوو</string>
     <string name="patcher_error_details">وردەکارییەکانی هەڵە</string>
+    <string name="patcher_report_title">ڕاپۆرتی پاتچی کردن</string>
+    <string name="patcher_report_warnings">ئاگادارکردنەوەکان</string>
+    <string name="patcher_patched_without_warnings">پاتچی کرا بێ هیچ ئاگادارکردنەوەیەک</string>
     <string name="patcher_change_patches">گۆڕینی پاتچەکان</string>
     <string name="patcher_unknown_error">هەڵەیەکی نەناسراو ڕوویدا</string>
     <string name="patcher_split_step_extracting">دەرهێنانی APKی دابەشکراو</string>

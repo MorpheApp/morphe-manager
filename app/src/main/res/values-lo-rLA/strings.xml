@@ -669,6 +669,9 @@
     <string name="patcher_failed_title">ອຸຍ! ມີບາງຢ່າງຜິດພາດ</string>
     <string name="patcher_failed_dialog_title">ການແພດລົ້ມເຫຼວ</string>
     <string name="patcher_error_details">ລາຍລະອຽດຂອງຂໍ້ຜິດພາດ</string>
+    <string name="patcher_report_title">ລາຍງານການ patch</string>
+    <string name="patcher_report_warnings">ຄຳເຕືອນ</string>
+    <string name="patcher_patched_without_warnings">Patch ແລ້ວໂດຍບໍ່ມີຄຳເຕືອນ</string>
     <string name="patcher_change_patches">ປ່ຽນ patches</string>
     <string name="patcher_unknown_error">ເກີດຂໍ້ຜິດພາດທີ່ບໍ່ຮູ້ຈັກ</string>
     <string name="patcher_split_step_extracting">ກຳລັງສະກັດ split APK</string>

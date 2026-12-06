@@ -89,6 +89,21 @@
         <item quantity="one">%s აპლიკაცია მზად არის დასაპაჩად</item>
         <item quantity="other">%s აპლიკაცია მზად არის დასაპაჩად</item>
     </plurals>
+    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s გაფრთხილება</item>
+        <item quantity="other">%s გაფრთხილება</item>
+    </plurals>
+    <!-- Notice on the result of a patched app whose patches logged warnings -->
+    <plurals name="patcher_patched_with_warnings">
+        <item quantity="one">გამოსწორდა %s გაფრთხილებით. ზოგიერთი პატჩი შესაძლოა არ იყოს გამოყენებული</item>
+        <item quantity="other">გამოსწორდა %s გაფრთხილებით. ზოგიერთი პატჩი შესაძლოა არ იყოს გამოყენებული</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s აპლიკაცია გამოსწორდა გაფრთხილებებით</item>
+        <item quantity="other">%s აპლიკაცია გამოსწორდა გაფრთხილებებით</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s აპლიკაცია იქნება გამოტოვებული, სანამ მას არ ექნება APK, რომლიდანაც შესაძლებელი იქნება პატჩის დადება</item>
         <item quantity="other">%s აპლიკაცია იქნება გამოტოვებული, სანამ მათ არ ექნებათ APK, რომლიდანაც შესაძლებელი იქნება პატჩის დადება</item>
