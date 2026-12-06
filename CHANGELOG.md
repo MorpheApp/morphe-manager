@@ -1,3 +1,9 @@
+## [2.11.0-dev.3](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.2...v2.11.0-dev.3) (2026-12-06)
+
+### Features
+
+* Report patch warnings after patching and keep the queue screen in place ([6504616](https://github.com/MorpheApp/morphe-manager/commit/650461675b949700c57f0045bcfa68adc7ac3d80))
+
 ## [2.11.0-dev.2](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.1...v2.11.0-dev.2) (2026-12-05)
 
 ### Bug Fixes
