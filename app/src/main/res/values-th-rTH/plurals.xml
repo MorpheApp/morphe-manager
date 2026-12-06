@@ -54,7 +54,7 @@
         <item quantity="other">ติดตั้ง %s แอปแล้ว</item>
     </plurals>
     <plurals name="batch_mount_summary">
-        <item quantity="other">ติดตั้งแอป %s แอปแล้ว</item>
+        <item quantity="other">เมานต์ %s แอปแล้ว</item>
     </plurals>
     <plurals name="batch_reinstall_summary">
         <item quantity="other">ติดตั้งใหม่ %s แอปแล้ว</item>
