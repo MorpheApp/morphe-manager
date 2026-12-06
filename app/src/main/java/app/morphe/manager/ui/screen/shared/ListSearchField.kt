@@ -9,8 +9,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldDecorator
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -41,8 +44,7 @@ import com.composables.icons.materialsymbols.rounded.*
  */
 @Composable
 fun ListSearchField(
-    value: String,
-    onValueChange: (String) -> Unit,
+    state: TextFieldState,
     label: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -66,19 +68,18 @@ fun ListSearchField(
 
     TextFieldLine {
         BasicTextField(
-            value = value,
-            onValueChange = onValueChange,
+            state = state,
             enabled = enabled,
-            singleLine = true,
+            lineLimits = TextFieldLineLimits.SingleLine,
             textStyle = textStyle,
             cursorBrush = SolidColor(textColor),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            keyboardActions = KeyboardActions(onSearch = { keyboardController?.hide() }),
+            onKeyboardAction = { keyboardController?.hide() },
             modifier = modifier
                 .fillMaxWidth()
                 .height(HeaderControlDefaults.Size)
                 .focusRequester(focusRequester),
-            decorationBox = { innerTextField ->
+            decorator = TextFieldDecorator { innerTextField ->
                 Row(
                     modifier = Modifier
                         .fillMaxSize()
@@ -96,7 +97,7 @@ fun ListSearchField(
                             .size(Defaults.IconSize)
                     )
                     Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                        if (value.isEmpty()) {
+                        if (state.text.isEmpty()) {
                             Text(
                                 text = label,
                                 style = textStyle,
@@ -107,9 +108,9 @@ fun ListSearchField(
                         }
                         innerTextField()
                     }
-                    if (value.isNotEmpty()) {
+                    if (state.text.isNotEmpty()) {
                         TooltipIconButton(
-                            onClick = { onValueChange("") },
+                            onClick = { state.clearText() },
                             icon = MaterialSymbols.Rounded.Close,
                             contentDescription = stringResource(R.string.clear),
                             modifier = Modifier.size(HeaderControlDefaults.Size),

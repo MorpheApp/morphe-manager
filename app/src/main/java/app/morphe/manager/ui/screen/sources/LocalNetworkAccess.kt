@@ -13,13 +13,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import app.morphe.manager.R
-import app.morphe.manager.domain.bundles.PatchBundleSource
-import app.morphe.manager.domain.bundles.RemotePatchBundle
 import app.morphe.manager.ui.screen.shared.MessageAction
 import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.LocalNetwork
@@ -38,7 +35,9 @@ import org.koin.compose.koinInject
  */
 @Composable
 fun LocalNetworkSourceAccess(
-    sources: List<PatchBundleSource>,
+    // Links of the enabled remote sources. A disabled source is not updated, so it is asked about
+    // once it is turned back on
+    endpoints: Set<String>,
     /** Retries the sources at these links, once the permission is granted. */
     onGranted: (List<String>) -> Unit
 ) {
@@ -46,10 +45,6 @@ fun LocalNetworkSourceAccess(
 
     val context = LocalContext.current
     val messages = koinInject<UserMessages>()
-    // Keyed by the links alone, so the lookups are not run again whenever a source changes state.
-    // A disabled source is not updated, so it is asked about once it is turned back on
-    val endpoints = remember(sources) { sources.enabledRemotes().mapTo(mutableSetOf()) { it.endpoint } }
-
     var askedEndpoints by rememberSaveable { mutableStateOf(emptyList<String>()) }
     var waitingEndpoints by rememberSaveable { mutableStateOf(emptyList<String>()) }
 
@@ -82,6 +77,3 @@ fun LocalNetworkSourceAccess(
         permissionLauncher.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
     }
 }
-
-private fun Collection<PatchBundleSource>.enabledRemotes() =
-    filterIsInstance<RemotePatchBundle>().filter { it.enabled }

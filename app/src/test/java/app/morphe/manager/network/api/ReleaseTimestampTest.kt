@@ -32,4 +32,14 @@ class ReleaseTimestampTest {
         assertEquals("2026-11-03T12:13:45", asset.createdAt.toString())
         assertEquals(1_793_708_025_000, asset.createdAtMillis)
     }
+
+    @Test
+    fun `a manifest release time with an offset is read in UTC`() {
+        fun createdAt(text: String) = Json.decodeFromString<ReleaseAsset>(
+            """{"download_url":"https://example.com/patches.mpp","created_at":"$text","description":"","version":"v1.0.0"}"""
+        )
+
+        assertEquals("2026-11-03T12:13:45", createdAt("2026-11-03T12:13:45Z").createdAt.toString())
+        assertEquals(1_793_708_025_000, createdAt("2026-11-03T14:13:45+02:00").createdAtMillis)
+    }
 }

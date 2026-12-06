@@ -25,7 +25,6 @@ import app.morphe.manager.domain.manager.PatchOptionsPreferencesManager.Companio
 import app.morphe.manager.domain.manager.PatchOptionsPreferencesManager.Companion.HIDE_SHORTS_WIDGET_DESC
 import app.morphe.manager.domain.manager.PatchOptionsPreferencesManager.Companion.HIDE_SHORTS_WIDGET_TITLE
 import app.morphe.manager.domain.manager.getLocalizedOrCustomText
-import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.HomeViewModel
 import app.morphe.manager.ui.viewmodel.PatchOptionsViewModel
@@ -50,8 +49,7 @@ fun PatchOptionsSection(
     val loadError = patchOptionsViewModel.loadError
 
     // Track bundle update progress to show loading state
-    val bundleUpdateProgress by homeViewModel.patchBundleRepository.bundleUpdateProgress.collectAsStateWithLifecycle(null)
-    val isBundleUpdating = bundleUpdateProgress != null && bundleUpdateProgress!!.result == PatchBundleRepository.BundleUpdateResult.None
+    val isBundleUpdating by homeViewModel.patchBundleRepository.isUpdatingBundles.collectAsStateWithLifecycle()
 
     val bundleInfo by homeViewModel.patchBundleRepository.bundleInfoFlow
         .collectAsStateWithLifecycle(emptyMap())

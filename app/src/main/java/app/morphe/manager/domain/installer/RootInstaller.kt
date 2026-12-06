@@ -224,7 +224,7 @@ class RootInstaller(
                     "chcon u:object_r:apk_data_file:s0 $patchedPath; " +
                             unmountBindCommands(stockPath) + "; " +
                             "mount -o bind $patchedPath $stockPath; " +
-                            mountInZygoteNamespacesCommand(patchedPath, stockPath)
+                            mountInZygoteNamespacesCommand(patchedAPK, stockPath)
                 )
                 // The commands above report only the last one, so the mount is judged by what the
                 // stock path holds afterward
@@ -751,12 +751,20 @@ class RootInstaller(
 
     // The toybox nsenter reads every option up to the command as its own and rejects
     // mount's -o, so the command is set apart with --
-    private fun mountInZygoteNamespacesCommand(sourcePath: String, targetPath: String) =
-        $$"""
+    // Where zygote's /data is a slave of the root one, the root mount already reached it, and a
+    // second layer would take two unmounts to lift, which hiding modules do only once
+    private fun mountInZygoteNamespacesCommand(patchedAPK: String, targetPath: String): String {
+        val sourcePath = patchedAPK.shellQuote()
+        // Mount tables name a source by its path within the data partition
+        val mountSource = patchedAPK.removePrefix("/data")
+
+        return $$"""
             for zpid in $(pidof zygote64) $(pidof zygote); do
-                nsenter -t "$zpid" -m -- mount -o bind $$sourcePath $$targetPath 2>/dev/null || true;
+                grep -qF " "$${mountSource.shellQuote()}" "$$targetPath" " /proc/$zpid/mountinfo ||
+                    nsenter -t "$zpid" -m -- mount -o bind $$sourcePath $$targetPath 2>/dev/null || true;
             done
         """.trimIndent()
+    }
 
     // Succeeds when the root namespace sees the source file at the target path, which a bind mount
     // of it there shows as the same device and inode

@@ -21,11 +21,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import app.morphe.manager.util.AppDataResolver
 import app.morphe.manager.util.AppDataSource
@@ -176,9 +175,7 @@ private fun ResolvedAppLabel(
         ShimmerText(
             modifier = modifier,
             widthFraction = 0.6f,
-            height = with(LocalResources.current.displayMetrics) {
-                (style.fontSize.value * density).dp
-            }
+            height = with(LocalDensity.current) { style.lineHeight.toDp() }
         )
     } else {
         Text(
