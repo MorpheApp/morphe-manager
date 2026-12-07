@@ -40,6 +40,7 @@ import app.morphe.manager.R
 import app.morphe.manager.data.room.apps.installed.trackingKey
 import app.morphe.manager.domain.batch.*
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.usesPrerelease
+import app.morphe.manager.ui.model.AppChangelogRequest
 import app.morphe.manager.ui.screen.home.*
 import app.morphe.manager.ui.screen.patcher.ExpertPatchingInProgress
 import app.morphe.manager.ui.screen.patcher.PatcherErrorDialog
@@ -52,8 +53,7 @@ import app.morphe.manager.ui.screen.patcher.rememberDisplayedPatchProgress
 import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
 import app.morphe.manager.ui.screen.settings.system.PrePatchInstallerDialog
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.ui.screen.sources.BundleChangelogHost
-import app.morphe.manager.ui.screen.sources.BundleChangelogRequest
+import app.morphe.manager.ui.screen.sources.AppChangelogHost
 import app.morphe.manager.ui.viewmodel.BatchPatcherViewModel
 import app.morphe.manager.ui.viewmodel.HomeApps
 import app.morphe.manager.ui.viewmodel.InstallQueueRequest
@@ -456,9 +456,9 @@ fun BatchPatcherScreen(
     val updateChangelogs = remember(appChangelogs) {
         appChangelogs.values.filter { it.update != null }.associateBy { it.app.trackingKey }
     }
-    var changelogRequest by remember { mutableStateOf<BundleChangelogRequest?>(null) }
+    var changelogRequest by remember { mutableStateOf<AppChangelogRequest?>(null) }
     val changelogSources by viewModel.sources.collectAsStateWithLifecycle()
-    BundleChangelogHost(
+    AppChangelogHost(
         request = changelogRequest,
         sources = changelogSources,
         onDismissRequest = { changelogRequest = null }

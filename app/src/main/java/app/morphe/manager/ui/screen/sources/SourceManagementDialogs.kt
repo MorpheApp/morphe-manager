@@ -9,6 +9,8 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -23,6 +25,8 @@ import app.morphe.manager.domain.bundles.RemotePatchBundle
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository.RemoteUrlCheck
 import app.morphe.manager.patcher.patch.appIconColorOf
+import app.morphe.manager.ui.model.AppChangelogRequest
+import app.morphe.manager.ui.model.BundleChangelogRequest
 import app.morphe.manager.ui.screen.home.*
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.SourceAppsViewModel
@@ -258,16 +262,6 @@ private fun patchSections(patches: SourcePatches, universalTitle: String): List<
     }
 
 /**
- * What a changelog dialog shows: the source it reads, the version "new" is measured from,
- * and the app the entries are narrowed to.
- */
-data class BundleChangelogRequest(
-    val bundleUid: Int,
-    val sinceVersion: String? = null,
-    val subject: ChangelogSubject? = null
-)
-
-/**
  * Hosts [BundleChangelogDialog] for the source a [request] names, so every entry point opens
  * it the same way. A missing source, deleted under an open dialog included, shows nothing.
  */
@@ -295,6 +289,43 @@ fun BundleChangelogHost(
 }
 
 /**
+ * Hosts the changelogs of an [AppChangelogRequest]. A lone source opens as [BundleChangelogHost]
+ * opens it, several share one dialog with a tab each. A source deleted under an open dialog drops
+ * out of it, and the last one going closes it.
+ */
+@Composable
+fun AppChangelogHost(
+    request: AppChangelogRequest?,
+    sources: List<PatchBundleSource>,
+    onDismissRequest: () -> Unit
+) {
+    val shown = request?.let {
+        val remote = sources.filterIsInstance<RemotePatchBundle>().associateBy { it.uid }
+        request.sources
+            .mapNotNull { page -> remote[page.bundleUid]?.let { page to it } }
+            .takeIf { it.isNotEmpty() }
+            ?.let { request to it }
+    }
+    DialogHost(target = shown) { (request, pages) ->
+        // See BundleChangelogHost: only another request starts the fetch over
+        key(request) {
+            val single = pages.singleOrNull()
+            if (single != null) {
+                val (page, bundle) = single
+                BundleChangelogDialog(
+                    src = bundle,
+                    onDismissRequest = onDismissRequest,
+                    sinceVersion = page.sinceVersion,
+                    subject = page.subject
+                )
+            } else {
+                AppChangelogDialog(request = request, pages = pages, onDismissRequest = onDismissRequest)
+            }
+        }
+    }
+}
+
+/**
  * Changelog dialog for a bundle, showing what [RemotePatchBundle.fetchChangelog] reads for
  * [sinceVersion] and [subject], with older releases loaded on request.
  *
@@ -307,20 +338,7 @@ fun DialogHostScope.BundleChangelogDialog(
     sinceVersion: String? = null,
     subject: ChangelogSubject? = null
 ) {
-    val generalChangesHeading = stringResource(R.string.changelog_general_changes)
-    val scope = rememberCoroutineScope()
-    val changelog = remember {
-        BundleChangelogLoader(src, sinceVersion, subject, generalChangesHeading, scope)
-    }
-    val state = changelog.state
-    val olderState = changelog.olderState
-
-    val older = OlderReleases(
-        entries = (olderState as? OlderBundleState.Loaded)?.entries,
-        isLoading = olderState is OlderBundleState.Loading,
-        isFailed = olderState is OlderBundleState.Failed,
-        onLoad = changelog::loadOlder
-    )
+    val changelog = rememberBundleChangelogLoader(src, sinceVersion, subject)
 
     ListDialog(
         onDismissRequest = onDismissRequest,
@@ -339,57 +357,150 @@ fun DialogHostScope.BundleChangelogDialog(
                     ?: src.installedVersionSignature?.withVersionPrefix()?.isolateLtr().orEmpty()
             )
         },
-        footer = {
-            when (val current = state) {
-                is BundleChangelogState.Entries -> {
-                    // An empty changelog has nothing to translate
-                    val hasList = current.entries.isNotEmpty()
-                    ChangelogFooter(
-                        actions = listOf(
-                            DialogAction(
-                                text = stringResource(R.string.close),
-                                onClick = onDismissRequest,
-                                emphasis = DialogActionEmphasis.Outlined
-                            )
-                        ),
-                        translatable = hasList,
-                        pageUrl = current.latestPageUrl
-                    )
-                }
-                is BundleChangelogState.Error -> {
-                    AppDialogActions(
-                        actions = listOf(
-                            DialogAction(
-                                text = stringResource(R.string.retry),
-                                onClick = changelog::load,
-                                icon = MaterialSymbols.Rounded.Refresh
-                            ),
-                            DialogAction(
-                                text = stringResource(R.string.close),
-                                onClick = onDismissRequest,
-                                emphasis = DialogActionEmphasis.Outlined
-                            )
-                        ),
-                        layout = DialogButtonLayout.Vertical
-                    )
-                }
-                BundleChangelogState.Loading -> {
-                    AppDialogOutlinedButton(
-                        text = stringResource(R.string.close),
-                        onClick = onDismissRequest,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-            }
-        }
+        footer = { BundleChangelogFooter(changelog, onDismissRequest) }
     ) {
         BundleChangelogContent(
-            state = state,
+            state = changelog.state,
             installedVersion = src.installedVersionSignature,
             patchedVersion = sinceVersion,
-            older = older,
+            older = changelog.olderReleases(),
             modifier = Modifier.weight(1f)
         )
+    }
+}
+
+/**
+ * The changelogs of the sources an app was patched from, a tab and a page for each. Headed by the
+ * app rather than by a source, as the tabs name the sources and every page is narrowed to the app.
+ *
+ * A page is fetched once its tab is first opened, so a source never looked at costs no request.
+ */
+@Composable
+private fun DialogHostScope.AppChangelogDialog(
+    request: AppChangelogRequest,
+    pages: List<Pair<BundleChangelogRequest, RemotePatchBundle>>,
+    onDismissRequest: () -> Unit
+) {
+    val scope = rememberCoroutineScope()
+    // Kept by source, so one deleted under the dialog takes only its own notes with it
+    val changelogs = pages.map { (page, src) ->
+        key(src.uid) { rememberBundleChangelogLoader(src, page.sinceVersion, page.subject) }
+    }
+
+    val pagerState = rememberPagerState { pages.size }
+    // The pager settles its own page as the count changes, so a frame can arrive holding an
+    // index past the pages a deleted source just left
+    val openIndex = pagerState.currentPage.coerceAtMost(pages.lastIndex)
+
+    // Not before the dialog has come in, so the shimmer is always seen first, see BundleChangelogDialog
+    var entered by remember { mutableStateOf(false) }
+    LaunchedEffect(entered, pagerState.settledPage, changelogs) {
+        if (entered) changelogs.getOrNull(pagerState.settledPage)?.start()
+    }
+
+    ListDialog(
+        onDismissRequest = onDismissRequest,
+        accentColor = rememberAppColor(request.storePackageName),
+        onEntered = { entered = true },
+        header = {
+            ListDialogHeader(
+                icon = { modifier ->
+                    AppIcon(
+                        packageName = request.packageName,
+                        storePackageName = request.storePackageName,
+                        contentDescription = null,
+                        modifier = modifier
+                    )
+                },
+                title = request.appName,
+                subtitle = stringResource(R.string.whats_new),
+                // The tabs between the sources stay put while the notes scroll
+                content = {
+                    SourceTabRow(
+                        selectedTabIndex = openIndex,
+                        modifier = Modifier.padding(top = Defaults.SpaceSmall)
+                    ) {
+                        pages.forEachIndexed { index, (_, src) ->
+                            SourceTab(
+                                source = src,
+                                name = src.displayTitle,
+                                // The version the source is at, which its newest notes are for
+                                detail = src.installedVersionSignature?.withVersionPrefix()?.isolateLtr().orEmpty(),
+                                selected = openIndex == index,
+                                onClick = { scope.launch { pagerState.animateScrollToPage(index) } }
+                            )
+                        }
+                    }
+                }
+            )
+        },
+        // Answers for the page in view, as translating and retrying are about its notes alone
+        footer = { BundleChangelogFooter(changelogs[openIndex], onDismissRequest) }
+    ) {
+        // A remote stays on its source's page, the tabs being the way to the others
+        val pageFocus = rememberPagerPageFocus()
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+        ) { index ->
+            val (page, src) = pages.getOrNull(index) ?: return@HorizontalPager
+            val changelog = changelogs[index]
+            BundleChangelogContent(
+                state = changelog.state,
+                installedVersion = src.installedVersionSignature,
+                patchedVersion = page.sinceVersion,
+                older = changelog.olderReleases(),
+                modifier = pageFocus.fillMaxSize()
+            )
+        }
+    }
+}
+
+/** What a changelog dialog ends with for the notes [changelog] holds: closing, and what they allow. */
+@Composable
+private fun BundleChangelogFooter(changelog: BundleChangelogLoader, onDismissRequest: () -> Unit) {
+    when (val current = changelog.state) {
+        is BundleChangelogState.Entries -> {
+            // An empty changelog has nothing to translate
+            val hasList = current.entries.isNotEmpty()
+            ChangelogFooter(
+                actions = listOf(
+                    DialogAction(
+                        text = stringResource(R.string.close),
+                        onClick = onDismissRequest,
+                        emphasis = DialogActionEmphasis.Outlined
+                    )
+                ),
+                translatable = hasList,
+                pageUrl = current.latestPageUrl
+            )
+        }
+        is BundleChangelogState.Error -> {
+            AppDialogActions(
+                actions = listOf(
+                    DialogAction(
+                        text = stringResource(R.string.retry),
+                        onClick = changelog::load,
+                        icon = MaterialSymbols.Rounded.Refresh
+                    ),
+                    DialogAction(
+                        text = stringResource(R.string.close),
+                        onClick = onDismissRequest,
+                        emphasis = DialogActionEmphasis.Outlined
+                    )
+                ),
+                layout = DialogButtonLayout.Vertical
+            )
+        }
+        BundleChangelogState.Loading -> {
+            AppDialogOutlinedButton(
+                text = stringResource(R.string.close),
+                onClick = onDismissRequest,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
     }
 }
 
@@ -457,9 +568,9 @@ private sealed interface BundleChangelogState {
 }
 
 /**
- * What a [BundleChangelogDialog] shows and loads, for as long as the dialog is up. The notes are
- * read for [src] as it was when the dialog opened, so an update landing underneath does not
- * reset them.
+ * What a changelog dialog shows and loads of one source, for as long as the dialog is up. The
+ * notes are read for [src] as it was when the dialog opened, so an update landing underneath does
+ * not reset them.
  */
 @Stable
 private class BundleChangelogLoader(
@@ -513,6 +624,29 @@ private class BundleChangelogLoader(
             }
         }
     }
+}
+
+/** The loader of one source's notes, kept for as long as the dialog showing them is up. */
+@Composable
+private fun rememberBundleChangelogLoader(
+    src: RemotePatchBundle,
+    sinceVersion: String?,
+    subject: ChangelogSubject?
+): BundleChangelogLoader {
+    val generalChangesHeading = stringResource(R.string.changelog_general_changes)
+    val scope = rememberCoroutineScope()
+    return remember { BundleChangelogLoader(src, sinceVersion, subject, generalChangesHeading, scope) }
+}
+
+/** The releases older than the ones [BundleChangelogLoader] shows, as the list offers to load them. */
+private fun BundleChangelogLoader.olderReleases(): OlderReleases {
+    val older = olderState
+    return OlderReleases(
+        entries = (older as? OlderBundleState.Loaded)?.entries,
+        isLoading = older is OlderBundleState.Loading,
+        isFailed = older is OlderBundleState.Failed,
+        onLoad = ::loadOlder
+    )
 }
 
 private sealed interface OlderBundleState {

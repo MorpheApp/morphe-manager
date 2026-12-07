@@ -7,12 +7,8 @@ package app.morphe.manager.ui.screen.home
 
 import android.graphics.drawable.Drawable
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.*
@@ -21,7 +17,6 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -30,12 +25,9 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
-import app.morphe.manager.domain.bundles.PatchBundleSource
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.patcher.patch.PatchLockState
@@ -359,32 +351,20 @@ fun DialogHostScope.ExpertModeDialog(
                 // The tabs between the sources stay put while the patches scroll
                 content = if (hasMultipleBundleLayout && displayedBundles.isNotEmpty()) {
                     {
-                        // The open tab is marked by a fill of its own rather than a line under it, and
-                        // the row fades out at an end it runs past, so there is plainly more to scroll to
-                        val tabScroll = rememberScrollState()
                         Row(
                             modifier = Modifier.padding(top = Defaults.SpaceSmall),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            SecondaryScrollableTabRow(
-                                selectedTabIndex = currentIndex,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .horizontalScrollFade(tabScroll),
-                                scrollState = tabScroll,
-                                edgePadding = 0.dp,
-                                indicator = {},
-                                divider = {},
-                                containerColor = Color.Transparent
-                            ) {
+                            SourceTabRow(selectedTabIndex = currentIndex, modifier = Modifier.weight(1f)) {
                                 displayedBundles.forEachIndexed { index, (bundle, patches) ->
                                     SourceTab(
                                         source = sourcesByUid[bundle.uid],
                                         name = bundle.name,
-                                        count = "${patches.count { it.second }}/${patches.size}",
-                                        universalOnly = patches.all { (patch, _) -> patch.isUniversal },
+                                        // How much of the source is picked
+                                        detail = "${patches.count { it.second }}/${patches.size}",
                                         selected = currentIndex == index,
-                                        onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } }
+                                        onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
+                                        universalOnly = patches.all { (patch, _) -> patch.isUniversal }
                                     )
                                 }
                             }
@@ -587,98 +567,6 @@ fun DialogHostScope.ExpertModeDialog(
                 selectedPatchForOptions.value = null
             }
         )
-    }
-}
-
-/**
- * One source's tab: the icon the source wears everywhere else, beside its name over how much of it
- * is picked. Stacked rather than in a line, so the row fits more sources before it scrolls. Each
- * sits on a pill, the open one filled with the accent.
- *
- * @param universalOnly Whether the source has nothing for this app beyond its universal patches,
- *   marked next to the count so such tabs need not be opened to tell.
- * @param accentColor Color of the app being patched, which the open tab fills with as the header's
- *   actions do. The dialog's own by default, or null for the theme's palette.
- */
-@Composable
-private fun SourceTab(
-    source: PatchBundleSource?,
-    name: String,
-    count: String,
-    universalOnly: Boolean,
-    selected: Boolean,
-    onClick: () -> Unit,
-    accentColor: Color? = LocalAccent.current
-) {
-    val accent = usableAppAccent(accentColor)
-    val selectedFill = accent?.copy(alpha = AccentAlpha.LEAD) ?: MaterialTheme.colorScheme.primaryContainer
-    val fill by animateColorAsState(
-        // A faint pill of its own while closed, so every tab reads as the button it is
-        targetValue = if (selected) {
-            selectedFill
-        } else {
-            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
-        },
-        animationSpec = tween(Defaults.ANIMATION_DURATION),
-        label = "source_tab_fill"
-    )
-
-    val contentColor by animateColorAsState(
-        targetValue = when {
-            !selected -> MaterialTheme.colorScheme.onSurfaceVariant
-            accent != null -> appAccentContent(selectedFill)
-            else -> MaterialTheme.colorScheme.onPrimaryContainer
-        },
-        animationSpec = tween(Defaults.ANIMATION_DURATION),
-        label = "source_tab_content"
-    )
-
-    // The row lays tabs edge to edge, so the gap between the pills comes from each one's end,
-    // which leaves the first flush with the list below. Nothing above or below, so the row
-    // keeps the same spacing to the header and the controls as a lone source's layout does
-    Row(
-        modifier = Modifier
-            .padding(end = Defaults.SpaceSmall)
-            .background(fill, Defaults.PillShape)
-            .shapedSelectable(Defaults.PillShape, selected = selected, role = Role.Tab, onClick = onClick)
-            .padding(horizontal = Defaults.SpaceMedium, vertical = Defaults.SpaceSmall),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
-    ) {
-        CompositionLocalProvider(LocalContentColor provides contentColor) {
-            if (source != null) {
-                BundleIcon(bundle = source, modifier = Modifier.size(24.dp), enabled = source.enabled)
-            }
-            Column {
-                Text(
-                    text = name,
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                // The name sets the tab's width, so the marker fits beside the shorter count
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall)
-                ) {
-                    val countColor = LocalContentColor.current.copy(alpha = 0.7f)
-                    Text(
-                        text = count,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = countColor
-                    )
-                    if (universalOnly) {
-                        Icon(
-                            imageVector = MaterialSymbols.Rounded.Public,
-                            contentDescription = stringResource(R.string.expert_mode_universal_patches),
-                            modifier = Modifier.size(12.dp),
-                            tint = countColor
-                        )
-                    }
-                }
-            }
-        }
     }
 }
 

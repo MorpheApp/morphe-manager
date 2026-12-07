@@ -53,6 +53,7 @@ import app.morphe.manager.domain.bundles.AppVersionStatus
 import app.morphe.manager.domain.bundles.versionStatus
 import app.morphe.manager.domain.links.AppLinksStatus
 import app.morphe.manager.patcher.patch.PatchInfo
+import app.morphe.manager.ui.model.AppChangelogRequest
 import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.screen.sources.*
@@ -200,7 +201,7 @@ fun DialogHostScope.InstalledAppInfoDialog(
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         viewModel.refreshAppLinks()
     }
-    val changelogRequest = remember { mutableStateOf<BundleChangelogRequest?>(null) }
+    val changelogRequest = remember { mutableStateOf<AppChangelogRequest?>(null) }
     val showMountWarningDialog = remember { mutableStateOf(false) }
     val signatureConflict = remember { mutableStateOf<InstallViewModel.InstallState.Conflict?>(null) }
     val pendingMountWarningAction = remember { mutableStateOf<(() -> Unit)?>(null) }
@@ -319,8 +320,8 @@ fun DialogHostScope.InstalledAppInfoDialog(
     ProvideAccent(infoAccentColor) {
         InstallerFlowDialogs(installViewModel)
 
-        // What the pending patch update changed for this app
-        BundleChangelogHost(
+        // What the sources this app was patched from changed for it
+        AppChangelogHost(
             request = changelogRequest.value,
             sources = sources,
             onDismissRequest = { changelogRequest.value = null }

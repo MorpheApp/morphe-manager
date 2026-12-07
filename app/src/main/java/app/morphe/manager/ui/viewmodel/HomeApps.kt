@@ -27,7 +27,6 @@ import app.morphe.manager.patcher.patch.ApkFormFactorResolver
 import app.morphe.manager.patcher.patch.BundleAppMetadata
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.ui.model.*
-import app.morphe.manager.ui.screen.sources.BundleChangelogRequest
 import app.morphe.manager.util.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
@@ -55,12 +54,14 @@ data class AppPatchUpdate(
 }
 
 /**
- * The notes "What's new" reads for an install: one of the remote sources it was patched from, and
- * the [update] that source carries for it, if any.
+ * The notes "What's new" reads for an install: the remote sources it was patched from, and the
+ * [update] one of them carries for it, if any.
+ *
+ * @param bundleUids The source of the [update] first, the rest as the user keeps the sources.
  */
 data class AppChangelog(
     val app: InstalledApp,
-    val bundleUid: Int,
+    val bundleUids: List<Int>,
     val update: AppPatchUpdate?
 )
 
@@ -173,8 +174,8 @@ class HomeApps(
 
     /**
      * What "What's new" reads for each install, keyed by its current package name. Only a remote
-     * source has a changelog, and the one carrying the app's pending update is picked over the rest.
-     * Without one the first in the order the user keeps the sources in wins.
+     * source has a changelog, and the one carrying the app's pending update leads the rest, which
+     * keep the order the user keeps the sources in.
      */
     val appChangelogs: StateFlow<Map<String, AppChangelog>> = combine(
         installedAppRepository.getAll(),
@@ -185,10 +186,10 @@ class HomeApps(
         val remoteUids = sources.filterIsInstance<RemotePatchBundle>().map { it.uid }
         apps.mapNotNull { app ->
             val appUids = patchedFrom[app.currentPackageName].orEmpty()
-            val uids = remoteUids.filter { it in appUids }
+            val uids = remoteUids.filter { it in appUids }.ifEmpty { return@mapNotNull null }
             val update = updates?.get(app.currentPackageName)?.takeIf { it.bundleUid in uids }
-            val bundleUid = update?.bundleUid ?: uids.firstOrNull() ?: return@mapNotNull null
-            app.currentPackageName to AppChangelog(app, bundleUid, update)
+            val ordered = if (update != null) listOf(update.bundleUid) + (uids - update.bundleUid) else uids
+            app.currentPackageName to AppChangelog(app, ordered, update)
         }.toMap()
     }.stateIn(scope, SharingStarted.Eagerly, emptyMap())
 
@@ -1078,25 +1079,44 @@ class HomeApps(
     }
 
     /**
-     * The changelog dialog for [changelog]. A pending update is read from the version the app was
-     * patched with, any other source from its current release.
+     * The changelog dialog for [changelog], with the notes of each of its sources. A pending update
+     * is read from the version the app was patched with, any other source from its current release.
      */
-    suspend fun changelogRequest(changelog: AppChangelog) = BundleChangelogRequest(
-        bundleUid = changelog.bundleUid,
-        sinceVersion = changelog.update?.patchedWithVersion,
-        subject = changelogSubject(changelog.app, changelog.bundleUid)
-    )
+    suspend fun changelogRequest(changelog: AppChangelog): AppChangelogRequest = withContext(Dispatchers.IO) {
+        val app = changelog.app
+        val update = changelog.update
+        // Read once for every source, as the names take a trip to the package manager
+        val bundlesInfo = patchBundleRepository.allBundlesInfoFlow.first()
+        val appNames = resolveChangelogNames(app.originalPackageName)
+        AppChangelogRequest(
+            packageName = app.currentPackageName,
+            storePackageName = app.originalPackageName,
+            // The name it was patched under, which a record of an older build lacks
+            appName = app.appLabel ?: appNames.firstOrNull() ?: app.originalPackageName,
+            sources = changelog.bundleUids.map { bundleUid ->
+                BundleChangelogRequest(
+                    bundleUid = bundleUid,
+                    sinceVersion = update?.takeIf { it.bundleUid == bundleUid }?.patchedWithVersion,
+                    subject = changelogSubject(app, bundleUid, appNames, bundlesInfo)
+                )
+            }
+        )
+    }
 
     /**
      * What picks [app]'s changes out of the changelog of the [bundleUid] source, the same the
      * update badge is judged by. Null when the whole changelog is the app's: the source lists only
      * this app, or no name of it is known to match scopes against.
      */
-    private suspend fun changelogSubject(app: InstalledApp, bundleUid: Int): ChangelogSubject? = withContext(Dispatchers.IO) {
-        val bundlesInfo = patchBundleRepository.allBundlesInfoFlow.first()
-        if (bundlesInfo[bundleUid]?.listedApps?.singleOrNull() == app.originalPackageName) return@withContext null
-        val appNames = resolveChangelogNames(app.originalPackageName).ifEmpty { return@withContext null }
-        changelogSubject(app, bundleUid, appNames, bundlesInfo, patchBundleRepository.allAppMetadata.value)
+    private fun changelogSubject(
+        app: InstalledApp,
+        bundleUid: Int,
+        appNames: Set<String>,
+        bundlesInfo: Map<Int, PatchBundleInfo.Global>
+    ): ChangelogSubject? {
+        if (bundlesInfo[bundleUid]?.listedApps?.singleOrNull() == app.originalPackageName) return null
+        if (appNames.isEmpty()) return null
+        return changelogSubject(app, bundleUid, appNames, bundlesInfo, patchBundleRepository.allAppMetadata.value)
     }
 
     private fun changelogSubject(
