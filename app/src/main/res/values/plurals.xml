@@ -9,6 +9,10 @@
         <item quantity="one">%s patch</item>
         <item quantity="other">%s patches</item>
     </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s universal patch</item>
+        <item quantity="other">%s universal patches</item>
+    </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
         <item quantity="one">%s library</item>

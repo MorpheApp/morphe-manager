@@ -431,6 +431,7 @@ fun DialogHostScope.AppPatchSourcesDialog(
                     reaches -> ToggleableState.Off
                     else -> ToggleableState.Indeterminate
                 }
+                val isKept = state == ToggleableState.Off
 
                 RadioSelectionCard(
                     selected = state == ToggleableState.On,
@@ -462,12 +463,18 @@ fun DialogHostScope.AppPatchSourcesDialog(
                         modifier = Modifier.weight(1f),
                         // Drawn the way the source list draws it, so a source is recognized at a glance
                         leadingContent = row.source?.let { source ->
-                            { BundleIcon(bundle = source, modifier = Modifier.size(40.dp)) }
+                            // Drained the way a source switched off is, as for these apps it is one
+                            { BundleIcon(bundle = source, modifier = Modifier.size(40.dp), enabled = !isKept) }
                         },
                         title = row.title,
-                        // Two things the box alone cannot say: that the selected apps disagree, and
-                        // that a source only has patches for some of them, which is what decides how
-                        // far a tap on it reaches
+                        titleColor = if (isKept) {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        },
+                        // What the box alone cannot say: that the selected apps disagree, or that a
+                        // source only has patches for some of them, which is what decides how far a
+                        // tap on it reaches. Otherwise how much the source has for them
                         description = when {
                             state == ToggleableState.Indeterminate -> stringResource(
                                 R.string.home_app_patch_sources_mixed,
@@ -481,7 +488,11 @@ fun DialogHostScope.AppPatchSourcesDialog(
                                 packages.size.toString()
                             )
 
-                            else -> null
+                            else -> pluralStringResource(
+                                if (row.universalOnly) R.plurals.universal_patch_count else R.plurals.patch_count,
+                                row.patchCount,
+                                row.patchCount.toString()
+                            )
                         }
                     )
                 }

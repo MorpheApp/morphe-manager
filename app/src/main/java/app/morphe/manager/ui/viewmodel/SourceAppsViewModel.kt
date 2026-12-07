@@ -80,14 +80,18 @@ data class AppSource(
     /** How many of the selected apps the source is kept from. */
     val heldFrom: Int,
     /** How many of the selected apps the source has patches for. */
-    val reaches: Int
+    val reaches: Int,
+    /** How many patches the source has for the selected apps, one for several of them counted once. */
+    val patchCount: Int,
+    /** Whether universal patches are all the source has for the selected apps. */
+    val universalOnly: Boolean
 ) {
     val title: String get() = source?.displayTitle ?: uid.toString()
 }
 
 /** The sources that patch a set of apps, as the list asking which of them each app is offered shows them. */
 class AppSourcesState internal constructor(
-    /** By name. */
+    /** Sources with patches of the apps' own first, then those of universal patches alone, each by name. */
     val rows: List<AppSource>,
     private val apps: Set<String>,
     private val coveredBy: Map<String, Set<Int>>,
@@ -197,17 +201,21 @@ class SourceAppsViewModel(
         }
         val sourcesByUid = sources.associateBy { it.uid }
         // Read the other way round for the list, and named the way the source list names them
-        val rows = coveredBy.values.flatten().distinct()
-            .map { uid ->
+        val rows = bundleInfo.entries
+            .mapNotNull { (uid, info) ->
+                val patches = info.patches.filter { patch -> apps.any(patch::compatibleWith) }
+                if (patches.isEmpty()) return@mapNotNull null
                 val reached = apps.filter { uid in coveredBy[it].orEmpty() }
                 AppSource(
                     uid = uid,
                     source = sourcesByUid[uid],
                     heldFrom = reached.count { uid in keptFrom[it].orEmpty() },
-                    reaches = reached.size
+                    reaches = reached.size,
+                    patchCount = patches.size,
+                    universalOnly = patches.all { it.isUniversal }
                 )
             }
-            .sortedBy { it.title.lowercase(Locale.ROOT) }
+            .sortedWith(compareBy({ it.universalOnly }, { it.title.lowercase(Locale.ROOT) }))
         AppSourcesState(rows, apps, coveredBy, keptFrom)
     }.flowOn(Dispatchers.Default)
 
