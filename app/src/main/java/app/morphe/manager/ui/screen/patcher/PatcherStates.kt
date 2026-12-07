@@ -210,8 +210,8 @@ class InstallResultActions(
  * @param foreignFormFactor The device the patched APK is built for when it is not this one. Saving
  *   then leads the actions, as the APK is meant to be carried over, while installing stays offered.
  * @param warningCount How many warnings the run logged, null for a run whose log is gone. A patch
- *   that cannot do its work on this app warns and still succeeds, so the result says how the run
- *   went and [onReportClick] opens its log.
+ *   that cannot do its work on this app warns and still succeeds, so the summary counts them on
+ *   the row that opens the log of the run through [onReportClick].
  */
 @Composable
 fun PatchingSuccess(
@@ -232,29 +232,18 @@ fun PatchingSuccess(
     onGamesClick: (() -> Unit)? = null
 ) {
     val status = installStatus(installState, installedPackageName, usingMountInstall)
-    val warned = warningCount != null && warningCount > 0
 
     ResultScreen(
         status = status,
         summary = summary,
+        warningCount = warningCount,
+        onReportClick = onReportClick,
         notices = {
             val foreignMark = foreignFormFactor?.mark()
             ResultNotice(
                 text = foreignMark?.let { stringResource(R.string.patcher_built_for_other_device, stringResource(it.label)) },
                 tone = SemanticTone.Warning,
                 icon = foreignMark?.icon ?: MaterialSymbols.Rounded.Warning
-            )
-            ResultNotice(
-                text = warningCount?.let { count ->
-                    if (warned) {
-                        pluralStringResource(R.plurals.patcher_patched_with_warnings, count, count.toString())
-                    } else {
-                        stringResource(R.string.patcher_patched_without_warnings)
-                    }
-                },
-                tone = SemanticTone.Neutral,
-                icon = if (warned) MaterialSymbols.Rounded.Info else MaterialSymbols.Rounded.Article.autoMirrored,
-                action = NoticeAction(stringResource(R.string.patcher_report_title), onReportClick)
             )
             ResultNotice(
                 text = (installState as? InstallState.Error)?.message,
@@ -311,6 +300,9 @@ fun PatchingSuccess(
 /**
  * Patching failed screen. It names the failure where the success screen names the install, so a
  * run reads the same whichever way it ends.
+ *
+ * @param warningCount See [PatchingSuccess]. The error names what failed, while what led up to it
+ *   is in the log of the run.
  */
 @Composable
 fun PatchingFailed(
@@ -319,13 +311,16 @@ fun PatchingFailed(
     failedPatch: String?,
     onHomeClick: () -> Unit,
     onErrorClick: () -> Unit,
-    onReportClick: (() -> Unit)? = null,
+    warningCount: Int? = null,
+    onReportClick: () -> Unit = {},
     onChangePatchesClick: (() -> Unit)? = null,
     onGamesClick: (() -> Unit)? = null
 ) {
     ResultScreen(
         status = PatchingFailedStatus,
         summary = summary,
+        warningCount = warningCount,
+        onReportClick = onReportClick,
         notices = {
             // The notice opens the whole error, so a long one is only cut short here. Shown even
             // without a message, as the error dialog still has the diagnostics to offer
@@ -338,13 +333,6 @@ fun PatchingFailed(
                 icon = MaterialSymbols.Rounded.Error,
                 maxLines = ERROR_NOTICE_LINES,
                 action = NoticeAction(stringResource(R.string.patcher_error_details), onErrorClick)
-            )
-            // The error names what failed, while what led up to it is in the log of the run
-            ResultNotice(
-                text = stringResource(R.string.patcher_report_title).takeIf { onReportClick != null },
-                tone = SemanticTone.Neutral,
-                icon = MaterialSymbols.Rounded.Article.autoMirrored,
-                onClick = onReportClick
             )
         },
         // A run is often failed by one patch, and going back to the selection drops it without
@@ -379,6 +367,8 @@ fun PatchingFailed(
 private fun ResultScreen(
     status: ResultStatus,
     summary: PatchedAppSummary,
+    warningCount: Int?,
+    onReportClick: () -> Unit,
     notices: @Composable ColumnScope.() -> Unit,
     actions: (@Composable () -> Unit)?,
     bottomBar: @Composable ColumnScope.(horizontalPadding: Dp) -> Unit
@@ -395,7 +385,7 @@ private fun ResultScreen(
         windowSize = windowSize,
         header = { ResultHeader(status, summary, windowSize, condensed) },
         details = {
-            ResultSummary(summary.version, summary.patchCount, summary.sources)
+            ResultSummary(summary, warningCount, onReportClick)
             notices()
         },
         actions = actions,
@@ -680,11 +670,16 @@ private fun ResultIcon(status: ResultStatus, app: PatchedAppSummary, iconSize: D
     }
 }
 
-/** Version, patch count and sources of what was patched, one labeled row each. */
+/**
+ * Version, patch count and sources of what was patched, one labeled row each, closed by the row
+ * that opens the report of the run and counts its warnings.
+ *
+ * @param warningCount Null for a run whose log is gone, which has no report to open.
+ */
 @Composable
-private fun ResultSummary(version: String?, patchCount: Int, sources: List<PatchSourceRef>) {
+private fun ResultSummary(summary: PatchedAppSummary, warningCount: Int?, onReportClick: () -> Unit) {
     InfoPanel {
-        version?.let {
+        summary.version?.let {
             InfoRow(
                 icon = MaterialSymbols.Rounded.Update,
                 label = stringResource(R.string.version),
@@ -695,14 +690,27 @@ private fun ResultSummary(version: String?, patchCount: Int, sources: List<Patch
         InfoRow(
             icon = MaterialSymbols.Rounded.Done_all,
             label = stringResource(R.string.patches),
-            value = pluralStringResource(R.plurals.patch_count, patchCount, patchCount.toString())
+            value = pluralStringResource(R.plurals.patch_count, summary.patchCount, summary.patchCount.toString())
         )
-        if (sources.isNotEmpty()) {
+        if (summary.sources.isNotEmpty()) {
             SettingsDivider()
             InfoRow(
                 icon = MaterialSymbols.Rounded.Folder_code,
                 label = stringResource(R.string.patcher_field_source),
-                value = sources.joinToString(", ") { listOfNotNull(it.name, it.version).joinToString(" ") }
+                value = summary.sources.joinToString(", ") { listOfNotNull(it.name, it.version).joinToString(" ") }
+            )
+        }
+        warningCount?.let { count ->
+            SettingsDivider()
+            InfoRow(
+                icon = MaterialSymbols.Rounded.Article.autoMirrored,
+                label = stringResource(R.string.patcher_report_title),
+                value = if (count > 0) {
+                    pluralStringResource(R.plurals.patcher_warning_count, count, count.toString())
+                } else {
+                    stringResource(R.string.patcher_report_no_warnings)
+                },
+                onClick = onReportClick
             )
         }
     }
@@ -717,8 +725,7 @@ private fun ResultNotice(
     icon: ImageVector,
     maxLines: Int = Int.MAX_VALUE,
     overflowAction: NoticeAction? = null,
-    action: NoticeAction? = null,
-    onClick: (() -> Unit)? = null
+    action: NoticeAction? = null
 ) {
     AnimatedVisibility(
         visible = text != null,
@@ -735,8 +742,7 @@ private fun ResultNotice(
             icon = icon,
             maxLines = maxLines,
             overflowAction = overflowAction,
-            action = action,
-            onClick = onClick
+            action = action
         )
     }
 }

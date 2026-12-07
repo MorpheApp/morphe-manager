@@ -11,8 +11,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -70,64 +68,64 @@ fun DialogHostScope.PatchRunReportDialog(
             )
         }
     ) {
-        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-            val warningsMaxHeight = maxHeight * WarningsMaxHeightFraction
-            Column(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
-            ) {
-                if (report.warnings.isNotEmpty()) {
-                    FoldingSectionCard(
-                        title = stringResource(R.string.patcher_report_warnings),
-                        icon = MaterialSymbols.Rounded.Warning,
-                        expandedState = warningsExpanded,
-                        modifier = Modifier.aboveFoldingFill(this, logExpanded, warningsMaxHeight),
-                        trailing = {
-                            StatusBadge(
-                                text = report.warnings.size.toString(),
-                                tone = SemanticTone.Warning
-                            )
-                        }
+        FoldingCardStack(
+            fillExpanded = logExpanded,
+            upperShare = WarningsMaxHeightFraction,
+            modifier = Modifier.fillMaxSize()
+        ) {
+            if (report.warnings.isNotEmpty()) {
+                FoldingSectionCard(
+                    title = stringResource(R.string.patcher_report_warnings),
+                    icon = MaterialSymbols.Rounded.Warning,
+                    expandedState = warningsExpanded,
+                    trailing = {
+                        StatusBadge(
+                            text = report.warnings.size.toString(),
+                            tone = SemanticTone.Warning
+                        )
+                    }
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .verticalScrollFade(warningsScrollState)
+                            .verticalScroll(warningsScrollState)
+                            .padding(vertical = PatcherCardMargin)
                     ) {
-                        Column(
-                            modifier = Modifier
-                                .verticalScrollFade(warningsScrollState)
-                                .verticalScroll(warningsScrollState)
-                                .padding(horizontal = Defaults.SpaceLarge, vertical = Defaults.SpaceSmall),
-                            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
-                        ) {
-                            report.warnings.forEach { warning ->
-                                Text(
-                                    text = warning,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = dialogSecondaryTextColor()
-                                )
-                            }
+                        val lastNumber = report.warnings.size.toString()
+                        report.warnings.forEachIndexed { index, warning ->
+                            LogLine(
+                                badge = (index + 1).toString(),
+                                message = warning,
+                                widestBadge = lastNumber
+                            )
                         }
                     }
                 }
+            }
 
-                FoldingSectionCard(
-                    title = stringResource(R.string.logs),
-                    icon = MaterialSymbols.Rounded.Article.autoMirrored,
-                    expandedState = logExpanded,
-                    modifier = Modifier.foldingFill(this, logExpanded),
-                    foldable = report.warnings.isNotEmpty()
-                ) {
-                    Box(modifier = Modifier.fillMaxSize()) {
-                        LazyColumn(
-                            state = logListState,
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .verticalScrollFade(logListState),
-                            contentPadding = PaddingValues(vertical = PatcherCardMargin)
-                        ) {
-                            items(count = logItems.size) { index ->
-                                LogItemContent(logItems[index])
-                            }
+            FoldingSectionCard(
+                title = stringResource(R.string.logs),
+                icon = MaterialSymbols.Rounded.Article.autoMirrored,
+                expandedState = logExpanded,
+                foldable = report.warnings.isNotEmpty()
+            ) {
+                Box(modifier = Modifier.fillMaxSize()) {
+                    LazyColumn(
+                        state = logListState,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .verticalScrollFade(logListState),
+                        contentPadding = PaddingValues(vertical = PatcherCardMargin)
+                    ) {
+                        items(count = logItems.size) { index ->
+                            LogItemContent(logItems[index])
                         }
-                        ListScrollbar(listState = logListState)
                     }
+                    // Clear of the card's rounded corner, which the track would run into
+                    ListScrollbar(
+                        listState = logListState,
+                        modifier = Modifier.padding(bottom = Defaults.SpaceSmall)
+                    )
                 }
             }
         }

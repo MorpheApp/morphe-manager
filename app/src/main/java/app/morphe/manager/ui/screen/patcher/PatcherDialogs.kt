@@ -429,59 +429,55 @@ fun DialogHostScope.PatcherErrorDialog(
             )
         }
     ) {
-        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-            val diagnosticsMaxHeight = maxHeight * DiagnosticsMaxHeightFraction
-            Column(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
+        FoldingCardStack(
+            fillExpanded = errorExpanded,
+            upperShare = DiagnosticsMaxHeightFraction,
+            modifier = Modifier.fillMaxSize()
+        ) {
+            // Held to part of the room and scrolled within it while the log is open, so a
+            // large font cannot leave the log, which is what the dialog is opened for, a line
+            // or two under it
+            FoldingSectionCard(
+                title = stringResource(R.string.patcher_error_dialog_diagnostics),
+                icon = MaterialSymbols.Rounded.Info,
+                expandedState = diagnosticsExpanded
             ) {
-                // Held to part of the room and scrolled within it while the log is open, so a
-                // large font cannot leave the log, which is what the dialog is opened for, a line
-                // or two under it
-                FoldingSectionCard(
-                    title = stringResource(R.string.patcher_error_dialog_diagnostics),
-                    icon = MaterialSymbols.Rounded.Info,
-                    expandedState = diagnosticsExpanded,
-                    modifier = Modifier.aboveFoldingFill(this, errorExpanded, diagnosticsMaxHeight)
+                Box(
+                    modifier = Modifier
+                        .verticalScrollFade(diagnosticsScrollState)
+                        .verticalScroll(diagnosticsScrollState)
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .verticalScrollFade(diagnosticsScrollState)
-                            .verticalScroll(diagnosticsScrollState)
-                    ) {
-                        DiagnosticsContent(diagnostics)
-                    }
+                    DiagnosticsContent(diagnostics)
                 }
+            }
 
-                // Error log card
-                FoldingSectionCard(
-                    title = stringResource(R.string.patcher_error_log),
-                    icon = MaterialSymbols.Rounded.Bug_report,
-                    expandedState = errorExpanded,
-                    modifier = Modifier.foldingFill(this, errorExpanded),
-                    trailing = {
-                        StatusBadge(
-                            text = stringResource(R.string.patcher_error_technical),
-                            tone = SemanticTone.Error
-                        )
-                    },
-                    wrapTrailing = true
+            // Error log card
+            FoldingSectionCard(
+                title = stringResource(R.string.patcher_error_log),
+                icon = MaterialSymbols.Rounded.Bug_report,
+                expandedState = errorExpanded,
+                trailing = {
+                    StatusBadge(
+                        text = stringResource(R.string.patcher_error_technical),
+                        tone = SemanticTone.Error
+                    )
+                },
+                wrapTrailing = true
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScrollFade(errorScrollState)
+                        .verticalScroll(errorScrollState)
+                        .padding(horizontal = Defaults.SpaceLarge, vertical = Defaults.SpaceExtraSmall),
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .verticalScrollFade(errorScrollState)
-                            .verticalScroll(errorScrollState)
-                            .padding(horizontal = Defaults.SpaceLarge, vertical = Defaults.SpaceExtraSmall),
-                    ) {
-                        Text(
-                            text = errorMessage,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontFamily = FontFamily.Monospace,
-                            lineHeight = 16.sp
-                        )
-                    }
+                    Text(
+                        text = errorMessage,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontFamily = FontFamily.Monospace,
+                        lineHeight = 16.sp
+                    )
                 }
             }
         }

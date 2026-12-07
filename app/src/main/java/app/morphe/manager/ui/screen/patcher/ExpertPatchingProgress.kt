@@ -22,11 +22,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -1095,36 +1097,74 @@ private fun BannerFieldCell(
 @Composable
 private fun LogEntryRow(level: LogLevel, message: String) {
     val colors = logLevelColors(level)
+    LogLine(
+        badge = level.logBadge,
+        message = message,
+        textColor = colors.text,
+        badgeBackground = colors.badgeBg,
+        rowBackground = colors.rowBg
+    )
+}
 
+/**
+ * A line of a log under the mark heading it: its level in the log itself, or its place among
+ * lines listed on their own.
+ *
+ * @param widestBadge The widest mark of the list the line belongs to, which every mark of it is
+ *   as wide as, so the messages start on one line under marks of different lengths.
+ */
+@Composable
+internal fun LogLine(
+    badge: String,
+    message: String,
+    widestBadge: String = badge,
+    textColor: Color = MaterialTheme.colorScheme.onSurface,
+    badgeBackground: Color = neutralVeil(),
+    rowBackground: Color = Color.Unspecified
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .then(if (colors.rowBg != Color.Unspecified) Modifier.background(colors.rowBg) else Modifier)
+            .then(if (rowBackground != Color.Unspecified) Modifier.background(rowBackground) else Modifier)
             .padding(horizontal = PatcherCardPadding, vertical = PatcherCardMargin),
         horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
         verticalAlignment = Alignment.Top
     ) {
-        Surface(shape = RoundedCornerShape(Defaults.CornerExtraSmall), color = colors.badgeBg) {
-            Text(
-                text = level.logBadge,
-                style = MaterialTheme.typography.labelSmall,
-                fontFamily = FontFamily.Monospace,
-                fontWeight = FontWeight.Bold,
-                color = colors.text,
+        Surface(shape = RoundedCornerShape(Defaults.CornerExtraSmall), color = badgeBackground) {
+            Box(
                 modifier = Modifier.padding(horizontal = Defaults.SpaceExtraSmall, vertical = 2.dp),
-                fontSize = 10.sp
-            )
+                contentAlignment = Alignment.Center
+            ) {
+                // Neither drawn nor read out, only there to hold the mark as wide as the widest
+                if (widestBadge != badge) {
+                    LogBadgeText(widestBadge, textColor, Modifier.alpha(0f).clearAndSetSemantics { })
+                }
+                LogBadgeText(badge, textColor)
+            }
         }
 
         Text(
             text = message,
             style = MaterialTheme.typography.bodySmall,
             fontFamily = FontFamily.Monospace,
-            color = colors.text.copy(alpha = 0.85f),
+            color = textColor.copy(alpha = 0.85f),
             lineHeight = 17.sp,
             fontSize = 12.sp
         )
     }
+}
+
+@Composable
+private fun LogBadgeText(text: String, color: Color, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        modifier = modifier,
+        style = MaterialTheme.typography.labelSmall,
+        fontFamily = FontFamily.Monospace,
+        fontWeight = FontWeight.Bold,
+        color = color,
+        fontSize = 10.sp
+    )
 }
 
 private data class LogEntryColors(val rowBg: Color, val badgeBg: Color, val text: Color)

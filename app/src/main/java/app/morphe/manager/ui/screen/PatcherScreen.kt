@@ -514,7 +514,8 @@ private fun PatcherScreenContent(
                         failedPatch = patcherViewModel.patchRun.failedPatch,
                         onHomeClick = onBackClick,
                         onErrorClick = { shownFailure = PatcherFailure.PATCHING },
-                        onReportClick = { showReport = true }.takeIf { runReport != null },
+                        warningCount = runReport?.warnings?.size,
+                        onReportClick = { showReport = true },
                         // Simple mode keeps no selection of its own to return to
                         onChangePatchesClick = onChangePatches.takeIf { useExpertMode },
                         onGamesClick = onOpenGames
