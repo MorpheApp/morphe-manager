@@ -15,6 +15,7 @@ import app.morphe.manager.data.room.apps.installed.trackingKey
 import app.morphe.manager.domain.apk.ApkSignatureCheck
 import app.morphe.manager.domain.apk.LocalApkSources
 import app.morphe.manager.domain.apk.apkSignatureCheck
+import app.morphe.manager.domain.bundles.AppPatchUpdateChecker
 import app.morphe.manager.domain.bundles.AppVersionCatalog
 import app.morphe.manager.domain.bundles.BundledAppTarget
 import app.morphe.manager.domain.bundles.forBuild
@@ -45,7 +46,6 @@ import app.morphe.manager.util.Options
 import app.morphe.manager.util.PM
 import app.morphe.manager.util.PatchSelection
 import app.morphe.manager.util.PatchSelectionUtils.applyAvailability
-import app.morphe.manager.util.bundleVersions
 import app.morphe.manager.util.validateOptionPaths
 import app.morphe.manager.util.withoutFailingPaths
 import app.morphe.patcher.patch.ApkArchitecture
@@ -108,7 +108,8 @@ class BatchPlanResolver(
     private val localApkSources: LocalApkSources,
     private val installerManager: InstallerManager,
     private val rootInstaller: RootInstaller,
-    private val pm: PM
+    private val pm: PM,
+    private val appPatchUpdates: AppPatchUpdateChecker
 ) {
     /** Resolves every package in parallel and returns the items in the requested order. */
     suspend fun resolve(targets: List<BatchTarget>): List<BatchPatchItem> = coroutineScope {
@@ -215,8 +216,8 @@ class BatchPlanResolver(
     }
 
     /**
-     * Installs whose patches have moved on since they were last built: any bundle an install was
-     * patched with now reports a different version than the one recorded at patch time.
+     * Installs whose patches have moved on since they were last built, as [AppPatchUpdateChecker]
+     * judges it, so the list holds the apps the home screen marks and none the user turned down.
      *
      * Every install is answered for separately, so an app kept in several cloned copies has each
      * of them rebuilt rather than only whichever copy the app's package name resolves to.
@@ -227,16 +228,14 @@ class BatchPlanResolver(
     suspend fun findOutdatedTargets(): List<BatchTarget> = withContext(Dispatchers.IO) {
         // Scoped to the sources planning will actually use. A disabled or blocked source moving
         // on is not a reason to re-patch, and the plan would only report No patches anyway
-        val currentVersions = patchBundleRepository.enabledBundlesInfoFlow.first()
-            .mapValues { (_, info) -> info.version }
-        if (currentVersions.isEmpty()) return@withContext emptyList()
+        val enabledUids = patchBundleRepository.enabledBundlesInfoFlow.first().keys
+        if (enabledUids.isEmpty()) return@withContext emptyList()
 
-        installedAppRepository.getAll().first()
+        val installedApps = installedAppRepository.getAll().first()
+        val updates = appPatchUpdates.offered(installedApps)
+        installedApps
             .filter { installed ->
-                installed.bundleVersions.any { (uid, storedVersion) ->
-                    val currentVersion = currentVersions[uid] ?: return@any false
-                    storedVersion != null && storedVersion != currentVersion
-                }
+                updates[installed.currentPackageName].orEmpty().any { it.bundleUid in enabledUids }
             }
             .map { installed ->
                 BatchTarget(

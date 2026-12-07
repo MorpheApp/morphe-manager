@@ -17,7 +17,6 @@ import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.domain.apk.*
 import app.morphe.manager.domain.bundles.*
-import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.asRemoteOrNull
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.avatarUrls
 import app.morphe.manager.domain.installer.RootInstaller
 import app.morphe.manager.domain.manager.*
@@ -41,34 +40,15 @@ internal fun <K, V> changedMapKeys(previous: Map<K, V>, current: Map<K, V>): Set
     (previous.keys + current.keys).filterTo(mutableSetOf()) { previous[it] != current[it] }
 
 /**
- * The patch update waiting for an installed app: the source carrying it, the version the app
- * was patched with and the one the source is at now.
- */
-data class AppPatchUpdate(
-    val bundleUid: Int,
-    val patchedWithVersion: String?,
-    val availableVersion: String
-) {
-    /** The source and the version it is at, which an ignored update is remembered by. */
-    val release: String get() = "$bundleUid:$availableVersion"
-}
-
-/**
  * The notes "What's new" reads for an install: the remote sources it was patched from, and the
- * [update] one of them carries for it, if any.
+ * [updates] they carry for it, if any.
  *
- * @param bundleUids The source of the [update] first, the rest as the user keeps the sources.
+ * @param bundleUids The sources of the [updates] first, each group as the user keeps the sources.
  */
 data class AppChangelog(
     val app: InstalledApp,
     val bundleUids: List<Int>,
-    val update: AppPatchUpdate?
-)
-
-/** Patch updates split by whether the user turned down the release each one brings. */
-private data class PatchUpdates(
-    val offered: Map<String, AppPatchUpdate>,
-    val ignored: Map<String, AppPatchUpdate>
+    val updates: List<AppPatchUpdate>
 )
 
 /**
@@ -147,35 +127,35 @@ class HomeApps(
     private val appDataResolver: AppDataResolver,
     versionCatalog: AppVersionCatalog,
     private val localApkSources: LocalApkSources,
-    private val rootInstaller: RootInstaller
+    private val rootInstaller: RootInstaller,
+    private val appPatchUpdates: AppPatchUpdateChecker
 ) {
-    // Updates available for installed apps, null until the first check lands
-    private val _appUpdatesAvailable = MutableStateFlow<Map<String, AppPatchUpdate>?>(null)
+    // Updates available for installed apps, one for each source that moved on since the app was
+    // patched, null until the first check lands
+    private val _appUpdatesAvailable = MutableStateFlow<Map<String, List<AppPatchUpdate>>?>(null)
 
     // Split in one pass, so the offered and the ignored updates always come from the same check
     private val patchUpdates: StateFlow<PatchUpdates?> = combine(
         _appUpdatesAvailable,
         homeAppButtonPrefs.ignoredPatchReleases
     ) { updates, ignoredReleases ->
-        updates?.toList()
-            ?.partition { (packageName, update) -> ignoredReleases[packageName] != update.release }
-            ?.let { (offered, ignored) -> PatchUpdates(offered.toMap(), ignored.toMap()) }
+        updates?.let { splitPatchUpdates(it, ignoredReleases) }
     }.stateIn(scope, SharingStarted.Eagerly, null)
 
     /** Updates still offered for installed apps, null until the first check lands. */
-    val appUpdatesAvailable: StateFlow<Map<String, AppPatchUpdate>?> = patchUpdates
+    val appUpdatesAvailable: StateFlow<Map<String, List<AppPatchUpdate>>?> = patchUpdates
         .map { it?.offered }
         .stateIn(scope, SharingStarted.Eagerly, null)
 
-    /** Updates the user turned down, kept until their source brings a newer release. */
-    val ignoredAppUpdates: StateFlow<Map<String, AppPatchUpdate>> = patchUpdates
+    /** Updates the user turned down, each kept until its source brings a newer release. */
+    val ignoredAppUpdates: StateFlow<Map<String, List<AppPatchUpdate>>> = patchUpdates
         .map { it?.ignored.orEmpty() }
         .stateIn(scope, SharingStarted.Eagerly, emptyMap())
 
     /**
      * What "What's new" reads for each install, keyed by its current package name. Only a remote
-     * source has a changelog, and the one carrying the app's pending update leads the rest, which
-     * keep the order the user keeps the sources in.
+     * source has a changelog, and the ones carrying the app's pending updates lead the rest, both
+     * in the order the user keeps the sources in.
      */
     val appChangelogs: StateFlow<Map<String, AppChangelog>> = combine(
         installedAppRepository.getAll(),
@@ -187,9 +167,10 @@ class HomeApps(
         apps.mapNotNull { app ->
             val appUids = patchedFrom[app.currentPackageName].orEmpty()
             val uids = remoteUids.filter { it in appUids }.ifEmpty { return@mapNotNull null }
-            val update = updates?.get(app.currentPackageName)?.takeIf { it.bundleUid in uids }
-            val ordered = if (update != null) listOf(update.bundleUid) + (uids - update.bundleUid) else uids
-            app.currentPackageName to AppChangelog(app, ordered, update)
+            val appUpdates = updates?.get(app.currentPackageName).orEmpty().filter { it.bundleUid in uids }
+            val updatedUids = appUpdates.mapTo(HashSet()) { it.bundleUid }
+            // The sort is stable, so each group stays as the user keeps the sources
+            app.currentPackageName to AppChangelog(app, uids.sortedBy { it !in updatedUids }, appUpdates)
         }.toMap()
     }.stateIn(scope, SharingStarted.Eagerly, emptyMap())
 
@@ -443,15 +424,14 @@ class HomeApps(
         homeAppButtonPrefs.stopIgnoringVersion(packageName)
 
     /**
-     * Stops offering [update] for [packageName], leaving the next release of its source to be
-     * offered as usual.
+     * Stops offering [updates] for [packageName] on top of the ones turned down for it already,
+     * leaving the next release of each source to be offered as usual.
      */
-    fun ignorePatchUpdate(packageName: String, update: AppPatchUpdate) =
-        homeAppButtonPrefs.ignorePatchRelease(packageName, update.release)
+    fun ignorePatchUpdates(packageName: String, updates: List<AppPatchUpdate>) =
+        appPatchUpdates.ignore(packageName, updates, ignored = ignoredAppUpdates.value[packageName].orEmpty())
 
-    /** Undoes [ignorePatchUpdate], so the update waiting for [packageName] is offered again. */
-    fun stopIgnoringPatchUpdate(packageName: String) =
-        homeAppButtonPrefs.stopIgnoringPatchRelease(packageName)
+    /** Undoes [ignorePatchUpdates], so every update waiting for [packageName] is offered again. */
+    fun stopIgnoringPatchUpdate(packageName: String) = appPatchUpdates.stopIgnoring(packageName)
 
     private val homeCardCache = HomeCardCache(filesystem.homeCardCacheDir.resolve("cards.json"))
 
@@ -467,7 +447,7 @@ class HomeApps(
         val bundle: HomeBundleState,
         val prefs: HomePrefs,
         val installedApps: List<InstalledApp>,
-        val updates: Map<String, AppPatchUpdate>?,
+        val updates: Map<String, List<AppPatchUpdate>>?,
         val trackedSnapshots: Map<String, TrackedSnapshotEntry>
     )
 
@@ -988,106 +968,22 @@ class HomeApps(
                 }
                 .conflate() // drop intermediate emissions, process only the latest
                 .collect { (installedApps, _, _) ->
-                    checkInstalledAppsForUpdates(installedApps)
+                    _appUpdatesAvailable.value = appPatchUpdates.check(installedApps)
                 }
         }
     }
 
     /**
-     * Check for bundle updates for installed apps.
-     *
-     * Iterates all active bundles. For each [RemotePatchBundle], if a changelog is
-     * available and uses conventional-changelog scopes, only apps with explicit
-     * changes in newer entries receive an update badge.
-     *
-     * Falls back to showing the badge when changelog is unavailable or the app
-     * name cannot be resolved.
-     */
-    private suspend fun checkInstalledAppsForUpdates(
-        installedApps: List<InstalledApp>,
-    ) = withContext(Dispatchers.IO) {
-        val sources = patchBundleRepository.sources.first()
-        if (sources.isEmpty()) {
-            _appUpdatesAvailable.value = emptyMap()
-            return@withContext
-        }
-
-        val currentVersionByUid: Map<Int, String?> = sources.associate { it.uid to it.version }
-
-        val storedVersionsByApp = installedApps.associateWith { it.bundleVersions }
-
-        // A changelog only refines the badge of an app whose bundle is newer than the one it was
-        // patched with, so no other bundle's changelog is worth downloading
-        val outdatedUids = outdatedBundleUids(storedVersionsByApp.values, currentVersionByUid)
-        if (outdatedUids.isEmpty()) {
-            _appUpdatesAvailable.value = emptyMap()
-            return@withContext
-        }
-
-        // Remote bundles with an outdated app whose changelog can be read, tried once each up front
-        // so a failing one is not retried for every app. runCatching per bundle so a network failure
-        // in one doesn't block others
-        val readableByUid: Map<Int, RemotePatchBundle> = sources
-            .filter { it.uid in outdatedUids }
-            .mapNotNull { it.asRemoteOrNull }
-            .filter { runCatching { it.fetchChangelogEntries() }.isSuccess }
-            .associateBy { it.uid }
-
-        // Third-party authors rarely scope their commits, which would hide a single-app bundle's updates
-        val bundlesInfo = patchBundleRepository.allBundlesInfoFlow.first()
-        val soleApps = soleAppByUid(bundlesInfo)
-        val appMetadata = patchBundleRepository.allAppMetadata.value
-
-        val updates = mutableMapOf<String, AppPatchUpdate>()
-
-        installedApps.forEach { app ->
-            val storedVersions = storedVersionsByApp.getValue(app)
-            val appNames = resolveChangelogNames(app.originalPackageName)
-
-            // Take the first bundle used for this app that has been updated
-            val update = storedVersions.firstNotNullOfOrNull { (bundleUid, storedVersion) ->
-                val currentVersion = currentVersionByUid[bundleUid] ?: return@firstNotNullOfOrNull null
-                if (!isNewerVersion(storedVersion, currentVersion)) return@firstNotNullOfOrNull null
-
-                // Bundle is newer - refine with changelog if available.
-                // No changelog → show badge (network error or local bundle).
-                // No resolvable app name → show badge (can't match scopes).
-                // Bundle lists only this app → show badge (every change is for it).
-                // Known name, nothing in the changelog for the app → no badge.
-                val unscoped = AppPatchUpdate(bundleUid, storedVersion, currentVersion)
-                if (soleApps[bundleUid] == app.originalPackageName) return@firstNotNullOfOrNull unscoped
-                val source = readableByUid[bundleUid] ?: return@firstNotNullOfOrNull unscoped
-                if (appNames.isEmpty()) return@firstNotNullOfOrNull unscoped
-                // The same releases the update's changelog lists, so the badge never promises
-                // changes the dialog does not show, nor misses ones it does
-                val entries = runCatching { source.fetchChangelogSince(storedVersion) }.getOrNull()
-                    ?: return@firstNotNullOfOrNull unscoped
-
-                unscoped.takeIf {
-                    ChangelogParser.hasChangesFor(
-                        entries = entries,
-                        installedVersion = storedVersion,
-                        subject = changelogSubject(app, bundleUid, appNames, bundlesInfo, appMetadata),
-                    )
-                }
-            }
-
-            update?.let { updates[app.currentPackageName] = it }
-        }
-
-        _appUpdatesAvailable.value = updates
-    }
-
-    /**
-     * The changelog dialog for [changelog], with the notes of each of its sources. A pending update
-     * is read from the version the app was patched with, any other source from its current release.
+     * The changelog dialog for [changelog], with the notes of each of its sources. A source with a
+     * pending update is read from the version the app was patched with, any other from its current
+     * release.
      */
     suspend fun changelogRequest(changelog: AppChangelog): AppChangelogRequest = withContext(Dispatchers.IO) {
         val app = changelog.app
-        val update = changelog.update
+        val patchedWith = changelog.updates.associate { it.bundleUid to it.patchedWithVersion }
         // Read once for every source, as the names take a trip to the package manager
         val bundlesInfo = patchBundleRepository.allBundlesInfoFlow.first()
-        val appNames = resolveChangelogNames(app.originalPackageName)
+        val appNames = appPatchUpdates.changelogNames(app.originalPackageName)
         AppChangelogRequest(
             packageName = app.currentPackageName,
             storePackageName = app.originalPackageName,
@@ -1096,78 +992,10 @@ class HomeApps(
             sources = changelog.bundleUids.map { bundleUid ->
                 BundleChangelogRequest(
                     bundleUid = bundleUid,
-                    sinceVersion = update?.takeIf { it.bundleUid == bundleUid }?.patchedWithVersion,
-                    subject = changelogSubject(app, bundleUid, appNames, bundlesInfo)
+                    sinceVersion = patchedWith[bundleUid],
+                    subject = appPatchUpdates.changelogSubject(app, bundleUid, appNames, bundlesInfo)
                 )
             }
         )
     }
-
-    /**
-     * What picks [app]'s changes out of the changelog of the [bundleUid] source, the same the
-     * update badge is judged by. Null when the whole changelog is the app's: the source lists only
-     * this app, or no name of it is known to match scopes against.
-     */
-    private fun changelogSubject(
-        app: InstalledApp,
-        bundleUid: Int,
-        appNames: Set<String>,
-        bundlesInfo: Map<Int, PatchBundleInfo.Global>
-    ): ChangelogSubject? {
-        if (bundlesInfo[bundleUid]?.listedApps?.singleOrNull() == app.originalPackageName) return null
-        if (appNames.isEmpty()) return null
-        return changelogSubject(app, bundleUid, appNames, bundlesInfo, patchBundleRepository.allAppMetadata.value)
-    }
-
-    private fun changelogSubject(
-        app: InstalledApp,
-        bundleUid: Int,
-        appNames: Set<String>,
-        bundlesInfo: Map<Int, PatchBundleInfo>,
-        appMetadata: Map<String, BundleAppMetadata>
-    ) = ChangelogSubject(
-        appNames = appNames,
-        patchNames = app.selectionPayload?.bundles
-            ?.find { it.bundleUid == bundleUid }?.patches.orEmpty().toSet(),
-        packageName = app.originalPackageName,
-        otherAppNames = bundlesInfo[bundleUid]?.listedApps.orEmpty()
-            .minus(app.originalPackageName)
-            .mapNotNullTo(mutableSetOf()) { appMetadata[it]?.displayName }
-    )
-
-    /**
-     * Resolves candidate changelog scope names for [packageName].
-     *
-     * Returns the union of:
-     *  1. Bundle Compatibility declaration displayName (canonical, not localized,
-     *     controlled by the same author who writes the changelog scopes).
-     *     Falls back to [KnownApps.fallbackName] inside [BundleAppMetadata.buildFrom].
-     *  2. System PM label (localized, may differ per user locale).
-     *
-     * Matching against any candidate is enough. This handles the common case where
-     * the PM label is localized ("Шахи") while the changelog scope uses the
-     * canonical English name ("Chess.com"), and also tolerates author drift when
-     * the bundle displayName and the changelog scope diverge slightly.
-     */
-    private fun resolveChangelogNames(packageName: String): Set<String> {
-        val names = mutableSetOf<String>()
-        patchBundleRepository.appMetadata.value[packageName]?.displayName?.let { names += it }
-        pm.getPackageInfo(packageName)?.let { with(pm) { it.label() } }?.let { names += it }
-        return names
-    }
 }
-
-/** Uids of the bundles that are newer than the version at least one of [storedVersions] was patched with. */
-internal fun outdatedBundleUids(
-    storedVersions: Collection<Map<Int, String?>>,
-    currentVersionByUid: Map<Int, String?>
-): Set<Int> = storedVersions.flatMapTo(mutableSetOf()) { versions ->
-    versions.filter { (uid, storedVersion) ->
-        val currentVersion = currentVersionByUid[uid] ?: return@filter false
-        isNewerVersion(storedVersion, currentVersion)
-    }.keys
-}
-
-/** The app each single-app bundle lists, by bundle uid. */
-internal fun soleAppByUid(bundles: Map<Int, PatchBundleInfo>): Map<Int, String> =
-    bundles.mapNotNull { (uid, info) -> info.listedApps.singleOrNull()?.let { uid to it } }.toMap()

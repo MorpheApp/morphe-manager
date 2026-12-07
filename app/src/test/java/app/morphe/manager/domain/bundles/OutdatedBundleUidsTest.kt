@@ -3,7 +3,7 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.ui.viewmodel
+package app.morphe.manager.domain.bundles
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

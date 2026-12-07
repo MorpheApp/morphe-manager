@@ -454,7 +454,7 @@ fun BatchPatcherScreen(
     val appChangelogs by homeApps.appChangelogs.collectAsStateWithLifecycle()
     // Keyed the way queued items are, which tells a clone apart from the app it was made from
     val updateChangelogs = remember(appChangelogs) {
-        appChangelogs.values.filter { it.update != null }.associateBy { it.app.trackingKey }
+        appChangelogs.values.filter { it.updates.isNotEmpty() }.associateBy { it.app.trackingKey }
     }
     var changelogRequest by remember { mutableStateOf<AppChangelogRequest?>(null) }
     val changelogSources by viewModel.sources.collectAsStateWithLifecycle()

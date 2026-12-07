@@ -135,8 +135,8 @@ fun DialogHostScope.InstalledAppInfoDialog(
 
     // Get update status from the shared HomeViewModel instance
     val appUpdates by homeViewModel.apps.appUpdatesAvailable.collectAsStateWithLifecycle()
-    val appUpdate = appUpdates?.get(packageName)
-    val hasUpdate = appUpdate != null
+    val pendingUpdates = appUpdates?.get(packageName)
+    val hasUpdate = pendingUpdates != null
     val ignoredAppUpdates by homeViewModel.apps.ignoredAppUpdates.collectAsStateWithLifecycle()
     // What the install itself is in speaks louder than what is pending for it, so a record in one
     // of those states is described by that rather than by the work waiting on it
@@ -172,8 +172,8 @@ fun DialogHostScope.InstalledAppInfoDialog(
     // banner comes back for whatever the sources bring next
     val onIgnoreVersion = versionBehind?.let { status ->
         { homeViewModel.apps.ignoreSupportedVersion(catalogPackageName, status.supportedVersion) }
-    } ?: appUpdate?.takeIf { patchUpdatePending }?.let { update ->
-        { homeViewModel.apps.ignorePatchUpdate(packageName, update) }
+    } ?: pendingUpdates?.takeIf { patchUpdatePending }?.let { updates ->
+        { homeViewModel.apps.ignorePatchUpdates(packageName, updates) }
     }
     // Offered only while the turned-down version is still the one on offer, since a newer one
     // brings the banner back on its own and leaves nothing to undo
@@ -220,7 +220,7 @@ fun DialogHostScope.InstalledAppInfoDialog(
         { scope.launch { changelogRequest.value = homeViewModel.apps.changelogRequest(changelog) } }
     }
     // The rebuild banner reads out the notes of the update it offers, so the info row leaves them to it
-    val updateChangelog = onShowChangelog?.takeIf { showsRebuildBanner && appChangelog.update != null }
+    val updateChangelog = onShowChangelog?.takeIf { showsRebuildBanner && appChangelog.updates.isNotEmpty() }
     val bundlesUsedSummary by viewModel.bundlesUsedSummary.collectAsStateWithLifecycle()
     val availablePatches by viewModel.availablePatches.collectAsStateWithLifecycle()
 
