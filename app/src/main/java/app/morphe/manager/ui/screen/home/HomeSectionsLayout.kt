@@ -337,7 +337,8 @@ internal fun MainAppsSection(
     HomeAppsSectionDialogs(
         state = state,
         apps = apps,
-        appActions = appActions
+        appActions = appActions,
+        searchQuery = searchQuery
     )
 
     fun HomeAppItem.matchesSearch(): Boolean =
@@ -720,7 +721,12 @@ internal fun MainAppsSection(
     val isFilterEmpty = isListEmpty && isFilterActive
     val isSearchEmpty = isListEmpty && !isFilterActive && searchQuery.isNotBlank()
     val showMoreAppsCard = apps.showMoreAppsCard && !isFilteringList && !state.isEditing
-    val openCommunityPatches = rememberOpenCommunityPatches(onNoticeNeeded = { state.showCommunityNotice = true })
+    // Opened on the search that found nothing. The card closing the whole list opens it as it
+    // is, since that card is only there while nothing is searched for
+    val openCommunityPatches = rememberOpenCommunityPatches(
+        search = searchQuery,
+        onNoticeNeeded = { state.showCommunityNotice = true }
+    )
 
     Box(
         modifier = modifier.fillMaxSize(),

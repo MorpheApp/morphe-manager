@@ -6,6 +6,7 @@
 package app.morphe.manager.util
 
 import app.morphe.manager.BuildConfig
+import java.net.URLEncoder
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 
@@ -71,6 +72,15 @@ const val MORPHE_WEBSITE_HOST = "morphe.software"
 const val MORPHE_WEBSITE_URL = "https://$MORPHE_WEBSITE_HOST"
 const val MORPHE_API_URL = "https://api.$MORPHE_WEBSITE_HOST"
 const val COMMUNITY_PATCHES_URL = "https://morphe-patches.software"
+
+/**
+ * [COMMUNITY_PATCHES_URL] opened on what it finds for [search], so an app looked for here does
+ * not have to be typed in again there. The whole list where [search] is blank.
+ */
+fun communityPatchesUrl(search: String = ""): String {
+    val query = search.trim().ifEmpty { return COMMUNITY_PATCHES_URL }
+    return "$COMMUNITY_PATCHES_URL/?search=${URLEncoder.encode(query, Charsets.UTF_8.name())}"
+}
 
 /** Sent on every request to [MORPHE_API_URL]. */
 const val MORPHE_USER_AGENT = "Morphe-Manager/${BuildConfig.VERSION_CODE}"
