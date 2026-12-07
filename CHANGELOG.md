@@ -1,3 +1,13 @@
+## [2.11.0-dev.5](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.4...v2.11.0-dev.5) (2026-12-07)
+
+### Features
+
+* Run a wave of color through the wordmark on touch ([19d60ad](https://github.com/MorpheApp/morphe-manager/commit/19d60ade251f5ad8bb34011e25aff3d311a671f3))
+
+### Bug Fixes
+
+* Keep round header buttons visible on light tinted panels ([09930ed](https://github.com/MorpheApp/morphe-manager/commit/09930edabdeeba281f5dbec86b0d8136db1b9212))
+
 ## [2.11.0-dev.4](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.3...v2.11.0-dev.4) (2026-12-07)
 
 ### Features
