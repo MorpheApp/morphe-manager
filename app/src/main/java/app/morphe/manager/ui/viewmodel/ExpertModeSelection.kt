@@ -49,7 +49,7 @@ class ExpertModeSelection(
     private var mutedSources by mutableStateOf<Set<Int>>(emptySet())
 
     /**
-     * How many sources the dialog is holding back, which is what the notice offering them counts.
+     * How many sources the dialog is holding back, which is what the button offering them counts.
      * Read off the two lists rather than off the stored set, because muting every source of an app
      * hides none of them.
      */

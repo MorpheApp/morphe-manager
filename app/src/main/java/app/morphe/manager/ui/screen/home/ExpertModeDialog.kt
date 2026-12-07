@@ -26,6 +26,8 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
@@ -157,7 +159,7 @@ fun DialogHostScope.ExpertModeDialog(
     warnOnMultipleBundles: Boolean = true,
     /** Whether a source receives pre-release patch versions, which its page warns about. */
     usesPrerelease: (bundleUid: Int) -> Boolean = { false },
-    /** Sources this app is being kept from, which the notice above the list offers back. */
+    /** Sources this app is being kept from, which the button closing the tab row offers back. */
     hiddenSourceCount: Int = 0,
     onShowHiddenSources: () -> Unit = {},
     selectionPanel: ExpertSelectionPanel? = null,
@@ -261,8 +263,9 @@ fun DialogHostScope.ExpertModeDialog(
         )
     }
 
-    // Layout mode is determined by total bundle count
-    val hasMultipleBundleLayout = allPatchesInfo.size > 1
+    // Tabs wherever the app has more sources than the one in view, the ones held back included,
+    // as their row is where those are offered back
+    val hasMultipleBundleLayout = allPatchesInfo.size > 1 || hiddenSourceCount > 0
     val pagerState = rememberPagerState { displayedBundles.size }
     val coroutineScope = rememberCoroutineScope()
 
@@ -332,7 +335,7 @@ fun DialogHostScope.ExpertModeDialog(
         onDismissRequest = onDismiss,
         accentColor = appColor,
         header = {
-            // Headed by the app, as its other dialogs are. A lone source takes the subtitle's
+            // Headed by the app, as its other dialogs are. An app's only source takes the subtitle's
             // second line rather than a row of its own, while several get their tabs below
             ListDialogHeader(
                 icon = { modifier ->
@@ -349,7 +352,7 @@ fun DialogHostScope.ExpertModeDialog(
                         phone = R.string.expert_mode_form_factor_mobile,
                         other = R.string.expert_mode_form_factor
                     ),
-                    allPatchesInfo.singleOrNull()?.first?.name
+                    headBundle?.name.takeIf { !hasMultipleBundleLayout }
                 ).joinToString("\n"),
                 search = search,
                 searchLabel = stringResource(R.string.expert_mode_search),
@@ -359,26 +362,35 @@ fun DialogHostScope.ExpertModeDialog(
                         // The open tab is marked by a fill of its own rather than a line under it, and
                         // the row fades out at an end it runs past, so there is plainly more to scroll to
                         val tabScroll = rememberScrollState()
-                        SecondaryScrollableTabRow(
-                            selectedTabIndex = currentIndex,
-                            modifier = Modifier
-                                .padding(top = Defaults.SpaceSmall)
-                                .horizontalScrollFade(tabScroll),
-                            scrollState = tabScroll,
-                            edgePadding = 0.dp,
-                            indicator = {},
-                            divider = {},
-                            containerColor = Color.Transparent
+                        Row(
+                            modifier = Modifier.padding(top = Defaults.SpaceSmall),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            displayedBundles.forEachIndexed { index, (bundle, patches) ->
-                                SourceTab(
-                                    source = sourcesByUid[bundle.uid],
-                                    name = bundle.name,
-                                    count = "${patches.count { it.second }}/${patches.size}",
-                                    universalOnly = patches.all { (patch, _) -> patch.isUniversal },
-                                    selected = currentIndex == index,
-                                    onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } }
-                                )
+                            SecondaryScrollableTabRow(
+                                selectedTabIndex = currentIndex,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .horizontalScrollFade(tabScroll),
+                                scrollState = tabScroll,
+                                edgePadding = 0.dp,
+                                indicator = {},
+                                divider = {},
+                                containerColor = Color.Transparent
+                            ) {
+                                displayedBundles.forEachIndexed { index, (bundle, patches) ->
+                                    SourceTab(
+                                        source = sourcesByUid[bundle.uid],
+                                        name = bundle.name,
+                                        count = "${patches.count { it.second }}/${patches.size}",
+                                        universalOnly = patches.all { (patch, _) -> patch.isUniversal },
+                                        selected = currentIndex == index,
+                                        onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } }
+                                    )
+                                }
+                            }
+                            // Outside the scrolling tabs, so it stays in reach however many there are
+                            if (hiddenSourceCount > 0) {
+                                HiddenSourcesButton(count = hiddenSourceCount, onClick = onShowHiddenSources)
                             }
                         }
                     }
@@ -472,29 +484,6 @@ fun DialogHostScope.ExpertModeDialog(
             onRetire = { retiredNotices.value += it }
         )
 
-        // Above every source's patches rather than inside one: what it counts is the sources that
-        // have no page here at all
-        val leadingRows: LazyListScope.() -> Unit = {
-            if (hiddenSourceCount > 0) {
-                item(key = "hidden-sources-notice") {
-                    Notice(
-                        text = pluralStringResource(
-                            R.plurals.expert_mode_hidden_sources_notice,
-                            hiddenSourceCount,
-                            hiddenSourceCount.toString()
-                        ),
-                        icon = MaterialSymbols.Rounded.Visibility_off,
-                        tone = SemanticTone.Neutral,
-                        density = NoticeDensity.Compact,
-                        onClick = onShowHiddenSources,
-                        modifier = Modifier
-                            .animatedListItem(this)
-                            .endsBlock()
-                    )
-                }
-            }
-        }
-
         val barInsets = LocalDialogBarInsets.current
         Box(
             modifier = Modifier
@@ -517,7 +506,6 @@ fun DialogHostScope.ExpertModeDialog(
                     sectionState = patchSections,
                     lockStateOf = lockStateOf,
                     patchActions = patchActions,
-                    leadingRows = leadingRows,
                     onConfigureOptions = { selectedPatchForOptions.value = bundle.uid to it }
                 )
 
@@ -546,7 +534,6 @@ fun DialogHostScope.ExpertModeDialog(
                         sectionState = patchSections,
                         lockStateOf = lockStateOf,
                         patchActions = patchActions,
-                        leadingRows = leadingRows,
                         modifier = pageFocus,
                         onConfigureOptions = { selectedPatchForOptions.value = bundle.uid to it }
                     )
@@ -695,6 +682,41 @@ private fun SourceTab(
     }
 }
 
+/**
+ * Closes the tab row with how many sources the app is kept from, which a tap brings in as tabs.
+ * Bare of a fill, so it reads as an action on the row rather than as one more source in it, and
+ * stacked as a tab is, the count on the line of the tabs' own counts.
+ */
+@Composable
+private fun HiddenSourcesButton(count: Int, onClick: () -> Unit) {
+    val description = pluralStringResource(R.plurals.expert_mode_hidden_sources_notice, count, count.toString())
+    // Set off from the tab fading out beside it, which it would otherwise read as part of
+    IconTooltip(text = description, modifier = Modifier.padding(start = Defaults.SpaceSmall)) {
+        Column(
+            modifier = Modifier
+                .shapedClickable(Defaults.PillShape, role = Role.Button, onClick = onClick)
+                // Read as the one sentence rather than as a bare number
+                .clearAndSetSemantics { contentDescription = description }
+                .padding(Defaults.SpaceSmall),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant) {
+                Icon(
+                    imageVector = MaterialSymbols.Rounded.Visibility_off,
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp)
+                )
+                Text(
+                    text = count.toString(),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = LocalContentColor.current.copy(alpha = 0.7f),
+                    maxLines = 1
+                )
+            }
+        }
+    }
+}
+
 /** Everything the rows of a bundle badge or warn about, all keyed by bundle uid. */
 @Immutable
 private data class PatchMarkers(
@@ -809,7 +831,6 @@ private fun BundlePatchList(
     sectionState: PatchSectionState,
     lockStateOf: (PatchInfo) -> PatchLockState,
     patchActions: ExpertPatchActions,
-    leadingRows: LazyListScope.() -> Unit,
     onConfigureOptions: (PatchInfo) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -841,7 +862,6 @@ private fun BundlePatchList(
         contentPadding = LocalDialogBarInsets.current,
         verticalArrangement = Arrangement.spacedBy(SegmentGap)
     ) {
-        leadingRows()
         if (bundle.uid in markers.unstableNotices) unstableNotice()
 
         // Kept in the list rather than laid over it, so the message holds its place under a notice
