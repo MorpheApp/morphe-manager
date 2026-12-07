@@ -119,7 +119,7 @@ class HomeApps(
     private val patchBundleRepository: PatchBundleRepository,
     private val installedAppRepository: InstalledAppRepository,
     private val originalApkRepository: OriginalApkRepository,
-    sourceMuteRepository: SourceMuteRepository,
+    private val sourceMuteRepository: SourceMuteRepository,
     private val prefs: PreferencesManager,
     private val pm: PM,
     filesystem: Filesystem,
@@ -173,6 +173,42 @@ class HomeApps(
             app.currentPackageName to AppChangelog(app, uids.sortedBy { it !in updatedUids }, appUpdates)
         }.toMap()
     }.stateIn(scope, SharingStarted.Eagerly, emptyMap())
+
+    /**
+     * Apps the enabled sources have patches for that none of them brings to the home screen. Read
+     * by the search, which offers to bring one back where it would otherwise find nothing.
+     */
+    val leftOutApps: StateFlow<List<LeftOutApp>> = combine(
+        patchBundleRepository.bundleInfoFlow,
+        patchBundleRepository.sources,
+        sourceMuteRepository.mutedSources,
+        installedAppRepository.getAll(),
+        patchBundleRepository.appMetadata
+    ) { enabledInfo, sources, keptFrom, installedApps, metadata ->
+        val titles = sources.associate { it.uid to it.displayTitle }
+        leftOutApps(
+            enabledInfo = enabledInfo,
+            keptFrom = keptFrom,
+            // A tracked install keeps its card whatever the sources bring
+            onHome = installedApps.mapTo(HashSet()) { it.originalPackageName }
+        ) { packageName, sourceUids ->
+            val appMetadata = metadata[packageName]
+            LeftOutApp(
+                packageName = packageName,
+                displayName = appMetadata?.displayName ?: KnownApps.getAppName(packageName),
+                gradientColors = appMetadata?.gradientColors ?: AppCardColorDefaults.defaultGradientColors,
+                sourceUids = sourceUids,
+                sourceTitles = sourceUids.mapNotNull(titles::get)
+            )
+        }
+    }.flowOn(Dispatchers.Default).stateIn(scope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** Brings [app] to the home screen from every source that lists it, undoing what left it out. */
+    fun bringLeftOutApp(app: LeftOutApp) {
+        scope.launch {
+            app.sourceUids.forEach { sourceMuteRepository.unmuteApps(it, listOf(app.packageName)) }
+        }
+    }
 
     // Ticker to force homeAppState recomputation after install/uninstall without changing DB state
     private val _appStateTicker = MutableStateFlow(0L)

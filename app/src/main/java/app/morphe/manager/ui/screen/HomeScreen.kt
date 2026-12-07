@@ -144,6 +144,7 @@ fun HomeScreen(
     val homeAppState by homeViewModel.apps.homeAppState.collectAsStateWithLifecycle()
     val homeAppItems = homeAppState?.visible ?: emptyList()
     val hiddenAppItems = homeAppState?.hidden ?: emptyList()
+    val leftOutApps by homeViewModel.apps.leftOutApps.collectAsStateWithLifecycle()
     val homeAppCategoryState = homeAppState?.categoryState ?: HomeAppCategoryState(emptyList(), emptyMap())
     val homeAppCategoryViewMode = homeAppState?.categoryViewMode ?: HomeAppCategoryViewMode.ALL_APPS
     val homeAppSourceGroups = homeAppState?.sourceGroups ?: emptyList()
@@ -413,6 +414,7 @@ fun HomeScreen(
                     apps = HomeAppListUi(
                         visible = homeAppItems,
                         hidden = hiddenAppItems,
+                        leftOut = leftOutApps,
                         installedAppsLoading = bundlePipelineLoading || homeViewModel.installedAppsLoading,
                         showGestureHint = showGestureHint,
                         sortMode = homeAppSortMode,
@@ -443,6 +445,7 @@ fun HomeScreen(
                         onReinstallMultiple = { items -> startBatchReinstall(items) },
                         onPatchMultiple = { items -> startBatchPatch(items) },
                         onUnhideApp = { packageName -> homeViewModel.apps.unhideApp(packageName) },
+                        onBringLeftOutApp = homeViewModel.apps::bringLeftOutApp,
                         onShowPatches = { item -> patchesSheetItem.value = item },
                         onGestureHintShown = {
                             homeViewModel.apps.markSwipeGestureHintShown()

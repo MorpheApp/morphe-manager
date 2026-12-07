@@ -43,7 +43,9 @@ import app.morphe.manager.domain.manager.HomeAppCategoryState
 import app.morphe.manager.domain.manager.HomeAppCategoryViewMode
 import app.morphe.manager.domain.manager.HomeAppSortMode
 import app.morphe.manager.ui.model.HomeAppItem
+import app.morphe.manager.ui.model.LeftOutApp
 import app.morphe.manager.ui.screen.shared.*
+import app.morphe.manager.ui.screen.sources.appMatchesQuery
 import app.morphe.manager.ui.viewmodel.HomeAppSourceGroup
 import app.morphe.manager.util.KnownApps
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -60,6 +62,8 @@ internal fun HomeCategoryGroup.selectionKey(): String =
 data class HomeAppListUi(
     val visible: List<HomeAppItem>,
     val hidden: List<HomeAppItem>,
+    /** Apps of the enabled sources that none of them brings here, which only a search shows. */
+    val leftOut: List<LeftOutApp> = emptyList(),
     val installedAppsLoading: Boolean,
     val showGestureHint: Boolean,
     val sortMode: HomeAppSortMode,
@@ -85,6 +89,8 @@ class HomeAppActions(
     val onReinstallMultiple: (List<HomeAppItem>) -> Unit,
     val onPatchMultiple: (List<HomeAppItem>) -> Unit,
     val onUnhideApp: (String) -> Unit,
+    /** Brings an app the sources left out to the home screen, from a search that found it. */
+    val onBringLeftOutApp: (LeftOutApp) -> Unit,
     val onShowPatches: (HomeAppItem) -> Unit,
     val onGestureHintShown: () -> Unit,
     val onSaveOrder: (List<String>) -> Unit,
@@ -341,11 +347,9 @@ internal fun MainAppsSection(
         searchQuery = searchQuery
     )
 
+    // By the package a clone is installed as too, which is all that tells it from its app
     fun HomeAppItem.matchesSearch(): Boolean =
-        searchQuery.isBlank() ||
-                displayName.contains(searchQuery, ignoreCase = true) ||
-                packageName.contains(searchQuery, ignoreCase = true) ||
-                id.contains(searchQuery, ignoreCase = true)
+        appMatchesQuery(packageName, displayName, searchQuery) || id.contains(searchQuery, ignoreCase = true)
 
     // Filtered visible items based on selected status filter and search query
     val filteredItems = remember(homeAppItems, searchQuery, filterMode) {
@@ -360,6 +364,13 @@ internal fun MainAppsSection(
         else hiddenAppItems.filter { item ->
             filterMode.matches(item) && item.matchesSearch()
         }
+    }
+
+    // Apps the sources left out surface only while searching, and only with no status filter on,
+    // as none of its statuses is theirs
+    val filteredLeftOutApps = remember(apps.leftOut, searchQuery, filterMode) {
+        if (searchQuery.isBlank() || filterMode.isActive) emptyList()
+        else apps.leftOut.filter { appMatchesQuery(it.packageName, it.displayName, searchQuery) }
     }
 
     // Only the grouping on screen is built, since the query rebuilds it on every keystroke
@@ -716,7 +727,7 @@ internal fun MainAppsSection(
     val isEmptyState = isNoSourcesState || isAllHiddenState
     // Nothing left to show: items exist but neither the filter nor the query matches any of them
     val isListEmpty = !state.isLoading && homeAppItems.isNotEmpty() &&
-            filteredItems.isEmpty() && filteredHiddenItems.isEmpty()
+            filteredItems.isEmpty() && filteredHiddenItems.isEmpty() && filteredLeftOutApps.isEmpty()
     // An active filter takes the empty state, since clearing it is the way out the user needs
     val isFilterEmpty = isListEmpty && isFilterActive
     val isSearchEmpty = isListEmpty && !isFilterActive && searchQuery.isNotBlank()
@@ -869,6 +880,7 @@ internal fun MainAppsSection(
                                     hiddenSearchAndShowHiddenItems(
                                         hiddenAppItems = hiddenAppItems,
                                         filteredHiddenItems = filteredHiddenItems,
+                                        filteredLeftOutApps = filteredLeftOutApps,
                                         searchQuery = searchQuery,
                                         isSearchEmpty = isSearchEmpty,
                                         appActions = appActions,
@@ -907,6 +919,7 @@ internal fun MainAppsSection(
                                     hiddenSearchAndShowHiddenItems(
                                         hiddenAppItems = hiddenAppItems,
                                         filteredHiddenItems = filteredHiddenItems,
+                                        filteredLeftOutApps = filteredLeftOutApps,
                                         searchQuery = searchQuery,
                                         isSearchEmpty = isSearchEmpty,
                                         appActions = appActions,

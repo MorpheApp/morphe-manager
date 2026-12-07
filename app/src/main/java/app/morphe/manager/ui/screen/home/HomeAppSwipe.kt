@@ -158,6 +158,9 @@ internal fun DynamicAppCard(
     }
 }
 
+/** How far a search result that is not on the home screen is faded, to tell it from one that is. */
+internal const val OFF_HOME_CARD_ALPHA = 0.6f
+
 /**
  * App card for hidden apps shown in search results.
  * - Swipe toward the start → unhide
@@ -177,7 +180,7 @@ internal fun HiddenSearchAppCard(
     SwipeableCardContainer(
         start = SwipeAction(rememberUnhideSwipeAction(), onUnhide),
         end = SwipeAction(rememberPatchesSwipeAction(item.packageName), onShowPatches),
-        modifier = modifier.graphicsLayer { alpha = 0.6f }
+        modifier = modifier.graphicsLayer { alpha = OFF_HOME_CARD_ALPHA }
     ) {
         HomeAppCard(
             item = item,

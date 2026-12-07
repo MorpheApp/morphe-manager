@@ -336,8 +336,24 @@ private val AppCardTrailingSize = Defaults.PillHeightLarge
  * take the room that line needs. The label is in the tooltip and read out instead.
  */
 @Composable
-internal fun AppCardScope.AppCardUpdateButton(appName: String, onClick: () -> Unit) {
-    val label = stringResource(R.string.update)
+internal fun AppCardScope.AppCardUpdateButton(appName: String, onClick: () -> Unit) = AppCardActionButton(
+    icon = MaterialSymbols.Rounded.Auto_fix_high,
+    label = stringResource(R.string.update),
+    appName = appName,
+    onClick = onClick
+)
+
+/**
+ * The one action an app card offers at its end, as a glyph: [label] is in the tooltip, and read
+ * out with [appName] so the buttons of a list are told apart.
+ */
+@Composable
+internal fun AppCardScope.AppCardActionButton(
+    icon: ImageVector,
+    label: String,
+    appName: String,
+    onClick: () -> Unit
+) {
     val interactionSource = remember { MutableInteractionSource() }
     IconTooltip(text = label) {
         FilledTonalIconButton(
@@ -352,7 +368,7 @@ internal fun AppCardScope.AppCardUpdateButton(appName: String, onClick: () -> Un
             )
         ) {
             Icon(
-                imageVector = MaterialSymbols.Rounded.Auto_fix_high,
+                imageVector = icon,
                 contentDescription = "$label $appName",
                 modifier = Modifier.size(Defaults.IconSizeSmall)
             )
