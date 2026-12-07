@@ -16,7 +16,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -94,22 +93,6 @@ internal fun BulkSelectActions(
 }
 
 /**
- * Tonal button colors for this screen: only the tint carries meaning, the disabled pair is the
- * same washed-out surface everywhere.
- */
-@Composable
-private fun tonalIconColors(
-    container: Color,
-    content: Color,
-    disabledContent: Color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
-) = IconButtonDefaults.filledTonalIconButtonColors(
-    containerColor = container,
-    contentColor = content,
-    disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
-    disabledContentColor = disabledContent
-)
-
-/**
  * Individual patch card with toggle and options button.
  *
  * @param shape Its place among the rows of its block, see [ListSegment].
@@ -154,7 +137,6 @@ internal fun PatchCard(
     } else onToggle
 
     val colors = MaterialTheme.colorScheme
-    val customizedAccent = LocalAccent.current
     val showMissingRequired = hasRequiredOptionsMissing && isEnabled
     // A missing required option blocks the run, so it outranks the tint that only reports
     // that the defaults were changed
@@ -162,6 +144,11 @@ internal fun PatchCard(
     val optionsDesc = remember(patch.displayName, settings, customizedLabel, showCustomOptions) {
         listOfNotNull(patch.displayName, settings, customizedLabel.takeIf { showCustomOptions })
             .joinToString(", ")
+    }
+    val optionsContainer = when {
+        showMissingRequired -> colors.errorContainer.copy(alpha = 0.8f)
+        showCustomOptions -> HeaderControlDefaults.leadContainer()
+        else -> HeaderControlDefaults.container()
     }
     val containerColor = when {
         isNew && isEnabled -> colors.tertiaryContainer.copy(alpha = 0.55f)
@@ -242,25 +229,20 @@ internal fun PatchCard(
                                     contentDescription = optionsDesc
                                 },
                             enabled = isEnabled,
-                            colors = tonalIconColors(
-                                // Changed options take the app's color where the list has one, as its
-                                // other controls do, while missing ones stay in the error palette
-                                container = when {
-                                    showMissingRequired -> colors.errorContainer.copy(alpha = 0.8f)
-                                    showCustomOptions -> customizedAccent?.copy(alpha = AccentAlpha.LEAD)
-                                        ?: colors.primaryContainer.copy(alpha = 0.7f)
-                                    else -> colors.secondaryContainer.copy(alpha = 0.6f)
+                            // Changed options take the fill of a control that leads, in the app's
+                            // color where the list has one, while missing ones stay in the error palette
+                            colors = IconButtonDefaults.filledTonalIconButtonColors(
+                                containerColor = optionsContainer,
+                                contentColor = if (showMissingRequired) {
+                                    colors.error
+                                } else {
+                                    HeaderControlDefaults.content(optionsContainer)
                                 },
-                                content = when {
-                                    showMissingRequired -> colors.error
-                                    showCustomOptions -> if (customizedAccent != null) {
-                                        colors.onBackground
-                                    } else {
-                                        colors.onPrimaryContainer
-                                    }
-                                    else -> colors.onSecondaryContainer
-                                },
-                                disabledContent = colors.onSurfaceVariant.copy(alpha = 0.3f)
+                                // Scaled rather than set, so a fill that is already see-through fades further
+                                disabledContainerColor = optionsContainer.copy(
+                                    alpha = optionsContainer.alpha * Defaults.DISABLED_ALPHA
+                                ),
+                                disabledContentColor = colors.onBackground.copy(alpha = Defaults.DISABLED_ALPHA)
                             )
                         ) {
                             Icon(

@@ -5,6 +5,7 @@
 
 package app.morphe.manager.ui.screen.shared
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -18,32 +19,34 @@ object HeaderControlDefaults {
     val Size = 40.dp
 
     /**
-     * Fill of a control in [accent] where the header has one and the theme's glass otherwise,
-     * stepped up while it is [active], such as an engaged toggle.
+     * Fill of a control in [accent] where the header has one and a [neutralVeil] otherwise. While
+     * it is [active], such as an engaged toggle, it takes the [leadContainer], told apart by its
+     * [activeBorder] alone. A veil rather than a gray of its own, so the control stands out of a
+     * tinted panel as it does out of the page.
      */
     @Composable
-    fun container(accent: Color? = LocalAccent.current, active: Boolean = false): Color =
-        accent?.copy(alpha = if (active) ACTIVE_ALPHA else AccentAlpha.STEP)
-            ?: GlassButtonDefaults.containerColor(selected = active)
+    fun container(accent: Color? = LocalAccent.current, active: Boolean = false): Color = when {
+        active -> leadContainer(accent)
+        accent != null -> accent.copy(alpha = AccentAlpha.STEP)
+        else -> neutralVeil()
+    }
 
     /** Fill of a control that leads its header, such as an add or reset action. */
     @Composable
-    fun leadContainer(accent: Color? = LocalAccent.current): Color =
-        accent?.copy(alpha = AccentAlpha.LEAD) ?: GlassButtonDefaults.containerColor(selected = true)
+    fun leadContainer(accent: Color? = LocalAccent.current): Color = tint(accent).copy(alpha = AccentAlpha.LEAD)
 
     /** Edge of an [active] control, so its state reads without a solid fill. Null while idle. */
     @Composable
-    fun activeBorder(active: Boolean, accent: Color? = LocalAccent.current): Color? = when {
-        !active -> null
-        accent != null -> accent.copy(alpha = ACTIVE_BORDER_ALPHA)
-        else -> GlassButtonDefaults.borderColor(selected = true)
-    }
+    fun activeBorder(active: Boolean, accent: Color? = LocalAccent.current): Color? =
+        if (active) tint(accent).copy(alpha = ACTIVE_BORDER_ALPHA) else null
 
-    /** Content over a [container], the header's text over a tint and the theme's pairing otherwise. */
+    /** Content over a [container], the header's text as every fill here is see-through. */
     @Composable
-    fun content(container: Color, active: Boolean = false, accent: Color? = LocalAccent.current): Color =
-        if (accent != null) appAccentContent(container) else GlassButtonDefaults.contentColor(selected = active)
+    fun content(container: Color): Color = appAccentContent(container)
 
-    private const val ACTIVE_ALPHA = 0.45f
+    /** The color that controls step up into: the header's own, or the theme's where it has none. */
+    @Composable
+    private fun tint(accent: Color?): Color = accent ?: MaterialTheme.colorScheme.primary
+
     private const val ACTIVE_BORDER_ALPHA = 0.6f
 }
