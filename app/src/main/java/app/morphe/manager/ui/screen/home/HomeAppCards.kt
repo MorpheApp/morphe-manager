@@ -327,6 +327,9 @@ internal fun HomeAppCard(
     }
 }
 
+/** Size of the button an app card ends with, and width of the slot the selection mark takes over from it. */
+private val AppCardTrailingSize = Defaults.PillHeightLarge
+
 /**
  * Rebuilds the app from its card, as the patch button of its dialog does. A glyph without a label,
  * as the line beside it already says what the rebuild brings, and a label in some languages would
@@ -340,7 +343,7 @@ internal fun AppCardScope.AppCardUpdateButton(appName: String, onClick: () -> Un
         FilledTonalIconButton(
             onClick = onClick,
             modifier = Modifier
-                .size(Defaults.PillHeightLarge)
+                .size(AppCardTrailingSize)
                 .pressScale(interactionSource = interactionSource, label = "update_button_press_scale"),
             interactionSource = interactionSource,
             colors = IconButtonDefaults.filledTonalIconButtonColors(
@@ -491,18 +494,23 @@ internal fun AppCardLayout(
             val scope = remember(cardStyle, colors) { AppCardScope(this, cardStyle, colors) }
             scope.content()
             val shownTrailing = rememberLatest(trailing)
+            // One slot for the two, which opens for whichever comes first, so the mark takes the
+            // place of what the row ends with rather than opening a slot of its own beside it
             AnimatedVisibility(
-                visible = trailing != null && selected == null,
+                visible = trailing != null || selected != null,
                 enter = Animations.headerActionEnter,
                 exit = Animations.headerActionExit
             ) {
-                shownTrailing?.invoke(scope)
+                // In the card's own text color, which is picked to read on its gradient
+                SelectionMark(
+                    selected = selected,
+                    // As wide as the button it swaps with on every card, so the marks of a list
+                    // line up with each other and with the buttons they took the place of
+                    modifier = Modifier.sizeIn(minWidth = AppCardTrailingSize),
+                    ink = cardStyle.titleColor.takeIf { !cardStyle.monochrome },
+                    idle = { shownTrailing?.invoke(scope) }
+                )
             }
-            // In the card's own text color, which is picked to read on its gradient
-            SelectionMark(
-                selected = selected,
-                ink = cardStyle.titleColor.takeIf { !cardStyle.monochrome }
-            )
         }
     }
 }
