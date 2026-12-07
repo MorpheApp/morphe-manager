@@ -79,6 +79,7 @@
     <string name="list_sort_name_desc">Name (Z–A)</string>
     <string name="home_app_filter_all">All</string>
     <string name="home_app_filter_not_patched">Not patched</string>
+    <string name="home_app_filter_installed_not_patched">Installed, not patched</string>
     <string name="home_app_filter_clones">Clones</string>
     <string name="home_app_grouping_none">None</string>
     <string name="home_app_sort_manual_hint">Long-press an app, then tap the reorder button</string>
