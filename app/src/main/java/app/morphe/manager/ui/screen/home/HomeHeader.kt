@@ -5,7 +5,6 @@
 
 package app.morphe.manager.ui.screen.home
 
-import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.EnterExitState
@@ -43,6 +42,7 @@ import app.morphe.manager.ui.screen.shared.ReorderHeaderActions
 import app.morphe.manager.ui.screen.shared.SearchFieldState
 import app.morphe.manager.ui.screen.shared.TitleAction
 import app.morphe.manager.ui.screen.shared.TitleActionStyle
+import app.morphe.manager.ui.screen.shared.WordmarkDecoration
 import app.morphe.manager.ui.screen.shared.rememberLatest
 import app.morphe.manager.util.contrastingContent
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -67,7 +67,7 @@ internal fun HomeHeader(
     sortOpen: Boolean,
     onSortClick: () -> Unit,
     onPatchFileClick: () -> Unit,
-    @DrawableRes wordmarkDecoration: Int? = null,
+    wordmarkDecoration: WordmarkDecoration? = null,
     reorder: ListReorder? = null,
     // Set while the tour runs, which points at the button for other apps
     tour: OnboardingState? = null

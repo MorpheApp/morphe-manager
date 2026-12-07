@@ -6,7 +6,6 @@
 package app.morphe.manager.ui.screen.home
 
 import android.annotation.SuppressLint
-import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateDpAsState
@@ -138,7 +137,7 @@ internal fun SectionsLayout(
     appActions: HomeAppActions,
     chromeActions: HomeChromeActions,
     greetingMessage: String?,
-    @DrawableRes wordmarkDecoration: Int?,
+    wordmarkDecoration: WordmarkDecoration?,
     state: HomeAppsSectionState,
     bottomBarHeight: Dp,
     alerts: HomeAlerts,
