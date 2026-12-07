@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Vārds (Z–A)</string>
     <string name="home_app_filter_all">Visi</string>
     <string name="home_app_filter_not_patched">Nav labots</string>
+    <string name="home_app_filter_installed_not_patched">Instalēts, nav patchēts</string>
     <string name="home_app_filter_clones">Kloni</string>
     <string name="home_app_grouping_none">Nav</string>
     <string name="home_app_sort_manual_hint">Ilgstoši nospiediet lietotni, pēc tam nospiediet pogu kārtības maiņai</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Nav pieejamu lietotnēm</string>
     <string name="home_no_apps_subtitle">Pievienojiet lāpumu avotu vai iespējojiet esošo %s</string>
     <string name="home_no_apps_search_subtitle">Neviena lietotne neatbilst \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Izlaists no jūsu avotiem</string>
     <string name="home_all_apps_hidden_title">Visas lietotnes ir slēptas</string>
     <string name="home_all_apps_hidden_subtitle">Jūs esat slēpušas visas lietotnes no sākuma ekrāna</string>
     <string name="home_no_apps_filter_title">Neviena lietotne neatbilst šim filtram</string>
@@ -671,7 +674,7 @@ Lai iegūtu labākos rezultātus, šī lietotne iesaka labot &lt;b&gt;pilnu APK&
     <string name="patcher_error_details">Kļūdas detaļas</string>
     <string name="patcher_report_title">Labošanas ziņojums</string>
     <string name="patcher_report_warnings">Brīdinājumi</string>
-    <string name="patcher_patched_without_warnings">Labots bez brīdinājumiem</string>
+    <string name="patcher_report_no_warnings">Nav brīdinājumu</string>
     <string name="patcher_change_patches">Mainīt patchus</string>
     <string name="patcher_unknown_error">Notika nezināma kļūda</string>
     <string name="patcher_split_step_extracting">Izvelk sadalītos APK</string>

@@ -15,57 +15,57 @@
     <string name="home_no_patches_available">沒有可用的修補程式</string>
     <string name="home_no_patches_for_build">沒有修補程式支援此應用程式 %s 版</string>
     <string name="home_no_patches_for_phone_build">沒有適用於此應用程式手機組建的修補程式</string>
-    <string name="home_app_hide_title">要隱藏這個應用程式嗎？</string>
+    <string name="home_app_hide_title">確定要隱藏此應用程式？</string>
     <string name="home_more_apps_title">更多應用程式</string>
-    <string name="home_more_apps_hide_title">要隱藏此卡片嗎？</string>
+    <string name="home_more_apps_hide_title">確定要隱藏此卡片？</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Appearance > Home screen", built from the names on those screens. -->
-    <string name="home_more_apps_hide_message">您可以隨時在 %1$s 中將其恢復</string>
-    <string name="home_app_hide_message">此應用程式將從主螢幕隱藏。您之後可以在 [隱藏的應用程式] 中，使用清單底部的按鈕將其還原</string>
+    <string name="home_more_apps_hide_message">您隨時可在 %1$s 中重新顯示</string>
+    <string name="home_app_hide_message">此應用程式會從主畫面隱藏。您之後可以在「隱藏的應用程式」中，使用清單底部的按鈕還原</string>
     <string name="home_app_will_be_hidden">此應用程式將會隱藏</string>
-    <string name="home_app_hidden_named">%s已隱藏</string>
-    <string name="home_app_shown_named">%s顯示中</string>
+    <string name="home_app_hidden_named">已隱藏 %s</string>
+    <string name="home_app_shown_named">已顯示 %s</string>
     <string name="home_app_no_hidden">沒有隱藏的應用程式</string>
     <string name="home_app_hidden_apps_title">隱藏的應用程式</string>
     <string name="home_app_hidden_apps_hint">輕觸以取消隱藏</string>
-    <string name="home_apps_unhide_message">未隱藏的應用程式返回主畫面</string>
-    <string name="home_app_patch_sources_description">修補所選應用程式時，不會提供未勾選的來源，來源中的修補程式也不會自動加入選取項目。其他應用程式則會繼續使用所有來源。</string>
+    <string name="home_apps_unhide_message">取消隱藏後將顯示於主畫面</string>
+    <string name="home_app_patch_sources_description">修補所選應用程式時，不會提供未勾選的來源，來源中的修補程式也不會自動加入選取項目。其他應用程式則會繼續使用所有來源</string>
     <string name="home_app_patch_sources_mixed">已提供給 %2$s 個中的 %1$s 個</string>
     <string name="home_app_patch_sources_covers">為 %2$s 個中的 %1$s 個提供修補程式</string>
-    <string name="home_app_patch_sources_last">每個應用程式都需要保留一個來源以供修補</string>
-    <string name="android_11_bug_dialog_title">Android 11 相關問題</string>
-    <string name="android_11_bug_dialog_description">請先授予應用程式安裝權限，避免 Android 11 系統的錯誤影響使用者體驗</string>
+    <string name="home_app_patch_sources_last">每個應用程式皆需保留至少一個修補來源</string>
+    <string name="android_11_bug_dialog_title">Android 11 臭蟲</string>
+    <string name="android_11_bug_dialog_description">請先授予安裝應用程式的權限，以免 Android 11 系統的臭蟲影響使用體驗</string>
     <string name="deep_link_add_source_title">新增來源</string>
-    <string name="deep_link_add_source_message">確定要將這個修補來源新增至 Morphe 嗎？</string>
+    <string name="deep_link_add_source_message">確定要將此修補來源新增至 Morphe？</string>
     <string name="deep_link_add_source_warning">只新增您信任的來源</string>
     <!-- Shown under the app a link was opened for -->
     <string name="deep_link_add_source_only_app">僅新增此應用程式。您可以從來源的應用程式清單新增其他應用程式</string>
     <!-- Shown when the link was opened for the universal patches of a source, which no app is added with -->
-    <string name="deep_link_add_source_only_universal">僅新增通用修補程式。您可以從來源的應用程式清單中新增應用程式。</string>
+    <string name="deep_link_add_source_only_universal">僅新增通用修補程式。您可以從來源的應用程式清單中新增應用程式</string>
     <!-- Asked when the link names an app of a source that is already added -->
-    <string name="deep_link_add_source_app_back">此來源已新增。要從現有來源新增這個應用程式嗎？</string>
+    <string name="deep_link_add_source_app_back">此來源已新增。確定要從現有來源新增此應用程式？</string>
     <!-- Asked when a .mpp file opened from a file manager is another version of a local source, %s being its name -->
-    <string name="mpp_import_update_message">這是 %s 的新版本。您想要更新它嗎？</string>
+    <string name="mpp_import_update_message">此為 %s 的新版本。確定要更新？</string>
     <string name="mpp_import_unreadable">此檔案無法讀取</string>
-    <string name="incoming_file_not_patch_source">此檔案不是修補程式來源</string>
+    <string name="incoming_file_not_patch_source">此檔案不是修補來源</string>
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">有可用的 Morphe 更新</string>
     <string name="home_update_available_subtitle">新版本已準備好安裝</string>
-    <string name="home_blocked_source_title">偵測到已封鎖的修補程式來源</string>
-    <string name="home_blocked_source_subtitle">點擊以檢視並移除</string>
-    <string name="home_metadata_errors_title">部份修補程式來源無法使用</string>
-    <string name="home_metadata_errors_subtitle">點擊以檢視來源</string>
+    <string name="home_blocked_source_title">偵測到已封鎖的修補來源</string>
+    <string name="home_blocked_source_subtitle">輕觸以檢視並移除</string>
+    <string name="home_metadata_errors_title">部分修補來源無法使用</string>
+    <string name="home_metadata_errors_subtitle">輕觸以檢視來源</string>
     <string name="home_outdated_manager_title">Morphe 已過時</string>
     <string name="home_outdated_manager_subtitle">有些修補來源需要較新的版本</string>
-    <string name="home_held_back_title">有一個修補程式來源導致 Morphe 當機</string>
-    <string name="home_held_back_subtitle">該項目已略過，以便應用程式能啟動。點按以檢視</string>
+    <string name="home_held_back_title">有一個修補來源導致 Morphe 當機</string>
+    <string name="home_held_back_subtitle">該項目已略過，以便應用程式能啟動。輕觸以檢視</string>
     <string name="home_source_updates_title">有可用的修補程式更新</string>
-    <string name="home_source_updates_subtitle">點擊以下載</string>
+    <string name="home_source_updates_subtitle">輕觸以下載</string>
     <string name="home_repatch_available_subtitle">找到新的修補程式或應用程式版本</string>
-    <string name="home_repatch_available_add_subtitle">點擊以加入隊列</string>
+    <string name="home_repatch_available_add_subtitle">輕觸以加入佇列</string>
     <string name="home_update_error">更新失敗</string>
     <string name="home_update_error_subtitle">更新來源時發生錯誤</string>
     <string name="home_updating_sources">正在更新來源…</string>
-    <string name="home_update_success">更新來源完成</string>
+    <string name="home_update_success">來源更新完成</string>
     <string name="home_update_success_subtitle">來源已是最新狀態</string>
     <string name="home_sources_are_loading">正在載入來源，請稍候…</string>
     <string name="home_search_apps">搜尋應用程式</string>
@@ -77,15 +77,18 @@
     <string name="list_sort_name_desc">名稱 (Z–A)</string>
     <string name="home_app_filter_all">全部</string>
     <string name="home_app_filter_not_patched">尚未修補</string>
-    <string name="home_app_filter_clones">克隆</string>
+    <string name="home_app_filter_installed_not_patched">已安裝，尚未修補</string>
+    <string name="home_app_filter_clones">分身</string>
     <string name="home_app_grouping_none">無</string>
-    <string name="home_app_sort_manual_hint">長按應用程式，然後點擊重新排序的按鈕</string>
-    <string name="home_app_sort_recommended">建議的</string>
+    <string name="home_app_sort_manual_hint">長按應用程式，然後輕觸重新排序的按鈕</string>
+    <string name="home_app_sort_recommended">建議</string>
     <string name="home_app_sort_updates_first">更新優先</string>
     <string name="home_app_sort_recently_patched">最近修補</string>
     <string name="home_no_apps_title">沒有可用的應用程式</string>
-    <string name="home_no_apps_subtitle">在 %s 新增修補程式來源，或啟用現有來源</string>
+    <string name="home_no_apps_subtitle">在 %s 新增修補來源，或啟用現有來源</string>
     <string name="home_no_apps_search_subtitle">沒有符合「%s」的應用程式</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">未包含在您的來源中</string>
     <string name="home_all_apps_hidden_title">所有應用程式皆已隱藏</string>
     <string name="home_all_apps_hidden_subtitle">您已從主畫面隱藏所有應用程式</string>
     <string name="home_no_apps_filter_title">沒有符合此篩選條件的應用程式</string>
@@ -94,78 +97,78 @@
     <string name="home_category_all_apps">所有應用程式</string>
     <string name="home_app_grouping_categories">類別</string>
     <string name="home_category_uncategorized">未分類</string>
-    <string name="home_category_new_title">新增類別</string>
+    <string name="home_category_new_title">新類別</string>
     <string name="home_category_rename_title">重新命名類別</string>
     <string name="home_category_name">類別名稱</string>
-    <string name="home_category_name_description">主畫面將其應用程式分群在此名稱下</string>
+    <string name="home_category_name_description">主畫面會將應用程式歸類在此名稱下</string>
     <string name="home_category_move_to">移至類別</string>
     <string name="home_category_move_selected_title">移動所選應用程式</string>
     <!-- %s is the name of the category -->
-    <string name="home_category_delete_title">刪除 %s？</string>
+    <string name="home_category_delete_title">確定要刪除 %s？</string>
     <!-- %s is the name of the category the apps fall back to -->
-    <string name="home_category_delete_moves_apps">其應用程式將移回 &lt;b&gt;%s&lt;/b&gt;</string>
+    <string name="home_category_delete_moves_apps">類別中的應用程式會移回 &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="home_category_actions_unavailable">此類別的動作不可用</string>
     <!-- Home Screen - Home Greetings -->
-    <string name="home_greeting_1">你想修補哪個應用程式？</string>
+    <string name="home_greeting_1">今天想修補哪個應用程式？</string>
     <!-- Humorous hype message with light nostalgia -->
-    <string name="home_greeting_2">準備好讓應用程式再次成為傳奇了嗎？</string>
+    <string name="home_greeting_2">準備讓應用程式重返榮耀了嗎？</string>
     <!-- "Buckle up" referring to fastening your vehicle seat belt. A light-hearted joke to build excitement -->
-    <string name="home_greeting_3">繫好安全帶，修補時間到了</string>
+    <string name="home_greeting_3">坐穩扶好，準備開修！</string>
     <!-- Sarcastic joke about blocking ads, intentionally over-the-top -->
-    <string name="home_greeting_4">又是新的一天，又一個阻擋廣告的傑作</string>
+    <string name="home_greeting_4">日日是好日，天天零廣告</string>
     <!-- "Watch ads" refers to watching video ads in unpatched apps -->
-    <string name="home_greeting_5">想要看廣告？我也不想</string>
+    <string name="home_greeting_5">想看廣告？謝謝，再聯絡</string>
     <!-- Friendly, slightly mischievous joke about controlling app behavior -->
-    <string name="home_greeting_6">讓您的應用程式乖乖聽話</string>
+    <string name="home_greeting_6">應用程式不聽話？來好好管教一下</string>
     <!-- Whimsical forecast-style joke, not meant literally -->
-    <string name="home_greeting_7" formatted="false">今日預報：100% 的修補機率</string>
+    <string name="home_greeting_7" formatted="false">今日天氣：晴時多雲偶陣修補</string>
     <!-- From mediocrity to amazing -->
-    <string name="home_greeting_8">準備好將平庸化為神奇了嗎？</string>
+    <string name="home_greeting_8">準備好化腐朽為神奇了嗎？</string>
     <!-- Playful exaggeration, making patching feel heroic -->
-    <string name="home_greeting_9">從今天起，從應用程式手中拯救應用程式</string>
+    <string name="home_greeting_9">從今天起，應用程式的煩惱交給修補</string>
     <!-- Light sarcasm, casual and tech-savvy humor -->
-    <string name="home_greeting_10">由咖啡因和優質修補程式提供動力</string>
+    <string name="home_greeting_10">一杯咖啡，加上好用的修補程式，準備開工</string>
     <!-- Morning greetings (5:00–11:59) -->
-    <string name="home_greeting_morning_1">起床並修補</string>
-    <string name="home_greeting_morning_2">早安！應用程式不會自行修補</string>
+    <string name="home_greeting_morning_1">一日之計在於晨，先來修補吧</string>
+    <string name="home_greeting_morning_2">早安！今天想讓哪個應用程式更好用？</string>
     <!-- Afternoon greetings (12:00–16:59) -->
-    <string name="home_greeting_afternoon_1">下午昏昏欲睡？修補一下吧</string>
-    <string name="home_greeting_afternoon_2">午餐後的修補程式就是不一樣</string>
-    <string name="home_greeting_afternoon_3">下午班段：修補程式版本</string>
+    <string name="home_greeting_afternoon_1">午後有點睏？修補個應用程式提提神</string>
+    <string name="home_greeting_afternoon_2">午餐過後，來把應用程式整理得更清爽</string>
+    <string name="home_greeting_afternoon_3">午後時光正好，修補剛剛好</string>
     <!-- Evening greetings (17:00–21:59) -->
-    <string name="home_greeting_evening_1">晚安！夜幕降臨後的修補程式就是不一樣</string>
-    <string name="home_greeting_evening_2">準備休息了？先修補一個應用程式</string>
-    <string name="home_greeting_evening_3">準備下班了？先修補一些東西</string>
+    <string name="home_greeting_evening_1">忙完一天，晚上正適合修補應用程式</string>
+    <string name="home_greeting_evening_2">準備休息了？先修補好應用程式，晚上用得更舒心</string>
+    <string name="home_greeting_evening_3">下班打卡前，先修補一下</string>
     <!-- Late night greetings (22:00–23:59) -->
-    <string name="home_greeting_late_night_1">還沒睡？需要修補的應用程式也沒有睡著</string>
-    <string name="home_greeting_late_night_2">深夜修補課程？敬佩</string>
-    <string name="home_greeting_late_night_3">夜貓模式：已啟動</string>
+    <string name="home_greeting_late_night_1">還沒睡？等著修補的應用程式也還醒著</string>
+    <string name="home_greeting_late_night_2">深夜還在修補？真心佩服</string>
+    <string name="home_greeting_late_night_3">夜貓子上線！今晚想修補哪個應用程式？</string>
     <!-- Super late night greetings (0:00–4:59) -->
-    <string name="home_greeting_super_late_1">修補高峰時段……據說</string>
-    <string name="home_greeting_super_late_2">睡不著？修補一些東西</string>
-    <string name="home_greeting_super_late_3">到這時候，還是繼續修補吧</string>
-    <string name="home_greeting_super_late_4">你和伺服器，都還醒著</string>
-    <string name="home_greeting_super_late_5">晝伏夜出且高效</string>
+    <string name="home_greeting_super_late_1">聽說凌晨修補效率最好，信不信由您</string>
+    <string name="home_greeting_super_late_2">睡不著？數羊不如來修補</string>
+    <string name="home_greeting_super_late_3">都這個時間了，乾脆修補到天亮吧</string>
+    <string name="home_greeting_super_late_4">此刻醒著的，只有您和伺服器</string>
+    <string name="home_greeting_super_late_5">夜深人靜，正好專心修補</string>
     <!-- Halloween greetings, shown instead of the ones above around October 31 -->
     <!-- Pun on "Trick or treat" -->
-    <string name="home_greeting_halloween_1">要搗蛋還是要修補？</string>
-    <string name="home_greeting_halloween_2">這些 APK 裡沒有鬼，我們檢查過了</string>
-    <string name="home_greeting_halloween_3">驚悚季節，全新修補程式</string>
+    <string name="home_greeting_halloween_1">不修補就搗蛋！</string>
+    <string name="home_greeting_halloween_2">這些 APK 已檢查完畢，保證沒有阿飄</string>
+    <string name="home_greeting_halloween_3">萬聖驚魂夜，修補不打烊</string>
     <!-- Pun on "Something wicked this way comes", a line from Shakespeare's Macbeth -->
-    <string name="home_greeting_halloween_4">邪惡之物正朝此處修補而來</string>
+    <string name="home_greeting_halloween_4">月黑風高夜，正是修補時</string>
     <!-- Winter holiday greetings, shown instead of the ones above from late December to early January -->
-    <string name="home_greeting_winter_1">佳節愉快，全新修補程式</string>
+    <string name="home_greeting_winter_1">佳節快樂！新的修補程式已送到</string>
     <!-- Pun on the song "Let It Snow! Let It Snow! Let It Snow!" -->
-    <string name="home_greeting_winter_2">讓它下雪吧，讓它修補吧</string>
-    <string name="home_greeting_winter_3">新年，新的修補程式</string>
+    <string name="home_greeting_winter_2">天氣再冷，也擋不住修補的熱情</string>
+    <string name="home_greeting_winter_3">新年新氣象，修補新開始</string>
     <!-- Pun on "Dashing through the snow", the opening line of "Jingle Bells" -->
-    <string name="home_greeting_winter_4">冒雪修補</string>
+    <string name="home_greeting_winter_4">窩在被窩裡修補，最幸福</string>
     <!-- New Year greetings, shown instead of the ones above on December 31 and January 1 -->
     <string name="home_greeting_new_year_1">新年快樂！</string>
-    <string name="home_greeting_new_year_2">倒數迎接全新修補程式</string>
-    <string name="home_greeting_new_year_3">新年，依然是無廣告應用程式</string>
+    <string name="home_greeting_new_year_2">跨年倒數，修補不缺席</string>
+    <string name="home_greeting_new_year_3">新的一年，廣告照樣掰掰</string>
     <!-- Pun on the saying "Out with the old, in with the new" -->
-    <string name="home_greeting_new_year_4">告別舊版本，迎接新版本</string>
+    <string name="home_greeting_new_year_4">除舊布新：舊版退場，新版登場</string>
     <!-- Home Screen - Sources Management -->
     <string name="sources_management_title">修補來源</string>
     <string name="sources_search">搜尋來源與修補程式</string>
@@ -174,7 +177,7 @@
     <string name="sources_sort_manual_hint">長按來源以重新排序</string>
     <string name="sources_sort_last_updated">上次更新</string>
     <string name="sources_sort_enabled_first">優先顯示已啟用</string>
-    <string name="sources_patches_source_disabled_hint">此來源已停用。其修補程式僅供參考，不會套用。</string>
+    <string name="sources_patches_source_disabled_hint">此來源已停用。來源中的修補程式僅供參考，不會套用</string>
     <string name="sources_management_open_in_browser">在瀏覽器中開啟</string>
     <string name="sources_management_report_issue">回報問題</string>
     <string name="sources_management_export_patches">匯出修補程式檔案</string>
@@ -182,44 +185,44 @@
     <string name="sources_management_export_patches_failed">匯出修補程式檔案失敗</string>
     <string name="sources_management_failed_to_open_url">無法開啟網址</string>
     <string name="sources_apps">應用程式</string>
-    <string name="sources_apps_description">勾選的應用程式來自此來源。輕按應用程式可將其排除或恢復，向其滑動可查看其修補項目。一旦沒有來源提供給該應用程式，它就會退出主畫面，除非你已對它做過修補</string>
+    <string name="sources_apps_description">勾選項目為此來源提供的應用程式。輕觸應用程式可排除或重新加入，滑動可查看修補程式。如果應用程式沒有任何來源提供，且尚未修補，Morphe 會從主畫面移除此應用程式</string>
     <string name="sources_apps_brought">由此來源提供</string>
     <string name="sources_apps_left_out">已從此來源排除</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
     <string name="sources_apps_stays_patched">保留為已修補狀態</string>
     <!-- Marks an app (not a patch) the source started supporting since its app list was last opened -->
-    <string name="sources_apps_new">新增</string>
-    <string name="sources_apps_new_apps">新增應用程式</string>
+    <string name="sources_apps_new">新支援</string>
+    <string name="sources_apps_new_apps">加入新支援的應用程式</string>
     <!-- Under the Bring new apps switch in a source's app list, whichever way it is set. "It" is the patch source -->
-    <string name="sources_apps_new_apps_description">後續新增的應用程式會顯示在主畫面上</string>
-    <string name="sources_management_prerelease_toggle">預先發佈版修補程式</string>
+    <string name="sources_apps_new_apps_description">此來源日後支援的新應用程式會顯示在主畫面上</string>
+    <string name="sources_management_prerelease_toggle">預先發行版修補程式</string>
     <string name="sources_management_prerelease_toggle_description">搶先取得新實驗性修補程式版本</string>
-    <string name="sources_prerelease_warning_title">啟用預發佈修補程式？</string>
-    <string name="sources_prerelease_warning_message">預發佈版本仍在開發中。修補程式可能失敗或導致應用程式損壞，功能也可能在未經警告的情況下變更</string>
-    <string name="expert_mode_unstable_notice">預發行版或實驗性修補程式可能不穩定</string>
+    <string name="sources_prerelease_warning_title">確定要啟用預先發行修補程式？</string>
+    <string name="sources_prerelease_warning_message">預先發行版本仍在開發中。修補程式可能失敗或導致應用程式損壞，功能也可能在未經警告的情況下變更</string>
+    <string name="expert_mode_unstable_notice">預先發行版或實驗性修補程式可能不穩定</string>
     <string name="sources_management_experimental_versions_toggle">實驗性應用程式版本</string>
     <string name="sources_management_experimental_versions_toggle_description">顯示和修補實驗性應用程式目標</string>
     <!-- Actions of the panel for several selected sources at once -->
-    <string name="sources_management_prerelease_enable">啟用預發佈修補程式</string>
-    <string name="sources_management_prerelease_disable">停用預發佈修補程式</string>
+    <string name="sources_management_prerelease_enable">啟用預先發行修補程式</string>
+    <string name="sources_management_prerelease_disable">停用預先發行修補程式</string>
     <string name="sources_management_experimental_versions_enable">啟用實驗性應用程式版本</string>
     <string name="sources_management_experimental_versions_disable">停用實驗性應用程式版本</string>
     <string name="sources_management_already_exists">已新增此來源</string>
     <string name="sources_management_invalid_url">來源 URL 無效。請檢查位址並重試</string>
-    <string name="sources_management_blocked">此修補程式來源已封鎖，無法新增</string>
-    <string name="sources_management_source_blocked_badge">封鎖</string>
+    <string name="sources_management_blocked">此修補來源已封鎖，無法新增</string>
+    <string name="sources_management_source_blocked_badge">已封鎖</string>
     <string name="sources_management_metadata_unavailable">中繼資料無法使用</string>
     <string name="sources_management_bundle_missing_badge">尚未下載</string>
-    <string name="sources_management_metadata_unavailable_hint">遠端中繼資料檔案無法使用。您仍可使用已安裝的套件進行修補，但此來源的自動更新已停用</string>
-    <string name="sources_management_metadata_unavailable_hint_missing">無法下載修補套件。來源 URL 可能不正確，或檔案不存在</string>
-    <string name="sources_management_metadata_unavailable_hint_missing_editable">無法下載修補套件。來源 URL 可能不正確，或檔案不存在。點擊以變更</string>
+    <string name="sources_management_metadata_unavailable_hint">遠端中繼資料檔案無法使用。您仍可使用已安裝的修補程式集進行修補，但 Morphe 已停用此來源的自動更新</string>
+    <string name="sources_management_metadata_unavailable_hint_missing">無法下載修補程式集。來源 URL 可能不正確，或檔案不存在</string>
+    <string name="sources_management_metadata_unavailable_hint_missing_editable">無法下載修補程式集。來源 URL 可能不正確，或檔案不存在。輕觸以變更</string>
     <string name="sources_management_outdated_manager_badge">更新 Morphe</string>
-    <string name="sources_management_outdated_manager_hint">此來源是為修補程式 %1$s 建置的，但 Morphe %2$s 包含修補程式 %3$s。更新 Morphe 以使用它。</string>
+    <string name="sources_management_outdated_manager_hint">此來源專為修補工具 %1$s 建置，但 Morphe %2$s 內含修補工具 %3$s。請更新 Morphe 才能使用</string>
     <string name="sources_management_held_back_badge">已當機</string>
-    <string name="sources_management_held_back_hint">此來源在載入時導致 Morphe 當機，因此已被略過。請更新或重新匯入再試一次。</string>
+    <string name="sources_management_held_back_hint">此來源在載入時導致 Morphe 當機，因此已略過此來源。請更新或重新匯入後再試一次</string>
     <string name="sources_management_signed_by">簽署者</string>
     <string name="sources_management_signing_key_changed_badge">金鑰已變更</string>
-    <string name="sources_management_signing_key_changed_hint">最新版本並非由該來源先前使用的金鑰所簽署，因此未進行安裝。點擊以查看</string>
+    <string name="sources_management_signing_key_changed_hint">最新版本並非由該來源先前使用的金鑰所簽署，因此未進行安裝。輕觸以查看</string>
     <string name="sources_management_source_enabled">來源已啟用</string>
     <string name="sources_management_source_disabled">來源已停用</string>
     <string name="sources_management_source_updating">正在更新來源…</string>
@@ -227,17 +230,17 @@
     <string name="sources_dialog_display_name">顯示名稱</string>
     <string name="sources_dialog_rename">重新命名修補來源</string>
     <string name="sources_dialog_renamed">已重新命名為 %s</string>
-    <string name="sources_dialog_change_url">變更修補程式來源的下載路徑</string>
-    <string name="sources_dialog_duplicate_name_error">已存在同名的修補程式來源</string>
+    <string name="sources_dialog_change_url">變更修補來源的下載路徑</string>
+    <string name="sources_dialog_duplicate_name_error">已存在相同名稱的修補來源</string>
     <string name="sources_dialog_missing_error">無法更新此修補來源</string>
-    <string name="sources_dialog_add_source">新增修補程式來源</string>
+    <string name="sources_dialog_add_source">新增修補來源</string>
     <string name="sources_dialog_delete_confirm_body">此操作無法復原</string>
     <string name="sources_dialog_remote">遠端</string>
     <string name="sources_dialog_remote_url">來源 URL</string>
-    <string name="sources_dialog_remote_url_hint">一個存放庫或修補程式套件 .json 的連結。一次貼上多個即可全部新增。</string>
+    <string name="sources_dialog_remote_url_hint">存放庫或修補程式集 .json 的連結。一次貼上多個即可全部新增</string>
     <string name="sources_dialog_paste_no_links">在剪貼簿上找不到任何連結</string>
     <string name="sources_dialog_local">本機</string>
-    <string name="sources_dialog_local_files">選取修補程式來源檔案</string>
+    <string name="sources_dialog_local_files">選取修補來源檔案</string>
     <string name="sources_dialog_local_invalid_extension">檔案必須具有 .mpp 副檔名</string>
     <!-- %s is the name of the local source that another version of the same bundle replaces -->
     <string name="sources_dialog_local_updates">更新 %s</string>
@@ -246,22 +249,22 @@
     <string name="sources_dialog_preinstalled">預先安裝</string>
     <string name="sources_dialog_community">社群修補程式</string>
     <string name="sources_dialog_choose_apps">選擇應用程式</string>
-    <string name="sources_dialog_choose_apps_description">在來源載入後，選擇要保留其中的哪些應用程式。</string>
+    <string name="sources_dialog_choose_apps_description">在來源載入後，選擇要保留其中的哪些應用程式</string>
     <!-- Shown before leaving Morphe for the community patches website. The sources listed there are not reviewed by Morphe -->
-    <string name="sources_dialog_community_notice_title">第三方修補程式來源</string>
+    <string name="sources_dialog_community_notice_title">第三方修補來源</string>
     <string name="sources_dialog_community_notice_message">"社群修補程式來源係由各作者自行開發及維護。Morphe 未審查亦未驗證第三方修補程式，對其內容及於使用者裝置上之一切行為，概不負責。"</string>
     <string name="sources_update_success">更新成功</string>
     <string name="sources_update_unavailable">沒有可用的更新</string>
-    <string name="sources_download_fail">無法下載來源: %s</string>
+    <string name="sources_download_fail">無法下載來源：%s</string>
     <string name="sources_download_fail_named">無法更新「%s」。請檢查網際網路連線，然後再試一次</string>
-    <string name="sources_download_endpoint_not_found">「%s」: 找不到修補中繼資料</string>
+    <string name="sources_download_endpoint_not_found">「%s」：找不到修補中繼資料</string>
     <!-- Shown on Android 17 when the Nearby devices permission, which covers the local network, is refused while a source is hosted there -->
     <string name="sources_local_network_denied">若未授予「附近裝置」權限，則無法更新您區域網路上的來源</string>
-    <string name="sources_signing_key_changed_named">「%s」未更新，因為其最新版本並非由先前使用的金鑰所簽署</string>
+    <string name="sources_signing_key_changed_named">「%s」未更新，因為最新版本並非由先前使用的金鑰簽署</string>
     <string name="sources_signing_key_changed_local">該檔案並非由此來源之前使用的金鑰所簽署。若要信任該檔案，請刪除來源並重新新增該檔案</string>
-    <string name="sources_signing_key_trust_title">信任新金鑰？</string>
-    <string name="sources_signing_key_trust_message">最新版本由不同的金鑰簽署。可能是開發者更換了金鑰，或是他人發佈了此版本。僅在開發者宣布新金鑰後才信任它</string>
-    <string name="sources_signing_key_trust_message_unsigned">最新版本未經簽署。可能是開發者停止簽署版本，或是他人發佈了此版本。僅在開發者公佈後才信任它</string>
+    <string name="sources_signing_key_trust_title">確定要信任新金鑰？</string>
+    <string name="sources_signing_key_trust_message">最新版本使用不同的金鑰簽署，原因可能是開發人員更換金鑰，也可能是此版本由他人發行。請先確認開發人員已公告新金鑰，再選擇信任</string>
+    <string name="sources_signing_key_trust_message_unsigned">最新版本未經簽署，原因可能是開發人員不再簽署版本，也可能是此版本由他人發行。請先確認開發人員已公告此變更，再選擇信任</string>
     <string name="sources_signing_key_trusted">已信任金鑰</string>
     <string name="sources_signing_key_new">新金鑰</string>
     <string name="sources_patch_expert_badge">專家</string>
@@ -269,37 +272,37 @@
     <string name="sources_patch_expert_badge_tooltip">開啟 %1$s 以手動納入此修補程式</string>
     <!-- Home Screen - Dialog 1: APK Availability -->
     <string name="home_apk_availability_title">需要幫助尋找 APK 嗎？</string>
-    <string name="home_apk_availability_dialog_simple">若要修補 &lt;b&gt;%s&lt;/b&gt;，您需要這個版本的未修補 APK:</string>
-    <string name="home_apk_availability_dialog_expert">若要修補 &lt;b&gt;%s&lt;/b&gt;，您需要以下版本的未修補 APK:</string>
-    <string name="home_apk_availability_recommended_label">推薦</string>
+    <string name="home_apk_availability_dialog_simple">若要修補 &lt;b&gt;%s&lt;/b&gt;，您需要此版本的未修補 APK：</string>
+    <string name="home_apk_availability_dialog_expert">若要修補 &lt;b&gt;%s&lt;/b&gt;，您需要以下版本的未修補 APK：</string>
+    <string name="home_apk_availability_recommended_label">建議</string>
     <string name="home_apk_availability_unpatched_label">未修補</string>
     <string name="home_apk_availability_incompatible_label">不相容</string>
     <!-- %1$s is the app name, %2$s the version of the unpatched app installed on the device, such as v21.18.164 -->
     <string name="home_apk_availability_newer_original">此裝置上的原始 %1$s 版本為 %2$s，比修補程式支援的版本還新</string>
     <string name="home_apk_availability_find">是的，幫我找一下</string>
-    <string name="home_apk_availability_have">否，我已經有了</string>
-    <string name="home_apk_helper_download">使用輔助應用程式</string>
-    <string name="home_apk_helper_untrusted">已安裝輔助應用程式但尚未取得信任，因此在此處不提供選項</string>
+    <string name="home_apk_availability_have">否，我已有 APK</string>
+    <string name="home_apk_helper_download">使用輔助程式</string>
+    <string name="home_apk_helper_untrusted">已安裝輔助程式但尚未取得信任，因此在此處不提供選項</string>
     <string name="home_apk_helper_untrusted_action">檢視輔助程式</string>
-    <string name="home_apk_helper_title">使用輔助應用程式下載</string>
-    <string name="home_apk_helper_description">Morphe 會要求下方的輔助應用程式下載原始 APK 並交回檔案</string>
+    <string name="home_apk_helper_title">使用輔助程式下載</string>
+    <string name="home_apk_helper_description">Morphe 會要求下方的輔助程式下載原始 APK 並交回檔案</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
-    <string name="home_apk_helper_continue">開啟小幫手</string>
-    <string name="home_apk_helper_warning">僅在您信任此輔助應用程式時才繼續。Morphe 在修補之前會檢查其接收到的套件、版本和簽章</string>
-    <string name="home_apk_helper_warning_unverified">僅在您信任此輔助應用程式時才繼續。Morphe 無法驗證此 APK 的簽章，因此無法偵測到已修改的檔案</string>
-    <string name="home_apk_helper_no_result">輔助應用程式未傳回 APK</string>
-    <string name="home_apk_helper_no_access">輔助應用程式未授權存取其傳回的 APK</string>
-    <string name="home_apk_helper_no_package">輔助應用程式未指定要使用的已安裝應用程式</string>
-    <string name="home_apk_helper_wrong_package">輔助應用程式回傳了與正在修補的應用程式不同的應用程式</string>
+    <string name="home_apk_helper_continue">開啟輔助程式</string>
+    <string name="home_apk_helper_warning">請只在信任此輔助程式時繼續。Morphe 會在修補前檢查收到的套件、版本和簽章</string>
+    <string name="home_apk_helper_warning_unverified">僅在您信任此輔助程式時才繼續。Morphe 無法驗證此 APK 的簽章，因此無法偵測到已修改的檔案</string>
+    <string name="home_apk_helper_no_result">輔助程式未傳回 APK</string>
+    <string name="home_apk_helper_no_access">輔助程式未授權存取傳回的 APK</string>
+    <string name="home_apk_helper_no_package">輔助程式未指定要使用的已安裝應用程式</string>
+    <string name="home_apk_helper_wrong_package">輔助程式傳回的應用程式與正在修補的應用程式不同</string>
     <string name="home_apk_helper_installed_unavailable">Morphe 無法使用已安裝的應用程式</string>
     <string name="home_apk_helper_installed_incompatible">安裝的版本無法修補</string>
     <string name="home_apk_use_saved_copy">使用儲存的複本</string>
     <string name="home_apk_use_installed_app">使用已安裝的應用程式</string>
-    <string name="home_apk_use_saved_unsupported">修補程式不支援此已儲存的副本。對其進行修補會要求您確認，或選擇另一個 APK。</string>
-    <string name="home_apk_use_installed_unverified">無法驗證已安裝應用程式的簽名，因此可能已經被篡改</string>
+    <string name="home_apk_use_saved_unsupported">修補程式不支援此已儲存的複本。若要修補，Morphe 會請您確認；您也可以改選另一個 APK</string>
+    <string name="home_apk_use_installed_unverified">無法驗證已安裝應用程式的簽章，因此可能為已修補版本</string>
     <string name="home_unverified">未驗證</string>
     <string name="home_install_verification_pending">正在檢查安裝…</string>
-    <string name="home_app_info_install_unverified">Morphe 無法確認此版本為其修補的版本。請再次修補或重新安裝儲存的 APK 以恢復其功能</string>
+    <string name="home_app_info_install_unverified">Morphe 無法確認此版本是否由 Morphe 修補。請再次修補，或重新安裝已儲存的 APK，以回復相關功能</string>
     <string name="home_app_info_no_saved_apk">沒有已儲存的 APK。修補時需要再次選取 APK 檔案</string>
     <string name="home_version_requires_android">需要 Android %s 以上版本</string>
     <string name="home_apk_no_compatible_versions_title">此裝置不支援</string>
@@ -307,38 +310,38 @@
     <!-- Home Screen - Dialog 2: Download Instructions -->
     <string name="home_download_instructions_title">下載原始 APK</string>
     <string name="home_download_instructions_finding">正在尋找下載頁面…</string>
-    <string name="home_download_instructions_step1">請選取下方的「%s」按鈕</string>
-    <string name="home_download_instructions_step2_part1">請往下滑動網頁，然後點選</string>
-    <string name="home_download_instructions_step2_apkcube">向下滑動網頁，選擇版本 &lt;b&gt;%s&lt;/b&gt; 並點擊</string>
-    <string name="home_download_instructions_step2_generic">請往下滑動網頁，然後點選其下載按鈕</string>
-    <string name="home_download_instructions_step2_variant">請往下滑動網頁，然後點選最上方&lt;b&gt;APK 變體&lt;/b&gt;的下載按鈕</string>
+    <string name="home_download_instructions_step1">請輕觸下方的「%s」按鈕</string>
+    <string name="home_download_instructions_step2_part1">請往下滑動網頁，然後輕觸</string>
+    <string name="home_download_instructions_step2_apkcube">向下滑動網頁，選擇版本 &lt;b&gt;%s&lt;/b&gt; 並輕觸</string>
+    <string name="home_download_instructions_step2_generic">請往下捲動網頁，然後輕觸網頁上的下載按鈕</string>
+    <string name="home_download_instructions_step2_variant">請往下滑動網頁，然後輕觸最上方 &lt;b&gt;APK 變體&lt;/b&gt;的下載按鈕</string>
     <string name="home_download_instructions_step2_search">從您信任的網站開啟搜尋結果</string>
     <string name="home_download_instructions_step2_search_note">Morphe 無法為這些網站擔保。請略過那些提供自家應用程式商店而不是 APK 檔案的網站</string>
-    <string name="home_download_instructions_step3_search">在該網站上，請下載版本&lt;b&gt;%s&lt;/b&gt;的 APK，而不是最新版</string>
-    <string name="home_download_instructions_step3_search_any">在該網站上，請下載該應用程式的 APK。&lt;b&gt;任何版本&lt;/b&gt;都可以修補</string>
-    <string name="home_download_instructions_step2_github">在&lt;b&gt;%s&lt;/b&gt;發佈的&lt;b&gt;資源&lt;/b&gt;下，按下以&lt;b&gt;.apk&lt;/b&gt; 結尾的檔案。</string>
-    <string name="home_download_instructions_step2_github_latest">在最新版的&lt;b&gt;資源&lt;/b&gt;下，按下以&lt;b&gt;.apk&lt;/b&gt;結尾的檔案。</string>
-    <string name="home_download_instructions_step2_github_note">若有幾個 APK 檔案，請選取名稱為 %s 的檔案，或選取通用版本。</string>
-    <string name="home_download_instructions_download_button_toast">請到網站上輕觸「下載」，不是這裡的範例按鈕 😊</string>
-    <string name="home_download_instructions_download_button_toast_2">太棒了！現在點擊繼續並前往網站 👆</string>
-    <string name="home_download_instructions_download_button_toast_3">熟能生巧，你快要掌握了 💪</string>
-    <string name="home_download_instructions_download_button_toast_4">不是這個按鈕… 這只是範例按鈕… 🙈</string>
-    <string name="home_download_instructions_download_button_toast_5">好吧，您的毅力我收到了 🫡</string>
-    <string name="home_download_instructions_download_button_toast_6">您現在是 Morphe 官方按鈕測試員 🏅</string>
-    <string name="home_download_instructions_step3">等待下載完成，並且 <b>請勿安裝</b> 該 APK</string>
-    <string name="home_download_instructions_step3_mount">等待下載完成，然後 <b>安裝該 APK</b></string>
+    <string name="home_download_instructions_step3_search">請到該網站下載 &lt;b&gt;%s&lt;/b&gt; 版的 APK，不要下載最新版</string>
+    <string name="home_download_instructions_step3_search_any">請到該網站下載此應用程式的 APK。&lt;b&gt;任何版本&lt;/b&gt;都能修補</string>
+    <string name="home_download_instructions_step2_github">在 &lt;b&gt;%s&lt;/b&gt; 發行版本的 &lt;b&gt;Assets&lt;/b&gt; 下，輕觸檔名以 &lt;b&gt;.apk&lt;/b&gt; 結尾的檔案</string>
+    <string name="home_download_instructions_step2_github_latest">在最新發行版本的 &lt;b&gt;Assets&lt;/b&gt; 下，輕觸檔名以 &lt;b&gt;.apk&lt;/b&gt; 結尾的檔案</string>
+    <string name="home_download_instructions_step2_github_note">若有幾個 APK 檔案，請選取名稱為 %s 的檔案，或選取通用版本</string>
+    <string name="home_download_instructions_download_button_toast">這裡只是示範喔！請到網站上再輕觸下載按鈕 😊</string>
+    <string name="home_download_instructions_download_button_toast_2">練習完成！接下來請輕觸「繼續」前往網站 👆</string>
+    <string name="home_download_instructions_download_button_toast_3">熟能生巧！不過這顆只是示範，請輕觸「繼續」前往網站 💪</string>
+    <string name="home_download_instructions_download_button_toast_4">不是這裡啦…真正的下載按鈕在網站上 🙈</string>
+    <string name="home_download_instructions_download_button_toast_5">好啦，這份毅力真令人佩服！但請輕觸「繼續」前往網站喔 🫡</string>
+    <string name="home_download_instructions_download_button_toast_6">恭喜榮升 Morphe 首席按鈕測試員 🏅</string>
+    <string name="home_download_instructions_step3">等待下載完成，並&lt;b&gt;請勿安裝&lt;/b&gt;該 APK</string>
+    <string name="home_download_instructions_step3_mount">等待下載完成，然後&lt;b&gt;安裝該 APK&lt;/b&gt;</string>
     <string name="home_download_instructions_step4">下載完成後，回到 Morphe</string>
     <string name="home_download_instructions_step4_mount">安裝原始 APK 後，回到 Morphe</string>
-    <string name="home_download_instructions_continue_to">繼續前往%s</string>
+    <string name="home_download_instructions_continue_to">繼續前往 %s</string>
     <string name="home_download_instructions_destination">下載頁面</string>
     <string name="home_download_instructions_copy_link">複製連結</string>
     <string name="home_download_instructions_link_copied">已複製連結</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
     <!-- %s is the name of the app whose APK was just downloaded -->
     <string name="home_file_picker_prompt_app_title">選取 %s APK</string>
-    <string name="home_file_picker_prompt_where">瀏覽器通常將其儲存在 Download 資料夾中</string>
+    <string name="home_file_picker_prompt_where">瀏覽器通常會將檔案儲存在「下載」資料夾</string>
     <string name="home_file_picker_prompt_open_apk">開啟 APK 檔案</string>
-    <string name="home_recommended_version">推薦版本</string>
+    <string name="home_recommended_version">建議版本</string>
     <string name="home_selected_version">所選版本</string>
     <string name="home_select_apk_title">選取 APK</string>
     <string name="home_select_apk_description">"通用修補程式可套用到所有應用程式
@@ -351,18 +354,18 @@
     <string name="home_installed_app_picker_empty">找不到應用程式</string>
     <string name="home_installed_app_picker_filter_user">僅限使用者應用程式</string>
     <string name="home_installed_app_picker_filter_system">僅限系統應用程式</string>
-    <string name="home_invalid_apk_unreadable">無法讀取檔案。請檢查「外部儲存空間」不受電池限制</string>
+    <string name="home_invalid_apk_unreadable">無法讀取檔案。請確認「外部儲存空間」未受電池使用限制</string>
     <string name="home_invalid_apk_not_an_apk">選取的檔案不是有效的 APK</string>
-    <string name="home_invalid_apk_already_patched">選取的 APK 已修補過。請改選原始應用程式。</string>
+    <string name="home_invalid_apk_already_patched">選取的 APK 為已修補版本。請改選原始應用程式</string>
     <string name="home_invalid_apk_io_error">無法開啟檔案。請再試一次</string>
     <string name="home_external_apk_expert_mode_required">此功能僅在專家模式中提供</string>
     <!-- Home Screen - Dialog 4: Expert Mode Dialog -->
     <string name="expert_mode_search">搜尋修補程式</string>
-    <string name="expert_mode_enable_all_universal_pending">再點按一次以套用通用修補程式</string>
-    <string name="expert_mode_universal_all_warning_title">啟用所有通用修補程式？</string>
+    <string name="expert_mode_enable_all_universal_pending">再輕觸一次以套用通用修補程式</string>
+    <string name="expert_mode_universal_all_warning_title">確定要啟用所有通用修補程式？</string>
     <string name="expert_mode_universal_all_warning_message">通用修補程式未經過共同測試。同時啟用所有修補程式可能導致衝突、修補失敗或當機</string>
-    <string name="expert_mode_recommended">推薦的修補程式</string>
-    <string name="expert_mode_reset_to_default_done">已套用推薦的修補程式</string>
+    <string name="expert_mode_recommended">建議的修補程式</string>
+    <string name="expert_mode_reset_to_default_done">已套用建議的修補程式</string>
     <string name="expert_mode_selected_count">已選取 %1$s / %2$s</string>
     <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
     <string name="expert_mode_form_factor">適用於 %s 版本</string>
@@ -370,27 +373,27 @@
     <string name="expert_mode_form_factor_mobile">適用於手機版本</string>
     <string name="expert_mode_saved_selection">已儲存的選取項目</string>
     <string name="expert_mode_restore_saved_done">已儲存的選取已還原</string>
-    <string name="expert_mode_copy_from_bundle_no_patches">此套件中沒有相符的修補程式</string>
+    <string name="expert_mode_copy_from_bundle_no_patches">此修補程式集中沒有相符的修補程式</string>
     <string name="expert_mode_no_results">找不到修補程式</string>
     <string name="expert_mode_selected_only">僅限已選取的修補程式</string>
     <string name="expert_mode_selected_only_on">僅顯示已選取的修補程式</string>
     <string name="expert_mode_selected_only_off">顯示所有修補程式</string>
     <string name="expert_mode_universal_patches">通用型修補程式</string>
-    <string name="expert_mode_new_patches">新增</string>
+    <string name="expert_mode_new_patches">新推出</string>
     <string name="expert_mode_options_customized">自訂</string>
     <string name="expert_mode_patch_required_by_installer">選定安裝目標需要</string>
     <string name="expert_mode_patch_unavailable_for_installer">未針對選定的安裝目標提供</string>
-    <string name="expert_mode_multiple_sources_warning_title">選取了多個修補來源</string>
+    <string name="expert_mode_multiple_sources_warning_title">已選取多個修補來源</string>
     <string name="expert_mode_multiple_sources_warning_conflict">不同來源的修補程式並非設計為彼此相容，可能會互相衝突或導致應用程式無法正常運作</string>
     <!-- Home Screen - Home Sub-Dialogs -->
     <string name="home_invalid_signature_title">未驗證的 APK</string>
     <string name="home_invalid_signature_message">您為 &lt;b&gt;%s&lt;/b&gt; 選取的 APK 與預期的簽署憑證不符。APK 可能已遭修改，或來自不受信任的來源</string>
     <string name="home_invalid_signature_badge">此 APK 可能不是原始版本</string>
-    <string name="home_invalid_signature_broken_message">您為 &lt;b&gt;%s&lt;/b&gt; 選擇的 APK 簽名檢查失敗。該檔案可能已損壞或尚未完全下載，請重新下載或選擇另一個檔案</string>
+    <string name="home_invalid_signature_broken_message">您為 &lt;b&gt;%s&lt;/b&gt; 選取的 APK 未通過簽章檢查。檔案可能已損壞或尚未完整下載，請重新下載，或選取其他檔案</string>
     <string name="home_invalid_signature_broken_badge">此 APK 可能已損壞或不完整</string>
     <string name="home_invalid_signature_expected">預期的憑證</string>
     <string name="home_invalid_signature_actual">APK 的憑證</string>
-    <string name="home_invalid_signature_none">無有效簽名</string>
+    <string name="home_invalid_signature_none">沒有有效簽章</string>
     <string name="home_split_apk_warning_title">偵測到分割型 APK</string>
     <string name="home_split_apk_warning_message">"此檔案是 APK 套件組合
 (&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;)。
@@ -399,12 +402,12 @@
     <string name="home_split_apk_warning_pick_another">選擇其他 APK</string>
     <string name="home_dialog_unsupported_version_experimental_label">實驗性</string>
     <string name="home_dialog_unsupported_version_experimental_description">此版本具有實驗性支援，可能不穩定或不完整</string>
-    <string name="morphe_experimental_app_version_dialog_title">確定要嘗試實驗性版本嗎？ 🧪</string>
-    <string name="morphe_experimental_app_version_dialog_message">"&lt;b&gt;%s&lt;/b&gt; 的此版本具有早期實驗性支援。
+    <string name="morphe_experimental_app_version_dialog_title">確定要嘗試實驗性版本？ 🧪</string>
+    <string name="morphe_experimental_app_version_dialog_message">"此版本的 &lt;b&gt;%s&lt;/b&gt; 目前僅提供初期實驗性支援。
 
-🔧 由於針對此應用程式版本的修補程式仍在完善中，因此請預期會出現奇怪的應用程式行為或未知的錯誤"</string>
+🔧 修補程式仍在針對此版本調整，應用程式可能出現異常行為或尚未發現的臭蟲"</string>
     <string name="home_dialog_unsupported_version_dialog_title">不支援的版本</string>
-    <string name="home_dialog_unsupported_version_dialog_description">此 APK 不是推薦的應用程式版本。繼續操作可能會導致應用程式無法正常運作</string>
+    <string name="home_dialog_unsupported_version_dialog_description">此 APK 不是建議的應用程式版本。繼續操作可能會導致應用程式無法正常運作</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">仍要繼續</string>
     <string name="home_dialog_unsupported_version_compatible_versions">相容版本：</string>
@@ -412,9 +415,9 @@
     <string name="home_version_copy">複製版本</string>
     <string name="home_version_copied">版本已複製</string>
     <!-- "Build" here refers to a specific compiled version of the app (versionCode) -->
-    <string name="home_dialog_unsupported_version_build">Build %s</string>
-    <string name="home_dialog_unsupported_version_build_mismatch_description">這是相同版本的不同組建。修補程式需要特定的組建</string>
-    <string name="home_dialog_wrong_package_title">選取了錯誤的套件</string>
+    <string name="home_dialog_unsupported_version_build">組建 %s</string>
+    <string name="home_dialog_unsupported_version_build_mismatch_description">此為相同版本的不同組建。修補程式需要特定的組建</string>
+    <string name="home_dialog_wrong_package_title">選取的套件錯誤</string>
     <string name="home_dialog_wrong_package_description">所選的 APK 不是您打算修補的應用程式</string>
     <string name="home_dialog_expected_package">預期套件：</string>
     <string name="home_dialog_selected_package">所選套件：</string>
@@ -427,13 +430,13 @@
     <string name="home_low_disk_space_dialog_message">僅有 %1$s GB 的可用儲存空間。修補需要至少 %2$s GB 的可用空間才能正常運作</string>
     <string name="home_low_disk_space_dialog_warning">繼續操作可能會導致「找不到檔案」錯誤或損壞的輸出 APK</string>
     <string name="home_simple_bundle_select_title">選取修補來源</string>
-    <string name="home_simple_bundle_select_remember">一律對這個應用程式使用此來源</string>
+    <string name="home_simple_bundle_select_remember">此應用程式一律使用此來源</string>
     <!-- Color picker -->
-    <string name="custom_color">自訂顏色</string>
+    <string name="custom_color">自訂色彩</string>
     <string name="color_picker_shade">飽和度和亮度</string>
     <string name="color_picker_hue">色相</string>
     <!-- Patch Options -->
-    <string name="patch_option_instructions">指示</string>
+    <string name="patch_option_instructions">說明</string>
     <string name="patch_option_enter_value">輸入值</string>
     <string name="patch_option_enter_number">輸入數字</string>
     <string name="patch_option_enter_decimal">輸入小數</string>
@@ -442,7 +445,7 @@
     <string name="patch_option_slider_range_end">至</string>
     <string name="patch_option_list_duplicate">此值已存在</string>
     <string name="patch_option_list_empty">值不能為空</string>
-    <string name="patch_option_required_missing">%s：填寫所有必要選項</string>
+    <string name="patch_option_required_missing">%s：請填寫所有必填選項</string>
     <!-- Badge on a patch option whose value differs from the patch's own, which resets it when tapped -->
     <string name="patch_option_changed">已變更</string>
     <!-- Badge on a patch option that has to be filled in before patching -->
@@ -451,32 +454,32 @@
     <string name="patch_option_recommended_size">建議：%1$s×%2$s</string>
     <!-- Adaptive Icon Creator -->
     <string name="adaptive_icon_create">建立自動調整圖示</string>
-    <string name="adaptive_icon_select_image">選取影像</string>
-    <string name="adaptive_icon_change_image">變更影像</string>
+    <string name="adaptive_icon_select_image">選取圖片</string>
+    <string name="adaptive_icon_change_image">變更圖片</string>
     <string name="image_load_failed">無法載入此圖片</string>
     <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
-    <string name="adaptive_icon_launcher">啟動器圖示</string>
+    <string name="adaptive_icon_launcher">主畫面圖示</string>
     <string name="adaptive_icon_gesture_hint">拖曳以移動，雙指縮放以調整大小</string>
     <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
     <string name="adaptive_icon_preview">預覽</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">標準</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
-    <string name="adaptive_icon_themed">主題</string>
-    <string name="adaptive_icon_background_color">背景顏色</string>
+    <string name="adaptive_icon_themed">主題化</string>
+    <string name="adaptive_icon_background_color">背景色彩</string>
     <string name="adaptive_icon_reset_transform">重設位置與縮放比例</string>
-    <string name="adaptive_icon_no_transparency_warning">此影像沒有透明像素，因此主題和通知圖示會保留 Morphe 標誌</string>
-    <string name="adaptive_icon_created_success">已成功建立自適應圖示</string>
+    <string name="adaptive_icon_no_transparency_warning">此圖片沒有透明區域，因此主題化圖示和通知圖示仍會使用 Morphe 標誌</string>
+    <string name="adaptive_icon_created_success">已成功建立自動調整圖示</string>
     <string name="adaptive_icon_creation_failed">無法建立自適應圖示</string>
     <string name="adaptive_icon_guide">圖示建立指南</string>
     <string name="adaptive_icon_guide_png_title">使用具有透明背景的 PNG</string>
-    <string name="adaptive_icon_guide_png_body">透明背景上的標誌效果最佳，背景顏色請在下方挑選。沒有透明度的圖片反而會填滿整個圖示，而主題與通知圖示就會保留 Morphe 標誌。</string>
+    <string name="adaptive_icon_guide_png_body">建議使用透明背景的標誌，並在下方選擇背景色彩，效果最好。若圖片沒有透明區域，圖片會填滿整個圖示，主題化圖示和通知圖示則仍會使用 Morphe 標誌。</string>
     <string name="adaptive_icon_guide_safe_zones_title">安全區域</string>
-    <string name="adaptive_icon_guide_safe_zones_body">輪廓顯示您啟動器的圖示形狀，輪廓以外的部份都會被裁切。其他啟動器使用不同的形狀，因此請將重要細節保留在虛線圓圈內，所有形狀都會顯示虛線圓圈內的區域。</string>
+    <string name="adaptive_icon_guide_safe_zones_body">外框即為目前主畫面應用程式使用的圖示形狀，超出外框的部分不會顯示。其他主畫面應用程式的圖示形狀可能不同，請將重要細節置於虛線圓圈內，確保在任何形狀下都能完整呈現。</string>
     <string name="adaptive_icon_guide_notification_title">通知圖示</string>
-    <string name="adaptive_icon_guide_notification_body">從影像的可見部份裁切，並比照其他狀態列圖示調整大小，無論檔案有多少邊距。您可以使用預覽下方的滑桿調整。Android 會以單一顏色顯示。</string>
-    <string name="adaptive_icon_guide_monochrome_title">主題圖示</string>
-    <string name="adaptive_icon_guide_monochrome_body">從影像中裁切，位置和大小與啟動器圖示相同。在 Android 13 及以上版本中，已開啟主題圖示的啟動器會根據桌布為其著色。</string>
+    <string name="adaptive_icon_guide_notification_body">Morphe 會擷取圖片中的可視部分，並調整成與其他狀態列圖示相同的大小，同時忽略檔案原有的邊距。您可以使用預覽下方的滑桿微調。Android 會以單色顯示此圖示。</string>
+    <string name="adaptive_icon_guide_monochrome_title">主題化圖示</string>
+    <string name="adaptive_icon_guide_monochrome_body">Morphe 會依照主畫面圖示的位置和大小，從圖片中擷取此圖示。在 Android 13 以上版本中，如果您已開啟主題化圖示，主畫面應用程式會依桌布色彩為圖示著色。</string>
     <string name="notification_icon_preview">通知</string>
     <!-- Header Creator -->
     <string name="header_creator_create">建立自訂標頭</string>
@@ -484,22 +487,22 @@
     <string name="header_creator_dark_theme">深色主題標頭</string>
     <string name="header_creator_success">已成功建立標頭</string>
     <string name="header_creator_failed">無法建立標頭</string>
-    <string name="header_creator_guide">標題建立指南</string>
-    <string name="header_creator_guide_image_title">圖像要求</string>
-    <string name="header_creator_guide_image_body">透明背景的 PNG 會融入應用程式列。檔案中標誌周圍的邊距會被忽略，因此會以原始標誌的大小和位置開始。</string>
+    <string name="header_creator_guide">標頭建立指南</string>
+    <string name="header_creator_guide_image_title">圖片需求</string>
+    <string name="header_creator_guide_image_body">透明背景的 PNG 會融入應用程式列。Morphe 會忽略檔案中標誌周圍的邊距，因此圖片會以原始標誌的大小和位置開始。</string>
     <string name="header_creator_guide_themes_title">淺色和深色主題</string>
-    <string name="header_creator_guide_themes_body">大多數應用程式需要淺色和深色主題的分開圖像。有些應用程式（例如 YouTube Music）僅使用深色主題，因此僅顯示該部份。</string>
+    <string name="header_creator_guide_themes_body">大多數應用程式需要您為淺色和深色主題分別準備圖片。部分應用程式（例如 YouTube Music）只使用深色主題，因此此處僅顯示深色主題的設定。</string>
     <string name="header_creator_guide_positioning_title">定位與縮放</string>
-    <string name="header_creator_guide_positioning_body">在編輯器中拖曳和雙指縮放影像，或使用滑桿調整大小。虛線框標示原始標誌所在位置，當影像與其對齊時會顯示輔助線。</string>
+    <string name="header_creator_guide_positioning_body">您可以在編輯器中拖曳或以雙指縮放圖片，也可以使用滑桿調整大小。虛線框標示原始標誌的位置，圖片對齊虛線框時，編輯器會顯示輔助線。</string>
     <!-- Batch patching -->
     <string name="batch_patch_action">修補已選取項目</string>
     <string name="batch_patch_title">批次修補</string>
     <string name="batch_patch_planning">正在準備佇列…</string>
     <string name="batch_patch_preparing_next">正在準備下一個應用程式…</string>
-    <string name="batch_patch_progress_counter">正在修補 %1$s 的 %2$s</string>
+    <string name="batch_patch_progress_counter">正在修補第 %1$s 個，共 %2$s 個</string>
     <string name="batch_patch_summary">%1$s 個已修補，%2$s 個失敗，%3$s 個已略過</string>
     <string name="batch_patch_saved_hint">已儲存修補後的 APK。現在或稍後從主畫面安裝</string>
-    <string name="batch_patch_not_kept_hint">修補後的 APK 不會被保留。請在關閉此畫面之前安裝或匯出</string>
+    <string name="batch_patch_not_kept_hint">Morphe 不會保留修補後的 APK。請在關閉此畫面前安裝或匯出</string>
     <string name="batch_patch_multiple_sources">某些應用程式合併來自多個來源的修補程式，這可能會導致衝突</string>
     <string name="batch_patch_needs_apk">沒有可用的 APK，請附加檔案</string>
     <string name="batch_patch_wrong_package">附加的檔案屬於 %s</string>
@@ -508,17 +511,17 @@
     <string name="batch_patch_source_installed">已安裝的應用程式</string>
     <string name="batch_patch_source_file">附加檔案</string>
     <string name="batch_patch_source_unavailable">無法準備 APK</string>
-    <string name="batch_patch_force_version">仍要繼續</string>
+    <string name="batch_patch_force_version">仍要修補</string>
     <string name="batch_patch_force_version_done">已照樣排入佇列，應用程式可能無法正常運作</string>
     <string name="batch_patch_accept_signature_done">已照樣排入佇列，APK 未經驗證</string>
     <string name="batch_patch_apk_selected">已選取 APK</string>
     <string name="batch_patch_auto_download_stopped">自動下載 APK 已停止</string>
     <string name="batch_patch_auto_download_stop">停止下載</string>
     <string name="batch_patch_auto_download_kept">無法使用為 %s 下載的 APK，因此保留前一個版本</string>
-    <string name="batch_patch_auto_skip_unverifiable">未自動下載，因為下載的 APK 無法與應用程式的簽名進行驗證</string>
-    <string name="batch_patch_auto_skip_ignored">未自動下載，因為此版本被忽略</string>
-    <string name="batch_patch_auto_skip_stock_newer">未自動下載，因為掛載需要支援版本的原廠應用程式，而已安裝的版本較新</string>
-    <string name="batch_patch_auto_skip_install_newer">未自動下載，因為此裝置上已修補的應用程式版本較新，Android 無法在其之上安裝較舊版本</string>
+    <string name="batch_patch_auto_skip_unverifiable">無法確認下載的 APK 與應用程式的簽章相符，因此未自動下載</string>
+    <string name="batch_patch_auto_skip_ignored">您已忽略此版本，因此未自動下載</string>
+    <string name="batch_patch_auto_skip_stock_newer">掛載需要支援版本的原廠應用程式，但已安裝的版本較新，因此未自動下載</string>
+    <string name="batch_patch_auto_skip_install_newer">此裝置上已修補的應用程式版本較新，Android 無法以舊版覆蓋安裝，因此未自動下載</string>
     <string name="batch_patch_edit_patches">選擇修補程式</string>
     <string name="batch_patch_state_no_apk">沒有 APK</string>
     <string name="batch_patch_state_no_patches">沒有修補程式</string>
@@ -532,8 +535,8 @@
     <string name="batch_patch_policy_install_mount_description">佇列完成後，安裝或掛載所有已修補的應用程式。關閉後，APK 將保留在此畫面</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">開始</string>
-    <string name="batch_patch_stop_title">停止批次修補？</string>
-    <string name="batch_patch_stop_description">目前應用程式和佇列中的其餘部分將被取消</string>
+    <string name="batch_patch_stop_title">確定要停止批次修補？</string>
+    <string name="batch_patch_stop_description">Morphe 會取消目前的應用程式和佇列中其餘的項目</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">全部安裝</string>
     <string name="batch_patch_install_failed">安裝失敗</string>
@@ -541,24 +544,24 @@
     <string name="batch_patch_nothing_outdated">每個已修補的應用程式都是最新的</string>
     <string name="batch_queue_add_action">新增至佇列</string>
     <string name="batch_queue_pending_subtitle">輕觸以檢視並開始</string>
-    <string name="batch_queue_clear_title">清除佇列？</string>
+    <string name="batch_queue_clear_title">確定要清除佇列？</string>
     <string name="batch_queue_clear_description">所有應用程式都將從佇列中移除</string>
-    <string name="batch_queue_keep_title">要保留佇列嗎？</string>
-    <string name="batch_queue_keep_description">佇列將在主畫面等候，直到您啟動它</string>
+    <string name="batch_queue_keep_title">確定要保留佇列？</string>
+    <string name="batch_queue_keep_description">佇列會保留在主畫面，直到您開始執行</string>
     <string name="batch_queue_keep">保留</string>
     <string name="shortcut_repatch_short">重新修補</string>
     <string name="shortcut_repatch_long">重新修補過時的應用程式</string>
     <string name="shortcut_check_updates_short">檢查更新</string>
     <string name="shortcut_check_updates_long">檢查修補程式更新</string>
     <!-- Home Screen - App Info Screen -->
-    <string name="home_app_info_uninstall_title">要解除安裝此應用程式嗎？</string>
-    <string name="home_app_info_uninstall_removes_data">該應用程式及其數據將從此裝置中移除</string>
-    <string name="batch_uninstall_confirm_body">所選取的應用程式將會從您的裝置中永久移除。</string>
+    <string name="home_app_info_uninstall_title">確定要解除安裝此應用程式？</string>
+    <string name="home_app_info_uninstall_removes_data">應用程式和相關資料會從此裝置中移除</string>
+    <string name="batch_uninstall_confirm_body">所選取的應用程式將會從您的裝置中永久移除</string>
     <string name="home_app_info_remove_app_warning">這項操作將永久刪除：</string>
     <string name="home_app_info_delete_item_database">資料庫項目</string>
     <string name="home_app_info_delete_item_patched_apk">已修補的 APK 檔案</string>
     <string name="home_app_info_delete_item_original_apk">原始 APK 檔案</string>
-    <string name="home_app_info_delete_preservation_note">您的修補程式選擇和選項將被保留，以供未來修補使用</string>
+    <string name="home_app_info_delete_preservation_note">Morphe 會保留您的修補選取項目和選項，供日後修補使用</string>
     <string name="home_app_info_patches_name_default">修補程式</string>
     <string name="home_app_info_patches_name_fallback">未命名</string>
     <string name="home_app_info_patches_source_removed">已刪除修補來源</string>
@@ -569,29 +572,29 @@
     <string name="home_app_info_patch_source_used">使用的修補來源</string>
     <string name="home_app_info_install_type_custom_installer">自訂安裝程式</string>
     <string name="home_app_info_install_type_system_installer">系統安裝程式</string>
-    <string name="home_app_info_install_type_play_store">Play商店安裝</string>
+    <string name="home_app_info_install_type_play_store">Play 商店安裝</string>
     <string name="home_app_info_install_type_root">Root 安裝</string>
-    <string name="home_app_info_install_type_root_play_store">Root Play商店安裝</string>
-    <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play商店安裝</string>
+    <string name="home_app_info_install_type_root_play_store">Root Play 商店安裝</string>
+    <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play 商店安裝</string>
     <string name="home_app_info_patch_update_available">有可用的修補程式更新</string>
-    <string name="home_app_info_patch_update_available_description">此版本已有較新的修補程式。請再次修補以獲取最新修正</string>
+    <string name="home_app_info_patch_update_available_description">此版本已有較新的修補程式。請再次修補以取得最新修正</string>
     <string name="home_app_info_app_update_available">有可用的應用程式更新</string>
     <string name="home_app_info_app_update_available_description">修補來源支援此應用程式的較新版本。請再次修補以更新至該版本</string>
     <string name="home_app_info_newest_supported_version">最新支援的版本</string>
     <string name="home_app_info_version_move">已安裝 %1$s，最新支援版本 %2$s</string>
     <string name="home_app_info_version_restore">已安裝 %1$s，已修補 %2$s</string>
     <string name="home_app_info_app_deleted_warning">應用程式已解除安裝</string>
-    <string name="home_app_info_app_deleted_description">此裝置上已不再有此應用程式。請再次修補以將其恢復</string>
-    <string name="home_app_info_not_patched_description">一個未經修補的版本取代了 Morphe 修補的版本。請再次修補以恢復修補功能</string>
-    <string name="home_app_info_mount_replaced_description">另一個版本取代了已掛載的應用程式，因此修補程式不再適用。還原會把已修補的版本放回去</string>
-    <string name="home_app_info_mount_replaced_by_play_store_description">Google Play 更新了已掛載的應用程式，因此修補程式不再適用。還原會把已修補的版本放回去。請在 Google Play 中關閉該應用程式的自動更新，以保持其已修補狀態</string>
+    <string name="home_app_info_app_deleted_description">此應用程式已不在此裝置上。重新修補即可恢復</string>
+    <string name="home_app_info_not_patched_description">未修補的版本已取代 Morphe 修補的版本。請再次修補以恢復修補功能</string>
+    <string name="home_app_info_mount_replaced_description">另一個版本已取代掛載的應用程式，因此修補程式不再適用。輕觸「還原」即可換回已修補的版本</string>
+    <string name="home_app_info_mount_replaced_by_play_store_description">Google Play 已更新掛載的應用程式，因此修補程式不再適用。輕觸「還原」即可換回已修補的版本。若要維持修補狀態，請在 Google Play 中關閉此應用程式的自動更新</string>
     <string name="app_links_title">支援的網頁連結</string>
-    <string name="app_links_description">在 Android 12 以上版本，除非經過你同意，否則指向支援網域的連結預設會在瀏覽器中開啟</string>
+    <string name="app_links_description">在 Android 12 以上版本中，除非您同意，否則支援網域的連結預設會在瀏覽器中開啟</string>
     <string name="app_links_unverified_banner_title">網頁連結未經驗證</string>
     <string name="app_links_unverified_banner_description">目前支援的網頁連結會在瀏覽器中開啟，而非在此應用程式中開啟</string>
     <string name="app_links_enable_auto">自動啟用</string>
-    <string name="app_links_enable_auto_in_progress">正在啟用連結……</string>
-    <string name="app_links_disable_all_in_progress">正在停用連結……</string>
+    <string name="app_links_enable_auto_in_progress">正在啟用連結…</string>
+    <string name="app_links_disable_all_in_progress">正在停用連結…</string>
     <string name="app_links_open_settings">開啟連結設定</string>
     <string name="app_links_repair_success">已成功啟用應用程式連結</string>
     <string name="app_links_repair_failed">自動啟用應用程式連結失敗</string>
@@ -604,23 +607,23 @@
     <string name="app_links_shizuku_permission_hint">允許 Morphe 使用 Shizuku 為您開啟這些連結</string>
     <string name="app_links_shizuku_not_running_hint">啟動 Shizuku 以讓 Morphe 為您開啟這些連結</string>
     <string name="configure">設定</string>
-    <string name="patcher_rename_title">這將安裝一個克隆應用程式</string>
-    <string name="patcher_rename_description">這些修補程式是以它們自己的套件名稱來建置此應用程式，因此安裝它會在&lt;b&gt;%s&lt;/b&gt;旁新增一個克隆，而不是更新它</string>
+    <string name="patcher_rename_title">這將安裝一個分身應用程式</string>
+    <string name="patcher_rename_description">修補程式以獨立的套件名稱建置此應用程式，因此安裝時，系統會在 &lt;b&gt;%s&lt;/b&gt; 旁新增一個分身，而不會更新原本的應用程式</string>
     <string name="patcher_rename_result_package">將安裝為</string>
-    <string name="patcher_rename_replaces">已安裝同名應用程式，將被取代</string>
+    <string name="patcher_rename_replaces">已有同名的應用程式，安裝後將取代該應用程式</string>
     <string name="home_app_info_apk_size">APK 大小</string>
     <string name="home_app_info_cpu_arch">CPU 架構</string>
     <!-- Home Screen - Root Mode -->
     <string name="root_install_apk_required">Root 模式需要在修補之前將原始 APK 安裝在您的裝置上</string>
     <string name="root_pre_patch_installer_title">選擇修補模式</string>
-    <string name="root_pre_patch_installer_description">您的裝置具有 root 權限。請選擇要以 root 掛載方式修補此應用程式，或是使用標準安裝。</string>
-    <string name="root_pre_patch_installer_mount_title">Root掛載模式</string>
-    <string name="root_pre_patch_installer_mount_description">以 root 掛載方式修補，再將 APK 掛載到對應的原始應用程式上（不需要 GmsCore）。</string>
-    <string name="root_mount_module_unmount_warning">若 KernelSU 已開啟「預設卸載模組」功能，請開啟 KernelSU &gt; 超級使用者 &gt; 找到您掛載的應用程式 &gt; 設定檔 &gt; 自訂，並將「卸載模組」關閉。否則，即使 Morphe 顯示已掛載，APK 仍可能無法生效</string>
+    <string name="root_pre_patch_installer_description">您的裝置具有 root 權限。請選擇要以 root 掛載方式修補此應用程式，或是使用標準安裝</string>
+    <string name="root_pre_patch_installer_mount_title">root 掛載模式</string>
+    <string name="root_pre_patch_installer_mount_description">以 root 掛載方式修補，再將 APK 掛載到對應的原始應用程式上（不需要 GmsCore）</string>
+    <string name="root_mount_module_unmount_warning">若 KernelSU 已開啟「預設卸載模組」，請前往「KernelSU &gt; 超級使用者 &gt; 您掛載的應用程式 &gt; 設定檔 &gt; 自訂」，並關閉「卸載模組」。否則，即使 Morphe 顯示已掛載，已修補的 APK 仍可能無法生效</string>
     <string name="root_pre_patch_installer_standard_title">標準安裝模式</string>
-    <string name="root_pre_patch_installer_standard_description">以支援 GmsCore 的一般 APK 形式修補。修補完成後，將使用您的安裝程式設定。</string>
+    <string name="root_pre_patch_installer_standard_description">以支援 GmsCore 的一般 APK 形式修補。修補完成後，將使用您的安裝程式設定</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
-    <string name="root_pre_patch_installer_hint">詢問時 %1$s 已設定為 %2$s。修補後無法更改修補模式</string>
+    <string name="root_pre_patch_installer_hint">僅在 %1$s 設為 %2$s 時顯示此詢問。修補後即無法變更修補模式</string>
     <!-- Patcher Screen -->
     <string name="patcher_error_copied">已將錯誤複製到剪貼簿</string>
     <string name="patcher_error_log">錯誤記錄檔</string>
@@ -632,10 +635,10 @@
     <!-- Field labels, shown in a column beside their values. Keep them short, a long one is cut off rather than wrapped -->
     <string name="patcher_field_app">應用程式</string>
     <string name="patcher_field_package">套件</string>
-    <string name="patcher_field_failed_patch">修補程式失敗</string>
+    <string name="patcher_field_failed_patch">失敗的修補程式</string>
     <string name="patcher_field_source">來源</string>
     <string name="patcher_field_split">分割 APK</string>
-    <string name="patcher_field_manager">管理員</string>
+    <string name="patcher_field_manager">Manager</string>
     <string name="patcher_field_runtime">執行階段</string>
     <!-- Native code libraries (.so files) packed inside the APK -->
     <string name="patcher_field_libraries">程式庫</string>
@@ -658,12 +661,12 @@
     <string name="patcher_field_value_stripped">已移除</string>
     <!-- Value of "Libraries": every library was left in the patched APK -->
     <string name="patcher_field_value_kept">已保留</string>
-    <string name="patcher_logs_waiting">正在等待日誌輸出…</string>
-    <string name="patcher_logs_lost">日誌輸出不會跨應用程式重新啟動保留</string>
+    <string name="patcher_logs_waiting">正在等待記錄輸出…</string>
+    <string name="patcher_logs_lost">應用程式重新啟動後，Morphe 不會保留記錄輸出</string>
     <string name="patcher_long_step_warning">此步驟可能需要一些時間。請稍候…</string>
     <string name="patcher_installing_subtitle">幾乎準備就緒！ 🎸</string>
     <string name="patcher_success_title">全部完成！🎉</string>
-    <string name="patcher_success_subtitle">你的應用程式現已修補與安裝！</string>
+    <string name="patcher_success_subtitle">您的應用程式已修補並安裝完成！</string>
     <string name="patcher_mounted_subtitle">您的應用程式已修補並掛載！</string>
     <string name="patcher_complete_title">修補完成！ ✨</string>
     <string name="patcher_failed_title">糟糕！發生錯誤</string>
@@ -671,48 +674,48 @@
     <string name="patcher_error_details">錯誤詳細資料</string>
     <string name="patcher_report_title">修補報告</string>
     <string name="patcher_report_warnings">警告</string>
-    <string name="patcher_patched_without_warnings">已修補且無警告</string>
+    <string name="patcher_report_no_warnings">沒有警告</string>
     <string name="patcher_change_patches">變更修補程式</string>
     <string name="patcher_unknown_error">發生未知錯誤</string>
     <string name="patcher_split_step_extracting">提取分割 APK</string>
     <string name="patcher_split_step_merging">合併 %s</string>
-    <string name="patcher_split_step_writing">撰寫合併 APK</string>
+    <string name="patcher_split_step_writing">正在寫入合併後的 APK</string>
     <string name="patcher_split_step_finalizing">完成合併後的 APK 檔案生成</string>
     <string name="patcher_conflict_title">套件衝突</string>
-    <string name="patcher_conflict_subtitle">你需要解除安裝現有版本</string>
-    <string name="patcher_conflict_unremovable_subtitle">無法在此卸載現有版本</string>
-    <string name="patcher_conflict_permissions_subtitle">其他應用程式持有其宣告的權限</string>
+    <string name="patcher_conflict_subtitle">您需要解除安裝現有版本</string>
+    <string name="patcher_conflict_unremovable_subtitle">無法在此解除安裝現有版本</string>
+    <string name="patcher_conflict_permissions_subtitle">其他應用程式持有此應用程式宣告的權限</string>
     <string name="patcher_conflict_hint">修補後的應用程式使用的憑證與已安裝版本不同。解除安裝會清除所有應用程式資料</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
-    <string name="patcher_built_for_other_device">此版本為 %s 所建，因此可能無法在此啟動。請將其儲存以安裝至該裝置</string>
+    <string name="patcher_built_for_other_device">此版本為 %s 建置，可能無法在這部裝置上啟動。請儲存檔案，再安裝到該裝置</string>
     <string name="patcher_installed_conflict_title">需要解除安裝</string>
-    <string name="patcher_installed_conflict_body">"Morphe 會使用其自己的憑證來簽署已修補的應用程式，這與原始憑證不同。Android 要求在安裝已修補的應用程式之前移除現有版本。
+    <string name="patcher_installed_conflict_body">"Morphe 會以自有憑證簽署已修補的應用程式，此憑證與原始憑證不同，因此 Android 要求您先移除現有版本，才能安裝已修補的應用程式。
 
-解除安裝將永久刪除所有應用程式資料"</string>
+解除安裝會永久清除所有應用程式資料"</string>
     <string name="patcher_install_error_title">安裝錯誤</string>
     <string name="patcher_mount_error_title">掛載錯誤</string>
     <string name="patcher_install_error_subtitle">嘗試解除安裝並重新安裝</string>
-    <string name="patcher_ready_to_mount_subtitle">點擊下方的按鈕進行掛載</string>
+    <string name="patcher_ready_to_mount_subtitle">輕觸下方的按鈕進行掛載</string>
     <string name="patcher_patches_excluded_for_installer">未針對此安裝方法提供且已排除：%s</string>
     <string name="patcher_storage_permission_dialog_title">無法存取儲存路徑</string>
     <string name="patcher_incompatible_patcher_title">需要更新</string>
-    <string name="patcher_incompatible_patcher_description">來源 &lt;b&gt;%1$s&lt;/b&gt; 需要修補程式 &lt;b&gt;%2$s&lt;/b&gt; 或更新版本。更新 Morphe 以使用它</string>
+    <string name="patcher_incompatible_patcher_description">來源 &lt;b&gt;%1$s&lt;/b&gt; 需要修補工具 &lt;b&gt;%2$s&lt;/b&gt; 以上版本。請先更新 Morphe，再使用此來源</string>
     <string name="patcher_storage_permission_description_api30">一個或多個修補選項指向 Morphe 無法讀取的路徑。授予儲存空間存取權限並輕觸按鈕，修補將自動開始</string>
-    <string name="patcher_storage_permission_description_legacy">有一或多個修補選項指向無法存取的路徑。請更新修補選項中的路徑，然後再試一次。</string>
+    <string name="patcher_storage_permission_description_legacy">有一或多個修補選項指向無法存取的路徑。請更新修補選項中的路徑，然後再試一次</string>
     <string name="patcher_storage_permission_grant">授予儲存空間權限</string>
-    <string name="patcher_storage_permission_denied_warning">儲存空間權限被拒絕。授予使用此路徑的權限，或將檔案移至應用程式的專用目錄</string>
+    <string name="patcher_storage_permission_denied_warning">您已拒絕儲存空間權限。請授予權限以使用此路徑，或將檔案移至應用程式的專用目錄</string>
     <string name="patcher_storage_permission_open_settings">開啟儲存空間設定</string>
     <string name="patcher_storage_badge_denied">存取權限不足</string>
     <string name="patcher_storage_badge_missing">找不到</string>
     <string name="patcher_storage_badge_rejected">無法使用</string>
     <string name="batch_patch_option_paths_skipped">缺少修補選項檔案，將予以略過：%1$s</string>
-    <string name="patcher_missing_patches_title">部份修補程式已不存在</string>
+    <string name="patcher_missing_patches_title">部分修補程式已不存在</string>
     <string name="patcher_missing_patches_description">此應用程式的儲存選取項目包含無任何啟用來源提供的修補程式。繼續操作將在不包含這些修補程式的情況下修補該應用程式</string>
     <string name="patcher_missing_patches_label">不再提供</string>
     <string name="patcher_option_paths_gone_title">缺少修補選項檔案</string>
     <string name="patcher_option_paths_gone_description">一個或多個修補選項指向已不存在的檔案。請移除路徑以在沒有這些檔案的情況下修補，或將檔案放回後再試一次</string>
     <string name="patcher_option_paths_rejected_title">無法使用修補選項檔案</string>
-    <string name="patcher_option_paths_rejected_description">有一或多個修補選項指向的檔案不存在，或缺少修補所需的內容。請移除相關路徑後直接修補；或依照選項說明修正檔案，然後再試一次。</string>
+    <string name="patcher_option_paths_rejected_description">有一或多個修補選項指向的檔案不存在，或缺少修補所需的內容。請移除相關路徑後直接修補；或依照選項說明修正檔案，然後再試一次</string>
     <string name="patcher_option_paths_clear">移除路徑並繼續</string>
     <string name="patcher_storage_permission_hint">提示：將檔案移至 /Android/data/app.morphe.manager/files/ - 不需要額外權限</string>
     <!-- Patcher Screen - Patcher Steps -->
@@ -733,41 +736,41 @@
     <string name="patcher_task_writing_apk">正在寫入 APK 檔案</string>
     <!-- Battery optimization pre-flight dialog -->
     <string name="battery_optimization_dialog_title">背景修補保護</string>
-    <string name="battery_optimization_dialog_description">部份裝置可能在應用程式縮小時停止修補程式。允許 Morphe 在沒有電池限制的情況下執行，以確保修補程式可靠完成。</string>
+    <string name="battery_optimization_dialog_description">部分裝置可能會在應用程式最小化時停止修補工具。請允許 Morphe 不受電池限制執行，以確保修補順利完成</string>
     <string name="battery_optimization_not_now">稍後再說</string>
     <!-- Patcher Screen - Patcher Worker -->
     <string name="patcher_notification_title">修補進行中…</string>
-    <string name="patcher_notification_text">輕觸以返回修補程式畫面</string>
+    <string name="patcher_notification_text">輕觸以返回修補工具畫面</string>
     <string name="patcher_stop_title">確定要停止修補？</string>
-    <string name="patcher_stop_discards">目前的進度將被捨棄且不會安裝任何內容</string>
+    <string name="patcher_stop_discards">Morphe 會捨棄目前的進度，且不會安裝任何內容</string>
     <!-- Keeps the run going, the way out of a dialog that asks whether to stop it -->
     <string name="patcher_keep_patching">繼續修補</string>
     <!-- Patcher Screen - Patcher Messages -->
-    <string name="patcher_message_1">正在將您的應用程式變成很棒的東西… 🏆</string>
-    <string name="patcher_message_2">教老應用程式新把戲… 🎩</string>
-    <string name="patcher_message_3">為您的應用程式進行數位微調… 🔧</string>
-    <string name="patcher_message_4">釀造數位魔法… ☕</string>
-    <string name="patcher_message_5">建議喝杯咖啡休息一下… ☕</string>
-    <string name="patcher_message_6">看看外面，天氣很好… 🌤️</string>
-    <string name="patcher_message_7">正在調整 1 和 0… 🤖</string>
-    <string name="patcher_message_8">解開數位義大利麵… 🍝</string>
+    <string name="patcher_message_1">正在打造更好用的應用程式… 🏆</string>
+    <string name="patcher_message_2">舊瓶裝新酒，應用程式正在學新招… 🎩</string>
+    <string name="patcher_message_3">正在幫應用程式保養… 🔧</string>
+    <string name="patcher_message_4">修補就像沖咖啡，急不得… ☕</string>
+    <string name="patcher_message_5">趁著修補，先去喝杯咖啡吧… ☕</string>
+    <string name="patcher_message_6">修補還要一下子，不妨看看窗外放鬆一下… 🌤️</string>
+    <string name="patcher_message_7">正在一點一滴調整應用程式… 🤖</string>
+    <string name="patcher_message_8">正在抽絲剝繭，理清程式碼… 🍝</string>
     <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
-    <string name="patcher_message_9">修復未修補應用程式中的錯誤… 🪲</string>
-    <string name="patcher_message_10">好的修補程式值得等待… ⏳</string>
-    <string name="patcher_message_11">拋光像素直到它們閃閃發光… 💎</string>
-    <string name="patcher_message_12">在機長關閉「修補進行中」標誌之前，請留在座位上… 💺✈️</string>
-    <string name="patcher_message_13">為您烹調修補後的應用程式，熱騰騰又新鮮… 🍳</string>
+    <string name="patcher_message_9">正在抓出應用程式裡的臭蟲… 🪲</string>
+    <string name="patcher_message_10">好的成品需要時間，請耐心等候… ⏳</string>
+    <string name="patcher_message_11">正在調整程式細節… 💎</string>
+    <string name="patcher_message_12">修補進行中，請稍候片刻… 💺✈️</string>
+    <string name="patcher_message_13">修補好的應用程式即將出爐… 🍳</string>
     <!-- "bytecode" can be translated from "the app code" -->
-    <string name="patcher_message_14">禮貌地與位元組碼協商… 🤝</string>
+    <string name="patcher_message_14">正在整合修補程式… 🤝</string>
     <!-- Space flight communications callout. -->
-    <string name="patcher_message_15">所有系統正常……修補軌跡穩定…… 🚀</string>
-    <string name="patcher_message_16">榨出額外的力量，就像從數位檸檬中擠出汁一樣… 🍋</string>
-    <string name="patcher_message_17">正在引導應用程式擁抱全新、更好的自己…… 🌱</string>
+    <string name="patcher_message_15">一切順利，修補穩定進行中… 🚀</string>
+    <string name="patcher_message_16">正在榨出應用程式的每一分效能… 🍋</string>
+    <string name="patcher_message_17">正在讓應用程式煥然一新… 🌱</string>
     <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
-    <string name="patcher_message_18">將應用程式的疊加狀態從未修補變更為已修補… 📦⚛️</string>
+    <string name="patcher_message_18">正在修補應用程式… 📦⚛️</string>
     <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
-    <string name="patcher_message_19">您的應用程式發燒了，唯一的處方是更多修補程式… 🩺🔔</string>
-    <string name="patcher_message_20">正在移除無意義的內容。請稍候… 🗑️</string>
+    <string name="patcher_message_19">正在對症下藥，套用修補程式… 🩺🔔</string>
+    <string name="patcher_message_20">正在移除不需要的內容… 🗑️</string>
     <!-- Expert patcher Screen -->
     <string name="patching_app">正在修補應用程式</string>
     <string name="memory_usage">記憶體使用量</string>
@@ -778,20 +781,20 @@
     <string name="failed_to_execute_patch">無法套用 %s</string>
     <string name="patched_app_save_failed_toast">無法儲存修補後的應用程式</string>
     <string name="plugin_activity_dialog_body">需要使用者互動才能繼續使用此外掛程式</string>
-    <string name="patcher_process_killed_message">系統在還未完成修補時就停止了，通常是為了釋放記憶體。請關閉其他應用程式後再試一次。</string>
+    <string name="patcher_process_killed_message">系統已在修補完成前停止修補工具（通常是為了釋放記憶體）。請關閉其他應用程式後再試一次</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
     <string name="patcher_interrupted_message">Morphe 在修補完成前已關閉。請再試一次</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
-    <string name="patcher_process_crashed_message">修補程式在完成前當機了。如果再次發生，請關閉 %1$s 並附上日誌回報問題</string>
+    <string name="patcher_process_crashed_message">修補工具在作業完成前異常終止。如果問題再次發生，請關閉 %1$s，並附上記錄回報問題</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
-    <string name="patcher_out_of_memory_message">修補程式記憶體不足，堆積大小為 %1$s MB。此應用程式相對於選取的修補程式而言過於龐大。請嘗試使用較少的修補來源進行修補，或減少選取的修補程式數量</string>
+    <string name="patcher_out_of_memory_message">修補工具的記憶體不足（堆積大小：%1$s MB）。此應用程式的檔案較大，目前的記憶體無法套用所有選取的修補程式。請改用較少的修補來源，或減少選取的修補程式</string>
     <string name="install_app_success">安裝成功</string>
     <string name="install_app_fail">無法安裝應用程式：%s</string>
     <string name="install_ignore_signature">仍要安裝</string>
     <string name="install_ignore_signature_description">保留應用程式資料，但僅在 root 模組停用 Android 的簽章驗證時有效</string>
     <string name="uninstall_app_fail">無法解除安裝應用程式：%s</string>
-    <string name="uninstall_app_unverified">保留在原地：Morphe 無法驗證安裝的應用程式是它所修補的版本。</string>
-    <string name="launch_app_unverified">Morphe 無法驗證安裝的應用程式是它所修補的版本。</string>
+    <string name="uninstall_app_unverified">未解除安裝：Morphe 無法確認已安裝的應用程式是否為 Morphe 修補的版本</string>
+    <string name="launch_app_unverified">Morphe 無法確認已安裝的應用程式是否為 Morphe 修補的版本</string>
     <string name="uninstall_timeout">解除安裝逾時</string>
     <string name="save_apk_success">APK 已儲存</string>
     <string name="saved_app_export_failed">無法匯出已修補的應用程式</string>
@@ -802,11 +805,11 @@
     <string name="failed_to_unmount">無法解除掛載：%s</string>
     <!-- Mini-games -->
     <string name="mini_games">小遊戲</string>
-    <string name="mini_games_description">適合利用碎片時間遊玩的快速遊戲</string>
+    <string name="mini_games_description">適合在零碎時間遊玩的小遊戲</string>
     <!-- Short label of the patcher button that opens the mini-games, shared with Cancel and Copy in one row -->
     <string name="mini_games_short">遊戲</string>
     <string name="mini_game_score">分數 %s</string>
-    <string name="mini_game_best">最佳 %s</string>
+    <string name="mini_game_best">最高分 %s</string>
     <string name="mini_game_new_record">新紀錄！</string>
     <string name="mini_game_game_over">遊戲結束</string>
     <string name="mini_game_try_again">再試一次</string>
@@ -815,25 +818,25 @@
     <string name="mini_game_restart">重新開始</string>
     <string name="mini_game_pause">暫停</string>
     <string name="mini_game_score_label">分數</string>
-    <string name="mini_game_best_label">最佳</string>
+    <string name="mini_game_best_label">最高分</string>
     <!-- Counts a game keeps besides its score, shown above the field -->
-    <string name="mini_game_level">等級</string>
-    <string name="mini_game_lines">行數</string>
-    <string name="mini_game_lives">生命值</string>
-    <string name="mini_game_flags">旗幟</string>
-    <string name="mini_game_2048_picker_subtitle">滑動方塊合併</string>
-    <string name="mini_game_flappy_picker_subtitle">點擊穿過管道</string>
-    <string name="mini_game_flappy_tap_to_start">點擊飛行</string>
-    <string name="mini_game_snake_picker_subtitle">吃食物，不要碰到自己</string>
-    <string name="mini_game_snake_swipe_to_start">滑動開始</string>
-    <string name="mini_game_dino_picker_subtitle">點擊跳過仙人掌</string>
-    <string name="mini_game_dino_tap_to_start">點擊跑步</string>
-    <string name="mini_game_blocks_picker_subtitle">拼合形狀，消除線條</string>
-    <string name="mini_game_blocks_tap_to_start">點擊旋轉，滑動移動，向下滑動落下</string>
-    <string name="mini_game_bricks_picker_subtitle">彈跳球，消除牆壁</string>
-    <string name="mini_game_bricks_tap_to_start">拖動瞄準，點擊發射</string>
-    <string name="mini_game_miner_picker_subtitle">點擊開啟，長按標記旗幟</string>
-    <string name="mini_game_pairs_picker_subtitle">翻開卡片，找出配對</string>
+    <string name="mini_game_level">關卡</string>
+    <string name="mini_game_lines">消除列數</string>
+    <string name="mini_game_lives">剩餘生命</string>
+    <string name="mini_game_flags">已插旗數</string>
+    <string name="mini_game_2048_picker_subtitle">滑動方塊，合併相同數字</string>
+    <string name="mini_game_flappy_picker_subtitle">輕觸振翅，穿越水管</string>
+    <string name="mini_game_flappy_tap_to_start">輕觸即可起飛</string>
+    <string name="mini_game_snake_picker_subtitle">吃掉食物，別撞到自己</string>
+    <string name="mini_game_snake_swipe_to_start">滑動即可開始</string>
+    <string name="mini_game_dino_picker_subtitle">輕觸跳躍，避開仙人掌</string>
+    <string name="mini_game_dino_tap_to_start">輕觸即可起跑</string>
+    <string name="mini_game_blocks_picker_subtitle">拼合方塊，消除整列</string>
+    <string name="mini_game_blocks_tap_to_start">輕觸可旋轉，左右滑動可移動，向下滑動可快速落下</string>
+    <string name="mini_game_bricks_picker_subtitle">反彈小球，打掉磚塊</string>
+    <string name="mini_game_bricks_tap_to_start">拖曳瞄準，輕觸發射</string>
+    <string name="mini_game_miner_picker_subtitle">輕觸翻開，長按插旗</string>
+    <string name="mini_game_pairs_picker_subtitle">翻開卡片，找出成對圖案</string>
     <!-- Settings -->
     <string name="appearance">外觀</string>
     <string name="system">系統</string>
@@ -842,7 +845,7 @@
     <string name="settings_appearance_background_description">在應用程式畫面後方播放的動畫</string>
     <string name="settings_appearance_background_circles">圓圈</string>
     <string name="settings_appearance_background_rings">圓環</string>
-    <string name="settings_appearance_background_mesh">網格</string>
+    <string name="settings_appearance_background_mesh">網面</string>
     <string name="settings_appearance_background_space">太空</string>
     <string name="settings_appearance_background_shapes">形狀</string>
     <string name="settings_appearance_background_snow">雪花</string>
@@ -870,18 +873,18 @@
     <string name="settings_appearance_system">系統</string>
     <string name="settings_appearance_light">淺色</string>
     <string name="settings_appearance_dark">深色</string>
-    <string name="settings_appearance_dynamic">動態顏色</string>
+    <string name="settings_appearance_dynamic">Material You</string>
     <string name="settings_appearance_monochrome">單色</string>
-    <string name="settings_appearance_color_style">顏色樣式</string>
-    <string name="settings_appearance_accent_color">強調色</string>
+    <string name="settings_appearance_color_style">色彩樣式</string>
+    <string name="settings_appearance_accent_color">強調色彩</string>
     <string name="settings_appearance_pure_black">純黑</string>
     <string name="settings_appearance_pure_black_description">使用純黑背景</string>
-    <string name="settings_appearance_color_accents">應用程式與來源顏色</string>
-    <string name="settings_appearance_color_accents_description">使用每個應用程式和來源的色彩而非強調色彩</string>
+    <string name="settings_appearance_color_accents">品牌色彩</string>
+    <string name="settings_appearance_color_accents_description">改用各應用程式和來源的品牌色彩，取代強調色彩</string>
     <string name="settings_appearance_outlines">輪廓線</string>
     <string name="settings_appearance_outlines_description">在卡片、面板和按鈕周圍繪製細邊</string>
     <string name="settings_appearance_blur">模糊</string>
-    <string name="settings_appearance_blur_description">模糊標題、列和面板下方的滾動內容</string>
+    <string name="settings_appearance_blur_description">捲動畫面時，讓經過標頭、工具列和面板下方的內容呈現模糊效果</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">應用程式語言</string>
     <string name="settings_appearance_app_language_current">目前語言</string>
@@ -890,7 +893,7 @@
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">介面縮放</string>
     <!-- Settings - Appearance Tab - Screens Section -->
-    <string name="settings_appearance_home_screen">主螢幕</string>
+    <string name="settings_appearance_home_screen">主畫面</string>
     <string name="settings_appearance_screens">螢幕</string>
     <string name="settings_appearance_greeting_phrases">問候語</string>
     <string name="settings_appearance_greeting_phrases_subtitle">顯示問候訊息</string>
@@ -899,22 +902,22 @@
     <string name="settings_appearance_more_apps_card">更多應用程式卡片</string>
     <string name="settings_appearance_more_apps_card_description">在應用程式下方顯示一個導向社群修補程式的卡片</string>
     <string name="settings_appearance_games_button">遊戲按鈕</string>
-    <string name="settings_appearance_games_button_description">在修補和結果頁面中顯示指向迷你遊戲的按鈕</string>
-    <string name="settings_appearance_app_card_colors">卡片顏色</string>
+    <string name="settings_appearance_games_button_description">在修補期間和結果畫面中，顯示前往小遊戲的按鈕</string>
+    <string name="settings_appearance_app_card_colors">卡片色彩</string>
     <string name="settings_appearance_app_card_colors_default">預設</string>
-    <string name="settings_appearance_app_card_colors_default_description">為每個應用程式和來源設定獨立的顏色</string>
-    <string name="settings_appearance_app_card_colors_accent">重點色彩</string>
-    <string name="settings_appearance_app_card_colors_accent_description">對應用程式和來源卡片使用應用程式的主題色</string>
+    <string name="settings_appearance_app_card_colors_default_description">讓應用程式和來源卡片皆使用各自的品牌色彩</string>
+    <string name="settings_appearance_app_card_colors_accent">強調色彩</string>
+    <string name="settings_appearance_app_card_colors_accent_description">讓應用程式和來源卡片皆使用 Morphe 的強調色彩</string>
     <string name="settings_appearance_app_card_colors_gradient">漸層</string>
-    <string name="settings_appearance_app_card_colors_gradient_description">對應用程式卡片使用一種自定義漸層色，對來源卡片則融合為單一顏色</string>
+    <string name="settings_appearance_app_card_colors_gradient_description">讓應用程式卡片使用自訂漸層，來源卡片則混合漸層中的色彩，以單一色彩呈現</string>
     <string name="settings_appearance_app_card_colors_solid">純色</string>
-    <string name="settings_appearance_app_card_colors_solid_description">對應用程式和來源卡片使用一種自定義顏色</string>
-    <string name="settings_appearance_app_card_colors_start">起始顏色</string>
-    <string name="settings_appearance_app_card_colors_middle">中間顏色</string>
-    <string name="settings_appearance_app_card_colors_end">結束顏色</string>
+    <string name="settings_appearance_app_card_colors_solid_description">讓應用程式和來源卡片皆使用同一種自訂色彩</string>
+    <string name="settings_appearance_app_card_colors_start">起始色彩</string>
+    <string name="settings_appearance_app_card_colors_middle">中間色彩</string>
+    <string name="settings_appearance_app_card_colors_end">結束色彩</string>
     <string name="settings_appearance_app_card_colors_solid_color">純色</string>
-    <string name="settings_appearance_app_card_colors_bundle">應用程式主題顏色</string>
-    <string name="settings_appearance_app_card_colors_bundle_description">在此使用每個應用程式或來源本身的顏色，並自動調整陰影以適應</string>
+    <string name="settings_appearance_app_card_colors_bundle">品牌色彩</string>
+    <string name="settings_appearance_app_card_colors_bundle_description">此處使用各應用程式或來源的品牌色彩，並自動調整深淺以融入整體配色</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">應用程式圖示</string>
     <string name="settings_appearance_app_icon_selector_description">Morphe 在您的主畫面與應用程式抽屜中的外觀</string>
@@ -936,23 +939,23 @@
     <string name="settings_appearance_app_icon_accent_4">黃昏</string>
     <string name="settings_appearance_app_icon_background">背景</string>
     <string name="settings_appearance_app_icon_mark">標誌</string>
-    <string name="settings_appearance_app_icon_mark_color">顏色</string>
+    <string name="settings_appearance_app_icon_mark_color">色彩</string>
     <string name="settings_appearance_app_icon_mark_white">白色</string>
     <string name="settings_appearance_app_icon_mark_black">黑色</string>
-    <string name="settings_appearance_app_icon_change_dialog_title">變更應用程式圖示？</string>
+    <string name="settings_appearance_app_icon_change_dialog_title">確定要變更應用程式圖示？</string>
     <!-- %s is the name of the icon picked -->
     <string name="settings_appearance_app_icon_change_restarts">Morphe 將重新啟動以切換至 &lt;b&gt;%s&lt;/b&gt;</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="settings_appearance_app_icon_change_dialog_confirm">變更圖示</string>
     <!-- Settings - Advanced Tab - Updates Section -->
-    <string name="settings_advanced_updates_manager_prereleases">預先發佈版更新</string>
+    <string name="settings_advanced_updates_manager_prereleases">預先發行版更新</string>
     <!-- "Morphe" here is the app itself, not the patches. Do not translate this as pre-release patches -->
     <string name="settings_advanced_updates_manager_prereleases_description">搶先取得新版 Morphe</string>
-    <string name="settings_advanced_updates_prerelease_warning_title">啟用預發佈更新？</string>
+    <string name="settings_advanced_updates_prerelease_warning_title">確定要啟用預先發行更新？</string>
     <!-- Shown before pre-release updates are turned on for the app itself. Patches have their own toggle in each patch source -->
-    <string name="settings_advanced_updates_prerelease_warning_message">"Morphe 的預發佈版本仍在開發中，可能不穩定。
+    <string name="settings_advanced_updates_prerelease_warning_message">"Morphe 的預先發行版本仍在開發中，可能不穩定。
 
-修補程式不受影響：請在修補程式來源清單中為每個來源啟用預發佈修補程式"</string>
+修補程式不受影響：請在修補來源清單中為每個來源啟用預先發行修補程式"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">自動更新</string>
     <string name="settings_auto_updates_description">Morphe 在開啟時對更新的處理方式。下拉重新整理將始終檢查更新</string>
@@ -961,7 +964,7 @@
     <string name="settings_auto_updates_wifi_only">僅限透過 Wi-Fi 下載</string>
     <string name="settings_auto_updates_wifi_only_description">在使用行動數據時，僅檢查並顯示可用更新</string>
     <string name="settings_auto_updates_check_only">僅檢查</string>
-    <string name="settings_auto_updates_check_only_description">顯示可用更新，並在您點擊後開始下載</string>
+    <string name="settings_auto_updates_check_only_description">顯示可用更新，並在您輕觸後開始下載</string>
     <string name="settings_auto_updates_off">不檢查</string>
     <string name="settings_auto_updates_off_description">僅在您下拉重新整理時檢查</string>
     <string name="settings_advanced_updates_background_notifications">背景更新通知</string>
@@ -977,9 +980,9 @@
     <string name="settings_advanced_update_interval_battery_warning">在限制背景應用程式的裝置（例如 Xiaomi、Huawei、Samsung 和 OnePlus）上，背景檢查可能無法可靠地執行</string>
     <string name="settings_advanced_external_batch_patch">允許外部觸發器</string>
     <string name="settings_advanced_external_batch_patch_description">允許自動化應用程式啟動批次修補</string>
-    <string name="external_batch_patch_title">開始批次修補？</string>
+    <string name="external_batch_patch_title">確定要開始批次修補？</string>
     <string name="external_batch_patch_description">%s 想要 Morphe 修補和安裝應用程式</string>
-    <string name="external_batch_patch_trust_caller">總是允許此應用程式</string>
+    <string name="external_batch_patch_trust_caller">一律允許此應用程式</string>
     <string name="external_batch_patch_unknown_caller">未知應用程式</string>
     <!-- Notification content -->
     <string name="notification_bundle_update_title">有新的修補程式可用</string>
@@ -997,37 +1000,37 @@
     <string name="notification_channel_patching_results_description">當 Morphe 在背景執行且修補結束，或正等待您操作安裝時</string>
     <string name="notification_channel_mounted_apps">已掛載的應用程式</string>
     <string name="notification_channel_mounted_apps_description">當其他版本取代已掛載的應用程式，導致修補程式不再適用時</string>
-    <string name="notification_mount_replaced_title">不再修補 %1$s</string>
-    <string name="notification_mount_replaced_text">v%1$s 取代了已修補的 v%2$s。開啟 Morphe 去進行還原</string>
+    <string name="notification_mount_replaced_title">%1$s 已不再是修補版本</string>
+    <string name="notification_mount_replaced_text">v%1$s 已取代先前修補的 v%2$s。請開啟 Morphe 進行還原</string>
     <!-- Settings - Advanced Tab - Expert settings Section -->
     <string name="settings_advanced_expert_mode">專家模式</string>
     <string name="settings_advanced_expert_mode_description">解鎖進階修補設定與修補選項</string>
-    <string name="settings_advanced_expert_mode_dialog_title">啟用專家模式？</string>
+    <string name="settings_advanced_expert_mode_dialog_title">確定要啟用專家模式？</string>
     <string name="settings_advanced_expert_mode_dialog_message">專家模式可以更精細地控制修補程式的套用方式，但在專家模式下設定錯誤可能會導致應用程式無法運作</string>
     <string name="settings_advanced_strip_unused_libs">針對裝置架構最佳化</string>
     <string name="settings_advanced_strip_unused_libs_description">從已修補的應用程式和已儲存的原始版本中，移除未使用的原生程式庫和 APK 分割檔</string>
     <!-- Settings - Advanced Tab - GitHub PAT Settings -->
     <string name="settings_advanced_github_pat_summary">解鎖拉取請求來源與私有存放庫</string>
     <string name="settings_advanced_github_pat_description">適用於拉取請求來源、私有存放庫以及較高的 GitHub 速率限制</string>
-    <string name="settings_advanced_github_pat_configured">已設定 Token</string>
+    <string name="settings_advanced_github_pat_configured">已設定權杖</string>
     <string name="settings_advanced_github_pat_create">在 GitHub 上建立權杖</string>
     <!-- "%s" is the GitHub scope name, keep it as is -->
     <string name="settings_advanced_github_pat_create_description">開啟 GitHub，並已選取 %s 範圍</string>
-    <string name="settings_advanced_github_pat_checking">正在與 GitHub 進行檢查……</string>
+    <string name="settings_advanced_github_pat_checking">正在與 GitHub 進行檢查…</string>
     <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">已以 %s 身份登入 GitHub</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub 拒絕此權杖。它可能已過期或被撤銷</string>
+    <string name="settings_advanced_github_pat_account">已以 %s 身分登入 GitHub</string>
+    <string name="settings_advanced_github_pat_rejected">GitHub 已拒絕此權杖，權杖可能已過期或遭撤銷</string>
     <string name="settings_advanced_github_pat_unreachable">無法連線至 GitHub 來檢查此權杖</string>
     <string name="settings_advanced_github_pat_export_include_label">包含在設定匯出中</string>
     <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
     <string name="settings_advanced_github_pat_export_include_supporting">將此 PAT 新增至匯出的 Morphe 設定</string>
     <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">請勿分享您的 PAT。如果您將其包含在設定匯出中，請將該檔案保密，因為它包含該權杖</string>
+    <string name="settings_advanced_github_pat_export_warning">請勿分享您的 PAT。如果將 PAT 包含在設定匯出中，請妥善保管該檔案，因為檔案內含權杖</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">修補選項</string>
     <string name="settings_advanced_patch_options_restart_message">變更修補選項需要重新修補應用程式才能生效</string>
     <string name="settings_advanced_patch_options_expert_mode_notice">在專家模式下，修補選項將在修補過程中可用</string>
-    <string name="settings_advanced_patch_options_loading">正在載入修補選項……</string>
+    <string name="settings_advanced_patch_options_loading">正在載入修補選項…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">請等待修補來源更新</string>
     <string name="settings_advanced_patch_options_load_error">無法載入修補選項</string>
     <string name="settings_advanced_patch_options_no_available">此修補程式沒有可用的選項</string>
@@ -1036,79 +1039,79 @@
     <string name="settings_advanced_patch_options_custom_branding_description">變更應用程式顯示名稱</string>
     <string name="settings_advanced_patch_options_custom_branding_app_name">應用程式名稱</string>
     <string name="settings_advanced_patch_options_custom_branding_app_name_hint">輸入自訂名稱</string>
-    <string name="settings_advanced_patch_options_path_gone">此資料夾已無法再讀取。請重新選取或將其清除，否則修補會停止並就此詢問</string>
+    <string name="settings_advanced_patch_options_path_gone">Morphe 已無法讀取此資料夾。請重新選取或清除此資料夾，否則修補時會暫停並詢問您如何處理</string>
     <string name="settings_advanced_patch_options_custom_branding_app_icon">應用程式圖示</string>
     <string name="settings_advanced_patch_options_custom_branding_app_icon_description">應用程式修補時使用的圖示，也用於之後無法更改的地方，例如 Android Auto</string>
-    <string name="settings_advanced_patch_options_custom_branding_app_icon_needs_folder">自訂應用程式圖示需要一個包含圖示圖片的資料夾</string>
+    <string name="settings_advanced_patch_options_custom_branding_app_icon_needs_folder">若要使用自訂應用程式圖示，請選取包含圖示圖片的資料夾</string>
     <string name="settings_advanced_patch_options_custom_branding_custom_icon">自訂圖示</string>
-    <string name="settings_advanced_patch_options_custom_branding_custom_icon_instruction">"\"包含要作為自訂圖示使用的影像的資料夾。
+    <string name="settings_advanced_patch_options_custom_branding_custom_icon_instruction">"存放自訂圖示圖片的資料夾。
 
-資料夾必須包含下列一或多個資料夾，取決於裝置的 DPI：
+請依裝置的 DPI，在資料夾中放入下列一或多個子資料夾：
 - mipmap-mdpi
 - mipmap-hdpi
 - mipmap-xhdpi
 - mipmap-xxhdpi
 - mipmap-xxxhdpi
 
-每個資料夾必須包含下列所有檔案：
+每個子資料夾都必須包含下列所有檔案：
 morphe_adaptive_background_custom.png
 morphe_adaptive_foreground_custom.png
 
-影像尺寸必須如下：
+圖片尺寸必須如下：
 - mipmap-mdpi: 108x108 px
 - mipmap-hdpi: 162x162 px
 - mipmap-xhdpi: 216x216 px
 - mipmap-xxhdpi: 324x324 px
 - mipmap-xxxhdpi: 432x432 px
 
-可選，路徑可包含帶有單色圖示檔案的 'drawable' 資料夾：
+（選用）您可以在路徑中加入「drawable」資料夾，並放入單色圖示檔案：
 morphe_adaptive_monochrome_custom.xml
 
-可選，路徑可包含以下格式之一的通知圖示：
-- 在 'drawable' 中的 XML 向量圖形：
+（選用）您可以在路徑中加入通知圖示，格式可為下列任一種：
+- 「drawable」資料夾中的 XML 向量圖形：
   morphe_notification_icon_custom.xml
-- 在 'drawable-dpi' 資料夾中的 PNG 點陣影像：
+- 「drawable-dpi」資料夾中的 PNG 點陣圖片：
   drawable-mdpi/morphe_notification_icon_custom.png (24x24 px)
   drawable-hdpi/morphe_notification_icon_custom.png (36x36 px)
   drawable-xhdpi/morphe_notification_icon_custom.png (48x48 px)
   drawable-xxhdpi/morphe_notification_icon_custom.png (72x72 px)
-  drawable-xxxhdpi/morphe_notification_icon_custom.png (96x96 px)\""</string>
+  drawable-xxxhdpi/morphe_notification_icon_custom.png (96x96 px)"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">自訂標頭標誌</string>
     <string name="settings_advanced_patch_options_custom_header_description">變更標頭標誌</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"\"包含要作為自訂標頭標誌使用的影像的資料夾。
+    <string name="settings_advanced_patch_options_custom_header_instruction">"存放自訂標頭標誌圖片的資料夾。
 
-資料夾必須包含下列一或多個資料夾，取決於裝置的 DPI：
+請依裝置的 DPI，在資料夾中放入下列一或多個子資料夾：
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-每個資料夾必須包含下列所有檔案：
+每個子資料夾都必須包含下列所有檔案：
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-影像尺寸必須如下：
+圖片尺寸必須如下：
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px\""</string>
+- drawable-xxxhdpi: 512x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">隱藏 Shorts 應用程式捷徑</string>
-    <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">從啟動器長按選單中移除 Shorts</string>
+    <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">從主畫面圖示的長按選單中移除 Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_widget">隱藏 Shorts 小工具</string>
-    <string name="settings_advanced_patch_options_hide_shorts_widget_description">從啟動器小工具中移除 Shorts 按鈕</string>
+    <string name="settings_advanced_patch_options_hide_shorts_widget_description">從主畫面小工具中移除 Shorts 按鈕</string>
     <!-- Settings - System Tab - Installer Section -->
     <string name="installer">安裝程式</string>
     <string name="installer_settings_title">預設安裝程式</string>
     <string name="settings_installation">安裝</string>
     <string name="installer_title">選取安裝程式</string>
-    <string name="installer_internal_description">使用 Android 封裝安裝程式</string>
-    <string name="installer_play_store_description">使用系統安裝程式並將Google Play商店設定為安裝來源</string>
-    <string name="installer_root_description">使用 Root 靜默安裝</string>
-    <string name="installer_root_play_store_description">以根權限靜默安裝，並將 Google Play 商店設定為安裝來源</string>
-    <string name="installer_shizuku_description">使用 Shizuku 或 Sui 進行靜默安裝</string>
-    <string name="installer_shizuku_play_store_description">透過 Shizuku 或 Sui 靜默安裝，並將 Google Play 商店設定為安裝來源</string>
+    <string name="installer_internal_description">使用 Android 套件安裝程式</string>
+    <string name="installer_play_store_description">使用系統安裝程式並將 Google Play 商店設為安裝來源</string>
+    <string name="installer_root_description">使用 root 權限在背景安裝</string>
+    <string name="installer_root_play_store_description">使用 root 權限在背景安裝，並將 Google Play 商店設為安裝來源</string>
+    <string name="installer_shizuku_description">透過 Shizuku 或 Sui 在背景安裝</string>
+    <string name="installer_shizuku_play_store_description">透過 Shizuku 或 Sui 在背景安裝，並將 Google Play 商店設為安裝來源</string>
     <string name="installer_option_none">無後備選項</string>
     <string name="installer_none_description">未設定後備安裝程式</string>
     <string name="installer_status_requires_root">需要 root 權限</string>
@@ -1118,16 +1121,16 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_permission">請從 Shizuku 應用程式授予 Morphe 權限</string>
     <string name="installer_mount_warning_install">修補模式已設定為 Root 掛載。此儲存的應用程式並非使用掛載安裝</string>
     <string name="mount_version_mismatch_message">原廠應用程式版本 (%2$s) 與修補後的應用程式版本 (%1$s) 不符。掛載相符的原廠版本，然後重試</string>
-    <string name="mount_stock_restore_failed_message">Android 拒絕了儲存的原始 APK。請安裝相符的原始版本，然後再次嘗試掛載。</string>
+    <string name="mount_stock_restore_failed_message">Android 已拒絕儲存的原始 APK。請安裝相符的原始版本，再重新掛載</string>
     <string name="mount_stock_mismatch_message">已安裝的應用程式並非原版。請選擇原版 APK 或重新安裝原廠版本，然後再次嘗試掛載</string>
     <string name="installer_status_shizuku_unsupported">安裝的 Shizuku 版本不受支援</string>
     <string name="installer_action_open_shizuku">開啟 Shizuku</string>
     <string name="installer_hint_generic">安裝失敗。請重試或切換至其他安裝程式</string>
-    <string name="installer_hint_conflict">已安裝另一個具有此套件名稱的應用程式。繼續之前請先將其解除安裝</string>
-    <string name="installer_hint_conflict_system">已安裝具有此套件名稱的系統應用程式，且系統應用程式無法卸載。請在獨立的套件名稱下對其進行修補，或使用 root 掛載</string>
-    <string name="installer_hint_conflict_elsewhere">在另一個設定檔（例如工作設定檔或私密空間）中安裝了簽名不同的此應用程式副本。也可能是卸載後保留了數據的副本。請移除該副本以繼續</string>
-    <string name="installer_hint_conflict_permissions">這些應用程式與此應用程式共享權限且簽名不同：%s。請卸載它們，或在獨立的套件名稱下修補此應用程式</string>
-    <string name="installer_hint_conflict_permissions_unremovable">這些應用程式與此應用程式共用權限且簽署方式不同：%s。其中某些應用程式無法在此卸載，因此請在獨立的套件名稱下修補此應用程式</string>
+    <string name="installer_hint_conflict">已安裝另一個使用相同套件名稱的應用程式。請先解除安裝該應用程式再繼續</string>
+    <string name="installer_hint_conflict_system">已安裝使用相同套件名稱的系統應用程式，且系統應用程式無法解除安裝。請以獨立的套件名稱修補，或使用 root 掛載</string>
+    <string name="installer_hint_conflict_elsewhere">在另一個設定檔（例如工作設定檔或私密空間）中已安裝簽章不同的此應用程式複本。也可能是解除安裝後保留資料的複本。請移除該複本以繼續</string>
+    <string name="installer_hint_conflict_permissions">這些應用程式與此應用程式共用權限，但簽章不同：%s。請解除安裝這些應用程式，或以獨立的套件名稱修補此應用程式</string>
+    <string name="installer_hint_conflict_permissions_unremovable">這些應用程式與此應用程式共用權限且簽署方式不同：%s。其中某些應用程式無法在此解除安裝，因此請在獨立的套件名稱下修補此應用程式</string>
     <string name="installer_confirm_notification_title">確認安裝</string>
     <string name="installer_confirm_notification_text">輕觸以完成安裝已修補的應用程式</string>
     <string name="installer_external_launched">正在開啟 %s…</string>
@@ -1137,11 +1140,11 @@ morphe_header_custom_dark.png
     <string name="installer_unavailable_message">您偏好的安裝程式 (%s) 目前無法使用。您可以修復問題並重試，或改用標準安裝程式</string>
     <string name="installer_unavailable_shizuku_hint">請確認 Shizuku 正在執行且已授予此應用程式權限</string>
     <string name="installer_choose_another">選擇其他安裝程式</string>
-    <string name="installer_play_store_warning_title">以 Play 商店安裝？</string>
-    <string name="installer_play_store_warning_message">已修補的應用程式將被記錄為從 Google Play 商店安裝。這可以協助 Android Auto 等服務將其識別為 Play 商店應用程式，但不保證適用於所有應用程式或裝置。其行為可能因 Android 版本、ROM、裝置品牌和應用程式特定的檢查而異</string>
-    <string name="installer_play_store_warning_risk">Play 商店可能會提供修補應用程式的更新。安裝該更新會用原始版本覆寫修補的 APK，並移除修補。如果提示更新，請點選應用程式 Play 商店頁面上的三點選單，然後選擇「關閉更新」</string>
+    <string name="installer_play_store_warning_title">確定要以 Play 商店安裝？</string>
+    <string name="installer_play_store_warning_message">已修補的應用程式會記錄為從 Google Play 商店安裝。這有助於 Android Auto 等服務將該應用程式辨識為 Play 商店應用程式，但不保證適用於所有應用程式或裝置。實際效果可能因 Android 版本、ROM、裝置品牌和應用程式本身的檢查而異</string>
+    <string name="installer_play_store_warning_risk">Play 商店可能會提供修補應用程式的更新。安裝該更新會用原始版本覆寫修補的 APK，並移除修補。如果提示更新，請輕觸應用程式 Play 商店頁面上的三點選單，然後選擇「關閉更新」</string>
     <string name="installer_play_store_warning_continue">我了解，繼續</string>
-    <string name="installer_play_store_mode">安裝為 Play 商店</string>
+    <string name="installer_play_store_mode">以 Play 商店作為安裝來源</string>
     <string name="installer_play_store_mode_description">將 Google Play 商店標示為安裝來源</string>
     <string name="settings_section_patch_mode">修補模式</string>
     <string name="settings_patch_mode_ask">每次詢問</string>
@@ -1151,16 +1154,16 @@ morphe_header_custom_dark.png
     <string name="settings_after_patching_ask">詢問使用哪個安裝程式</string>
     <string name="settings_after_patching_ask_description">每次安裝應用程式時，都會詢問要使用哪個安裝程式</string>
     <string name="settings_after_patching_manual">手動安裝</string>
-    <string name="settings_after_patching_manual_description">在您點擊安裝後，將使用預設安裝程式進行安裝</string>
+    <string name="settings_after_patching_manual_description">在您輕觸安裝後，將使用預設安裝程式進行安裝</string>
     <string name="settings_nomount_only">僅限 NoMount</string>
-    <string name="settings_nomount_only_description">僅使用 NoMount 掛載應用程式，且絕不回退至綁定掛載，因此在沒有 NoMount 的情況下將保持未掛載狀態</string>
-    <string name="settings_auto_install_with_shizuku_description">修補完成後立即安裝或掛載已修補的APK</string>
+    <string name="settings_nomount_only_description">僅使用 NoMount 掛載應用程式，絕不改用繫結掛載；沒有 NoMount 時應用程式會維持未掛載</string>
+    <string name="settings_auto_install_with_shizuku_description">修補完成後立即安裝或掛載已修補的 APK</string>
     <string name="settings_auto_uninstall_with_shizuku">衝突時自動解除安裝</string>
     <string name="settings_auto_uninstall_with_shizuku_description">在簽章衝突時解除安裝現有的應用程式。這可能會清除應用程式資料</string>
     <string name="settings_ignore_install_target_rules">忽略安裝目標條件</string>
-    <string name="settings_ignore_install_target_rules_description">允許關閉安裝目標要求的修補程式，並啟用其排除的修補程式。修補後的應用程式可能無法正常運作</string>
-    <string name="settings_auto_uninstall_warning_title">要啟用自動解除安裝嗎？</string>
-    <string name="settings_auto_uninstall_warning_message">若 Android 在 Shizuku 自動安裝期間回報簽名衝突，Morphe 將在安裝已修補的 APK 之前先解除安裝現有的應用程式</string>
+    <string name="settings_ignore_install_target_rules_description">允許關閉安裝目標要求的修補程式，以及啟用安裝目標排除的修補程式。已修補的應用程式可能無法正常運作</string>
+    <string name="settings_auto_uninstall_warning_title">確定要啟用自動解除安裝？</string>
+    <string name="settings_auto_uninstall_warning_message">若 Android 在 Shizuku 自動安裝期間回報簽章衝突，Morphe 將在安裝已修補的 APK 之前先解除安裝現有的應用程式</string>
     <string name="settings_auto_uninstall_warning_risk">這可能會刪除應用程式資料。若在解除安裝後無法安裝已修補的 APK，原本的應用程式可能已經遺失</string>
     <string name="installer_shizuku_status_action">檢查 Shizuku 狀態</string>
     <string name="installer_shizuku_status_title">Shizuku 狀態</string>
@@ -1175,20 +1178,22 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_missing">缺少</string>
     <string name="installer_shizuku_request_permission">請求權限</string>
     <string name="installer_shizuku_install_fail">Shizuku 安裝失敗：%s</string>
-    <string name="installer_shizuku_install_fail_with_details">"Shizuku 安裝失敗：%1$s\n\n詳細資料：%2$s"</string>
-    <string name="installer_shizuku_error_permission">缺少 Shizuku 權限。請授予 Morphe 權限並重試</string>
-    <string name="installer_shizuku_error_timeout">Shizuku 未傳回安裝結果。請確認其仍在執行中並重試</string>
-    <string name="installer_shizuku_error_downgrade">Android 已封鎖此操作，因為這會降級已安裝的應用程式</string>
-    <string name="installer_shizuku_error_signature">Android 已封鎖此操作，因為已安裝的應用程式具有不同的簽名</string>
+    <string name="installer_shizuku_install_fail_with_details">"Shizuku 安裝失敗：%1$s
+
+詳細資訊：%2$s"</string>
+    <string name="installer_shizuku_error_permission">Morphe 缺少 Shizuku 權限。請授予權限後再試一次</string>
+    <string name="installer_shizuku_error_timeout">Shizuku 未傳回安裝結果。請確認 Shizuku 仍在執行，然後再試一次</string>
+    <string name="installer_shizuku_error_downgrade">安裝此 APK 會將已安裝的應用程式降級，因此 Android 已封鎖安裝</string>
+    <string name="installer_shizuku_error_signature">已安裝的應用程式簽章不同，因此 Android 已封鎖安裝</string>
     <string name="installer_shizuku_error_invalid_apk">Android 無法讀取此 APK</string>
-    <string name="installer_shizuku_error_user_profile">系統阻止此安裝。在 Xiaomi 和類似裝置上，請在開發人員選項中開啟「透過 USB 安裝」。在工作配置檔案中，安裝可能會受到策略限制</string>
+    <string name="installer_shizuku_error_user_profile">系統已封鎖此安裝。在小米等裝置上，請在開發人員選項中開啟「透過 USB 安裝」。在工作設定檔中，安裝可能受原則限制</string>
     <!-- Settings - System Tab - Performance Section -->
     <string name="settings_system_battery_optimization">電池最佳化</string>
-    <string name="settings_system_battery_optimization_description">即使應用程式被最小化，也會保持修補程式的執行</string>
-    <string name="settings_system_process_runtime">修補程式執行階段</string>
+    <string name="settings_system_battery_optimization_description">即使應用程式最小化，修補工具也會繼續執行</string>
+    <string name="settings_system_process_runtime">修補工具執行階段</string>
     <string name="settings_system_jvm_runtime_enable">使用內建 VM</string>
-    <string name="settings_system_jvm_runtime_description">在 Morphe 內建的 Java 虛擬機器中修補，但可能會耗用較多記憶體。關閉後改用 Android 執行階段。</string>
-    <string name="settings_system_jvm_runtime_unavailable">需要ARM架構或64位元x86架構的裝置</string>
+    <string name="settings_system_jvm_runtime_description">在 Morphe 內建的 Java 虛擬機器中修補，但可能會耗用較多記憶體。關閉後改用 Android 執行階段</string>
+    <string name="settings_system_jvm_runtime_unavailable">需要 ARM 或 64 位元 x86 裝置</string>
     <string name="settings_system_patcher_completion_sound">完成音效</string>
     <string name="settings_system_patcher_completion_sound_description">修補完成時，成功或失敗會播放不同的提示音</string>
     <!-- Settings - System Tab - Notifications Section -->
@@ -1201,25 +1206,25 @@ morphe_header_custom_dark.png
     <string name="settings_system_notifications_sound_pick_ringtone">系統音效</string>
     <string name="settings_system_notifications_sound_pick_file">從檔案中選擇</string>
     <string name="settings_system_notifications_sound_reset">重設為預設值</string>
-    <string name="settings_system_notifications_ringtone_picker_title">選擇鈴聲</string>
+    <string name="settings_system_notifications_ringtone_picker_title">選擇提示音</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">簽署金鑰</string>
-    <string name="settings_system_signing_key_description">備份或還原簽署修補過應用程式的金鑰</string>
-    <string name="settings_system_signing_key_dialog_description">Morphe 所修補的每個應用程式都會以這把金鑰簽署。請保留一份副本：少了它，修補過的應用程式只能先解除安裝後才能更新。</string>
+    <string name="settings_system_signing_key_description">備份或還原用於簽署已修補應用程式的金鑰</string>
+    <string name="settings_system_signing_key_dialog_description">Morphe 會以此金鑰簽署修補的每個應用程式。請保留一份複本：若缺少此金鑰，必須先解除安裝已修補的應用程式，才能進行更新</string>
     <string name="settings_system_signing_key_missing">Morphe 會在您首次修補時產生一把金鑰</string>
     <string name="settings_system_signing_key_created">建立於 %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 指紋</string>
     <string name="settings_system_backup_appearance_description">主題、色彩與語言</string>
     <string name="settings_system_backup_home_description">群組、隱藏應用程式、排序方式與切換開關</string>
     <string name="settings_system_backup_patching">修補與安裝</string>
-    <string name="settings_system_backup_patching_description">安裝程式、修補程式與已儲存的 APK</string>
+    <string name="settings_system_backup_patching_description">安裝程式、修補工具與已儲存的 APK</string>
     <string name="settings_system_backup_updates_description">預先發行版本與更新檢查</string>
     <string name="settings_system_backup_sources_description">自訂來源與 GitHub 權杖</string>
     <string name="settings_system_backup_patch_selections_description">每個應用程式所選的修補程式</string>
     <string name="settings_system_backup_signing_key_note">簽署金鑰會分開備份</string>
     <string name="settings_system_import_keystore_dialog_title">輸入金鑰儲存庫憑證</string>
-    <string name="settings_system_import_keystore_dialog_description">您需要輸入金鑰儲存庫的憑證才能將其匯入</string>
-    <string name="settings_system_import_keystore_dialog_alias_field">使用者名稱 (別名)</string>
+    <string name="settings_system_import_keystore_dialog_description">您需要輸入金鑰儲存庫的憑證才能匯入</string>
+    <string name="settings_system_import_keystore_dialog_alias_field">使用者名稱（別名）</string>
     <string name="settings_system_import_keystore_dialog_password_field">密碼</string>
     <string name="settings_system_import_keystore_wrong_credentials">金鑰儲存庫憑證不正確</string>
     <string name="settings_system_import_keystore_success">已匯入金鑰儲存庫</string>
@@ -1237,7 +1242,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_auto_backup_switch">自動進行備份</string>
     <string name="settings_system_auto_backup_now">立即備份</string>
     <string name="settings_system_auto_backup_saved">備份已儲存</string>
-    <string name="settings_system_auto_backup_interval_description">Morphe 在進行下一次複製之前，會至少等待這麼長時間</string>
+    <string name="settings_system_auto_backup_interval_description">每次備份之間，Morphe 至少會間隔此設定的時間</string>
     <string name="settings_system_auto_backup_description">將您的 Morphe 設定儲存至您選擇的資料夾</string>
     <string name="settings_system_auto_backup_last">上次備份：%s</string>
     <string name="settings_system_auto_backup_folder">資料夾</string>
@@ -1246,59 +1251,59 @@ morphe_header_custom_dark.png
     <string name="settings_system_auto_backup_interval">備份頻率</string>
     <string name="settings_system_auto_backup_signing_key">包含簽署金鑰</string>
     <string name="settings_system_auto_backup_signing_key_description">將簽署修補應用程式的金鑰與設定一起儲存</string>
-    <string name="settings_system_auto_backup_signing_key_warning_title">要備份簽署金鑰嗎？</string>
+    <string name="settings_system_auto_backup_signing_key_warning_title">確定要備份簽署金鑰？</string>
     <string name="settings_system_auto_backup_signing_key_warning_message">任何取得此檔案的人都可以簽署可用於覆蓋您的修補應用程式之更新。請保持資料夾私密，且僅與您自己的裝置共享</string>
-    <string name="settings_system_auto_backup_footer">在更改內容並離開 Morphe 時會儲存一份副本。將保留最新的 %s</string>
+    <string name="settings_system_auto_backup_footer">您變更設定並離開 Morphe 時，會自動儲存一份複本，並保留最新的 %s</string>
     <string name="settings_system_auto_backup_failed">無法儲存上一次的備份。請重新選擇資料夾</string>
     <string name="settings_system_import_manager_settings_fail">無法匯入 Morphe 設定：%s</string>
     <string name="settings_system_import_manager_settings_success">已匯入 Morphe 設定</string>
     <string name="settings_system_import_manager_settings_mode_title">匯入 Morphe 設定</string>
     <string name="settings_system_import_manager_settings_mode_description">選擇如何套用匯入的設定和來源</string>
     <string name="settings_system_import_selections_mode_title">匯入修補選擇</string>
-    <string name="settings_system_import_selections_mode_description">選擇如何套用匯入的選取範圍和修補選項</string>
+    <string name="settings_system_import_selections_mode_description">選擇匯入修補選取項目與修補選項時的套用方式</string>
     <string name="import_mode_replace_title">取代現有項目</string>
-    <string name="import_mode_replace_description">完全符合備份。若備份中缺少項目，將會移除</string>
+    <string name="import_mode_replace_description">讓資料與備份完全一致，並移除備份中沒有的項目</string>
     <string name="import_mode_merge_title">與現有項目合併</string>
-    <string name="import_mode_merge_description">新增備份中缺少項目。現有項目維持不變</string>
+    <string name="import_mode_merge_description">從備份新增目前缺少的項目，並保留現有項目</string>
     <string name="settings_system_export_manager_settings_fail">無法匯出 Morphe 設定：%s</string>
     <string name="settings_system_export_manager_settings_success">已匯出 Morphe 設定</string>
-    <string name="settings_system_export_debug_logs">匯出偵錯日誌</string>
-    <string name="settings_system_export_debug_logs_description">儲存系統紀錄以進行疑難排解</string>
-    <string name="settings_system_export_debug_logs_export_read_failed">無法讀取紀錄（結束代碼 %s）</string>
-    <string name="settings_system_export_debug_logs_export_failed">無法匯出紀錄</string>
+    <string name="settings_system_export_debug_logs">匯出偵錯記錄</string>
+    <string name="settings_system_export_debug_logs_description">儲存系統記錄以進行疑難排解</string>
+    <string name="settings_system_export_debug_logs_export_read_failed">無法讀取記錄（結束代碼 %s）</string>
+    <string name="settings_system_export_debug_logs_export_failed">無法匯出記錄</string>
     <string name="settings_system_export_debug_logs_export_success">記錄已匯出</string>
     <!-- Settings - System Tab - Files & Storage Section -->
     <string name="settings_system_apks_size">總大小：%s</string>
     <string name="settings_system_apks_delete_all_confirm">這將永久刪除此處顯示的已儲存 APK 檔案</string>
-    <string name="settings_system_apks_delete_selected_title">刪除選取的 APK？</string>
+    <string name="settings_system_apks_delete_selected_title">確定要刪除選取的 APK？</string>
     <string name="settings_system_apks_delete_selected_confirm">這將永久刪除選取的 APK 檔案</string>
     <string name="settings_system_apks_deleted_all">APK 已刪除</string>
-    <string name="settings_system_apks_delete_failed">部份APK檔案無法刪除</string>
+    <string name="settings_system_apks_delete_failed">部分 APK 檔案無法刪除</string>
     <string name="settings_system_apks_export_zip_success">已匯出選取的 APK</string>
     <string name="settings_system_apks_export_zip_failed">匯出選取的 APK 失敗</string>
     <!-- Settings - System Tab - Storage Management screen -->
     <string name="settings_system_storage_management_title">儲存空間管理</string>
     <string name="settings_system_storage_management_description">顯示磁碟用量並清除快取檔案</string>
     <!-- Shown under how much Morphe takes up. "%1$s" is the space still available on the device, already formatted with its unit. "Free" as in unused, not as in free of charge. -->
-    <string name="settings_system_storage_free">剩餘%1$s可用</string>
+    <string name="settings_system_storage_free">可用空間：%1$s</string>
     <string name="settings_system_storage_saved_apks">已儲存的 APK 檔案</string>
     <string name="settings_system_storage_caches">快取</string>
-    <string name="settings_system_storage_keystore_title">簽署金鑰庫</string>
+    <string name="settings_system_storage_keystore_title">簽署金鑰儲存庫</string>
     <string name="settings_system_storage_app_data_title">應用程式資料</string>
-    <string name="settings_system_storage_patch_bundles_title">修補程式套件</string>
+    <string name="settings_system_storage_patch_bundles_title">修補程式集</string>
     <string name="settings_system_storage_http_cache_title">網路快取</string>
     <string name="settings_system_storage_http_cache_description">為了加快更新速度，已快取 HTTP 回應</string>
     <string name="settings_system_storage_installer_cache_title">外部安裝程式快取</string>
-    <string name="settings_system_storage_installer_cache_description">傳遞給第三方安裝程式的 APK 副本</string>
-    <string name="settings_system_storage_patcher_workspace_title">修補程式工作區</string>
-    <string name="settings_system_storage_patcher_workspace_description">修補程式執行時間檔案和孤立的暫存資料</string>
-    <string name="settings_system_storage_temporary_title">臨時檔案</string>
+    <string name="settings_system_storage_installer_cache_description">傳遞給第三方安裝程式的 APK 複本</string>
+    <string name="settings_system_storage_patcher_workspace_title">修補工具工作區</string>
+    <string name="settings_system_storage_patcher_workspace_description">修補工具的執行階段檔案與遺留的暫存資料</string>
+    <string name="settings_system_storage_temporary_title">暫存檔案</string>
     <string name="settings_system_storage_temporary_description">修補過程中建立的工作檔案</string>
     <string name="settings_system_storage_clear_all">清除所有快取</string>
     <string name="settings_system_storage_clear_all_description">上方列出的所有快取</string>
-    <string name="settings_system_storage_clear_all_confirm">上方所有快取將被清除。原始和已修補的 APK 將予以保留</string>
-    <string name="settings_system_storage_cleared">釋放 %s</string>
-    <string name="settings_system_storage_patch_running_warning">正在執行修補程式並使用這些檔案。現在清除會導致其失敗</string>
+    <string name="settings_system_storage_clear_all_confirm">Morphe 會清除上方所有快取，但保留原始和已修補的 APK</string>
+    <string name="settings_system_storage_cleared">已釋放 %s</string>
+    <string name="settings_system_storage_patch_running_warning">修補作業正在使用這些檔案。若現在清除，將導致修補失敗</string>
     <string name="settings_system_storage_clear_anyway">仍要清除</string>
     <string name="settings_system_storage_nothing_to_clear">無須清除</string>
     <string name="settings_system_storage_open_app_info_title">開啟 Android 應用程式儲存空間</string>
@@ -1306,26 +1311,26 @@ morphe_header_custom_dark.png
     <string name="settings_system_save_original_apks_title">保留原始 APK</string>
     <string name="settings_system_save_original_apks_description">重新修補時重複使用原始 APK，無需再次選擇檔案</string>
     <string name="settings_system_save_patched_apks_title">保留已修補的 APK</string>
-    <string name="settings_system_save_patched_apks_description">保留一份副本以便稍後匯出或重新安裝</string>
+    <string name="settings_system_save_patched_apks_description">保留一份複本以便稍後匯出或重新安裝</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">已修補的 APK</string>
     <string name="settings_system_patched_apks_empty">尚未儲存已修補的 APK</string>
-    <string name="settings_system_patched_apks_delete_title">刪除已修補的 APK？</string>
+    <string name="settings_system_patched_apks_delete_title">確定要刪除已修補的 APK？</string>
     <string name="settings_system_patched_apks_deleted">已修補的 APK 已刪除</string>
-    <string name="settings_system_patched_apks_delete_all_title">刪除所有已修補的 APK？</string>
+    <string name="settings_system_patched_apks_delete_all_title">確定要刪除所有已修補的 APK？</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">原始 APK</string>
     <string name="settings_system_original_apks_empty">未儲存原始 APK</string>
     <string name="settings_system_original_apks_deleted">已成功刪除原始 APK</string>
     <string name="settings_system_original_apks_delete_title">要刪除原始 APK 嗎？</string>
-    <string name="settings_system_original_apks_delete_notice">如果沒有提供新的 APK，您將無法重新修補。</string>
-    <string name="settings_system_original_apks_delete_all_title">刪除所有原始 APK？</string>
+    <string name="settings_system_original_apks_delete_notice">如果沒有提供新的 APK，您將無法重新修補</string>
+    <string name="settings_system_original_apks_delete_all_title">確定要刪除所有原始 APK？</string>
     <!-- Settings - System Tab - Storage Management - Patch Selection Management -->
     <string name="settings_system_patch_selections_title">修補選擇</string>
-    <string name="settings_system_patch_selections_description">儲存修補選擇，在卸載後保留</string>
-    <string name="settings_system_patch_selection_reset_all_confirm_title">重設所有選擇？</string>
-    <string name="settings_system_patch_selection_reset_selected_confirm_title">重設選取的套件？</string>
-    <string name="settings_system_patch_selection_reset_source_confirm_title">重設來源選擇？</string>
+    <string name="settings_system_patch_selections_description">已儲存的修補選取項目。解除安裝 Morphe 後仍會保留此資料</string>
+    <string name="settings_system_patch_selection_reset_all_confirm_title">確定要重設所有選取項目？</string>
+    <string name="settings_system_patch_selection_reset_selected_confirm_title">確定要重設選取的套件？</string>
+    <string name="settings_system_patch_selection_reset_source_confirm_title">確定要重設來源選取項目？</string>
     <string name="settings_system_patch_selection_total_summary_format">%2$s 中共有 %1$s</string>
     <string name="settings_system_patch_selection_source_format">來源 #%s</string>
     <string name="settings_system_patch_selection_reset_all_warning">這將永久刪除所有套件和來源中儲存的所有修補選擇</string>
@@ -1350,27 +1355,27 @@ morphe_header_custom_dark.png
     <string name="selection_set_renamed">已重新命名為 %s</string>
     <string name="selection_set_rename_title">重新命名集組</string>
     <string name="selection_set_rename_description">使用另一個集組的名稱將會取代該集組</string>
-    <string name="selection_set_delete_title">刪除集組？</string>
+    <string name="selection_set_delete_title">確定要刪除集組？</string>
     <string name="selection_set_delete_message">這將永久刪除集組 %s</string>
     <string name="copy_selection_empty">沒有其他已儲存的選取項目可供複製</string>
-    <string name="copy_selection_available_format">%1$s of %2$s 可用</string>
+    <string name="copy_selection_available_format">%1$s / %2$s 可用</string>
     <!-- Settings - System Tab - Custom file picker -->
     <string name="settings_system_custom_file_picker">自訂檔案選擇器</string>
-    <string name="settings_system_custom_file_picker_description">使用 Morphe 內建的檔案挑選工具取代系統預設的檔案挑選器</string>
+    <string name="settings_system_custom_file_picker_description">以 Morphe 內建的檔案選擇器取代系統預設的選擇器</string>
     <!-- Settings - System Tab - APK download helper -->
-    <string name="settings_system_apk_download_helper">APK 下載輔助工具</string>
+    <string name="settings_system_apk_download_helper">APK 下載輔助程式</string>
     <string name="settings_system_apk_download_helper_trusted_count">已信任：%1$d / %2$d</string>
-    <string name="settings_system_apk_download_helper_dialog_description">輔助應用程式可以為你下載原始 APK。只有你在這裡信任的應用程式，才會在下載說明中提供。</string>
-    <string name="settings_system_apk_download_helper_trust_title">信任此輔助工具？</string>
-    <string name="settings_system_apk_download_helper_warning">APK 來自輔助應用程式，因此請只信任你認識的應用程式。Morphe 仍會在修補前檢查每個檔案的套件、版本與簽章。</string>
+    <string name="settings_system_apk_download_helper_dialog_description">輔助程式可以為您下載原始 APK。下載說明只會列出您在此處信任的輔助程式</string>
+    <string name="settings_system_apk_download_helper_trust_title">確定要信任此輔助程式？</string>
+    <string name="settings_system_apk_download_helper_warning">APK 由輔助程式提供，因此請只信任您熟悉的應用程式。Morphe 仍會在修補前檢查每個檔案的套件、版本和簽章</string>
     <string name="settings_system_apk_download_helper_installed_by">由 %s 安裝</string>
     <string name="settings_system_apk_download_helper_installed_by_unknown">安裝者未知</string>
-    <string name="settings_system_apk_download_helper_open_directly">立即開啟助手</string>
-    <string name="settings_system_apk_download_helper_open_directly_description">跳過下載說明並開啟信任的助手</string>
+    <string name="settings_system_apk_download_helper_open_directly">立即開啟輔助程式</string>
+    <string name="settings_system_apk_download_helper_open_directly_description">略過下載說明並開啟信任的輔助程式</string>
     <string name="settings_system_apk_download_helper_auto_batch">自動批次下載 APK</string>
-    <string name="settings_system_apk_download_helper_auto_batch_description">檢查佇列中的每個應用程式支援修補的最新版本。如果尚未下載或版本過舊，則使用第一個受信任的輔助程式下載。</string>
+    <string name="settings_system_apk_download_helper_auto_batch_description">檢查佇列中的每個應用程式支援修補的最新版本。如果尚未下載或版本過舊，則使用第一個受信任的輔助程式下載</string>
     <!-- File Picker -->
-    <string name="file_picker_no_files">這裡沒有檔案</string>
+    <string name="file_picker_no_files">此處沒有檔案</string>
     <string name="file_picker_read_error">無法讀取此目錄</string>
     <string name="file_picker_internal_storage">內部儲存空間</string>
     <string name="file_picker_sd_card">SD 卡</string>
@@ -1379,10 +1384,10 @@ morphe_header_custom_dark.png
     <string name="file_picker_storages">儲存空間</string>
     <string name="file_saver_downloads_failed">無法在「下載」資料夾中建立檔案</string>
     <string name="file_saver_saving_to_downloads">此裝置沒有儲存選項畫面，因此檔案將以 %1$s 的名稱儲存至「下載」資料夾</string>
-    <string name="file_picker_sort_size_desc">大小 (由大到小)</string>
-    <string name="file_picker_sort_size_asc">大小 (由小到大)</string>
-    <string name="file_picker_sort_date_desc">日期 (最新到舊)</string>
-    <string name="file_picker_sort_date_asc">日期 (由舊到新)</string>
+    <string name="file_picker_sort_size_desc">大小（由大到小）</string>
+    <string name="file_picker_sort_size_asc">大小（由小到大）</string>
+    <string name="file_picker_sort_date_desc">日期（由新到舊）</string>
+    <string name="file_picker_sort_date_asc">日期（由舊到新）</string>
     <string name="file_picker_show_hidden_files">顯示隱藏的檔案</string>
     <string name="file_picker_new_folder">新資料夾</string>
     <string name="file_picker_folder_name">資料夾名稱</string>
@@ -1396,56 +1401,56 @@ morphe_header_custom_dark.png
     <string name="settings_about_section_help">協助</string>
     <string name="credits_prior_development">先前開發</string>
     <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The patched apps say "Patches" in the same place -->
-    <string name="about_component">管理員</string>
+    <string name="about_component">Manager</string>
     <string name="about_update_available">可用更新：%s</string>
-    <string name="about_up_to_date">最新版本</string>
+    <string name="about_up_to_date">已是最新版本</string>
     <string name="about_links">官方連結</string>
     <string name="about_link_donate">捐贈</string>
     <string name="about_link_website">網站</string>
     <string name="about_link_translations">翻譯</string>
     <string name="contributors">貢獻者</string>
     <!-- Periods the contributors are listed for, picked from a menu in the header -->
-    <string name="contributors_all_time">所有時間</string>
+    <string name="contributors_all_time">全部期間</string>
     <string name="contributors_6_months">6 個月</string>
     <string name="contributors_3_months">3 個月</string>
     <!-- People who donate to Morphe -->
-    <string name="supporters">支持者</string>
-    <string name="supporters_description">Open Collective 的支持者</string>
-    <string name="supporters_become">成為支持者</string>
+    <string name="supporters">贊助者</string>
+    <string name="supporters_description">Open Collective 上的贊助者</string>
+    <string name="supporters_become">成為贊助者</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">以及其他 %s 人</string>
     <string name="people_unavailable">無法載入清單</string>
     <string name="opensource_licenses">開源授權</string>
-    <string name="opensource_licenses_description">Morphe 所建構使用的函式庫</string>
-    <string name="opensource_licenses_search">搜尋函式庫與授權</string>
+    <string name="opensource_licenses_description">Morphe 所使用的程式庫</string>
+    <string name="opensource_licenses_search">搜尋程式庫與授權</string>
     <!-- Easter egg offered after seven taps on the version in the About dialog -->
-    <string name="easter_egg_pill_title">選擇</string>
-    <string name="easter_egg_pill_message">吃下藍色藥丸，廣告留在原來的地方。吃下紅色藥丸，看看位元組碼能深入到什麼程度。</string>
-    <string name="easter_egg_pill_red">紅色藥丸</string>
-    <string name="easter_egg_pill_blue">藍色藥丸</string>
-    <string name="easter_egg_pill_red_toast">已解鎖 Matrix 背景</string>
-    <string name="easter_egg_pill_blue_toast">廣告正在等候你</string>
-    <string name="easter_egg_pill_message_again">你早已身處 Matrix 之中。紅色藥丸會讓你重回雨中​​，藍色藥丸則會將你喚醒。</string>
-    <string name="easter_egg_pill_red_toast_again">回到雨中</string>
-    <string name="easter_egg_pill_blue_toast_again">已拔除。回去的路一直在原處。</string>
+    <string name="easter_egg_pill_title">抉擇時刻</string>
+    <string name="easter_egg_pill_message">吃下藍藥丸，廣告一切照舊。吃下紅藥丸，帶您一探程式碼的深處</string>
+    <string name="easter_egg_pill_red">紅藥丸</string>
+    <string name="easter_egg_pill_blue">藍藥丸</string>
+    <string name="easter_egg_pill_red_toast">已解鎖《駭客任務》背景</string>
+    <string name="easter_egg_pill_blue_toast">故事結束，一切回到有廣告的日常</string>
+    <string name="easter_egg_pill_message_again">您早已身處母體之中。紅藥丸讓您繼續留在母體，藍藥丸則讓您醒來</string>
+    <string name="easter_egg_pill_red_toast_again">繼續留在母體</string>
+    <string name="easter_egg_pill_blue_toast_again">已脫離母體。回去的路一直都在</string>
     <!-- Shared strings -->
     <string name="select_file">選取檔案</string>
     <string name="select_files">選取檔案</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="select_folder">選取資料夾</string>
-    <string name="patches">修補</string>
+    <string name="patches">修補程式</string>
     <string name="home">首頁</string>
     <string name="settings">設定</string>
     <string name="apps">應用程式</string>
     <!-- Sections the settings page lists, each opening a page of its own. A summary names what the section holds -->
-    <string name="settings_section_patcher">修補器</string>
+    <string name="settings_section_patcher">修補工具</string>
     <string name="settings_section_updates">更新</string>
     <string name="settings_section_patching">修補</string>
     <string name="settings_section_appearance_summary">Morphe 的外觀</string>
-    <string name="settings_section_patch_options_summary">簡易模式方式修補的應用程式</string>
+    <string name="settings_section_patch_options_summary">簡易模式修補時套用的選項</string>
     <string name="settings_section_general">一般</string>
     <string name="settings_section_patcher_summary">此裝置上的應用程式修補方式</string>
-    <string name="settings_section_help_info">幫助與資訊</string>
+    <string name="settings_section_help_info">說明與資訊</string>
     <string name="settings_section_about_summary">關於 Morphe 及如何取得協助</string>
     <string name="settings_section_local_files">檔案</string>
     <string name="settings_section_backup">備份</string>
@@ -1454,7 +1459,7 @@ morphe_header_custom_dark.png
     <string name="yes">是</string>
     <string name="no">否</string>
     <string name="all">全部</string>
-    <string name="filter">過濾</string>
+    <string name="filter">篩選</string>
     <string name="group">群組</string>
     <string name="reset">重設</string>
     <string name="reset_all">重設全部</string>
@@ -1473,12 +1478,12 @@ morphe_header_custom_dark.png
     <string name="back">返回</string>
     <string name="next">下一步</string>
     <string name="done">完成</string>
-    <string name="skip">跳過</string>
+    <string name="skip">略過</string>
     <string name="clear">清除</string>
     <string name="paste">貼上</string>
     <string name="delete">刪除</string>
     <string name="delete_all">全部刪除</string>
-    <string name="remove">刪除</string>
+    <string name="remove">移除</string>
     <string name="exclude">排除</string>
     <string name="excluded">已排除</string>
     <string name="include">包含</string>
@@ -1487,7 +1492,7 @@ morphe_header_custom_dark.png
     <string name="enable_all">全部啟用</string>
     <string name="disable_all">全部停用</string>
     <string name="trust">信任</string>
-    <string name="loading">載入中……</string>
+    <string name="loading">正在載入…</string>
     <string name="creating">正在建立…</string>
     <string name="processing_apk">正在處理 APK…</string>
     <string name="exporting_apks">正在匯出 APK…</string>
@@ -1503,19 +1508,19 @@ morphe_header_custom_dark.png
     <string name="state_not_selected">未選取</string>
     <string name="select_all">選取全部</string>
     <string name="deselect_all">取消全選</string>
-    <string name="reorder_list">重新排序列表</string>
+    <string name="reorder_list">重新排序清單</string>
     <string name="reorder_list_hint">拖曳以重新排序</string>
     <string name="reorder_done">排序已儲存</string>
     <string name="reset_order">重設排序</string>
-    <string name="reset_order_done">訂單已重設</string>
-    <string name="reset_order_confirm_title">重設順序？</string>
-    <string name="reset_order_confirm_message">列表將恢復為預設順序，手動拖曳的順序將會遺失</string>
+    <string name="reset_order_done">已重設順序</string>
+    <string name="reset_order_confirm_title">確定要重設順序？</string>
+    <string name="reset_order_confirm_message">清單會恢復為預設順序，並捨棄您手動拖曳調整的順序</string>
     <string name="accessibility_select_app">選取應用程式</string>
     <string name="accessibility_select_source">選取來源</string>
     <string name="accessibility_move_up">向上移動</string>
     <string name="accessibility_move_down">向下移動</string>
     <string name="accessibility_app_moved_announcement">%1$s 移至 %3$s 的第 %2$s 個位置</string>
-    <string name="accessibility_scroll_to_top">捲動到列表頂端</string>
+    <string name="accessibility_scroll_to_top">移至清單頂端</string>
     <string name="rename">重新命名</string>
     <string name="more_options">更多選項</string>
     <string name="import_">匯入</string>
@@ -1531,7 +1536,7 @@ morphe_header_custom_dark.png
     <string name="continue_">繼續</string>
     <string name="version">版本</string>
     <!-- Who made a patch source, as a field label -->
-    <string name="author">製作者</string>
+    <string name="author">作者</string>
     <!-- A file a patch source is added from, as a field label -->
     <string name="file">檔案</string>
     <!-- Chip marking an install as a copy of an app kept alongside it, a noun rather than an action -->
@@ -1566,21 +1571,21 @@ morphe_header_custom_dark.png
     <string name="stop">停止</string>
     <string name="logs">記錄</string>
     <string name="sources">來源</string>
-    <string name="installing_ellipsis">安裝中……</string>
-    <string name="mounting_ellipsis">掛載中……</string>
+    <string name="installing_ellipsis">正在安裝…</string>
+    <string name="mounting_ellipsis">正在掛載…</string>
     <string name="mount_stage_restoring_stock">正在還原原版…</string>
     <string name="mount_stage_copying">正在複製…</string>
-    <string name="unmounting_ellipsis">正在解除掛載……</string>
-    <string name="importing_ellipsis">匯入……</string>
+    <string name="unmounting_ellipsis">正在解除掛載…</string>
+    <string name="importing_ellipsis">正在匯入…</string>
     <string name="imported_successfully">匯入成功</string>
-    <string name="changelog">檢視變更紀錄</string>
+    <string name="changelog">檢視變更記錄</string>
     <string name="changelog_for_app">%s 的變更</string>
     <string name="changelog_general_changes">一般變更</string>
-    <string name="whats_new">新增內容</string>
+    <string name="whats_new">新功能</string>
     <string name="changelog_description">此版本的新功能</string>
     <string name="changelog_download_fail">無法下載變更紀錄：%s</string>
     <string name="changelog_empty">沒有可用的變更紀錄</string>
-    <string name="changelog_earlier_releases">先前版本</string>
+    <string name="changelog_earlier_releases">較早的發行版本</string>
     <string name="changelog_patched_with">已使用 %s 修補</string>
     <string name="changelog_older_empty">尚無較舊版本可顯示</string>
     <string name="changelog_older_failed">無法載入較舊版本</string>
@@ -1588,9 +1593,9 @@ morphe_header_custom_dark.png
     <string name="changelog_release_page">版本頁面</string>
     <string name="content_translate">翻譯</string>
     <!-- Label of a footer button beside other buttons, which reads "Translate" until pressed. Keep it as short as "Translate", a longer one moves the buttons onto two rows -->
-    <string name="content_show_original">原始</string>
+    <string name="content_show_original">原文</string>
     <string name="content_translation_failed">翻譯失敗：%s</string>
-    <string name="changelog_section_new">新增</string>
+    <string name="changelog_section_new">新功能</string>
     <string name="changelog_section_fixes">修正</string>
     <string name="changelog_section_performance">效能</string>
     <string name="changelog_section_improvements">改進</string>
@@ -1599,9 +1604,9 @@ morphe_header_custom_dark.png
     <string name="changelog_badge_latest">最新</string>
     <!-- Marks the version of a patch source downloaded to the manager, which patches with it rather than the one an installed app was patched with -->
     <string name="changelog_badge_downloaded">已下載</string>
-    <string name="changelog_badge_prerelease">預先發佈</string>
+    <string name="changelog_badge_prerelease">預先發行</string>
     <!-- "%s" is the number of changes in the section -->
-    <string name="changelog_show_all">顯示全部（%s）</string>
+    <string name="changelog_show_all">顯示全部 (%s)</string>
     <string name="changelog_show_less">顯示較少</string>
     <string name="no_network_toast">沒有可用的網際網路連線</string>
     <string name="download_waiting_for_network">等待網路</string>
@@ -1609,40 +1614,40 @@ morphe_header_custom_dark.png
     <string name="ready_to_install_update">準備安裝更新</string>
     <string name="update_completed">更新已安裝</string>
     <string name="install_update_manager_failed">無法安裝更新</string>
-    <string name="installing_manager_update">正在安裝更新……</string>
+    <string name="installing_manager_update">正在安裝更新…</string>
     <string name="installing_manager_update_hint">Morphe 將關閉以完成更新</string>
-    <string name="downloading_manager_update">正在下載更新……</string>
+    <string name="downloading_manager_update">正在下載更新…</string>
     <!-- Shown while downloading when the server does not report the total size. "%1$s" is the megabytes so far. -->
-    <string name="manager_update_progress_downloaded">%1$s MB 已下載</string>
+    <string name="manager_update_progress_downloaded">已下載 %1$s MB</string>
     <!-- Shown under the download percentage. "%1$s" is the megabytes so far, "%2$s" the total. -->
     <string name="manager_update_progress_size">%1$s / %2$s MB</string>
-    <string name="manager_update_not_ready">此版本仍在發佈中。請幾分鐘後再試</string>
+    <string name="manager_update_not_ready">此版本仍在發行中。請幾分鐘後再試</string>
     <string name="update_download_missing">下載的更新已不再可用。請重新下載</string>
     <string name="failed_to_check_updates">無法檢查更新：%s</string>
     <string name="failed_to_download_update">無法下載更新：%s</string>
-    <string name="download_confirmation_metered">"\"您目前正使用計量付費連線，服務供應商可能會向您收取數據傳輸費用。
+    <string name="download_confirmation_metered">"您目前正使用計量付費連線，服務供應商可能會向您收取數據傳輸費用。
 
-您仍要繼續嗎？\""</string>
-    <string name="download_update_confirmation">要下載更新嗎？</string>
+確定要繼續？"</string>
+    <string name="download_update_confirmation">確定要下載更新？</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->
-    <string name="onboarding_step_of">%2$s 中的 %1$s</string>
-    <string name="onboarding_sources_desc">管理您的修補檔案來源。每個來源都提供可用於您應用程式的修補檔案</string>
-    <string name="onboarding_other_apps_desc">修補列表中沒有的應用程式，可從 APK 檔案或裝置上已安裝的應用程式進行</string>
-    <string name="onboarding_add_source_desc">從連結或修補程式封裝檔新增修補來源</string>
+    <string name="onboarding_step_of">第 %1$s 步，共 %2$s 步</string>
+    <string name="onboarding_sources_desc">管理修補來源。您可以從各個來源取得修補程式，用以修補應用程式</string>
+    <string name="onboarding_other_apps_desc">若應用程式不在清單中，可以從 APK 檔案或裝置上已安裝的應用程式進行修補</string>
+    <string name="onboarding_add_source_desc">從連結或修補程式集檔案新增修補來源</string>
     <string name="onboarding_signing_key_desc">備份簽署您修補後應用程式的金鑰。若無此金鑰，則必須先解除安裝才能更新這些應用程式</string>
-    <string name="onboarding_swipe_title">手勢</string>
-    <string name="onboarding_swipe_desc">在應用程式卡片上向右滑動，即可查看可用的修補。向左滑動則會從主畫面隱藏卡片。</string>
+    <string name="onboarding_swipe_title">滑動手勢</string>
+    <string name="onboarding_swipe_desc">在應用程式卡片上向右滑動，即可查看可用的修補程式。向左滑動則會從主畫面隱藏卡片</string>
     <string name="onboarding_settings_desc">自訂 Morphe：外觀、進階選項和系統工具</string>
     <string name="onboarding_sources_patches_desc">輕觸以檢視此來源提供的可用修補</string>
-    <string name="onboarding_sources_version_desc">點擊版本以查看此來源的完整變更紀錄</string>
+    <string name="onboarding_sources_version_desc">輕觸版本以檢視此來源的完整變更記錄</string>
     <string name="onboarding_sources_apps_desc">輕觸即可查看此來源支援修補的應用程式，並選擇要提供哪些修補程式</string>
-    <string name="onboarding_sources_prerelease_desc">啟用此選項可從此來源接收預先發佈版</string>
-    <string name="onboarding_appearance_tab_desc">自訂應用程式的外觀：主題、重點顏色和背景</string>
+    <string name="onboarding_sources_prerelease_desc">啟用此選項可從此來源接收預先發行版</string>
+    <string name="onboarding_appearance_tab_desc">自訂應用程式的外觀：主題、強調色彩和背景</string>
     <string name="onboarding_expert_mode_desc">啟用專家模式以解鎖修補選擇、自訂選項和其他進階功能</string>
     <!-- Translate "System" the same way as the System settings tab -->
-    <string name="onboarding_system_installer_desc">選擇修補應用程式的安裝方式：標準、root mount 或 Shizuku</string>
-    <string name="onboarding_system_file_picker_desc">啟用此選項可在選取 APK 或金鑰庫時使用內建檔案瀏覽器，而不是系統挑選器</string>
+    <string name="onboarding_system_installer_desc">選擇已修補應用程式的安裝方式：標準、root 掛載或 Shizuku</string>
+    <string name="onboarding_system_file_picker_desc">啟用後，Morphe 會在您選取 APK 或金鑰儲存庫時，以內建檔案瀏覽器取代系統選擇器</string>
     <!-- Tour prompt dialog shown after first successful patch install -->
     <string name="tour_prompt_title">快速功能導覽</string>
     <string name="tour_prompt_desc">想要快速導覽 Morphe 的主要功能嗎？</string>

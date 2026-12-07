@@ -9,6 +9,10 @@
         <item quantity="one">%s paik</item>
         <item quantity="other">%s paika</item>
     </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s universaalne paigaldus</item>
+        <item quantity="other">%s universaalset paigaldust</item>
+    </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
         <item quantity="one">%s teek</item>
@@ -89,15 +93,10 @@
         <item quantity="one">%s rakendus on paikamiseks valmis</item>
         <item quantity="other">%s rakendust on paikamiseks valmis</item>
     </plurals>
-    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
         <item quantity="one">%s hoiatus</item>
         <item quantity="other">%s hoiatust</item>
-    </plurals>
-    <!-- Notice on the result of a patched app whose patches logged warnings -->
-    <plurals name="patcher_patched_with_warnings">
-        <item quantity="one">Paigaldatud %s hoiatusega. Mõned muudatused ei prugunud rakenduda</item>
-        <item quantity="other">Paigaldatud %s hoiatusega. Mõnedad muudatused ei prugunud rakenduda</item>
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">

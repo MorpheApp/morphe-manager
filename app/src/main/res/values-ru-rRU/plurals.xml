@@ -13,6 +13,12 @@
         <item quantity="many">%s патчей</item>
         <item quantity="other">%s патча</item>
     </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s универсальный патч</item>
+        <item quantity="few">%s универсальных патча</item>
+        <item quantity="many">%s универсальных патчей</item>
+        <item quantity="other">%s универсальных патчей</item>
+    </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
         <item quantity="one">%s библиотека</item>
@@ -131,19 +137,12 @@
         <item quantity="many">%s приложений готово к патчингу</item>
         <item quantity="other">%s приложения готово к патчингу</item>
     </plurals>
-    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
         <item quantity="one">%s предупреждение</item>
         <item quantity="few">%s предупреждения</item>
         <item quantity="many">%s предупреждений</item>
         <item quantity="other">%s предупреждения</item>
-    </plurals>
-    <!-- Notice on the result of a patched app whose patches logged warnings -->
-    <plurals name="patcher_patched_with_warnings">
-        <item quantity="one">Исправлено с %s предупреждением. Некоторые патчи могли быть не применены</item>
-        <item quantity="few">Применено с %s предупреждениями. Некоторые патчи могли быть не применены</item>
-        <item quantity="many">Применено с %s предупреждениями. Некоторые патчи могли быть не применены</item>
-        <item quantity="other">Применено с %s предупреждениями. Некоторые патчи могли быть не применены</item>
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">

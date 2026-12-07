@@ -23,6 +23,7 @@
     <!-- Asked when a .mpp file opened from a file manager is another version of a local source, %s being its name -->
     <!-- Home Screen - Update Notifications -->
     <!-- Orders every sortable list offers -->
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
     <!-- %s is the name of the category -->
     <!-- %s is the name of the category the apps fall back to -->
     <!-- Home Screen - Home Greetings -->

@@ -9,6 +9,10 @@
         <item quantity="one">%s টি প্যাচ</item>
         <item quantity="other">%s টি প্যাচ</item>
     </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%sটি ইউনিভার্সাল প্যাচ</item>
+        <item quantity="other">%sটি ইউনিভার্সাল প্যাচ</item>
+    </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
         <item quantity="one">%s লাইব্রেরি</item>
@@ -89,15 +93,10 @@
         <item quantity="one">%s অ্যাপ প্যাচ করার জন্য প্রস্তুত</item>
         <item quantity="other">%s অ্যাপ প্যাচ করার জন্য প্রস্তুত</item>
     </plurals>
-    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
         <item quantity="one">%s সতর্কবার্তা</item>
         <item quantity="other">%s সতর্কবার্তা</item>
-    </plurals>
-    <!-- Notice on the result of a patched app whose patches logged warnings -->
-    <plurals name="patcher_patched_with_warnings">
-        <item quantity="one">%s সতর্কবার্তাসহ প্যাচ করা হয়েছে। কিছু প্যাচ প্রয়োগ করা নাও হতে পারে</item>
-        <item quantity="other">%s সতর্কবার্তাসহ প্যাচ করা হয়েছে। কিছু প্যাচ প্রয়োগ করা নাও হতে পারে</item>
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">

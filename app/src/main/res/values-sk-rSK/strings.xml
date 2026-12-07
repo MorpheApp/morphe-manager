@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Meno (Z–A)</string>
     <string name="home_app_filter_all">Všetky</string>
     <string name="home_app_filter_not_patched">Nezaplátané</string>
+    <string name="home_app_filter_installed_not_patched">Inštalované, neupravené</string>
     <string name="home_app_filter_clones">Klonované</string>
     <string name="home_app_grouping_none">Žiadna</string>
     <string name="home_app_sort_manual_hint">Dlho podržte aplikáciu a potom klepnite na tlačidlo pre zmenu poradia</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Nedostupné žiadne aplikácie</string>
     <string name="home_no_apps_subtitle">Pridajte zdroj záplaty alebo povoľte existujúci v %s</string>
     <string name="home_no_apps_search_subtitle">Žiadne aplikácie sa nezhodujú s \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Vynechané z vašich zdrojov</string>
     <string name="home_all_apps_hidden_title">Všetky aplikácie sú skryté</string>
     <string name="home_all_apps_hidden_subtitle">Skryli ste všetky aplikácie z domovskej obrazovky</string>
     <string name="home_no_apps_filter_title">Žiadne aplikácie nezodpovedajú tomuto filtru</string>
@@ -671,7 +674,7 @@ Pre najlepšie výsledky sa odporúča záplatovať &lt;b&gt;úplný APK&lt;/b&g
     <string name="patcher_error_details">Podrobnosti chyby</string>
     <string name="patcher_report_title">Správa o plátovaní</string>
     <string name="patcher_report_warnings">Upozornenia</string>
-    <string name="patcher_patched_without_warnings">Plátované bez upozornení</string>
+    <string name="patcher_report_no_warnings">Žiadne varovania</string>
     <string name="patcher_change_patches">Zmeniť záplaty</string>
     <string name="patcher_unknown_error">Vyskytla sa neznáma chyba</string>
     <string name="patcher_split_step_extracting">Extrahujem rozdelené APK</string>

@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Име (З–А)</string>
     <string name="home_app_filter_all">Све</string>
     <string name="home_app_filter_not_patched">Није закрпљено</string>
+    <string name="home_app_filter_installed_not_patched">Инсталирано, није пачовано</string>
     <string name="home_app_filter_clones">Клонови</string>
     <string name="home_app_grouping_none">Нема</string>
     <string name="home_app_sort_manual_hint">Држите прст на апликацији, а затим додирните дугме за промену редоследа</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Нису доступне апликације</string>
     <string name="home_no_apps_subtitle">Додајте извор закрпи или омогућите постојећи у %s</string>
     <string name="home_no_apps_search_subtitle">Нема апликација које одговарају на \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Изабачено из ваших извора</string>
     <string name="home_all_apps_hidden_title">Све апликације су скривене</string>
     <string name="home_all_apps_hidden_subtitle">Скрио/Скриле сте све апликације са почетног екрана</string>
     <string name="home_no_apps_filter_title">Ниједна апликација не одговара овом филтеру</string>
@@ -671,7 +674,7 @@
     <string name="patcher_error_details">Детаљи грешке</string>
     <string name="patcher_report_title">Извештај о закрпљивању</string>
     <string name="patcher_report_warnings">Упозорења</string>
-    <string name="patcher_patched_without_warnings">Закрпљено без упозорења</string>
+    <string name="patcher_report_no_warnings">Нема упозорења</string>
     <string name="patcher_change_patches">Промени закрпе</string>
     <string name="patcher_unknown_error">Дошло је до непознате грешке</string>
     <string name="patcher_split_step_extracting">Екстракција подељених APK-ова</string>

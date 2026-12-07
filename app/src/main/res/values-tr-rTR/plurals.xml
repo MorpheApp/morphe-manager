@@ -9,6 +9,10 @@
         <item quantity="one">%s yama</item>
         <item quantity="other">%s yama</item>
     </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s evrensel yama</item>
+        <item quantity="other">%s evrensel yama</item>
+    </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
         <item quantity="one">%s kütüphane</item>
@@ -89,15 +93,10 @@
         <item quantity="one">%s uygulama yamalanmaya hazır</item>
         <item quantity="other">%s uygulama yamalanmaya hazır</item>
     </plurals>
-    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
         <item quantity="one">%s uyarı</item>
         <item quantity="other">%s uyarı</item>
-    </plurals>
-    <!-- Notice on the result of a patched app whose patches logged warnings -->
-    <plurals name="patcher_patched_with_warnings">
-        <item quantity="one">%s uyarıyla yamalandı. Bazı yamalar uygulanmamış olabilir</item>
-        <item quantity="other">%s uyarıyla yamalandı. Bazı yamalar uygulanmamış olabilir</item>
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">

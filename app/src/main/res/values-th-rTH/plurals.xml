@@ -7,6 +7,9 @@
     <plurals name="patch_count">
         <item quantity="other">%s แพตซ์</item>
     </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="other">%s แพตช์สากล</item>
+    </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
         <item quantity="other">%s ไลบรารี</item>
@@ -68,13 +71,9 @@
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s แอปพร้อมสำหรับการแพตช์</item>
     </plurals>
-    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
         <item quantity="other">คำเตือน %s รายการ</item>
-    </plurals>
-    <!-- Notice on the result of a patched app whose patches logged warnings -->
-    <plurals name="patcher_patched_with_warnings">
-        <item quantity="other">แพตช์แล้วโดยมีคำเตือน %s รายการ แพตช์บางส่วนอาจไม่ถูกนำไปใช้</item>
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">

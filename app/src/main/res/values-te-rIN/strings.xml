@@ -51,6 +51,7 @@
     <!-- Orders every sortable list offers -->
     <string name="home_app_filter_not_patched">ప్యాచ్ చేయలే </string>
     <string name="home_app_sort_recently_patched">ఇటీవల బ్యాచ్ చేశారు</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
     <!-- %s is the name of the category -->
     <!-- %s is the name of the category the apps fall back to -->
     <!-- Home Screen - Home Greetings -->

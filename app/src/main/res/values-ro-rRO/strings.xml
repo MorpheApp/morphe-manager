@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Nume (Z–A)</string>
     <string name="home_app_filter_all">Toate</string>
     <string name="home_app_filter_not_patched">Nepatch-uit</string>
+    <string name="home_app_filter_installed_not_patched">Instalat, nepatch-uit</string>
     <string name="home_app_filter_clones">Clone</string>
     <string name="home_app_grouping_none">Niciunul</string>
     <string name="home_app_sort_manual_hint">Apasă lung o aplicație, apoi apasă butonul de reordonare</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Nicio aplicație disponibilă</string>
     <string name="home_no_apps_subtitle">Adaugă o sursă de patch sau activează una existentă în %s</string>
     <string name="home_no_apps_search_subtitle">Nicio aplicație nu corespunde căutării \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Excluse din sursele tale</string>
     <string name="home_all_apps_hidden_title">Toate aplicațiile sunt ascunse</string>
     <string name="home_all_apps_hidden_subtitle">Ai ascuns toate aplicațiile de pe ecranul de pornire</string>
     <string name="home_no_apps_filter_title">Nicio aplicație nu corespunde acestui filtru</string>
@@ -671,7 +674,7 @@ Pentru cele mai bune rezultate, această aplicație recomandă patch-uirea unui 
     <string name="patcher_error_details">Detalii eroare</string>
     <string name="patcher_report_title">Raport de patch-uire</string>
     <string name="patcher_report_warnings">Avertizări</string>
-    <string name="patcher_patched_without_warnings">Patch-uit fără avertizări</string>
+    <string name="patcher_report_no_warnings">Fără avertismente</string>
     <string name="patcher_change_patches">Schimbă patch-urile</string>
     <string name="patcher_unknown_error">A apărut o eroare necunoscută</string>
     <string name="patcher_split_step_extracting">Extragerea fișierelor APK divizate</string>

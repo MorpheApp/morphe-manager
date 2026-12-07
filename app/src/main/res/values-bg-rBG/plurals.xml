@@ -9,6 +9,10 @@
         <item quantity="one">%s пач</item>
         <item quantity="other">%s пачове</item>
     </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s универсална кръпка</item>
+        <item quantity="other">%s универсални кръпки</item>
+    </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
         <item quantity="one">Библиотеката <b>%s</b></item>
@@ -89,15 +93,10 @@
         <item quantity="one">%s приложение е готово за поправяне</item>
         <item quantity="other">%s приложения са готови за поправяне</item>
     </plurals>
-    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
         <item quantity="one">%s предупреждение</item>
         <item quantity="other">%s предупреждения</item>
-    </plurals>
-    <!-- Notice on the result of a patched app whose patches logged warnings -->
-    <plurals name="patcher_patched_with_warnings">
-        <item quantity="one">Патчнато с %s предупреждение. Някои пачове може да не са били приложени</item>
-        <item quantity="other">Патчнато с %s предупреждения. Някои пачове може да не са били приложени</item>
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">

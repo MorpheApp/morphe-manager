@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">名前 (Z–A)</string>
     <string name="home_app_filter_all">すべて</string>
     <string name="home_app_filter_not_patched">未パッチ</string>
+    <string name="home_app_filter_installed_not_patched">インストール済み、パッチ未適用</string>
     <string name="home_app_filter_clones">クローン</string>
     <string name="home_app_grouping_none">なし</string>
     <string name="home_app_sort_manual_hint">アプリを長押しして並べ替えボタンをタップ</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">利用可能なアプリはありません</string>
     <string name="home_no_apps_subtitle">%s でパッチソースを追加するか、既存のパッチソースを有効にしてください</string>
     <string name="home_no_apps_search_subtitle">「%s」に一致するアプリはありません</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">ソースから除外されています</string>
     <string name="home_all_apps_hidden_title">すべてのアプリが非表示です</string>
     <string name="home_all_apps_hidden_subtitle">ホーム画面からすべてのアプリを非表示にしました</string>
     <string name="home_no_apps_filter_title">フィルターに一致するアプリはありません</string>
@@ -671,7 +674,7 @@ APK ファイルの取得元を選択してください"</string>
     <string name="patcher_error_details">エラーの詳細</string>
     <string name="patcher_report_title">パッチ適用レポート</string>
     <string name="patcher_report_warnings">警告</string>
-    <string name="patcher_patched_without_warnings">警告なしでパッチを適用しました</string>
+    <string name="patcher_report_no_warnings">警告なし</string>
     <string name="patcher_change_patches">パッチを変更</string>
     <string name="patcher_unknown_error">不明なエラーが発生しました</string>
     <string name="patcher_split_step_extracting">分割 APK の抽出中</string>

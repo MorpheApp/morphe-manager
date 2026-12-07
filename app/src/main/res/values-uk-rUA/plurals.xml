@@ -13,6 +13,12 @@
         <item quantity="many">%s патчів</item>
         <item quantity="other">%s патча</item>
     </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s універсальний патч</item>
+        <item quantity="few">%s універсальних патчі</item>
+        <item quantity="many">%s універсальних патчів</item>
+        <item quantity="other">%s універсальних патчів</item>
+    </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
         <item quantity="one">%s бібліотека</item>
@@ -131,19 +137,12 @@
         <item quantity="many">%s застосунків готові до патчингу</item>
         <item quantity="other">%s застосунку готові до патчингу</item>
     </plurals>
-    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
         <item quantity="one">%s попередження</item>
         <item quantity="few">%s попередження</item>
         <item quantity="many">%s попереджень</item>
         <item quantity="other">%s попередження</item>
-    </plurals>
-    <!-- Notice on the result of a patched app whose patches logged warnings -->
-    <plurals name="patcher_patched_with_warnings">
-        <item quantity="one">Пропатчено з %s попередженням. Деякі патчі могли не застосуватися</item>
-        <item quantity="few">Пропатчено з %s попередженнями. Деякі патчі могли не застосуватися</item>
-        <item quantity="many">Пропатчено з %s попередженнями. Деякі патчі могли не застосуватися</item>
-        <item quantity="other">Пропатчено з %s попередження. Деякі патчі могли не застосуватися</item>
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">

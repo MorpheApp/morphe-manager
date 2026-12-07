@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">নাম (Z–A)</string>
     <string name="home_app_filter_all">সবগুলো</string>
     <string name="home_app_filter_not_patched">প্যাচ করা হয়নি</string>
+    <string name="home_app_filter_installed_not_patched">ইনস্টল করা হয়েছে, প্যাচ করা হয়নি</string>
     <string name="home_app_filter_clones">ক্লোন</string>
     <string name="home_app_grouping_none">কোনোটিই নয়</string>
     <string name="home_app_sort_manual_hint">একটি অ্যাপ দীর্ঘক্ষণ চেপে ধরুন, তারপর রিঅর্ডার বাটনে ট্যাপ করুন</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">কোনো অ্যাপস পাওয়া যায়নি</string>
     <string name="home_no_apps_subtitle">একটি প্যাচ উৎস যোগ করুন অথবা %s-এ বিদ্যমান একটি সক্ষম করুন</string>
     <string name="home_no_apps_search_subtitle">\"%s\" এর সাথে মেলে এমন কোনো অ্যাপ নেই</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">আপনার সোর্স থেকে বাদ দেওয়া হয়েছে</string>
     <string name="home_all_apps_hidden_title">সমস্ত অ্যাপ্লিকেশন লুকানো হয়েছে</string>
     <string name="home_all_apps_hidden_subtitle">আপনি হোম স্ক্রীন থেকে সমস্ত অ্যাপ্লিকেশন লুকিয়ে ফেলেছেন</string>
     <string name="home_no_apps_filter_title">এই ফিল্টারের সাথে কোনো অ্যাপ মেলে না</string>
@@ -671,7 +674,7 @@
     <string name="patcher_error_details">ত্রুটির বিবরণ</string>
     <string name="patcher_report_title">প্যাচিং রিপোর্ট</string>
     <string name="patcher_report_warnings">সতর্কবার্তা</string>
-    <string name="patcher_patched_without_warnings">কোনো সতর্কবার্তা ছাড়াই প্যাচ করা হয়েছে</string>
+    <string name="patcher_report_no_warnings">কোন সতর্কতা নেই</string>
     <string name="patcher_change_patches">প্যাচ পরিবর্তন করুন</string>
     <string name="patcher_unknown_error">অজানা ত্রুটি ঘটেছে</string>
     <string name="patcher_split_step_extracting">স্প্লিট APK এক্সট্রাক্ট করা হচ্ছে</string>

@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Име (Z–A)</string>
     <string name="home_app_filter_all">Всички</string>
     <string name="home_app_filter_not_patched">Не е пачнато</string>
+    <string name="home_app_filter_installed_not_patched">Инсталирано, не е пачнато</string>
     <string name="home_app_filter_clones">Клонинги</string>
     <string name="home_app_grouping_none">Без</string>
     <string name="home_app_sort_manual_hint">Натиснете и задръжте върху дадено приложение, след което докоснете бутона за пренареждане.</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Няма налични приложения</string>
     <string name="home_no_apps_subtitle">Добавете източник на пачове или активирайте съществуващ в %s</string>
     <string name="home_no_apps_search_subtitle">Няма приложения, които отговарят на \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Пропуснати от източниците ви</string>
     <string name="home_all_apps_hidden_title">Всички приложения са скрити</string>
     <string name="home_all_apps_hidden_subtitle">Скрили сте всички приложения от началния екран</string>
     <string name="home_no_apps_filter_title">Няма приложения, които да отговарят на този филтър</string>
@@ -674,7 +677,7 @@
     <string name="patcher_error_details">Подробности за грешката</string>
     <string name="patcher_report_title">Отчет за пачване</string>
     <string name="patcher_report_warnings">Предупреждения</string>
-    <string name="patcher_patched_without_warnings">Пачнато без предупреждения</string>
+    <string name="patcher_report_no_warnings">Няма предупреждения</string>
     <string name="patcher_change_patches">Смяна на пачове</string>
     <string name="patcher_unknown_error">Възникна неизвестна грешка</string>
     <string name="patcher_split_step_extracting">Извличане на разделени APK файлове</string>

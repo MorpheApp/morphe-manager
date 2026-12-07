@@ -11,6 +11,11 @@
         <item quantity="few">%s zakrpa</item>
         <item quantity="other">%s patches</item>
     </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s univerzalna zakrpa</item>
+        <item quantity="few">%s univerzalne zakrpe</item>
+        <item quantity="other">%s univerzalnih zakrpa</item>
+    </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
         <item quantity="one">%s biblioteka</item>
@@ -110,17 +115,11 @@
         <item quantity="few">%s aplikacije su spremne za zakrpu</item>
         <item quantity="other">%s aplikacija je spremno za zakrpu</item>
     </plurals>
-    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
         <item quantity="one">%s upozorenje</item>
         <item quantity="few">%s upozorenja</item>
         <item quantity="other">%s upozorenja</item>
-    </plurals>
-    <!-- Notice on the result of a patched app whose patches logged warnings -->
-    <plurals name="patcher_patched_with_warnings">
-        <item quantity="one">Patchirano sa %s upozorenjem. Neke zakrpe možda nisu primenjene</item>
-        <item quantity="few">Patchirano sa %s upozorenjima. Neke zakrpe možda nisu primenjene</item>
-        <item quantity="other">Patchirano sa %s upozorenja. Neke zakrpe možda nisu primenjene</item>
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">

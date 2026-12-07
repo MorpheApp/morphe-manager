@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">שם (ת–א)</string>
     <string name="home_app_filter_all">הכל</string>
     <string name="home_app_filter_not_patched">לא תוקן</string>
+    <string name="home_app_filter_installed_not_patched">מותקן, לא פטץ\'</string>
     <string name="home_app_filter_clones">שיבוטים</string>
     <string name="home_app_grouping_none">אין</string>
     <string name="home_app_sort_manual_hint">לחץ לחיצה ארוכה על אפליקציה, ולאחר מכן הקש על כפתור הסידור מחדש</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">אין אפליקציות זמינות</string>
     <string name="home_no_apps_subtitle">הוסף מקור לאפליקציה או הפעל מקור קיים ב-\"%s\"</string>
     <string name="home_no_apps_search_subtitle">אף אפליקציה לא תואמת ל-\"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">הושמטו מהמקורות שלך</string>
     <string name="home_all_apps_hidden_title">כל האפליקציות מוסתרות</string>
     <string name="home_all_apps_hidden_subtitle">הסתרת את כל האפליקציות מהמסך הראשי</string>
     <string name="home_no_apps_filter_title">אין אפליקציות שתואמות למסנן זה</string>
@@ -671,7 +674,7 @@
     <string name="patcher_error_details">פרטי שגיאה</string>
     <string name="patcher_report_title">דו\"ח תיקון</string>
     <string name="patcher_report_warnings">אזהרות</string>
-    <string name="patcher_patched_without_warnings">תוקן ללא אזהרות</string>
+    <string name="patcher_report_no_warnings">אין אזהרות</string>
     <string name="patcher_change_patches">שנה תיקונים</string>
     <string name="patcher_unknown_error">אירעה שגיאה לא ידועה</string>
     <string name="patcher_split_step_extracting">חילוץ קבצי APK מפוצלים</string>

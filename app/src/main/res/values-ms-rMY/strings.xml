@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Nama (Z–A)</string>
     <string name="home_app_filter_all">Semua</string>
     <string name="home_app_filter_not_patched">Tidak ditampal</string>
+    <string name="home_app_filter_installed_not_patched">Dipasang, tidak ditampal</string>
     <string name="home_app_filter_clones">Klon</string>
     <string name="home_app_grouping_none">Tiada</string>
     <string name="home_app_sort_manual_hint">Tekan lama pada aplikasi, kemudian ketik butang susun semula</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Tiada aplikasi tersedia</string>
     <string name="home_no_apps_subtitle">Tambahkan sumber tambalan atau benarkan yang sedia ada di %s</string>
     <string name="home_no_apps_search_subtitle">Tiada aplikasi bersesuaian \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Ditinggalkan daripada sumber anda</string>
     <string name="home_all_apps_hidden_title">Semua aplikasi telah disorokkan</string>
     <string name="home_all_apps_hidden_subtitle">Anda telah menyorokkan semua aplikasi daripada skrin utama</string>
     <string name="home_no_apps_filter_title">Tiada aplikasi sepadan dengan penapis ini</string>
@@ -672,7 +675,7 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="patcher_error_details">Butiran ralat</string>
     <string name="patcher_report_title">Laporan penampalan</string>
     <string name="patcher_report_warnings">Amaran</string>
-    <string name="patcher_patched_without_warnings">Ditampal tanpa amaran</string>
+    <string name="patcher_report_no_warnings">Tiada amaran</string>
     <string name="patcher_change_patches">Tukar tampalan</string>
     <string name="patcher_unknown_error">Ralat yang tidak diketahui berlaku</string>
     <string name="patcher_split_step_extracting">Mengekstrak APK berpecah</string>

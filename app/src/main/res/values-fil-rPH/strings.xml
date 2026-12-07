@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Pangalan (Z–A)</string>
     <string name="home_app_filter_all">Lahat</string>
     <string name="home_app_filter_not_patched">Hindi na-patch</string>
+    <string name="home_app_filter_installed_not_patched">Naka-install, hindi na-patch</string>
     <string name="home_app_filter_clones">Mga clone</string>
     <string name="home_app_grouping_none">Wala</string>
     <string name="home_app_sort_manual_hint">I-long-press ang isang app, pagkatapos ay i-tap ang button para sa pag-aayos muli</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Walang available na mga app</string>
     <string name="home_no_apps_subtitle">Magdagdag ng pinagmulan ng patch o paganahin ang isang umiiral na isa sa %s</string>
     <string name="home_no_apps_search_subtitle">Walang app na tumutugma sa \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Naiwan sa iyong mga source</string>
     <string name="home_all_apps_hidden_title">Nakatago ang lahat ng apps</string>
     <string name="home_all_apps_hidden_subtitle">Nakatago mo ang lahat ng apps sa home screen</string>
     <string name="home_no_apps_filter_title">Walang app na tumutugma sa filter na ito</string>
@@ -671,7 +674,7 @@ Para sa pinakamahusay na resulta, nirerekomenda ng app na ito na i-patch ang isa
     <string name="patcher_error_details">Mga detalye ng error</string>
     <string name="patcher_report_title">Ulat ng pag-patch</string>
     <string name="patcher_report_warnings">Mga babala</string>
-    <string name="patcher_patched_without_warnings">Na-patch nang walang mga babala</string>
+    <string name="patcher_report_no_warnings">Walang mga babala</string>
     <string name="patcher_change_patches">Baguhin ang mga patch</string>
     <string name="patcher_unknown_error">May hindi kilalang pagkakamali na naganap</string>
     <string name="patcher_split_step_extracting">Kinukuha ang mga hati-hati na APK</string>

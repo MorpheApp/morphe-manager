@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Navn (Å–A)</string>
     <string name="home_app_filter_all">Alle</string>
     <string name="home_app_filter_not_patched">Ikke patchet</string>
+    <string name="home_app_filter_installed_not_patched">Installert, ikke patchet</string>
     <string name="home_app_filter_clones">Kloner</string>
     <string name="home_app_grouping_none">Ingen</string>
     <string name="home_app_sort_manual_hint">Hold inne en app, og trykk deretter på knappen for å endre rekkefølge</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Ingen apper tilgjengelig</string>
     <string name="home_no_apps_subtitle">Legg til en patch-kilde eller aktiver en eksisterende i %s</string>
     <string name="home_no_apps_search_subtitle">Ingen apper samsvarer med \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Utelatt fra kildene dine</string>
     <string name="home_all_apps_hidden_title">Alle apper er skjult</string>
     <string name="home_all_apps_hidden_subtitle">Du har skjult alle apper fra startskjermen</string>
     <string name="home_no_apps_filter_title">Ingen apper matcher dette filteret</string>
@@ -671,7 +674,7 @@ For de beste resultatene anbefaler denne appen å patche en &lt;b&gt;full APK-fi
     <string name="patcher_error_details">Feildetaljer</string>
     <string name="patcher_report_title">Patching-rapport</string>
     <string name="patcher_report_warnings">Advarsler</string>
-    <string name="patcher_patched_without_warnings">Patchet uten advarsler</string>
+    <string name="patcher_report_no_warnings">Ingen advarsler</string>
     <string name="patcher_change_patches">Endre patcher</string>
     <string name="patcher_unknown_error">Ukjent feil oppstod</string>
     <string name="patcher_split_step_extracting">Utpakking av delte APK-er</string>

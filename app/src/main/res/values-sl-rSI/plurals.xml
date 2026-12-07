@@ -13,6 +13,12 @@
         <item quantity="few">%s popravki</item>
         <item quantity="other">%s popravkov </item>
     </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s univerzalni popravek</item>
+        <item quantity="two">%s univerzalna popravka</item>
+        <item quantity="few">%s univerzalni popravki</item>
+        <item quantity="other">%s univerzalnih popravkov</item>
+    </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
         <item quantity="one">%s knjižnica</item>
@@ -131,19 +137,12 @@
         <item quantity="few">%s aplikacije so pripravljene za popravljanje</item>
         <item quantity="other">%s aplikacij je pripravljenih za popravljanje</item>
     </plurals>
-    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
         <item quantity="one">%s opozorilo</item>
         <item quantity="two">%s opozorila</item>
         <item quantity="few">%s opozoril</item>
         <item quantity="other">%s opozoril</item>
-    </plurals>
-    <!-- Notice on the result of a patched app whose patches logged warnings -->
-    <plurals name="patcher_patched_with_warnings">
-        <item quantity="one">Popravljeno z %s opozorilom. Nekateri popravki morda niso bili uporabljeni</item>
-        <item quantity="two">Popravljeno z %s opozorilama. Nekateri popravki morda niso bili uporabljeni</item>
-        <item quantity="few">Popravljeno z %s opozorili. Nekateri popravki morda niso bili uporabljeni</item>
-        <item quantity="other">Popravljeno z %s opozorili. Nekateri popravki morda niso bili uporabljeni</item>
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">

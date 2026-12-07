@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Nombre (Z–A)</string>
     <string name="home_app_filter_all">Todo</string>
     <string name="home_app_filter_not_patched">Sin parchear</string>
+    <string name="home_app_filter_installed_not_patched">Instalada, no parcheada</string>
     <string name="home_app_filter_clones">Clones</string>
     <string name="home_app_grouping_none">Ninguno</string>
     <string name="home_app_sort_manual_hint">Mantén pulsada una aplicación, luego pulsa el botón de reordenar</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">No hay aplicaciones disponibles</string>
     <string name="home_no_apps_subtitle">Añadir una fuente de parches o habilitar una existente en %s</string>
     <string name="home_no_apps_search_subtitle">No hay aplicaciones que coincidan con \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Excluidas de tus fuentes</string>
     <string name="home_all_apps_hidden_title">Todas las aplicaciones están ocultas</string>
     <string name="home_all_apps_hidden_subtitle">Has ocultado todas las aplicaciones de la pantalla de inicio</string>
     <string name="home_no_apps_filter_title">Ninguna aplicación coincide con este filtro</string>
@@ -671,7 +674,7 @@ Para un mejor resultado, esta aplicación te recomienda parchear un &lt;b&gt;APK
     <string name="patcher_error_details">Detalles del error</string>
     <string name="patcher_report_title">Informe de parcheo</string>
     <string name="patcher_report_warnings">Advertencias</string>
-    <string name="patcher_patched_without_warnings">Parcheado sin advertencias</string>
+    <string name="patcher_report_no_warnings">Sin advertencias</string>
     <string name="patcher_change_patches">Cambiar parches</string>
     <string name="patcher_unknown_error">Ocurrió un error desconocido</string>
     <string name="patcher_split_step_extracting">Extrayendo APKs divididos</string>

@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Нэр (Я–А)</string>
     <string name="home_app_filter_all">Бүгд</string>
     <string name="home_app_filter_not_patched">Патчлаагүй</string>
+    <string name="home_app_filter_installed_not_patched">Сууがрсан, засваарлаагүй</string>
     <string name="home_app_filter_clones">Хуулбарууд</string>
     <string name="home_app_grouping_none">Байхгүй</string>
     <string name="home_app_sort_manual_hint">Аппликейшн дээр удаан дарж, дараа нь дарааллыг өөрчлөх товчийг дарна уу</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Боломжтой апп байхгүй байна</string>
     <string name="home_no_apps_subtitle">Патчийн эх сурвалж нэмэх эсвэл %s хэсэгт байгааг идэвхжүүлнэ үү</string>
     <string name="home_no_apps_search_subtitle">\"%s\"-тай тохирох апп олдоогүй</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Эх сурвалжаас хасагдсан</string>
     <string name="home_all_apps_hidden_title">Бүх апп-ууд нуугдсан байна</string>
     <string name="home_all_apps_hidden_subtitle">Та нүүр дэлгэцээс бүх апп-уудыг нуусан байна</string>
     <string name="home_no_apps_filter_title">Энэ шүүлтүүрт тохирох апп байхгүй байна</string>
@@ -671,7 +674,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="patcher_error_details">Алдааны дэлгэрэнгүй</string>
     <string name="patcher_report_title">Патчлах тайлан болно</string>
     <string name="patcher_report_warnings">Анхааруулга</string>
-    <string name="patcher_patched_without_warnings">Анхааруулгагүйгээр патчлагдсан</string>
+    <string name="patcher_report_no_warnings">Анхааруулга байхгүй</string>
     <string name="patcher_change_patches">Патчуудыг өөрчлөх</string>
     <string name="patcher_unknown_error">Тодорхойгүй алдаа гарлаа</string>
     <string name="patcher_split_step_extracting">Хэсэгчилсэн APK-нуудыг задалж байна</string>

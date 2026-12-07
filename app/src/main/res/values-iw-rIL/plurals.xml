@@ -11,6 +11,11 @@
         <item quantity="two">שני תיקונים</item>
         <item quantity="other">%s תיקונים</item>
     </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s טלאי אוניברסלי</item>
+        <item quantity="two">%s טלאים אוניברסליים</item>
+        <item quantity="other">%s טלאים אוניברסליים</item>
+    </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
         <item quantity="one">ספרייה אחת של %s</item>
@@ -110,17 +115,11 @@
         <item quantity="two">%s אפליקציות מוכנות לתיקון</item>
         <item quantity="other">%s אפליקציות מוכנות לתיקון</item>
     </plurals>
-    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
         <item quantity="one">%s אזהרה אחת</item>
         <item quantity="two">%s אזהרות</item>
         <item quantity="other">%s אזהרות</item>
-    </plurals>
-    <!-- Notice on the result of a patched app whose patches logged warnings -->
-    <plurals name="patcher_patched_with_warnings">
-        <item quantity="one">טופל עם %s אזהרה. ייתכן שחלק מהתיקונים לא הוחלו</item>
-        <item quantity="two">עובד עם %s אזהרות. ייתכן שחלק מהתיקונים לא הוחלו</item>
-        <item quantity="other">עובד עם %s אזהרות. ייתכן שחלק מהתיקונים לא הוחלו</item>
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">

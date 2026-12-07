@@ -9,6 +9,10 @@
         <item quantity="one">%s patch</item>
         <item quantity="other">%s patches</item>
     </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s universele patch</item>
+        <item quantity="other">%s universele patches</item>
+    </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
         <item quantity="one">bibliotheek %s</item>
@@ -89,15 +93,10 @@
         <item quantity="one">%s app klaar om te patchen</item>
         <item quantity="other">%s apps klaar om te patchen</item>
     </plurals>
-    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
         <item quantity="one">%s waarschuwing</item>
         <item quantity="other">%s waarschuwingen</item>
-    </plurals>
-    <!-- Notice on the result of a patched app whose patches logged warnings -->
-    <plurals name="patcher_patched_with_warnings">
-        <item quantity="one">Gepatched met %s waarschuwing. Sommige patches zijn mogelijk niet toegepast</item>
-        <item quantity="other">Gepatched met %s waarschuwingen. Sommige patches zijn mogelijk niet toegepast</item>
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">

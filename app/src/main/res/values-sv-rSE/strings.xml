@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Namn (Ö–A)</string>
     <string name="home_app_filter_all">Alla</string>
     <string name="home_app_filter_not_patched">Inte modifierad</string>
+    <string name="home_app_filter_installed_not_patched">Installerad, ej modifierad</string>
     <string name="home_app_filter_clones">Kloner</string>
     <string name="home_app_grouping_none">Ingen</string>
     <string name="home_app_sort_manual_hint">Tryck länge på en app och tryck sedan på knappen för att ändra ordning</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Inga appar är tillgängliga</string>
     <string name="home_no_apps_subtitle">Lägg till en källa eller aktivera en befintlig i %s</string>
     <string name="home_no_apps_search_subtitle">Inga appar matchar \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Utesluts från dina källor</string>
     <string name="home_all_apps_hidden_title">Alla appar är dolda</string>
     <string name="home_all_apps_hidden_subtitle">Du har dolt alla appar från startskärmen</string>
     <string name="home_no_apps_filter_title">Inga appar matchar det här filtret</string>
@@ -671,7 +674,7 @@ För bästa resultat rekommenderar den här appen att du modifierar en &lt;b&gt;
     <string name="patcher_error_details">Feluppgifter</string>
     <string name="patcher_report_title">Modifieringsrapport</string>
     <string name="patcher_report_warnings">Varningar</string>
-    <string name="patcher_patched_without_warnings">Modifierad utan varningar</string>
+    <string name="patcher_report_no_warnings">Inga varningar</string>
     <string name="patcher_change_patches">Ändra tillägg</string>
     <string name="patcher_unknown_error">Okänt fel uppstod</string>
     <string name="patcher_split_step_extracting">Extraherar delade APK-filer</string>

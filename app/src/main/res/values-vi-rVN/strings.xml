@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Tên (Z–A)</string>
     <string name="home_app_filter_all">Tất cả</string>
     <string name="home_app_filter_not_patched">Chưa vá</string>
+    <string name="home_app_filter_installed_not_patched">Đã cài đặt, chưa vá</string>
     <string name="home_app_filter_clones">Bản sao</string>
     <string name="home_app_grouping_none">Không</string>
     <string name="home_app_sort_manual_hint">Nhấn giữ một ứng dụng, sau đó chọn nút sắp xếp lại</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Không có ứng dụng nào có sẵn</string>
     <string name="home_no_apps_subtitle">Thêm nguồn vá mới hoặc bật nguồn có sẵn trong %s</string>
     <string name="home_no_apps_search_subtitle">Không có ứng dụng nào khớp với \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Bị bỏ ra khỏi nguồn của bạn</string>
     <string name="home_all_apps_hidden_title">Tất cả ứng dụng đã bị ẩn</string>
     <string name="home_all_apps_hidden_subtitle">Bạn đã ẩn tất cả ứng dụng khỏi trang chủ</string>
     <string name="home_no_apps_filter_title">Không có ứng dụng nào phù hợp với bộ lọc này</string>
@@ -671,7 +674,7 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="patcher_error_details">Chi tiết lỗi</string>
     <string name="patcher_report_title">Báo cáo vá lỗi</string>
     <string name="patcher_report_warnings">Cảnh báo</string>
-    <string name="patcher_patched_without_warnings">Đã vá mà không có cảnh báo</string>
+    <string name="patcher_report_no_warnings">Không có cảnh báo</string>
     <string name="patcher_change_patches">Thay đổi bản vá</string>
     <string name="patcher_unknown_error">Đã xảy ra lỗi không xác định</string>
     <string name="patcher_split_step_extracting">Đang giải nén các APK chia nhỏ</string>

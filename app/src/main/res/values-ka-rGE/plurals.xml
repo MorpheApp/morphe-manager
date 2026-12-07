@@ -9,6 +9,10 @@
         <item quantity="one">%s პაჩი</item>
         <item quantity="other">%s პაჩი</item>
     </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s უნივერსალური პატჩი</item>
+        <item quantity="other">%s უნივერსალური პატჩი</item>
+    </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
         <item quantity="one">%s ბიბლიოთეკა</item>
@@ -89,15 +93,10 @@
         <item quantity="one">%s აპლიკაცია მზად არის დასაპაჩად</item>
         <item quantity="other">%s აპლიკაცია მზად არის დასაპაჩად</item>
     </plurals>
-    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
         <item quantity="one">%s გაფრთხილება</item>
         <item quantity="other">%s გაფრთხილება</item>
-    </plurals>
-    <!-- Notice on the result of a patched app whose patches logged warnings -->
-    <plurals name="patcher_patched_with_warnings">
-        <item quantity="one">გამოსწორდა %s გაფრთხილებით. ზოგიერთი პატჩი შესაძლოა არ იყოს გამოყენებული</item>
-        <item quantity="other">გამოსწორდა %s გაფრთხილებით. ზოგიერთი პატჩი შესაძლოა არ იყოს გამოყენებული</item>
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">

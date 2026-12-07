@@ -28,9 +28,12 @@
     <string name="list_sort_name_desc">பெயர் (Z–A)</string>
     <string name="home_app_filter_all">அனைத்தும்</string>
     <string name="home_app_filter_not_patched">பேட்ச் செய்யப்படவில்லை</string>
+    <string name="home_app_filter_installed_not_patched">நிறுவப்பட்டது, பேட்ச் செய்யப்படவில்லை</string>
     <string name="home_app_sort_manual_hint">ஒரு செயலியை நீண்ட நேரம் அழுத்திப் பிடித்து, பின் மறுவரிசைப்படுத்தும் பொத்தானைத் தட்டவும்</string>
     <string name="home_app_sort_recommended">பரிந்துரைக்கப்பட்டது</string>
     <string name="home_app_sort_updates_first">புதுப்பிப்புகள் முதலில்</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">உங்கள் ஆதாரங்களில் விடுபட்டவை</string>
     <string name="home_app_grouping_categories">வகைகள்</string>
     <string name="home_category_name_description">முகப்புத் திரை அதன் செயலிகளை இந்தப் பெயரின் கீழ் குழுப்படுத்துகிறது</string>
     <!-- %s is the name of the category -->
@@ -172,7 +175,7 @@
     <!-- Value of "Libraries": every library was left in the patched APK -->
     <string name="patcher_report_title">பேட்ச் அறிக்கை</string>
     <string name="patcher_report_warnings">எச்சரிக்கைகள்</string>
-    <string name="patcher_patched_without_warnings">எச்சரிக்கைகள் ஏதுமின்றி பேட்ச் செய்யப்பட்டது</string>
+    <string name="patcher_report_no_warnings">எச்சரிக்கைகள் இல்லை</string>
     <string name="patcher_conflict_unremovable_subtitle">தற்போதைய பதிப்பை இங்கிருந்து அகற்ற முடியாது</string>
     <string name="patcher_conflict_permissions_subtitle">மற்ற செயலிகள் அது அறிவித்த அனுமதிகளைக் கொண்டுள்ளன</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->

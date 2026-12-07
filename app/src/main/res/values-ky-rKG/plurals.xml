@@ -9,6 +9,10 @@
         <item quantity="one">%s патч</item>
         <item quantity="other">%s патч</item>
     </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s универсалдуу патч</item>
+        <item quantity="other">%s универсалдуу патчтар</item>
+    </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
         <item quantity="one">%s китепкана</item>
@@ -89,15 +93,10 @@
         <item quantity="one">%s тиркеме патчтоого даяр</item>
         <item quantity="other">%s тиркеме патчтоого даяр</item>
     </plurals>
-    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
         <item quantity="one">%s эскертүү</item>
         <item quantity="other">%s эскертүү</item>
-    </plurals>
-    <!-- Notice on the result of a patched app whose patches logged warnings -->
-    <plurals name="patcher_patched_with_warnings">
-        <item quantity="one">%s эскертүү менен патчталды. Кээ бир патчтар колдонулбаган болушу мүмкүн</item>
-        <item quantity="other">%s эскертүү менен патчталды. Кээ бир патчтар колдонулбаган болушу мүмкүн</item>
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">

@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">이름 (내림차순)</string>
     <string name="home_app_filter_all">모두</string>
     <string name="home_app_filter_not_patched">패치되지 않음</string>
+    <string name="home_app_filter_installed_not_patched">설치됨, 패치되지 않음</string>
     <string name="home_app_filter_clones">복제본</string>
     <string name="home_app_grouping_none">없음</string>
     <string name="home_app_sort_manual_hint">앱을 길게 누른 다음 다시 정렬 버튼을 탭하세요</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">사용 가능한 앱이 없습니다</string>
     <string name="home_no_apps_subtitle">%s에 패치 소스를 추가하거나 기존 패치 소스를 활성화하세요</string>
     <string name="home_no_apps_search_subtitle">\'%s\'와 일치하는 앱이 없습니다</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">소스에서 제외됨</string>
     <string name="home_all_apps_hidden_title">모든 앱이 숨겨졌습니다</string>
     <string name="home_all_apps_hidden_subtitle">홈 화면에서 모든 앱이 숨겨졌습니다</string>
     <string name="home_no_apps_filter_title">이 필터와 일치하는 앱이 없습니다</string>
@@ -671,7 +674,7 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="patcher_error_details">오류 세부 정보</string>
     <string name="patcher_report_title">패치 보고서</string>
     <string name="patcher_report_warnings">경고</string>
-    <string name="patcher_patched_without_warnings">경고 없이 패치됨</string>
+    <string name="patcher_report_no_warnings">경고 없음</string>
     <string name="patcher_change_patches">패치 변경</string>
     <string name="patcher_unknown_error">알 수 없는 오류가 발생하였습니다</string>
     <string name="patcher_split_step_extracting">분할 APK를 추출하는 중</string>

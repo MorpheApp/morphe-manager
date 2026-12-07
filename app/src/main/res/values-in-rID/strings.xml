@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Nama (Z–A)</string>
     <string name="home_app_filter_all">Semua</string>
     <string name="home_app_filter_not_patched">Tidak ditambal</string>
+    <string name="home_app_filter_installed_not_patched">Terinstal, tidak dipatch</string>
     <string name="home_app_filter_clones">Klon</string>
     <string name="home_app_grouping_none">Tidak ada</string>
     <string name="home_app_sort_manual_hint">Tekan lama sebuah aplikasi, lalu ketuk tombol untuk mengubah urutan</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Tidak ada aplikasi yang tersedia</string>
     <string name="home_no_apps_subtitle">Tambahkan sumber tambalan atau aktifkan yang sudah ada di %s</string>
     <string name="home_no_apps_search_subtitle">Tidak ada aplikasi yang cocok \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Tertinggal dari sumber Anda</string>
     <string name="home_all_apps_hidden_title">Semua aplikasi disembunyikan</string>
     <string name="home_all_apps_hidden_subtitle">Anda telah menyembunyikan semua aplikasi dari layar beranda</string>
     <string name="home_no_apps_filter_title">Tidak ada aplikasi yang cocok dengan penyaring ini</string>
@@ -671,7 +674,7 @@ Untuk hasil terbaik, aplikasi ini merekomendasikan untuk menambal &lt;b&gt;APK l
     <string name="patcher_error_details">Detail kesalahan</string>
     <string name="patcher_report_title">Laporan penambalan</string>
     <string name="patcher_report_warnings">Peringatan</string>
-    <string name="patcher_patched_without_warnings">Ditambal tanpa peringatan</string>
+    <string name="patcher_report_no_warnings">Tidak ada peringatan</string>
     <string name="patcher_change_patches">Ganti tambalan</string>
     <string name="patcher_unknown_error">Terjadi kesalahan yang tidak diketahui</string>
     <string name="patcher_split_step_extracting">Mengekstrak APK yang terpisah</string>

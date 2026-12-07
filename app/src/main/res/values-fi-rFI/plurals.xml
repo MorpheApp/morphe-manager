@@ -9,6 +9,10 @@
         <item quantity="one">%s lisäosa</item>
         <item quantity="other">%s lisäosaa</item>
     </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s yleispätevä lisäosa</item>
+        <item quantity="other">%s yleispätevää lisäosaa</item>
+    </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
         <item quantity="one">%s kirjasto</item>
@@ -89,15 +93,10 @@
         <item quantity="one">%s sovellus valmis päivitykseen</item>
         <item quantity="other">%s sovellusta valmis päivitykseen</item>
     </plurals>
-    <!-- Badge on an app of a finished queue: how many warnings its patching logged -->
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
         <item quantity="one">%s varoitus</item>
         <item quantity="other">%s varoitusta</item>
-    </plurals>
-    <!-- Notice on the result of a patched app whose patches logged warnings -->
-    <plurals name="patcher_patched_with_warnings">
-        <item quantity="one">Muokattu %s varoituksella. Jotkin muokkaukset ei ehkä olet applying</item>
-        <item quantity="other">Muokattu %s varoituksella. Jotkin muokkaukset ei ehkä olet applying</item>
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">

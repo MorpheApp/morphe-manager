@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Igama (Z–A)</string>
     <string name="home_app_filter_all">Zonke</string>
     <string name="home_app_filter_not_patched">Azikagobishwe</string>
+    <string name="home_app_filter_installed_not_patched">Kufakwe, akukalungiswa</string>
     <string name="home_app_filter_clones">Ama-Clones</string>
     <string name="home_app_grouping_none">Akukho</string>
     <string name="home_app_sort_manual_hint">Cindezela isikhathi eside i-app, bese uchofoza inkinobho yokuhlela kabusha</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Azikho izinhlelo ezitholakalayo</string>
     <string name="home_no_apps_subtitle">Yengeda umthombo we-patch noma uvule lowo okhona ku-%s</string>
     <string name="home_no_apps_search_subtitle">Azikho izinhlelo ezifanayo ne \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Kushiywa emithonjeni yakho</string>
     <string name="home_all_apps_hidden_title">Zonke izinhlelo zifihliwe</string>
     <string name="home_all_apps_hidden_subtitle">Uzifihle zonke izinhlelo esikrinini sasekhaya</string>
     <string name="home_no_apps_filter_title">Azikho izinhlelo ezihambisana nale filter</string>
@@ -671,7 +674,7 @@ Ukuze uthole imiphumela engcono kakhulu, lolu hlelo luhlanganisa ukulungisa i-&l
     <string name="patcher_error_details">Imininingwane yephutha</string>
     <string name="patcher_report_title">Umbiko wokulungisa</string>
     <string name="patcher_report_warnings">Izixwayiso</string>
-    <string name="patcher_patched_without_warnings">Kulungiswe ngaphandle kwezixwayiso</string>
+    <string name="patcher_report_no_warnings">Azikho izixwayiso</string>
     <string name="patcher_change_patches">Shintsha ama-patches</string>
     <string name="patcher_unknown_error">Kwenzeke iphutha elingaziwa</string>
     <string name="patcher_split_step_extracting">Kukhiphelwa ama-split APKs</string>
