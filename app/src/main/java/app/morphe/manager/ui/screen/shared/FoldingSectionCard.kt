@@ -26,6 +26,8 @@ import app.morphe.manager.R
  *
  * @param expandedState Whether the card is open, and how far it is on its way there, which the
  *   room the cards take follows, see [foldingFill] and [aboveFoldingFill].
+ * @param foldable False for a card with no other to leave its room to, which stays open under a
+ *   plain header.
  * @param trailing Badges set ahead of the chevron, see [CardHeader].
  * @param wrapTrailing See [CardHeader].
  */
@@ -35,6 +37,7 @@ fun FoldingSectionCard(
     icon: ImageVector,
     expandedState: MutableTransitionState<Boolean>,
     modifier: Modifier = Modifier,
+    foldable: Boolean = true,
     trailing: (@Composable RowScope.() -> Unit)? = null,
     wrapTrailing: Boolean = false,
     content: @Composable () -> Unit
@@ -44,16 +47,20 @@ fun FoldingSectionCard(
         Column {
             CardHeader(
                 title = title,
-                modifier = Modifier.shapedClickable(
-                    shape = RectangleShape,
-                    onClickLabel = stringResource(if (expanded) R.string.collapse else R.string.expand),
-                    role = Role.Button,
-                    onClick = { expandedState.targetState = !expanded }
-                ),
+                modifier = if (foldable) {
+                    Modifier.shapedClickable(
+                        shape = RectangleShape,
+                        onClickLabel = stringResource(if (expanded) R.string.collapse else R.string.expand),
+                        role = Role.Button,
+                        onClick = { expandedState.targetState = !expanded }
+                    )
+                } else {
+                    Modifier
+                },
                 icon = icon,
                 trailing = {
                     trailing?.invoke(this)
-                    ExpandChevron(expanded = expanded)
+                    if (foldable) ExpandChevron(expanded = expanded)
                 },
                 wrapTrailing = wrapTrailing
             )

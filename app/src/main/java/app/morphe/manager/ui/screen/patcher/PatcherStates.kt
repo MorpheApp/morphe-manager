@@ -252,8 +252,8 @@ fun PatchingSuccess(
                         stringResource(R.string.patcher_patched_without_warnings)
                     }
                 },
-                tone = if (warned) SemanticTone.Warning else SemanticTone.Neutral,
-                icon = if (warned) MaterialSymbols.Rounded.Warning else MaterialSymbols.Rounded.Article.autoMirrored,
+                tone = SemanticTone.Neutral,
+                icon = if (warned) MaterialSymbols.Rounded.Info else MaterialSymbols.Rounded.Article.autoMirrored,
                 action = NoticeAction(stringResource(R.string.patcher_report_title), onReportClick)
             )
             ResultNotice(

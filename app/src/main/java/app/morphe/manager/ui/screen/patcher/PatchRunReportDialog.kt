@@ -30,7 +30,8 @@ private const val WarningsMaxHeightFraction = 0.5f
 
 /**
  * What a finished patcher run logged: its warnings first, the part a run that succeeded still has
- * to say, then the whole log they come from. Either folds away to leave the dialog to the other.
+ * to say, then the whole log they come from. Either folds away to leave the dialog to the other,
+ * while a log on its own has nothing to fold for.
  *
  * @param title Names the run, such as the app it patched.
  */
@@ -49,7 +50,10 @@ fun DialogHostScope.PatchRunReportDialog(
     val logExpanded = remember { MutableTransitionState(true) }
     // Kept out of the cards, so folding one does not lose how far it was scrolled
     val warningsScrollState = rememberScrollState()
-    val logListState = rememberLazyListState()
+    // Opened at its end, where a run says how it went, as the live log panel leaves it
+    val logListState = rememberLazyListState(
+        initialFirstVisibleItemIndex = (logItems.size - 1).coerceAtLeast(0)
+    )
 
     AppDialog(
         onDismissRequest = onDismiss,
@@ -107,18 +111,22 @@ fun DialogHostScope.PatchRunReportDialog(
                     title = stringResource(R.string.logs),
                     icon = MaterialSymbols.Rounded.Article.autoMirrored,
                     expandedState = logExpanded,
-                    modifier = Modifier.foldingFill(this, logExpanded)
+                    modifier = Modifier.foldingFill(this, logExpanded),
+                    foldable = report.warnings.isNotEmpty()
                 ) {
-                    LazyColumn(
-                        state = logListState,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .verticalScrollFade(logListState),
-                        contentPadding = PaddingValues(vertical = PatcherCardMargin)
-                    ) {
-                        items(count = logItems.size) { index ->
-                            LogItemContent(logItems[index])
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        LazyColumn(
+                            state = logListState,
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .verticalScrollFade(logListState),
+                            contentPadding = PaddingValues(vertical = PatcherCardMargin)
+                        ) {
+                            items(count = logItems.size) { index ->
+                                LogItemContent(logItems[index])
+                            }
                         }
+                        ListScrollbar(listState = logListState)
                     }
                 }
             }

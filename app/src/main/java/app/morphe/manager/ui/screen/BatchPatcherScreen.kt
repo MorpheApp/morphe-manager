@@ -1035,8 +1035,8 @@ private fun BatchItemCard(
                                     warningCount,
                                     warningCount.toString()
                                 ),
-                                icon = MaterialSymbols.Rounded.Warning,
-                                tone = SemanticTone.Warning
+                                icon = MaterialSymbols.Rounded.Info,
+                                tone = SemanticTone.Neutral
                             )
                         }
 
@@ -1213,8 +1213,7 @@ private fun BatchItemCard(
                             ActionPillButton(
                                 onClick = onShowReport,
                                 icon = MaterialSymbols.Rounded.Article.autoMirrored,
-                                contentDescription = reportLabel,
-                                colors = if (warningCount > 0) ActionPillColors.warning() else ActionPillColors.neutral()
+                                contentDescription = reportLabel
                             )
                         }
 
