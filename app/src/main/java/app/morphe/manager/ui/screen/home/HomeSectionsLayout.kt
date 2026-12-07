@@ -300,22 +300,7 @@ internal fun MainAppsSection(
         }
     }
     // Sync selection and local order with current item list
-    LaunchedEffect(homeAppItems) {
-        val currentPackages = homeAppItems.mapTo(mutableSetOf()) { it.id }
-        selectedPackages.retain { it in currentPackages }
-        if (selectedPackages.isEmpty) state.isMultiSelectMode = false
-
-        if (!state.isReorderMode) {
-            state.localOrder = homeAppItems.map { it.id }
-        } else {
-            val pkgSet = homeAppItems.mapTo(mutableSetOf()) { it.id }
-            state.scopedSourceOrder = state.scopedSourceOrder?.filter { it in pkgSet }
-            val kept = state.localOrder.filter { it in pkgSet }
-            val keptSet = kept.toSet()
-            val added = pkgSet.filter { it !in keptSet }
-            state.localOrder = kept + added
-        }
-    }
+    LaunchedEffect(homeAppItems) { state.syncApps(homeAppItems.map { it.id }) }
 
     LaunchedEffect(apps.installedAppsLoading, homeAppItems.size, hiddenAppItems.size) {
         val hasItems = homeAppItems.isNotEmpty() || hiddenAppItems.isNotEmpty()
@@ -408,10 +393,8 @@ internal fun MainAppsSection(
     }
     LaunchedEffect(apps.sourceGroups, state.isCategoryReorderMode, isSourceCategoryView) {
         if (state.isCategoryReorderMode && isSourceCategoryView) return@LaunchedEffect
-        val sourceUids = apps.sourceGroups.map { it.uid }
-        val kept = state.localSourceGroupOrder.filter { it in sourceUids }
-        val added = sourceUids.filter { it !in kept }
-        state.localSourceGroupOrder = kept + added
+        state.localSourceGroupOrder =
+            state.localSourceGroupOrder.reconciledWith(apps.sourceGroups.map { it.uid })
     }
     val displayedSourceCategoryGroups = remember(
         sourceCategoryGroups,
@@ -422,23 +405,13 @@ internal fun MainAppsSection(
         if (!state.isCategoryReorderMode || !isSourceCategoryView) {
             sourceCategoryGroups
         } else {
-            val byUid = sourceCategoryGroups.mapNotNull { group ->
-                group.sourceUid?.let { uid -> uid to group }
-            }.toMap()
-            val orderedGroups = state.localSourceGroupOrder.mapNotNull { byUid[it] }
-            val orderedUids = orderedGroups.mapNotNullTo(mutableSetOf()) { it.sourceUid }
-            orderedGroups + sourceCategoryGroups.filter { group ->
-                val uid = group.sourceUid
-                uid == null || uid !in orderedUids
-            }
+            sourceCategoryGroups.orderedBy(state.localSourceGroupOrder) { it.sourceUid }
         }
     }
     LaunchedEffect(apps.categoryState.categories, state.isCategoryReorderMode, isSourceCategoryView) {
         if (state.isCategoryReorderMode && !isSourceCategoryView) return@LaunchedEffect
-        val categoryIds = apps.categoryState.categories.map { it.id }
-        val kept = state.localCategoryOrder.filter { it in categoryIds }
-        val added = categoryIds.filter { it !in kept }
-        state.localCategoryOrder = kept + added
+        state.localCategoryOrder =
+            state.localCategoryOrder.reconciledWith(apps.categoryState.categories.map { it.id })
     }
     val displayedCategoryGroups = remember(
         categoryGroups,
@@ -449,15 +422,7 @@ internal fun MainAppsSection(
         if (!state.isCategoryReorderMode || isSourceCategoryView) {
             categoryGroups
         } else {
-            val byId = categoryGroups.mapNotNull { group ->
-                group.id?.let { id -> id to group }
-            }.toMap()
-            val orderedGroups = state.localCategoryOrder.mapNotNull { byId[it] }
-            val orderedIds = orderedGroups.mapNotNullTo(mutableSetOf()) { it.id }
-            orderedGroups + categoryGroups.filter { group ->
-                val id = group.id
-                id == null || id !in orderedIds
-            }
+            categoryGroups.orderedBy(state.localCategoryOrder) { it.id }
         }
     }
     LaunchedEffect(sourceCategoryGroups) {

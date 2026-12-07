@@ -16,6 +16,7 @@ import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.morphe.manager.R
@@ -36,6 +37,7 @@ import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
+import app.morphe.manager.domain.repository.PatchOptionsRepository
 import app.morphe.manager.patcher.patch.ApkFormFactorResolver
 import app.morphe.manager.patcher.util.NativeLibs
 import app.morphe.manager.ui.model.displayedPackageInfo
@@ -43,6 +45,8 @@ import app.morphe.manager.ui.model.trackedInstallPresentation
 import app.morphe.manager.ui.screen.home.AppliedPatchBundleUi
 import app.morphe.manager.ui.screen.home.resolveAppliedBundleAttribution
 import app.morphe.manager.ui.screen.shared.UserMessages
+import app.morphe.manager.ui.screen.shared.readableLabel
+import app.morphe.manager.ui.screen.shared.patchEntries
 import app.morphe.manager.util.*
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.FormFactor
@@ -50,6 +54,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -57,7 +62,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 class InstalledAppInfoViewModel(
-    packageName: String,
+    private val packageName: String,
     private val context: Application,
     private val messages: UserMessages,
     private val pm: PM,
@@ -66,19 +71,44 @@ class InstalledAppInfoViewModel(
     private val rootInstaller: RootInstaller,
     private val installerManager: InstallerManager,
     private val originalApkRepository: OriginalApkRepository,
+    private val optionsRepository: PatchOptionsRepository,
     private val applicationScope: AppCoroutineScope,
     private val localApkSources: LocalApkSources,
     private val appLinksManager: AppLinksManager,
     private val prefs: PreferencesManager,
     versionCatalog: AppVersionCatalog
 ) : ViewModel() {
-    lateinit var onBackClick: () -> Unit
-    var onAppStateChanged: ((packageName: String) -> Unit)? = null
+    private val closeRequestChannel = Channel<Unit>(Channel.CONFLATED)
+
+    /** Emits once the app is removed, record and all, which leaves its information nothing to show. */
+    val closeRequests: Flow<Unit> = closeRequestChannel.receiveAsFlow()
 
     var installedApp: InstalledApp? by mutableStateOf(null)
         private set
     var appInfo: PackageInfo? by mutableStateOf(null)
         private set
+
+    // The label of [appInfo], which loads the app's resources and so is read off the main thread
+    private var deviceLabel: String? by mutableStateOf(null)
+
+    /**
+     * The app's name, resolved in the order its home card resolves it, so a record reads the same
+     * in both places.
+     */
+    val appLabel: StateFlow<String> = combine(
+        snapshotFlow { installedApp to deviceLabel },
+        patchBundleRepository.appDisplayNames
+    ) { (app, label), sourceNames -> resolveAppLabel(app, label, sourceNames) }.stateIn(
+        viewModelScope,
+        SharingStarted.Eagerly,
+        resolveAppLabel(null, null, patchBundleRepository.appDisplayNames.value)
+    )
+
+    private fun resolveAppLabel(app: InstalledApp?, deviceLabel: String?, sourceNames: Map<String, String>): String =
+        app?.appLabel
+            ?: deviceLabel
+            ?: sourceNames[app?.originalPackageName ?: packageName]
+            ?: KnownApps.getAppName(packageName)
 
     /** Size in bytes of the APK installed under the app's package, null while none is. */
     var installedApkSize: Long? by mutableStateOf(null)
@@ -188,7 +218,7 @@ class InstalledAppInfoViewModel(
                     // cannot be established, so the message must not claim which of the two it is
                     messages.show(R.string.launch_app_unverified)
                     refreshAppState(app)
-                    onAppStateChanged?.invoke(app.currentPackageName)
+                    installedAppRepository.notifyAppStateChanged(app.currentPackageName)
                 }
             }
         }
@@ -210,12 +240,12 @@ class InstalledAppInfoViewModel(
                         if (localApkSources.trackedPatchState(app) != InstalledPatchState.Patched) {
                             messages.show(R.string.uninstall_app_unverified)
                             refreshAppState(app)
-                            onAppStateChanged?.invoke(app.currentPackageName)
+                            installedAppRepository.notifyAppStateChanged(app.currentPackageName)
                             return@launch
                         }
                         installerManager.uninstallPackage(app.currentPackageName, app.installType)
                         refreshCurrentAppState()
-                        onAppStateChanged?.invoke(app.currentPackageName)
+                        installedAppRepository.notifyAppStateChanged(app.currentPackageName)
                     } catch (_: UninstallCancelledException) {
                         // User dismissed dialog - do nothing
                     } catch (e: Exception) {
@@ -240,10 +270,8 @@ class InstalledAppInfoViewModel(
                 }
                 // Delete record and APK but preserve selection and options
                 deleteRecordAndApk(app)
-                withContext(Dispatchers.Main) {
-                    onAppStateChanged?.invoke(app.currentPackageName)
-                    onBackClick()
-                }
+                installedAppRepository.notifyAppStateChanged(app.currentPackageName)
+                closeRequestChannel.trySend(Unit)
             }
         }
     }
@@ -271,14 +299,15 @@ class InstalledAppInfoViewModel(
         withContext(Dispatchers.Main) {
             installedApp = null
             appInfo = null
+            deviceLabel = null
             appliedPatches = null
             isInstalledOnDevice = false
             messages.show(R.string.saved_app_removed_toast)
-            onAppStateChanged?.invoke(app.currentPackageName)
+            installedAppRepository.notifyAppStateChanged(app.currentPackageName)
             if (app.originalPackageName != app.currentPackageName) {
-                onAppStateChanged?.invoke(app.originalPackageName)
+                installedAppRepository.notifyAppStateChanged(app.originalPackageName)
             }
-            onBackClick()
+            closeRequestChannel.trySend(Unit)
         }
     }
 
@@ -291,6 +320,26 @@ class InstalledAppInfoViewModel(
         installedAppRepository.delete(app)
         usableSavedApk = null
         hasSavedCopy = false
+    }
+
+    /**
+     * Records that the installer finished installing [installedPackageName] as [installType]. The
+     * installer is shared, so an install of another app it still reports is not this record's.
+     */
+    fun onInstalled(installedPackageName: String, installType: InstallType) {
+        val app = installedApp
+        if (app != null &&
+            installedPackageName != app.currentPackageName &&
+            installedPackageName != app.originalPackageName
+        ) return
+        viewModelScope.launch {
+            // A build only saved so far is installed the default way once it is
+            updateInstallType(
+                installedPackageName,
+                installType.takeUnless { it == InstallType.SAVED } ?: InstallType.DEFAULT
+            )
+            installedAppRepository.notifyAppStateChanged(installedPackageName)
+        }
     }
 
     suspend fun updateInstallType(packageName: String, newInstallType: InstallType) {
@@ -327,6 +376,9 @@ class InstalledAppInfoViewModel(
             installedPackageInfo = installedInfo,
             savedPackageInfo = snapshot.savedPatchedApkInfo
         )
+        deviceLabel = appInfo?.let { info ->
+            withContext(Dispatchers.IO) { info.readableLabel(context.packageManager) }
+        }
         isAppDeleted = trackedPresentation.isDeleted
         isInstallStateNotPatched = trackedPresentation.isNotPatched
         isReplacedByPlayStore = isInstallStateNotPatched &&
@@ -357,7 +409,8 @@ class InstalledAppInfoViewModel(
     /** Reads the link selection again, which only the system screen changes. */
     fun refreshAppLinks() {
         val app = installedApp ?: return
-        if (appLinksStatus != null) appLinksStatus = appLinksManager.getStatus(app.currentPackageName)
+        if (appLinksStatus == null) return
+        viewModelScope.launch { appLinksStatus = appLinksManager.getStatus(app.currentPackageName) }
     }
 
     /** Hides the unverified links banner of this app for good. The info row still reports them. */
@@ -377,9 +430,7 @@ class InstalledAppInfoViewModel(
     }
 
     /** Count of all patches across all enabled bundles. */
-    val availablePatches: StateFlow<Int> = patchBundleRepository.bundleInfoFlow
-        .map { it.values.sumOf { bundle -> bundle.patches.size } }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, 0)
+    val availablePatches: StateFlow<Int> = patchBundleRepository.availablePatchCount
 
     /**
      * The newest version the sources this install was patched from support for its build, see
@@ -434,16 +485,20 @@ class InstalledAppInfoViewModel(
                     ?.filter { it.name in bundlePatches }
                     ?.sortedBy { it.name }
                     ?: emptyList()
-                val missingNames = bundlePatches.toList().sorted()
-                    .filterNot { name -> patchInfos.any { it.name == name } }
-                    .distinct()
+                val displayNames = patchInfos.associate { it.name to it.displayName }
+                // Patches the source no longer has, listed under the names they were stored by
+                val missingNames = bundlePatches.filterNot(displayNames::containsKey).sorted()
                 AppliedPatchBundleUi(
                     uid = bundleUid,
                     title = title,
                     version = version,
-                    patchInfos = patchInfos,
-                    fallbackNames = missingNames,
-                    bundleAvailable = info != null
+                    // Options are stored under the selection key, which is suffixed on duplicate names
+                    entries = patchEntries(
+                        keys = patchInfos.map { it.name } + missingNames,
+                        options = optionsRepository.getDisplayedOptions(app.originalPackageName, bundleUid),
+                        displayName = displayNames::get,
+                        dimmed = missingNames.toSet()::contains
+                    )
                 )
             }.sortedBy { it.title }
         }

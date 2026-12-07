@@ -27,11 +27,14 @@ import app.morphe.manager.domain.repository.PatchSelectionRepository
 import app.morphe.manager.domain.repository.SelectionSetRepository
 import app.morphe.manager.domain.repository.SelectionSetSummary
 import app.morphe.manager.domain.repository.SourceMuteRepository
+import app.morphe.manager.domain.repository.displayedOptionValues
 import app.morphe.manager.patcher.runtime.jvm.JvmInstallation
 import app.morphe.manager.network.api.ReleaseAPI
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.ui.screen.settings.system.CopyTarget
 import app.morphe.manager.ui.screen.shared.CopySelectionCandidate
+import app.morphe.manager.ui.screen.shared.PatchEntry
+import app.morphe.manager.ui.screen.shared.patchEntries
 import app.morphe.manager.util.ApkDownloadHelperContract
 import app.morphe.manager.util.AppDataResolver
 import app.morphe.manager.util.AppDataSource
@@ -48,7 +51,6 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.json.*
 import java.util.Locale
 
 /**
@@ -324,19 +326,38 @@ class SettingsViewModel(
         prefs.rootPatchMode.update(mode)
     }
 
-    /** The installers to pick from, the preferred [token] always among them. */
-    fun getInstallerEntries(token: InstallerManager.Token): List<InstallerManager.Entry> =
-        installerManager.listEntries(token)
+    /**
+     * The installers to pick from, the preferred one always among them, and empty until first
+     * read. Followed only while something shows them.
+     */
+    val installerEntries: StateFlow<List<InstallerManager.Entry>> = installerManager.preferredEntries
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    init {
+        // Read once ahead of the page listing them, so it opens with its list rather than
+        // growing one a moment later
+        viewModelScope.launch { installerEntries.first { it.isNotEmpty() } }
+    }
+
+    /**
+     * The preferred installer as its settings row shows it. Read on first use rather than left
+     * empty until then, as a row that fills in a moment later would shift the ones under it.
+     */
+    val preferredInstallerEntry: StateFlow<InstallerManager.Entry> by lazy {
+        installerManager.preferredEntry.stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5_000),
+            installerManager.describeEntry(installerManager.getPreferredToken())
+        )
+    }
+
+    /** What stands between Shizuku and an install, followed while something shows it. */
+    val shizukuStatus: Flow<SessionInstaller.ShizukuStatus> = installerManager.shizukuStatusUpdates
 
     fun parseInstallerToken(preference: String): InstallerManager.Token =
         installerManager.parseToken(preference)
 
-    fun describeInstallerEntry(token: InstallerManager.Token): InstallerManager.Entry =
-        installerManager.describeEntry(token)
-
     fun openShizukuApp(): Boolean = installerManager.openShizukuApp()
-
-    fun getShizukuStatus(): SessionInstaller.ShizukuStatus = installerManager.shizukuStatus()
 
     fun requestShizukuPermission(): Boolean = installerManager.requestShizukuPermission()
 
@@ -426,37 +447,34 @@ class SettingsViewModel(
             optionsRepository.getOptionsCountForBundle(packageName, bundleUid)
         }
 
-    /** Resolves display name and source for [packageName]. */
-    suspend fun resolveAppDisplayName(packageName: String): Pair<String, AppDataSource> =
-        withContext(Dispatchers.IO) {
-            val data = appDataResolver.resolveAppData(packageName)
-            data.displayName to data.source
-        }
-
-    data class PatchDetails(
-        val patchList: List<String>,
-        val optionsMap: Map<String, Map<String, Any?>>,
-        /** Stored key to the name its bundle declares, for keys the bundle still knows. */
-        val displayNames: Map<String, String>,
+    /** What is saved for an app from one source, as a list of it shows it. */
+    class SavedPatches(
+        val bundleUid: Int,
+        /** How many patches are selected, which [entries] can outnumber. */
+        val patchCount: Int,
+        /** The selected patches, then the ones only options are still kept for, dimmed. */
+        val entries: List<PatchEntry>
     )
 
-    /** Loads patch selections and options for one package+bundle. */
-    suspend fun loadPatchDetails(packageName: String, bundleUid: Int): PatchDetails =
+    /** What is saved for [packageName] from [bundleUid], empty where nothing is. */
+    suspend fun loadSavedPatches(packageName: String, bundleUid: Int): List<SavedPatches> =
         withContext(Dispatchers.IO) {
-            patchDetails(
-                packageName = packageName,
-                bundleUid = bundleUid,
-                patchList = selectionRepository.exportForPackageAndBundle(packageName, bundleUid),
-                rawOptions = optionsRepository.exportOptionsForBundle(packageName, bundleUid)
+            listOfNotNull(
+                savedPatches(
+                    packageName = packageName,
+                    bundleUid = bundleUid,
+                    patchList = selectionRepository.exportForPackageAndBundle(packageName, bundleUid),
+                    rawOptions = optionsRepository.exportOptionsForBundle(packageName, bundleUid)
+                )
             )
         }
 
-    /** Loads what [set] holds, keyed by the source it holds it from. */
-    suspend fun loadSetDetails(set: SelectionSetSummary): Map<Int, PatchDetails> =
+    /** What [set] holds, source by source, those it holds nothing from left out. */
+    suspend fun loadSavedPatches(set: SelectionSetSummary): List<SavedPatches> =
         withContext(Dispatchers.IO) {
-            val stored = setRepository.stored(set.uid) ?: return@withContext emptyMap()
-            (stored.patches.keys + stored.options.keys).associateWith { bundleUid ->
-                patchDetails(
+            val stored = setRepository.stored(set.uid) ?: return@withContext emptyList()
+            (stored.patches.keys + stored.options.keys).mapNotNull { bundleUid ->
+                savedPatches(
                     packageName = stored.packageName,
                     bundleUid = bundleUid,
                     patchList = stored.patches[bundleUid].orEmpty(),
@@ -465,19 +483,31 @@ class SettingsViewModel(
             }
         }
 
-    /** [patchList] and [rawOptions] saved from [bundleUid], named as the bundle names them today. */
-    private suspend fun patchDetails(
+    /**
+     * [patchList] and [rawOptions] saved from [bundleUid], named as the bundle names them today,
+     * or null where both are empty.
+     */
+    private suspend fun savedPatches(
         packageName: String,
         bundleUid: Int,
         patchList: List<String>,
         rawOptions: Map<String, Map<String, String>>
-    ): PatchDetails {
-        val optionsMap = rawOptions.mapValues { (_, patchOptions) ->
-            patchOptions.mapValues { (_, jsonString) -> parseJsonValue(jsonString) }
-        }
-        val displayNames = targetBundlePatchInfos(packageName, bundleUid)
-            .mapValues { (_, info) -> info.displayName }
-        return PatchDetails(patchList, optionsMap, displayNames)
+    ): SavedPatches? {
+        // Options outlive their patch being deselected, so those are listed too, dimmed as not in effect
+        val keys = (patchList + rawOptions.keys).distinct()
+        if (keys.isEmpty()) return null
+        val selected = patchList.toSet()
+        val patchInfos = targetBundlePatchInfos(packageName, bundleUid)
+        return SavedPatches(
+            bundleUid = bundleUid,
+            patchCount = patchList.size,
+            entries = patchEntries(
+                keys = keys,
+                options = rawOptions.displayedOptionValues(),
+                displayName = { patchInfos[it]?.displayName },
+                dimmed = { it !in selected }
+            )
+        )
     }
 
     /** Opens the panel [target] is copied into from, with what it can copy loading. */
@@ -526,39 +556,5 @@ class SettingsViewModel(
     private suspend fun targetBundlePatchInfos(packageName: String, bundleUid: Int): Map<String, PatchInfo> {
         val info = patchBundleRepository.allBundlesInfoFlow.first()[bundleUid] ?: return emptyMap()
         return info.forPackage(packageName, null).patches.associateBy { it.name }
-    }
-
-    companion object {
-        fun parseJsonValue(jsonString: String): Any? = try {
-            val json = Json { ignoreUnknownKeys = true }
-            when (val element = json.parseToJsonElement(jsonString)) {
-                is JsonNull -> null
-                is JsonPrimitive -> when {
-                    element.isString -> element.content
-                    element.booleanOrNull != null -> element.boolean
-                    element.intOrNull != null -> element.int
-                    element.longOrNull != null -> element.long
-                    element.floatOrNull != null -> element.float
-                    element.doubleOrNull != null -> element.double
-                    else -> element.content
-                }
-                is JsonArray -> element.map { item ->
-                    when (item) {
-                        is JsonPrimitive -> when {
-                            item.isString -> item.content
-                            item.booleanOrNull != null -> item.boolean
-                            item.intOrNull != null -> item.int
-                            item.longOrNull != null -> item.long
-                            item.floatOrNull != null -> item.float
-                            else -> item.content
-                        }
-                        else -> item.toString()
-                    }
-                }
-                else -> jsonString
-            }
-        } catch (_: Exception) {
-            jsonString
-        }
     }
 }

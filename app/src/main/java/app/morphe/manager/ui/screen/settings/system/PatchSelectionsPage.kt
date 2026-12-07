@@ -250,6 +250,7 @@ fun PatchSelectionsPage(
             bundleUid = target.bundleUid,
             bundleName = bundleNames[target.bundleUid],
             patchCount = selections[target.packageName]?.get(target.bundleUid) ?: 0,
+            appDisplayName = target.appDisplayName,
             settingsViewModel = settingsViewModel,
             onConfirm = {
                 settingsViewModel.resetSelectionsForPackageBundle(target.packageName, target.bundleUid)
@@ -495,7 +496,7 @@ private fun SelectionList(
                             bundleName = bundleNames[bundleUid],
                             patchCount = patchCount,
                             importExportViewModel = importExportViewModel,
-                            onReset = { onSetResetTarget(ResetTarget(packageName, bundleUid)) },
+                            onReset = { onSetResetTarget(ResetTarget(packageName, app.displayName, bundleUid)) },
                             onShowDetails = {
                                 onShowPatchDetails(PatchDetailsTarget.Source(packageName, app.displayName, bundleUid))
                             },
@@ -807,11 +808,7 @@ private fun DialogHostScope.ConfirmResetAllDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    var totalOptions by remember { mutableIntStateOf(0) }
-
-    LaunchedEffect(Unit) {
-        totalOptions = settingsViewModel.loadTotalOptionsCount()
-    }
+    val totalOptions by produceState(0) { value = settingsViewModel.loadTotalOptionsCount() }
 
     val patchesText = pluralStringResource(R.plurals.patch_count, totalSelections, totalSelections.toString())
     val packagesText = pluralStringResource(R.plurals.package_count, packageCount, packageCount.toString())
@@ -837,24 +834,20 @@ private fun DialogHostScope.ConfirmResetPackageBundleDialog(
     bundleUid: Int,
     bundleName: String?,
     patchCount: Int,
+    appDisplayName: String,
     settingsViewModel: SettingsViewModel,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    var displayName by remember { mutableStateOf(packageName) }
-    var optionsCount by remember { mutableIntStateOf(0) }
-
-    LaunchedEffect(packageName, bundleUid) {
-        val (name, _) = settingsViewModel.resolveAppDisplayName(packageName)
-        displayName = name
-        optionsCount = settingsViewModel.loadOptionsCountForBundle(packageName, bundleUid)
+    val optionsCount by produceState(0, packageName, bundleUid) {
+        value = settingsViewModel.loadOptionsCountForBundle(packageName, bundleUid)
     }
 
     val bundleDisplayName = bundleName
         ?: stringResource(R.string.settings_system_patch_selection_source_format, bundleUid)
     ConfirmDialog(
         title = stringResource(R.string.settings_system_patch_selection_reset_source_confirm_title),
-        message = htmlAnnotatedString(stringResource(R.string.settings_system_patch_selection_reset_source_warning, displayName, bundleDisplayName)),
+        message = htmlAnnotatedString(stringResource(R.string.settings_system_patch_selection_reset_source_warning, appDisplayName, bundleDisplayName)),
         primaryText = stringResource(R.string.reset),
         onConfirm = onConfirm,
         onDismiss = onDismiss,
@@ -877,15 +870,12 @@ private fun DialogHostScope.PatchDetailsDialog(
     settingsViewModel: SettingsViewModel,
     onDismiss: () -> Unit
 ) {
-    var details by remember { mutableStateOf<Map<Int, SettingsViewModel.PatchDetails>?>(null) }
-
-    LaunchedEffect(target) {
-        details = null
-        details = when (target) {
-            is PatchDetailsTarget.Source -> mapOf(
-                target.bundleUid to settingsViewModel.loadPatchDetails(target.packageName, target.bundleUid)
-            )
-            is PatchDetailsTarget.Set -> settingsViewModel.loadSetDetails(target.set)
+    // Null until read, which the dialog shows as loading rather than as nothing saved
+    val saved by produceState<List<SettingsViewModel.SavedPatches>?>(null, target) {
+        value = null
+        value = when (target) {
+            is PatchDetailsTarget.Source -> settingsViewModel.loadSavedPatches(target.packageName, target.bundleUid)
+            is PatchDetailsTarget.Set -> settingsViewModel.loadSavedPatches(target.set)
         }
     }
 
@@ -893,21 +883,8 @@ private fun DialogHostScope.PatchDetailsDialog(
     fun sourceName(bundleUid: Int) = bundleNames[bundleUid] ?: sourceFormat.format(bundleUid)
     // A source's own selection is headed as such, a set's by the source each part comes from
     val selectedTitle = stringResource(R.string.settings_system_selected_patches_section)
-    val sections = remember(details, bundleNames) {
-        details.orEmpty().map { (bundleUid, loaded) ->
-            // Options outlive their patch being deselected, so those are listed too, dimmed as not in effect
-            val selected = loaded.patchList.toSet()
-            DetailsSection(
-                title = if (target is PatchDetailsTarget.Set) sourceName(bundleUid) else selectedTitle,
-                count = loaded.patchList.size,
-                entries = patchEntries(
-                    keys = (loaded.patchList + loaded.optionsMap.keys).distinct(),
-                    options = loaded.optionsMap,
-                    displayName = loaded.displayNames::get,
-                    dimmed = { it !in selected }
-                )
-            )
-        }.filter { it.entries.isNotEmpty() }
+    val sections = saved.orEmpty().map { part ->
+        (if (target is PatchDetailsTarget.Set) sourceName(part.bundleUid) else selectedTitle) to part
     }
     val subtitle = when (target) {
         is PatchDetailsTarget.Source -> sourceName(target.bundleUid)
@@ -929,16 +906,15 @@ private fun DialogHostScope.PatchDetailsDialog(
                 icon = MaterialSymbols.Rounded.Content_copy,
                 enabled = sections.isNotEmpty(),
                 onClick = {
-                    val lists = when (target) {
-                        is PatchDetailsTarget.Source -> sections.map { subtitle to it.entries }
-                        is PatchDetailsTarget.Set -> sections.map { it.title to it.entries }
+                    val lists = sections.map { (title, part) ->
+                        (if (target is PatchDetailsTarget.Set) title else subtitle) to part.entries
                     }
                     copyToClipboard(patchListText(title = target.appDisplayName, lists = lists))
                 }
             )
         )
     ) {
-        if (details == null) {
+        if (saved == null) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -954,21 +930,18 @@ private fun DialogHostScope.PatchDetailsDialog(
                 isCentered = true
             )
         } else {
-            sections.forEach { section ->
+            sections.forEach { (title, part) ->
                 LabeledSection(
-                    title = section.title,
-                    count = section.count,
+                    title = title,
+                    count = part.patchCount,
                     icon = MaterialSymbols.Rounded.Checklist
                 ) {
-                    PatchEntryList(section.entries)
+                    PatchEntryList(part.entries)
                 }
             }
         }
     }
 }
-
-/** One source's part of a [PatchDetailsDialog]. */
-private class DetailsSection(val title: String, val count: Int, val entries: List<PatchEntry>)
 
 /** How far the header's chevron sits in from its end, centered in the slot of its selection mark. */
 private val HeaderMarkInset = (SelectionMarkSize - Defaults.IconSize) / 2
@@ -987,7 +960,7 @@ private val SegmentRowPadding = PaddingValues(
 
 
 /** The selections of one app from one source, which a reset waits on a confirmation for. */
-private data class ResetTarget(val packageName: String, val bundleUid: Int)
+private data class ResetTarget(val packageName: String, val appDisplayName: String, val bundleUid: Int)
 
 /** What a [PatchDetailsDialog] lists: the selection saved from one source, or a set. */
 private sealed interface PatchDetailsTarget {

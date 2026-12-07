@@ -18,6 +18,7 @@ import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.domain.batch.BatchPatchCoordinator
 import app.morphe.manager.domain.batch.BatchRunState
+import app.morphe.manager.domain.batch.BatchTarget
 import app.morphe.manager.domain.batch.SavedBatchQueue
 import app.morphe.manager.domain.bundles.*
 import app.morphe.manager.domain.installer.BatchUninstaller
@@ -81,7 +82,7 @@ class HomeViewModel(
     /** The sources as their page lists them, with what their cards show. */
     val sourceList: HomeSourceList = get { parametersOf(viewModelScope) }
 
-    val availablePatches = patchBundleRepository.bundleInfoFlow.map { it.values.sumOf { bundle -> bundle.patches.size } }
+    private val availablePatches = patchBundleRepository.availablePatchCount
     val bundleUpdateProgress = patchBundleRepository.bundleUpdateProgress
 
     /** Whether a source download is held up by the device being offline. */
@@ -91,7 +92,7 @@ class HomeViewModel(
     private val contentResolver: ContentResolver = app.contentResolver
 
     /** Android 11 kills the app process after granting the "install apps" permission. */
-    val android11BugActive get() = Build.VERSION.SDK_INT == Build.VERSION_CODES.R && !pm.canInstallPackages()
+    private val android11BugActive get() = Build.VERSION.SDK_INT == Build.VERSION_CODES.R && !pm.canInstallPackages()
 
     var updatedManagerVersion: String? by mutableStateOf(null)
         private set
@@ -250,6 +251,26 @@ class HomeViewModel(
     val savedBatchQueue: StateFlow<SavedBatchQueue?> = batchPatchCoordinator.savedQueue
 
     /**
+     * Every app whose card offers a rebuild, a newer app version as much as newer patches: the
+     * queue fetches the newer APK itself where it may, and asks for one otherwise. Those already
+     * queued are left to the queue's own alert.
+     */
+    val repatchableApps: StateFlow<List<HomeAppItem>> = combine(apps.homeAppState, savedBatchQueue) { state, saved ->
+        val queued = saved?.targets.orEmpty().mapTo(HashSet()) { it.id }
+        state?.visible.orEmpty().filter { it.status.offersRebuild && it.batchTarget().id !in queued }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /**
+     * Whether the batch queue can open on [targets], saying why where it cannot. A live queue
+     * keeps its own selection, so it opens as it is and says so instead of swapping the apps.
+     */
+    fun canOpenBatchQueue(targets: List<BatchTarget>): Boolean {
+        if (!canStartPatching() || targets.isEmpty()) return false
+        if (batchPatchRunning) messages.show(R.string.batch_patch_in_progress)
+        return true
+    }
+
+    /**
      * Mirrors the resolved update into [updatedManagerVersion] so the banner also appears when
      * a background check finds the release. A failed check is ignored rather than hiding a
      * banner the user is already looking at.
@@ -363,7 +384,23 @@ class HomeViewModel(
 
     fun openApp(packageName: String) = pm.launch(packageName)
 
-    suspend fun persistReinstalledApp(
+    /** What installs the saved builds of [items] again, those with no record or no saved build left out. */
+    fun reinstallRequests(items: List<HomeAppItem>): List<InstallQueueRequest> = items.mapNotNull { item ->
+        val installed = item.installedApp ?: return@mapNotNull null
+        val savedFile = item.savedApkFile ?: return@mapNotNull null
+        InstallQueueRequest(
+            file = savedFile,
+            appName = item.displayName,
+            originalPackageName = installed.originalPackageName,
+            installedApp = installed,
+            onPersistApp = { packageName, installType ->
+                persistReinstalledApp(installed, packageName, installType)
+            },
+            onInstalled = apps::notifyAppStateChanged
+        )
+    }
+
+    private suspend fun persistReinstalledApp(
         app: InstalledApp,
         packageName: String,
         installType: InstallType
@@ -385,33 +422,35 @@ class HomeViewModel(
         }
     }
 
-    /**
-     * Handle app button click.
-     */
-    fun handleAppClick(
-        packageName: String,
-        availablePatches: Int,
-        android11BugActive: Boolean,
-        installedApp: InstalledApp?
-    ) {
-        // If app is installed, allow click even during updates
-        if (installedApp != null) {
-            return // Caller will handle navigation
-        }
+    /** Whether the sources hold any patches yet, saying that they are loading while they do not. */
+    private fun sourcesLoaded(): Boolean {
+        if (availablePatches.value > 0) return true
+        messages.show(R.string.home_sources_are_loading)
+        return false
+    }
 
-        // Check if patches are being fetched
-        if (availablePatches <= 0) {
-            messages.show(R.string.home_sources_are_loading)
-            return
-        }
-
-        // Check for Android 11 installation bug
+    /** Whether a patch flow can start, saying or asking what stands in its way where it cannot. */
+    private fun canStartPatching(): Boolean {
+        if (!sourcesLoaded()) return false
         if (android11BugActive) {
             showAndroid11Dialog = true
-            return
+            return false
         }
+        return true
+    }
 
-        patchFlow.showPatchDialog(packageName)
+    /** Opens the information of an installed app, even while the sources update, or patches one not installed yet. */
+    fun handleAppClick(item: HomeAppItem) {
+        val installedApp = item.installedApp
+        when {
+            installedApp != null -> patchFlow.openInstalledAppInfo(installedApp.currentPackageName)
+            canStartPatching() -> patchFlow.showPatchDialog(item.packageName)
+        }
+    }
+
+    /** Starts patching an app the home screen does not list, under [title]. */
+    fun startOtherAppsFlow(title: String) {
+        if (sourcesLoaded()) patchFlow.startOtherAppsFlow(title)
     }
 
     /**

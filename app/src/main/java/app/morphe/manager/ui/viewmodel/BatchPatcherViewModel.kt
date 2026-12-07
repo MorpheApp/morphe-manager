@@ -839,14 +839,14 @@ class BatchPatcherViewModel(
 
     fun markAutoInstallStarted() = coordinator.markAutoInstallStarted()
 
-    fun markInstalled(itemId: String, installedPackageName: String) =
+    private fun markInstalled(itemId: String, installedPackageName: String) =
         coordinator.markInstallResult(
             itemId = itemId,
             outcome = BatchInstallOutcome.INSTALLED,
             installedPackageName = installedPackageName
         )
 
-    fun markInstallFailed(itemId: String, message: String?) =
+    private fun markInstallFailed(itemId: String, message: String?) =
         coordinator.markInstallResult(itemId, BatchInstallOutcome.FAILED, message)
 
     /** Launches an app the summary just installed. */
@@ -877,10 +877,38 @@ class BatchPatcherViewModel(
     fun retryUnfinished() = coordinator.retryUnfinished()
 
     /**
+     * What installs each patched app of [state] still to be installed, by item. Apps already on
+     * the device drop out, so "Install all" means what is left and a card that is done stops
+     * offering the button.
+     *
+     * Keyed by item rather than by package: an app queued in several cloned copies produces one
+     * request per copy, and they all share the package name they were cloned from.
+     */
+    fun installRequests(state: BatchRunState?): Map<String, InstallQueueRequest> =
+        state?.patchedItems.orEmpty().mapNotNull { item ->
+            if (item.installOutcome == BatchInstallOutcome.INSTALLED) return@mapNotNull null
+            val file = item.patchedBuild?.file ?: return@mapNotNull null
+            item.id to InstallQueueRequest(
+                file = file,
+                appName = item.appName,
+                originalPackageName = item.packageName,
+                builtForMount = item.useMount,
+                onPersistApp = { packageName, installType ->
+                    persistInstalled(item, packageName, installType)
+                },
+                onInstalled = { installedPackage ->
+                    markInstalled(item.id, installedPackage)
+                    installedAppRepository.notifyAppStateChanged(installedPackage)
+                },
+                onFailed = { message -> markInstallFailed(item.id, message) }
+            )
+        }.toMap()
+
+    /**
      * Records the [InstallType] of a patched app once it is installed from the summary,
      * replacing the SAVED record the queue wrote after patching.
      */
-    suspend fun persistInstalled(
+    private suspend fun persistInstalled(
         item: BatchPatchItem,
         installedPackageName: String,
         installType: InstallType

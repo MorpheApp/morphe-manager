@@ -30,6 +30,11 @@ import app.morphe.manager.service.ForegroundWork
 import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
 import java.io.File
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -276,8 +281,7 @@ class InstallViewModel(
 
         installStart = launchInstall(R.string.installing_ellipsis) {
             if (prefs.afterPatching.get() == AfterPatching.ASK_INSTALLER && oneTimeInstallerToken == null) {
-                // Show installer selection dialog
-                showInstallerSelectionDialog = true
+                showInstallerSelection()
                 return@launchInstall
             }
 
@@ -1102,6 +1106,13 @@ class InstallViewModel(
      */
     fun chooseAnotherInstaller() {
         installerUnavailableDialog = null
+        viewModelScope.launch { showInstallerSelection() }
+    }
+
+    // Opened once the installers are read, so the dialog comes up with its list rather than
+    // growing one a moment later
+    private suspend fun showInstallerSelection() {
+        installerOptions.first { it.isNotEmpty() }
         showInstallerSelectionDialog = true
     }
 
@@ -1277,15 +1288,19 @@ class InstallViewModel(
     fun getPreferredInstallerToken(): InstallerManager.Token =
         installerManager.getPreferredToken()
 
-    /** Installer entries for the one-time selection dialog shown during install. */
-    fun getInstallerOptions(): List<InstallerManager.Entry> =
-        installerManager.listEntries(getPreferredInstallerToken())
+    /**
+     * Installer entries for the one-time selection dialog shown during install, empty until first
+     * read. Followed only while the dialog shows them or is about to.
+     */
+    val installerOptions: StateFlow<List<InstallerManager.Entry>> = installerManager.preferredEntries
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     fun mountsByDefault(): Boolean = installerManager.mountsByDefault()
 
     fun openShizukuApp(): Boolean = installerManager.openShizukuApp()
 
-    fun getShizukuStatus(): SessionInstaller.ShizukuStatus = installerManager.shizukuStatus()
+    /** What stands between Shizuku and an install, followed while the dialog shows it. */
+    val shizukuStatus: Flow<SessionInstaller.ShizukuStatus> = installerManager.shizukuStatusUpdates
 
     fun requestShizukuPermission(): Boolean = installerManager.requestShizukuPermission()
 

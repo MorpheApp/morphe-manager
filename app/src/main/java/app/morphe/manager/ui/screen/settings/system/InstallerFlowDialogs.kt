@@ -6,7 +6,9 @@
 package app.morphe.manager.ui.screen.settings.system
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.ui.screen.shared.DialogHost
 import app.morphe.manager.ui.viewmodel.InstallViewModel
 
@@ -34,14 +36,14 @@ fun InstallerFlowDialogs(
 
     DialogHost(visible = installViewModel.showInstallerSelectionDialog) {
         val selected = remember { installViewModel.getPreferredInstallerToken() }
-        val options = rememberPolledInstallers(selected, installViewModel::getInstallerOptions)
+        val options by installViewModel.installerOptions.collectAsStateWithLifecycle()
         InstallerSelectionDialog(
             options = options,
             selected = selected,
             onDismiss = installViewModel::dismissInstallerSelectionDialog,
             onConfirm = installViewModel::proceedWithSelectedInstaller,
             onOpenShizuku = installViewModel::openShizukuApp,
-            shizukuStatusProvider = installViewModel::getShizukuStatus,
+            shizukuStatus = installViewModel.shizukuStatus,
             onRequestShizukuPermission = installViewModel::requestShizukuPermission
         )
     }

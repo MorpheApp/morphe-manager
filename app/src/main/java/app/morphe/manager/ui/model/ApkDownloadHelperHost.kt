@@ -5,14 +5,18 @@
 
 package app.morphe.manager.ui.model
 
+import android.app.Activity
 import android.content.ComponentName
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import androidx.annotation.StringRes
+import app.morphe.manager.R
 import app.morphe.manager.domain.bundles.BundledAppTarget
 import app.morphe.manager.domain.bundles.offered
 import app.morphe.manager.patcher.patch.BundleAppMetadata
 import app.morphe.manager.patcher.patch.appIconArgbOf
+import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.ApkDownloadHelperContract
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.FormFactor
@@ -49,6 +53,37 @@ interface ApkDownloadHelperHost {
 
     /** Called when a helper returned without a usable answer, the user backing out of it included. */
     fun onHelperDismissed() = Unit
+}
+
+/**
+ * Hands what a helper came back with to the flow: the archive it downloaded, the app the user
+ * installed from a store instead, or nothing, with a word in [messages] where the helper answered
+ * with something unusable.
+ */
+fun ApkDownloadHelperHost.onHelperResult(resultCode: Int, data: Intent?, messages: UserMessages) {
+    fun reject(@StringRes message: Int) {
+        messages.show(message)
+        onHelperDismissed()
+    }
+
+    when {
+        resultCode != Activity.RESULT_OK -> onHelperDismissed()
+
+        ApkDownloadHelperContract.isInstalledAppResult(data) ->
+            ApkDownloadHelperContract.resultInstalledPackageName(data)?.let(this::onHelperInstalledAppChosen)
+                ?: reject(R.string.home_apk_helper_no_package)
+
+        else -> {
+            val uri = ApkDownloadHelperContract.resultUri(data)
+            when {
+                uri == null -> reject(R.string.home_apk_helper_no_result)
+                // Reading would fail with a SecurityException anyway, but that surfaces as a generic
+                // "try again" error, which is misleading when the helper is the one at fault
+                !ApkDownloadHelperContract.grantsReadAccess(data) -> reject(R.string.home_apk_helper_no_access)
+                else -> onHelperApkReceived(uri)
+            }
+        }
+    }
 }
 
 /**

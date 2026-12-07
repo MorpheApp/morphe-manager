@@ -5,7 +5,6 @@
 
 package app.morphe.manager.ui.screen.home
 
-import android.app.Activity
 import android.content.ActivityNotFoundException
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -19,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.ui.model.ApkDownloadHelperHost
+import app.morphe.manager.ui.model.onHelperResult
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.util.ApkDownloadHelperContract
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -83,9 +83,6 @@ fun WithApkDownloadHelpers(
     val messages = koinInject<UserMessages>()
     val trustedPackages by prefs.trustedApkDownloadHelpers.getAsState()
     val openDirectly by prefs.openApkDownloadHelperDirectly.getAsState()
-    val noResultMessage = stringResource(R.string.home_apk_helper_no_result)
-    val noAccessMessage = stringResource(R.string.home_apk_helper_no_access)
-    val noPackageMessage = stringResource(R.string.home_apk_helper_no_package)
     var installed by remember { mutableStateOf(emptyList<ApkDownloadHelperContract.Helper>()) }
     var resolved by remember { mutableStateOf(false) }
     var showPicker by remember { mutableStateOf(false) }
@@ -104,41 +101,7 @@ fun WithApkDownloadHelpers(
 
     val helperLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        if (result.resultCode != Activity.RESULT_OK) {
-            host.onHelperDismissed()
-            return@rememberLauncherForActivityResult
-        }
-
-        if (ApkDownloadHelperContract.isInstalledAppResult(result.data)) {
-            val packageName = ApkDownloadHelperContract.resultInstalledPackageName(result.data)
-            if (packageName == null) {
-                messages.show(noPackageMessage)
-                host.onHelperDismissed()
-                return@rememberLauncherForActivityResult
-            }
-
-            host.onHelperInstalledAppChosen(packageName)
-            return@rememberLauncherForActivityResult
-        }
-
-        val uri = ApkDownloadHelperContract.resultUri(result.data)
-        if (uri == null) {
-            messages.show(noResultMessage)
-            host.onHelperDismissed()
-            return@rememberLauncherForActivityResult
-        }
-
-        // Reading would fail with a SecurityException anyway, but that surfaces as a generic
-        // "try again" error, which is misleading when the helper is the one at fault
-        if (!ApkDownloadHelperContract.grantsReadAccess(result.data)) {
-            messages.show(noAccessMessage)
-            host.onHelperDismissed()
-            return@rememberLauncherForActivityResult
-        }
-
-        host.onHelperApkReceived(uri)
-    }
+    ) { result -> host.onHelperResult(result.resultCode, result.data, messages) }
 
     /** @return false when the flow has nothing left to ask about, or the helper is gone. */
     fun launch(helper: ApkDownloadHelperContract.Helper): Boolean {

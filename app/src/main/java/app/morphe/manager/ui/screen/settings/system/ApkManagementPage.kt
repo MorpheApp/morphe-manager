@@ -60,6 +60,7 @@ data class ApkItemData(
     val exportFileName: String,
     val version: String,
     val fileSize: Long,
+    /** The APK itself, null where it was no longer on disk when the row was read. */
     val file: File? = null,
     val installType: InstallType? = null,
     val isInstalledOnDevice: Boolean = false,
@@ -78,10 +79,10 @@ internal val ApkItemData.selectionKey: String
 
 /** The files of these rows still on disk, each with the name it is handed out under. */
 private fun List<ApkItemData>.exportedFiles(): Map<File, String> =
-    mapNotNull { item -> item.file?.takeIf(File::exists)?.let { it to item.exportFileName } }.toMap()
+    mapNotNull { item -> item.file?.let { it to item.exportFileName } }.toMap()
 
 private val ApkItemData.isInstallableFromStorage: Boolean
-    get() = file?.exists() == true && installType != InstallType.MOUNT
+    get() = file != null && installType != InstallType.MOUNT
 
 /** Order of the saved APK lists. Entries of the same size keep to the order of their names. */
 enum class ApkSortMode(@param:StringRes val labelRes: Int) {

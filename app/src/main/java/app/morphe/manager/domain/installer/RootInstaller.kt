@@ -120,6 +120,12 @@ class RootInstaller(
     suspend fun isNoMountAvailable() = noMountBin() != null
 
     /**
+     * Whether root comes from a manager that may hide module mounts from an app, which hides the
+     * patched APK from it too. Magisk never does, and a NoMount redirect is no mount to hide.
+     */
+    suspend fun mayHideModuleMounts() = !isMagisk() && !isNoMountAvailable()
+
+    /**
      * The NoMount CLI, when its driver is loaded and speaks the protocol of the UID scoped rules.
      * Rechecked now and then, as the module can be installed or removed while Morphe runs.
      */

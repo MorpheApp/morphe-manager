@@ -17,6 +17,9 @@ import android.util.Log
 import app.morphe.manager.domain.installer.RootInstaller
 import app.morphe.manager.domain.installer.SessionInstaller
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.withContext
 import rikka.shizuku.ShizukuBinderWrapper
 import rikka.shizuku.SystemServiceHelper
@@ -96,28 +99,33 @@ class AppLinksManager(
     /** Opens the Shizuku app, where its server is started. Returns false when none can be opened. */
     fun openShizuku(): Boolean = sessionInstaller.launchShizukuApp()
 
-    /** Calls [onAnswer] on every answer to a Shizuku prompt, see [SessionInstaller.observeShizukuPermission]. */
-    fun observeShizukuPermission(onAnswer: () -> Unit): AutoCloseable =
-        sessionInstaller.observeShizukuPermission(onAnswer)
+    /** Emits on every answer to a Shizuku prompt, see [SessionInstaller.observeShizukuPermission]. */
+    val shizukuPermissionAnswers: Flow<Unit> = callbackFlow {
+        val observer = sessionInstaller.observeShizukuPermission { trySend(Unit) }
+        awaitClose { observer.close() }
+    }
 
     /** Returns the link selection of [packageName], or [AppLinksStatus.None] before Android 12. */
-    fun getStatus(packageName: String): AppLinksStatus {
+    suspend fun getStatus(packageName: String): AppLinksStatus {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return AppLinksStatus.None
-        val userState = runCatching {
-            app.getSystemService(DomainVerificationManager::class.java)
-                ?.getDomainVerificationUserState(packageName)
-        }.getOrNull() ?: return AppLinksStatus.None
+        // Asked of the system across a binder call, and an app can declare hundreds of domains
+        return withContext(Dispatchers.IO) {
+            val userState = runCatching {
+                app.getSystemService(DomainVerificationManager::class.java)
+                    ?.getDomainVerificationUserState(packageName)
+            }.getOrNull() ?: return@withContext AppLinksStatus.None
 
-        val hostStates = userState.hostToStateMap
-        val domains = hostStates.keys.sorted()
-        return AppLinksStatus(
-            domains = domains,
-            unhandledDomains = if (userState.isLinkHandlingAllowed) {
-                domains.filter { hostStates[it] == DomainVerificationUserState.DOMAIN_STATE_NONE }
-            } else {
-                domains
-            }
-        )
+            val hostStates = userState.hostToStateMap
+            val domains = hostStates.keys.sorted()
+            AppLinksStatus(
+                domains = domains,
+                unhandledDomains = if (userState.isLinkHandlingAllowed) {
+                    domains.filter { hostStates[it] == DomainVerificationUserState.DOMAIN_STATE_NONE }
+                } else {
+                    domains
+                }
+            )
+        }
     }
 
     /** Selects or deselects every declared domain of [packageName], as [setDomainsSelected] does. */

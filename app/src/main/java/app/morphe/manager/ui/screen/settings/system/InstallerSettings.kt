@@ -7,6 +7,7 @@ package app.morphe.manager.ui.screen.settings.system
 
 import androidx.compose.runtime.*
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.AfterPatching
 import app.morphe.manager.domain.manager.RootPatchMode
@@ -26,9 +27,7 @@ import org.koin.androidx.compose.koinViewModel
 fun InstallerSettings(settingsViewModel: SettingsViewModel = koinViewModel()) {
     val prefs = settingsViewModel.prefs
     val preferredToken = settingsViewModel.preferredInstallerToken()
-    val options = rememberPolledInstallers(preferredToken) {
-        settingsViewModel.getInstallerEntries(preferredToken)
-    }
+    val options by settingsViewModel.installerEntries.collectAsStateWithLifecycle()
 
     val afterPatching by prefs.afterPatching.getAsState()
     val rootPatchMode by prefs.rootPatchMode.getAsState()
@@ -67,7 +66,7 @@ fun InstallerSettings(settingsViewModel: SettingsViewModel = koinViewModel()) {
                 selected = preferredToken,
                 onSelect = settingsViewModel::confirmInstallerSelection,
                 onOpenShizuku = settingsViewModel::openShizukuApp,
-                shizukuStatusProvider = settingsViewModel::getShizukuStatus,
+                shizukuStatus = settingsViewModel.shizukuStatus,
                 onRequestShizukuPermission = settingsViewModel::requestShizukuPermission
             )
         }

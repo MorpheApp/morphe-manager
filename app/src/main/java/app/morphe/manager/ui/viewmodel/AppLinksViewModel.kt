@@ -13,7 +13,17 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.morphe.manager.R
 import app.morphe.manager.domain.links.AppLinksManager
+import app.morphe.manager.domain.links.LinkSelectionAccess
 import app.morphe.manager.ui.screen.shared.UserMessages
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /**
@@ -24,6 +34,33 @@ class AppLinksViewModel(
     private val appLinksManager: AppLinksManager,
     private val messages: UserMessages
 ) : ViewModel() {
+    private val accessChecks = MutableSharedFlow<Unit>(
+        extraBufferCapacity = 1,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST
+    )
+
+    /**
+     * The channel a change of the selection would go through, none until it is read. Read every
+     * time something starts showing it, a return to Morphe included, and on an answer to a Shizuku
+     * prompt, the two moments the user may have started Shizuku or granted access.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val access: StateFlow<LinkSelectionAccess> = merge(accessChecks, appLinksManager.shizukuPermissionAnswers)
+        .onStart { emit(Unit) }
+        .mapLatest { appLinksManager.getSelectionAccess() }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), LinkSelectionAccess.NONE)
+
+    /** Shows Shizuku's prompt to grant Morphe access, whose answer [access] picks up. */
+    fun requestShizukuPermission() {
+        // No prompt means no answer to wait for, so what stands in the way is read again now
+        if (!appLinksManager.requestShizukuPermission()) accessChecks.tryEmit(Unit)
+    }
+
+    /** Opens the Shizuku app, where its server is started. */
+    fun openShizuku() {
+        appLinksManager.openShizuku()
+    }
+
     // Keyed by app, as the pages showing them may stand for different ones
     private var pending by mutableStateOf(emptyMap<String, Set<String>>())
 

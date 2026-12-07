@@ -630,7 +630,6 @@ private fun MorpheManager(vm: MainViewModel) {
                     homeApps = homeViewModel.apps,
                     onStartTour = startOnboardingTour,
                     onDeclineTour = declineOnboardingTour,
-                    onAppStateChanged = homeViewModel.apps::notifyAppStateChanged,
                     onBackgroundSpeedChange = { patcherBackgroundSpeed.floatValue = it },
                     onPatchingCompleted = { patchingCompleted.value = true },
                     onOpenGames = openGames

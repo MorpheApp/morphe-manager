@@ -105,6 +105,23 @@ internal class HomeAppsSectionState(
     val isCategoryBarVisible: Boolean
         get() = activeCategoryId != null || activeSourceUid != null || isCategoryReorderMode
 
+    /**
+     * Brings the selection and the order in step with [ids], the apps the list holds now. An order
+     * being dragged keeps what it has, with the apps that came meanwhile after it.
+     */
+    fun syncApps(ids: List<String>) {
+        val current = ids.toSet()
+        selectedPackages.retain { it in current }
+        if (selectedPackages.isEmpty) isMultiSelectMode = false
+
+        if (isReorderMode) {
+            scopedSourceOrder = scopedSourceOrder?.filter { it in current }
+            localOrder = localOrder.reconciledWith(ids)
+        } else {
+            localOrder = ids
+        }
+    }
+
     fun exitMultiSelect() {
         isMultiSelectMode = false
         selectedAppRequester = null
@@ -141,6 +158,25 @@ internal class HomeAppsSectionState(
         pickedGroupKey = groupKey
         toggleSelection(packageName, requester)
     }
+}
+
+/** This order narrowed to what [current] still holds, with what it does not know yet after it. */
+internal fun <T> List<T>.reconciledWith(current: List<T>): List<T> {
+    val known = current.toSet()
+    val kept = filter { it in known }
+    val keptSet = kept.toSet()
+    return kept + current.filter { it !in keptSet }
+}
+
+/**
+ * These groups in [order] by their [key], with the ones it does not name, or that have no key,
+ * after them as they came.
+ */
+internal fun <G, K : Any> List<G>.orderedBy(order: List<K>, key: (G) -> K?): List<G> {
+    val byKey = mapNotNull { group -> key(group)?.let { it to group } }.toMap()
+    val ordered = order.mapNotNull(byKey::get)
+    val orderedKeys = ordered.mapNotNullTo(mutableSetOf(), key)
+    return ordered + filter { group -> key(group).let { it == null || it !in orderedKeys } }
 }
 
 @Composable

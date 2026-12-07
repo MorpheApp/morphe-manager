@@ -145,6 +145,11 @@ class PatchBundleRepository(
             .map { BundleAppMetadata.buildFrom(it) }
             .stateIn(scope, SharingStarted.Eagerly, emptyMap())
 
+    /** How many patches the enabled sources hold, none while they are still loading. */
+    val availablePatchCount: StateFlow<Int> = bundleInfoFlow
+        .map { it.values.sumOf { bundle -> bundle.patches.size } }
+        .stateIn(scope, SharingStarted.Eagerly, 0)
+
     /** What the sources call each app, see [BundleAppMetadata.displayNames]. */
     val appDisplayNames: StateFlow<Map<String, String>> =
         combine(appMetadata, allAppMetadata, BundleAppMetadata::displayNames)

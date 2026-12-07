@@ -34,6 +34,8 @@ import app.morphe.manager.R
 import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.domain.installer.InstallerManager
+import app.morphe.manager.domain.links.AppLinksManager
+import app.morphe.manager.domain.links.AppLinksStatus
 import app.morphe.manager.domain.manager.PatchOptionsPreferencesManager
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.*
@@ -47,6 +49,7 @@ import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.otherBuildPat
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchNamesByUid
 import app.morphe.manager.patcher.patch.PatchLockState
 import app.morphe.manager.patcher.patch.PatchSourceRef
+import app.morphe.manager.patcher.patch.installerTypeFor
 import app.morphe.manager.patcher.worker.PatcherWorker
 import app.morphe.manager.service.ForegroundWork
 import app.morphe.manager.ui.model.*
@@ -102,6 +105,7 @@ class PatcherViewModel(
     private val patchOptionsPrefs: PatchOptionsPreferencesManager,
     private val originalApkRepository: OriginalApkRepository,
     private val installerManager: InstallerManager,
+    private val appLinksManager: AppLinksManager,
     private val foregroundWork: ForegroundWork,
     private val savedStateHandle: SavedStateHandle
 ) : ViewModel(), StepProgressProvider {
@@ -338,7 +342,7 @@ class PatcherViewModel(
      * nearly every run. The output is read rather than the input, which a temporary run has
      * deleted by now.
      */
-    suspend fun foreignFormFactor(): FormFactor? {
+    private suspend fun resolveForeignFormFactor(): FormFactor? {
         val device = pm.deviceFormFactor()
         val declared = patchBundleRepository.appMetadata.value[packageName]?.formFactors.orEmpty()
         if (declared.none { it.isForeignTo(device) }) return null
@@ -353,7 +357,7 @@ class PatcherViewModel(
      * finished app can name what it was built without instead of leaving the user to spot the
      * missing patch. One the user picked regardless of the install target is built in, so not named.
      */
-    suspend fun unavailablePatchNames(installerType: InstallerType): List<String> {
+    private suspend fun unavailablePatchNames(installerType: InstallerType): List<String> {
         // Kept once resolved, because the input a temporary APK was read from is gone by the time
         // the install target changes and the list is asked for again
         val architecture = apkArchitecture
@@ -372,7 +376,7 @@ class PatcherViewModel(
             .toList()
     }
 
-    suspend fun collectSelectedBundleMetadata(): List<PatchSourceRef> {
+    private suspend fun collectSelectedBundleMetadata(): List<PatchSourceRef> {
         val globalBundles = patchBundleRepository.bundleInfoFlow.first()
         val scopedBundles = scopedBundles()
         val sanitizedSelection = sanitizeSelection(appliedSelection, scopedBundles)
@@ -546,6 +550,39 @@ class PatcherViewModel(
                 savedStateHandle["patcher_worker_id"] = value
             }
         }
+
+    private val succeeded = _patcherSucceeded.filter { it == true }
+
+    /** The sources the app was patched from, named on the success screen. */
+    val patchSources: StateFlow<List<PatchSourceRef>> = succeeded
+        .map { collectSelectedBundleMetadata() }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** [resolveForeignFormFactor], read once the patched APK is there. */
+    val foreignFormFactor: StateFlow<FormFactor?> = succeeded
+        .map { resolveForeignFormFactor() }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /**
+     * [unavailablePatchNames] for the install the run builds for. Read while the screen is up
+     * rather than at the run's end, which a temporary input does not live to see.
+     */
+    val excludedPatches: StateFlow<List<String>> =
+        flow { emit(unavailablePatchNames(installerTypeFor(usingMountInstall))) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /**
+     * The web link selection of the app the run was installed as, null until [refreshAppLinks]
+     * reads it. Re-signing drops the verified links of the original publisher, so the finished
+     * app says where they open now.
+     */
+    var appLinksStatus by mutableStateOf<AppLinksStatus?>(null)
+        private set
+
+    /** Reads the link selection of [installedPackageName], which the system screen changes too. */
+    fun refreshAppLinks(installedPackageName: String) {
+        viewModelScope.launch { appLinksStatus = appLinksManager.getStatus(installedPackageName) }
+    }
 
     /** Patch sources collected during preflight, forwarded to the worker for logging. */
     private var patchSourcesForLog: List<PatchSourceRef> = emptyList()

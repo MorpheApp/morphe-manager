@@ -35,9 +35,21 @@ import app.morphe.manager.util.AOSP_INSTALLER_PACKAGE_LEGACY
 import app.morphe.manager.util.APK_MIMETYPE
 import app.morphe.manager.util.PLAY_STORE_INSTALLER_PACKAGE
 import app.morphe.manager.util.isSystemApp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import java.io.File
+import kotlin.time.Duration.Companion.seconds
 
 private const val TAG = "Morphe InstallerManager"
+
+private val POLL_INTERVAL = 1.5.seconds
 
 class InstallerManager(
     private val app: Application,
@@ -127,6 +139,32 @@ class InstallerManager(
     }
 
     fun getPreferredToken(): Token = parseToken(prefs.installerPrimary.getBlocking())
+
+    private val preferredToken: Flow<Token> =
+        prefs.installerPrimary.flow.map(::parseToken).distinctUntilChanged()
+
+    /** [listEntries] of the preferred installer, kept current as [polled] does. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val preferredEntries: Flow<List<Entry>> = preferredToken.flatMapLatest { token -> polled { listEntries(token) } }
+
+    /** [describeEntry] of the preferred installer, kept current as [polled] does. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val preferredEntry: Flow<Entry> = preferredToken.flatMapLatest { token -> polled { describeEntry(token) } }
+
+    /** [shizukuStatus], kept current as [polled] does. */
+    val shizukuStatusUpdates: Flow<SessionInstaller.ShizukuStatus> = polled(::shizukuStatus)
+
+    /**
+     * What [read] returns, read again every so often while collected, so an installer that came,
+     * went or changed its availability shows up on its own. Each read asks PackageManager or
+     * Shizuku, so it stays off the main thread, and one equal to the last is not emitted again.
+     */
+    private fun <T> polled(read: () -> T): Flow<T> = flow {
+        while (true) {
+            emit(read())
+            delay(POLL_INTERVAL)
+        }
+    }.distinctUntilChanged().flowOn(Dispatchers.IO)
 
     /** Whether apps are patched for root mount without asking first. */
     fun mountsByDefault(): Boolean =

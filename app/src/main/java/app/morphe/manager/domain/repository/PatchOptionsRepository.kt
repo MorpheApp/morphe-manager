@@ -18,6 +18,7 @@ import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.util.Options
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.serialization.json.*
 
 class PatchOptionsRepository(db: AppDatabase) {
     private val dao = db.optionDao()
@@ -117,6 +118,13 @@ class PatchOptionsRepository(db: AppDatabase) {
     }
 
     /**
+     * The values stored for [packageName] from [bundleUid] as a list of them reads, by patch and
+     * option, whether the source still declares them or not.
+     */
+    suspend fun getDisplayedOptions(packageName: String, bundleUid: Int): Map<String, Map<String, Any?>> =
+        exportOptionsForBundle(packageName, bundleUid).displayedOptionValues()
+
+    /**
      * Import raw option values for a specific package and bundle
      * Accepts JSON strings from export and stores them directly
      */
@@ -143,6 +151,27 @@ class PatchOptionsRepository(db: AppDatabase) {
     suspend fun getOptionsCountForBundle(packageName: String, bundleUid: Int): Int {
         return dao.getOptionsForBundle(packageName, bundleUid).size
     }
+}
+
+/** Raw option values, as [PatchOptionsRepository.exportOptionsForBundle] gives them, read for display. */
+internal fun Map<String, Map<String, String>>.displayedOptionValues(): Map<String, Map<String, Any?>> =
+    mapValues { (_, patchOptions) -> patchOptions.mapValues { (_, json) -> displayedOptionValue(json) } }
+
+// Read without the option's declaration, which a value outlives, so by what the JSON itself says
+private fun displayedOptionValue(jsonString: String): Any? = try {
+    when (val element = Json.parseToJsonElement(jsonString)) {
+        is JsonNull -> null
+        is JsonPrimitive -> element.displayedValue()
+        is JsonArray -> element.map { item -> (item as? JsonPrimitive)?.displayedValue() ?: item.toString() }
+        else -> jsonString
+    }
+} catch (_: Exception) {
+    jsonString
+}
+
+private fun JsonPrimitive.displayedValue(): Any = when {
+    isString -> content
+    else -> booleanOrNull ?: intOrNull ?: longOrNull ?: floatOrNull ?: doubleOrNull ?: content
 }
 
 /**

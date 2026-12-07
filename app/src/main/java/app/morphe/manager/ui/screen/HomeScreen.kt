@@ -20,11 +20,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
-import app.morphe.manager.data.room.apps.installed.trackingKey
 import app.morphe.manager.domain.batch.BatchTarget
 import app.morphe.manager.domain.manager.*
 import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.model.HomeAppStatus
+import app.morphe.manager.ui.model.batchTarget
 import app.morphe.manager.ui.model.navigation.Patcher
 import app.morphe.manager.ui.screen.home.*
 import app.morphe.manager.ui.screen.settings.SettingsPage
@@ -75,7 +75,6 @@ fun HomeScreen(
     val context = LocalContext.current
     val messages = koinInject<UserMessages>()
     val scope = rememberCoroutineScope()
-    val sourcesLoadingText = stringResource(R.string.home_sources_are_loading)
     val manualSortHint = stringResource(R.string.home_app_sort_manual_hint)
     val otherAppsText = stringResource(R.string.home_other_apps)
     val settingsLabel = stringResource(R.string.settings)
@@ -139,7 +138,6 @@ fun HomeScreen(
     }
 
     // Collect state flows
-    val availablePatches by homeViewModel.availablePatches.collectAsStateWithLifecycle(0)
     // Atomic home state - null means pipeline is still initializing (shimmer)
     val homeAppState by homeViewModel.apps.homeAppState.collectAsStateWithLifecycle()
     val homeAppItems = homeAppState?.visible ?: emptyList()
@@ -202,53 +200,13 @@ fun HomeScreen(
     )
 
     val startBatchReinstall: (List<HomeAppItem>) -> Unit = { items ->
-        val requests = items.mapNotNull { item ->
-            val installed = item.installedApp ?: return@mapNotNull null
-            val savedFile = item.savedApkFile ?: return@mapNotNull null
-            InstallQueueRequest(
-                file = savedFile,
-                appName = item.displayName,
-                originalPackageName = installed.originalPackageName,
-                installedApp = installed,
-                onPersistApp = { packageName, installType ->
-                    homeViewModel.persistReinstalledApp(installed, packageName, installType)
-                },
-                onInstalled = { packageName ->
-                    homeViewModel.apps.notifyAppStateChanged(packageName)
-                }
-            )
-        }
-        startInstallQueue(requests)
+        startInstallQueue(homeViewModel.reinstallRequests(items))
     }
 
-    // A card that stands for an install queues that install, so cloned copies are each
-    // rebuilt as themselves rather than collapsing into the app they came from
-    fun HomeAppItem.batchTarget() = BatchTarget(
-        packageName = packageName,
-        repatchedPackageName = installedApp?.trackingKey
-    )
+    val repatchableApps by homeViewModel.repatchableApps.collectAsStateWithLifecycle()
 
-    // Every app whose card offers a rebuild, a newer app version as much as newer patches: the
-    // queue fetches the newer APK itself where it may, and asks for one otherwise. Those already
-    // queued are left to the queue's own alert
-    val repatchableApps = remember(homeAppItems, savedBatchQueue) {
-        val queued = savedBatchQueue?.targets.orEmpty().mapTo(HashSet()) { it.id }
-        homeAppItems.filter { it.status.offersRebuild && it.batchTarget().id !in queued }
-    }
-
-    val batchInProgressText = stringResource(R.string.batch_patch_in_progress)
     val openBatchQueue: (List<BatchTarget>) -> Unit = { targets ->
-        when {
-            availablePatches <= 0 -> messages.show(sourcesLoadingText)
-            homeViewModel.android11BugActive -> homeViewModel.showAndroid11Dialog = true
-            targets.isEmpty() -> Unit
-            // A live queue keeps its own selection, so open it instead of swapping the apps
-            homeViewModel.batchPatchRunning -> {
-                messages.show(batchInProgressText)
-                onStartBatchPatch(targets)
-            }
-            else -> onStartBatchPatch(targets)
-        }
+        if (homeViewModel.canOpenBatchQueue(targets)) onStartBatchPatch(targets)
     }
     val startBatchPatch: (List<HomeAppItem>) -> Unit = { items ->
         openBatchQueue(items.map { it.batchTarget() })
@@ -427,17 +385,7 @@ fun HomeScreen(
                         showMoreAppsCard = showMoreAppsCard
                     ),
                     appActions = HomeAppActions(
-                        onAppClick = { item ->
-                            homeViewModel.handleAppClick(
-                                packageName = item.packageName,
-                                availablePatches = availablePatches,
-                                android11BugActive = homeViewModel.android11BugActive,
-                                installedApp = item.installedApp
-                            )
-                            item.installedApp?.let {
-                                homeViewModel.patchFlow.openInstalledAppInfo(it.currentPackageName)
-                            }
-                        },
+                        onAppClick = homeViewModel::handleAppClick,
                         onUpdateApp = { item -> item.installedApp?.let(homeViewModel.patchFlow::repatch) },
                         onHideApp = { packageName -> homeViewModel.apps.hideApp(packageName) },
                         onHideMultiple = { packageNames -> packageNames.forEach { homeViewModel.apps.hideApp(it) } },
@@ -492,13 +440,7 @@ fun HomeScreen(
                         }
                     ),
                     chromeActions = HomeChromeActions(
-                        onOtherAppsClick = {
-                            if (availablePatches <= 0) {
-                                messages.show(sourcesLoadingText)
-                            } else {
-                                homeViewModel.patchFlow.startOtherAppsFlow(otherAppsText)
-                            }
-                        },
+                        onOtherAppsClick = { homeViewModel.startOtherAppsFlow(otherAppsText) },
                         onOpenSources = { openPage(MainPage.SOURCES) },
                         onRefreshGreeting = onRefresh,
                         onHideMoreAppsCard = { scope.launch { prefs.showMoreAppsCard.update(false) } }

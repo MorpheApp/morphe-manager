@@ -304,6 +304,10 @@ class HomeApps(
         installedAppRepository.savedPatchedApkChanges.collect(::refreshPackages)
     }
 
+    private fun observeAppStateChanges() = scope.launch {
+        installedAppRepository.appStateChanges.collect(::notifyAppStateChanged)
+    }
+
     /** A mount swaps the APK behind a package without a broadcast, so it joins the package changes. */
     private fun observeMountChanges() = scope.launch {
         rootInstaller.mountChanges.collect { packageName ->
@@ -887,6 +891,7 @@ class HomeApps(
         )
         observePackageChanges()
         observeSavedPatchedApkChanges()
+        observeAppStateChanges()
         observeMountChanges()
         observeTrackedApps()
         observeInstalledAppUpdates()

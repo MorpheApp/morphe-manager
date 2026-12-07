@@ -98,6 +98,19 @@ class InstalledAppRepository(
     /** Package names whose retained patched APK evidence changed without changing its record. */
     val savedPatchedApkChanges = _savedPatchedApkChanges.asSharedFlow()
 
+    private val _appStateChanges = MutableSharedFlow<String>(extraBufferCapacity = 16)
+
+    /**
+     * Packages whose install changed on the device in a way no record shows, so what is known
+     * about them is stale, see [notifyAppStateChanged].
+     */
+    val appStateChanges = _appStateChanges.asSharedFlow()
+
+    /** Reports [packageName] installed, removed or replaced by something that changed no record. */
+    fun notifyAppStateChanged(packageName: String) {
+        _appStateChanges.tryEmit(packageName)
+    }
+
     fun getAll() = dao.getAll().distinctUntilChanged()
 
     suspend fun get(packageName: String) = dao.get(packageName)
