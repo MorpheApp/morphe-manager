@@ -1417,6 +1417,10 @@ morphe_header_custom_dark.png
     <string name="contributors_all_time">მთელი პერიოდი</string>
     <string name="contributors_6_months">6 თვე</string>
     <string name="contributors_3_months">3 თვე</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">GitHub-ის პროფილის გვერდი</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">მოძებნეთ მათი კომიტები GitHub-ზე</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">მხარდამჭერები</string>
     <string name="supporters_description">მხარდამჭერები Open Collective-ზე</string>

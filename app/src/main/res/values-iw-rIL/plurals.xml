@@ -6,6 +6,12 @@
         <item quantity="two">%s משתמשים</item>
         <item quantity="other">%s משתמשים</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s קומיט</item>
+        <item quantity="two">+%s קומיטים</item>
+        <item quantity="other">+%s קומיטים</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">תיקון אחד</item>
         <item quantity="two">שני תיקונים</item>
@@ -157,6 +163,11 @@
         <item quantity="one">דילוג על %s אפליקציה</item>
         <item quantity="two">דילוג על %s אפליקציות</item>
         <item quantity="other">דילוג על %s אפליקציות</item>
+    </plurals>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">יובא, למעט הבחירות של מקור %s שלא נוסף במכשיר זה</item>
+        <item quantity="two">יובאו, למעט הבחירות של %s מקורות שלא נוספו במכשיר זה</item>
+        <item quantity="other">יובא, למעט הבחירות של %s מקורות שלא נוספו במכשיר זה</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">מקור אחד הותקן</item>

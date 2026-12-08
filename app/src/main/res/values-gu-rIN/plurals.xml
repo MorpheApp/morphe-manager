@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Under the title of the contributors, how many are listed for the period picked -->
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <!-- How many files and folders a folder holds, under its name in the file picker -->
     <!-- Button that confirms the files checked in the file picker -->

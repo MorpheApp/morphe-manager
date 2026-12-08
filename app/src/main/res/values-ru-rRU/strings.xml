@@ -1417,6 +1417,10 @@ morphe_header_custom_dark.png
     <string name="contributors_all_time">За все время</string>
     <string name="contributors_6_months">6 месяцев</string>
     <string name="contributors_3_months">3 месяца</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">Профиль GitHub</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Поиск их коммитов на GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Спонсоры</string>
     <string name="supporters_description">Спонсоры на Open Collective</string>

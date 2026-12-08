@@ -1421,6 +1421,10 @@ morphe_adaptive_monochrome_custom.xml
     <string name="contributors_all_time">كل الوقت</string>
     <string name="contributors_6_months">6 أشهر</string>
     <string name="contributors_3_months">3 أشهر</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">ملف GitHub الشخصي</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">البحث عن التزاماتهم على GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">الداعمون</string>
     <string name="supporters_description">الداعمون على Open Collective</string>

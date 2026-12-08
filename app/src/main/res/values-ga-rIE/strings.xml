@@ -1415,6 +1415,10 @@ Sonraí: %2$s"</string>
     <string name="contributors_all_time">Gach am</string>
     <string name="contributors_6_months">6 mhí</string>
     <string name="contributors_3_months">3 mhí</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">Próifíl GitHub一项</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Cuardaigh a ngcomití ar GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Tacadóirí</string>
     <string name="supporters_description">Tacaitheoirí ar Open Collective</string>

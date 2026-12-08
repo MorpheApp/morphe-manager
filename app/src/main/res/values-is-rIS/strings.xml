@@ -1416,6 +1416,10 @@ Nánari upplýsingar: %2$s"</string>
     <string name="contributors_all_time">Alltaf</string>
     <string name="contributors_6_months">6 mánuðir</string>
     <string name="contributors_3_months">3 mánuðir</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">GitHub-prófíll</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Leita að commits þeirra á GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Stuðningsmenn</string>
     <string name="supporters_description">Stuðningsmenn á Open Collective</string>

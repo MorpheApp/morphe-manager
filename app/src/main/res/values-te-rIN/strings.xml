@@ -199,6 +199,8 @@
     <!-- Settings - System Tab - About Section -->
     <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The patched apps say "Patches" in the same place -->
     <!-- Periods the contributors are listed for, picked from a menu in the header -->
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
     <!-- People who donate to Morphe -->
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <!-- Easter egg offered after seven taps on the version in the About dialog -->

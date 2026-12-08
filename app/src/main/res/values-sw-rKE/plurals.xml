@@ -5,6 +5,11 @@
         <item quantity="one">mtumiaji %s</item>
         <item quantity="other">watumiaji %s</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s commit</item>
+        <item quantity="other">+%s commits</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">patch %s</item>
         <item quantity="other">patch %s</item>

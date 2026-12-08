@@ -5,6 +5,11 @@
         <item quantity="one">%s জন ব্যবহারকারী</item>
         <item quantity="other">%s জন ব্যবহারকারী</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s কমিট</item>
+        <item quantity="other">+%s কমিট</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s টি প্যাচ</item>
         <item quantity="other">%s টি প্যাচ</item>

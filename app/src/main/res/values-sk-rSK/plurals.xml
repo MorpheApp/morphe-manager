@@ -7,6 +7,13 @@
         <item quantity="many">%s používateľov</item>
         <item quantity="other">%s používateľov</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s commit</item>
+        <item quantity="few">+%s commity</item>
+        <item quantity="many">+%s commitu</item>
+        <item quantity="other">+%s commitov</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s záplata</item>
         <item quantity="few">%s záplaty</item>

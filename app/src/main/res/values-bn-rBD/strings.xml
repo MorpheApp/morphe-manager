@@ -1417,6 +1417,10 @@ morphe_header_custom_dark.png
     <string name="contributors_all_time">সর্বকালীন</string>
     <string name="contributors_6_months">৬ মাস</string>
     <string name="contributors_3_months">৩ মাস</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">GitHub প্রোফাইল</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">GitHub-এ তাদের কমিটগুলি খুঁজুন</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">সমর্থক</string>
     <string name="supporters_description">Open Collective-এ ব্যাককাররা</string>

@@ -5,6 +5,11 @@
         <item quantity="one">%s کاربر</item>
         <item quantity="other">%s کاربر</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s کامیت</item>
+        <item quantity="other">+%s کامیت</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s وصله</item>
         <item quantity="other">%s پچ</item>
