@@ -132,10 +132,6 @@
         <item quantity="one">Importat, excepte per a les seleccions d\'%s font no afegida a aquest dispositiu</item>
         <item quantity="other">Importat, excepte per a les seleccions de %s fonts no afegides a aquest dispositiu</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">S\'ha eliminat %s patch obsolet de la selecció desada</item>
-        <item quantity="other">S\'han eliminat %s patches obsolets de la selecció desada</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s font instal·lada</item>
         <item quantity="other">%s fonts instal·lades</item>

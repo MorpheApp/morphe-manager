@@ -132,10 +132,6 @@
         <item quantity="one">በዚህ መሳሪያ ላይ ካልተጨመሩት የ%s ምንጭ ምርጫዎች ውጭ ተካተተ</item>
         <item quantity="other">በዚህ መሳሪያ ላይ ካልተጨመሩት የ%s ምንጮች ምርጫዎች ውጭ ተካተተ</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">%s ጊዜ ያለፈበት ፓች ከተቀመጠው ምርጫ ውስጥ ተሰርዟል</item>
-        <item quantity="other">%s ጊዜ ያለፈባቸው ፓቾች ከተቀመጠው ምርጫ ውስጥ ተሰርዘዋል</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s ምንጭ ተጭኗል</item>
         <item quantity="other">%s ምንጮች ተጭነዋል</item>

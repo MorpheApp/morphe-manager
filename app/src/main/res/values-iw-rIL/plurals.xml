@@ -158,11 +158,6 @@
         <item quantity="two">דילוג על %s אפליקציות</item>
         <item quantity="other">דילוג על %s אפליקציות</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">הוסר תיקון מיושן אחד מהמבחר השמור</item>
-        <item quantity="two">הוסרו שני תיקונים מיושנים מהמבחר השמור</item>
-        <item quantity="other">הוסרו %s תיקונים מיושנים מהמבחר השמור</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">מקור אחד הותקן</item>
         <item quantity="two">שני מקורות הותקנו</item>

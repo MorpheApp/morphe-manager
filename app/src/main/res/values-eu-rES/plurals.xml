@@ -132,10 +132,6 @@
         <item quantity="one">Importatu egin da, gailu honetan gehitu gabeko %s iturriko aukerak izanik</item>
         <item quantity="other">Importatu egin da, gailu honetan gehitu gabeko %s iturrien aukerak izanik</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">%s patch zaharkatu kenduta 保存 gabeko hautaketik</item>
-        <item quantity="other">%s patch zaharkatu kenduta保存 gabeko hautaketik</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s iturri instalatuta</item>
         <item quantity="other">%s iturri instalatuta</item>

@@ -1009,23 +1009,27 @@ Ama-patch awathintikile: vumela ama-patch angaphambi kokukhishwa kuthumele wonke
     <string name="settings_advanced_expert_mode_dialog_message">Imodi yengcweti inikeza ukulawula okuningi ngokuthi izipathi zinikezwa kanjani, kodwa ukulungisa kabi izilungiselelo emodini yengcweti kungaholela ekutheni uhlelo lokusebenza lungasebenzi</string>
     <string name="settings_advanced_strip_unused_libs">Hlobisa ukuze kuhambisane ne-architecture yedivayisi</string>
     <string name="settings_advanced_strip_unused_libs_description">Isusa ama-native libraries angasetshenziswa nama-APK splits kuma-apps avelewe kanye nama-originals agcinwe</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Ama-Access tokens</string>
     <string name="settings_advanced_github_pat_summary">Kuvula imithombo ye-pull request kanye nama-repository ayimfihli</string>
     <string name="settings_advanced_github_pat_description">Kwemithombo ye-pull request, ama-repository ayimfihli, kanye nomkhawulo we-GitHub ophakeme</string>
+    <string name="settings_advanced_gitlab_pat_description">Kwamathambo ezimithombo eziku-private GitLab repositories</string>
     <string name="settings_advanced_github_pat_configured">I-Token isilungiswe</string>
-    <string name="settings_advanced_github_pat_create">Dala i-token ku-GitHub</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">Ivula i-GitHub kanti i-scope u-%s isele ikhethwe</string>
-    <string name="settings_advanced_github_pat_checking">Kuhlolwa ku-GitHub…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">Ungene ku-GitHub njenge-%s</string>
-    <string name="settings_advanced_github_pat_rejected">I-GitHub yiyenqabe le token. Kungenzeka ukuthi iphelelwe yisikhathi noma ihoxisiwe</string>
-    <string name="settings_advanced_github_pat_unreachable">Akukwazanga ukufinyelela ku-GitHub ukuze kuhlolwe le token</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">Dala i-token ku %s</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">Ivula i-%1$s kanti i-%2$s scope isikhethwe sengathi</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">Kuhlolwa nge-%s…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">Ungene ku-%1$s njenge-%2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">I-%s yiyenqabe le token. Kungenzeka ukuthi iphelelwe yisikhathi noma ihoxisiwe</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">Kukwazi ukufinyelela ku-%s ukuze kuhlolwe lolu token</string>
     <string name="settings_advanced_github_pat_export_include_label">Faka ekuthumeleni izilungiselelo</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Yenge le PAT kuzilungiselelo zeMorphe ezithunyelwe</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">Ungayabelani i-PAT yakho. Uma uyifaka ekukhipheni izilungiselelo, gcina lolo fayela lube yimfihlo ngoba lunethokeni</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Yengeza ama-token akho kuzilungiselelo ze-Morphe ezithunyelwe ngaphandle</string>
+    <string name="settings_advanced_access_token_export_warning">Ungabelani ama-token akho. Uma uwafaka ekuthunyelweni kwezilungiselelo, gcina lelo fayila lifihleleka ngoba aqhamuka khona</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Izinketho ze-patch</string>
     <string name="settings_advanced_patch_options_restart_message">ukuze kuthathe umthelela</string>

@@ -163,11 +163,6 @@
         <item quantity="few">Importat, cu excepția selecțiilor din %s surse neadăugate pe acest dispozitiv</item>
         <item quantity="other">Importat, cu excepția selecțiilor din %s surse neadăugate pe acest dispozitiv</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">A fost eliminat %s patch vechi din selecție salvată</item>
-        <item quantity="few">Eliminat %s patch-uri vechi din selecție salvată</item>
-        <item quantity="other">Au fost eliminate %s de patch-uri vechi din selecție salvată</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s sursă instalată</item>
         <item quantity="few">%s surse instalate</item>

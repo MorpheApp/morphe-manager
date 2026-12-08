@@ -132,10 +132,6 @@
         <item quantity="one">Importeret, undtagen markeringer fra %s kilde, der ikke er tilføjet på denne enhed</item>
         <item quantity="other">Importeret, undtagen markeringer fra %s kilder, der ikke er tilføjet på denne enhed</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Fjernet %s forældet patch fra gemt udvalg</item>
-        <item quantity="other">Fjernet %s forældede patches fra gemt udvalg</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s kilde installeret</item>
         <item quantity="other">%s kilder installeret</item>

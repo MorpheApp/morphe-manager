@@ -1009,23 +1009,27 @@ Quraşdırma ləğvi bütün tətbiq məlumatını qalıcı siləcək"</string>
     <string name="settings_advanced_expert_mode_dialog_message">Mütəxəssis rejimi yamaqların necə tətbiq olunduğuna daha çox nəzarət verir, lakin mütəxəssis rejimindəki tənzimləmələri səhv qurma tətbiqi funksional pozuntuya sala bilər</string>
     <string name="settings_advanced_strip_unused_libs">Cihaz quruluşu üçün optimallaşdır</string>
     <string name="settings_advanced_strip_unused_libs_description">İstifadə olunmamış yerli kitabxanaları və APK bölümlərini yamaqlanmış tətbiqlərdən və saxlanılan orijinallardan silir</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Giriş tokenləri</string>
     <string name="settings_advanced_github_pat_summary">Pull request mənbələrini və şəxsi depoları kiliddən açır</string>
     <string name="settings_advanced_github_pat_description">Pull request mənbələri, şəxsi depolar və daha yüksək GitHub sürət limiti üçün</string>
+    <string name="settings_advanced_gitlab_pat_description">Özəl GitLab repozitoriyalarındakı mənbələr üçün</string>
     <string name="settings_advanced_github_pat_configured">Token quruldu</string>
-    <string name="settings_advanced_github_pat_create">GitHub-da token yarat</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">​%s əhatə dairəsi artıq seçilmiş halda GitHub-ı açır</string>
-    <string name="settings_advanced_github_pat_checking">GitHub ilə yoxlanılır…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">GitHub-a %s olaraq daxil olunub</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub bu tokeni rədd etdi. Onun vaxtı bitmiş və ya ləğv edilmiş ola bilər</string>
-    <string name="settings_advanced_github_pat_unreachable">Bu tokeni yoxlamaq üçün GitHub-a qoşulmaq olmadı</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">%s-də token yarat</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">%2$s əhatə dairəsi artıq seçilmiş halda %1$s-i açır</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">%s ilə yoxlanılır…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">%1$s-ə %2$s olaraq daxil olunub</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s bu tokeni rədd etdi. Onun vaxtı bitmiş və ya ləğv edilmiş ola bilər</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">Bu tokeni yoxlamaq üçün %s-ə qoşulmaq olmadı</string>
     <string name="settings_advanced_github_pat_export_include_label">Tənzimləmələr ixracında yerləşdir</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Bu PAT-ı ixrac edilən Morphe tənzimləmələrinə əlavə edir</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">PAT-ınızı paylaşmayın. Bunu tənzimləmələr ixracına daxil etsəniz, o faylı gizli saxlayın, çünki onun token-i var</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Tokenlərinizi ixrac edilən Morphe tənzimləmələrinə əlavə edir</string>
+    <string name="settings_advanced_access_token_export_warning">Tokenlarınızı paylaşmayın. Əgər onları tənzimləmələr ixracına daxil etsəniz, həmin faylı gizli saxlayın, çünki orada tokenlar mövcuddur</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Yamaq seçimləri</string>
     <string name="settings_advanced_patch_options_restart_message">Yamaq seçimlərini dəyişdirmə təsir etmək üçün tətbiqi təkrar yamaqlamağa ehtiyac duyur</string>

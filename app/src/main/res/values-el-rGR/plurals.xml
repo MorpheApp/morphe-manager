@@ -132,10 +132,6 @@
         <item quantity="one">Έγινε εισαγωγή, εκτός από τις επιλογές %s πηγής που δεν προστέθηκαν σε αυτήν τη συσκευή</item>
         <item quantity="other">Έγινε εισαγωγή, εκτός από τις επιλογές %s πηγών που δεν προστέθηκαν σε αυτήν τη συσκευή</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Αφαιρέθηκε %s παρωχημένη τροποποίηση από την αποθηκευμένη επιλογή</item>
-        <item quantity="other">Αφαιρέθηκαν %s παρωχημένες τροποποιήσεις από την αποθηκευμένη επιλογή</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s εγκατεστημένη πηγή</item>
         <item quantity="other">%s εγκατεστημένες πηγές</item>

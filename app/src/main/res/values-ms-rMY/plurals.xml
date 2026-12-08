@@ -101,9 +101,6 @@
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="other">Diimport, kecuali bagi pilihan %s sumber yang tidak ditambah pada peranti ini</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="other">Keluarkan %s tampalan lapuk daripada pilihan yang disimpan</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="other">%s sumber dipasang</item>
     </plurals>

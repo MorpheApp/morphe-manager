@@ -132,10 +132,6 @@
         <item quantity="one">Importeeritud, välja arvatud %s allika valikud, mida sellele seadmele ei lisatud</item>
         <item quantity="other">Importeeritud, välja arvatud %s allikate valikud, mida sellele seadmele ei lisatud</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Eemaldati %s aegunud paik salvestatud valikust</item>
-        <item quantity="other">Eemaldati %s aegunud paika salvestatud valikust</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s allikas installitud</item>
         <item quantity="other">%s allikast installitud</item>

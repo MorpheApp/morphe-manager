@@ -77,7 +77,7 @@
     <string name="list_sort_name_desc">名称 (Z–A)</string>
     <string name="home_app_filter_all">全部</string>
     <string name="home_app_filter_not_patched">尚未修补</string>
-    <string name="home_app_filter_installed_not_patched">已安装，未补丁</string>
+    <string name="home_app_filter_installed_not_patched">已安装，尚未修补</string>
     <string name="home_app_filter_clones">克隆应用</string>
     <string name="home_app_grouping_none">无</string>
     <string name="home_app_sort_manual_hint">长按应用，然后点击重新排序按钮</string>
@@ -107,7 +107,7 @@
     <string name="home_category_delete_title">删除 %s？</string>
     <!-- %s is the name of the category the apps fall back to -->
     <string name="home_category_delete_moves_apps">其应用将移回 &lt;b&gt;%s&lt;/b&gt;</string>
-    <string name="home_category_actions_unavailable">此分类不可用操作</string>
+    <string name="home_category_actions_unavailable">此分类暂无可用操作</string>
     <!-- Home Screen - Home Greetings -->
     <string name="home_greeting_1">您想要修补哪个应用程序？</string>
     <!-- Humorous hype message with light nostalgia -->
@@ -121,7 +121,7 @@
     <!-- Friendly, slightly mischievous joke about controlling app behavior -->
     <string name="home_greeting_6">让你的应用程序更安分一点</string>
     <!-- Whimsical forecast-style joke, not meant literally -->
-    <string name="home_greeting_7" formatted="false">今天的预报:100%的修补几率</string>
+    <string name="home_greeting_7" formatted="false">今天的预报: 要打补丁的概率是100% </string>
     <!-- From mediocrity to amazing -->
     <string name="home_greeting_8">准备把平庸变成出众吗？</string>
     <!-- Playful exaggeration, making patching feel heroic -->
@@ -178,7 +178,7 @@
     <string name="sources_sort_last_updated">上次更新</string>
     <string name="sources_sort_enabled_first">已启用优先</string>
     <string name="sources_patches_source_disabled_hint">此源已禁用。其补丁仅列出供参考，不会被应用。</string>
-    <string name="sources_management_open_in_browser">在浏览器中打开链接</string>
+    <string name="sources_management_open_in_browser">在浏览器中打开</string>
     <string name="sources_management_report_issue">报告问题</string>
     <string name="sources_management_export_patches">导出补丁文件</string>
     <string name="sources_management_export_patches_success">补丁文件已保存</string>
@@ -273,7 +273,7 @@
     <!-- Home Screen - Dialog 1: APK Availability -->
     <string name="home_apk_availability_title">需要帮助查找 APK 吗？</string>
     <string name="home_apk_availability_dialog_simple">要修补&lt;b&gt;%s&lt;/b&gt;，需要未修补的 APK 版本：</string>
-    <string name="home_apk_availability_dialog_expert">补丁&lt;b&gt;%s&lt;/b&gt;需要未补丁的APK版本</string>
+    <string name="home_apk_availability_dialog_expert">要修补&lt;b&gt;%s&lt;/b&gt;，你需要未修补的 APK 版本：</string>
     <string name="home_apk_availability_recommended_label">推荐</string>
     <string name="home_apk_availability_unpatched_label">未修补</string>
     <string name="home_apk_availability_incompatible_label">不兼容</string>
@@ -398,7 +398,7 @@
     <string name="home_split_apk_warning_message">"此文件是 APK 捆绑包
 (&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;).
 
-为了获得最佳结果，此应用建议补丁 &lt;b&gt;完整 APK&lt;/b&gt;"</string>
+为获得最佳结果，此应用建议在 &lt;b&gt;完整 APK&lt;/b&gt; 上进行修补"</string>
     <string name="home_split_apk_warning_pick_another">选择另一个 APK</string>
     <string name="home_dialog_unsupported_version_experimental_label">实验性</string>
     <string name="home_dialog_unsupported_version_experimental_description">此版本具有实验性支持，可能不稳定或不完整</string>
@@ -561,7 +561,7 @@
     <string name="home_app_info_delete_item_database">数据库条目</string>
     <string name="home_app_info_delete_item_patched_apk">修补后的 APK 文件</string>
     <string name="home_app_info_delete_item_original_apk">原始 APK 文件</string>
-    <string name="home_app_info_delete_preservation_note">您的修补选择和选项将保留以进行将来修补</string>
+    <string name="home_app_info_delete_preservation_note">您的修补选择和选项将会保留以在日后修补时使用</string>
     <string name="home_app_info_patches_name_default">补丁</string>
     <string name="home_app_info_patches_name_fallback">未命名</string>
     <string name="home_app_info_patches_source_removed">已删除补丁源</string>
@@ -578,7 +578,7 @@
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play商店安装</string>
     <string name="home_app_info_patch_update_available">有可用的补丁更新</string>
     <string name="home_app_info_patch_update_available_description">该版本有更新的修补程序。请再次修补以获取最新的修复</string>
-    <string name="home_app_info_app_update_available">应用更新可用</string>
+    <string name="home_app_info_app_update_available">应用有可用更新</string>
     <string name="home_app_info_app_update_available_description">修补源支持该应用的更新版本。请再次修补以进行升级</string>
     <string name="home_app_info_newest_supported_version">最新支持的版本</string>
     <string name="home_app_info_version_move">已安装 %1$s，最新支持的版本为 %2$s</string>
@@ -619,7 +619,7 @@
     <string name="root_pre_patch_installer_description">您的设备已获取 root 权限。请选择是否为此应用应用 root 挂载补丁或标准安装</string>
     <string name="root_pre_patch_installer_mount_title">Root 挂载模式</string>
     <string name="root_pre_patch_installer_mount_description">针对 root 挂载的补丁，然后将 APK 覆盖到匹配的库存应用上。无需 GmsCore</string>
-    <string name="root_mount_module_unmount_warning">如果在 KernelSU 中启用了「默认卸载模块」，请在 KernelSU &gt; 超级用户 &gt; 对应的挂载应用 &gt; 配置文件 &gt; 自定义，並关闭「卸载模块」。 否则，即使在 Morphe 中显示为已挂载，挂载的已修补 APK 也可能无效</string>
+    <string name="root_mount_module_unmount_warning">如果在 KernelSU 中启用了「默认卸载模块」，请在 KernelSU &gt; 超级用户 &gt; 对应的挂载应用 &gt; 配置文件 &gt; 自定义，并关闭「卸载模块」。 否则，即使在 Morphe 中显示为已挂载，挂载的已修补 APK 也可能无效</string>
     <string name="root_pre_patch_installer_standard_title">标准安装模式</string>
     <string name="root_pre_patch_installer_standard_description">将补丁作为带有 GmsCore 支持的普通 APK 安装。应用补丁后将使用您的安装程序设置。</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
@@ -1009,23 +1009,27 @@
     <string name="settings_advanced_expert_mode_dialog_message">专家模式提供了更多控制如何应用补丁的选项，但如果错误配置专家模式设置，可能会导致应用程序无法使用</string>
     <string name="settings_advanced_strip_unused_libs">为设备架构优化</string>
     <string name="settings_advanced_strip_unused_libs_description">从已补丁的应用和保存的原版应用中移除未使用的原生库和 APK 分片</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">访问令牌</string>
     <string name="settings_advanced_github_pat_summary">解锁拉取请求源和私有仓库</string>
     <string name="settings_advanced_github_pat_description">用于拉取请求源、私有仓库以及更高的 GitHub 速率限制</string>
+    <string name="settings_advanced_gitlab_pat_description">用于私有 GitLab 仓库中的源</string>
     <string name="settings_advanced_github_pat_configured">已配置令牌</string>
-    <string name="settings_advanced_github_pat_create">在 GitHub 上创建令牌</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">以已选定的 %s 作用域打开 GitHub</string>
-    <string name="settings_advanced_github_pat_checking">正在与 GitHub 检查……</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">已以 %s 身份登录 GitHub</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub 拒绝此令牌。它可能已过期或已被撤销</string>
-    <string name="settings_advanced_github_pat_unreachable">无法联系 GitHub 以检查此令牌</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">在 %s 上创建令牌</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">打开 %1$s 并已预选 %2$s 范围</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">正在通过 %s 检查……</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">已以 %2$s 身份登录 %1$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s 拒绝了此令牌。它可能已过期或被撤销</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">无法连接到 %s 以检查此令牌</string>
     <string name="settings_advanced_github_pat_export_include_label">包含在设置导出中</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">在导出 Morphe 设置时也导出令牌</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">请勿共享您的 PAT。如果您在设置导出中包含它，请将该文件保持为私有，因为它包含令牌</string>
+    <string name="settings_advanced_access_token_export_include_supporting">在导出 Morphe 设置时也导出令牌</string>
+    <string name="settings_advanced_access_token_export_warning">请勿分享您的令牌。如果您在导出设置时包含了令牌，请对该文件进行私密处理，因为其中包含令牌信息</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">补丁选项</string>
     <string name="settings_advanced_patch_options_restart_message">更改补丁选项需要重新修补应用以生效</string>
@@ -1279,7 +1283,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_apks_delete_selected_confirm">这将永久删除选中的 APK 文件</string>
     <string name="settings_system_apks_deleted_all">APK 已删除</string>
     <string name="settings_system_apks_delete_failed">一些 APK 安装包无法被删除</string>
-    <string name="settings_system_apks_export_zip_success">选择的  APK 已导出</string>
+    <string name="settings_system_apks_export_zip_success">选择的 APK 已导出</string>
     <string name="settings_system_apks_export_zip_failed">导出选定的 APK 失败</string>
     <!-- Settings - System Tab - Storage Management screen -->
     <string name="settings_system_storage_management_title">存储管理</string>

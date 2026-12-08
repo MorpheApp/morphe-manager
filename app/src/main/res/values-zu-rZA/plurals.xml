@@ -132,10 +132,6 @@
         <item quantity="one">Kungeniwe, ngaphandle kwezikhetho ze %s source ezingazange zengezwe kuleli device</item>
         <item quantity="other">Kungeniwe, ngaphandle kwezikhetho ze %s sources ezingazange zengezwe kuleli device</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Kususwe i-%s patch endala ekhethweni esigcinwe</item>
-        <item quantity="other">Kususwe ama-patch engu-%s adala ekhethweni esigcinwe</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">u-%s source ufakwe</item>
         <item quantity="other">izinkomba ezingu-%s ezifakwe</item>

@@ -1009,23 +1009,27 @@ Patches worden niet beïnvloed: schakel pre-release-patches in voor elke bron in
     <string name="settings_advanced_expert_mode_dialog_message">De expertmodus biedt meer controle over hoe patches worden toegepast, maar een verkeerde configuratie in de expertmodus kan ertoe leiden dat de app niet meer werkt</string>
     <string name="settings_advanced_strip_unused_libs">Optimaliseer voor apparaatarchitectuur</string>
     <string name="settings_advanced_strip_unused_libs_description">Verwijdert ongebruikte native bibliotheken en APK-splits van gepatchte apps en opgeslagen originelen</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Toegangstokens</string>
     <string name="settings_advanced_github_pat_summary">Ontgrendelt pull request-bronnen en privérepositories</string>
     <string name="settings_advanced_github_pat_description">Voor pull request-bronnen, privérepositories en een hogere GitHub-limiet</string>
+    <string name="settings_advanced_gitlab_pat_description">Voor bronnen in private GitLab-repositories</string>
     <string name="settings_advanced_github_pat_configured">Token geconfigureerd</string>
-    <string name="settings_advanced_github_pat_create">Maak een token aan op GitHub</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">Opent GitHub met het bereik %s al geselecteerd</string>
-    <string name="settings_advanced_github_pat_checking">Controleren met GitHub…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">Ingelogd bij GitHub als %s</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub heeft dit token afgewezen. Het kan verlopen of ingetrokken zijn</string>
-    <string name="settings_advanced_github_pat_unreachable">Kon geen verbinding maken met GitHub om dit token te controleren</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">Maak een token aan op %s</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">Opent %1$s met het bereik %2$s al geselecteerd</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">Controleren via %s…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">Ingelogd bij %1$s als %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s heeft dit token geweigerd. Het is mogelijk verlopen of ingetrokken</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">%s kon niet worden bereikt om deze token te controleren</string>
     <string name="settings_advanced_github_pat_export_include_label">Opnemen in instellingen exporteren</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Voegt deze PAT toe aan de geëxporteerde Morphe-instellingen</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">Deel uw PAT niet. Als u deze in een exportbestand met instellingen opneemt, houd dat bestand dan privé, omdat het de token bevat</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Voegt uw tokens toe aan geëxporteerde Morphe-instellingen</string>
+    <string name="settings_advanced_access_token_export_warning">Deel uw tokens niet. Als u ze opneemt in een export van instellingen, houd dat bestand dan privé omdat het ze bevat</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Patchopties</string>
     <string name="settings_advanced_patch_options_restart_message">Het wijzigen van patchopties vereist dat de app opnieuw wordt gepatcht om de wijzigingen door te voeren</string>

@@ -15,9 +15,9 @@
     </plurals>
     <plurals name="universal_patch_count">
         <item quantity="one">%s універсальний патч</item>
-        <item quantity="few">%s універсальних патчі</item>
+        <item quantity="few">%s універсальні патчі</item>
         <item quantity="many">%s універсальних патчів</item>
-        <item quantity="other">%s універсальних патчів</item>
+        <item quantity="other">%s універсального патча</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -193,12 +193,6 @@
         <item quantity="few">Імпортовано, крім вибору для %s джерел, які не додано на цьому пристрої</item>
         <item quantity="many">Імпортовано, крім вибору для %s джерел, які не додано на цьому пристрої</item>
         <item quantity="other">Імпортовано, крім вибору для %s джерела, що не додано на цьому пристрої</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Видалено %s застарілий патч зі збереженого вибору</item>
-        <item quantity="few">Видалено %s застарілі патчі зі збереженого вибору</item>
-        <item quantity="many">Видалено %s застарілих патчів зі збереженого вибору</item>
-        <item quantity="other">Видалено %s застарілого патча зі збереженого вибору</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s джерело встановлено</item>

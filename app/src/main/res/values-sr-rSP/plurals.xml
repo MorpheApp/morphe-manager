@@ -163,11 +163,6 @@
         <item quantity="few">Увезено, осим избора из %s извора који нису додати на овај уређај</item>
         <item quantity="other">Увезено, осим избора из %s извора који нису додати на овај уређај</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Уклао %s стари пакет из селекције сачуваног</item>
-        <item quantity="few">Уклао %s стари пакета из селекције сачуваног</item>
-        <item quantity="other">Уклао %s стари пакета из селекције сачуваног</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s извор инсталиран</item>
         <item quantity="few">%s извора инсталирано</item>

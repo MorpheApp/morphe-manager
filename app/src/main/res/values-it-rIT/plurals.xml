@@ -132,10 +132,6 @@
         <item quantity="one">Importato, ad eccezione delle selezioni di %s sorgente non aggiunta su questo dispositivo</item>
         <item quantity="other">Importato, ad eccezione delle selezioni di %s sorgenti non aggiunte su questo dispositivo</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Rimossa %s modifica obsoleta dalla selezione salvata</item>
-        <item quantity="other">Rimosse %s modifiche obsolete dalla selezione salvata</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s fonte installata</item>
         <item quantity="other">%s fonti installate</item>

@@ -8,7 +8,7 @@
         <item quantity="other">%s 個のパッチ</item>
     </plurals>
     <plurals name="universal_patch_count">
-        <item quantity="other">%s個のユニバーサル パッチ</item>
+        <item quantity="other">%s 個のユニバーサル パッチ</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -100,9 +100,6 @@
     </plurals>
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="other">このデバイスに追加されていない %s 件のソースの選択項目を除き、インポートされました</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="other">保存済みセレクションから互換性を失った %s 個のパッチを削除しました</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="other">%s 件のインストール済みのソース</item>

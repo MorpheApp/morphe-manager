@@ -132,10 +132,6 @@
         <item quantity="one">Geïmporteerd, behalve de selecties van %s bron die niet op dit apparaat is toegevoegd</item>
         <item quantity="other">Geïmporteerd, behalve de selecties van %s bronnen die niet op dit apparaat zijn toegevoegd</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">%s verouderde patch uit opgeslagen selectie verwijderd</item>
-        <item quantity="other">%s verouderde patches uit opgeslagen selectie verwijderd</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s bron geïnstalleerd</item>
         <item quantity="other">%s bronnen geïnstalleerd</item>

@@ -194,12 +194,6 @@
         <item quantity="many">Importovano, okrem výberov z %s zdrojov, ktoré nie sú v tomto zariadení pridané</item>
         <item quantity="other">Importovano, okrem výberov z %s zdrojov, ktoré nie sú v tomto zariadení pridané</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Odstránená %s zastaralá záplata z uloženého výberu</item>
-        <item quantity="few">Odstránené %s zastaralé záplaty z uloženého výberu</item>
-        <item quantity="many">Odstránených %s zastaralých záplat z uloženého výberu</item>
-        <item quantity="other">Odstránených %s zastaralých záplat z uloženého výberu</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s zdroj nainštalovaný</item>
         <item quantity="few">%s zdroje nainštalované</item>

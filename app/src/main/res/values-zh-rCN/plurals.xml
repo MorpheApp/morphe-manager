@@ -101,9 +101,6 @@
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="other">已导入，但有 %s 个来源未在此设备上添加</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="other">从保存的选择中移除了 %s 个过期补丁</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="other">已安装 %s 个源</item>
     </plurals>

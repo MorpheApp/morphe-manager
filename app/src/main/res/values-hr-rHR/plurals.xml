@@ -163,11 +163,6 @@
         <item quantity="few">Uvezeno, osim odabira iz %s izvora koji nisu dodani na ovaj uređaj</item>
         <item quantity="other">Uvezeno, osim odabira iz %s izvora koji nisu dodani na ovaj uređaj</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Uklonjen je %s zastario patch iz spremljenog odabira</item>
-        <item quantity="few">Uklonjeno %s zastarjelih patcheva iz spremljenog odabira</item>
-        <item quantity="other">Uklonjeno %s zastarjelih patcheva iz spremljenog odabira</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s izvor instaliran</item>
         <item quantity="few">%s izvora instalirano</item>

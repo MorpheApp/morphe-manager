@@ -132,10 +132,6 @@
         <item quantity="one">Innflutt, nema val á %s uppsprettu sem var ekki bætt við á þessu tæki</item>
         <item quantity="other">Innflutt, nema val á %s uppsprettum sem voru ekki bættar við á þessu tæki</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Fjarlægði %s úreldna flákann frá vistaðri vali</item>
-        <item quantity="other">Fjarlægði %s úreldna fláka frá vistaðri vali</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s uppspretta sett upp</item>
         <item quantity="other">%s uppsprettur settar upp</item>

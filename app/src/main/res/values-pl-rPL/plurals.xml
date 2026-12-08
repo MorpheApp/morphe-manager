@@ -16,8 +16,8 @@
     <plurals name="universal_patch_count">
         <item quantity="one">%s uniwersalna modyfikacja</item>
         <item quantity="few">%s uniwersalne modyfikacje</item>
-        <item quantity="many">%s uniwersalne modyfikacje</item>
-        <item quantity="other">%s uniwersalne modyfikacje</item>
+        <item quantity="many">%s uniwersalnych modyfikacji</item>
+        <item quantity="other">%s uniwersalnych modyfikacji</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -193,12 +193,6 @@
         <item quantity="few">Zaimportowano z wyjątkiem wyborów z %s źródeł niedodanych na tym urządzeniu</item>
         <item quantity="many">Zaimportowano z wyjątkiem wyborów z %s źródeł niedodanych na tym urządzeniu</item>
         <item quantity="other">Zaimportowano z wyjątkiem wyborów z %s źródeł niedodanych na tym urządzeniu</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Usunięto %s przestarzałą modyfikację z zapisanych wyborów</item>
-        <item quantity="few">Usunięto %s przestarzałe modyfikacje z zapisanych wyborów</item>
-        <item quantity="many">Usunięto %s przestarzałych modyfikacji z zapisanych wyborów</item>
-        <item quantity="other">Usunięto %s przestarzałych modyfikacji z zapisanych wyborów</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s zainstalowane źródło</item>

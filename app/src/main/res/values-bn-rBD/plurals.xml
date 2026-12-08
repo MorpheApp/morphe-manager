@@ -132,10 +132,6 @@
         <item quantity="one">আমদানি করা হয়েছে, তবে এই ডিভাইসে যোগ করা হয়নি এমন %s সোর্সের সিলেকশনগুলো বাদ দেওয়া হয়েছে</item>
         <item quantity="other">আমদানি করা হয়েছে, তবে এই ডিভাইসে যোগ করা হয়নি এমন %s সোর্সের সিলেকশনগুলো বাদ দেওয়া হয়েছে</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">সেভ করা নির্বাচনের থেকে %s টি পুরানো প্যাচ সরিয়ে দেওয়া হয়েছে</item>
-        <item quantity="other">সেভ করা নির্বাচনের থেকে %s টি পুরানো প্যাচ সরিয়ে দেওয়া হয়েছে</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s টি সোর্স ইনস্টল রয়েছে</item>
         <item quantity="other">%s টি সোর্স ইনস্টল রয়েছে</item>

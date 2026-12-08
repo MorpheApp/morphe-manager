@@ -132,10 +132,6 @@
         <item quantity="one">Ներմուծված է, բացառությամբ %s աղբյուրի ընտրությունների, որը չի ավելացվել այս սարքի վրա</item>
         <item quantity="other">Ներմուծված է, բացառությամբ %s աղբյուրների ընտրությունների, որոնք չեն ավելացվել այս սարքի վրա</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Պահված ընտրությունից հեռացվեց %s հնացած կարկատան</item>
-        <item quantity="other">Պահված ընտրությունից հեռացվեցին %s հնացած կարկատաններ</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s աղբյուր տեղադրված է</item>
         <item quantity="other">%s աղբյուրներ տեղադրված են</item>

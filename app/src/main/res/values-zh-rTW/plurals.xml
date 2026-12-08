@@ -42,7 +42,7 @@
         <item quantity="other">%s 個來源</item>
     </plurals>
     <plurals name="selection_set_count">
-        <item quantity="other">%s 個集組</item>
+        <item quantity="other">%s 個組合</item>
     </plurals>
     <plurals name="package_count">
         <item quantity="other">%s 個套件</item>
@@ -101,9 +101,6 @@
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="other">已匯入，但有 %s 個來源尚未在此裝置上新增，因此未匯入這些來源的選取項目</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="other">已從儲存的選取項目移除 %s 個過時的修補程式</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="other">已安裝 %s 個來源</item>
     </plurals>
@@ -132,7 +129,7 @@
         <item quantity="other">%s 個核心</item>
     </plurals>
     <plurals name="changelog_feature_count">
-        <item quantity="other">%s 項功能</item>
+        <item quantity="other">%s 項新功能</item>
     </plurals>
     <plurals name="changelog_fix_count">
         <item quantity="other">%s 項修正</item>

@@ -132,10 +132,6 @@
         <item quantity="one">Импортталды, тек осы құрылғыға қосылмаған %s дереккөзінің таңдауларын қоспағанда</item>
         <item quantity="other">Импортталды, тек осы құрылғыға қосылмаған %s дереккөздердің таңдауларын қоспағанда</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Сақталған таңдаудан %s ескірген патч жойылды</item>
-        <item quantity="other">Сақталған таңдаудан %s ескірген патчтар жойылды</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s дереккөз орнатылған </item>
         <item quantity="other">%s дереккөздер орнатылған </item>

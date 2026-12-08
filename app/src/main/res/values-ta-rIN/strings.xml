@@ -251,11 +251,23 @@
     <string name="notification_channel_patching_results_description">Morphe பின்னணியில் இருக்கும்போது, பேட்ச் செய்தல் முடிந்தாலோ அல்லது நிறுவல் உங்களுக்காகக் காத்திருக்கும்போதோ</string>
     <!-- Settings - Advanced Tab - Expert settings Section -->
     <string name="settings_advanced_strip_unused_libs_description">பேட்ச் செய்யப்பட்ட ஆப்ஸ் மற்றும் சேமிக்கப்பட்ட அசல்களில் இருந்து பயன்படுத்தப்படாத நேட்டிவ் லைப்ரரிகள் மற்றும் APK ஸ்ப்ளிட்களை நீக்குகிறது</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <!-- "%s" is the GitHub account name -->
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">அணுகல் டோக்கன்கள்</string>
+    <string name="settings_advanced_gitlab_pat_description">தனியார் GitLab களஞ்சியங்களில் உள்ள ஆதாரங்களுக்காக</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">%s இல் ஒரு டோக்கனை உருவாக்கவும்</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">%2$s நோக்கம் ஏற்கனவே தேர்ந்தெடுக்கப்பட்ட நிலையில் %1$s ஐத் திறக்கிறது</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">%s மூலம் சரிபார்க்கப்படுகிறது…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">%1$s இல் %2$s ஆக உள்நுழைந்துள்ளீர்கள்</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">இந்த டோக்கனை %s நிராகரித்துவிட்டது. இது காலாவதியாகியிருக்கலாம் அல்லது ரத்து செய்யப்பட்டிருக்கலாம்</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">இந்த டோக்கனைச் சரிபார்க்க %s ஐத் தொடர்பு கொள்ள முடியவில்லை</string>
+    <string name="settings_advanced_access_token_export_include_supporting">ஏற்றுமதி செய்யப்பட்ட Morphe அமைப்புகளில் உங்கள் டோக்கன்களைச் சேர்க்கிறது</string>
+    <string name="settings_advanced_access_token_export_warning">உங்கள் டோக்கன்களைப் பகிர வேண்டாம். அமைப்புகள் ஏற்றுமதியில் அவற்றைச் சேர்த்தால், அந்த கோப்பில் அவை உள்ளதால் அதை ரகசியமாக வைத்திருக்கவும்</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->

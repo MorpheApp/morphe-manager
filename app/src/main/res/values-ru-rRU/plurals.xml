@@ -194,12 +194,6 @@
         <item quantity="many">Импортировано всё, кроме выбора патчей для %s источников, не добавленных на этом устройстве</item>
         <item quantity="other">Импортировано всё, кроме выбора патчей для %s источника, не добавленного на этом устройстве</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Удалено %s устаревший патч из сохраненного выбора</item>
-        <item quantity="few">Удалено %s устаревшие патчи из сохраненного выбора</item>
-        <item quantity="many">Удалено %s устаревшие патчи из сохраненного выбора</item>
-        <item quantity="other">Удалено %s устаревшие патчи из сохраненного выбора</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s источник установлен</item>
         <item quantity="few">Установлено %s источника</item>

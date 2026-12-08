@@ -132,10 +132,6 @@
         <item quantity="one">Importé, à l\'exception des sélections de %s source non ajoutée sur cet appareil</item>
         <item quantity="other">Importé, à l\'exception des sélections de %s sources non ajoutées sur cet appareil</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">​%s patch obsolète a été supprimé de la sélection enregistrée</item>
-        <item quantity="other">​%s patchs obsolètes ont été supprimés de la sélection enregistrée</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s source installée</item>
         <item quantity="other">%s sources installées</item>

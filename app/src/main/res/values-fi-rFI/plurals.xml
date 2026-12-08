@@ -132,10 +132,6 @@
         <item quantity="one">Tuonut, lukuun ottamatta %s lähteen valintoja, jota ei ole lisätty tälle laitteelle</item>
         <item quantity="other">Tuonut, lukuun ottamatta %s lähteen valintoja, joita ei ole lisätty tälle laitteelle</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Poistettiin %s vanhentunut lisäosa tallennetusta valinnasta</item>
-        <item quantity="other">Poistettiin %s vanhentunutta lisäosaa tallennetusta valinnasta</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s asennettu lähde</item>
         <item quantity="other">%s asennettua lähdettä</item>

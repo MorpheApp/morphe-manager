@@ -256,14 +256,6 @@
         <item quantity="many">تم الاستيراد، باستثناء اختيارات %s من المصادر التي لم تُضف إلى هذا الجهاز</item>
         <item quantity="other">تم الاستيراد، باستثناء اختيارات %s من المصادر التي لم تُضف إلى هذا الجهاز</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="zero">تمت إزالة %s تعديل قديم من التحديد المحفوظ</item>
-        <item quantity="one">تمت إزالة %s تعديل قديم من التحديد المحفوظ</item>
-        <item quantity="two">تمت إزالة %s تعديل قديم من التحديد المحفوظ</item>
-        <item quantity="few">تمت إزالة %s تعديل قديم من التحديد المحفوظ</item>
-        <item quantity="many">تمت إزالة %s تعديل قديم من التحديد المحفوظ</item>
-        <item quantity="other">تمت إزالة %s تعديل قديم من التحديد المحفوظ</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="zero">%s مصدر تم تثبيته</item>
         <item quantity="one">%s مصدر تم تثبيته</item>

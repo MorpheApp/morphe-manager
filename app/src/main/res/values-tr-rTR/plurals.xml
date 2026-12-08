@@ -132,10 +132,6 @@
         <item quantity="one">İçe aktarıldı, ancak bu cihaza eklenmeyen %s kaynağın seçimleri hariç</item>
         <item quantity="other">İçe aktarıldı, ancak bu cihaza eklenmeyen %s kaynağın seçimleri hariç</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Kaydedilmiş seçimden %s eskimiş yama kaldırıldı</item>
-        <item quantity="other">Kaydedilmiş seçimden %s eskimiş yama kaldırıldı</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s kaynak yüklendi</item>
         <item quantity="other">%s kaynak yüklendi</item>

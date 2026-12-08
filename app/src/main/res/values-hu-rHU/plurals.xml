@@ -132,10 +132,6 @@
         <item quantity="one">Importálva, kivéve a %s forrás kijelöléseit, amelyek nem kerültek hozzáadásra ezen a eszközön</item>
         <item quantity="other">Importálva, kivéve a %s forrás kijelöléseit, amelyek nem kerültek hozzáadásra ezen a eszközön</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">%s elavult módosítás eltávolítva a mentett kiválasztásból</item>
-        <item quantity="other">%s elavult módosítás eltávolítva a mentett kiválasztásból</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s forrás telepítve</item>
         <item quantity="other">%s forrás telepítve</item>

@@ -132,10 +132,6 @@
         <item quantity="one">Geïmporteer, behalwe vir die seleksies van %s bron wat nie op hierdie toestel bygevoeg is nie</item>
         <item quantity="other">Geïmporteer, behalwe vir die seleksies van %s bronne wat nie op hierdie toestel bygevoeg is nie</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Verwyder %s veroudered verandering van spaar seleksie</item>
-        <item quantity="other">Verwyder %s veroudered veranderinge van spaar seleksie</item>
-    </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s oorsprong geïnstalleer</item>
         <item quantity="other">%s oorspronge geïnstalleer</item>

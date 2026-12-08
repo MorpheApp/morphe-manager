@@ -1009,23 +1009,27 @@
     <string name="settings_advanced_expert_mode_dialog_message">Режим експерта надає більше контролю над застосуванням патчів, але неправильне налаштування параметрів у режимі експерта може призвести до непрацездатності застосунку</string>
     <string name="settings_advanced_strip_unused_libs">Оптимізація для архітектури пристрою</string>
     <string name="settings_advanced_strip_unused_libs_description">Видаляє невикористані нативні бібліотеки та split APK з пропатчених застосунків і збережених оригіналів</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Токени доступу</string>
     <string name="settings_advanced_github_pat_summary">Розблоковує джерела з pull request та приватні репозиторії</string>
     <string name="settings_advanced_github_pat_description">Для джерел із pull request, приватних репозиторіїв та вищого ліміту запитів GitHub</string>
+    <string name="settings_advanced_gitlab_pat_description">Для джерел у приватних репозиторіях GitLab</string>
     <string name="settings_advanced_github_pat_configured">Токен налаштовано</string>
-    <string name="settings_advanced_github_pat_create">Створити токен на GitHub</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">Відкриває GitHub із уже вибраною областю дії %s</string>
-    <string name="settings_advanced_github_pat_checking">Перевірка через GitHub…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">Виконано вхід у GitHub як %s</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub відхилив цей токен. Він міг закінчитися або бути відкликаним</string>
-    <string name="settings_advanced_github_pat_unreachable">Не вдалося зв\'язатися з GitHub, щоб перевірити цей токен</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">Створити токен на %s</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">Відкриває %1$s із уже вибраною областю дії %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">Перевірка через %s…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">Виконано вхід у %1$s як %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s відхилив цей токен. Він міг закінчитися або бути відкликаним</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">Не вдалося зв\'язатися з %s, щоб перевірити цей токен</string>
     <string name="settings_advanced_github_pat_export_include_label">Включити в експорт налаштувань</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Додає цей PAT до експортованих налаштувань Morphe</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">Не поширюйте свій PAT (Personal access token). Якщо ви включаєте його в експорт налаштувань, збережіть цей файл приватним, оскільки він містить токен</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Додає ваші токени до експортованих налаштувань Morphe</string>
+    <string name="settings_advanced_access_token_export_warning">Не поширюйте свої токени. Якщо ви додаєте їх в експорт налаштувань, зберігайте цей файл у таємниці, адже він їх містить</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Параметри патчів</string>
     <string name="settings_advanced_patch_options_restart_message">Щоб зміни параметрів патчів набрали чинності, потрібно повторно патчити застосунок</string>
