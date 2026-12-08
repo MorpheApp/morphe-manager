@@ -21,12 +21,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -234,11 +237,10 @@ fun DialogHostScope.PeopleDialog(
         onFocus = { focusedName = it }
     )
     val openContribution = focus.name?.let { name ->
-        val person = persons?.firstOrNull { it.name == name }
-        val cell = cells.cells[name]?.takeIf { it.isAttached }
-        if (person != null && cell != null) {
-            OpenContribution(person, contributions.getValue(name), cell.boundsOnScreen())
-        } else null
+        persons?.firstOrNull { it.name == name }?.let { person ->
+            // Read as the card is placed, so it moves with the person as the list scrolls
+            OpenContribution(person, contributions.getValue(name)) { cells.boundsOf(name) }
+        }
     }
     // A change of period moves everyone from where they stood to their new place, rather than
     // laying the list out anew
@@ -334,8 +336,28 @@ fun DialogHostScope.PeopleDialog(
     ) {
         BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
             val columns = (maxWidth / PersonCellWidth).toInt().coerceAtLeast(MIN_PERSON_COLUMNS)
+            val listState = rememberLazyListState()
+            cells.listState = listState
+            val barInsets = LocalDialogBarInsets.current
+            val density = LocalDensity.current
+            // Between the head of the dialog and its button: the bars float over the list, which
+            // leaves room for them at its ends. The footer's band over its button is only blurred,
+            // so the card may stand over it
+            val cardBand = {
+                cells.list?.takeIf { it.isAttached }?.boundsOnScreen()?.let { list ->
+                    with(density) {
+                        Rect(
+                            left = list.left,
+                            top = list.top + barInsets.calculateTopPadding().toPx(),
+                            right = list.right,
+                            bottom = list.bottom - (barInsets.calculateBottomPadding() - Defaults.SpaceLarge + Defaults.SpaceSmall).toPx()
+                        )
+                    }
+                }
+            }
 
             DialogLazyList(
+                state = listState,
                 modifier = Modifier
                     .fillMaxWidth()
                     .onGloballyPositioned { cells.list = it },
@@ -398,6 +420,8 @@ fun DialogHostScope.PeopleDialog(
 
             ContributionOverlay(
                 open = openContribution,
+                listState = listState,
+                band = cardBand,
                 // Someone else with a card of their own is opened in place of the one open, and a
                 // tap on the one open or anywhere else closes it
                 onTapOutside = { point ->
@@ -420,15 +444,30 @@ fun DialogHostScope.PeopleDialog(
  */
 private class PeopleLayout {
     var list: LayoutCoordinates? = null
+    var listState: LazyListState? = null
 
     /** The cells laid out, by the name of their person. A cell scrolled away is left detached. */
     val cells = HashMap<String, LayoutCoordinates>()
+
+    /** Key of the row of the list each cell is in, by the name of their person. */
+    val rows = HashMap<String, Any>()
+
+    /**
+     * Where the cell of [name] is on the screen, or null if the list does not show it. A row
+     * scrolled away can be kept laid out, unplaced, for the list to reuse, so only the rows the
+     * list shows count.
+     */
+    fun boundsOf(name: String): Rect? {
+        val row = rows[name] ?: return null
+        if (listState?.layoutInfo?.visibleItemsInfo?.none { it.key == row } != false) return null
+        return cells[name]?.takeIf { it.isAttached }?.boundsOnScreen()
+    }
 
     /** Name of the person whose cell is at [point] on the screen, where the list shows it. */
     fun personAt(point: Offset): String? {
         val list = list?.takeIf { it.isAttached } ?: return null
         if (!list.boundsOnScreen().contains(point)) return null
-        return cells.entries.firstOrNull { (_, cell) -> cell.isAttached && cell.boundsOnScreen().contains(point) }?.key
+        return cells.keys.firstOrNull { boundsOf(it)?.contains(point) == true }
     }
 }
 
@@ -484,6 +523,16 @@ private fun LazyListScope.people(
             row.forEachIndexed { column, person ->
                 val contribution = focus.contributions[person.name]
                 val focused = focus.name == person.name
+                // A cell scrolled away is reused for another row, so where it stood no longer says
+                // where this person is
+                val cells = focus.cells
+                DisposableEffect(cells, person.name, index) {
+                    cells.rows[person.name] = index
+                    onDispose {
+                        cells.cells.remove(person.name)
+                        cells.rows.remove(person.name)
+                    }
+                }
                 PersonCell(
                     person = person,
                     // Across the rows as well as along them, so the wave runs corner to corner

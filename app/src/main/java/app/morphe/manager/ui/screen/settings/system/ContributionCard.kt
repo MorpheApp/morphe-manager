@@ -11,15 +11,20 @@ import android.icu.util.ULocale
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.ScrollableDefaults
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
@@ -35,6 +40,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -93,6 +99,8 @@ import java.text.FieldPosition
 import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.roundToInt
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 
 private val CardMaxWidth = 360.dp
 
@@ -128,17 +136,24 @@ private class CardPlacement {
 
     /** From the left edge of the card, in pixels. */
     var arrowX by mutableFloatStateOf(0f)
+
+    /** Whether the side of the person the card stands on has been picked, once, as it opened. */
+    var placed = false
+
+    /** How far the list is to scroll to bring the whole card into view, once it has been placed. */
+    var scrollBy by mutableStateOf<Float?>(null)
 }
 
 /**
  * The card open for someone.
  *
- * @param anchor Bounds of the cell of the person on the screen, which the card points at.
+ * @param anchor Bounds of the cell of the person on the screen, which the card points at, or null
+ *   while the cell is scrolled away.
  */
-internal data class OpenContribution(
+internal class OpenContribution(
     val person: Person,
     val contribution: Contribution,
-    val anchor: Rect,
+    val anchor: () -> Rect?,
 )
 
 /** Holds the window the overlay covers at its origin, so its content lays out the whole of it. */
@@ -157,14 +172,19 @@ private object WindowOrigin : PopupPositionProvider {
  *
  * The card stands in a layer over the whole window, which takes every tap past it. Such a tap only
  * goes to [onTapOutside], with its place on the screen, so a tap on someone else can open their
- * card in place of this one while a tap anywhere else does nothing but close it.
+ * card in place of this one while a tap anywhere else does nothing but close it. A drag on the
+ * layer scrolls [listState] instead, and the card moves with the person it points at.
  *
+ * @param band Where on the screen the card is kept, between the bars of the dialog, or null
+ *   while the list is not laid out.
  * @param onDismiss Called for back, and for a tap past the layer, such as on a system bar.
  * @param onOpenUrl Opens a page the card links to: the person's profile or their commits.
  */
 @Composable
 internal fun ContributionOverlay(
     open: OpenContribution?,
+    listState: LazyListState,
+    band: () -> Rect?,
     onTapOutside: (Offset) -> Unit,
     onDismiss: () -> Unit,
     onOpenUrl: (String) -> Unit
@@ -187,8 +207,13 @@ internal fun ContributionOverlay(
         // Takes the back press, and keeps the taps past the card from reaching the dialog
         properties = PopupProperties(focusable = true)
     ) {
-        val placement = remember { CardPlacement() }
+        // Placed anew for each person, who may well stand somewhere else in the list
+        val placement = remember(shown.person.name) { CardPlacement() }
         val layer = remember { LayerState() }
+        LaunchedEffect(placement) {
+            val distance = snapshotFlow { placement.scrollBy }.filterNotNull().first()
+            listState.animateScrollBy(distance)
+        }
         Layout(
             content = {
                 AnimatedVisibility(
@@ -211,6 +236,16 @@ internal fun ContributionOverlay(
             modifier = Modifier
                 .fillMaxSize()
                 .onGloballyPositioned { layer.coordinates = it }
+                // The list under the layer scrolls as it would without the card
+                .scrollable(
+                    state = listState,
+                    orientation = Orientation.Vertical,
+                    reverseDirection = ScrollableDefaults.reverseDirection(
+                        LocalLayoutDirection.current,
+                        Orientation.Vertical,
+                        reverseScrolling = false
+                    )
+                )
                 .pointerInput(Unit) {
                     detectTapGestures { offset ->
                         // The card takes its own taps; any left over on it are not taps past it
@@ -222,28 +257,92 @@ internal fun ContributionOverlay(
         ) { measurables, constraints ->
             val card = measurables.firstOrNull()?.measure(constraints.copy(minWidth = 0, minHeight = 0))
             layout(constraints.maxWidth, constraints.maxHeight) {
+                // Placed again as the list scrolls, to move with the person
+                listState.firstVisibleItemIndex
+                listState.firstVisibleItemScrollOffset
+                layer.card = Rect.Zero
                 val origin = coordinates?.takeIf { it.isAttached }?.localToScreen(Offset.Zero) ?: return@layout
                 card ?: return@layout
+                val anchorOnScreen = shown.anchor() ?: return@layout
                 val bounds = Rect(0f, 0f, constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat())
                 val area = safeArea.translate(-origin).intersect(bounds).deflate(margin)
-                val anchor = shown.anchor.translate(-origin)
+                val kept = band()?.translate(-origin)?.intersect(area.inflate(margin)) ?: area
+                val anchor = anchorOnScreen.translate(-origin)
+                val height = card.height.toFloat()
 
-                // Under the person, or over them where there is more room there
-                val spaceBelow = area.bottom - anchor.bottom
-                val spaceAbove = anchor.top - area.top
-                val below = spaceBelow >= card.height || spaceBelow >= spaceAbove
+                if (!placement.placed) {
+                    placement.placed = true
+                    val room = listState.scrollRoom()
+                    placement.below = cardGoesBelow(
+                        spaceBelow = kept.bottom - anchor.bottom,
+                        spaceAbove = anchor.top - kept.top,
+                        height = height,
+                        roomBelow = room.after,
+                        roomAbove = room.before
+                    )
+                    val top = if (placement.below) anchor.bottom else anchor.top - height
+                    placement.scrollBy = cardScroll(placement.below, top, height, kept.top, kept.bottom)
+                }
+                val below = placement.below
                 val center = anchor.center.x
                 val x = (center - card.width / 2f).coerceAtMost(area.right - card.width).coerceAtLeast(area.left)
-                val y = if (below) anchor.bottom else anchor.top - card.height
+                val y = if (below) anchor.bottom else anchor.top - height
 
-                placement.below = below
                 placement.arrowX = center - x
-                layer.card = Rect(Offset(x, y), Size(card.width.toFloat(), card.height.toFloat()))
+                layer.card = Rect(Offset(x, y), Size(card.width.toFloat(), height))
                 card.place(x.roundToInt(), y.roundToInt())
             }
         }
     }
 }
+
+/** How far a list can scroll back to its start and on to its end, in pixels. */
+private class ScrollRoom(val before: Float, val after: Float)
+
+/**
+ * How far the list can scroll either way, guessed for the rows not laid out from the size of the
+ * ones that are.
+ */
+private fun LazyListState.scrollRoom(): ScrollRoom {
+    val info = layoutInfo
+    val items = info.visibleItemsInfo
+    if (items.isEmpty()) return ScrollRoom(0f, 0f)
+    val rowSize = items.sumOf { it.size }.toFloat() / items.size + info.mainAxisItemSpacing
+    val first = items.first()
+    val last = items.last()
+    val before = if (canScrollBackward) (-first.offset).coerceAtLeast(0) + first.index * rowSize else 0f
+    val after = if (canScrollForward) {
+        (last.offset + last.size + info.afterContentPadding - info.viewportEndOffset).coerceAtLeast(0) +
+            (info.totalItemsCount - 1 - last.index) * rowSize
+    } else 0f
+    return ScrollRoom(before, after)
+}
+
+/**
+ * Whether the card stands under the person rather than over them: under them if it fits there, over
+ * them if it fits there instead. A card fitting neither side goes where scrolling the list can
+ * bring all of it into view, the side with more room if both can, and under the person if neither
+ * can, where its top stays in view. A list near its start cannot scroll far enough to show a tall
+ * card over someone.
+ */
+private fun cardGoesBelow(spaceBelow: Float, spaceAbove: Float, height: Float, roomBelow: Float, roomAbove: Float): Boolean {
+    if (spaceBelow >= height) return true
+    if (spaceAbove >= height) return false
+    val fitsBelow = spaceBelow + roomBelow >= height
+    val fitsAbove = spaceAbove + roomAbove >= height
+    return if (fitsBelow && fitsAbove) spaceBelow >= spaceAbove else fitsBelow || !fitsAbove
+}
+
+/**
+ * How far to scroll the list to bring a card at [top] all into the room from [keptTop] to
+ * [keptBottom], or for one taller than that, until its top is at [keptTop]. Zero for a card in view.
+ */
+private fun cardScroll(below: Boolean, top: Float, height: Float, keptTop: Float, keptBottom: Float): Float =
+    if (below) {
+        minOf(top + height - keptBottom, top - keptTop).coerceAtLeast(0f)
+    } else {
+        -(keptTop - top).coerceAtLeast(0f)
+    }
 
 /** Where the card and the layer under it stand, for telling a tap on the card from one past it. */
 private class LayerState {
