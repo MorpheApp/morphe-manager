@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-07T22:37:52",
-  "description": "## [2.11.0-dev.5](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.4...v2.11.0-dev.5) (2026-12-07)\n\n### Features\n\n* Run a wave of color through the wordmark on touch ([19d60ad](https://github.com/MorpheApp/morphe-manager/commit/19d60ade251f5ad8bb34011e25aff3d311a671f3))\n\n### Bug Fixes\n\n* Keep round header buttons visible on light tinted panels ([09930ed](https://github.com/MorpheApp/morphe-manager/commit/09930edabdeeba281f5dbec86b0d8136db1b9212))",
-  "download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.11.0-dev.5/morphe-manager-2.11.0-dev.5.apk",
-  "signature_download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.11.0-dev.5/morphe-manager-2.11.0-dev.5.apk.asc",
-  "version": "2.11.0-dev.5"
+  "created_at": "2026-12-08T09:51:24",
+  "description": "## [2.11.0-dev.6](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.5...v2.11.0-dev.6) (2026-12-08)\n\n### Features\n\n* List the patches a source no longer offers in the patch selection ([eeaafb4](https://github.com/MorpheApp/morphe-manager/commit/eeaafb4e38d3badb50c919eb90132884f8d08879))\n* Support GitLab personal access tokens ([38cefb5](https://github.com/MorpheApp/morphe-manager/commit/38cefb5ba85a771c39a9b108ef90a4be3f94069a))",
+  "download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.11.0-dev.6/morphe-manager-2.11.0-dev.6.apk",
+  "signature_download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.11.0-dev.6/morphe-manager-2.11.0-dev.6.apk.asc",
+  "version": "2.11.0-dev.6"
 }
