@@ -99,6 +99,12 @@ const val BLOCKED_SOURCES_URL = "$MORPHE_API_URL/v2/blocked-sources"
 /** Who works on Morphe and who backs it, see [app.morphe.manager.domain.repository.PeopleRepository]. */
 const val PEOPLE_URL = "$MORPHE_API_URL/v2/people"
 
+/**
+ * Summaries of what the contributors at [PEOPLE_URL] did, translated: one file of them for each
+ * language, at /<locale>.json.
+ */
+const val PEOPLE_SUMMARIES_URL = "$MORPHE_API_URL/v2/people-summaries"
+
 // Timings
 
 /**
