@@ -23,6 +23,7 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 /** One of the project's own pages, as the About dialog links to it. */
 data class AboutLink(
@@ -55,9 +56,10 @@ class AboutViewModel(
     var peopleUnavailable by mutableStateOf(false)
         private set
 
-    fun loadPeople() {
+    /** @param locale Language of the app, which the summaries of the contributors are shown in. */
+    fun loadPeople(locale: Locale) {
         viewModelScope.launch {
-            peopleUnavailable = !peopleRepository.refresh()
+            peopleUnavailable = !peopleRepository.refresh(locale)
         }
     }
 

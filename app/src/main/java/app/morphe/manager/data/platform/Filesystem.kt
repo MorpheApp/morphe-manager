@@ -82,6 +82,9 @@ class Filesystem(
     /** The people behind Morphe as last fetched, shown again while the network has no answer. */
     val peopleCacheFile: File = app.cacheDir.resolve("people.json")
 
+    /** The summaries of the contributors in the language of the app as last fetched, see [peopleCacheFile]. */
+    val peopleSummariesCacheFile: File = app.cacheDir.resolve("people-summaries.json")
+
     /** OkHttp's response cache, which the client rebuilds on demand. */
     val httpCacheDir: File = app.cacheDir.resolve("cache")
 
