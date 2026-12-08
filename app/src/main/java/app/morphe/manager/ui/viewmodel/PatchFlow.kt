@@ -951,13 +951,6 @@ class PatchFlow(
             }
 
             is RunPlan.Expert -> {
-                if (plan.removedCount > 0) {
-                    messages.show(app.resources.getQuantityString(
-                        R.plurals.home_app_info_repatch_cleaned_invalid_data,
-                        plan.removedCount,
-                        plan.removedCount.toString()
-                    ))
-                }
                 expertMode.open(
                     app = selectedApp,
                     allBundles = plan.allBundles,
@@ -965,7 +958,7 @@ class PatchFlow(
                     leadingBundleUid = plan.leadingBundleUid,
                     patches = plan.patches,
                     options = plan.options,
-                    newPatches = plan.newPatches,
+                    changes = plan.changes,
                     allowIncompatible = allowIncompatible,
                     target = plan.target
                 )

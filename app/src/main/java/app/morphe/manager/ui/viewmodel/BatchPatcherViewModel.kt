@@ -36,9 +36,10 @@ import app.morphe.manager.domain.manager.HomeAppButtonPreferences
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
-import app.morphe.manager.domain.repository.PatchSelectionRepository
 import app.morphe.manager.domain.repository.SelectionSetSummary
 import app.morphe.manager.domain.repository.SourceMuteRepository
+import app.morphe.manager.domain.selection.PatchChanges
+import app.morphe.manager.domain.selection.SavedPatchConfiguration
 import app.morphe.manager.patcher.patch.*
 import app.morphe.manager.ui.model.ApkDownloadHelperHost
 import app.morphe.manager.ui.model.DownloadedApkLookup
@@ -83,7 +84,7 @@ class BatchPatchEdit(
     val appName: String,
     val bundles: List<PatchBundleInfo.Scoped>,
     val savedSelection: PatchSelection,
-    val newPatches: Map<Int, Set<String>>,
+    val changes: PatchChanges,
     // Kept for restoring the saved selection, as switching to a set replaces the options
     private val initialOptions: Options,
     private val installerType: InstallerType,
@@ -191,7 +192,7 @@ class BatchPatcherViewModel(
     private val coordinator: BatchPatchCoordinator,
     private val installedAppRepository: InstalledAppRepository,
     private val patchBundleRepository: PatchBundleRepository,
-    private val patchSelectionRepository: PatchSelectionRepository,
+    private val savedConfiguration: SavedPatchConfiguration,
     private val sourceMuteRepository: SourceMuteRepository,
     private val downloadUrlResolver: DownloadUrlResolver,
     private val versionCatalog: AppVersionCatalog,
@@ -690,16 +691,6 @@ class BatchPatcherViewModel(
             .first()
             .filter { it.enabled }
 
-        // A patch counts as new when it was absent from the snapshot taken at the last
-        // run. Without a snapshot there is no "last run" to compare against, so nothing
-        // is badged rather than everything
-        val newPatches = bundles.associate { bundle ->
-            val seen = patchSelectionRepository.getSeenPatches(item.configurationKey, bundle.uid)
-            bundle.uid to bundle.patches
-                .filter { seen != null && it.name !in seen }
-                .mapTo(mutableSetOf()) { it.name }
-        }.filterValues { it.isNotEmpty() }
-
         val opened = BatchPatchEdit(
             scope = viewModelScope,
             panel = editPanel,
@@ -709,7 +700,7 @@ class BatchPatcherViewModel(
             appName = item.appName,
             bundles = bundles,
             savedSelection = item.selection,
-            newPatches = newPatches,
+            changes = savedConfiguration.changes(item.configurationKey, bundles),
             initialOptions = item.options,
             // The plan was resolved against this app's install target, so the editor has to
             // lock patches by the same rules the run will be executed with

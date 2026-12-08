@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
+import app.morphe.manager.domain.selection.PatchChanges
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.patcher.patch.PatchLockState
@@ -54,7 +55,7 @@ data class ExpertPatchSelection(
     val allPatchesInfo: List<Pair<PatchBundleInfo.Scoped, List<Pair<PatchInfo, Boolean>>>>,
     val options: Options,
     val totalSelectedCount: Int,
-    val newPatches: Map<Int, Set<String>> = emptyMap(),
+    val changes: PatchChanges = PatchChanges(),
     val lockStateOf: (PatchInfo) -> PatchLockState = { PatchLockState.NONE },
     /** True while "Enable all" still holds the universal patches of the given list back. */
     val holdsUniversalPatches: (bundleUid: Int, patches: List<Pair<PatchInfo, Boolean>>) -> Boolean = { _, _ -> false }
@@ -158,7 +159,7 @@ fun DialogHostScope.ExpertModeDialog(
     onDismiss: () -> Unit,
     onProceed: () -> Unit
 ) {
-    val (allPatchesInfo, options, totalSelectedCount, newPatches, lockStateOf, holdsUniversalPatches) =
+    val (allPatchesInfo, options, totalSelectedCount, changes, lockStateOf, holdsUniversalPatches) =
         selection
     val totalPatchesCount = allPatchesInfo.sumOf { (_, patches) -> patches.size }
     val narrowedTo = allPatchesInfo.firstNotNullOfOrNull { (bundle, _) -> bundle.formFactor }
@@ -241,14 +242,14 @@ fun DialogHostScope.ExpertModeDialog(
     }
 
     val markers = remember(
-        newPatches,
+        changes,
         patchesWithMissingRequired,
         patchesWithCustomOptions,
         unstableBundleUids,
         retiredNotices.value
     ) {
         PatchMarkers(
-            newPatches = newPatches,
+            changes = changes,
             missingRequiredOptions = patchesWithMissingRequired,
             customOptions = patchesWithCustomOptions,
             unstableNotices = unstableBundleUids - retiredNotices.value
@@ -608,7 +609,7 @@ private fun HiddenSourcesButton(count: Int, onClick: () -> Unit) {
 /** Everything the rows of a bundle badge or warn about, all keyed by bundle uid. */
 @Immutable
 private data class PatchMarkers(
-    val newPatches: Map<Int, Set<String>>,
+    val changes: PatchChanges,
     val missingRequiredOptions: Map<Int, Set<String>>,
     val customOptions: Map<Int, Set<String>>,
     val unstableNotices: Set<Int>
@@ -648,6 +649,36 @@ private fun LazyListScope.unstableNotice() = item(key = "unstable-notice") {
         icon = MaterialSymbols.Rounded.Warning,
         tone = SemanticTone.Warning,
         density = NoticeDensity.Compact
+    )
+}
+
+/** Fold key of the block of patches a source no longer offers. */
+private const val REMOVED_GROUP_KEY = "removed"
+
+/**
+ * The patches a source dropped since the selection was saved, as a folded block ahead of the ones
+ * it offers: a line saying how many while shut, however many those are, and their names once opened.
+ */
+private fun LazyListScope.removedPatches(
+    bundleUid: Int,
+    group: PatchGroup<String>,
+    folds: PatchFolds,
+    onToggle: (PatchGroup<String>) -> Unit
+) = patchGroupRows(
+    sectionKey = bundleUid,
+    groups = listOf(group),
+    key = { name -> "$REMOVED_GROUP_KEY:$bundleUid:$name" },
+    isFiltering = false,
+    folds = folds,
+    onToggle = onToggle,
+    foldable = true
+) { name, segment ->
+    RemovedPatchCard(
+        name = name,
+        shape = segment.shape,
+        modifier = Modifier
+            .animatedListItem(this)
+            .endsBlock(segment.endsBlock)
     )
 }
 
@@ -702,8 +733,8 @@ private fun BundleControls(
 }
 
 /**
- * One bundle's scrolling list: its unstable warning, then the patches block by block, each behind
- * a collapsible header of its own. Every row animates its own placement, so search results and the
+ * One bundle's scrolling list: its unstable warning, the patches it no longer offers, then the
+ * ones it does block by block, each behind a collapsible header of its own. Every row animates its own placement, so search results and the
  * fold settle instead of jumping.
  *
  * The scrollbar stays with the caller, since the tabbed layout draws a single overlay for the
@@ -722,9 +753,21 @@ private fun BundlePatchList(
     onConfigureOptions: (PatchInfo) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val newPatchNames = markers.newPatches[bundle.uid].orEmpty()
+    val newPatchNames = markers.changes.added[bundle.uid].orEmpty()
     val missingRequiredOptions = markers.missingRequiredOptions[bundle.uid].orEmpty()
     val customOptions = markers.customOptions[bundle.uid].orEmpty()
+    val removedTitle = stringResource(R.string.patcher_missing_patches_label)
+    val removedGroup = remember(markers.changes, bundle.uid, removedTitle) {
+        markers.changes.removed[bundle.uid]?.let { names ->
+            PatchGroup(
+                key = REMOVED_GROUP_KEY,
+                title = removedTitle,
+                items = names.sorted(),
+                icon = MaterialSymbols.Rounded.Delete_sweep,
+                defaultExpanded = false
+            )
+        }
+    }
     // New patches float to the top of each block; within a block the order is alphabetical
     val ordered = remember(patches, newPatchNames) {
         val displayOrder = compareByDescending<Pair<PatchInfo, Boolean>> { (patch, _) ->
@@ -751,6 +794,11 @@ private fun BundlePatchList(
         verticalArrangement = Arrangement.spacedBy(SegmentGap)
     ) {
         if (bundle.uid in markers.unstableNotices) unstableNotice()
+
+        // About what the source did rather than a result of the search, which leaves it out
+        if (removedGroup != null && !isFiltering) {
+            removedPatches(bundle.uid, removedGroup, folds) { sectionState.toggle(bundle.uid, it) }
+        }
 
         // Kept in the list rather than laid over it, so the message holds its place under a notice
         // and an opening keyboard shortens the surrounding page instead of moving it

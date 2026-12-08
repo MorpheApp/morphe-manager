@@ -93,6 +93,39 @@ internal fun BulkSelectActions(
 }
 
 /**
+ * A patch its source no longer offers, in the place a [PatchCard] would hold. Its name is all that
+ * is left of it, so there is nothing to toggle or to set up.
+ *
+ * @param shape Its place among the rows of its block, see [ListSegment].
+ */
+@Composable
+internal fun RemovedPatchCard(
+    name: String,
+    modifier: Modifier = Modifier,
+    shape: CornerBasedShape? = null
+) {
+    val colors = MaterialTheme.colorScheme
+
+    SettingsItemCard(
+        onClick = null,
+        color = colors.surfaceColorAtElevation(1.dp).copy(alpha = 0.5f),
+        shape = shape,
+        showBorder = true,
+        borderColor = colors.outlineVariant.copy(alpha = 0.5f),
+        modifier = modifier
+    ) {
+        PatchCardText(
+            name = name,
+            description = null,
+            dimmed = true,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(Defaults.SpaceLarge)
+        )
+    }
+}
+
+/**
  * Individual patch card with toggle and options button.
  *
  * @param shape Its place among the rows of its block, see [ListSegment].

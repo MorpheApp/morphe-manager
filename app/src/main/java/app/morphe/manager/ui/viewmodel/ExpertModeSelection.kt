@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.morphe.manager.domain.repository.SelectionSetSummary
 import app.morphe.manager.domain.repository.withoutMutedSources
+import app.morphe.manager.domain.selection.PatchChanges
 import app.morphe.manager.domain.selection.PatchTarget
 import app.morphe.manager.patcher.patch.*
 import app.morphe.manager.ui.model.SelectedApp
@@ -60,8 +61,8 @@ class ExpertModeSelection(
     private var savedPatches by mutableStateOf<PatchSelection>(emptyMap())
     private var savedOptions: Options = emptyMap()
 
-    /** Patches that are new in the current bundle version relative to the last saved selection. */
-    var newPatches by mutableStateOf<Map<Int, Set<String>>>(emptyMap())
+    /** What the sources changed since the selection was last saved. */
+    var changes by mutableStateOf(PatchChanges())
         private set
 
     /**
@@ -94,7 +95,7 @@ class ExpertModeSelection(
         leadingBundleUid: Int?,
         patches: PatchSelection,
         options: Options,
-        newPatches: Map<Int, Set<String>>,
+        changes: PatchChanges,
         allowIncompatible: Boolean,
         target: PatchTarget
     ) {
@@ -106,7 +107,7 @@ class ExpertModeSelection(
         start(patches, options)
         savedPatches = patches
         savedOptions = options
-        this.newPatches = newPatches
+        this.changes = changes
         this.allowIncompatible = allowIncompatible
         this.target = target
     }
@@ -121,7 +122,7 @@ class ExpertModeSelection(
         start(emptyMap(), emptyMap())
         savedPatches = emptyMap()
         savedOptions = emptyMap()
-        newPatches = emptyMap()
+        changes = PatchChanges()
         allowIncompatible = false
         unreadablePaths = emptyList()
         panel.close()

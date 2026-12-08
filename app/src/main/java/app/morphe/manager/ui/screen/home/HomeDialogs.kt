@@ -344,7 +344,7 @@ private fun DialogHostScope.PatchFlowDialog(
                         allPatchesInfo = selection.allPatchesInfo,
                         options = selection.options,
                         totalSelectedCount = selection.totalSelectedCount,
-                        newPatches = selection.newPatches,
+                        changes = selection.changes,
                         lockStateOf = selection::lockState,
                         holdsUniversalPatches = selection::selectAllHoldsUniversal
                     ),

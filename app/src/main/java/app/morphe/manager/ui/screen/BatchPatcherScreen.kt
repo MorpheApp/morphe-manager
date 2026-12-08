@@ -375,7 +375,7 @@ fun BatchPatcherScreen(
                             allPatchesInfo = edit.allPatchesInfo,
                             options = edit.options,
                             totalSelectedCount = edit.totalSelectedCount,
-                            newPatches = edit.newPatches,
+                            changes = edit.changes,
                             lockStateOf = edit::lockState,
                             holdsUniversalPatches = edit::selectAllHoldsUniversal
                         ),
