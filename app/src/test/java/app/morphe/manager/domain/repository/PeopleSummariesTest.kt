@@ -40,10 +40,9 @@ class PeopleSummariesTest {
         assertEquals("pt-BR", summaryLocale(locale("pt-BR")))
         assertEquals("pt-PT", summaryLocale(locale("pt-PT")))
         assertEquals("pt-BR", summaryLocale(locale("pt")))
-        assertEquals("ne-NP", summaryLocale(locale("ne")))
-        assertEquals("ne-NP", summaryLocale(locale("ne-IN")))
         // Not translated, as the model too often wrote another language.
         assertNull(summaryLocale(locale("pa-IN")))
+        assertNull(summaryLocale(locale("ne")))
         assertNull(summaryLocale(locale("xx-YY")))
     }
 

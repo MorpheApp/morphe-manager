@@ -292,11 +292,11 @@ class PeopleRepository(
         private val SUMMARY_LOCALES = listOf(
             "af-ZA", "ar-SA", "az-AZ", "be-BY", "bg-BG", "bn-BD", "bs-BA", "ca-ES", "ckb-IR", "cs-CZ",
             "da-DK", "de-DE", "el-GR", "es-ES", "et-EE", "eu-ES", "fa-IR", "fi-FI", "fil-PH", "fr-FR",
-            "ga-IE", "gl-ES", "gu-IN", "hi-IN", "hr-HR", "hu-HU", "in-ID", "is-IS", "it-IT", "iw-IL",
-            "ja-JP", "kk-KZ", "kmr-TR", "ko-KR", "ky-KG", "lo-LA", "lt-LT", "lv-LV", "mk-MK", "mn-MN",
-            "mr-IN", "ms-MY", "my-MM", "nb-NO", "ne-NP", "nl-NL", "pl-PL", "pt-BR", "pt-PT", "ro-RO",
-            "ru-RU", "sk-SK", "sl-SI", "sq-AL", "sr-SP", "sr-CS", "sv-SE", "sw-KE", "ta-IN", "th-TH",
-            "tr-TR", "uk-UA", "ur-IN", "uz-UZ", "vi-VN", "zh-CN", "zh-TW", "zu-ZA"
+            "ga-IE", "gl-ES", "hr-HR", "hu-HU", "in-ID", "is-IS", "it-IT", "iw-IL", "ja-JP", "kk-KZ",
+            "kmr-TR", "ko-KR", "ky-KG", "lo-LA", "lt-LT", "lv-LV", "mk-MK", "mn-MN", "mr-IN", "ms-MY",
+            "nb-NO", "nl-NL", "pl-PL", "pt-BR", "pt-PT", "ro-RO", "ru-RU", "sk-SK", "sl-SI", "sq-AL",
+            "sr-SP", "sr-CS", "sv-SE", "sw-KE", "th-TH", "tr-TR", "uk-UA", "ur-IN", "uz-UZ", "vi-VN",
+            "zh-CN", "zh-TW", "zu-ZA"
         )
 
         /**
