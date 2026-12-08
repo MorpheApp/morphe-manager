@@ -20,15 +20,14 @@ import app.morphe.manager.network.service.HttpService
 import app.morphe.manager.network.utils.APIFailure
 import app.morphe.manager.network.utils.APIResponse
 import app.morphe.manager.network.utils.getOrNull
+import app.morphe.manager.network.utils.hasStatus
 import app.morphe.manager.util.*
+import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.header
 import io.ktor.client.request.url
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
@@ -39,22 +38,6 @@ private const val GITHUB_URL_PREFIX = "https://$GITHUB_HOST/"
 private const val GITHUB_API_PREFIX = "https://$GITHUB_API_HOST/"
 
 private const val CHANGELOG_FILE = "CHANGELOG.md"
-
-/** Whether [url] is a file served from a repository by raw.githubusercontent.com. */
-internal fun isRawGitHubUrl(url: String): Boolean = runCatching {
-    java.net.URI(url).host.equals(GITHUB_RAW_HOST, ignoreCase = true)
-}.getOrDefault(false)
-
-/** What GitHub says of a token, see [ReleaseAPI.checkGitHubPat]. */
-sealed interface GitHubPatCheck {
-    data class Valid(val login: String) : GitHubPatCheck
-
-    /** Expired, revoked or never valid. */
-    data object Rejected : GitHubPatCheck
-
-    /** GitHub could not be asked, so the token may be fine. */
-    data object Unreachable : GitHubPatCheck
-}
 
 /** Coordinates of a single asset inside a GitHub release download link. */
 internal data class ReleaseAssetRef(
@@ -127,7 +110,8 @@ internal fun parseTimestamp(timestamp: String): LocalDateTime {
  */
 class ReleaseAPI(
     @PublishedApi internal val client: HttpService,
-    private val prefs: PreferencesManager
+    private val prefs: PreferencesManager,
+    @PublishedApi internal val tokens: AccessTokens
 ) {
     /**
      * GitHub repository coordinates, the one place its web, API and raw file URLs are built from.
@@ -143,17 +127,6 @@ class ReleaseAPI(
         fun rawFileUrl(branch: String, path: String): String =
             CodeHost.GITHUB.rawFileUrl(owner, name, branch, path)
     }
-
-    private val rejected = MutableStateFlow<String?>(null)
-
-    /**
-     * Token GitHub has already turned down, kept so it is not sent again.
-     *
-     * Repeated failed authentications count against the caller and can get the address throttled,
-     * which would be a worse outcome than simply falling back to the anonymous rate limit. Holding
-     * the token itself rather than a flag means a newly entered one is tried again.
-     */
-    val rejectedPat: StateFlow<String?> = rejected.asStateFlow()
 
     // Lazy so URL parsing doesn't happen on construction, only when first needed
     private val managerConfig: RepoConfig by lazy { parseRepoUrl(MANAGER_REPO_URL) }
@@ -196,76 +169,28 @@ class ReleaseAPI(
     }
 
     /**
-     * Makes a GitHub REST API request to [path] relative to the repository API base.
-     * Attaches the user's PAT (if configured) as a Bearer token.
-     *
-     * A rejected token falls back to an anonymous request: most endpoints answer without
-     * credentials, and a PAT that has expired or been revoked should cost the lower rate limit
-     * rather than the endpoint itself.
+     * Makes a GitHub REST API request to [path] relative to the repository API base, with the
+     * user's token when there is one, see [AccessTokens.request].
      */
     private suspend inline fun <reified T> githubRequest(
         config: RepoConfig,
         path: String
-    ): APIResponse<T> {
-        val url = "${config.apiBase}/${path.trimStart('/')}"
-        val pat = prefs.gitHubPat.get().takeIf { it.isNotBlank() && it != rejected.value }
-            ?: return client.request { url(url) }
-
-        val response: APIResponse<T> = client.request {
-            header("Authorization", "Bearer $pat")
-            url(url)
-        }
-        if (!response.isUnauthorized()) return response
-
-        rejected.value = pat
-        Log.w(LOG_TAG, "GitHub rejected the configured PAT, retrying $path anonymously")
-        return client.request { url(url) }
-    }
+    ): APIResponse<T> = tokens.request(TokenHost.GITHUB, "${config.apiBase}/${path.trimStart('/')}")
 
     /**
-     * Asks GitHub whose [pat] is. A token it turns down is held back from later requests as one
-     * found out along the way is, and one it accepts is sent again even if it was turned down before.
-     */
-    suspend fun checkGitHubPat(pat: String): GitHubPatCheck {
-        val response = client.request<GitHubUser>(retryOn429 = false) {
-            header(HttpHeaders.Authorization, "Bearer $pat")
-            url("${GITHUB_API_PREFIX}user")
-        }
-        return when {
-            response is APIResponse.Success -> {
-                rejected.compareAndSet(pat, null)
-                GitHubPatCheck.Valid(response.data.login)
-            }
-            response.isUnauthorized() -> {
-                rejected.value = pat
-                GitHubPatCheck.Rejected
-            }
-            else -> GitHubPatCheck.Unreachable
-        }
-    }
-
-    private fun APIResponse<*>.isUnauthorized() =
-        this is APIResponse.Error && error.statusCode == HttpStatusCode.Unauthorized
-
-    /**
-     * Fetches a source's file, retrying a raw.githubusercontent.com 404 with the user's PAT. GitHub
-     * answers a stale token with 404 even on public files, so the token only follows a miss.
+     * Fetches a source's file, with the token of its host where one reaches it. The token goes
+     * first or only follows a missing file, see [TokenHost.tokenFirst].
      */
     suspend inline fun <reified T> rawFileRequest(url: String): APIResponse<T> {
-        val response: APIResponse<T> = client.request { url(url) }
-        val pat = patForMissingRawFile(url, response) ?: return response
-        return client.request {
-            header(HttpHeaders.Authorization, "Bearer $pat")
-            url(url)
-        }
-    }
+        val route = tokens.routeFor(url) ?: return client.request { url(url) }
+        if (route.host.tokenFirst) return tokens.request(route.host, route.url, anonymousUrl = url)
 
-    /** The PAT to retry [url] with after [response], or null when a retry cannot help. */
-    @PublishedApi
-    internal suspend fun patForMissingRawFile(url: String, response: APIResponse<*>): String? {
-        val missing = response is APIResponse.Error && response.error.statusCode == HttpStatusCode.NotFound
-        if (!missing || !isRawGitHubUrl(url)) return null
-        return prefs.gitHubPat.get().takeIf { it.isNotBlank() && it != rejected.value }
+        val response: APIResponse<T> = client.request { url(url) }
+        if (!response.hasStatus(HttpStatusCode.NotFound)) return response
+        return client.request {
+            bearerAuth(route.token)
+            url(route.url)
+        }
     }
 
     /**

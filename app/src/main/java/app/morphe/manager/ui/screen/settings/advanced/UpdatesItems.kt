@@ -89,7 +89,7 @@ fun UpdatesItems(
     )
 
     if (useExpertMode) {
-        GitHubPatSettingsItem(settingsViewModel)
+        AccessTokensSettingsItem(settingsViewModel)
     }
 }
 

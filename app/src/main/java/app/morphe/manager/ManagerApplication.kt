@@ -33,6 +33,7 @@ import app.morphe.manager.domain.repository.BlocklistRepository
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFAULT_SOURCE_UID
+import app.morphe.manager.network.api.AccessTokens
 import app.morphe.manager.notification.NotificationChannels
 import app.morphe.manager.notification.PatchingNotifications
 import app.morphe.manager.notification.UpdateNotifications
@@ -91,6 +92,7 @@ class ManagerApplication : Application() {
     }
     private val scope = MainScope()
     private val prefs: PreferencesManager by inject()
+    private val tokens: AccessTokens by inject()
     private val patchBundleRepository: PatchBundleRepository by inject()
     private val blocklistRepository: BlocklistRepository by inject()
     private val fs: Filesystem by inject()
@@ -161,11 +163,11 @@ class ManagerApplication : Application() {
         scope.launch {
             prefs.preload()
 
-            // A restored backup carries the token of the device it came from, and nothing here
-            // can tell whose it is, so this data starts without one and the user enters theirs.
+            // A restored backup carries the tokens of the device it came from, and nothing here
+            // can tell whose they are, so this data starts without any and the user enters theirs.
             // The backup folder goes too, as its grant stayed on that device
             if (fs.isFirstRunForThisData) {
-                prefs.gitHubPat.update("")
+                tokens.clear()
                 autoBackup.disable()
             }
 

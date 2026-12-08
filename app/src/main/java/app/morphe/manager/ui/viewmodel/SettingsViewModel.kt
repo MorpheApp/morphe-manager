@@ -29,7 +29,8 @@ import app.morphe.manager.domain.repository.SelectionSetSummary
 import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.domain.repository.displayedOptionValues
 import app.morphe.manager.patcher.runtime.jvm.JvmInstallation
-import app.morphe.manager.network.api.ReleaseAPI
+import app.morphe.manager.network.api.AccessTokens
+import app.morphe.manager.network.api.TokenHost
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.ui.screen.settings.system.CopyTarget
 import app.morphe.manager.ui.screen.shared.CopySelectionCandidate
@@ -87,7 +88,7 @@ class SettingsViewModel(
     private val patchBundleRepository: PatchBundleRepository,
     private val appDataResolver: AppDataResolver,
     private val pm: PM,
-    private val api: ReleaseAPI,
+    private val tokens: AccessTokens,
     private val appContext: Context,
     jvmInstallation: JvmInstallation,
     /** State behind the copy panel, see [openCopy], and behind renaming and deleting sets. */
@@ -221,15 +222,14 @@ class SettingsViewModel(
         prefs.stripUnusedNativeLibs.update(enabled)
     }
 
-    /** Whether GitHub has turned down the token in use, which leaves requests going out without it. */
-    val gitHubPatRejected = combine(prefs.gitHubPat.flow, api.rejectedPat) { pat, rejected ->
-        pat.isNotBlank() && pat == rejected
-    }
+    val accessTokens = tokens.savedTokens
 
-    suspend fun checkGitHubPat(pat: String) = api.checkGitHubPat(pat)
+    val rejectedTokenHosts = tokens.rejectedHosts
 
-    fun setGitHubPat(pat: String, includeInExport: Boolean) = viewModelScope.launch {
-        prefs.gitHubPat.update(pat)
+    suspend fun checkAccessToken(host: TokenHost, token: String) = tokens.check(host, token)
+
+    fun setAccessTokens(saved: Map<TokenHost, String>, includeInExport: Boolean) = viewModelScope.launch {
+        tokens.save(saved)
         prefs.includeGitHubPatInExports.update(includeInExport)
     }
 

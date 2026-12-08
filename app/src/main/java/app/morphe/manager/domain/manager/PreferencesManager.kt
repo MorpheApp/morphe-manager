@@ -190,6 +190,9 @@ class PreferencesManager(
 
     // Other hidden settings
     val gitHubPat = stringPreference("github_pat", "")
+    val gitLabPat = stringPreference("gitlab_pat", "")
+
+    /** Covers the token of every host, under the key it had while GitHub was the only one. */
     val includeGitHubPatInExports = booleanPreference("include_github_pat_in_exports", false)
 
     val autoUpdates = enumPreference("auto_updates", AutoUpdates.DOWNLOAD)
@@ -362,6 +365,7 @@ class PreferencesManager(
         val uiScale: Float? = null,
         val appLanguage: String? = null,
         val gitHubPat: String? = null,
+        val gitLabPat: String? = null,
         val includeGitHubPatInExports: Boolean? = null,
         val useJvmRuntime: Boolean? = null,
         val autoUpdates: AutoUpdates? = null,
@@ -439,6 +443,7 @@ class PreferencesManager(
                 uiScale = uiScale.takeIf { appearance },
                 appLanguage = appLanguage.takeIf { appearance },
                 gitHubPat = gitHubPat.takeIf { sources },
+                gitLabPat = gitLabPat.takeIf { sources },
                 includeGitHubPatInExports = includeGitHubPatInExports.takeIf { sources },
                 useJvmRuntime = useJvmRuntime.takeIf { patching },
                 autoUpdates = autoUpdates.takeIf { updates },
@@ -504,6 +509,7 @@ class PreferencesManager(
         themeStyle = themeStyle.get(),
         uiScale = uiScale.get(),
         gitHubPat = gitHubPat.get().takeIf { includeGitHubPatInExports.get() },
+        gitLabPat = gitLabPat.get().takeIf { includeGitHubPatInExports.get() },
         includeGitHubPatInExports = includeGitHubPatInExports.get(),
         useJvmRuntime = useJvmRuntime.get(),
         autoUpdates = autoUpdates.get(),
@@ -566,6 +572,7 @@ class PreferencesManager(
         // Snapped rather than taken as-is, so a scale from a build with a different range still fits
         snapshot.uiScale?.let { uiScale.value = it.coerceToUiScale() }
         snapshot.gitHubPat?.let { gitHubPat.value = it }
+        snapshot.gitLabPat?.let { gitLabPat.value = it }
         snapshot.includeGitHubPatInExports?.let { includeGitHubPatInExports.value = it }
         snapshot.useJvmRuntime?.let { useJvmRuntime.value = it }
         (snapshot.autoUpdates ?: snapshot.allowMeteredUpdates?.let(::autoUpdatesFromMeteredSwitch))

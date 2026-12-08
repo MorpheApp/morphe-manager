@@ -28,6 +28,10 @@ class APIError(val statusCode: HttpStatusCode, body: String?) : Exception("HTTP 
 
 class APIFailure(error: Throwable, body: String?) : Exception(body ?: error.message, error)
 
+/** Whether the server answered with [status]. */
+fun APIResponse<*>.hasStatus(status: HttpStatusCode): Boolean =
+    this is APIResponse.Error && error.statusCode == status
+
 inline fun <T, R> APIResponse<T>.fold(
     success: (T) -> R,
     fail: (Exception) -> R,
