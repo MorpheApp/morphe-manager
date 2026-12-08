@@ -1,3 +1,10 @@
+## [2.11.0-dev.6](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.5...v2.11.0-dev.6) (2026-12-08)
+
+### Features
+
+* List the patches a source no longer offers in the patch selection ([eeaafb4](https://github.com/MorpheApp/morphe-manager/commit/eeaafb4e38d3badb50c919eb90132884f8d08879))
+* Support GitLab personal access tokens ([38cefb5](https://github.com/MorpheApp/morphe-manager/commit/38cefb5ba85a771c39a9b108ef90a4be3f94069a))
+
 ## [2.11.0-dev.5](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.4...v2.11.0-dev.5) (2026-12-07)
 
 ### Features
