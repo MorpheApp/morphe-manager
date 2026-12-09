@@ -266,8 +266,6 @@ class ContentTranslator(
             "kmr" to "ku"
         )
 
-        val TRADITIONAL_CHINESE_REGIONS = setOf("TW", "HK", "MO")
-
         /** Inline code, links, bare URLs, emphasis markers and line breaks, which translation would break. */
         val PROTECTED_SPAN = Regex("""`[^`]*`|\[[^]]*]\([^)]*\)|https?://\S+|\*\*|__|\n""")
 

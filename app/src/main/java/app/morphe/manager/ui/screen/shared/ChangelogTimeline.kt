@@ -643,6 +643,12 @@ private fun ChangelogItemRow(
     }
 }
 
+// The foot of the section card, square under the divider above it
+private val SectionExpanderShape = RoundedCornerShape(
+    bottomStart = Defaults.CornerLargeIncreased,
+    bottomEnd = Defaults.CornerLargeIncreased
+)
+
 @Composable
 private fun SectionExpander(
     expanded: Boolean,
@@ -652,7 +658,7 @@ private fun SectionExpander(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .shapedClickable(SectionCardShape, role = Role.Button, onClick = onToggle)
+            .shapedClickable(SectionExpanderShape, role = Role.Button, onClick = onToggle)
             .padding(horizontal = Defaults.SpaceLarge, vertical = Defaults.SpaceMedium),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)

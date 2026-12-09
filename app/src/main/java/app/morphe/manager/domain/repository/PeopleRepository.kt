@@ -12,6 +12,7 @@ import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.util.MORPHE_GITHUB_ORG
 import app.morphe.manager.util.PEOPLE_SUMMARIES_URL
 import app.morphe.manager.util.PEOPLE_URL
+import app.morphe.manager.util.TRADITIONAL_CHINESE_REGIONS
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
@@ -24,6 +25,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -285,9 +287,9 @@ class PeopleRepository(
         const val PERIOD_3_MONTHS = "contributors_3_months"
 
         /**
-         * The summaries are translated to the languages of the app strings, one file each, named by
-         * the folder of the strings without its 'r'. A language with more than one file has its
-         * default first.
+         * The languages the API serves summaries in, named as the folders of the app strings without
+         * their 'r'. Kept by hand, as the API answers a missing file with a page rather than an error.
+         * A language with more than one file has its default first.
          */
         private val SUMMARY_LOCALES = listOf(
             "af-ZA", "ar-SA", "az-AZ", "be-BY", "bg-BG", "bn-BD", "bs-BA", "ca-ES", "ckb-IR", "cs-CZ",
@@ -317,7 +319,7 @@ class PeopleRepository(
             val country = locale.country
             val script = locale.script
             if (language == "zh") {
-                val traditional = script == "Hant" || (script.isEmpty() && country in setOf("TW", "HK", "MO"))
+                val traditional = script == "Hant" || (script.isEmpty() && country in TRADITIONAL_CHINESE_REGIONS)
                 return if (traditional) "zh-TW" else "zh-CN"
             }
             if (language == "sr") {
@@ -342,6 +344,7 @@ class PeopleRepository(
  * An ISO-8601 instant, or null for one that is missing or cannot be read, which leaves the rest of
  * the lists standing.
  */
+@OptIn(ExperimentalSerializationApi::class)
 private object LenientInstantSerializer : KSerializer<Instant?> {
     override val descriptor = PrimitiveSerialDescriptor("java.time.Instant", PrimitiveKind.STRING).nullable
 

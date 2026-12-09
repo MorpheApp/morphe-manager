@@ -49,6 +49,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
@@ -229,18 +230,18 @@ fun DialogHostScope.PeopleDialog(
         mutableStateOf<String?>(null)
     }
     val cells = remember { PeopleLayout() }
+    // Only while the person is still listed with something to show
+    val focusedPerson = focusedName?.takeIf { it in contributions }
+        ?.let { name -> persons?.firstOrNull { it.name == name } }
     val focus = PersonFocus(
-        // Only while the person is still listed with something to show
-        name = focusedName?.takeIf { name -> name in contributions && persons.orEmpty().any { it.name == name } },
+        name = focusedPerson?.name,
         contributions = contributions,
         cells = cells,
         onFocus = { focusedName = it }
     )
-    val openContribution = focus.name?.let { name ->
-        persons?.firstOrNull { it.name == name }?.let { person ->
-            // Read as the card is placed, so it moves with the person as the list scrolls
-            OpenContribution(person, contributions.getValue(name)) { cells.boundsOf(name) }
-        }
+    val openContribution = focusedPerson?.let { person ->
+        // Read as the card is placed, so it moves with the person as the list scrolls
+        OpenContribution(person, contributions.getValue(person.name)) { cells.boundsOf(person.name) }
     }
     // A change of period moves everyone from where they stood to their new place, rather than
     // laying the list out anew
@@ -344,7 +345,7 @@ fun DialogHostScope.PeopleDialog(
             // leaves room for them at its ends. The footer's band over its button is only blurred,
             // so the card may stand over it
             val cardBand = {
-                cells.list?.takeIf { it.isAttached }?.boundsOnScreen()?.let { list ->
+                cells.list?.takeIf { it.isAttached }?.boundsInWindow()?.let { list ->
                     with(density) {
                         Rect(
                             left = list.left,
@@ -425,7 +426,7 @@ fun DialogHostScope.PeopleDialog(
                 // Someone else with a card of their own is opened in place of the one open, and a
                 // tap on the one open or anywhere else closes it
                 onTapOutside = { point ->
-                    focusedName = cells.personAt(point)?.takeIf { it != focus.name && it in contributions }
+                    focusedName = cells.personAt(point)?.takeIf { it != focus.name }
                 },
                 onDismiss = { focusedName = null },
                 // A page opened from the card, the profile or the commits, closes it
@@ -453,27 +454,31 @@ private class PeopleLayout {
     val rows = HashMap<String, Any>()
 
     /**
-     * Where the cell of [name] is on the screen, or null if the list does not show it. A row
+     * Where the cell of [name] is in the window, or null if the list does not show it. A row
      * scrolled away can be kept laid out, unplaced, for the list to reuse, so only the rows the
      * list shows count.
      */
     fun boundsOf(name: String): Rect? {
         val row = rows[name] ?: return null
         if (listState?.layoutInfo?.visibleItemsInfo?.none { it.key == row } != false) return null
-        return cells[name]?.takeIf { it.isAttached }?.boundsOnScreen()
+        return cells[name]?.takeIf { it.isAttached }?.unclippedBoundsInWindow()
     }
 
-    /** Name of the person whose cell is at [point] on the screen, where the list shows it. */
+    /** Name of the person whose cell is at [point] in the window, where the list shows it. */
     fun personAt(point: Offset): String? {
         val list = list?.takeIf { it.isAttached } ?: return null
-        if (!list.boundsOnScreen().contains(point)) return null
+        if (!list.boundsInWindow().contains(point)) return null
         return cells.keys.firstOrNull { boundsOf(it)?.contains(point) == true }
     }
 }
 
-private fun LayoutCoordinates.boundsOnScreen(): Rect {
-    val corner = localToScreen(Offset.Zero)
-    val opposite = localToScreen(Offset(size.width.toFloat(), size.height.toFloat()))
+/**
+ * Bounds in the window as [boundsInWindow] gives them, but not cut off by the list, so the card
+ * keeps pointing at the middle of someone half scrolled under its edge.
+ */
+private fun LayoutCoordinates.unclippedBoundsInWindow(): Rect {
+    val corner = localToWindow(Offset.Zero)
+    val opposite = localToWindow(Offset(size.width.toFloat(), size.height.toFloat()))
     return Rect(
         left = minOf(corner.x, opposite.x),
         top = minOf(corner.y, opposite.y),

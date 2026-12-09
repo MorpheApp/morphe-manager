@@ -8,6 +8,7 @@ package app.morphe.manager.ui.screen.settings.system
 import android.icu.text.DateIntervalFormat
 import android.icu.util.DateInterval
 import android.icu.util.ULocale
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.core.Animatable
@@ -17,7 +18,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.gestures.animateScrollBy
@@ -26,11 +26,8 @@ import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -43,7 +40,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
@@ -63,10 +59,11 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.paneTitle
@@ -74,29 +71,27 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.IntRect
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.min
-import androidx.compose.ui.window.Popup
-import androidx.compose.ui.window.PopupPositionProvider
-import androidx.compose.ui.window.PopupProperties
 import app.morphe.manager.R
 import app.morphe.manager.domain.repository.PeopleRepository.Contribution
 import app.morphe.manager.domain.repository.PeopleRepository.Person
 import app.morphe.manager.ui.screen.shared.AccentAlpha
-import app.morphe.manager.ui.screen.shared.CardBorder
+import app.morphe.manager.ui.screen.shared.AnimatedModal
 import app.morphe.manager.ui.screen.shared.Defaults
-import app.morphe.manager.ui.screen.shared.ForwardChevronIcon
+import app.morphe.manager.ui.screen.shared.FooterAction
+import app.morphe.manager.ui.screen.shared.MenuShadowElevation
 import app.morphe.manager.ui.screen.shared.ThemedIcon
 import app.morphe.manager.ui.screen.shared.dialogSecondaryTextColor
 import app.morphe.manager.ui.screen.shared.dialogTextColor
 import app.morphe.manager.ui.screen.shared.icon
+import app.morphe.manager.ui.screen.shared.menuBorder
+import app.morphe.manager.ui.screen.shared.menuContainerColor
+import app.morphe.manager.ui.screen.shared.rememberLatest
+import app.morphe.manager.ui.screen.shared.shapedClickable
 import app.morphe.manager.util.CodeHost
+import app.morphe.manager.util.formatCount
 import java.text.FieldPosition
-import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.filterNotNull
@@ -108,7 +103,6 @@ private val CardMaxWidth = 360.dp
 private val CardScreenMargin = Defaults.SpaceMedium
 
 private val CardCorner = Defaults.CornerLargeIncreased
-private val CardShadowElevation = 6.dp
 private val CardAvatarSize = 44.dp
 
 // The arrow pointing at the person, and how far it keeps from the sides of the card at most, so
@@ -147,7 +141,7 @@ private class CardPlacement {
 /**
  * The card open for someone.
  *
- * @param anchor Bounds of the cell of the person on the screen, which the card points at, or null
+ * @param anchor Bounds of the cell of the person in the window, which the card points at, or null
  *   while the cell is scrolled away.
  */
 internal class OpenContribution(
@@ -156,28 +150,18 @@ internal class OpenContribution(
     val anchor: () -> Rect?,
 )
 
-/** Holds the window the overlay covers at its origin, so its content lays out the whole of it. */
-private object WindowOrigin : PopupPositionProvider {
-    override fun calculatePosition(
-        anchorBounds: IntRect,
-        windowSize: IntSize,
-        layoutDirection: LayoutDirection,
-        popupContentSize: IntSize
-    ): IntOffset = IntOffset.Zero
-}
-
 /**
  * What someone committed in the period picked, in a small card that opens from them and points at
- * their picture, over everything else while [open]. It fades out once [open] turns null.
+ * their picture, in a modal over the dialog while [open]. It fades out once [open] turns null.
  *
- * The card stands in a layer over the whole window, which takes every tap past it. Such a tap only
- * goes to [onTapOutside], with its place on the screen, so a tap on someone else can open their
+ * The card stands in a layer over the whole screen, which takes every tap past it. Such a tap only
+ * goes to [onTapOutside], with its place in the window, so a tap on someone else can open their
  * card in place of this one while a tap anywhere else does nothing but close it. A drag on the
  * layer scrolls [listState] instead, and the card moves with the person it points at.
  *
- * @param band Where on the screen the card is kept, between the bars of the dialog, or null
+ * @param band Where in the window the card is kept, between the bars of the dialog, or null
  *   while the list is not laid out.
- * @param onDismiss Called for back, and for a tap past the layer, such as on a system bar.
+ * @param onDismiss Called for back.
  * @param onOpenUrl Opens a page the card links to: the person's profile or their commits.
  */
 @Composable
@@ -190,108 +174,121 @@ internal fun ContributionOverlay(
     onOpenUrl: (String) -> Unit
 ) {
     // Held past the point the caller drops it, so the card has something to fade out
-    var held by remember { mutableStateOf(open) }
-    if (open != null) held = open
-    val visibility = remember { MutableTransitionState(false) }
-    visibility.targetState = open != null
-    val shown = held
-    if (shown == null || (!visibility.currentState && !visibility.targetState)) return
+    val shown = rememberLatest(open)
 
-    val safeArea = safeScreenArea()
+    AnimatedModal(visible = open != null) { visibility ->
+        BackHandler(enabled = open != null, onBack = onDismiss)
+        if (shown != null) {
+            ContributionLayer(
+                shown = shown,
+                visibility = visibility,
+                listState = listState,
+                band = band,
+                onTapOutside = onTapOutside,
+                onOpenUrl = onOpenUrl
+            )
+        }
+    }
+}
+
+@Composable
+private fun ContributionLayer(
+    shown: OpenContribution,
+    visibility: MutableTransitionState<Boolean>,
+    listState: LazyListState,
+    band: () -> Rect?,
+    onTapOutside: (Offset) -> Unit,
+    onOpenUrl: (String) -> Unit
+) {
     val margin = with(LocalDensity.current) { CardScreenMargin.toPx() }
     val tapOutside by rememberUpdatedState(onTapOutside)
-
-    Popup(
-        popupPositionProvider = WindowOrigin,
-        onDismissRequest = onDismiss,
-        // Takes the back press, and keeps the taps past the card from reaching the dialog
-        properties = PopupProperties(focusable = true)
-    ) {
-        // Placed anew for each person, who may well stand somewhere else in the list
-        val placement = remember(shown.person.name) { CardPlacement() }
-        val layer = remember { LayerState() }
-        LaunchedEffect(placement) {
-            val distance = snapshotFlow { placement.scrollBy }.filterNotNull().first()
-            listState.animateScrollBy(distance)
-        }
-        Layout(
-            content = {
-                AnimatedVisibility(
-                    visibleState = visibility,
-                    // The card grows in by itself, out of its arrow
-                    enter = EnterTransition.None,
-                    exit = fadeOut(tween(CARD_CLOSE_MILLIS))
-                ) {
-                    // Opened anew for someone else, so their card grows in as well
-                    key(shown.person.name) {
-                        ContributionCard(
-                            person = shown.person,
-                            contribution = shown.contribution,
-                            placement = placement,
-                            onOpenUrl = onOpenUrl
-                        )
-                    }
-                }
-            },
-            modifier = Modifier
-                .fillMaxSize()
-                .onGloballyPositioned { layer.coordinates = it }
-                // The list under the layer scrolls as it would without the card
-                .scrollable(
-                    state = listState,
-                    orientation = Orientation.Vertical,
-                    reverseDirection = ScrollableDefaults.reverseDirection(
-                        LocalLayoutDirection.current,
-                        Orientation.Vertical,
-                        reverseScrolling = false
+    // Placed anew for each person, who may well stand somewhere else in the list
+    val placement = remember(shown.person.name) { CardPlacement() }
+    val layer = remember { LayerState() }
+    LaunchedEffect(placement) {
+        val distance = snapshotFlow { placement.scrollBy }.filterNotNull().first()
+        listState.animateScrollBy(distance)
+    }
+    Layout(
+        content = {
+            AnimatedVisibility(
+                visibleState = visibility,
+                // The card grows in by itself, out of its arrow
+                enter = EnterTransition.None,
+                exit = fadeOut(tween(CARD_CLOSE_MILLIS))
+            ) {
+                // Opened anew for someone else, so their card grows in as well
+                key(shown.person.name) {
+                    ContributionCard(
+                        person = shown.person,
+                        contribution = shown.contribution,
+                        placement = placement,
+                        onOpenUrl = onOpenUrl
                     )
-                )
-                .pointerInput(Unit) {
-                    detectTapGestures { offset ->
-                        // The card takes its own taps; any left over on it are not taps past it
-                        if (layer.card.contains(offset)) return@detectTapGestures
-                        val coordinates = layer.coordinates?.takeIf { it.isAttached } ?: return@detectTapGestures
-                        tapOutside(coordinates.localToScreen(offset))
-                    }
                 }
-        ) { measurables, constraints ->
-            val card = measurables.firstOrNull()?.measure(constraints.copy(minWidth = 0, minHeight = 0))
-            layout(constraints.maxWidth, constraints.maxHeight) {
-                // Placed again as the list scrolls, to move with the person
-                listState.firstVisibleItemIndex
-                listState.firstVisibleItemScrollOffset
-                layer.card = Rect.Zero
-                val origin = coordinates?.takeIf { it.isAttached }?.localToScreen(Offset.Zero) ?: return@layout
-                card ?: return@layout
-                val anchorOnScreen = shown.anchor() ?: return@layout
-                val bounds = Rect(0f, 0f, constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat())
-                val area = safeArea.translate(-origin).intersect(bounds).deflate(margin)
-                val kept = band()?.translate(-origin)?.intersect(area.inflate(margin)) ?: area
-                val anchor = anchorOnScreen.translate(-origin)
-                val height = card.height.toFloat()
-
-                if (!placement.placed) {
-                    placement.placed = true
-                    val room = listState.scrollRoom()
-                    placement.below = cardGoesBelow(
-                        spaceBelow = kept.bottom - anchor.bottom,
-                        spaceAbove = anchor.top - kept.top,
-                        height = height,
-                        roomBelow = room.after,
-                        roomAbove = room.before
-                    )
-                    val top = if (placement.below) anchor.bottom else anchor.top - height
-                    placement.scrollBy = cardScroll(placement.below, top, height, kept.top, kept.bottom)
-                }
-                val below = placement.below
-                val center = anchor.center.x
-                val x = (center - card.width / 2f).coerceAtMost(area.right - card.width).coerceAtLeast(area.left)
-                val y = if (below) anchor.bottom else anchor.top - height
-
-                placement.arrowX = center - x
-                layer.card = Rect(Offset(x, y), Size(card.width.toFloat(), height))
-                card.place(x.roundToInt(), y.roundToInt())
             }
+        },
+        modifier = Modifier
+            .fillMaxSize()
+            .onGloballyPositioned { layer.coordinates = it }
+            // The list under the layer scrolls as it would without the card
+            .scrollable(
+                state = listState,
+                orientation = Orientation.Vertical,
+                reverseDirection = ScrollableDefaults.reverseDirection(
+                    LocalLayoutDirection.current,
+                    Orientation.Vertical,
+                    reverseScrolling = false
+                )
+            )
+            .pointerInput(Unit) {
+                detectTapGestures { offset ->
+                    val coordinates = layer.coordinates?.takeIf { it.isAttached } ?: return@detectTapGestures
+                    val point = coordinates.localToWindow(offset)
+                    // The card takes its own taps; any left over on it are not taps past it
+                    if (layer.card.contains(point)) return@detectTapGestures
+                    tapOutside(point)
+                }
+            }
+            // Taps and drags are taken all over the screen, while the card keeps clear of the bars and edges
+            .safeDrawingPadding()
+            .padding(CardScreenMargin)
+    ) { measurables, constraints ->
+        val card = measurables.firstOrNull()?.measure(constraints.copy(minWidth = 0, minHeight = 0))
+        layout(constraints.maxWidth, constraints.maxHeight) {
+            // Placed again as the list scrolls, to move with the person
+            listState.firstVisibleItemIndex
+            listState.firstVisibleItemScrollOffset
+            layer.card = Rect.Zero
+            val origin = coordinates?.takeIf { it.isAttached }?.positionInWindow() ?: return@layout
+            card ?: return@layout
+            val anchorInWindow = shown.anchor() ?: return@layout
+            val area = Rect(0f, 0f, constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat())
+            val kept = band()?.translate(-origin)?.intersect(area.inflate(margin)) ?: area
+            val anchor = anchorInWindow.translate(-origin)
+            val height = card.height.toFloat()
+
+            if (!placement.placed) {
+                placement.placed = true
+                val room = listState.scrollRoom()
+                placement.below = cardGoesBelow(
+                    spaceBelow = kept.bottom - anchor.bottom,
+                    spaceAbove = anchor.top - kept.top,
+                    height = height,
+                    roomBelow = room.after,
+                    roomAbove = room.before
+                )
+                val top = if (placement.below) anchor.bottom else anchor.top - height
+                placement.scrollBy = cardScroll(placement.below, top, height, kept.top, kept.bottom)
+            }
+            val below = placement.below
+            val center = anchor.center.x
+            val x = (center - card.width / 2f).coerceAtMost(area.right - card.width).coerceAtLeast(area.left)
+            val y = if (below) anchor.bottom else anchor.top - height
+
+            placement.arrowX = center - x
+            layer.card = Rect(origin + Offset(x, y), Size(card.width.toFloat(), height))
+            card.place(x.roundToInt(), y.roundToInt())
         }
     }
 }
@@ -344,26 +341,10 @@ private fun cardScroll(below: Boolean, top: Float, height: Float, keptTop: Float
         -(keptTop - top).coerceAtLeast(0f)
     }
 
-/** Where the card and the layer under it stand, for telling a tap on the card from one past it. */
+/** Where the card and the layer under it stand in the window, for telling a tap on the card from one past it. */
 private class LayerState {
     var coordinates: LayoutCoordinates? = null
     var card: Rect = Rect.Zero
-}
-
-/** The part of the screen the window of the dialog has for content, clear of the system bars. */
-@Composable
-private fun safeScreenArea(): Rect {
-    val root = LocalView.current.rootView
-    val density = LocalDensity.current
-    val layoutDirection = LocalLayoutDirection.current
-    val insets = WindowInsets.safeDrawing
-    val location = IntArray(2).also(root::getLocationOnScreen)
-    return Rect(
-        left = (location[0] + insets.getLeft(density, layoutDirection)).toFloat(),
-        top = (location[1] + insets.getTop(density)).toFloat(),
-        right = (location[0] + root.width - insets.getRight(density, layoutDirection)).toFloat(),
-        bottom = (location[1] + root.height - insets.getBottom(density)).toFloat()
-    )
 }
 
 @Composable
@@ -374,14 +355,13 @@ private fun ContributionCard(
     onOpenUrl: (String) -> Unit
 ) {
     val locale = LocalConfiguration.current.locales[0]
-    val screenWidth = LocalConfiguration.current.screenWidthDp.dp
     val accent = MaterialTheme.colorScheme.primary
     val textColor = dialogTextColor()
     val range = remember(contribution, locale) { monthRange(contribution, locale) }
     val commits = pluralStringResource(
         R.plurals.contributor_commits,
         contribution.commits,
-        remember(contribution.commits, locale) { NumberFormat.getIntegerInstance(locale).format(contribution.commits) }
+        LocalContext.current.formatCount(contribution.commits.toLong())
     )
 
     val commitsSearchLabel = stringResource(R.string.contributor_commits_search)
@@ -393,7 +373,8 @@ private fun ContributionCard(
 
     Column(
         modifier = Modifier
-            .width(min(CardMaxWidth, screenWidth - CardScreenMargin * 2))
+            .widthIn(max = CardMaxWidth)
+            .fillMaxWidth()
             .graphicsLayer {
                 val shown = appear.value
                 alpha = shown.coerceIn(0f, 1f)
@@ -406,8 +387,8 @@ private fun ContributionCard(
             }
             .cardWithArrow(
                 placement = placement,
-                color = MaterialTheme.colorScheme.surfaceColorAtElevation(3.dp),
-                border = CardBorder.of(MaterialTheme.colorScheme.outlineVariant)
+                color = menuContainerColor(),
+                border = menuBorder()
             )
             // The strips the arrow stands in, over the card or under it
             .padding(vertical = ArrowHeight)
@@ -444,9 +425,8 @@ private fun ContributionCard(
                     maxLines = 1,
                     modifier = Modifier
                         .align(Alignment.Top)
-                        .clip(Defaults.PillShape)
-                        .background(accent.copy(alpha = AccentAlpha.STEP))
-                        .clickable(onClickLabel = commitsSearchLabel) {
+                        .background(accent.copy(alpha = AccentAlpha.STEP), Defaults.PillShape)
+                        .shapedClickable(Defaults.PillShape, onClickLabel = commitsSearchLabel) {
                             onOpenUrl(contribution.commitSearchUrl(person.name))
                         }
                         .padding(horizontal = Defaults.SpaceSmall, vertical = Defaults.SpaceExtraSmall)
@@ -461,26 +441,14 @@ private fun ContributionCard(
                 )
             }
         }
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(bottomStart = CardCorner, bottomEnd = CardCorner))
-                .clickable { onOpenUrl(person.url) }
-                .padding(horizontal = Defaults.SpaceLarge, vertical = Defaults.SpaceMedium),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
-        ) {
-            ThemedIcon(icon = CodeHost.GITHUB.icon, size = Defaults.IconSizeSmall)
-            Text(
-                text = stringResource(R.string.contributor_profile),
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Medium,
-                color = textColor,
-                modifier = Modifier.weight(1f)
-            )
-            ForwardChevronIcon(size = Defaults.IconSizeSmall)
-        }
+        FooterAction(
+            text = stringResource(R.string.contributor_profile),
+            onClick = { onOpenUrl(person.url) },
+            corner = CardCorner,
+            textColor = textColor,
+            dividerColor = MaterialTheme.colorScheme.outlineVariant,
+            leading = { ThemedIcon(icon = CodeHost.GITHUB.icon, size = Defaults.IconSizeSmall) }
+        )
     }
 }
 
@@ -530,7 +498,7 @@ private fun monthRange(contribution: Contribution, locale: Locale): String? {
 private fun Modifier.cardWithArrow(placement: CardPlacement, color: Color, border: BorderStroke?): Modifier =
     this
         // Cast by the body alone, which keeps the outline convex as older versions of Android need
-        .shadow(CardShadowElevation, CardBodyShape, clip = false)
+        .shadow(MenuShadowElevation, CardBodyShape, clip = false)
         .drawWithCache {
             val strokeWidth = border?.width?.toPx() ?: 0f
             val path = cardPath(size, placement, strokeWidth / 2)
