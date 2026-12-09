@@ -53,7 +53,6 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.AppIcon
-import app.morphe.manager.domain.manager.AppIconManager
 import app.morphe.manager.domain.manager.IconBackground
 import app.morphe.manager.domain.manager.IconMark
 import app.morphe.manager.domain.manager.of
@@ -67,25 +66,20 @@ import kotlin.math.abs
  * from a background and a logo. The result is confirmed before the launcher icon is swapped.
  */
 @Composable
-fun AppIconSettingsItem() {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val iconManager = remember { AppIconManager(context) }
-
-    val currentIcon = remember { mutableStateOf(iconManager.getCurrentIcon()) }
+fun AppIconSettingsItem(currentIcon: AppIcon, onApply: (AppIcon) -> Unit) {
     val showPicker = remember { mutableStateOf(false) }
     val showConfirmDialog = remember { mutableStateOf<AppIcon?>(null) }
 
     SettingsItem(
         onClick = { showPicker.value = true },
         title = stringResource(R.string.settings_appearance_app_icon_selector_title),
-        subtitle = appIconName(currentIcon.value),
-        leadingContent = { AppIconPreview(icon = currentIcon.value, size = Defaults.IconSize) }
+        subtitle = appIconName(currentIcon),
+        leadingContent = { AppIconPreview(icon = currentIcon, size = Defaults.IconSize) }
     )
 
     DialogHost(visible = showPicker.value) {
         // The icon being built, only applied once confirmed
-        var pending by remember { mutableStateOf(currentIcon.value) }
+        var pending by remember { mutableStateOf(currentIcon) }
 
         AppDialog(
             onDismissRequest = { showPicker.value = false },
@@ -95,7 +89,7 @@ fun AppIconSettingsItem() {
                 AppDialogButtonRow(
                     primaryText = stringResource(R.string.apply),
                     onPrimaryClick = { showConfirmDialog.value = pending },
-                    primaryEnabled = pending != currentIcon.value,
+                    primaryEnabled = pending != currentIcon,
                     secondaryText = stringResource(R.string.close),
                     onSecondaryClick = { showPicker.value = false }
                 )
@@ -115,10 +109,7 @@ fun AppIconSettingsItem() {
             primaryText = stringResource(R.string.settings_appearance_app_icon_change_dialog_confirm),
             isPrimaryDestructive = false,
             onConfirm = {
-                scope.launch {
-                    iconManager.setIcon(selectedIcon)
-                    currentIcon.value = selectedIcon
-                }
+                onApply(selectedIcon)
                 showConfirmDialog.value = null
                 showPicker.value = false
             },

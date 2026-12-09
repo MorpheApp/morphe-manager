@@ -10,12 +10,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -24,10 +21,10 @@ import app.morphe.manager.R
 import app.morphe.manager.network.api.TokenCheck
 import app.morphe.manager.network.api.TokenHost
 import app.morphe.manager.ui.screen.shared.*
+import app.morphe.manager.ui.viewmodel.AccessTokensEditor
 import app.morphe.manager.ui.viewmodel.SettingsViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
-import kotlinx.coroutines.launch
 
 /**
  * Kept in English because the hosts have no localized name for it and users look for this exact
@@ -52,8 +49,6 @@ private val TokenHost.descriptionRes: Int
 fun AccessTokensSettingsItem(settingsViewModel: SettingsViewModel) {
     val saved by settingsViewModel.accessTokens.collectAsStateWithLifecycle(emptyMap())
     val rejectedHosts by settingsViewModel.rejectedTokenHosts.collectAsStateWithLifecycle(emptySet())
-    val includeInExport by settingsViewModel.prefs.includeGitHubPatInExports.getAsState()
-    val showDialog = rememberSaveable { mutableStateOf(false) }
     val hasToken = saved.values.any { it.isNotBlank() }
     val rejectedHost = rejectedHosts.firstOrNull()
     val tone = when {
@@ -63,7 +58,7 @@ fun AccessTokensSettingsItem(settingsViewModel: SettingsViewModel) {
     }
 
     SettingsItem(
-        onClick = { showDialog.value = true },
+        onClick = { settingsViewModel.openAccessTokens() },
         icon = MaterialSymbols.Rounded.Vpn_key,
         title = stringResource(R.string.settings_advanced_access_tokens),
         subtitle = when {
@@ -81,85 +76,20 @@ fun AccessTokensSettingsItem(settingsViewModel: SettingsViewModel) {
         }
     )
 
-    DialogHost(visible = showDialog.value) {
-        AccessTokensDialog(
-            saved = saved,
-            // The token that needs a look is the one to open on
-            initialHost = rejectedHost ?: TokenHost.entries.first(),
-            currentIncludeInExport = includeInExport,
-            onCheck = settingsViewModel::checkAccessToken,
-            onSave = { tokens, include ->
-                settingsViewModel.setAccessTokens(tokens, include)
-                showDialog.value = false
-            },
-            onDismiss = { showDialog.value = false }
-        )
+    DialogHost(target = settingsViewModel.accessTokensEditor) { editor ->
+        AccessTokensDialog(editor = editor, onDismiss = settingsViewModel::closeAccessTokens)
     }
 }
 
-/** The token of one host as the dialog edits it, with what the host made of it. */
-@Stable
-private class TokenForm(val saved: String, val input: TextFieldState) {
-    // Tagged with the token it was made for, so editing the field leaves it behind
-    private var lastCheck by mutableStateOf<Pair<String, TokenCheck>?>(null)
-
-    var checking by mutableStateOf(false)
-        private set
-
-    val token: String get() = input.text.trim().toString()
-
-    val check: TokenCheck? get() = lastCheck?.takeIf { it.first == token }?.second
-
-    /** What the host makes of the token in the field, asked once for each, or null for an empty field. */
-    suspend fun verdict(ask: suspend (String) -> TokenCheck): TokenCheck? {
-        val asked = token
-        if (asked.isEmpty()) return null
-        check?.let { return it }
-
-        checking = true
-        return try {
-            ask(asked).also { lastCheck = asked to it }
-        } finally {
-            checking = false
-        }
-    }
-}
-
+/** The token of every host, each set one at a time, see [AccessTokensEditor]. */
 @Composable
-private fun rememberTokenForm(saved: String): TokenForm {
-    val input = rememberTextFieldState(saved)
-    return remember(input) { TokenForm(saved, input) }
-}
-
-/**
- * Sets the token of every host, one at a time, checking each with its host first: one the host
- * turns down is not saved, while one it could not be asked about is, as it may well be fine. A
- * saved token is checked as its host is opened, so the dialog says whose it is before anything
- * is changed.
- */
-@Composable
-private fun DialogHostScope.AccessTokensDialog(
-    saved: Map<TokenHost, String>,
-    initialHost: TokenHost,
-    currentIncludeInExport: Boolean,
-    onCheck: suspend (TokenHost, String) -> TokenCheck,
-    onSave: (Map<TokenHost, String>, Boolean) -> Unit,
-    onDismiss: () -> Unit
-) {
-    val forms = TokenHost.entries.associateWith { host ->
-        key(host) { rememberTokenForm(saved[host].orEmpty()) }
-    }
-    var shownHost by rememberSaveable { mutableStateOf(initialHost) }
-    var includeInExport by rememberSaveable { mutableStateOf(currentIncludeInExport) }
-    val scope = rememberCoroutineScope()
+private fun DialogHostScope.AccessTokensDialog(editor: AccessTokensEditor, onDismiss: () -> Unit) {
     val openUrl = rememberOpenUrl()
-
-    val form = forms.getValue(shownHost)
+    val shownHost = editor.shownHost
+    val form = editor.shownForm
     val hostName = shownHost.codeHost.label
 
-    LaunchedEffect(shownHost) {
-        form.verdict { onCheck(shownHost, it) }
-    }
+    LaunchedEffect(editor, shownHost) { editor.checkShown() }
 
     AppDialog(
         onDismissRequest = onDismiss,
@@ -168,27 +98,14 @@ private fun DialogHostScope.AccessTokensDialog(
         footer = {
             AppDialogButtonRow(
                 primaryText = stringResource(R.string.save),
-                onPrimaryClick = {
-                    scope.launch {
-                        val turnedDown = forms.entries.firstOrNull { (host, hostForm) ->
-                            hostForm.verdict { onCheck(host, it) } == TokenCheck.Rejected
-                        }
-                        // Opened rather than left out of the save, so it is plain which token holds it back
-                        if (turnedDown != null) shownHost = turnedDown.key
-                        else onSave(forms.mapValues { it.value.token }, includeInExport)
-                    }
-                },
+                onPrimaryClick = { editor.save() },
                 primaryIcon = MaterialSymbols.Rounded.Save,
-                primaryEnabled = forms.values.none { it.checking },
+                primaryEnabled = !editor.checking,
                 // A saved token is taken away here, there being nothing else to cancel but the dialog
                 secondaryText = stringResource(if (form.saved.isNotBlank()) R.string.remove else android.R.string.cancel),
                 secondaryIcon = MaterialSymbols.Rounded.Delete.takeIf { form.saved.isNotBlank() },
                 onSecondaryClick = {
-                    if (form.saved.isNotBlank()) {
-                        onSave(forms.mapValues { (host, hostForm) -> if (host == shownHost) "" else hostForm.saved }, includeInExport)
-                    } else {
-                        onDismiss()
-                    }
+                    if (form.saved.isNotBlank()) editor.removeShown() else onDismiss()
                 }
             )
         }
@@ -200,7 +117,7 @@ private fun DialogHostScope.AccessTokensDialog(
             OptionGroup(items = TokenHost.entries) { host, shape, interactionSource, itemModifier ->
                 ModernIconOptionCard(
                     selected = host == shownHost,
-                    onClick = { shownHost = host },
+                    onClick = { editor.shownHost = host },
                     icon = host.codeHost.icon,
                     label = host.codeHost.label,
                     modifier = itemModifier,
@@ -241,15 +158,15 @@ private fun DialogHostScope.AccessTokensDialog(
 
             Column {
                 SettingsSwitchItem(
-                    checked = includeInExport,
-                    onToggle = { includeInExport = !includeInExport },
+                    checked = editor.includeInExport,
+                    onToggle = { editor.includeInExport = !editor.includeInExport },
                     showBorder = true,
                     icon = MaterialSymbols.Rounded.Upload,
                     title = stringResource(R.string.settings_advanced_github_pat_export_include_label),
                     subtitle = stringResource(R.string.settings_advanced_access_token_export_include_supporting)
                 )
                 // Said right under the switch rather than asked first, so turning it on stays one tap
-                FoldingVisibility(visible = includeInExport) {
+                FoldingVisibility(visible = editor.includeInExport) {
                     SettingsFooter(
                         text = stringResource(R.string.settings_advanced_access_token_export_warning),
                         modifier = Modifier.padding(top = Defaults.SpaceSmall),

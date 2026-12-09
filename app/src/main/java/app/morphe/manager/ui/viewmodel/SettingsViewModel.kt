@@ -10,6 +10,9 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -226,11 +229,26 @@ class SettingsViewModel(
 
     val rejectedTokenHosts = tokens.rejectedHosts
 
-    suspend fun checkAccessToken(host: TokenHost, token: String) = tokens.check(host, token)
+    /** The access tokens dialog while it is open, see [openAccessTokens]. */
+    var accessTokensEditor by mutableStateOf<AccessTokensEditor?>(null)
+        private set
 
-    fun setAccessTokens(saved: Map<TokenHost, String>, includeInExport: Boolean) = viewModelScope.launch {
-        tokens.save(saved)
-        prefs.includeGitHubPatInExports.update(includeInExport)
+    /** Opens the access tokens dialog on the saved tokens. */
+    fun openAccessTokens() = viewModelScope.launch {
+        accessTokensEditor = AccessTokensEditor(
+            tokens = tokens,
+            prefs = prefs,
+            scope = viewModelScope,
+            saved = tokens.savedTokens.first(),
+            // The token that needs a look is the one to open on
+            initialHost = tokens.rejectedHosts.first().firstOrNull() ?: TokenHost.entries.first(),
+            includeInExport = prefs.includeGitHubPatInExports.get(),
+            onDone = ::closeAccessTokens
+        )
+    }
+
+    fun closeAccessTokens() {
+        accessTokensEditor = null
     }
 
     fun setAfterPatching(action: AfterPatching) = viewModelScope.launch {
