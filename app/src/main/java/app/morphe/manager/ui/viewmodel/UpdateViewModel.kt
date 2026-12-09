@@ -19,12 +19,10 @@ import androidx.lifecycle.viewModelScope
 import app.morphe.manager.BuildConfig
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.NetworkInfo
+import app.morphe.manager.domain.installer.ApkInstaller
 import app.morphe.manager.domain.installer.InstallCancelledException
 import app.morphe.manager.domain.installer.InstallResult
 import app.morphe.manager.domain.installer.InstallerManager
-import app.morphe.manager.domain.installer.RootInstaller
-import app.morphe.manager.domain.installer.SessionInstaller
-import app.morphe.manager.domain.installer.selfRelaunchCommand
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.ManagerUpdateRepository
 import app.morphe.manager.network.api.ReleaseAPI
@@ -46,11 +44,10 @@ class UpdateViewModel(
     private val messages: UserMessages,
     private val releaseAPI: ReleaseAPI,
     private val managerUpdateRepository: ManagerUpdateRepository,
-    private val sessionInstaller: SessionInstaller,
     private val networkInfo: NetworkInfo,
     private val prefs: PreferencesManager,
     private val installerManager: InstallerManager,
-    private val rootInstaller: RootInstaller
+    private val apkInstaller: ApkInstaller
 ) : ViewModel() {
     var downloadedSize by mutableLongStateOf(0L)
         private set
@@ -188,53 +185,12 @@ class UpdateViewModel(
             app.packageName
         ).plan
 
-        when (plan) {
-            // Replacing the manager ends the process, so only a dismissed or failed install reports back
-            InstallerManager.InstallPlan.Internal ->
-                awaitInstall { sessionInstaller.installWithIntent(location) }
-
-            // These install silently and end the process on success, so a privileged shell
-            // opens the new version rather than leaving the user without Morphe
-            InstallerManager.InstallPlan.Root -> awaitInstall { installWithRoot(asPlayStore = false) }
-            InstallerManager.InstallPlan.RootPlayStore -> awaitInstall { installWithRoot(asPlayStore = true) }
-            InstallerManager.InstallPlan.Shizuku -> awaitInstall { installWithShizuku(asPlayStore = false) }
-            InstallerManager.InstallPlan.ShizukuPlayStore -> awaitInstall { installWithShizuku(asPlayStore = true) }
-
-            is InstallerManager.InstallPlan.External -> awaitInstall { installExternal(plan) }
+        (plan as? InstallerManager.InstallPlan.External)?.let {
+            messages.show(R.string.installer_external_launched, it.installerLabel)
         }
-    }
-
-    private suspend fun installWithRoot(asPlayStore: Boolean): InstallResult {
-        scheduleRelaunch { check(rootInstaller.execute(it).isSuccess) { "Relaunch command failed" } }
-        rootInstaller.installPackage(location, asPlayStore)
-        return InstallResult.Success
-    }
-
-    private suspend fun installWithShizuku(asPlayStore: Boolean): InstallResult {
-        scheduleRelaunch(sessionInstaller::runShizukuShell)
-        return if (asPlayStore) {
-            sessionInstaller.installShizukuAsPlayStore(location, app.packageName)
-        } else {
-            sessionInstaller.installShizuku(location, app.packageName)
-        }
-    }
-
-    /** Leaves [runShell] a command that opens the updated manager, see [selfRelaunchCommand]. */
-    private suspend fun scheduleRelaunch(runShell: suspend (String) -> Unit) {
-        // Without it the update still goes ahead, it only leaves the user to open Morphe again
-        try {
-            selfRelaunchCommand(app)?.let { runShell(it) }
-        } catch (error: Exception) {
-            if (error is CancellationException) throw error
-            Log.w(LOG_TAG, "Could not schedule a relaunch after the update", error)
-        }
-    }
-
-    /** Runs an installer that reports its own outcome, leaving the dialog on a state the user can act on. */
-    private suspend fun awaitInstall(install: suspend () -> InstallResult) {
         state = State.INSTALLING
         try {
-            handleInstallResult(install())
+            handleInstallResult(apkInstaller.install(plan, location, app.packageName))
         } catch (_: InstallCancelledException) {
             state = State.CAN_INSTALL
         } catch (error: Exception) {
@@ -275,15 +231,10 @@ class UpdateViewModel(
                 failInstall(hint, userMessage = hint)
             }
             is InstallResult.Failure -> failInstall(result.message ?: app.getString(R.string.patcher_unknown_error))
-        }
-    }
-
-    private suspend fun installExternal(plan: InstallerManager.InstallPlan.External): InstallResult {
-        messages.show(R.string.installer_external_launched, plan.installerLabel)
-        return if (installerManager.installExternal(plan)) {
-            InstallResult.Success
-        } else {
-            InstallResult.Failure(app.getString(R.string.installer_external_timeout, plan.installerLabel))
+            is InstallResult.Unconfirmed -> {
+                val timedOut = app.getString(R.string.installer_external_timeout, result.installerLabel)
+                failInstall(timedOut, userMessage = timedOut)
+            }
         }
     }
 

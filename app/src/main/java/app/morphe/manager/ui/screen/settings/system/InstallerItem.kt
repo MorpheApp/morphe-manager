@@ -129,7 +129,7 @@ internal fun InstallerChoice(
 
     // Followed only while Shizuku is the installer picked, the one its card and dialog speak of,
     // and null again once it is not
-    val watchesShizuku = selectedToken.isShizukuToken() || showShizukuStatus
+    val watchesShizuku = selectedToken.usesShizuku || showShizukuStatus
     val inlineShizukuStatus = remember(shizukuStatus, watchesShizuku) {
         shizukuStatus?.takeIf { watchesShizuku } ?: flowOf(null)
     }.collectAsStateWithLifecycle(initialValue = null).value
@@ -143,7 +143,7 @@ internal fun InstallerChoice(
         visibleOptions.forEach { option ->
             val enabled = option.availability.available
             val isSelected = selectedToken == option.token
-            val isShizukuOption = option.token.isShizukuToken()
+            val isShizukuOption = option.token.usesShizuku
             val showShizukuAction = isShizukuOption &&
                     option.availability.reason in shizukuPromptReasons &&
                     onOpenShizuku != null
@@ -318,9 +318,6 @@ private fun InstallerManager.Token.withPlayStoreMode(enabled: Boolean): Installe
     this == InstallerManager.Token.Shizuku && enabled -> InstallerManager.Token.ShizukuPlayStore
     else -> this
 }
-
-internal fun InstallerManager.Token.isShizukuToken(): Boolean =
-    baseInstallerToken() == InstallerManager.Token.Shizuku
 
 /** [RootInstaller.mayHideModuleMounts], false until it is known. */
 @Composable
@@ -645,10 +642,7 @@ fun DialogHostScope.InstallerUnavailableDialog(
             }
 
             // Shizuku-specific hint
-            if (state.canOpenApp &&
-                (state.installerToken == InstallerManager.Token.Shizuku ||
-                        state.installerToken == InstallerManager.Token.ShizukuPlayStore)
-            ) {
+            if (state.canOpenApp && state.installerToken.usesShizuku) {
                 Footnote(
                     text = stringResource(R.string.installer_unavailable_shizuku_hint),
                     tone = SemanticTone.Primary

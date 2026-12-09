@@ -13,9 +13,9 @@ import app.morphe.manager.ManagerApplication
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.data.room.apps.installed.InstallType
+import app.morphe.manager.domain.installer.ApkInstaller
 import app.morphe.manager.domain.installer.InstallResult
 import app.morphe.manager.domain.installer.InstallerManager
-import app.morphe.manager.domain.installer.SessionInstaller
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.*
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
@@ -67,7 +67,7 @@ class BatchPatchCoordinator(
     private val originalApkRepository: OriginalApkRepository,
     private val sourceMuteRepository: SourceMuteRepository,
     private val installerManager: InstallerManager,
-    private val sessionInstaller: SessionInstaller,
+    private val apkInstaller: ApkInstaller,
     private val json: Json,
     private val scope: AppCoroutineScope,
     private val foregroundWork: ForegroundWork
@@ -506,11 +506,13 @@ class BatchPatchCoordinator(
      * installs it through the interactive installer.
      */
     private suspend fun installPatchedUnattended(items: List<BatchPatchItem>) {
-        val token = installerManager.getPreferredToken()
-        val asPlayStore = token == InstallerManager.Token.ShizukuPlayStore
-        if (token != InstallerManager.Token.Shizuku && !asPlayStore) {
-            Log.d(TAG, "Preferred installer cannot install unattended")
-            return
+        val plan = when (installerManager.getPreferredToken()) {
+            InstallerManager.Token.Shizuku -> InstallerManager.InstallPlan.Shizuku
+            InstallerManager.Token.ShizukuPlayStore -> InstallerManager.InstallPlan.ShizukuPlayStore
+            else -> {
+                Log.d(TAG, "Preferred installer cannot install unattended")
+                return
+            }
         }
 
         for (item in items) {
@@ -522,13 +524,7 @@ class BatchPatchCoordinator(
             // Read from the build when it was patched, which a patch may have renamed
             val targetPackage = build.exportData.packageName
 
-            val result = runCatching {
-                if (asPlayStore) {
-                    sessionInstaller.installShizukuAsPlayStore(file, targetPackage)
-                } else {
-                    sessionInstaller.installShizuku(file, targetPackage)
-                }
-            }.getOrElse { error ->
+            val result = runCatching { apkInstaller.install(plan, file, targetPackage) }.getOrElse { error ->
                 Log.w(TAG, "Unattended install failed for $targetPackage", error)
                 null
             }
@@ -541,7 +537,7 @@ class BatchPatchCoordinator(
                 originalPackageName = item.packageName,
                 isClone = item.producesCloneAs(targetPackage),
                 version = version,
-                installType = if (asPlayStore) InstallType.SHIZUKU_PLAY_STORE else InstallType.SHIZUKU,
+                installType = plan.installType,
                 patchSelection = item.selection
             )
             markInstallResult(

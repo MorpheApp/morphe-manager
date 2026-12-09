@@ -57,6 +57,7 @@ class InstallViewModel(
     private val rootInstaller: RootInstaller,
     private val sessionInstaller: SessionInstaller,
     private val installerManager: InstallerManager,
+    private val apkInstaller: ApkInstaller,
     private val prefs: PreferencesManager,
     private val appDataResolver: AppDataResolver,
     private val originalApkRepository: OriginalApkRepository,
@@ -344,223 +345,58 @@ class InstallViewModel(
     }
 
     /**
-     * Execute the resolved installation plan.
+     * Installs [outputFile] through [plan] and moves to the state its result calls for. The install
+     * itself is the same for every caller, see [ApkInstaller].
      */
     private suspend fun executeInstallPlan(
         plan: InstallerManager.InstallPlan,
         outputFile: File,
         onPersistApp: suspend (String, InstallType) -> Boolean
     ) {
-        currentInstallType = plan.installType()
-        pendingInstallToken = plan.installerToken()
-
-        when (plan) {
-            InstallerManager.InstallPlan.Internal -> {
-                Log.d(TAG, "Using internal (standard) installer")
-                performStandardInstall(outputFile, onPersistApp)
-            }
-
-            InstallerManager.InstallPlan.Root -> {
-                Log.d(TAG, "Using root installer")
-                performRootInstall(outputFile, asPlayStore = false, onPersistApp)
-            }
-
-            InstallerManager.InstallPlan.RootPlayStore -> {
-                Log.d(TAG, "Using root Play Store installer")
-                performRootInstall(outputFile, asPlayStore = true, onPersistApp)
-            }
-
-            InstallerManager.InstallPlan.Shizuku -> {
-                Log.d(TAG, "Using Shizuku installer")
-                performShizukuInstall(outputFile, asPlayStore = false, onPersistApp)
-            }
-
-            InstallerManager.InstallPlan.ShizukuPlayStore -> {
-                Log.d(TAG, "Using Shizuku Play Store installer")
-                performShizukuInstall(outputFile, asPlayStore = true, onPersistApp)
-            }
-
-            is InstallerManager.InstallPlan.External -> {
-                Log.d(TAG, "Using external installer: ${plan.installerLabel}")
-                performExternalInstall(plan, onPersistApp)
-            }
-        }
-    }
-
-    private fun InstallerManager.InstallPlan.installerToken(): InstallerManager.Token = when (this) {
-        InstallerManager.InstallPlan.Internal -> InstallerManager.Token.Internal
-        InstallerManager.InstallPlan.Root -> InstallerManager.Token.Root
-        InstallerManager.InstallPlan.RootPlayStore -> InstallerManager.Token.RootPlayStore
-        InstallerManager.InstallPlan.Shizuku -> InstallerManager.Token.Shizuku
-        InstallerManager.InstallPlan.ShizukuPlayStore -> InstallerManager.Token.ShizukuPlayStore
-        is InstallerManager.InstallPlan.External -> token
-    }
-
-    private fun InstallerManager.InstallPlan.installType(): InstallType = when (this) {
-        InstallerManager.InstallPlan.Internal -> InstallType.DEFAULT
-        InstallerManager.InstallPlan.Root -> InstallType.ROOT
-        InstallerManager.InstallPlan.RootPlayStore -> InstallType.ROOT_PLAY_STORE
-        InstallerManager.InstallPlan.Shizuku -> InstallType.SHIZUKU
-        InstallerManager.InstallPlan.ShizukuPlayStore -> InstallType.SHIZUKU_PLAY_STORE
-        is InstallerManager.InstallPlan.External ->
-            if (token is InstallerManager.Token.Component) InstallType.CUSTOM else InstallType.DEFAULT
-    }
-
-    /**
-     * Internal (native PackageInstaller session) installation.
-     * Suspends until the user confirms or cancels.
-     * If the OEM kills the session, falls back to the install screen of the system installer.
-     */
-    private suspend fun performStandardInstall(
-        outputFile: File,
-        onPersistApp: suspend (String, InstallType) -> Boolean
-    ) {
+        currentInstallType = plan.installType
+        pendingInstallToken = plan.token
         val targetPackageName = readPackageName(outputFile)
-        unmountIfMounted(targetPackageName)
+        val external = plan as? InstallerManager.InstallPlan.External
+        external?.let { messages.show(R.string.installer_external_launched, it.installerLabel) }
 
         val result = try {
-            try {
-                coroutineScope {
-                    val confirmation = launch {
-                        sessionInstaller.awaitingConfirmation.collect {
-                            installState = InstallState.Installing(awaitingConfirmation = it)
-                        }
+            coroutineScope {
+                // Only a session waits on a dialog it can lose, the others report their state alone
+                val confirmation = launch {
+                    sessionInstaller.awaitingConfirmation.collect {
+                        installState = InstallState.Installing(awaitingConfirmation = it)
                     }
-                    sessionInstaller.installInternal(outputFile).also { confirmation.cancel() }
                 }
-            } catch (_: SessionDeadException) {
-                Log.w(TAG, "Session dead, falling back to intent-based install")
-                sessionInstaller.installWithIntent(outputFile)
-            }
-        } catch (_: InstallCancelledException) {
-            if (confirmInstallCompleted(outputFile, targetPackageName)) {
-                Log.w(TAG, "Install callback reported cancelled but APK SHA-256 verification succeeded for $targetPackageName")
-                InstallResult.Success
-            } else {
-                // User dismissed the dialog and the installed APK does not match the patched APK.
-                installState = InstallState.Ready
-                return
-            }
-        }
-
-        when (result) {
-            InstallResult.Success -> {
-                onPersistApp(targetPackageName, InstallType.DEFAULT)
-                handleInstallSuccess(targetPackageName)
-            }
-            is InstallResult.Conflict -> handleConflict(targetPackageName, result.message)
-            is InstallResult.Failure -> handleInstallError(
-                app.getString(R.string.install_app_fail, result.message ?: app.getString(R.string.patcher_unknown_error))
-            )
-        }
-    }
-
-    /** Silent root install, which records Google Play Store as the installer when [asPlayStore]. */
-    private suspend fun performRootInstall(
-        outputFile: File,
-        asPlayStore: Boolean,
-        onPersistApp: suspend (String, InstallType) -> Boolean
-    ) {
-        val targetPackageName = readPackageName(outputFile)
-
-        try {
-            unmountIfMounted(targetPackageName)
-            rootInstaller.installPackage(outputFile, asPlayStore)
-        } catch (e: Exception) {
-            if (!e.isSignatureRejection()) throw e
-            handleConflict(targetPackageName, e.simpleMessage())
-            return
-        }
-
-        onPersistApp(targetPackageName, if (asPlayStore) InstallType.ROOT_PLAY_STORE else InstallType.ROOT)
-        handleInstallSuccess(targetPackageName)
-    }
-
-    private suspend fun confirmInstallCompleted(
-        outputFile: File,
-        targetPackageName: String
-    ): Boolean = withContext(Dispatchers.IO) {
-        val installedFile = pm.getApplicationInfo(targetPackageName)?.sourceDir
-            ?.takeIf { it.isNotEmpty() }
-            ?.let(::File) ?: return@withContext false
-        val installedHash = installedFile.sha256OrNull() ?: return@withContext false
-        val expectedHash = outputFile.sha256OrNull() ?: return@withContext false
-        installedHash == expectedHash
-    }
-
-    /** Package name [apk] installs as. */
-    private suspend fun readPackageName(apk: File): String = withContext(Dispatchers.IO) {
-        pm.requirePackageInfo(apk).packageName
-    }
-
-    /** Lifts a root mount over [packageName], which would otherwise keep showing the build being replaced. */
-    private suspend fun unmountIfMounted(packageName: String) = withContext(Dispatchers.IO) {
-        if (rootInstaller.hasRootAccess() && rootInstaller.isAppMounted(packageName)) {
-            rootInstaller.unmount(packageName, recompile = false)
-        }
-    }
-
-    /** Silent install via Shizuku/Sui, attributed to Google Play when [asPlayStore]. */
-    private suspend fun performShizukuInstall(
-        outputFile: File,
-        asPlayStore: Boolean,
-        onPersistApp: suspend (String, InstallType) -> Boolean
-    ) {
-        val targetPackageName = readPackageName(outputFile)
-        unmountIfMounted(targetPackageName)
-
-        Log.d(TAG, "Starting Shizuku install for $targetPackageName, as Play Store: $asPlayStore")
-
-        val result = try {
-            if (asPlayStore) {
-                sessionInstaller.installShizukuAsPlayStore(outputFile, targetPackageName)
-            } else {
-                sessionInstaller.installShizuku(outputFile, targetPackageName)
+                apkInstaller.install(plan, outputFile, targetPackageName).also { confirmation.cancel() }
             }
         } catch (_: InstallCancelledException) {
             installState = InstallState.Ready
             return
         }
 
-        // Shizuku can report a failure for an install that went through all the same
-        val verifiedDespiteFailure = result is InstallResult.Failure &&
-                confirmInstallCompleted(outputFile, targetPackageName)
-        if (verifiedDespiteFailure) {
-            Log.w(TAG, "Shizuku reported a failure but the installed APK matches for $targetPackageName")
-        }
-
-        when {
-            result == InstallResult.Success || verifiedDespiteFailure -> {
-                onPersistApp(
-                    targetPackageName,
-                    if (asPlayStore) InstallType.SHIZUKU_PLAY_STORE else InstallType.SHIZUKU
-                )
+        when (result) {
+            InstallResult.Success -> {
+                onPersistApp(targetPackageName, plan.installType)
                 handleInstallSuccess(targetPackageName)
+                external?.let { messages.show(R.string.installer_external_success, it.installerLabel) }
             }
-            result is InstallResult.Conflict -> handleConflict(targetPackageName, result.message)
-            result is InstallResult.Failure -> {
-                if (result.message.isSignatureRejection()) {
-                    handleConflict(targetPackageName, result.message)
-                } else {
-                    handleInstallError(formatShizukuInstallError(result.message))
-                }
+            is InstallResult.Conflict -> handleConflict(targetPackageName, result.message)
+            is InstallResult.Failure -> when {
+                result.message.isSignatureRejection() -> handleConflict(targetPackageName, result.message)
+                plan.token.usesShizuku -> handleInstallError(formatShizukuInstallError(result.message))
+                else -> handleInstallError(
+                    app.getString(R.string.install_app_fail, result.message ?: app.getString(R.string.patcher_unknown_error))
+                )
             }
+            is InstallResult.Unconfirmed -> handleInstallError(
+                app.getString(R.string.installer_external_timeout, result.installerLabel)
+            )
         }
     }
 
-    /** Install through another installer app, which reports nothing back but the package it installs. */
-    private suspend fun performExternalInstall(
-        plan: InstallerManager.InstallPlan.External,
-        onPersistApp: suspend (String, InstallType) -> Boolean
-    ) {
-        messages.show(R.string.installer_external_launched, plan.installerLabel)
-        if (!installerManager.installExternal(plan)) {
-            handleInstallError(app.getString(R.string.installer_external_timeout, plan.installerLabel))
-            return
-        }
-        onPersistApp(plan.expectedPackage, plan.installType())
-        handleInstallSuccess(plan.expectedPackage)
-        messages.show(R.string.installer_external_success, plan.installerLabel)
+    /** Package name [apk] installs as. */
+    private suspend fun readPackageName(apk: File): String = withContext(Dispatchers.IO) {
+        pm.requirePackageInfo(apk).packageName
     }
 
     /**
@@ -1012,10 +848,7 @@ class InstallViewModel(
             ?: selectedInstallerToken
             ?: installerManager.getPreferredToken()
 
-        val isShizukuInstall = token == InstallerManager.Token.Shizuku ||
-                token == InstallerManager.Token.ShizukuPlayStore
-
-        return isShizukuInstall && withContext(Dispatchers.IO) {
+        return token.usesShizuku && withContext(Dispatchers.IO) {
             sessionInstaller.shizukuAvailability().available
         }
     }
@@ -1197,8 +1030,6 @@ class InstallViewModel(
     }
 
     private fun String?.isPermissionRejection() = this?.contains("DUPLICATE_PERMISSION", ignoreCase = true) == true
-
-    private fun Throwable.isSignatureRejection() = simpleMessage().isSignatureRejection()
 
     companion object {
         private const val TAG = "Morphe Install"

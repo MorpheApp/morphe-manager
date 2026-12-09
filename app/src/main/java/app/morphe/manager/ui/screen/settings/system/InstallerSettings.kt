@@ -82,7 +82,7 @@ fun InstallerSettings(settingsViewModel: SettingsViewModel = koinViewModel()) {
                 titleRes = AfterPatching::titleRes,
                 descriptionRes = AfterPatching::descriptionRes
             )
-            FoldingVisibility(visible = afterPatching == AfterPatching.INSTALL && preferredToken.isShizukuToken()) {
+            FoldingVisibility(visible = afterPatching == AfterPatching.INSTALL && preferredToken.usesShizuku) {
                 SettingsGroup {
                     SettingsSwitchItem(
                         checked = autoUninstallEnabled,

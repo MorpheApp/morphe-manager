@@ -698,6 +698,9 @@ sealed class InstallResult {
     data object Success : InstallResult()
     data class Conflict(val message: String?) : InstallResult()
     data class Failure(val message: String?) : InstallResult()
+
+    /** Handed to [installerLabel], an app that never confirmed the install, see [awaitHandedOffInstall]. */
+    data class Unconfirmed(val installerLabel: String) : InstallResult()
 }
 
 sealed class UninstallResult {

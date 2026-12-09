@@ -257,9 +257,7 @@ class InstallerManager(
         }
 
         // The preferred installer is unavailable - check if it's Shizuku or root (special cases)
-        val isSpecialInstaller = preferredToken == Token.Shizuku ||
-                preferredToken == Token.ShizukuPlayStore ||
-                preferredToken.usesRoot
+        val isSpecialInstaller = preferredToken.usesShizuku || preferredToken.usesRoot
 
         if (isSpecialInstaller) {
             // Return info about unavailability so UI can show appropriate dialog
@@ -587,6 +585,10 @@ class InstallerManager(
         val usesRoot: Boolean
             get() = this == Root || this == RootPlayStore
 
+        /** Whether it installs through Shizuku or Sui, with or without Google Play as the install source. */
+        val usesShizuku: Boolean
+            get() = this == Shizuku || this == ShizukuPlayStore
+
         object Root : Token()
         object RootPlayStore : Token()
         object Shizuku : Token()
@@ -596,17 +598,41 @@ class InstallerManager(
     }
 
     sealed class InstallPlan {
-        data object Internal : InstallPlan()
-        data object Root : InstallPlan()
-        data object RootPlayStore : InstallPlan()
-        data object Shizuku : InstallPlan()
-        data object ShizukuPlayStore : InstallPlan()
+        /** The installer this plan goes through. */
+        abstract val token: Token
+
+        /** How an app installed through this plan is recorded. */
+        val installType: InstallType
+            get() = when (this) {
+                Internal -> InstallType.DEFAULT
+                Root -> InstallType.ROOT
+                RootPlayStore -> InstallType.ROOT_PLAY_STORE
+                Shizuku -> InstallType.SHIZUKU
+                ShizukuPlayStore -> InstallType.SHIZUKU_PLAY_STORE
+                is External -> InstallType.CUSTOM
+            }
+
+        data object Internal : InstallPlan() {
+            override val token get() = Token.Internal
+        }
+        data object Root : InstallPlan() {
+            override val token get() = Token.Root
+        }
+        data object RootPlayStore : InstallPlan() {
+            override val token get() = Token.RootPlayStore
+        }
+        data object Shizuku : InstallPlan() {
+            override val token get() = Token.Shizuku
+        }
+        data object ShizukuPlayStore : InstallPlan() {
+            override val token get() = Token.ShizukuPlayStore
+        }
         data class External(
             val intent: Intent,
             val uri: Uri,
             val expectedPackage: String,
             val installerLabel: String,
-            val token: Token
+            override val token: Token.Component
         ) : InstallPlan()
     }
 
