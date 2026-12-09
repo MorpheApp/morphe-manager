@@ -58,10 +58,6 @@ class UpdateViewModel(
     private var pendingExternalInstall: InstallerManager.InstallPlan.External? = null
     private var externalInstallTimeoutJob: Job? = null
 
-    // Only an install handed to the system installer has to be inferred from the app returning
-    // to the foreground. Shizuku reports its own outcome, an external one has a pending plan
-    private var installHandedOff = false
-
     var downloadedSize by mutableLongStateOf(0L)
         private set
     var totalSize by mutableLongStateOf(0L)
@@ -187,7 +183,6 @@ class UpdateViewModel(
         pendingExternalInstall = null
         externalInstallTimeoutJob?.cancel()
         externalInstallTimeoutJob = null
-        installHandedOff = false
         installError = ""
 
         // The download is staged in a directory that is wiped on every process start, so an
@@ -205,14 +200,12 @@ class UpdateViewModel(
         ).plan
 
         when (plan) {
-            // Replacing the manager kills the process, so a session install never reports back.
-            // Completion is handled by installBroadcastReceiver;
-            // cancellation by resetIfInstallCancelled() in the dialog
+            // Replacing the manager ends the process, so only a dismissed or failed install reports back
             InstallerManager.InstallPlan.Internal ->
-                launchSystemInstall { sessionInstaller.launchIntentInstall(location) }
+                awaitInstall { sessionInstaller.installWithIntent(location, asPlayStore = false) }
 
             InstallerManager.InstallPlan.PlayStore ->
-                launchSystemInstall { sessionInstaller.launchPlayStoreInstall(location) }
+                awaitInstall { sessionInstaller.installWithIntent(location, asPlayStore = true) }
 
             // These install silently and end the process on success, so a privileged shell
             // opens the new version rather than leaving the user without Morphe
@@ -261,20 +254,6 @@ class UpdateViewModel(
         } catch (error: Exception) {
             // A screen torn down mid-install cancels the wait, which is no failed install
             if (error is CancellationException) throw error
-            failInstall(error.simpleMessage().orEmpty())
-        }
-    }
-
-    /**
-     * Hands the APK to an installer activity. Launching can still fail on devices where no
-     * activity claims the install intent, which must not take the app down with it.
-     */
-    private fun launchSystemInstall(startInstaller: () -> Unit) {
-        state = State.INSTALLING
-        try {
-            startInstaller()
-            installHandedOff = true
-        } catch (error: Exception) {
             failInstall(error.simpleMessage().orEmpty())
         }
     }
@@ -342,18 +321,13 @@ class UpdateViewModel(
     }
 
     private fun handleExternalInstallSuccess(packageName: String) {
-        val plan = pendingExternalInstall
-        if (plan != null) {
-            if (plan.expectedPackage != packageName) return
-            pendingExternalInstall = null
-            externalInstallTimeoutJob?.cancel()
-            externalInstallTimeoutJob = null
-            installerManager.cleanup(plan)
-            messages.show(R.string.installer_external_success, plan.installerLabel)
-        } else {
-            // Intent-based fallback - only care about our own package
-            if (packageName != app.packageName) return
-        }
+        val plan = pendingExternalInstall ?: return
+        if (plan.expectedPackage != packageName) return
+        pendingExternalInstall = null
+        externalInstallTimeoutJob?.cancel()
+        externalInstallTimeoutJob = null
+        installerManager.cleanup(plan)
+        messages.show(R.string.installer_external_success, plan.installerLabel)
         installError = ""
         state = State.SUCCESS
     }
@@ -389,18 +363,6 @@ class UpdateViewModel(
         // The staged APK is deliberately left behind: an installer launched from here may still
         // be reading it, and Filesystem clears the directory on the next process start anyway
         job.cancel()
-    }
-
-    /**
-     * Reset state if an external installation timed out or was abandoned.
-     */
-    fun resetIfInstallCancelled() {
-        // If we're in INSTALLING state but the pending installation was canceled,
-        // reset to CAN_INSTALL so user can try again
-        if (state == State.INSTALLING && installHandedOff && pendingExternalInstall == null) {
-            installHandedOff = false
-            if (managerUpdateRepository.hasDownloadedApk()) state = State.CAN_INSTALL else resetToDownload()
-        }
     }
 
     /**

@@ -182,11 +182,6 @@ class InstallViewModel(
     private var externalInstallTimeoutJob: Job? = null
     private var externalInstallBaseline: Pair<Long?, Long?>? = null
     private var externalInstallStartTime: Long? = null
-    private var externalPackageWasPresentAtStart: Boolean = false
-
-    // For intent-based fallback monitoring (when session dies on OEM devices)
-    private var pendingIntentFallbackPackage: String? = null
-    private var pendingIntentFallbackInstallType: InstallType = InstallType.DEFAULT
 
     // The install being started, which only reports Installing once its checks have run
     private var installStart: Job? = null
@@ -206,15 +201,6 @@ class InstallViewModel(
                 Intent.ACTION_PACKAGE_ADDED,
                 Intent.ACTION_PACKAGE_REPLACED -> {
                     val pkg = intent.data?.schemeSpecificPart ?: return
-                    // Intent-based fallback monitor
-                    if (pkg == pendingIntentFallbackPackage) {
-                        val info = pm.getPackageInfo(pkg) ?: return
-                        if (isUpdatedSinceBaseline(info)) {
-                            handleIntentFallbackSuccess(pkg)
-                            return
-                        }
-                    }
-                    // External installer monitor
                     handleExternalInstallSuccess(pkg)
                 }
             }
@@ -475,17 +461,13 @@ class InstallViewModel(
     /**
      * Internal (native PackageInstaller session) installation.
      * Suspends until the user confirms or cancels.
-     * If the OEM kills the session, falls back to [Intent.ACTION_INSTALL_PACKAGE] via
-     * the existing external installation monitor.
+     * If the OEM kills the session, falls back to the install screen of the system installer.
      */
     private suspend fun performStandardInstall(
         outputFile: File,
         onPersistApp: suspend (String, InstallType) -> Boolean
-    ) {
-        val targetPackageName = readPackageName(outputFile)
-        unmountIfMounted(targetPackageName)
-
-        val result = try {
+    ) = performSystemInstall(outputFile, InstallType.DEFAULT, onPersistApp) {
+        try {
             coroutineScope {
                 val confirmation = launch {
                     sessionInstaller.awaitingConfirmation.collect {
@@ -494,30 +476,9 @@ class InstallViewModel(
                 }
                 sessionInstaller.installInternal(outputFile).also { confirmation.cancel() }
             }
-        } catch (_: InstallCancelledException) {
-            if (confirmInstallCompleted(outputFile, targetPackageName)) {
-                Log.w(TAG, "Install callback reported cancelled but APK SHA-256 verification succeeded for $targetPackageName")
-                InstallResult.Success
-            } else {
-                // User dismissed the dialog and the installed APK does not match the patched APK.
-                installState = InstallState.Ready
-                return
-            }
         } catch (_: SessionDeadException) {
             Log.w(TAG, "Session dead, falling back to intent-based install")
-            launchIntentBasedFallback(outputFile, targetPackageName, onPersistApp)
-            return
-        }
-
-        when (result) {
-            InstallResult.Success -> {
-                onPersistApp(targetPackageName, InstallType.DEFAULT)
-                handleInstallSuccess(targetPackageName)
-            }
-            is InstallResult.Conflict -> handleConflict(targetPackageName, result.message)
-            is InstallResult.Failure -> handleInstallError(
-                app.getString(R.string.install_app_fail, result.message ?: app.getString(R.string.patcher_unknown_error))
-            )
+            sessionInstaller.installWithIntent(outputFile, asPlayStore = false)
         }
     }
 
@@ -527,16 +488,42 @@ class InstallViewModel(
     private suspend fun performPlayStoreInstall(
         outputFile: File,
         onPersistApp: suspend (String, InstallType) -> Boolean
+    ) = performSystemInstall(outputFile, InstallType.PLAY_STORE, onPersistApp) {
+        sessionInstaller.installWithIntent(outputFile, asPlayStore = true)
+    }
+
+    /** Runs [install] through the system installer, which suspends until the user answers it. */
+    private suspend fun performSystemInstall(
+        outputFile: File,
+        installType: InstallType,
+        onPersistApp: suspend (String, InstallType) -> Boolean,
+        install: suspend () -> InstallResult
     ) {
         val targetPackageName = readPackageName(outputFile)
+        unmountIfMounted(targetPackageName)
 
-        launchMonitoredIntentInstall(
-            targetPackageName = targetPackageName,
-            installType = InstallType.PLAY_STORE,
-            installerLabel = app.getString(R.string.home_app_info_install_type_play_store),
-            onPersistApp = onPersistApp
-        ) {
-            sessionInstaller.launchPlayStoreInstall(outputFile)
+        val result = try {
+            install()
+        } catch (_: InstallCancelledException) {
+            if (confirmInstallCompleted(outputFile, targetPackageName)) {
+                Log.w(TAG, "Install callback reported cancelled but APK SHA-256 verification succeeded for $targetPackageName")
+                InstallResult.Success
+            } else {
+                // User dismissed the dialog and the installed APK does not match the patched APK.
+                installState = InstallState.Ready
+                return
+            }
+        }
+
+        when (result) {
+            InstallResult.Success -> {
+                onPersistApp(targetPackageName, installType)
+                handleInstallSuccess(targetPackageName)
+            }
+            is InstallResult.Conflict -> handleConflict(targetPackageName, result.message)
+            is InstallResult.Failure -> handleInstallError(
+                app.getString(R.string.install_app_fail, result.message ?: app.getString(R.string.patcher_unknown_error))
+            )
         }
     }
 
@@ -640,9 +627,7 @@ class InstallViewModel(
         pendingExternalInstall = plan
         externalInstallStartTime = System.currentTimeMillis()
 
-        val baselineInfo = pm.getPackageInfo(plan.expectedPackage)
-        externalPackageWasPresentAtStart = baselineInfo != null
-        externalInstallBaseline = baselineInfo?.let { info ->
+        externalInstallBaseline = pm.getPackageInfo(plan.expectedPackage)?.let { info ->
             pm.getVersionCode(info) to info.lastUpdateTime
         }
 
@@ -658,102 +643,18 @@ class InstallViewModel(
             return
         }
 
-        monitorHandedOffInstall(
-            packageName = plan.expectedPackage,
-            isPending = { pendingExternalInstall == plan },
-            onInstalled = { handleExternalInstallSuccess(plan.expectedPackage) },
-            onTimeout = {
-                handleInstallError(
-                    app.getString(R.string.installer_external_timeout, plan.installerLabel)
-                )
-            }
-        )
-    }
-
-    /**
-     * Watches [packageName] while [isPending] holds, for an install handed to another app that a
-     * package broadcast may never report, such as one finished after this screen went away.
-     * A timeout leaves the install pending, so [packageReceiver] still records one the other app
-     * finishes late, until [dropHandedOffInstall] gives up on it.
-     */
-    private fun monitorHandedOffInstall(
-        packageName: String,
-        isPending: () -> Boolean,
-        onInstalled: () -> Unit,
-        onTimeout: () -> Unit
-    ) {
+        // A package broadcast may never report an install finished after this screen went away.
+        // A timeout leaves the install pending, so packageReceiver still records one the other app
+        // finishes late, until dropHandedOffInstall gives up on it
         externalInstallTimeoutJob = launchDetached {
-            val installed = awaitHandedOffInstall {
-                !isPending() || isUpdatedSinceBaseline(packageName)
-            }
+            val isPending = { pendingExternalInstall == plan }
+            val installed = awaitHandedOffInstall { !isPending() || isUpdatedSinceBaseline(plan.expectedPackage) }
             when {
                 !isPending() -> Unit
-                installed -> onInstalled()
-                else -> onTimeout()
+                installed -> handleExternalInstallSuccess(plan.expectedPackage)
+                else -> handleInstallError(app.getString(R.string.installer_external_timeout, plan.installerLabel))
             }
         }
-    }
-
-    /**
-     * Fallback when [SessionDeadException] is caught from [performStandardInstall].
-     * Launches [Intent.ACTION_INSTALL_PACKAGE] and monitors for completion via the
-     * existing package broadcast receiver + timeout mechanism.
-     */
-    private fun launchIntentBasedFallback(
-        outputFile: File,
-        targetPackageName: String,
-        onPersistApp: suspend (String, InstallType) -> Boolean
-    ) {
-        launchMonitoredIntentInstall(
-            targetPackageName = targetPackageName,
-            installType = InstallType.DEFAULT,
-            installerLabel = app.getString(R.string.home_app_info_install_type_system_installer),
-            onPersistApp = onPersistApp
-        ) {
-            sessionInstaller.launchIntentInstall(outputFile)
-        }
-    }
-
-    private fun launchMonitoredIntentInstall(
-        targetPackageName: String,
-        installType: InstallType,
-        installerLabel: String,
-        onPersistApp: suspend (String, InstallType) -> Boolean,
-        launchInstaller: () -> Unit
-    ) {
-        pendingPersistCallback = onPersistApp
-        currentInstallType = installType
-
-        val baselineInfo = pm.getPackageInfo(targetPackageName)
-        externalPackageWasPresentAtStart = baselineInfo != null
-        externalInstallBaseline = baselineInfo?.let { pm.getVersionCode(it) to it.lastUpdateTime }
-        externalInstallStartTime = System.currentTimeMillis()
-
-        // Use a lightweight sentinel so package broadcasts can be matched without a full
-        // External installer plan.
-        pendingIntentFallbackPackage = targetPackageName
-        pendingIntentFallbackInstallType = installType
-
-        try {
-            launchInstaller()
-        } catch (error: Exception) {
-            // No activity claims the install intent, or the APK went away before it could be
-            // handed over. Either way nothing was launched, so there is nothing to monitor
-            if (error !is ActivityNotFoundException && error !is MissingApkException) throw error
-            pendingIntentFallbackPackage = null
-            pendingIntentFallbackInstallType = InstallType.DEFAULT
-            handleInstallError(app.getString(R.string.install_app_fail, error.simpleMessage()))
-            return
-        }
-
-        monitorHandedOffInstall(
-            packageName = targetPackageName,
-            isPending = { pendingIntentFallbackPackage == targetPackageName },
-            onInstalled = { handleIntentFallbackSuccess(targetPackageName) },
-            onTimeout = {
-                handleInstallError(app.getString(R.string.installer_external_timeout, installerLabel))
-            }
-        )
     }
 
     /**
@@ -764,20 +665,6 @@ class InstallViewModel(
         externalInstallTimeoutJob?.cancel()
         pendingExternalInstall?.let(installerManager::cleanup)
         pendingExternalInstall = null
-        pendingIntentFallbackPackage = null
-        pendingIntentFallbackInstallType = InstallType.DEFAULT
-    }
-
-    private fun handleIntentFallbackSuccess(packageName: String) {
-        val installType = pendingIntentFallbackInstallType
-        pendingIntentFallbackPackage = null
-        pendingIntentFallbackInstallType = InstallType.DEFAULT
-        externalInstallTimeoutJob?.cancel()
-        externalInstallBaseline = null
-        externalInstallStartTime = null
-        externalPackageWasPresentAtStart = false
-        persistInstall(packageName, installType)
-        handleInstallSuccess(packageName)
     }
 
     /** Records an install that a package broadcast or a monitor saw finish. */
@@ -791,10 +678,6 @@ class InstallViewModel(
 
     private suspend fun isUpdatedSinceBaseline(packageName: String): Boolean {
         val info = withContext(Dispatchers.IO) { pm.getPackageInfo(packageName) } ?: return false
-        return isUpdatedSinceBaseline(info)
-    }
-
-    private fun isUpdatedSinceBaseline(info: PackageInfo): Boolean {
         val baseline = externalInstallBaseline
         val startTime = externalInstallStartTime ?: 0L
 
@@ -811,15 +694,14 @@ class InstallViewModel(
         return versionChanged || timestampChanged || updatedSinceStart
     }
 
-    private fun handleExternalInstallSuccess(packageName: String): Boolean {
-        val plan = pendingExternalInstall ?: return false
-        if (plan.expectedPackage != packageName) return false
+    private fun handleExternalInstallSuccess(packageName: String) {
+        val plan = pendingExternalInstall ?: return
+        if (plan.expectedPackage != packageName) return
 
         pendingExternalInstall = null
         externalInstallTimeoutJob?.cancel()
         externalInstallBaseline = null
         externalInstallStartTime = null
-        externalPackageWasPresentAtStart = false
         installerManager.cleanup(plan)
 
         val installType = if (plan.token is InstallerManager.Token.Component) {
@@ -831,7 +713,6 @@ class InstallViewModel(
         persistInstall(packageName, installType)
         handleInstallSuccess(packageName)
         messages.show(R.string.installer_external_success, plan.installerLabel)
-        return true
     }
 
     /**

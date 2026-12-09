@@ -24,6 +24,7 @@ import app.morphe.manager.R
 import app.morphe.manager.notification.PatchingNotifications
 import app.morphe.manager.util.APK_MIMETYPE
 import app.morphe.manager.util.PLAY_STORE_INSTALLER_PACKAGE
+import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.coroutineScope
@@ -36,6 +37,7 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import rikka.shizuku.Shizuku
 import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -56,7 +58,7 @@ private val SESSION_GONE_GRACE = 5.seconds
  *
  * [installInternal] suspends until the system confirms or the user cancels.
  * On some devices a system component may kill the session before the user confirms,
- * in which case [SessionDeadException] is thrown so the caller can fall back to [launchIntentInstall].
+ * in which case [SessionDeadException] is thrown so the caller can fall back to [installWithIntent].
  *
  * Shizuku silent installation is handled via [ShizukuInstaller].
  */
@@ -64,7 +66,9 @@ class SessionInstaller(private val app: Application) {
 
     private val shizuku = ShizukuEnvironment(app)
     private val shizukuInstaller = ShizukuInstaller(app)
-    private val uninstallRequestIds = AtomicInteger()
+    // Tells apart concurrent uninstalls and intent installs, each by its own action or map
+    private val requestIds = AtomicInteger()
+    private val intentInstalls = ConcurrentHashMap<Int, CancellableContinuation<InstallResult>>()
 
     /** Set once the platform has refused a silent session, so the next install stops asking. */
     @Volatile
@@ -325,46 +329,42 @@ class SessionInstaller(private val app: Application) {
     }
 
     /**
-     * Launches [Intent.ACTION_INSTALL_PACKAGE] for the given [apkFile].
-     * Carries the manager's own update, and the fallback for when [installInternal] throws
-     * [SessionDeadException].
-     * The caller is responsible for monitoring completion via package broadcasts.
-     */
-    fun launchIntentInstall(apkFile: File) {
-        launchPackageInstall(apkFile, app.packageName)
-    }
-
-    /**
-     * Launches the system package installer while asking Android to record Google Play Store
-     * as the installer package. This mirrors KingInstaller's non-root install behavior.
-     */
-    fun launchPlayStoreInstall(apkFile: File) {
-        launchPackageInstall(apkFile, PLAY_STORE_INSTALLER_PACKAGE)
-    }
-
-    /**
-     * Fires the legacy [Intent.ACTION_INSTALL_PACKAGE] flow attributing the install to
-     * [installerPackageName]. Used as the fallback path when session-based installs are
-     * unavailable. All install flows are user-initiated from patcher/installer UI, which
-     * satisfies the REQUEST_INSTALL_PACKAGES policy.
+     * Installs [apkFile] through the install screen of the system installer, attributed to Google
+     * Play when [asPlayStore]. Suspends until that screen answers. Carries the manager's own update,
+     * and the fallback for when [installInternal] throws [SessionDeadException].
+     *
+     * @throws InstallCancelledException if the user dismissed the installer.
      */
     @SuppressLint("RequestInstallPackagesPolicy")
     @Suppress("DEPRECATION")
-    private fun launchPackageInstall(apkFile: File, installerPackageName: String) {
+    suspend fun installWithIntent(apkFile: File, asPlayStore: Boolean): InstallResult {
         requireApkPresent(apkFile)
-        Log.d(TAG, "launchPackageInstall: ${apkFile.name}, installer=$installerPackageName")
-        val uri = InstallerFileProvider.getUriForFile(app, apkFile)
-        val intent = Intent(Intent.ACTION_INSTALL_PACKAGE).apply {
-            setDataAndType(uri, APK_MIMETYPE)
-            addFlags(
-                Intent.FLAG_GRANT_READ_URI_PERMISSION or
-                        Intent.FLAG_ACTIVITY_NEW_TASK
-            )
+        val installerPackageName = if (asPlayStore) PLAY_STORE_INSTALLER_PACKAGE else app.packageName
+        Log.d(TAG, "installWithIntent: ${apkFile.name}, installer=$installerPackageName")
+        val install = Intent(Intent.ACTION_INSTALL_PACKAGE).apply {
+            setDataAndType(InstallerFileProvider.getUriForFile(app, apkFile), APK_MIMETYPE)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             putExtra(Intent.EXTRA_NOT_UNKNOWN_SOURCE, true)
-            putExtra(Intent.EXTRA_RETURN_RESULT, false)
+            putExtra(Intent.EXTRA_RETURN_RESULT, true)
             putExtra(Intent.EXTRA_INSTALLER_PACKAGE_NAME, installerPackageName)
         }
-        app.startActivity(intent)
+
+        val requestId = requestIds.incrementAndGet()
+        return suspendCancellableCoroutine { cont ->
+            intentInstalls[requestId] = cont
+            cont.invokeOnCancellation { intentInstalls.remove(requestId) }
+            try {
+                app.startActivity(IntentInstallActivity.intent(app, requestId, install))
+            } catch (e: Exception) {
+                intentInstalls.remove(requestId)
+                cont.resumeWithException(e)
+            }
+        }
+    }
+
+    /** Ends the [installWithIntent] waiting under [requestId], if it still does. */
+    internal fun completeIntentInstall(requestId: Int, outcome: Result<InstallResult>) {
+        intentInstalls.remove(requestId)?.resumeWith(outcome)
     }
 
     /**
@@ -442,7 +442,7 @@ class SessionInstaller(private val app: Application) {
      */
     suspend fun uninstall(packageName: String) = suspendCancellableCoroutine { cont ->
         val installer = app.packageManager.packageInstaller
-        val requestId = uninstallRequestIds.incrementAndGet()
+        val requestId = requestIds.incrementAndGet()
         val pi = statusPendingIntent(ACTION_UNINSTALL_STATUS, EXTRA_UNINSTALL_REQUEST_ID, requestId)
 
         val receiver = object : BroadcastReceiver() {

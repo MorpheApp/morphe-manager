@@ -158,6 +158,12 @@
             </intent-filter>
         </activity>
 
+        <!-- Invisible, waits under the system install screen for how the user leaves it -->
+        <activity
+            android:name="app.morphe.manager.domain.installer.IntentInstallActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
         <service
             android:name="androidx.work.impl.foreground.SystemForegroundService"
             android:foregroundServiceType="specialUse"
