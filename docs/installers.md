@@ -177,7 +177,7 @@ with a **Mount** chip and offers **Remount** and **Unmount**, an unmounted one o
 - **Treat Wheel** hides the mount from every app but the patched one, so no other app sees it.
   Morphe's module declares itself to Treat Wheel, so with a release newer than 0.0.11 installed
   and its ReVanced mount hiding on, there is nothing to set up. Older releases do not know the
-  Morphe module type and leave the mount in place. Modules written before this change get the
+  Morphe module type and leave the mount in place. A module an older Morphe wrote gets the
   declaration the next time the app is installed or updated with root mount.
 - Root mount only handles apps that were patched in root mount mode. Standard patched APKs go
   through the default installer.
