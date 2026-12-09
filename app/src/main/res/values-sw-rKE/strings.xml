@@ -665,6 +665,7 @@ Kwa matokeo bora, programu hii inapendekeza kutumia &lt;b&gt;full APK&lt;/b&gt;"
     <string name="patcher_logs_lost">Matokeo ya log hayahifadhiwi baada ya kuanzisha programu upya</string>
     <string name="patcher_long_step_warning">Hatua hii inaweza kuchukua muda. Tafadhali subiri…</string>
     <string name="patcher_installing_subtitle">Karibu tuwe tayari kuanza! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Inasubiri kisakinishi cha mfumo</string>
     <string name="patcher_success_title">Kukamilika! 🎉</string>
     <string name="patcher_success_subtitle">Programu yako imerekebishwa na imewekwa!</string>
     <string name="patcher_mounted_subtitle">Programu yako imepachikwa na kuunganishwa!</string>
@@ -1111,7 +1112,6 @@ Vipimo vya picha lazima viwe kama vifuatavyo:
     <string name="settings_installation">Usakinishaji</string>
     <string name="installer_title">Chagua kisakinishi</string>
     <string name="installer_internal_description">Hutumia kisakinishi cha kifurushi cha Android</string>
-    <string name="installer_play_store_description">Hutumia kifunguzi cha mfumo na kuweka Google Play Store kama chanzo cha ufungaji</string>
     <string name="installer_root_description">Husanikisha kimya kimya kwa kutumia root</string>
     <string name="installer_root_play_store_description">Husakinisha kimya kimya kwa kutumia root na kuweka Google Play Store kama chanzo cha usakinishaji</string>
     <string name="installer_shizuku_description">Husakinisha kimyakimya kwa kutumia Shizuku au Sui</string>
@@ -1137,6 +1137,7 @@ Vipimo vya picha lazima viwe kama vifuatavyo:
     <string name="installer_hint_conflict_permissions_unremovable">Programu hizi zinashiriki ruhusa na programu hii na zimesainiwa tofauti: %s. Baadhi haziwezi kuondolewa hapa, hivyo fanyia programu hii patch chini ya jina lake la kifurushi</string>
     <string name="installer_confirm_notification_title">Thibitisha usakinishaji</string>
     <string name="installer_confirm_notification_text">Gusa ili kumalizia kusakinisha programu iliyorekebishwa</string>
+    <string name="installer_reopen">Fungua kisakinishi</string>
     <string name="installer_external_launched">Inafungua %s…</string>
     <string name="installer_external_timeout">%s haikuthibitisha usakinishaji. Angalia programu nyingine na ujaribu tena</string>
     <string name="installer_external_success">%s imeripoti usakinishaji wa mafanikio</string>

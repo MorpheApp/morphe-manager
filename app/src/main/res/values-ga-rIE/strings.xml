@@ -665,6 +665,7 @@ Chun na torthaí is fearr a fháil, molann an aip seo paiste a chur ar &lt;b&gt;
     <string name="patcher_logs_lost">Ní choimeádtar aschur loga tar éis atosú aipeanna</string>
     <string name="patcher_long_step_warning">D’fhéadfadh sé go dtógfadh an chéim seo tamall. Fan le do thoil…</string>
     <string name="patcher_installing_subtitle">Beagnach réidh le tosú! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Ag fanacht leis an suiteálaí córais</string>
     <string name="patcher_success_title">Gach rud déanta! 🎉</string>
     <string name="patcher_success_subtitle">Tá do aip paisteáilte agus suiteáilte!</string>
     <string name="patcher_mounted_subtitle">Tá do aip paisteáilte agus feistithe!</string>
@@ -1109,7 +1110,6 @@ Ní mór toisí na híomhá a bheith mar seo a leanas:
     <string name="settings_installation">Suiteáil</string>
     <string name="installer_title">Roghnaigh suiteálaí</string>
     <string name="installer_internal_description">Úsáideann sé suiteálaí an phacáiste Android</string>
-    <string name="installer_play_store_description">Úsáideann sé suiteálaí an chórais agus socraíonn sé Google Play Store mar fhoinse suiteála</string>
     <string name="installer_root_description">Suiteálann go ciúin le pribhléidí fréimhe</string>
     <string name="installer_root_play_store_description">Suiteáil sé go ciúin le fréamh agus socraíonn sé Google Play Store mar an fhoinse suiteála</string>
     <string name="installer_shizuku_description">Suiteáiltear go ciúin ag baint úsáide as Shizuku nó Sui</string>
@@ -1135,6 +1135,7 @@ Ní mór toisí na híomhá a bheith mar seo a leanas:
     <string name="installer_hint_conflict_permissions_unremovable">Roinneann na feidhmchláir seo ceadanna leis an bhfeidhmchlár seo agus tá síniú difriúil acu: %s. Ní féidir cuid acu a dhíshuiteáil ón áit seo; dá bhrí sin, cuir paiste i bhfeidhm ar an bhfeidhmchlár seo faoina ainm pacáiste féin.</string>
     <string name="installer_confirm_notification_title">Deimhnigh an tsuiteáil</string>
     <string name="installer_confirm_notification_text">Tapáil chun suiteáil an app paiste a chríochnú</string>
+    <string name="installer_reopen">Oscail an suiteálaí</string>
     <string name="installer_external_launched">Ag oscailt %s…</string>
     <string name="installer_external_timeout">Níor dheimhnigh %s an suiteáil. Seiceáil an aip eile agus déan iarracht arís.</string>
     <string name="installer_external_success">Thuairiscigh %s suiteáil rathúil</string>
@@ -1631,7 +1632,7 @@ Sonraí: %2$s"</string>
     <string name="update_download_missing">Níl an nuashonrú íoslódáilte ar fáil a thuilleadh. Íoslódáil arís é.</string>
     <string name="failed_to_check_updates">Theip ar sheiceáil le haghaidh nuashonruithe: %s</string>
     <string name="failed_to_download_update">Theip ar an nuashonrú a íoslódáil: %s</string>
-    <string name="download_confirmation_metered">Tá tú ar nasc méadraithe faoi láthair, agus dÓféadfadh táillí sonraí a bheith i bhfeidhm ó do sholáthraí seirbhíse</string>
+    <string name="download_confirmation_metered">Tá tú ar nasc a bhfuil tomhas sonraí i gceist leis faoi láthair, agus d’fhéadfadh táillí sonraí ó do sholáthraí seirbhíse a bheith i gceist</string>
     <string name="download_update_confirmation">Íoslódáil an nuashonrú?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

@@ -665,6 +665,7 @@
     <string name="patcher_logs_lost">应用程序重启后，日志输出不会保留</string>
     <string name="patcher_long_step_warning">此步骤可能需要一段时间。请稍候…</string>
     <string name="patcher_installing_subtitle">准备摇滚！ 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">正在等待系统安装程序</string>
     <string name="patcher_success_title">完成！🎉</string>
     <string name="patcher_success_subtitle">您的应用已修补并安装！</string>
     <string name="patcher_mounted_subtitle">你的应用已修补并挂载！</string>
@@ -1111,7 +1112,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">安装</string>
     <string name="installer_title">选择安装程序</string>
     <string name="installer_internal_description">使用 Android 包安装程序</string>
-    <string name="installer_play_store_description">使用系统安装程序，并将Google Play商店设置为安装来源</string>
     <string name="installer_root_description">使用 root 静默安装</string>
     <string name="installer_root_play_store_description">以 root 权限静默安装，并将 Google Play Store 设置为安装来源</string>
     <string name="installer_shizuku_description">使用 Shizuku 或 Sui 静默安装。</string>
@@ -1137,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">这些应用与本应用共享权限但签名不同：%s。其中部分应用无法在此卸载，请尝试使用独立的包名对本应用进行补丁</string>
     <string name="installer_confirm_notification_title">确认安装</string>
     <string name="installer_confirm_notification_text">点按以完成安装修补后的应用</string>
+    <string name="installer_reopen">打开安装程序</string>
     <string name="installer_external_launched">正在打开 %s…</string>
     <string name="installer_external_timeout">%s 未确认安装。请检查其他应用并重试。</string>
     <string name="installer_external_success">%s 报告安装成功。</string>

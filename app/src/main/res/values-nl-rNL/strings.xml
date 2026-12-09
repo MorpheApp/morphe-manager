@@ -665,6 +665,7 @@ Voor de beste resultaten beveelt deze app aan om een &lt;b&gt;volledig APK&lt;/b
     <string name="patcher_logs_lost">Logboekuitvoer wordt niet bewaard bij het opnieuw opstarten van de app</string>
     <string name="patcher_long_step_warning">Deze stap kan even duren. Een ogenblik geduld...</string>
     <string name="patcher_installing_subtitle">Bijna klaar om te knallen! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Wachten op de systeeminstaller</string>
     <string name="patcher_success_title">Klaar! 🎉</string>
     <string name="patcher_success_subtitle">Je app is gepatcht en geïnstalleerd!</string>
     <string name="patcher_mounted_subtitle">Je app is gepatcht en gemount!</string>
@@ -1111,7 +1112,6 @@ De afbeeldingsafmetingen moeten als volgt zijn:
     <string name="settings_installation">Installatie</string>
     <string name="installer_title">Installatieprogramma selecteren</string>
     <string name="installer_internal_description">Gebruikt de Android-pakketinstaller</string>
-    <string name="installer_play_store_description">Gebruikt de systeeminstaller en stelt de Google Play Store in als de installatiebron</string>
     <string name="installer_root_description">Installeert geruisloos met root</string>
     <string name="installer_root_play_store_description">Installeert in stilte met root en stelt Google Play Store in als de installatiebron</string>
     <string name="installer_shizuku_description">Installeert stil via Shizuku of Sui</string>
@@ -1137,6 +1137,7 @@ De afbeeldingsafmetingen moeten als volgt zijn:
     <string name="installer_hint_conflict_permissions_unremovable">Deze apps delen machtigingen met deze app en zijn anders ondertekend: %s. Sommige kunnen hier niet worden verwijderd, patch deze app dus onder een eigen pakketnaam</string>
     <string name="installer_confirm_notification_title">Bevestig de installatie</string>
     <string name="installer_confirm_notification_text">Tik om de installatie van de gepatchte app te voltooien</string>
+    <string name="installer_reopen">Installer openen</string>
     <string name="installer_external_launched">%s wordt geopend…</string>
     <string name="installer_external_timeout">%s heeft de installatie niet bevestigd. Controleer de andere app en probeer het opnieuw</string>
     <string name="installer_external_success">%s heeft een succesvolle installatie gemeld</string>

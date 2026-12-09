@@ -666,6 +666,7 @@
     <string name="patcher_logs_lost">Вывад журнала не захоўваецца пасля перазапуску праграмы</string>
     <string name="patcher_long_step_warning">Гэты крок можа заняць некаторы час. Калі ласка, пачакайце…</string>
     <string name="patcher_installing_subtitle">Засталося толькі трохі! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Чаканне сістэмнага ўсталяўшчыка</string>
     <string name="patcher_success_title">Усё гатова! 🎉</string>
     <string name="patcher_success_subtitle">Ваша праграма патчана і ўсталявана!</string>
     <string name="patcher_mounted_subtitle">Ваша праграма патчана і змантавана!</string>
@@ -1112,7 +1113,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">Усталёўка</string>
     <string name="installer_title">Выберыце ўсталявальнік</string>
     <string name="installer_internal_description">Выкарыстоўвае ўсталёўшчык пакетаў Android</string>
-    <string name="installer_play_store_description">Выкарыстоўвае сістэмны ўсталёўшчык і ўсталёўвае Google Play Store як крыніцу ўсталёўкі</string>
     <string name="installer_root_description">Ціхая ўсталёўка праз root</string>
     <string name="installer_root_play_store_description">Выконвае ціху ўсталёўку з root-правам і ўсталёўвае Google Play Store як крыніцу ўсталёўкі</string>
     <string name="installer_shizuku_description">Усталёўвае ў скрытым рэжыме праз Shizuku або Sui</string>
@@ -1138,6 +1138,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">Гэтыя праграмы выкарыстоўваюць тыя ж дазволы, што і гэтая праграма, але маюць іншы подпіс: %s. Некаторыя з іх нельга выдаліць адсюль, таму патчыце гэтую праграму пад яе ўласным імем пакета</string>
     <string name="installer_confirm_notification_title">Падтвердзіце ўсталёўку</string>
     <string name="installer_confirm_notification_text">Націсніце, каб завяршыць усталёўку патчанай праграмы</string>
+    <string name="installer_reopen">Адкрыць усталяўшчык</string>
     <string name="installer_external_launched">Адкрыццё %s…</string>
     <string name="installer_external_timeout">%s не пацвердзіў усталёўку. Праверце іншую праграму і паспрабуйце зноў</string>
     <string name="installer_external_success">%s паведаміў пра паспяховую усталёўку</string>

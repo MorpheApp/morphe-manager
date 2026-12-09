@@ -665,6 +665,7 @@ Para obter os melhores resultados, este aplicativo recomenda modificar um &lt;b&
     <string name="patcher_logs_lost">A saída do log não é mantida entre reinicializações do aplicativo</string>
     <string name="patcher_long_step_warning">Esta etapa pode demorar um pouco. Por favor, aguarde…</string>
     <string name="patcher_installing_subtitle">Tá quase na hora do show! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Aguardando o instalador do sistema</string>
     <string name="patcher_success_title">Pronto! 🎉</string>
     <string name="patcher_success_subtitle">Seu aplicativo está modificado e instalado!</string>
     <string name="patcher_mounted_subtitle">Seu aplicativo está corrigido e montado!</string>
@@ -1111,7 +1112,6 @@ As dimensões das imagens devem ser as seguintes:
     <string name="settings_installation">Instalação</string>
     <string name="installer_title">Selecionar instalador</string>
     <string name="installer_internal_description">Usa o instalador de pacotes do Android</string>
-    <string name="installer_play_store_description">Utiliza o instalador do sistema e define o Google Play Store como fonte de instalação</string>
     <string name="installer_root_description">Instala silenciosamente com root</string>
     <string name="installer_root_play_store_description">Instala silenciosamente com root e define o Google Play Store como fonte de instalação</string>
     <string name="installer_shizuku_description">Instala silenciosamente usando Shizuku ou Sui</string>
@@ -1137,6 +1137,7 @@ As dimensões das imagens devem ser as seguintes:
     <string name="installer_hint_conflict_permissions_unremovable">Estes aplicativos compartilham permissões com este aplicativo e estão assinados de forma diferente: %s. Alguns não podem ser desinstalados por aqui, então aplique a modificação neste aplicativo sob um nome de pacote próprio</string>
     <string name="installer_confirm_notification_title">Confirme a instalação</string>
     <string name="installer_confirm_notification_text">Toque para concluir a instalação do aplicativo modificado</string>
+    <string name="installer_reopen">Abrir instalador</string>
     <string name="installer_external_launched">Abrindo %s…</string>
     <string name="installer_external_timeout">%s não confirmou a instalação. Verifique o outro aplicativo e tente novamente</string>
     <string name="installer_external_success">%s informou uma instalação bem-sucedida</string>

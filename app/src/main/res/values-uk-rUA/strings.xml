@@ -68,6 +68,7 @@
     <string name="home_update_success">Оновлення джерел завершено</string>
     <string name="home_update_success_subtitle">Ваші джерела актуальні</string>
     <string name="home_sources_are_loading">Джерела завантажуються, будь ласка, зачекайте…</string>
+    <string name="home_sources_no_patches">Жоден з увімкнених джерел не містить патчів</string>
     <string name="home_search_apps">Пошук застосунків</string>
     <string name="list_options_title">Сортування та фільтрування</string>
     <string name="list_options_state_description">Відсортовано за %1$s, відфільтровано за %2$s</string>
@@ -665,6 +666,7 @@
     <string name="patcher_logs_lost">Вивід журналу не зберігається після перезапуску застосунку</string>
     <string name="patcher_long_step_warning">Цей крок може тривати деякий час. Будь ласка, зачекайте…</string>
     <string name="patcher_installing_subtitle">Майже готово до драйву! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Очікування системного інсталятора</string>
     <string name="patcher_success_title">Все готово! 🎉</string>
     <string name="patcher_success_subtitle">Ваш застосунок пропатчено та встановлено!</string>
     <string name="patcher_mounted_subtitle">Ваш застосунок пропатчено та змонтовано!</string>
@@ -1111,7 +1113,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">Встановлення</string>
     <string name="installer_title">Виберіть інсталятор</string>
     <string name="installer_internal_description">Використовує інсталятор пакетів Android</string>
-    <string name="installer_play_store_description">Використовує стандартний інсталятор та встановлює Google Play Store як джерело встановлення</string>
     <string name="installer_root_description">Встановлює без підтвердження через root</string>
     <string name="installer_root_play_store_description">Встановлює без підтвердження через root і задає Google Play Store джерелом встановлення</string>
     <string name="installer_shizuku_description">Встановлює без підтвердження через Shizuku або Sui</string>
@@ -1137,6 +1138,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">Ці застосунки мають спільні дозволи з цим застосунком, але підписані інакше: %s. Деякі з них не можна видалити звідси, тому пропатчіть цей застосунок під власною назвою пакета</string>
     <string name="installer_confirm_notification_title">Підтвердьте встановлення</string>
     <string name="installer_confirm_notification_text">Натисніть, щоб завершити встановлення пропатченого застосунку</string>
+    <string name="installer_reopen">Відкрити інсталятор</string>
     <string name="installer_external_launched">Відкривається %s…</string>
     <string name="installer_external_timeout">%s не підтвердив встановлення. Перевірте інший застосунок і спробуйте знову</string>
     <string name="installer_external_success">%s повідомив про успішне встановлення</string>

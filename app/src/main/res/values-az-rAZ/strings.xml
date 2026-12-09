@@ -665,6 +665,7 @@ APK-nı haradan götürəcəyinizi seçin"</string>
     <string name="patcher_logs_lost">Qeyd çıxarışı tətbiq yenidən başladıldıqda saxlanılmır</string>
     <string name="patcher_long_step_warning">Bu keçid bir müddət çəkə bilər. Zəhmət olmasa, gözləyin...</string>
     <string name="patcher_installing_subtitle">Təqribən rok-a hazırdır! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Sistem quraşdırıcısı gözlənilir</string>
     <string name="patcher_success_title">Hamısı bitdi! 🎉</string>
     <string name="patcher_success_subtitle">Tətbiqiniz yamaqlanıb və quraşdırılıb!</string>
     <string name="patcher_mounted_subtitle">Tətbiqiniz yamaqlanıb və montajlanıb!</string>
@@ -1110,7 +1111,6 @@ morphe_header_custom_light.png morphe_header_custom_dark.png
     <string name="settings_installation">Quraşdırma</string>
     <string name="installer_title">Quraşdırıcını seç</string>
     <string name="installer_internal_description">Android paket quraşdırıcısı istifadə edilir</string>
-    <string name="installer_play_store_description">Sistem quraşdırıcısın istifadə edir və Google Play Store-u quraşdırma mənbəyi kimi təyin edir</string>
     <string name="installer_root_description">Root ilə səssizcə quraşdırır</string>
     <string name="installer_root_play_store_description">Səssizcə root ilə quraşdırır və Google Play Store-u quraşdırma mənbəyi kimi təyin edir</string>
     <string name="installer_shizuku_description">Shizuku və ya Sui istifadə edərək səssizcə quraşdırır</string>
@@ -1136,6 +1136,7 @@ morphe_header_custom_light.png morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">Bu tətbiqlər bu tətbiq ilə icazələri paylaşır və fərqli imzalanıb: %s. Bəziləri buradan silinə bilmir, ona görə də bu tətbiqi öz paket adı ilə yamaqla</string>
     <string name="installer_confirm_notification_title">Quraşdırmanı təsdiqlə</string>
     <string name="installer_confirm_notification_text">Yamaqlanmış tətbiqin quraşdırılmasını tamamlamaq üçün toxun</string>
+    <string name="installer_reopen">Quraşdırıcını aç</string>
     <string name="installer_external_launched">%s açılır…</string>
     <string name="installer_external_timeout">%s quraşdırmanı təsdiqləmədi. Digər tətbiqi yoxla və təkrar sına</string>
     <string name="installer_external_success">%s uğurlu quraşdırmanı bildirdi</string>

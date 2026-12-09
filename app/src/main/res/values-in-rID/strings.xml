@@ -665,6 +665,7 @@ Untuk hasil terbaik, aplikasi ini merekomendasikan untuk menambal &lt;b&gt;APK l
     <string name="patcher_logs_lost">Keluaran log tidak disimpan saat aplikasi dimulai ulang</string>
     <string name="patcher_long_step_warning">Langkah ini mungkin memerlukan waktu. Harap tunggu…</string>
     <string name="patcher_installing_subtitle">Hampir siap! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Menunggu pemasang sistem</string>
     <string name="patcher_success_title">Selesai! 🎉</string>
     <string name="patcher_success_subtitle">Aplikasi Anda telah ditambal dan dipasang!</string>
     <string name="patcher_mounted_subtitle">Aplikasi Anda telah ditambal dan terpasang!</string>
@@ -1111,7 +1112,6 @@ Dimensi gambar harus sebagai berikut:
     <string name="settings_installation">Pemasangan</string>
     <string name="installer_title">Pilih pemasang</string>
     <string name="installer_internal_description">Menggunakan pemasang paket Android</string>
-    <string name="installer_play_store_description">Menggunakan pemasang sistem dan mengatur Google Play Store sebagai sumber pemasangan</string>
     <string name="installer_root_description">Dipasang secara diam-diam dengan root</string>
     <string name="installer_root_play_store_description">Pasang secara senyap dengan root dan mengatur Google Play Store sebagai sumber pemasangan</string>
     <string name="installer_shizuku_description">Pasang secara senyap menggunakan Shizuku atau Sui</string>
@@ -1137,6 +1137,7 @@ Dimensi gambar harus sebagai berikut:
     <string name="installer_hint_conflict_permissions_unremovable">Aplikasi ini berbagi izin dengan aplikasi ini dan ditandatangani secara berbeda: %s. Beberapa tidak dapat dihapus dari sini, jadi patch aplikasi ini di bawah nama paketnya sendiri</string>
     <string name="installer_confirm_notification_title">Konfirmasi pemasangan</string>
     <string name="installer_confirm_notification_text">Ketuk untuk menyelesaikan pemasangan aplikasi yang ditambal</string>
+    <string name="installer_reopen">Buka pemasang</string>
     <string name="installer_external_launched">Membuka %s…</string>
     <string name="installer_external_timeout">%s tidak mengonfirmasi pemasangan. Periksa aplikasi lain dan coba lagi</string>
     <string name="installer_external_success">%s melaporkan pemasangan berhasil</string>

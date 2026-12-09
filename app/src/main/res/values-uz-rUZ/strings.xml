@@ -665,6 +665,7 @@ Eng yaxshi natijalar uchun ushbu ilova to‘liq &lt;b&gt;APK&lt;/b&gt;ni patchla
     <string name="patcher_logs_lost">Jurnal chiqishi ilovani qayta ishga tushirgandan keyin saqlanmaydi</string>
     <string name="patcher_long_step_warning">Kutib o‘tiring, bu biroz vaqt olishi mumkin…</string>
     <string name="patcher_installing_subtitle">Deyarli tayyor! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Tizim o‘rnatuvchisi kutilmoqda</string>
     <string name="patcher_success_title">Barcha tugadi! 🎉</string>
     <string name="patcher_success_subtitle">Ilovangiz patch qilingan va o‘rnatildi!</string>
     <string name="patcher_mounted_subtitle">Ilovangiz patchlangan va mount qilingan!</string>
@@ -1111,7 +1112,6 @@ Rasm o‘lchamlari quyidagicha bo‘lishi kerak:
     <string name="settings_installation">O\'rnatish</string>
     <string name="installer_title">O\'rnatuvchini tanlang</string>
     <string name="installer_internal_description">Android paketni o‘rnatuvchidan foydalanish</string>
-    <string name="installer_play_store_description">Tizim o\'rnatuvchisidan foydalanadi va o\'rnatish manbai sifatida Google Play Store ni belgilaydi</string>
     <string name="installer_root_description">Root orqali yashirin tarzda o\'rnatadi</string>
     <string name="installer_root_play_store_description">Root bilan jim o\'rnatadi va o\'rnatish manbai sifatida Google Play Store ni belgilaydi</string>
     <string name="installer_shizuku_description">Shizuku yoki Sui orqali jim o‘rnatish</string>
@@ -1137,6 +1137,7 @@ Rasm o‘lchamlari quyidagicha bo‘lishi kerak:
     <string name="installer_hint_conflict_permissions_unremovable">Ushbu ilovalar ushbu ilova bilan ruxsatnomalarni baham ko\'radi va ular turlicha imzolangan: %s. Ba\'zilarini bu yerdan o\'chirib bo\'lmaydi, shuning uchun ushbu ilovani o\'zining paket nomi ostida patch qiling</string>
     <string name="installer_confirm_notification_title">O‘rnatishni tasdiqlang</string>
     <string name="installer_confirm_notification_text">Yamalgan ilovani o‘rnatishni yakunlash uchun bosing</string>
+    <string name="installer_reopen">O‘rnatuvchini ochish</string>
     <string name="installer_external_launched">%s ochilmoqda…</string>
     <string name="installer_external_timeout">%s o‘rnatishni tasdiqlamadi. Iltimos, boshqa ilovani tekshiring va yana urinib ko‘ring</string>
     <string name="installer_external_success">%s muvaffaqiyatli o‘rnatilganini bildirdi</string>

@@ -665,6 +665,7 @@ Norint gauti geriausią rezultatą, ši programa rekomenduoja pataisyti &lt;b&gt
     <string name="patcher_logs_lost">Žurnalo išvestis neišsaugoma perkraunant programą</string>
     <string name="patcher_long_step_warning">Šis žingsnis gali užtrukti. Palaukite…</string>
     <string name="patcher_installing_subtitle">Beveik laikas rokenrolui! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Laukiama sistemos diegiklio</string>
     <string name="patcher_success_title">Baigta! 🎉</string>
     <string name="patcher_success_subtitle">Jūsų programa pataisyta ir įdiegta!</string>
     <string name="patcher_mounted_subtitle">Jūsų programa pataisyta ir prijungta!</string>
@@ -1111,7 +1112,6 @@ Vaizdų matmenys turi būti tokie:
     <string name="settings_installation">Įdiegimas</string>
     <string name="installer_title">Pasirinkite diegimo įrankį</string>
     <string name="installer_internal_description">Naudoja „Android“ paketų diegimo įrankį</string>
-    <string name="installer_play_store_description">Naudoja sistemos diegimo programą ir nustato Google Play Store kaip diegimo šaltinį</string>
     <string name="installer_root_description">Tyliai diegia naudojant root</string>
     <string name="installer_root_play_store_description">Diegia tyliai su root ir nustato Google Play Store kaip diegimo šaltinį</string>
     <string name="installer_shizuku_description">Tyliai diegia naudodamas „Shizuku“ arba „Sui“</string>
@@ -1137,6 +1137,7 @@ Vaizdų matmenys turi būti tokie:
     <string name="installer_hint_conflict_permissions_unremovable">Šios programėlės dalijasi leidimais su šia programėle ir yra pasirašytos kitaip: %s. Kai kurių čia pašalinti neįmanoma, todėl modifikuokite šią programėlę naudodami jai skirtą paketo pavadinimą</string>
     <string name="installer_confirm_notification_title">Patvirtinkite diegimą</string>
     <string name="installer_confirm_notification_text">Palieskite, kad užbaigtumėte pataisytos programos diegimą</string>
+    <string name="installer_reopen">Atidaryti diegiklį</string>
     <string name="installer_external_launched">Atidaroma %s…</string>
     <string name="installer_external_timeout">%s nepatvirtino diegimo. Patikrinkite kitą programą ir bandykite dar kartą</string>
     <string name="installer_external_success">%s pranešė apie sėkmingą diegimą</string>

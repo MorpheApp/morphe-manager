@@ -665,6 +665,7 @@ Parimate tulemuste saamiseks soovitab see rakendus kasutada &lt;b&gt;täielikku 
     <string name="patcher_logs_lost">Logisõnumid ei säili rakenduse taaskäivitamisel</string>
     <string name="patcher_long_step_warning">See samm võib võtta aega. Palun oota…</string>
     <string name="patcher_installing_subtitle">Peaaegu valmis! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Ootatakse süsteemi installija</string>
     <string name="patcher_success_title">Kõik valmis! 🎉</string>
     <string name="patcher_success_subtitle">Rakendus on paigatud ja installitud!</string>
     <string name="patcher_mounted_subtitle">Rakendus on paigatud ja haagitud!</string>
@@ -1111,7 +1112,6 @@ Piltide mõõtmed peavad olema järgmised:
     <string name="settings_installation">Installimine</string>
     <string name="installer_title">Vali installija</string>
     <string name="installer_internal_description">Kasutab Androidi paketiinstallijat</string>
-    <string name="installer_play_store_description">Kasutab süsteemi installijat ja määrab Google Play Store\'i installiallikaks</string>
     <string name="installer_root_description">Installitakse vaikselt root-õigustega</string>
     <string name="installer_root_play_store_description">Installib hääletult root-õigustega ja määrab Google Play Store\'i installiallikaks</string>
     <string name="installer_shizuku_description">Installib hääletult Shizukut või Sui abil</string>
@@ -1137,6 +1137,7 @@ Piltide mõõtmed peavad olema järgmised:
     <string name="installer_hint_conflict_permissions_unremovable">Need rakendused jagavad selle rakendusega õigusi ja on allkirjastatud erinevalt: %s. Mõneid ei saa siit uninstallida, seega paigandage see rakendus omaenda paketi nime alla</string>
     <string name="installer_confirm_notification_title">Kinnita installimine</string>
     <string name="installer_confirm_notification_text">Puuduta, et lõpetada paigatud rakenduse installimine</string>
+    <string name="installer_reopen">Ava installija</string>
     <string name="installer_external_launched">Avatakse %s…</string>
     <string name="installer_external_timeout">%s ei kinnitanud installimisti. Kontrolli teist rakendust ja proovi uuesti</string>
     <string name="installer_external_success">%s teatas edukast installimisest</string>

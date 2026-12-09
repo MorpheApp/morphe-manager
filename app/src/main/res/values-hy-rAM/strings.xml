@@ -665,6 +665,7 @@
     <string name="patcher_logs_lost">Մատյանների տվյալները չեն պահպանվում հավելվածի վերագործարկումից հետո</string>
     <string name="patcher_long_step_warning">Այս քայլը կարող է որոշ ժամանակ խլել: Խնդրում ենք սպասել…</string>
     <string name="patcher_installing_subtitle">Գրեթե պատրաստ ենք սկսել: 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Սպասում ենք համակարգի տեղադրիչին</string>
     <string name="patcher_success_title">Ամեն ինչ պատրաստ է: 🎉</string>
     <string name="patcher_success_subtitle">Ձեր հավելվածը փոփոխված է և տեղադրված:</string>
     <string name="patcher_mounted_subtitle">Ձեր հավելվածը փաթեթավորված և տեղադրված է:</string>
@@ -1111,7 +1112,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">Տեղադրում</string>
     <string name="installer_title">Ընտրեք տեղադրողը</string>
     <string name="installer_internal_description">Օգտագործում է Android-ի փաթեթների տեղադրիչը</string>
-    <string name="installer_play_store_description">Օգտագործում է համակարգային տեղադրիչը և որպես տեղադրման աղբյուր սահմանում է Google Play Store-ը</string>
     <string name="installer_root_description">Լռելյայն տեղադրում root-ի միջոցով</string>
     <string name="installer_root_play_store_description">Լռելյայն տեղադրում է root-ի միջոցով և որպես տեղադրման աղբյուր սահմանում է Google Play Store-ը</string>
     <string name="installer_shizuku_description">Տեղադրում է անաղմուկ՝ Shizuku-ի կամ Sui-ի միջոցով</string>
@@ -1137,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">Այս հավելվածները կիսում են թույլտվությունները այս հավելվածի հետ և ստորագրված են տարբեր կերպ. %s: Որոշները հնարավոր չէ հեռացնել այստեղից, ուստի փոփոխեք այս հավելվածը սեփական փաթեթի անվան տակ</string>
     <string name="installer_confirm_notification_title">Հաստատեք տեղադրումը</string>
     <string name="installer_confirm_notification_text">Հպեք՝ փոփոխված հավելվածի տեղադրումն ավարտելու համար</string>
+    <string name="installer_reopen">Բացել տեղադրիչը</string>
     <string name="installer_external_launched">Բացվում է %s…</string>
     <string name="installer_external_timeout">%s-ը չի հաստատել տեղադրումը: Ստուգեք մյուս հավելվածը և փորձեք նորից</string>
     <string name="installer_external_success">%s-ը հայտնեց տեղադրման հաջողության մասին</string>

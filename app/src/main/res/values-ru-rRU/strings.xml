@@ -665,6 +665,7 @@
     <string name="patcher_logs_lost">Вывод логов не сохраняется после перезапуска приложения</string>
     <string name="patcher_long_step_warning">Этот шаг может занять некоторое время. Пожалуйста, подождите…</string>
     <string name="patcher_installing_subtitle">Почти готово к работе! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Ожидание системного установщика</string>
     <string name="patcher_success_title">Все готово! 🎉</string>
     <string name="patcher_success_subtitle">Ваше приложение пропатчено и установлено!</string>
     <string name="patcher_mounted_subtitle">Ваше приложение пропатчено и смонтировано!</string>
@@ -1111,7 +1112,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">Установка</string>
     <string name="installer_title">Выберите установщик</string>
     <string name="installer_internal_description">Использует установщик пакетов Android</string>
-    <string name="installer_play_store_description">Использует системный установщик и указывает Google Play Store источником установки</string>
     <string name="installer_root_description">Бесшумная установка с root-правами</string>
     <string name="installer_root_play_store_description">Бесшумная установка с root-правами и Google Play Store в качестве источника установки</string>
     <string name="installer_shizuku_description">Бесшумная установка через Shizuku или Sui</string>
@@ -1137,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">Эти приложения используют те же разрешения, что и это приложение, но имеют другие подписи: %s. Некоторые из них нельзя удалить отсюда, поэтому пропатчите это приложение с собственным именем пакета</string>
     <string name="installer_confirm_notification_title">Подтвердите установку</string>
     <string name="installer_confirm_notification_text">Нажмите, чтобы завершить установку пропатченного приложения</string>
+    <string name="installer_reopen">Открыть установщик</string>
     <string name="installer_external_launched">Открытие %s…</string>
     <string name="installer_external_timeout">%s не подтвердил установку. Проверьте другое приложение и попробуйте еще раз</string>
     <string name="installer_external_success">%s сообщил об успешной установке</string>

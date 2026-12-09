@@ -665,6 +665,7 @@
     <string name="patcher_logs_lost">የሎግ ውጤት መተግበሪያው እንደገና ሲነሳ አይቀመጥም</string>
     <string name="patcher_long_step_warning">ይህ ደረጃ የተወሰነ ጊዜ ሊወስድ ይችላል። እባክዎ ይጠብቁ…</string>
     <string name="patcher_installing_subtitle">ለመጀመር ጥቂት ቀርቶናል! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">የስርዓቱ ጫኝ ይጠበቃል</string>
     <string name="patcher_success_title">ሁሉም ተጠናቋል! 🎉</string>
     <string name="patcher_success_subtitle">የእርስዎ መተግበሪያ ተስተካክሏል እና ተጭኗል!</string>
     <string name="patcher_mounted_subtitle">መተግበሪያዎ ተስተካክሏል እና ተገጥሟል!</string>
@@ -1111,7 +1112,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">ተከላ</string>
     <string name="installer_title">ጫኚን ይምረጡ</string>
     <string name="installer_internal_description">የአንድሮይድ ፓኬጅ ጫኚን ይጠቀማል</string>
-    <string name="installer_play_store_description">የስርዓቱን ጫኝ ይጠቀማል እና Google Play Storeን እንደ ጭነት ምንጭ ያደርጋል</string>
     <string name="installer_root_description">በroot በዝምታ ይጫናል</string>
     <string name="installer_root_play_store_description">በroot በዝምታ ይጭናል እና Google Play Storeን እንደ ጭነት ምንጭ ያደርጋል</string>
     <string name="installer_shizuku_description">በShizuku ወይም Sui በመጠቀም በዝምታ ይጭናል</string>
@@ -1137,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">እነዚህ መተግበሪያዎች ከዚህ መተግበሪያ ጋር ፈቃዶችን ይጋራሉ ነገር ግን የተለያየ ፊርማ አላቸው፦ %s። አንዳንዶቹን ከዚህ ማስወገድ አይቻልም፣ ስለዚህ ይህንን መተግበሪያ በራሱ የጥቅል ስም ስር ይጫኑት</string>
     <string name="installer_confirm_notification_title">የመጫን ሂደቱን ያረጋግጡ</string>
     <string name="installer_confirm_notification_text">የተፓች የተደረገውን መተግበሪያ መጫን ለመጨረስ ይጫኑ</string>
+    <string name="installer_reopen">ጫኙን ይክፈቱ</string>
     <string name="installer_external_launched">%s እየተከፈተ ነው…</string>
     <string name="installer_external_timeout">%s ተከላውን አላረጋገጠም። ሌላውን መተግበሪያ አረጋግጠው እንደገና ይሞክሩ</string>
     <string name="installer_external_success">%s ተከላው ስኬታማ እንደሆነ ሪፖርት አድርጓል</string>

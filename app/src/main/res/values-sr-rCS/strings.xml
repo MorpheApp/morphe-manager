@@ -665,6 +665,7 @@ Za najbolje rezultate, ova aplikacija preporučuje zakrpljivanje &lt;b&gt;celog 
     <string name="patcher_logs_lost">Izlaz loga se ne čuva između ponovnih pokretanja aplikacije</string>
     <string name="patcher_long_step_warning">Ovaj korak može potrajati. Molimo sačekajte…</string>
     <string name="patcher_installing_subtitle">Skoro spremni za akciju! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Čekanje na sistemski instalater</string>
     <string name="patcher_success_title">Završeno! 🎉</string>
     <string name="patcher_success_subtitle">Vaša aplikacija je zakrpljena i instalirana!</string>
     <string name="patcher_mounted_subtitle">Vaša aplikacija je zakrpana i montirana!</string>
@@ -1111,7 +1112,6 @@ Dimenzije slika moraju biti sledeće:
     <string name="settings_installation">Instalacija</string>
     <string name="installer_title">Odaberite instalera</string>
     <string name="installer_internal_description">Koristi Android paketni instalator</string>
-    <string name="installer_play_store_description">Koristi sistemski instalator i postavlja Google Play Store kao izvor instalacije</string>
     <string name="installer_root_description">Instalira tiho putem root-a</string>
     <string name="installer_root_play_store_description">Tiha instalacija sa root pristupom i postavljanje Google Play Store-a kao izvora instalacije</string>
     <string name="installer_shizuku_description">Instalira se tiho koristeći Shizuku ili Sui</string>
@@ -1137,6 +1137,7 @@ Dimenzije slika moraju biti sledeće:
     <string name="installer_hint_conflict_permissions_unremovable">Ove aplikacije dele dozvole sa ovom aplikacijom i imaju različite potpise: %s. Neke se ne mogu deinstalirati odavde, pa patched-ujte ovu aplikaciju pod sopstvenim nazivom paketa</string>
     <string name="installer_confirm_notification_title">Potvrdite instalaciju</string>
     <string name="installer_confirm_notification_text">Dodirnite da biste završili instalaciju zakrpljene aplikacije.</string>
+    <string name="installer_reopen">Otvori instalater</string>
     <string name="installer_external_launched">Otvaranje %s…</string>
     <string name="installer_external_timeout">%s nije potvrdio instalaciju. Proverite drugu aplikaciju i pokušajte ponovo</string>
     <string name="installer_external_success">%s je prijavio uspešnu instalaciju</string>

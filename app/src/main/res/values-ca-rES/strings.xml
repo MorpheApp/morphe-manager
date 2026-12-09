@@ -665,6 +665,7 @@ Per obtenir els millors resultats, aquesta aplicació recomana patxar un &lt;b&g
     <string name="patcher_logs_lost">La sortida del registre no es manté després de reiniciar l\'aplicació</string>
     <string name="patcher_long_step_warning">Aquest pas pot trigar una mica. Si us plau, espereu…</string>
     <string name="patcher_installing_subtitle">Gairebé llest per començar! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Esperant el instal·lador del sistema</string>
     <string name="patcher_success_title">Tot fet! 🎉</string>
     <string name="patcher_success_subtitle">La teva aplicació està apedaçada i instal·lada!</string>
     <string name="patcher_mounted_subtitle">La teva aplicació està apedaçada i muntada!</string>
@@ -1111,7 +1112,6 @@ Les dimensions de la imatge han de ser les següents:
     <string name="settings_installation">Instal·lació</string>
     <string name="installer_title">Selecciona l\'instal·lador</string>
     <string name="installer_internal_description">Utilitza l\'instal·lador de paquets d\'Android</string>
-    <string name="installer_play_store_description">Utilitza l\'instal·lador del sistema i estableix Google Play Store com a origen de la instal·lació</string>
     <string name="installer_root_description">Instal·la silenciosament amb root</string>
     <string name="installer_root_play_store_description">Instal·la silenciosament amb root i estableix Google Play Store com a origen de la instal·lació</string>
     <string name="installer_shizuku_description">Instal·la silenciosament mitjançant Shizuku o Sui</string>
@@ -1137,6 +1137,7 @@ Les dimensions de la imatge han de ser les següents:
     <string name="installer_hint_conflict_permissions_unremovable">Aquestes aplicacions comparteixen permisos amb aquesta aplicació i estan signades de manera diferent: %s. Algunes no es poden desinstal·lar des d\'aquí, així que patcha aquesta aplicació sota un nom de paquet propi</string>
     <string name="installer_confirm_notification_title">Confirma la instal·lació</string>
     <string name="installer_confirm_notification_text">Toca per acabar de instal·lar l\'aplicació amb el patch</string>
+    <string name="installer_reopen">Obrir instal·lador</string>
     <string name="installer_external_launched">Obrint %s…</string>
     <string name="installer_external_timeout">%s no ha confirmat la instal·lació. Comproveu l\'altra aplicació i proveu-ho de nou</string>
     <string name="installer_external_success">%s ha notificat que la instal·lació s\'ha completat correctament</string>

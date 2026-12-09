@@ -173,6 +173,7 @@
     <!-- Fastest read or write rate reached while patching, in data per second -->
     <!-- Value of "Libraries": the libraries this device cannot use were dropped from the patched APK -->
     <!-- Value of "Libraries": every library was left in the patched APK -->
+    <string name="patcher_awaiting_installer_subtitle">சிஸ்டம் இன்ஸ்டாலருக்காக காத்திருக்கிறது</string>
     <string name="patcher_report_title">பேட்ச் அறிக்கை</string>
     <string name="patcher_report_warnings">எச்சரிக்கைகள்</string>
     <string name="patcher_report_no_warnings">எச்சரிக்கைகள் இல்லை</string>
@@ -280,6 +281,7 @@
     <string name="installer_hint_conflict_elsewhere">இந்த செயலியின் வேறு கையொப்பம் கொண்ட நகல், வேலை சுயவிவரம் அல்லது தனிப்பட்ட இடம் போன்ற மற்றொரு சுயவிவரத்தில் நிறுவப்பட்டுள்ளது. தரவுகள் தக்கவைக்கப்பட்டு அகற்றப்பட்ட ஒன்றாகவும் இருக்கலாம். தொடர அந்த நகலை நீக்கவும்</string>
     <string name="installer_hint_conflict_permissions">இந்த செயலிகளுடன் அனுமதிகளைப் பகிர்ந்து கொள்கின்றன மற்றும் அவை வேறுவிதமாக கையொப்பமிடப்பட்டுள்ளன: %s. அவற்றை அகற்றவும், அல்லது இந்த செயலியை அதன் சொந்த தொகுப்பு பெயரின் கீழ் பேட்ச் செய்யவும்</string>
     <string name="installer_hint_conflict_permissions_unremovable">இந்த செயலிகள் இந்த செயலியுடன் அனுமதிகளைப் பகிர்ந்து கொள்கின்றன மற்றும் அவை வேறுவிதமாக கையொப்பமிடப்பட்டுள்ளன: %s. சிலவற்றை இங்கிருந்து அகற்ற முடியாது, எனவே இந்த செயலியை அதன் சொந்த தொகுப்பு பெயரின் கீழ் பேட்ச் செய்யவும்</string>
+    <string name="installer_reopen">இன்ஸ்டாலரைத் திறக்கவும்</string>
     <string name="settings_section_patch_mode">பேட்ச் பயன்முறை</string>
     <string name="settings_patch_mode_ask">ஒவ்வொரு முறையும் கேட்கவும்</string>
     <string name="settings_patch_mode_ask_description">ஒவ்வொரு ஆப்பையும் பேட்ச் செய்வதற்கு முன்னால், அதை ரூட் மவுண்ட் அல்லது நிலையான நிறுவலுக்கு பேட்ச் செய்ய வேண்டுமா என்று கேட்கும்</string>

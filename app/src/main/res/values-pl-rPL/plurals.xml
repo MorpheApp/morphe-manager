@@ -12,7 +12,7 @@
         <item quantity="one">+%s commit</item>
         <item quantity="few">+%s commity</item>
         <item quantity="many">+%s commitów</item>
-        <item quantity="other">+%s commita</item>
+        <item quantity="other">+%s commitów</item>
     </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s modyfikacja</item>

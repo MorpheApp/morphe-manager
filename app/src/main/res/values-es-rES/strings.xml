@@ -665,6 +665,7 @@ Para un mejor resultado, esta aplicación te recomienda parchear un &lt;b&gt;APK
     <string name="patcher_logs_lost">La salida del registro no se conserva al reiniciar la aplicación</string>
     <string name="patcher_long_step_warning">Este paso puede tardar un tiempo. Por favor, espera…</string>
     <string name="patcher_installing_subtitle">¡A punto de despegar! 🚀</string>
+    <string name="patcher_awaiting_installer_subtitle">Esperando al instalador del sistema</string>
     <string name="patcher_success_title">¡Listo! 🎉</string>
     <string name="patcher_success_subtitle">¡Tu aplicación está parcheada e instalada!</string>
     <string name="patcher_mounted_subtitle">¡Tu aplicación está parcheada y montada!</string>
@@ -1111,7 +1112,6 @@ Las dimensiones de la imagen deben ser las siguientes:
     <string name="settings_installation">Instalación</string>
     <string name="installer_title">Seleccionar instalador</string>
     <string name="installer_internal_description">Utiliza el instalador de paquetes de Android</string>
-    <string name="installer_play_store_description">Utiliza el instalador del sistema y establece Google Play Store como fuente de instalación</string>
     <string name="installer_root_description">Se instala de forma silenciosa con acceso root.</string>
     <string name="installer_root_play_store_description">Instala silenciosamente con root y establece Google Play Store como fuente de instalación</string>
     <string name="installer_shizuku_description">Se instala silenciosamente utilizando Shizuku o Sui</string>
@@ -1137,6 +1137,7 @@ Las dimensiones de la imagen deben ser las siguientes:
     <string name="installer_hint_conflict_permissions_unremovable">Estas aplicaciones comparten permisos con esta aplicación y están firmadas de manera diferente: %s. Algunas no se pueden desinstalar desde aquí, así que parchea esta aplicación bajo un nombre de paquete propio</string>
     <string name="installer_confirm_notification_title">Confirmar la instalación</string>
     <string name="installer_confirm_notification_text">Pulsa para terminar de instalar la aplicación parcheada</string>
+    <string name="installer_reopen">Abrir instalador</string>
     <string name="installer_external_launched">Abriendo %s…</string>
     <string name="installer_external_timeout">%s no confirmó la instalación. Comprueba la otra aplicación e inténtalo de nuevo</string>
     <string name="installer_external_success">%s informó de una instalación correcta</string>

@@ -665,6 +665,7 @@
     <string name="patcher_logs_lost">應用程式重新啟動後，Morphe 不會保留記錄輸出</string>
     <string name="patcher_long_step_warning">此步驟可能需要一些時間。請稍候…</string>
     <string name="patcher_installing_subtitle">幾乎準備就緒！ 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">等待系統安裝程式</string>
     <string name="patcher_success_title">全部完成！🎉</string>
     <string name="patcher_success_subtitle">您的應用程式已修補並安裝完成！</string>
     <string name="patcher_mounted_subtitle">您的應用程式已修補並掛載！</string>
@@ -1111,7 +1112,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">安裝</string>
     <string name="installer_title">選取安裝程式</string>
     <string name="installer_internal_description">使用 Android 套件安裝程式</string>
-    <string name="installer_play_store_description">使用系統安裝程式並將 Google Play 商店設為安裝來源</string>
     <string name="installer_root_description">使用 root 權限在背景安裝</string>
     <string name="installer_root_play_store_description">使用 root 權限在背景安裝，並將 Google Play 商店設為安裝來源</string>
     <string name="installer_shizuku_description">透過 Shizuku 或 Sui 在背景安裝</string>
@@ -1137,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">這些應用程式與此應用程式共用權限且簽署方式不同：%s。其中某些應用程式無法在此解除安裝，因此請在獨立的套件名稱下修補此應用程式</string>
     <string name="installer_confirm_notification_title">確認安裝</string>
     <string name="installer_confirm_notification_text">輕觸以完成安裝已修補的應用程式</string>
+    <string name="installer_reopen">開啟安裝程式</string>
     <string name="installer_external_launched">正在開啟 %s…</string>
     <string name="installer_external_timeout">%s 未確認安裝。請檢查另一個應用程式，然後再試一次</string>
     <string name="installer_external_success">%s 報告安裝成功</string>

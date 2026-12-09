@@ -665,6 +665,7 @@ Emaitza onenak lortzeko, aplikazio honek &lt;b&gt;APK osoa&lt;/b&gt; patchatzea 
     <string name="patcher_logs_lost">Log-irteera ez da gordetzen aplikazioa berrifiziatu ostean</string>
     <string name="patcher_long_step_warning">Pauso honek denbora behar dezake. Mesedez, itxaron…</string>
     <string name="patcher_installing_subtitle">Ia prest zaude! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Sistemaren instalatzailea zain</string>
     <string name="patcher_success_title">Dena prest! 🎉</string>
     <string name="patcher_success_subtitle">Zure aplikazioa patchatu eta instalatu da!</string>
     <string name="patcher_mounted_subtitle">Zure aplikazioa patch-atu eta mount-atu da!</string>
@@ -1111,7 +1112,6 @@ Irudien dimentsioak hauek izan behar dira:
     <string name="settings_installation">Instalazioa</string>
     <string name="installer_title">Aukeratu instalatzailea</string>
     <string name="installer_internal_description">Android paketeen instalatzailea erabiltzen du</string>
-    <string name="installer_play_store_description">Sistemaren instalatzailea erabiltzen du eta Google Play Store instalazio-iturri gisa ezartzen du</string>
     <string name="installer_root_description">Root-arekin isilka instalatzen da</string>
     <string name="installer_root_play_store_description">Root-en bidez isilik instalatzen du eta Google Play Storea instalazio-iturri gisa ezartzen du</string>
     <string name="installer_shizuku_description">Isilik instalatzen du Shizuku edo Sui bidez</string>
@@ -1137,6 +1137,7 @@ Irudien dimentsioak hauek izan behar dira:
     <string name="installer_hint_conflict_permissions_unremovable">Aplikazio hauek bideak partekatzen dituzte aplikazio honekin eta modu desberdinean sinatuta daude: %s. Batzuk ez daitezke hemen desinstalatu, beraz, patchatu aplikazio hau bere pakete izen batekin</string>
     <string name="installer_confirm_notification_title">Konfirmatu instalazioa</string>
     <string name="installer_confirm_notification_text">Sakatu patchatutako aplikazioaren instalazioa amaitzeko</string>
+    <string name="installer_reopen">Ireki instalatzailea</string>
     <string name="installer_external_launched">%s irekitzen...</string>
     <string name="installer_external_timeout">%s-ek ez du instalazioa berretsi. Egiaztatu beste aplikazioa eta saiatu berriro</string>
     <string name="installer_external_success">%s-ek instalazio arrakastatsua jakinarazi du</string>

@@ -665,6 +665,7 @@ Pre najlepšie výsledky sa odporúča záplatovať &lt;b&gt;úplný APK&lt;/b&g
     <string name="patcher_logs_lost">Výstup protokolu sa neuchováva po reštartoch aplikácie</string>
     <string name="patcher_long_step_warning">Tento krok môže chvíľu trvať. Čakajte prosím…</string>
     <string name="patcher_installing_subtitle">Ešte chvíľu a môžeme to naplno roztočiť! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Čakanie na systémový inštalátor</string>
     <string name="patcher_success_title">Hotovo! 🎉</string>
     <string name="patcher_success_subtitle">Vaša aplikácia je zaplátaná a nainštalovaná!</string>
     <string name="patcher_mounted_subtitle">Vaša aplikácia je opravená a pripojená!</string>
@@ -1111,7 +1112,6 @@ Rozmery obrázka musia byť nasledovné:
     <string name="settings_installation">Inštalácia</string>
     <string name="installer_title">Vybrať inštalátor</string>
     <string name="installer_internal_description">Použite nástroj na inštaláciu balíkov Android</string>
-    <string name="installer_play_store_description">Používa systémový inštalátor a nastavuje Google Play Store ako zdroj inštalácie.</string>
     <string name="installer_root_description">Inštaluje potichu pomocou rootu</string>
     <string name="installer_root_play_store_description">Inštaluje sa potichu s root právami a nastavuje Google Play Store ako zdroj inštalácie</string>
     <string name="installer_shizuku_description">Nainštalovať na pozadí pomocou Shizuku alebo Sui</string>
@@ -1137,6 +1137,7 @@ Rozmery obrázka musia byť nasledovné:
     <string name="installer_hint_conflict_permissions_unremovable">Tieto aplikácie zdieľajú povolenia s touto aplikáciou a sú podpísané inak: %s. Niektoré sa odtiaľ nedajú odinštalovať, takže zaplatujte túto aplikáciu pod jej vlastným názvom balíka</string>
     <string name="installer_confirm_notification_title">Potvrďte inštaláciu</string>
     <string name="installer_confirm_notification_text">Ťuknite pre dokončenie inštalácie upravenej aplikácie</string>
+    <string name="installer_reopen">Otvoriť inštalátor</string>
     <string name="installer_external_launched">Otvára sa %s...</string>
     <string name="installer_external_timeout">%s nepotvrdil inštaláciu. Skontrolujte danú aplikáciu a skúste to znova</string>
     <string name="installer_external_success">%s potvrdil úspešnú inštaláciu</string>

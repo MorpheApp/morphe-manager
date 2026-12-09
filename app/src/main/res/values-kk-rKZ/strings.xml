@@ -665,6 +665,7 @@
     <string name="patcher_logs_lost">Қолданба қайта іске қосылғанда лог шығысы сақталмайды</string>
     <string name="patcher_long_step_warning">Бұл қадам біраз уақыт алуы мүмкін. Күте тұрыңыз…</string>
     <string name="patcher_installing_subtitle">Кішкене қалды! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Жүйелік орнатушыны күтуде</string>
     <string name="patcher_success_title">Бәрі дайын! 🎉</string>
     <string name="patcher_success_subtitle">Сіздің қолданбаңыз патчтелді және орнатылды!</string>
     <string name="patcher_mounted_subtitle">Қосымшаңыз патчтелді және орнатылды!</string>
@@ -1111,7 +1112,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">Орнату</string>
     <string name="installer_title">Орнатушыны таңдаңыз</string>
     <string name="installer_internal_description">Android пакет орнатушысын қолданады</string>
-    <string name="installer_play_store_description">Жүйелік орнатушыны қолданады және орнату көзі ретінде Google Play Store-ды белгілейді</string>
     <string name="installer_root_description">Root арқылы дыбыссыз орнатылады</string>
     <string name="installer_root_play_store_description">Root арқылы жасырын орнатады және орнату көзі ретінде Google Play Store-ды белгілейді</string>
     <string name="installer_shizuku_description">Shizuku немесе Sui арқылы жасырын орнатады</string>
@@ -1137,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">Бұл қолданбалар осы қолданбамен рұқсаттарды бөліседі және әртүрлі қол қойылған: %s. Кейбіреулерін осы жерден жою мүмкін емес, сондықтан бұл қолданбаны жеке пакеттік атауымен патчтеңіз</string>
     <string name="installer_confirm_notification_title">Орнатуды растаңыз</string>
     <string name="installer_confirm_notification_text">Патчтелген қолданбаны орнатуды аяқтау үшін басыңыз</string>
+    <string name="installer_reopen">Орнатушыны ашу</string>
     <string name="installer_external_launched">%s ашырылуда…</string>
     <string name="installer_external_timeout">%s орнатуды растамады. Басқа қосымшаны тексеріп, қайтадан көріңіз</string>
     <string name="installer_external_success">%s сәтті орнатылды деп хабарлады</string>

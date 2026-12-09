@@ -665,6 +665,7 @@ En iyi sonuçlar için bu uygulama, &lt;b&gt;tam APK&lt;/b&gt; dosyasını yamal
     <string name="patcher_logs_lost">Log çıktısı uygulama yeniden başlatıldığında korunmaz</string>
     <string name="patcher_long_step_warning">Bu adım biraz zaman alabilir. Lütfen bekleyin…</string>
     <string name="patcher_installing_subtitle">Neredeyse hazırız! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Sistem yükleyicisi bekleniyor</string>
     <string name="patcher_success_title">Tamamlandı! 🎉</string>
     <string name="patcher_success_subtitle">Uygulamanız yamalandı ve yüklendi!</string>
     <string name="patcher_mounted_subtitle">Uygulamanız yamalandı ve bağlandı!</string>
@@ -1111,7 +1112,6 @@ Resim boyutları şu şekilde olmalıdır:
     <string name="settings_installation">Kurulum</string>
     <string name="installer_title">Yükleyici seç</string>
     <string name="installer_internal_description">Android paket yükleyicisini kullanır</string>
-    <string name="installer_play_store_description">Sistem yükleyicisini kullanır ve Google Play Store\'u yükleme kaynağı olarak ayarlar</string>
     <string name="installer_root_description">Root ile sessizce kurar</string>
     <string name="installer_root_play_store_description">Root erişimiyle sessizce yükler ve Google Play Store\'u yükleme kaynağı olarak ayarlar</string>
     <string name="installer_shizuku_description">Shizuku veya Sui kullanılarak sessiz modda yüklenir</string>
@@ -1137,6 +1137,7 @@ Resim boyutları şu şekilde olmalıdır:
     <string name="installer_hint_conflict_permissions_unremovable">Bu uygulamalar bu uygulama ile izinleri paylaşıyor ve farklı şekilde imzalanmışlar: %s. Bazıları buradan kaldırılamaz, bu nedenle bu uygulamayı kendine ait bir paket adı altında yamalayın</string>
     <string name="installer_confirm_notification_title">Yüklemeyi onaylayın</string>
     <string name="installer_confirm_notification_text">Yamalı uygulamanın yüklenmesini tamamlamak için dokunun</string>
+    <string name="installer_reopen">Yükleyiciyi aç</string>
     <string name="installer_external_launched">%s açılıyor…</string>
     <string name="installer_external_timeout">%s yüklemeyi onaylamadı. Diğer uygulamayı kontrol edin ve tekrar deneyin</string>
     <string name="installer_external_success">%s yüklemenin başarılı olduğunu bildirdi</string>

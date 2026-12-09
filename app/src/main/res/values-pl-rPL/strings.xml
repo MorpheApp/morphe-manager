@@ -666,6 +666,7 @@ Aby uzyskać najlepszy efekt, zalecamy zmodyfikowanie &lt;b&gt;pełnego pliku AP
     <string name="patcher_logs_lost">Logi nie są zachowywane po ponownym uruchomieniu aplikacji</string>
     <string name="patcher_long_step_warning">Ten krok może trochę potrwać. Proszę czekać…</string>
     <string name="patcher_installing_subtitle">Prawie gotowe do akcji! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Oczekiwanie na instalator systemowy</string>
     <string name="patcher_success_title">Wszystko gotowe! 🎉</string>
     <string name="patcher_success_subtitle">Aplikacja została zmodyfikowana i zainstalowana!</string>
     <string name="patcher_mounted_subtitle">Aplikacja została zmodyfikowana i zamontowana!</string>
@@ -1019,7 +1020,7 @@ Modyfikacje nie są tym objęte: włącz przedpremierowe modyfikacje dla każdeg
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_create">Utwórz token na %s</string>
     <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
-    <string name="settings_advanced_access_token_create_description">Otwiera %1$s z zaznaczonym zakresem uprawnień %2$s</string>
+    <string name="settings_advanced_access_token_create_description">Otwiera %1$s ze wstępnie wybranym zakresem %2$s</string>
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_checking">Weryfikowanie na %s…</string>
     <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
@@ -1029,8 +1030,8 @@ Modyfikacje nie są tym objęte: włącz przedpremierowe modyfikacje dla każdeg
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_unreachable">Nie udało się połączyć z %s, aby zweryfikować ten token</string>
     <string name="settings_advanced_github_pat_export_include_label">Uwzględnij w eksporcie ustawień</string>
-    <string name="settings_advanced_access_token_export_include_supporting">Dodaje Twoje tokeny do eksportu ustawień Morphe</string>
-    <string name="settings_advanced_access_token_export_warning">Nie udostępniaj swoich tokenów. Jeśli dołączysz je do eksportu ustawień, zachowaj ten plik prywatnie, ponieważ je zawiera</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Dodaje Twoje tokeny do eksportowanych ustawień Morphe</string>
+    <string name="settings_advanced_access_token_export_warning">Nie udostępniaj swoich tokenów. Jeśli dołączysz je do eksportu ustawień, zachowaj ten plik dla siebie, ponieważ je zawiera</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Opcje modyfikacji</string>
     <string name="settings_advanced_patch_options_restart_message">Zmiana opcji wymaga ponownego zmodyfikowania aplikacji</string>
@@ -1112,7 +1113,6 @@ Wymagane są następujące wymiary obrazów:
     <string name="settings_installation">Instalacja</string>
     <string name="installer_title">Wybierz instalator</string>
     <string name="installer_internal_description">Używa instalatora pakietów Androida</string>
-    <string name="installer_play_store_description">Używa instalatora systemowego i ustawia Sklep Play jako źródło instalacji</string>
     <string name="installer_root_description">Instaluje po cichu z uprawnieniami roota</string>
     <string name="installer_root_play_store_description">Instaluje w tle z użyciem roota i ustawia Sklep Play jako źródło instalacji</string>
     <string name="installer_shizuku_description">Instaluje w tle za pomocą Shizuku lub Sui</string>
@@ -1138,6 +1138,7 @@ Wymagane są następujące wymiary obrazów:
     <string name="installer_hint_conflict_permissions_unremovable">Te aplikacje współdzielą uprawnienia z tą aplikacją i mają inny podpis: %s. Części z nich nie można odinstalować z tego miejsca, więc zmodyfikuj tę aplikację pod własną nazwą pakietu</string>
     <string name="installer_confirm_notification_title">Potwierdź instalację</string>
     <string name="installer_confirm_notification_text">Dotknij, aby dokończyć instalację zmodyfikowanej aplikacji</string>
+    <string name="installer_reopen">Otwórz instalator</string>
     <string name="installer_external_launched">Otwieranie %s…</string>
     <string name="installer_external_timeout">Brak potwierdzenia instalacji ze strony %s. Sprawdź drugą aplikację i spróbuj ponownie</string>
     <string name="installer_external_success">Instalacja przez %s zakończona pomyślnie</string>
@@ -1419,9 +1420,9 @@ Wymagane są następujące wymiary obrazów:
     <string name="contributors_6_months">6 miesięcy</string>
     <string name="contributors_3_months">3 miesiące</string>
     <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
-    <string name="contributor_profile">Profil na GitHubie</string>
+    <string name="contributor_profile">Profil GitHub</string>
     <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
-    <string name="contributor_commits_search">Szukaj ich commitów na GitHubie</string>
+    <string name="contributor_commits_search">Szukaj commitów tej osoby na GitHubie</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Wspierający</string>
     <string name="supporters_description">Darczyńcy na Open Collective</string>
@@ -1634,7 +1635,7 @@ Wymagane są następujące wymiary obrazów:
     <string name="update_download_missing">Pobrana aktualizacja nie jest już dostępna. Pobierz ją ponownie.</string>
     <string name="failed_to_check_updates">Nie udało się wyszukać aktualizacji: %s</string>
     <string name="failed_to_download_update">Nie udało się pobrać aktualizacji: %s</string>
-    <string name="download_confirmation_metered">Korzystasz obecnie z połączenia z limitem danych, co może wiązać się z dodatkowymi opłatami u operatora</string>
+    <string name="download_confirmation_metered">Korzystasz obecnie z połączenia taryfowego i operator może naliczyć opłaty za transmisję danych</string>
     <string name="download_update_confirmation">Pobrać aktualizację?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

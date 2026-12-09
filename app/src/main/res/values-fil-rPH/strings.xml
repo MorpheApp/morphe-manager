@@ -665,6 +665,7 @@ Para sa pinakamahusay na resulta, nirerekomenda ng app na ito na i-patch ang isa
     <string name="patcher_logs_lost">Ang log output ay hindi napananatili pagkatapos mag-restart ang app</string>
     <string name="patcher_long_step_warning">Maaaring magtagal ang hakbang ito. Mangyaring maghintay…</string>
     <string name="patcher_installing_subtitle">Halos handa na sa rock! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Naghihintay para sa system installer</string>
     <string name="patcher_success_title">Tapos na lahat! 🎉</string>
     <string name="patcher_success_subtitle">Na-patch at na-install na ang iyong aplikasyon!</string>
     <string name="patcher_mounted_subtitle">Naka-patch at naka-mount na ang iyong app!</string>
@@ -1111,7 +1112,6 @@ Dapat ang mga sumusunod na sukat ng larawan ay:
     <string name="settings_installation">Pag-install</string>
     <string name="installer_title">Piliin ang installer</string>
     <string name="installer_internal_description">Gamitin ang Android package installer</string>
-    <string name="installer_play_store_description">Gumagamit ng system installer at itinakda ang Google Play Store bilang pinagmumulan ng pag-install</string>
     <string name="installer_root_description">Tahimik na nag-i-install gamit ang root</string>
     <string name="installer_root_play_store_description">Tahimik na nag-i-install gamit ang root at itinakda ang Google Play Store bilang pinagmumulan ng pag-install</string>
     <string name="installer_shizuku_description">Mag-install nang tahimik gamit ang Shizuku o Sui</string>
@@ -1137,6 +1137,7 @@ Dapat ang mga sumusunod na sukat ng larawan ay:
     <string name="installer_hint_conflict_permissions_unremovable">Ang mga app na ito ay may shared permissions sa app na ito at magkaiba ang signature: %s. Ang ilan ay hindi maaaring i-uninstall mula rito, kaya i-patch ang app na ito gamit ang sarili nitong package name</string>
     <string name="installer_confirm_notification_title">Kumpirmahin ang pag-install</string>
     <string name="installer_confirm_notification_text">I-tap para tapusin ang pag-install ng na-patch na app</string>
+    <string name="installer_reopen">Buksan ang installer</string>
     <string name="installer_external_launched">Binubuksan ang %s…</string>
     <string name="installer_external_timeout">Hindi nakumpirma ng %s ang pag-install. Tingnan ang ibang aplikasyon at subukan muli</string>
     <string name="installer_external_success">Iniulat ng %s ang matagumpay na pag-install</string>

@@ -665,6 +665,7 @@
     <string name="patcher_logs_lost">ผลลัพธ์บันทึกจะไม่ถูกเก็บไว้เมื่อรีสตาร์ทแอป</string>
     <string name="patcher_long_step_warning">ขั้นตอนนี้อาจใช้เวลานาน โปรดรอสักครู่…</string>
     <string name="patcher_installing_subtitle">ใกล้พร้อมแล้ว! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">กำลังรอตัวติดตั้งของระบบ</string>
     <string name="patcher_success_title">เสร็จเรียบร้อยแล้ว! 🎉</string>
     <string name="patcher_success_subtitle">แอปของคุณได้รับการแพตช์และถูกติดตั้งแล้ว!</string>
     <string name="patcher_mounted_subtitle">แอปของคุณได้รับการแพตช์และเมานต์แล้ว!</string>
@@ -1111,7 +1112,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">การติดตั้ง</string>
     <string name="installer_title">เลือกตัวติดตั้ง</string>
     <string name="installer_internal_description">ใช้ตัวติดตั้งแพ็คเกจ Android</string>
-    <string name="installer_play_store_description">ใช้ตัวติดตั้งของระบบและตั้งค่า Google Play Store เป็นแหล่งติดตั้ง</string>
     <string name="installer_root_description">ติดตั้งแบบเงียบโดยใช้ root</string>
     <string name="installer_root_play_store_description">ติดตั้งโดยอัตโนมัติด้วยสิทธิ์รูท และตั้งค่า Google Play Store เป็นแหล่งติดตั้ง</string>
     <string name="installer_shizuku_description">ติดตั้งอย่างเงียบๆ โดยใช้ Shizuku หรือ Sui</string>
@@ -1137,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">แอปเหล่านี้ใช้การอนุญาตร่วมกับแอปนี้และมีการลงนามที่แตกต่างกัน: %s บางแอปไม่สามารถถอนการติดตั้งจากที่นี่ได้ ดังนั้นโปรดแพตช์แอปนี้ภายใต้ชื่อแพ็กเกจของตัวเอง</string>
     <string name="installer_confirm_notification_title">ยืนยันการติดตั้ง</string>
     <string name="installer_confirm_notification_text">แตะเพื่อเสร็จสิ้นการติดตั้งแอปที่ผ่านการแพตช์</string>
+    <string name="installer_reopen">เปิดตัวติดตั้ง</string>
     <string name="installer_external_launched">กำลังเปิด %s…</string>
     <string name="installer_external_timeout">%s ไม่ได้ยืนยันการติดตั้ง โปรดตรวจสอบแอปอื่นและลองอีกครั้ง</string>
     <string name="installer_external_success">%s รายงานว่าการติดตั้งสำเร็จ</string>

@@ -665,6 +665,7 @@
     <string name="patcher_logs_lost">এপ্লিকেচন পুনৰ আৰম্ভ কৰিলে লগ আউটপুট সংৰক্ষিত নহয়</string>
     <string name="patcher_long_step_warning">এই পদক্ষেপটোৰ বাবে কিছু সময় লাগিব পাৰে। অনুগ্ৰহ কৰি অপেক্ষা কৰক…</string>
     <string name="patcher_installing_subtitle">প্ৰায় সাজু হৈছে! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">চিষ্টেম ইনষ্টলাৰৰ বাবে অপেক্ষা কৰিছে</string>
     <string name="patcher_success_title">সকলো সম্পূৰ্ণ হ\'ল! 🎉</string>
     <string name="patcher_success_subtitle">আপোনাৰ এপটো পেচড আৰু সংস্থাপন কৰা হৈছে!</string>
     <string name="patcher_mounted_subtitle">আপোনাৰ এপটো পেচড আৰু মাউণ্ট কৰা হৈছে!</string>
@@ -1111,7 +1112,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">ইনষ্টলেচন</string>
     <string name="installer_title">ইনষ্টলাৰ নিৰ্বাচন কৰক</string>
     <string name="installer_internal_description">Android পেকেজ ইনষ্টলাৰ ব্যৱহাৰ কৰে</string>
-    <string name="installer_play_store_description">চিস্টেম ইনষ্টলাৰ ব্যৱহাৰ কৰে আৰু Google Play Store-ক ইন্সটল উৎস হিচাপে নিৰ্ধাৰণ কৰে</string>
     <string name="installer_root_description">Root-ৰ সৈতে মনে মনে ইনষ্টল কৰে</string>
     <string name="installer_root_play_store_description">Root-ৰ সৈতে মনে মনে ইন্সটল কৰে আৰু Google Play Store-ক ইন্সটল উৎস হিচাপে নিৰ্ধাৰণ কৰে</string>
     <string name="installer_shizuku_description">Shizuku বা Sui ব্যৱহাৰ কৰি নীৰৱে ইনষ্টল কৰে</string>
@@ -1137,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">এই এপ্‌সমূহৰ এই এপটোৰ সৈতে পাৰমিছনসমূহ ভাগ কৰা হৈছে আৰু সেইবোৰ ভিন্নকৈ ছাইন কৰা হৈছে: %s। কিছুমান এপ ইয়াৰ পৰা আনইনষ্টল কৰিব নোৱাৰি, সেয়েহে এই এপটোক ইয়াৰ নিজস্ব পেকেজ নেমৰ অধীনত পেচ কৰক</string>
     <string name="installer_confirm_notification_title">ইনষ্টলেচনটো নিশ্চিত কৰক</string>
     <string name="installer_confirm_notification_text">পেচ কৰা এপটোৰ ইনষ্টলেচন সম্পূৰ্ণ কৰিবলৈ টেপ কৰক</string>
+    <string name="installer_reopen">ইনষ্টলাৰ খোলক</string>
     <string name="installer_external_launched">%s খোলা হৈছে…</string>
     <string name="installer_external_timeout">%s-এ সংস্থাপন নিশ্চিত কৰা নাই। অন্য এপটো পৰীক্ষা কৰক আৰু পুনৰ চেষ্টা কৰক</string>
     <string name="installer_external_success">%s-এ সফল সংস্থাপনৰ কথা জনালে</string>

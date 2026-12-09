@@ -665,6 +665,7 @@
     <string name="patcher_logs_lost">ऐप रीस्टार्ट होने पर लॉग आउटपुट सहेजा नहीं जाता है</string>
     <string name="patcher_long_step_warning">यह चरण कुछ समय ले सकता है। कृपया प्रतीक्षा करें…</string>
     <string name="patcher_installing_subtitle">लगभग तैयार! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">सिस्टम इन्स्टॉलर का इंतज़ार किया जा रहा है</string>
     <string name="patcher_success_title">हो गया! 🎉</string>
     <string name="patcher_success_subtitle">आपका ऐप पैच और इंस्टॉल हो गया है!</string>
     <string name="patcher_mounted_subtitle">आपका ऐप पैच और माउंट हो गया है!</string>
@@ -1111,7 +1112,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">इंस्टॉलेशन</string>
     <string name="installer_title">इंस्टॉलर चुनें</string>
     <string name="installer_internal_description">एंड्रॉइड पैकेज इंस्टॉलर का उपयोग करें।</string>
-    <string name="installer_play_store_description">सिस्टम इंस्टॉलर का उपयोग करता है और Google Play Store को इंस्टॉल स्रोत के रूप में सेट करता है</string>
     <string name="installer_root_description">रूट के साथ चुपचाप इंस्टॉल करता है</string>
     <string name="installer_root_play_store_description">रूट के साथ चुपचाप इंस्टॉल करता है और Google Play Store को इंस्टॉलेशन स्रोत के रूप में सेट करता है</string>
     <string name="installer_shizuku_description">Shizuku या Sui का उपयोग करके चुपचाप इंस्टॉल करता है।</string>
@@ -1137,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">ये ऐप्स इस ऐप के साथ अनुमतियाँ साझा करते हैं और अलग तरह से हस्ताक्षरित हैं: %s। कुछ को यहाँ से अनइंस्टॉल नहीं किया जा सकता, इसलिए इस ऐप को इसके अपने पैकेज नाम के तहत पैच करें</string>
     <string name="installer_confirm_notification_title">इंस्टॉलेशन की पुष्टि करें</string>
     <string name="installer_confirm_notification_text">पैच किए गए ऐप की इंस्टॉलेशन पूरी करने के लिए टैप करें</string>
+    <string name="installer_reopen">इन्स्टॉलर खोलें</string>
     <string name="installer_external_launched">%s खोला जा रहा है</string>
     <string name="installer_external_timeout">%s ने स्थापना की पुष्टि नहीं की। दूसरे ऐप की जांच करें और फिर से प्रयास करें।</string>
     <string name="installer_external_success">%s ने सफल स्थापना की सूचना दी।</string>

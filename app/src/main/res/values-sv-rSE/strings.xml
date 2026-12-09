@@ -665,6 +665,7 @@ För bästa resultat rekommenderar den här appen att du modifierar en &lt;b&gt;
     <string name="patcher_logs_lost">Loggutdata sparas inte när appen startas om</string>
     <string name="patcher_long_step_warning">Det här steget kan ta en stund. Vänta …</string>
     <string name="patcher_installing_subtitle">Nästan redo att rocka loss! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Väntar på systemets installerare</string>
     <string name="patcher_success_title">Allt är klart! 🎉</string>
     <string name="patcher_success_subtitle">Appen är modifierad och installerad!</string>
     <string name="patcher_mounted_subtitle">Appen är modifierad och monterad!</string>
@@ -1111,7 +1112,6 @@ Bildernas mått ska vara följande:
     <string name="settings_installation">Installation</string>
     <string name="installer_title">Välj installerare</string>
     <string name="installer_internal_description">Använder Androids paketinstallerare</string>
-    <string name="installer_play_store_description">Använder systemets installerare och anger Google Play Butik som installationskälla</string>
     <string name="installer_root_description">Installeras tyst med root</string>
     <string name="installer_root_play_store_description">Installerar tyst med rotbehörigheter och anger Google Play Butik som installationskälla</string>
     <string name="installer_shizuku_description">Installerar tyst med Shizuku eller Sui</string>
@@ -1137,6 +1137,7 @@ Bildernas mått ska vara följande:
     <string name="installer_hint_conflict_permissions_unremovable">Dessa appar delar behörigheter med den här appen och är signerade på olika sätt: %s. Vissa kan inte avinstalleras härifrån, så patcha den här appen under ett eget paketnamn</string>
     <string name="installer_confirm_notification_title">Bekräfta installationen</string>
     <string name="installer_confirm_notification_text">Tryck för att slutföra installationen av den modifierade appen</string>
+    <string name="installer_reopen">Öppna installerare</string>
     <string name="installer_external_launched">Öppnar %s …</string>
     <string name="installer_external_timeout">%s bekräftade inte installationen. Kontrollera den andra appen och försök igen</string>
     <string name="installer_external_success">%s meddelade om en lyckad installation</string>

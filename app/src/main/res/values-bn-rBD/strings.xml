@@ -665,6 +665,7 @@
     <string name="patcher_logs_lost">অ্যাপ পুনরায় চালু করলে লগ আউটপুট সংরক্ষণ করা হবে না</string>
     <string name="patcher_long_step_warning">এই ধাপটি সম্পন্ন হতে কিছু সময় লাগতে পারে। অনুগ্রহ করে অপেক্ষা করুন…</string>
     <string name="patcher_installing_subtitle">প্রায় রক-এর জন্য প্রস্তুত! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">সিস্টেম ইনস্টলারের জন্য অপেক্ষা করা হচ্ছে</string>
     <string name="patcher_success_title">সবকিছু সম্পন্ন! 🎉</string>
     <string name="patcher_success_subtitle">আপনার অ্যাপটি প্যাচ করা এবং ইনস্টল করা হয়েছে!</string>
     <string name="patcher_mounted_subtitle">আপনার অ্যাপটি প্যাচ করা হয়েছে এবং মাউন্ট করা হয়েছে!</string>
@@ -1111,7 +1112,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">ইনস্টলেশন</string>
     <string name="installer_title">ইনস্টলার নির্বাচন করুন</string>
     <string name="installer_internal_description">অ্যান্ড্রয়েড প্যাকেজ ইনস্টলার ব্যবহার করে।</string>
-    <string name="installer_play_store_description">সিস্টেম ইনস্টলার ব্যবহার করে এবং Google Play Store-কে ইনস্টল উৎস হিসাবে সেট করে</string>
     <string name="installer_root_description">রুট-এর সাহায্যে নিঃশব্দে ইনস্টল করে</string>
     <string name="installer_root_play_store_description">রুট ব্যবহার করে নিঃশব্দে ইনস্টল করে এবং গুগল প্লে স্টোরকে ইনস্টল উৎস হিসেবে সেট করে</string>
     <string name="installer_shizuku_description">Shizuku বা Sui ব্যবহার করে নিঃশব্দে ইনস্টল করে।</string>
@@ -1137,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">এই অ্যাপগুলো এই অ্যাপটির সাথে পারমিশন শেয়ার করে এবং ভিন্নভাবে সাইন করা হয়েছে: %s। কিছু অ্যাপ এখান থেকে আনইনস্টল করা যাবে না, তাই এই অ্যাপটিকে নিজস্ব প্যাকেজ নামের অধীনে প্যাচ করুন</string>
     <string name="installer_confirm_notification_title">ইনস্টলেশন নিশ্চিত করুন</string>
     <string name="installer_confirm_notification_text">প্যাচ করা অ্যাপটি ইনস্টল শেষ করতে ট্যাপ করুন</string>
+    <string name="installer_reopen">ইনস্টলার খুলুন</string>
     <string name="installer_external_launched">%s খোলা হচ্ছে…</string>
     <string name="installer_external_timeout">%s ইনস্টলেশন নিশ্চিত করেনি। অন্য অ্যাপটি পরীক্ষা করুন এবং পুনরায় চেষ্টা করুন</string>
     <string name="installer_external_success">%s সফল ইনস্টলেশনের খবর দিয়েছে</string>

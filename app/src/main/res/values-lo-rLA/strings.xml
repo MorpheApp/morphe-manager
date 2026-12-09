@@ -665,6 +665,7 @@
     <string name="patcher_logs_lost">ຜົນລັດຂອງ log ຈະບໍ່ຖືກເກັບໄວ້ເມື່ອມີການເລີ່ມຕົ້ນແອັບໃໝ່</string>
     <string name="patcher_long_step_warning">ຂັ້ນຕອນນີ້ອາດໃຊ້ເວລາ. ກະລຸນາລໍຖ້າ…</string>
     <string name="patcher_installing_subtitle">ເກືອບພ້ອມແລ້ວ! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">ກຳລັງລໍຖ້າຕົວຕິດຕັ້ງຂອງລະບົບ</string>
     <string name="patcher_success_title">ສຳເລັດທັງໝົດ! 🎉</string>
     <string name="patcher_success_subtitle">ແອັບຂອງທ່ານຖືກແພດ ແລະຕິດຕັ້ງແລ້ວ!</string>
     <string name="patcher_mounted_subtitle">ແອັບຂອງທ່ານຖືກ Patch ແລະ Mount ແລ້ວ!</string>
@@ -1111,7 +1112,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">ການຕິດຕັ້ງ</string>
     <string name="installer_title">ເລືອກຕົວຕິດຕັ້ງ</string>
     <string name="installer_internal_description">ໃຊ້ຕົວຕິດຕັ້ງແພັກເກັດຂອງ Android</string>
-    <string name="installer_play_store_description">ໃຊ້ຕົວຕິດຕັ້ງລະບົບ ແລະຕັ້ງ Google Play Store ເປັນແຫຼ່ງຕິດຕັ້ງ</string>
     <string name="installer_root_description">ຕິດຕັ້ງແບບງຽບໆດ້ວຍ root</string>
     <string name="installer_root_play_store_description">ຕິດຕັ້ງແບບງຽບໆດ້ວຍ root ແລະຕັ້ງ Google Play Store ເປັນແຫຼ່ງຕິດຕັ້ງ</string>
     <string name="installer_shizuku_description">ຕິດຕັ້ງແບບງຽບໆໂດຍໃຊ້ Shizuku ຫຼື Sui</string>
@@ -1137,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">ແອັບເຫຼົ່ານີ້ໃຊ້ການອະນຸຍາດຮ່ວມກັບແອັບນີ້ ແລະ ຖືກເຊັນດ້ວຍວິທີທີ່ແຕກຕ່າງກັນ: %s. ບາງແອັບບໍ່ສາມາດຖອນການຕິດຕັ້ງຈາກທີ່ນີ້ໄດ້, ດັ່ງນັ້ນຈົ່ງ patch ແອັບນີ້ພາຍໃຕ້ຊື່ package ຂອງມັນເອງ</string>
     <string name="installer_confirm_notification_title">ຢືນຢັນການຕິດຕັ້ງ</string>
     <string name="installer_confirm_notification_text">ແຕະເພື່ອຕິດຕັ້ງແອັບທີ່ຖືກ patch ໃຫ້ສຳເລັດ</string>
+    <string name="installer_reopen">ເປີດຕົວຕິດຕັ້ງ</string>
     <string name="installer_external_launched">ກຳລັງເປີດ %s…</string>
     <string name="installer_external_timeout">%s ບໍ່ໄດ້ຢືນຢັນການຕິດຕັ້ງ. ກວດເບິ່ງແອັບອື່ນແລ້ວລອງໃໝ່</string>
     <string name="installer_external_success">%s ລາຍງານວ່າຕິດຕັ້ງສຳເລັດ</string>

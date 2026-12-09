@@ -665,6 +665,7 @@ Ji bo encamên çêtir, ev app pêşniyar dike ku APKya &lt;b&gt;tam&lt;/b&gt; w
     <string name="patcher_logs_lost">Derketina logê dema appê ji nû ve tê destpêkirin winda dibe</string>
     <string name="patcher_long_step_warning">Ev gav dikare hinekî dem bigire. Ji kerema xwe li benda bimîne…</string>
     <string name="patcher_installing_subtitle">Hema hema amade ye! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Li benda sazkerê sîstemê ye</string>
     <string name="patcher_success_title">Temam bû! 🎉</string>
     <string name="patcher_success_subtitle">Sepana we hate patchkirin û sazkirin!</string>
     <string name="patcher_mounted_subtitle">App-a te hat patchkirin û mountkirin!</string>
@@ -1111,7 +1112,6 @@ Qasîyên wêneyan divê wiha bin:
     <string name="settings_installation">Sazkirin</string>
     <string name="installer_title">Sazkerê hilbijêre</string>
     <string name="installer_internal_description">Sazkera pakketa Android’ê bikar bîne</string>
-    <string name="installer_play_store_description">Bi sazkera sîstemê tê sazkirin û Google Play Store wek çavkaniya sazkirinê destnîşan dike</string>
     <string name="installer_root_description">Bi root bêdeng tê sazkirin</string>
     <string name="installer_root_play_store_description">Bi root bêdeng tê sazkirin û Google Play Store wek çavkaniya sazkirinê destnîşan dike</string>
     <string name="installer_shizuku_description">Sazkirina bêdeng bi Shizuku an Sui’yê</string>
@@ -1137,6 +1137,7 @@ Qasîyên wêneyan divê wiha bin:
     <string name="installer_hint_conflict_permissions_unremovable">Ev sepan destûrên bi vê sepan re parve dikin û bi awayekî cuda hatine îmzekirin: %s. Hin ji wan nikarin ji vir were jêbirin, lewma vê sepanê di bin navekî pakêta xwe de patch bike</string>
     <string name="installer_confirm_notification_title">Sazkirinê piştrast bike</string>
     <string name="installer_confirm_notification_text">Bitekle ku sazkirina sepana patchkirî biqedîne</string>
+    <string name="installer_reopen">Sazkerî veke</string>
     <string name="installer_external_launched">Vekirina %s…</string>
     <string name="installer_external_timeout">%s sazkirinê qebûl nekir. Aplîkasyonê din kontrol bikin û dîsa biceribin.</string>
     <string name="installer_external_success">%s ragihand ku sazkirin bi serfirazî hat.</string>

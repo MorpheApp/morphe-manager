@@ -665,6 +665,7 @@
     <string name="patcher_logs_lost">ლოგების გამოსვლები არ ინახება აპლიკაციის რესტარტის შემდეგ</string>
     <string name="patcher_long_step_warning">ამ ნაბიჯს შესაძლოა გარკვეული დრო დასჭირდეს. გთხოვთ, დაელოდოთ…</string>
     <string name="patcher_installing_subtitle">თითქმის მზად ვართ! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">სისტემური ინსტალატორის მოლოდინში</string>
     <string name="patcher_success_title">ყველაფერი მზადაა! 🎉</string>
     <string name="patcher_success_subtitle">თქვენი აპლიკაცია პატჩირებულია და დაინსტალირებულია!</string>
     <string name="patcher_mounted_subtitle">თქვენი აპლიკაცია დაპატჩულია და დამონტაჟებულია!</string>
@@ -1111,7 +1112,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">ინსტალაცია</string>
     <string name="installer_title">აირჩიეთ ინსტალატორი</string>
     <string name="installer_internal_description">იყენებს Android-ის პაკეტის ინსტალატორს</string>
-    <string name="installer_play_store_description">იყენებს სისტემურ ინსტალატორს და ამზადებს Google Play Store-ს ინსტალაციის წყაროდ</string>
     <string name="installer_root_description">ინსტალაცია ხდება ჩუმად root-ით</string>
     <string name="installer_root_play_store_description">ინსტალირებს ჩუმად root-ის მეშვეობით და ამზადებს Google Play Store-ს ინსტალაციის წყაროდ</string>
     <string name="installer_shizuku_description">ინსტალირებს ჩუმად Shizuku-ს ან Sui-ს გამოყენებით</string>
@@ -1137,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">ამ აპლიკაციებს გაზიარებული ნებართვები აქვთ ამ აპლიკაციასთან და განსხვავებულად არიან ხელმოწერილი: %s. ზოგიერთი მათგანი აქიდან წაშლა შეუძლებელია, ამიტომ დაპატჩეთ ეს აპლიკაცია საკუთარი პაკეტის სახელით</string>
     <string name="installer_confirm_notification_title">დაადასტურეთ ინსტალაცია</string>
     <string name="installer_confirm_notification_text">დააჭირეთ პატჩირებული აპლიკაციის ინსტალაციის დასასრულებლად</string>
+    <string name="installer_reopen">ინსტალატორის გახსნა</string>
     <string name="installer_external_launched">იხსნება %s…</string>
     <string name="installer_external_timeout">%s-მა არ დაადასტურა ინსტალაცია. შეამოწმეთ მეორე აპლიკაცია და სცადეთ ხელახლა</string>
     <string name="installer_external_success">%s-მა განაცხადა წარმატებული ინსტალაციის შესახებ</string>

@@ -665,6 +665,7 @@
     <string name="patcher_logs_lost">Излаз дневника се не чува током поновног покретања апликације</string>
     <string name="patcher_long_step_warning">Овај корак може потрајати. Молимо сачекајте…</string>
     <string name="patcher_installing_subtitle">Скоро спремно за рад! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Чекање системског инсталера</string>
     <string name="patcher_success_title">Готово! 🎉</string>
     <string name="patcher_success_subtitle">Ваша апликација је закрпљена и инсталирана!</string>
     <string name="patcher_mounted_subtitle">Ваша апликација је закрпљена и монтирана!</string>
@@ -1111,7 +1112,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">Инсталација</string>
     <string name="installer_title">Изаберите инсталатор.</string>
     <string name="installer_internal_description">Користи Android пакетни инсталатер</string>
-    <string name="installer_play_store_description">Користи системски инсталер и подешава Google Play Store као извор инсталације</string>
     <string name="installer_root_description">Тихо инсталира помоћу root-а</string>
     <string name="installer_root_play_store_description">Тиха инсталација са рут приступом и подешавањем Гоогле Плаи Сторе као извор инсталације</string>
     <string name="installer_shizuku_description">Инсталира тихо користећи Shizuku или Sui</string>
@@ -1137,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">Ове апликације деле дозволе са овом апликацијом и потписане су другачије: %s. Неке се не могу деинсталирати одавде, па за patched-ујте ову апликацију под њеним сопственим имем пакета</string>
     <string name="installer_confirm_notification_title">Потврдите инсталацију</string>
     <string name="installer_confirm_notification_text">Додирните да бисте довршили инсталацију закрпљене апликације</string>
+    <string name="installer_reopen">Отвори инсталер</string>
     <string name="installer_external_launched">Отварање %s…</string>
     <string name="installer_external_timeout">%s није потврдио инсталацију. Проверите другу апликацију и покушајте поново</string>
     <string name="installer_external_success">%s је пријавио успешну инсталацију</string>

@@ -664,6 +664,7 @@ Til að ná bestum árangri mælir þetta app með því að breyta &lt;b&gt;hei
     <string name="patcher_logs_lost">Úttak logga er ekki vistað milli endurræsinga appsins</string>
     <string name="patcher_long_step_warning">Þessi skref gætu tekið ákveðinn tíma. Vinsamlegast bíðu…</string>
     <string name="patcher_installing_subtitle">Næstum búið! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Bíð eftir uppsetningarforriti kerfisins</string>
     <string name="patcher_success_title">Allt klárað! 🎉</string>
     <string name="patcher_success_subtitle">Appið þitt er breytt og uppsett!</string>
     <string name="patcher_mounted_subtitle">Forritið þitt er plástrað og tengt!</string>
@@ -1110,7 +1111,6 @@ Stærð myndanna verður að vera sem hér segir:
     <string name="settings_installation">Uppsetning</string>
     <string name="installer_title">Veldu uppsetningarforrit</string>
     <string name="installer_internal_description">Notar uppsetningarforrit Android fyrir pakka</string>
-    <string name="installer_play_store_description">Notar kerfisuppsetningarforritið og setur Google Play Store sem uppsetningaruppsprettu</string>
     <string name="installer_root_description">Setur upp án staðfestingar með root</string>
     <string name="installer_root_play_store_description">Setur upp án staðfestingar með root-aðgangi og setur Google Play Store sem uppruna uppsetningar</string>
     <string name="installer_shizuku_description">Setur upp án staðfestingar með Shizuku eða Sui</string>
@@ -1136,6 +1136,7 @@ Stærð myndanna verður að vera sem hér segir:
     <string name="installer_hint_conflict_permissions_unremovable">Þessar forrit deila leyfum við þetta forrit og eru með mismunandi staðfestingu: %s. Suma er ekki hægt að afskilja hér, svo skal bæta þetta forrit undir eigin pakkanafn</string>
     <string name="installer_confirm_notification_title">Staðfestu uppsetninguna</string>
     <string name="installer_confirm_notification_text">Snertu til að ljúka við að setja upp plástraða appið</string>
+    <string name="installer_reopen">Opna uppsetningarforrit</string>
     <string name="installer_external_launched">Opna %s…</string>
     <string name="installer_external_timeout">%s staðfestir ekki uppsetningu. Athugaðu annað forrit og reyndu aftur</string>
     <string name="installer_external_success">%s tilkynnti árangursríka uppsetningu</string>

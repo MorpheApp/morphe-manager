@@ -665,6 +665,7 @@ Restaurer remet la version patchée. Désactive les mises à jour automatiques p
     <string name="patcher_logs_lost">La sortie du journal n\'est pas conservée entre les redémarrages de l\'application</string>
     <string name="patcher_long_step_warning">Cette étape peut prendre un certain temps. Veuillez patienter…</string>
     <string name="patcher_installing_subtitle">Bientôt prêt à mettre le feu  ! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">En attente de l\'installateur système</string>
     <string name="patcher_success_title">Tout est prêt ! 🎉</string>
     <string name="patcher_success_subtitle">Votre application est patchée et installée !</string>
     <string name="patcher_mounted_subtitle">Votre application est patchée et montée !</string>
@@ -1113,7 +1114,6 @@ Les dimensions des images doivent respecter les valeurs suivantes :
     <string name="settings_installation">Installation</string>
     <string name="installer_title">Sélectionner l\'installateur</string>
     <string name="installer_internal_description">Utilise l\'installateur de paquets Android</string>
-    <string name="installer_play_store_description">Utilise l\'installateur système et définit le Google Play Store comme source d\'installation</string>
     <string name="installer_root_description">Installe silencieusement avec root</string>
     <string name="installer_root_play_store_description">Installe silencieusement avec les droits root et définit le Google Play Store comme source d\'installation</string>
     <string name="installer_shizuku_description">Installe silencieusement via Shizuku ou Sui</string>
@@ -1139,6 +1139,7 @@ Les dimensions des images doivent respecter les valeurs suivantes :
     <string name="installer_hint_conflict_permissions_unremovable">Ces applications partagent des autorisations avec cette application et sont signées différemment : %s. Certaines ne peuvent pas être désinstallées depuis ici, patchez donc cette application avec son propre nom de paquet</string>
     <string name="installer_confirm_notification_title">Confirmez l\'installation</string>
     <string name="installer_confirm_notification_text">Appuyez pour terminer l\'installation de l\'application patchée</string>
+    <string name="installer_reopen">Ouvrir l\'installateur</string>
     <string name="installer_external_launched">Ouverture de %s…</string>
     <string name="installer_external_timeout">%s n\'a pas confirmé l\'installation. Vérifiez l\'autre application et réessayez</string>
     <string name="installer_external_success">%s a signalé une installation réussie</string>

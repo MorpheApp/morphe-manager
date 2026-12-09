@@ -665,6 +665,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="patcher_logs_lost">Лог бүртгэлийг аппликейшн дахин ачааллахад хадгалахгүй</string>
     <string name="patcher_long_step_warning">Энэ алхамд хэсэг хугацаа шаардлагатай байж магадгүй. Түр хүлээнэ үү…</string>
     <string name="patcher_installing_subtitle">Бараг бэлэн боллоо! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Системийн суулгагчийг хүлээж байна</string>
     <string name="patcher_success_title">Бүх зүйл бэлэн боллоо! 🎉</string>
     <string name="patcher_success_subtitle">Таны аппликейшн патчлагдаж, суурилуулагдлаа!</string>
     <string name="patcher_mounted_subtitle">Таны апп патчлагдаж, суурилуулагдлаа!</string>
@@ -1111,7 +1112,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">Суурилуулалт</string>
     <string name="installer_title">Суулгагчийг сонгох</string>
     <string name="installer_internal_description">Android-ийн багц суулгагчийг ашиглана</string>
-    <string name="installer_play_store_description">Системийн суулгагчийг ашиглаж, Google Play Store-ыг суулгалтын эх сурвалж болгон тохируулна</string>
     <string name="installer_root_description">Root эрхээр чимээгүй суулгана</string>
     <string name="installer_root_play_store_description">Root эрхээр чимээгүй суулгаж, Google Play Store-ыг суулгалтын эх сурвалж болгон тохируулна</string>
     <string name="installer_shizuku_description">Shizuku эсвэл Sui ашиглан чимээгүй суулгана</string>
@@ -1137,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">Эдгээр аппликейшнүүд нь энэхүү апп-тай зөвшөөрлүүдийг хуваалцсан боловч өөрөөр гарын үсэг зурсан байна: %s. Заримыг эндээс устгах боломжгүй тул энэ апп-ыг өөрийн гэсэн багцын нэрээр патч хийнэ үү</string>
     <string name="installer_confirm_notification_title">Суурилуулалтыг баталгаажуулах</string>
     <string name="installer_confirm_notification_text">Зассан аппликейшныг суулгаж дуусгахын тулд товшино уу</string>
+    <string name="installer_reopen">Суулгагчийг нээх</string>
     <string name="installer_external_launched">%s-ийг нээж байна…</string>
     <string name="installer_external_timeout">%s суулгахыг баталгаажсангүй. Нөгөө аппликейшнээ шалгаад дахин оролдоно уу</string>
     <string name="installer_external_success">%s амжилттай суулгасан гэж мэдээллээ</string>

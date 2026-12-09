@@ -665,6 +665,7 @@ Pentru cele mai bune rezultate, această aplicație recomandă patch-uirea unui 
     <string name="patcher_logs_lost">Ieșirea jurnalului nu este păstrată la repornirea aplicației</string>
     <string name="patcher_long_step_warning">Acest pas poate dura ceva timp. Vă rugăm să așteptați…</string>
     <string name="patcher_installing_subtitle">Aproape gata de distracție! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Așteptare instalatorul de sistem</string>
     <string name="patcher_success_title">Gata! 🎉</string>
     <string name="patcher_success_subtitle">Aplicația dvs. este modificată și instalată!</string>
     <string name="patcher_mounted_subtitle">Aplicația ta este patch-uită și montată!</string>
@@ -1111,7 +1112,6 @@ Dimensiunile imaginilor trebuie să fie următoarele:
     <string name="settings_installation">Instalare</string>
     <string name="installer_title">Selectați instalatorul</string>
     <string name="installer_internal_description">Utilizează instalatorul de pachete Android</string>
-    <string name="installer_play_store_description">Utilizează installer-ul sistem și setează Google Play Store ca sursă de instalare</string>
     <string name="installer_root_description">Se instalează silențios cu root</string>
     <string name="installer_root_play_store_description">Instalează silențios cu acces root și setează Google Play Store ca sursă de instalare</string>
     <string name="installer_shizuku_description">Instalează silențios folosind Shizuku sau Sui</string>
@@ -1137,6 +1137,7 @@ Dimensiunile imaginilor trebuie să fie următoarele:
     <string name="installer_hint_conflict_permissions_unremovable">Aceste aplicații partajează permisiuni cu această aplicație și sunt semnate diferit: %s. Unele nu pot fi dezinstalate de aici, deci patch-uiește această aplicație sub un nume de pachet propriu</string>
     <string name="installer_confirm_notification_title">Confirmă instalarea</string>
     <string name="installer_confirm_notification_text">Atinge pentru a finaliza instalarea aplicației patch-uite</string>
+    <string name="installer_reopen">Deschide instalatorul</string>
     <string name="installer_external_launched">Se deschide %s…</string>
     <string name="installer_external_timeout">%s nu a confirmat instalarea. Verificați cealaltă aplicație și încercați din nou</string>
     <string name="installer_external_success">%s a raportat o instalare reușită</string>

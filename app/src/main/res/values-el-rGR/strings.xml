@@ -665,6 +665,7 @@
     <string name="patcher_logs_lost">Η έξοδος καταγραφής δεν διατηρείται μετά την επανεκκίνηση της εφαρμογής</string>
     <string name="patcher_long_step_warning">Αυτό το βήμα μπορεί να διαρκέσει αρκετή ώρα. Περιμένετε…</string>
     <string name="patcher_installing_subtitle">Σχεδόν έτοιμο για δράση! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Αναμονή για το πρόγραμμα εγκατάστασης συστήματος</string>
     <string name="patcher_success_title">Ολοκληρώθηκε! 🎉</string>
     <string name="patcher_success_subtitle">Η εφαρμογή σας έχει τροποποιηθεί και εγκατασταθεί!</string>
     <string name="patcher_mounted_subtitle">Η εφαρμογή σας έχει τροποποιηθεί και προσαρτηθεί!</string>
@@ -1111,7 +1112,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">Εγκατάσταση</string>
     <string name="installer_title">Επιλέξτε εγκαταστάτη</string>
     <string name="installer_internal_description">Χρησιμοποιεί το πρόγραμμα εγκατάστασης πακέτων του Android</string>
-    <string name="installer_play_store_description">Χρησιμοποιεί το πρόγραμμα εγκατάστασης του συστήματος και ορίζει το Google Play Store ως πηγή εγκατάστασης</string>
     <string name="installer_root_description">Κάνει σιωπηλή εγκατάσταση με πρόσβαση root</string>
     <string name="installer_root_play_store_description">Εγκαθιστά αθόρυβα με δικαιώματα root και ορίζει το Google Play Store ως πηγή εγκατάστασης</string>
     <string name="installer_shizuku_description">Κάνει σιωπηλή εγκατάσταση μέσω του Shizuku ή του Sui</string>
@@ -1137,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">Αυτές οι εφαρμογές μοιράζονται δικαιώματα με αυτήν την εφαρμογή και έχουν διαφορετική υπογραφή: %s. Ορισμένες δεν μπορούν να απεγκατασταθούν από εδώ, επομένως εφαρμόστε το patch σε αυτήν την εφαρμογή υπό ένα δικό της όνομα πακέτου</string>
     <string name="installer_confirm_notification_title">Επιβεβαιώστε την εγκατάσταση</string>
     <string name="installer_confirm_notification_text">Πατήστε για να ολοκληρώσετε την εγκατάσταση της τροποποιημένης εφαρμογής</string>
+    <string name="installer_reopen">Άνοιγμα προγράμματος εγκατάστασης</string>
     <string name="installer_external_launched">Άνοιγμα του %s…</string>
     <string name="installer_external_timeout">Το %s δεν επιβεβαίωσε την εγκατάσταση. Ελέγξτε την άλλη εφαρμογή και δοκιμάστε ξανά</string>
     <string name="installer_external_success">Το %s ανέφερε μια επιτυχή εγκατάσταση</string>

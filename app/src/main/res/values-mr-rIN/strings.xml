@@ -664,6 +664,7 @@
     <string name="patcher_logs_lost">ॲप रीस्टार्ट झाल्यावर लॉग आउटपुट ठेवला जात नाही</string>
     <string name="patcher_long_step_warning">या स्टेपला थोडा वेळ लागू शकतो. कृपया प्रतीक्षा करा…</string>
     <string name="patcher_installing_subtitle">जवळपास तयार! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">सिस्टम इन्स्टॉलरची प्रतीक्षा करत आहे</string>
     <string name="patcher_success_title">सर्व पूर्ण झाले! 🎉</string>
     <string name="patcher_success_subtitle">तुमचा ॲप पॅच केला गेला आहे आणि इंस्टॉल झाला आहे!</string>
     <string name="patcher_mounted_subtitle">तुमचे ॲप पॅच आणि माउंट झाले आहे!</string>
@@ -1110,7 +1111,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">इन्स्टॉलेशन</string>
     <string name="installer_title">इंस्टॉलर निवडा</string>
     <string name="installer_internal_description">Android पॅकेज इंस्टॉलर वापरतो</string>
-    <string name="installer_play_store_description">सिस्टम इंस्टॉलर वापरतो आणि Google Play Store ला इंस्टॉलेशन स्रोत म्हणून सेट करतो</string>
     <string name="installer_root_description">रूटसह शांतपणे इंस्टॉल करते</string>
     <string name="installer_root_play_store_description">रूटसह शांतपणे स्थापित करते आणि Google Play Store ला इंस्टॉलेशन स्त्रोत म्हणून सेट करते</string>
     <string name="installer_shizuku_description">Shizuku किंवा Sui वापरून शांतपणे इंस्टॉल करते</string>
@@ -1136,6 +1136,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">ही ॲप्स या ॲपसोबत परवानग्या शेअर करतात आणि त्यांची स्वाक्षरी वेगळी आहे: %s. काही ॲप्स येथून अनइन्स्टॉल करता येत नाहीत, त्यामुळे हे ॲप स्वतःच्या पॅकेज नावाखाली पॅच करा</string>
     <string name="installer_confirm_notification_title">स्थापनेची पुष्टी करा</string>
     <string name="installer_confirm_notification_text">पॅच केलेले अॅप स्थापित करणे पूर्ण करण्यासाठी टॅप करा</string>
+    <string name="installer_reopen">इन्स्टॉलर उघडा</string>
     <string name="installer_external_launched">%s उघडत आहे…</string>
     <string name="installer_external_timeout">%s ने इंस्टॉलेशनची पुष्टी केली नाही. कृपया इतर ॲप तपासा आणि पुन्हा प्रयत्न करा</string>
     <string name="installer_external_success">%s ने यशस्वी इंस्टॉलेशनची नोंद केली</string>

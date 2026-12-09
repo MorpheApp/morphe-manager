@@ -665,6 +665,7 @@ Für optimale Ergebnisse empfiehlt diese App, eine &lt;b&gt;vollständige APK&lt
     <string name="patcher_logs_lost">Die Log-Ausgabe wird zwischen App-Neustarts nicht gespeichert</string>
     <string name="patcher_long_step_warning">Dieser Schritt kann eine Weile dauern. Bitte warten…</string>
     <string name="patcher_installing_subtitle">Gleich geht die Party ab! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Warten auf den System-Installer</string>
     <string name="patcher_success_title">Alles erledigt! 🎉</string>
     <string name="patcher_success_subtitle">Deine App ist gepatcht und installiert!</string>
     <string name="patcher_mounted_subtitle">Deine App ist gepatcht und gemountet!</string>
@@ -1112,7 +1113,6 @@ Die Bildgrößen müssen wie folgt sein:
     <string name="settings_installation">Installation</string>
     <string name="installer_title">Installer auswählen</string>
     <string name="installer_internal_description">Verwendet den Android-Paketinstaller</string>
-    <string name="installer_play_store_description">Verwendet den Systeminstaller und setzt den Google Play Store als Installationsquelle</string>
     <string name="installer_root_description">Installiert stumm mit Root</string>
     <string name="installer_root_play_store_description">Installiert stumm mit Root-Rechten und setzt den Google Play Store als Installationsquelle fest</string>
     <string name="installer_shizuku_description">Installiert stillschweigend mit Shizuku oder Sui</string>
@@ -1138,6 +1138,7 @@ Die Bildgrößen müssen wie folgt sein:
     <string name="installer_hint_conflict_permissions_unremovable">Diese Apps teilen sich Berechtigungen mit dieser App und sind anders signiert: %s. Einige können von hier aus nicht deinstalliert werden, daher patchen Sie diese App unter einem eigenen Paketnamen</string>
     <string name="installer_confirm_notification_title">Installation bestätigen</string>
     <string name="installer_confirm_notification_text">Tippen, um die Installation der gepatchten App abzuschließen</string>
+    <string name="installer_reopen">Installer öffnen</string>
     <string name="installer_external_launched">Öffne %s…</string>
     <string name="installer_external_timeout">%s hat die Installation nicht bestätigt. Überprüfe die andere App und versuche es erneut</string>
     <string name="installer_external_success">%s hat eine erfolgreiche Installation gemeldet</string>

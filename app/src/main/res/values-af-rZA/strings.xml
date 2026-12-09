@@ -665,6 +665,7 @@ Vir die beste resultate beveel hierdie app aan om 'n &lt;b&gt;volle APK&lt;/b&gt
     <string name="patcher_logs_lost">Log-uitvoer word nie tussen app-herstarte gehou nie</string>
     <string name="patcher_long_step_warning">Hierdie stap kan \'n rukkie neem. Wag asseblief…</string>
     <string name="patcher_installing_subtitle">Byna gereed om te rock! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Wag vir die stelsel-installeerder</string>
     <string name="patcher_success_title">Klaar! 🎉</string>
     <string name="patcher_success_subtitle">Jou app is gepleister en geïnstalleer!</string>
     <string name="patcher_mounted_subtitle">Jou app is gepatch en gemonteer!</string>
@@ -1111,7 +1112,6 @@ Die beeldafmetings moet soos volg wees:
     <string name="settings_installation">Installasie</string>
     <string name="installer_title">Kies installer</string>
     <string name="installer_internal_description">Gebruik die Android pakketinstalleerder</string>
-    <string name="installer_play_store_description">Gebruik die stelsel se installeerder en stel Google Play Winkel as die installasiebron in</string>
     <string name="installer_root_description">Installeer stilweg met root</string>
     <string name="installer_root_play_store_description">Installeer stilweg met wortelregte en stel Google Play Winkel as die installasiebron in</string>
     <string name="installer_shizuku_description">Installeer stilweg met behulp van Shizuku of Sui</string>
@@ -1137,6 +1137,7 @@ Die beeldafmetings moet soos volg wees:
     <string name="installer_hint_conflict_permissions_unremovable">Hierdie toepassings deel toestemmings met hierdie toepassing en is anders onderteken: %s. Sommige kan nie hierdeur gedeïnstalleer word nie, so patch hierdie toepassing onder \'n pakketnaam van sy eie</string>
     <string name="installer_confirm_notification_title">Bevestig die installasie</string>
     <string name="installer_confirm_notification_text">Tik om die installasie van die gepleisterde app te voltooi</string>
+    <string name="installer_reopen">Maak installeerder oop</string>
     <string name="installer_external_launched">Maak %s oop…</string>
     <string name="installer_external_timeout">%s het die installasie nie bevestig nie. Gaan die ander app na en probeer weer</string>
     <string name="installer_external_success">%s het \'n suksesvolle installasie gerapporteer</string>

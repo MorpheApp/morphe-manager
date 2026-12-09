@@ -664,6 +664,7 @@
     <string name="patcher_logs_lost">Излезот од дневникот не се зачувува при рестартирање на апликацијата</string>
     <string name="patcher_long_step_warning">Овој чекор може да потрае некое време. Ве молам, почекајте…</string>
     <string name="patcher_installing_subtitle">Почти сте спремни за акција! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Чекање на системскиот инсталер</string>
     <string name="patcher_success_title">Сè е готово! 🎉</string>
     <string name="patcher_success_subtitle">Вашата апликација е поправена и инсталирана!</string>
     <string name="patcher_mounted_subtitle">Вашата апликација е закрпена и монтирана!</string>
@@ -1110,7 +1111,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">Инсталација</string>
     <string name="installer_title">Изберете инсталер</string>
     <string name="installer_internal_description">Користи системски инсталер</string>
-    <string name="installer_play_store_description">Го користи системскиот инсталатор и го поставува Google Play Store како извор за инсталација</string>
     <string name="installer_root_description">Инсталира тивко со root</string>
     <string name="installer_root_play_store_description">Инсталира тивко со root и го поставува Google Play Store како извор за инсталација</string>
     <string name="installer_shizuku_description">Инсталира тихо користејќи Shizuku или Sui</string>
@@ -1136,6 +1136,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">Овие апликации ги споделуваат дозволите со оваа апликација и се потпишани различно: %s. Некои не можат да се деинсталираат од овде, па затоа закрпете ја оваа апликација под сопствено име на пакет</string>
     <string name="installer_confirm_notification_title">Потврдете ја инсталацијата</string>
     <string name="installer_confirm_notification_text">Допрете за да ја завршите инсталацијата на модифицираната апликација</string>
+    <string name="installer_reopen">Отвори инсталер</string>
     <string name="installer_external_launched">Се отвора %s…</string>
     <string name="installer_external_timeout">%s не го потврди инсталирањето. Проверете ја другата апликација и обидете се повторно</string>
     <string name="installer_external_success">%s пријави успешно инсталирање</string>

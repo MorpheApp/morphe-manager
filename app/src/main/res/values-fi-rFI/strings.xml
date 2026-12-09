@@ -665,6 +665,7 @@ Parhaan tuloksen saavuttamiseksi sovellus suosittelee &lt;b&gt;kokonaisen APK:n&
     <string name="patcher_logs_lost">Lokitulostetta ei tallenneta sovelluksen uudelleenkäynnistyksen yli</string>
     <string name="patcher_long_step_warning">Tämä vaihe voi kestää hetken. Odota...</string>
     <string name="patcher_installing_subtitle">Melkein valmis rokkaamaan! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Odotetaan järjestelmän asennusohjelmaa</string>
     <string name="patcher_success_title">Valmis! 🎉</string>
     <string name="patcher_success_subtitle">Sovellus on muokattu ja asennettu!</string>
     <string name="patcher_mounted_subtitle">Sovelluksesi on paikattu ja liitetty!</string>
@@ -1111,7 +1112,6 @@ Kuvien mittojen on oltava seuraavat:
     <string name="settings_installation">Asennus</string>
     <string name="installer_title">Valitse asennusohjelma</string>
     <string name="installer_internal_description">Käytä Androidin pakettien asennusohjelmaa</string>
-    <string name="installer_play_store_description">Käyttää järjestelmän asennusohjelmaa ja asettaa Google Play Kaupan asennuslähteeksi</string>
     <string name="installer_root_description">Asentaa hiljaisesti root-oikeuksilla</string>
     <string name="installer_root_play_store_description">Asennetaan äänettömästi juurikäyttäjällä ja asetetaan Google Play Kauppa asennuslähteeksi</string>
     <string name="installer_shizuku_description">Asenna hiljaisesti Shizuku- tai Sui-ohjelmalla</string>
@@ -1137,6 +1137,7 @@ Kuvien mittojen on oltava seuraavat:
     <string name="installer_hint_conflict_permissions_unremovable">Nämä sovellukset jakavat käyttöluvat tämän sovelluksen kanssa ja on allekirjoitettu eri tavalla: %s. Joitakin ei voida poistaa täältä, joten patchaa tämä sovellus omalla paketinimellään</string>
     <string name="installer_confirm_notification_title">Vahvista asennus</string>
     <string name="installer_confirm_notification_text">Napauta viimeistelläksesi paikatun sovelluksen asennuksen</string>
+    <string name="installer_reopen">Avaa asennusohjelma</string>
     <string name="installer_external_launched">Avataan %s…</string>
     <string name="installer_external_timeout">%s ei vahvistanut asennusta. Tarkista toinen sovellus ja yritä uudelleen</string>
     <string name="installer_external_success">%s ilmoitti onnistuneesta asennuksesta</string>

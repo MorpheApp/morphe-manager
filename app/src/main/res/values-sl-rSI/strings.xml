@@ -665,6 +665,7 @@ Za najboljše rezultate ta aplikacija priporoča popravljanje &lt;b&gt;polnega A
     <string name="patcher_logs_lost">Izpis dnevnika ni shranjen ob ponovnem zagonu aplikacije.</string>
     <string name="patcher_long_step_warning">Ta korak lahko traja nekaj časa. Prosim, počakajte…</string>
     <string name="patcher_installing_subtitle">Skoraj pripravljeni na zažiganje! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Čakanje na sistemski namestitveni program</string>
     <string name="patcher_success_title">Končano! 🎉</string>
     <string name="patcher_success_subtitle">Vaša aplikacija je popravljena in nameščena!</string>
     <string name="patcher_mounted_subtitle">Vaša aplikacija je popravljena in priklopljena!</string>
@@ -1111,7 +1112,6 @@ Dimenzije slike morajo biti naslednje:
     <string name="settings_installation">Namestitev</string>
     <string name="installer_title">Izberi namestitveni program</string>
     <string name="installer_internal_description">Uporablja namestitveni program Android</string>
-    <string name="installer_play_store_description">Uporablja sistemski namestitveni program in nastavi Google Play Store kot vir namestitve</string>
     <string name="installer_root_description">Namesti tiho s koreninskim dostopom</string>
     <string name="installer_root_play_store_description">Tiho namesti z dostopom root in nastavi Google Play Store kot vir namestitve</string>
     <string name="installer_shizuku_description">Namesti tiho s pomočjo Shizuku ali Sui</string>
@@ -1137,6 +1137,7 @@ Dimenzije slike morajo biti naslednje:
     <string name="installer_hint_conflict_permissions_unremovable">Te aplikacije si delijo dovoljenja s to aplikacijo in so podpisane drugače: %s. Nekaterihtih ni mogoče odstraniti od Tukaj, zato to aplikacijo zakrpajte pod lastnim imenom paketa</string>
     <string name="installer_confirm_notification_title">Potrdi namestitev</string>
     <string name="installer_confirm_notification_text">Tapnite za dokončanje namestitve popravljene aplikacije</string>
+    <string name="installer_reopen">Odpri namestitveni program</string>
     <string name="installer_external_launched">Odpiranje %s…</string>
     <string name="installer_external_timeout">%s ni potrdil namestitve. Preverite drugo aplikacijo in poskusite znova</string>
     <string name="installer_external_success">%s je sporočil o uspešni namestitvi</string>

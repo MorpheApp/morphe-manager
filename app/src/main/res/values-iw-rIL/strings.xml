@@ -665,6 +665,7 @@
     <string name="patcher_logs_lost">פלט הלוג לא נשמר בין הפעלות מחדש של האפליקציה</string>
     <string name="patcher_long_step_warning">שלב זה עשוי לקחת זמן. אנא המתן…</string>
     <string name="patcher_installing_subtitle">כמעט מוכן לרוק! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">ממתין למתקין המערכת</string>
     <string name="patcher_success_title">סיימנו! 🎉</string>
     <string name="patcher_success_subtitle">האפליקציה שלך מתוקנת ומותקנת!</string>
     <string name="patcher_mounted_subtitle">האפליקציה שלך תוקנה והורכבה!</string>
@@ -1121,7 +1122,6 @@ drawable-xxhdpi: 387x144 פיקסלים
     <string name="settings_installation">התקנה</string>
     <string name="installer_title">בחר מתקין</string>
     <string name="installer_internal_description">משתמש במתקין החבילות של Android</string>
-    <string name="installer_play_store_description">משתמש במתקין המערכת ומגדיר את חנות Google Play כמקור ההתקנה</string>
     <string name="installer_root_description">מתקין בשקט עם root</string>
     <string name="installer_root_play_store_description">מתקין בשקט עם הרשאות רוט ומגדיר את חנות Google Play כמקור ההתקנה</string>
     <string name="installer_shizuku_description">מתקין בשקט באמצעות Shizuku או Sui</string>
@@ -1147,6 +1147,7 @@ drawable-xxhdpi: 387x144 פיקסלים
     <string name="installer_hint_conflict_permissions_unremovable">אפליקציות אלו חולקות הרשאות עם אפליקציה זו וחתומות באופן שונה: %s. חלקן אינן ניתנות להסרה מכאן, לכן יש לבצע פאטץ\' לאפליקציה זו תחת שם חבילה משלה</string>
     <string name="installer_confirm_notification_title">אשר את ההתקנה</string>
     <string name="installer_confirm_notification_text">הקש כדי לסיים את התקנת האפליקציה המתוקנת</string>
+    <string name="installer_reopen">פתח מתקין</string>
     <string name="installer_external_launched">פותח את %s…</string>
     <string name="installer_external_timeout">%s לא אישר את ההתקנה. בדוק את האפליקציה האחרת ונסה שוב</string>
     <string name="installer_external_success">%s דיווח על התקנה מוצלחת</string>

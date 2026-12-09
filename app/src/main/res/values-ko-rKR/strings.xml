@@ -665,6 +665,7 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="patcher_logs_lost">로그 출력은 앱을 다시 시작하면 유지되지 않습니다</string>
     <string name="patcher_long_step_warning">이 단계는 시간이 걸릴 수 있습니다. 잠시만 기다려 주세요…</string>
     <string name="patcher_installing_subtitle">신나게 놀 준비가 거의 다 됐어요🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">시스템 설치 프로그램을 기다리는 중</string>
     <string name="patcher_success_title">모두 완료! 🎉</string>
     <string name="patcher_success_subtitle">앱을 패치 및 설치하였습니다!</string>
     <string name="patcher_mounted_subtitle">앱이 패치되고 마운트되었습니다!</string>
@@ -1111,7 +1112,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">설치</string>
     <string name="installer_title">설치 프로그램 선택</string>
     <string name="installer_internal_description">Android 패키지 설치 프로그램을 사용합니다</string>
-    <string name="installer_play_store_description">시스템 설치 관리자를 사용하고 Google Play 스토어를 앱 설치 출처로 설정합니다</string>
     <string name="installer_root_description">루트 권한으로 무음 설치</string>
     <string name="installer_root_play_store_description">루트 권한으로 자동으로 설치하고 Google Play 스토어를 앱 설치 출처로 설정합니다</string>
     <string name="installer_shizuku_description">Shizuku 또는 Sui를 사용하여 자동으로 설치합니다</string>
@@ -1137,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">다음 앱들이 이 앱과 권한을 공유하지만 서명이 다릅니다: %s. 일부 앱은 여기서 삭제할 수 없으므로, 이 앱을 고유한 패키지 이름으로 패치하십시오</string>
     <string name="installer_confirm_notification_title">설치 확인</string>
     <string name="installer_confirm_notification_text">탭하여 패치된 앱 설치를 완료하세요</string>
+    <string name="installer_reopen">설치 프로그램 열기</string>
     <string name="installer_external_launched">%s 여는 중…</string>
     <string name="installer_external_timeout">\'%s\'에서 설치를 확인하지 못했습니다. 다른 앱을 확인하고 다시 시도하세요</string>
     <string name="installer_external_success">\'%s\'에서 설치가 성공했다고 알렸습니다</string>

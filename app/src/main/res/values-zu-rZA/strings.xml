@@ -665,6 +665,7 @@ Ukuze uthole imiphumela engcono kakhulu, lolu hlelo luhlanganisa ukulungisa i-&l
     <string name="patcher_logs_lost">Okuphumayo kwelogi akugcinwa lapho uhlanzwa uhlaziya uhlelo</string>
     <string name="patcher_long_step_warning">Leli nyathelo lingathatha isikhathi. Sicela ulinde…</string>
     <string name="patcher_installing_subtitle">Sekulungele cishe! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Kulindele mfaki ohlelo</string>
     <string name="patcher_success_title">Konke sekuphelile! 🎉</string>
     <string name="patcher_success_subtitle">I-app yakho isilungisiwe futhi isifakwe!</string>
     <string name="patcher_mounted_subtitle">I-app yakho isipatshwe futhi isifakwe!</string>
@@ -1111,7 +1112,6 @@ Ubukhulu bemiyalo yemifanekiso kumele kube kanje:
     <string name="settings_installation">Ukufaka</string>
     <string name="installer_title">Khetha installer</string>
     <string name="installer_internal_description">Isebenzisa i-Android package installer</string>
-    <string name="installer_play_store_description">Usebenzisa isifaka sesistimu futhi ibeke i-Google Play Store njengomthombo wokufaka</string>
     <string name="installer_root_description">Kufakwa ngendlela ethule ngokusebenzisa i-root</string>
     <string name="installer_root_play_store_description">Ifaka ngokuthula ngokusebenzisa i-root futhi ibeke i-Google Play Store njengomthombo wokufaka</string>
     <string name="installer_shizuku_description">Ifaka ngokuthula usebenzisa i-Shizuku noma i-Sui</string>
@@ -1137,6 +1137,7 @@ Ubukhulu bemiyalo yemifanekiso kumele kube kanje:
     <string name="installer_hint_conflict_permissions_unremovable">Lezi zinhlelo zabelana ngemvume nale nhlelo futhi zisayiniwe ngendlela ehlukile: %s. Ezletshe ngeke zisuswe lapha, ngakho lungisa le nhlelo ngaphansi kwegama lephakheji layo</string>
     <string name="installer_confirm_notification_title">Qinisekisa ukufakwa</string>
     <string name="installer_confirm_notification_text">Thinta ukuqedela ukufaka i-app elungisiwe</string>
+    <string name="installer_reopen">Vula umfaki</string>
     <string name="installer_external_launched">Kuvulwa u-%s…</string>
     <string name="installer_external_timeout">u-%s akazange aqinisekise ukufakwa. Hlola ohlelo lokusebenza olunye bese uzama futhi</string>
     <string name="installer_external_success">u-%s ubike ukuthi ukufakwa kuphumelele</string>

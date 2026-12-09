@@ -665,6 +665,7 @@ For de bedste resultater anbefaler denne app at patche en &lt;b&gt;fuld APK&lt;/
     <string name="patcher_logs_lost">Logoutput gemmes ikke mellem genstarter af appen</string>
     <string name="patcher_long_step_warning">Dette trin kan tage et stykke tid. Vent venligst...</string>
     <string name="patcher_installing_subtitle">Næsten klar til at rocke! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Venter på systeminstallatøren</string>
     <string name="patcher_success_title">Færdig! 🎉</string>
     <string name="patcher_success_subtitle">Din app er patchet og installeret!</string>
     <string name="patcher_mounted_subtitle">Din app er patchet og monteret!</string>
@@ -1111,7 +1112,6 @@ Størrelsesformatet skal være som følger:
     <string name="settings_installation">Installationstype</string>
     <string name="installer_title">Vælg installer</string>
     <string name="installer_internal_description">Bruger Android-pakkeinstallationsprogrammet</string>
-    <string name="installer_play_store_description">Bruger systeminstallationsprogrammet og angiver Google Play Butik som installationskilde</string>
     <string name="installer_root_description">Installeres lydløst med root</string>
     <string name="installer_root_play_store_description">Installeres lydløst med root og sætter Google Play Butik som installationskilde</string>
     <string name="installer_shizuku_description">Installerer lydløst med Shizuku eller Sui</string>
@@ -1137,6 +1137,7 @@ Størrelsesformatet skal være som følger:
     <string name="installer_hint_conflict_permissions_unremovable">Disse apps deler tilladelser med denne app og er signeret forskelligt: %s. Nogle kan ikke afinstalleres herfra, så patch denne app under et eget pakkenavn</string>
     <string name="installer_confirm_notification_title">Bekræft installationen</string>
     <string name="installer_confirm_notification_text">Tryk for at afslutte installationen af den patchede app</string>
+    <string name="installer_reopen">Åbn installatør</string>
     <string name="installer_external_launched">Åbner %s…</string>
     <string name="installer_external_timeout">%s bekræftede ikke installationen. Tjek den anden app og prøv igen</string>
     <string name="installer_external_success">%s meldte om en succesfuld installation</string>

@@ -665,6 +665,7 @@
     <string name="patcher_logs_lost">خروجی گزارش پس از راه‌اندازی دوبارهٔ برنامه حفظ نمی‌شود</string>
     <string name="patcher_long_step_warning">این مرحله ممکن است کمی طول بکشد. لطفاً منتظر بمانید…</string>
     <string name="patcher_installing_subtitle">تقریباً آماده‌ایم! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">در انتظار نصب‌کننده سیستم</string>
     <string name="patcher_success_title">تمام شد! 🎉</string>
     <string name="patcher_success_subtitle">برنامهٔ شما پچ و نصب شد!</string>
     <string name="patcher_mounted_subtitle">برنامهٔ شما پچ و با روت نصب شد!</string>
@@ -1111,7 +1112,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">نصب</string>
     <string name="installer_title">انتخاب نصب‌کننده</string>
     <string name="installer_internal_description">از نصب‌کنندهٔ بستهٔ Android استفاده می‌کند</string>
-    <string name="installer_play_store_description">از نصب‌کنندهٔ سیستم استفاده می‌کند و Google Play Store را به‌عنوان منبع نصب تنظیم می‌کند</string>
     <string name="installer_root_description">به‌صورت بی‌صدا با روت نصب می‌کند</string>
     <string name="installer_root_play_store_description">با روت به‌صورت بی‌صدا نصب می‌کند و Google Play Store را به‌عنوان منبع نصب تنظیم می‌کند</string>
     <string name="installer_shizuku_description">با استفاده از Shizuku یا Sui به‌صورت بی‌صدا نصب می‌کند</string>
@@ -1137,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">این برنامه‌ها مجوزهای مشترکی با این برنامه دارند اما با امضای متفاوتی ثبت شده‌اند: %s. برخی از آن‌ها را نمی‌توان از اینجا حذف کرد، بنابراین این برنامه را با نام بسته‌ای مختص به خود پچ کنید</string>
     <string name="installer_confirm_notification_title">نصب را تایید کنید</string>
     <string name="installer_confirm_notification_text">برای تکمیل نصب برنامه پچ‌شده ضربه بزنید</string>
+    <string name="installer_reopen">باز کردن نصب‌کننده</string>
     <string name="installer_external_launched">در حال بازکردن %s…</string>
     <string name="installer_external_timeout">%s نصب را تأیید نکرد. برنامهٔ دیگر را بررسی و دوباره تلاش کنید</string>
     <string name="installer_external_success">%s نصب موفق را گزارش کرد</string>

@@ -665,6 +665,7 @@ Lai iegūtu labākos rezultātus, šī lietotne iesaka labot &lt;b&gt;pilnu APK&
     <string name="patcher_logs_lost">Žurnāla izvade netiek saglabāta pēc lietotnes restartēšanas</string>
     <string name="patcher_long_step_warning">Šis solis var aizņemt laiku. Lūdzu, uzgaidiet…</string>
     <string name="patcher_installing_subtitle">Gandrīz gatavs rock\'n\'rollam! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Gaidām sistēmas instalatoru</string>
     <string name="patcher_success_title">Viss gatavs! 🎉</string>
     <string name="patcher_success_subtitle">Jūsu lietotne ir lāpīta un instalēta!</string>
     <string name="patcher_mounted_subtitle">Jūsu lietotne ir patchēta un montēta!</string>
@@ -1111,7 +1112,6 @@ Attēlu izmēriem jābūt šādiem:
     <string name="settings_installation">Instalēšana</string>
     <string name="installer_title">Izvēlieties instalatoru</string>
     <string name="installer_internal_description">Izmanto Android pakauju instalatoru</string>
-    <string name="installer_play_store_description">Izmanto sistēmas instalatoru un iestata Google Play Store kā instalācijas avotu</string>
     <string name="installer_root_description">Klusi instalē, izmantojot root</string>
     <string name="installer_root_play_store_description">Klusi instalē, izmantojot root, un iestata Google Play Store kā instalācijas avotu</string>
     <string name="installer_shizuku_description">Instalē klusi, izmantojot Shizuku vai Sui</string>
@@ -1137,6 +1137,7 @@ Attēlu izmēriem jābūt šādiem:
     <string name="installer_hint_conflict_permissions_unremovable">Šīs lietotnes kopīgo atļaujas ar šo lietotni un tās ir parakstītas atšķirīgi: %s. Dažas no tām šeit nevar atinstalēt, tāpēc pielāgojiet šo lietotni, izmantojot tās pašu pakaujumu nosaukumu</string>
     <string name="installer_confirm_notification_title">Apstipriniet instalāciju</string>
     <string name="installer_confirm_notification_text">Pieskarieties, lai pabeigtu labotās lietotnes instalēšanu</string>
+    <string name="installer_reopen">Atvērt instalatoru</string>
     <string name="installer_external_launched">Atver %s…</string>
     <string name="installer_external_timeout">%s neapstiprināja instalāciju. Pārbaudiet citu lietotni un mēģiniet vēlreiz</string>
     <string name="installer_external_success">%s ziņoja par veiksmīgu instalāciju</string>

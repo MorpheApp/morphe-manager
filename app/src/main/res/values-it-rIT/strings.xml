@@ -665,6 +665,7 @@ Per ottenere i risultati migliori, questa app raccomanda di applicare una patch 
     <string name="patcher_logs_lost">L\'output del log non viene mantenuto tra un riavvio dell\'app e l\'altro</string>
     <string name="patcher_long_step_warning">Questo passaggio potrebbe richiedere un po\'  di tempo. Si prega di attendere…</string>
     <string name="patcher_installing_subtitle">Quasi pronti a partire! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">In attesa dell\'installer di sistema</string>
     <string name="patcher_success_title">Fatto! 🎉</string>
     <string name="patcher_success_subtitle">La tua app è patchata e installata!</string>
     <string name="patcher_mounted_subtitle">La tua app è stata patchata e montata!</string>
@@ -1111,7 +1112,6 @@ Le dimensioni delle immagini devono essere le seguenti:
     <string name="settings_installation">Installazione</string>
     <string name="installer_title">Seleziona l\'installatore</string>
     <string name="installer_internal_description">Usa l\'installatore dei pacchetti di Android</string>
-    <string name="installer_play_store_description">Utilizza l\'installer di sistema e imposta il Google Play Store come origine di installazione</string>
     <string name="installer_root_description">Installa silenziosamente con i privilegi di root</string>
     <string name="installer_root_play_store_description">Installa in silenzio con i permessi di root e imposta Google Play Store come fonte di installazione</string>
     <string name="installer_shizuku_description">Installa silenziosamente utilizzando Shizuku o Sui</string>
@@ -1137,6 +1137,7 @@ Le dimensioni delle immagini devono essere le seguenti:
     <string name="installer_hint_conflict_permissions_unremovable">Queste app condividono le autorizzazioni con questa app e sono firmate diversamente: %s. Alcune non possono essere disinstallate da qui, quindi patcha questa app sotto un nome pacchetto proprio</string>
     <string name="installer_confirm_notification_title">Conferma l\'installazione</string>
     <string name="installer_confirm_notification_text">Toccare per completare l\'installazione dell\'app modificata </string>
+    <string name="installer_reopen">Apri installer</string>
     <string name="installer_external_launched">Apertura di %s…</string>
     <string name="installer_external_timeout">%s non ha confermato l\'installazione. Controlla l\'altra app e riprova</string>
     <string name="installer_external_success">%s ha segnalato un\'installazione riuscita</string>

@@ -665,6 +665,7 @@
     <string name="patcher_logs_lost">Лог чыгуусу колдонмо кайра ишкөндө сакталбайт</string>
     <string name="patcher_long_step_warning">Бул кадам бир аз убакытты алышы мүмкүн. Сураныч, күтө туруңуз…</string>
     <string name="patcher_installing_subtitle">Деле эле даяр! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Системалык орноткуч күтүлүүдө</string>
     <string name="patcher_success_title">Баары даяр! 🎉</string>
     <string name="patcher_success_subtitle">Сиздин тиркемеңиз патчталып, орнотулду!</string>
     <string name="patcher_mounted_subtitle">Сиздин колдонмоңуз патчталды жана орнотулду!</string>
@@ -1111,7 +1112,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">Орнотуу</string>
     <string name="installer_title">Орноткучну тандаңыз</string>
     <string name="installer_internal_description">Android пакет орнотуучусун колдонот</string>
-    <string name="installer_play_store_description">Системалык орнотуучуну колдонот жана орнотуу булагы катары Google Play Store\'ду белгилейт</string>
     <string name="installer_root_description">Root менен унчукпай орнотулат</string>
     <string name="installer_root_play_store_description">Root аркылуу унчукпай орнотот жана орнотуу булагы катары Google Play Store\'ду белгилейт</string>
     <string name="installer_shizuku_description">Shizuku же Sui аркылуу унчукпай орнотот</string>
@@ -1137,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">Бул тиркемелер бул тиркеме менен уруксаттарды бөлүшөт жана башкача кол койгон: %s. Айрымдарын бул жерден өчүрүү мүмкүн эмес, ошондуктан бул тиркемени өзүнүн пакеттик аты менен патчтеңиз</string>
     <string name="installer_confirm_notification_title">Орнотууну ырастаңыз</string>
     <string name="installer_confirm_notification_text">Патчтелген колдонмону орнотууну бүтүрүү үчүн басыңыз</string>
+    <string name="installer_reopen">Орноткучту ачуу</string>
     <string name="installer_external_launched">%s ачылууда…</string>
     <string name="installer_external_timeout">%s орнотууну ырастаган жок. Башка тиркемени текшерип, кайра аракет кылып көрүңүз</string>
     <string name="installer_external_success">%s ийгиликтүү орнотулганын билдирди</string>

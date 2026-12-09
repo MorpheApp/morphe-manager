@@ -666,6 +666,7 @@ A legjobb eredmény érdekében az alkalmazás javasolja a &lt;b&gt;teljes APK&l
     <string name="patcher_logs_lost">A napló kimenet nem kerül megőrzésre az alkalmazás újraindításakor</string>
     <string name="patcher_long_step_warning">Ez a lépés eltarthat egy ideig. Kérjük várj…</string>
     <string name="patcher_installing_subtitle">Majdnem készen állunk! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Várás a rendszertelepítőre</string>
     <string name="patcher_success_title">Kész! 🎉</string>
     <string name="patcher_success_subtitle">Az alkalmazás módosítva és telepítve!</string>
     <string name="patcher_mounted_subtitle">Az alkalmazásod javítva és csatolva!</string>
@@ -1112,7 +1113,6 @@ A képek méreteinek a következőknek kell lennie:
     <string name="settings_installation">Telepítés</string>
     <string name="installer_title">Telepítő kiválasztása</string>
     <string name="installer_internal_description">Az Android csomagtelepítő használata</string>
-    <string name="installer_play_store_description">A rendszer telepítőt használja, és a Google Play Áruházat állítja be telepítési forrásként.</string>
     <string name="installer_root_description">Root jogokkal csendben telepít</string>
     <string name="installer_root_play_store_description">Csendben telepít root hozzáféréssel, és a Google Play Áruházat állítja be telepítési forrásként</string>
     <string name="installer_shizuku_description">Csendes telepítés Shizuku vagy Sui használatával</string>
@@ -1138,6 +1138,7 @@ A képek méreteinek a következőknek kell lennie:
     <string name="installer_hint_conflict_permissions_unremovable">Ezek az alkalmazások megosztják az engedélyeket ezzel az alkalmazással, de más aláírásuk van: %s. Egyeseket nem lehet innen eltávolítani, ezért módosítsd ezt az alkalmazást egy saját csomagnévvel</string>
     <string name="installer_confirm_notification_title">A telepítés megerősítése</string>
     <string name="installer_confirm_notification_text">A javított alkalmazás telepítésének befejezéséhez koppintson</string>
+    <string name="installer_reopen">Telepítő megnyitása</string>
     <string name="installer_external_launched">%s megnyitása…</string>
     <string name="installer_external_timeout">%s nem erősítette meg a telepítést. Ellenőrizd a másik alkalmazást és próbáld újra</string>
     <string name="installer_external_success">%s sikeres telepítést jelentett</string>

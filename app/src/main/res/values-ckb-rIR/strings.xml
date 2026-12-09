@@ -666,6 +666,7 @@
     <string name="patcher_logs_lost">دەرئەنجامی لۆگەکان دوای دووبارە کردنەوەی ئەپەکە نامێنێتەوە</string>
     <string name="patcher_long_step_warning">ئەم هەنگاوە لەوانەیە ماوەیەک بخایەنێت. تکایه چاوەڕوان بکه...</string>
     <string name="patcher_installing_subtitle">خەریکە ئامادە دەبم بۆ ڕۆک! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">چاوەڕوانی دامەزرێنەری سیستەمەکەم</string>
     <string name="patcher_success_title">هەمووی تەواو بوو! 🎉</string>
     <string name="patcher_success_subtitle">ئەپەکەت پینەکراوە و دامەزرێنراوە!</string>
     <string name="patcher_mounted_subtitle">ئەپەکەت پاتچکراوە و بەستراوە!</string>
@@ -1112,7 +1113,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">دامەزراندن</string>
     <string name="installer_title">دامەزرێنەر هەڵبژێرە</string>
     <string name="installer_internal_description">دامەزرێنەری پاکێجی ئەندرۆید بەکاردەهێنێت</string>
-    <string name="installer_play_store_description">دامەزرێنەری سیستەم بەکاردەهێنێت و Google Play Store وەک سەرچاوەی دامەزراندن دیاری دەکات</string>
     <string name="installer_root_description">بەبێ دەنگ دایبمەزرێنێت لە ڕێگەی root-ەوە</string>
     <string name="installer_root_play_store_description">بەبێ دەنگ بە root دامەزراندن و Google Play Store وەک سەرچاوەی دامەزراندن دیاری دەکات</string>
     <string name="installer_shizuku_description">بە بێدەنگی دامەزراندن دەکات بە Shizuku یان Sui</string>
@@ -1138,6 +1138,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">ئەم ئەپڵیکەیشنانە مۆڵەتیت لەگەڵ ئەم ئەپە دابەش دەکەن و بە شێوەیەکی جیاواز واژۆ کراون: %s. هەندێکیان ناتوانرێت لە لێرەوە بسڕێنەوە، بۆیە ئەم ئەپە لەژێر ناوێکی پاکێجی تایبەت بە خۆی پاتچ بکە</string>
     <string name="installer_confirm_notification_title">پشتڕاستکردنەوەی دامەزراندن</string>
     <string name="installer_confirm_notification_text">کلیک بکە بۆ تەواوکردنی دامەزراندنی ئەپی پاتچکراو</string>
+    <string name="installer_reopen">کڕینەوەی دامەزرێنەر</string>
     <string name="installer_external_launched">کردنەوەی %s…</string>
     <string name="installer_external_timeout">%s دامەزراندنەکەی پشتڕاست نەکردەوە. سەیری ئەپەکەی تر بکە و دووبارە هەوڵ بدەرەوە</string>
     <string name="installer_external_success">%s ڕایگەیاند کە دامەزراندنەکە بە سەرکەوتوویی ئەنجامدرا</string>

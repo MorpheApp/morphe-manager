@@ -665,6 +665,7 @@ APK ファイルの取得元を選択してください"</string>
     <string name="patcher_logs_lost">ログの出力はアプリを再起動すると消去されます</string>
     <string name="patcher_long_step_warning">この処理には時間がかかる場合があります。お待ちください…</string>
     <string name="patcher_installing_subtitle">もうすぐ準備完了！🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">システム インストーラーを待機中</string>
     <string name="patcher_success_title">完了しました！🎉</string>
     <string name="patcher_success_subtitle">アプリのパッチ適用とインストールが完了しました！</string>
     <string name="patcher_mounted_subtitle">アプリのパッチ適用とマウントが完了しました！</string>
@@ -1112,7 +1113,6 @@ morphe_header_custom_dark.png
     <string name="settings_installation">インストール</string>
     <string name="installer_title">インストーラーを選択</string>
     <string name="installer_internal_description">Android パッケージ インストーラーを使用します</string>
-    <string name="installer_play_store_description">システム インストーラーを使用し、インストール元を Google Play ストアに設定します</string>
     <string name="installer_root_description">root 権限でサイレント インストールを行います</string>
     <string name="installer_root_play_store_description">root 権限でサイレント インストールし、インストール元を Google Play ストアに設定します</string>
     <string name="installer_shizuku_description">Shizuku または Sui を使用して自動インストールします</string>
@@ -1138,6 +1138,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">これらのアプリはこのアプリと権限を共有していますが、署名が異なります: %s。一部はここからアンインストールできないため、このアプリを独自のパッケージ名でパッチしてください</string>
     <string name="installer_confirm_notification_title">インストールを確認</string>
     <string name="installer_confirm_notification_text">タップしてパッチ適用済みアプリのインストールを完了</string>
+    <string name="installer_reopen">インストーラーを開く</string>
     <string name="installer_external_launched">%s を開いています…</string>
     <string name="installer_external_timeout">%s がインストールを確認できませんでした。別のアプリを確認して、もう一度お試しください</string>
     <string name="installer_external_success">%s でインストールが正常に完了しました</string>
