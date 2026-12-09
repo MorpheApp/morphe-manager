@@ -1643,9 +1643,7 @@ drawable-xxhdpi: 387x144 פיקסלים
     <string name="update_download_missing">העדכון שהורד כבר אינו זמין. הורד אותו שוב</string>
     <string name="failed_to_check_updates">בדיקת עדכונים נכשלה: %s</string>
     <string name="failed_to_download_update">כשל בהורדת העדכון: %s</string>
-    <string name="download_confirmation_metered">"אתה מחובר כעת לחיבור מוגבל בנפח נתונים, וייתכן שיחולו חיובי נתונים מספק השירות שלך.
-
-האם אתה עדיין רוצה להמשיך?"</string>
+    <string name="download_confirmation_metered">אתה נמצא כעת בחיבור נתונים מוגבל, וייתכן שספק השירות שלך יגבה תשלום עבור העברת נתונים</string>
     <string name="download_update_confirmation">להוריד עדכון?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

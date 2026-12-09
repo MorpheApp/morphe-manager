@@ -1633,9 +1633,7 @@ Rincian: %2$s"</string>
     <string name="update_download_missing">Pembaruan yang diunduh sudah tidak tersedia lagi. Unduh ulang</string>
     <string name="failed_to_check_updates">Gagal memeriksa pembaruan: %s</string>
     <string name="failed_to_download_update">Gagal mengunduh pembaruan: %s</string>
-    <string name="download_confirmation_metered">"Anda saat ini menggunakan koneksi berbayar per data, dan biaya data dari penyedia layanan Anda mungkin berlaku.
-
-Apakah Anda masih ingin melanjutkan?"</string>
+    <string name="download_confirmation_metered">Anda saat ini menggunakan koneksi terukur, dan biaya data dari penyedia layanan Anda mungkin berlaku</string>
     <string name="download_update_confirmation">Unduh pembaruan?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

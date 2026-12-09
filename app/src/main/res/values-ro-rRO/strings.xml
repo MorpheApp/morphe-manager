@@ -1633,9 +1633,7 @@ Detalii: %2$s"</string>
     <string name="update_download_missing">Actualizarea descărcată nu mai este disponibilă. Descărcați-o din nou.</string>
     <string name="failed_to_check_updates">Nu s-a putut verifica existența actualizărilor: %s</string>
     <string name="failed_to_download_update">Nu s-a putut descărca actualizarea: %s</string>
-    <string name="download_confirmation_metered">"Sunteți conectat la o conexiune cu tarif limitat și se pot aplica costuri de date de la furnizorul dvs. de servicii.
-
-Doriți totuși să continuați?"</string>
+    <string name="download_confirmation_metered">În prezent utilizați o conexiune limitată, iar furnizorul de servicii vă poate aplica taxe pentru date</string>
     <string name="download_update_confirmation">Descarci actualizarea?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

@@ -1633,9 +1633,7 @@ Details: %2$s"</string>
     <string name="update_download_missing">De gedownloade update is niet meer beschikbaar. Download deze opnieuw.</string>
     <string name="failed_to_check_updates">Controleren op updates mislukt: %s</string>
     <string name="failed_to_download_update">Download van update mislukt: %s</string>
-    <string name="download_confirmation_metered">"U maakt momenteel gebruik van een datalimietverbinding en er kunnen kosten van uw serviceprovider van toepassing zijn.
-
-Wilt u toch doorgaan?"</string>
+    <string name="download_confirmation_metered">U maakt momenteel gebruik van een gemeten verbinding en er kunnen datakosten van uw serviceprovider in rekening worden gebracht</string>
     <string name="download_update_confirmation">Update downloaden?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

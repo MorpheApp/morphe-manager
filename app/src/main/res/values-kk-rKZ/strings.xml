@@ -1633,9 +1633,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">Жүктелген жаңарту енді қолжетімді емес. Оны қайта жүктеңіз</string>
     <string name="failed_to_check_updates">Жаңартуларды тексеру мүмкін болмады: %s</string>
     <string name="failed_to_download_update">Жаңартуды жүктеу мүмкін болмады: %s</string>
-    <string name="download_confirmation_metered">"Қазіргі уақытта сіз шектелген байланыстасыз, сондықтан қызмет көрсету провайдеріңіз деректер үшін төлем алуы мүмкін.
-
-Сонда да жалғастырғыңыз келе ме?"</string>
+    <string name="download_confirmation_metered">Қазіргі уақытта сіз шектеулі байланыстасыз, сондықтан қызмет көрсетуші провайдеріңіз деректер үшін төлем алуы мүмкін</string>
     <string name="download_update_confirmation">Жаңартуды жүктеу керек пе?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

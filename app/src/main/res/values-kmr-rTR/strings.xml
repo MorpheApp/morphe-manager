@@ -1633,9 +1633,7 @@ Detay: %2$s"</string>
     <string name="update_download_missing">Nûvekirina daxistî êdî nayê bikaranîn. Dîsa daxe</string>
     <string name="failed_to_check_updates">Serketina kontrolkirina nûvekirinê: %s</string>
     <string name="failed_to_download_update">Daxistina nûvekirinê têk çû: %s</string>
-    <string name="download_confirmation_metered">"Niha hûn li ser girêdana daneya mobîl in, û dibe ku pereyên daneyê ji aliyê operatorê we ve bêne sitandin.
-
-Ma hûn hê jî dixwazin bidomînin?"</string>
+    <string name="download_confirmation_metered">Hûn niha li ser girêdaneke bi sînorkirî ne, û dibe ku lêçandina daneyan ji aliyê dabinkira we ve bêne sepandin</string>
     <string name="download_update_confirmation">Nûvekirin were daxistin?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

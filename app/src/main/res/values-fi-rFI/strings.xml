@@ -1633,9 +1633,7 @@ Yksityiskohdat: %2$s"</string>
     <string name="update_download_missing">Ladattu päivitys ei ole enää saatavilla. Lataa se uudelleen</string>
     <string name="failed_to_check_updates">Päivitysten tarkistaminen epäonnistui: %s</string>
     <string name="failed_to_download_update">Päivityksen lataaminen epäonnistui: %s</string>
-    <string name="download_confirmation_metered">"Olet tällä hetkellä rajoitetussa yhteydessä, ja palveluntarjoajasi datamaksuja voidaan soveltaa.
-
-Haluatko silti jatkaa?"</string>
+    <string name="download_confirmation_metered">Käytössäsi on tällä hetkellä rajoitettu yhteys, ja palveluntarjoajasi saattaa veloittaa tiedonsiirrosta</string>
     <string name="download_update_confirmation">Ladataanko päivitys?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

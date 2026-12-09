@@ -7,8 +7,8 @@
     </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
-        <item quantity="one">+%s framlag</item>
-        <item quantity="other">+%s framlög</item>
+        <item quantity="one">+%s commit</item>
+        <item quantity="other">+%s commita</item>
     </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s fláki</item>

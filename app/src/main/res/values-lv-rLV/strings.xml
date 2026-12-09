@@ -1633,9 +1633,7 @@ Sīkāk: %2$s"</string>
     <string name="update_download_missing">Lejupielādētais atjauninājums vairs nav pieejams. Lejupielādējiet to vēlreiz</string>
     <string name="failed_to_check_updates">Neizdevās pārbaudīt atjauninājumus: %s</string>
     <string name="failed_to_download_update">Neizdevās lejupielādāt atjauninājumu: %s</string>
-    <string name="download_confirmation_metered">"Šobrīd izmantojat tarifētu savienojumu, un jūsu pakalpojumu sniedzējs var piemērot maksu par datu pārsūtīšanu.
-
-Vai vēlaties turpināt?"</string>
+    <string name="download_confirmation_metered">Šobrīd izmantojat tarifētu savienojumu, un jūsu pakalpojumu sniedzējs var piemērot maksu par datu pārsūtīšanu</string>
     <string name="download_update_confirmation">Lejupielādēt atjauninājumu?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

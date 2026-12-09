@@ -1633,9 +1633,7 @@ Ma’lumotlar: %2$s"</string>
     <string name="update_download_missing">Yuklab olingan yangilanish endi mavjud emas. Uni qayta yuklab oling.</string>
     <string name="failed_to_check_updates">Yangilanishlarni tekshirishda xatolik: %s</string>
     <string name="failed_to_download_update">Yangilanishni yuklab olishda xatolik: %s</string>
-    <string name="download_confirmation_metered">"Hozir siz o'lchangan ulanishdan foydalanmoqdasiz va sizning provayderingiz tomonidan ma'lumotlar uchun to'lovlar amalga oshirilishi mumkin.
-
-Davom etmoqchimisiz?"</string>
+    <string name="download_confirmation_metered">Hozirda siz limitlangan ulanishdasiz va xizmat ko\'rsatuvchi provayderingiz tomonidan ma\'lumotlar uchun haq olinishi mumkin</string>
     <string name="download_update_confirmation">Yangilanishni yuklab olmoqchimisiz?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

@@ -1633,9 +1633,7 @@ Ayrıntılar: %2$s"</string>
     <string name="update_download_missing">İndirilen güncelleme artık kullanılamıyor. Tekrar indirin.</string>
     <string name="failed_to_check_updates">Güncellemeler kontrol edilemedi: %s</string>
     <string name="failed_to_download_update">Güncelleme indirilemedi: %s</string>
-    <string name="download_confirmation_metered">"Şu anda kotalı bir bağlantıdasınız ve servis sağlayıcınızdan veri ücretleri uygulanabilir.
-
-Devam etmek istiyor musunuz?"</string>
+    <string name="download_confirmation_metered">Şu anda sınırlı bir bağlantı kullanıyorsunuz ve hizmet sağlayıcınız tarafından veri ücretleri uygulanabilir</string>
     <string name="download_update_confirmation">Güncelleme indirilsin mi?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

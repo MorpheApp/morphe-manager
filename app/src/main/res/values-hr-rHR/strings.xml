@@ -1635,10 +1635,7 @@ Detalji: %2$s"</string>
     <string name="update_download_missing">Preuzeto ažuriranje više nije dostupno. Preuzmite ga ponovno.</string>
     <string name="failed_to_check_updates">Provjera ažuriranja nije uspjela: %s</string>
     <string name="failed_to_download_update">Preuzimanje ažuriranja nije uspjelo: %s</string>
-    <string name="download_confirmation_metered">"Trenutačno imate ograničenu vezu i vaš davatelj usluga može vam naplatiti podatke.
-
-Želite li i dalje nastaviti?
-"</string>
+    <string name="download_confirmation_metered">Trenutačno imate ograničenu vezu i vaš davatelj usluga može vam naplatiti podatke</string>
     <string name="download_update_confirmation">Preuzeti ažuriranje?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

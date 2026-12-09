@@ -1636,9 +1636,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">Изтеглената актуализация вече не е налична. Изтеглете я отново.</string>
     <string name="failed_to_check_updates">Неуспешна проверка за актуализации: %s</string>
     <string name="failed_to_download_update">Неуспешно изтегляне на актуализацията: %s</string>
-    <string name="download_confirmation_metered">"В момента сте свързани чрез връзка с ограничен трафик и може да ви бъдат начислени такси за данни от доставчика.
-
-Искате ли все пак да продължите?"</string>
+    <string name="download_confirmation_metered">В момента сте свързани чрез връзка с ограничен трафик и може да ви бъдат начислени такси за данни от вашия доставчик</string>
     <string name="download_update_confirmation">Изтегляне на актуализация?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

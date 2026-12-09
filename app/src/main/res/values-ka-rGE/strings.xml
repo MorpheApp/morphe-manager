@@ -1633,9 +1633,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">ჩამოტვირთული განახლება აღარ არის ხელმისაწვდომი. ჩამოტვირთეთ იგი ხელახლა</string>
     <string name="failed_to_check_updates">ვერ მოხერხდა განახლებების შემოწმება: %s</string>
     <string name="failed_to_download_update">განახლების ჩამოტვირთვა ვერ მოხერხდა: %s</string>
-    <string name="download_confirmation_metered">"ამჟამად თქვენ იყენებთ ლიმიტირებულ კავშირს, რის გამოც შესაძლოა თქვენს მომსახურების პროვაიდერმა დაგრიცხოთ საფასური მონაცემების გამოყენებისთვის.
-
-გსურთ გაგრძელება?"</string>
+    <string name="download_confirmation_metered">ამჟამად თქვენ იყენებთ ლიმიტირებულ კავშირს, რის გამოც შესაძლოა თქვენს მომსახურების პროვაიდერმა დაგრიცხოთ გადაცემული მონაცემების საფასური</string>
     <string name="download_update_confirmation">ჩამოვიტვირთოთ განახლება?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

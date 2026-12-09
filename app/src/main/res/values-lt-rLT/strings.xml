@@ -1633,9 +1633,7 @@ Išsami informacija: %2$s"</string>
     <string name="update_download_missing">Atsisiųstas naujinimas nebeprieinamas. Atsisiųskite jį dar kartą</string>
     <string name="failed_to_check_updates">Nepavyko patikrinti naujinimų: %s</string>
     <string name="failed_to_download_update">Nepavyko atsisiųsti naujinimo: %s</string>
-    <string name="download_confirmation_metered">"Šiuo metu naudojatės duomenų ryšiu, už kurį jūsų paslaugų teikėjas gali taikyti papildomus mokesčius.
-
-Ar vis tiek norite tęsti?"</string>
+    <string name="download_confirmation_metered">Šiuo metu naudojate ribotą ryšį, todėl paslaugų teikėjas gali taikyti mokestį už duomenis</string>
     <string name="download_update_confirmation">Atsisiųsti naujinimą?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

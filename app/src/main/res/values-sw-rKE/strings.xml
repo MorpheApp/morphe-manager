@@ -1633,9 +1633,7 @@ Maelezo: %2$s"</string>
     <string name="update_download_missing">Sasisho lililopakuliwa halipatikaniki tena. Lipakulie tena</string>
     <string name="failed_to_check_updates">Imeshindwa kuangalia sasisho: %s</string>
     <string name="failed_to_download_update">Imeshindwa kupakua sasisho: %s</string>
-    <string name="download_confirmation_metered">"Hivi sasa uko kwenye muunganisho wa gharama, na ada za data kutoka kwa mtoa huduma wako zinaweza kutumika.
-
-Je, bado unataka kuendelea?"</string>
+    <string name="download_confirmation_metered">Hivi sasa uko kwenye muunganisho wenye kipimo, na gharama za data kutoka kwa mtoa huduma wako zinaweza kutumika</string>
     <string name="download_update_confirmation">Pakua sasisho?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

@@ -1633,9 +1633,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">Загруженное обновление больше недоступно. Загрузите его снова</string>
     <string name="failed_to_check_updates">Не удалось проверить наличие обновлений: %s</string>
     <string name="failed_to_download_update">Не удалось загрузить обновление: %s</string>
-    <string name="download_confirmation_metered">"Вы находитесь в сети с лимитным трафиком, и могут взиматься дополнительные платежи от вашего поставщика услуг.
-
-Вы все еще хотите продолжить?"</string>
+    <string name="download_confirmation_metered">В данный момент вы используете лимитное подключение, и ваш поставщик услуг может взимать плату за передачу данных</string>
     <string name="download_update_confirmation">Загрузить обновление?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

@@ -1633,9 +1633,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">ডাউনলোড করা আপডেটটি আর উপলব্ধ নেই। আবার ডাউনলোড করুন।</string>
     <string name="failed_to_check_updates">আপডেটগুলি পরীক্ষা করতে ব্যর্থ: %s</string>
     <string name="failed_to_download_update">আপডেট ডাউনলোড করতে ব্যর্থ: %s</string>
-    <string name="download_confirmation_metered">"আপনি বর্তমানে একটি মিটারযুক্ত সংযোগে আছেন, এবং আপনার পরিষেবা প্রদানকারীর ডেটা চার্জ প্রযোজ্য হতে পারে।
-
-আপনি কি এখনও চালিয়ে যেতে চান?"</string>
+    <string name="download_confirmation_metered">আপনি বর্তমানে একটি মিটারড কানেকশনে আছেন, এবং আপনার পরিষেবা প্রদানকারীর কাছ থেকে ডেটা চার্জ প্রযোজ্য হতে পারে</string>
     <string name="download_update_confirmation">আপডেট ডাউনলোড করবেন?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

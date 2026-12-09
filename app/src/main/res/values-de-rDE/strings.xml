@@ -1634,9 +1634,7 @@ Details: %2$s"</string>
     <string name="update_download_missing">Das heruntergeladene Update ist nicht mehr verfügbar. Lade es erneut herunter.</string>
     <string name="failed_to_check_updates">Prüfung auf Updates fehlgeschlagen: %s</string>
     <string name="failed_to_download_update">Herunterladen des Updates fehlgeschlagen: %s</string>
-    <string name="download_confirmation_metered">"Sie sind derzeit über eine getaktete Verbindung verbunden und es können Datengebühren Ihres Anbieters anfallen.
-
-Wollen Sie trotzdem fortfahren?"</string>
+    <string name="download_confirmation_metered">Sie sind derzeit über eine getaktete Verbindung verbunden und es können Datengebühren Ihres Anbieters anfallen</string>
     <string name="download_update_confirmation">Update herunterladen?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

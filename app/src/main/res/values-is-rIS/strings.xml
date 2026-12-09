@@ -1632,9 +1632,7 @@ Nánari upplýsingar: %2$s"</string>
     <string name="update_download_missing">Niðurhalaða uppfærslan er ekki lengur tiltæk. Sæktu hana aftur</string>
     <string name="failed_to_check_updates">Ekki tókst að skoða uppfærslur: %s</string>
     <string name="failed_to_download_update">Ekki tókst að sækja uppfærslu: %s</string>
-    <string name="download_confirmation_metered">"Þú ert núna á mældri tengingu og gjalda frá þjónustuaðilum þínum gætu átt við.
-
-Haltu samt sem áður?"</string>
+    <string name="download_confirmation_metered">Þú ert núna tengdur við mældu tengingu og gátum vera að gilda gjöld fyrir gagnanýtingu frá þjónustuaðila þínum</string>
     <string name="download_update_confirmation">Sækja uppfærslu?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

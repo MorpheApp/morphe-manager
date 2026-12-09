@@ -6,6 +6,10 @@
         <item quantity="other">%s பயனர்கள்</item>
     </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s கமிட்</item>
+        <item quantity="other">+%s கமிட்கள்</item>
+    </plurals>
     <plurals name="universal_patch_count">
         <item quantity="one">%s உலகளாவிய பேட்ச்</item>
         <item quantity="other">%s உலகளாவிய பேட்ச்கள்</item>

@@ -1633,9 +1633,7 @@ Podrobnosti: %2$s"</string>
     <string name="update_download_missing">Stažená aktualizace již není k dispozici. Stáhněte ji znovu.</string>
     <string name="failed_to_check_updates">Selhání kontroly aktualizací: %s</string>
     <string name="failed_to_download_update">Selhání stahování aktualizace: %s</string>
-    <string name="download_confirmation_metered">"Používáte měřené připojení a mohou se vztahovat poplatky za data od vašeho poskytovatele služeb.
-
-Chcete přesto pokračovat?"</string>
+    <string name="download_confirmation_metered">Aktuálně jste připojeni k datové síti s omezeným tarifem, což může vést k poplatkům za přenos dat od vašeho poskytovatele služeb</string>
     <string name="download_update_confirmation">Stáhnout aktualizaci?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

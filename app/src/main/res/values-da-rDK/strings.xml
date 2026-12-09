@@ -1633,9 +1633,7 @@ Detaljer: %2$s"</string>
     <string name="update_download_missing">Den downloadede opdatering er ikke længere tilgængelig. Download den igen</string>
     <string name="failed_to_check_updates">Kunne ikke søge efter opdateringer: %s</string>
     <string name="failed_to_download_update">Kunne ikke downloade opdatering: %s</string>
-    <string name="download_confirmation_metered">"Du er i øjeblikket på en begrænset forbindelse, og der kan opkræves datagebyrer fra din udbyder.
-
-Vil du stadig fortsætte?"</string>
+    <string name="download_confirmation_metered">Du bruger i øjeblikket en takstbaseret forbindelse, og der kan forekomme datagebyrer fra din tjenesteudbyder</string>
     <string name="download_update_confirmation">Download opdatering?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

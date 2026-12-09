@@ -1633,9 +1633,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">ডাউনলোড কৰা আপডেটটো আৰু উপলব্ধ নহয়। ইয়াক পুনৰ ডাউনলোড কৰক</string>
     <string name="failed_to_check_updates">আপডেটৰ বাবে পৰীক্ষা কৰাত ব্যৰ্থ হৈছে: %s</string>
     <string name="failed_to_download_update">আপডেট ডাউনলোড কৰাত ব্যৰ্থ হৈছে: %s</string>
-    <string name="download_confirmation_metered">"আপুনি বৰ্তমান এটা মিটাৰড কানেকচনত আছে, আৰু আপোনাৰ সেৱা প্ৰদানকাৰীৰ পৰা ডাটা চাৰ্জ লগোৱা হ'ব পাৰে।
-
-আপুনি তথাপিও আগবাঢ়িব বিচাৰে নেকি?"</string>
+    <string name="download_confirmation_metered">আপুনি বৰ্তমান এটা মিটাৰড কানেকচনত আছে, আৰু আপোনাৰ সেৱা প্ৰদানকাৰীৰ পৰা ডাটা চাৰ্জ লগোৱা হ\'ব পাৰে</string>
     <string name="download_update_confirmation">আপডেট ডাউনলোড কৰিবনে?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

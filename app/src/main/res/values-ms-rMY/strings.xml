@@ -1634,9 +1634,7 @@ Butiran: %2$s"</string>
     <string name="update_download_missing">Kemas kini yang dimuat turun tidak lagi tersedia. Muat turun semula</string>
     <string name="failed_to_check_updates">Gagal menyemak kemas kini: %s</string>
     <string name="failed_to_download_update">Gagal memuat turun kemas kini: %s</string>
-    <string name="download_confirmation_metered">"Anda sedang disambungkan ke sambungan terukur, dan caj data daripada penyedia perkhidmatan anda mungkin terpakai.
-
-Adakah anda masih ingin meneruskan?"</string>
+    <string name="download_confirmation_metered">Anda kini menggunakan sambungan terukur, dan caj data daripada pembekal perkhidmatan anda mungkin dikenakan</string>
     <string name="download_update_confirmation">Muat turun kemas kini?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

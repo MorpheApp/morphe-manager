@@ -1633,9 +1633,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">Ներբեռնված թարմացումն այլևս հասանելի չէ: Ներբեռնեք այն կրկին</string>
     <string name="failed_to_check_updates">Չհաջողվեց ստուգել թարմացումները. %s</string>
     <string name="failed_to_download_update">Չհաջողվեց ներբեռնել թարմացումը. %s</string>
-    <string name="download_confirmation_metered">"Դուք ներկայումս օգտվում եք սահմանափակ տվյալների կապից, և ձեր սպասարկող ծառայությունից կարող են կիրառվել տվյալների համար վճարումներ:
-
-Ցանկանո՞ւմ եք շարունակել:"</string>
+    <string name="download_confirmation_metered">Ներկայումս դուք օգտվում եք չափելի կապից, և ձեր սպասարկող օպերատորի կողմից կարող են կիրառվել տվյալների փոխանցման վճարներ</string>
     <string name="download_update_confirmation">Ներբեռնել թարմացումը:</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

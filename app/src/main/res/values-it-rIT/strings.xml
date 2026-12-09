@@ -1633,9 +1633,7 @@ Dettagli: %2$s"</string>
     <string name="update_download_missing">L\'aggiornamento scaricato non è più disponibile. Scaricalo di nuovo.</string>
     <string name="failed_to_check_updates">Impossibile verificare la presenza degli aggiornamenti: %s</string>
     <string name="failed_to_download_update">Impossibile scaricare l\'aggiornamento: %s</string>
-    <string name="download_confirmation_metered">"Al momento sei connesso a una rete a consumo e potrebbero essere applicati costi aggiuntivi dal tuo operatore.
-
-Vuoi comunque continuare?"</string>
+    <string name="download_confirmation_metered">Al momento sei connesso a una rete a consumo e potrebbero essere applicati costi per i dati dal tuo operatore</string>
     <string name="download_update_confirmation">Scaricare l\'aggiornamento?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

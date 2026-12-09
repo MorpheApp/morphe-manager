@@ -382,6 +382,7 @@
     <string name="download_waiting_for_network">பிணையத்திற்காக காத்திருக்கிறது</string>
     <!-- Shown while downloading when the server does not report the total size. "%1$s" is the megabytes so far. -->
     <!-- Shown under the download percentage. "%1$s" is the megabytes so far, "%2$s" the total. -->
+    <string name="download_confirmation_metered">நீங்கள் தற்போது அளவிடப்பட்ட இணைப்பில் இருக்கிறீர்கள், உங்கள் சேவை வழங்குநரிடமிருந்து தரவு கட்டணங்கள் வசூலிக்கப்படலாம்</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->
     <!-- Translate "System" the same way as the System settings tab -->

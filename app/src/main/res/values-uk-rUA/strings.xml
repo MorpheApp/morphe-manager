@@ -1633,9 +1633,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">Завантажене оновлення більше недоступне. Завантажте його знову</string>
     <string name="failed_to_check_updates">Не вдалося перевірити наявність оновлень: %s</string>
     <string name="failed_to_download_update">Помилка завантаження оновлення: %s</string>
-    <string name="download_confirmation_metered">"Ви зараз користуєтеся лімітним з'єднанням, і ваш постачальник послуг може стягувати плату за передачу даних.
-
-Ви все ще хочете продовжити?"</string>
+    <string name="download_confirmation_metered">Ви зараз користуєтеся лімітним з\'єднанням, і ваш постачальник послуг може стягувати плату за передачу даних</string>
     <string name="download_update_confirmation">Завантажити оновлення?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

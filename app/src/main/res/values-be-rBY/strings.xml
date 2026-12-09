@@ -1634,9 +1634,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">Спампоўленае абнаўленне больш не даступна. Спампусціце яго зноў</string>
     <string name="failed_to_check_updates">Не ўдалося праверыць наяўнасць абнаўленняў: %s</string>
     <string name="failed_to_download_update">Не ўдалося спампаваць абнаўленне: %s</string>
-    <string name="download_confirmation_metered">"Зараз вы выкарыстоўваеце тарыфікаванае злучэнне, і з вас могуць спісаць плату за перадачу даных.
-
-Вы ўсё яшчэ хочаце працягнуць?"</string>
+    <string name="download_confirmation_metered">Зараз вы выкарыстоўваеце тарыфікаванае злучэнне, і з вас можа спісацца плата за перадачу даных ад вашага пастаўшчыка паслуг</string>
     <string name="download_update_confirmation">Спампаваць абнаўленне?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

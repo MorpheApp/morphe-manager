@@ -1633,9 +1633,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">下载的更新不再可用。请重新下载。</string>
     <string name="failed_to_check_updates">检查更新失败：%s</string>
     <string name="failed_to_download_update">下载更新失败：%s</string>
-    <string name="download_confirmation_metered">"您当前使用的是计量连接，可能会产生服务提供商的数据费用。
-
-您仍然要继续吗？"</string>
+    <string name="download_confirmation_metered">您当前使用的是计量连接，可能会产生服务提供商的数据费用</string>
     <string name="download_update_confirmation">下载更新？</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

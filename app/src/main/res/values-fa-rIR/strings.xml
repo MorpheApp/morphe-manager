@@ -1635,9 +1635,7 @@ adb shell appops set %1$s MANAGE_EXTERNAL_STORAGE allow</string>
     <string name="update_download_missing">به‌روزرسانی دانلودشده دیگر در دسترس نیست. دوباره آن را دانلود کنید</string>
     <string name="failed_to_check_updates">بررسی به‌روزرسانی‌ها ناموفق بود: %s</string>
     <string name="failed_to_download_update">دانلود به‌روزرسانی ناموفق بود: %s</string>
-    <string name="download_confirmation_metered">"اکنون از اتصال حجمی استفاده می‌کنید و ممکن است ارائه‌دهندهٔ خدمات از شما هزینهٔ داده دریافت کند.
-
-همچنان می‌خواهید ادامه دهید؟"</string>
+    <string name="download_confirmation_metered">اکنون از اتصال حجمی استفاده می‌کنید و ممکن است ارائه‌دهندهٔ خدمات از شما هزینهٔ داده دریافت کند</string>
     <string name="download_update_confirmation">به‌روزرسانی دانلود شود؟</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

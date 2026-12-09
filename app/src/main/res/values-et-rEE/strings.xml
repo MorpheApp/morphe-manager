@@ -1633,9 +1633,7 @@ Piltide mõõtmed peavad olema järgmised:
     <string name="update_download_missing">Allalaaditud uuendus ei ole enam saadaval. Laadi see uuesti alla</string>
     <string name="failed_to_check_updates">Uuenduste kontrollimine nurjus: %s</string>
     <string name="failed_to_download_update">Uuenduse allalaadimine nurjus: %s</string>
-    <string name="download_confirmation_metered">"Kasutad praegu mahupõhist internetiühendust ja teenusepakkuja võib rakendada andmesidetasusid.
-
-Kas soovid siiski jätkata?"</string>
+    <string name="download_confirmation_metered">Kasutad praegu mahupõhist internetiühendust ja teenusepakkuja võib rakendada andmesidetasusid</string>
     <string name="download_update_confirmation">Kas laadida uuendus alla?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

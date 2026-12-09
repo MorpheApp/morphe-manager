@@ -1633,9 +1633,7 @@ Detalles: %2$s"</string>
     <string name="update_download_missing">La actualización descargada ya no está disponible. Descárgala de nuevo</string>
     <string name="failed_to_check_updates">Error al buscar actualizaciones: %s</string>
     <string name="failed_to_download_update">Error al descargar la actualización: %s</string>
-    <string name="download_confirmation_metered">"Actualmente estás en una conexión de uso medido y podrían aplicarse cargos por datos de tu proveedor de servicios.
-
-¿Deseas continuar de todos modos?"</string>
+    <string name="download_confirmation_metered">Actualmente estás en una conexión de uso medido y podrían aplicarse cargos por datos de tu proveedor de servicios</string>
     <string name="download_update_confirmation">¿Descargar actualización?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

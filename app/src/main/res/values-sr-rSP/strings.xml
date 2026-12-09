@@ -1633,9 +1633,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">Преузето ажурирање више није доступно. Преузмите га поново.</string>
     <string name="failed_to_check_updates">Провера ажурирања није успела: %s</string>
     <string name="failed_to_download_update">Није успело преузимање ажурирања: %s</string>
-    <string name="download_confirmation_metered">"Тренутно сте на вези са ограниченим подацима, а могу се примењивати трошкови за пренос података вашег оператера.
-
-Да ли и даље желите да наставите?"</string>
+    <string name="download_confirmation_metered">Тренутно користите мерену везу и ваш пружалац услуга може наплатити пренос података</string>
     <string name="download_update_confirmation">Преузети ажурирање?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

@@ -1633,7 +1633,7 @@ Podrobnosti: %2$s"</string>
     <string name="update_download_missing">Prenesena posodobitev ni več na voljo. Prenesite jo znova.</string>
     <string name="failed_to_check_updates">Ni uspelo preveriti posodobitev: %s</string>
     <string name="failed_to_download_update">Prenos posodobitve ni uspel: %s</string>
-    <string name="download_confirmation_metered">"Trenutno ste povezani z omejeno povezavo in se vam lahko zaračunajo stroški ponudnika storitev. Želite nadaljevati?"</string>
+    <string name="download_confirmation_metered">Trenutno ste na omejeni povezavi, zato se vam lahko obračunajo stroški ponudnika storitev za prenos podatkov</string>
     <string name="download_update_confirmation">Prenesem posodobitev?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

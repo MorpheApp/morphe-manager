@@ -1633,9 +1633,7 @@ Xehetasunak: %2$s"</string>
     <string name="update_download_missing">Deskargatutako eguneratzea ez dago eskuragarri. Deskargatu berriro</string>
     <string name="failed_to_check_updates">Eguneratzeak egiaztatzeak huts egin du: %s</string>
     <string name="failed_to_download_update">Eguneratzea deskargatzea huts egin du: %s</string>
-    <string name="download_confirmation_metered">"Konexio neurtu batean zaude, eta zerbitzu-hornitzaileak datu-kargak aplikatu ditzake.
-
-Oraindik jarraitu nahi duzu?"</string>
+    <string name="download_confirmation_metered">Konexio neurtu batean zaude, eta zerbitzu-hornitzaileak datu-kargak aplikatu ditzake</string>
     <string name="download_update_confirmation">Eguneratzea deskargatu?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

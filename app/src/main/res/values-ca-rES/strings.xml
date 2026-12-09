@@ -1633,9 +1633,7 @@ Detalls: %2$s"</string>
     <string name="update_download_missing">L\'actualització descarregada ja no està disponible. Torna a descarregar-la</string>
     <string name="failed_to_check_updates">Error en la comprovació d\'actualitzacions: %s</string>
     <string name="failed_to_download_update">Error en la descàrrega de l\'actualització: %s</string>
-    <string name="download_confirmation_metered">"Actualment esteu en una connexió tarifada i el vostre proveïdor de serveis podria aplicar càrrecs de dades.
-
-Voleu continuar?"</string>
+    <string name="download_confirmation_metered">Actualment esteu en una connexió metrejada i el vostre proveídor de serveis podria aplicar càrrecs per les dades</string>
     <string name="download_update_confirmation">Descarregar l\'actualització?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

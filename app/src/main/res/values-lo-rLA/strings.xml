@@ -1633,9 +1633,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">ການອັບເດດທີ່ດາວໂຫລດໄວ້ບໍ່ສາມາດນຳໃຊ້ໄດ້ອີກຕໍ່ໄປ. ກະລຸນາດາວໂຫລດມັນອີກຄັ້ງ</string>
     <string name="failed_to_check_updates">ກວດສອບອັບເດດລົ້ມເຫຼວ: %s</string>
     <string name="failed_to_download_update">ດາວໂຫຼດອັບເດດລົ້ມເຫຼວ: %s</string>
-    <string name="download_confirmation_metered">"ທ່ານກຳລັງໃຊ້ການເຊື່ອມຕໍ່ແບບຄິດເງິນ, ແລະອາດມີຄ່າຂໍ້ມູນຈາກຜູ້ໃຫ້ບໍລິການ.
-
-ທ່ານຍັງຕ້ອງການສືບຕໍ່ບໍ?"</string>
+    <string name="download_confirmation_metered">ປະຈຸບັນທ່ານກຳລັງໃຊ້ການເຊື່ອມຕໍ່ແບບຈຳກັດຂໍ້ມູນ, ແລະ ອາດມີຄ່າບໍລິການຂໍ້ມູນຈາກຜູ້ໃຫ້ບໍລິການຂອງທ່ານ</string>
     <string name="download_update_confirmation">ດາວໂຫຼດອັບເດດບໍ?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

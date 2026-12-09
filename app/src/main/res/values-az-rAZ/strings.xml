@@ -1632,9 +1632,7 @@ Təfərrüatlar: %2$s"</string>
     <string name="update_download_missing">Yüklənilmiş yeniləmə artıq əlçatan deyil. Onu təkrar yüklə</string>
     <string name="failed_to_check_updates">Yeniləmələri yoxlamaq uğursuzdu: %s</string>
     <string name="failed_to_download_update">Yeniləməni yükləmək olmadı: %s</string>
-    <string name="download_confirmation_metered">"Hazırda ölçülən əlaqədəsiniz və xidmət təminatçınızdan məlumat ödənişləri tətbiq oluna bilər.
-
-Hələ də davam etmək istəyirsiniz?"</string>
+    <string name="download_confirmation_metered">Hazırda ölçülən əlaqədəsiniz və xidmət təminatçınız tərəfindən məlumat ödənişləri tətbiq oluna bilər</string>
     <string name="download_update_confirmation">Yeniləmə yüklənilsin?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

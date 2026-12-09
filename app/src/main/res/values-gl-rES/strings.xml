@@ -1634,9 +1634,7 @@ Detalles: %2$s"</string>
     <string name="update_download_missing">A actualización descargada xa non está dispoñible. Descárgaa de novo</string>
     <string name="failed_to_check_updates">Erro ao buscar actualizacións: %s</string>
     <string name="failed_to_download_update">Non se puido descargar a actualización: %s</string>
-    <string name="download_confirmation_metered">"Actualmente estás nunha conexión medida e o teu provedor de servizos poderá cobrarche polos datos.
-
-Queres continuar?"</string>
+    <string name="download_confirmation_metered">Actualmente estás nunha conexión medida e poden aplicarse cargos de datos do teu provedor de servizos</string>
     <string name="download_update_confirmation">Descargar actualización?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

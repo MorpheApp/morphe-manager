@@ -1636,9 +1636,7 @@ Détails : %2$s"</string>
     <string name="update_download_missing">La mise à jour téléchargée n\'est plus disponible. Téléchargez-la à nouveau</string>
     <string name="failed_to_check_updates">Échec de la vérification des mises à jour : %s</string>
     <string name="failed_to_download_update">Échec du téléchargement de la mise à jour : %s</string>
-    <string name="download_confirmation_metered">"Vous utilisez actuellement une connexion à débit limité et des frais de données peuvent vous être facturés par votre fournisseur d'accès.
-
-Voulez-vous tout de même continuer ?"</string>
+    <string name="download_confirmation_metered">Vous utilisez actuellement une connexion limitée, et des frais de données de votre opérateur peuvent s\'appliquer</string>
     <string name="download_update_confirmation">Télécharger la mise à jour ?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

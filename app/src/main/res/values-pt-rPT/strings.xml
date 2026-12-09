@@ -1633,9 +1633,7 @@ Detalhes: %2$s"</string>
     <string name="update_download_missing">A atualização transferida já não está disponível. Transfira-a novamente.</string>
     <string name="failed_to_check_updates">Erro ao verificar por atualizações: %s</string>
     <string name="failed_to_download_update">Erro ao transferir atualização: %s</string>
-    <string name="download_confirmation_metered">"Estás a utilizar uma ligação de dados limitados, e podem ser aplicadas cobranças de dados do teu provedor de serviços.
-
-Queres continuar na mesma?"</string>
+    <string name="download_confirmation_metered">Você está atualmente em uma conexão limitada, e cobranças de dados do seu provedor de serviços podem ser aplicadas</string>
     <string name="download_update_confirmation">Descarregar atualização?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

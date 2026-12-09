@@ -1633,9 +1633,7 @@ Information: %2$s"</string>
     <string name="update_download_missing">Den nedladdade uppdateringen är inte längre tillgänglig. Ladda ned den igen</string>
     <string name="failed_to_check_updates">Det gick inte att söka efter uppdateringar: %s</string>
     <string name="failed_to_download_update">Det gick inte att ladda ned uppdateringen: %s</string>
-    <string name="download_confirmation_metered">"Du använder för närvarande en anslutning med datapriser, och dataavgifter från din internetleverantör kan tillkomma.
-
-Vill du fortsätta ändå?"</string>
+    <string name="download_confirmation_metered">Du använder för närvarande en anslutning med datapriser, och dataavgifter från din internetleverantör kan tillkomma</string>
     <string name="download_update_confirmation">Ladda ned uppdatering?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

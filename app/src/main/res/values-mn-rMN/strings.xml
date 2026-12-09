@@ -1633,9 +1633,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">Татаж авсан шинэчлэлт олдохгүй байна. Дахин татаж авна уу</string>
     <string name="failed_to_check_updates">Шинэчлэлтийг шалгаж чадсангүй: %s</string>
     <string name="failed_to_download_update">Шинэчлэлийг татаж авж чадсангүй: %s</string>
-    <string name="download_confirmation_metered">"Та одоогоор хязгаарлалттай холболтоор холбогдсон байгаа бөгөөд үйлчилгээ үзүүлэгчээс тань дата төлбөр ногдож болзошгүй.
-
-Үргэлжлүүлэхийг хүсэж байна уу?"</string>
+    <string name="download_confirmation_metered">Та одоогоор хязгаарлагдмал холболтоор холбогдсон байгаа бөгөөд үйлчилгээ үзүүлэгчээс тань дата төлбөр ногдож болзошгүй</string>
     <string name="download_update_confirmation">Шинэчлэлийг татах уу?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

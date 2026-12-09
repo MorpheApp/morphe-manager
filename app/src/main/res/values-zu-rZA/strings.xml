@@ -1633,9 +1633,7 @@ Imininingwane: %2$s"</string>
     <string name="update_download_missing">I-update edawunilwe ayisatholakala. Idayunile futhi</string>
     <string name="failed_to_check_updates">Kuhlulekile ukuhlola ukuvuselelwa: %s</string>
     <string name="failed_to_download_update">Kuhlulekile ukudownloada ukuvuselelwa: %s</string>
-    <string name="download_confirmation_metered">"Njengamanje usekuxhumekile ngendlela ekhokhelwayo, kanti izindleko zedatha zisengaba khona kusukela kumhlinzeki wakho wensevisi.
-
-Usafuna ukuqhubeka?"</string>
+    <string name="download_confirmation_metered">Njengamanje usekxhumekile kunxnumelo enezici zokulinganisa, futhi kungase kube nezindleko zedatha ezikhokhwa kumhlinzeki wakho wenkonzo</string>
     <string name="download_update_confirmation">Download ukuvuselelwa?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

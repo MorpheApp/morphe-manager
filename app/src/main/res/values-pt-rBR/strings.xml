@@ -1633,9 +1633,7 @@ Detalhes: %2$s"</string>
     <string name="update_download_missing">A atualização baixada não está mais disponível. Baixe-a novamente</string>
     <string name="failed_to_check_updates">Falha ao verificar atualizações: %s</string>
     <string name="failed_to_download_update">Falha ao baixar atualização: %s</string>
-    <string name="download_confirmation_metered">"Você está conectado a uma rede com limite de dados e podem ser aplicadas cobranças adicionais da sua operadora.
-
-Deseja continuar mesmo assim?"</string>
+    <string name="download_confirmation_metered">Você está atualmente em uma conexão limitada e cobranças de dados do seu provedor de serviço podem ser aplicadas</string>
     <string name="download_update_confirmation">Baixar atualização?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

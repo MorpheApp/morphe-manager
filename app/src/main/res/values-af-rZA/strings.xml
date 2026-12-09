@@ -1633,9 +1633,7 @@ Besonderhede: %2$s"</string>
     <string name="update_download_missing">Die afgelaaide opdatering is nie meer beskikbaar nie. Laai dit weer af.</string>
     <string name="failed_to_check_updates">Kon nie opdaterings nagaan nie: %s</string>
     <string name="failed_to_download_update">Kon nie opdatering aflaai nie: %s</string>
-    <string name="download_confirmation_metered">"Jy is tans op 'n gemeterde verbinding, en datafooie van jou diensverskaffer kan van toepassing wees.
-
-Wil jy voortgaan?"</string>
+    <string name="download_confirmation_metered">Jy is tans op \'n gemeterde verbinding, en datafooie van jou diensverskaffer kan van toepassing wees</string>
     <string name="download_update_confirmation">Opdatering aflaai?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

@@ -1632,9 +1632,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">डाउनलोड केलेले अद्यतन आता उपलब्ध नाही. ते पुन्हा डाउनलोड करा.</string>
     <string name="failed_to_check_updates">अपडेट तपासण्यात अयशस्वी: %s</string>
     <string name="failed_to_download_update">अपडेट डाउनलोड करण्यात अयशस्वी: %s</string>
-    <string name="download_confirmation_metered">"तुम्ही सध्या मोजलेल्या कनेक्शनवर आहात, आणि तुमच्या सेवा प्रदात्याकडून डेटा शुल्क लागू होऊ शकते.
-
-तुम्ही तरीही पुढे जाऊ इच्छिता?"</string>
+    <string name="download_confirmation_metered">तुम्ही सध्या मीटर केलेल्या कनेक्शनवर आहात आणि तुमच्या सेवा प्रदात्याकडून डेटा शुल्क लागू होऊ शकते</string>
     <string name="download_update_confirmation">अपडेट डाउनलोड करा?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

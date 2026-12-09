@@ -278,7 +278,7 @@
     <string name="home_apk_availability_unpatched_label">패치되지 않음</string>
     <string name="home_apk_availability_incompatible_label">호환되지 않음</string>
     <!-- %1$s is the app name, %2$s the version of the unpatched app installed on the device, such as v21.18.164 -->
-    <string name="home_apk_availability_newer_original">이 기기에 설치된 원본 \'%1$s\'은는 패치에서 지원하는 버전보다 최신인 \'%2$s\' 버전입니다</string>
+    <string name="home_apk_availability_newer_original">이 기기에 설치된 원본 \'%1$s\'는 패치에서 지원하는 버전보다 최신인 \'%2$s\' 버전입니다</string>
     <string name="home_apk_availability_find">네, 찾는 데 도움을 주세요</string>
     <string name="home_apk_availability_have">아니요, 이미 가지고 있습니다</string>
     <string name="home_apk_helper_download">Helper 앱 사용</string>
@@ -1633,9 +1633,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">다운로드한 업데이트를 더 이상 사용할 수 없습니다. 다시 다운로드하세요</string>
     <string name="failed_to_check_updates">업데이트를 확인할 수 없습니다: %s</string>
     <string name="failed_to_download_update">업데이트를 다운로드할 수 없습니다: %s</string>
-    <string name="download_confirmation_metered">"현재 모바일 데이터를 사용하고 있습니다. 통신사 데이터 요금이 부과될 수 있습니다
-
-그래도 계속하시겠습니까?"</string>
+    <string name="download_confirmation_metered">현재 모바일 네트워크에 연결되어 있으며, 통신사 데이터 요금이 부과될 수 있습니다</string>
     <string name="download_update_confirmation">업데이트를 다운로드하시겠습니까?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->
