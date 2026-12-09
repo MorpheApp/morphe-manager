@@ -148,7 +148,7 @@ class PatchFlow(
     private val downloadUrlResolver: DownloadUrlResolver,
     private val localApkSources: LocalApkSources,
     private val apks: PatchFlowApks,
-    private val compatibleVersions: StateFlow<Map<String, List<BundledAppTarget>>>,
+    private val compatibleVersions: StateFlow<Map<String, List<BundledAppTarget>>?>,
     expertModePanel: SelectionPanelController,
     private val patcherProcesses: PatcherProcesses,
     private val runPlanner: RunPlanner,
@@ -275,13 +275,16 @@ class PatchFlow(
         ?: pickedApk?.takeIf { it.app.packageName == packageName }?.label
         ?: KnownApps.getAppName(packageName)
 
+    /** Every version the sources cover for [packageName], none while they are being read. */
+    private fun versionsOf(packageName: String) = compatibleVersions.value?.get(packageName).orEmpty()
+
     /** A fresh run for [packageName], seeded from the current bundle data. */
     private fun sessionFor(
         packageName: String,
         repatchedPackageName: String? = null,
         patchedFrom: Set<Int> = emptySet()
     ): PatchFlowSession {
-        val versions = compatibleVersions.value[packageName].orEmpty()
+        val versions = versionsOf(packageName)
         // A rebuild is suggested the version its home card names, out of every one shown
         val recommended = versions.targetsFor(build = null, patchedFrom).recommendedEntry()
         return PatchFlowSession(
@@ -315,7 +318,7 @@ class PatchFlow(
         session = session?.copy(savedApk = savedInfo)
 
         // Check if every declared version is incompatible with the current device SDK
-        val versions = compatibleVersions.value[packageName].orEmpty().offered()
+        val versions = versionsOf(packageName).offered()
         val allIncompatible = versions.isNotEmpty() && versions.none { it.installableOnDevice() }
         if (allIncompatible) {
             dialogs.advanceTo(HomeDialog.NoCompatibleVersions(packageName))
@@ -363,8 +366,7 @@ class PatchFlow(
         }
 
         // Update recommended version to the one the chosen bundle will be used at
-        val bundleRecommended = compatibleVersions.value[packageName]
-            .orEmpty()
+        val bundleRecommended = versionsOf(packageName)
             .filter { it.bundleUid == bundleUid }
             .recommendedEntry()
         session = session?.let { current ->
@@ -515,7 +517,7 @@ class PatchFlow(
             // bundle data. Unknown packages are refused because without their compatible versions
             // there is nothing left to check the installed build against
             if (pending == null) {
-                if (packageName !in compatibleVersions.value) {
+                if (compatibleVersions.value?.containsKey(packageName) != true) {
                     messages.show(R.string.home_apk_helper_installed_unavailable)
                     endRun()
                     return@launch
@@ -832,7 +834,7 @@ class PatchFlow(
     ): UnsupportedVersionDialogState {
         // A chosen source answers for the APK alone
         val chosenBundleUid = chosenBundleUidFor(selectedApp)
-        val offered = compatibleVersions.value[selectedApp.packageName].orEmpty().offered()
+        val offered = versionsOf(selectedApp.packageName).offered()
             .let { all -> all.filter { it.bundleUid == chosenBundleUid }.ifEmpty { all } }
 
         return UnsupportedVersionDialogState(

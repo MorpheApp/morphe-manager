@@ -127,7 +127,7 @@ class PatchBundleRepository(
     val allAppMetadata = snapshot.view(emptyMap()) { it.allAppMetadata }
 
     /** How many patches the enabled sources hold, none while they are still loading. */
-    val availablePatchCount = snapshot.view(0) { it.enabledInfo.values.sumOf { bundle -> bundle.patches.size } }
+    val availablePatchCount = snapshot.view(0) { it.patchCount }
 
     /** What the sources call each app, see [BundleAppMetadata.displayNames]. */
     val appDisplayNames = snapshot.view(emptyMap()) {
@@ -1997,6 +1997,9 @@ class PatchBundleRepository(
 
         /** The sources patching uses, in the order the user arranged them. */
         val enabledSources: List<PatchBundleSource> = sources.filter { it.uid in enabledInfo }
+
+        /** How many patches the sources patching uses hold. */
+        val patchCount = enabledInfo.values.sumOf { it.patches.size }
 
         /** What the sources patching uses know about each app, built once per read of them. */
         val appMetadata = BundleAppMetadata.buildFrom(enabledInfo)

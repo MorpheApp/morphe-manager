@@ -20,11 +20,12 @@ import app.morphe.patcher.patch.SupportedAbi
 import app.morphe.patcher.patch.compareVersions
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.shareIn
+import kotlinx.coroutines.flow.stateIn
 
 /**
  * An [AppTarget] annotated with the bundle it originates from.
@@ -207,11 +208,14 @@ class AppVersionCatalog(
     scope: AppCoroutineScope
 ) {
     /**
+     * [compatibleVersions] as it stands, null until the sources are read, see
+     * [PatchBundleRepository.snapshot]. For a reader that needs it at hand, which can tell from
+     * the same value whether there is anything to read yet.
+     *
      * Walks every version of every patch, so it is built once in the background and shared by
      * all readers instead of being rebuilt by each of them, on whatever thread collects it.
-     * Null until the sources are read, see [PatchBundleRepository.snapshot].
      */
-    private val catalog = combine(
+    val loadedVersions: StateFlow<Map<String, List<BundledAppTarget>>?> = combine(
         patchBundleRepository.snapshot,
         prefs.bundleExperimentalVersionsEnabled.flow,
         sourceMuteRepository.mutedSources
@@ -231,7 +235,7 @@ class AppVersionCatalog(
             // Unlike the source list this drops the last one: extract promises that a listed
             // package has a version to offer, and one with none left is a state readers handle
             .filterValues { it.isNotEmpty() }
-    }.shareIn(scope, SharingStarted.Eagerly, replay = 1)
+    }.stateIn(scope, SharingStarted.Eagerly, null)
 
     /**
      * Every version each package can be patched at, grouped by source, newest first. This is the
@@ -241,10 +245,10 @@ class AppVersionCatalog(
      * Empty while the sources are being read. A reader that acts on it once rather than
      * following it asks [loadedCompatibleVersions] instead.
      */
-    val compatibleVersions: Flow<Map<String, List<BundledAppTarget>>> = catalog.map { it.orEmpty() }
+    val compatibleVersions: Flow<Map<String, List<BundledAppTarget>>> = loadedVersions.map { it.orEmpty() }
 
     /** [compatibleVersions] once the sources have been read. */
-    suspend fun loadedCompatibleVersions() = catalog.filterNotNull().first()
+    suspend fun loadedCompatibleVersions() = loadedVersions.filterNotNull().first()
 
     private fun extract(
         bundleInfo: Map<Int, PatchBundleInfo>,

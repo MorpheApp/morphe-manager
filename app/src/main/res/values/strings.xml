@@ -70,6 +70,7 @@
     <string name="home_update_success">Update sources complete</string>
     <string name="home_update_success_subtitle">Your sources are up to date</string>
     <string name="home_sources_are_loading">Sources are loading, please wait…</string>
+    <string name="home_sources_no_patches">None of the enabled sources has patches</string>
     <string name="home_search_apps">Search apps</string>
     <string name="list_options_title">Sort and filter</string>
     <string name="list_options_state_description">Sorted by %1$s, filtered by %2$s</string>

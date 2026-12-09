@@ -129,19 +129,17 @@ class HomeViewModel(
     // Loading state for installed apps
     var installedAppsLoading by mutableStateOf(true)
 
-    // Bundle data - reactive StateFlows derived directly from enabledBundlesInfoFlow
-    private val compatibleVersionsFlow: StateFlow<Map<String, List<BundledAppTarget>>> =
-        versionCatalog.compatibleVersions
-            .stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
+    // Read by the patch flow and the check that lets it start, so the two never disagree
+    private val loadedVersions = versionCatalog.loadedVersions
 
     // Convenience accessor - reads the current value synchronously for non-reactive call sites
-    val compatibleVersions: Map<String, List<BundledAppTarget>> get() = compatibleVersionsFlow.value
+    val compatibleVersions: Map<String, List<BundledAppTarget>> get() = loadedVersions.value.orEmpty()
 
     /**
      * Sets up a patching run for one app, and the dialogs it goes through. Given the scope of this
      * screen to run in and the version data the app list reads too, the rest comes from Koin.
      */
-    val patchFlow: PatchFlow = get { parametersOf(viewModelScope, compatibleVersionsFlow) }
+    val patchFlow: PatchFlow = get { parametersOf(viewModelScope, loadedVersions) }
 
     init {
         observeManagerUpdate()
@@ -427,10 +425,18 @@ class HomeViewModel(
         }
     }
 
-    /** Whether the sources hold any patches yet, saying that they are loading while they do not. */
+    /**
+     * Whether a patch flow has versions and patches to work with, saying what stands in the way
+     * where it does not. Asked of the versions the flow reads, so it never starts between the
+     * sources being read and the versions being worked out from them.
+     */
     private fun sourcesLoaded(): Boolean {
-        if (availablePatches.value > 0) return true
-        messages.show(R.string.home_sources_are_loading)
+        val reason = when {
+            loadedVersions.value == null -> R.string.home_sources_are_loading
+            patchBundleRepository.snapshot.value?.patchCount == 0 -> R.string.home_sources_no_patches
+            else -> return true
+        }
+        messages.show(reason)
         return false
     }
 
