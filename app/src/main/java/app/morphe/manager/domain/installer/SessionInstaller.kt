@@ -15,6 +15,8 @@ import android.content.IntentFilter
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.Process
 import android.util.Log
 import app.morphe.manager.ManagerApplication
@@ -26,6 +28,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -64,6 +69,14 @@ class SessionInstaller(private val app: Application) {
     /** Set once the platform has refused a silent session, so the next install stops asking. */
     @Volatile
     private var silentUpdatesRefused = false
+
+    private val pendingConfirmation = MutableStateFlow<PendingConfirmation?>(null)
+
+    /**
+     * Whether an install waits on the system dialog. Some systems close that dialog, or never
+     * show it, without reporting back, so the user can [reopenConfirmation] or [cancelConfirmation].
+     */
+    val awaitingConfirmation: Flow<Boolean> = pendingConfirmation.map { it != null }
 
     /**
      * Installs an APK using the PackageInstaller session API.
@@ -155,6 +168,18 @@ class SessionInstaller(private val app: Application) {
             throw e
         }
 
+        // The session turns active again once the user accepts its dialog, which ends the wait on it
+        val acceptance = object : PackageInstaller.SessionCallback() {
+            override fun onActiveChanged(id: Int, active: Boolean) {
+                if (id == sessionId && active) pendingConfirmation.value = null
+            }
+            override fun onCreated(id: Int) = Unit
+            override fun onBadgingChanged(id: Int) = Unit
+            override fun onProgressChanged(id: Int, progress: Float) = Unit
+            override fun onFinished(id: Int, success: Boolean) = Unit
+        }
+        installer.registerSessionCallback(acceptance, Handler(Looper.getMainLooper()))
+
         // Some systems end a session without its status broadcast, which would leave the install
         // waiting for good. Once the session is gone, the caller checks what was installed instead
         return coroutineScope {
@@ -167,6 +192,15 @@ class SessionInstaller(private val app: Application) {
             try {
                 suspendCancellableCoroutine { cont ->
                     var registered: BroadcastReceiver? = null
+
+                    // Ends the wait without the status broadcast, which a closed dialog may never send
+                    fun abort(error: Throwable) {
+                        if (!cont.isActive) return
+                        registered?.let { runCatching { app.unregisterReceiver(it) } }
+                        runCatching { installer.abandonSession(sessionId) }
+                        cont.resumeWithException(error)
+                    }
+
                     try {
                         installer.openSession(sessionId).use { session ->
                             val pi = statusPendingIntent(ACTION_INSTALL_STATUS, EXTRA_SESSION_ID, sessionId)
@@ -188,7 +222,15 @@ class SessionInstaller(private val app: Application) {
                                             // The session may be killed by a system component after this
                                             // broadcast, so the receiver is kept alive intentionally.
                                             userActionShown = true
-                                            launchUserConfirmation(intent)
+                                            try {
+                                                val confirmIntent = confirmationIntentOf(intent)
+                                                pendingConfirmation.value = PendingConfirmation(confirmIntent, ::abort)
+                                                showConfirmation(confirmIntent)
+                                            } catch (e: Exception) {
+                                                // Left waiting, the install would spin on a dialog nobody sees
+                                                Log.e(TAG, "Session $sessionId confirmation could not be shown", e)
+                                                abort(SessionDeadException(e.message))
+                                            }
                                         }
 
                                         PackageInstaller.STATUS_FAILURE_ABORTED -> {
@@ -239,6 +281,8 @@ class SessionInstaller(private val app: Application) {
                 }
             } finally {
                 watchdog.cancel()
+                installer.unregisterSessionCallback(acceptance)
+                pendingConfirmation.value = null
             }
         }
     }
@@ -414,7 +458,12 @@ class SessionInstaller(private val app: Application) {
                         cont.resume(Unit)
                     }
 
-                    PackageInstaller.STATUS_PENDING_USER_ACTION -> launchUserConfirmation(intent)
+                    PackageInstaller.STATUS_PENDING_USER_ACTION -> try {
+                        showConfirmation(confirmationIntentOf(intent))
+                    } catch (e: Exception) {
+                        runCatching { app.unregisterReceiver(this) }
+                        cont.resumeWithException(e)
+                    }
 
                     PackageInstaller.STATUS_FAILURE_ABORTED -> {
                         runCatching { app.unregisterReceiver(this) }
@@ -540,8 +589,24 @@ class SessionInstaller(private val app: Application) {
         )
     }
 
-    /** Shows the system dialog carried by a [PackageInstaller.STATUS_PENDING_USER_ACTION] broadcast. */
-    private fun launchUserConfirmation(statusIntent: Intent) {
+    /** Brings back the system dialog an install waits on, see [awaitingConfirmation]. */
+    fun reopenConfirmation() {
+        val pending = pendingConfirmation.value ?: return
+        try {
+            app.startActivity(pending.intent)
+        } catch (e: Exception) {
+            Log.e(TAG, "Confirmation could not be reopened", e)
+            pending.abort(SessionDeadException(e.message))
+        }
+    }
+
+    /** Gives up on the install waiting on the system dialog, as dismissing that dialog would. */
+    fun cancelConfirmation() {
+        pendingConfirmation.value?.abort(InstallCancelledException())
+    }
+
+    /** The system dialog carried by a [PackageInstaller.STATUS_PENDING_USER_ACTION] broadcast. */
+    private fun confirmationIntentOf(statusIntent: Intent): Intent {
         @Suppress("DEPRECATION", "UnsafeIntentLaunch")
         val confirmIntent = if (Build.VERSION.SDK_INT >= 33) {
             statusIntent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)
@@ -550,8 +615,12 @@ class SessionInstaller(private val app: Application) {
         }
         // Safe to launch: intent originates from the system PackageInstaller.
         @Suppress("UnsafeIntentLaunch")
-        confirmIntent?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) ?: return
+        return checkNotNull(confirmIntent) { "The status broadcast carries no confirmation dialog" }
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
 
+    /** Shows [confirmIntent], the dialog a session or an uninstall waits on. */
+    private fun showConfirmation(confirmIntent: Intent) {
         // Android drops an activity started from the background, which is where an install that
         // began on its own usually ends up, so the dialog is handed over as a notification
         if (ManagerApplication.isInForeground) {
@@ -622,6 +691,9 @@ internal fun allowsSilentUpdate(
     return updateOwnerPackageName?.let { it == selfPackageName }
         ?: (installerPackageName == selfPackageName)
 }
+
+/** The dialog an install waits on, and how to end that wait when the dialog cannot be shown. */
+private class PendingConfirmation(val intent: Intent, val abort: (Throwable) -> Unit)
 
 sealed class InstallResult {
     data object Success : InstallResult()

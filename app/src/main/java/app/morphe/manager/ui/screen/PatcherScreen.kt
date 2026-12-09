@@ -466,7 +466,9 @@ private fun PatcherScreenContent(
                                     if (errorInfo == null) errorInfo = patcherViewModel.buildErrorInfo()
                                     shownFailure = PatcherFailure.INSTALL
                                 }
-                            }
+                            },
+                            onReopenInstaller = installViewModel::reopenInstaller,
+                            onCancelInstall = installViewModel::cancelAwaitingInstall
                         ),
                         excludedPatches = excludedPatches,
                         warningCount = runReport?.warnings?.size,

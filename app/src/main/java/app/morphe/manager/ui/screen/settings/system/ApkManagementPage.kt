@@ -10,6 +10,7 @@ import android.net.Uri
 import android.view.HapticFeedbackConstants
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
@@ -246,6 +247,7 @@ private fun DialogHostScope.SavedApksContent(
             onExportZip = viewModel::exportZip
         ),
         items = items,
+        installing = installViewModel.installQueue.overlayShowing,
         onDismiss = onDismiss
     )
 
@@ -265,11 +267,16 @@ private fun DialogHostScope.SavedApksContent(
     }
 }
 
+/**
+ * @param installing Whether the install queue's overlay is up. The footer stands above it, so it
+ *   steps aside rather than show through or take taps meant for the overlay.
+ */
 @Composable
 private fun DialogHostScope.ApkManagementDialogContent(
     meta: ApkListMeta,
     actions: ApkListActions,
     items: List<ApkItemData>,
+    installing: Boolean,
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
@@ -384,13 +391,19 @@ private fun DialogHostScope.ApkManagementDialogContent(
             }
         },
         footer = {
-            // Held like the dismiss gesture, so closing never cuts a ZIP export short
-            AppDialogOutlinedButton(
-                text = stringResource(R.string.close),
-                onClick = { if (!isExporting) onDismiss() },
-                modifier = Modifier.fillMaxWidth(),
-                enabled = !isExporting
-            )
+            AnimatedVisibility(
+                visible = !installing,
+                enter = Animations.fadeIn,
+                exit = Animations.fadeOut
+            ) {
+                // Held like the dismiss gesture, so closing never cuts a ZIP export short
+                AppDialogOutlinedButton(
+                    text = stringResource(R.string.close),
+                    onClick = { if (!isExporting) onDismiss() },
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !isExporting
+                )
+            }
         },
         bottomBar = if (isMultiSelectMode) {
             {

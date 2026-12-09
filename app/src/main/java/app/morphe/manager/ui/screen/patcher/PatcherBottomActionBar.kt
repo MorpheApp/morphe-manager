@@ -59,7 +59,8 @@ fun PatcherBottomActionBar(
     // Actions, needed only for the buttons shown
     onCancelClick: () -> Unit = {},
     onHomeClick: () -> Unit = {},
-    onGamesClick: (() -> Unit)? = null
+    onGamesClick: (() -> Unit)? = null,
+    onReopenInstallerClick: (() -> Unit)? = null
 ) {
     val reduceMotion = rememberAccessibilityEnabled()
 
@@ -73,8 +74,9 @@ fun PatcherBottomActionBar(
     val cancelLabel = if (showCancelButton) stringResource(android.R.string.cancel) else ""
     val homeLabel = if (showHomeButton) stringResource(R.string.home) else ""
     val gamesLabel = if (onGamesClick != null) stringResource(R.string.mini_games_short) else ""
-    val labels = remember(cancelLabel, homeLabel, gamesLabel) {
-        listOf(cancelLabel, homeLabel, gamesLabel).filter { it.isNotEmpty() }
+    val reopenLabel = if (onReopenInstallerClick != null) stringResource(R.string.installer_reopen) else ""
+    val labels = remember(cancelLabel, homeLabel, gamesLabel, reopenLabel) {
+        listOf(cancelLabel, homeLabel, gamesLabel, reopenLabel).filter { it.isNotEmpty() }
     }
 
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
@@ -131,6 +133,17 @@ fun PatcherBottomActionBar(
                     text = gamesLabel,
                     showLabel = showLabels,
                     animateEntry = animateEntry
+                )
+            }
+
+            if (onReopenInstallerClick != null) {
+                BarButton(
+                    onClick = onReopenInstallerClick,
+                    icon = MaterialSymbols.Rounded.Install_mobile,
+                    text = reopenLabel,
+                    showLabel = showLabels,
+                    animateEntry = animateEntry,
+                    tone = BottomActionTone.Accent
                 )
             }
         }

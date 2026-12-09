@@ -686,6 +686,7 @@ For the best results, this app recommends patching a &lt;b&gt;full APK&lt;/b&gt;
     <string name="patcher_logs_lost">Log output is not kept across app restarts</string>
     <string name="patcher_long_step_warning">This step may take a while. Please wait…</string>
     <string name="patcher_installing_subtitle">Almost ready to rock! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Waiting for the system installer</string>
     <string name="patcher_success_title">All done! 🎉</string>
     <string name="patcher_success_subtitle">Your app is patched and installed!</string>
     <string name="patcher_mounted_subtitle">Your app is patched and mounted!</string>
@@ -1206,6 +1207,7 @@ The image dimensions must be as follows:
     <string name="installer_hint_conflict_permissions_unremovable">These apps share permissions with this app and are signed differently: %s. Some can\'t be uninstalled from here, so patch this app under a package name of its own</string>
     <string name="installer_confirm_notification_title">Confirm the installation</string>
     <string name="installer_confirm_notification_text">Tap to finish installing the patched app</string>
+    <string name="installer_reopen">Open installer</string>
     <string name="installer_external_launched">Opening %s…</string>
     <string name="installer_external_timeout">%s did not confirm the installation. Check the other app and try again</string>
     <string name="installer_external_success">%s reported a successful installation</string>

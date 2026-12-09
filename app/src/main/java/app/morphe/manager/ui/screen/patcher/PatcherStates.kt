@@ -104,17 +104,22 @@ private val PatchingFailedStatus = ResultStatus(
     subtitle = R.string.patcher_failed_title
 )
 
-/** Where the install of a patched app stands, as the result screen tells it. */
+/**
+ * Where the install of a patched app stands, as the result screen tells it.
+ *
+ * @param awaitingConfirmation See [awaitsHiddenConfirmation].
+ */
 private fun installStatus(
     installState: InstallState,
     installedPackageName: String?,
-    usingMountInstall: Boolean
+    usingMountInstall: Boolean,
+    awaitingConfirmation: Boolean
 ): ResultStatus = when {
     installState is InstallState.Installing -> ResultStatus(
         tone = SemanticTone.Neutral,
         icon = if (usingMountInstall) MaterialSymbols.Rounded.Link else MaterialSymbols.Rounded.Install_mobile,
         label = if (usingMountInstall) R.string.mounting_ellipsis else R.string.installing_ellipsis,
-        subtitle = R.string.patcher_installing_subtitle
+        subtitle = if (awaitingConfirmation) R.string.patcher_awaiting_installer_subtitle else R.string.patcher_installing_subtitle
     )
     installedPackageName != null || installState is InstallState.Installed -> ResultStatus(
         tone = SemanticTone.Success,
@@ -201,7 +206,9 @@ class InstallResultActions(
     val onUninstall: (packageName: String) -> Unit,
     val onIgnoreSignatureMismatch: () -> Unit,
     val onOpen: () -> Unit,
-    val onShowInstallError: () -> Unit
+    val onShowInstallError: () -> Unit,
+    val onReopenInstaller: () -> Unit,
+    val onCancelInstall: () -> Unit
 )
 
 /**
@@ -231,7 +238,9 @@ fun PatchingSuccess(
     isSaving: Boolean,
     onGamesClick: (() -> Unit)? = null
 ) {
-    val status = installStatus(installState, installedPackageName, usingMountInstall)
+    // An install left waiting on a system dialog says so, and takes the bar until it is answered
+    val awaitingConfirmation = installState.awaitsHiddenConfirmation()
+    val status = installStatus(installState, installedPackageName, usingMountInstall, awaitingConfirmation)
 
     ResultScreen(
         status = status,
@@ -289,9 +298,12 @@ fun PatchingSuccess(
         bottomBar = { horizontalPadding ->
             PatcherBottomActionBar(
                 horizontalPadding = horizontalPadding,
-                showCancelButton = false,
+                showCancelButton = awaitingConfirmation,
+                showHomeButton = !awaitingConfirmation,
+                onCancelClick = installActions.onCancelInstall,
                 onHomeClick = onHomeClick,
-                onGamesClick = onGamesClick
+                onGamesClick = onGamesClick.takeUnless { awaitingConfirmation },
+                onReopenInstallerClick = installActions.onReopenInstaller.takeIf { awaitingConfirmation }
             )
         }
     )

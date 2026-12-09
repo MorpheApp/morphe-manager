@@ -73,8 +73,15 @@ class InstallViewModel(
         /** Ready to install - shows Install button. */
         data object Ready : InstallState()
 
-        /** Currently installing - shows progress indicator, named by [stage] for a mount install. */
-        data class Installing(val stage: MountStage? = null) : InstallState()
+        /**
+         * Currently installing - shows progress indicator, named by [stage] for a mount install.
+         * [awaitingConfirmation] while the system dialog waits on the user, see
+         * [SessionInstaller.awaitingConfirmation].
+         */
+        data class Installing(
+            val stage: MountStage? = null,
+            val awaitingConfirmation: Boolean = false
+        ) : InstallState()
 
         /** Successfully installed - shows Open button. */
         data class Installed(val packageName: String) : InstallState()
@@ -253,6 +260,12 @@ class InstallViewModel(
         val hold = foregroundWork.hold(OngoingContent(app.getText(title)))
         return launchDetached { hold.use { block() } }
     }
+
+    /** Brings back the system dialog an [InstallState.Installing.awaitingConfirmation] install waits on. */
+    fun reopenInstaller() = sessionInstaller.reopenConfirmation()
+
+    /** Gives up on an [InstallState.Installing.awaitingConfirmation] install, as dismissing its dialog would. */
+    fun cancelAwaitingInstall() = sessionInstaller.cancelConfirmation()
 
     /**
      * Start installation process using user's preferred installer or prompt for selection.
@@ -473,7 +486,14 @@ class InstallViewModel(
         unmountIfMounted(targetPackageName)
 
         val result = try {
-            sessionInstaller.installInternal(outputFile)
+            coroutineScope {
+                val confirmation = launch {
+                    sessionInstaller.awaitingConfirmation.collect {
+                        installState = InstallState.Installing(awaitingConfirmation = it)
+                    }
+                }
+                sessionInstaller.installInternal(outputFile).also { confirmation.cancel() }
+            }
         } catch (_: InstallCancelledException) {
             if (confirmInstallCompleted(outputFile, targetPackageName)) {
                 Log.w(TAG, "Install callback reported cancelled but APK SHA-256 verification succeeded for $targetPackageName")

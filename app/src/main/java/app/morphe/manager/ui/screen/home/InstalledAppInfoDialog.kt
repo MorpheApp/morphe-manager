@@ -600,21 +600,26 @@ fun DialogHostScope.InstalledAppInfoDialog(
             }
         },
         footer = {
-            // A page's own actions, and the way back to the information, take the place of Close
+            val awaitingConfirmation = installViewModel.installState.awaitsHiddenConfirmation()
+            // A page's own actions, and the way back to the information, take the place of Close.
+            // An install left waiting on a system dialog takes it on any page
             AnimatedContent(
-                targetState = subpage,
-                contentKey = { it?.page },
+                targetState = subpage to awaitingConfirmation,
+                contentKey = { (shown, awaiting) -> shown?.page to awaiting },
                 transitionSpec = Animations.fadeCrossfade(),
                 label = "installedAppInfoFooter"
-            ) { shown ->
-                if (shown == null) {
-                    AppDialogOutlinedButton(
+            ) { (shown, awaiting) ->
+                when {
+                    awaiting -> InstallConfirmationActions(
+                        onReopen = installViewModel::reopenInstaller,
+                        onCancel = installViewModel::cancelAwaitingInstall
+                    )
+                    shown == null -> AppDialogOutlinedButton(
                         text = stringResource(R.string.close),
                         onClick = onDismiss,
                         modifier = Modifier.fillMaxWidth()
                     )
-                } else {
-                    DetailsFooter(
+                    else -> DetailsFooter(
                         dismissText = stringResource(R.string.back),
                         onDismiss = { page = InfoPage.Main },
                         actions = shown.actions
