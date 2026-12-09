@@ -189,7 +189,7 @@ class SourceAppsViewModel(
 
     /** The enabled sources with anything for [apps], and how far each is offered to them. */
     fun appSources(apps: Set<String>): Flow<AppSourcesState> = combine(
-        patchBundleRepository.bundleInfoFlow,
+        patchBundleRepository.enabledBundlesInfoFlow,
         patchBundleRepository.sources,
         sourceMuteRepository.mutedSources
     ) { bundleInfo, sources, keptFrom ->

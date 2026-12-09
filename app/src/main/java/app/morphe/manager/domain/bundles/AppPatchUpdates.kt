@@ -85,7 +85,9 @@ class AppPatchUpdateChecker(
      */
     suspend fun check(installedApps: List<InstalledApp>): Map<String, List<AppPatchUpdate>> =
         withContext(Dispatchers.IO) {
-            val sources = patchBundleRepository.sources.first()
+            // The sources as read, so a check made while they load does not find anything waiting
+            val snapshot = patchBundleRepository.awaitSnapshot()
+            val sources = snapshot.sources
             if (sources.isEmpty()) return@withContext emptyMap()
 
             val currentVersionByUid: Map<Int, String?> = sources.associate { it.uid to it.version }
@@ -106,15 +108,14 @@ class AppPatchUpdateChecker(
                 .filter { runCatching { it.fetchChangelogEntries() }.isSuccess }
                 .associateBy { it.uid }
 
-            val bundlesInfo = patchBundleRepository.allBundlesInfoFlow.first()
+            val bundlesInfo = snapshot.info
             val soleApps = soleAppByUid(bundlesInfo)
-            val appMetadata = patchBundleRepository.allAppMetadata.value
 
             val updates = mutableMapOf<String, List<AppPatchUpdate>>()
 
             installedApps.forEach { app ->
                 val storedVersions = storedVersionsByApp.getValue(app)
-                val appNames = changelogNames(app.originalPackageName)
+                val appNames = changelogNames(app.originalPackageName, snapshot.appMetadata)
 
                 // Every bundle used for this app that has been updated
                 val appUpdates = storedVersions.mapNotNull { (bundleUid, storedVersion) ->
@@ -134,7 +135,7 @@ class AppPatchUpdateChecker(
                             ChangelogParser.hasChangesFor(
                                 entries = it,
                                 installedVersion = storedVersion,
-                                subject = scopedSubject(app, bundleUid, appNames, bundlesInfo, appMetadata),
+                                subject = scopedSubject(app, bundleUid, appNames, bundlesInfo, snapshot.allAppMetadata),
                             )
                         }
                     }
@@ -211,9 +212,11 @@ class AppPatchUpdateChecker(
      * canonical English name ("Chess.com"), and also tolerates author drift when
      * the bundle displayName and the changelog scope diverge slightly.
      */
-    fun changelogNames(packageName: String): Set<String> {
+    fun changelogNames(packageName: String) = changelogNames(packageName, patchBundleRepository.appMetadata.value)
+
+    private fun changelogNames(packageName: String, appMetadata: Map<String, BundleAppMetadata>): Set<String> {
         val names = mutableSetOf<String>()
-        patchBundleRepository.appMetadata.value[packageName]?.displayName?.let { names += it }
+        appMetadata[packageName]?.displayName?.let { names += it }
         pm.getPackageInfo(packageName)?.let { with(pm) { it.label() } }?.let { names += it }
         return names
     }

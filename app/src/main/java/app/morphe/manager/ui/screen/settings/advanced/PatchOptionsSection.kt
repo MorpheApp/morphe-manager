@@ -51,7 +51,7 @@ fun PatchOptionsSection(
     // Track bundle update progress to show loading state
     val isBundleUpdating by homeViewModel.patchBundleRepository.isUpdatingBundles.collectAsStateWithLifecycle()
 
-    val bundleInfo by homeViewModel.patchBundleRepository.bundleInfoFlow
+    val bundleInfo by homeViewModel.patchBundleRepository.enabledBundlesInfoFlow
         .collectAsStateWithLifecycle(emptyMap())
 
     // Refresh only once when bundle info first becomes available.

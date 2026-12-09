@@ -113,8 +113,9 @@ class BatchPlanResolver(
 ) {
     /** Resolves every package in parallel and returns the items in the requested order. */
     suspend fun resolve(targets: List<BatchTarget>): List<BatchPatchItem> = coroutineScope {
-        // Read once for the whole plan rather than once per app
-        val compatible = versionCatalog.compatibleVersions.first()
+        // Read once for the whole plan rather than once per app. A plan asked for on a cold start
+        // waits for the sources here, or every app would come out with no patches
+        val compatible = versionCatalog.loadedCompatibleVersions()
         targets
             .map { target ->
                 async {
@@ -209,7 +210,7 @@ class BatchPlanResolver(
             source = source,
             useMount = mount,
             compatibleVersions = compatibleVersions
-                ?: versionCatalog.compatibleVersions.first()[packageName].orEmpty(),
+                ?: versionCatalog.loadedCompatibleVersions()[packageName].orEmpty(),
             forceIncompatible = allowIncompatible,
             chosenBundleUid = chosenBundleUid
         )
@@ -228,7 +229,7 @@ class BatchPlanResolver(
     suspend fun findOutdatedTargets(): List<BatchTarget> = withContext(Dispatchers.IO) {
         // Scoped to the sources planning will actually use. A disabled or blocked source moving
         // on is not a reason to re-patch, and the plan would only report No patches anyway
-        val enabledUids = patchBundleRepository.enabledBundlesInfoFlow.first().keys
+        val enabledUids = patchBundleRepository.awaitSnapshot().enabledInfo.keys
         if (enabledUids.isEmpty()) return@withContext emptyList()
 
         val installedApps = installedAppRepository.getAll().first()
@@ -572,9 +573,9 @@ class BatchPlanResolver(
         )
     }
 
-    private fun AttachedApk.signatureCheckFor(packageName: String) = apkSignatureCheck(
+    private suspend fun AttachedApk.signatureCheckFor(packageName: String) = apkSignatureCheck(
         sdkInt = Build.VERSION.SDK_INT,
-        declared = patchBundleRepository.appMetadata.value[packageName]?.signatures
+        declared = patchBundleRepository.awaitSnapshot().appMetadata[packageName]?.signatures
     ) { signatureHashes }
 
     /**

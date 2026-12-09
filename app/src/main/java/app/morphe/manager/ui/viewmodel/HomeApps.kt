@@ -179,7 +179,7 @@ class HomeApps(
      * by the search, which offers to bring one back where it would otherwise find nothing.
      */
     val leftOutApps: StateFlow<List<LeftOutApp>> = combine(
-        patchBundleRepository.bundleInfoFlow,
+        patchBundleRepository.enabledBundlesInfoFlow,
         patchBundleRepository.sources,
         sourceMuteRepository.mutedSources,
         installedAppRepository.getAll(),

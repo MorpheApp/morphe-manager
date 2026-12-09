@@ -812,7 +812,7 @@ class BatchPatchCoordinator(
             // nothing from has its stale selection cleared rather than left behind. A chosen
             // source turned every other one down, which the next plan would otherwise merge back
             scope = if (item.chosenBundleUid != null) {
-                patchBundleRepository.enabledBundlesInfoFlow.first().keys
+                patchBundleRepository.awaitSnapshot().enabledInfo.keys
             } else {
                 item.bundles.mapTo(mutableSetOf()) { it.uid }.ifEmpty { item.selection.keys }
             },

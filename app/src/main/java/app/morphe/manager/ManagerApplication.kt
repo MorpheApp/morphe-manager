@@ -373,7 +373,7 @@ class ManagerApplication : Application() {
         // Suspends until sources are ready, then loads them all in parallel, a fallback only for
         // a source whose own picture does not load
         scope.launch(Dispatchers.IO) {
-            patchBundleRepository.sources.first { it.isNotEmpty() }.forEach { bundle ->
+            patchBundleRepository.awaitSnapshot().sources.forEach { bundle ->
                 launch {
                     val avatarUrls = bundle.avatarUrls
                     loadAvatar(avatarUrls.primary, avatarUrls.fallback)

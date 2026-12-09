@@ -284,7 +284,7 @@ class BatchPatcherViewModel(
                     sourcePick = SourcePick(
                         item = item,
                         choices = choices,
-                        versions = versionCatalog.compatibleVersions.first()[item.packageName].orEmpty()
+                        versions = versionCatalog.loadedCompatibleVersions()[item.packageName].orEmpty()
                     )
                     return@launch
                 }
@@ -299,7 +299,7 @@ class BatchPatcherViewModel(
      * being the stock one, so the screen says it is busy meanwhile.
      */
     private suspend fun showApkChoice(item: BatchPatchItem, bundleUid: Int?) = whileProcessingApk {
-        val allCompatible = versionCatalog.compatibleVersions.first()[item.packageName].orEmpty()
+        val allCompatible = versionCatalog.loadedCompatibleVersions()[item.packageName].orEmpty()
         val compatible = allCompatible.filter { it.bundleUid == bundleUid }.ifEmpty { allCompatible }
         val recommended = compatible.recommendedEntry()
         val expertMode = prefs.useExpertMode.get()

@@ -377,7 +377,7 @@ class PatcherViewModel(
     }
 
     private suspend fun collectSelectedBundleMetadata(): List<PatchSourceRef> {
-        val globalBundles = patchBundleRepository.bundleInfoFlow.first()
+        val globalBundles = patchBundleRepository.enabledBundlesInfoFlow.first()
         val scopedBundles = scopedBundles()
         val sanitizedSelection = sanitizeSelection(appliedSelection, scopedBundles)
         val displayNames = patchBundleRepository.sources.first().associate { it.uid to it.displayTitle }
@@ -673,7 +673,7 @@ class PatcherViewModel(
         // Check that all selected bundles are compatible with the patcher bundled in this
         // version of the manager. If a bundle requires a newer patcher, block and show a dialog
         // asking the user to update the manager app
-        val globalBundlesForCheck = patchBundleRepository.bundleInfoFlow.first()
+        val globalBundlesForCheck = patchBundleRepository.enabledBundlesInfoFlow.first()
         appliedSelection.keys.forEach { uid ->
             val bundle = globalBundlesForCheck[uid] ?: return@forEach
             if (bundle.requiresNewerPatcher) {

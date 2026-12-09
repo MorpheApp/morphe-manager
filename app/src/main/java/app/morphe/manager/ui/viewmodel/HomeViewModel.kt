@@ -129,7 +129,7 @@ class HomeViewModel(
     // Loading state for installed apps
     var installedAppsLoading by mutableStateOf(true)
 
-    // Bundle data - reactive StateFlows derived directly from bundleInfoFlow
+    // Bundle data - reactive StateFlows derived directly from enabledBundlesInfoFlow
     private val compatibleVersionsFlow: StateFlow<Map<String, List<BundledAppTarget>>> =
         versionCatalog.compatibleVersions
             .stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
