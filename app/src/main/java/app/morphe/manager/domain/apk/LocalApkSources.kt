@@ -453,9 +453,13 @@ class LocalApkSources(
      */
     private fun installerMatchesRecord(installType: InstallType, installer: String?): Boolean =
         when (installType) {
-            InstallType.PLAY_STORE,
             InstallType.ROOT_PLAY_STORE,
             InstallType.SHIZUKU_PLAY_STORE -> installer == PLAY_STORE_INSTALLER_PACKAGE
+
+            // The system installer drops a Play Store attribution asked for without privileges on
+            // current Android, leaving the attribution of a plain system install
+            InstallType.PLAY_STORE -> installer == PLAY_STORE_INSTALLER_PACKAGE ||
+                    installerMatchesRecord(InstallType.DEFAULT, installer)
 
             // A mounted stock app and a user-picked installer can carry any attribution
             InstallType.MOUNT, InstallType.CUSTOM -> true
