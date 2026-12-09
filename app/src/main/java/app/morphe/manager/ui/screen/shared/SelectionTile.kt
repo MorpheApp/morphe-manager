@@ -5,7 +5,6 @@
 
 package app.morphe.manager.ui.screen.shared
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CornerBasedShape
@@ -66,7 +65,7 @@ fun SelectionTile(
         contentColor = GlassButtonDefaults.contentColor(selected)
             .readableOn(containerColor, MaterialTheme.colorScheme.surface),
         // The thicker edge is what marks the picked tile, so only the resting one follows the setting
-        border = if (selected) BorderStroke(2.dp, borderColor) else CardBorder.of(borderColor),
+        border = if (selected) CardBorder.state(borderColor, width = 2.dp) else CardBorder.of(borderColor),
         onClick = onClick,
         enabled = enabled,
         interactionSource = source
