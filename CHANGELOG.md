@@ -1,3 +1,13 @@
+## [2.11.0-dev.11](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.10...v2.11.0-dev.11) (2026-12-09)
+
+### Bug Fixes
+
+* Measure the newer version in batch patching by the sources patches come from ([9965641](https://github.com/MorpheApp/morphe-manager/commit/996564190a237d5031512ba5e089811001b4d6e8)), closes [#1619](https://github.com/MorpheApp/morphe-manager/issues/1619)
+* Resolve patched package names in external batch requests ([#1618](https://github.com/MorpheApp/morphe-manager/issues/1618)) ([2a24506](https://github.com/MorpheApp/morphe-manager/commit/2a24506c3c4e858d864596cf3acb7b054b0e5bf5))
+* Start patching once versions are ready and say when no source has patches ([620e9f3](https://github.com/MorpheApp/morphe-manager/commit/620e9f3692ed92357104b6ce9b2087dbf71e1d96))
+* Suggest and fetch the version of the sources an app is patched from ([e279961](https://github.com/MorpheApp/morphe-manager/commit/e279961aa5f22476c00acbb04444270400c58630))
+* Wait for patch sources to load before planning a batch ([3086e6a](https://github.com/MorpheApp/morphe-manager/commit/3086e6aa47e3a03fec0d71d20f5aaec6139ecf1d)), closes [#1617](https://github.com/MorpheApp/morphe-manager/issues/1617) [#1620](https://github.com/MorpheApp/morphe-manager/issues/1620)
+
 ## [2.11.0-dev.10](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.9...v2.11.0-dev.10) (2026-12-09)
 
 ### Features
