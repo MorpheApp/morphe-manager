@@ -701,8 +701,8 @@ fun BatchPatcherScreen(
                                 current.warned,
                                 current.warned.toString()
                             ),
-                            icon = MaterialSymbols.Rounded.Warning,
-                            tone = SemanticTone.Warning,
+                            icon = MaterialSymbols.Rounded.Info,
+                            tone = SemanticTone.Neutral,
                             density = NoticeDensity.Compact,
                             modifier = Modifier.animateItem()
                         )

@@ -81,7 +81,7 @@ fun DialogHostScope.PatchRunReportDialog(
                     trailing = {
                         StatusBadge(
                             text = report.warnings.size.toString(),
-                            tone = SemanticTone.Warning
+                            tone = SemanticTone.Neutral
                         )
                     }
                 ) {
