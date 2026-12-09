@@ -58,7 +58,6 @@ jobs:
       # Step 2: Compile Android app to check string resources
       - name: Compile Android app to check resources
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           _JAVA_OPTIONS: "-Djava.awt.headless=true"
         run: |
           chmod +x ./gradlew
@@ -67,7 +66,6 @@ jobs:
       # A placeholder a translator got wrong crashes the app in that language, so it stops the merge
       - name: Check translation placeholders
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           _JAVA_OPTIONS: "-Djava.awt.headless=true"
         run: ./gradlew :app:testDebugUnitTest --tests "app.morphe.manager.TranslationFormatTest"
 

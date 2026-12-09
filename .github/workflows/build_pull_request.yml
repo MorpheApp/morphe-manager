@@ -72,9 +72,6 @@ jobs:
 
       - name: Run unit tests
         env:
-          # Needed to resolve morphe-patcher from GitHub Packages, which rejects
-          # anonymous reads even for public packages
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           _JAVA_OPTIONS: "-Djava.awt.headless=true"
         run: |
           chmod +x ./gradlew
@@ -84,7 +81,6 @@ jobs:
       # checks of their own; this step is the only place lint gates a change
       - name: Run lint
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           _JAVA_OPTIONS: "-Djava.awt.headless=true"
         run: |
           chmod +x ./gradlew
@@ -92,7 +88,6 @@ jobs:
 
       - name: Build APK
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEYSTORE_ENTRY_ALIAS: ${{ secrets.KEYSTORE_ENTRY_ALIAS }}
           KEYSTORE_ENTRY_PASSWORD: ${{ secrets.KEYSTORE_ENTRY_PASSWORD }}

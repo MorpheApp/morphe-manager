@@ -24,7 +24,7 @@ ktor = "3.6.2"
 ktx = "1.19.1"
 libsu = "6.0.0"
 licensee = "1.14.1"
-morphe-patcher = "2.9.0-dev.8"
+morphe-patcher = "2.9.0-dev.9"
 navigation = "2.10.2"
 play-services-base = "18.11.1"
 preferences-datastore = "1.3.0"
@@ -80,7 +80,7 @@ room-compiler = { group = "androidx.room", name = "room-compiler", version.ref =
 
 # Patcher
 arsclib = { module = "com.github.MorpheApp:ARSCLib", version.ref = "arsclib" }
-morphe-patcher = { group = "app.morphe", name = "morphe-patcher", version.ref = "morphe-patcher" }
+morphe-patcher = { group = "io.github.morpheapp", name = "morphe-patcher", version.ref = "morphe-patcher" }
 
 # Koin
 koin-android = { group = "io.insert-koin", name = "koin-android", version.ref = "koin" }
