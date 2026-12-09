@@ -44,6 +44,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import java.io.File
 import kotlin.time.Duration.Companion.seconds
 
@@ -237,7 +238,6 @@ class InstallerManager(
     fun resolvePlanWithStatus(
         sourceFile: File,
         expectedPackage: String,
-        sourceLabel: String?,
         tokenOverride: Token? = null
     ): ResolvedPlan {
         val preferredToken = tokenOverride ?: getPreferredToken()
@@ -245,7 +245,7 @@ class InstallerManager(
 
         // If the preferred installer is available, use it
         if (preferredAvailability.available) {
-            val plan = createPlan(preferredToken, sourceFile, expectedPackage, sourceLabel)
+            val plan = createPlan(preferredToken, sourceFile, expectedPackage)
             if (plan != null) {
                 return ResolvedPlan(
                     plan = plan,
@@ -274,7 +274,7 @@ class InstallerManager(
         // For other installers, try fallback sequence
         val sequence = buildSequence()
         sequence.forEach { token ->
-            createPlan(token, sourceFile, expectedPackage, sourceLabel)?.let { plan ->
+            createPlan(token, sourceFile, expectedPackage)?.let { plan ->
                 return ResolvedPlan(
                     plan = plan,
                     preferredUnavailable = preferredToken != token,
@@ -293,10 +293,26 @@ class InstallerManager(
         )
     }
 
-    fun cleanup(plan: InstallPlan.External) {
-        runCatching {
-            app.revokeUriPermission(plan.uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    /**
+     * Hands [plan] to its installer app and waits for the package to show up installed. Other apps
+     * report nothing back, so the wait ends with the timeout of [awaitHandedOffInstall].
+     *
+     * @return whether the package was installed before the timeout.
+     */
+    suspend fun installExternal(plan: InstallPlan.External): Boolean {
+        val startedAt = System.currentTimeMillis()
+        try {
+            app.startActivity(plan.intent)
+            return awaitHandedOffInstall { installedSince(plan.expectedPackage, startedAt) }
+        } finally {
+            // Held until here, as the other app reads the APK for as long as it installs
+            runCatching { app.revokeUriPermission(plan.uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
         }
+    }
+
+    /** Whether [packageName] was installed or updated at [time] or later. */
+    private suspend fun installedSince(packageName: String, time: Long): Boolean = withContext(Dispatchers.IO) {
+        runCatching { packageManager.getPackageInfo(packageName, 0).lastUpdateTime >= time }.getOrDefault(false)
     }
 
     private fun readCustomInstallerTokens(): List<Token.Component> =
@@ -309,8 +325,7 @@ class InstallerManager(
     private fun createPlan(
         token: Token,
         sourceFile: File,
-        expectedPackage: String,
-        sourceLabel: String?
+        expectedPackage: String
     ): InstallPlan? {
         return when (token) {
             Token.Internal -> InstallPlan.Internal
@@ -345,11 +360,9 @@ class InstallerManager(
                 )
                 InstallPlan.External(
                     intent = intent,
-                    sharedFile = File(app.cacheDir, "${InstallerFileProvider.SHARE_DIR}/${sourceFile.name}"),
                     uri = uri,
                     expectedPackage = expectedPackage,
                     installerLabel = resolveLabel(token.componentName),
-                    sourceLabel = sourceLabel,
                     token = token
                 )
             }
@@ -590,11 +603,9 @@ class InstallerManager(
         data object ShizukuPlayStore : InstallPlan()
         data class External(
             val intent: Intent,
-            val sharedFile: File,
             val uri: Uri,
             val expectedPackage: String,
             val installerLabel: String,
-            val sourceLabel: String?,
             val token: Token
         ) : InstallPlan()
     }

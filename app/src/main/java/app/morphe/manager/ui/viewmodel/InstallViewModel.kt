@@ -6,7 +6,6 @@
 package app.morphe.manager.ui.viewmodel
 
 import android.app.Application
-import android.content.*
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.SystemClock
@@ -15,7 +14,6 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.morphe.manager.R
@@ -177,12 +175,6 @@ class InstallViewModel(
     var mountOperation: MountOperation? by mutableStateOf(null)
         private set
 
-    // For external installer monitoring
-    private var pendingExternalInstall: InstallerManager.InstallPlan.External? = null
-    private var externalInstallTimeoutJob: Job? = null
-    private var externalInstallBaseline: Pair<Long?, Long?>? = null
-    private var externalInstallStartTime: Long? = null
-
     // The install being started, which only reports Installing once its checks have run
     private var installStart: Job? = null
 
@@ -194,41 +186,6 @@ class InstallViewModel(
     // Track current installation type for proper persistence
     var currentInstallType: InstallType = InstallType.DEFAULT
         private set
-
-    private val packageReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context?, intent: Intent?) {
-            when (intent?.action) {
-                Intent.ACTION_PACKAGE_ADDED,
-                Intent.ACTION_PACKAGE_REPLACED -> {
-                    val pkg = intent.data?.schemeSpecificPart ?: return
-                    handleExternalInstallSuccess(pkg)
-                }
-            }
-        }
-    }
-
-    init {
-        ContextCompat.registerReceiver(
-            app,
-            packageReceiver,
-            IntentFilter().apply {
-                addAction(Intent.ACTION_PACKAGE_ADDED)
-                addAction(Intent.ACTION_PACKAGE_REPLACED)
-                addDataScheme("package")
-            },
-            ContextCompat.RECEIVER_NOT_EXPORTED
-        )
-    }
-
-    override fun onCleared() {
-        try {
-            app.unregisterReceiver(packageReceiver)
-        } catch (e: Exception) {
-            Log.e(TAG, "Failed to unregister receiver", e)
-        }
-        // A running monitor is left alone: it ends by itself, and revoking the external
-        // installer's access now would break the installation the user is still going through
-    }
 
     /**
      * Launches install work that must outlive the screen. The system keeps installing after the
@@ -268,7 +225,6 @@ class InstallViewModel(
     ) {
         // A second tap lands before the first one's checks report Installing
         if (installState is InstallState.Installing || installStart?.isActive == true) return
-        dropHandedOffInstall()
 
         // Store for potential retry
         pendingInstallFile = outputFile
@@ -331,7 +287,6 @@ class InstallViewModel(
                     installerManager.resolvePlanWithStatus(
                         outputFile,
                         targetPackageName,
-                        null,
                         tokenOverride = selectedInstallerToken
                     )
                 }
@@ -427,7 +382,7 @@ class InstallViewModel(
 
             is InstallerManager.InstallPlan.External -> {
                 Log.d(TAG, "Using external installer: ${plan.installerLabel}")
-                launchExternalInstaller(plan)
+                performExternalInstall(plan, onPersistApp)
             }
         }
     }
@@ -593,98 +548,18 @@ class InstallViewModel(
         }
     }
 
-    /**
-     * Launch external installer app.
-     */
-    private fun launchExternalInstaller(plan: InstallerManager.InstallPlan.External) {
-        pendingExternalInstall = plan
-        externalInstallStartTime = System.currentTimeMillis()
-
-        externalInstallBaseline = pm.getPackageInfo(plan.expectedPackage)?.let { info ->
-            pm.getVersionCode(info) to info.lastUpdateTime
-        }
-
-        try {
-            // Add FLAG_ACTIVITY_NEW_TASK since we're starting from Application context
-            plan.intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            app.startActivity(plan.intent)
-            messages.show(R.string.installer_external_launched, plan.installerLabel)
-        } catch (e: ActivityNotFoundException) {
-            installerManager.cleanup(plan)
-            pendingExternalInstall = null
-            handleInstallError(app.getString(R.string.install_app_fail, e.simpleMessage()))
+    /** Install through another installer app, which reports nothing back but the package it installs. */
+    private suspend fun performExternalInstall(
+        plan: InstallerManager.InstallPlan.External,
+        onPersistApp: suspend (String, InstallType) -> Boolean
+    ) {
+        messages.show(R.string.installer_external_launched, plan.installerLabel)
+        if (!installerManager.installExternal(plan)) {
+            handleInstallError(app.getString(R.string.installer_external_timeout, plan.installerLabel))
             return
         }
-
-        // A package broadcast may never report an install finished after this screen went away.
-        // A timeout leaves the install pending, so packageReceiver still records one the other app
-        // finishes late, until dropHandedOffInstall gives up on it
-        externalInstallTimeoutJob = launchDetached {
-            val isPending = { pendingExternalInstall == plan }
-            val installed = awaitHandedOffInstall { !isPending() || isUpdatedSinceBaseline(plan.expectedPackage) }
-            when {
-                !isPending() -> Unit
-                installed -> handleExternalInstallSuccess(plan.expectedPackage)
-                else -> handleInstallError(app.getString(R.string.installer_external_timeout, plan.installerLabel))
-            }
-        }
-    }
-
-    /**
-     * Gives up on an install handed to another app, before another attempt starts, so a result
-     * the earlier one reports late is not taken for the new one.
-     */
-    private fun dropHandedOffInstall() {
-        externalInstallTimeoutJob?.cancel()
-        pendingExternalInstall?.let(installerManager::cleanup)
-        pendingExternalInstall = null
-    }
-
-    /** Records an install that a package broadcast or a monitor saw finish. */
-    private fun persistInstall(packageName: String, installType: InstallType) {
-        val callback = pendingPersistCallback ?: return
-        launchDetached {
-            runCatching { callback(packageName, installType) }
-                .onFailure { Log.e(TAG, "Failed to persist app data", it) }
-        }
-    }
-
-    private suspend fun isUpdatedSinceBaseline(packageName: String): Boolean {
-        val info = withContext(Dispatchers.IO) { pm.getPackageInfo(packageName) } ?: return false
-        val baseline = externalInstallBaseline
-        val startTime = externalInstallStartTime ?: 0L
-
-        val vc = pm.getVersionCode(info)
-        val updated = info.lastUpdateTime
-
-        val baseVc = baseline?.first
-        val baseUpdated = baseline?.second
-
-        val versionChanged = baseVc != null && vc != baseVc
-        val timestampChanged = baseUpdated != null && updated > baseUpdated
-        val updatedSinceStart = startTime in 1..updated
-
-        return versionChanged || timestampChanged || updatedSinceStart
-    }
-
-    private fun handleExternalInstallSuccess(packageName: String) {
-        val plan = pendingExternalInstall ?: return
-        if (plan.expectedPackage != packageName) return
-
-        pendingExternalInstall = null
-        externalInstallTimeoutJob?.cancel()
-        externalInstallBaseline = null
-        externalInstallStartTime = null
-        installerManager.cleanup(plan)
-
-        val installType = if (plan.token is InstallerManager.Token.Component) {
-            InstallType.CUSTOM
-        } else {
-            InstallType.DEFAULT
-        }
-
-        persistInstall(packageName, installType)
-        handleInstallSuccess(packageName)
+        onPersistApp(plan.expectedPackage, plan.installType())
+        handleInstallSuccess(plan.expectedPackage)
         messages.show(R.string.installer_external_success, plan.installerLabel)
     }
 
@@ -700,7 +575,6 @@ class InstallViewModel(
         waitForStockInstall: Boolean = false
     ) {
         if (installState is InstallState.Installing) return
-        dropHandedOffInstall()
 
         // Leaving the screen must not stop the install between writing the module and
         // recording it, or the app runs a build the record does not know
@@ -839,7 +713,6 @@ class InstallViewModel(
      */
     fun restoreMountFromModule(packageName: String, version: String) {
         if (installState is InstallState.Installing) return
-        dropHandedOffInstall()
 
         launchInstall(R.string.mounting_ellipsis) {
             currentInstallType = InstallType.MOUNT
@@ -1206,7 +1079,6 @@ class InstallViewModel(
     }
 
     private fun handleInstallSuccess(packageName: String) {
-        externalInstallTimeoutJob?.cancel()
         selectedInstallerToken = null
         installedPackageName = packageName
         appDataResolver.invalidate(packageName)
@@ -1214,7 +1086,6 @@ class InstallViewModel(
     }
 
     private fun handleInstallError(message: String) {
-        externalInstallTimeoutJob?.cancel()
         selectedInstallerToken = null
         installState = InstallState.Error(message)
     }

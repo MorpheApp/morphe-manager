@@ -21,7 +21,7 @@ private val HANDED_OFF_INSTALL_POLL = 1.seconds
  *
  * @return whether [finished] held before the timeout ran out.
  */
-suspend fun awaitHandedOffInstall(finished: suspend () -> Boolean): Boolean {
+internal suspend fun awaitHandedOffInstall(finished: suspend () -> Boolean): Boolean {
     var waitedInFront = Duration.ZERO
     while (!finished()) {
         if (waitedInFront >= HANDED_OFF_INSTALL_TIMEOUT) return false

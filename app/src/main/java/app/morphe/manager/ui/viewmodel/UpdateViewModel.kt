@@ -11,11 +11,9 @@
 package app.morphe.manager.ui.viewmodel
 
 import android.app.Application
-import android.content.*
 import android.util.Log
 import androidx.annotation.StringRes
 import androidx.compose.runtime.*
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.morphe.manager.BuildConfig
@@ -26,7 +24,6 @@ import app.morphe.manager.domain.installer.InstallResult
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.installer.RootInstaller
 import app.morphe.manager.domain.installer.SessionInstaller
-import app.morphe.manager.domain.installer.awaitHandedOffInstall
 import app.morphe.manager.domain.installer.selfRelaunchCommand
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.ManagerUpdateRepository
@@ -55,9 +52,6 @@ class UpdateViewModel(
     private val installerManager: InstallerManager,
     private val rootInstaller: RootInstaller
 ) : ViewModel() {
-    private var pendingExternalInstall: InstallerManager.InstallPlan.External? = null
-    private var externalInstallTimeoutJob: Job? = null
-
     var downloadedSize by mutableLongStateOf(0L)
         private set
     var totalSize by mutableLongStateOf(0L)
@@ -179,10 +173,6 @@ class UpdateViewModel(
     }
 
     fun installUpdate() = viewModelScope.launch {
-        pendingExternalInstall?.let(installerManager::cleanup)
-        pendingExternalInstall = null
-        externalInstallTimeoutJob?.cancel()
-        externalInstallTimeoutJob = null
         installError = ""
 
         // The download is staged in a directory that is wiped on every process start, so an
@@ -195,8 +185,7 @@ class UpdateViewModel(
 
         val plan = installerManager.resolvePlanWithStatus(
             location,
-            app.packageName,
-            app.getString(R.string.app_name)
+            app.packageName
         ).plan
 
         when (plan) {
@@ -211,7 +200,7 @@ class UpdateViewModel(
             InstallerManager.InstallPlan.Shizuku -> awaitInstall { installWithShizuku(asPlayStore = false) }
             InstallerManager.InstallPlan.ShizukuPlayStore -> awaitInstall { installWithShizuku(asPlayStore = true) }
 
-            is InstallerManager.InstallPlan.External -> launchExternalInstaller(plan)
+            is InstallerManager.InstallPlan.External -> awaitInstall { installExternal(plan) }
         }
     }
 
@@ -289,74 +278,16 @@ class UpdateViewModel(
         }
     }
 
-    private fun launchExternalInstaller(plan: InstallerManager.InstallPlan.External) {
-        pendingExternalInstall = plan
-        installError = ""
-        try {
-            // Add FLAG_ACTIVITY_NEW_TASK since we're starting from Application context
-            plan.intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            app.startActivity(plan.intent)
-            messages.show(R.string.installer_external_launched, plan.installerLabel)
-        } catch (error: ActivityNotFoundException) {
-            installerManager.cleanup(plan)
-            pendingExternalInstall = null
-            failInstall(error.simpleMessage().orEmpty())
-            return
+    private suspend fun installExternal(plan: InstallerManager.InstallPlan.External): InstallResult {
+        messages.show(R.string.installer_external_launched, plan.installerLabel)
+        return if (installerManager.installExternal(plan)) {
+            InstallResult.Success
+        } else {
+            InstallResult.Failure(app.getString(R.string.installer_external_timeout, plan.installerLabel))
         }
-
-        state = State.INSTALLING
-
-        // Completion is reported by installBroadcastReceiver, which clears the pending plan. A
-        // timeout leaves it pending, so an install the other app finishes late still counts
-        externalInstallTimeoutJob = viewModelScope.launch {
-            if (!awaitHandedOffInstall { pendingExternalInstall != plan }) {
-                val timedOut = app.getString(R.string.installer_external_timeout, plan.installerLabel)
-                failInstall(timedOut, userMessage = timedOut)
-                externalInstallTimeoutJob = null
-            }
-        }
-    }
-
-    private fun handleExternalInstallSuccess(packageName: String) {
-        val plan = pendingExternalInstall ?: return
-        if (plan.expectedPackage != packageName) return
-        pendingExternalInstall = null
-        externalInstallTimeoutJob?.cancel()
-        externalInstallTimeoutJob = null
-        installerManager.cleanup(plan)
-        messages.show(R.string.installer_external_success, plan.installerLabel)
-        installError = ""
-        state = State.SUCCESS
-    }
-
-    private val installBroadcastReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context?, intent: Intent?) {
-            when (intent?.action) {
-                Intent.ACTION_PACKAGE_ADDED,
-                Intent.ACTION_PACKAGE_REPLACED -> {
-                    val pkg = intent.data?.schemeSpecificPart ?: return
-                    handleExternalInstallSuccess(pkg)
-                }
-            }
-        }
-    }
-
-    init {
-        ContextCompat.registerReceiver(app, installBroadcastReceiver, IntentFilter().apply {
-            addAction(Intent.ACTION_PACKAGE_ADDED)
-            addAction(Intent.ACTION_PACKAGE_REPLACED)
-            addDataScheme("package")
-        }, ContextCompat.RECEIVER_NOT_EXPORTED)
     }
 
     override fun onCleared() {
-        app.unregisterReceiver(installBroadcastReceiver)
-
-        pendingExternalInstall?.let(installerManager::cleanup)
-        pendingExternalInstall = null
-        externalInstallTimeoutJob?.cancel()
-        externalInstallTimeoutJob = null
-
         // The staged APK is deliberately left behind: an installer launched from here may still
         // be reading it, and Filesystem clears the directory on the next process start anyway
         job.cancel()
