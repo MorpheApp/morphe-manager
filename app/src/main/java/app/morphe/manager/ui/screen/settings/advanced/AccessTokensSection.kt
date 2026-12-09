@@ -9,6 +9,7 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Icon
@@ -209,7 +210,7 @@ private fun DialogHostScope.AccessTokensDialog(
                 )
             }
 
-            Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
+            Column {
                 // Keyed so a token shown in the clear is hidden again on the way to another host
                 key(shownHost) {
                     AppDialogPasswordField(
@@ -238,7 +239,7 @@ private fun DialogHostScope.AccessTokensDialog(
                 trailingContent = { ThemedIcon(icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored) }
             )
 
-            Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
+            Column {
                 SettingsSwitchItem(
                     checked = includeInExport,
                     onToggle = { includeInExport = !includeInExport },
@@ -251,6 +252,7 @@ private fun DialogHostScope.AccessTokensDialog(
                 FoldingVisibility(visible = includeInExport) {
                     SettingsFooter(
                         text = stringResource(R.string.settings_advanced_access_token_export_warning),
+                        modifier = Modifier.padding(top = Defaults.SpaceSmall),
                         tone = SemanticTone.Warning
                     )
                 }
@@ -293,7 +295,12 @@ private fun TokenCheckFooter(hostName: String, check: TokenCheck?, checking: Boo
             label = "tokenCheck"
         ) { shown ->
             if (shown != null) {
-                SettingsFooter(text = shown.text, tone = shown.tone, icon = shown.icon)
+                SettingsFooter(
+                    text = shown.text,
+                    modifier = Modifier.padding(top = Defaults.SpaceSmall),
+                    tone = shown.tone,
+                    icon = shown.icon
+                )
             }
         }
     }
