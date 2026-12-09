@@ -90,11 +90,15 @@ class MainViewModel(
         viewModelScope.launch {
             if (!prefs.externalBatchPatchEnabled.get()) return@launch
 
-            val caller = request.callerPackage
+            // Resolved before gating, so the dialog names the same apps the queue gets
+            val resolved = request.copy(
+                targets = batchPlanResolver.targetsFor(request.targets.map { it.packageName })
+            )
+            val caller = resolved.callerPackage
             if (caller != null && caller in prefs.externalBatchPatchAllowlist.get()) {
-                approvedBatchPatch = request
+                approvedBatchPatch = resolved
             } else {
-                batchPatchConfirmation = request
+                batchPatchConfirmation = resolved
             }
         }
     }

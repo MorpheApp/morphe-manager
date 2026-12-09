@@ -237,12 +237,17 @@ class BatchPlanResolver(
             .filter { installed ->
                 updates[installed.currentPackageName].orEmpty().any { it.bundleUid in enabledUids }
             }
-            .map { installed ->
-                BatchTarget(
-                    packageName = installed.originalPackageName,
-                    repatchedPackageName = installed.trackingKey
-                )
-            }
+            .map { it.batchTarget() }
+    }
+
+    /**
+     * Targets for package names another app asked to patch. The caller sees the patched name
+     * installed, so a tracked install is traced back to its app and anything else is taken as is.
+     */
+    suspend fun targetsFor(packageNames: List<String>): List<BatchTarget> = withContext(Dispatchers.IO) {
+        packageNames
+            .map { name -> installedAppRepository.get(name)?.batchTarget() ?: BatchTarget(name) }
+            .distinctBy { it.id }
     }
 
     /**
