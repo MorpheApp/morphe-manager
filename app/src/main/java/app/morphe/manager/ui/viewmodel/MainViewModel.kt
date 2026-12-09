@@ -90,8 +90,7 @@ class MainViewModel(
         viewModelScope.launch {
             if (!prefs.externalBatchPatchEnabled.get()) return@launch
 
-            // The caller may name a patched app by its installed package, so each name is
-            // resolved to the app it was built from before the dialog or the queue sees it
+            // Resolved before gating, so the dialog names the same apps the queue gets
             val resolved = request.copy(
                 targets = batchPlanResolver.targetsFor(request.targets.map { it.packageName })
             )

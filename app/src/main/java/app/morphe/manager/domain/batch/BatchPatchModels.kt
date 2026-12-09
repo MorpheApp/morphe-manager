@@ -6,6 +6,8 @@
 package app.morphe.manager.domain.batch
 
 import android.os.Parcelable
+import app.morphe.manager.data.room.apps.installed.InstalledApp
+import app.morphe.manager.data.room.apps.installed.trackingKey
 import app.morphe.manager.patcher.patch.PatchSourceRef
 import app.morphe.manager.ui.model.PatchRunProgress
 import app.morphe.manager.ui.model.PatchRunReport
@@ -35,6 +37,12 @@ data class BatchTarget(
     /** Identifies the queued app, which the package name alone cannot once clone exist. */
     val id get() = repatchedPackageName ?: packageName
 }
+
+/** Rebuilds this install from the app it was patched from, as itself when it is a copy. */
+fun InstalledApp.batchTarget() = BatchTarget(
+    packageName = originalPackageName,
+    repatchedPackageName = trackingKey
+)
 
 /**
  * Where the unpatched APK for a queued app comes from.
