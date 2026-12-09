@@ -1497,10 +1497,14 @@ class PatchBundleRepository(
 
     /**
      * Shows an appropriate message for a per-bundle download failure.
+     *
+     * @param announce False for a check nobody asked for, whose failures the home screen alert
+     *   already reports and would otherwise be repeated on every launch.
      */
-    private fun handleBundleDownloadError(e: Exception, bundle: RemotePatchBundle) {
+    private fun handleBundleDownloadError(e: Exception, bundle: RemotePatchBundle, announce: Boolean) {
         val code = e.httpCodeOrNull()
         Log.e(LOG_TAG, "Failed to update bundle ${bundle.name} (HTTP $code)", e)
+        if (!announce) return
         if (e is PatchBundleSignerChangedException) {
             messages.showIfInForeground(R.string.sources_signing_key_changed_named, bundle.displayTitle)
         } else if (code != null && code in 400..499
@@ -1896,7 +1900,7 @@ class PatchBundleRepository(
                             } catch (e: Exception) {
                                 bundleBytes.remove(bundle.uid)
                                 metadataFetchErrorsFlow.update { it + (bundle.uid to e) }
-                                handleBundleDownloadError(e, bundle)
+                                handleBundleDownloadError(e, bundle, announce = !request.onLaunch)
                                 null
                             }
 
