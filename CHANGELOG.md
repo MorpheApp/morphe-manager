@@ -1,3 +1,16 @@
+## [2.11.0-dev.9](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.8...v2.11.0-dev.9) (2026-12-09)
+
+### Features
+
+* Leave source errors of the launch check to the home alert ([271f775](https://github.com/MorpheApp/morphe-manager/commit/271f775972416c9e8b01239fb6f2a16dbf4b6403))
+* Open the contributor card in the list under the person ([a66fbce](https://github.com/MorpheApp/morphe-manager/commit/a66fbce12234c60c943fccf6b2197d3b2ebe978d))
+
+### Bug Fixes
+
+* Check the new channel right after toggling pre-releases ([b2d4e31](https://github.com/MorpheApp/morphe-manager/commit/b2d4e31310b8772185b5b832509f14727f18870f))
+* Keep the border of the picked card with outlines off ([5ca75df](https://github.com/MorpheApp/morphe-manager/commit/5ca75dfaa01287b6597d04d3db738da437e1716d))
+* Let a stalled system install be reopened or canceled ([02d9554](https://github.com/MorpheApp/morphe-manager/commit/02d955464f930e46e0303417bdf4867b685c90e6))
+
 ## [2.11.0-dev.8](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.7...v2.11.0-dev.8) (2026-12-09)
 
 ### Features
