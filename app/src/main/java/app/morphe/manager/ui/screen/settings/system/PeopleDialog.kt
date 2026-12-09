@@ -69,11 +69,10 @@ import app.morphe.manager.domain.repository.PeopleRepository.People
 import app.morphe.manager.domain.repository.PeopleRepository.Person
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.AboutViewModel
-import app.morphe.manager.util.AvatarCache
 import app.morphe.manager.util.GITHUB_HOST
 import app.morphe.manager.util.MANAGER_REPO_URL
 import app.morphe.manager.util.MORPHE_GITHUB_ORG
-import app.morphe.manager.util.loadRemoteAvatar
+import app.morphe.manager.util.rememberAvatarBitmap
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import org.koin.androidx.compose.koinViewModel
@@ -619,10 +618,7 @@ internal fun PersonAvatar(
         label = "avatar_focus_ring"
     )
     // Kept by the cache the avatars of the sources are in, so one seen before shows at once
-    var picture by remember(person.avatar) { mutableStateOf(person.avatar?.let { AvatarCache[it] }) }
-    LaunchedEffect(person.avatar) {
-        if (picture == null) picture = person.avatar?.let { loadRemoteAvatar(it) }
-    }
+    val picture = rememberAvatarBitmap(person.avatar)
     val pictureAlpha by animateFloatAsState(
         targetValue = if (picture != null) 1f else 0f,
         animationSpec = tween(Defaults.ANIMATION_DURATION),
