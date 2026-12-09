@@ -1,3 +1,17 @@
+## [2.11.0-dev.8](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.7...v2.11.0-dev.8) (2026-12-09)
+
+### Features
+
+* Let Treat Wheel hide the root mount from other apps ([#1576](https://github.com/MorpheApp/morphe-manager/issues/1576)) ([396e778](https://github.com/MorpheApp/morphe-manager/commit/396e7789bbc9148cf4ef64df13bfd016b454ada7))
+* Show patch warnings after a batch run in neutral colors ([106a43f](https://github.com/MorpheApp/morphe-manager/commit/106a43f2c5547e3a132bb4b2296c01219b4d7298))
+
+### Bug Fixes
+
+* Ask before downloading on mobile data only in Wi-Fi only mode ([9151148](https://github.com/MorpheApp/morphe-manager/commit/91511483a7cd744b5a9f5f81ef82352a757afdc0))
+* Fold the access token footers without a jump at the end ([4195f4a](https://github.com/MorpheApp/morphe-manager/commit/4195f4aa71d7f2a47463ccb5594362cc70e371dd))
+* Open the contributor card as an in-window modal ([c76c188](https://github.com/MorpheApp/morphe-manager/commit/c76c18851a545638ee57adcf5acdbc06163c8fab))
+* Rename the launcher icon setter clashing with its property ([500f909](https://github.com/MorpheApp/morphe-manager/commit/500f909105ab0b41b12bc0b4e11448b8436fd3dc))
+
 ## [2.11.0-dev.7](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.6...v2.11.0-dev.7) (2026-12-08)
 
 ### Features
