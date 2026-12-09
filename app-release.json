@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-09T10:56:42",
-  "description": "## [2.11.0-dev.9](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.8...v2.11.0-dev.9) (2026-12-09)\n\n### Features\n\n* Leave source errors of the launch check to the home alert ([271f775](https://github.com/MorpheApp/morphe-manager/commit/271f775972416c9e8b01239fb6f2a16dbf4b6403))\n* Open the contributor card in the list under the person ([a66fbce](https://github.com/MorpheApp/morphe-manager/commit/a66fbce12234c60c943fccf6b2197d3b2ebe978d))\n\n### Bug Fixes\n\n* Check the new channel right after toggling pre-releases ([b2d4e31](https://github.com/MorpheApp/morphe-manager/commit/b2d4e31310b8772185b5b832509f14727f18870f))\n* Keep the border of the picked card with outlines off ([5ca75df](https://github.com/MorpheApp/morphe-manager/commit/5ca75dfaa01287b6597d04d3db738da437e1716d))\n* Let a stalled system install be reopened or canceled ([02d9554](https://github.com/MorpheApp/morphe-manager/commit/02d955464f930e46e0303417bdf4867b685c90e6))",
-  "download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.11.0-dev.9/morphe-manager-2.11.0-dev.9.apk",
-  "signature_download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.11.0-dev.9/morphe-manager-2.11.0-dev.9.apk.asc",
-  "version": "2.11.0-dev.9"
+  "created_at": "2026-12-09T16:04:25",
+  "description": "## [2.11.0-dev.10](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.9...v2.11.0-dev.10) (2026-12-09)\n\n### Features\n\n* Offer Install as Play Store only for root and Shizuku ([4dedaa8](https://github.com/MorpheApp/morphe-manager/commit/4dedaa84855f3c70a29f579e37ab1fd4e79ba581))\n\n### Bug Fixes\n\n* Keep Play Store installs tracked when Android drops the source ([d359777](https://github.com/MorpheApp/morphe-manager/commit/d35977775e6e24c4f4d9df5606d662689af65361))\n* Return from a dismissed system installer right away ([c3e635a](https://github.com/MorpheApp/morphe-manager/commit/c3e635a9313dda01affbcaf289bce4f05838600a))",
+  "download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.11.0-dev.10/morphe-manager-2.11.0-dev.10.apk",
+  "signature_download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.11.0-dev.10/morphe-manager-2.11.0-dev.10.apk.asc",
+  "version": "2.11.0-dev.10"
 }
