@@ -49,12 +49,12 @@ class ThemeSettingsViewModel(
     val prefs: PreferencesManager,
     private val iconManager: AppIconManager
 ) : ViewModel() {
-    /** The launcher icon in use, read once, as nothing but [setAppIcon] changes it. */
+    /** The launcher icon in use, read once, as nothing but [applyAppIcon] changes it. */
     var appIcon by mutableStateOf(iconManager.getCurrentIcon())
         private set
 
     /** Swaps the launcher icon, which restarts the app. */
-    fun setAppIcon(icon: AppIcon) {
+    fun applyAppIcon(icon: AppIcon) {
         iconManager.setIcon(icon)
         appIcon = icon
     }

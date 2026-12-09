@@ -98,7 +98,7 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
                 }
             },
             appIcon = themeViewModel.appIcon,
-            onAppIconApply = themeViewModel::setAppIcon
+            onAppIconApply = themeViewModel::applyAppIcon
         )
 
         ThemeSection(
