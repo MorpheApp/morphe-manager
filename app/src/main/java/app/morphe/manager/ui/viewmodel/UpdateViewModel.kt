@@ -202,10 +202,7 @@ class UpdateViewModel(
         when (plan) {
             // Replacing the manager ends the process, so only a dismissed or failed install reports back
             InstallerManager.InstallPlan.Internal ->
-                awaitInstall { sessionInstaller.installWithIntent(location, asPlayStore = false) }
-
-            InstallerManager.InstallPlan.PlayStore ->
-                awaitInstall { sessionInstaller.installWithIntent(location, asPlayStore = true) }
+                awaitInstall { sessionInstaller.installWithIntent(location) }
 
             // These install silently and end the process on success, so a privileged shell
             // opens the new version rather than leaving the user without Morphe

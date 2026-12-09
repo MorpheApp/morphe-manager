@@ -300,24 +300,20 @@ fun DialogHostScope.InstallerSelectionDialog(
 }
 
 private fun InstallerManager.Token.baseInstallerToken(): InstallerManager.Token = when (this) {
-    InstallerManager.Token.PlayStore -> InstallerManager.Token.Internal
     InstallerManager.Token.RootPlayStore -> InstallerManager.Token.Root
     InstallerManager.Token.ShizukuPlayStore -> InstallerManager.Token.Shizuku
     else -> this
 }
 
 private fun InstallerManager.Token.isPlayStoreModeToken(): Boolean =
-    this == InstallerManager.Token.PlayStore ||
-            this == InstallerManager.Token.RootPlayStore ||
+    this == InstallerManager.Token.RootPlayStore ||
             this == InstallerManager.Token.ShizukuPlayStore
 
+// Only a privileged install keeps the install source, the system installer drops it
 private fun InstallerManager.Token.supportsPlayStoreMode(): Boolean =
-    this == InstallerManager.Token.Internal ||
-            this == InstallerManager.Token.Root ||
-            this == InstallerManager.Token.Shizuku
+    this == InstallerManager.Token.Root || this == InstallerManager.Token.Shizuku
 
 private fun InstallerManager.Token.withPlayStoreMode(enabled: Boolean): InstallerManager.Token = when {
-    this == InstallerManager.Token.Internal && enabled -> InstallerManager.Token.PlayStore
     this == InstallerManager.Token.Root && enabled -> InstallerManager.Token.RootPlayStore
     this == InstallerManager.Token.Shizuku && enabled -> InstallerManager.Token.ShizukuPlayStore
     else -> this

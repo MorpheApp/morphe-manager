@@ -405,11 +405,6 @@ class InstallViewModel(
                 performStandardInstall(outputFile, onPersistApp)
             }
 
-            InstallerManager.InstallPlan.PlayStore -> {
-                Log.d(TAG, "Using Play Store installer")
-                performPlayStoreInstall(outputFile, onPersistApp)
-            }
-
             InstallerManager.InstallPlan.Root -> {
                 Log.d(TAG, "Using root installer")
                 performRootInstall(outputFile, asPlayStore = false, onPersistApp)
@@ -439,7 +434,6 @@ class InstallViewModel(
 
     private fun InstallerManager.InstallPlan.installerToken(): InstallerManager.Token = when (this) {
         InstallerManager.InstallPlan.Internal -> InstallerManager.Token.Internal
-        InstallerManager.InstallPlan.PlayStore -> InstallerManager.Token.PlayStore
         InstallerManager.InstallPlan.Root -> InstallerManager.Token.Root
         InstallerManager.InstallPlan.RootPlayStore -> InstallerManager.Token.RootPlayStore
         InstallerManager.InstallPlan.Shizuku -> InstallerManager.Token.Shizuku
@@ -449,7 +443,6 @@ class InstallViewModel(
 
     private fun InstallerManager.InstallPlan.installType(): InstallType = when (this) {
         InstallerManager.InstallPlan.Internal -> InstallType.DEFAULT
-        InstallerManager.InstallPlan.PlayStore -> InstallType.PLAY_STORE
         InstallerManager.InstallPlan.Root -> InstallType.ROOT
         InstallerManager.InstallPlan.RootPlayStore -> InstallType.ROOT_PLAY_STORE
         InstallerManager.InstallPlan.Shizuku -> InstallType.SHIZUKU
@@ -466,44 +459,24 @@ class InstallViewModel(
     private suspend fun performStandardInstall(
         outputFile: File,
         onPersistApp: suspend (String, InstallType) -> Boolean
-    ) = performSystemInstall(outputFile, InstallType.DEFAULT, onPersistApp) {
-        try {
-            coroutineScope {
-                val confirmation = launch {
-                    sessionInstaller.awaitingConfirmation.collect {
-                        installState = InstallState.Installing(awaitingConfirmation = it)
-                    }
-                }
-                sessionInstaller.installInternal(outputFile).also { confirmation.cancel() }
-            }
-        } catch (_: SessionDeadException) {
-            Log.w(TAG, "Session dead, falling back to intent-based install")
-            sessionInstaller.installWithIntent(outputFile, asPlayStore = false)
-        }
-    }
-
-    /**
-     * Intent-based install that asks Android to record Google Play Store as the installer.
-     */
-    private suspend fun performPlayStoreInstall(
-        outputFile: File,
-        onPersistApp: suspend (String, InstallType) -> Boolean
-    ) = performSystemInstall(outputFile, InstallType.PLAY_STORE, onPersistApp) {
-        sessionInstaller.installWithIntent(outputFile, asPlayStore = true)
-    }
-
-    /** Runs [install] through the system installer, which suspends until the user answers it. */
-    private suspend fun performSystemInstall(
-        outputFile: File,
-        installType: InstallType,
-        onPersistApp: suspend (String, InstallType) -> Boolean,
-        install: suspend () -> InstallResult
     ) {
         val targetPackageName = readPackageName(outputFile)
         unmountIfMounted(targetPackageName)
 
         val result = try {
-            install()
+            try {
+                coroutineScope {
+                    val confirmation = launch {
+                        sessionInstaller.awaitingConfirmation.collect {
+                            installState = InstallState.Installing(awaitingConfirmation = it)
+                        }
+                    }
+                    sessionInstaller.installInternal(outputFile).also { confirmation.cancel() }
+                }
+            } catch (_: SessionDeadException) {
+                Log.w(TAG, "Session dead, falling back to intent-based install")
+                sessionInstaller.installWithIntent(outputFile)
+            }
         } catch (_: InstallCancelledException) {
             if (confirmInstallCompleted(outputFile, targetPackageName)) {
                 Log.w(TAG, "Install callback reported cancelled but APK SHA-256 verification succeeded for $targetPackageName")
@@ -517,7 +490,7 @@ class InstallViewModel(
 
         when (result) {
             InstallResult.Success -> {
-                onPersistApp(targetPackageName, installType)
+                onPersistApp(targetPackageName, InstallType.DEFAULT)
                 handleInstallSuccess(targetPackageName)
             }
             is InstallResult.Conflict -> handleConflict(targetPackageName, result.message)

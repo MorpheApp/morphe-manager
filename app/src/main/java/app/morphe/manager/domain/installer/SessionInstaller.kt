@@ -329,24 +329,23 @@ class SessionInstaller(private val app: Application) {
     }
 
     /**
-     * Installs [apkFile] through the install screen of the system installer, attributed to Google
-     * Play when [asPlayStore]. Suspends until that screen answers. Carries the manager's own update,
-     * and the fallback for when [installInternal] throws [SessionDeadException].
+     * Installs [apkFile] through the install screen of the system installer. Suspends until that
+     * screen answers. Carries the manager's own update, and the fallback for when [installInternal]
+     * throws [SessionDeadException].
      *
      * @throws InstallCancelledException if the user dismissed the installer.
      */
     @SuppressLint("RequestInstallPackagesPolicy")
     @Suppress("DEPRECATION")
-    suspend fun installWithIntent(apkFile: File, asPlayStore: Boolean): InstallResult {
+    suspend fun installWithIntent(apkFile: File): InstallResult {
         requireApkPresent(apkFile)
-        val installerPackageName = if (asPlayStore) PLAY_STORE_INSTALLER_PACKAGE else app.packageName
-        Log.d(TAG, "installWithIntent: ${apkFile.name}, installer=$installerPackageName")
+        Log.d(TAG, "installWithIntent: ${apkFile.name}")
         val install = Intent(Intent.ACTION_INSTALL_PACKAGE).apply {
             setDataAndType(InstallerFileProvider.getUriForFile(app, apkFile), APK_MIMETYPE)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             putExtra(Intent.EXTRA_NOT_UNKNOWN_SOURCE, true)
             putExtra(Intent.EXTRA_RETURN_RESULT, true)
-            putExtra(Intent.EXTRA_INSTALLER_PACKAGE_NAME, installerPackageName)
+            putExtra(Intent.EXTRA_INSTALLER_PACKAGE_NAME, app.packageName)
         }
 
         val requestId = requestIds.incrementAndGet()

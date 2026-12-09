@@ -69,7 +69,7 @@ Below the installer list are the settings that apply to whichever installer you 
 
 ### Install as Play Store
 
-Offered for the system installer, root install and Shizuku. Records Google Play Store as the installation source for the patched app. This can help
+Offered for root install and Shizuku. Android drops a Play Store install source the system installer asks for, so it needs one of them. Records Google Play Store as the installation source for the patched app. This can help
 services that check the install source, for example Android Auto, though it is not
 guaranteed on every app, device, ROM, or Android version.
 
