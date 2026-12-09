@@ -932,7 +932,14 @@ class RootInstaller(
 
         /** The scripts the root manager runs, which have to be executable. action.sh opens the app from the module list. */
         private val MODULE_SCRIPTS = listOf("service.sh", "post-fs-data.sh", "action.sh")
-        private val MODULE_FILES = MODULE_SCRIPTS + "module.prop"
+
+        /**
+         * Declares the module to Treat Wheel, which unmounts it in every process but the patched
+         * app's own, so no other app sees the mount. See `assets/root/tw_config`.
+         */
+        private const val TREAT_WHEEL_CONFIG = "tw_config"
+
+        private val MODULE_FILES = MODULE_SCRIPTS + listOf("module.prop", TREAT_WHEEL_CONFIG)
         private const val STOCK_PATHS_FILE = "stock-paths.txt"
 
         // Between the package name and the split's own file name, so no split reads as the stock APK

@@ -1,0 +1,5 @@
+# Declares the module to Treat Wheel, which lifts its mount in every process but the patched
+# app's own, so no other app sees it. Treat Wheel 0.0.11 and older read only "revanced" and
+# skip this module.
+module_type=morphe
+allow_umount=true
