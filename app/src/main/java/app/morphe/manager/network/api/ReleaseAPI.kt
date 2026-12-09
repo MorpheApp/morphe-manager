@@ -365,7 +365,7 @@ class ReleaseAPI(
      * Checks whether a newer version of the manager is out.
      *
      * Channel selection logic (mirrors FCM subscription matrix in [app.morphe.manager.util.syncFcmTopics]):
-     *  - `usePrereleases == true` OR current build is dev → use `dev` branch / prerelease channel
+     *  - [usePrereleases] → use `dev` branch / prerelease channel
      *  - Otherwise → use `main` branch / stable channel
      *
      * Update sources:
@@ -375,8 +375,7 @@ class ReleaseAPI(
      * A newer version is reported only once its APK is downloadable, so a release that is
      * already announced but still uploading is treated as if it did not exist yet.
      */
-    suspend fun checkAppUpdate(): AppUpdateCheck {
-        val usePrereleases = prefs.useManagerPrereleases.get()
+    suspend fun checkAppUpdate(usePrereleases: Boolean): AppUpdateCheck {
         val branch = if (usePrereleases) BRANCH_DEV else BRANCH_STABLE
 
         val candidate = if (USE_MANAGER_DIRECT_JSON) {

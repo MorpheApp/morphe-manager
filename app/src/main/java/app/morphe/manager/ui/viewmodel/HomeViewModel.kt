@@ -24,6 +24,7 @@ import app.morphe.manager.domain.bundles.*
 import app.morphe.manager.domain.installer.BatchUninstaller
 import app.morphe.manager.domain.manager.*
 import app.morphe.manager.domain.repository.*
+import app.morphe.manager.network.dto.AppUpdateCheck
 import app.morphe.manager.patcher.patch.*
 import app.morphe.manager.ui.model.*
 import app.morphe.manager.ui.screen.shared.UserMessages
@@ -271,13 +272,17 @@ class HomeViewModel(
     }
 
     /**
-     * Mirrors the resolved update into [updatedManagerVersion] so the banner also appears when
-     * a background check finds the release. A failed check is ignored rather than hiding a
-     * banner the user is already looking at.
+     * Mirrors the last check into [updatedManagerVersion] so the banner also appears when a
+     * background check finds the release, and goes away once the channel has nothing newer.
+     * A failed check is ignored rather than hiding a banner the user is already looking at.
      */
     private fun observeManagerUpdate() = viewModelScope.launch {
-        managerUpdateRepository.availableUpdate.collect { update ->
-            update?.let { updatedManagerVersion = it.version }
+        managerUpdateRepository.lastCheck.collect { check ->
+            when (check) {
+                is AppUpdateCheck.Available -> updatedManagerVersion = check.asset.version
+                AppUpdateCheck.UpToDate -> updatedManagerVersion = null
+                AppUpdateCheck.Failed, null -> Unit
+            }
         }
     }
 
