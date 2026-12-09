@@ -246,6 +246,23 @@ class BatchPlanResolver(
     }
 
     /**
+     * Targets for the package names another app asked to patch. A name may be the patched app's
+     * own, which is what the caller sees installed, so it is traced back to the app it was built
+     * from, the way the home screen does. A name Morphe has no install for is taken as an
+     * original package.
+     */
+    suspend fun targetsFor(packageNames: List<String>): List<BatchTarget> = withContext(Dispatchers.IO) {
+        packageNames.map { name ->
+            installedAppRepository.get(name)?.let { installed ->
+                BatchTarget(
+                    packageName = installed.originalPackageName,
+                    repatchedPackageName = installed.trackingKey
+                )
+            } ?: BatchTarget(name)
+        }.distinctBy { it.id }
+    }
+
+    /**
      * Rebuilds an existing item against a newly attached APK. A forced item stays runnable after
      * swapping its APK, so the user does not have to confirm the same version warning twice, and
      * keeps the patches that came with it. The new file has its signature checked afresh.
