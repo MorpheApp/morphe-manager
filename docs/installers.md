@@ -61,7 +61,9 @@ with buttons to request permission or open the Shizuku app.
 ### Third-party installers
 
 Any installer app detected on your system also shows up in the list. Morphe hands the APK
-over and waits for that app to report the result.
+over and waits for the app to show up installed, since these installers report nothing back.
+If it is not installed after about a minute spent in Morphe, the install counts as unconfirmed
+and you can try again.
 
 ## The shared options
 
