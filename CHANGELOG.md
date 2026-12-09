@@ -1,3 +1,14 @@
+## [2.11.0-dev.10](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.9...v2.11.0-dev.10) (2026-12-09)
+
+### Features
+
+* Offer Install as Play Store only for root and Shizuku ([4dedaa8](https://github.com/MorpheApp/morphe-manager/commit/4dedaa84855f3c70a29f579e37ab1fd4e79ba581))
+
+### Bug Fixes
+
+* Keep Play Store installs tracked when Android drops the source ([d359777](https://github.com/MorpheApp/morphe-manager/commit/d35977775e6e24c4f4d9df5606d662689af65361))
+* Return from a dismissed system installer right away ([c3e635a](https://github.com/MorpheApp/morphe-manager/commit/c3e635a9313dda01affbcaf289bce4f05838600a))
+
 ## [2.11.0-dev.9](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.8...v2.11.0-dev.9) (2026-12-09)
 
 ### Features
