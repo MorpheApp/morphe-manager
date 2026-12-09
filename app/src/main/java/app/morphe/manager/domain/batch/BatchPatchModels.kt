@@ -9,7 +9,8 @@ import android.os.Parcelable
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.data.room.apps.installed.trackingKey
 import app.morphe.manager.domain.bundles.BundledAppTarget
-import app.morphe.manager.domain.bundles.supportedFor
+import app.morphe.manager.domain.bundles.recommended
+import app.morphe.manager.domain.bundles.targetsFor
 import app.morphe.manager.domain.bundles.versionStatus
 import app.morphe.manager.patcher.patch.PatchSourceRef
 import app.morphe.manager.ui.model.PatchRunProgress
@@ -242,14 +243,26 @@ data class BatchPatchItem(
     val patchCount get() = selection.values.sumOf { it.size }
 
     /**
+     * The sources the app is patched from: those [selection] takes patches from, or while nothing
+     * is picked the one simple mode was told to use. Read from [selection], so everything measured
+     * against them follows the patches the user picks by hand.
+     */
+    val patchSourceUids: Set<Int> get() = selection.keys.ifEmpty { setOfNotNull(chosenBundleUid) }
+
+    /**
+     * The versions out of [all] this app is measured against and fetched at, see [targetsFor]. A
+     * source the user took nothing from does not decide which version the app moves up to.
+     */
+    fun patchSourceTargets(all: List<BundledAppTarget>) = all.targetsFor(apkBuild, patchSourceUids)
+
+    /**
      * Newer app version the sources the app is patched from support, when [source] is behind it
-     * and the user has not turned that version down. Read from [selection], so it follows the
-     * patches the user picks by hand.
+     * and the user has not turned that version down.
      */
     val newerVersion
         get() = versionStatus(
             installedVersion = source?.version,
-            supported = versionTargets.supportedFor(apkBuild, selection.keys),
+            supported = patchSourceTargets(versionTargets).recommended(),
             ignoredVersion = ignoredVersion
         )?.takeIf { it.isBehind }?.supportedVersion
 

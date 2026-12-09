@@ -301,7 +301,8 @@ class BatchPatcherViewModel(
     private suspend fun showApkChoice(item: BatchPatchItem, bundleUid: Int?) = whileProcessingApk {
         val allCompatible = versionCatalog.loadedCompatibleVersions()[item.packageName].orEmpty()
         val compatible = allCompatible.filter { it.bundleUid == bundleUid }.ifEmpty { allCompatible }
-        val recommended = compatible.recommendedEntry()
+        // The version the newer version badge and the automatic pass name, out of every one shown
+        val recommended = item.patchSourceTargets(compatible).recommendedEntry()
         val expertMode = prefs.useExpertMode.get()
         val device = withContext(Dispatchers.IO) {
             localApkSources.installed(item.packageName)
@@ -935,7 +936,7 @@ class BatchPatcherViewModel(
                 val candidates = mutableListOf<AutoDownloadCandidate>()
                 val skips = mutableMapOf<String, AutoDownload>()
                 current?.takeIf { it.phase == BatchPhase.PREFLIGHT }?.items.orEmpty().forEach { item ->
-                    val compatible = batchAutoDownloadTargets(item, catalog[item.packageName].orEmpty())
+                    val compatible = item.patchSourceTargets(catalog[item.packageName].orEmpty())
                     val newest = compatible.recommendedEntry()
                     when (val decision = item.autoDownload(
                         newest = newest,

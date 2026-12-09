@@ -179,7 +179,7 @@ private fun DialogHostScope.PatchFlowDialog(
             InstalledAppInfoDialog(
                 packageName = dialog.packageName,
                 onDismiss = flow::dismissInstalledAppInfo,
-                onRepatch = flow::repatch,
+                onRepatch = homeViewModel::repatch,
                 homeViewModel = homeViewModel,
                 viewModel = installedAppInfoViewModel
             )

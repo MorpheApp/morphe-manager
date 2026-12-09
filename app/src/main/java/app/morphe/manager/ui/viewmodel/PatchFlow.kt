@@ -240,9 +240,15 @@ class PatchFlow(
      *
      * @param repatchedPackageName The tracked install to rebuild. Null starts an install of its
      *   own, which is how an app that is already patched gets a second, cloned copy.
+     * @param patchedFrom The sources the rebuilt install was patched from, which settle the
+     *   version suggested for it, see [targetsFor].
      */
-    fun showPatchDialog(packageName: String, repatchedPackageName: String? = null) {
-        session = sessionFor(packageName, repatchedPackageName)
+    fun showPatchDialog(
+        packageName: String,
+        repatchedPackageName: String? = null,
+        patchedFrom: Set<Int> = emptySet()
+    ) {
+        session = sessionFor(packageName, repatchedPackageName, patchedFrom)
         // Started while the user picks the APK and patches, so patching does not wait for it
         patcherProcesses.startAhead()
 
@@ -252,7 +258,8 @@ class PatchFlow(
     }
 
     /** Rebuilds [app] from the app it was patched from, over the install it is tracked as. */
-    fun repatch(app: InstalledApp) = showPatchDialog(app.originalPackageName, app.trackingKey)
+    fun repatch(app: InstalledApp) =
+        showPatchDialog(app.originalPackageName, app.trackingKey, app.appliedPatches.keys)
 
     /**
      * What the run calls [packageName]: the name the sources give it, see
@@ -269,16 +276,22 @@ class PatchFlow(
         ?: KnownApps.getAppName(packageName)
 
     /** A fresh run for [packageName], seeded from the current bundle data. */
-    private fun sessionFor(packageName: String, repatchedPackageName: String? = null): PatchFlowSession {
+    private fun sessionFor(
+        packageName: String,
+        repatchedPackageName: String? = null,
+        patchedFrom: Set<Int> = emptySet()
+    ): PatchFlowSession {
         val versions = compatibleVersions.value[packageName].orEmpty()
+        // A rebuild is suggested the version its home card names, out of every one shown
+        val recommended = versions.targetsFor(build = null, patchedFrom).recommendedEntry()
         return PatchFlowSession(
             packageName = packageName,
             appName = appNameFor(packageName),
             repatchPackageName = repatchedPackageName,
-            recommendedVersion = versions.recommended(),
+            recommendedVersion = recommended?.target,
             compatibleVersions = versions,
             // The dialog shows it picked, so it answers for the APK as a pick by hand would
-            selectedVersion = versions.recommendedEntry()
+            selectedVersion = recommended
         )
     }
 

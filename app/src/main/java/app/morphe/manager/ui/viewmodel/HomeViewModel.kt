@@ -453,6 +453,14 @@ class HomeViewModel(
         }
     }
 
+    /**
+     * Rebuilds [app]. Its card can show from the cache before the sources are read, and a rebuild
+     * started then would have no versions to offer.
+     */
+    fun repatch(app: InstalledApp) {
+        if (canStartPatching()) patchFlow.repatch(app)
+    }
+
     /** Starts patching an app the home screen does not list, under [title]. */
     fun startOtherAppsFlow(title: String) {
         if (sourcesLoaded()) patchFlow.startOtherAppsFlow(title)

@@ -179,21 +179,38 @@ class BatchApkAutoDownloadTest {
 
     @Test
     fun `the pass follows the sources the app is patched from`() {
-        val patchedFromFirst = item(BatchItemState.READY, source = saved("19.0"), bundleUids = listOf(1))
+        // Both sources stand behind the APK, but the app's patches come from the second alone
+        val patchedFromSecond = item(
+            BatchItemState.READY,
+            source = saved("19.0"),
+            bundleUids = listOf(0, 1),
+            patchedFrom = listOf(1)
+        )
         val all = listOf(target("21.0", bundleUid = 0), target("20.0", bundleUid = 1))
 
-        assertEquals(listOf(1), batchAutoDownloadTargets(patchedFromFirst, all).map { it.bundleUid })
+        assertEquals(listOf(1), patchedFromSecond.patchSourceTargets(all).map { it.bundleUid })
         assertEquals(
             listOf(1),
-            batchAutoDownloadTargets(item(BatchItemState.NEEDS_APK, chosenBundleUid = 1), all)
-                .map { it.bundleUid }
+            item(BatchItemState.NEEDS_APK, chosenBundleUid = 1).patchSourceTargets(all).map { it.bundleUid }
         )
-        assertEquals(all, batchAutoDownloadTargets(item(BatchItemState.NEEDS_APK), all))
+        assertEquals(all, item(BatchItemState.NEEDS_APK).patchSourceTargets(all))
         // A source that left the catalog falls back to everything rather than showing nothing
-        assertEquals(
-            all,
-            batchAutoDownloadTargets(item(BatchItemState.NEEDS_APK, bundleUids = listOf(9)), all)
+        assertEquals(all, item(BatchItemState.NEEDS_APK, patchedFrom = listOf(9)).patchSourceTargets(all))
+    }
+
+    @Test
+    fun `the newer version is named by the sources the app is patched from`() {
+        // The first source listed is behind the APK, the one the patches come from is ahead of it
+        val all = listOf(target("19.5", bundleUid = 0), target("20.0", bundleUid = 1))
+        val behind = item(
+            BatchItemState.READY,
+            source = saved("19.7"),
+            bundleUids = listOf(0, 1),
+            patchedFrom = listOf(1),
+            versionTargets = all
         )
+
+        assertEquals("20.0", behind.newerVersion)
     }
 
     private fun target(
@@ -216,12 +233,14 @@ class BatchApkAutoDownloadTest {
         forceVersionMismatch: Boolean = false,
         bundleUids: List<Int> = emptyList(),
         chosenBundleUid: Int? = null,
-        useMount: Boolean = false
+        useMount: Boolean = false,
+        patchedFrom: List<Int> = emptyList(),
+        versionTargets: List<BundledAppTarget> = emptyList()
     ) = BatchPatchItem(
         target = BatchTarget(packageName = "com.example.app"),
         appName = "Example",
         source = source,
-        selection = emptyMap(),
+        selection = patchedFrom.associateWith { setOf("Patch") },
         options = emptyMap(),
         bundles = bundleUids.map { uid ->
             BatchBundleRef(uid, "Test", version = null, patchNames = emptySet(), renamingPatchNames = emptySet())
@@ -230,6 +249,7 @@ class BatchApkAutoDownloadTest {
         useMount = useMount,
         selectionEdited = selectionEdited,
         forceVersionMismatch = forceVersionMismatch,
-        chosenBundleUid = chosenBundleUid
+        chosenBundleUid = chosenBundleUid,
+        versionTargets = versionTargets
     )
 }
