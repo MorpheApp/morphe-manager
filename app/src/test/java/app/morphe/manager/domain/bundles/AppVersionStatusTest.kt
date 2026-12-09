@@ -104,10 +104,22 @@ class AppVersionStatusTest {
             split(target("26.11.09.1"), FormFactor.MOBILE)
         )
 
-        assertNull(versionStatus("26.11.09.1", targets.forBuild(FormFactor.MOBILE).supportedFor(setOf(0))))
-        assertNull(versionStatus("26.11.09.3", targets.forBuild(FormFactor.TV).supportedFor(setOf(0))))
+        assertNull(versionStatus("26.11.09.1", targets.supportedFor(FormFactor.MOBILE, setOf(0))))
+        assertNull(versionStatus("26.11.09.3", targets.supportedFor(FormFactor.TV, setOf(0))))
         // An APK that was not read is measured against every build, as before
-        assertNotNull(versionStatus("26.11.09.1", targets.forBuild(null).supportedFor(setOf(0))))
+        assertNotNull(versionStatus("26.11.09.1", targets.supportedFor(null, setOf(0))))
+    }
+
+    @Test
+    fun `an install is measured against the sources it is patched from, wherever they are listed`() {
+        val targets = listOf(
+            BundledAppTarget(target("6.98.4"), bundleUid = 0, bundleName = "First source"),
+            BundledAppTarget(target("6.108.3"), bundleUid = 1, bundleName = "Second source"),
+            BundledAppTarget(target("6.106.7"), bundleUid = 1, bundleName = "Second source")
+        )
+
+        assertEquals("6.108.3", targets.supportedFor(null, setOf(1))?.version)
+        assertTrue(assertNotNull(versionStatus("6.106.7", targets.supportedFor(null, setOf(1)))).isBehind)
     }
 
     @Test

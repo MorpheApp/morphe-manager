@@ -18,9 +18,6 @@ import app.morphe.manager.domain.apk.apkSignatureCheck
 import app.morphe.manager.domain.bundles.AppPatchUpdateChecker
 import app.morphe.manager.domain.bundles.AppVersionCatalog
 import app.morphe.manager.domain.bundles.BundledAppTarget
-import app.morphe.manager.domain.bundles.forBuild
-import app.morphe.manager.domain.bundles.supportedFor
-import app.morphe.manager.domain.bundles.versionStatus
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.installer.RootInstaller
 import app.morphe.manager.domain.manager.HomeAppButtonPreferences
@@ -397,15 +394,10 @@ class BatchPlanResolver(
             selectedByHand = selection.selectedByHand,
             bundles = contributing.map { it.toRef() },
             experimentalVersion = support.isExperimental,
-            // An unsupported version already has a warning of its own, which tells the same story
-            newerVersion = if (versionMismatch) null else versionStatus(
-                installedVersion = source.version.takeUnless { it == UNSPECIFIED_VERSION },
-                // Measured against the build the bundles were narrowed to, if they were
-                supported = compatibleVersions
-                    .forBuild(contributing.firstNotNullOfOrNull { it.formFactor })
-                    .supportedFor(contributing.mapTo(HashSet()) { it.uid }),
-                ignoredVersion = homeAppButtonPrefs.ignoredVersions.value[packageName]
-            )?.takeIf { it.isBehind }?.supportedVersion,
+            versionTargets = compatibleVersions.takeUnless { versionMismatch || source.version == UNSPECIFIED_VERSION }
+                .orEmpty(),
+            apkBuild = contributing.firstNotNullOfOrNull { it.formFactor },
+            ignoredVersion = homeAppButtonPrefs.ignoredVersions.value[packageName],
             unreadableOptionPaths = unreadablePaths,
             state = if (versionMismatch) BatchItemState.VERSION_MISMATCH else BatchItemState.READY,
             useMount = useMount

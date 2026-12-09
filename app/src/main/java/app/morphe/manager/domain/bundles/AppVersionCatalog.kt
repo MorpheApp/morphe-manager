@@ -131,12 +131,14 @@ fun List<BundledAppTarget>.installable(): List<BundledAppTarget> =
 fun List<BundledAppTarget>.recommended(): AppTarget? = recommendedEntry()?.target
 
 /**
- * The version an install patched from [patchedFrom] is measured against: what those sources
- * support, since a rebuild goes back to them. Once none of them names a version anymore, every
- * source counts, as a rebuild would then be patched from the others.
+ * The version an install of [build] patched from [patchedFrom] is measured against: what those
+ * sources support for that build, since a rebuild goes back to them. Once none of them names a
+ * version anymore, every source counts, as a rebuild would then be patched from the others.
  */
-fun List<BundledAppTarget>.supportedFor(patchedFrom: Set<Int>): AppTarget? =
-    filter { it.bundleUid in patchedFrom }.ifEmpty { this }.recommended()
+fun List<BundledAppTarget>.supportedFor(build: FormFactor?, patchedFrom: Set<Int>): AppTarget? {
+    val targets = forBuild(build)
+    return targets.filter { it.bundleUid in patchedFrom }.ifEmpty { targets }.recommended()
+}
 
 /**
  * The targets an APK built for [formFactor] is measured against, kept the way patches are narrowed

@@ -26,7 +26,6 @@ import app.morphe.manager.domain.apk.InstalledPatchState
 import app.morphe.manager.domain.apk.LocalApkSources
 import app.morphe.manager.domain.apk.canRemoveTrackedRecord
 import app.morphe.manager.domain.bundles.AppVersionCatalog
-import app.morphe.manager.domain.bundles.forBuild
 import app.morphe.manager.domain.bundles.supportedFor
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.installer.RootInstaller
@@ -445,7 +444,7 @@ class InstalledAppInfoViewModel(
         ) { app, versions, patches, build ->
             // Unknown until the applied patches load, so no banner offers a version meanwhile
             patches ?: return@combine null
-            versions[app?.originalPackageName ?: packageName].orEmpty().forBuild(build).supportedFor(patches.keys)
+            versions[app?.originalPackageName ?: packageName].orEmpty().supportedFor(build, patches.keys)
         }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     /**
