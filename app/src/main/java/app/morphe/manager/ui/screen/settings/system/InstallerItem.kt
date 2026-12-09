@@ -37,33 +37,7 @@ fun InstallerItem(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val preferredEntry by settingsViewModel.preferredInstallerEntry.collectAsStateWithLifecycle()
-
-    InstallerSettingsItem(
-        title = stringResource(R.string.settings_installation),
-        entry = preferredEntry,
-        onClick = onClick,
-        modifier = modifier
-    )
-}
-
-/** The default installer, as the preference holding it reads now. */
-@Composable
-internal fun SettingsViewModel.preferredInstallerToken(): InstallerManager.Token {
-    val preference by prefs.installerPrimary.getAsState()
-    return remember(preference) { parseInstallerToken(preference) }
-}
-
-/**
- * Installer settings item.
- */
-@Composable
-private fun InstallerSettingsItem(
-    title: String,
-    entry: InstallerManager.Entry,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
+    val entry by settingsViewModel.preferredInstallerEntry.collectAsStateWithLifecycle()
     val availabilityReasonText = entry.availability.reason?.let { stringResource(it) }
 
     // Build supporting text from description and availability reason
@@ -88,10 +62,17 @@ private fun InstallerSettingsItem(
                 ThemedIcon(icon = MaterialSymbols.Rounded.Android)
             }
         },
-        title = title,
+        title = stringResource(R.string.settings_installation),
         subtitle = supportingText.takeIf { it.isNotEmpty() },
         modifier = modifier
     )
+}
+
+/** The default installer, as the preference holding it reads now. */
+@Composable
+internal fun SettingsViewModel.preferredInstallerToken(): InstallerManager.Token {
+    val preference by prefs.installerPrimary.getAsState()
+    return remember(preference) { parseInstallerToken(preference) }
 }
 
 /**

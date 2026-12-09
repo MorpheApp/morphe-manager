@@ -399,31 +399,19 @@ fun DialogHostScope.LowDiskSpaceDialog(
     onDismiss: () -> Unit,
     onPatchAnyway: () -> Unit
 ) {
-    AppDialog(
-        onDismissRequest = onDismiss,
-        accentColor = rememberAppColor(packageName),
+    ConfirmDialog(
         title = stringResource(R.string.home_low_disk_space_dialog_title),
-        description = stringResource(
+        message = stringResource(
             R.string.home_low_disk_space_dialog_message,
             formatGigabytes(freeBytes),
             formatGigabytes(thresholdBytes)
         ),
-        footer = {
-            AppDialogButtonRow(
-                primaryText = stringResource(R.string.home_dialog_unsupported_version_dialog_proceed),
-                onPrimaryClick = onPatchAnyway,
-                isPrimaryDestructive = true,
-                secondaryText = stringResource(android.R.string.cancel),
-                onSecondaryClick = onDismiss
-            )
-        }
-    ) {
-        Notice(
-            text = stringResource(R.string.home_low_disk_space_dialog_warning),
-            tone = SemanticTone.Warning,
-            icon = MaterialSymbols.Rounded.Warning
-        )
-    }
+        primaryText = stringResource(R.string.home_dialog_unsupported_version_dialog_proceed),
+        onConfirm = onPatchAnyway,
+        onDismiss = onDismiss,
+        accentColor = rememberAppColor(packageName),
+        notice = stringResource(R.string.home_low_disk_space_dialog_warning)
+    )
 }
 
 /**
@@ -1023,27 +1011,4 @@ fun DialogHostScope.SimpleBundleSelectDialog(
             modifier = Modifier.padding(top = Defaults.SpaceSmall)
         )
     }
-}
-
-/**
- * Dialog shown on Android 11+ when install apps permission is needed.
- */
-@Composable
-fun DialogHostScope.Android11Dialog(
-    onDismissRequest: () -> Unit,
-    onContinue: () -> Unit
-) {
-    AppDialog(
-        onDismissRequest = onDismissRequest,
-        title = stringResource(R.string.android_11_bug_dialog_title),
-        description = stringResource(R.string.android_11_bug_dialog_description),
-        footer = {
-            AppDialogButtonRow(
-                primaryText = stringResource(R.string.continue_),
-                onPrimaryClick = onContinue,
-                secondaryText = stringResource(android.R.string.cancel),
-                onSecondaryClick = onDismissRequest
-            )
-        }
-    )
 }

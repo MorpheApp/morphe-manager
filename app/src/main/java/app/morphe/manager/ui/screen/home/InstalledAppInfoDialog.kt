@@ -291,7 +291,11 @@ fun DialogHostScope.InstalledAppInfoDialog(
 
         // Mount warning dialog
         DialogHost(visible = showMountWarningDialog.value) {
-            MountWarningDialog(
+            ConfirmDialog(
+                title = stringResource(R.string.warning),
+                message = stringResource(R.string.installer_mount_warning_install),
+                primaryText = stringResource(android.R.string.ok),
+                isPrimaryDestructive = false,
                 onConfirm = {
                     showMountWarningDialog.value = false
                     pendingMountWarningAction.value?.invoke()
@@ -1720,26 +1724,6 @@ private fun TileActionButton(
         stacked = stacked,
         iconOnly = iconOnly,
         interactionSource = interactionSource
-    )
-}
-
-@Composable
-private fun DialogHostScope.MountWarningDialog(
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    AppDialog(
-        onDismissRequest = onDismiss,
-        title = stringResource(R.string.warning),
-        description = stringResource(R.string.installer_mount_warning_install),
-        footer = {
-            AppDialogButtonRow(
-                primaryText = stringResource(android.R.string.ok),
-                onPrimaryClick = onConfirm,
-                secondaryText = stringResource(android.R.string.cancel),
-                onSecondaryClick = onDismiss
-            )
-        }
     )
 }
 

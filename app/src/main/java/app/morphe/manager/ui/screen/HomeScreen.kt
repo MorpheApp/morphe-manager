@@ -31,6 +31,7 @@ import app.morphe.manager.ui.screen.settings.SettingsPage
 import app.morphe.manager.ui.screen.settings.SettingsNavigation
 import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
 import app.morphe.manager.ui.screen.shared.AppPullToRefreshBox
+import app.morphe.manager.ui.screen.shared.ConfirmDialog
 import app.morphe.manager.ui.screen.shared.Defaults
 import app.morphe.manager.ui.screen.shared.DialogHost
 import app.morphe.manager.ui.screen.shared.MainPage
@@ -239,9 +240,13 @@ fun HomeScreen(
 
     // Android 11 Dialog
     DialogHost(visible = homeViewModel.showAndroid11Dialog) {
-        Android11Dialog(
-            onDismissRequest = { homeViewModel.showAndroid11Dialog = false },
-            onContinue = { installAppsPermissionLauncher.launch(context.packageName) }
+        ConfirmDialog(
+            title = stringResource(R.string.android_11_bug_dialog_title),
+            message = stringResource(R.string.android_11_bug_dialog_description),
+            primaryText = stringResource(R.string.continue_),
+            onConfirm = { installAppsPermissionLauncher.launch(context.packageName) },
+            onDismiss = { homeViewModel.showAndroid11Dialog = false },
+            isPrimaryDestructive = false
         )
     }
 

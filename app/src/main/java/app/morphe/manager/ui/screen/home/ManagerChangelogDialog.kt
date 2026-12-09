@@ -246,8 +246,15 @@ fun DialogHostScope.ManagerChangelogDialog(
                     PulsingLogoWithCaption(caption = stringResource(R.string.installing_manager_update_hint))
                 }
 
+                // The title already says the install failed, so this gives only the installer's details
                 UpdateDialogContent.Failed -> CenteredStatus {
-                    InstallFailureContent(updateViewModel.installError)
+                    if (updateViewModel.installError.isNotEmpty()) {
+                        Notice(
+                            icon = MaterialSymbols.Rounded.Error,
+                            text = updateViewModel.installError,
+                            tone = SemanticTone.Error
+                        )
+                    }
                 }
 
                 UpdateDialogContent.Success -> CenteredStatus {
@@ -259,8 +266,11 @@ fun DialogHostScope.ManagerChangelogDialog(
 
     // Internet check dialog
     DialogHost(visible = updateViewModel.showInternetCheckDialog) {
-        MeteredDownloadDialog(
+        ConfirmDialog(
             title = stringResource(R.string.download_update_confirmation),
+            message = stringResource(R.string.download_confirmation_metered),
+            primaryText = stringResource(R.string.download),
+            isPrimaryDestructive = false,
             onConfirm = {
                 updateViewModel.showInternetCheckDialog = false
                 updateViewModel.downloadUpdate(ignoreInternetCheck = true)
@@ -475,18 +485,6 @@ private fun DownloadProgress(
             }
         }
     }
-}
-
-/** Installer failure details. The dialog title already states that the install failed. */
-@Composable
-private fun InstallFailureContent(message: String) {
-    if (message.isEmpty()) return
-
-    Notice(
-        icon = MaterialSymbols.Rounded.Error,
-        text = message,
-        tone = SemanticTone.Error
-    )
 }
 
 /**

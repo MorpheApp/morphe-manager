@@ -1726,9 +1726,7 @@ Details: %2$s"</string>
     <string name="update_download_missing">The downloaded update is no longer available. Download it again</string>
     <string name="failed_to_check_updates">Failed to check for updates: %s</string>
     <string name="failed_to_download_update">Failed to download update: %s</string>
-    <string name="download_confirmation_metered">"You are currently on a metered connection, and data charges from your service provider may apply.
-
-Do you still want to continue?"</string>
+    <string name="download_confirmation_metered">You are currently on a metered connection, and data charges from your service provider may apply</string>
     <string name="download_update_confirmation">Download update?</string>
 
     <!-- Onboarding coach marks -->

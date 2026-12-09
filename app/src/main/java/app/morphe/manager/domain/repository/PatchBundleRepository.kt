@@ -1821,7 +1821,7 @@ class PatchBundleRepository(
             val downloads = allowUnsafeNetwork || if (request.onLaunch) {
                 autoUpdates.downloadsOnLaunch(metered)
             } else {
-                autoUpdates.downloadsOnMobileData || !metered
+                !autoUpdates.sparesMobileData || !metered
             }
             if (!downloads) {
                 // The versions alone cost a few kilobytes, so what is waiting is still known
