@@ -712,7 +712,7 @@ class BatchPatcherViewModel(
             // architecture rules with what the run will hand the patcher
             apkArchitecture = source.apkArchitecture(),
             // Same rule the plan was resolved with, see BatchPlanResolver
-            allowIncompatible = item.forceVersionMismatch || prefs.disablePatchVersionCompatCheck.get()
+            allowIncompatible = item.forceVersionMismatch
         )
 
         // Takes over from the APK question it may follow, which stays up until now

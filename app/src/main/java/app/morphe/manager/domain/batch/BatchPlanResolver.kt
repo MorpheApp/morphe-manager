@@ -208,7 +208,7 @@ class BatchPlanResolver(
             useMount = mount,
             compatibleVersions = compatibleVersions
                 ?: versionCatalog.loadedCompatibleVersions()[packageName].orEmpty(),
-            forceIncompatible = allowIncompatible,
+            allowIncompatible = allowIncompatible,
             chosenBundleUid = chosenBundleUid
         )
     }
@@ -313,7 +313,7 @@ class BatchPlanResolver(
         source: BatchApkSource,
         useMount: Boolean,
         compatibleVersions: List<BundledAppTarget>,
-        forceIncompatible: Boolean,
+        allowIncompatible: Boolean,
         chosenBundleUid: Int?
     ): BatchPatchItem {
         val packageName = target.packageName
@@ -327,8 +327,7 @@ class BatchPlanResolver(
         // catalog, so the badge cannot disagree with the warning the single-app flow shows
         val support = VersionSupport(bundles)
 
-        // Forced per app from the preflight screen, or globally by the compatibility setting
-        val allowIncompatible = forceIncompatible || prefs.disablePatchVersionCompatCheck.get()
+        // An unsupported version goes ahead only where the preflight screen forced it for the app
         val versionMismatch = support.isMismatch && !allowIncompatible
 
         /**

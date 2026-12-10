@@ -202,7 +202,6 @@ class PreferencesManager(
     val firstLaunch = booleanPreference("first_launch", true)
 
     val installationTime = longPreference("manager_installation_time", 0L)
-    val disablePatchVersionCompatCheck = booleanPreference("disable_patch_version_compatibility_check", false)
 
     val useCustomFilePicker = booleanPreference("use_custom_file_picker", false)
 
@@ -386,7 +385,6 @@ class PreferencesManager(
         val officialBundleExperimentalVersions: Boolean? = null,
         val bundlePrereleasesEnabled: Set<String>? = null,
         val bundleExperimentalVersionsEnabled: Set<String>? = null,
-        val disablePatchVersionCompatCheck: Boolean? = null,
         val showGreetingPhrases: Boolean? = null,
         val showRepatchNotice: Boolean? = null,
         val showGamesButton: Boolean? = null,
@@ -462,7 +460,6 @@ class PreferencesManager(
                 officialBundleExperimentalVersions = officialBundleExperimentalVersions.takeIf { sources },
                 bundlePrereleasesEnabled = bundlePrereleasesEnabled.takeIf { sources },
                 bundleExperimentalVersionsEnabled = bundleExperimentalVersionsEnabled.takeIf { sources },
-                disablePatchVersionCompatCheck = disablePatchVersionCompatCheck.takeIf { patching },
                 showGreetingPhrases = showGreetingPhrases.takeIf { home },
                 showRepatchNotice = showRepatchNotice.takeIf { home },
                 showGamesButton = showGamesButton.takeIf { appearance },
@@ -526,7 +523,6 @@ class PreferencesManager(
         officialBundlePrerelease = bundlePrereleasesEnabled.get().contains(DEFAULT_SOURCE_UID.toString()),
         officialBundleExperimentalVersions =
             bundleExperimentalVersionsEnabled.get().contains(DEFAULT_SOURCE_UID.toString()),
-        disablePatchVersionCompatCheck = disablePatchVersionCompatCheck.get(),
         showGreetingPhrases = showGreetingPhrases.get(),
         showRepatchNotice = showRepatchNotice.get(),
         showGamesButton = showGamesButton.get(),
@@ -609,7 +605,6 @@ class PreferencesManager(
             if (enabled) current.add(officialUid) else current.remove(officialUid)
             bundleExperimentalVersionsEnabled.value = current
         }
-        snapshot.disablePatchVersionCompatCheck?.let { disablePatchVersionCompatCheck.value = it }
         snapshot.showGreetingPhrases?.let { showGreetingPhrases.value = it }
         snapshot.showRepatchNotice?.let { showRepatchNotice.value = it }
         snapshot.showGamesButton?.let { showGamesButton.value = it }

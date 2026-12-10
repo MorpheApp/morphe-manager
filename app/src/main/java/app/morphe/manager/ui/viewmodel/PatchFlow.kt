@@ -745,8 +745,6 @@ class PatchFlow(
             }
         }
 
-        val allowIncompatible = prefs.disablePatchVersionCompatCheck.getBlocking()
-
         // Get scoped bundles for this APK (package + version).
         // Scoped.patches contains every patch that is compatible with this packageName
         // (including universal patches, see PatchInfo.isUniversal).
@@ -780,12 +778,11 @@ class PatchFlow(
         // Show the unsupported-version warning when:
         //   - version-specific patches exist for this package (incompatible list is non-empty)
         //   - BUT none of them match this APK version (compatible list is empty)
-        //   - AND the user has NOT disabled the version compat check
         // Universal patches do not suppress this warning - the user should still be informed
         // that the APK version is not officially supported.
         // Note: experimental versions are compatible (they pass the version check) but show an
         // additional "Experimental" badge in the warning dialog.
-        if (support.isMismatch && !allowIncompatible) {
+        if (support.isMismatch) {
             holdFor(HomeDialog.UnsupportedVersion(unsupportedVersionState(selectedApp, support.isExperimental)), selectedApp)
             return
         }
@@ -795,7 +792,7 @@ class PatchFlow(
         // - Experimental mode ON → ExperimentalVersionWarningDialog, once per app, since the
         //   patches warn inside the app about every new experimental version from then on
         // - Experimental mode OFF → UnsupportedVersionWarningDialog
-        if (support.isExperimental && !allowIncompatible) {
+        if (support.isExperimental) {
             val experimentalEnabledUids = prefs.bundleExperimentalVersionsEnabled.getBlocking()
             val isExperimentalModeEnabled = support.experimentalUids.any { uid ->
                 uid.toString() in experimentalEnabledUids
@@ -919,8 +916,7 @@ class PatchFlow(
      * from the installed app where checks are not applicable.
      */
     private suspend fun processSelectedAppIgnoringSignature(selectedApp: SelectedApp) {
-        val allowIncompatible = prefs.disablePatchVersionCompatCheck.getBlocking()
-        startPatchingInPatchMode(selectedApp, allowIncompatible)
+        startPatchingInPatchMode(selectedApp, allowIncompatible = false)
     }
 
     /**
