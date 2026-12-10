@@ -48,6 +48,9 @@ class ApkInstaller(
                     installWithSession(apk)
                 }
 
+                // Only the install screen takes an install source to pass on, a session ignores it
+                InstallPlan.PlayStore -> sessionInstaller.installWithIntent(apk, asPlayStore = true)
+
                 InstallPlan.Root, InstallPlan.RootPlayStore -> {
                     if (replacesSelf) scheduleRelaunch(::runRootShell)
                     installWithRoot(apk, asPlayStore = plan == InstallPlan.RootPlayStore)

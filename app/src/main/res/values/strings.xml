@@ -1181,6 +1181,7 @@ The image dimensions must be as follows:
     <string name="settings_installation">Installation</string>
     <string name="installer_title">Select installer</string>
     <string name="installer_internal_description">Uses the Android package installer</string>
+    <string name="installer_play_store_description">Uses the system installer and asks it to set Google Play Store as the install source</string>
     <string name="installer_root_description">Installs silently with root</string>
     <string name="installer_root_play_store_description">Installs silently with root and sets Google Play Store as the install source</string>
     <string name="installer_shizuku_description">Installs silently using Shizuku or Sui</string>

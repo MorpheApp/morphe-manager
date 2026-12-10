@@ -76,6 +76,7 @@ class InstallerManager(
         val hiddenPackages = hiddenInstallerPackages
         val entries = listOf(
             Token.Internal,
+            Token.PlayStore,
             Token.Root,
             Token.RootPlayStore,
             Token.Shizuku,
@@ -112,8 +113,7 @@ class InstallerManager(
     fun parseToken(value: String?): Token {
         val token = when (value) {
             InstallerPreferenceTokens.SYSTEM -> Token.Internal
-            // The system installer drops a Play Store install source asked for without privileges
-            InstallerPreferenceTokens.PLAY_STORE -> Token.Internal
+            InstallerPreferenceTokens.PLAY_STORE -> Token.PlayStore
             InstallerPreferenceTokens.ROOT -> Token.Root
             InstallerPreferenceTokens.ROOT_PLAY_STORE -> Token.RootPlayStore
             InstallerPreferenceTokens.NONE -> Token.None
@@ -130,6 +130,7 @@ class InstallerManager(
 
     fun tokenToPreference(token: Token): String = when (token) {
         Token.Internal -> InstallerPreferenceTokens.INTERNAL
+        Token.PlayStore -> InstallerPreferenceTokens.PLAY_STORE
         Token.Root -> InstallerPreferenceTokens.ROOT
         Token.RootPlayStore -> InstallerPreferenceTokens.ROOT_PLAY_STORE
         Token.None -> InstallerPreferenceTokens.NONE
@@ -327,6 +328,7 @@ class InstallerManager(
     ): InstallPlan? {
         return when (token) {
             Token.Internal -> InstallPlan.Internal
+            Token.PlayStore -> InstallPlan.PlayStore
             Token.Root -> InstallPlan.Root
             Token.RootPlayStore -> InstallPlan.RootPlayStore
             Token.None -> null
@@ -382,6 +384,8 @@ class InstallerManager(
             Token.Internal ->
                 R.string.home_app_info_install_type_system_installer to R.string.installer_internal_description
             Token.None -> R.string.installer_option_none to R.string.installer_none_description
+            Token.PlayStore ->
+                R.string.home_app_info_install_type_play_store to R.string.installer_play_store_description
             Token.Root -> R.string.home_app_info_install_type_root to R.string.installer_root_description
             Token.RootPlayStore ->
                 R.string.home_app_info_install_type_root_play_store to R.string.installer_root_play_store_description
@@ -402,7 +406,7 @@ class InstallerManager(
             description = app.getString(description),
             availability = availabilityFor(token, checkRoot = false),
             iconPackageName = when (token) {
-                Token.RootPlayStore -> PLAY_STORE_INSTALLER_PACKAGE
+                Token.PlayStore, Token.RootPlayStore -> PLAY_STORE_INSTALLER_PACKAGE
                 Token.Shizuku, Token.ShizukuPlayStore -> sessionInstaller.shizukuPackageName()
                 else -> null
             }
@@ -429,7 +433,8 @@ class InstallerManager(
     }
 
     private fun availabilityFor(token: Token, checkRoot: Boolean = true): Availability = when (token) {
-        Token.Internal -> Availability(true)
+        Token.Internal,
+        Token.PlayStore -> Availability(true)
         Token.Root,
         Token.RootPlayStore -> if (checkRoot) {
             if (!rootInstaller.hasRootAccess()) {
@@ -571,14 +576,37 @@ class InstallerManager(
                 else -> false
             }
 
-        object Internal : Token()
+        /** The same installer with Google Play as the install source, null where it has none. */
+        val playStoreVariant: Token?
+            get() = when (this) {
+                Internal -> PlayStore
+                Root -> RootPlayStore
+                Shizuku -> ShizukuPlayStore
+                else -> null
+            }
+
+        /** The installer a Play Store variant goes through, the token itself for any other. */
+        val withoutPlayStore: Token
+            get() = when (this) {
+                PlayStore -> Internal
+                RootPlayStore -> Root
+                ShizukuPlayStore -> Shizuku
+                else -> this
+            }
+
+        val isPlayStoreVariant: Boolean
+            get() = withoutPlayStore != this
+
         /** Whether it installs with root, with or without Google Play as the install source. */
         val usesRoot: Boolean
-            get() = this == Root || this == RootPlayStore
+            get() = withoutPlayStore == Root
 
         /** Whether it installs through Shizuku or Sui, with or without Google Play as the install source. */
         val usesShizuku: Boolean
-            get() = this == Shizuku || this == ShizukuPlayStore
+            get() = withoutPlayStore == Shizuku
+
+        object Internal : Token()
+        object PlayStore : Token()
 
         object Root : Token()
         object RootPlayStore : Token()
@@ -596,6 +624,7 @@ class InstallerManager(
         val installType: InstallType
             get() = when (this) {
                 Internal -> InstallType.DEFAULT
+                PlayStore -> InstallType.PLAY_STORE
                 Root -> InstallType.ROOT
                 RootPlayStore -> InstallType.ROOT_PLAY_STORE
                 Shizuku -> InstallType.SHIZUKU
@@ -605,6 +634,9 @@ class InstallerManager(
 
         data object Internal : InstallPlan() {
             override val token get() = Token.Internal
+        }
+        data object PlayStore : InstallPlan() {
+            override val token get() = Token.PlayStore
         }
         data object Root : InstallPlan() {
             override val token get() = Token.Root
@@ -636,6 +668,7 @@ class InstallerManager(
 
 private fun InstallerManager.Token.describe(): String = when (this) {
     InstallerManager.Token.Internal -> "Internal"
+    InstallerManager.Token.PlayStore -> "PlayStore"
     InstallerManager.Token.Root -> "Root"
     InstallerManager.Token.RootPlayStore -> "RootPlayStore"
     InstallerManager.Token.Shizuku -> "Shizuku"

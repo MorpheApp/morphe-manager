@@ -88,7 +88,7 @@ Step-by-step walkthroughs with screenshots, covering patching in both modes, ins
 - Standard Android installer
 - Shizuku, Shizuku+ or Sui for installs with no confirmation dialog
 - Root installer with Magisk module support (mount-based, no data loss on update)
-- Play Store variants of the root and Shizuku installers, so Google Play recognizes itself as the install source (with a warning about the trade-off - Play Store may then offer updates that would overwrite your patched build)
+- Play Store installer variants, so Google Play recognizes itself as the install source (with a warning about the trade-off - Play Store may then offer updates that would overwrite your patched build)
 - Any third-party installer apps detected on the system are also available as an option
 - Prompt-on-install option to choose per session
 - On rooted devices, Morphe asks whether you want a Root Mount install or a Standard install before patching starts, and adjusts the applied patches to match your choice
