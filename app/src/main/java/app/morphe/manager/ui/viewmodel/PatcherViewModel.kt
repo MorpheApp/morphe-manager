@@ -394,17 +394,6 @@ class PatcherViewModel(
         }.distinctBy { it.name }
     }
 
-    // Parsing the patched APK stalls a frame, and export reaches here from the main thread
-    private suspend fun buildExportMetadata(packageInfo: PackageInfo?): ApkExportData? = withContext(Dispatchers.IO) {
-        val info = packageInfo ?: patchedApp() ?: return@withContext null
-        pm.exportData(
-            built = info,
-            sources = collectSelectedBundleMetadata(),
-            isClone = producedClone(info.packageName),
-            fallbackVersion = version
-        )
-    }
-
     /**
      * Collects app and bundle metadata to populate [PatcherErrorInfo] in the error dialog.
      * Called as soon as patching fails so the dialog opens without an extra async wait, and
@@ -438,18 +427,12 @@ class PatcherViewModel(
         patchedPackageInfo ?: withContext(Dispatchers.IO) { pm.getPackageInfo(outputFile) }
             ?.also { withContext(Dispatchers.Main) { patchedPackageInfo = it } }
 
-    private fun refreshExportMetadata() {
-        viewModelScope.launch(Dispatchers.IO) {
-            val metadata = buildExportMetadata(null)
-            withContext(Dispatchers.Main) {
-                exportMetadata = metadata
-            }
-        }
-    }
-
     private suspend fun ensureExportMetadata() {
         if (exportMetadata != null) return
-        val metadata = buildExportMetadata(null) ?: return
+        // Parsing the patched APK stalls a frame, and export reaches here from the main thread
+        val metadata = withContext(Dispatchers.IO) {
+            patchedApp()?.let { builtApp(it).exportData }
+        } ?: return
         withContext(Dispatchers.Main) {
             exportMetadata = metadata
         }
@@ -784,9 +767,75 @@ class PatcherViewModel(
     private var retainedCopy: File? = null
 
     /**
-     * Records the build as [installType]. A finished run records it as saved right away, so a build
-     * the user walks away from is not lost, and an install or mount records it again as what it became.
+     * The build as it is recorded: named by the APK itself, with the selection scoped to the app
+     * the run started from.
      */
+    private class BuiltApp(
+        val packageName: String,
+        val version: String,
+        val isClone: Boolean,
+        val selection: PatchSelection,
+        val bundles: Map<Int, PatchBundleInfo.Scoped>,
+        val exportData: ApkExportData
+    )
+
+    private suspend fun builtApp(packageInfo: PackageInfo): BuiltApp {
+        // Scoped to the original package name, so every applied patch is still recognized once
+        // the run has built the app under a name of its own
+        val bundles = scopedBundles()
+        val selection = sanitizeSelection(appliedSelection, bundles)
+        val isClone = producedClone(packageInfo.packageName, selection, bundles)
+        val exportData = pm.exportData(packageInfo, collectSelectedBundleMetadata(), isClone, version)
+        return BuiltApp(
+            packageName = packageInfo.packageName,
+            version = exportData.appVersion ?: "unspecified",
+            isClone = isClone,
+            selection = selection,
+            bundles = bundles,
+            exportData = exportData
+        )
+    }
+
+    private suspend fun recordBuild(built: BuiltApp, installType: InstallType) {
+        retainedCopy = installedAppRepository.recordPatchedBuild(
+            apk = retainedCopy?.takeIf { it.exists() } ?: outputFile,
+            currentPackageName = built.packageName,
+            originalPackageName = packageName,
+            isClone = built.isClone,
+            version = built.version,
+            installType = installType,
+            patchSelection = built.selection
+        )
+    }
+
+    /**
+     * Records the finished build as saved right away, so a build the user walks away from is not
+     * lost, together with the configuration it was built with.
+     */
+    private suspend fun recordFinishedBuild() = withContext(NonCancellable + Dispatchers.IO) {
+        val packageInfo = patchedApp() ?: run {
+            Log.e(PATCHER_LOG_TAG, "Failed to read the patched APK")
+            return@withContext
+        }
+        val built = builtApp(packageInfo)
+        withContext(Dispatchers.Main) {
+            exportMetadata = built.exportData
+        }
+        recordBuild(built, InstallType.SAVED)
+
+        // What the user chose to patch with is kept whether the APK is, the two are separate settings
+        val options = sanitizeOptions(appliedOptions, built.bundles)
+        persistConfiguration(
+            configurationPackageName = builtConfigurationKey(packageName, built.packageName, built.isClone),
+            selection = built.selection,
+            options = options,
+            bundles = built.bundles
+        )
+        appliedSelection = built.selection
+        appliedOptions = options
+    }
+
+    /** Records the build again as what an install or mount made of it. */
     suspend fun persistPatchedApp(
         currentPackageName: String?,
         installType: InstallType
@@ -802,44 +851,7 @@ class PatcherViewModel(
         // This call is safe, it will skip if already saved
         saveOriginalApkIfNeeded()
 
-        val finalPackageName = packageInfo.packageName
-        val finalVersion = packageInfo.versionName?.takeUnless { it.isBlank() } ?: version ?: "unspecified"
-
-        val metadata = buildExportMetadata(packageInfo)
-        withContext(Dispatchers.Main) {
-            exportMetadata = metadata
-        }
-
-        // Scoped to the original package name, so every applied patch is still recognized once
-        // the run has built the app under a name of its own
-        val scopedBundlesForSelection = scopedBundles()
-        val sanitizedSelection = sanitizeSelection(appliedSelection, scopedBundlesForSelection)
-        val sanitizedOptions = sanitizeOptions(appliedOptions, scopedBundlesForSelection)
-
-        val isClone = producedClone(finalPackageName, sanitizedSelection, scopedBundlesForSelection)
-
-        val copy = installedAppRepository.recordPatchedBuild(
-            apk = retainedCopy?.takeIf { it.exists() } ?: outputFile,
-            currentPackageName = finalPackageName,
-            originalPackageName = packageName,
-            isClone = isClone,
-            version = finalVersion,
-            installType = installType,
-            patchSelection = sanitizedSelection
-        )
-        retainedCopy = copy
-        // A saved-only build left out leaves no record for a configuration to describe
-        if (installType == InstallType.SAVED && copy == null) return@withContext true
-
-        persistConfiguration(
-            configurationPackageName = builtConfigurationKey(packageName, finalPackageName, isClone),
-            selection = sanitizedSelection,
-            options = sanitizedOptions,
-            bundles = scopedBundlesForSelection
-        )
-        appliedSelection = sanitizedSelection
-        appliedOptions = sanitizedOptions
-
+        recordBuild(builtApp(packageInfo), installType)
         true
     }
 
@@ -1000,14 +1012,12 @@ class PatcherViewModel(
                                         ?.takeIf { it.temporary && it.file != inputFile }
                                         ?.file?.delete()
                                 }
-                                // Read before the result shows, which names the app by it
-                                patchedApp()
-                                // Before the result shows, so an install started from it records over this
-                                runCatching { persistPatchedApp(null, InstallType.SAVED) }
+                                // Before the result shows, which names the app by the APK, and so an
+                                // install started from it records over this
+                                runCatching { recordFinishedBuild() }
                                     .onFailure { Log.w(PATCHER_LOG_TAG, "Failed to record the patched app", it) }
                                 withContext(Dispatchers.Main) {
                                     if (!usingMountInstall) cleanupTemporaryInput()
-                                    refreshExportMetadata()
                                     patchingCompletedAt = System.currentTimeMillis()
                                     patchingCompletedInForeground = _patcherSucceeded.subscriptionCount.value > 0
                                     isPatching = false

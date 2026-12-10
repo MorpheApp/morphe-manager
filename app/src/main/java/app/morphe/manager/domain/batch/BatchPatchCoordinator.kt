@@ -790,19 +790,17 @@ class BatchPatchCoordinator(
         if (!outputFile.exists()) return@withContext null
 
         val patchedInfo = pm.getPackageInfo(outputFile)
-        val version = patchedInfo?.versionName?.takeUnless { it.isBlank() }
-            ?: item.version
-            ?: "unspecified"
         val currentPackageName = patchedInfo?.packageName ?: item.packageName
-
-        if (!mergedApkKept) saveOriginalApk(item, selectedApp, version)
-
         val isClone = item.producesCloneAs(currentPackageName)
-        val configurationKey = builtConfigurationKey(item.packageName, currentPackageName, isClone)
 
         // Only an APK that cannot be read leaves the build to be named after the queued app
         val exportData = patchedInfo?.let { pm.exportData(it, item.patchSources, isClone, item.version) }
-            ?: ApkExportData(item.appName, currentPackageName, version, item.patchSources, isClone)
+            ?: ApkExportData(item.appName, currentPackageName, item.version, item.patchSources, isClone)
+        val version = exportData.appVersion ?: "unspecified"
+
+        if (!mergedApkKept) saveOriginalApk(item, selectedApp, version)
+
+        val configurationKey = builtConfigurationKey(item.packageName, currentPackageName, isClone)
 
         // What the user chose to patch with is recorded whether the APK is kept: the
         // two are separate settings, and the summary can still install from the workspace
