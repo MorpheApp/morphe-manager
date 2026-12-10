@@ -532,7 +532,8 @@ class BatchPatchCoordinator(
             if (result !is InstallResult.Success) continue
 
             val version = build.exportData.appVersion ?: item.version ?: continue
-            installedAppRepository.addOrUpdate(
+            installedAppRepository.recordPatchedBuild(
+                apk = file,
                 currentPackageName = targetPackage,
                 originalPackageName = item.packageName,
                 isClone = item.producesCloneAs(targetPackage),
@@ -823,34 +824,19 @@ class BatchPatchCoordinator(
             otherBuildPatches = item.bundles.associate { it.uid to it.otherBuildPatchNames }
         )
 
-        if (!prefs.savePatchedApks.get()) {
-            // Retention is off, so the patched APK only lives long enough for the summary
-            // to install it and is dropped together with the workspace
-            return@withContext PatchedBuild(outputFile, exportData, kept = false)
-        }
-
-        val retained = fs.getPatchedAppFile(currentPackageName, version)
-        val stored = runCatching {
-            retained.parentFile?.mkdirs()
-            // Staged, so a reader that refreshes while the copy runs never opens a half
-            // written archive at the path the app already reports as the saved build
-            copyThroughStaging(outputFile, retained)
-            retained
-        }.getOrElse {
-            Log.w(TAG, "Failed to retain patched APK for ${item.packageName}", it)
-            outputFile
-        }
-
-        installedAppRepository.addOrUpdate(
-            currentPackageName,
-            item.packageName,
-            isClone,
-            version,
-            InstallType.SAVED,
-            item.selection
+        // A build that is not kept only lives long enough for the summary to install it and is
+        // dropped together with the workspace
+        val retained = installedAppRepository.recordPatchedBuild(
+            apk = outputFile,
+            currentPackageName = currentPackageName,
+            originalPackageName = item.packageName,
+            isClone = isClone,
+            version = version,
+            installType = InstallType.SAVED,
+            patchSelection = item.selection
         )
 
-        PatchedBuild(stored, exportData, kept = stored != outputFile)
+        PatchedBuild(retained ?: outputFile, exportData, kept = retained != null)
     }
 
     /**

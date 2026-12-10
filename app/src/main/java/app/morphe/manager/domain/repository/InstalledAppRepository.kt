@@ -17,6 +17,7 @@ import app.morphe.manager.data.room.AppDatabase
 import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.data.room.apps.installed.SelectionPayload
+import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.util.PM
 import app.morphe.manager.util.PatchSelection
 import app.morphe.manager.util.appliedPatches
@@ -89,7 +90,8 @@ class InstalledAppRepository(
     db: AppDatabase,
     private val patchBundleRepository: PatchBundleRepository,
     private val filesystem: Filesystem,
-    private val pm: PM
+    private val pm: PM,
+    private val prefs: PreferencesManager
 ) {
     private val dao = db.installedAppDao()
 
@@ -142,33 +144,69 @@ class InstalledAppRepository(
         )
 
     /**
-     * Records an install under the package name it ended up with.
+     * Records a patched build under the package name it ended up with, as [installType], and keeps
+     * a copy of [apk] beside the record while patched APKs are retained.
      *
      * A run that renamed the package describes a second install rather than a replacement: the
      * rename leaves the previous copy on the device, so it keeps the record that tracks it and
      * goes on receiving updates of its own.
      *
-     * @param isClone Whether the install is a copy the user asked for. Callers rewriting a record
-     *   that already exists pass what it says, since only the run that built it knows the answer.
+     * A build that is only saved is recorded only with a copy, which is all such a record stands
+     * for, and never in place of a record whose install is still on the device: that record and
+     * its copy describe what runs there.
+     *
+     * @param apk Taken as the copy itself when it already sits at the retained path.
+     * @param isClone Whether the install is a copy the user asked for.
      * @param patchSelection Recorded with the name and version each of its sources has now.
+     * @return the retained copy, or null when none is kept.
      */
-    suspend fun addOrUpdate(
+    suspend fun recordPatchedBuild(
+        apk: File,
         currentPackageName: String,
         originalPackageName: String,
         isClone: Boolean,
         version: String,
         installType: InstallType,
-        patchSelection: PatchSelection,
-        patchedAt: Long? = System.currentTimeMillis() // Default to current time for new patches
-    ) = save(
-        currentPackageName,
-        originalPackageName,
-        isClone,
-        version,
-        installType,
-        patchBundleRepository.snapshotSelection(patchSelection),
-        patchedAt
-    )
+        patchSelection: PatchSelection
+    ): File? = withContext(Dispatchers.IO) {
+        val savedOnly = installType == InstallType.SAVED
+        if (savedOnly && tracksInstallOnDevice(currentPackageName)) return@withContext null
+
+        val copy = if (prefs.savePatchedApks.get()) retainCopy(apk, currentPackageName, version) else null
+        if (savedOnly && copy == null) return@withContext null
+
+        save(
+            currentPackageName = currentPackageName,
+            originalPackageName = originalPackageName,
+            isClone = isClone,
+            version = version,
+            installType = installType,
+            selection = patchBundleRepository.snapshotSelection(patchSelection),
+            patchedAt = System.currentTimeMillis()
+        )
+        copy
+    }
+
+    private fun retainCopy(apk: File, packageName: String, version: String): File? {
+        val target = filesystem.getPatchedAppFile(packageName, version)
+        if (apk == target) return target.takeIf { it.exists() }
+
+        return runCatching {
+            target.parentFile?.mkdirs()
+            // Staged, so a reader that refreshes while the copy runs never opens a half
+            // written archive at the path the app already reports as the saved build
+            copyThroughStaging(apk, target)
+            target
+        }.onFailure {
+            Log.w(TAG, "Failed to retain patched APK for $packageName", it)
+        }.getOrNull()
+    }
+
+    /** Whether a record of [packageName] describes an install that is still on the device. */
+    private suspend fun tracksInstallOnDevice(packageName: String): Boolean {
+        val record = dao.get(packageName) ?: return false
+        return outlivesRetainedPatchedApk(record.installType) && pm.getPackageInfo(packageName) != null
+    }
 
     private suspend fun save(
         currentPackageName: String,

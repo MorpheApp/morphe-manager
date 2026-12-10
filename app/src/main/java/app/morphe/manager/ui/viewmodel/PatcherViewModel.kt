@@ -69,7 +69,6 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.io.File
-import java.io.IOException
 import java.util.UUID
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
@@ -779,6 +778,13 @@ class PatcherViewModel(
         }
     }
 
+    // The copy this run kept, which a later record of the same build reuses rather than copies again
+    private var retainedCopy: File? = null
+
+    /**
+     * Records the build as [installType]. A finished run records it as saved right away, so a build
+     * the user walks away from is not lost, and an install or mount records it again as what it became.
+     */
     suspend fun persistPatchedApp(
         currentPackageName: String?,
         installType: InstallType
@@ -797,37 +803,6 @@ class PatcherViewModel(
         val finalPackageName = packageInfo.packageName
         val finalVersion = packageInfo.versionName?.takeUnless { it.isBlank() } ?: version ?: "unspecified"
 
-        val savePatchedEnabled = prefs.savePatchedApks.get()
-
-        // When patched APK retention is off and the user only exported the APK, treat the export
-        // as terminal: skip both the internal copy and the DB entry so the app is not surfaced
-        // as an installed patched app with no file to back it.
-        if (!savePatchedEnabled && installType == InstallType.SAVED) {
-            val metadata = buildExportMetadata(packageInfo)
-            withContext(Dispatchers.Main) {
-                exportMetadata = metadata
-            }
-            return@withContext true
-        }
-
-        // Save new version, addOrUpdate drops the copy of the version the record moves past
-        val savedCopy = fs.getPatchedAppFile(finalPackageName, finalVersion)
-        if (savePatchedEnabled) {
-            try {
-                savedCopy.parentFile?.mkdirs()
-                // Staged, so a reader that refreshes while the copy runs never opens a half
-                // written archive at the path the app already reports as the saved build
-                copyThroughStaging(outputFile, savedCopy)
-            } catch (error: IOException) {
-                if (installType == InstallType.SAVED) {
-                    Log.e(PATCHER_LOG_TAG, "Failed to copy patched APK for later", error)
-                    return@withContext false
-                } else {
-                    Log.w(PATCHER_LOG_TAG, "Failed to update saved copy for $finalPackageName", error)
-                }
-            }
-        }
-
         val metadata = buildExportMetadata(packageInfo)
         withContext(Dispatchers.Main) {
             exportMetadata = metadata
@@ -841,14 +816,18 @@ class PatcherViewModel(
 
         val isClone = producedClone(finalPackageName, sanitizedSelection, scopedBundlesForSelection)
 
-        installedAppRepository.addOrUpdate(
-            finalPackageName,
-            packageName,
-            isClone,
-            finalVersion,
-            installType,
-            sanitizedSelection
+        val copy = installedAppRepository.recordPatchedBuild(
+            apk = retainedCopy?.takeIf { it.exists() } ?: outputFile,
+            currentPackageName = finalPackageName,
+            originalPackageName = packageName,
+            isClone = isClone,
+            version = finalVersion,
+            installType = installType,
+            patchSelection = sanitizedSelection
         )
+        retainedCopy = copy
+        // A saved-only build left out leaves no record for a configuration to describe
+        if (installType == InstallType.SAVED && copy == null) return@withContext true
 
         persistConfiguration(
             configurationPackageName = builtConfigurationKey(packageName, finalPackageName, isClone),
@@ -915,8 +894,8 @@ class PatcherViewModel(
     }
 
     /**
-     * Shared post-export logic: persists the patched app record, shows a message,
-     * and raises the post-patch prompts on success.
+     * Shared post-export logic: shows a message and raises the post-patch prompts on success.
+     * The build was already recorded when the run finished, so an export records nothing.
      */
     private suspend fun finishExport(exportSucceeded: Boolean) {
         if (!exportSucceeded) {
@@ -924,16 +903,9 @@ class PatcherViewModel(
             return
         }
 
-        val saved = persistPatchedApp(null, InstallType.SAVED)
-
-        if (!saved) {
-            messages.show(R.string.patched_app_save_failed_toast)
-        } else {
-            messages.show(R.string.save_apk_success)
-            delay(2.seconds)
-        }
-
-        if (saved) postPatchPrompts.trigger()
+        messages.show(R.string.save_apk_success)
+        delay(2.seconds)
+        postPatchPrompts.trigger()
     }
 
     fun rejectInteraction() {
@@ -1028,6 +1000,9 @@ class PatcherViewModel(
                                 }
                                 // Read before the result shows, which names the app by it
                                 patchedApp()
+                                // Before the result shows, so an install started from it records over this
+                                runCatching { persistPatchedApp(null, InstallType.SAVED) }
+                                    .onFailure { Log.w(PATCHER_LOG_TAG, "Failed to record the patched app", it) }
                                 withContext(Dispatchers.Main) {
                                     if (!usingMountInstall) cleanupTemporaryInput()
                                     refreshExportMetadata()

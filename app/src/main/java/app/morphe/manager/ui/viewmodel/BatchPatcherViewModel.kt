@@ -898,18 +898,20 @@ class BatchPatcherViewModel(
 
     /**
      * Records the [InstallType] of a patched app once it is installed from the summary,
-     * replacing the SAVED record the queue wrote after patching.
+     * replacing the SAVED record the queue may have written after patching.
      */
     private suspend fun persistInstalled(
         item: BatchPatchItem,
         installedPackageName: String,
         installType: InstallType
     ): Boolean = withContext(Dispatchers.IO) {
-        val version = item.patchedBuild?.exportData?.appVersion
+        val build = item.patchedBuild ?: return@withContext false
+        val version = build.exportData.appVersion
             ?: item.version
             ?: return@withContext false
 
-        installedAppRepository.addOrUpdate(
+        installedAppRepository.recordPatchedBuild(
+            apk = build.file,
             currentPackageName = installedPackageName,
             originalPackageName = item.packageName,
             isClone = item.producesCloneAs(installedPackageName),
