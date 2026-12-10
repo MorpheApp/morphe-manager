@@ -205,13 +205,20 @@ class PatcherViewModel(
         )
     }
 
+    // Read once, by the preflight check: the run patches with the sources as they were then, and
+    // a source updated while it runs must not change what it is recorded with. Not a deferred of
+    // viewModelScope, as an install that outlives the screen may be the first to ask
+    private var runBundles: Map<Int, PatchBundleInfo.Scoped>? = null
+    private val runBundlesLock = Mutex()
+
     /** The sources this run drew from, scoped to the app it started from. */
-    private suspend fun scopedBundles(): Map<Int, PatchBundleInfo.Scoped> =
-        patchBundleRepository.scopedBundleInfoFlow(
+    private suspend fun scopedBundles(): Map<Int, PatchBundleInfo.Scoped> = runBundlesLock.withLock {
+        runBundles ?: patchBundleRepository.scopedBundleInfoFlow(
             packageName,
             input.selectedApp.version,
             input.selectedApp.versionCode
-        ) { apkFormFactor.await() }.first().associateBy { it.uid }
+        ) { apkFormFactor.await() }.first().associateBy { it.uid }.also { runBundles = it }
+    }
 
     /**
      * Whether this run built a clone rather than the app's own install, judged the same way here
