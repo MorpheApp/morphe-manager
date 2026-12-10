@@ -1,3 +1,16 @@
+## [2.11.0-dev.12](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.11...v2.11.0-dev.12) (2026-12-10)
+
+### Performance Improvements
+
+* Scope a patching run's sources once instead of on every read ([5fb4e44](https://github.com/MorpheApp/morphe-manager/commit/5fb4e4458a360e6a184c28be8ce3dd7085c0859d))
+
+### Bug Fixes
+
+* Keep a finished patched app when leaving without installing ([587a60e](https://github.com/MorpheApp/morphe-manager/commit/587a60e3f6a63be54ed410e3e880acc109fe1546))
+* Keep update notification delivery in step with every setting ([9766957](https://github.com/MorpheApp/morphe-manager/commit/9766957de2f0ce48fcdfaf7a8b460d5fbc3178e5))
+* Read app details only from a verified saved patched APK ([0b06edc](https://github.com/MorpheApp/morphe-manager/commit/0b06edc95b85d104fece6a77b57084f819e9df3a))
+* Save what a finished patch was built with even if its APK is not kept ([de3e577](https://github.com/MorpheApp/morphe-manager/commit/de3e577979408cbacc4cd9a36f2246373a6f852a))
+
 ## [2.11.0-dev.11](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.10...v2.11.0-dev.11) (2026-12-09)
 
 ### Bug Fixes
