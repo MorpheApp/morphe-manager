@@ -232,6 +232,10 @@ sealed class PatchBundleInfo {
         fun Iterable<Scoped>.patchNamesByUid(): Map<Int, Set<String>> =
             associate { bundle -> bundle.uid to bundle.patches.mapTo(mutableSetOf()) { it.name } }
 
+        /** Per source, every patch it carries now by name. */
+        fun Iterable<Scoped>.patchesByName(): Map<Int, Map<String, PatchInfo>> =
+            associate { bundle -> bundle.uid to bundle.patches.associateBy { it.name } }
+
         /** Per source, the [Scoped.otherBuildPatches] a run for this build saves nothing over. */
         fun Iterable<Scoped>.otherBuildPatchesByUid(): Map<Int, Set<String>> =
             associate { it.uid to it.otherBuildPatches }.filterValues { it.isNotEmpty() }

@@ -32,6 +32,7 @@ import app.morphe.manager.patcher.patch.ApkArchitectureResolver
 import app.morphe.manager.patcher.patch.ApkFormFactorResolver
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.contributingAt
+import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.toPatchSelection
 import app.morphe.manager.patcher.patch.VersionSupport
 import app.morphe.manager.patcher.patch.installerTypeFor
@@ -449,7 +450,7 @@ class BatchPlanResolver(
         apkArchitecture: ApkArchitecture
     ): ResolvedSelection {
         val installerType = installerTypeFor(useMount)
-        val patchesByName = bundles.associate { it.uid to it.patches.associateBy { patch -> patch.name } }
+        val patchesByName = bundles.patchesByName()
         val defaults = bundles
             .toPatchSelection(allowIncompatible) { _, patch ->
                 patch.defaultSelected(installerType, apkArchitecture)

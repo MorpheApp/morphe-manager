@@ -12,6 +12,7 @@ import app.morphe.manager.domain.repository.PatchOptionsRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.otherBuildPatchesByUid
+import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.util.Options
@@ -308,7 +309,4 @@ class SavedPatchConfiguration(
             .mapValues { (bundleUid, names) -> names - byUid.getValue(bundleUid).otherBuildPatches }
             .filterValues { it.isNotEmpty() }
     }
-
-    private fun List<PatchBundleInfo.Scoped>.patchesByName() =
-        associate { it.uid to it.patches.associateBy { patch -> patch.name } }
 }

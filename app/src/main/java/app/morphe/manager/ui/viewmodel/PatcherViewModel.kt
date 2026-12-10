@@ -47,6 +47,7 @@ import app.morphe.manager.patcher.patch.ApkArchitectureResolver
 import app.morphe.manager.patcher.patch.ApkFormFactorResolver
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.otherBuildPatchesByUid
+import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchNamesByUid
 import app.morphe.manager.patcher.patch.PatchLockState
 import app.morphe.manager.patcher.patch.PatchSourceRef
@@ -59,6 +60,7 @@ import app.morphe.manager.ui.screen.patcher.PatcherErrorInfo
 import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
 import app.morphe.manager.util.PatchSelectionUtils.restrictTo
+import app.morphe.manager.util.PatchSelectionUtils.validatePatchOptions
 import app.morphe.patcher.apk.ApkManifest
 import app.morphe.patcher.apk.SplitArchive
 import app.morphe.patcher.patch.ApkArchitecture
@@ -824,7 +826,7 @@ class PatcherViewModel(
         recordBuild(built, InstallType.SAVED)
 
         // What the user chose to patch with is kept whether the APK is, the two are separate settings
-        val options = sanitizeOptions(appliedOptions, built.bundles)
+        val options = validatePatchOptions(appliedOptions, built.bundles.values.patchesByName())
         persistConfiguration(
             configurationPackageName = builtConfigurationKey(packageName, built.packageName, built.isClone),
             selection = built.selection,
@@ -1184,25 +1186,6 @@ class PatcherViewModel(
                 // the app info screen can show the applied bundle/patch names.
                 put(uid, patches.toSet())
             }
-        }
-    }
-
-    private fun sanitizeOptions(
-        options: Options,
-        bundles: Map<Int, PatchBundleInfo.Scoped>
-    ): Options = buildMap {
-        options.forEach { (uid, patchOptions) ->
-            val bundle = bundles[uid] ?: return@forEach
-            val patches = bundle.patches.associateBy { it.name }
-            val filtered = buildMap {
-                patchOptions.forEach { (patchName, values) ->
-                    val patch = patches[patchName] ?: return@forEach
-                    val validKeys = patch.options?.map { it.key }?.toSet() ?: emptySet()
-                    val kept = if (validKeys.isEmpty()) values else values.filterKeys { it in validKeys }
-                    if (kept.isNotEmpty()) put(patchName, kept)
-                }
-            }
-            if (filtered.isNotEmpty()) put(uid, filtered)
         }
     }
 

@@ -42,6 +42,7 @@ import app.morphe.manager.domain.selection.PatchChanges
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
 import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.patcher.patch.*
+import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
 import app.morphe.manager.ui.model.ApkDownloadHelperHost
 import app.morphe.manager.ui.model.DownloadedApkLookup
 import app.morphe.manager.ui.model.PostPatchPrompts
@@ -105,7 +106,7 @@ class BatchPatchEdit(
 
     val hasMultipleBundles get() = selection.spansMultipleBundles()
 
-    private val patchesByName = bundles.associate { it.uid to it.patches.associateBy { patch -> patch.name } }
+    private val patchesByName = bundles.patchesByName()
 
     override fun lockState(patch: PatchInfo) =
         patch.lockState(installerType, apkArchitecture, !hasMultipleBundles)
