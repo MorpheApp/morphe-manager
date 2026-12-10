@@ -42,6 +42,7 @@ import app.morphe.manager.domain.repository.*
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
 import app.morphe.manager.domain.worker.WorkerRepository
 import app.morphe.manager.notification.OngoingContent
+import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.patcher.patch.ApkArchitectureResolver
 import app.morphe.manager.patcher.patch.ApkFormFactorResolver
 import app.morphe.manager.patcher.patch.PatchBundleInfo
@@ -106,6 +107,7 @@ class PatcherViewModel(
     private val installerManager: InstallerManager,
     private val appLinksManager: AppLinksManager,
     private val foregroundWork: ForegroundWork,
+    updateDelivery: UpdateNotificationDelivery,
     private val savedStateHandle: SavedStateHandle
 ) : ViewModel(), StepProgressProvider {
 
@@ -590,7 +592,7 @@ class PatcherViewModel(
     val showLongStepWarning: StateFlow<Boolean> = patchRun.showLongStepWarning
 
     /** Notification and tour prompts raised after a successful install or export. */
-    val postPatchPrompts = PostPatchPrompts(app, prefs, viewModelScope)
+    val postPatchPrompts = PostPatchPrompts(prefs, updateDelivery, viewModelScope)
 
     init {
         restoreOutcome()

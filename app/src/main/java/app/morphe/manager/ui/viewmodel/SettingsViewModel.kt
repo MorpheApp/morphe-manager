@@ -24,7 +24,6 @@ import app.morphe.manager.domain.manager.AutoUpdates
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.manager.RootPatchMode
 import app.morphe.manager.domain.repository.PatchBundleRepository
-import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFAULT_SOURCE_UID
 import app.morphe.manager.domain.repository.PatchOptionsRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
 import app.morphe.manager.domain.repository.SelectionSetRepository
@@ -34,6 +33,7 @@ import app.morphe.manager.domain.repository.displayedOptionValues
 import app.morphe.manager.patcher.runtime.jvm.JvmInstallation
 import app.morphe.manager.network.api.AccessTokens
 import app.morphe.manager.network.api.TokenHost
+import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.ui.screen.settings.system.CopyTarget
 import app.morphe.manager.ui.screen.shared.CopySelectionCandidate
@@ -43,10 +43,7 @@ import app.morphe.manager.util.ApkDownloadHelperContract
 import app.morphe.manager.util.AppDataResolver
 import app.morphe.manager.util.AppDataSource
 import app.morphe.manager.util.PM
-import app.morphe.manager.util.hasGooglePlayServices
-import app.morphe.manager.util.syncFcmTopics
 import app.morphe.manager.worker.ScheduleInterval
-import app.morphe.manager.worker.UpdateCheckWorker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
@@ -93,6 +90,7 @@ class SettingsViewModel(
     private val pm: PM,
     private val tokens: AccessTokens,
     private val appContext: Context,
+    private val updateDelivery: UpdateNotificationDelivery,
     jvmInstallation: JvmInstallation,
     /** State behind the copy panel, see [openCopy], and behind renaming and deleting sets. */
     val selectionPanel: SelectionPanelController
@@ -101,7 +99,7 @@ class SettingsViewModel(
     val jvmRuntimeAvailable = jvmInstallation.isAvailable
 
     /** True when Google Play Services is available; FCM handles notifications on these devices. */
-    val hasGms: Boolean = appContext.hasGooglePlayServices()
+    val hasGms: Boolean get() = updateDelivery.hasGms
 
     /** True when POST_NOTIFICATIONS is granted (always true below Android 13). */
     fun hasNotificationPermission(): Boolean =
@@ -115,19 +113,9 @@ class SettingsViewModel(
      * Called when the user flips the manager prereleases switch.
      * Syncs FCM topics and triggers the update check via [onCheckUpdate].
      */
-    fun toggleManagerPrereleases(
-        currentValue: Boolean,
-        backgroundNotificationsEnabled: Boolean,
-        patchesPrereleaseIds: Set<String>,
-        onCheckUpdate: () -> Unit
-    ) = viewModelScope.launch {
-        val newValue = !currentValue
-        prefs.useManagerPrereleases.update(newValue)
-        syncFcmTopics(
-            notificationsEnabled = backgroundNotificationsEnabled,
-            useManagerPrereleases = newValue,
-            usePatchesPrereleases = patchesPrereleaseIds.contains(DEFAULT_SOURCE_UID.toString())
-        )
+    fun toggleManagerPrereleases(onCheckUpdate: () -> Unit) = viewModelScope.launch {
+        prefs.useManagerPrereleases.update(!prefs.useManagerPrereleases.get())
+        updateDelivery.sync()
         onCheckUpdate()
     }
 
@@ -135,49 +123,20 @@ class SettingsViewModel(
      * Called when the user flips the background notifications switch.
      * Optimistically enables and shows the permission dialog if needed; onPermissionResult reverts if denied.
      */
-    fun toggleBackgroundNotifications(
-        currentValue: Boolean,
-        useManagerPrereleases: Boolean,
-        patchesPrereleaseIds: Set<String>,
-        updateCheckInterval: ScheduleInterval,
-        onShowPermissionDialog: () -> Unit
-    ) = viewModelScope.launch {
-        val newValue = !currentValue
-        if (newValue && !hasNotificationPermission()) {
-            prefs.backgroundUpdateNotifications.update(true)
-            onShowPermissionDialog()
-        } else {
-            prefs.backgroundUpdateNotifications.update(newValue)
-            syncFcmTopics(
-                notificationsEnabled = newValue,
-                useManagerPrereleases = useManagerPrereleases,
-                usePatchesPrereleases = patchesPrereleaseIds.contains(DEFAULT_SOURCE_UID.toString())
-            )
-            if (newValue && !hasGms) UpdateCheckWorker.schedule(appContext, updateCheckInterval)
-            else UpdateCheckWorker.cancel(appContext)
-        }
+    fun toggleBackgroundNotifications(onShowPermissionDialog: () -> Unit) = viewModelScope.launch {
+        val newValue = !prefs.backgroundUpdateNotifications.get()
+        prefs.backgroundUpdateNotifications.update(newValue)
+        // Delivery is set up once the permission is granted, see onNotificationPermissionResult
+        if (newValue && !hasNotificationPermission()) onShowPermissionDialog() else updateDelivery.sync()
     }
 
     /**
      * Handles the Android runtime permission result after the rationale dialog.
      * Reverts the optimistic pref update if the user denied the permission.
      */
-    fun onNotificationPermissionResult(
-        granted: Boolean,
-        useManagerPrereleases: Boolean,
-        patchesPrereleaseIds: Set<String>,
-        updateCheckInterval: ScheduleInterval
-    ) = viewModelScope.launch {
-        if (granted) {
-            syncFcmTopics(
-                notificationsEnabled = true,
-                useManagerPrereleases = useManagerPrereleases,
-                usePatchesPrereleases = patchesPrereleaseIds.contains(DEFAULT_SOURCE_UID.toString())
-            )
-            if (!hasGms) UpdateCheckWorker.schedule(appContext, updateCheckInterval)
-        } else {
-            prefs.backgroundUpdateNotifications.update(false)
-        }
+    fun onNotificationPermissionResult(granted: Boolean) = viewModelScope.launch {
+        if (!granted) prefs.backgroundUpdateNotifications.update(false)
+        updateDelivery.sync()
     }
 
     /** User canceled the permission rationale dialog - revert the optimistic pref. */
@@ -188,7 +147,7 @@ class SettingsViewModel(
     /** Persists the selected update check interval and reschedules the worker on non-GMS devices. */
     fun selectUpdateInterval(interval: ScheduleInterval) = viewModelScope.launch {
         prefs.updateCheckInterval.update(interval)
-        if (!hasGms) UpdateCheckWorker.schedule(appContext, interval)
+        updateDelivery.sync()
     }
 
     fun setAutoUpdates(mode: AutoUpdates) = viewModelScope.launch {

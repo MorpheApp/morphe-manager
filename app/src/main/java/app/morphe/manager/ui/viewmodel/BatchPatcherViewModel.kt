@@ -40,6 +40,7 @@ import app.morphe.manager.domain.repository.SelectionSetSummary
 import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.domain.selection.PatchChanges
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
+import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.patcher.patch.*
 import app.morphe.manager.ui.model.ApkDownloadHelperHost
 import app.morphe.manager.ui.model.DownloadedApkLookup
@@ -199,6 +200,7 @@ class BatchPatcherViewModel(
     private val localApkSources: LocalApkSources,
     private val prefs: PreferencesManager,
     private val homeAppButtonPrefs: HomeAppButtonPreferences,
+    updateDelivery: UpdateNotificationDelivery,
     downloadedApkFinder: DownloadedApkFinder,
     rootInstaller: RootInstaller,
     /** Panel the editor docks under its list, with the sets kept for the app and the copies. */
@@ -215,7 +217,7 @@ class BatchPatcherViewModel(
     val autoDownloadApkHelpers = prefs.autoDownloadApkHelpersInBatch
 
     /** Notification and tour prompts raised once the queue installs or saves an app. */
-    val postPatchPrompts = PostPatchPrompts(app, prefs, viewModelScope)
+    val postPatchPrompts = PostPatchPrompts(prefs, updateDelivery, viewModelScope)
 
     /** Package the attach-APK picker was opened for, null when no picker is pending. */
     var attachTarget: String? by mutableStateOf(null)

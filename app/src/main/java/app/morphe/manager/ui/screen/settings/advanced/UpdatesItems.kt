@@ -26,21 +26,14 @@ fun UpdatesItems(
     onManagerPrereleasesToggle: () -> Unit
 ) {
     val prefs = settingsViewModel.prefs
-    val backgroundUpdateNotifications by prefs.backgroundUpdateNotifications.getAsState()
     val useManagerPrereleases by prefs.useManagerPrereleases.getAsState()
     val autoUpdates by prefs.autoUpdates.getAsState()
     val showAutoUpdates = remember { mutableStateOf(false) }
-    val usePatchesPrereleases by prefs.bundlePrereleasesEnabled.getAsState()
     val useExpertMode by prefs.useExpertMode.getAsState()
     val showPrereleaseWarning = remember { mutableStateOf(false) }
 
     fun applyManagerPrereleases() {
-        settingsViewModel.toggleManagerPrereleases(
-            currentValue = useManagerPrereleases,
-            backgroundNotificationsEnabled = backgroundUpdateNotifications,
-            patchesPrereleaseIds = usePatchesPrereleases,
-            onCheckUpdate = onManagerPrereleasesToggle
-        )
+        settingsViewModel.toggleManagerPrereleases(onCheckUpdate = onManagerPrereleasesToggle)
     }
 
     DialogHost(visible = showPrereleaseWarning.value) {

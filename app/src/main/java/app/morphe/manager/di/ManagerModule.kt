@@ -28,6 +28,7 @@ import app.morphe.manager.domain.links.AppLinksManager
 import app.morphe.manager.domain.manager.*
 import app.morphe.manager.domain.selection.RunPlanner
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
+import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.notification.UpdateNotifications
 import app.morphe.manager.patcher.runtime.PatcherProcesses
 import app.morphe.manager.patcher.runtime.jvm.JvmInstallation
@@ -57,6 +58,7 @@ val managerModule = module {
     singleOf(::PatchOptionsPreferencesManager)
     singleOf(::AppIconManager)
     singleOf(::UpdateNotifications)
+    singleOf(::UpdateNotificationDelivery)
     singleOf(::DownloadUrlResolver)
     singleOf(::AppVersionCatalog)
     singleOf(::LocalApkSources)

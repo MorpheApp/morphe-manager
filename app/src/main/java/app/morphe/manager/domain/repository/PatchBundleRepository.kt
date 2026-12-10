@@ -29,6 +29,7 @@ import app.morphe.manager.data.room.bundles.Source
 import app.morphe.manager.domain.bundles.*
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.network.utils.APIError
+import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.patcher.patch.BundleAppMetadata
 import app.morphe.manager.patcher.patch.PatchBundle
 import app.morphe.manager.patcher.patch.PatchBundleInfo
@@ -68,6 +69,7 @@ class PatchBundleRepository(
     private val prefs: PreferencesManager,
     private val blocklistRepository: BlocklistRepository,
     private val sourceMuteRepository: SourceMuteRepository,
+    private val updateDelivery: UpdateNotificationDelivery,
     db: AppDatabase,
     fs: Filesystem,
 ) {
@@ -1105,13 +1107,7 @@ class PatchBundleRepository(
         }
 
         // The default source's channel decides which patches topic notifications come from
-        if (DEFAULT_SOURCE_UID in uids) {
-            syncFcmTopics(
-                notificationsEnabled = prefs.backgroundUpdateNotifications.get(),
-                useManagerPrereleases = prefs.useManagerPrereleases.get(),
-                usePatchesPrereleases = usePrerelease,
-            )
-        }
+        if (DEFAULT_SOURCE_UID in uids) updateDelivery.sync()
     }
 
     /**

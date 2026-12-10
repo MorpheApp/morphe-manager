@@ -364,7 +364,8 @@ class ReleaseAPI(
     /**
      * Checks whether a newer version of the manager is out.
      *
-     * Channel selection logic (mirrors FCM subscription matrix in [app.morphe.manager.util.syncFcmTopics]):
+     * Channel selection logic, mirroring the FCM subscriptions of
+     * [app.morphe.manager.notification.UpdateNotificationDelivery.sync]:
      *  - [usePrereleases] → use `dev` branch / prerelease channel
      *  - Otherwise → use `main` branch / stable channel
      *

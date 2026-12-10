@@ -40,7 +40,7 @@ import org.koin.android.ext.android.inject
  * The patches topic is determined solely by the "Use prereleases" preference,
  * independent of the installed manager build variant.
  *
- * Subscription is managed by [app.morphe.manager.util.syncFcmTopics], which is called
+ * Subscription is managed by [app.morphe.manager.notification.UpdateNotificationDelivery.sync], which is called
  * whenever the user toggles "Background notifications" or "Use prereleases" in Settings,
  * and on every cold start in [app.morphe.manager.ManagerApplication].
  *

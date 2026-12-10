@@ -48,8 +48,6 @@ fun NotificationsSettings(settingsViewModel: SettingsViewModel = koinViewModel()
     val prefs = settingsViewModel.prefs
 
     val backgroundUpdateNotifications by prefs.backgroundUpdateNotifications.getAsState()
-    val useManagerPrereleases by prefs.useManagerPrereleases.getAsState()
-    val patchesPrereleaseIds by prefs.bundlePrereleasesEnabled.getAsState()
     val updateCheckInterval by prefs.updateCheckInterval.getAsState()
     val completionSound by prefs.patcherCompletionSound.getAsState()
     val successSoundUri by prefs.patcherSuccessSoundUri.getAsState()
@@ -109,12 +107,7 @@ fun NotificationsSettings(settingsViewModel: SettingsViewModel = koinViewModel()
                 showPermissionDialog = false
             },
             onPermissionResult = { granted ->
-                settingsViewModel.onNotificationPermissionResult(
-                    granted = granted,
-                    useManagerPrereleases = useManagerPrereleases,
-                    patchesPrereleaseIds = patchesPrereleaseIds,
-                    updateCheckInterval = updateCheckInterval
-                )
+                settingsViewModel.onNotificationPermissionResult(granted)
                 showPermissionDialog = false
             }
         )
@@ -161,10 +154,6 @@ fun NotificationsSettings(settingsViewModel: SettingsViewModel = koinViewModel()
                     checked = backgroundUpdateNotifications,
                     onToggle = {
                         settingsViewModel.toggleBackgroundNotifications(
-                            currentValue = backgroundUpdateNotifications,
-                            useManagerPrereleases = useManagerPrereleases,
-                            patchesPrereleaseIds = patchesPrereleaseIds,
-                            updateCheckInterval = updateCheckInterval,
                             onShowPermissionDialog = { showPermissionDialog = true }
                         )
                     },

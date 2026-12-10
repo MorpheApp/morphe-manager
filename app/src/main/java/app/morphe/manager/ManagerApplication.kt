@@ -32,14 +32,13 @@ import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.BlocklistRepository
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
-import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFAULT_SOURCE_UID
 import app.morphe.manager.network.api.AccessTokens
 import app.morphe.manager.notification.NotificationChannels
 import app.morphe.manager.notification.PatchingNotifications
+import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.notification.UpdateNotifications
 import app.morphe.manager.ui.screen.shared.AppIconPixels
 import app.morphe.manager.util.*
-import app.morphe.manager.worker.UpdateCheckWorker
 import coil.Coil
 import coil.ImageLoader
 import com.topjohnwu.superuser.Shell
@@ -48,7 +47,6 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import me.zhanghai.android.appiconloader.coil.AppIconFetcher
 import me.zhanghai.android.appiconloader.coil.AppIconKeyer
@@ -98,6 +96,7 @@ class ManagerApplication : Application() {
     private val fs: Filesystem by inject()
     private val installedAppRepository: InstalledAppRepository by inject()
     private val autoBackup: AutoBackup by inject()
+    private val updateDelivery: UpdateNotificationDelivery by inject()
     private val okHttpClient: OkHttpClient by inject()
 
     /** Locales the app's own strings resolve in, null until [observeLanguage] first reads them. */
@@ -171,30 +170,8 @@ class ManagerApplication : Application() {
                 autoBackup.disable()
             }
 
-            // Schedule/cancel WorkManager fallback AND sync FCM topic subscriptions.
-            // FCM is the primary delivery path (bypasses Doze); WorkManager is the fallback
-            // for non-GMS devices. syncFcmTopics() subscribes to the correct stable/dev
-            // topics based on user preferences, or unsubscribes from all when disabled.
-            val notificationsEnabled = prefs.backgroundUpdateNotifications.get()
-            val useManagerPrereleases = prefs.useManagerPrereleases.get()
-            // Patches FCM topic is determined by the default bundle (uid=0) prerelease toggle
-            val usePatchesPrereleases = prefs.bundlePrereleasesEnabled.get().contains(DEFAULT_SOURCE_UID.toString())
-
-            // On GMS devices FCM is the primary delivery channel - WorkManager is not needed.
-            // Cancel any previously scheduled jobs on GMS devices
-            val hasGms = hasGooglePlayServices()
-
-            if (notificationsEnabled && !hasGms) {
-                UpdateCheckWorker.schedule(this@ManagerApplication, prefs.updateCheckInterval.get())
-            } else {
-                UpdateCheckWorker.cancel(this@ManagerApplication)
-            }
+            updateDelivery.sync()
             WorkManager.getInstance(this@ManagerApplication).cancelUniqueWork(LEGACY_AUTO_PATCH_WORK)
-            syncFcmTopics(
-                notificationsEnabled = notificationsEnabled,
-                useManagerPrereleases = useManagerPrereleases,
-                usePatchesPrereleases = usePatchesPrereleases,
-            )
         }
 
         // First touch of the repository builds the Ktor client, which costs seconds on a cold
