@@ -157,28 +157,6 @@ class PatcherWorker(
         ongoing?.update(content)
     }
 
-    private fun showCompletionNotification(
-        succeeded: Boolean,
-        autoInstallPending: Boolean,
-        playSound: Boolean,
-        successSoundUri: String,
-        errorSoundUri: String,
-    ) {
-        if (playSound) CompletionSound.play(
-            applicationContext,
-            succeeded,
-            successSoundUri,
-            errorSoundUri
-        )
-        // Don't show "patching complete" when an auto-install will immediately follow: it
-        // either needs nothing from the user or asks for it in a notification of its own
-        if (succeeded && autoInstallPending) return
-        // Don't notify when the app is in the foreground - user sees the result on screen
-        if (ManagerApplication.isInForeground) return
-        // The tone already announces it, the channel sound on top would be a second one
-        PatchingNotifications.showPatchResult(applicationContext, succeeded, silent = playSound)
-    }
-
     /**
      * Tells the user that the run of this work never finished. A retry only comes after the process
      * the run lived in ended, and the run went with it, most often killed to free memory while the
@@ -315,9 +293,6 @@ class PatcherWorker(
         val patchedApk = fs.tempDir.resolve("patched.apk")
         var succeeded = false
         var autoInstallPending = false
-        val completionSoundEnabled = prefs.patcherCompletionSound.get()
-        val successSoundUri = prefs.patcherSuccessSoundUri.get()
-        val errorSoundUri = prefs.patcherErrorSoundUri.get()
 
         var unmounted = false
 
@@ -531,13 +506,18 @@ class PatcherWorker(
             if (!patchedApk.delete() && patchedApk.exists()) {
                 Log.w(LOG_TAG, "Failed to delete temporary patched APK: ${patchedApk.absolutePath}".logFmt())
             }
-            if (!isStopped && args.announceCompletion) showCompletionNotification(
-                succeeded,
-                autoInstallPending,
-                completionSoundEnabled,
-                successSoundUri,
-                errorSoundUri
-            )
+            if (!isStopped && args.announceCompletion) {
+                CompletionSound.announce(
+                    context = applicationContext,
+                    prefs = prefs,
+                    succeeded = succeeded,
+                    // An auto-install that follows right away either needs nothing from the user
+                    // or asks for it in a notification of its own
+                    postNotification = !(succeeded && autoInstallPending)
+                ) { silent ->
+                    PatchingNotifications.showPatchResult(applicationContext, succeeded, silent)
+                }
+            }
         }
     }
 

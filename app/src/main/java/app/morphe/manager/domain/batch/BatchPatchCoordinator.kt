@@ -557,28 +557,19 @@ class BatchPatchCoordinator(
         val state = _state.value ?: return
         if (!state.hasOutcome) return
 
-        // A queue stopped before its end closes quietly rather than sounding like a result
-        val playTone = prefs.patcherCompletionSound.get() && !state.wasStopped
-
-        // The summary screen already says all of this when the user is watching it, the same
-        // rule a single run follows. The tone still plays, it is what draws them back, and
-        // stands in for the channel sound rather than playing beside it
-        if (!ManagerApplication.isInForeground) {
+        CompletionSound.announce(
+            context = app,
+            prefs = prefs,
+            succeeded = state.succeeded > 0,
+            // A queue stopped before its end closes quietly rather than sounding like a result
+            playTone = !state.wasStopped
+        ) { silent ->
             PatchingNotifications.showBatchResult(
                 context = app,
                 patched = state.succeeded,
                 failed = state.failed,
                 skipped = state.skipped,
-                silent = playTone
-            )
-        }
-
-        if (playTone) {
-            CompletionSound.play(
-                context = app,
-                succeeded = state.succeeded > 0,
-                successSoundUri = prefs.patcherSuccessSoundUri.get(),
-                errorSoundUri = prefs.patcherErrorSoundUri.get()
+                silent = silent
             )
         }
     }

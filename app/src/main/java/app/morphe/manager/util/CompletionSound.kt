@@ -15,7 +15,9 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import androidx.core.net.toUri
+import app.morphe.manager.ManagerApplication
 import app.morphe.manager.R
+import app.morphe.manager.domain.manager.PreferencesManager
 
 private const val TAG = "Morphe CompletionSound"
 
@@ -42,19 +44,37 @@ object CompletionSound {
     private var active: MediaPlayer? = null
 
     /**
+     * Announces a finished run: the tone where the user has one on, and [notify] only while the
+     * app is in the background, as the screen shows the result otherwise. The notification is
+     * posted silent when the tone plays, which stands in for the channel sound.
+     *
+     * @param playTone False for a run that ends without a result worth a tone.
+     * @param postNotification False where something else already tells the user what comes next.
+     */
+    suspend fun announce(
+        context: Context,
+        prefs: PreferencesManager,
+        succeeded: Boolean,
+        playTone: Boolean = true,
+        postNotification: Boolean = true,
+        notify: (silent: Boolean) -> Unit
+    ) {
+        val tone = playTone && prefs.patcherCompletionSound.get()
+        if (tone) {
+            val custom = if (succeeded) prefs.patcherSuccessSoundUri else prefs.patcherErrorSoundUri
+            play(context, succeeded, custom.get())
+        }
+        if (postNotification && !ManagerApplication.isInForeground) notify(tone)
+    }
+
+    /**
      * Plays the success or failure tone, falling back to the bundled one when the user's own
      * pick cannot be played.
      */
-    fun play(
-        context: Context,
-        succeeded: Boolean,
-        successSoundUri: String,
-        errorSoundUri: String
-    ) {
+    private fun play(context: Context, succeeded: Boolean, custom: String) {
         val appContext = context.applicationContext
         if (!isAudible(appContext)) return
 
-        val custom = if (succeeded) successSoundUri else errorSoundUri
         val bundledRes = if (succeeded) R.raw.success else R.raw.error
         val bundledUri = "android.resource://${appContext.packageName}/$bundledRes".toUri()
         val customUri = custom.takeIf { it.isNotBlank() }?.toUri()
