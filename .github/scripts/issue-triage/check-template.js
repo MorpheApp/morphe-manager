@@ -23,8 +23,8 @@ module.exports = async ({ github, getOctokit, context, core }) => {
     return;
   }
 
-  if (isMaintainer(issue)) {
-    core.info(`#${issueNumber} was opened by a maintainer (${issue.author_association}), skipping`);
+  if (issue.user && (await isMaintainer(github, owner, repo, issue.user.login))) {
+    core.info(`#${issueNumber} was opened by a maintainer (${issue.user.login}), skipping`);
     core.setOutput('triage', 'false');
     return;
   }

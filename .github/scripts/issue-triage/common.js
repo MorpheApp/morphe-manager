@@ -19,7 +19,8 @@ const VERSION_CLOSE_MARKER = '<!-- morphe-triage:version-close -->';
 // Start of the comment that lists possible duplicates, so delete-rejected-comments.js can remove the label with it.
 const POSSIBLE_DUPLICATE_PREFIX = 'This issue may be a duplicate of';
 
-const MAINTAINER_ASSOCIATIONS = ['OWNER', 'MEMBER', 'COLLABORATOR'];
+// Repository roles of maintainers. Triage is included, as it can close issues and hide comments.
+const MAINTAINER_PERMISSIONS = ['admin', 'maintain', 'write', 'triage'];
 
 // The required text field of each issue form. Every form also has an Acknowledgements section.
 // The feature request description is optional, so its required Motivation field is checked instead.
@@ -62,8 +63,20 @@ function isFromTemplate(body) {
   return checkboxes.length > 0 && checked.length === checkboxes.length;
 }
 
-function isMaintainer(issue) {
-  return MAINTAINER_ASSOCIATIONS.includes(issue.author_association);
+/**
+ * Returns whether the user has a maintainer role in the repository.
+ * The author association of issues is not used, as organization members with a private
+ * membership are not shown as members to the workflow token.
+ */
+async function isMaintainer(github, owner, repo, login) {
+  let permission = 'none';
+  try {
+    const { data } = await github.rest.repos.getCollaboratorPermissionLevel({ owner, repo, username: login });
+    permission = data.role_name || data.permission;
+  } catch (error) {
+    if (error.status !== 404) throw error;
+  }
+  return MAINTAINER_PERMISSIONS.includes(permission);
 }
 
 async function ensureLabel(github, owner, repo, name) {

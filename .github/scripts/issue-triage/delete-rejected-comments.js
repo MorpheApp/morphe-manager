@@ -7,13 +7,12 @@ const {
   LABEL_WAITING_ON_AUTHOR,
   MISSING_INFO_MARKER,
   POSSIBLE_DUPLICATE_PREFIX,
+  isMaintainer,
   removeLabelIfPresent,
 } = require('./common.js');
 
 const BOT_LOGIN = 'github-actions[bot]';
 const CHECK_DAYS = 30;
-// Repository roles that can reject a comment. Triage is included, as it can hide comments.
-const MAINTAINER_PERMISSIONS = ['admin', 'maintain', 'write', 'triage'];
 
 module.exports = async ({ github, context, core }) => {
   const { owner, repo } = context.repo;
@@ -44,16 +43,9 @@ module.exports = async ({ github, context, core }) => {
   }
 
   const permissions = new Map();
-  const isMaintainer = async (login) => {
+  const isRepoMaintainer = async (login) => {
     if (!permissions.has(login)) {
-      let permission = 'none';
-      try {
-        const { data } = await github.rest.repos.getCollaboratorPermissionLevel({ owner, repo, username: login });
-        permission = data.role_name || data.permission;
-      } catch (error) {
-        if (error.status !== 404) throw error;
-      }
-      permissions.set(login, MAINTAINER_PERMISSIONS.includes(permission));
+      permissions.set(login, await isMaintainer(github, owner, repo, login));
     }
     return permissions.get(login);
   };
@@ -73,7 +65,7 @@ module.exports = async ({ github, context, core }) => {
         per_page: 100,
       });
       for (const reaction of reactions) {
-        if (reaction.user && (await isMaintainer(reaction.user.login))) {
+        if (reaction.user && (await isRepoMaintainer(reaction.user.login))) {
           reason = `${reaction.user.login} added a thumbs down`;
           break;
         }
