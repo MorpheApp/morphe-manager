@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-10T09:25:55",
-  "description": "## [2.11.0-dev.12](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.11...v2.11.0-dev.12) (2026-12-10)\n\n### Performance Improvements\n\n* Scope a patching run's sources once instead of on every read ([5fb4e44](https://github.com/MorpheApp/morphe-manager/commit/5fb4e4458a360e6a184c28be8ce3dd7085c0859d))\n\n### Bug Fixes\n\n* Keep a finished patched app when leaving without installing ([587a60e](https://github.com/MorpheApp/morphe-manager/commit/587a60e3f6a63be54ed410e3e880acc109fe1546))\n* Keep update notification delivery in step with every setting ([9766957](https://github.com/MorpheApp/morphe-manager/commit/9766957de2f0ce48fcdfaf7a8b460d5fbc3178e5))\n* Read app details only from a verified saved patched APK ([0b06edc](https://github.com/MorpheApp/morphe-manager/commit/0b06edc95b85d104fece6a77b57084f819e9df3a))\n* Save what a finished patch was built with even if its APK is not kept ([de3e577](https://github.com/MorpheApp/morphe-manager/commit/de3e577979408cbacc4cd9a36f2246373a6f852a))",
-  "download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.11.0-dev.12/morphe-manager-2.11.0-dev.12.apk",
-  "signature_download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.11.0-dev.12/morphe-manager-2.11.0-dev.12.apk.asc",
-  "version": "2.11.0-dev.12"
+  "created_at": "2026-12-10T10:21:18",
+  "description": "## [2.11.0-dev.13](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.12...v2.11.0-dev.13) (2026-12-10)\n\n### Features\n\n* Bring back Install as Play Store for the system installer ([23867d5](https://github.com/MorpheApp/morphe-manager/commit/23867d531f1bf6f42d503662acc67a03a6b6061f))",
+  "download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.11.0-dev.13/morphe-manager-2.11.0-dev.13.apk",
+  "signature_download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.11.0-dev.13/morphe-manager-2.11.0-dev.13.apk.asc",
+  "version": "2.11.0-dev.13"
 }
