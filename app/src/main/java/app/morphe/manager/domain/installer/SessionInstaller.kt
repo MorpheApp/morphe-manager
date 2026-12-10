@@ -156,14 +156,7 @@ class SessionInstaller(private val app: Application) {
         try {
             // The copy and fsync of a multi-hundred-megabyte archive must not run on the caller's thread
             withContext(Dispatchers.IO) {
-                installer.openSession(sessionId).use { session ->
-                    session.openWrite("base.apk", 0, apkFile.length()).use { out ->
-                        apkFile.inputStream().use { it.copyTo(out) }
-                        session.fsync(out)
-                    }
-                    // Has the app compiled with its baseline profile at install, as a store installs it
-                    dexMetadataOf(apkFile)?.let(session::writeDexMetadata)
-                }
+                installer.openSession(sessionId).use { it.writeApk(apkFile) }
             }
         } catch (e: Throwable) {
             // Cancellation too: it surfaces once the copy is done, and a session left behind holds

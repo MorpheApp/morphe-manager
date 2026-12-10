@@ -478,7 +478,7 @@ class RootInstaller(
         if (!apkFile.exists()) throw Exception("File doesn't exist")
 
         val source = if (asPlayStore) " -i ${PLAY_STORE_INSTALLER_PACKAGE.shellQuote()}" else ""
-        // A session, as pm install takes no dex metadata, which the session pairs with base.apk by name
+        // A session, as pm install takes no dex metadata, which the session pairs with the APK by name
         suspend fun install(): Shell.Result {
             val metadata = dexMetadataOf(apkFile)?.let { bytes ->
                 app.cacheDir.resolve(DEX_METADATA_NAME).apply { writeBytes(bytes) }
@@ -487,7 +487,7 @@ class RootInstaller(
                 val paths = listOfNotNull(apkFile.absolutePath, metadata?.absolutePath)
                 return execute(
                     withSystemReadableCopies(INSTALL_TEMP_DIR, paths) { copies ->
-                        sessionInstallCommand("-t -r --user $appUserId$source", listOf("base.apk", DEX_METADATA_NAME).zip(copies))
+                        sessionInstallCommand("-t -r --user $appUserId$source", listOf(BASE_APK_NAME, DEX_METADATA_NAME).zip(copies))
                     }
                 )
             } finally {

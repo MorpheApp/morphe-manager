@@ -13,7 +13,10 @@ import java.io.File
 
 private const val TAG = "Morphe DexMetadata"
 
-/** The name of the dex metadata in an install session, which PackageManager pairs with `base.apk`. */
+/** The name of the APK in an install session. */
+internal const val BASE_APK_NAME = "base.apk"
+
+/** The name of the dex metadata in an install session, which PackageManager pairs with [BASE_APK_NAME]. */
 internal const val DEX_METADATA_NAME = "base.dm"
 
 /** Set once the platform has rejected dex metadata, so later installs leave it out. */
@@ -35,8 +38,20 @@ internal fun dexMetadataOf(apk: File): ByteArray? {
     }
 }
 
+/**
+ * Writes [apk] to the session as [BASE_APK_NAME], with its dex metadata, so the app is compiled with
+ * its baseline profile at install, as a store installs it.
+ */
+internal fun PackageInstaller.Session.writeApk(apk: File) {
+    openWrite(BASE_APK_NAME, 0, apk.length()).use { out ->
+        apk.inputStream().use { it.copyTo(out) }
+        fsync(out)
+    }
+    dexMetadataOf(apk)?.let { writeDexMetadata(it) }
+}
+
 /** Writes [metadata] to the session as [DEX_METADATA_NAME]. */
-internal fun PackageInstaller.Session.writeDexMetadata(metadata: ByteArray) {
+private fun PackageInstaller.Session.writeDexMetadata(metadata: ByteArray) {
     openWrite(DEX_METADATA_NAME, 0, metadata.size.toLong()).use { out ->
         out.write(metadata)
         fsync(out)
