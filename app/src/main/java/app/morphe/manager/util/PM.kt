@@ -67,16 +67,8 @@ class PM(
 
     val application: Application get() = app
 
-    @Suppress("DEPRECATION")
     fun getPackageInfo(packageName: String, flags: Int = 0): PackageInfo? =
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-                app.packageManager.getPackageInfo(packageName, PackageInfoFlags.of(flags.toLong()))
-            else
-                app.packageManager.getPackageInfo(packageName, flags)
-        } catch (_: NameNotFoundException) {
-            null
-        }
+        packageInfo(packageName, flags.toLong())
 
     @Suppress("DEPRECATION")
     fun getApplicationInfo(packageName: String, flags: Int = 0): ApplicationInfo? =
@@ -90,7 +82,8 @@ class PM(
         }
 
     // Also finds packages not installed for this user: in another profile or user, archived, or
-    // uninstalled with their data kept, whose signers the system holds all the same
+    // uninstalled with their data kept, whose signers the system holds all the same. Archived ones
+    // are only asked for where the Long flags API exists, which the Int range cannot carry
     private fun knownPackageFlags(flags: Int): Long {
         val archived = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
             PackageManager.MATCH_ARCHIVED_PACKAGES
@@ -101,13 +94,16 @@ class PM(
     }
 
     /** [getPackageInfo] that also finds the package where it is not installed for this user. */
-    @Suppress("DEPRECATION")
     fun getKnownPackageInfo(packageName: String, flags: Int = 0): PackageInfo? =
+        packageInfo(packageName, knownPackageFlags(flags))
+
+    @Suppress("DEPRECATION")
+    private fun packageInfo(packageName: String, flags: Long): PackageInfo? =
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                app.packageManager.getPackageInfo(packageName, PackageInfoFlags.of(knownPackageFlags(flags)))
+                app.packageManager.getPackageInfo(packageName, PackageInfoFlags.of(flags))
             } else {
-                app.packageManager.getPackageInfo(packageName, knownPackageFlags(flags).toInt())
+                app.packageManager.getPackageInfo(packageName, flags.toInt())
             }
         } catch (_: NameNotFoundException) {
             null
@@ -214,7 +210,6 @@ class PM(
 
     fun getInstalledPackages(flags: Int = 0): List<PackageInfo> = installedPackages(flags.toLong())
 
-    // Flags past the Int range, such as MATCH_ARCHIVED_PACKAGES, are only added where the Long API exists
     @Suppress("DEPRECATION", "QueryPermissionsNeeded")
     private fun installedPackages(flags: Long): List<PackageInfo> =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
