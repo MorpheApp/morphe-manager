@@ -113,15 +113,8 @@ class PM(
             null
         }
 
-    @Suppress("DEPRECATION", "QueryPermissionsNeeded")
-    private fun getKnownPackagesWithPermissions(): List<PackageInfo> {
-        val flags = knownPackageFlags(PackageManager.GET_PERMISSIONS)
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            app.packageManager.getInstalledPackages(PackageInfoFlags.of(flags))
-        } else {
-            app.packageManager.getInstalledPackages(flags.toInt())
-        }
-    }
+    private fun getKnownPackagesWithPermissions(): List<PackageInfo> =
+        installedPackages(knownPackageFlags(PackageManager.GET_PERMISSIONS))
 
     /** Who holds [packageName] on this device, or null when the system knows no such package. */
     fun packageOwner(packageName: String): PackageOwner? {
@@ -219,12 +212,16 @@ class PM(
     fun requirePackageInfo(file: File, flags: Int = PackageManager.GET_META_DATA): PackageInfo =
         checkNotNull(getPackageInfo(file, flags)) { "Failed to load application info" }
 
+    fun getInstalledPackages(flags: Int = 0): List<PackageInfo> = installedPackages(flags.toLong())
+
+    // Flags past the Int range, such as MATCH_ARCHIVED_PACKAGES, are only added where the Long API exists
     @Suppress("DEPRECATION", "QueryPermissionsNeeded")
-    fun getInstalledPackages(flags: Int = 0): List<PackageInfo> =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-            app.packageManager.getInstalledPackages(PackageInfoFlags.of(flags.toLong()))
-        else
-            app.packageManager.getInstalledPackages(flags)
+    private fun installedPackages(flags: Long): List<PackageInfo> =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            app.packageManager.getInstalledPackages(PackageInfoFlags.of(flags))
+        } else {
+            app.packageManager.getInstalledPackages(flags.toInt())
+        }
 
     fun PackageInfo.label(): String {
         val raw = this.applicationInfo!!.loadLabel(app.packageManager).toString()
