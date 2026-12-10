@@ -446,7 +446,8 @@ class InstallerManager(
         }
         Token.None -> Availability(true)
 
-        Token.Shizuku -> {
+        Token.Shizuku,
+        Token.ShizukuPlayStore -> {
             if (!sessionInstaller.isShizukuInstalled()) {
                 Availability(false, R.string.installer_status_shizuku_not_installed)
             } else if (checkRoot) {
@@ -454,16 +455,6 @@ class InstallerManager(
                 sessionInstaller.shizukuAvailability()
             } else {
                 // Just verify Shizuku is installed (for UI display)
-                Availability(true)
-            }
-        }
-
-        Token.ShizukuPlayStore -> {
-            if (!sessionInstaller.isShizukuInstalled()) {
-                Availability(false, R.string.installer_status_shizuku_not_installed)
-            } else if (checkRoot) {
-                sessionInstaller.shizukuAvailability()
-            } else {
                 Availability(true)
             }
         }
