@@ -813,32 +813,51 @@ internal fun MainAppsSection(
                                         reorderableState = reorderableState,
                                         haptic = haptic
                                     )
-                                } else if (isGroupedAppView) {
-                                    groupedAppCards(
-                                        state = state,
-                                        groups = displayedAppGroups,
-                                        appGrouping = appGrouping,
-                                        firstFilteredPackage = filteredItems.firstOrNull()?.id,
-                                        showGestureHint = apps.showGestureHint,
-                                        appActions = appActions,
-                                        categoryReorderableState = categoryReorderableState,
-                                        haptic = haptic,
-                                        messages = messages,
-                                        categoryActionsUnavailableMessage = categoryActionsUnavailableMessage
-                                    )
+                                } else {
+                                    if (isGroupedAppView) {
+                                        groupedAppCards(
+                                            state = state,
+                                            groups = displayedAppGroups,
+                                            appGrouping = appGrouping,
+                                            firstFilteredPackage = filteredItems.firstOrNull()?.id,
+                                            showGestureHint = apps.showGestureHint,
+                                            appActions = appActions,
+                                            categoryReorderableState = categoryReorderableState,
+                                            haptic = haptic,
+                                            messages = messages,
+                                            categoryActionsUnavailableMessage = categoryActionsUnavailableMessage
+                                        )
+                                    } else {
+                                        flatAppCards(
+                                            state = state,
+                                            items = filteredItems,
+                                            showGestureHint = apps.showGestureHint,
+                                            // Direct reorder a11y actions are exposed only when the list is
+                                            // unfiltered and no multi-select is active, so the indices
+                                            // match state.localOrder
+                                            directReorderAllowed = !isFilteringList && !state.isMultiSelectMode,
+                                            appActions = appActions,
+                                            haptic = haptic,
+                                            onboardingState = onboardingState,
+                                            moveAnnouncementFormat = moveAnnouncementFormat,
+                                            onMoveAnnouncement = { moveAnnouncement = it }
+                                        )
+                                    }
+
+                                    val keyPrefix = if (isGroupedAppView) "category_" else ""
 
                                     filterEmptyState(
                                         isFilterEmpty = isFilterEmpty,
                                         filterMode = filterMode,
                                         onClearFilter = onClearFilter,
-                                        keyPrefix = "category_"
+                                        keyPrefix = keyPrefix
                                     )
 
                                     moreAppsCard(
                                         visible = showMoreAppsCard,
                                         onOpen = openCommunityPatches,
                                         onHide = onHideMoreAppsCard,
-                                        keyPrefix = "category_"
+                                        keyPrefix = keyPrefix
                                     )
 
                                     hiddenSearchAndShowHiddenItems(
@@ -850,45 +869,7 @@ internal fun MainAppsSection(
                                         appActions = appActions,
                                         onShowHiddenApps = { state.showHiddenAppsDialog = true },
                                         onOpenCommunityPatches = openCommunityPatches,
-                                        keyPrefix = "category_"
-                                    )
-                                } else {
-                                    flatAppCards(
-                                        state = state,
-                                        items = filteredItems,
-                                        showGestureHint = apps.showGestureHint,
-                                        // Direct reorder a11y actions are exposed only when the list is
-                                        // unfiltered and no multi-select is active, so the indices
-                                        // match state.localOrder
-                                        directReorderAllowed = !isFilteringList && !state.isMultiSelectMode,
-                                        appActions = appActions,
-                                        haptic = haptic,
-                                        onboardingState = onboardingState,
-                                        moveAnnouncementFormat = moveAnnouncementFormat,
-                                        onMoveAnnouncement = { moveAnnouncement = it }
-                                    )
-
-                                    filterEmptyState(
-                                        isFilterEmpty = isFilterEmpty,
-                                        filterMode = filterMode,
-                                        onClearFilter = onClearFilter
-                                    )
-
-                                    moreAppsCard(
-                                        visible = showMoreAppsCard,
-                                        onOpen = openCommunityPatches,
-                                        onHide = onHideMoreAppsCard
-                                    )
-
-                                    hiddenSearchAndShowHiddenItems(
-                                        hiddenAppItems = hiddenAppItems,
-                                        filteredHiddenItems = filteredHiddenItems,
-                                        filteredLeftOutApps = filteredLeftOutApps,
-                                        searchQuery = searchQuery,
-                                        isSearchEmpty = isSearchEmpty,
-                                        appActions = appActions,
-                                        onShowHiddenApps = { state.showHiddenAppsDialog = true },
-                                        onOpenCommunityPatches = openCommunityPatches
+                                        keyPrefix = keyPrefix
                                     )
                                 }
                             }
