@@ -8,7 +8,6 @@ package app.morphe.manager.domain.apk
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.util.Log
-import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.domain.installer.RootInstaller
@@ -161,7 +160,6 @@ class LocalApkSources(
     private val installedAppRepository: InstalledAppRepository,
     private val patchBundleRepository: PatchBundleRepository,
     private val appDataResolver: AppDataResolver,
-    private val filesystem: Filesystem,
     private val keystoreManager: KeystoreManager,
     private val rootInstaller: RootInstaller,
     private val pm: PM
@@ -340,7 +338,7 @@ class LocalApkSources(
         signingHashes: Set<String>,
         mounted: Boolean?
     ): TrackedAppSnapshot {
-        val savedPatched = validatedPatchedApk(app)
+        val savedPatched = installedAppRepository.savedPatchedApk(app)
         val savedPatchedApk: File? = savedPatched?.first
         val savedPatchedInfo: PackageInfo? = savedPatched?.second
 
@@ -433,7 +431,7 @@ class LocalApkSources(
             append(installer).append('|')
             append(fileStamp(installedApk)).append('|')
             append(mounted).append('|')
-            savedPatchedApkCandidates(app).joinTo(this, ";") { fileStamp(it) }
+            installedAppRepository.readablePatchedApkPaths(app).joinTo(this, ";") { fileStamp(it) }
             append('|').append(originalApk?.version).append('|')
             append(originalFile?.absolutePath).append(':').append(fileStamp(originalFile)).append('|')
             bundleSignatures.sorted().joinTo(this, ",")
@@ -486,22 +484,6 @@ class LocalApkSources(
         return installedPackageInfo.firstInstallTime > patchedAt + INSTALL_TIME_TOLERANCE_MS
     }
 
-    /** Current and legacy storage paths a patched build could have been retained at. */
-    private fun savedPatchedApkCandidates(app: InstalledApp): List<File> =
-        listOf(
-            filesystem.getPatchedAppFile(app.currentPackageName, app.version),
-            filesystem.getPatchedAppFile(app.originalPackageName, app.version)
-        ).distinctBy { it.absolutePath }
-
-    /**
-     * Searches both storage paths, but only accepts the artifact the record describes. A renamed
-     * app must never fall back to an APK whose embedded id is the original package. The expected
-     * file name is not on its own proof of what the file contains.
-     */
-    private fun validatedPatchedApk(app: InstalledApp): Pair<File, PackageInfo>? =
-        savedPatchedApkCandidates(app).firstNotNullOfOrNull { file ->
-            pm.readSavedApkInfo(file, app.version, app.currentPackageName)?.let { file to it }
-        }
 
     /** Certificates that identify the stock build: the retained original first, then the bundle. */
     private suspend fun referenceSignatureHashes(packageName: String): Set<String> {

@@ -294,6 +294,25 @@ class InstalledAppRepository(
             filesystem.getPatchedAppFile(packageName, installedApp.version)
         }
 
+    /**
+     * The retained copy of [installedApp] with the package it holds, null without a usable one.
+     * Both storage paths are searched, as readers still open a copy under the original name, but
+     * only an archive the record describes is taken: a renamed app never falls back to one whose
+     * embedded id is the original package, and the file name alone proves nothing.
+     */
+    fun savedPatchedApk(installedApp: InstalledApp): Pair<File, PackageInfo>? =
+        readablePatchedApkPaths(installedApp).firstNotNullOfOrNull { file ->
+            pm.readSavedApkInfo(file, installedApp.version, installedApp.currentPackageName)?.let { file to it }
+        }
+
+    /** Every path a copy of [installedApp] may be read from, both names whatever the siblings. */
+    fun readablePatchedApkPaths(installedApp: InstalledApp): List<File> =
+        retainedPatchedApkOwners(
+            currentPackageName = installedApp.currentPackageName,
+            originalPackageName = installedApp.originalPackageName,
+            hasSiblingRecords = false
+        ).map { filesystem.getPatchedAppFile(it, installedApp.version) }
+
     /** Deletes every retained copy this record owns and reports what became of them. */
     private suspend fun deleteSavedPatchedApkFiles(installedApp: InstalledApp): SavedApkDeletion {
         val savedFiles = savedPatchedApkFiles(installedApp).filter { it.exists() }
@@ -349,11 +368,7 @@ class InstalledAppRepository(
      * Recent files stay, since a save writes its file before the record that claims it.
      */
     suspend fun pruneUnclaimedPatchedApks() = withContext(Dispatchers.IO) {
-        val claimed = dao.getAll().first().flatMapTo(mutableSetOf()) { app ->
-            // Both names whatever the siblings, as readers still open a copy under the original one
-            retainedPatchedApkOwners(app.currentPackageName, app.originalPackageName, hasSiblingRecords = false)
-                .map { filesystem.getPatchedAppFile(it, app.version) }
-        }
+        val claimed = dao.getAll().first().flatMapTo(mutableSetOf(), ::readablePatchedApkPaths)
         val cutoff = System.currentTimeMillis() - UNCLAIMED_GRACE_MS
         filesystem.patchedAppFiles()
             .filter { it !in claimed && it.lastModified() < cutoff }
