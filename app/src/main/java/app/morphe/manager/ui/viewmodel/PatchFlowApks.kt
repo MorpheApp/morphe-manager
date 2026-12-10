@@ -169,26 +169,13 @@ class PatchFlowApks(
         val candidates = pm.getInstalledPackages()
             .mapNotNull { pkgInfo ->
                 if (pkgInfo.packageName == app.packageName) return@mapNotNull null
-                val appInfo = pkgInfo.applicationInfo ?: return@mapNotNull null
-                val sourceDir = appInfo.sourceDir ?: return@mapNotNull null
-                if (!File(sourceDir).exists()) return@mapNotNull null
-                val version = pkgInfo.versionName?.takeUnless { it.isBlank() }
-                    ?: return@mapNotNull null
-                val label = with(pm) { pkgInfo.label() }
-                val splitPaths = appInfo.splitSourceDirs
-                    ?.filter { File(it).exists() }
-                    .orEmpty()
+                val info = InstalledApkInfo.of(pkgInfo, pm) ?: return@mapNotNull null
                 InstalledAppPickerItem(
                     packageName = pkgInfo.packageName,
-                    label = label,
+                    label = with(pm) { pkgInfo.label() },
                     packageInfo = pkgInfo,
-                    isSystemApp = appInfo.isSystemApp,
-                    info = InstalledApkInfo(
-                        version = version,
-                        versionCode = pm.getVersionCode(pkgInfo),
-                        apkPath = sourceDir,
-                        splitPaths = splitPaths
-                    )
+                    isSystemApp = pkgInfo.applicationInfo?.isSystemApp == true,
+                    info = info
                 )
             }
         // A patched build is no app to patch, it is the app's own install

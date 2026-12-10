@@ -45,7 +45,23 @@ data class InstalledApkInfo(
     val apkPath: String,
     val splitPaths: List<String> = emptyList(),
     val patchStateUnknown: Boolean = false
-)
+) {
+    companion object {
+        /** The archive behind the installed [packageInfo], null where it is gone or has no version. */
+        fun of(packageInfo: PackageInfo, pm: PM, patchStateUnknown: Boolean = false): InstalledApkInfo? {
+            val appInfo = packageInfo.applicationInfo ?: return null
+            val sourceDir = appInfo.sourceDir?.takeIf { File(it).exists() } ?: return null
+            val version = packageInfo.versionName?.takeUnless { it.isBlank() } ?: return null
+            return InstalledApkInfo(
+                version = version,
+                versionCode = pm.getVersionCode(packageInfo),
+                apkPath = sourceDir,
+                splitPaths = appInfo.splitSourceDirs?.filter { File(it).exists() }.orEmpty(),
+                patchStateUnknown = patchStateUnknown
+            )
+        }
+    }
+}
 
 /**
  * What the device itself holds for one app: whether the app is still the one under that name, the
@@ -217,18 +233,9 @@ class LocalApkSources(
 
             else -> {
                 val appInfo = pkgInfo.applicationInfo
-                val sourceDir = appInfo?.sourceDir?.takeIf { File(it).exists() }
-                val apk = if (sourceDir == null || version == null) {
-                    null
-                } else {
-                    InstalledApkInfo(
-                        version = version,
-                        versionCode = pm.getVersionCode(pkgInfo),
-                        apkPath = sourceDir,
-                        splitPaths = appInfo.splitSourceDirs?.filter { File(it).exists() }.orEmpty(),
-                        patchStateUnknown = patchState == InstalledPatchState.Unknown
-                    )
-                }
+                val apk = InstalledApkInfo.of(
+                    pkgInfo, pm, patchStateUnknown = patchState == InstalledPatchState.Unknown
+                )
 
                 // Only the version is withheld, the archive of such an app still patches
                 val inUse = appInfo?.enabled != false && !isUnmodifiedSystemApp(appInfo?.flags)
