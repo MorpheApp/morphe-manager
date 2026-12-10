@@ -43,6 +43,7 @@ import app.morphe.manager.util.Options
 import app.morphe.manager.util.PM
 import app.morphe.manager.util.PatchSelection
 import app.morphe.manager.util.PatchSelectionUtils.applyAvailability
+import app.morphe.manager.util.UNSPECIFIED_VERSION
 import app.morphe.manager.util.validateOptionPaths
 import app.morphe.manager.util.withoutFailingPaths
 import app.morphe.patcher.patch.ApkArchitecture
@@ -55,9 +56,6 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 private const val TAG = "Morphe BatchPlanResolver"
-
-/** Stands in for the version of an APK that does not declare one, which is still patchable. */
-private const val UNSPECIFIED_VERSION = "unspecified"
 
 /**
  * The installs on the device a run for [targetId] rebuilds. A build that was only saved says nothing

@@ -35,6 +35,7 @@ import app.morphe.manager.util.Options
 import app.morphe.manager.util.PM
 import app.morphe.manager.util.PatchSelection
 import app.morphe.manager.util.PatchSelectionUtils.sanitizeForPatcher
+import app.morphe.manager.util.UNSPECIFIED_VERSION
 import app.morphe.manager.util.exportData
 import app.morphe.patcher.apk.SplitArchive
 import kotlinx.coroutines.*
@@ -787,7 +788,7 @@ class BatchPatchCoordinator(
         // Only an APK that cannot be read leaves the build to be named after the queued app
         val exportData = patchedInfo?.let { pm.exportData(it, item.patchSources, isClone, item.version) }
             ?: ApkExportData(item.appName, currentPackageName, item.version, item.patchSources, isClone)
-        val version = exportData.appVersion ?: "unspecified"
+        val version = exportData.appVersion ?: UNSPECIFIED_VERSION
 
         if (!mergedApkKept) saveOriginalApk(item, selectedApp, version)
 

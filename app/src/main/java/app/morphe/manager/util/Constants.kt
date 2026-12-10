@@ -16,6 +16,9 @@ const val LOG_TAG = "Morphe Manager"
 /** Log tag of a patching run, apart from the rest of the manager. */
 const val PATCHER_LOG_TAG = "Morphe Patcher"
 
+/** Stands in for the version of an APK that does not declare one, which is still patchable. */
+const val UNSPECIFIED_VERSION = "unspecified"
+
 // Code hosts a source or a release can live on
 
 const val GITHUB_HOST = "github.com"

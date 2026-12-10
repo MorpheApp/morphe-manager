@@ -128,7 +128,7 @@ class PatcherViewModel(
         val data = exportMetadata ?: ApkExportData(
             appName = packageName,
             packageName = packageName,
-            appVersion = version ?: "unspecified"
+            appVersion = version ?: UNSPECIFIED_VERSION
         )
         ExportNameFormatter.format(data)
     }
@@ -414,7 +414,7 @@ class PatcherViewModel(
         return PatcherErrorInfo(
             appName = label ?: packageName,
             packageName = packageName,
-            appVersion = version ?: "unspecified",
+            appVersion = version ?: UNSPECIFIED_VERSION,
             patchCount = patchCount,
             failedPatch = patchRun.failedPatch,
             bundles = bundles,
@@ -788,7 +788,7 @@ class PatcherViewModel(
         val exportData = pm.exportData(packageInfo, collectSelectedBundleMetadata(), isClone, version)
         return BuiltApp(
             packageName = packageInfo.packageName,
-            version = exportData.appVersion ?: "unspecified",
+            version = exportData.appVersion ?: UNSPECIFIED_VERSION,
             isClone = isClone,
             selection = selection,
             bundles = bundles,
