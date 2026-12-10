@@ -1,3 +1,9 @@
+## [2.11.0-dev.13](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.12...v2.11.0-dev.13) (2026-12-10)
+
+### Features
+
+* Bring back Install as Play Store for the system installer ([23867d5](https://github.com/MorpheApp/morphe-manager/commit/23867d531f1bf6f42d503662acc67a03a6b6061f))
+
 ## [2.11.0-dev.12](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.11...v2.11.0-dev.12) (2026-12-10)
 
 ### Performance Improvements
