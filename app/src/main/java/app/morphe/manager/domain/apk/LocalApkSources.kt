@@ -45,9 +45,7 @@ data class InstalledApkInfo(
     val apkPath: String,
     val splitPaths: List<String> = emptyList(),
     val patchStateUnknown: Boolean = false
-) {
-    val isSplit: Boolean get() = splitPaths.isNotEmpty()
-}
+)
 
 /**
  * What the device itself holds for one app: whether the app is still the one under that name, the
