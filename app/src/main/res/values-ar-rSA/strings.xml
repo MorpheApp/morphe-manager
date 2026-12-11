@@ -68,6 +68,7 @@
     <string name="home_update_success">اكتمل تحديث المصادر</string>
     <string name="home_update_success_subtitle">تم تحديث المصادر</string>
     <string name="home_sources_are_loading">جارٍ تحميل المصادر، يرجى الانتظار…</string>
+    <string name="home_sources_no_patches">لا تحتوي أي من المصادر المفعّلة على تعديلات</string>
     <string name="home_search_apps">البحث عن التطبيقات</string>
     <string name="list_options_title">فرز وتصفية</string>
     <string name="list_options_state_description">تم الفرز حسب %1$s، تمت التصفية حسب %2$s</string>
@@ -781,7 +782,6 @@
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">جارٍ تطبيق التعديلات</string>
     <string name="failed_to_execute_patch">فشل تطبيق %s</string>
-    <string name="patched_app_save_failed_toast">فشل حفظ التطبيق المعدل</string>
     <string name="plugin_activity_dialog_body">يلزم تفاعل المستخدم للمتابعة باستخدام هذا المكون الإضافي</string>
     <string name="patcher_process_killed_message">أوقف النظام أداة التعديل قبل إتمام عملها، وعادةً ما يحدث ذلك لتوفير مساحة في الذاكرة. أغلق التطبيقات الأخرى وحاول مجددًا</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1115,6 +1115,7 @@ morphe_adaptive_monochrome_custom.xml
     <string name="settings_installation">التثبيت</string>
     <string name="installer_title">اختر أداة التثبيت</string>
     <string name="installer_internal_description">يستخدم أداة تثبيت حزم Android</string>
+    <string name="installer_play_store_description">يستخدم أداة تثبيت النظام ويطلب منها تعيين متجر Google Play كمصدر للتثبيت</string>
     <string name="installer_root_description">يتم التثبيت بصمت باستخدام root</string>
     <string name="installer_root_play_store_description">يقوم بالتثبيت تلقائيًا باستخدام صلاحيات Root ويضبط متجر Google Play كمصدر للتثبيت</string>
     <string name="installer_shizuku_description">يُثبّت تلقائيًا باستخدام Shizuku أو Sui</string>

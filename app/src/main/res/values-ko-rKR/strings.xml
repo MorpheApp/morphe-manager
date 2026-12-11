@@ -780,7 +780,6 @@ APK를 가져올 위치를 선택하세요"</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">패치를 적용하는 중</string>
     <string name="failed_to_execute_patch">\'%s\'을 적용할 수 없습니다</string>
-    <string name="patched_app_save_failed_toast">패치된 앱을 저장할 수 없습니다</string>
     <string name="plugin_activity_dialog_body">이 플러그인을 사용하려면 사용자 상호작용이 필요합니다</string>
     <string name="patcher_process_killed_message">시스템이 메모리를 확보하기 위해 패처가 작업을 완료하기 전에 중단하였습니다. 다른 앱을 종료한 후 다시 시도하세요</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1112,6 +1111,7 @@ morphe_header_custom_dark.png
     <string name="settings_installation">설치</string>
     <string name="installer_title">설치 프로그램 선택</string>
     <string name="installer_internal_description">Android 패키지 설치 프로그램을 사용합니다</string>
+    <string name="installer_play_store_description">시스템 설치 관리자를 사용하여 Google Play 스토어를 설치 출처로 설정하도록 요청합니다</string>
     <string name="installer_root_description">루트 권한으로 무음 설치</string>
     <string name="installer_root_play_store_description">루트 권한으로 자동으로 설치하고 Google Play 스토어를 앱 설치 출처로 설정합니다</string>
     <string name="installer_shizuku_description">Shizuku 또는 Sui를 사용하여 자동으로 설치합니다</string>

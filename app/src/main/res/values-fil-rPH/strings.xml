@@ -780,7 +780,6 @@ Ang pag-uninstall ay permanenteng bubura sa lahat ng data ng app."</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Inilalapat ang mga patch</string>
     <string name="failed_to_execute_patch">Nabigong ilapat %s</string>
-    <string name="patched_app_save_failed_toast">Nabigong ma-save ang na-patch na aplikasyon</string>
     <string name="plugin_activity_dialog_body">Kinakailangan ng pakikipag-ugnayan sa tagagamit upang magpatuloy sa plugin na ito</string>
     <string name="patcher_process_killed_message">Itinigil ng system ang patcher bago ito matapos, upang magkaroon ng sapat na memory. Isara ang ibang apps at subukan ulit</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1112,6 +1111,7 @@ Dapat ang mga sumusunod na sukat ng larawan ay:
     <string name="settings_installation">Pag-install</string>
     <string name="installer_title">Piliin ang installer</string>
     <string name="installer_internal_description">Gamitin ang Android package installer</string>
+    <string name="installer_play_store_description">Gumagamit ng system installer at hinihiling dito na itakda ang Google Play Store bilang install source</string>
     <string name="installer_root_description">Tahimik na nag-i-install gamit ang root</string>
     <string name="installer_root_play_store_description">Tahimik na nag-i-install gamit ang root at itinakda ang Google Play Store bilang pinagmumulan ng pag-install</string>
     <string name="installer_shizuku_description">Mag-install nang tahimik gamit ang Shizuku o Sui</string>

@@ -68,6 +68,7 @@
     <string name="home_update_success">ソースの更新が完了しました</string>
     <string name="home_update_success_subtitle">ソースは最新の状態です</string>
     <string name="home_sources_are_loading">ソースを読み込んでいます。しばらくお待ちください…</string>
+    <string name="home_sources_no_patches">有効化されているソースのいずれにもパッチはありません</string>
     <string name="home_search_apps">アプリを検索</string>
     <string name="list_options_title">並べ替えとフィルター</string>
     <string name="list_options_state_description">%1$sで並べ替え、%2$sで絞り込み</string>
@@ -780,7 +781,6 @@ APK ファイルの取得元を選択してください"</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">パッチを適用中</string>
     <string name="failed_to_execute_patch">%s の実行に失敗しました</string>
-    <string name="patched_app_save_failed_toast">パッチ適用済みアプリの保存に失敗しました</string>
     <string name="plugin_activity_dialog_body">このプラグインを続行するには、ユーザーの操作が必要です</string>
     <string name="patcher_process_killed_message">メモリを解放するためなどの理由で、システムがパッチ処理を完了前に停止しました。他のアプリを閉じて、もう一度お試しください</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1113,6 +1113,7 @@ morphe_header_custom_dark.png
     <string name="settings_installation">インストール</string>
     <string name="installer_title">インストーラーを選択</string>
     <string name="installer_internal_description">Android パッケージ インストーラーを使用します</string>
+    <string name="installer_play_store_description">システム インストーラーを使用し、インストール元を Google Play ストアに設定するようリクエストします</string>
     <string name="installer_root_description">root 権限でサイレント インストールを行います</string>
     <string name="installer_root_play_store_description">root 権限でサイレント インストールし、インストール元を Google Play ストアに設定します</string>
     <string name="installer_shizuku_description">Shizuku または Sui を使用して自動インストールします</string>

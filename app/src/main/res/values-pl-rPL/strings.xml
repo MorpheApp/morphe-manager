@@ -68,6 +68,7 @@
     <string name="home_update_success">Aktualizacja źródeł zakończona</string>
     <string name="home_update_success_subtitle">Źródła są aktualne</string>
     <string name="home_sources_are_loading">Wczytywanie źródeł, proszę czekać…</string>
+    <string name="home_sources_no_patches">Żadne z włączonych źródeł nie zawiera modyfikacji</string>
     <string name="home_search_apps">Szukaj aplikacji</string>
     <string name="list_options_title">Sortuj i filtruj</string>
     <string name="list_options_state_description">Posortowane według %1$s, filtrowane według %2$s</string>
@@ -781,7 +782,6 @@ Odinstalowanie bezpowrotnie usunie wszystkie dane aplikacji"</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Stosowanie modyfikacji</string>
     <string name="failed_to_execute_patch">Nie udało się zastosować %s</string>
-    <string name="patched_app_save_failed_toast">Nie udało się zapisać zmodyfikowanej aplikacji</string>
     <string name="plugin_activity_dialog_body">Wymagana jest interakcja użytkownika, aby kontynuować działanie tej wtyczki</string>
     <string name="patcher_process_killed_message">System zatrzymał proces modyfikowania przed jego zakończeniem, zazwyczaj w celu zwolnienia pamięci. Zamknij inne aplikacje i spróbuj ponownie</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1113,6 +1113,7 @@ Wymagane są następujące wymiary obrazów:
     <string name="settings_installation">Instalacja</string>
     <string name="installer_title">Wybierz instalator</string>
     <string name="installer_internal_description">Używa instalatora pakietów Androida</string>
+    <string name="installer_play_store_description">Używa instalatora systemowego i prosi go o ustawienie Sklepu Play jako źródła instalacji</string>
     <string name="installer_root_description">Instaluje po cichu z uprawnieniami roota</string>
     <string name="installer_root_play_store_description">Instaluje w tle z użyciem roota i ustawia Sklep Play jako źródło instalacji</string>
     <string name="installer_shizuku_description">Instaluje w tle za pomocą Shizuku lub Sui</string>

@@ -780,7 +780,6 @@ Desinstal·lar-la esborrarà permanentment totes les dades de l'aplicació"</str
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Aplicant pedaços</string>
     <string name="failed_to_execute_patch">Error en aplicar %s</string>
-    <string name="patched_app_save_failed_toast">Error en desar l\'aplicació amb el pegat</string>
     <string name="plugin_activity_dialog_body">Es requereix la interacció de l\'usuari per procedir amb aquest plugin</string>
     <string name="patcher_process_killed_message">El sistema ha aturat el patxador abans que acabés, normalment per alliberar memòria. Tanca altres aplicacions i torna-ho a intentar</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1112,6 +1111,7 @@ Les dimensions de la imatge han de ser les següents:
     <string name="settings_installation">Instal·lació</string>
     <string name="installer_title">Selecciona l\'instal·lador</string>
     <string name="installer_internal_description">Utilitza l\'instal·lador de paquets d\'Android</string>
+    <string name="installer_play_store_description">Utilitza l\'instal·lador del sistema i li demana que configuri Google Play Store com a origen de la instal·lació</string>
     <string name="installer_root_description">Instal·la silenciosament amb root</string>
     <string name="installer_root_play_store_description">Instal·la silenciosament amb root i estableix Google Play Store com a origen de la instal·lació</string>
     <string name="installer_shizuku_description">Instal·la silenciosament mitjançant Shizuku o Sui</string>

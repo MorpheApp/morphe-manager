@@ -781,7 +781,6 @@ Az eltávolítás véglegesen törli az alkalmazás összes adatát."</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Módosítások alkalmazása</string>
     <string name="failed_to_execute_patch">Nem sikerült alkalmazni: %s</string>
-    <string name="patched_app_save_failed_toast">A módosított alkalmazás mentése sikertelen</string>
     <string name="plugin_activity_dialog_body">A bővítmény használatához felhasználói beavatkozásra van szükség</string>
     <string name="patcher_process_killed_message">A rendszer leállította a javítót mielőtt befejezte, általában a memória felszabadítása érdekében. Zárja be a többi alkalmazást, és próbálja újra</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1113,6 +1112,7 @@ A képek méreteinek a következőknek kell lennie:
     <string name="settings_installation">Telepítés</string>
     <string name="installer_title">Telepítő kiválasztása</string>
     <string name="installer_internal_description">Az Android csomagtelepítő használata</string>
+    <string name="installer_play_store_description">A rendszer telepítóját használja, és kéri tőle, hogy a Google Play Áruházat állítsa be telepítési forrásként</string>
     <string name="installer_root_description">Root jogokkal csendben telepít</string>
     <string name="installer_root_play_store_description">Csendben telepít root hozzáféréssel, és a Google Play Áruházat állítja be telepítési forrásként</string>
     <string name="installer_shizuku_description">Csendes telepítés Shizuku vagy Sui használatával</string>

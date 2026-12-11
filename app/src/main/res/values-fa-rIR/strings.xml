@@ -780,7 +780,6 @@
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">در حال اعمال پچ‌ها</string>
     <string name="failed_to_execute_patch">اعمال %s ناموفق بود</string>
-    <string name="patched_app_save_failed_toast">ذخیرهٔ برنامهٔ پچ‌شده ناموفق بود</string>
     <string name="plugin_activity_dialog_body">برای ادامهٔ کار این افزونه، تعامل کاربر لازم است</string>
     <string name="patcher_process_killed_message">سیستم قبل از اتمام فرایند پچر آن را متوقف کرد، معمولاً برای آزادسازی حافظه. برنامه‌های دیگر را ببندید و دوباره تلاش کنید</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1112,6 +1111,7 @@ morphe_header_custom_dark.png
     <string name="settings_installation">نصب</string>
     <string name="installer_title">انتخاب نصب‌کننده</string>
     <string name="installer_internal_description">از نصب‌کنندهٔ بستهٔ Android استفاده می‌کند</string>
+    <string name="installer_play_store_description">از نصب‌کنندهٔ سیستم استفاده می‌کند و از آن می‌خواهد که Google Play Store را به‌عنوان منبع نصب تنظیم کند</string>
     <string name="installer_root_description">به‌صورت بی‌صدا با روت نصب می‌کند</string>
     <string name="installer_root_play_store_description">با روت به‌صورت بی‌صدا نصب می‌کند و Google Play Store را به‌عنوان منبع نصب تنظیم می‌کند</string>
     <string name="installer_shizuku_description">با استفاده از Shizuku یا Sui به‌صورت بی‌صدا نصب می‌کند</string>

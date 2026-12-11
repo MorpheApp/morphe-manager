@@ -780,7 +780,6 @@ Atinstalējot tiks neatgriezeniski dzēsti visi lietotnes dati"</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Piemēro lāpījumus</string>
     <string name="failed_to_execute_patch">Neizdevās piemērot %s</string>
-    <string name="patched_app_save_failed_toast">Neizdevās saglabāt lāpīto lietotni</string>
     <string name="plugin_activity_dialog_body">Lai turpinātu ar šo papildinājumu, nepieciešama lietotāja mijiedarbība</string>
     <string name="patcher_process_killed_message">Sistēma aptura patcheru, pirms tas pabeidza darbu, parasti, lai atbrīvotu atmiņu. Aizveriet citas lietotnes un mēģiniet vēlreiz</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1112,6 +1111,7 @@ Attēlu izmēriem jābūt šādiem:
     <string name="settings_installation">Instalēšana</string>
     <string name="installer_title">Izvēlieties instalatoru</string>
     <string name="installer_internal_description">Izmanto Android pakauju instalatoru</string>
+    <string name="installer_play_store_description">Izmanto sistēmas instalatoru un lūdz iestatīt Google Play Store kā instalācijas avotu</string>
     <string name="installer_root_description">Klusi instalē, izmantojot root</string>
     <string name="installer_root_play_store_description">Klusi instalē, izmantojot root, un iestata Google Play Store kā instalācijas avotu</string>
     <string name="installer_shizuku_description">Instalē klusi, izmantojot Shizuku vai Sui</string>

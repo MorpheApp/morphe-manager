@@ -780,7 +780,6 @@ Kuondoa programu kutaondoa data zote za programu kabisa"</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Inatumia patch</string>
     <string name="failed_to_execute_patch">Imeshindwa kutumia %s</string>
-    <string name="patched_app_save_failed_toast">Imeshindwa kuhifadhi programu iliyorekebishwa</string>
     <string name="plugin_activity_dialog_body">Mwingiliano wa mtumiaji unahitajika ili kuendelea na plugin hii</string>
     <string name="patcher_process_killed_message">Mfumo ulisimamisha patcher kabla haijamaliza, kwa kawaida ili kuachilia kumbukumbu. Funga programu zingine na ujaribu tena</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1112,6 +1111,7 @@ Vipimo vya picha lazima viwe kama vifuatavyo:
     <string name="settings_installation">Usakinishaji</string>
     <string name="installer_title">Chagua kisakinishi</string>
     <string name="installer_internal_description">Hutumia kisakinishi cha kifurushi cha Android</string>
+    <string name="installer_play_store_description">Hutumia kisakinisha cha mfumo na kuiomba kiweke Google Play Store kama chanzo cha usakinishaji</string>
     <string name="installer_root_description">Husanikisha kimya kimya kwa kutumia root</string>
     <string name="installer_root_play_store_description">Husakinisha kimya kimya kwa kutumia root na kuweka Google Play Store kama chanzo cha usakinishaji</string>
     <string name="installer_shizuku_description">Husakinisha kimyakimya kwa kutumia Shizuku au Sui</string>

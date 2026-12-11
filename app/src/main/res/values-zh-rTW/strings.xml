@@ -780,7 +780,6 @@
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">正在套用修補程式</string>
     <string name="failed_to_execute_patch">無法套用 %s</string>
-    <string name="patched_app_save_failed_toast">無法儲存修補後的應用程式</string>
     <string name="plugin_activity_dialog_body">需要使用者互動才能繼續使用此外掛程式</string>
     <string name="patcher_process_killed_message">系統已在修補完成前停止修補工具（通常是為了釋放記憶體）。請關閉其他應用程式後再試一次</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1112,6 +1111,7 @@ morphe_header_custom_dark.png
     <string name="settings_installation">安裝</string>
     <string name="installer_title">選取安裝程式</string>
     <string name="installer_internal_description">使用 Android 套件安裝程式</string>
+    <string name="installer_play_store_description">使用系統安裝程式並要求將 Google Play 商店設為安裝來源</string>
     <string name="installer_root_description">使用 root 權限在背景安裝</string>
     <string name="installer_root_play_store_description">使用 root 權限在背景安裝，並將 Google Play 商店設為安裝來源</string>
     <string name="installer_shizuku_description">透過 Shizuku 或 Sui 在背景安裝</string>

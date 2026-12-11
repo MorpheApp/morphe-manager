@@ -780,7 +780,6 @@
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">החלת טלאים</string>
     <string name="failed_to_execute_patch">נכשל להחיל %s</string>
-    <string name="patched_app_save_failed_toast">נכשל לשמור אפליקציה מתוקנת</string>
     <string name="plugin_activity_dialog_body">נדרש אינטראקציה של המשתמש כדי להמשיך עם תוסף זה</string>
     <string name="patcher_process_killed_message">המערכת עצרה את המתקן לפני השלמתו, בדרך כלל כדי לשחרר זיכרון. סגור אפליקציות אחרות ונסה שוב</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1122,6 +1121,7 @@ drawable-xxhdpi: 387x144 פיקסלים
     <string name="settings_installation">התקנה</string>
     <string name="installer_title">בחר מתקין</string>
     <string name="installer_internal_description">משתמש במתקין החבילות של Android</string>
+    <string name="installer_play_store_description">משתמש במתקין המערכת ומבקש ממנו להגדיר את Google Play Store כמקור ההתקנה</string>
     <string name="installer_root_description">מתקין בשקט עם root</string>
     <string name="installer_root_play_store_description">מתקין בשקט עם הרשאות רוט ומגדיר את חנות Google Play כמקור ההתקנה</string>
     <string name="installer_shizuku_description">מתקין בשקט באמצעות Shizuku או Sui</string>

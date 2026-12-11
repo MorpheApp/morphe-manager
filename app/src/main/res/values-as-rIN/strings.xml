@@ -780,7 +780,6 @@
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">প্যাচসমূহ প্ৰয়োগ কৰা হৈছে</string>
     <string name="failed_to_execute_patch">%s প্ৰয়োগ কৰাত ব্যৰ্থ হৈছে</string>
-    <string name="patched_app_save_failed_toast">প্যাচ কৰা এপটো সংৰক্ষণ কৰাত ব্যৰ্থ হৈছে</string>
     <string name="plugin_activity_dialog_body">এই প্লাগইনটোৰ সৈতে আগবাঢ়িবলৈ ব্যৱহাৰকাৰীৰ অন্তৰ্ক্ৰিয়াৰ প্ৰয়োজন</string>
     <string name="patcher_process_killed_message">চিষ্টেমটোৱে প্যাচাৰটো সম্পূৰ্ণ হোৱাৰ আগতেই বন্ধ কৰি দিছে, সাধাৰণতে মেমৰী খালী কৰিবলৈ। আন এপৰিকেচনবোৰ বন্ধ কৰি পুনৰ চেষ্টা কৰক</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1112,6 +1111,7 @@ morphe_header_custom_dark.png
     <string name="settings_installation">ইনষ্টলেচন</string>
     <string name="installer_title">ইনষ্টলাৰ নিৰ্বাচন কৰক</string>
     <string name="installer_internal_description">Android পেকেজ ইনষ্টলাৰ ব্যৱহাৰ কৰে</string>
+    <string name="installer_play_store_description">চিষ্টেম ইনষ্টলেৰ ব্যৱহাৰ কৰে আৰু ইয়াক Google Play Store-ক ইনষ্টল উৎস হিচাপে নিৰ্ধাৰণ কৰিবলৈ অনুৰোধ কৰে</string>
     <string name="installer_root_description">Root-ৰ সৈতে মনে মনে ইনষ্টল কৰে</string>
     <string name="installer_root_play_store_description">Root-ৰ সৈতে মনে মনে ইন্সটল কৰে আৰু Google Play Store-ক ইন্সটল উৎস হিচাপে নিৰ্ধাৰণ কৰে</string>
     <string name="installer_shizuku_description">Shizuku বা Sui ব্যৱহাৰ কৰি নীৰৱে ইনষ্টল কৰে</string>

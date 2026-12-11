@@ -68,6 +68,7 @@
     <string name="home_update_success">Kaynak güncellemesi tamamlandı</string>
     <string name="home_update_success_subtitle">Kaynaklarınız güncel</string>
     <string name="home_sources_are_loading">Kaynaklar yükleniyor, lütfen bekleyin…</string>
+    <string name="home_sources_no_patches">Etkinleştirilmiş kaynakların hiçbirinde yama bulunmamaktadır</string>
     <string name="home_search_apps">Uygulamaları ara</string>
     <string name="list_options_title">Sırala ve filtrele</string>
     <string name="list_options_state_description">%1$s\'a göre sıralandı, %2$s\'e göre filtrelendi</string>
@@ -780,7 +781,6 @@ Kaldırma işlemi tüm uygulama verilerini kalıcı olarak silecektir"</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Yamalar uygulanıyor</string>
     <string name="failed_to_execute_patch">%s uygulanamadı</string>
-    <string name="patched_app_save_failed_toast">Yamalanmış uygulama kaydedilemedi</string>
     <string name="plugin_activity_dialog_body">Bu eklentinin çalışmaya devam edebilmesi için kullanıcı etkileşimi gereklidir</string>
     <string name="patcher_process_killed_message">Sistem, genellikle bellek açmak için, yama işlemini tamamlanmadan durdurdu. Diğer uygulamaları kapatın ve tekrar deneyin</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1112,6 +1112,7 @@ Resim boyutları şu şekilde olmalıdır:
     <string name="settings_installation">Kurulum</string>
     <string name="installer_title">Yükleyici seç</string>
     <string name="installer_internal_description">Android paket yükleyicisini kullanır</string>
+    <string name="installer_play_store_description">Sistem yükleyicisini kullanır ve Google Play Store\'un yükleme kaynağı olarak ayarlanmasını ister</string>
     <string name="installer_root_description">Root ile sessizce kurar</string>
     <string name="installer_root_play_store_description">Root erişimiyle sessizce yükler ve Google Play Store\'u yükleme kaynağı olarak ayarlar</string>
     <string name="installer_shizuku_description">Shizuku veya Sui kullanılarak sessiz modda yüklenir</string>

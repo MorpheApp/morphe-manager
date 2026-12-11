@@ -68,6 +68,7 @@
     <string name="home_update_success">Actualización de fuentes completada</string>
     <string name="home_update_success_subtitle">Tus fuentes están al día</string>
     <string name="home_sources_are_loading">Cargando fuentes, por favor espera…</string>
+    <string name="home_sources_no_patches">Ninguna de las fuentes activadas tiene parches</string>
     <string name="home_search_apps">Buscar aplicaciones</string>
     <string name="list_options_title">Ordenar y filtrar</string>
     <string name="list_options_state_description">Ordenado por %1$s, filtrado por %2$s</string>
@@ -780,7 +781,6 @@ Al desinstalarla se borrarán permanentemente todos los datos de la aplicación"
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Aplicando parches</string>
     <string name="failed_to_execute_patch">Error al aplicar %s</string>
-    <string name="patched_app_save_failed_toast">Error al guardar la aplicación parcheada</string>
     <string name="plugin_activity_dialog_body">Es necesaria la interacción del usuario para continuar con este complemento</string>
     <string name="patcher_process_killed_message">El sistema detuvo el parcheador antes de que terminara, normalmente para liberar memoria. Cierra otras aplicaciones e inténtalo de nuevo</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1112,6 +1112,7 @@ Las dimensiones de la imagen deben ser las siguientes:
     <string name="settings_installation">Instalación</string>
     <string name="installer_title">Seleccionar instalador</string>
     <string name="installer_internal_description">Utiliza el instalador de paquetes de Android</string>
+    <string name="installer_play_store_description">Utiliza el instalador del sistema y le solicita que establezca Google Play Store como la fuente de instalación</string>
     <string name="installer_root_description">Se instala de forma silenciosa con acceso root.</string>
     <string name="installer_root_play_store_description">Instala silenciosamente con root y establece Google Play Store como fuente de instalación</string>
     <string name="installer_shizuku_description">Se instala silenciosamente utilizando Shizuku o Sui</string>

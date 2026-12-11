@@ -68,6 +68,7 @@
     <string name="home_update_success">Обновление источников завершено</string>
     <string name="home_update_success_subtitle">Ваши источники обновлены</string>
     <string name="home_sources_are_loading">Загрузка источников, пожалуйста, подождите…</string>
+    <string name="home_sources_no_patches">Ни один из включенных источников не имеет патчей</string>
     <string name="home_search_apps">Поиск приложений</string>
     <string name="list_options_title">Сортировка и фильтрация</string>
     <string name="list_options_state_description">Отсортировано по %1$s, отфильтровано по %2$s</string>
@@ -780,7 +781,6 @@
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Применение патчей</string>
     <string name="failed_to_execute_patch">Не удалось применить %s</string>
-    <string name="patched_app_save_failed_toast">Не удалось сохранить пропатченное приложение</string>
     <string name="plugin_activity_dialog_body">Требуется взаимодействие пользователя для продолжения работы с этим плагином</string>
     <string name="patcher_process_killed_message">Система остановила патчер до его завершения, обычно для освобождения памяти. Закройте другие приложения и попробуйте ещё раз</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1008,8 +1008,8 @@
     <string name="settings_advanced_expert_mode_description">Разблокирует расширенные настройки патчинга и параметры патчей</string>
     <string name="settings_advanced_expert_mode_dialog_title">Включить режим эксперта?</string>
     <string name="settings_advanced_expert_mode_dialog_message">Режим эксперта даёт больше контроля над применением патчей, но неправильная настройка параметров может привести к неработающему приложению</string>
-    <string name="settings_advanced_strip_unused_libs">Оптимизация для архитектуры устройства</string>
-    <string name="settings_advanced_strip_unused_libs_description">Удаляет неиспользуемые нативные библиотеки и APK-сплиты из пропатченных приложений и сохранённых оригиналов</string>
+    <string name="settings_advanced_strip_unused_libs">Оптимизировать под архитектуру устройства</string>
+    <string name="settings_advanced_strip_unused_libs_description">Удаляет неиспользуемые нативные библиотеки и APK splits из пропатченных приложений и сохраненных оригиналов</string>
     <!-- Settings - Advanced Tab - Access Token Settings -->
     <string name="settings_advanced_access_tokens">Токены доступа</string>
     <string name="settings_advanced_github_pat_summary">Разблокирует источники из pull request и частные репозитории</string>
@@ -1112,6 +1112,7 @@ morphe_header_custom_dark.png
     <string name="settings_installation">Установка</string>
     <string name="installer_title">Выберите установщик</string>
     <string name="installer_internal_description">Использует установщик пакетов Android</string>
+    <string name="installer_play_store_description">Использует системный установщик и запрашивает установку Google Play Store в качестве источника установки</string>
     <string name="installer_root_description">Бесшумная установка с root-правами</string>
     <string name="installer_root_play_store_description">Бесшумная установка с root-правами и Google Play Store в качестве источника установки</string>
     <string name="installer_shizuku_description">Бесшумная установка через Shizuku или Sui</string>

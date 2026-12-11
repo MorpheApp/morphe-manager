@@ -779,7 +779,6 @@
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">पॅच लावत आहे</string>
     <string name="failed_to_execute_patch">%s लागू करण्यात अयशस्वी</string>
-    <string name="patched_app_save_failed_toast">पॅच केलेले ॲप जतन करण्यात अयशस्वी</string>
     <string name="plugin_activity_dialog_body">या प्लगइनसह पुढे जाण्यासाठी वापरकर्त्याच्या इंटरॅक्शनची आवश्यकता आहे</string>
     <string name="patcher_process_killed_message">सिस्टमने पॅचर पूर्ण होण्यापूर्वीच थांबवले, सहसा मेमरी मोकळी करण्यासाठी. इतर अ‍ॅप्स बंद करा आणि पुन्हा प्रयत्न करा</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1111,6 +1110,7 @@ morphe_header_custom_dark.png
     <string name="settings_installation">इन्स्टॉलेशन</string>
     <string name="installer_title">इंस्टॉलर निवडा</string>
     <string name="installer_internal_description">Android पॅकेज इंस्टॉलर वापरतो</string>
+    <string name="installer_play_store_description">सिस्टम इंस्टॉलरचा वापर करते आणि Google Play Store ला इंस्टॉल सोर्स म्हणून सेट करण्यास सांगते</string>
     <string name="installer_root_description">रूटसह शांतपणे इंस्टॉल करते</string>
     <string name="installer_root_play_store_description">रूटसह शांतपणे स्थापित करते आणि Google Play Store ला इंस्टॉलेशन स्त्रोत म्हणून सेट करते</string>
     <string name="installer_shizuku_description">Shizuku किंवा Sui वापरून शांतपणे इंस्टॉल करते</string>

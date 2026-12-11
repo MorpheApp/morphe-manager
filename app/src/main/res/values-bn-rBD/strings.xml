@@ -19,7 +19,7 @@
     <string name="home_more_apps_title">আরও অ্যাপ</string>
     <string name="home_more_apps_hide_title">এই কার্ডটি লুকিয়ে রাখবেন?</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Appearance > Home screen", built from the names on those screens. -->
-    <string name="home_more_apps_hide_message">আপনি যেকোনো সময়  এটি %1$s  এর মধ্যে ফিরিয়ে আনতে পারবেন</string>
+    <string name="home_more_apps_hide_message">আপনি যেকোনো সময় এটি %1$s  এর মধ্যে ফিরিয়ে আনতে পারবেন</string>
     <string name="home_app_hide_message">এই অ্যাপটি হোম স্ক্রীন থেকে লুকানো হবে। পরবর্তীতে তালিকার নিচে থাকা বাটন ব্যবহার করে লুকানো অ্যাপগুলো থেকে এটি পুনরুদ্ধার করতে পারবেন</string>
     <string name="home_app_will_be_hidden">এই অ্যাপটি লুকিয়ে রাখা হবে</string>
     <string name="home_app_hidden_named">%s লুকানো</string>
@@ -780,7 +780,6 @@
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">প্যাচ প্রয়োগ করা হচ্ছে</string>
     <string name="failed_to_execute_patch">%s প্রয়োগ করতে ব্যর্থ</string>
-    <string name="patched_app_save_failed_toast">প্যাচ করা অ্যাপ সংরক্ষণ করতে ব্যর্থ</string>
     <string name="plugin_activity_dialog_body">এই প্লাগইন চালিয়ে যেতে ব্যবহারকারীর ইন্টারঅ্যাকশন প্রয়োজন</string>
     <string name="patcher_process_killed_message">সিস্টেমটি প্যাচারকে সম্পন্ন করার আগেই বন্ধ করে দিয়েছে, সাধারণত মেমোরি খালি করতে। অন্য অ্যাপগুলো বন্ধ করুন এবং আবার চেষ্টা করুন</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1112,6 +1111,7 @@ morphe_header_custom_dark.png
     <string name="settings_installation">ইনস্টলেশন</string>
     <string name="installer_title">ইনস্টলার নির্বাচন করুন</string>
     <string name="installer_internal_description">অ্যান্ড্রয়েড প্যাকেজ ইনস্টলার ব্যবহার করে।</string>
+    <string name="installer_play_store_description">সিস্টেম ইনস্টলার ব্যবহার করে এবং গুগল প্লে স্টোরকে ইনস্টল সোর্স হিসেবে সেট করতে অনুরোধ করে</string>
     <string name="installer_root_description">রুট-এর সাহায্যে নিঃশব্দে ইনস্টল করে</string>
     <string name="installer_root_play_store_description">রুট ব্যবহার করে নিঃশব্দে ইনস্টল করে এবং গুগল প্লে স্টোরকে ইনস্টল উৎস হিসেবে সেট করে</string>
     <string name="installer_shizuku_description">Shizuku বা Sui ব্যবহার করে নিঃশব্দে ইনস্টল করে।</string>

@@ -780,7 +780,6 @@ Ukususa kuzosula uphakade yonke idatha yohlelo"</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Kufakwa ama-patches</string>
     <string name="failed_to_execute_patch">Kuhleleke ukufakwa kuka %s</string>
-    <string name="patched_app_save_failed_toast">Kuhleleke ukulonda i-app e-patched</string>
     <string name="plugin_activity_dialog_body">Kudingeka ukuhlanganyela komsebenzisi ukuze kuqhubekwe nalolu plugin</string>
     <string name="patcher_process_killed_message">Uhlelo lusimise i-patcher ngaphambi kokuba iqedele, imvamisa ukuze kukhululwe inkumbulo. Vala ezinye izinhlelo uzame futhi</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1112,6 +1111,7 @@ Ubukhulu bemiyalo yemifanekiso kumele kube kanje:
     <string name="settings_installation">Ukufaka</string>
     <string name="installer_title">Khetha installer</string>
     <string name="installer_internal_description">Isebenzisa i-Android package installer</string>
+    <string name="installer_play_store_description">Use isenzi sayisithomu sesistimu futhi icele ukuthi ibeke i-Google Play Store njengomthombo wokufaka</string>
     <string name="installer_root_description">Kufakwa ngendlela ethule ngokusebenzisa i-root</string>
     <string name="installer_root_play_store_description">Ifaka ngokuthula ngokusebenzisa i-root futhi ibeke i-Google Play Store njengomthombo wokufaka</string>
     <string name="installer_shizuku_description">Ifaka ngokuthula usebenzisa i-Shizuku noma i-Sui</string>

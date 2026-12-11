@@ -780,7 +780,6 @@ Om du avinstallerar raderas alla appdata permanent"</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Tillämpar tillägg</string>
     <string name="failed_to_execute_patch">Det gick inte att tillämpa %s</string>
-    <string name="patched_app_save_failed_toast">Det gick inte att spara den modifierade appen</string>
     <string name="plugin_activity_dialog_body">Användarinteraktion krävs för att fortsätta med den här insticksmodulen</string>
     <string name="patcher_process_killed_message">Systemet stoppade modifieringsverktyget innan det var klart, oftast för att frigöra minne. Stäng andra appar och försök igen</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1112,6 +1111,7 @@ Bildernas mått ska vara följande:
     <string name="settings_installation">Installation</string>
     <string name="installer_title">Välj installerare</string>
     <string name="installer_internal_description">Använder Androids paketinstallerare</string>
+    <string name="installer_play_store_description">Använder systemets installerare och ber den att ange Google Play Butik som installationskälla</string>
     <string name="installer_root_description">Installeras tyst med root</string>
     <string name="installer_root_play_store_description">Installerar tyst med rotbehörigheter och anger Google Play Butik som installationskälla</string>
     <string name="installer_shizuku_description">Installerar tyst med Shizuku eller Sui</string>

@@ -780,7 +780,6 @@ A desinstalação apagará permanentemente todos os dados do aplicativo"</string
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Aplicando modificações</string>
     <string name="failed_to_execute_patch">Falha ao aplicar %s</string>
-    <string name="patched_app_save_failed_toast">Falha ao salvar o aplicativo modificado</string>
     <string name="plugin_activity_dialog_body">Interação do usuário é necessária para prosseguir com este plugin</string>
     <string name="patcher_process_killed_message">O sistema interrompeu o patcher antes que ele terminasse, geralmente para liberar memória. Feche outros aplicativos e tente novamente</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1112,6 +1111,7 @@ As dimensões das imagens devem ser as seguintes:
     <string name="settings_installation">Instalação</string>
     <string name="installer_title">Selecionar instalador</string>
     <string name="installer_internal_description">Usa o instalador de pacotes do Android</string>
+    <string name="installer_play_store_description">Usa o instalador do sistema e solicita que ele defina a Google Play Store como a fonte de instalação</string>
     <string name="installer_root_description">Instala silenciosamente com root</string>
     <string name="installer_root_play_store_description">Instala silenciosamente com root e define o Google Play Store como fonte de instalação</string>
     <string name="installer_shizuku_description">Instala silenciosamente usando Shizuku ou Sui</string>

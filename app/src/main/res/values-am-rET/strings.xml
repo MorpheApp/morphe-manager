@@ -780,7 +780,6 @@
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">ፓቾች እየተተገበሩ ነው</string>
     <string name="failed_to_execute_patch">%sን ለመተግበር አልተሳካም</string>
-    <string name="patched_app_save_failed_toast">የተፓች አፑን ለማስቀመጥ አልተሳካም</string>
     <string name="plugin_activity_dialog_body">በዚህ ፕለጊን ለመቀጠል የተጠቃሚ መስተጋብር ያስፈልጋል</string>
     <string name="patcher_process_killed_message">ሲስተሙ ፓቸሩን ሳይጨርስ አቋርጦታል፣ አብዛኛውን ጊዜ ይህ የሚሆነው ሜሞሪን ነፃ ለማድረግ ነው። ሌሎች አፕሊኬሽኖችን ይዝጉ እና እንደገና ይሞክሩ</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1112,6 +1111,7 @@ morphe_header_custom_dark.png
     <string name="settings_installation">ተከላ</string>
     <string name="installer_title">ጫኚን ይምረጡ</string>
     <string name="installer_internal_description">የአንድሮይድ ፓኬጅ ጫኚን ይጠቀማል</string>
+    <string name="installer_play_store_description">የስርዓቱን ጫኝ ይጠቀማል እና Google Play Storeን እንደ ጭነት ምንጭ እንዲያደርግ ይጠይቃል</string>
     <string name="installer_root_description">በroot በዝምታ ይጫናል</string>
     <string name="installer_root_play_store_description">በroot በዝምታ ይጭናል እና Google Play Storeን እንደ ጭነት ምንጭ ያደርጋል</string>
     <string name="installer_shizuku_description">በShizuku ወይም Sui በመጠቀም በዝምታ ይጭናል</string>

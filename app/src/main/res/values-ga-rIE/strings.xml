@@ -68,6 +68,7 @@
     <string name="home_update_success">Foinsí nuashonraithe críochnaithe</string>
     <string name="home_update_success_subtitle">Tá do foinsí suas chun dáta</string>
     <string name="home_sources_are_loading">Tá na foinsí ag lódáil, fan le do thoil…</string>
+    <string name="home_sources_no_patches">Níl paistí ag aon cheann de na foinsí atá cumasaithe</string>
     <string name="home_search_apps">Cuardaigh aipeanna</string>
     <string name="list_options_title">Sórtáil agus scagaire</string>
     <string name="list_options_state_description">Sórtáilte de réir %1$s, scagtha de réir %2$s</string>
@@ -780,7 +781,6 @@ Scriosfaidh díshuiteáil gach sonraí aip go buan."</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Paistí á gcur i bhfeidhm</string>
     <string name="failed_to_execute_patch">Theip ar %s a chur i bhfeidhm</string>
-    <string name="patched_app_save_failed_toast">Theip ar aip chomhfhiosach a shábháil</string>
     <string name="plugin_activity_dialog_body">Tá idirghníomhaíocht úsáideora ag teastáil chun dul ar aghaidh leis an mbreiseán seo</string>
     <string name="patcher_process_killed_message">Chuir an córas stop leis an gclár paisteála sular chríochnaigh sé, de ghnáth chun cuimhne a shaoradh. Dún aipeanna eile agus bain triail as arís.</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1110,6 +1110,7 @@ Ní mór toisí na híomhá a bheith mar seo a leanas:
     <string name="settings_installation">Suiteáil</string>
     <string name="installer_title">Roghnaigh suiteálaí</string>
     <string name="installer_internal_description">Úsáideann sé suiteálaí an phacáiste Android</string>
+    <string name="installer_play_store_description">Úsáideann sé suiteálaí an chórais agus iarrann air Google Play Store a shocrú mar fhoinse na suiteála</string>
     <string name="installer_root_description">Suiteálann go ciúin le pribhléidí fréimhe</string>
     <string name="installer_root_play_store_description">Suiteáil sé go ciúin le fréamh agus socraíonn sé Google Play Store mar an fhoinse suiteála</string>
     <string name="installer_shizuku_description">Suiteáiltear go ciúin ag baint úsáide as Shizuku nó Sui</string>

@@ -780,7 +780,6 @@ Jêbirin dê hemû daneyên appê bi domdarî jê bibe"</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Patch tên sepandin</string>
     <string name="failed_to_execute_patch">Sepandina %s têk çû</string>
-    <string name="patched_app_save_failed_toast">Tomarkirina sepana patchkirî têk çû</string>
     <string name="plugin_activity_dialog_body">Ji bo domandina vê pluginê bikarhêner pêdivî bi çalakiyê ye</string>
     <string name="patcher_process_killed_message">Sîstemê patcher\'î berî ku biqedîne rawestand, bi gelemperî ji bo azadkirina bîrê. Appên din bigire û dîsa biceribîne</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1112,6 +1111,7 @@ Qasîyên wêneyan divê wiha bin:
     <string name="settings_installation">Sazkirin</string>
     <string name="installer_title">Sazkerê hilbijêre</string>
     <string name="installer_internal_description">Sazkera pakketa Android’ê bikar bîne</string>
+    <string name="installer_play_store_description">Sazkera sîstemê bikarîne û daxwaz bike ku Google Play Store wek çavkaniya sazkirinê were destnîşankirin</string>
     <string name="installer_root_description">Bi root bêdeng tê sazkirin</string>
     <string name="installer_root_play_store_description">Bi root bêdeng tê sazkirin û Google Play Store wek çavkaniya sazkirinê destnîşan dike</string>
     <string name="installer_shizuku_description">Sazkirina bêdeng bi Shizuku an Sui’yê</string>

@@ -781,7 +781,6 @@
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">جێگیرکردنی پینەکان</string>
     <string name="failed_to_execute_patch">شکستی هێنا لە جێگیرکردنی %s</string>
-    <string name="patched_app_save_failed_toast">شکستی هێنا لە پاشەکەوت کردنی ئەپی پینەکراو</string>
     <string name="plugin_activity_dialog_body">کارلێکردنی بەکارهێنەر پێویستە بۆ ئەوەی بەردەوام بیت لەگەڵ ئەم پێوەکراوە</string>
     <string name="patcher_process_killed_message">سیستەمەکە پاتچەرەکەی ڕاگرت پێش ئەوەی تەواو ببێت، بەزۆری بۆ بەتاڵکردنی میمۆری. ئەپەکانی تر دابخە و دووبارە هەوڵ بدەوە</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1113,6 +1112,7 @@ morphe_header_custom_dark.png
     <string name="settings_installation">دامەزراندن</string>
     <string name="installer_title">دامەزرێنەر هەڵبژێرە</string>
     <string name="installer_internal_description">دامەزرێنەری پاکێجی ئەندرۆید بەکاردەهێنێت</string>
+    <string name="installer_play_store_description">دامەزرێنەری سیستم بەکاردەهێنێت و داوای لێدەکات Google Play Store وەک سەرچاوەی دامەزراندن دیاری بکات</string>
     <string name="installer_root_description">بەبێ دەنگ دایبمەزرێنێت لە ڕێگەی root-ەوە</string>
     <string name="installer_root_play_store_description">بەبێ دەنگ بە root دامەزراندن و Google Play Store وەک سەرچاوەی دامەزراندن دیاری دەکات</string>
     <string name="installer_shizuku_description">بە بێدەنگی دامەزراندن دەکات بە Shizuku یان Sui</string>

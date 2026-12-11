@@ -779,7 +779,6 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Beiti breytistillingum</string>
     <string name="failed_to_execute_patch">Ekki tókst að beita breytistillingu %s</string>
-    <string name="patched_app_save_failed_toast">Ekki tókst að vista breytt app</string>
     <string name="plugin_activity_dialog_body">Krefst samskipta við notanda til að halda áfram með þessa viðbót</string>
     <string name="patcher_process_killed_message">Kerfið stöðvaði plástrarann áður en hann lauk, yfirleitt til að losa minni. Lokaðu öðrum öppum og reyndu aftur</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1111,6 +1110,7 @@ Stærð myndanna verður að vera sem hér segir:
     <string name="settings_installation">Uppsetning</string>
     <string name="installer_title">Veldu uppsetningarforrit</string>
     <string name="installer_internal_description">Notar uppsetningarforrit Android fyrir pakka</string>
+    <string name="installer_play_store_description">Notar kerfisuppsetningarforritið og biður það um að setja Google Play Store sem uppsetningaruppsprettu</string>
     <string name="installer_root_description">Setur upp án staðfestingar með root</string>
     <string name="installer_root_play_store_description">Setur upp án staðfestingar með root-aðgangi og setur Google Play Store sem uppruna uppsetningar</string>
     <string name="installer_shizuku_description">Setur upp án staðfestingar með Shizuku eða Sui</string>

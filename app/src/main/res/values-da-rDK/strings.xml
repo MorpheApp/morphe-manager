@@ -780,7 +780,6 @@ Afinstallation sletter permanent alle appdata."</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Anvender patches</string>
     <string name="failed_to_execute_patch">Kunne ikke anvende %s</string>
-    <string name="patched_app_save_failed_toast">Kunne ikke gemme patchet app</string>
     <string name="plugin_activity_dialog_body">Brugerinteraktion er nødvendig for at fortsætte med dette plugin</string>
     <string name="patcher_process_killed_message">Systemet stoppede patcheren, før den var færdig, typisk for at frigøre hukommelse. Luk andre apps, og prøv igen</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1112,6 +1111,7 @@ Størrelsesformatet skal være som følger:
     <string name="settings_installation">Installationstype</string>
     <string name="installer_title">Vælg installer</string>
     <string name="installer_internal_description">Bruger Android-pakkeinstallationsprogrammet</string>
+    <string name="installer_play_store_description">Bruger systeminstallationsprogrammet og anmoder det om at indstille Google Play Store som installationskilde</string>
     <string name="installer_root_description">Installeres lydløst med root</string>
     <string name="installer_root_play_store_description">Installeres lydløst med root og sætter Google Play Butik som installationskilde</string>
     <string name="installer_shizuku_description">Installerer lydløst med Shizuku eller Sui</string>
