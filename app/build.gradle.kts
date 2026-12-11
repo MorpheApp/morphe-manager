@@ -458,7 +458,6 @@ licensee {
     listOf("0BSD", "Apache-2.0", "BSD-3-Clause").forEach(::allow)
     licensesByUrl.forEach { (url, license) -> allowUrl(url) { because(license) } }
     ignoreDependencies("app.morphe") { because("Morphe, listed as the manager itself") }
-    ignoreDependencies("io.github.morpheapp") { because("Morphe, listed as the manager itself") }
     // JitPack builds come without a license, so these are listed by hand in licenses/licenses.json
     ignoreDependencies("com.github.MorpheApp", "ARSCLib") { because("Apache-2.0, listed by hand") }
     ignoreDependencies("com.github.topjohnwu.libsu", "core") { because("Apache-2.0, listed by hand") }
