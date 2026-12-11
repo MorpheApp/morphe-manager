@@ -938,6 +938,7 @@ class BatchPatcherViewModel(
                 homeAppButtonPrefs.ignoredVersions,
                 installedAppRepository.getAll()
             ) { current, catalog, metadata, ignored, installs ->
+                val allowUnverifiable = prefs.autoDownloadUnverifiableApkHelpers.get()
                 val candidates = mutableListOf<AutoDownloadCandidate>()
                 val skips = mutableMapOf<String, AutoDownload>()
                 current?.takeIf { it.phase == BatchPhase.PREFLIGHT }?.items.orEmpty().forEach { item ->
@@ -948,12 +949,16 @@ class BatchPatcherViewModel(
                         canVerifySignature = helperSignatureCheckAvailable(metadata[item.packageName]),
                         ignoredVersion = ignored[item.packageName],
                         patchedVersion = installs.replacedBy(item.id)
-                            .maxOfWithOrNull(Comparator(::compareVersions)) { it.version }
+                            .maxOfWithOrNull(Comparator(::compareVersions)) { it.version },
+                        allowUnverifiable = allowUnverifiable
                     )) {
                         AutoDownload.FETCH -> candidates += AutoDownloadCandidate(item, newest, compatible)
                         AutoDownload.SKIP -> Unit
-                        // Only an app that cannot run is left behind, so only its reason is worth telling
-                        else -> if (item.state.needsAttention) skips[item.id] = decision
+                        // An app that cannot run is left behind, and so is one behind the newest
+                        // version it could have moved up to, so both reasons are worth telling
+                        else -> if (item.state.needsAttention || item.newerVersion != null) {
+                            skips[item.id] = decision
+                        }
                     }
                 }
                 candidates to skips
