@@ -5,9 +5,18 @@
         <item quantity="one">%s пайдаланушы</item>
         <item quantity="other">%s пайдаланушы</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s коммит</item>
+        <item quantity="other">+%s коммит</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s патч</item>
         <item quantity="other">%s Патчтар</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s әмбебап патч</item>
+        <item quantity="other">%s әмбебап патч</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -89,6 +98,16 @@
         <item quantity="one">%s қолданба патчтауға дайын</item>
         <item quantity="other">%s қолданба патчтауға дайын</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s ескерту</item>
+        <item quantity="other">%s ескерту</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s қолданба ескертулермен патчталды</item>
+        <item quantity="other">%s қолданба ескертулермен патчталды</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s қолданба патч жасауға болатын APK файлы пайда болғанша тізімнен тыс қалады</item>
         <item quantity="other">%s қолданба патч жасауға болатын APK файлдары пайда болғанша тізімнен тыс қалады</item>
@@ -117,10 +136,6 @@
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">Импортталды, тек осы құрылғыға қосылмаған %s дереккөзінің таңдауларын қоспағанда</item>
         <item quantity="other">Импортталды, тек осы құрылғыға қосылмаған %s дереккөздердің таңдауларын қоспағанда</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Сақталған таңдаудан %s ескірген патч жойылды</item>
-        <item quantity="other">Сақталған таңдаудан %s ескірген патчтар жойылды</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s дереккөз орнатылған </item>

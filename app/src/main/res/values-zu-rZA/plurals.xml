@@ -5,9 +5,18 @@
         <item quantity="one">umsebenzisi %s</item>
         <item quantity="other">abasebenzisi %s</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s isibophezelo</item>
+        <item quantity="other">+%s izibophezelo</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">i-patch eyodwa %s</item>
         <item quantity="other">ama-patch %s</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s i-patch yonke</item>
+        <item quantity="other">ama-patch anamandla angu-%s</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -89,6 +98,16 @@
         <item quantity="one">Uhlelo lwe-app olu-%s selulungele uku-patch-wa</item>
         <item quantity="other">Izinhlelo ze-app ezi-%s sezilungile uku-patch-wa</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">isixwayiso %s</item>
+        <item quantity="other">izixwayiso %s</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">I-app %s ifakwe izixwayiso</item>
+        <item quantity="other">Ama-app %s afakwe izixwayiso</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">I-app eyodwa (%s) iyohlala ishiywe kuze kube yilapho inama-APK engalungiswa ngawo</item>
         <item quantity="other">Ama-app amaningi (%s) ayohlala eshiywe kuze kube yilapho enama-APK angalungiswa ngawo</item>
@@ -117,10 +136,6 @@
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">Kungeniwe, ngaphandle kwezikhetho ze %s source ezingazange zengezwe kuleli device</item>
         <item quantity="other">Kungeniwe, ngaphandle kwezikhetho ze %s sources ezingazange zengezwe kuleli device</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Kususwe i-%s patch endala ekhethweni esigcinwe</item>
-        <item quantity="other">Kususwe ama-patch engu-%s adala ekhethweni esigcinwe</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">u-%s source ufakwe</item>

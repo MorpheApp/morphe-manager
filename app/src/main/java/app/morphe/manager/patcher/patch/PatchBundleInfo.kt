@@ -34,12 +34,14 @@ sealed class PatchBundleInfo {
 
     /**
      * The apps named by this bundle's own patches, which are the ones it puts on the home screen.
-     * Universal patches name none and put nothing there.
+     * Universal patches name none and put nothing there. Read off the patches once, as the home
+     * screen, the sources page and every search walk it.
      */
-    fun listedApps(): Set<String> =
+    val listedApps: Set<String> by lazy {
         patches.flatMapTo(mutableSetOf()) { patch ->
             patch.compatiblePackages.orEmpty().mapNotNull { it.packageName }
         }
+    }
 
     /** How many of the bundle's own patches each of [listedApps] gets, universal ones aside. */
     fun patchCountsByApp(): Map<String, Int> = buildMap {
@@ -229,6 +231,10 @@ sealed class PatchBundleInfo {
         /** Per source, every patch it offers, the snapshot a run records as seen. */
         fun Iterable<Scoped>.patchNamesByUid(): Map<Int, Set<String>> =
             associate { bundle -> bundle.uid to bundle.patches.mapTo(mutableSetOf()) { it.name } }
+
+        /** Per source, every patch it carries now by name. */
+        fun Iterable<Scoped>.patchesByName(): Map<Int, Map<String, PatchInfo>> =
+            associate { bundle -> bundle.uid to bundle.patches.associateBy { it.name } }
 
         /** Per source, the [Scoped.otherBuildPatches] a run for this build saves nothing over. */
         fun Iterable<Scoped>.otherBuildPatchesByUid(): Map<Int, Set<String>> =

@@ -15,6 +15,7 @@ import app.morphe.manager.data.platform.NetworkInfo
 import app.morphe.manager.domain.bundles.RemoteBundleServices
 import app.morphe.manager.domain.repository.*
 import app.morphe.manager.domain.worker.WorkerRepository
+import app.morphe.manager.network.api.AccessTokens
 import app.morphe.manager.network.api.ReleaseAPI
 import app.morphe.manager.network.service.ConnectionWatcher
 import app.morphe.manager.util.AppDataResolver
@@ -24,6 +25,7 @@ import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
 
 val repositoryModule = module {
+    singleOf(::AccessTokens)
     singleOf(::ReleaseAPI)
     singleOf(::Filesystem) {
         createdAtStart()

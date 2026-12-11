@@ -8,14 +8,13 @@ package app.morphe.manager.ui.screen.settings.system
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.KeyboardType
 import app.morphe.manager.R
 import app.morphe.manager.ui.screen.shared.*
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -31,7 +30,7 @@ fun DialogHostScope.KeystoreCredentialsDialog(
     onSubmit: (alias: String, keyPassword: String) -> Unit
 ) {
     val alias = rememberSaveable { mutableStateOf("") }
-    val pass = rememberSaveable { mutableStateOf("") }
+    val pass = rememberTextFieldState()
 
     AppDialog(
         onDismissRequest = onDismiss,
@@ -40,7 +39,7 @@ fun DialogHostScope.KeystoreCredentialsDialog(
         footer = {
             AppDialogButtonRow(
                 primaryText = stringResource(R.string.import_),
-                onPrimaryClick = { onSubmit(alias.value, pass.value) },
+                onPrimaryClick = { onSubmit(alias.value, pass.text.toString()) },
                 secondaryText = stringResource(android.R.string.cancel),
                 onSecondaryClick = onDismiss
             )
@@ -67,9 +66,8 @@ fun DialogHostScope.KeystoreCredentialsDialog(
             )
 
             // Password Input
-            AppDialogTextField(
-                value = pass.value,
-                onValueChange = { pass.value = it },
+            AppDialogPasswordField(
+                state = pass,
                 label = {
                     Text(stringResource(R.string.settings_system_import_keystore_dialog_password_field))
                 },
@@ -78,9 +76,7 @@ fun DialogHostScope.KeystoreCredentialsDialog(
                         imageVector = MaterialSymbols.Rounded.Key,
                         contentDescription = null
                     )
-                },
-                isPassword = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
+                }
             )
         }
     }

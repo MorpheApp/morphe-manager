@@ -61,7 +61,9 @@ with buttons to request permission or open the Shizuku app.
 ### Third-party installers
 
 Any installer app detected on your system also shows up in the list. Morphe hands the APK
-over and waits for that app to report the result.
+over and waits for the app to show up installed, since these installers report nothing back.
+If it is not installed after about a minute spent in Morphe, the install counts as unconfirmed
+and you can try again.
 
 ## The shared options
 
@@ -69,7 +71,7 @@ Below the installer list are the settings that apply to whichever installer you 
 
 ### Install as Play Store
 
-Offered for the system installer, root install and Shizuku. Records Google Play Store as the installation source for the patched app. This can help
+Offered for the system installer, root install and Shizuku. Records Google Play Store as the installation source for the patched app. With the system installer it is only a request: Android may keep Package Installer as the source shown in app info, while Google Play still treats the app as one it installed. This can help
 services that check the install source, for example Android Auto, though it is not
 guaranteed on every app, device, ROM, or Android version.
 
@@ -174,6 +176,11 @@ with a **Mount** chip and offers **Remount** and **Unmount**, an unmounted one o
   when NoMount is missing or its redirect fails the app stays unmounted instead of being bind
   mounted. The setting applies to an app the next time it is mounted or installed, and a stock
   APK mounted over the system copy before stays there until the next reboot.
+- **Treat Wheel** hides the mount from every app but the patched one, so no other app sees it.
+  Morphe's module declares itself to Treat Wheel, so with a release newer than 0.0.11 installed
+  and its ReVanced mount hiding on, there is nothing to set up. Older releases do not know the
+  Morphe module type and leave the mount in place. A module an older Morphe wrote gets the
+  declaration the next time the app is installed or updated with root mount.
 - Root mount only handles apps that were patched in root mount mode. Standard patched APKs go
   through the default installer.
 

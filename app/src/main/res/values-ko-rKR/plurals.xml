@@ -4,8 +4,15 @@
     <plurals name="contributor_count">
         <item quantity="other">%s명의 사용자</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="other">+%s 커밋</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="other">%s 개의 패치</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="other">%s 유니버설 패치</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -68,30 +75,35 @@
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s 개의 앱을 패치할 준비 완료</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="other">%s 개의 경고</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="other">%s 개의 앱이 경고와 함께 패치되었습니다</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
-        <item quantity="other">패치 가능한 APK가 생길 때까지 %s개의 앱이 제외됩니다</item>
+        <item quantity="other">패치 가능한 APK가 생길 때까지 %s 개의 앱이 제외됩니다</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="other">대기열에 %s개의 앱이 있음</item>
+        <item quantity="other">대기열에 %s 개의 앱이 있음</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="other">%s 개의 알림이 숨겨져 있습니다, 표시하려면 탭하세요</item>
     </plurals>
     <plurals name="repatch_available_count">
-        <item quantity="other">%s개의 앱을 업데이트할 수 있음</item>
+        <item quantity="other">%s 개의 앱을 업데이트할 수 있음</item>
     </plurals>
     <!-- Shown beside a waiting queue, counting the apps not in it yet -->
     <plurals name="repatch_available_more_count">
-        <item quantity="other">%s개의 앱을 더 업데이트할 수 있음</item>
+        <item quantity="other">%s 개의 앱을 더 업데이트할 수 있음</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="other">%s 개의 앱을 건너뛰었습니다</item>
     </plurals>
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="other">이 기기에 추가되지 않은 %s개의 소스 선택 항목을 제외하고 가져왔습니다</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="other">저장된 선택 목록에서 %s 개의 오래된 패치를 제거하였습니다</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="other">%s 개의 소스 설치됨</item>

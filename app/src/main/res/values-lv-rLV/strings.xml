@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Vārds (Z–A)</string>
     <string name="home_app_filter_all">Visi</string>
     <string name="home_app_filter_not_patched">Nav labots</string>
+    <string name="home_app_filter_installed_not_patched">Instalēts, nav patchēts</string>
     <string name="home_app_filter_clones">Kloni</string>
     <string name="home_app_grouping_none">Nav</string>
     <string name="home_app_sort_manual_hint">Ilgstoši nospiediet lietotni, pēc tam nospiediet pogu kārtības maiņai</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Nav pieejamu lietotnēm</string>
     <string name="home_no_apps_subtitle">Pievienojiet lāpumu avotu vai iespējojiet esošo %s</string>
     <string name="home_no_apps_search_subtitle">Neviena lietotne neatbilst \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Izlaists no jūsu avotiem</string>
     <string name="home_all_apps_hidden_title">Visas lietotnes ir slēptas</string>
     <string name="home_all_apps_hidden_subtitle">Jūs esat slēpušas visas lietotnes no sākuma ekrāna</string>
     <string name="home_no_apps_filter_title">Neviena lietotne neatbilst šim filtram</string>
@@ -662,6 +665,7 @@ Lai iegūtu labākos rezultātus, šī lietotne iesaka labot &lt;b&gt;pilnu APK&
     <string name="patcher_logs_lost">Žurnāla izvade netiek saglabāta pēc lietotnes restartēšanas</string>
     <string name="patcher_long_step_warning">Šis solis var aizņemt laiku. Lūdzu, uzgaidiet…</string>
     <string name="patcher_installing_subtitle">Gandrīz gatavs rock\'n\'rollam! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Gaidām sistēmas instalatoru</string>
     <string name="patcher_success_title">Viss gatavs! 🎉</string>
     <string name="patcher_success_subtitle">Jūsu lietotne ir lāpīta un instalēta!</string>
     <string name="patcher_mounted_subtitle">Jūsu lietotne ir patchēta un montēta!</string>
@@ -669,6 +673,9 @@ Lai iegūtu labākos rezultātus, šī lietotne iesaka labot &lt;b&gt;pilnu APK&
     <string name="patcher_failed_title">Ups! Kaut kas nogāja greizi</string>
     <string name="patcher_failed_dialog_title">Labošana neizdevās</string>
     <string name="patcher_error_details">Kļūdas detaļas</string>
+    <string name="patcher_report_title">Labošanas ziņojums</string>
+    <string name="patcher_report_warnings">Brīdinājumi</string>
+    <string name="patcher_report_no_warnings">Nav brīdinājumu</string>
     <string name="patcher_change_patches">Mainīt patchus</string>
     <string name="patcher_unknown_error">Notika nezināma kļūda</string>
     <string name="patcher_split_step_extracting">Izvelk sadalītos APK</string>
@@ -773,7 +780,6 @@ Atinstalējot tiks neatgriezeniski dzēsti visi lietotnes dati"</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Piemēro lāpījumus</string>
     <string name="failed_to_execute_patch">Neizdevās piemērot %s</string>
-    <string name="patched_app_save_failed_toast">Neizdevās saglabāt lāpīto lietotni</string>
     <string name="plugin_activity_dialog_body">Lai turpinātu ar šo papildinājumu, nepieciešama lietotāja mijiedarbība</string>
     <string name="patcher_process_killed_message">Sistēma aptura patcheru, pirms tas pabeidza darbu, parasti, lai atbrīvotu atmiņu. Aizveriet citas lietotnes un mēģiniet vēlreiz</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1003,23 +1009,27 @@ Labojumus tas neietekmē: aktivizējiet pirmizlaiduma labojumus katram avotam la
     <string name="settings_advanced_expert_mode_dialog_message">Ekspertu režīms nodrošina lielāku kontroli pār to, kā tiek lietoti labojumi, taču nepareiza iestatījumu konfigurācija ekspertu režīmā var izraisīt lietotnes nefunkcionēšanu</string>
     <string name="settings_advanced_strip_unused_libs">Optimizēt ierīces arhitektūrai</string>
     <string name="settings_advanced_strip_unused_libs_description">Noņem nelīdzētās vietējās bibliotēkas un APK sadalījumus no lāpītajām lietotnēm un saglabātajiem oriģināliem</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Piekļuves tokeni</string>
     <string name="settings_advanced_github_pat_summary">Atbloķē pull request avotus un privātus repozitorijus</string>
     <string name="settings_advanced_github_pat_description">Pull request avotiem, privātiem repozitorijiem un augstākam GitHub ātruma limitam</string>
+    <string name="settings_advanced_gitlab_pat_description">Avotiem privātajos GitLab repozitorijos</string>
     <string name="settings_advanced_github_pat_configured">Tokens konfigurēts</string>
-    <string name="settings_advanced_github_pat_create">Izveidot marķītāju GitHub vietnē</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">Atver GitHub ar jau izvēlētu %s jomu</string>
-    <string name="settings_advanced_github_pat_checking">Pārbaude GitHub vietnē…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">Pierakstījies GitHub vietnē kā %s</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub noraidīja šo marķītāju. Iespējams, tā derīguma termiņš ir beidzies vai tā ir atsaucta</string>
-    <string name="settings_advanced_github_pat_unreachable">Neizdevās saslēgties ar GitHub, lai pārbaudītu šo tokenu</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">Izveidot tokenu %s</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">Atver %1$s ar jau izvēlētu %2$s jomu</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">Pārbauda ar %s…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">Pierakstījies %1$s kā %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s noraidīja šo tokenu. Tas var būt nobeidzies vai atcelsts</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">Neizdevās sazināties ar %s, lai pārbaudītu šo tokenu</string>
     <string name="settings_advanced_github_pat_export_include_label">Iekļaut iestatījumu eksportā</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Pievieno šo PAT eksportētajiem Morphe iestatījumiem</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">Nekopīgojiet savu PAT. Ja iekļaujat to iestatījumu eksportā, glabājiet šo failu privāti, jo tas satur tokenu</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Pievieno jūsu tokenus eksportētajiem Morphe iestatījumiem</string>
+    <string name="settings_advanced_access_token_export_warning">Nekopīgojiet savus tokenus. Ja iekļaujat tos iestatījumu eksportā, glabājiet šo failu privāti, jo tas tos satur</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Lāpījumu opcijas</string>
     <string name="settings_advanced_patch_options_restart_message">Mainot lāpījumu opcijas, lai izmaiņas stātos spēkā, nepieciešams lietotni atkārtoti lāpīt</string>
@@ -1101,7 +1111,7 @@ Attēlu izmēriem jābūt šādiem:
     <string name="settings_installation">Instalēšana</string>
     <string name="installer_title">Izvēlieties instalatoru</string>
     <string name="installer_internal_description">Izmanto Android pakauju instalatoru</string>
-    <string name="installer_play_store_description">Izmanto sistēmas instalatoru un iestata Google Play Store kā instalācijas avotu</string>
+    <string name="installer_play_store_description">Izmanto sistēmas instalatoru un lūdz iestatīt Google Play Store kā instalācijas avotu</string>
     <string name="installer_root_description">Klusi instalē, izmantojot root</string>
     <string name="installer_root_play_store_description">Klusi instalē, izmantojot root, un iestata Google Play Store kā instalācijas avotu</string>
     <string name="installer_shizuku_description">Instalē klusi, izmantojot Shizuku vai Sui</string>
@@ -1127,6 +1137,7 @@ Attēlu izmēriem jābūt šādiem:
     <string name="installer_hint_conflict_permissions_unremovable">Šīs lietotnes kopīgo atļaujas ar šo lietotni un tās ir parakstītas atšķirīgi: %s. Dažas no tām šeit nevar atinstalēt, tāpēc pielāgojiet šo lietotni, izmantojot tās pašu pakaujumu nosaukumu</string>
     <string name="installer_confirm_notification_title">Apstipriniet instalāciju</string>
     <string name="installer_confirm_notification_text">Pieskarieties, lai pabeigtu labotās lietotnes instalēšanu</string>
+    <string name="installer_reopen">Atvērt instalatoru</string>
     <string name="installer_external_launched">Atver %s…</string>
     <string name="installer_external_timeout">%s neapstiprināja instalāciju. Pārbaudiet citu lietotni un mēģiniet vēlreiz</string>
     <string name="installer_external_success">%s ziņoja par veiksmīgu instalāciju</string>
@@ -1407,6 +1418,10 @@ Sīkāk: %2$s"</string>
     <string name="contributors_all_time">Visu laiku</string>
     <string name="contributors_6_months">6 mēneši</string>
     <string name="contributors_3_months">3 mēneši</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">GitHub profils</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Meklēt viņu izmaiņas GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Atbalstītāji</string>
     <string name="supporters_description">Atbalstītāji Open Collective</string>
@@ -1619,9 +1634,7 @@ Sīkāk: %2$s"</string>
     <string name="update_download_missing">Lejupielādētais atjauninājums vairs nav pieejams. Lejupielādējiet to vēlreiz</string>
     <string name="failed_to_check_updates">Neizdevās pārbaudīt atjauninājumus: %s</string>
     <string name="failed_to_download_update">Neizdevās lejupielādāt atjauninājumu: %s</string>
-    <string name="download_confirmation_metered">"Šobrīd izmantojat tarifētu savienojumu, un jūsu pakalpojumu sniedzējs var piemērot maksu par datu pārsūtīšanu.
-
-Vai vēlaties turpināt?"</string>
+    <string name="download_confirmation_metered">Šobrīd izmantojat tarifētu savienojumu, un jūsu pakalpojumu sniedzējs var piemērot maksu par datu pārsūtīšanu</string>
     <string name="download_update_confirmation">Lejupielādēt atjauninājumu?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

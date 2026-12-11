@@ -4,8 +4,15 @@
     <plurals name="contributor_count">
         <item quantity="other">%s ຜູ້ໃຊ້</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="other">+%s ການ commit</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="other">%s ແພັດ</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="other">%s ແພັດທຊ໌ສາກົນ</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -68,6 +75,14 @@
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s ແອັບ ພ້ອມທີ່ຈະແພັດຊ໌</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="other">%s ຄຳເຕືອນ</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="other">ມີ %s ແອັບທີ່ຖືກແປງດ້ວຍຄຳເຕືອນ</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="other">%s ແອັບ ຈະຖືກເວັ້ນໄວ້ ຈົນກວ່າພວກມັນຈະມີ APK ທີ່ສາມາດປັບປຸງໄດ້</item>
     </plurals>
@@ -89,9 +104,6 @@
     </plurals>
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="other">ນຳເຂົ້າແລ້ວ, ຍົກເວັ້ນແຫຼ່ງຂໍ້ມູນ %s ບາງສ່ວນທີ່ບໍ່ໄດ້ຖືກເພີ່ມເຂົ້າໃນອຸປະກອນນີ້</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="other">ລຶບ %s ແພັດທີ່ຫຼ້າສະໄໝອອກຈາກການເລືອກທີ່ບັນທຶກໄວ້</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="other">ຕິດຕັ້ງແລ້ວ %s ແຫຼ່ງຂໍ້ມູນ</item>

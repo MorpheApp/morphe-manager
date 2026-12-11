@@ -6,6 +6,7 @@
 package app.morphe.manager.ui.screen.settings.system
 
 import android.os.SystemClock
+import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseOutBack
@@ -21,7 +22,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -30,10 +33,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -44,6 +49,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
@@ -57,15 +63,16 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
+import app.morphe.manager.domain.repository.PeopleRepository
+import app.morphe.manager.domain.repository.PeopleRepository.Contribution
 import app.morphe.manager.domain.repository.PeopleRepository.People
 import app.morphe.manager.domain.repository.PeopleRepository.Person
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.AboutViewModel
-import app.morphe.manager.util.AvatarCache
 import app.morphe.manager.util.GITHUB_HOST
 import app.morphe.manager.util.MANAGER_REPO_URL
 import app.morphe.manager.util.MORPHE_GITHUB_ORG
-import app.morphe.manager.util.loadRemoteAvatar
+import app.morphe.manager.util.rememberAvatarBitmap
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import org.koin.androidx.compose.koinViewModel
@@ -79,11 +86,19 @@ enum class PeopleList {
     SUPPORTERS
 }
 
-/** A period the contributors are listed for, picked from a menu in the header. */
-private enum class ContributorPeriod(@StringRes val label: Int, val contributors: (People) -> List<Person>) {
-    ALL_TIME(R.string.contributors_all_time, People::contributors),
-    SIX_MONTHS(R.string.contributors_6_months, People::contributors6Months),
-    THREE_MONTHS(R.string.contributors_3_months, People::contributors3Months)
+/**
+ * A period the contributors are listed for, picked from a menu in the header.
+ *
+ * @param key Key of the period in the API, which keys what each contributor committed in it.
+ */
+private enum class ContributorPeriod(
+    @StringRes val label: Int,
+    val key: String,
+    val contributors: (People) -> List<Person>
+) {
+    ALL_TIME(R.string.contributors_all_time, PeopleRepository.PERIOD_ALL_TIME, People::contributors),
+    SIX_MONTHS(R.string.contributors_6_months, PeopleRepository.PERIOD_6_MONTHS, People::contributors6Months),
+    THREE_MONTHS(R.string.contributors_3_months, PeopleRepository.PERIOD_3_MONTHS, People::contributors3Months)
 }
 
 /**
@@ -159,6 +174,10 @@ private const val STAGGERED_ROWS = 8
 // How small a picture starts out as it comes in
 private const val AVATAR_ENTRANCE_SCALE = 0.6f
 
+// How faint the others are while the card of what someone committed is open
+private const val UNFOCUSED_PERSON_ALPHA = 0.35f
+private const val FOCUS_FADE_MILLIS = 200
+
 // How long after a change of period someone laid out still moves to their new place, so rows
 // scrolled to later do not set off from where their people stood before
 private const val PERIOD_MOVE_WINDOW_MILLIS = 600L
@@ -181,7 +200,9 @@ fun DialogHostScope.PeopleDialog(
     val people by viewModel.people.collectAsStateWithLifecycle()
     val unavailable = viewModel.peopleUnavailable
 
-    LaunchedEffect(Unit) { viewModel.loadPeople() }
+    val configuration = LocalConfiguration.current
+    val locale = configuration.locales[0]
+    LaunchedEffect(locale) { viewModel.loadPeople(locale) }
 
     val accent = MaterialTheme.colorScheme.primary
     // A period with no one in it, or that the API does not serve yet, is not offered
@@ -196,6 +217,27 @@ fun DialogHostScope.PeopleDialog(
         PeopleList.CONTRIBUTORS -> people?.let(period.contributors)
         PeopleList.SUPPORTERS -> people?.supporters
     }
+    // What each contributor committed in the period, opened in a card under their picture
+    val contributions = people?.takeIf { list == PeopleList.CONTRIBUTORS }
+        ?.contributorDetails?.get(period.key)
+        .orEmpty()
+    val windowSize = windowSizeDp()
+    // Closed by a change of period, and as the screen turns or is resized, which moves everyone
+    var focusedName by remember(period, windowSize) {
+        mutableStateOf<String?>(null)
+    }
+    // Only while the person is still listed with something to show
+    val openName = focusedName?.takeIf { name -> name in contributions && persons.orEmpty().any { it.name == name } }
+    val focus = PersonFocus(
+        name = openName,
+        contributions = contributions,
+        onFocus = { focusedName = it },
+        // A page opened from the card, the profile or the commits, closes it
+        onOpenFromCard = { url ->
+            focusedName = null
+            openUrl(url)
+        }
+    )
     // A change of period moves everyone from where they stood to their new place, rather than
     // laying the list out anew
     val periodChange = if (list == PeopleList.CONTRIBUTORS) {
@@ -288,10 +330,14 @@ fun DialogHostScope.PeopleDialog(
             }
         }
     ) {
+        // Inside the dialog, so back closes the card before it closes the dialog
+        BackHandler(enabled = openName != null) { focusedName = null }
         BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
             val columns = (maxWidth / PersonCellWidth).toInt().coerceAtLeast(MIN_PERSON_COLUMNS)
+            val listState = rememberLazyListState()
 
             DialogLazyList(
+                state = listState,
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(SegmentGap)
             ) {
@@ -307,7 +353,7 @@ fun DialogHostScope.PeopleDialog(
                     }
                 }
 
-                people(persons.orEmpty(), columns, openUrl, periodChange)
+                people(persons.orEmpty(), columns, openUrl, periodChange, focus)
 
                 when (list) {
                     // Shown with the list or without it, as the manager stands on these either
@@ -354,7 +400,23 @@ fun DialogHostScope.PeopleDialog(
 }
 
 /**
- * [people] as a grid of pictures, [columns] to a row, each opening that person's page.
+ * Whose card of what they committed is open, if anyone's.
+ *
+ * @param name Name of the person whose card is open, or null while none is.
+ * @param contributions What each person committed in the period listed, by name.
+ * @param onFocus Opens the card of the person by that name, or closes the one open for null.
+ * @param onOpenFromCard Opens a page the card links to.
+ */
+private class PersonFocus(
+    val name: String?,
+    val contributions: Map<String, Contribution>,
+    val onFocus: (String?) -> Unit,
+    val onOpenFromCard: (String) -> Unit
+)
+
+/**
+ * [people] as a grid of pictures, [columns] to a row. Each opens the card of what that person
+ * committed where [focus] has it, under their row, and that person's page otherwise.
  *
  * @param periodChange The last change of the period listed, which moves everyone to their new
  *   place. Null for a list that is not listed by period.
@@ -363,34 +425,77 @@ private fun LazyListScope.people(
     people: List<Person>,
     columns: Int,
     onOpen: (String) -> Unit,
-    periodChange: PeriodChange?
+    periodChange: PeriodChange?,
+    focus: PersonFocus
 ) {
     val rows = people.chunked(columns)
-    // Keyed by place: two supporters may well link to the same website
-    itemsIndexed(items = rows, key = { index, _ -> index }) { index, row ->
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .animatedListItem(this)
-                .endsBlock(index == rows.lastIndex)
-        ) {
-            row.forEachIndexed { column, person ->
-                PersonCell(
-                    person = person,
-                    // Across the rows as well as along them, so the wave runs corner to corner
-                    entranceOrder = if (index < STAGGERED_ROWS) index + column else column,
-                    onClick = { onOpen(person.url) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .then(
-                            periodChange
-                                ?.let { Modifier.movesOnPeriodChange(it, person, index * columns + column, columns) }
-                                ?: Modifier
-                        )
-                )
+    rows.forEachIndexed { index, row ->
+        val focusedColumn = row.indexOfFirst { it.name == focus.name }
+        val ends = index == rows.lastIndex
+        // Keyed by place: two supporters may well link to the same website
+        item(key = index) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .animatedListItem(this)
+                    .endsBlock(ends && focusedColumn < 0)
+            ) {
+                row.forEachIndexed { column, person ->
+                    val contribution = focus.contributions[person.name]
+                    val focused = column == focusedColumn
+                    PersonCell(
+                        person = person,
+                        // Across the rows as well as along them, so the wave runs corner to corner
+                        entranceOrder = if (index < STAGGERED_ROWS) index + column else column,
+                        // A second tap on the person closes their card
+                        onClick = {
+                            when {
+                                focused -> focus.onFocus(null)
+                                contribution != null -> focus.onFocus(person.name)
+                                else -> onOpen(person.url)
+                            }
+                        },
+                        focused = focused,
+                        faded = focus.name != null && !focused,
+                        modifier = Modifier
+                            .weight(1f)
+                            .then(
+                                periodChange
+                                    ?.let { Modifier.movesOnPeriodChange(it, person, index * columns + column, columns) }
+                                    ?: Modifier
+                            )
+                    )
+                }
+                // Keeps the cells of a short last row as wide as the ones above them
+                repeat(columns - row.size) { Spacer(modifier = Modifier.weight(1f)) }
             }
-            // Keeps the cells of a short last row as wide as the ones above them
-            repeat(columns - row.size) { Spacer(modifier = Modifier.weight(1f)) }
+        }
+        if (focusedColumn >= 0) {
+            val person = row[focusedColumn]
+            // Keyed by row, so a card opened in another row leaves this one rather than moving there
+            item(key = "card $index") {
+                val mirrored = LocalLayoutDirection.current == LayoutDirection.Rtl
+                val middle = (focusedColumn + 0.5f) / columns
+                val requester = remember { BringIntoViewRequester() }
+                // Scrolled into view once laid out, the bars of the dialog counted
+                LaunchedEffect(person.name) {
+                    withFrameNanos { }
+                    requester.bringIntoView()
+                }
+                // Opened anew for someone else in the row, so their card grows in as well
+                key(person.name) {
+                    ContributionCard(
+                        person = person,
+                        contribution = focus.contributions.getValue(person.name),
+                        arrowAt = if (mirrored) 1f - middle else middle,
+                        onOpenUrl = focus.onOpenFromCard,
+                        modifier = Modifier
+                            .animatedListItem(this)
+                            .endsBlock(ends)
+                            .bringIntoViewRequester(requester)
+                    )
+                }
+            }
         }
     }
 }
@@ -450,22 +555,34 @@ private fun Modifier.movesOnPeriodChange(change: PeriodChange, person: Person, p
     }
 }
 
+/**
+ * @param focused Whether the card of what this person committed is open, which rings their picture.
+ * @param faded Whether the card of someone else is open, which fades this person back.
+ */
 @Composable
 private fun PersonCell(
     person: Person,
     entranceOrder: Int,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    focused: Boolean = false,
+    faded: Boolean = false
 ) {
+    val alpha by animateFloatAsState(
+        targetValue = if (faded) UNFOCUSED_PERSON_ALPHA else 1f,
+        animationSpec = tween(FOCUS_FADE_MILLIS),
+        label = "person_focus_alpha"
+    )
     Column(
         modifier = modifier
+            .graphicsLayer { this.alpha = alpha }
             .clip(RoundedCornerShape(Defaults.CornerMedium))
             .clickable(onClick = onClick)
             .padding(vertical = Defaults.SpaceSmall, horizontal = Defaults.SpaceExtraSmall),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall)
     ) {
-        PersonAvatar(person = person, entranceOrder = entranceOrder)
+        PersonAvatar(person = person, entranceOrder = entranceOrder, ringed = focused)
         Text(
             text = person.name,
             style = MaterialTheme.typography.labelMedium,
@@ -482,24 +599,35 @@ private fun PersonCell(
  * as it arrives.
  *
  * @param entranceOrder Place in the wave the pictures on screen come in by, see [AVATAR_STAGGER_MILLIS].
+ * @param entrance Whether it pops in at all, rather than standing there from the start.
+ * @param ringed Whether it wears a ring in the accent, for the person whose card is open.
  */
 @Composable
-private fun PersonAvatar(person: Person, entranceOrder: Int, size: Dp = AvatarSize) {
+internal fun PersonAvatar(
+    person: Person,
+    entranceOrder: Int,
+    size: Dp = AvatarSize,
+    entrance: Boolean = true,
+    ringed: Boolean = false
+) {
     val megaColor = MegaSupporterTone.accent
+    val ringColor = MaterialTheme.colorScheme.primary
+    val ringAlpha by animateFloatAsState(
+        targetValue = if (ringed) 1f else 0f,
+        animationSpec = tween(FOCUS_FADE_MILLIS),
+        label = "avatar_focus_ring"
+    )
     // Kept by the cache the avatars of the sources are in, so one seen before shows at once
-    var picture by remember(person.avatar) { mutableStateOf(person.avatar?.let { AvatarCache[it] }) }
-    LaunchedEffect(person.avatar) {
-        if (picture == null) picture = person.avatar?.let { loadRemoteAvatar(it) }
-    }
+    val picture = rememberAvatarBitmap(person.avatar)
     val pictureAlpha by animateFloatAsState(
         targetValue = if (picture != null) 1f else 0f,
         animationSpec = tween(Defaults.ANIMATION_DURATION),
         label = "avatar_picture"
     )
     // Saved with the list, so a picture scrolled away and back does not come in a second time
-    var entered by rememberSaveable { mutableStateOf(false) }
+    var entered by rememberSaveable { mutableStateOf(!entrance) }
     LaunchedEffect(Unit) { entered = true }
-    val entrance by animateFloatAsState(
+    val shown by animateFloatAsState(
         targetValue = if (entered) 1f else 0f,
         animationSpec = tween(
             durationMillis = Defaults.ANIMATION_DURATION,
@@ -513,10 +641,21 @@ private fun PersonAvatar(person: Person, entranceOrder: Int, size: Dp = AvatarSi
         modifier = Modifier
             .size(size)
             .graphicsLayer {
-                val scale = AVATAR_ENTRANCE_SCALE + (1f - AVATAR_ENTRANCE_SCALE) * entrance
+                val scale = AVATAR_ENTRANCE_SCALE + (1f - AVATAR_ENTRANCE_SCALE) * shown
                 scaleX = scale
                 scaleY = scale
-                alpha = entrance.coerceIn(0f, 1f)
+                alpha = shown.coerceIn(0f, 1f)
+            }
+            // Out past the picture, with a gap keeping it off it, as a Mega Supporter's ring is
+            .drawBehind {
+                if (ringAlpha == 0f) return@drawBehind
+                val width = AvatarRingWidth.toPx()
+                drawCircle(
+                    color = ringColor,
+                    radius = this.size.minDimension / 2 + AvatarRingGap.toPx() + width / 2,
+                    alpha = ringAlpha,
+                    style = Stroke(width)
+                )
             }
             .then(
                 if (person.mega) {

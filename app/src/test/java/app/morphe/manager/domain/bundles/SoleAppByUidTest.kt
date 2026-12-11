@@ -3,7 +3,7 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.ui.viewmodel
+package app.morphe.manager.domain.bundles
 
 import app.morphe.manager.patcher.patch.CompatiblePackage
 import app.morphe.manager.patcher.patch.PatchBundleInfo

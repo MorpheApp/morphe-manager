@@ -5,9 +5,18 @@
         <item quantity="one">%s bikar</item>
         <item quantity="other">%s bikar</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s commit</item>
+        <item quantity="other">+%s commitan</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s çareser</item>
         <item quantity="other">%s çareserên</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s patchê giştî</item>
+        <item quantity="other">%s patchên giştî</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -89,6 +98,16 @@
         <item quantity="one">%s app pêşniyar kirin bo paqijkirinê</item>
         <item quantity="other">%s appan pêşniyar kirin bo paqijkirinê</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s hişyarî</item>
+        <item quantity="other">%s hişyariyên</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s app bi hişyariyan hat patchkirin</item>
+        <item quantity="other">%s app bi hişyariyan hatin patchkirin</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s app dê hatin paşguh kirin heta ku APKyek hebe ku ew bi wê bê patched kirin</item>
         <item quantity="other">%s app dê hatin paşguh kirin heta ku APKyek hebin ku ew bi wan bê patched kirin</item>
@@ -117,10 +136,6 @@
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">Hatî împortkirin, ji bilî hilbijartinên %s çavkaniyê yên ku li ser vê ampirê nehatine zêdekirin</item>
         <item quantity="other">Hatî împortkirin, ji bilî hilbijartinên %s çavkaniyên ku li ser vê ampirê nehatine zêdekirin</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">%s çaresera qeyî ji hejmara dane yê parastî hate rakirin</item>
-        <item quantity="other">%s çareserên qeyî ji hejmara dane yê parastî hate rakirin</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s çavkanî hate saz kirin</item>

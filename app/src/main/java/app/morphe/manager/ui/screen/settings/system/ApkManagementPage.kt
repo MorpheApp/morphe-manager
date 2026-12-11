@@ -10,6 +10,7 @@ import android.net.Uri
 import android.view.HapticFeedbackConstants
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
@@ -60,6 +61,7 @@ data class ApkItemData(
     val exportFileName: String,
     val version: String,
     val fileSize: Long,
+    /** The APK itself, null where it was no longer on disk when the row was read. */
     val file: File? = null,
     val installType: InstallType? = null,
     val isInstalledOnDevice: Boolean = false,
@@ -78,10 +80,10 @@ internal val ApkItemData.selectionKey: String
 
 /** The files of these rows still on disk, each with the name it is handed out under. */
 private fun List<ApkItemData>.exportedFiles(): Map<File, String> =
-    mapNotNull { item -> item.file?.takeIf(File::exists)?.let { it to item.exportFileName } }.toMap()
+    mapNotNull { item -> item.file?.let { it to item.exportFileName } }.toMap()
 
 private val ApkItemData.isInstallableFromStorage: Boolean
-    get() = file?.exists() == true && installType != InstallType.MOUNT
+    get() = file != null && installType != InstallType.MOUNT
 
 /** Order of the saved APK lists. Entries of the same size keep to the order of their names. */
 enum class ApkSortMode(@param:StringRes val labelRes: Int) {
@@ -245,6 +247,7 @@ private fun DialogHostScope.SavedApksContent(
             onExportZip = viewModel::exportZip
         ),
         items = items,
+        installing = installViewModel.installQueue.overlayShowing,
         onDismiss = onDismiss
     )
 
@@ -264,11 +267,16 @@ private fun DialogHostScope.SavedApksContent(
     }
 }
 
+/**
+ * @param installing Whether the install queue's overlay is up. The footer stands above it, so it
+ *   steps aside rather than show through or take taps meant for the overlay.
+ */
 @Composable
 private fun DialogHostScope.ApkManagementDialogContent(
     meta: ApkListMeta,
     actions: ApkListActions,
     items: List<ApkItemData>,
+    installing: Boolean,
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
@@ -383,13 +391,19 @@ private fun DialogHostScope.ApkManagementDialogContent(
             }
         },
         footer = {
-            // Held like the dismiss gesture, so closing never cuts a ZIP export short
-            AppDialogOutlinedButton(
-                text = stringResource(R.string.close),
-                onClick = { if (!isExporting) onDismiss() },
-                modifier = Modifier.fillMaxWidth(),
-                enabled = !isExporting
-            )
+            AnimatedVisibility(
+                visible = !installing,
+                enter = Animations.fadeIn,
+                exit = Animations.fadeOut
+            ) {
+                // Held like the dismiss gesture, so closing never cuts a ZIP export short
+                AppDialogOutlinedButton(
+                    text = stringResource(R.string.close),
+                    onClick = { if (!isExporting) onDismiss() },
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !isExporting
+                )
+            }
         },
         bottomBar = if (isMultiSelectMode) {
             {

@@ -4,8 +4,15 @@
     <plurals name="contributor_count">
         <item quantity="other">%s 位使用者</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="other">+%s 個提交</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="other">%s 個修補程式</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="other">%s 個通用修補程式</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -20,17 +27,17 @@
     </plurals>
     <!-- Button that confirms the files checked in the file picker -->
     <plurals name="file_picker_select_count">
-        <item quantity="other">選取%s個檔案</item>
+        <item quantity="other">選取 %s 個檔案</item>
     </plurals>
     <!-- Button that adds every source waiting in the add source dialog -->
     <plurals name="sources_dialog_add_count">
-        <item quantity="other">新增%s個來源</item>
+        <item quantity="other">新增 %s 個來源</item>
     </plurals>
     <plurals name="home_app_patch_sources_title">
-        <item quantity="other">適用於 %s 個應用程式的修補程式來源</item>
+        <item quantity="other">%s 個應用程式的修補來源</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="other">此應用程式隱藏了 %s 個來源。在「應用程式」索引標籤上選取該應用程式，並開啟「修補程式來源」以將其找回</item>
+        <item quantity="other">此應用程式已隱藏 %s 個來源。若要重新顯示，請在「應用程式」索引標籤中選取此應用程式，然後開啟「修補來源」</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="other">已隱藏 %s 個來源。輕觸即可顯示</item>
@@ -39,13 +46,13 @@
         <item quantity="other">%s 個來源</item>
     </plurals>
     <plurals name="selection_set_count">
-        <item quantity="other">%s 組</item>
+        <item quantity="other">%s 個組合</item>
     </plurals>
     <plurals name="package_count">
         <item quantity="other">%s 個套件</item>
     </plurals>
     <plurals name="patches_executed">
-        <item quantity="other">已執行 %s 項修補程式</item>
+        <item quantity="other">已執行 %s 個修補程式</item>
     </plurals>
     <plurals name="settings_system_apks_count">
         <item quantity="other">%s 個 APK 檔案</item>
@@ -63,19 +70,27 @@
         <item quantity="other">已解除安裝 %s 個應用程式</item>
     </plurals>
     <plurals name="batch_uninstall_confirm_title">
-        <item quantity="other">解除安裝 %s 個應用程式？</item>
+        <item quantity="other">確定要解除安裝 %s 個應用程式？</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
-        <item quantity="other">%s 個應用程式已準備好進行修補</item>
+        <item quantity="other">%s 個應用程式可供修補</item>
+    </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="other">%s 個警告</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="other">有 %s 個應用程式在修補時出現警告</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
-        <item quantity="other">%s 個應用程式將被排除，直到它們擁有可用於修補的 APK</item>
+        <item quantity="other">%s 個應用程式尚無可修補的 APK，因此暫不列入</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="other">隊列中有 %s 個應用程式</item>
+        <item quantity="other">佇列中有 %s 個應用程式</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
-        <item quantity="other">%s 個隱藏通知，點擊即可顯示</item>
+        <item quantity="other">已隱藏 %s 則通知，輕觸即可顯示</item>
     </plurals>
     <plurals name="repatch_available_count">
         <item quantity="other">有 %s 個應用程式可以更新</item>
@@ -85,13 +100,10 @@
         <item quantity="other">還有 %s 個應用程式可以更新</item>
     </plurals>
     <plurals name="batch_skipped_summary">
-        <item quantity="other">已跳過 %s 個應用程式</item>
+        <item quantity="other">已略過 %s 個應用程式</item>
     </plurals>
     <plurals name="settings_system_import_skipped_sources">
-        <item quantity="other">已匯入，但有 %s 個來源未在此裝置上新增</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="other">已從儲存的選取項目移除 %s 項過時修補程式</item>
+        <item quantity="other">已匯入，但有 %s 個來源尚未在此裝置上新增，因此未匯入這些來源的選取項目</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="other">已安裝 %s 個來源</item>
@@ -100,10 +112,10 @@
         <item quantity="other">已隱藏 %s 個應用程式</item>
     </plurals>
     <plurals name="home_apps_shown_count">
-        <item quantity="other">顯示 %s 個應用程式</item>
+        <item quantity="other">已顯示 %s 個應用程式</item>
     </plurals>
     <plurals name="home_apps_unhide_title">
-        <item quantity="other">是否取消隱藏 %s 個應用程式？</item>
+        <item quantity="other">確定要取消隱藏 %s 個應用程式？</item>
     </plurals>
     <plurals name="home_app_show_hidden_count">
         <item quantity="other">%s 個隱藏的應用程式</item>
@@ -115,13 +127,13 @@
         <item quantity="other">已選取 %s 個項目</item>
     </plurals>
     <plurals name="expert_mode_copy_from_bundle_done">
-        <item quantity="other">已從選取套件複製 %s 個修補程式</item>
+        <item quantity="other">已從選取的修補程式集複製 %s 個修補程式</item>
     </plurals>
     <plurals name="core_count">
         <item quantity="other">%s 個核心</item>
     </plurals>
     <plurals name="changelog_feature_count">
-        <item quantity="other">%s 項功能</item>
+        <item quantity="other">%s 項新功能</item>
     </plurals>
     <plurals name="changelog_fix_count">
         <item quantity="other">%s 項修正</item>
@@ -134,13 +146,13 @@
     </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
-        <item quantity="other">%1$s · %2$d 個新的</item>
+        <item quantity="other">%1$s · %2$d 個新支援</item>
     </plurals>
     <plurals name="changelog_new_releases">
-        <item quantity="other">%s 個新版本</item>
+        <item quantity="other">%s 個新發行版本</item>
     </plurals>
     <plurals name="app_links_count_enabled">
-        <item quantity="other">%d 個連結已啟用</item>
+        <item quantity="other">已啟用 %d 個連結</item>
     </plurals>
     <plurals name="app_links_count_unverified">
         <item quantity="other">%d 個未驗證連結</item>

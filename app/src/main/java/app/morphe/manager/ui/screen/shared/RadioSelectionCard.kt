@@ -88,6 +88,8 @@ fun RadioSelectionCard(
         enabled = enabled,
         showBorder = true,
         borderColor = borderColor,
+        // A card leading with its own icon has no other mark of being the one picked
+        borderMarksState = selected && enabled,
         color = fill,
         shape = shape,
         modifier = modifier.semantics {

@@ -22,7 +22,6 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import app.morphe.manager.R
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
@@ -119,35 +118,6 @@ fun ConfirmSubject(
             fontWeight = FontWeight.SemiBold,
             color = dialogTextColor(),
             textAlign = TextAlign.Center
-        )
-    }
-}
-
-/**
- * Asks before a download over a metered connection, where the provider may charge for the data.
- */
-@Composable
-fun DialogHostScope.MeteredDownloadDialog(
-    title: String,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    AppDialog(
-        onDismissRequest = onDismiss,
-        title = title,
-        footer = {
-            AppDialogButtonRow(
-                primaryText = stringResource(R.string.download),
-                onPrimaryClick = onConfirm,
-                secondaryText = stringResource(android.R.string.cancel),
-                onSecondaryClick = onDismiss
-            )
-        }
-    ) {
-        Notice(
-            icon = MaterialSymbols.Rounded.Warning,
-            text = stringResource(R.string.download_confirmation_metered),
-            tone = SemanticTone.Warning
         )
     }
 }

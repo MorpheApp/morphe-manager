@@ -9,6 +9,8 @@ import android.content.pm.PackageInfo
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import app.morphe.manager.data.room.apps.installed.InstalledApp
+import app.morphe.manager.data.room.apps.installed.trackingKey
+import app.morphe.manager.domain.batch.BatchTarget
 import app.morphe.manager.domain.bundles.AppVersionStatus
 import app.morphe.patcher.patch.FormFactor
 import java.io.File
@@ -177,3 +179,12 @@ fun homeAppSlots(packageName: String, records: List<InstalledApp>): List<HomeApp
         }
     }
 }
+
+/**
+ * What queues this card for a batch run. A card that stands for an install queues that install,
+ * so cloned copies are each rebuilt as themselves rather than collapsing into the app they came from.
+ */
+fun HomeAppItem.batchTarget() = BatchTarget(
+    packageName = packageName,
+    repatchedPackageName = installedApp?.trackingKey
+)

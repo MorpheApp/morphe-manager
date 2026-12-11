@@ -23,8 +23,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
-import app.morphe.manager.domain.links.AppLinksManager
 import app.morphe.manager.domain.links.AppLinksStatus
 import app.morphe.manager.domain.links.LinkSelectionAccess
 import app.morphe.manager.ui.screen.shared.*
@@ -33,7 +33,6 @@ import app.morphe.manager.util.openAppOpenByDefaultSettings
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import org.koin.androidx.compose.koinViewModel
-import org.koin.compose.koinInject
 
 /**
  * Lists the web links [packageName] declares and where each one opens. [onRefresh] reads the
@@ -96,18 +95,7 @@ fun rememberAppLinksControls(
     viewModel: AppLinksViewModel = koinViewModel()
 ): AppLinksControls {
     val context = LocalContext.current
-    val appLinksManager: AppLinksManager = koinInject()
-    // Read again on a return to Morphe and on an answer to a Shizuku prompt, where the user
-    // starts Shizuku or grants access
-    var accessCheck by remember { mutableIntStateOf(0) }
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { accessCheck++ }
-    DisposableEffect(appLinksManager) {
-        val observer = appLinksManager.observeShizukuPermission { accessCheck++ }
-        onDispose { observer.close() }
-    }
-    val access by produceState(LinkSelectionAccess.NONE, accessCheck) {
-        value = appLinksManager.getSelectionAccess()
-    }
+    val access by viewModel.access.collectAsStateWithLifecycle()
     val canChange = access.canChange
     val pendingDomains = viewModel.pendingDomains(packageName)
 
@@ -150,7 +138,7 @@ fun rememberAppLinksControls(
                 DialogAction(
                     text = stringResource(R.string.app_links_allow_shizuku),
                     icon = MaterialSymbols.Rounded.Key,
-                    onClick = { if (!appLinksManager.requestShizukuPermission()) accessCheck++ },
+                    onClick = viewModel::requestShizukuPermission,
                     emphasis = shizukuEmphasis
                 )
             )
@@ -158,7 +146,7 @@ fun rememberAppLinksControls(
                 DialogAction(
                     text = stringResource(R.string.installer_action_open_shizuku),
                     icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored,
-                    onClick = { appLinksManager.openShizuku() },
+                    onClick = viewModel::openShizuku,
                     emphasis = shizukuEmphasis
                 )
             )

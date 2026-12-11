@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">სახელი (Z–A)</string>
     <string name="home_app_filter_all">ყველა</string>
     <string name="home_app_filter_not_patched">არაპატჩებული</string>
+    <string name="home_app_filter_installed_not_patched">ინსტალირებული, არაპატჩებული</string>
     <string name="home_app_filter_clones">კლონები</string>
     <string name="home_app_grouping_none">არცერთი</string>
     <string name="home_app_sort_manual_hint">დააჭირეთ ხანგრძლივად აპლიკაციას, შემდეგ დააჭირეთ განლაგების შეცვლის ღილაკს</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">აპლიკაციები არ არის ხელმისაწვდომი</string>
     <string name="home_no_apps_subtitle">დაამატეთ პატჩის წყარო ან ჩართეთ არსებული %s-ში</string>
     <string name="home_no_apps_search_subtitle">აპლიკაციები, რომლებიც შეესაბამება \"%s\"-ს, ვერ მოიძებნა</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">გამოტოვებულია თქვენი წყაროებიდან</string>
     <string name="home_all_apps_hidden_title">ყველა აპლიკაცია დამალულია</string>
     <string name="home_all_apps_hidden_subtitle">თქვენ დამალეთ ყველა აპლიკაცია მთავარი ეკრანიდან</string>
     <string name="home_no_apps_filter_title">არცერთი აპლიკაცია არ შეესაბამება ამ ფილტრს</string>
@@ -662,6 +665,7 @@
     <string name="patcher_logs_lost">ლოგების გამოსვლები არ ინახება აპლიკაციის რესტარტის შემდეგ</string>
     <string name="patcher_long_step_warning">ამ ნაბიჯს შესაძლოა გარკვეული დრო დასჭირდეს. გთხოვთ, დაელოდოთ…</string>
     <string name="patcher_installing_subtitle">თითქმის მზად ვართ! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">სისტემური ინსტალატორის მოლოდინში</string>
     <string name="patcher_success_title">ყველაფერი მზადაა! 🎉</string>
     <string name="patcher_success_subtitle">თქვენი აპლიკაცია პატჩირებულია და დაინსტალირებულია!</string>
     <string name="patcher_mounted_subtitle">თქვენი აპლიკაცია დაპატჩულია და დამონტაჟებულია!</string>
@@ -669,6 +673,9 @@
     <string name="patcher_failed_title">ოი! რაღაც შეცდომა მოხდა</string>
     <string name="patcher_failed_dialog_title">პატჩინგი ჩაიშალა</string>
     <string name="patcher_error_details">შეცდომის დეტალები</string>
+    <string name="patcher_report_title">პატჩინგის ანგარიში</string>
+    <string name="patcher_report_warnings">გაფრთხილებები</string>
+    <string name="patcher_report_no_warnings">გაფრთხილებები არ არის</string>
     <string name="patcher_change_patches">პატჩების შეცვლა</string>
     <string name="patcher_unknown_error">მოხდა უცნობი შეცდომა</string>
     <string name="patcher_split_step_extracting">გაყოფილი APK-ების ექსტრაქცია</string>
@@ -773,7 +780,6 @@
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">პატჩების გამოყენება</string>
     <string name="failed_to_execute_patch">ვერ მოხერხდა %s-ის გამოყენება</string>
-    <string name="patched_app_save_failed_toast">ვერ მოხერხდა პატჩირებული აპლიკაციის შენახვა</string>
     <string name="plugin_activity_dialog_body">ამ პლაგინის გამოსაყენებლად საჭიროა მომხმარებლის ინტერაქცია</string>
     <string name="patcher_process_killed_message">სისტემამ შეაჩერა პატჩერის მუშაობა დასრულებამდე, როგორც წესი, მეხსიერების გასათავისუფლებლად. დახურეთ სხვა აპლიკაციები და სცადეთ ხელახლა</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1003,23 +1009,27 @@
     <string name="settings_advanced_expert_mode_dialog_message">ექსპერტის რეჟიმი პატჩების გამოყენებაზე მეტ კონტროლს გაძლევთ, თუმცა ექსპერტის რეჟიმში პარამეტრების არასწორმა კონფიგურაციამ შესაძლოა გამოიწვიოს აპლიკაციის გაუმართაობა</string>
     <string name="settings_advanced_strip_unused_libs">ოპტიმიზაცია მოწყობილობის არქიტექტურისთვის</string>
     <string name="settings_advanced_strip_unused_libs_description">შესაბამისად, პატჩირებული აპლიკაციებიდან და შენახული ორიგინალებიდან შლის გამოუყენებელ ნატივ ბიბლიოთეკებსა და APK სპლიტებს</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">წვდომის ტოკენები</string>
     <string name="settings_advanced_github_pat_summary">აღებს pull request-ის წყაროებსა და კერძო რეპოზიტორიებს</string>
     <string name="settings_advanced_github_pat_description">pull request-ის წყაროებისთვის, კერძო რეპოზიტორიებისა და GitHub-ის მაღალი rate limit-ისთვის</string>
+    <string name="settings_advanced_gitlab_pat_description">პირად GitLab რეპოზიტორიებში არსებული წყაროებისთვის</string>
     <string name="settings_advanced_github_pat_configured">ტოკენი კონფიგურირებულია</string>
-    <string name="settings_advanced_github_pat_create">შექმენით ტოკენი GitHub-ზე</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">აღებს GitHub-ს უკვე არჩეული %s scope-ით</string>
-    <string name="settings_advanced_github_pat_checking">მოწმდება GitHub-თან…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">ავტორიზებული ხართ GitHub-ზე როგორც %s</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub-მა უარყო ეს ტოკენი. შესაძლოა ის ვადაგასული ან გაუქმებულია</string>
-    <string name="settings_advanced_github_pat_unreachable">ვერ მოხერხდა GitHub-თან კავშირი ტოკენის შესამოწმებლად</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">შექმენით ტოკენი %s-ზე</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">აღებს %1$s-ს უკვე არჩეული %2$s scope-ით</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">მოწმდება %s-თან…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">ავტორიზებულია %1$s-ზე, როგორც %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s-მა უარყო ეს ტოკენი. შესაძლოა მისი ვადა ამოიწურა ან გაუქმდა</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">ვერ მოხერხდა %s-თან დაკავშირება ამ ტოკენის შესამოწმებლად</string>
     <string name="settings_advanced_github_pat_export_include_label">ჩართეთ პარამეტრების ექსპორტში</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">ამატებს ამ PAT-ს Morphe-ის ექსპორტირებულ პარამეტრებში</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">ნუ გააზიარებთ თქვენს PAT-ს. თუ მას პარამეტრების ექსპორტში ჩართავთ, შეინახეთ ფაილი კონფიდენციალურად, რადგან ის შეიცავს ტოკენს</string>
+    <string name="settings_advanced_access_token_export_include_supporting">ამატებს თქვენს ტოკენებს Morphe-ის პარამეტრების ექსპორტში</string>
+    <string name="settings_advanced_access_token_export_warning">ნუ გააზიარებთ თქვენს ტოკენებს. თუ მათ დაამატებთ პარამეტრების ექსპორტში, შეინახეთ ეს ფაილი კონფიდენციალურად, რადგან ის შეიცავს მათ</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">პატჩის ოფციები</string>
     <string name="settings_advanced_patch_options_restart_message">პატჩის ოფციების შეცვლა მოითხოვს აპლიკაციის ხელახალ დაპატჩვას, რათა ცვლილებები ძალაში შევიდეს</string>
@@ -1101,7 +1111,7 @@ morphe_header_custom_dark.png
     <string name="settings_installation">ინსტალაცია</string>
     <string name="installer_title">აირჩიეთ ინსტალატორი</string>
     <string name="installer_internal_description">იყენებს Android-ის პაკეტის ინსტალატორს</string>
-    <string name="installer_play_store_description">იყენებს სისტემურ ინსტალატორს და ამზადებს Google Play Store-ს ინსტალაციის წყაროდ</string>
+    <string name="installer_play_store_description">იყენებს სისტემურ ინსტალატორს და სთხოვს მას, Google Play Store დააყენოს ინსტალაციის წყაროდ</string>
     <string name="installer_root_description">ინსტალაცია ხდება ჩუმად root-ით</string>
     <string name="installer_root_play_store_description">ინსტალირებს ჩუმად root-ის მეშვეობით და ამზადებს Google Play Store-ს ინსტალაციის წყაროდ</string>
     <string name="installer_shizuku_description">ინსტალირებს ჩუმად Shizuku-ს ან Sui-ს გამოყენებით</string>
@@ -1127,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">ამ აპლიკაციებს გაზიარებული ნებართვები აქვთ ამ აპლიკაციასთან და განსხვავებულად არიან ხელმოწერილი: %s. ზოგიერთი მათგანი აქიდან წაშლა შეუძლებელია, ამიტომ დაპატჩეთ ეს აპლიკაცია საკუთარი პაკეტის სახელით</string>
     <string name="installer_confirm_notification_title">დაადასტურეთ ინსტალაცია</string>
     <string name="installer_confirm_notification_text">დააჭირეთ პატჩირებული აპლიკაციის ინსტალაციის დასასრულებლად</string>
+    <string name="installer_reopen">ინსტალატორის გახსნა</string>
     <string name="installer_external_launched">იხსნება %s…</string>
     <string name="installer_external_timeout">%s-მა არ დაადასტურა ინსტალაცია. შეამოწმეთ მეორე აპლიკაცია და სცადეთ ხელახლა</string>
     <string name="installer_external_success">%s-მა განაცხადა წარმატებული ინსტალაციის შესახებ</string>
@@ -1407,6 +1418,10 @@ morphe_header_custom_dark.png
     <string name="contributors_all_time">მთელი პერიოდი</string>
     <string name="contributors_6_months">6 თვე</string>
     <string name="contributors_3_months">3 თვე</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">GitHub-ის პროფილის გვერდი</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">მოძებნეთ მათი კომიტები GitHub-ზე</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">მხარდამჭერები</string>
     <string name="supporters_description">მხარდამჭერები Open Collective-ზე</string>
@@ -1619,9 +1634,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">ჩამოტვირთული განახლება აღარ არის ხელმისაწვდომი. ჩამოტვირთეთ იგი ხელახლა</string>
     <string name="failed_to_check_updates">ვერ მოხერხდა განახლებების შემოწმება: %s</string>
     <string name="failed_to_download_update">განახლების ჩამოტვირთვა ვერ მოხერხდა: %s</string>
-    <string name="download_confirmation_metered">"ამჟამად თქვენ იყენებთ ლიმიტირებულ კავშირს, რის გამოც შესაძლოა თქვენს მომსახურების პროვაიდერმა დაგრიცხოთ საფასური მონაცემების გამოყენებისთვის.
-
-გსურთ გაგრძელება?"</string>
+    <string name="download_confirmation_metered">ამჟამად თქვენ იყენებთ ლიმიტირებულ კავშირს, რის გამოც შესაძლოა თქვენს მომსახურების პროვაიდერმა დაგრიცხოთ გადაცემული მონაცემების საფასური</string>
     <string name="download_update_confirmation">ჩამოვიტვირთოთ განახლება?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

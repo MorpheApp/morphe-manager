@@ -26,7 +26,6 @@ import app.morphe.manager.patcher.worker.TaskProgressHandler
 import app.morphe.manager.util.Options
 import app.morphe.manager.util.PatchSelection
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import java.io.File
@@ -120,9 +119,10 @@ class Runtime(
     }
 
     private suspend fun requestedBundles(selectedPatches: PatchSelection, options: Options) =
-        patchBundlesRepo.bundles.first().let { bundles ->
+        patchBundlesRepo.awaitSnapshot().sources.associateBy { it.uid }.let { sources ->
             selectedPatches.map { (uid, patches) ->
-                val bundle = bundles[uid] ?: throw IllegalArgumentException("Patch bundle $uid does not exist")
+                val bundle = sources[uid]?.patchBundle
+                    ?: throw IllegalArgumentException("Patch bundle $uid does not exist")
                 PatchRequest.Bundle(
                     uid = uid,
                     patchesFile = bundle.patchesJar,

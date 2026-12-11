@@ -19,6 +19,7 @@ import app.morphe.manager.domain.repository.SelectionSetRepository
 import app.morphe.manager.domain.repository.SelectionSetSummary
 import app.morphe.manager.domain.repository.SelectionSnapshot
 import app.morphe.manager.patcher.patch.PatchBundleInfo
+import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.ui.screen.shared.CopySelectionCandidate
 import app.morphe.manager.ui.screen.shared.UserMessages
@@ -216,7 +217,7 @@ class SelectionPanelController(
     /** What [set] holds, read against the patches [bundles] offer the app today. */
     suspend fun resolveSet(set: SelectionSetSummary, bundles: List<PatchBundleInfo.Scoped>): SelectionSnapshot =
         withContext(Dispatchers.IO) {
-            val offered = bundles.associate { bundle -> bundle.uid to bundle.patches.associateBy { it.name } }
+            val offered = bundles.patchesByName()
             setRepository.load(set.uid, offered)
         }
 

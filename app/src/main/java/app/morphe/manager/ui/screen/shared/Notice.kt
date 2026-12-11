@@ -10,12 +10,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -124,8 +122,9 @@ internal fun footnoteIcon(tone: SemanticTone): ImageVector = when (tone) {
     else -> MaterialSymbols.Rounded.Warning
 }
 
-/** Shape of a [Notice], which its action row takes too, so its press and focus fit the corners. */
-private val NoticeShape = RoundedCornerShape(Defaults.CornerMedium)
+/** Corner of a [Notice], which its action row takes too, so its press and focus fit the corners. */
+private val NoticeCorner = Defaults.CornerMedium
+private val NoticeShape = RoundedCornerShape(NoticeCorner)
 
 /** Link under a [Notice], to where its message can be read in full or acted on. */
 class NoticeAction(
@@ -244,29 +243,19 @@ fun Notice(
 
             val shownAction = action ?: overflowAction?.takeIf { cutShort }
             if (shownAction != null) {
-                HorizontalDivider(color = tone.accent.copy(alpha = 0.2f))
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .shapedClickable(NoticeShape, role = Role.Button, onClick = shownAction.onClick)
-                        .heightIn(min = 44.dp)
-                        // Lined up with the message rather than the icon, as the rest of its text
-                        .padding(
-                            start = metrics.horizontalPadding +
-                                    if (icon != null) metrics.iconSize + metrics.itemSpacing else 0.dp,
-                            end = metrics.horizontalPadding
-                        ),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = shownAction.text,
-                        style = textStyle,
-                        fontWeight = FontWeight.Medium,
-                        color = contentColor
-                    )
-                    ForwardChevronIcon(size = Defaults.IconSizeSmall, tint = contentColor)
-                }
+                FooterAction(
+                    text = shownAction.text,
+                    onClick = shownAction.onClick,
+                    corner = NoticeCorner,
+                    textColor = contentColor,
+                    dividerColor = tone.accent.copy(alpha = 0.2f),
+                    chevronColor = contentColor,
+                    textStyle = textStyle,
+                    // Lined up with the message rather than the icon, as the rest of its text
+                    startPadding = metrics.horizontalPadding +
+                            if (icon != null) metrics.iconSize + metrics.itemSpacing else 0.dp,
+                    endPadding = metrics.horizontalPadding
+                )
             }
         }
     }

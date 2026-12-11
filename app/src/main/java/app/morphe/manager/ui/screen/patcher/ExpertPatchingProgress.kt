@@ -22,10 +22,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -371,6 +374,9 @@ internal class LogItemAccumulator(
  *
  * Shows a horizontal linear progress bar, step pipeline, and real-time log
  * output sourced directly from [PatchProgressSource.logs].
+ *
+ * @param stepLabel Shown in place of the step the run is on, for a queue to say what it is busy
+ *   with once the run it shows is over.
  */
 @Composable
 fun ExpertPatchingInProgress(
@@ -380,22 +386,14 @@ fun ExpertPatchingInProgress(
     packageName: String? = null,
     patcherSucceeded: Boolean? = null,
     queueHeader: (@Composable () -> Unit)? = null,
+    stepLabel: String? = null,
     onCancelClick: () -> Unit,
-    resultButton: ResultButton? = null,
-    onResultClick: () -> Unit = {},
     onGamesClick: (() -> Unit)? = null
 ) {
     val (completed, total) = patchesProgress
-    val rawLogs = patchProgress.logs
-    val initialIndex = (rawLogs.size - 1).coerceAtLeast(0)
+    val initialIndex = (patchProgress.logs.size - 1).coerceAtLeast(0)
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = initialIndex)
     val windowSize = rememberWindowSize()
-    val copyToClipboard = rememberCopyToClipboard()
-
-    // Formats all raw log entries as plain text for clipboard
-    fun buildLogsText(): String = rawLogs.joinToString(separator = "\n") { (level, message) ->
-        "[${level.name}] $message"
-    }
 
     LaunchedEffect(patchProgress, patcherSucceeded) {
         var lastScrollTime = 0L
@@ -430,15 +428,9 @@ fun ExpertPatchingInProgress(
             horizontalPadding = horizontalPadding,
             showCancelButton = patcherSucceeded == null,
             showHomeButton = false,
-            resultButton = resultButton?.takeIf { patcherSucceeded == true },
-            showCopyLogsButton = true,
             onCancelClick = onCancelClick,
-            onResultClick = onResultClick,
-            // A run that is over has its way on in the result button instead
-            onGamesClick = onGamesClick?.takeIf { patcherSucceeded == null },
-            onCopyLogsClick = {
-                copyToClipboard(buildLogsText())
-            }
+            // A run that is over is on its way to the result screen
+            onGamesClick = onGamesClick?.takeIf { patcherSucceeded == null }
         )
     }
 
@@ -451,7 +443,8 @@ fun ExpertPatchingInProgress(
             patchProgress = patchProgress,
             packageName = packageName,
             patcherSucceeded = patcherSucceeded,
-            showScreenLabel = queueHeader == null
+            showScreenLabel = queueHeader == null,
+            stepLabel = stepLabel
         )
     }
     val logPanel: @Composable (Modifier) -> Unit = { panelModifier ->
@@ -556,7 +549,8 @@ private fun ExpertProgressHeader(
     patchProgress: PatchProgressSource,
     packageName: String? = null,
     patcherSucceeded: Boolean? = null,
-    showScreenLabel: Boolean = true
+    showScreenLabel: Boolean = true,
+    stepLabel: String? = null
 ) {
     // Keyed on the run: a queue swaps in a new source without leaving composition
     val currentStep by remember(patchProgress) {
@@ -600,7 +594,8 @@ private fun ExpertProgressHeader(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     CrossfadeText(
-                        text = runningTask?.let { stringResource(it.labelRes) }
+                        text = stepLabel
+                            ?: runningTask?.let { stringResource(it.labelRes) }
                             ?: currentStep?.name
                             ?: stringResource(R.string.patcher_success_title),
                         style = MaterialTheme.typography.labelLarge,
@@ -712,6 +707,15 @@ private fun ExpertLogPanel(
     val appAccent = LocalAccent.current
     val dotColor = appAccent ?: MorpheBrandTeal
 
+    // A queue swaps in the run of its next app, whose log eases in where the last one stood
+    // rather than replacing it at once. A slow device has no CPU time to spare for that
+    val logAlpha = remember { Animatable(1f) }
+    LaunchedEffect(patchProgress) {
+        if (isSlowPatchingDevice) return@LaunchedEffect
+        logAlpha.snapTo(0f)
+        logAlpha.animateTo(1f, tween(Defaults.ANIMATION_DURATION))
+    }
+
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(Defaults.CornerLarge),
@@ -723,6 +727,7 @@ private fun ExpertLogPanel(
             state = listState,
             modifier = Modifier
                 .fillMaxSize()
+                .graphicsLayer { alpha = logAlpha.value }
                 .verticalScrollFade(listState),
             contentPadding = PaddingValues(vertical = PatcherCardMargin)
         ) {
@@ -773,7 +778,7 @@ private fun ExpertLogPanel(
  * Dispatches a [LogItem] to the appropriate composable.
  */
 @Composable
-private fun LogItemContent(item: LogItem) {
+internal fun LogItemContent(item: LogItem) {
     when (item) {
         is LogItem.StartBanner -> StartBannerCard(item)
         is LogItem.SuccessSummary -> SuccessSummaryCard(item)
@@ -1092,36 +1097,74 @@ private fun BannerFieldCell(
 @Composable
 private fun LogEntryRow(level: LogLevel, message: String) {
     val colors = logLevelColors(level)
+    LogLine(
+        badge = level.logBadge,
+        message = message,
+        textColor = colors.text,
+        badgeBackground = colors.badgeBg,
+        rowBackground = colors.rowBg
+    )
+}
 
+/**
+ * A line of a log under the mark heading it: its level in the log itself, or its place among
+ * lines listed on their own.
+ *
+ * @param widestBadge The widest mark of the list the line belongs to, which every mark of it is
+ *   as wide as, so the messages start on one line under marks of different lengths.
+ */
+@Composable
+internal fun LogLine(
+    badge: String,
+    message: String,
+    widestBadge: String = badge,
+    textColor: Color = MaterialTheme.colorScheme.onSurface,
+    badgeBackground: Color = neutralVeil(),
+    rowBackground: Color = Color.Unspecified
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .then(if (colors.rowBg != Color.Unspecified) Modifier.background(colors.rowBg) else Modifier)
+            .then(if (rowBackground != Color.Unspecified) Modifier.background(rowBackground) else Modifier)
             .padding(horizontal = PatcherCardPadding, vertical = PatcherCardMargin),
         horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
         verticalAlignment = Alignment.Top
     ) {
-        Surface(shape = RoundedCornerShape(Defaults.CornerExtraSmall), color = colors.badgeBg) {
-            Text(
-                text = level.logBadge,
-                style = MaterialTheme.typography.labelSmall,
-                fontFamily = FontFamily.Monospace,
-                fontWeight = FontWeight.Bold,
-                color = colors.text,
+        Surface(shape = RoundedCornerShape(Defaults.CornerExtraSmall), color = badgeBackground) {
+            Box(
                 modifier = Modifier.padding(horizontal = Defaults.SpaceExtraSmall, vertical = 2.dp),
-                fontSize = 10.sp
-            )
+                contentAlignment = Alignment.Center
+            ) {
+                // Neither drawn nor read out, only there to hold the mark as wide as the widest
+                if (widestBadge != badge) {
+                    LogBadgeText(widestBadge, textColor, Modifier.alpha(0f).clearAndSetSemantics { })
+                }
+                LogBadgeText(badge, textColor)
+            }
         }
 
         Text(
             text = message,
             style = MaterialTheme.typography.bodySmall,
             fontFamily = FontFamily.Monospace,
-            color = colors.text.copy(alpha = 0.85f),
+            color = textColor.copy(alpha = 0.85f),
             lineHeight = 17.sp,
             fontSize = 12.sp
         )
     }
+}
+
+@Composable
+private fun LogBadgeText(text: String, color: Color, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        modifier = modifier,
+        style = MaterialTheme.typography.labelSmall,
+        fontFamily = FontFamily.Monospace,
+        fontWeight = FontWeight.Bold,
+        color = color,
+        fontSize = 10.sp
+    )
 }
 
 private data class LogEntryColors(val rowBg: Color, val badgeBg: Color, val text: Color)

@@ -68,6 +68,7 @@
     <string name="home_update_success">Foinsí nuashonraithe críochnaithe</string>
     <string name="home_update_success_subtitle">Tá do foinsí suas chun dáta</string>
     <string name="home_sources_are_loading">Tá na foinsí ag lódáil, fan le do thoil…</string>
+    <string name="home_sources_no_patches">Níl paistí ag aon cheann de na foinsí atá cumasaithe</string>
     <string name="home_search_apps">Cuardaigh aipeanna</string>
     <string name="list_options_title">Sórtáil agus scagaire</string>
     <string name="list_options_state_description">Sórtáilte de réir %1$s, scagtha de réir %2$s</string>
@@ -77,6 +78,7 @@
     <string name="list_sort_name_desc">Ainm (Z–A)</string>
     <string name="home_app_filter_all">Gach</string>
     <string name="home_app_filter_not_patched">Gan paiste</string>
+    <string name="home_app_filter_installed_not_patched">Suiteáilte, gan paistí</string>
     <string name="home_app_filter_clones">Clóin</string>
     <string name="home_app_grouping_none">Dada</string>
     <string name="home_app_sort_manual_hint">Brúigh fada ar aip, ansin tapáil an cnaipe athordaithe</string>
@@ -86,6 +88,8 @@
     <string name="home_no_apps_title">Níl aon aipeanna ar fáil</string>
     <string name="home_no_apps_subtitle">Cuir foinse paiste leis nó cumasaigh ceann atá ann cheana féin i %s</string>
     <string name="home_no_apps_search_subtitle">Níl aon aip ag teacht le \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Fágtha ar lár ó do chuid foinsí</string>
     <string name="home_all_apps_hidden_title">Tá gach aipeanna i bhfolach</string>
     <string name="home_all_apps_hidden_subtitle">Tá na haipeanna go léir i bhfolach agat ón scáileán baile</string>
     <string name="home_no_apps_filter_title">Níl aon aipeanna a mheaitseálann an scagaire seo</string>
@@ -662,6 +666,7 @@ Chun na torthaí is fearr a fháil, molann an aip seo paiste a chur ar &lt;b&gt;
     <string name="patcher_logs_lost">Ní choimeádtar aschur loga tar éis atosú aipeanna</string>
     <string name="patcher_long_step_warning">D’fhéadfadh sé go dtógfadh an chéim seo tamall. Fan le do thoil…</string>
     <string name="patcher_installing_subtitle">Beagnach réidh le tosú! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Ag fanacht leis an suiteálaí córais</string>
     <string name="patcher_success_title">Gach rud déanta! 🎉</string>
     <string name="patcher_success_subtitle">Tá do aip paisteáilte agus suiteáilte!</string>
     <string name="patcher_mounted_subtitle">Tá do aip paisteáilte agus feistithe!</string>
@@ -669,6 +674,9 @@ Chun na torthaí is fearr a fháil, molann an aip seo paiste a chur ar &lt;b&gt;
     <string name="patcher_failed_title">Úps! Chuaigh rud éigin mícheart.</string>
     <string name="patcher_failed_dialog_title">Theip ar phaisteáil</string>
     <string name="patcher_error_details">Sonraí earráide</string>
+    <string name="patcher_report_title">Tuairisc ar chur paistí i bhfeidhm</string>
+    <string name="patcher_report_warnings">Rabhaidh</string>
+    <string name="patcher_report_no_warnings">Gan rabhaidh</string>
     <string name="patcher_change_patches">Athraigh paistí</string>
     <string name="patcher_unknown_error">Tharla earráid anaithnid</string>
     <string name="patcher_split_step_extracting">Ag baint APKanna scoilte</string>
@@ -773,7 +781,6 @@ Scriosfaidh díshuiteáil gach sonraí aip go buan."</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Paistí á gcur i bhfeidhm</string>
     <string name="failed_to_execute_patch">Theip ar %s a chur i bhfeidhm</string>
-    <string name="patched_app_save_failed_toast">Theip ar aip chomhfhiosach a shábháil</string>
     <string name="plugin_activity_dialog_body">Tá idirghníomhaíocht úsáideora ag teastáil chun dul ar aghaidh leis an mbreiseán seo</string>
     <string name="patcher_process_killed_message">Chuir an córas stop leis an gclár paisteála sular chríochnaigh sé, de ghnáth chun cuimhne a shaoradh. Dún aipeanna eile agus bain triail as arís.</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1003,23 +1010,27 @@ Níl tionchar ar phaistí: cumasaigh paistí réamh-eisiúna do gach foinse sa l
     <string name="settings_advanced_expert_mode_dialog_message">Tugann mód saineolaithe níos mó smachta ar an gcaoi a gcuirtear paistí i bhfeidhm, ach is féidir le socruithe míchumraithe i mód saineolaithe aip neamhfheidhmiúil a bheith mar thoradh air.</string>
     <string name="settings_advanced_strip_unused_libs">Optamaigh le haghaidh ailtireacht gléasanna</string>
     <string name="settings_advanced_strip_unused_libs_description">Baineann sé leabharlanna dúchasacha nár úsáideadh agus comhaid APK scoilte ó aipeanna paistithe agus ó bhunleaganacha a sábháladh.</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Comharthaí rochtana</string>
     <string name="settings_advanced_github_pat_summary">Díghlasálann sé foinsí iarratas tarraingthe agus stórtha príobháideacha</string>
     <string name="settings_advanced_github_pat_description">I gcás foinsí iarratas tarraingthe, stórtha príobháideacha agus teorainn ráta GitHub níos airde</string>
+    <string name="settings_advanced_gitlab_pat_description">I gcás foinsí i stórtha príobháideacha GitLab</string>
     <string name="settings_advanced_github_pat_configured">Cumraithe an chomhartha</string>
-    <string name="settings_advanced_github_pat_create">Cruthaigh comhartha GitHub</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">Oscail GitHub leis an scóip %s roghnaithe cheana féin</string>
-    <string name="settings_advanced_github_pat_checking">Ag seiceáil le GitHub…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">Sínithe isteach ar GitHub mar %s</string>
-    <string name="settings_advanced_github_pat_rejected">Chuir GitHub an comhartha seo ar shiúl. D\'fhéadfadh sé a bheith imithe in éag nó tarraingthe siar</string>
-    <string name="settings_advanced_github_pat_unreachable">Níorbh fhéidir teacht ar GitHub chun an comhartha seo a sheiceáil</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">Cruthaigh comhartha ar %s</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">Osclaíonn sé %1$s agus an raon feidhme %2$s roghnaithe cheana féin</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">Ag seiceáil le %s…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">Sínithe isteach i %1$s mar %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">Dhiúltaigh %s don chomhartha seo. D’fhéadfadh sé go bhfuil a thréimhse caite nó go bhfuil sé curtha ar ceal.</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">Níorbh fhéidir teagmháil a dhéanamh le %s chun an comhartha seo a sheiceáil</string>
     <string name="settings_advanced_github_pat_export_include_label">Cuir san áireamh in easpórtáil socruithe</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Cuireann an PAT seo le socruithe Morphe onnmhairithe</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">Ná roinn do PAT. Má chuireann tú san áireamh é in easpórtáil socruithe, coinnigh an comhad sin príobháideach mar go bhfuil an comhartha ann.</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Cuireann sé do thocáin le socruithe Morphe onnmhairithe</string>
+    <string name="settings_advanced_access_token_export_warning">Ná roinn do thócain. Má chuireann tú san áireamh iad in easpórtáil socruithe, coinnigh an comhad sin príobháideach, ós rud é go bhfuil siad ann.</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Roghanna paiste</string>
     <string name="settings_advanced_patch_options_restart_message">Éilíonn athrú roghanna paiste athphaisteáil ar an aip le go dtiocfaidh sé i bhfeidhm</string>
@@ -1099,7 +1110,7 @@ Ní mór toisí na híomhá a bheith mar seo a leanas:
     <string name="settings_installation">Suiteáil</string>
     <string name="installer_title">Roghnaigh suiteálaí</string>
     <string name="installer_internal_description">Úsáideann sé suiteálaí an phacáiste Android</string>
-    <string name="installer_play_store_description">Úsáideann sé suiteálaí an chórais agus socraíonn sé Google Play Store mar fhoinse suiteála</string>
+    <string name="installer_play_store_description">Úsáideann sé suiteálaí an chórais agus iarrann air Google Play Store a shocrú mar fhoinse na suiteála</string>
     <string name="installer_root_description">Suiteálann go ciúin le pribhléidí fréimhe</string>
     <string name="installer_root_play_store_description">Suiteáil sé go ciúin le fréamh agus socraíonn sé Google Play Store mar an fhoinse suiteála</string>
     <string name="installer_shizuku_description">Suiteáiltear go ciúin ag baint úsáide as Shizuku nó Sui</string>
@@ -1125,6 +1136,7 @@ Ní mór toisí na híomhá a bheith mar seo a leanas:
     <string name="installer_hint_conflict_permissions_unremovable">Roinneann na feidhmchláir seo ceadanna leis an bhfeidhmchlár seo agus tá síniú difriúil acu: %s. Ní féidir cuid acu a dhíshuiteáil ón áit seo; dá bhrí sin, cuir paiste i bhfeidhm ar an bhfeidhmchlár seo faoina ainm pacáiste féin.</string>
     <string name="installer_confirm_notification_title">Deimhnigh an tsuiteáil</string>
     <string name="installer_confirm_notification_text">Tapáil chun suiteáil an app paiste a chríochnú</string>
+    <string name="installer_reopen">Oscail an suiteálaí</string>
     <string name="installer_external_launched">Ag oscailt %s…</string>
     <string name="installer_external_timeout">Níor dheimhnigh %s an suiteáil. Seiceáil an aip eile agus déan iarracht arís.</string>
     <string name="installer_external_success">Thuairiscigh %s suiteáil rathúil</string>
@@ -1405,6 +1417,10 @@ Sonraí: %2$s"</string>
     <string name="contributors_all_time">Gach am</string>
     <string name="contributors_6_months">6 mhí</string>
     <string name="contributors_3_months">3 mhí</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">Próifíl GitHub</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Cuardaigh a gcuid tiomantais ar GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Tacadóirí</string>
     <string name="supporters_description">Tacaitheoirí ar Open Collective</string>
@@ -1617,9 +1633,7 @@ Sonraí: %2$s"</string>
     <string name="update_download_missing">Níl an nuashonrú íoslódáilte ar fáil a thuilleadh. Íoslódáil arís é.</string>
     <string name="failed_to_check_updates">Theip ar sheiceáil le haghaidh nuashonruithe: %s</string>
     <string name="failed_to_download_update">Theip ar an nuashonrú a íoslódáil: %s</string>
-    <string name="download_confirmation_metered">"Tá tú ar nasc méadraithe faoi láthair, agus d’fhéadfadh táillí sonraí a bheith i bhfeidhm ó do sholáthraí seirbhíse.
-
-Ar mhaith leat leanúint ar aghaidh fós?"</string>
+    <string name="download_confirmation_metered">Tá tú ar nasc a bhfuil tomhas sonraí i gceist leis faoi láthair, agus d’fhéadfadh táillí sonraí ó do sholáthraí seirbhíse a bheith i gceist</string>
     <string name="download_update_confirmation">Íoslódáil an nuashonrú?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

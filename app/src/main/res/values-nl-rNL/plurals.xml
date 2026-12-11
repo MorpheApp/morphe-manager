@@ -5,9 +5,18 @@
         <item quantity="one">%s gebruiker</item>
         <item quantity="other">%s gebruikers</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s commit</item>
+        <item quantity="other">+%s commits</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s patch</item>
         <item quantity="other">%s patches</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s universele patch</item>
+        <item quantity="other">%s universele patches</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -89,6 +98,16 @@
         <item quantity="one">%s app klaar om te patchen</item>
         <item quantity="other">%s apps klaar om te patchen</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s waarschuwing</item>
+        <item quantity="other">%s waarschuwingen</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s app is gepatched met waarschuwingen</item>
+        <item quantity="other">%s apps zijn gepatched met waarschuwingen</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s app wordt overgeslagen tot er een APK is waarmee deze kan worden gepatcht</item>
         <item quantity="other">%s apps worden overgeslagen tot er een APK is waarmee ze kunnen worden gepatcht</item>
@@ -117,10 +136,6 @@
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">Geïmporteerd, behalve de selecties van %s bron die niet op dit apparaat is toegevoegd</item>
         <item quantity="other">Geïmporteerd, behalve de selecties van %s bronnen die niet op dit apparaat zijn toegevoegd</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">%s verouderde patch uit opgeslagen selectie verwijderd</item>
-        <item quantity="other">%s verouderde patches uit opgeslagen selectie verwijderd</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s bron geïnstalleerd</item>

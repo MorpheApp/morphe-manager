@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">নাম (Z–A)</string>
     <string name="home_app_filter_all">সকলোবোৰ</string>
     <string name="home_app_filter_not_patched">প্যাচ কৰা হোৱা নাই</string>
+    <string name="home_app_filter_installed_not_patched">ইনষ্টল কৰা হৈছে, পেচ কৰা হোৱা নাই</string>
     <string name="home_app_filter_clones">ক্লোনসমূহ</string>
     <string name="home_app_grouping_none">একো নহয়</string>
     <string name="home_app_sort_manual_hint">এটা এপক দীঘলীয়া সময়ৰ বাবে টিপি ৰাখক, তাৰ পিছত পুনৰ সজাই লোৱাৰ বুটামত ক্লিক কৰক</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">কোনো এপ উপলব্ধ নাই</string>
     <string name="home_no_apps_subtitle">%s ত এটা পেচ উৎস যোগ কৰক বা বিদ্যমান এটা সক্ৰিয় কৰক</string>
     <string name="home_no_apps_search_subtitle">\"%s\" ৰ সৈতে কোনো এপ মিল নাখায়</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">আপোনাৰ উৎসৰ পৰা বাদ দিয়া হৈছে</string>
     <string name="home_all_apps_hidden_title">সকলো এপ লুকাই আছে</string>
     <string name="home_all_apps_hidden_subtitle">আপুনি হোম স্ক্ৰীনৰ পৰা সকলো এপ লুকুৱাইছে</string>
     <string name="home_no_apps_filter_title">এই ফিল্টাৰৰ সৈতে কোনো এপ মিল নাই</string>
@@ -662,6 +665,7 @@
     <string name="patcher_logs_lost">এপ্লিকেচন পুনৰ আৰম্ভ কৰিলে লগ আউটপুট সংৰক্ষিত নহয়</string>
     <string name="patcher_long_step_warning">এই পদক্ষেপটোৰ বাবে কিছু সময় লাগিব পাৰে। অনুগ্ৰহ কৰি অপেক্ষা কৰক…</string>
     <string name="patcher_installing_subtitle">প্ৰায় সাজু হৈছে! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">চিষ্টেম ইনষ্টলাৰৰ বাবে অপেক্ষা কৰিছে</string>
     <string name="patcher_success_title">সকলো সম্পূৰ্ণ হ\'ল! 🎉</string>
     <string name="patcher_success_subtitle">আপোনাৰ এপটো পেচড আৰু সংস্থাপন কৰা হৈছে!</string>
     <string name="patcher_mounted_subtitle">আপোনাৰ এপটো পেচড আৰু মাউণ্ট কৰা হৈছে!</string>
@@ -669,6 +673,9 @@
     <string name="patcher_failed_title">অহো! কিবা এটা ভুল হৈছে</string>
     <string name="patcher_failed_dialog_title">পেচিং বিফল হৈছে</string>
     <string name="patcher_error_details">ত্ৰুটিৰ বিৱৰণ</string>
+    <string name="patcher_report_title">পেচিং ৰিপৰ্ট</string>
+    <string name="patcher_report_warnings">সতৰ্কবাণীসমূহ</string>
+    <string name="patcher_report_no_warnings">কোনো সতৰ্কবাণী নাই</string>
     <string name="patcher_change_patches">পেচসমূহ সলনি কৰক</string>
     <string name="patcher_unknown_error">অচিনাকী ত্ৰুটি ঘটিছে</string>
     <string name="patcher_split_step_extracting">বিভক্ত APK সমূহ নিষ্কাশন কৰা হৈছে</string>
@@ -773,7 +780,6 @@
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">প্যাচসমূহ প্ৰয়োগ কৰা হৈছে</string>
     <string name="failed_to_execute_patch">%s প্ৰয়োগ কৰাত ব্যৰ্থ হৈছে</string>
-    <string name="patched_app_save_failed_toast">প্যাচ কৰা এপটো সংৰক্ষণ কৰাত ব্যৰ্থ হৈছে</string>
     <string name="plugin_activity_dialog_body">এই প্লাগইনটোৰ সৈতে আগবাঢ়িবলৈ ব্যৱহাৰকাৰীৰ অন্তৰ্ক্ৰিয়াৰ প্ৰয়োজন</string>
     <string name="patcher_process_killed_message">চিষ্টেমটোৱে প্যাচাৰটো সম্পূৰ্ণ হোৱাৰ আগতেই বন্ধ কৰি দিছে, সাধাৰণতে মেমৰী খালী কৰিবলৈ। আন এপৰিকেচনবোৰ বন্ধ কৰি পুনৰ চেষ্টা কৰক</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1003,23 +1009,27 @@
     <string name="settings_advanced_expert_mode_dialog_message">এক্সপাৰ্ট মোডে পেচবোৰ কেনেকৈ প্ৰয়োগ কৰা হয় তাৰ ওপৰত অধিক নিয়ন্ত্ৰণ দিয়ে, কিন্তু এক্সপাৰ্ট মোডত ছেটিংছ ভুলকৈ কনফিগাৰ কৰিলে এপটো কাৰ্যকৰী নহ\'ব পাৰে</string>
     <string name="settings_advanced_strip_unused_libs">ডিভাইচ আৰ্কিটেকচাৰৰ বাবে অপ্টিমাইজ কৰক</string>
     <string name="settings_advanced_strip_unused_libs_description">পেচ কৰা এপসমূহ আৰু সংৰক্ষিত মূলসমূহৰ পৰা ব্যৱহাৰ নকৰা নেটিভ লাইব্ৰেৰী আৰু APK স্প্লিটসমূহ আঁতৰ কৰে</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">এক্সেছ টোকেনসমূহ</string>
     <string name="settings_advanced_github_pat_summary">পুল ৰিকুয়েষ্ট উৎস আৰু ব্যক্তিগত ৰিপজিটেৰীসমূহ আনলক কৰে</string>
     <string name="settings_advanced_github_pat_description">পুল ৰিকুয়েষ্ট উৎস, ব্যক্তিগত ৰিপজিটেৰী আৰু অধিক GitHub ৰেট লিমিটৰ বাবে</string>
+    <string name="settings_advanced_gitlab_pat_description">ব্যক্তিগত GitLab ৰিপোজিটৰীৰ উৎসসমূহৰ বাবে</string>
     <string name="settings_advanced_github_pat_configured">টোকেন কনফিগাৰ কৰা হৈছে</string>
-    <string name="settings_advanced_github_pat_create">GitHub-ত এটা টোকেন সৃষ্টি কৰক</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">%s স্কোপটো আগতীয়াকৈ নিৰ্বাচিত কৰি GitHub খোলা হয়</string>
-    <string name="settings_advanced_github_pat_checking">GitHub-ৰ সৈতে পৰীক্ষা কৰা হৈছে…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">GitHub-ত %s হিচাপে চাইন-ইন কৰা হৈছে</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub-এ এই টোকেনটো নাকচ কৰিছে। ইয়াৰ মেয়াদ শেষ হৈ থাকিব পাৰে বা বাতিল কৰা হৈছে</string>
-    <string name="settings_advanced_github_pat_unreachable">এই টোকেনটো পৰীক্ষা কৰিবলৈ GitHub-ৰ সৈতে যোগাযোগ কৰিব পৰা নগ\'ল</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">%s ত এটা টোকেন সৃষ্টি কৰক</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">%2$s স্কোপটো আগতীয়াকৈ নিৰ্বাচিত কৰি %1$s খোলক</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">%s ৰ সৈতে পৰীক্ষা কৰা হৈছে…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">%1$s ত %2$s হিচাপে ছাইন-ইন কৰা হৈছে</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s এ এই টোকেনটো নাকচ কৰিছে। ই হয়তো মেয়াদোত্তৰ হৈছে বা বাতিল কৰা হৈছে</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">এই টোকেনটো পৰীক্ষা কৰিবলৈ %s ৰ সৈতে যোগাযোগ কৰিব পৰা নাছিল</string>
     <string name="settings_advanced_github_pat_export_include_label">ছেটিংছ ৰপ্তনত অন্তৰ্ভুক্ত কৰক</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">এই PAT-টো ৰপ্তন কৰা Morphe ছেটিংছত যোগ কৰক</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">আপোনাৰ PAT শ্বেয়াৰ নকৰিব। যদি আপুনি ইয়াক ছেটিংছ ৰপ্তনত অন্তৰ্ভুক্ত কৰে, তেন্তে সেই ফাইলটো ব্যক্তিগত কৰি ৰাখক কাৰণ ইয়াত টোকেনটো থাকে</string>
+    <string name="settings_advanced_access_token_export_include_supporting">আপোনাৰ টোকেনসমূহ ৰপ্তন কৰা Morphe ছেটিংছত যোগ কৰক</string>
+    <string name="settings_advanced_access_token_export_warning">আপোনাৰ টোকেনসমূহ শ্বেয়াৰ নকৰিব। যদি আপুনি ইয়াক ছেটিংছ ৰপ্তনত অন্তৰ্ভুক্ত কৰে, তেন্তে সেই ফাইলটো ব্যক্তিগত কৰি ৰাখক কাৰণ ইয়াত সেইবোৰ থাকে</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">প্যাচ বিকল্পসমূহ</string>
     <string name="settings_advanced_patch_options_restart_message">পেচ অপচনবোৰ সলনি কৰিলে ই কাৰ্যকৰী হ\'বলৈ এপটো পুনৰ পেচ কৰিব লাগিব</string>
@@ -1101,7 +1111,7 @@ morphe_header_custom_dark.png
     <string name="settings_installation">ইনষ্টলেচন</string>
     <string name="installer_title">ইনষ্টলাৰ নিৰ্বাচন কৰক</string>
     <string name="installer_internal_description">Android পেকেজ ইনষ্টলাৰ ব্যৱহাৰ কৰে</string>
-    <string name="installer_play_store_description">চিস্টেম ইনষ্টলাৰ ব্যৱহাৰ কৰে আৰু Google Play Store-ক ইন্সটল উৎস হিচাপে নিৰ্ধাৰণ কৰে</string>
+    <string name="installer_play_store_description">চিষ্টেম ইনষ্টলেৰ ব্যৱহাৰ কৰে আৰু ইয়াক Google Play Store-ক ইনষ্টল উৎস হিচাপে নিৰ্ধাৰণ কৰিবলৈ অনুৰোধ কৰে</string>
     <string name="installer_root_description">Root-ৰ সৈতে মনে মনে ইনষ্টল কৰে</string>
     <string name="installer_root_play_store_description">Root-ৰ সৈতে মনে মনে ইন্সটল কৰে আৰু Google Play Store-ক ইন্সটল উৎস হিচাপে নিৰ্ধাৰণ কৰে</string>
     <string name="installer_shizuku_description">Shizuku বা Sui ব্যৱহাৰ কৰি নীৰৱে ইনষ্টল কৰে</string>
@@ -1127,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">এই এপ্‌সমূহৰ এই এপটোৰ সৈতে পাৰমিছনসমূহ ভাগ কৰা হৈছে আৰু সেইবোৰ ভিন্নকৈ ছাইন কৰা হৈছে: %s। কিছুমান এপ ইয়াৰ পৰা আনইনষ্টল কৰিব নোৱাৰি, সেয়েহে এই এপটোক ইয়াৰ নিজস্ব পেকেজ নেমৰ অধীনত পেচ কৰক</string>
     <string name="installer_confirm_notification_title">ইনষ্টলেচনটো নিশ্চিত কৰক</string>
     <string name="installer_confirm_notification_text">পেচ কৰা এপটোৰ ইনষ্টলেচন সম্পূৰ্ণ কৰিবলৈ টেপ কৰক</string>
+    <string name="installer_reopen">ইনষ্টলাৰ খোলক</string>
     <string name="installer_external_launched">%s খোলা হৈছে…</string>
     <string name="installer_external_timeout">%s-এ সংস্থাপন নিশ্চিত কৰা নাই। অন্য এপটো পৰীক্ষা কৰক আৰু পুনৰ চেষ্টা কৰক</string>
     <string name="installer_external_success">%s-এ সফল সংস্থাপনৰ কথা জনালে</string>
@@ -1407,6 +1418,10 @@ morphe_header_custom_dark.png
     <string name="contributors_all_time">সৰ্বকালিন</string>
     <string name="contributors_6_months">৬ মাহ</string>
     <string name="contributors_3_months">৩ মাহ</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">GitHub প্ৰফাইল</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">GitHub-ত তেওঁলোকৰ কমিটবোৰ সন্ধান কৰক</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">সমৰ্থক</string>
     <string name="supporters_description">Open Collective ৰ সমৰ্থক</string>
@@ -1619,9 +1634,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">ডাউনলোড কৰা আপডেটটো আৰু উপলব্ধ নহয়। ইয়াক পুনৰ ডাউনলোড কৰক</string>
     <string name="failed_to_check_updates">আপডেটৰ বাবে পৰীক্ষা কৰাত ব্যৰ্থ হৈছে: %s</string>
     <string name="failed_to_download_update">আপডেট ডাউনলোড কৰাত ব্যৰ্থ হৈছে: %s</string>
-    <string name="download_confirmation_metered">"আপুনি বৰ্তমান এটা মিটাৰড কানেকচনত আছে, আৰু আপোনাৰ সেৱা প্ৰদানকাৰীৰ পৰা ডাটা চাৰ্জ লগোৱা হ'ব পাৰে।
-
-আপুনি তথাপিও আগবাঢ়িব বিচাৰে নেকি?"</string>
+    <string name="download_confirmation_metered">আপুনি বৰ্তমান এটা মিটাৰড কানেকচনত আছে, আৰু আপোনাৰ সেৱা প্ৰদানকাৰীৰ পৰা ডাটা চাৰ্জ লগোৱা হ\'ব পাৰে</string>
     <string name="download_update_confirmation">আপডেট ডাউনলোড কৰিবনে?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

@@ -27,8 +27,8 @@ import app.morphe.manager.ui.theme.ThemeTraitsDefaults
  * [InfoPanel], takes one in the card's color.
  *
  * Every decorative edge, a card's or a button's, comes from [of], so the outlines setting takes
- * them all off at once. An edge that is the only mark of a state, such as a picked chip, is drawn
- * without it.
+ * them all off at once. An edge that is the only mark of a state, such as a picked card, comes
+ * from [state] and stays.
  */
 object CardBorder {
     /** Shared by every card, so a tinted one, a neutral one and a glass one line up side by side. */
@@ -40,6 +40,9 @@ object CardBorder {
     /** Edge in [color], or none where the appearance settings take outlines off. */
     @Composable
     fun of(color: Color, width: Dp = Width): BorderStroke? = ThemeTraitsDefaults.outline(color, width)
+
+    /** Edge that marks a state, such as a picked card, drawn whatever the appearance settings say. */
+    fun state(color: Color, width: Dp = Width): BorderStroke = BorderStroke(width, color)
 
     /** Edge for a card whose fill alone cannot hold it apart from a black background. */
     val neutral: BorderStroke?

@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Jméno (Z–A)</string>
     <string name="home_app_filter_all">Vše</string>
     <string name="home_app_filter_not_patched">Nezáplatováno</string>
+    <string name="home_app_filter_installed_not_patched">Nainstalováno, nezáplatováno</string>
     <string name="home_app_filter_clones">Klony</string>
     <string name="home_app_grouping_none">Žádné</string>
     <string name="home_app_sort_manual_hint">Dlouhým stisknutím aplikace zvolte tlačítko pro změnu pořadí</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Nenalezly se žádné aplikace</string>
     <string name="home_no_apps_subtitle">Přidejte zdroj záplat nebo povolte stávající v %s</string>
     <string name="home_no_apps_search_subtitle">Žádná aplikace neodpovídá \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Vynecháno z vašich zdrojů</string>
     <string name="home_all_apps_hidden_title">Všechny aplikace jsou skryté</string>
     <string name="home_all_apps_hidden_subtitle">Všechny aplikace jste schovali z domovské obrazovky</string>
     <string name="home_no_apps_filter_title">Tomuto filtru neodpovídá žádná aplikace</string>
@@ -662,6 +665,7 @@ Pro nejlepší výsledky doporučujeme záplatovat &lt;b&gt;úplný APK&lt;/b&gt
     <string name="patcher_logs_lost">Výstup logu není uchováván mezi restartováním aplikace</string>
     <string name="patcher_long_step_warning">Tento krok může chvíli trvat. Počkejte prosím…</string>
     <string name="patcher_installing_subtitle">Skoro hotovo! Připrav se na pořádnou jízdu! 🏎️</string>
+    <string name="patcher_awaiting_installer_subtitle">Čekání na systémový instalátor</string>
     <string name="patcher_success_title">Hotovo! 🎉</string>
     <string name="patcher_success_subtitle">Vaše aplikace byla záplatována a nainstalována!</string>
     <string name="patcher_mounted_subtitle">Vaše aplikace je záplatována a připojena!</string>
@@ -669,6 +673,9 @@ Pro nejlepší výsledky doporučujeme záplatovat &lt;b&gt;úplný APK&lt;/b&gt
     <string name="patcher_failed_title">Jejda! Něco se pokazilo</string>
     <string name="patcher_failed_dialog_title">Záplatování selhalo</string>
     <string name="patcher_error_details">Podrobnosti chyby</string>
+    <string name="patcher_report_title">Zpráva o záplatování</string>
+    <string name="patcher_report_warnings">Varování</string>
+    <string name="patcher_report_no_warnings">Žádná varování</string>
     <string name="patcher_change_patches">Změnit záplaty</string>
     <string name="patcher_unknown_error">Došlo k neznámé chybě</string>
     <string name="patcher_split_step_extracting">Extrahování rozdělených APK</string>
@@ -773,7 +780,6 @@ Odinstalace trvale smaže všechna data aplikace"</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Aplikují se záplaty</string>
     <string name="failed_to_execute_patch">Selhalo aplikování %s</string>
-    <string name="patched_app_save_failed_toast">Chyba při ukládání záplatované aplikace</string>
     <string name="plugin_activity_dialog_body">Pro pokračování s tímto pluginem je vyžadována interakce uživatele</string>
     <string name="patcher_process_killed_message">Systém ukončil patcher před dokončením, obvykle kvůli uvolnění paměti. Zavřete jiné aplikace a zkuste to znovu</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1003,23 +1009,27 @@ Záplaty tím nejsou ovlivněny: povolte předběžné záplaty pro každý zdro
     <string name="settings_advanced_expert_mode_dialog_message">Expertní režim poskytuje více kontroly nad tím, jak se záplaty aplikují, ale špatné nastavení v expertním režimu může vést k nefunkční aplikaci</string>
     <string name="settings_advanced_strip_unused_libs">Optimalizovat pro architekturu zařízení</string>
     <string name="settings_advanced_strip_unused_libs_description">Odstraňuje nepoužívané nativní knihovny a APK splity z upravených aplikací a uložených originálů</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Přístupové tokeny</string>
     <string name="settings_advanced_github_pat_summary">Odemkne zdroje pull requestů a soukromé repozitáře</string>
     <string name="settings_advanced_github_pat_description">Pro zdroje pull requestů, soukromé repozitáře a vyšší limit GitHubu</string>
+    <string name="settings_advanced_gitlab_pat_description">Pro zdroje v soukromých GitLab repozitářích</string>
     <string name="settings_advanced_github_pat_configured">Token nakonfigurován</string>
-    <string name="settings_advanced_github_pat_create">Vytvořte token na GitHubu</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">Otevírá GitHub s již vybraným rozsahem \"%s\"</string>
-    <string name="settings_advanced_github_pat_checking">Kontrola s GitHubem…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">Přihlášení k GitHubu jako %s</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub tento token odmítl. Mohl vypršet nebo být zrušen</string>
-    <string name="settings_advanced_github_pat_unreachable">Nelze se připojit k GitHubu pro kontrolu tohoto tokenu</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">Vytvořit token na %s</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">Otevírá %1$s s již vybraným rozsahem %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">Kontrola pomocí %s…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">Přihlášeno k %1$s jako %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s tento token odmítl. Mohl vypršet nebo být zrušen</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">Nepodařilo se spojit s %s pro ověření tohoto tokenu</string>
     <string name="settings_advanced_github_pat_export_include_label">Zahrnout do exportu nastavení</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Přidá toto PAT do exportovaných nastavení Morphe</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">Nesdílejte svůj PAT. Pokud ho zahrnete do exportu nastavení, uchovejte tento soubor v soukromí, protože obsahuje token</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Přidá vaše tokeny do exportovaných nastavení Morphe</string>
+    <string name="settings_advanced_access_token_export_warning">Nesdílejte své tokeny. Pokud je zahrnete do exportu nastavení, uchovejte tento soubor v soukromí, protože je obsahuje</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Nastavení záplaty</string>
     <string name="settings_advanced_patch_options_restart_message">Pro změnu nastavení záplaty je nutné aplikaci opětovně záplatovat</string>
@@ -1101,7 +1111,7 @@ Rozměry obrázků musí být následující:
     <string name="settings_installation">Instalace</string>
     <string name="installer_title">Vyberte instalátor</string>
     <string name="installer_internal_description">Používá vestavěný správce balíčků Androidu</string>
-    <string name="installer_play_store_description">Používá systémový instalátor a nastaví Obchod Play jako zdroj instalace</string>
+    <string name="installer_play_store_description">Používá systémový instalátor a žádá jej o nastavení Obchodu Google Play jako zdroje instalace</string>
     <string name="installer_root_description">Instaluje tichým způsobem pomocí rootu</string>
     <string name="installer_root_play_store_description">Instaluje se potichu s root přístupy a nastavuje Google Play Store jako zdroj instalace</string>
     <string name="installer_shizuku_description">Instaluje potichu pomocí Shizuku nebo Sui</string>
@@ -1127,6 +1137,7 @@ Rozměry obrázků musí být následující:
     <string name="installer_hint_conflict_permissions_unremovable">Tyto aplikace sdílejí oprávnění s touto aplikací a jsou podepsány jinak: %s. Některé nelze odtud odinstalovat, aplikaci tedy patchujte pod jejím vlastním názvem balíčku</string>
     <string name="installer_confirm_notification_title">Potvrďte instalaci</string>
     <string name="installer_confirm_notification_text">Klepnutím dokončíte instalaci záplatované aplikace</string>
+    <string name="installer_reopen">Otevřít instalátor</string>
     <string name="installer_external_launched">Otevírám %s…</string>
     <string name="installer_external_timeout">%s nepotvrdil instalaci. Zkontrolujte druhou aplikaci a zkuste to znovu</string>
     <string name="installer_external_success">%s nahlásil úspěšnou instalaci</string>
@@ -1407,6 +1418,10 @@ Podrobnosti: %2$s"</string>
     <string name="contributors_all_time">Za celou dobu</string>
     <string name="contributors_6_months">6 měsíců</string>
     <string name="contributors_3_months">3 měsíce</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">Profil na GitHubu</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Hledat jejich commity na GitHubu</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Podporovatelé</string>
     <string name="supporters_description">Podporovatelé na Open Collective</string>
@@ -1619,9 +1634,7 @@ Podrobnosti: %2$s"</string>
     <string name="update_download_missing">Stažená aktualizace již není k dispozici. Stáhněte ji znovu.</string>
     <string name="failed_to_check_updates">Selhání kontroly aktualizací: %s</string>
     <string name="failed_to_download_update">Selhání stahování aktualizace: %s</string>
-    <string name="download_confirmation_metered">"Používáte měřené připojení a mohou se vztahovat poplatky za data od vašeho poskytovatele služeb.
-
-Chcete přesto pokračovat?"</string>
+    <string name="download_confirmation_metered">Aktuálně jste připojeni k datové síti s omezeným tarifem, což může vést k poplatkům za přenos dat od vašeho poskytovatele služeb</string>
     <string name="download_update_confirmation">Stáhnout aktualizaci?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Nom (Z–A)</string>
     <string name="home_app_filter_all">Tots তোর</string>
     <string name="home_app_filter_not_patched">Sense patxes</string>
+    <string name="home_app_filter_installed_not_patched">Instal·lat, no patxat</string>
     <string name="home_app_filter_clones">Clons</string>
     <string name="home_app_grouping_none">Cap</string>
     <string name="home_app_sort_manual_hint">Mantingueu premuda una aplicació i després toqueu el botó de reordenar</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">No hi ha aplicacions disponibles</string>
     <string name="home_no_apps_subtitle">Afegeix una font de pegats o activa\'n-ne una existent a %s</string>
     <string name="home_no_apps_search_subtitle">No hi ha cap aplicació que coincideixi amb \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Excluïdes de les teves fonts</string>
     <string name="home_all_apps_hidden_title">Totes les aplicacions estan ocultes</string>
     <string name="home_all_apps_hidden_subtitle">Heu ocultat totes les aplicacions de la pantalla d\'inici</string>
     <string name="home_no_apps_filter_title">Cap aplicació coincideix amb aquest filtre</string>
@@ -662,6 +665,7 @@ Per obtenir els millors resultats, aquesta aplicació recomana patxar un &lt;b&g
     <string name="patcher_logs_lost">La sortida del registre no es manté després de reiniciar l\'aplicació</string>
     <string name="patcher_long_step_warning">Aquest pas pot trigar una mica. Si us plau, espereu…</string>
     <string name="patcher_installing_subtitle">Gairebé llest per començar! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Esperant el instal·lador del sistema</string>
     <string name="patcher_success_title">Tot fet! 🎉</string>
     <string name="patcher_success_subtitle">La teva aplicació està apedaçada i instal·lada!</string>
     <string name="patcher_mounted_subtitle">La teva aplicació està apedaçada i muntada!</string>
@@ -669,6 +673,9 @@ Per obtenir els millors resultats, aquesta aplicació recomana patxar un &lt;b&g
     <string name="patcher_failed_title">Ups! S\'ha produït un error</string>
     <string name="patcher_failed_dialog_title">Error en l\'aplicació del patch</string>
     <string name="patcher_error_details">Detalls de l\'error</string>
+    <string name="patcher_report_title">Informe de patxat</string>
+    <string name="patcher_report_warnings">Advertències</string>
+    <string name="patcher_report_no_warnings">Sense advertències</string>
     <string name="patcher_change_patches">Canvia els pegats</string>
     <string name="patcher_unknown_error">S\'ha produït un error desconegut</string>
     <string name="patcher_split_step_extracting">Extraient APKs dividits</string>
@@ -773,7 +780,6 @@ Desinstal·lar-la esborrarà permanentment totes les dades de l'aplicació"</str
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Aplicant pedaços</string>
     <string name="failed_to_execute_patch">Error en aplicar %s</string>
-    <string name="patched_app_save_failed_toast">Error en desar l\'aplicació amb el pegat</string>
     <string name="plugin_activity_dialog_body">Es requereix la interacció de l\'usuari per procedir amb aquest plugin</string>
     <string name="patcher_process_killed_message">El sistema ha aturat el patxador abans que acabés, normalment per alliberar memòria. Tanca altres aplicacions i torna-ho a intentar</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1003,23 +1009,27 @@ Els pegats no s'en veuen afectats: activa els pegats de pre-llançament per a ca
     <string name="settings_advanced_expert_mode_dialog_message">El mode expert permet un major control sobre com s\'apliquen els pegats, però una configuració incorrecta en aquest mode pot provocar que l\'aplicació deixi de funcionar</string>
     <string name="settings_advanced_strip_unused_libs">Optimitzar per a l\'arquitectura del dispositiu</string>
     <string name="settings_advanced_strip_unused_libs_description">Elimina les biblioteques natives no utilitzades i els APK splits de les aplicacions amb paquets i dels originals guardats</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Tokens d\'accés</string>
     <string name="settings_advanced_github_pat_summary">Desbloqueja les fonts de pull request i els repositoris privats</string>
     <string name="settings_advanced_github_pat_description">Per a fonts de pull request, repositoris privats i un límit de freqüència de GitHub més alt</string>
+    <string name="settings_advanced_gitlab_pat_description">Per a fonts en dipòsits privats de GitLab</string>
     <string name="settings_advanced_github_pat_configured">Token configurat</string>
-    <string name="settings_advanced_github_pat_create">Crea un token a GitHub</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">Obre GitHub amb l\'àmbit %s ja seleccionat</string>
-    <string name="settings_advanced_github_pat_checking">Comprovant amb GitHub…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">Iniciat la sessió a GitHub com a %s</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub ha rebutjat aquest token. Potser ha caducat o ha estat revocat</string>
-    <string name="settings_advanced_github_pat_unreachable">No s\'ha pogut connectar amb GitHub per comprovar aquest token</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">Crea un token a %s</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">Obre %1$s amb l\'àmbit %2$s ja seleccionat</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">Comprovant amb %s…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">Sessió iniciada a %1$s com a %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s ha rebutjat aquest token. Potser ha caducat o ha estat revocat</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">No s\'ha pogut connectar amb %s per comprovar aquest token</string>
     <string name="settings_advanced_github_pat_export_include_label">Inclou a l\'exportació de la configuració</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Afegeix aquest PAT a la configuració exportada de Morphe</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">No comparteix el seu PAT. Si l\'inclou en una exportació de la configuració, mantingui aquest fitxer privat perquè conté el token</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Afegeix els teus tokens a la configuració de Morphe exportada</string>
+    <string name="settings_advanced_access_token_export_warning">No comparteix els teus tokens. Si els inclous en una exportació de la configuració, mantingui aquest fitxer privat perquè els conté</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Opcions del pedaç</string>
     <string name="settings_advanced_patch_options_restart_message">Canviar les opcions del pedaç requereix tornar a aplicar el pedaç a l\'aplicació perquè els canvis tinguin efecte</string>
@@ -1101,7 +1111,7 @@ Les dimensions de la imatge han de ser les següents:
     <string name="settings_installation">Instal·lació</string>
     <string name="installer_title">Selecciona l\'instal·lador</string>
     <string name="installer_internal_description">Utilitza l\'instal·lador de paquets d\'Android</string>
-    <string name="installer_play_store_description">Utilitza l\'instal·lador del sistema i estableix Google Play Store com a origen de la instal·lació</string>
+    <string name="installer_play_store_description">Utilitza l\'instal·lador del sistema i li demana que configuri Google Play Store com a origen de la instal·lació</string>
     <string name="installer_root_description">Instal·la silenciosament amb root</string>
     <string name="installer_root_play_store_description">Instal·la silenciosament amb root i estableix Google Play Store com a origen de la instal·lació</string>
     <string name="installer_shizuku_description">Instal·la silenciosament mitjançant Shizuku o Sui</string>
@@ -1127,6 +1137,7 @@ Les dimensions de la imatge han de ser les següents:
     <string name="installer_hint_conflict_permissions_unremovable">Aquestes aplicacions comparteixen permisos amb aquesta aplicació i estan signades de manera diferent: %s. Algunes no es poden desinstal·lar des d\'aquí, així que patcha aquesta aplicació sota un nom de paquet propi</string>
     <string name="installer_confirm_notification_title">Confirma la instal·lació</string>
     <string name="installer_confirm_notification_text">Toca per acabar de instal·lar l\'aplicació amb el patch</string>
+    <string name="installer_reopen">Obrir instal·lador</string>
     <string name="installer_external_launched">Obrint %s…</string>
     <string name="installer_external_timeout">%s no ha confirmat la instal·lació. Comproveu l\'altra aplicació i proveu-ho de nou</string>
     <string name="installer_external_success">%s ha notificat que la instal·lació s\'ha completat correctament</string>
@@ -1407,6 +1418,10 @@ Detalls: %2$s"</string>
     <string name="contributors_all_time">Tots els temps</string>
     <string name="contributors_6_months">6 mesos</string>
     <string name="contributors_3_months">3 mesos</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">Perfil de GitHub</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Cerca els seus commits a GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Supports</string>
     <string name="supporters_description">Patrocinadors a Open Collective</string>
@@ -1619,9 +1634,7 @@ Detalls: %2$s"</string>
     <string name="update_download_missing">L\'actualització descarregada ja no està disponible. Torna a descarregar-la</string>
     <string name="failed_to_check_updates">Error en la comprovació d\'actualitzacions: %s</string>
     <string name="failed_to_download_update">Error en la descàrrega de l\'actualització: %s</string>
-    <string name="download_confirmation_metered">"Actualment esteu en una connexió tarifada i el vostre proveïdor de serveis podria aplicar càrrecs de dades.
-
-Voleu continuar?"</string>
+    <string name="download_confirmation_metered">Actualment esteu en una connexió metrejada i el vostre proveídor de serveis podria aplicar càrrecs per les dades</string>
     <string name="download_update_confirmation">Descarregar l\'actualització?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

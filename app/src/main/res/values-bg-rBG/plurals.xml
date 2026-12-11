@@ -5,9 +5,18 @@
         <item quantity="one">%s потребител</item>
         <item quantity="other">%s потребители</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s коммит</item>
+        <item quantity="other">+%s комита</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s пач</item>
         <item quantity="other">%s пачове</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s универсална кръпка</item>
+        <item quantity="other">%s универсални кръпки</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -89,6 +98,16 @@
         <item quantity="one">%s приложение е готово за поправяне</item>
         <item quantity="other">%s приложения са готови за поправяне</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s предупреждение</item>
+        <item quantity="other">%s предупреждения</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s приложение беше патчнато с предупреждения</item>
+        <item quantity="other">%s приложения бяха патчнати с предупреждения</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s приложение ще бъде пропуснато, докато няма APK, от което да бъде пачнато</item>
         <item quantity="other">%s приложения ще бъдат пропуснати, докато нямат APK, от които да бъдат пачнати</item>
@@ -117,10 +136,6 @@
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">Импортирано, с изключение на селекциите от %s източник, който не е добавен на това устройство</item>
         <item quantity="other">Импортирано, с изключение на селекциите от %s източника, които не са добавени на това устройство</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Изтрит %s излишен пач от запазения избор</item>
-        <item quantity="other">Изтрит %s излишни пачове от запазения избор</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s инсталиран източник</item>

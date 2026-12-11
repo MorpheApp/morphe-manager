@@ -48,6 +48,7 @@ import app.morphe.manager.domain.manager.HomeAppButtonPreferences
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.notification.UpdateNotifications
+import app.morphe.manager.ui.model.BundleChangelogRequest
 import app.morphe.manager.ui.model.SourceScope
 import app.morphe.manager.ui.model.navigation.*
 import app.morphe.manager.ui.screen.BatchPatcherScreen
@@ -74,7 +75,6 @@ import app.morphe.manager.ui.screen.shared.rememberRandomBackground
 import app.morphe.manager.ui.screen.shared.sharedAxisZEnter
 import app.morphe.manager.ui.screen.shared.sharedAxisZExit
 import app.morphe.manager.ui.screen.sources.BundleChangelogHost
-import app.morphe.manager.ui.screen.sources.BundleChangelogRequest
 import app.morphe.manager.ui.theme.*
 import app.morphe.manager.ui.viewmodel.HomeViewModel
 import app.morphe.manager.ui.viewmodel.InstallViewModel
@@ -584,7 +584,6 @@ private fun MorpheManager(vm: MainViewModel) {
             predictivePopExitTransition = { Animations.predictiveBackExit }
         ) {
             screen<HomeScreen> { entry ->
-                val bundleUpdateProgress by homeViewModel.bundleUpdateProgress.collectAsStateWithLifecycle(null)
                 val appInfoTriggerPackage by entry.savedStateHandle.getStateFlow<String?>("app_info_trigger_package", null)
                     .collectAsStateWithLifecycle()
 
@@ -613,7 +612,6 @@ private fun MorpheManager(vm: MainViewModel) {
                         }
                     },
                     homeViewModel = homeViewModel,
-                    bundleUpdateProgress = bundleUpdateProgress,
                     appInfoTriggerPackage = appInfoTriggerPackage,
                     onAppInfoTriggerHandled = {
                         entry.savedStateHandle["app_info_trigger_package"] = null
@@ -632,7 +630,6 @@ private fun MorpheManager(vm: MainViewModel) {
                     homeApps = homeViewModel.apps,
                     onStartTour = startOnboardingTour,
                     onDeclineTour = declineOnboardingTour,
-                    onAppStateChanged = homeViewModel.apps::notifyAppStateChanged,
                     onBackgroundSpeedChange = { patcherBackgroundSpeed.floatValue = it },
                     onPatchingCompleted = { patchingCompleted.value = true },
                     onOpenGames = openGames

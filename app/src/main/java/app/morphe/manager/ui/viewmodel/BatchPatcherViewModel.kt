@@ -36,10 +36,13 @@ import app.morphe.manager.domain.manager.HomeAppButtonPreferences
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
-import app.morphe.manager.domain.repository.PatchSelectionRepository
 import app.morphe.manager.domain.repository.SelectionSetSummary
 import app.morphe.manager.domain.repository.SourceMuteRepository
+import app.morphe.manager.domain.selection.PatchChanges
+import app.morphe.manager.domain.selection.SavedPatchConfiguration
+import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.patcher.patch.*
+import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
 import app.morphe.manager.ui.model.ApkDownloadHelperHost
 import app.morphe.manager.ui.model.DownloadedApkLookup
 import app.morphe.manager.ui.model.PostPatchPrompts
@@ -83,7 +86,7 @@ class BatchPatchEdit(
     val appName: String,
     val bundles: List<PatchBundleInfo.Scoped>,
     val savedSelection: PatchSelection,
-    val newPatches: Map<Int, Set<String>>,
+    val changes: PatchChanges,
     // Kept for restoring the saved selection, as switching to a set replaces the options
     private val initialOptions: Options,
     private val installerType: InstallerType,
@@ -103,7 +106,7 @@ class BatchPatchEdit(
 
     val hasMultipleBundles get() = selection.spansMultipleBundles()
 
-    private val patchesByName = bundles.associate { it.uid to it.patches.associateBy { patch -> patch.name } }
+    private val patchesByName = bundles.patchesByName()
 
     override fun lockState(patch: PatchInfo) =
         patch.lockState(installerType, apkArchitecture, !hasMultipleBundles)
@@ -191,13 +194,14 @@ class BatchPatcherViewModel(
     private val coordinator: BatchPatchCoordinator,
     private val installedAppRepository: InstalledAppRepository,
     private val patchBundleRepository: PatchBundleRepository,
-    private val patchSelectionRepository: PatchSelectionRepository,
+    private val savedConfiguration: SavedPatchConfiguration,
     private val sourceMuteRepository: SourceMuteRepository,
     private val downloadUrlResolver: DownloadUrlResolver,
     private val versionCatalog: AppVersionCatalog,
     private val localApkSources: LocalApkSources,
     private val prefs: PreferencesManager,
     private val homeAppButtonPrefs: HomeAppButtonPreferences,
+    updateDelivery: UpdateNotificationDelivery,
     downloadedApkFinder: DownloadedApkFinder,
     rootInstaller: RootInstaller,
     /** Panel the editor docks under its list, with the sets kept for the app and the copies. */
@@ -214,7 +218,7 @@ class BatchPatcherViewModel(
     val autoDownloadApkHelpers = prefs.autoDownloadApkHelpersInBatch
 
     /** Notification and tour prompts raised once the queue installs or saves an app. */
-    val postPatchPrompts = PostPatchPrompts(app, prefs, viewModelScope)
+    val postPatchPrompts = PostPatchPrompts(prefs, updateDelivery, viewModelScope)
 
     /** Package the attach-APK picker was opened for, null when no picker is pending. */
     var attachTarget: String? by mutableStateOf(null)
@@ -283,7 +287,7 @@ class BatchPatcherViewModel(
                     sourcePick = SourcePick(
                         item = item,
                         choices = choices,
-                        versions = versionCatalog.compatibleVersions.first()[item.packageName].orEmpty()
+                        versions = versionCatalog.loadedCompatibleVersions()[item.packageName].orEmpty()
                     )
                     return@launch
                 }
@@ -298,9 +302,10 @@ class BatchPatcherViewModel(
      * being the stock one, so the screen says it is busy meanwhile.
      */
     private suspend fun showApkChoice(item: BatchPatchItem, bundleUid: Int?) = whileProcessingApk {
-        val allCompatible = versionCatalog.compatibleVersions.first()[item.packageName].orEmpty()
+        val allCompatible = versionCatalog.loadedCompatibleVersions()[item.packageName].orEmpty()
         val compatible = allCompatible.filter { it.bundleUid == bundleUid }.ifEmpty { allCompatible }
-        val recommended = compatible.recommendedEntry()
+        // The version the newer version badge and the automatic pass name, out of every one shown
+        val recommended = item.patchSourceTargets(compatible).recommendedEntry()
         val expertMode = prefs.useExpertMode.get()
         val device = withContext(Dispatchers.IO) {
             localApkSources.installed(item.packageName)
@@ -690,16 +695,6 @@ class BatchPatcherViewModel(
             .first()
             .filter { it.enabled }
 
-        // A patch counts as new when it was absent from the snapshot taken at the last
-        // run. Without a snapshot there is no "last run" to compare against, so nothing
-        // is badged rather than everything
-        val newPatches = bundles.associate { bundle ->
-            val seen = patchSelectionRepository.getSeenPatches(item.configurationKey, bundle.uid)
-            bundle.uid to bundle.patches
-                .filter { seen != null && it.name !in seen }
-                .mapTo(mutableSetOf()) { it.name }
-        }.filterValues { it.isNotEmpty() }
-
         val opened = BatchPatchEdit(
             scope = viewModelScope,
             panel = editPanel,
@@ -709,7 +704,7 @@ class BatchPatcherViewModel(
             appName = item.appName,
             bundles = bundles,
             savedSelection = item.selection,
-            newPatches = newPatches,
+            changes = savedConfiguration.changes(item.configurationKey, bundles),
             initialOptions = item.options,
             // The plan was resolved against this app's install target, so the editor has to
             // lock patches by the same rules the run will be executed with
@@ -718,7 +713,7 @@ class BatchPatcherViewModel(
             // architecture rules with what the run will hand the patcher
             apkArchitecture = source.apkArchitecture(),
             // Same rule the plan was resolved with, see BatchPlanResolver
-            allowIncompatible = item.forceVersionMismatch || prefs.disablePatchVersionCompatCheck.get()
+            allowIncompatible = item.forceVersionMismatch
         )
 
         // Takes over from the APK question it may follow, which stays up until now
@@ -839,14 +834,14 @@ class BatchPatcherViewModel(
 
     fun markAutoInstallStarted() = coordinator.markAutoInstallStarted()
 
-    fun markInstalled(itemId: String, installedPackageName: String) =
+    private fun markInstalled(itemId: String, installedPackageName: String) =
         coordinator.markInstallResult(
             itemId = itemId,
             outcome = BatchInstallOutcome.INSTALLED,
             installedPackageName = installedPackageName
         )
 
-    fun markInstallFailed(itemId: String, message: String?) =
+    private fun markInstallFailed(itemId: String, message: String?) =
         coordinator.markInstallResult(itemId, BatchInstallOutcome.FAILED, message)
 
     /** Launches an app the summary just installed. */
@@ -877,19 +872,49 @@ class BatchPatcherViewModel(
     fun retryUnfinished() = coordinator.retryUnfinished()
 
     /**
-     * Records the [InstallType] of a patched app once it is installed from the summary,
-     * replacing the SAVED record the queue wrote after patching.
+     * What installs each patched app of [state] still to be installed, by item. Apps already on
+     * the device drop out, so "Install all" means what is left and a card that is done stops
+     * offering the button.
+     *
+     * Keyed by item rather than by package: an app queued in several cloned copies produces one
+     * request per copy, and they all share the package name they were cloned from.
      */
-    suspend fun persistInstalled(
+    fun installRequests(state: BatchRunState?): Map<String, InstallQueueRequest> =
+        state?.patchedItems.orEmpty().mapNotNull { item ->
+            if (item.installOutcome == BatchInstallOutcome.INSTALLED) return@mapNotNull null
+            val file = item.patchedBuild?.file ?: return@mapNotNull null
+            item.id to InstallQueueRequest(
+                file = file,
+                appName = item.appName,
+                originalPackageName = item.packageName,
+                builtForMount = item.useMount,
+                onPersistApp = { packageName, installType ->
+                    persistInstalled(item, packageName, installType)
+                },
+                onInstalled = { installedPackage ->
+                    markInstalled(item.id, installedPackage)
+                    installedAppRepository.notifyAppStateChanged(installedPackage)
+                },
+                onFailed = { message -> markInstallFailed(item.id, message) }
+            )
+        }.toMap()
+
+    /**
+     * Records the [InstallType] of a patched app once it is installed from the summary,
+     * replacing the SAVED record the queue may have written after patching.
+     */
+    private suspend fun persistInstalled(
         item: BatchPatchItem,
         installedPackageName: String,
         installType: InstallType
     ): Boolean = withContext(Dispatchers.IO) {
-        val version = item.patchedBuild?.exportData?.appVersion
+        val build = item.patchedBuild ?: return@withContext false
+        val version = build.exportData.appVersion
             ?: item.version
             ?: return@withContext false
 
-        installedAppRepository.addOrUpdate(
+        installedAppRepository.recordPatchedBuild(
+            apk = build.file,
             currentPackageName = installedPackageName,
             originalPackageName = item.packageName,
             isClone = item.producesCloneAs(installedPackageName),
@@ -916,7 +941,7 @@ class BatchPatcherViewModel(
                 val candidates = mutableListOf<AutoDownloadCandidate>()
                 val skips = mutableMapOf<String, AutoDownload>()
                 current?.takeIf { it.phase == BatchPhase.PREFLIGHT }?.items.orEmpty().forEach { item ->
-                    val compatible = batchAutoDownloadTargets(item, catalog[item.packageName].orEmpty())
+                    val compatible = item.patchSourceTargets(catalog[item.packageName].orEmpty())
                     val newest = compatible.recommendedEntry()
                     when (val decision = item.autoDownload(
                         newest = newest,

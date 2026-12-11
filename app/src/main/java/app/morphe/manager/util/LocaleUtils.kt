@@ -5,6 +5,9 @@
 
 package app.morphe.manager.util
 
+/** Regions where Chinese is written in the Traditional script, for a locale that names no script. */
+val TRADITIONAL_CHINESE_REGIONS = setOf("TW", "HK", "MO")
+
 private const val LEFT_TO_RIGHT_ISOLATE = '\u2066'
 private const val POP_DIRECTIONAL_ISOLATE = '\u2069'
 

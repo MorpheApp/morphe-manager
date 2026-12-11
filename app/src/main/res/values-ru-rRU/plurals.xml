@@ -7,24 +7,37 @@
         <item quantity="many">%s пользователей</item>
         <item quantity="other">%s пользователя</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s коммит</item>
+        <item quantity="few">+%s коммита</item>
+        <item quantity="many">+%s коммитов</item>
+        <item quantity="other">+%s коммита</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s патч</item>
-        <item quantity="few">%s патчи</item>
+        <item quantity="few">%s патча</item>
         <item quantity="many">%s патчей</item>
-        <item quantity="other">%s патчей</item>
+        <item quantity="other">%s патча</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s универсальный патч</item>
+        <item quantity="few">%s универсальных патча</item>
+        <item quantity="many">%s универсальных патчей</item>
+        <item quantity="other">%s универсальных патчей</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
-        <item quantity="one">библиотека %s</item>
-        <item quantity="few">библиотеки %s</item>
-        <item quantity="many">библиотек %s</item>
-        <item quantity="other">библиотек %s</item>
+        <item quantity="one">%s библиотека</item>
+        <item quantity="few">%s библиотеки</item>
+        <item quantity="many">%s библиотек</item>
+        <item quantity="other">%s библиотеки</item>
     </plurals>
     <plurals name="option_count">
-        <item quantity="one">%s опция патча</item>
-        <item quantity="few">%s опции патчей</item>
-        <item quantity="many">%s параметры патчей</item>
-        <item quantity="other">%s параметры патчей</item>
+        <item quantity="one">%s параметр патчей</item>
+        <item quantity="few">%s параметра патчей</item>
+        <item quantity="many">%s параметров патчей</item>
+        <item quantity="other">%s параметра патчей</item>
     </plurals>
     <!-- How many files and folders a folder holds, under its name in the file picker -->
     <plurals name="file_picker_item_count">
@@ -54,16 +67,16 @@
         <item quantity="other">Источники патчей для %s приложений</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">Источник %s скрыт для этого приложения. Выберите приложение на вкладке \"Приложения\" и откройте \"Скрыть источники\", чтобы вернуть его</item>
-        <item quantity="few">Источники %s скрыты для этого приложения. Выберите приложение на вкладке \"Приложения\" и откройте \"Скрыть источники\", чтобы вернуть их</item>
-        <item quantity="many">Источники %s скрыты для этого приложения. Выберите приложение на вкладке \"Приложения\" и откройте \"Скрыть источники\", чтобы вернуть их</item>
-        <item quantity="other">Источники %s скрыты для этого приложения. Выберите приложение на вкладке \"Приложения\" и откройте \"Скрыть источники\", чтобы вернуть их</item>
+        <item quantity="one">%s источник скрыт для этого приложения. Выберите это приложение на вкладке \"Приложения\" и откройте \"Источники патчей\", чтобы вернуть его</item>
+        <item quantity="few">%s источника скрыто для этого приложения. Выберите это приложение на вкладке \"Приложения\" и откройте \"Источники патчей\", чтобы вернуть их</item>
+        <item quantity="many">%s источников скрыто для этого приложения. Выберите это приложение на вкладке \"Приложения\" и откройте \"Источники патчей\", чтобы вернуть их</item>
+        <item quantity="other">%s источника скрыто для этого приложения. Выберите это приложение на вкладке \"Приложения\" и откройте \"Источники патчей\", чтобы вернуть их</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s источник скрыт. Нажмите, чтобы показать</item>
-        <item quantity="few">%s источника скрыты. Нажмите, чтобы показать</item>
+        <item quantity="few">%s источника скрыто. Нажмите, чтобы показать</item>
         <item quantity="many">%s источников скрыто. Нажмите, чтобы показать</item>
-        <item quantity="other">%s источников скрыто. Нажмите, чтобы показать</item>
+        <item quantity="other">%s источника скрыто. Нажмите, чтобы показать</item>
     </plurals>
     <plurals name="source_count">
         <item quantity="one">%s источник</item>
@@ -72,10 +85,10 @@
         <item quantity="other">%s источников</item>
     </plurals>
     <plurals name="selection_set_count">
-        <item quantity="one">%s сет</item>
-        <item quantity="few">%s сета</item>
-        <item quantity="many">%s сетов</item>
-        <item quantity="other">%s сета</item>
+        <item quantity="one">%s набор</item>
+        <item quantity="few">%s набора</item>
+        <item quantity="many">%s наборов</item>
+        <item quantity="other">%s набора</item>
     </plurals>
     <plurals name="package_count">
         <item quantity="one">%s пакет</item>
@@ -84,58 +97,72 @@
         <item quantity="other">%s пакетов</item>
     </plurals>
     <plurals name="patches_executed">
-        <item quantity="one">Выполнен %s патч</item>
-        <item quantity="few">Выполнены %s патча</item>
-        <item quantity="many">Выполнены %s патчи</item>
-        <item quantity="other">Выполнены %s патчи</item>
+        <item quantity="one">Применён %s патч</item>
+        <item quantity="few">Применено %s патча</item>
+        <item quantity="many">Применено %s патчей</item>
+        <item quantity="other">Применено %s патча</item>
     </plurals>
     <plurals name="settings_system_apks_count">
         <item quantity="one">%s APK файл</item>
         <item quantity="few">%s APK файлы</item>
-        <item quantity="many">%s APK файлов</item>
-        <item quantity="other">%s APK файлов</item>
+        <item quantity="many">%s APK-файлов</item>
+        <item quantity="other">%s APK-файла</item>
     </plurals>
     <plurals name="batch_install_summary">
-        <item quantity="one">Установлено %s приложений</item>
+        <item quantity="one">Установлено %s приложение</item>
         <item quantity="few">Установлено %s приложения</item>
         <item quantity="many">Установлено %s приложений</item>
-        <item quantity="other">Установлено %s приложений</item>
+        <item quantity="other">Установлено %s приложения</item>
     </plurals>
     <plurals name="batch_mount_summary">
-        <item quantity="one">Установлено приложение %s</item>
-        <item quantity="few">Установлено приложений %s</item>
-        <item quantity="many">Установлено приложений %s</item>
-        <item quantity="other">Установлено приложений %s</item>
+        <item quantity="one">Смонтировано %s приложение</item>
+        <item quantity="few">Смонтировано %s приложения</item>
+        <item quantity="many">Смонтировано %s приложений</item>
+        <item quantity="other">Смонтировано %s приложения</item>
     </plurals>
     <plurals name="batch_reinstall_summary">
-        <item quantity="one">Переустановлено %s приложений</item>
+        <item quantity="one">Переустановлено %s приложение</item>
         <item quantity="few">Переустановлено %s приложения</item>
         <item quantity="many">Переустановлено %s приложений</item>
-        <item quantity="other">Переустановлено %s приложений</item>
+        <item quantity="other">Переустановлено %s приложения</item>
     </plurals>
     <plurals name="batch_uninstall_summary">
-        <item quantity="one">Удалено %s приложений</item>
+        <item quantity="one">Удалено %s приложение</item>
         <item quantity="few">Удалено %s приложения</item>
         <item quantity="many">Удалено %s приложений</item>
-        <item quantity="other">Удалено %s приложений</item>
+        <item quantity="other">Удалено %s приложения</item>
     </plurals>
     <plurals name="batch_uninstall_confirm_title">
-        <item quantity="one">Удалить %s приложений?</item>
+        <item quantity="one">Удалить %s приложение?</item>
         <item quantity="few">Удалить %s приложения?</item>
         <item quantity="many">Удалить %s приложений?</item>
-        <item quantity="other">Удалить %s приложений?</item>
+        <item quantity="other">Удалить %s приложения?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
-        <item quantity="one">%s приложение готово к установке</item>
-        <item quantity="few">%s приложения готовы к установке</item>
-        <item quantity="many">%s приложений готовы к установке</item>
-        <item quantity="other">%s приложений готовы к установке</item>
+        <item quantity="one">%s приложение готово к патчингу</item>
+        <item quantity="few">%s приложения готовы к патчингу</item>
+        <item quantity="many">%s приложений готово к патчингу</item>
+        <item quantity="other">%s приложения готово к патчингу</item>
+    </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s предупреждение</item>
+        <item quantity="few">%s предупреждения</item>
+        <item quantity="many">%s предупреждений</item>
+        <item quantity="other">%s предупреждения</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s приложение было пропатчено с предупреждениями</item>
+        <item quantity="few">%s приложения были пропатчены с предупреждениями</item>
+        <item quantity="many">%s приложений было пропатчено с предупреждениями</item>
+        <item quantity="other">%s приложения были пропатчены с предупреждениями</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s приложение будет пропущено, пока для него не появится APK, который можно пропатчить</item>
         <item quantity="few">%s приложения будут пропущены, пока для них не появится APK, который можно пропатчить</item>
-        <item quantity="many">%s приложений будут пропущены, пока для них не появится APK, который можно пропатчить</item>
-        <item quantity="other">%s приложения будут пропущены, пока для них не появится APK, который можно пропатчить</item>
+        <item quantity="many">%s приложений будет пропущено, пока для них не появится APK, который можно пропатчить</item>
+        <item quantity="other">%s приложения будет пропущено, пока для них не появится APK, который можно пропатчить</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s приложение в очереди</item>
@@ -152,37 +179,31 @@
     <plurals name="repatch_available_count">
         <item quantity="one">%s приложение может быть обновлено</item>
         <item quantity="few">%s приложения могут быть обновлены</item>
-        <item quantity="many">%s приложений могут быть обновлены</item>
-        <item quantity="other">%s приложения могут быть обновлены</item>
+        <item quantity="many">%s приложений может быть обновлено</item>
+        <item quantity="other">%s приложения может быть обновлено</item>
     </plurals>
     <!-- Shown beside a waiting queue, counting the apps not in it yet -->
     <plurals name="repatch_available_more_count">
-        <item quantity="one">еще %s приложение может быть обновлено</item>
+        <item quantity="one">Ещё %s приложение можно обновить</item>
         <item quantity="few">Ещё %s приложения можно обновить</item>
-        <item quantity="many">Ещё %s приложения можно обновить</item>
+        <item quantity="many">Ещё %s приложений можно обновить</item>
         <item quantity="other">Ещё %s приложения можно обновить</item>
     </plurals>
     <plurals name="batch_skipped_summary">
-        <item quantity="one">Пропущено %s приложений</item>
+        <item quantity="one">Пропущено %s приложение</item>
         <item quantity="few">Пропущено %s приложения</item>
         <item quantity="many">Пропущено %s приложений</item>
-        <item quantity="other">Пропущено %s приложений</item>
+        <item quantity="other">Пропущено %s приложения</item>
     </plurals>
     <plurals name="settings_system_import_skipped_sources">
-        <item quantity="one">Импортировано, за исключением выбора из %s источника, который не добавлен на этом устройстве</item>
-        <item quantity="few">Импортировано, за исключением выбора из %s источников, которые не добавлены на этом устройстве</item>
-        <item quantity="many">Импортировано, за исключением выбора из %s источников, которые не добавлены на этом устройстве</item>
-        <item quantity="other">Импортировано, за исключением выбора из %s источников, которые не добавлены на этом устройстве</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Удалено %s устаревший патч из сохраненного выбора</item>
-        <item quantity="few">Удалено %s устаревшие патчи из сохраненного выбора</item>
-        <item quantity="many">Удалено %s устаревшие патчи из сохраненного выбора</item>
-        <item quantity="other">Удалено %s устаревшие патчи из сохраненного выбора</item>
+        <item quantity="one">Импортировано всё, кроме выбора патчей для %s источника, не добавленного на этом устройстве</item>
+        <item quantity="few">Импортировано всё, кроме выбора патчей для %s источников, не добавленных на этом устройстве</item>
+        <item quantity="many">Импортировано всё, кроме выбора патчей для %s источников, не добавленных на этом устройстве</item>
+        <item quantity="other">Импортировано всё, кроме выбора патчей для %s источника, не добавленного на этом устройстве</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s источник установлен</item>
-        <item quantity="few">%s источников установлено</item>
+        <item quantity="few">Установлено %s источника</item>
         <item quantity="many">%s источников установлено</item>
         <item quantity="other">%s источников установлено</item>
     </plurals>
@@ -214,7 +235,7 @@
         <item quantity="one">%s приложение</item>
         <item quantity="few">%s приложения</item>
         <item quantity="many">%s приложений</item>
-        <item quantity="other">%s приложений</item>
+        <item quantity="other">%s приложения</item>
     </plurals>
     <plurals name="expert_mode_selected_count">
         <item quantity="one">%s выбран</item>
@@ -223,10 +244,10 @@
         <item quantity="other">%s выбрано</item>
     </plurals>
     <plurals name="expert_mode_copy_from_bundle_done">
-        <item quantity="one">Скопирован %s патч из выбранного набора</item>
-        <item quantity="few">Скопировано %s патча из выбранного набора</item>
-        <item quantity="many">Скопировано %s патчей из выбранного набора</item>
-        <item quantity="other">Скопировано %s патчей из выбранного набора</item>
+        <item quantity="one">Скопирован %s патч из выбранного пакета</item>
+        <item quantity="few">Скопировано %s патча из выбранного пакета</item>
+        <item quantity="many">Скопировано %s патчей из выбранного пакета</item>
+        <item quantity="other">Скопировано %s патча из выбранного пакета</item>
     </plurals>
     <plurals name="core_count">
         <item quantity="one">%s ядро</item>

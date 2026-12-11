@@ -20,8 +20,12 @@ import app.morphe.patcher.patch.SupportedAbi
 import app.morphe.patcher.patch.compareVersions
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.shareIn
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 
 /**
  * An [AppTarget] annotated with the bundle it originates from.
@@ -128,12 +132,18 @@ fun List<BundledAppTarget>.installable(): List<BundledAppTarget> =
 fun List<BundledAppTarget>.recommended(): AppTarget? = recommendedEntry()?.target
 
 /**
- * The version an install patched from [patchedFrom] is measured against: what those sources
- * support, since a rebuild goes back to them. Once none of them names a version anymore, every
- * source counts, as a rebuild would then be patched from the others.
+ * The versions an install of [build] patched from [patchedFrom] is measured against: what those
+ * sources support for that build, since a rebuild goes back to them. Once none of them names a
+ * version anymore, every source counts, as a rebuild would then be patched from the others.
  */
-fun List<BundledAppTarget>.supportedFor(patchedFrom: Set<Int>): AppTarget? =
-    filter { it.bundleUid in patchedFrom }.ifEmpty { this }.recommended()
+fun List<BundledAppTarget>.targetsFor(build: FormFactor?, patchedFrom: Set<Int>): List<BundledAppTarget> {
+    val targets = forBuild(build)
+    return targets.filter { it.bundleUid in patchedFrom }.ifEmpty { targets }
+}
+
+/** The version [targetsFor] suggests, which an install falls behind once the sources move on. */
+fun List<BundledAppTarget>.supportedFor(build: FormFactor?, patchedFrom: Set<Int>): AppTarget? =
+    targetsFor(build, patchedFrom).recommended()
 
 /**
  * The targets an APK built for [formFactor] is measured against, kept the way patches are narrowed
@@ -198,25 +208,24 @@ class AppVersionCatalog(
     scope: AppCoroutineScope
 ) {
     /**
-     * Every version each package can be patched at, grouped by source, newest first. This is the
-     * full set, which is what an APK already on the device has to be judged against; [offered]
-     * narrows it to what a picker should put in front of the user.
+     * [compatibleVersions] as it stands, null until the sources are read, see
+     * [PatchBundleRepository.snapshot]. For a reader that needs it at hand, which can tell from
+     * the same value whether there is anything to read yet.
      *
      * Walks every version of every patch, so it is built once in the background and shared by
      * all readers instead of being rebuilt by each of them, on whatever thread collects it.
      */
-    val compatibleVersions: Flow<Map<String, List<BundledAppTarget>>> = combine(
-        patchBundleRepository.bundleInfoFlow,
-        patchBundleRepository.sources,
+    val loadedVersions: StateFlow<Map<String, List<BundledAppTarget>>?> = combine(
+        patchBundleRepository.snapshot,
         prefs.bundleExperimentalVersionsEnabled.flow,
         sourceMuteRepository.mutedSources
-    ) { bundleInfo, sources, experimentalEnabledUids, mutedSources ->
-        val enabledSources = sources.filter { it.enabled }
+    ) { snapshot, experimentalEnabledUids, mutedSources ->
+        snapshot ?: return@combine null
         extract(
-            bundleInfo = bundleInfo,
-            bundleNames = enabledSources.associate { it.uid to it.displayTitle },
+            bundleInfo = snapshot.enabledInfo,
+            bundleNames = snapshot.enabledSources.associate { it.uid to it.displayTitle },
             // The order the user arranged the sources in, which the source list keeps
-            sourceOrder = enabledSources.withIndex().associate { (index, source) -> source.uid to index },
+            sourceOrder = snapshot.enabledSources.withIndex().associate { (index, source) -> source.uid to index },
             experimentalEnabledUids = experimentalEnabledUids
         ).mapValues { (packageName, targets) ->
             // Or the picker suggests a download none of the sources left standing can patch
@@ -226,7 +235,20 @@ class AppVersionCatalog(
             // Unlike the source list this drops the last one: extract promises that a listed
             // package has a version to offer, and one with none left is a state readers handle
             .filterValues { it.isNotEmpty() }
-    }.shareIn(scope, SharingStarted.Eagerly, replay = 1)
+    }.stateIn(scope, SharingStarted.Eagerly, null)
+
+    /**
+     * Every version each package can be patched at, grouped by source, newest first. This is the
+     * full set, which is what an APK already on the device has to be judged against; [offered]
+     * narrows it to what a picker should put in front of the user.
+     *
+     * Empty while the sources are being read. A reader that acts on it once rather than
+     * following it asks [loadedCompatibleVersions] instead.
+     */
+    val compatibleVersions: Flow<Map<String, List<BundledAppTarget>>> = loadedVersions.map { it.orEmpty() }
+
+    /** [compatibleVersions] once the sources have been read. */
+    suspend fun loadedCompatibleVersions() = loadedVersions.filterNotNull().first()
 
     private fun extract(
         bundleInfo: Map<Int, PatchBundleInfo>,

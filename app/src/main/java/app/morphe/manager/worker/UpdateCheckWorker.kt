@@ -15,7 +15,6 @@ import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.notification.UpdateNotifications
 import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.util.normalizeVersion
-import kotlinx.coroutines.flow.first
 import java.util.concurrent.TimeUnit
 
 /**
@@ -77,9 +76,6 @@ class UpdateCheckWorker(
      * local vs. remote versions without applying the update.
      */
     private suspend fun checkForBundleUpdate() {
-        val sources = patchBundleRepository.sources.first()
-        if (sources.isEmpty()) return
-
         val update = patchBundleRepository.checkForBundleUpdatesQuiet()
 
         if (update != null) {

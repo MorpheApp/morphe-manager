@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Igama (Z–A)</string>
     <string name="home_app_filter_all">Zonke</string>
     <string name="home_app_filter_not_patched">Azikagobishwe</string>
+    <string name="home_app_filter_installed_not_patched">Kufakwe, akukalungiswa</string>
     <string name="home_app_filter_clones">Ama-Clones</string>
     <string name="home_app_grouping_none">Akukho</string>
     <string name="home_app_sort_manual_hint">Cindezela isikhathi eside i-app, bese uchofoza inkinobho yokuhlela kabusha</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Azikho izinhlelo ezitholakalayo</string>
     <string name="home_no_apps_subtitle">Yengeda umthombo we-patch noma uvule lowo okhona ku-%s</string>
     <string name="home_no_apps_search_subtitle">Azikho izinhlelo ezifanayo ne \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Kushiywa emithonjeni yakho</string>
     <string name="home_all_apps_hidden_title">Zonke izinhlelo zifihliwe</string>
     <string name="home_all_apps_hidden_subtitle">Uzifihle zonke izinhlelo esikrinini sasekhaya</string>
     <string name="home_no_apps_filter_title">Azikho izinhlelo ezihambisana nale filter</string>
@@ -662,6 +665,7 @@ Ukuze uthole imiphumela engcono kakhulu, lolu hlelo luhlanganisa ukulungisa i-&l
     <string name="patcher_logs_lost">Okuphumayo kwelogi akugcinwa lapho uhlanzwa uhlaziya uhlelo</string>
     <string name="patcher_long_step_warning">Leli nyathelo lingathatha isikhathi. Sicela ulinde…</string>
     <string name="patcher_installing_subtitle">Sekulungele cishe! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Kulindele mfaki ohlelo</string>
     <string name="patcher_success_title">Konke sekuphelile! 🎉</string>
     <string name="patcher_success_subtitle">I-app yakho isilungisiwe futhi isifakwe!</string>
     <string name="patcher_mounted_subtitle">I-app yakho isipatshwe futhi isifakwe!</string>
@@ -669,6 +673,9 @@ Ukuze uthole imiphumela engcono kakhulu, lolu hlelo luhlanganisa ukulungisa i-&l
     <string name="patcher_failed_title">Hhayi bo! Kukhona okungahambanga kahle</string>
     <string name="patcher_failed_dialog_title">Ukupatcher kwephuleke</string>
     <string name="patcher_error_details">Imininingwane yephutha</string>
+    <string name="patcher_report_title">Umbiko wokulungisa</string>
+    <string name="patcher_report_warnings">Izixwayiso</string>
+    <string name="patcher_report_no_warnings">Azikho izixwayiso</string>
     <string name="patcher_change_patches">Shintsha ama-patches</string>
     <string name="patcher_unknown_error">Kwenzeke iphutha elingaziwa</string>
     <string name="patcher_split_step_extracting">Kukhiphelwa ama-split APKs</string>
@@ -773,7 +780,6 @@ Ukususa kuzosula uphakade yonke idatha yohlelo"</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Kufakwa ama-patches</string>
     <string name="failed_to_execute_patch">Kuhleleke ukufakwa kuka %s</string>
-    <string name="patched_app_save_failed_toast">Kuhleleke ukulonda i-app e-patched</string>
     <string name="plugin_activity_dialog_body">Kudingeka ukuhlanganyela komsebenzisi ukuze kuqhubekwe nalolu plugin</string>
     <string name="patcher_process_killed_message">Uhlelo lusimise i-patcher ngaphambi kokuba iqedele, imvamisa ukuze kukhululwe inkumbulo. Vala ezinye izinhlelo uzame futhi</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1003,23 +1009,27 @@ Ama-patch awathintikile: vumela ama-patch angaphambi kokukhishwa kuthumele wonke
     <string name="settings_advanced_expert_mode_dialog_message">Imodi yengcweti inikeza ukulawula okuningi ngokuthi izipathi zinikezwa kanjani, kodwa ukulungisa kabi izilungiselelo emodini yengcweti kungaholela ekutheni uhlelo lokusebenza lungasebenzi</string>
     <string name="settings_advanced_strip_unused_libs">Hlobisa ukuze kuhambisane ne-architecture yedivayisi</string>
     <string name="settings_advanced_strip_unused_libs_description">Isusa ama-native libraries angasetshenziswa nama-APK splits kuma-apps avelewe kanye nama-originals agcinwe</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Ama-Access tokens</string>
     <string name="settings_advanced_github_pat_summary">Kuvula imithombo ye-pull request kanye nama-repository ayimfihli</string>
     <string name="settings_advanced_github_pat_description">Kwemithombo ye-pull request, ama-repository ayimfihli, kanye nomkhawulo we-GitHub ophakeme</string>
+    <string name="settings_advanced_gitlab_pat_description">Kwamathambo ezimithombo eziku-private GitLab repositories</string>
     <string name="settings_advanced_github_pat_configured">I-Token isilungiswe</string>
-    <string name="settings_advanced_github_pat_create">Dala i-token ku-GitHub</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">Ivula i-GitHub kanti i-scope u-%s isele ikhethwe</string>
-    <string name="settings_advanced_github_pat_checking">Kuhlolwa ku-GitHub…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">Ungene ku-GitHub njenge-%s</string>
-    <string name="settings_advanced_github_pat_rejected">I-GitHub yiyenqabe le token. Kungenzeka ukuthi iphelelwe yisikhathi noma ihoxisiwe</string>
-    <string name="settings_advanced_github_pat_unreachable">Akukwazanga ukufinyelela ku-GitHub ukuze kuhlolwe le token</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">Dala i-token ku %s</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">Ivula i-%1$s kanti i-%2$s scope isikhethwe sengathi</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">Kuhlolwa nge-%s…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">Ungene ku-%1$s njenge-%2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">I-%s yiyenqabe le token. Kungenzeka ukuthi iphelelwe yisikhathi noma ihoxisiwe</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">Kukwazi ukufinyelela ku-%s ukuze kuhlolwe lolu token</string>
     <string name="settings_advanced_github_pat_export_include_label">Faka ekuthumeleni izilungiselelo</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Yenge le PAT kuzilungiselelo zeMorphe ezithunyelwe</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">Ungayabelani i-PAT yakho. Uma uyifaka ekukhipheni izilungiselelo, gcina lolo fayela lube yimfihlo ngoba lunethokeni</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Yengeza ama-token akho kuzilungiselelo ze-Morphe ezithunyelwe ngaphandle</string>
+    <string name="settings_advanced_access_token_export_warning">Ungabelani ama-token akho. Uma uwafaka ekuthunyelweni kwezilungiselelo, gcina lelo fayila lifihleleka ngoba aqhamuka khona</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Izinketho ze-patch</string>
     <string name="settings_advanced_patch_options_restart_message">ukuze kuthathe umthelela</string>
@@ -1101,7 +1111,7 @@ Ubukhulu bemiyalo yemifanekiso kumele kube kanje:
     <string name="settings_installation">Ukufaka</string>
     <string name="installer_title">Khetha installer</string>
     <string name="installer_internal_description">Isebenzisa i-Android package installer</string>
-    <string name="installer_play_store_description">Usebenzisa isifaka sesistimu futhi ibeke i-Google Play Store njengomthombo wokufaka</string>
+    <string name="installer_play_store_description">Use isenzi sayisithomu sesistimu futhi icele ukuthi ibeke i-Google Play Store njengomthombo wokufaka</string>
     <string name="installer_root_description">Kufakwa ngendlela ethule ngokusebenzisa i-root</string>
     <string name="installer_root_play_store_description">Ifaka ngokuthula ngokusebenzisa i-root futhi ibeke i-Google Play Store njengomthombo wokufaka</string>
     <string name="installer_shizuku_description">Ifaka ngokuthula usebenzisa i-Shizuku noma i-Sui</string>
@@ -1127,6 +1137,7 @@ Ubukhulu bemiyalo yemifanekiso kumele kube kanje:
     <string name="installer_hint_conflict_permissions_unremovable">Lezi zinhlelo zabelana ngemvume nale nhlelo futhi zisayiniwe ngendlela ehlukile: %s. Ezletshe ngeke zisuswe lapha, ngakho lungisa le nhlelo ngaphansi kwegama lephakheji layo</string>
     <string name="installer_confirm_notification_title">Qinisekisa ukufakwa</string>
     <string name="installer_confirm_notification_text">Thinta ukuqedela ukufaka i-app elungisiwe</string>
+    <string name="installer_reopen">Vula umfaki</string>
     <string name="installer_external_launched">Kuvulwa u-%s…</string>
     <string name="installer_external_timeout">u-%s akazange aqinisekise ukufakwa. Hlola ohlelo lokusebenza olunye bese uzama futhi</string>
     <string name="installer_external_success">u-%s ubike ukuthi ukufakwa kuphumelele</string>
@@ -1407,6 +1418,10 @@ Imininingwane: %2$s"</string>
     <string name="contributors_all_time">Sonke isikhathi</string>
     <string name="contributors_6_months">Izinyanga ezingu-6</string>
     <string name="contributors_3_months">Izinyanga ezingu-3</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">Iphrofayili ye-GitHub</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Sesha ama-commits abo ku-GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Abasekela</string>
     <string name="supporters_description">Abaxhasi ku-Open Collective</string>
@@ -1619,9 +1634,7 @@ Imininingwane: %2$s"</string>
     <string name="update_download_missing">I-update edawunilwe ayisatholakala. Idayunile futhi</string>
     <string name="failed_to_check_updates">Kuhlulekile ukuhlola ukuvuselelwa: %s</string>
     <string name="failed_to_download_update">Kuhlulekile ukudownloada ukuvuselelwa: %s</string>
-    <string name="download_confirmation_metered">"Njengamanje usekuxhumekile ngendlela ekhokhelwayo, kanti izindleko zedatha zisengaba khona kusukela kumhlinzeki wakho wensevisi.
-
-Usafuna ukuqhubeka?"</string>
+    <string name="download_confirmation_metered">Njengamanje usekxhumekile kunxnumelo enezici zokulinganisa, futhi kungase kube nezindleko zedatha ezikhokhwa kumhlinzeki wakho wenkonzo</string>
     <string name="download_update_confirmation">Download ukuvuselelwa?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

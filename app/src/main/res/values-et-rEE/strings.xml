@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Nimi (Z–A)</string>
     <string name="home_app_filter_all">Kõik</string>
     <string name="home_app_filter_not_patched">Paikamata</string>
+    <string name="home_app_filter_installed_not_patched">Installitud, mitte parandatud</string>
     <string name="home_app_filter_clones">Kloonid</string>
     <string name="home_app_grouping_none">Puudub</string>
     <string name="home_app_sort_manual_hint">Vajutage pikalt rakendust ja seejärel puudutage ümberjärjestamise nuppu</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Rakendusi pole saadaval</string>
     <string name="home_no_apps_subtitle">Lisa paigaallikas või aktiveeri olemasolev jaotises %s</string>
     <string name="home_no_apps_search_subtitle">Rakendusi, mis vastavad otsingule \"%s\", ei leitud</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Teie allikatest välja jäetud</string>
     <string name="home_all_apps_hidden_title">Kõik rakendused on peidetud</string>
     <string name="home_all_apps_hidden_subtitle">Oled peitnud kõik rakendused avalehelt</string>
     <string name="home_no_apps_filter_title">Selle filtriga ei ühti ükski rakendus</string>
@@ -662,6 +665,7 @@ Parimate tulemuste saamiseks soovitab see rakendus kasutada &lt;b&gt;täielikku 
     <string name="patcher_logs_lost">Logisõnumid ei säili rakenduse taaskäivitamisel</string>
     <string name="patcher_long_step_warning">See samm võib võtta aega. Palun oota…</string>
     <string name="patcher_installing_subtitle">Peaaegu valmis! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Ootatakse süsteemi installija</string>
     <string name="patcher_success_title">Kõik valmis! 🎉</string>
     <string name="patcher_success_subtitle">Rakendus on paigatud ja installitud!</string>
     <string name="patcher_mounted_subtitle">Rakendus on paigatud ja haagitud!</string>
@@ -669,6 +673,9 @@ Parimate tulemuste saamiseks soovitab see rakendus kasutada &lt;b&gt;täielikku 
     <string name="patcher_failed_title">Ups! Midagi läks valesti</string>
     <string name="patcher_failed_dialog_title">Paikamine nurjus</string>
     <string name="patcher_error_details">Vea üksikasjad</string>
+    <string name="patcher_report_title">Paikamise aru</string>
+    <string name="patcher_report_warnings">Hoiatused</string>
+    <string name="patcher_report_no_warnings">Hoiatusi pole</string>
     <string name="patcher_change_patches">Muuda paiku</string>
     <string name="patcher_unknown_error">Tekkis tundmatu viga</string>
     <string name="patcher_split_step_extracting">Split APK-de väljavõtmine</string>
@@ -773,7 +780,6 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Rakendatakse paiku</string>
     <string name="failed_to_execute_patch">%s rakendamine ebaõnnestus</string>
-    <string name="patched_app_save_failed_toast">Paiatud rakenduse salvestamine ebaõnnestus</string>
     <string name="plugin_activity_dialog_body">Selle lisamooduliga jätkamiseks on vaja kasutaja sekkumist</string>
     <string name="patcher_process_killed_message">Süsteem katkestas paikamise enne lõppemist, tavaliselt mälu vabastamiseks. Sulge teised rakendused ja proovi uuesti</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1003,23 +1009,27 @@ Paiku see ei mõjuta: luba paikade eelversioonid iga allika jaoks paikade allika
     <string name="settings_advanced_expert_mode_dialog_message">Eksperdirežiim annab suurema kontrolli selle üle, kuidas patche rakendatakse, kuid valesti seadistatud sätted eksperdirežiimis võivad rakenduse toimimatuks muuta</string>
     <string name="settings_advanced_strip_unused_libs">Optimeeri seadme arhitektuuri jaoks</string>
     <string name="settings_advanced_strip_unused_libs_description">Eemaldab kasutamata kohalikud raamatukogud ja APK-jagused paigutatud rakendustest ning salvestatud alkuprogrammidest</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Juurdepääsu tokeenid</string>
     <string name="settings_advanced_github_pat_summary">Avab pull requesti allikad ja privaatsed hoidlad</string>
     <string name="settings_advanced_github_pat_description">Pull requesti allikate, privaatsete hoidlate ja kõrgema GitHubi limiidi jaoks</string>
+    <string name="settings_advanced_gitlab_pat_description">Privaatsetes GitLabi hoidlates allikate jaoks</string>
     <string name="settings_advanced_github_pat_configured">Token on konfigureeritud</string>
-    <string name="settings_advanced_github_pat_create">Loo token GitHubis</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">Avab GitHubi, kus on %s ulatus juba valitud</string>
-    <string name="settings_advanced_github_pat_checking">Kontrollitakse GitHubist…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">Sisselogitud GitHubi kontole %s</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub keeldus sellest tokenist. See võib olla aegunud või tühistatud</string>
-    <string name="settings_advanced_github_pat_unreachable">GitHubiga ei õnnestunud ühendust saada, et tokenit kontrollida</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">Looge token %s platvormil</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">Avab %1$s, kus on juba valitud ulatuse %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">Kontrollitakse %s abil…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">Sisselogitud %1$s kasutajana %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s keeldus sellest tokenist. See võib olla aegunud või tühistatud</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">Ei õnnestunud ühendust saada %s-ga, et tokenit kontrollida</string>
     <string name="settings_advanced_github_pat_export_include_label">Lisa seadete ekspordile</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Lisab selle PAT-i eksporteeritud Morphe seadetesse</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">Ära jaga oma PAT-i. Kui lisad selle seadete ekspordile, hoia fail privaatsena, kuna see sisaldab tokenit</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Lisab teie tokenid eksporditud Morphe seadetesse</string>
+    <string name="settings_advanced_access_token_export_warning">Ärge jagage oma tokeneid. Kui lisate need seadete ekspordisse, hoidke fail privaatse, kuna see sisaldab neid</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Paikamisvalikud</string>
     <string name="settings_advanced_patch_options_restart_message">Paikamisvalikuid muutes tuleb rakendus uuesti paigata, et muudatused jõustuksid</string>
@@ -1101,7 +1111,7 @@ Piltide mõõtmed peavad olema järgmised:
     <string name="settings_installation">Installimine</string>
     <string name="installer_title">Vali installija</string>
     <string name="installer_internal_description">Kasutab Androidi paketiinstallijat</string>
-    <string name="installer_play_store_description">Kasutab süsteemi installijat ja määrab Google Play Store\'i installiallikaks</string>
+    <string name="installer_play_store_description">Kasutab süsteemi installijat ja palub sellel määrata Google Play Store installiallikaks</string>
     <string name="installer_root_description">Installitakse vaikselt root-õigustega</string>
     <string name="installer_root_play_store_description">Installib hääletult root-õigustega ja määrab Google Play Store\'i installiallikaks</string>
     <string name="installer_shizuku_description">Installib hääletult Shizukut või Sui abil</string>
@@ -1127,6 +1137,7 @@ Piltide mõõtmed peavad olema järgmised:
     <string name="installer_hint_conflict_permissions_unremovable">Need rakendused jagavad selle rakendusega õigusi ja on allkirjastatud erinevalt: %s. Mõneid ei saa siit uninstallida, seega paigandage see rakendus omaenda paketi nime alla</string>
     <string name="installer_confirm_notification_title">Kinnita installimine</string>
     <string name="installer_confirm_notification_text">Puuduta, et lõpetada paigatud rakenduse installimine</string>
+    <string name="installer_reopen">Ava installija</string>
     <string name="installer_external_launched">Avatakse %s…</string>
     <string name="installer_external_timeout">%s ei kinnitanud installimisti. Kontrolli teist rakendust ja proovi uuesti</string>
     <string name="installer_external_success">%s teatas edukast installimisest</string>
@@ -1407,6 +1418,10 @@ Piltide mõõtmed peavad olema järgmised:
     <string name="contributors_all_time">Kõigi aegade</string>
     <string name="contributors_6_months">6 kuud</string>
     <string name="contributors_3_months">3 kuud</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">GitHubi profiil</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Otsi nende commitid GitHubist</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Toetajad</string>
     <string name="supporters_description">Toetajad Open Collectives</string>
@@ -1619,9 +1634,7 @@ Piltide mõõtmed peavad olema järgmised:
     <string name="update_download_missing">Allalaaditud uuendus ei ole enam saadaval. Laadi see uuesti alla</string>
     <string name="failed_to_check_updates">Uuenduste kontrollimine nurjus: %s</string>
     <string name="failed_to_download_update">Uuenduse allalaadimine nurjus: %s</string>
-    <string name="download_confirmation_metered">"Kasutad praegu mahupõhist internetiühendust ja teenusepakkuja võib rakendada andmesidetasusid.
-
-Kas soovid siiski jätkata?"</string>
+    <string name="download_confirmation_metered">Kasutad praegu mahupõhist internetiühendust ja teenusepakkuja võib rakendada andmesidetasusid</string>
     <string name="download_update_confirmation">Kas laadida uuendus alla?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

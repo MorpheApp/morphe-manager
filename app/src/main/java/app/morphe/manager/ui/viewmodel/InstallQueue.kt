@@ -81,10 +81,11 @@ class InstallQueue internal constructor(
     var activeMounts by mutableStateOf(false)
         private set
 
-    // Whether the current item put an installer dialog on screen. Ready on its own does not
-    // mean the user backed out of one, because install() only reaches Installing from a
-    // coroutine, leaving a just-started item in the same state as a dismissed one
-    private var awaitedInstallerDialog = false
+    // Whether the current item put an installer dialog on screen or began installing, either of
+    // which the user can back out of. Ready on its own does not mean the user backed out, because
+    // install() only reaches Installing from a coroutine, leaving a just-started item in the same
+    // state as a dismissed one
+    private var awaitedUser = false
     private var completed = 0
     // Counted apart from the installs, so the summary does not call a mount one
     private var mounted = 0
@@ -93,6 +94,15 @@ class InstallQueue internal constructor(
     /** Whether the installer has a dialog of its own up, which the overlay makes way for. */
     val installerDialogShowing: Boolean
         get() = installer.installerUnavailableDialog != null || installer.showInstallerSelectionDialog
+
+    /**
+     * Whether the overlay standing for the queue is up. Up for the whole queue, also while the next
+     * item starts and is not Installing yet, so it does not dip between apps. Only the installer's
+     * own dialogs take its place.
+     */
+    val overlayShowing: Boolean
+        get() = active != null &&
+                (installer.installState is InstallViewModel.InstallState.Installing || !installerDialogShowing)
 
     init {
         scope.launch {
@@ -120,7 +130,7 @@ class InstallQueue internal constructor(
         this.completedPluralRes = completedPluralRes
         this.onDrained = onDrained
         active = null
-        awaitedInstallerDialog = false
+        awaitedUser = false
         completed = 0
         mounted = 0
         skipped = 0
@@ -132,7 +142,7 @@ class InstallQueue internal constructor(
         val next = queue.firstOrNull()
         if (next == null) {
             active = null
-            awaitedInstallerDialog = false
+            awaitedUser = false
             app.batchActionSummary(completedPluralRes, completed, skipped, mounted)
                 ?.let { messages.show(it) }
             onDrained(completed + mounted)
@@ -151,7 +161,7 @@ class InstallQueue internal constructor(
         }
 
         active = next
-        awaitedInstallerDialog = false
+        awaitedUser = false
         val installedApp = next.installedApp
         val mountPackageName = when {
             next.builtForMount -> next.originalPackageName
@@ -178,12 +188,14 @@ class InstallQueue internal constructor(
     private fun onInstallerChanged() {
         val current = active ?: return
 
-        if (installerDialogShowing) awaitedInstallerDialog = true
+        if (installerDialogShowing || installer.installState is InstallViewModel.InstallState.Installing) {
+            awaitedUser = true
+        }
 
         when (val state = installer.installState) {
             is InstallViewModel.InstallState.Ready -> {
-                // The dialog this item raised is gone and nothing began, so it was dismissed
-                if (awaitedInstallerDialog && !installerDialogShowing) {
+                // What this item raised is gone without a result, so the user backed out of it
+                if (awaitedUser && !installerDialogShowing) {
                     skipped++
                     current.onFailed(null)
                     finishActive(reset = false)

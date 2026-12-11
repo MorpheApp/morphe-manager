@@ -12,6 +12,7 @@ import app.morphe.manager.domain.repository.PatchOptionsRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.otherBuildPatchesByUid
+import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.util.Options
@@ -76,6 +77,44 @@ internal fun mergeNewlyAdded(
 }.filterValues { it.isNotEmpty() }
 
 /**
+ * What the sources changed since a selection was saved, per source.
+ *
+ * @param added Patches the sources took on, including the ones left out by their own default.
+ * @param removed Saved patches the sources stopped carrying, which a run leaves out. They stay
+ *   saved, so each one counts on the first read only.
+ */
+data class PatchChanges(
+    val added: Map<Int, Set<String>> = emptyMap(),
+    val removed: Map<Int, Set<String>> = emptyMap()
+)
+
+/**
+ * How [bundles] differ from what they carried when [saved] was written, with [validated] being
+ * [saved] without the patches they no longer carry.
+ *
+ * [known] is the seen-patch snapshot of a source, see [newlyAddedDefaults]. It is what tells a
+ * genuinely new patch from one the user deselected, and a patch dropped since from one that was
+ * already gone when the selection was last written. With no snapshot nothing reads as new, while
+ * every saved patch the source lacks reads as dropped.
+ */
+internal fun patchChangesSince(
+    bundles: List<PatchBundleInfo.Scoped>,
+    saved: PatchSelection,
+    validated: PatchSelection,
+    known: (bundleUid: Int) -> Set<String>?
+): PatchChanges = PatchChanges(
+    added = bundles.mapNotNull { bundle ->
+        val seen = known(bundle.uid) ?: return@mapNotNull null
+        val new = bundle.patches.mapTo(mutableSetOf()) { it.name } - seen
+        new.takeIf { it.isNotEmpty() }?.let { bundle.uid to it }
+    }.toMap(),
+    removed = saved.mapValues { (bundleUid, names) ->
+        val missing = names - validated[bundleUid].orEmpty()
+        known(bundleUid)?.let(missing::intersect) ?: missing
+    }.filterValues { it.isNotEmpty() }
+)
+
+/**
  * Per source, the patches a run saves nothing over: those of another build of the app, and those
  * [saved] names that the source does not carry right now. A patch a prerelease added, or one a
  * release left out, then finds what the user chose for it once the source carries it again.
@@ -128,15 +167,11 @@ class SavedPatchConfiguration(
     /**
      * A saved selection, see [selection].
      *
-     * @param removedCount Patches it names that the sources stopped carrying since it was saved,
-     *   which are left out. They stay saved, so each one is counted on the first read only.
-     * @param newPatches Per source, the patches added since the selection was saved, including
-     *   the ones left out by their own default.
+     * @param changes What the sources changed since it was saved.
      */
     class Selection(
         val patches: PatchSelection,
-        val removedCount: Int,
-        val newPatches: Map<Int, Set<String>>
+        val changes: PatchChanges
     )
 
     /**
@@ -159,41 +194,57 @@ class SavedPatchConfiguration(
         installerType: InstallerType,
         apkArchitecture: ApkArchitecture
     ): Selection? {
-        val saved = saved(configurationKey, bundles).takeIf { it.isNotEmpty() } ?: return null
-        val validated = validatePatchSelection(saved, bundles.patchesByName())
-
-        // The seen-patch snapshot is what tells a genuinely new patch from one the user deselected
-        val seenByBundle = withContext(Dispatchers.IO) {
-            bundles.associate { it.uid to selectionRepository.getSeenPatches(configurationKey, it.uid) }
-        }
-
-        // A snapshot taken while the source still carried a patch is what makes it newly missing
-        val missing = saved.mapValues { (bundleUid, names) -> names - validated[bundleUid].orEmpty() }
-            .filterValues { it.isNotEmpty() }
-        val newlyMissing = missing.mapValues { (bundleUid, names) ->
-            seenByBundle[bundleUid]?.let(names::intersect) ?: names
-        }
-        if (missing.isNotEmpty()) {
-            Log.i(LOG_TAG, "Saved selection of $configurationKey names patches its sources lack: $missing")
-        }
-        val newPatches = bundles.mapNotNull { bundle ->
-            val seen = seenByBundle[bundle.uid] ?: return@mapNotNull null
-            val new = bundle.patches.mapTo(mutableSetOf()) { it.name } - seen
-            new.takeIf { it.isNotEmpty() }?.let { bundle.uid to it }
-        }.toMap()
+        val read = read(configurationKey, bundles) ?: return null
 
         return Selection(
             // Runs after validation, so patches the sources dropped never sneak back in
             patches = mergeNewlyAdded(
                 bundles = bundles,
-                validated = validated,
-                known = seenByBundle::get,
+                validated = read.validated,
+                known = read.seen::get,
                 installerType = installerType,
                 apkArchitecture = apkArchitecture
             ),
-            removedCount = newlyMissing.values.sumOf { it.size },
-            newPatches = newPatches
+            changes = read.changes(bundles)
         )
+    }
+
+    /**
+     * [validSelection] together with what [bundles] changed since it was saved, the patches added
+     * to them left as they are. Null when nothing was saved for them.
+     */
+    suspend fun savedSelection(configurationKey: String, bundles: List<PatchBundleInfo.Scoped>): Selection? =
+        read(configurationKey, bundles)?.let { Selection(it.validated, it.changes(bundles)) }
+
+    /**
+     * What [bundles] changed since the selection under [configurationKey] was saved. Nothing when
+     * nothing was saved for them, so a first run tells no patch apart as new.
+     */
+    suspend fun changes(configurationKey: String, bundles: List<PatchBundleInfo.Scoped>): PatchChanges =
+        read(configurationKey, bundles)?.changes(bundles) ?: PatchChanges()
+
+    /** What is saved for a set of sources: the selection, what of it they still carry, and their snapshots. */
+    private class Read(
+        val saved: PatchSelection,
+        val validated: PatchSelection,
+        val seen: Map<Int, Set<String>?>
+    ) {
+        fun changes(bundles: List<PatchBundleInfo.Scoped>) = patchChangesSince(bundles, saved, validated, seen::get)
+    }
+
+    /** Null when nothing is saved for [bundles], which leaves their snapshots unread. */
+    private suspend fun read(configurationKey: String, bundles: List<PatchBundleInfo.Scoped>): Read? {
+        val saved = saved(configurationKey, bundles).takeIf { it.isNotEmpty() } ?: return null
+        val validated = validatePatchSelection(saved, bundles.patchesByName())
+        if (validated != saved) {
+            val missing = saved.mapValues { (bundleUid, names) -> names - validated[bundleUid].orEmpty() }
+                .filterValues { it.isNotEmpty() }
+            Log.i(LOG_TAG, "Saved selection of $configurationKey names patches its sources lack: $missing")
+        }
+        val seen = withContext(Dispatchers.IO) {
+            bundles.associate { it.uid to selectionRepository.getSeenPatches(configurationKey, it.uid) }
+        }
+        return Read(saved, validated, seen)
     }
 
     /**
@@ -258,7 +309,4 @@ class SavedPatchConfiguration(
             .mapValues { (bundleUid, names) -> names - byUid.getValue(bundleUid).otherBuildPatches }
             .filterValues { it.isNotEmpty() }
     }
-
-    private fun List<PatchBundleInfo.Scoped>.patchesByName() =
-        associate { it.uid to it.patches.associateBy { patch -> patch.name } }
 }

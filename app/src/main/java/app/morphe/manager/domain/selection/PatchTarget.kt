@@ -6,6 +6,7 @@
 package app.morphe.manager.domain.selection
 
 import app.morphe.manager.patcher.patch.PatchBundleInfo
+import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.patcher.patch.PatchLockState
 import app.morphe.manager.util.PatchSelection
@@ -42,7 +43,7 @@ data class PatchTarget(
             .applyAvailability(
                 installerType,
                 apkArchitecture,
-                bundles.associate { it.uid to it.patches.associateBy { patch -> patch.name } }
+                bundles.patchesByName()
             ) + heldBack
     }
 }

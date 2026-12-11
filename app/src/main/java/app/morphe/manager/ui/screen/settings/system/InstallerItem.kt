@@ -14,6 +14,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.installer.RootInstaller
@@ -25,12 +26,9 @@ import app.morphe.manager.ui.viewmodel.SettingsViewModel
 import app.morphe.manager.util.settingsPath
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 import org.koin.compose.koinInject
-import kotlin.time.Duration.Companion.seconds
 
 /** The installer patched apps go through, as a row of a settings group opening its page. */
 @Composable
@@ -39,54 +37,7 @@ fun InstallerItem(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val preferredToken = settingsViewModel.preferredInstallerToken()
-    val preferredEntry = rememberPolledInstallers(preferredToken) {
-        settingsViewModel.describeInstallerEntry(preferredToken)
-    }
-
-    InstallerSettingsItem(
-        title = stringResource(R.string.settings_installation),
-        entry = preferredEntry,
-        onClick = onClick,
-        modifier = modifier
-    )
-}
-
-/** The default installer, as the preference holding it reads now. */
-@Composable
-internal fun SettingsViewModel.preferredInstallerToken(): InstallerManager.Token {
-    val preference by prefs.installerPrimary.getAsState()
-    return remember(preference) { parseInstallerToken(preference) }
-}
-
-/**
- * Installer entries from [provider], one or a list, read again every so often so a change in
- * availability shows up. A read equal to the last one changes no state, so it recomposes nothing.
- */
-@Composable
-internal fun <T> rememberPolledInstallers(key: Any?, provider: () -> T): T {
-    val currentProvider by rememberUpdatedState(provider)
-    var value by remember(key) { mutableStateOf(provider()) }
-    LaunchedEffect(key) {
-        while (isActive) {
-            delay(1.5.seconds)
-            // Each read queries PackageManager for every installer, too slow to repeat on the main thread
-            value = withContext(Dispatchers.IO) { currentProvider() }
-        }
-    }
-    return value
-}
-
-/**
- * Installer settings item.
- */
-@Composable
-private fun InstallerSettingsItem(
-    title: String,
-    entry: InstallerManager.Entry,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
+    val entry by settingsViewModel.preferredInstallerEntry.collectAsStateWithLifecycle()
     val availabilityReasonText = entry.availability.reason?.let { stringResource(it) }
 
     // Build supporting text from description and availability reason
@@ -111,10 +62,17 @@ private fun InstallerSettingsItem(
                 ThemedIcon(icon = MaterialSymbols.Rounded.Android)
             }
         },
-        title = title,
+        title = stringResource(R.string.settings_installation),
         subtitle = supportingText.takeIf { it.isNotEmpty() },
         modifier = modifier
     )
+}
+
+/** The default installer, as the preference holding it reads now. */
+@Composable
+internal fun SettingsViewModel.preferredInstallerToken(): InstallerManager.Token {
+    val preference by prefs.installerPrimary.getAsState()
+    return remember(preference) { parseInstallerToken(preference) }
 }
 
 /**
@@ -144,7 +102,7 @@ internal fun InstallerChoice(
     selected: InstallerManager.Token,
     onSelect: (InstallerManager.Token) -> Unit,
     onOpenShizuku: (() -> Boolean)?,
-    shizukuStatusProvider: (() -> SessionInstaller.ShizukuStatus)?,
+    shizukuStatus: Flow<SessionInstaller.ShizukuStatus>?,
     onRequestShizukuPermission: (() -> Boolean)?
 ) {
     val shizukuPromptReasons = remember {
@@ -155,33 +113,26 @@ internal fun InstallerChoice(
     }
 
     val visibleOptions = remember(options) {
-        options.filterNot { it.token.isPlayStoreModeToken() }
+        options.filterNot { it.token.isPlayStoreVariant }
     }
-    val selectedToken = selected.baseInstallerToken()
-    val installAsPlayStore = selected.isPlayStoreModeToken()
+    val selectedToken = selected.withoutPlayStore
+    val installAsPlayStore = selected.isPlayStoreVariant
     var pendingPlayStoreSelection by remember { mutableStateOf<InstallerManager.Token?>(null) }
     val select: (InstallerManager.Token) -> Unit = { token ->
-        if (token.isPlayStoreModeToken() && !installAsPlayStore) {
+        if (token.isPlayStoreVariant && !installAsPlayStore) {
             pendingPlayStoreSelection = token
         } else {
             onSelect(token)
         }
     }
-    var inlineShizukuStatus by remember { mutableStateOf<SessionInstaller.ShizukuStatus?>(null) }
-
-    LaunchedEffect(selectedToken, shizukuStatusProvider) {
-        if (!selectedToken.isShizukuToken() || shizukuStatusProvider == null) {
-            inlineShizukuStatus = null
-            return@LaunchedEffect
-        }
-
-        while (isActive) {
-            inlineShizukuStatus = withContext(Dispatchers.IO) { shizukuStatusProvider() }
-            delay(1.5.seconds)
-        }
-    }
-
     var showShizukuStatus by remember { mutableStateOf(false) }
+
+    // Followed only while Shizuku is the installer picked, the one its card and dialog speak of,
+    // and null again once it is not
+    val watchesShizuku = selectedToken.usesShizuku || showShizukuStatus
+    val inlineShizukuStatus = remember(shizukuStatus, watchesShizuku) {
+        shizukuStatus?.takeIf { watchesShizuku } ?: flowOf(null)
+    }.collectAsStateWithLifecycle(initialValue = null).value
 
     // Localized strings for accessibility
     val selectedState = stringResource(R.string.state_selected)
@@ -192,7 +143,7 @@ internal fun InstallerChoice(
         visibleOptions.forEach { option ->
             val enabled = option.availability.available
             val isSelected = selectedToken == option.token
-            val isShizukuOption = option.token.isShizukuToken()
+            val isShizukuOption = option.token.usesShizuku
             val showShizukuAction = isShizukuOption &&
                     option.availability.reason in shizukuPromptReasons &&
                     onOpenShizuku != null
@@ -209,14 +160,14 @@ internal fun InstallerChoice(
             val shizukuFooterText = if (isSelected &&
                 isShizukuOption &&
                 inlineShizukuStatus != null &&
-                !inlineShizukuStatus!!.availability.available
+                !inlineShizukuStatus.availability.available
             ) {
-                inlineShizukuStatus!!.availability.reason?.let { stringResource(it) }
+                inlineShizukuStatus.availability.reason?.let { stringResource(it) }
                     ?: stringResource(R.string.installer_shizuku_status_issue)
             } else null
 
             val showStatusAction =
-                isSelected && isShizukuOption && shizukuStatusProvider != null
+                isSelected && isShizukuOption && shizukuStatus != null
             val openLabel = stringResource(R.string.installer_action_open_shizuku)
             val statusLabel = stringResource(R.string.installer_shizuku_status_action)
 
@@ -248,8 +199,9 @@ internal fun InstallerChoice(
         }
     }
 
-    val showPlayStoreToggle = selectedToken.supportsPlayStoreMode() &&
-            options.any { it.token == selectedToken.withPlayStoreMode(true) }
+    val showPlayStoreToggle = selectedToken.playStoreVariant.let { variant ->
+        variant != null && options.any { it.token == variant }
+    }
     FoldingVisibility(visible = showPlayStoreToggle) {
         SettingsGroup {
             SettingsSwitchItem(
@@ -278,9 +230,9 @@ internal fun InstallerChoice(
         )
     }
 
-    DialogHost(target = shizukuStatusProvider?.takeIf { showShizukuStatus }) { statusProvider ->
+    DialogHost(visible = showShizukuStatus) {
         ShizukuStatusDialog(
-            statusProvider = statusProvider,
+            status = inlineShizukuStatus,
             onOpenShizuku = onOpenShizuku,
             onRequestPermission = onRequestShizukuPermission,
             onDismiss = { showShizukuStatus = false }
@@ -298,24 +250,26 @@ fun DialogHostScope.InstallerSelectionDialog(
     onDismiss: () -> Unit,
     onConfirm: (InstallerManager.Token) -> Unit,
     onOpenShizuku: (() -> Boolean)?,
-    shizukuStatusProvider: (() -> SessionInstaller.ShizukuStatus)? = null,
+    shizukuStatus: Flow<SessionInstaller.ShizukuStatus>? = null,
     onRequestShizukuPermission: (() -> Boolean)? = null
 ) {
     var choice by remember(selected) { mutableStateOf(selected) }
 
     // Ensure valid selection when options change
     LaunchedEffect(options, selected) {
-        val visibleOptions = options.filterNot { it.token.isPlayStoreModeToken() }
+        // Not yet read, which says nothing about the installer picked
+        if (options.isEmpty()) return@LaunchedEffect
+        val visibleOptions = options.filterNot { it.token.isPlayStoreVariant }
         val tokens = visibleOptions.map { it.token }
-        if (choice.baseInstallerToken() !in tokens) {
+        if (choice.withoutPlayStore !in tokens) {
             choice = visibleOptions.firstOrNull { it.availability.available }?.token
                 ?: tokens.firstOrNull()
-                        ?: selected.baseInstallerToken()
+                        ?: selected.withoutPlayStore
         }
     }
 
     val confirmEnabled = (options.find { it.token == choice }
-        ?: options.find { it.token == choice.baseInstallerToken() })?.availability?.available != false
+        ?: options.find { it.token == choice.withoutPlayStore })?.availability?.available != false
 
     AppDialog(
         onDismissRequest = onDismiss,
@@ -339,51 +293,21 @@ fun DialogHostScope.InstallerSelectionDialog(
                 selected = choice,
                 onSelect = { choice = it },
                 onOpenShizuku = onOpenShizuku,
-                shizukuStatusProvider = shizukuStatusProvider,
+                shizukuStatus = shizukuStatus,
                 onRequestShizukuPermission = onRequestShizukuPermission
             )
         }
     }
 }
 
-private fun InstallerManager.Token.baseInstallerToken(): InstallerManager.Token = when (this) {
-    InstallerManager.Token.PlayStore -> InstallerManager.Token.Internal
-    InstallerManager.Token.RootPlayStore -> InstallerManager.Token.Root
-    InstallerManager.Token.ShizukuPlayStore -> InstallerManager.Token.Shizuku
-    else -> this
-}
+private fun InstallerManager.Token.withPlayStoreMode(enabled: Boolean): InstallerManager.Token =
+    if (enabled) playStoreVariant ?: this else this
 
-private fun InstallerManager.Token.isPlayStoreModeToken(): Boolean =
-    this == InstallerManager.Token.PlayStore ||
-            this == InstallerManager.Token.RootPlayStore ||
-            this == InstallerManager.Token.ShizukuPlayStore
-
-private fun InstallerManager.Token.supportsPlayStoreMode(): Boolean =
-    this == InstallerManager.Token.Internal ||
-            this == InstallerManager.Token.Root ||
-            this == InstallerManager.Token.Shizuku
-
-private fun InstallerManager.Token.withPlayStoreMode(enabled: Boolean): InstallerManager.Token = when {
-    this == InstallerManager.Token.Internal && enabled -> InstallerManager.Token.PlayStore
-    this == InstallerManager.Token.Root && enabled -> InstallerManager.Token.RootPlayStore
-    this == InstallerManager.Token.Shizuku && enabled -> InstallerManager.Token.ShizukuPlayStore
-    else -> this
-}
-
-internal fun InstallerManager.Token.isShizukuToken(): Boolean =
-    baseInstallerToken() == InstallerManager.Token.Shizuku
-
-/**
- * Whether root comes from a manager that may hide module mounts from an app, which hides the
- * patched APK from it too. Magisk never does, and a NoMount redirect is no mount to hide, so this
- * stays false there, and until it is known.
- */
+/** [RootInstaller.mayHideModuleMounts], false until it is known. */
 @Composable
 internal fun rememberModuleUnmountRisk(): Boolean {
     val rootInstaller: RootInstaller = koinInject()
-    val hasRisk by produceState(false) {
-        value = !rootInstaller.isMagisk() && !rootInstaller.isNoMountAvailable()
-    }
+    val hasRisk by produceState(false) { value = rootInstaller.mayHideModuleMounts() }
     return hasRisk
 }
 
@@ -401,23 +325,13 @@ private fun ModuleUnmountNotice() {
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun DialogHostScope.ShizukuStatusDialog(
-    statusProvider: () -> SessionInstaller.ShizukuStatus,
+    /** Null until first read. */
+    status: SessionInstaller.ShizukuStatus?,
     onOpenShizuku: (() -> Boolean)?,
     onRequestPermission: (() -> Boolean)?,
     onDismiss: () -> Unit
 ) {
-    var status by remember { mutableStateOf<SessionInstaller.ShizukuStatus?>(null) }
-
-    // Polled while open, so a permission granted or a service started in Shizuku shows up on its own
-    LaunchedEffect(statusProvider) {
-        while (isActive) {
-            status = withContext(Dispatchers.IO) { statusProvider() }
-            delay(1.seconds)
-        }
-    }
-
-    val current = status
-    val issueText = current?.availability?.reason?.let { stringResource(it) }
+    val issueText = status?.availability?.reason?.let { stringResource(it) }
 
     AppDialog(
         onDismissRequest = onDismiss,
@@ -425,10 +339,10 @@ private fun DialogHostScope.ShizukuStatusDialog(
         footer = {
             AppDialogActions(
                 actions = buildList {
-                    if (current != null &&
-                        current.installed &&
-                        current.running &&
-                        !current.permissionGranted &&
+                    if (status != null &&
+                        status.installed &&
+                        status.running &&
+                        !status.permissionGranted &&
                         onRequestPermission != null
                     ) {
                         add(
@@ -467,15 +381,15 @@ private fun DialogHostScope.ShizukuStatusDialog(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
         ) {
-            if (current != null) {
+            if (status != null) {
                 Notice(
-                    text = if (current.availability.available) {
+                    text = if (status.availability.available) {
                         stringResource(R.string.installer_shizuku_status_ready)
                     } else {
                         stringResource(R.string.installer_shizuku_status_issue)
                     },
-                    tone = if (current.availability.available) SemanticTone.Success else SemanticTone.Warning,
-                    icon = if (current.availability.available) MaterialSymbols.Rounded.Check_circle else MaterialSymbols.Rounded.Warning
+                    tone = if (status.availability.available) SemanticTone.Success else SemanticTone.Warning,
+                    icon = if (status.availability.available) MaterialSymbols.Rounded.Check_circle else MaterialSymbols.Rounded.Warning
                 )
 
                 if (issueText != null) {
@@ -485,12 +399,12 @@ private fun DialogHostScope.ShizukuStatusDialog(
                     )
                 }
 
-                if (current.installed) {
+                if (status.installed) {
                     InfoPanel {
                         InfoRow(
                             icon = MaterialSymbols.Rounded.Tune,
                             label = stringResource(R.string.installer_shizuku_status_mode),
-                            value = when (current.flavor) {
+                            value = when (status.flavor) {
                                 ShizukuEnvironment.Flavor.Shizuku -> stringResource(R.string.home_app_info_install_type_shizuku)
                                 ShizukuEnvironment.Flavor.ShizukuPlus -> "Shizuku+"
                                 ShizukuEnvironment.Flavor.Sui -> "Sui"
@@ -500,25 +414,25 @@ private fun DialogHostScope.ShizukuStatusDialog(
                         InfoRow(
                             icon = MaterialSymbols.Rounded.Verified,
                             label = stringResource(R.string.installer_shizuku_status_supported),
-                            value = statusYesNo(current.supported)
+                            value = statusYesNo(status.supported)
                         )
                         SettingsDivider()
                         InfoRow(
                             icon = MaterialSymbols.Rounded.Play_circle,
                             label = stringResource(R.string.installer_shizuku_status_running),
-                            value = statusYesNo(current.running)
+                            value = statusYesNo(status.running)
                         )
                         SettingsDivider()
                         InfoRow(
                             icon = MaterialSymbols.Rounded.Key,
                             label = stringResource(R.string.installer_shizuku_status_permission),
-                            value = if (current.permissionGranted) {
+                            value = if (status.permissionGranted) {
                                 stringResource(R.string.installer_shizuku_status_granted)
                             } else {
                                 stringResource(R.string.installer_shizuku_status_missing)
                             }
                         )
-                        current.packageName?.let { provider ->
+                        status.packageName?.let { provider ->
                             SettingsDivider()
                             InfoRow(
                                 icon = MaterialSymbols.Rounded.Widgets,
@@ -712,10 +626,7 @@ fun DialogHostScope.InstallerUnavailableDialog(
             }
 
             // Shizuku-specific hint
-            if (state.canOpenApp &&
-                (state.installerToken == InstallerManager.Token.Shizuku ||
-                        state.installerToken == InstallerManager.Token.ShizukuPlayStore)
-            ) {
+            if (state.canOpenApp && state.installerToken.usesShizuku) {
                 Footnote(
                     text = stringResource(R.string.installer_unavailable_shizuku_hint),
                     tone = SemanticTone.Primary

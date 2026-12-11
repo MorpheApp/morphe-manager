@@ -6,7 +6,11 @@
 package app.morphe.manager.ui.screen.shared
 
 import androidx.annotation.PluralsRes
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
 import app.morphe.manager.ui.viewmodel.InstallQueue
@@ -33,9 +37,7 @@ fun rememberInstallQueue(
 ): (requests: List<InstallQueueRequest>) -> Unit {
     val queue = installViewModel.installQueue
     val installing = installViewModel.installState as? InstallViewModel.InstallState.Installing
-    // Up for the whole queue, also while the next item starts and is not Installing yet, so it
-    // does not dip between apps. Only the installer's own dialogs take its place
-    Overlay(visible = queue.active != null && (installing != null || !queue.installerDialogShowing)) {
+    Overlay(visible = queue.overlayShowing) {
         // A mount names the step it is on, as the patcher's install button does
         val caption = installing?.stage?.labelRes
             ?: if (queue.activeMounts) R.string.mounting_ellipsis else R.string.installing_ellipsis
@@ -47,6 +49,20 @@ fun rememberInstallQueue(
                 stringResource(R.string.progress_count, queue.position.toString(), queue.total.toString())
             } else null
         )
+        // At the foot of the screen, where the footer of the screens it covers stands
+        AnimatedVisibility(
+            visible = installViewModel.installState.awaitsHiddenConfirmation(),
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = Defaults.SpaceMedium),
+            enter = Animations.fadeIn,
+            exit = Animations.fadeOut
+        ) {
+            InstallConfirmationActions(
+                onReopen = installViewModel::reopenInstaller,
+                onCancel = installViewModel::cancelAwaitingInstall
+            )
+        }
     }
 
     return { requests -> queue.start(requests, completedPluralRes, onDrained) }

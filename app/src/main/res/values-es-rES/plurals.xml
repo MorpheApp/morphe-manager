@@ -5,9 +5,18 @@
         <item quantity="one">%s usuario</item>
         <item quantity="other">%s usuarios</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s commit</item>
+        <item quantity="other">+%s commits</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s parche</item>
         <item quantity="other">%s parches</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s parche universal</item>
+        <item quantity="other">%s parches universales</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -89,6 +98,16 @@
         <item quantity="one">%s aplicación lista para parchear</item>
         <item quantity="other">%s aplicaciones listas para parchear</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s advertencia</item>
+        <item quantity="other">%s advertencias</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s aplicación fue parcheada con advertencias</item>
+        <item quantity="other">%s aplicaciones fueron parcheadas con advertencias</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s aplicación quedará excluida hasta que tenga un APK desde el cual se pueda parchear</item>
         <item quantity="other">%s aplicaciones quedarán excluidas hasta que tengan un APK desde el cual se puedan parchear</item>
@@ -117,10 +136,6 @@
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">Importado, excepto por las selecciones de %s fuente no añadida en este dispositivo</item>
         <item quantity="other">Importado, excepto por las selecciones de %s fuentes no añadidas en este dispositivo</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Eliminado %s parche obsoleto de la selección guardada</item>
-        <item quantity="other">Eliminados %s parches obsoletos de la selección guardada</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s fuente instalada</item>

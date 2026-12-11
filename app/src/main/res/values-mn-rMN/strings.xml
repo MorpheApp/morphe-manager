@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Нэр (Я–А)</string>
     <string name="home_app_filter_all">Бүгд</string>
     <string name="home_app_filter_not_patched">Патчлаагүй</string>
+    <string name="home_app_filter_installed_not_patched">Сууがрсан, засваарлаагүй</string>
     <string name="home_app_filter_clones">Хуулбарууд</string>
     <string name="home_app_grouping_none">Байхгүй</string>
     <string name="home_app_sort_manual_hint">Аппликейшн дээр удаан дарж, дараа нь дарааллыг өөрчлөх товчийг дарна уу</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Боломжтой апп байхгүй байна</string>
     <string name="home_no_apps_subtitle">Патчийн эх сурвалж нэмэх эсвэл %s хэсэгт байгааг идэвхжүүлнэ үү</string>
     <string name="home_no_apps_search_subtitle">\"%s\"-тай тохирох апп олдоогүй</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Эх сурвалжаас хасагдсан</string>
     <string name="home_all_apps_hidden_title">Бүх апп-ууд нуугдсан байна</string>
     <string name="home_all_apps_hidden_subtitle">Та нүүр дэлгэцээс бүх апп-уудыг нуусан байна</string>
     <string name="home_no_apps_filter_title">Энэ шүүлтүүрт тохирох апп байхгүй байна</string>
@@ -662,6 +665,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="patcher_logs_lost">Лог бүртгэлийг аппликейшн дахин ачааллахад хадгалахгүй</string>
     <string name="patcher_long_step_warning">Энэ алхамд хэсэг хугацаа шаардлагатай байж магадгүй. Түр хүлээнэ үү…</string>
     <string name="patcher_installing_subtitle">Бараг бэлэн боллоо! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Системийн суулгагчийг хүлээж байна</string>
     <string name="patcher_success_title">Бүх зүйл бэлэн боллоо! 🎉</string>
     <string name="patcher_success_subtitle">Таны аппликейшн патчлагдаж, суурилуулагдлаа!</string>
     <string name="patcher_mounted_subtitle">Таны апп патчлагдаж, суурилуулагдлаа!</string>
@@ -669,6 +673,9 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="patcher_failed_title">Өө! Алдаа гарлаа</string>
     <string name="patcher_failed_dialog_title">Нэвлэлт амжилтгүй боллоо</string>
     <string name="patcher_error_details">Алдааны дэлгэрэнгүй</string>
+    <string name="patcher_report_title">Патчлах тайлан болно</string>
+    <string name="patcher_report_warnings">Анхааруулга</string>
+    <string name="patcher_report_no_warnings">Анхааруулга байхгүй</string>
     <string name="patcher_change_patches">Патчуудыг өөрчлөх</string>
     <string name="patcher_unknown_error">Тодорхойгүй алдаа гарлаа</string>
     <string name="patcher_split_step_extracting">Хэсэгчилсэн APK-нуудыг задалж байна</string>
@@ -773,7 +780,6 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Патчуудыг хэрэглэж байна</string>
     <string name="failed_to_execute_patch">%s-ийг хэрэглэж чадсангүй</string>
-    <string name="patched_app_save_failed_toast">Зассан аппликейшнийг хадгалах үед алдаа гарлаа</string>
     <string name="plugin_activity_dialog_body">Энэхүү нэмэлт програмыг ашиглахын тулд хэрэглэгчийн үйлдэл шаардлагатай</string>
     <string name="patcher_process_killed_message">Систем патчерыг дуусахаас нь өмнө зогсоолоо, энэ нь ихэвчлэн санах ойг чөлөөлөх зорилготой байдаг. Бусад апп-уудыг хааж дахин оролдоно уу</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1003,23 +1009,27 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="settings_advanced_expert_mode_dialog_message">Мэргэжлийн горим нь патчиг хэрхэн хэрэглэхэд илүү их хяналт олгодог боловч тохиргоог буруу хийснээр аппликейшн ажиллахгүй болох эрсдэлтэй</string>
     <string name="settings_advanced_strip_unused_libs">Төхөөрөмжийн архитектурт тохируулан оновчлох</string>
     <string name="settings_advanced_strip_unused_libs_description">Патч хийсэн аппликейшн болон хадгалсан эх хувилбаруудаас ашиглагдаагүй native сангууд болон APK split-үүдийг устгана</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Хандалтын токенууд</string>
     <string name="settings_advanced_github_pat_summary">Pull request эх сурвалж болон хувийн репозиторуудыг нээнэ</string>
     <string name="settings_advanced_github_pat_description">Pull request эх сурвалж, хувийн репозиторууд болон GitHub-ийн илүү өндөр хязгаарлалттай ашиглах эрхэд зориулагдсан</string>
+    <string name="settings_advanced_gitlab_pat_description">GitLab-ын хувийн репозиториудын эх сурвалжуудад зориулсан</string>
     <string name="settings_advanced_github_pat_configured">Токен тохируулагдсан</string>
-    <string name="settings_advanced_github_pat_create">GitHub дээр токен үүсгэх</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">GitHub-ийг %s scope-ийг урьдчилан сонгосон төлөвөөр нээнэ</string>
-    <string name="settings_advanced_github_pat_checking">GitHub-аас шалгаж байна...</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">GitHub-д %s хэрэглэгчээр нэвтэрсэн</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub энэ токеныг татгалзлаа. Хугацаа нь дууссан эсвэл цуцлагдсан байж болзошгүй</string>
-    <string name="settings_advanced_github_pat_unreachable">Энэхүү токеныг шалгахын тулд GitHub-тай холбогдож чадсангүй</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">%s дээр токен үүсгэх</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">%2$s хамрах хүрээг урьдчилан сонгосон байдлаар %1$s-ийг нээнэ</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">%s-ээр шалгаж байна…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">%1$s-д %2$s хэрэглэгчээр нэвтэрсэн</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s энэ токенийг татгалзлаа. Хугацаа нь дууссан эсвэл цуцлагдсан байж болзошгүй</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">Энэхүү токенийг шалгахын тулд %s-тэй холбогдож чадсангүй</string>
     <string name="settings_advanced_github_pat_export_include_label">Тохиргооны экспортод багтаах</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Энэхүү PAT-ийг экспортлох Morphe тохиргоонд нэмэх</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">Өөрийн PAT-ийг бусадтай хуваалцахгүй байх. Хэрэв та үүнийг тохиргооны экспортод багтаавал, тухайн файл нь токен агуулж байгаа тул нууцалж хадгалаарай</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Таны токенуудыг экспорт хийх Morphe тохиргоонд нэмнэ</string>
+    <string name="settings_advanced_access_token_export_warning">Токенуудаа бусадтай хуваалцахгүй байхыг анхаарна уу. Хэрэв та тэдгээрийг тохиргооны экспортэд багтаасан бол тухайн файл нь токенуудыг агуулсан тул нууцлалыг нь хадгаалаарай</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Патчийн сонголтууд</string>
     <string name="settings_advanced_patch_options_restart_message">Патчийн сонголтыг өөрчлөхөд нөлөөлөхийн тулд аппликейшныг дахин патчлах шаардлагатай</string>
@@ -1101,7 +1111,7 @@ morphe_header_custom_dark.png
     <string name="settings_installation">Суурилуулалт</string>
     <string name="installer_title">Суулгагчийг сонгох</string>
     <string name="installer_internal_description">Android-ийн багц суулгагчийг ашиглана</string>
-    <string name="installer_play_store_description">Системийн суулгагчийг ашиглаж, Google Play Store-ыг суулгалтын эх сурвалж болгон тохируулна</string>
+    <string name="installer_play_store_description">Системийн суулгагчийг ашиглаж, Google Play Store-ыг суулгах эх сурвалж болгохыг хүснэ</string>
     <string name="installer_root_description">Root эрхээр чимээгүй суулгана</string>
     <string name="installer_root_play_store_description">Root эрхээр чимээгүй суулгаж, Google Play Store-ыг суулгалтын эх сурвалж болгон тохируулна</string>
     <string name="installer_shizuku_description">Shizuku эсвэл Sui ашиглан чимээгүй суулгана</string>
@@ -1127,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">Эдгээр аппликейшнүүд нь энэхүү апп-тай зөвшөөрлүүдийг хуваалцсан боловч өөрөөр гарын үсэг зурсан байна: %s. Заримыг эндээс устгах боломжгүй тул энэ апп-ыг өөрийн гэсэн багцын нэрээр патч хийнэ үү</string>
     <string name="installer_confirm_notification_title">Суурилуулалтыг баталгаажуулах</string>
     <string name="installer_confirm_notification_text">Зассан аппликейшныг суулгаж дуусгахын тулд товшино уу</string>
+    <string name="installer_reopen">Суулгагчийг нээх</string>
     <string name="installer_external_launched">%s-ийг нээж байна…</string>
     <string name="installer_external_timeout">%s суулгахыг баталгаажсангүй. Нөгөө аппликейшнээ шалгаад дахин оролдоно уу</string>
     <string name="installer_external_success">%s амжилттай суулгасан гэж мэдээллээ</string>
@@ -1407,6 +1418,10 @@ morphe_header_custom_dark.png
     <string name="contributors_all_time">Бүх цаг хугацаа</string>
     <string name="contributors_6_months">6 сар</string>
     <string name="contributors_3_months">3 сар</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">GitHub профайл</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">GitHub дээрх коммитуудыг нь хайх</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Дэмжигчид</string>
     <string name="supporters_description">Open Collective-ийн дэмжигчид</string>
@@ -1619,9 +1634,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">Татаж авсан шинэчлэлт олдохгүй байна. Дахин татаж авна уу</string>
     <string name="failed_to_check_updates">Шинэчлэлтийг шалгаж чадсангүй: %s</string>
     <string name="failed_to_download_update">Шинэчлэлийг татаж авж чадсангүй: %s</string>
-    <string name="download_confirmation_metered">"Та одоогоор хязгаарлалттай холболтоор холбогдсон байгаа бөгөөд үйлчилгээ үзүүлэгчээс тань дата төлбөр ногдож болзошгүй.
-
-Үргэлжлүүлэхийг хүсэж байна уу?"</string>
+    <string name="download_confirmation_metered">Та одоогоор хязгаарлагдмал холболтоор холбогдсон байгаа бөгөөд үйлчилгээ үзүүлэгчээс тань дата төлбөр ногдож болзошгүй</string>
     <string name="download_update_confirmation">Шинэчлэлийг татах уу?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

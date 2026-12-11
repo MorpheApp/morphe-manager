@@ -608,21 +608,16 @@ fun DialogHostScope.ExperimentalVersionWarningDialog(
     onDismiss: () -> Unit,
     onProceed: () -> Unit
 ) {
-    AppDialog(
-        onDismissRequest = onDismiss,
-        accentColor = rememberAppColor(packageName),
+    ConfirmDialog(
         title = stringResource(R.string.morphe_experimental_app_version_dialog_title),
-        description = htmlAnnotatedString(
+        message = htmlAnnotatedString(
             stringResource(R.string.morphe_experimental_app_version_dialog_message, appName)
         ),
-        footer = {
-            AppDialogButtonRow(
-                primaryText = stringResource(R.string.home_dialog_unsupported_version_dialog_proceed),
-                onPrimaryClick = onProceed,
-                secondaryText = stringResource(android.R.string.cancel),
-                onSecondaryClick = onDismiss
-            )
-        }
+        primaryText = stringResource(R.string.home_dialog_unsupported_version_dialog_proceed),
+        onConfirm = onProceed,
+        onDismiss = onDismiss,
+        isPrimaryDestructive = false,
+        accentColor = rememberAppColor(packageName)
     )
 }
 

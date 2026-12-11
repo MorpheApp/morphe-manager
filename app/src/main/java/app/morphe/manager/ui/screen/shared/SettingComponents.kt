@@ -60,6 +60,8 @@ fun cardFill(): Color = ThemeTraitsDefaults.surfaceColor(MaterialTheme.colorSche
  *
  * @param foldsOnClick Whether [onClick] folds content out of the card or back in. The fold answers
  *   the tap then: a ripple keeps the size the card had when pressed and stands as a circle in it.
+ * @param borderMarksState Whether the border is the only mark of a state, such as a picked card,
+ *   so it stays where the appearance settings take outlines off, see [CardBorder].
  */
 @Composable
 fun SurfaceCard(
@@ -71,6 +73,7 @@ fun SurfaceCard(
     cornerRadius: Dp = Defaults.CornerLarge,
     showBorder: Boolean = false,
     borderColor: Color = MaterialTheme.colorScheme.outlineVariant,
+    borderMarksState: Boolean = false,
     color: Color = cardFill(),
     shape: CornerBasedShape? = null,
     content: @Composable () -> Unit
@@ -81,6 +84,7 @@ fun SurfaceCard(
         ?: shape?.let { animateCornersAsState(it) }
         ?: RoundedCornerShape(cornerRadius)
     val border = when {
+        showBorder && borderMarksState -> CardBorder.state(borderColor)
         showBorder -> CardBorder.of(borderColor)
         group != null -> CardBorder.of(appAccentBorder(null))
         else -> null
@@ -375,6 +379,7 @@ fun IconTextRow(
  * Private component used by settings item variants.
  *
  * @param foldsOnClick See [SurfaceCard].
+ * @param borderMarksState See [SurfaceCard].
  */
 @Composable
 fun SettingsItemCard(
@@ -384,6 +389,7 @@ fun SettingsItemCard(
     foldsOnClick: Boolean = false,
     showBorder: Boolean = false,
     borderColor: Color = MaterialTheme.colorScheme.outlineVariant,
+    borderMarksState: Boolean = false,
     color: Color = cardFill(),
     shape: CornerBasedShape? = null,
     content: @Composable () -> Unit
@@ -396,6 +402,7 @@ fun SettingsItemCard(
         cornerRadius = Defaults.CornerLarge,
         showBorder = showBorder,
         borderColor = borderColor,
+        borderMarksState = borderMarksState,
         color = color,
         shape = shape,
         modifier = modifier

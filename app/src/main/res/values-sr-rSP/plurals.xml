@@ -6,10 +6,21 @@
         <item quantity="few">%s корисника</item>
         <item quantity="other">%s корисника</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s комит</item>
+        <item quantity="few">+%s комита</item>
+        <item quantity="other">+%s комитова</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s патч</item>
         <item quantity="few">%s исправка</item>
         <item quantity="other">%s патича</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s универзална закрпа</item>
+        <item quantity="few">%s универзалне закрпе</item>
+        <item quantity="other">%s универзалних закрпа</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -110,6 +121,18 @@
         <item quantity="few">%s апликације спремне за закрпу</item>
         <item quantity="other">%s апликација спремних за закрпу</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s упозорење</item>
+        <item quantity="few">%s упозорења</item>
+        <item quantity="other">%s упозорења</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s апликација је пачирована са упозорењима</item>
+        <item quantity="few">%s апликација је исправљено са упозорењима</item>
+        <item quantity="other">%s апликација је исправљено са упозорењима</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s апликација ће бити занемарена све док не буде имала APK из којего се може направити патч</item>
         <item quantity="few">%s апликација ће бити занемарена све док не буду имале APK из којег се може направити патч</item>
@@ -145,11 +168,6 @@
         <item quantity="one">Увезено, осим избора из %s извора који није додат на овај уређај</item>
         <item quantity="few">Увезено, осим избора из %s извора који нису додати на овај уређај</item>
         <item quantity="other">Увезено, осим избора из %s извора који нису додати на овај уређај</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Уклао %s стари пакет из селекције сачуваног</item>
-        <item quantity="few">Уклао %s стари пакета из селекције сачуваног</item>
-        <item quantity="other">Уклао %s стари пакета из селекције сачуваног</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s извор инсталиран</item>

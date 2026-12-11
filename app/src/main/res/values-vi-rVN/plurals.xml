@@ -4,8 +4,15 @@
     <plurals name="contributor_count">
         <item quantity="other">%s người dùng</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="other">+%s commit</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="other">%s bản vá</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="other">%s bản vá phổ quát</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -68,6 +75,14 @@
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s ứng dụng sẵn sàng để vá</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="other">%s cảnh báo</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="other">%s ứng dụng đã được vá với cảnh báo</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="other">%s ứng dụng sẽ bị bỏ qua cho đến khi chúng có một APK có thể dùng để vá</item>
     </plurals>
@@ -89,9 +104,6 @@
     </plurals>
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="other">Đã nhập, ngoại trừ các lựa chọn từ %s nguồn không được thêm vào trên thiết bị này</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="other">Đã loại bỏ %s bản vá lỗi thời khỏi danh sách bản vá đã lưu</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="other">Đã cài đặt %s nguồn</item>

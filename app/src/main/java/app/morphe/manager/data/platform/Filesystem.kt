@@ -23,6 +23,7 @@ import app.morphe.manager.BuildConfig
 import app.morphe.manager.util.AppCoroutineScope
 import app.morphe.manager.util.FilenameUtils
 import app.morphe.manager.util.RequestManageStorageContract
+import app.morphe.manager.util.UNSPECIFIED_VERSION
 import app.morphe.manager.util.formatBytesForReport
 import app.morphe.manager.util.purgeDirectoryAsync
 import app.morphe.manager.util.totalBytes
@@ -82,6 +83,9 @@ class Filesystem(
     /** The people behind Morphe as last fetched, shown again while the network has no answer. */
     val peopleCacheFile: File = app.cacheDir.resolve("people.json")
 
+    /** The summaries of the contributors in the language of the app as last fetched, see [peopleCacheFile]. */
+    val peopleSummariesCacheFile: File = app.cacheDir.resolve("people-summaries.json")
+
     /** OkHttp's response cache, which the client rebuilds on demand. */
     val httpCacheDir: File = app.cacheDir.resolve("cache")
 
@@ -122,7 +126,7 @@ class Filesystem(
 
     fun getPatchedAppFile(packageName: String, version: String): File {
         val safePackage = FilenameUtils.sanitize(packageName)
-        val safeVersion = FilenameUtils.sanitize(version.ifBlank { "unspecified" })
+        val safeVersion = FilenameUtils.sanitize(version.ifBlank { UNSPECIFIED_VERSION })
         return patchedAppsDir.resolve("${safePackage}_${safeVersion}.apk")
     }
 

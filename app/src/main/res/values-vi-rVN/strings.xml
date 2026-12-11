@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Tên (Z–A)</string>
     <string name="home_app_filter_all">Tất cả</string>
     <string name="home_app_filter_not_patched">Chưa vá</string>
+    <string name="home_app_filter_installed_not_patched">Đã cài đặt, chưa vá</string>
     <string name="home_app_filter_clones">Bản sao</string>
     <string name="home_app_grouping_none">Không</string>
     <string name="home_app_sort_manual_hint">Nhấn giữ một ứng dụng, sau đó chọn nút sắp xếp lại</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Không có ứng dụng nào có sẵn</string>
     <string name="home_no_apps_subtitle">Thêm nguồn vá mới hoặc bật nguồn có sẵn trong %s</string>
     <string name="home_no_apps_search_subtitle">Không có ứng dụng nào khớp với \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Bị bỏ ra khỏi nguồn của bạn</string>
     <string name="home_all_apps_hidden_title">Tất cả ứng dụng đã bị ẩn</string>
     <string name="home_all_apps_hidden_subtitle">Bạn đã ẩn tất cả ứng dụng khỏi trang chủ</string>
     <string name="home_no_apps_filter_title">Không có ứng dụng nào phù hợp với bộ lọc này</string>
@@ -662,6 +665,7 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="patcher_logs_lost">Nhật ký đầu ra sẽ không được giữ lại sau khi khởi động lại ứng dụng</string>
     <string name="patcher_long_step_warning">Bước này có thể hơi lâu một chút. Vui lòng chờ…</string>
     <string name="patcher_installing_subtitle">Gần xong rồi, chuẩn bị quẩy thôi! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Đang chờ trình cài đặt hệ thống</string>
     <string name="patcher_success_title">Hoàn tất! 🎉</string>
     <string name="patcher_success_subtitle">Đã vá và cài đặt ứng dụng thành công!</string>
     <string name="patcher_mounted_subtitle">Ứng dụng của bạn đã được vá và gắn kết!</string>
@@ -669,6 +673,9 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="patcher_failed_title">Ui, có lỗi xảy ra rồi!</string>
     <string name="patcher_failed_dialog_title">Vá thất bại</string>
     <string name="patcher_error_details">Chi tiết lỗi</string>
+    <string name="patcher_report_title">Báo cáo vá lỗi</string>
+    <string name="patcher_report_warnings">Cảnh báo</string>
+    <string name="patcher_report_no_warnings">Không có cảnh báo</string>
     <string name="patcher_change_patches">Thay đổi bản vá</string>
     <string name="patcher_unknown_error">Đã xảy ra lỗi không xác định</string>
     <string name="patcher_split_step_extracting">Đang giải nén các APK chia nhỏ</string>
@@ -773,7 +780,6 @@ Gỡ cài đặt sẽ xóa vĩnh viễn toàn bộ dữ liệu ứng dụng"</st
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Đang áp dụng các bản vá</string>
     <string name="failed_to_execute_patch">Không thể áp dụng %s</string>
-    <string name="patched_app_save_failed_toast">Không thể lưu ứng dụng đã vá</string>
     <string name="plugin_activity_dialog_body">Bạn vẫn cần tự thao tác để tải ứng dụng</string>
     <string name="patcher_process_killed_message">Hệ thống đã dừng trình vá trước khi hoàn tất, thường là để giải phóng bộ nhớ. Đóng các ứng dụng khác và thử lại</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1003,23 +1009,27 @@ Các bản vá không bị ảnh hưởng: bật các bản vá trước khi ph�
     <string name="settings_advanced_expert_mode_dialog_message">Chế độ chuyên gia cho phép bạn tùy chỉnh sâu hơn về cách các bản vá được áp dụng, nhưng nếu bạn chỉnh không đúng có thể khiến ứng dụng không hoạt động</string>
     <string name="settings_advanced_strip_unused_libs">Tối ưu theo kiến trúc thiết bị</string>
     <string name="settings_advanced_strip_unused_libs_description">Xóa các thư viện gốc không sử dụng và các bản chia APK từ các ứng dụng đã vá và bản gốc đã lưu</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Access token</string>
     <string name="settings_advanced_github_pat_summary">Mở khóa nguồn yêu cầu kéo và kho lưu trữ riêng tư</string>
     <string name="settings_advanced_github_pat_description">Dành cho nguồn yêu cầu kéo, kho lưu trữ riêng tư và giới hạn tốc độ GitHub cao hơn</string>
+    <string name="settings_advanced_gitlab_pat_description">Cho các nguồn trong kho lưu trữ GitLab riêng tư</string>
     <string name="settings_advanced_github_pat_configured">Đã cấu hình token</string>
-    <string name="settings_advanced_github_pat_create">Tạo mã thông báo trên GitHub</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">Mở GitHub với %s phạm vi đã được chọn sẵn</string>
-    <string name="settings_advanced_github_pat_checking">Đang kiểm tra với GitHub…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">Đã đăng nhập vào GitHub dưới dạng %s</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub từ chối mã thông báo này. Có thể nó đã hết hạn hoặc bị thu hồi</string>
-    <string name="settings_advanced_github_pat_unreachable">Không thể kết nối với GitHub để kiểm tra mã thông báo này</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">Tạo token trên %s</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">Mở %1$s với phạm vi %2$s đã được chọn</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">Đang kiểm tra với %s…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">Đã đăng nhập vào %1$s với tư cách %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s đã từ chối token này. Token có thể đã hết hạn hoặc bị thu hồi</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">Không thể kết nối với %s để kiểm tra token này</string>
     <string name="settings_advanced_github_pat_export_include_label">Thêm vào khi xuất cài đặt</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Thêm PAT vào khi xuất cài đặt Morphe</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">Đừng chia sẻ PAT. Nếu bạn xuất cài đặt có chứa nó, hãy giữ tệp đó thật kín vì bên trong có token</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Thêm các token của bạn vào khi xuất cài đặt Morphe</string>
+    <string name="settings_advanced_access_token_export_warning">Đừng chia sẻ các token của bạn. Nếu bạn bao gồm chúng trong bản xuất cài đặt, hãy giữ tệp đó riêng tư vì nó chứa các token này</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Tùy chỉnh</string>
     <string name="settings_advanced_patch_options_restart_message">Sau khi tùy chỉnh bạn cần vá lại ứng dụng để áp dụng những thay đổi</string>
@@ -1102,7 +1112,7 @@ Kích thước hình ảnh yêu cầu:
     <string name="settings_installation">Cài đặt</string>
     <string name="installer_title">Trình cài đặt</string>
     <string name="installer_internal_description">Dùng trình cài đặt gói của Android</string>
-    <string name="installer_play_store_description">Sử dụng trình cài đặt hệ thống và đặt Cửa hàng Play làm nguồn cài đặt</string>
+    <string name="installer_play_store_description">Sử dụng trình cài đặt hệ thống và yêu cầu đặt Google Play Store làm nguồn cài đặt</string>
     <string name="installer_root_description">Tự động cài đặt với root</string>
     <string name="installer_root_play_store_description">Cài đặt bằng root mà không cần xác nhận, đồng thời đặt Google Play Store làm nguồn cài đặt</string>
     <string name="installer_shizuku_description">Cài ẩn bằng Shizuku hoặc Sui</string>
@@ -1128,6 +1138,7 @@ Kích thước hình ảnh yêu cầu:
     <string name="installer_hint_conflict_permissions_unremovable">Các ứng dụng này chia sẻ quyền với ứng dụng này và được ký khác nhau: %s. Một số ứng dụng không thể gỡ cài đặt từ đây, vì vậy hãy vá ứng dụng này bằng một tên gói riêng biệt</string>
     <string name="installer_confirm_notification_title">Xác nhận cài đặt</string>
     <string name="installer_confirm_notification_text">Chạm để hoàn tất cài đặt ứng dụng đã vá</string>
+    <string name="installer_reopen">Mở trình cài đặt</string>
     <string name="installer_external_launched">Đang mở %s…</string>
     <string name="installer_external_timeout">%s không xác nhận cài đặt. Kiểm tra ứng dụng khác và thử lại</string>
     <string name="installer_external_success">%s báo đã cài đặt thành công</string>
@@ -1410,6 +1421,10 @@ Chi tiết: %2$s"</string>
     <string name="contributors_all_time">Mọi thời điểm</string>
     <string name="contributors_6_months">6 tháng</string>
     <string name="contributors_3_months">3 tháng</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">Hồ sơ GitHub</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Tìm kiếm các commit của họ trên GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Người ủng hộ</string>
     <string name="supporters_description">Người hỗ trợ trên Open Collective</string>
@@ -1622,7 +1637,7 @@ Chi tiết: %2$s"</string>
     <string name="update_download_missing">Bản cập nhật đã tải không còn khả dụng. Hãy tải lại</string>
     <string name="failed_to_check_updates">Không thể kiểm tra cập nhật: %s</string>
     <string name="failed_to_download_update">Không tải được bản cập nhật: %s</string>
-    <string name="download_confirmation_metered">"Bạn đang dùng 4G/5G, tiếp tục có thể phát sinh cước dữ liệu.\n\nBạn vẫn muốn tiếp tục?"</string>
+    <string name="download_confirmation_metered">Bạn hiện đang sử dụng kết nối có giới hạn lưu lượng, và nhà cung cấp dịch vụ có thể tính phí dữ liệu</string>
     <string name="download_update_confirmation">Tải bản cập nhật?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

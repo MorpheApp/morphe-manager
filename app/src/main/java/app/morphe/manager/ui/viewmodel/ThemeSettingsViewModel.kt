@@ -11,10 +11,15 @@
 package app.morphe.manager.ui.viewmodel
 
 import android.app.Application
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.morphe.manager.R
+import app.morphe.manager.domain.manager.AppIcon
+import app.morphe.manager.domain.manager.AppIconManager
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.ui.screen.shared.BackgroundType
 import app.morphe.manager.ui.theme.Theme
@@ -41,8 +46,19 @@ enum class RandomInterval(val labelResId: Int) {
 
 class ThemeSettingsViewModel(
     private val app: Application,
-    val prefs: PreferencesManager
+    val prefs: PreferencesManager,
+    private val iconManager: AppIconManager
 ) : ViewModel() {
+    /** The launcher icon in use, read once, as nothing but [applyAppIcon] changes it. */
+    var appIcon by mutableStateOf(iconManager.getCurrentIcon())
+        private set
+
+    /** Swaps the launcher icon, which restarts the app. */
+    fun applyAppIcon(icon: AppIcon) {
+        iconManager.setIcon(icon)
+        appIcon = icon
+    }
+
     fun setRandomInterval(interval: RandomInterval) = viewModelScope.launch {
         prefs.randomBackgroundInterval.update(interval)
     }

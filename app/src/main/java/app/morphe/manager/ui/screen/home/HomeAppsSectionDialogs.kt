@@ -24,6 +24,7 @@ internal fun HomeAppsSectionDialogs(
     state: HomeAppsSectionState,
     apps: HomeAppListUi,
     appActions: HomeAppActions,
+    searchQuery: String,
 ) {
     DialogHost(visible = state.showHiddenAppsDialog) {
         HiddenAppsDialog(
@@ -38,7 +39,8 @@ internal fun HomeAppsSectionDialogs(
     }
 
     DialogHost(visible = state.showCommunityNotice) {
-        CommunityPatchesNoticeDialog(onDismiss = { state.showCommunityNotice = false })
+        // The search that found nothing goes along, as it does once the notice is agreed to
+        CommunityPatchesNoticeDialog(onDismiss = { state.showCommunityNotice = false }, search = searchQuery)
     }
 
     DialogHost(target = state.categoryNameRequest) { request ->

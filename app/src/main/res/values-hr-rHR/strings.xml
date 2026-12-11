@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Naziv (Z–A)</string>
     <string name="home_app_filter_all">Svi</string>
     <string name="home_app_filter_not_patched">Nije patchano</string>
+    <string name="home_app_filter_installed_not_patched">Instalirano, nije patchano</string>
     <string name="home_app_filter_clones">Klonovi</string>
     <string name="home_app_grouping_none">Ništa</string>
     <string name="home_app_sort_manual_hint">Dugo pritisnite aplikaciju, a zatim dodirnite tipku za promjenu redoslijeda</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Nema dostupnih aplikacija</string>
     <string name="home_no_apps_subtitle">Dodaj izvor patcha ili uključi postojeći u %s</string>
     <string name="home_no_apps_search_subtitle">Nijedna aplikacija ne odgovara \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Izostavljeno iz vaših izvora</string>
     <string name="home_all_apps_hidden_title">Sve su aplikacije sakrivene</string>
     <string name="home_all_apps_hidden_subtitle">Sakrili ste sve aplikacije s početnog zaslona</string>
     <string name="home_no_apps_filter_title">Nijedna aplikacija ne odgovara ovom filtru</string>
@@ -664,6 +667,7 @@ Za najbolje rezultate,  patchanje ove aplikacija preporučuje &lt;b&gt;cijeli AP
     <string name="patcher_logs_lost">Izlaz zapisnika se ne čuva nakon ponovnog pokretanja aplikacije</string>
     <string name="patcher_long_step_warning">Ovaj korak može potrajati. Molimo pričekajte…</string>
     <string name="patcher_installing_subtitle">Gotovo spremni za zabavu!</string>
+    <string name="patcher_awaiting_installer_subtitle">Čekanje instalatera sustava</string>
     <string name="patcher_success_title">Sve je gotovo! 🎉</string>
     <string name="patcher_success_subtitle">Vaša aplikacija je patchana i instalirana!</string>
     <string name="patcher_mounted_subtitle">Vaša aplikacija je patchana i učitana!</string>
@@ -671,6 +675,9 @@ Za najbolje rezultate,  patchanje ove aplikacija preporučuje &lt;b&gt;cijeli AP
     <string name="patcher_failed_title">Ups! Nešto je pošlo po zlu</string>
     <string name="patcher_failed_dialog_title">Patchanje nije uspjelo</string>
     <string name="patcher_error_details">Detalji pogreške</string>
+    <string name="patcher_report_title">Izvještaj o patchanju</string>
+    <string name="patcher_report_warnings">Upozorenja</string>
+    <string name="patcher_report_no_warnings">Nema upozorenja</string>
     <string name="patcher_change_patches">Promijeni patcheve</string>
     <string name="patcher_unknown_error">Došlo je do nepoznate pogreške</string>
     <string name="patcher_split_step_extracting">Izdvajanje podijeljenih APK-ova</string>
@@ -775,7 +782,6 @@ Deinstaliranje će trajno izbrisati sve podatke aplikacije"</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Primjenjivanje patcheva</string>
     <string name="failed_to_execute_patch">Nije moguće primijeniti %s</string>
-    <string name="patched_app_save_failed_toast">Spremanje patchane aplikacije nije uspjelo</string>
     <string name="plugin_activity_dialog_body">Za nastavak rada s ovim dodatkom potrebna je interakcija korisnika</string>
     <string name="patcher_process_killed_message">Sustav je prekinuo patcher prije nego što je završio, obično kako bi oslobodio memoriju. Zatvorite druge aplikacije i pokušajte ponovno</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1005,23 +1011,27 @@ Patchevi nisu pogođeni: omogućite predizdanja patcheva za svaki izvor na popis
     <string name="settings_advanced_expert_mode_dialog_message">Napredni način rada daje veću kontrolu nad načinom primjene patcha, ali pogrešno konfiguriranje postavki u naprednom načinu rada može rezultirati nefunkcionalnom aplikacijom.</string>
     <string name="settings_advanced_strip_unused_libs">Optimiziraj za arhitekturu uređaja</string>
     <string name="settings_advanced_strip_unused_libs_description">Uklanja nekorištene izvorne knjižnice i APK splitove iz patchanih aplikacija i spremljenih originala</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Tokeni za pristup</string>
     <string name="settings_advanced_github_pat_summary">Otključava izvore pull requestova i privatne repozitorije</string>
     <string name="settings_advanced_github_pat_description">Za izvore pull requestova, privatne repozitorije i viši GitHub limit stope</string>
+    <string name="settings_advanced_gitlab_pat_description">Za izvore u privatnim GitLab repozitorijima</string>
     <string name="settings_advanced_github_pat_configured">Token je konfiguriran</string>
-    <string name="settings_advanced_github_pat_create">Kreiraj token na GitHubu</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">Otvara GitHub s već odabranim obuhvatom %s</string>
-    <string name="settings_advanced_github_pat_checking">Provjera s GitHubom…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">Prijavljen kao %s na GitHubu</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub je odbio ovaj token. Možda je istekao ili opozvan</string>
-    <string name="settings_advanced_github_pat_unreachable">Nemoguće je doći do Githuba radi provjere ovog tokena</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">Izradite token na %s</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">Otvara %1$s s već odabranim opsegom %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">Provjera s %s…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">Prijavljeni ste na %1$s kao %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s je odbio ovaj token. Možda je istekao ili je opozvan</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">Nije bilo moguće doći do %s kako bi se provjerio ovaj token</string>
     <string name="settings_advanced_github_pat_export_include_label">Uključi u postavke izvoza</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Dodaje ovaj PAT izvezenim postavkama Morphea</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">Ne dijelite svoj PAT. Ako ga uključite u postavke izvoza, držite tu datoteku privatnom jer sadrži token</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Dodaje vaše tokene izvezenim postavkama Morphea</string>
+    <string name="settings_advanced_access_token_export_warning">Ne dijelite svoje tokene. Ako ih uključite u izvoz postavki, držite tu datoteku privatnom jer ih ona sadrži</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Opcije patchanja</string>
     <string name="settings_advanced_patch_options_restart_message">Promjena opcija patchanja zahtijeva ponovno instaliranje patcha da bi imalo efekta</string>
@@ -1103,7 +1113,7 @@ Dimenzije slike moraju biti sljedeće:
     <string name="settings_installation">Instalacija</string>
     <string name="installer_title">Odaberite program instalacije</string>
     <string name="installer_internal_description">Koristi Android instalater paketa</string>
-    <string name="installer_play_store_description">Koristi instalacijski program sustava i postavlja Trgovinu Google Play kao izvor instalacije</string>
+    <string name="installer_play_store_description">Koristi instalacijski program sustava i traži od njega da postavi Trgovinu Google Play kao izvor instalacije</string>
     <string name="installer_root_description">Tiho instalira pomoću root-a</string>
     <string name="installer_root_play_store_description">Instalira se tiho s root-om i postavlja Google Play Store kao izvor instalacije</string>
     <string name="installer_shizuku_description">Instaliraj tiho koristeći Shizuku ili Sui</string>
@@ -1129,6 +1139,7 @@ Dimenzije slike moraju biti sljedeće:
     <string name="installer_hint_conflict_permissions_unremovable">Ove aplikacije dijele dopuštenja s ovom aplikacijom i potpisane su drugačije: %s. Neke se ne mogu deinstalirati odavde, stoga zakrpite ovu aplikaciju pod vlastitim nazivom paketa</string>
     <string name="installer_confirm_notification_title">Potvrdite instalaciju</string>
     <string name="installer_confirm_notification_text">Dodirnite za dovršetak instalacije patchane aplikacije</string>
+    <string name="installer_reopen">Otvori instalater</string>
     <string name="installer_external_launched">Otvaranje %s…</string>
     <string name="installer_external_timeout">%s nije potvrdio instalaciju. Provjerite drugu aplikaciju i pokušajte ponovno.</string>
     <string name="installer_external_success">%s je prijavio uspješnu instalaciju</string>
@@ -1409,6 +1420,10 @@ Detalji: %2$s"</string>
     <string name="contributors_all_time">Svo vrijeme</string>
     <string name="contributors_6_months">6 mjeseci</string>
     <string name="contributors_3_months">3 mjeseca</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">GitHub profil</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Pretražite njihove commitove na GitHubu</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Podržavači</string>
     <string name="supporters_description">Podržavači na Open Collective</string>
@@ -1621,10 +1636,7 @@ Detalji: %2$s"</string>
     <string name="update_download_missing">Preuzeto ažuriranje više nije dostupno. Preuzmite ga ponovno.</string>
     <string name="failed_to_check_updates">Provjera ažuriranja nije uspjela: %s</string>
     <string name="failed_to_download_update">Preuzimanje ažuriranja nije uspjelo: %s</string>
-    <string name="download_confirmation_metered">"Trenutačno imate ograničenu vezu i vaš davatelj usluga može vam naplatiti podatke.
-
-Želite li i dalje nastaviti?
-"</string>
+    <string name="download_confirmation_metered">Trenutačno imate ograničenu vezu i vaš davatelj usluga može vam naplatiti podatke</string>
     <string name="download_update_confirmation">Preuzeti ažuriranje?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

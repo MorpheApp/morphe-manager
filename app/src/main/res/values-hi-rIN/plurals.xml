@@ -5,9 +5,18 @@
         <item quantity="one">%s उपयोगकर्ता</item>
         <item quantity="other">%s उपयोगकर्ता</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s कमिट</item>
+        <item quantity="other">+%s कमिट</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s पैच</item>
         <item quantity="other">%s पैच</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s यूनिवर्सल पैच</item>
+        <item quantity="other">%s यूनिवर्सल पैच</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -89,6 +98,16 @@
         <item quantity="one">%s ऐप पैच करने के लिए तैयार है</item>
         <item quantity="other">%s ऐप्स पैच करने के लिए तैयार हैं</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s चेतावनी</item>
+        <item quantity="other">%s चेतावनियाँ</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s ऐप को चेतावनियों के साथ पैच किया गया था</item>
+        <item quantity="other">%s ऐप्स को चेतावनियों के साथ पैच किया गया था</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s ऐप को तब तक बाहर रखा जाएगा जब तक कि उसके पास ऐसा APK न हो जिससे उसे पैच किया जा सके</item>
         <item quantity="other">%s ऐप्स को तब तक बाहर रखा जाएगा जब तक कि उनके पास ऐसा APK न हो जिससे उन्हें पैच किया जा सके</item>
@@ -117,10 +136,6 @@
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">इम्पोर्ट किया गया, सिवाय %s स्रोत के चयन के जो इस डिवाइस पर नहीं जोड़े गए हैं</item>
         <item quantity="other">इम्पोर्ट किया गया, सिवाय %s स्रोतों के चयन के जो इस डिवाइस पर नहीं जोड़े गए हैं</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">सेव किए गए चयन में से %s पुराना पैच हटा दिया गया</item>
-        <item quantity="other">सेव किए गए चयन में से %s पुराने पैच हटा दिए गए</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s सोर्स इंस्टॉल किया गया है</item>

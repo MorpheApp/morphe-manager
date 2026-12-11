@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Navn (Z–A)</string>
     <string name="home_app_filter_all">Alle</string>
     <string name="home_app_filter_not_patched">Ikke patchet</string>
+    <string name="home_app_filter_installed_not_patched">Installeret, ikke patchet</string>
     <string name="home_app_filter_clones">Kloner</string>
     <string name="home_app_grouping_none">Ingen</string>
     <string name="home_app_sort_manual_hint">Hold nede på en app, og tryk derefter på knappen Omarranger</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Ingen apps tilgængelige</string>
     <string name="home_no_apps_subtitle">Tilføj en patchkilde eller aktivér en eksisterende i %s</string>
     <string name="home_no_apps_search_subtitle">Ingen apps matcher \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Udeladt fra dine kilder</string>
     <string name="home_all_apps_hidden_title">Alle apps er skjult</string>
     <string name="home_all_apps_hidden_subtitle">Du har skjult alle apps fra startskærmen</string>
     <string name="home_no_apps_filter_title">Ingen apps matcher dette filter</string>
@@ -662,6 +665,7 @@ For de bedste resultater anbefaler denne app at patche en &lt;b&gt;fuld APK&lt;/
     <string name="patcher_logs_lost">Logoutput gemmes ikke mellem genstarter af appen</string>
     <string name="patcher_long_step_warning">Dette trin kan tage et stykke tid. Vent venligst...</string>
     <string name="patcher_installing_subtitle">Næsten klar til at rocke! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Venter på systeminstallatøren</string>
     <string name="patcher_success_title">Færdig! 🎉</string>
     <string name="patcher_success_subtitle">Din app er patchet og installeret!</string>
     <string name="patcher_mounted_subtitle">Din app er patchet og monteret!</string>
@@ -669,6 +673,9 @@ For de bedste resultater anbefaler denne app at patche en &lt;b&gt;fuld APK&lt;/
     <string name="patcher_failed_title">Ups! Noget gik galt</string>
     <string name="patcher_failed_dialog_title">Patch mislykkedes</string>
     <string name="patcher_error_details">Fejloplysninger</string>
+    <string name="patcher_report_title">Patch-rapport</string>
+    <string name="patcher_report_warnings">Advarsler</string>
+    <string name="patcher_report_no_warnings">Ingen advarsler</string>
     <string name="patcher_change_patches">Skift patches</string>
     <string name="patcher_unknown_error">Ukendt fejl opstod</string>
     <string name="patcher_split_step_extracting">Udpakker split-APK\'er</string>
@@ -773,7 +780,6 @@ Afinstallation sletter permanent alle appdata."</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Anvender patches</string>
     <string name="failed_to_execute_patch">Kunne ikke anvende %s</string>
-    <string name="patched_app_save_failed_toast">Kunne ikke gemme patchet app</string>
     <string name="plugin_activity_dialog_body">Brugerinteraktion er nødvendig for at fortsætte med dette plugin</string>
     <string name="patcher_process_killed_message">Systemet stoppede patcheren, før den var færdig, typisk for at frigøre hukommelse. Luk andre apps, og prøv igen</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1003,23 +1009,27 @@ Patcher er ikke påvirket: aktivér præ-release-patcher for hver kilde i patch-
     <string name="settings_advanced_expert_mode_dialog_message">Eksperttilstand giver mere kontrol over hvordan patches bliver anvendt, men en forkert konfiguration af indstillinger i eksperttilstand kan resultere i en ikke-funktionel app</string>
     <string name="settings_advanced_strip_unused_libs">Optimer for enhedens arkitektur</string>
     <string name="settings_advanced_strip_unused_libs_description">Fjerner ubrugte native-biblioteker og APK-splits fra patchede apps og gemte originaler</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Adgangstokens</string>
     <string name="settings_advanced_github_pat_summary">Låser op for pull request-kilder og private repositories</string>
     <string name="settings_advanced_github_pat_description">For pull request-kilder, private repositories og en højere GitHub-rategrænse</string>
+    <string name="settings_advanced_gitlab_pat_description">Til kilder i private GitLab-repositories</string>
     <string name="settings_advanced_github_pat_configured">Token konfigureret</string>
-    <string name="settings_advanced_github_pat_create">Opret et token på GitHub</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">Åbner GitHub med \'%s\'-omfanget allerede valgt</string>
-    <string name="settings_advanced_github_pat_checking">Tjekker med GitHub…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">Logget ind på GitHub som %s</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub afviste dette token. Det kan være udløbet eller blevet tilbagekaldt</string>
-    <string name="settings_advanced_github_pat_unreachable">Kunne ikke nå GitHub for at tjekke dette token</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">Opret en token på %s</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">Åbner %1$s med %2$s-scope allerede valgt</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">Kontrollerer med %s…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">Logget ind på %1$s som %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s afviste denne token. Den kan være udløbet eller blevet tilbagekaldt</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">Kunne ikke få forbindelse til %s for at kontrollere denne token</string>
     <string name="settings_advanced_github_pat_export_include_label">Inkluder i eksport af indstillinger</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Tilføjer denne PAT til eksporterede Morphe-indstillinger</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">Del ikke dit PAT. Hvis du inkluderer det i en eksportering af indstillinger, så hold filen hemmelig, da den indeholder din token</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Tilføjer dine tokens til eksporterede Morphe-indstillinger</string>
+    <string name="settings_advanced_access_token_export_warning">Del ikke dine tokens. Hvis du inkluderer dem i en eksportering af indstillinger, skal du holde filen hemmelig, da den indeholder dem</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Patchvalg</string>
     <string name="settings_advanced_patch_options_restart_message">Ændring af patch indstillinger kræver re-patching af appen for at træde i kraft</string>
@@ -1101,7 +1111,7 @@ Størrelsesformatet skal være som følger:
     <string name="settings_installation">Installationstype</string>
     <string name="installer_title">Vælg installer</string>
     <string name="installer_internal_description">Bruger Android-pakkeinstallationsprogrammet</string>
-    <string name="installer_play_store_description">Bruger systeminstallationsprogrammet og angiver Google Play Butik som installationskilde</string>
+    <string name="installer_play_store_description">Bruger systeminstallationsprogrammet og anmoder det om at indstille Google Play Store som installationskilde</string>
     <string name="installer_root_description">Installeres lydløst med root</string>
     <string name="installer_root_play_store_description">Installeres lydløst med root og sætter Google Play Butik som installationskilde</string>
     <string name="installer_shizuku_description">Installerer lydløst med Shizuku eller Sui</string>
@@ -1127,6 +1137,7 @@ Størrelsesformatet skal være som følger:
     <string name="installer_hint_conflict_permissions_unremovable">Disse apps deler tilladelser med denne app og er signeret forskelligt: %s. Nogle kan ikke afinstalleres herfra, så patch denne app under et eget pakkenavn</string>
     <string name="installer_confirm_notification_title">Bekræft installationen</string>
     <string name="installer_confirm_notification_text">Tryk for at afslutte installationen af den patchede app</string>
+    <string name="installer_reopen">Åbn installatør</string>
     <string name="installer_external_launched">Åbner %s…</string>
     <string name="installer_external_timeout">%s bekræftede ikke installationen. Tjek den anden app og prøv igen</string>
     <string name="installer_external_success">%s meldte om en succesfuld installation</string>
@@ -1407,6 +1418,10 @@ Detaljer: %2$s"</string>
     <string name="contributors_all_time">Altid</string>
     <string name="contributors_6_months">6 måneder</string>
     <string name="contributors_3_months">3 måneder</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">GitHub-profil</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Søg efter deres commits på GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Støtter</string>
     <string name="supporters_description">Backere på Open Collective</string>
@@ -1619,9 +1634,7 @@ Detaljer: %2$s"</string>
     <string name="update_download_missing">Den downloadede opdatering er ikke længere tilgængelig. Download den igen</string>
     <string name="failed_to_check_updates">Kunne ikke søge efter opdateringer: %s</string>
     <string name="failed_to_download_update">Kunne ikke downloade opdatering: %s</string>
-    <string name="download_confirmation_metered">"Du er i øjeblikket på en begrænset forbindelse, og der kan opkræves datagebyrer fra din udbyder.
-
-Vil du stadig fortsætte?"</string>
+    <string name="download_confirmation_metered">Du bruger i øjeblikket en takstbaseret forbindelse, og der kan forekomme datagebyrer fra din tjenesteudbyder</string>
     <string name="download_update_confirmation">Download opdatering?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

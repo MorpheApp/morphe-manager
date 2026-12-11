@@ -4,8 +4,15 @@
     <plurals name="contributor_count">
         <item quantity="other">ผู้ใช้ %s คน</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="other">+%s คอมมิต</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="other">%s แพตซ์</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="other">%s แพตช์สากล</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -54,7 +61,7 @@
         <item quantity="other">ติดตั้ง %s แอปแล้ว</item>
     </plurals>
     <plurals name="batch_mount_summary">
-        <item quantity="other">ติดตั้งแอป %s แอปแล้ว</item>
+        <item quantity="other">เมานต์ %s แอปแล้ว</item>
     </plurals>
     <plurals name="batch_reinstall_summary">
         <item quantity="other">ติดตั้งใหม่ %s แอปแล้ว</item>
@@ -67,6 +74,14 @@
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s แอปพร้อมสำหรับการแพตช์</item>
+    </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="other">คำเตือน %s รายการ</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="other">แอป %s แอปถูกแพตช์พร้อมคำเตือน</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="other">แอป %s รายการจะถูกข้ามไปจนกว่าจะมี APK ที่สามารถใช้แพตช์ได้</item>
@@ -89,9 +104,6 @@
     </plurals>
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="other">นำเข้าแล้ว ยกเว้นแหล่งที่มา %s รายการที่เลือกซึ่งไม่ได้เพิ่มในอุปกรณ์นี้</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="other">ลบ %s แพตช์เก่าไปจากตัวเลือกที่ถูกบันทึกไว้แล้ว</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="other">ติดตั้ง %s ที่มาแล้ว</item>

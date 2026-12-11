@@ -213,10 +213,8 @@ class PatcherProcesses(
         start(bundles, vm)
     }
 
-    private suspend fun enabledBundleFiles(): List<String> {
-        val enabled = patchBundleRepository.enabledBundlesInfoFlow.first().keys
-        return patchBundleRepository.bundles.first().filterKeys { it in enabled }.values.map { it.patchesJar }
-    }
+    private suspend fun enabledBundleFiles(): List<String> =
+        patchBundleRepository.awaitSnapshot().enabledSources.mapNotNull { it.patchBundle?.patchesJar }
 
     private suspend fun start(bundles: List<String>, vm: PatcherVm): PatcherProcess = try {
         try {

@@ -6,10 +6,21 @@
         <item quantity="two">%s משתמשים</item>
         <item quantity="other">%s משתמשים</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s קומיט</item>
+        <item quantity="two">+%s קומיטים</item>
+        <item quantity="other">+%s קומיטים</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">תיקון אחד</item>
         <item quantity="two">שני תיקונים</item>
         <item quantity="other">%s תיקונים</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s טלאי אוניברסלי</item>
+        <item quantity="two">%s טלאים אוניברסליים</item>
+        <item quantity="other">%s טלאים אוניברסליים</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -110,6 +121,18 @@
         <item quantity="two">%s אפליקציות מוכנות לתיקון</item>
         <item quantity="other">%s אפליקציות מוכנות לתיקון</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s אזהרה אחת</item>
+        <item quantity="two">%s אזהרות</item>
+        <item quantity="other">%s אזהרות</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s אפליקציה טופלה עם אזהרות</item>
+        <item quantity="two">%s אפליקציות תוקנו עם אזהרות</item>
+        <item quantity="other">%s אפליקציות תוקנו עם אזהרות</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s אפליקציה תושמט עד שיהיה לה APK שניתן להחיל עליו תיקון</item>
         <item quantity="two">%s אפליקציות יושמטו עד שיהיה להן APK שניתן להחיל עליו תיקון</item>
@@ -141,10 +164,10 @@
         <item quantity="two">דילוג על %s אפליקציות</item>
         <item quantity="other">דילוג על %s אפליקציות</item>
     </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">הוסר תיקון מיושן אחד מהמבחר השמור</item>
-        <item quantity="two">הוסרו שני תיקונים מיושנים מהמבחר השמור</item>
-        <item quantity="other">הוסרו %s תיקונים מיושנים מהמבחר השמור</item>
+    <plurals name="settings_system_import_skipped_sources">
+        <item quantity="one">יובא, למעט הבחירות של מקור %s שלא נוסף במכשיר זה</item>
+        <item quantity="two">יובאו, למעט הבחירות של %s מקורות שלא נוספו במכשיר זה</item>
+        <item quantity="other">יובא, למעט הבחירות של %s מקורות שלא נוספו במכשיר זה</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">מקור אחד הותקן</item>

@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Pavadinimas (Ž–A)</string>
     <string name="home_app_filter_all">Visi</string>
     <string name="home_app_filter_not_patched">Nepataisyta</string>
+    <string name="home_app_filter_installed_not_patched">Įdiegta, nepataisyta</string>
     <string name="home_app_filter_clones">Klonai</string>
     <string name="home_app_grouping_none">Nieko</string>
     <string name="home_app_sort_manual_hint">Ilgai paspauskite programėlę, tada bakstelėkite pertvarkymo mygtuką</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Nėra pasiekiamų programų</string>
     <string name="home_no_apps_subtitle">Pridėti pataisos šaltinį arba įjungti jau esantį iš %s</string>
     <string name="home_no_apps_search_subtitle">Nėra programų, atitinkančių \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Išlieto iš jūsų šaltinių</string>
     <string name="home_all_apps_hidden_title">Visos programos paslėptos</string>
     <string name="home_all_apps_hidden_subtitle">Jūs paslėpėte visas programėles iš pagrindinio ekrano</string>
     <string name="home_no_apps_filter_title">Jokios programos neatitinka šio filtro</string>
@@ -662,6 +665,7 @@ Norint gauti geriausią rezultatą, ši programa rekomenduoja pataisyti &lt;b&gt
     <string name="patcher_logs_lost">Žurnalo išvestis neišsaugoma perkraunant programą</string>
     <string name="patcher_long_step_warning">Šis žingsnis gali užtrukti. Palaukite…</string>
     <string name="patcher_installing_subtitle">Beveik laikas rokenrolui! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Laukiama sistemos diegiklio</string>
     <string name="patcher_success_title">Baigta! 🎉</string>
     <string name="patcher_success_subtitle">Jūsų programa pataisyta ir įdiegta!</string>
     <string name="patcher_mounted_subtitle">Jūsų programa pataisyta ir prijungta!</string>
@@ -669,6 +673,9 @@ Norint gauti geriausią rezultatą, ši programa rekomenduoja pataisyti &lt;b&gt
     <string name="patcher_failed_title">Oops! Kažkas nepavyko</string>
     <string name="patcher_failed_dialog_title">Pataisyti nepavyko</string>
     <string name="patcher_error_details">Klaidos išsami informacija</string>
+    <string name="patcher_report_title">Taisymo ataskaita</string>
+    <string name="patcher_report_warnings">Įspėjimai</string>
+    <string name="patcher_report_no_warnings">Nėra įspėjimų</string>
     <string name="patcher_change_patches">Keisti pataisas</string>
     <string name="patcher_unknown_error">Įvyko nežinoma klaida.</string>
     <string name="patcher_split_step_extracting">Išskleidžiami išskaldyti APK failai</string>
@@ -773,7 +780,6 @@ Pašalinus bus visam laikui ištrinti visi programos duomenys."</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Pritaikomi pataisymai</string>
     <string name="failed_to_execute_patch">Nepavyko pritaikyti %s</string>
-    <string name="patched_app_save_failed_toast">Nepavyko išsaugoti pataisytos programos</string>
     <string name="plugin_activity_dialog_body">Reikia vartotojo sąveikos, kad tęsti su šiuo įskiepiu</string>
     <string name="patcher_process_killed_message">Sistema sustabdė pataisymo įrankį, kol jis dar nebaigė veikti, paprastai dėl atminties išlaisvinimo. Uždarykite kitas programas ir bandykite dar kartą</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1003,23 +1009,27 @@ Pataisoms tai įtakos neturi: įjunkite išankstines pataisas kiekvienam šaltin
     <string name="settings_advanced_expert_mode_dialog_message">Eksperto režimas suteikia daugiau kontrolės, kaip taikomos pataisos, tačiau netinkamai sukonfigūravus eksperto režimo nustatymus, programa gali tapti neveikianti</string>
     <string name="settings_advanced_strip_unused_libs">Optimizuoti pagal įrenginio architektūrą</string>
     <string name="settings_advanced_strip_unused_libs_description">Pašalina nenaudojamas gimtines bibliotekas ir APK skaidinius iš pataisytų programėlių ir išsaugotų originalų</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Pasiekimo raktai</string>
     <string name="settings_advanced_github_pat_summary">Atrakina PR šaltinius ir privačias saugyklas</string>
     <string name="settings_advanced_github_pat_description">PR šaltiniams, privačioms saugykloms ir didesniam GitHub apribojimui</string>
+    <string name="settings_advanced_gitlab_pat_description">Šaltiniams privačiuose „GitLab“ repozitorijose</string>
     <string name="settings_advanced_github_pat_configured">Žetonas sukonfigūruotas</string>
-    <string name="settings_advanced_github_pat_create">Sukurkite žetoną GitHub</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">Atidaroma GitHub su jau pasirinktu %s tikslu</string>
-    <string name="settings_advanced_github_pat_checking">Tikrinama su GitHub…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">Prisijungta prie GitHub kaip %s</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub atmetė šį žetoną. Jis galbūt pasibaigęs arba atšauktas</string>
-    <string name="settings_advanced_github_pat_unreachable">Nepavyko susisiekti su GitHub, kad patikrintų šį žetoną</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">Sukurti raktą %s</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">Atidaro %1$s jau pasirinkus %2$s sritį</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">Tikrinama su %s…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">Prisijungta prie %1$s kaip %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s šį raktą atmetė. Galbūt jis pasenoko arba buvo panaikintas</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">Nepavyko susisiekti su %s, kad būtų patikrintas šis raktas</string>
     <string name="settings_advanced_github_pat_export_include_label">Įtraukti į nustatymų eksportą</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Prideda šį PAT prie eksportuotų „Morphe“ nustatymų</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">Nesidalykite savo PAT. Jei įtraukiate jį į nustatymų eksportą, laikykite tą failą privačiai, nes jame yra žetonas</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Pridės jūsų žetonus prie eksportuojamų „Morphe“ nustatymų</string>
+    <string name="settings_advanced_access_token_export_warning">Nedalinkitės savo žetonais. Jei įtraukite juos į nustatymų eksportą, laikykite tą failą konfidencialiai, nes jame jie yra</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Pataisų nustatymai</string>
     <string name="settings_advanced_patch_options_restart_message">Pakeitus pataisos parinktis, kad jos įsigaliotų, programą reikia pataisyti iš naujo</string>
@@ -1101,7 +1111,7 @@ Vaizdų matmenys turi būti tokie:
     <string name="settings_installation">Įdiegimas</string>
     <string name="installer_title">Pasirinkite diegimo įrankį</string>
     <string name="installer_internal_description">Naudoja „Android“ paketų diegimo įrankį</string>
-    <string name="installer_play_store_description">Naudoja sistemos diegimo programą ir nustato Google Play Store kaip diegimo šaltinį</string>
+    <string name="installer_play_store_description">Naudoja sistemos diegiklį ir paprašo nustatyti „Google Play Store“ kaip diegimo šaltinį</string>
     <string name="installer_root_description">Tyliai diegia naudojant root</string>
     <string name="installer_root_play_store_description">Diegia tyliai su root ir nustato Google Play Store kaip diegimo šaltinį</string>
     <string name="installer_shizuku_description">Tyliai diegia naudodamas „Shizuku“ arba „Sui“</string>
@@ -1127,6 +1137,7 @@ Vaizdų matmenys turi būti tokie:
     <string name="installer_hint_conflict_permissions_unremovable">Šios programėlės dalijasi leidimais su šia programėle ir yra pasirašytos kitaip: %s. Kai kurių čia pašalinti neįmanoma, todėl modifikuokite šią programėlę naudodami jai skirtą paketo pavadinimą</string>
     <string name="installer_confirm_notification_title">Patvirtinkite diegimą</string>
     <string name="installer_confirm_notification_text">Palieskite, kad užbaigtumėte pataisytos programos diegimą</string>
+    <string name="installer_reopen">Atidaryti diegiklį</string>
     <string name="installer_external_launched">Atidaroma %s…</string>
     <string name="installer_external_timeout">%s nepatvirtino diegimo. Patikrinkite kitą programą ir bandykite dar kartą</string>
     <string name="installer_external_success">%s pranešė apie sėkmingą diegimą</string>
@@ -1407,6 +1418,10 @@ Išsami informacija: %2$s"</string>
     <string name="contributors_all_time">Visą laiką</string>
     <string name="contributors_6_months">6 mėnesiai</string>
     <string name="contributors_3_months">3 mėnesiai</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">GitHub profilis</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Ieškoti jų įrašų „GitHub“</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Rėmėjai</string>
     <string name="supporters_description">Rėmėjai platformoje Open Collective</string>
@@ -1619,9 +1634,7 @@ Išsami informacija: %2$s"</string>
     <string name="update_download_missing">Atsisiųstas naujinimas nebeprieinamas. Atsisiųskite jį dar kartą</string>
     <string name="failed_to_check_updates">Nepavyko patikrinti naujinimų: %s</string>
     <string name="failed_to_download_update">Nepavyko atsisiųsti naujinimo: %s</string>
-    <string name="download_confirmation_metered">"Šiuo metu naudojatės duomenų ryšiu, už kurį jūsų paslaugų teikėjas gali taikyti papildomus mokesčius.
-
-Ar vis tiek norite tęsti?"</string>
+    <string name="download_confirmation_metered">Šiuo metu naudojate ribotą ryšį, todėl paslaugų teikėjas gali taikyti mokestį už duomenis</string>
     <string name="download_update_confirmation">Atsisiųsti naujinimą?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

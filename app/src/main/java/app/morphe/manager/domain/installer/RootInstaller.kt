@@ -120,6 +120,12 @@ class RootInstaller(
     suspend fun isNoMountAvailable() = noMountBin() != null
 
     /**
+     * Whether root comes from a manager that may hide module mounts from an app, which hides the
+     * patched APK from it too. Magisk never does, and a NoMount redirect is no mount to hide.
+     */
+    suspend fun mayHideModuleMounts() = !isMagisk() && !isNoMountAvailable()
+
+    /**
      * The NoMount CLI, when its driver is loaded and speaks the protocol of the UID scoped rules.
      * Rechecked now and then, as the module can be installed or removed while Morphe runs.
      */
@@ -224,7 +230,7 @@ class RootInstaller(
                     "chcon u:object_r:apk_data_file:s0 $patchedPath; " +
                             unmountBindCommands(stockPath) + "; " +
                             "mount -o bind $patchedPath $stockPath; " +
-                            mountInZygoteNamespacesCommand(patchedPath, stockPath)
+                            mountInZygoteNamespacesCommand(patchedAPK, stockPath)
                 )
                 // The commands above report only the last one, so the mount is judged by what the
                 // stock path holds afterward
@@ -472,7 +478,7 @@ class RootInstaller(
         if (!apkFile.exists()) throw Exception("File doesn't exist")
 
         val source = if (asPlayStore) " -i ${PLAY_STORE_INSTALLER_PACKAGE.shellQuote()}" else ""
-        // A session, as pm install takes no dex metadata, which the session pairs with base.apk by name
+        // A session, as pm install takes no dex metadata, which the session pairs with the APK by name
         suspend fun install(): Shell.Result {
             val metadata = dexMetadataOf(apkFile)?.let { bytes ->
                 app.cacheDir.resolve(DEX_METADATA_NAME).apply { writeBytes(bytes) }
@@ -481,7 +487,7 @@ class RootInstaller(
                 val paths = listOfNotNull(apkFile.absolutePath, metadata?.absolutePath)
                 return execute(
                     withSystemReadableCopies(INSTALL_TEMP_DIR, paths) { copies ->
-                        sessionInstallCommand("-t -r --user $appUserId$source", listOf("base.apk", DEX_METADATA_NAME).zip(copies))
+                        sessionInstallCommand("-t -r --user $appUserId$source", listOf(BASE_APK_NAME, DEX_METADATA_NAME).zip(copies))
                     }
                 )
             } finally {
@@ -751,12 +757,20 @@ class RootInstaller(
 
     // The toybox nsenter reads every option up to the command as its own and rejects
     // mount's -o, so the command is set apart with --
-    private fun mountInZygoteNamespacesCommand(sourcePath: String, targetPath: String) =
-        $$"""
+    // Where zygote's /data is a slave of the root one, the root mount already reached it, and a
+    // second layer would take two unmounts to lift, which hiding modules do only once
+    private fun mountInZygoteNamespacesCommand(patchedAPK: String, targetPath: String): String {
+        val sourcePath = patchedAPK.shellQuote()
+        // Mount tables name a source by its path within the data partition
+        val mountSource = patchedAPK.removePrefix("/data")
+
+        return $$"""
             for zpid in $(pidof zygote64) $(pidof zygote); do
-                nsenter -t "$zpid" -m -- mount -o bind $$sourcePath $$targetPath 2>/dev/null || true;
+                grep -qF " "$${mountSource.shellQuote()}" "$$targetPath" " /proc/$zpid/mountinfo ||
+                    nsenter -t "$zpid" -m -- mount -o bind $$sourcePath $$targetPath 2>/dev/null || true;
             done
         """.trimIndent()
+    }
 
     // Succeeds when the root namespace sees the source file at the target path, which a bind mount
     // of it there shows as the same device and inode
@@ -918,7 +932,14 @@ class RootInstaller(
 
         /** The scripts the root manager runs, which have to be executable. action.sh opens the app from the module list. */
         private val MODULE_SCRIPTS = listOf("service.sh", "post-fs-data.sh", "action.sh")
-        private val MODULE_FILES = MODULE_SCRIPTS + "module.prop"
+
+        /**
+         * Declares the module to Treat Wheel, which unmounts it in every process but the patched
+         * app's own, so no other app sees the mount. See `assets/root/tw_config`.
+         */
+        private const val TREAT_WHEEL_CONFIG = "tw_config"
+
+        private val MODULE_FILES = MODULE_SCRIPTS + listOf("module.prop", TREAT_WHEEL_CONFIG)
         private const val STOCK_PATHS_FILE = "stock-paths.txt"
 
         // Between the package name and the split's own file name, so no split reads as the stock APK

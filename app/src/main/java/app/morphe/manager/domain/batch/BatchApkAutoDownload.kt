@@ -8,23 +8,6 @@ package app.morphe.manager.domain.batch
 import app.morphe.manager.domain.bundles.BundledAppTarget
 import app.morphe.patcher.patch.compareVersions
 
-/**
- * Versions the automatic pass may ask for [item], from the sources it is patched from. Their order
- * is kept, as it decides which version is the recommended one.
- */
-internal fun batchAutoDownloadTargets(
-    item: BatchPatchItem,
-    all: List<BundledAppTarget>
-): List<BundledAppTarget> {
-    val uids = item.bundles.mapTo(mutableSetOf()) { it.uid }
-    val scoped = when {
-        uids.isNotEmpty() -> all.filter { it.bundleUid in uids }
-        item.chosenBundleUid != null -> all.filter { it.bundleUid == item.chosenBundleUid }
-        else -> all
-    }
-    return scoped.ifEmpty { all }
-}
-
 /** What the automatic pass does with a queued app, and why it leaves behind one that cannot run. */
 internal enum class AutoDownload {
     /** Fetches the recommended version. */

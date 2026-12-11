@@ -24,10 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.repeatOnLifecycle
 import app.morphe.manager.BuildConfig
 import app.morphe.manager.R
 import app.morphe.manager.ui.screen.shared.*
@@ -40,21 +37,13 @@ import app.morphe.manager.util.rememberSourceAccent
 import app.morphe.manager.util.withVersionPrefix
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
-import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
 import java.text.NumberFormat
-import kotlin.time.Duration.Companion.milliseconds
 
 private val ProgressRingSize = 220.dp
 private val ProgressRingWavelength = 30.dp
 private val SuccessIconContainerSize = 80.dp
 private val SuccessIconSize = 40.dp
-
-/**
- * How long the app must hold the foreground before an install left in
- * [UpdateViewModel.State.INSTALLING] counts as abandoned rather than merely still opening.
- */
-private val AbandonedInstallGrace = 1500.milliseconds
 
 /**
  * The distinct bodies the update dialog can show. States that share a body map to the same
@@ -117,16 +106,6 @@ fun DialogHostScope.ManagerChangelogDialog(
         isFailed = updateViewModel.olderEntriesFailed,
         onLoad = updateViewModel::loadOlderManagerEntries
     )
-
-    // An installer activity reports nothing when it is dismissed, so an abandoned install shows
-    // up only as the app holding the foreground while the state is still INSTALLING
-    val lifecycleOwner = LocalLifecycleOwner.current
-    LaunchedEffect(lifecycleOwner, updateViewModel) {
-        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            delay(AbandonedInstallGrace)
-            updateViewModel.resetIfInstallCancelled()
-        }
-    }
 
     LaunchedEffect(Unit) {
         updateViewModel.loadChangelog()
@@ -246,8 +225,15 @@ fun DialogHostScope.ManagerChangelogDialog(
                     PulsingLogoWithCaption(caption = stringResource(R.string.installing_manager_update_hint))
                 }
 
+                // The title already says the install failed, so this gives only the installer's details
                 UpdateDialogContent.Failed -> CenteredStatus {
-                    InstallFailureContent(updateViewModel.installError)
+                    if (updateViewModel.installError.isNotEmpty()) {
+                        Notice(
+                            icon = MaterialSymbols.Rounded.Error,
+                            text = updateViewModel.installError,
+                            tone = SemanticTone.Error
+                        )
+                    }
                 }
 
                 UpdateDialogContent.Success -> CenteredStatus {
@@ -259,8 +245,11 @@ fun DialogHostScope.ManagerChangelogDialog(
 
     // Internet check dialog
     DialogHost(visible = updateViewModel.showInternetCheckDialog) {
-        MeteredDownloadDialog(
+        ConfirmDialog(
             title = stringResource(R.string.download_update_confirmation),
+            message = stringResource(R.string.download_confirmation_metered),
+            primaryText = stringResource(R.string.download),
+            isPrimaryDestructive = false,
             onConfirm = {
                 updateViewModel.showInternetCheckDialog = false
                 updateViewModel.downloadUpdate(ignoreInternetCheck = true)
@@ -475,18 +464,6 @@ private fun DownloadProgress(
             }
         }
     }
-}
-
-/** Installer failure details. The dialog title already states that the install failed. */
-@Composable
-private fun InstallFailureContent(message: String) {
-    if (message.isEmpty()) return
-
-    Notice(
-        icon = MaterialSymbols.Rounded.Error,
-        text = message,
-        tone = SemanticTone.Error
-    )
 }
 
 /**

@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Naam (Z–A)</string>
     <string name="home_app_filter_all">Alles</string>
     <string name="home_app_filter_not_patched">Nie gepleister nie</string>
+    <string name="home_app_filter_installed_not_patched">Geïnstalleer, nie gepleister nie</string>
     <string name="home_app_filter_clones">Klone</string>
     <string name="home_app_grouping_none">Geen</string>
     <string name="home_app_sort_manual_hint">Hou \'n toepassing lank gedruk, tik dan op die herrangskik-knoppie</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Geen programme beskikbaar nie</string>
     <string name="home_no_apps_subtitle">Voeg \'n verandering oorsprong by of aktiveer \'n bestaande een in %s</string>
     <string name="home_no_apps_search_subtitle">Geen programme stem ooreen met \"%s\" nie</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Uitgelos uit jou bronne</string>
     <string name="home_all_apps_hidden_title">Alle programme is versteek</string>
     <string name="home_all_apps_hidden_subtitle">Jy het alle programme van die tuisskerm versteek</string>
     <string name="home_no_apps_filter_title">Geen toepassings pas by hierdie filter nie</string>
@@ -662,6 +665,7 @@ Vir die beste resultate beveel hierdie app aan om 'n &lt;b&gt;volle APK&lt;/b&gt
     <string name="patcher_logs_lost">Log-uitvoer word nie tussen app-herstarte gehou nie</string>
     <string name="patcher_long_step_warning">Hierdie stap kan \'n rukkie neem. Wag asseblief…</string>
     <string name="patcher_installing_subtitle">Byna gereed om te rock! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Wag vir die stelsel-installeerder</string>
     <string name="patcher_success_title">Klaar! 🎉</string>
     <string name="patcher_success_subtitle">Jou app is gepleister en geïnstalleer!</string>
     <string name="patcher_mounted_subtitle">Jou app is gepatch en gemonteer!</string>
@@ -669,6 +673,9 @@ Vir die beste resultate beveel hierdie app aan om 'n &lt;b&gt;volle APK&lt;/b&gt
     <string name="patcher_failed_title">Oeps! Iets het fout geloop</string>
     <string name="patcher_failed_dialog_title">Patcher het misluk</string>
     <string name="patcher_error_details">Foutbesonderhede</string>
+    <string name="patcher_report_title">Patching-verslag</string>
+    <string name="patcher_report_warnings">Waarskuwings</string>
+    <string name="patcher_report_no_warnings">Geen waarskuwings</string>
     <string name="patcher_change_patches">Verander patches</string>
     <string name="patcher_unknown_error">Onbekende fout het voorgekom</string>
     <string name="patcher_split_step_extracting">Ekstraheer gesplitte APK\'s</string>
@@ -773,7 +780,6 @@ Deïnstallering sal alle toepassingsdata permanent uitwis."</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Veranderinge toepas</string>
     <string name="failed_to_execute_patch">Kon nie %s toepas nie</string>
-    <string name="patched_app_save_failed_toast">Kon nie gepleisterde app stoor nie</string>
     <string name="plugin_activity_dialog_body">Gebruikers interaksie is vereis om met hierdie inprop voort te gaan</string>
     <string name="patcher_process_killed_message">Die stelsel het die patcher gestop voordat dit voltooi is, gewoonlik om geheue vry te stel. Maak ander programme toe en probeer weer</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1003,23 +1009,27 @@ Patches word nie beïnvloed nie: aktiveer voorafvrystelling-patches vir elke bro
     <string name="settings_advanced_expert_mode_dialog_message">Kenner-modus gee meer beheer oor hoe patches toegepas word, maar verkeerd gekonfigureerde instellings in Kenner-modus kan lei tot \'n nie-funksionele aansoek</string>
     <string name="settings_advanced_strip_unused_libs">Optimaliseer vir toestelargitektuur</string>
     <string name="settings_advanced_strip_unused_libs_description">Verwyder ongebruikte inheemse biblioteke en APK-splitsings vanaf gepatchte toepassings en gestoorde oorspronklikes</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Toegangs-tokens</string>
     <string name="settings_advanced_github_pat_summary">Ontsluit bronne van pull-aanvrae en privaat repositorys</string>
     <string name="settings_advanced_github_pat_description">Vir pull-aanvrae-bronne, private repositorys en \'n hoër GitHub-typlimiet</string>
+    <string name="settings_advanced_gitlab_pat_description">Vir bronne in private GitLab-repositoriums</string>
     <string name="settings_advanced_github_pat_configured">Token gekonfigureer</string>
-    <string name="settings_advanced_github_pat_create">Skep \'n teken op GitHub</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">Stel GitHub oop met die %s-omvang reeds gekies</string>
-    <string name="settings_advanced_github_pat_checking">Kontroleer tans met GitHub…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">By GitHub aangemeld as %s</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub het hierdie teken afgewys. Dit kan verstryk of herroep wees</string>
-    <string name="settings_advanced_github_pat_unreachable">Kon nie GitHub bereik om hierdie teken te kontroleer nie</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">Skep \'n token op %s</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">Maak %1$s oop met die %2$s-omvang reeds gekies</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">Kontroleer tans met %s…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">Tegeneet by %1$s as %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s het hierdie token afgewys. Dit het moontlik verval of is herroep</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">Kon nie %s bereik om hierdie token te kontroleer nie</string>
     <string name="settings_advanced_github_pat_export_include_label">Insluit in instellings-uitvoer</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Voeg hierdie PAT by uitgevoerde Morphe-instellings</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">Moenie jou PAT deel nie. As jy dit in \'n instellings-uitvoer insluit, hou daardie lêer privaat, want dit bevat die token</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Voeg jou tokens by uitgevoerde Morphe-instellings</string>
+    <string name="settings_advanced_access_token_export_warning">Moenie jou tokens deel nie. As jy dit in \'n instellings-uitvoer insluit, hou daardie lêer privaat, want dit bevat dit</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Patch opsies</string>
     <string name="settings_advanced_patch_options_restart_message">Om patch opsies te verander vereis herpatching van die app om in werking te tree</string>
@@ -1101,7 +1111,7 @@ Die beeldafmetings moet soos volg wees:
     <string name="settings_installation">Installasie</string>
     <string name="installer_title">Kies installer</string>
     <string name="installer_internal_description">Gebruik die Android pakketinstalleerder</string>
-    <string name="installer_play_store_description">Gebruik die stelsel se installeerder en stel Google Play Winkel as die installasiebron in</string>
+    <string name="installer_play_store_description">Gebruik die stelsel-installeerder en vra dit om Google Play Store as die installasiebron te stel</string>
     <string name="installer_root_description">Installeer stilweg met root</string>
     <string name="installer_root_play_store_description">Installeer stilweg met wortelregte en stel Google Play Winkel as die installasiebron in</string>
     <string name="installer_shizuku_description">Installeer stilweg met behulp van Shizuku of Sui</string>
@@ -1127,6 +1137,7 @@ Die beeldafmetings moet soos volg wees:
     <string name="installer_hint_conflict_permissions_unremovable">Hierdie toepassings deel toestemmings met hierdie toepassing en is anders onderteken: %s. Sommige kan nie hierdeur gedeïnstalleer word nie, so patch hierdie toepassing onder \'n pakketnaam van sy eie</string>
     <string name="installer_confirm_notification_title">Bevestig die installasie</string>
     <string name="installer_confirm_notification_text">Tik om die installasie van die gepleisterde app te voltooi</string>
+    <string name="installer_reopen">Maak installeerder oop</string>
     <string name="installer_external_launched">Maak %s oop…</string>
     <string name="installer_external_timeout">%s het die installasie nie bevestig nie. Gaan die ander app na en probeer weer</string>
     <string name="installer_external_success">%s het \'n suksesvolle installasie gerapporteer</string>
@@ -1407,6 +1418,10 @@ Besonderhede: %2$s"</string>
     <string name="contributors_all_time">Alle tye</string>
     <string name="contributors_6_months">6 maande</string>
     <string name="contributors_3_months">3 maande</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">GitHub-profiel</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Soek hul commits op GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Ondersteuners</string>
     <string name="supporters_description">Ondersteuners op Open Collective</string>
@@ -1619,9 +1634,7 @@ Besonderhede: %2$s"</string>
     <string name="update_download_missing">Die afgelaaide opdatering is nie meer beskikbaar nie. Laai dit weer af.</string>
     <string name="failed_to_check_updates">Kon nie opdaterings nagaan nie: %s</string>
     <string name="failed_to_download_update">Kon nie opdatering aflaai nie: %s</string>
-    <string name="download_confirmation_metered">"Jy is tans op 'n gemeterde verbinding, en datafooie van jou diensverskaffer kan van toepassing wees.
-
-Wil jy voortgaan?"</string>
+    <string name="download_confirmation_metered">Jy is tans op \'n gemeterde verbinding, en datafooie van jou diensverskaffer kan van toepassing wees</string>
     <string name="download_update_confirmation">Opdatering aflaai?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

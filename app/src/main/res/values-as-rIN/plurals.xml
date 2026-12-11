@@ -5,9 +5,18 @@
         <item quantity="one">%s ব্যৱহাৰকাৰী</item>
         <item quantity="other">%s ব্যৱহাৰকাৰী</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s কমিট</item>
+        <item quantity="other">+%s কমিট</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s  টা প্যাচ</item>
         <item quantity="other">%s টা প্যাচ</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s ইউনিভাৰ্চেল পেচ</item>
+        <item quantity="other">%s ইউনিভাৰ্চেল পেচ</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -89,6 +98,16 @@
         <item quantity="one">%s টা এপ পেচ কৰিবলৈ সাজু</item>
         <item quantity="other">%s টা এপ্‌স পেচ কৰিবলৈ সাজু</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s সতৰ্কবাণী</item>
+        <item quantity="other">%s সতৰ্কবাণী</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s টা এপ সতৰ্কবাণীৰ সৈতে পেচড কৰা হৈছে</item>
+        <item quantity="other">%s টা এপ সতৰ্কবাণীৰ সৈতে পেচড কৰা হৈছে</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">যেতিয়ালৈকে ইয়াৰ এটা APK নাপায় য\'ৰ পৰা ইয়াৰ পেচ কৰিব পৰা যায়, তেতিয়ালৈকে %s এপটো বাদ দিয়া হ\'ব</item>
         <item quantity="other">যেতিয়ালৈকে ইয়াৰ এনেকুৱা APK নাপায় য\'ৰ পৰা সেইবোৰৰ পেচ কৰিব পৰা যায়, তেতিয়ালৈকে %s এপবোৰ বাদ দিয়া হ\'ব</item>
@@ -117,10 +136,6 @@
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">আমদানি কৰা হৈছে, কেৱল এই ডিভাইচত যোগ কৰা হোৱা %s উৎসৰ নিৰ্বাচনবোৰৰ বাদে</item>
         <item quantity="other">আমদানি কৰা হৈছে, কেৱল এই ডিভাইচত যোগ কৰা হোৱা %s উৎসৰ নিৰ্বাচনবোৰৰ বাদে</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">সেভ কৰা চয়নৰ পৰা %s টা পুৰনা প্যাচ আঁতৰাই দিয়া হৈছে</item>
-        <item quantity="other">সেভ কৰা চয়নৰ পৰা %s টা পুৰনা প্যাচ আঁতৰাই দিয়া হৈছে</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s টা সোর্স ইনষ্টল হৈ আছে</item>

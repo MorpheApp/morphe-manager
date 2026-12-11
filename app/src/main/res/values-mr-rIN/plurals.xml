@@ -5,9 +5,18 @@
         <item quantity="one">%s वापरकर्ता</item>
         <item quantity="other">%s वापरकर्ते</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s कमिट</item>
+        <item quantity="other">+%s कमिट</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s सुधारणा</item>
         <item quantity="other">%s अनेक सुधारणा</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s युनिव्हर्सल पॅच</item>
+        <item quantity="other">%s युनिव्हर्सल पॅचेस</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -89,6 +98,16 @@
         <item quantity="one">%s ॲप पॅच करण्यासाठी तयार आहे</item>
         <item quantity="other">%s ॲप्स पॅच करण्यासाठी तयार आहेत</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s चेतावणी</item>
+        <item quantity="other">%s चेतावण्या</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s ॲप चेतावण्यांसह पॅच केले गेले</item>
+        <item quantity="other">%s ॲप्स चेतावण्यांसह पॅच केले गेले</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">जोपर्यंत patching साठी APK उपलब्ध होत नाही, तोपर्यंत %s app वगळले जाईल</item>
         <item quantity="other">जोपर्यंत patching साठी APK उपलब्ध होत नाही, तोपर्यंत %s apps वगळले जातील</item>
@@ -117,10 +136,6 @@
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">इंपोर्ट केले, फक्त या डिव्हाइसवर न जोडलेल्या %s सोर्सच्या निवडी वगळून</item>
         <item quantity="other">इंपोर्ट केले, फक्त या डिव्हाइसवर न जोडलेल्या %s सोर्सेसच्या निवडी वगळून</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">जतन केलेल्या निवडीमधून %s जुन्या सुधारणा काढल्या आहेत.</item>
-        <item quantity="other">जतन केलेल्या निवडीमधून %s जुन्या अनेक सुधारणा काढल्या आहेत.</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s  मूळ यशस्वीरित्या स्थापित केले</item>

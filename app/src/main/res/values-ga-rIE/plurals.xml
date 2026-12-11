@@ -8,12 +8,27 @@
         <item quantity="many">%s úsáideoir</item>
         <item quantity="other">%s úsáideoir</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s tiomantas</item>
+        <item quantity="two">+%s tiomantais</item>
+        <item quantity="few">+%s tiomantais</item>
+        <item quantity="many">+%s tiomantais</item>
+        <item quantity="other">+%s tiomantais</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s paiste</item>
         <item quantity="two">%s paistí</item>
         <item quantity="few">%s paistí</item>
         <item quantity="many">%s paistí</item>
         <item quantity="other">%s paistí</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s paiste uilíoch</item>
+        <item quantity="two">%s paistí uilíocha</item>
+        <item quantity="few">%s paistí uilíocha</item>
+        <item quantity="many">%s paistí uilíocha</item>
+        <item quantity="other">%s paistí uilíocha</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -152,6 +167,22 @@
         <item quantity="many">%s aipeanna réidh le paisteáil</item>
         <item quantity="other">%s aipeanna réidh le paisteáil</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s rabhadh</item>
+        <item quantity="two">%s rabhadh</item>
+        <item quantity="few">%s rabhadh</item>
+        <item quantity="many">%s rabhadh</item>
+        <item quantity="other">%s rabhadh</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">Cuireadh paiste i bhfeidhm ar an aip %s, agus é ag gabháil le rabhaidh</item>
+        <item quantity="two">Cuireadh paiste i bhfeidhm ar an aip %s, agus é ag gabháil le rabhaidh</item>
+        <item quantity="few">Cuireadh paiste i bhfeidhm ar an aip %s, agus é ag gabháil le rabhaidh</item>
+        <item quantity="many">Cuireadh paiste i bhfeidhm ar an aip %s, agus é ag gabháil le rabhaidh</item>
+        <item quantity="other">Cuireadh paiste i bhfeidhm ar an aip %s, agus é ag gabháil le rabhaidh</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">Fágfar an %s aip ar lár go dtí go mbeidh comhad APK ar fáil ar féidir í a phaisteáil uaidh.</item>
         <item quantity="two">Fágfar %s aip ar lár go dtí go mbeidh comhad APK ar fáil ar féidir í a phaisteáil uaidh.</item>
@@ -201,13 +232,6 @@
         <item quantity="few">Iompórtáilte, ach amháin na roghanna ó fhoinsí %s nár cuireadh leis an bhfeiste seo</item>
         <item quantity="many">Iompórtáilte, ach amháin na roghanna ó fhoinsí %s nár cuireadh leis an bhfeiste seo</item>
         <item quantity="other">Iompórtáilte, ach amháin na roghanna ó fhoinsí %s nár cuireadh leis an bhfeiste seo</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Baineadh %s paiste atá as dáta ón rogha sábháilte</item>
-        <item quantity="two">Baineadh %s paistí atá as dáta ón rogha sábháilte</item>
-        <item quantity="few">Baineadh %s paistí atá as dáta ón rogha sábháilte</item>
-        <item quantity="many">Baineadh %s paistí atá as dáta ón rogha sábháilte</item>
-        <item quantity="other">Baineadh %s paistí atá as dáta ón rogha sábháilte</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s foinse suiteáilte</item>

@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Аты (Z–A)</string>
     <string name="home_app_filter_all">Барлығы</string>
     <string name="home_app_filter_not_patched">Патчталмаған</string>
+    <string name="home_app_filter_installed_not_patched">Орнатылған, патчтелмеген</string>
     <string name="home_app_filter_clones">Клондар</string>
     <string name="home_app_grouping_none">Жоқ</string>
     <string name="home_app_sort_manual_hint">Қосымшаны ұзақ басып, содан кейін қайта реттеу түймесін басыңыз</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Қолжетімді қосымшалар жоқ</string>
     <string name="home_no_apps_subtitle">%s бөлімінде патч көзін қосыңыз немесе қолданыстағыны қосыңыз</string>
     <string name="home_no_apps_search_subtitle">\"%s\" сәйкес келетін қолданбалар жоқ</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Дереккөздерден тыс қалды</string>
     <string name="home_all_apps_hidden_title">Барлық қолданбалар жасырылған</string>
     <string name="home_all_apps_hidden_subtitle">Сіз басты экраннан барлық қолданбаларды жасырдыңыз</string>
     <string name="home_no_apps_filter_title">Бұл фильтрге сәйкес келетін қосымшалар жоқ</string>
@@ -662,6 +665,7 @@
     <string name="patcher_logs_lost">Қолданба қайта іске қосылғанда лог шығысы сақталмайды</string>
     <string name="patcher_long_step_warning">Бұл қадам біраз уақыт алуы мүмкін. Күте тұрыңыз…</string>
     <string name="patcher_installing_subtitle">Кішкене қалды! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Жүйелік орнатушыны күтуде</string>
     <string name="patcher_success_title">Бәрі дайын! 🎉</string>
     <string name="patcher_success_subtitle">Сіздің қолданбаңыз патчтелді және орнатылды!</string>
     <string name="patcher_mounted_subtitle">Қосымшаңыз патчтелді және орнатылды!</string>
@@ -669,6 +673,9 @@
     <string name="patcher_failed_title">Қате кетті! Бірдеңе дұрыс болмады</string>
     <string name="patcher_failed_dialog_title">Патчтау сәтсіз аяқталды</string>
     <string name="patcher_error_details">Қате туралы мәліметтер</string>
+    <string name="patcher_report_title">Патчтеу есебі</string>
+    <string name="patcher_report_warnings">Ескертулер</string>
+    <string name="patcher_report_no_warnings">Ескертулер жоқ</string>
     <string name="patcher_change_patches">Патчтарды өзгерту</string>
     <string name="patcher_unknown_error">Белгісіз қате орын алды</string>
     <string name="patcher_split_step_extracting">Бөлінген APK файлдарын шығару</string>
@@ -773,7 +780,6 @@
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Патчтар қолданылуда</string>
     <string name="failed_to_execute_patch">%s қолдану сәтсіз аяқталды</string>
-    <string name="patched_app_save_failed_toast">Патчтелген қолданбаны сақтау сәтсіз аяқталды</string>
     <string name="plugin_activity_dialog_body">Осы плагинді қолдануды жалғастыру үшін пайдаланушының әрекеті қажет</string>
     <string name="patcher_process_killed_message">Жүйе патчерді аяқталғанға дейін тоқтатты, әдетте бұл жадыны босату үшін жасалады. Басқа қолданбаларды жауып, қайта көріңіз</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1003,23 +1009,27 @@
     <string name="settings_advanced_expert_mode_dialog_message">Эксперт режимі патчтардың қолданылуына көбірек бақылау береді, бірақ параметрлерді қате баптау қосымшаның жұмыс істемеуіне әкелуі мүмкін</string>
     <string name="settings_advanced_strip_unused_libs">Құрылғы архитектурасы үшін оңтайландыру</string>
     <string name="settings_advanced_strip_unused_libs_description">Патчталған қолданбалардан және сақталған түпнұсқалардан пайдаланылмаған native кітапханаларды және APK бөліктерін жояды</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Қолжетімділік токендері</string>
     <string name="settings_advanced_github_pat_summary">Pull request дереккөздерін және жеке репозиторийлерді ашады</string>
     <string name="settings_advanced_github_pat_description">Pull request дереккөздері, жеке репозиторийлер және жоғарырақ GitHub rate лимиті үшін</string>
+    <string name="settings_advanced_gitlab_pat_description">Жеке GitLab репозиторийлеріндегі дереккөздер үшін</string>
     <string name="settings_advanced_github_pat_configured">Токен бапталды</string>
-    <string name="settings_advanced_github_pat_create">GitHub-та токен жасау</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">GitHub-ты %s ауқымы алдын ала таңдалған күйде ашады</string>
-    <string name="settings_advanced_github_pat_checking">GitHub-пен тексерілуде…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">GitHub-қа %s ретінде кірілді</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub бұл токенді қабылдамады. Оның мерзімі өткен болуы мүмкін немесе ол қайтарылған</string>
-    <string name="settings_advanced_github_pat_unreachable">Бұл токенді тексеру үшін GitHub-қа байланысу мүмкін болмады</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">%s сайтында токен жасау</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">%1$s бетін %2$s ауқымы алдын ала таңдалған күйде ашады</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">%s арқылы тексерілуде…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">%1$s жүйесіне %2$s ретінде кірді</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s бұл токенді қабылдамады. Ол мерзімі өткен немесе кері қайтарылған болуы мүмкін</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">Бұл токенді тексеру үшін %s сайтына қол жеткізу мүмкін болмады</string>
     <string name="settings_advanced_github_pat_export_include_label">Баптауларды экспорттауға қосу</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Осы PAT-ты экспортталған Morphe баптауларына қосады</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">PAT токенін бөліспеңіз. Егер оны баптауларды экспорттауға қоссаңыз, бұл файлда токен болғандықтан, оны құпия сақтаңыз</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Токендеріңізді экспортталған Morphe параметрлеріне қосады</string>
+    <string name="settings_advanced_access_token_export_warning">Токендеріңізді бөліспеңіз. Егер сіз оларды параметрлер экспортына қоссаңыз, бұл файлды құпия сақтаңыз, өйткені онда токендер бар</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Патч опциялары</string>
     <string name="settings_advanced_patch_options_restart_message">Патч опцияларын өзгерту үшін қосымшаны қайта патчтеу қажет</string>
@@ -1101,7 +1111,7 @@ morphe_header_custom_dark.png
     <string name="settings_installation">Орнату</string>
     <string name="installer_title">Орнатушыны таңдаңыз</string>
     <string name="installer_internal_description">Android пакет орнатушысын қолданады</string>
-    <string name="installer_play_store_description">Жүйелік орнатушыны қолданады және орнату көзі ретінде Google Play Store-ды белгілейді</string>
+    <string name="installer_play_store_description">Жүйелік орнатушыны пайдаланады және одан Google Play Store-ды орнату көзі ретінде белгілеуді сұрайды</string>
     <string name="installer_root_description">Root арқылы дыбыссыз орнатылады</string>
     <string name="installer_root_play_store_description">Root арқылы жасырын орнатады және орнату көзі ретінде Google Play Store-ды белгілейді</string>
     <string name="installer_shizuku_description">Shizuku немесе Sui арқылы жасырын орнатады</string>
@@ -1127,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">Бұл қолданбалар осы қолданбамен рұқсаттарды бөліседі және әртүрлі қол қойылған: %s. Кейбіреулерін осы жерден жою мүмкін емес, сондықтан бұл қолданбаны жеке пакеттік атауымен патчтеңіз</string>
     <string name="installer_confirm_notification_title">Орнатуды растаңыз</string>
     <string name="installer_confirm_notification_text">Патчтелген қолданбаны орнатуды аяқтау үшін басыңыз</string>
+    <string name="installer_reopen">Орнатушыны ашу</string>
     <string name="installer_external_launched">%s ашырылуда…</string>
     <string name="installer_external_timeout">%s орнатуды растамады. Басқа қосымшаны тексеріп, қайтадан көріңіз</string>
     <string name="installer_external_success">%s сәтті орнатылды деп хабарлады</string>
@@ -1407,6 +1418,10 @@ morphe_header_custom_dark.png
     <string name="contributors_all_time">Барлық уақыт</string>
     <string name="contributors_6_months">6 ай</string>
     <string name="contributors_3_months">3 ай</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">GitHub профилі</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Олардың GitHub-тағы коммиттерін іздеу</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Қолдаушылар</string>
     <string name="supporters_description">Open Collective платформасындағы қолдаушылар</string>
@@ -1619,9 +1634,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">Жүктелген жаңарту енді қолжетімді емес. Оны қайта жүктеңіз</string>
     <string name="failed_to_check_updates">Жаңартуларды тексеру мүмкін болмады: %s</string>
     <string name="failed_to_download_update">Жаңартуды жүктеу мүмкін болмады: %s</string>
-    <string name="download_confirmation_metered">"Қазіргі уақытта сіз шектелген байланыстасыз, сондықтан қызмет көрсету провайдеріңіз деректер үшін төлем алуы мүмкін.
-
-Сонда да жалғастырғыңыз келе ме?"</string>
+    <string name="download_confirmation_metered">Қазіргі уақытта сіз шектеулі байланыстасыз, сондықтан қызмет көрсетуші провайдеріңіз деректер үшін төлем алуы мүмкін</string>
     <string name="download_update_confirmation">Жаңартуды жүктеу керек пе?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

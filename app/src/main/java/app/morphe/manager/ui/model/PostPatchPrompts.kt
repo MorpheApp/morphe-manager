@@ -5,12 +5,8 @@
 
 package app.morphe.manager.ui.model
 
-import android.app.Application
 import app.morphe.manager.domain.manager.PreferencesManager
-import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFAULT_SOURCE_UID
-import app.morphe.manager.util.hasGooglePlayServices
-import app.morphe.manager.util.syncFcmTopics
-import app.morphe.manager.worker.UpdateCheckWorker
+import app.morphe.manager.notification.UpdateNotificationDelivery
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,12 +22,10 @@ import kotlinx.coroutines.launch
  * batch flows ask the same questions in the same order.
  */
 class PostPatchPrompts(
-    private val app: Application,
     private val prefs: PreferencesManager,
+    private val updateDelivery: UpdateNotificationDelivery,
     private val scope: CoroutineScope
 ) {
-    private val hasGms = app.hasGooglePlayServices()
-
     private val _notification = MutableStateFlow(false)
 
     /** True while the notification permission dialog should be on screen. */
@@ -73,15 +67,7 @@ class PostPatchPrompts(
             prefs.notificationPermissionRequested.update(true)
             if (granted) {
                 prefs.backgroundUpdateNotifications.update(true)
-                val useManagerPrereleases = prefs.useManagerPrereleases.get()
-                val usePatchesPrereleases = prefs.bundlePrereleasesEnabled.get()
-                    .contains(DEFAULT_SOURCE_UID.toString())
-                syncFcmTopics(
-                    notificationsEnabled = true,
-                    useManagerPrereleases = useManagerPrereleases,
-                    usePatchesPrereleases = usePatchesPrereleases
-                )
-                if (!hasGms) UpdateCheckWorker.schedule(app, prefs.updateCheckInterval.get())
+                updateDelivery.sync()
             }
         }
         _notification.value = false

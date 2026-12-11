@@ -5,9 +5,18 @@
         <item quantity="one">%s usuari</item>
         <item quantity="other">%s usuaris</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s commit</item>
+        <item quantity="other">+%s commits</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s pedaç</item>
         <item quantity="other">%s pedaços</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s pegat universal</item>
+        <item quantity="other">%s pegats universals</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -89,6 +98,16 @@
         <item quantity="one">%s aplicació lista per a l\'aplicació del patx</item>
         <item quantity="other">%s aplicacions listes per a l\'aplicació del patx</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s advertència</item>
+        <item quantity="other">%s advertències</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s app s\'ha patxat amb advertències</item>
+        <item quantity="other">%s apps s\'han patxat amb advertències</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">L\'app %s quedarà fora fins que tingui un APK des del qual es pugui aplicar el pegat</item>
         <item quantity="other">Les %s apps quedaran fora fins que tinguin un APK des del qual es puguin aplicar els pegats</item>
@@ -117,10 +136,6 @@
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">Importat, excepte per a les seleccions d\'%s font no afegida a aquest dispositiu</item>
         <item quantity="other">Importat, excepte per a les seleccions de %s fonts no afegides a aquest dispositiu</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">S\'ha eliminat %s patch obsolet de la selecció desada</item>
-        <item quantity="other">S\'han eliminat %s patches obsolets de la selecció desada</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s font instal·lada</item>

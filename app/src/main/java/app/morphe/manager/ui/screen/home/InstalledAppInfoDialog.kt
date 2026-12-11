@@ -52,7 +52,8 @@ import app.morphe.manager.data.room.apps.installed.*
 import app.morphe.manager.domain.bundles.AppVersionStatus
 import app.morphe.manager.domain.bundles.versionStatus
 import app.morphe.manager.domain.links.AppLinksStatus
-import app.morphe.manager.patcher.patch.PatchInfo
+import app.morphe.manager.ui.model.AppChangelogRequest
+import app.morphe.manager.ui.model.installOffers
 import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.screen.sources.*
@@ -61,7 +62,6 @@ import app.morphe.manager.ui.theme.ThemeTraitsDefaults
 import app.morphe.manager.ui.viewmodel.HomeViewModel
 import app.morphe.manager.ui.viewmodel.InstallViewModel
 import app.morphe.manager.ui.viewmodel.InstalledAppInfoViewModel
-import app.morphe.manager.ui.viewmodel.SettingsViewModel
 import app.morphe.manager.ui.viewmodel.labelRes
 import app.morphe.manager.util.*
 import app.morphe.manager.util.isRtl
@@ -72,13 +72,13 @@ import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
+/** One source an installed app was patched from, with what it applied. */
 data class AppliedPatchBundleUi(
     val uid: Int,
     val title: String,
     val version: String?,
-    val patchInfos: List<PatchInfo>,
-    val fallbackNames: List<String>,
-    val bundleAvailable: Boolean
+    /** The applied patches with their options, those the source no longer has dimmed. */
+    val entries: List<PatchEntry>
 )
 
 /** How a bundle that patched an app is named and versioned in its information dialog. */
@@ -116,8 +116,7 @@ fun DialogHostScope.InstalledAppInfoDialog(
     onRepatch: (InstalledApp) -> Unit,
     homeViewModel: HomeViewModel,
     viewModel: InstalledAppInfoViewModel,
-    installViewModel: InstallViewModel = koinViewModel(),
-    settingsViewModel: SettingsViewModel = koinViewModel()
+    installViewModel: InstallViewModel = koinViewModel()
 ) {
     val context = LocalContext.current
     val messages = koinInject<UserMessages>()
@@ -134,15 +133,7 @@ fun DialogHostScope.InstalledAppInfoDialog(
 
     // Get update status from the shared HomeViewModel instance
     val appUpdates by homeViewModel.apps.appUpdatesAvailable.collectAsStateWithLifecycle()
-    val appUpdate = appUpdates?.get(packageName)
-    val hasUpdate = appUpdate != null
     val ignoredAppUpdates by homeViewModel.apps.ignoredAppUpdates.collectAsStateWithLifecycle()
-    // What the install itself is in speaks louder than what is pending for it, so a record in one
-    // of those states is described by that rather than by the work waiting on it
-    val isSettledInstall = !viewModel.isAppDeleted &&
-            !viewModel.isInstallStateNotPatched &&
-            !viewModel.isInstallStateUnknown
-    val patchUpdatePending = hasUpdate && isSettledInstall
 
     // Where the install stands against the newest version the enabled sources cover. Keyed by the
     // package the sources know it as, which is the original one for a build that was renamed.
@@ -151,28 +142,26 @@ fun DialogHostScope.InstalledAppInfoDialog(
     val installedFormFactor by viewModel.installedFormFactor.collectAsStateWithLifecycle()
     val ignoredVersions by homeViewModel.apps.ignoredAppVersions.collectAsStateWithLifecycle()
     val ignoredVersion = ignoredVersions[catalogPackageName]
-    val installedVersionStatus = remember(supportedVersion, ignoredVersion, appInfo, installedApp) {
-        versionStatus(
-            installedVersion = appInfo?.versionName ?: installedApp?.version,
-            supported = supportedVersion,
-            ignoredVersion = ignoredVersion
-        )
-    }
-    val versionBehind = installedVersionStatus?.takeIf { it.isBehind && isSettledInstall }
-    // An install past everything the sources cover is regularly one the app updated itself out
-    // from under, which is the record the unpatched banner is already about
-    val versionAhead = installedVersionStatus?.takeIf { !it.isBehind && !viewModel.isAppDeleted }
-    // Both reasons to rebuild are answered by one banner, which then carries the patch button
-    val showsRebuildBanner = patchUpdatePending || versionBehind != null
-    // Every banner about the install itself, a deleted or unpatched app as much as one to rebuild,
-    // carries the patch button the actions below would otherwise repeat
-    val bannerOffersPatch = showsRebuildBanner || viewModel.isAppDeleted || viewModel.isInstallStateNotPatched
+    val offers = installOffers(
+        versionStatus = remember(supportedVersion, ignoredVersion, appInfo, installedApp) {
+            versionStatus(
+                installedVersion = appInfo?.versionName ?: installedApp?.version,
+                supported = supportedVersion,
+                ignoredVersion = ignoredVersion
+            )
+        },
+        pendingUpdates = appUpdates?.get(packageName),
+        isDeleted = viewModel.isAppDeleted,
+        isNotPatched = viewModel.isInstallStateNotPatched,
+        isUnknown = viewModel.isInstallStateUnknown
+    )
+    val showsRebuildBanner = offers.showsRebuildBanner
     // Spent on what the banner names, the app version it offers or else the patch release, so the
     // banner comes back for whatever the sources bring next
-    val onIgnoreVersion = versionBehind?.let { status ->
+    val onIgnoreVersion = offers.versionBehind?.let { status ->
         { homeViewModel.apps.ignoreSupportedVersion(catalogPackageName, status.supportedVersion) }
-    } ?: appUpdate?.takeIf { patchUpdatePending }?.let { update ->
-        { homeViewModel.apps.ignorePatchUpdate(packageName, update) }
+    } ?: offers.patchUpdates?.let { updates ->
+        { homeViewModel.apps.ignorePatchUpdates(packageName, updates) }
     }
     // Offered only while the turned-down version is still the one on offer, since a newer one
     // brings the banner back on its own and leaves nothing to undo
@@ -200,7 +189,7 @@ fun DialogHostScope.InstalledAppInfoDialog(
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         viewModel.refreshAppLinks()
     }
-    val changelogRequest = remember { mutableStateOf<BundleChangelogRequest?>(null) }
+    val changelogRequest = remember { mutableStateOf<AppChangelogRequest?>(null) }
     val showMountWarningDialog = remember { mutableStateOf(false) }
     val signatureConflict = remember { mutableStateOf<InstallViewModel.InstallState.Conflict?>(null) }
     val pendingMountWarningAction = remember { mutableStateOf<(() -> Unit)?>(null) }
@@ -219,19 +208,11 @@ fun DialogHostScope.InstalledAppInfoDialog(
         { scope.launch { changelogRequest.value = homeViewModel.apps.changelogRequest(changelog) } }
     }
     // The rebuild banner reads out the notes of the update it offers, so the info row leaves them to it
-    val updateChangelog = onShowChangelog?.takeIf { showsRebuildBanner && appChangelog.update != null }
+    val updateChangelog = onShowChangelog?.takeIf { showsRebuildBanner && appChangelog.updates.isNotEmpty() }
     val bundlesUsedSummary by viewModel.bundlesUsedSummary.collectAsStateWithLifecycle()
     val availablePatches by viewModel.availablePatches.collectAsStateWithLifecycle()
 
-    // Same order the home card resolves its name in, so a record reads the same in both places
-    val bundleNames by homeViewModel.appDisplayNamesFlow.collectAsStateWithLifecycle()
-    val deviceLabel = remember(appInfo) { appInfo?.readableLabel(context.packageManager) }
-    val appLabel = remember(deviceLabel, installedApp, bundleNames, packageName) {
-        installedApp?.appLabel
-            ?: deviceLabel
-            ?: bundleNames[installedApp?.originalPackageName ?: packageName]
-            ?: KnownApps.getAppName(packageName)
-    }
+    val appLabel by viewModel.appLabel.collectAsStateWithLifecycle()
 
     val exportFileName = remember(installedApp, appLabel) {
         installedApp?.exportFileName(appLabel) ?: "morphe_export.apk"
@@ -261,11 +242,7 @@ fun DialogHostScope.InstalledAppInfoDialog(
         }
     }
 
-    // Set back click handler
-    SideEffect {
-        viewModel.onBackClick = onDismiss
-        viewModel.onAppStateChanged = { pkg -> homeViewModel.apps.notifyAppStateChanged(pkg) }
-    }
+    EventEffect(flow = viewModel.closeRequests) { onDismiss() }
 
     // Handle install result. The installer outlives the dialog, so whatever it last ended with is
     // left for its own screen and only a result reached while this dialog is open is handled here
@@ -273,22 +250,8 @@ fun DialogHostScope.InstalledAppInfoDialog(
     LaunchedEffect(installState) {
         if (installState === installStateAtOpen) return@LaunchedEffect
         when (installState) {
-            is InstallViewModel.InstallState.Installed -> {
-                // Installation succeeded - update install type in database and refresh UI
-                val finalPackageName = installState.packageName
-                // InstallViewModel is a Koin singleton shared across dialogs; guard against
-                // stale installation results from a previously installed app firing in this dialog
-                val app = viewModel.installedApp
-                if (app != null &&
-                    finalPackageName != app.currentPackageName &&
-                    finalPackageName != app.originalPackageName) {
-                    return@LaunchedEffect
-                }
-                val newInstallType = installViewModel.currentInstallType
-                    .takeUnless { it == InstallType.SAVED } ?: InstallType.DEFAULT
-                viewModel.updateInstallType(finalPackageName, newInstallType)
-                homeViewModel.apps.notifyAppStateChanged(finalPackageName)
-            }
+            is InstallViewModel.InstallState.Installed ->
+                viewModel.onInstalled(installState.packageName, installViewModel.currentInstallType)
             is InstallViewModel.InstallState.Conflict -> {
                 signatureConflict.value = installState
             }
@@ -319,8 +282,8 @@ fun DialogHostScope.InstalledAppInfoDialog(
     ProvideAccent(infoAccentColor) {
         InstallerFlowDialogs(installViewModel)
 
-        // What the pending patch update changed for this app
-        BundleChangelogHost(
+        // What the sources this app was patched from changed for it
+        AppChangelogHost(
             request = changelogRequest.value,
             sources = sources,
             onDismissRequest = { changelogRequest.value = null }
@@ -328,7 +291,11 @@ fun DialogHostScope.InstalledAppInfoDialog(
 
         // Mount warning dialog
         DialogHost(visible = showMountWarningDialog.value) {
-            MountWarningDialog(
+            ConfirmDialog(
+                title = stringResource(R.string.warning),
+                message = stringResource(R.string.installer_mount_warning_install),
+                primaryText = stringResource(android.R.string.ok),
+                isPrimaryDestructive = false,
                 onConfirm = {
                     showMountWarningDialog.value = false
                     pendingMountWarningAction.value?.invoke()
@@ -423,12 +390,7 @@ fun DialogHostScope.InstalledAppInfoDialog(
 
     val subpage = when (page) {
         InfoPage.Main -> null
-        InfoPage.AppliedPatches -> rememberAppliedPatchesPage(
-            appLabel = appLabel,
-            packageName = installedApp?.originalPackageName ?: packageName,
-            bundles = appliedBundles,
-            settingsViewModel = settingsViewModel
-        )
+        InfoPage.AppliedPatches -> rememberAppliedPatchesPage(appLabel = appLabel, bundles = appliedBundles)
         // Gone with the links, should the app drop them while the page is open
         InfoPage.AppLinks -> viewModel.appLinksStatus?.takeIf { it.hasSupportedLinks }?.let { status ->
             val controls = rememberAppLinksControls(
@@ -529,8 +491,8 @@ fun DialogHostScope.InstalledAppInfoDialog(
                 InstalledAppBanners(
                     viewModel = viewModel,
                     showsRebuildBanner = showsRebuildBanner,
-                    versionBehind = versionBehind,
-                    versionAhead = versionAhead,
+                    versionBehind = offers.versionBehind,
+                    versionAhead = offers.versionAhead,
                     entered = entered.value,
                     staggerIndex = 1,
                     mountRestore = mountRestore,
@@ -570,7 +532,7 @@ fun DialogHostScope.InstalledAppInfoDialog(
                         icon = MaterialSymbols.Rounded.Auto_fix_high,
                         onClick = ::handlePatchClick,
                         enabled = availablePatches > 0
-                    ).takeIf { !bannerOffersPatch },
+                    ).takeIf { !offers.bannerOffersPatch },
                     groups = installedAppActionGroups(
                         viewModel = viewModel,
                         installViewModel = installViewModel,
@@ -638,21 +600,26 @@ fun DialogHostScope.InstalledAppInfoDialog(
             }
         },
         footer = {
-            // A page's own actions, and the way back to the information, take the place of Close
+            val awaitingConfirmation = installViewModel.installState.awaitsHiddenConfirmation()
+            // A page's own actions, and the way back to the information, take the place of Close.
+            // An install left waiting on a system dialog takes it on any page
             AnimatedContent(
-                targetState = subpage,
-                contentKey = { it?.page },
+                targetState = subpage to awaitingConfirmation,
+                contentKey = { (shown, awaiting) -> shown?.page to awaiting },
                 transitionSpec = Animations.fadeCrossfade(),
                 label = "installedAppInfoFooter"
-            ) { shown ->
-                if (shown == null) {
-                    AppDialogOutlinedButton(
+            ) { (shown, awaiting) ->
+                when {
+                    awaiting -> InstallConfirmationActions(
+                        onReopen = installViewModel::reopenInstaller,
+                        onCancel = installViewModel::cancelAwaitingInstall
+                    )
+                    shown == null -> AppDialogOutlinedButton(
                         text = stringResource(R.string.close),
                         onClick = onDismiss,
                         modifier = Modifier.fillMaxWidth()
                     )
-                } else {
-                    DetailsFooter(
+                    else -> DetailsFooter(
                         dismissText = stringResource(R.string.back),
                         onDismiss = { page = InfoPage.Main },
                         actions = shown.actions
@@ -1765,26 +1732,6 @@ private fun TileActionButton(
     )
 }
 
-@Composable
-private fun DialogHostScope.MountWarningDialog(
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    AppDialog(
-        onDismissRequest = onDismiss,
-        title = stringResource(R.string.warning),
-        description = stringResource(R.string.installer_mount_warning_install),
-        footer = {
-            AppDialogButtonRow(
-                primaryText = stringResource(android.R.string.ok),
-                onPrimaryClick = onConfirm,
-                secondaryText = stringResource(android.R.string.cancel),
-                onSecondaryClick = onDismiss
-            )
-        }
-    )
-}
-
 /** The pages of an installed app's information, each opened in place of the first under the same header. */
 private enum class InfoPage { Main, AppliedPatches, AppLinks }
 
@@ -1798,33 +1745,8 @@ private class InfoSubpage(
 
 /** What went into an installed app: its patches and their options, source by source. */
 @Composable
-private fun rememberAppliedPatchesPage(
-    appLabel: String,
-    packageName: String,
-    bundles: List<AppliedPatchBundleUi>,
-    settingsViewModel: SettingsViewModel
-): InfoSubpage {
-    var bundleOptionsMap by remember { mutableStateOf<Map<Int, Map<String, Map<String, Any?>>>>(emptyMap()) }
-    LaunchedEffect(bundles) {
-        bundleOptionsMap = bundles.associate { bundle ->
-            bundle.uid to settingsViewModel.loadPatchDetails(packageName, bundle.uid).optionsMap
-        }
-    }
-
-    val patchCount = bundles.sumOf { it.patchInfos.size + it.fallbackNames.size }
-    // Options are stored under the selection key, which is suffixed on duplicate names
-    val entriesByBundle = remember(bundles, bundleOptionsMap) {
-        bundles.map { bundle ->
-            val displayNames = bundle.patchInfos.associate { it.name to it.displayName }
-            val fallbackNames = bundle.fallbackNames.toSet()
-            bundle to patchEntries(
-                keys = bundle.patchInfos.map { it.name } + bundle.fallbackNames,
-                options = bundleOptionsMap[bundle.uid].orEmpty(),
-                displayName = displayNames::get,
-                dimmed = { it in fallbackNames }
-            )
-        }
-    }
+private fun rememberAppliedPatchesPage(appLabel: String, bundles: List<AppliedPatchBundleUi>): InfoSubpage {
+    val patchCount = bundles.sumOf { it.entries.size }
     val copyToClipboard = rememberCopyToClipboard()
     val sourcesByUid = rememberSourcesByUid()
 
@@ -1843,8 +1765,8 @@ private fun rememberAppliedPatchesPage(
                     copyToClipboard(
                         patchListText(
                             title = appLabel,
-                            lists = entriesByBundle.map { (bundle, entries) ->
-                                listOfNotNull(bundle.title, bundle.version).joinToString(" ") to entries
+                            lists = bundles.map { bundle ->
+                                listOfNotNull(bundle.title, bundle.version).joinToString(" ") to bundle.entries
                             }
                         )
                     )
@@ -1853,19 +1775,19 @@ private fun rememberAppliedPatchesPage(
         )
     ) {
         val multipleSources = bundles.size > 1
-        entriesByBundle.forEach { (bundle, entries) ->
+        bundles.forEach { bundle ->
             // A lone source's count is already in the dialog header
             val source = sourcesByUid[bundle.uid]
             LabeledSection(
                 title = if (multipleSources) bundle.title
                 else stringResource(R.string.home_app_info_applied_patches),
-                count = entries.size.takeIf { multipleSources },
+                count = bundle.entries.size.takeIf { multipleSources },
                 icon = MaterialSymbols.Rounded.Done_all,
                 leading = source?.takeIf { multipleSources }?.let {
                     { BundleIcon(bundle = it, modifier = Modifier.size(24.dp)) }
                 }
             ) {
-                PatchEntryList(entries)
+                PatchEntryList(bundle.entries)
             }
         }
     }

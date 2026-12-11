@@ -54,7 +54,9 @@ Whether these copies are kept at all is up to the two switches, both on by defau
 
 - **Keep original APKs** - saves the pre-patch APK so repatching does not ask for the file
   again. One version per app is kept.
-- **Keep patched APKs** - saves a copy of the result for later export or reinstall.
+- **Keep patched APKs** - saves a copy of the result for later export or reinstall, also when
+  you leave the completion screen without installing. A build you do not install never replaces
+  the copy of a patched app that is still installed.
 
 > [!NOTE]
 > Deleting an original APK means the next patch of that app needs a fresh download, see

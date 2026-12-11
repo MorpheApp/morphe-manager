@@ -68,6 +68,7 @@
     <string name="home_update_success">Actualización de fuentes completada</string>
     <string name="home_update_success_subtitle">Tus fuentes están al día</string>
     <string name="home_sources_are_loading">Cargando fuentes, por favor espera…</string>
+    <string name="home_sources_no_patches">Ninguna de las fuentes activadas tiene parches</string>
     <string name="home_search_apps">Buscar aplicaciones</string>
     <string name="list_options_title">Ordenar y filtrar</string>
     <string name="list_options_state_description">Ordenado por %1$s, filtrado por %2$s</string>
@@ -77,6 +78,7 @@
     <string name="list_sort_name_desc">Nombre (Z–A)</string>
     <string name="home_app_filter_all">Todo</string>
     <string name="home_app_filter_not_patched">Sin parchear</string>
+    <string name="home_app_filter_installed_not_patched">Instalada, no parcheada</string>
     <string name="home_app_filter_clones">Clones</string>
     <string name="home_app_grouping_none">Ninguno</string>
     <string name="home_app_sort_manual_hint">Mantén pulsada una aplicación, luego pulsa el botón de reordenar</string>
@@ -86,6 +88,8 @@
     <string name="home_no_apps_title">No hay aplicaciones disponibles</string>
     <string name="home_no_apps_subtitle">Añadir una fuente de parches o habilitar una existente en %s</string>
     <string name="home_no_apps_search_subtitle">No hay aplicaciones que coincidan con \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Excluidas de tus fuentes</string>
     <string name="home_all_apps_hidden_title">Todas las aplicaciones están ocultas</string>
     <string name="home_all_apps_hidden_subtitle">Has ocultado todas las aplicaciones de la pantalla de inicio</string>
     <string name="home_no_apps_filter_title">Ninguna aplicación coincide con este filtro</string>
@@ -662,6 +666,7 @@ Para un mejor resultado, esta aplicación te recomienda parchear un &lt;b&gt;APK
     <string name="patcher_logs_lost">La salida del registro no se conserva al reiniciar la aplicación</string>
     <string name="patcher_long_step_warning">Este paso puede tardar un tiempo. Por favor, espera…</string>
     <string name="patcher_installing_subtitle">¡A punto de despegar! 🚀</string>
+    <string name="patcher_awaiting_installer_subtitle">Esperando al instalador del sistema</string>
     <string name="patcher_success_title">¡Listo! 🎉</string>
     <string name="patcher_success_subtitle">¡Tu aplicación está parcheada e instalada!</string>
     <string name="patcher_mounted_subtitle">¡Tu aplicación está parcheada y montada!</string>
@@ -669,6 +674,9 @@ Para un mejor resultado, esta aplicación te recomienda parchear un &lt;b&gt;APK
     <string name="patcher_failed_title">¡Ups! Algo salió mal</string>
     <string name="patcher_failed_dialog_title">Error al aplicar el parche</string>
     <string name="patcher_error_details">Detalles del error</string>
+    <string name="patcher_report_title">Informe de parcheo</string>
+    <string name="patcher_report_warnings">Advertencias</string>
+    <string name="patcher_report_no_warnings">Sin advertencias</string>
     <string name="patcher_change_patches">Cambiar parches</string>
     <string name="patcher_unknown_error">Ocurrió un error desconocido</string>
     <string name="patcher_split_step_extracting">Extrayendo APKs divididos</string>
@@ -773,7 +781,6 @@ Al desinstalarla se borrarán permanentemente todos los datos de la aplicación"
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Aplicando parches</string>
     <string name="failed_to_execute_patch">Error al aplicar %s</string>
-    <string name="patched_app_save_failed_toast">Error al guardar la aplicación parcheada</string>
     <string name="plugin_activity_dialog_body">Es necesaria la interacción del usuario para continuar con este complemento</string>
     <string name="patcher_process_killed_message">El sistema detuvo el parcheador antes de que terminara, normalmente para liberar memoria. Cierra otras aplicaciones e inténtalo de nuevo</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1003,23 +1010,27 @@ Los parches no se ven afectados: habilita los parches pre-lanzamiento para cada 
     <string name="settings_advanced_expert_mode_dialog_message">El modo Experto ofrece más control sobre cómo se aplican los parches, pero configurar incorrectamente estos ajustes puede resultar en una aplicación no funcional</string>
     <string name="settings_advanced_strip_unused_libs">Optimizar para la arquitectura del dispositivo</string>
     <string name="settings_advanced_strip_unused_libs_description">Elimina las librerías nativas no utilizadas y los APK splits de las aplicaciones parcheadas y los originales guardados</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Tokens de acceso</string>
     <string name="settings_advanced_github_pat_summary">Desbloquea las fuentes de pull requests y los repositorios privados</string>
     <string name="settings_advanced_github_pat_description">Para fuentes de pull requests, repositorios privados y un límite de tasa de GitHub más alto</string>
+    <string name="settings_advanced_gitlab_pat_description">Para fuentes en repositorios privados de GitLab</string>
     <string name="settings_advanced_github_pat_configured">Token configurado</string>
-    <string name="settings_advanced_github_pat_create">Crear un token en GitHub</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">Abre GitHub con el alcance %s ya seleccionado</string>
-    <string name="settings_advanced_github_pat_checking">Comprobando con GitHub…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">Conectado a GitHub como %s</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub ha rechazado este token. Puede que haya caducado o que se haya revocado</string>
-    <string name="settings_advanced_github_pat_unreachable">No se ha podido conectar con GitHub para comprobar este token</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">Crear un token en %s</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">Abre %1$s con el alcance %2$s ya seleccionado</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">Comprobando con %s…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">Conectado a %1$s como %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s ha rechazado este token. Puede que haya caducado o que se haya revocado</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">No se ha podido conectar con %s para comprobar este token</string>
     <string name="settings_advanced_github_pat_export_include_label">Incluir en la exportación de ajustes</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Añade este PAT a los ajustes exportados de Morphe</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">No compartas tu PAT. Si lo incluyes al exportar los ajustes, mantén ese archivo privado porque contiene el token</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Añade tus tokens a los ajustes exportados de Morphe</string>
+    <string name="settings_advanced_access_token_export_warning">No compartas tus tokens. Si los incluyes al exportar los ajustes, mantén ese archivo privado porque los contiene</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Opciones de parches</string>
     <string name="settings_advanced_patch_options_restart_message">Cambiar las opciones de parches requiere volver a parchear la aplicación para que surtan efecto</string>
@@ -1101,7 +1112,7 @@ Las dimensiones de la imagen deben ser las siguientes:
     <string name="settings_installation">Instalación</string>
     <string name="installer_title">Seleccionar instalador</string>
     <string name="installer_internal_description">Utiliza el instalador de paquetes de Android</string>
-    <string name="installer_play_store_description">Utiliza el instalador del sistema y establece Google Play Store como fuente de instalación</string>
+    <string name="installer_play_store_description">Utiliza el instalador del sistema y le solicita que establezca Google Play Store como la fuente de instalación</string>
     <string name="installer_root_description">Se instala de forma silenciosa con acceso root.</string>
     <string name="installer_root_play_store_description">Instala silenciosamente con root y establece Google Play Store como fuente de instalación</string>
     <string name="installer_shizuku_description">Se instala silenciosamente utilizando Shizuku o Sui</string>
@@ -1127,6 +1138,7 @@ Las dimensiones de la imagen deben ser las siguientes:
     <string name="installer_hint_conflict_permissions_unremovable">Estas aplicaciones comparten permisos con esta aplicación y están firmadas de manera diferente: %s. Algunas no se pueden desinstalar desde aquí, así que parchea esta aplicación bajo un nombre de paquete propio</string>
     <string name="installer_confirm_notification_title">Confirmar la instalación</string>
     <string name="installer_confirm_notification_text">Pulsa para terminar de instalar la aplicación parcheada</string>
+    <string name="installer_reopen">Abrir instalador</string>
     <string name="installer_external_launched">Abriendo %s…</string>
     <string name="installer_external_timeout">%s no confirmó la instalación. Comprueba la otra aplicación e inténtalo de nuevo</string>
     <string name="installer_external_success">%s informó de una instalación correcta</string>
@@ -1407,6 +1419,10 @@ Detalles: %2$s"</string>
     <string name="contributors_all_time">Todo el tiempo</string>
     <string name="contributors_6_months">6 meses</string>
     <string name="contributors_3_months">3 meses</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">Perfil de GitHub</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Buscar sus commits en GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Patrocinadores</string>
     <string name="supporters_description">Patrocinadores en Open Collective</string>
@@ -1619,9 +1635,7 @@ Detalles: %2$s"</string>
     <string name="update_download_missing">La actualización descargada ya no está disponible. Descárgala de nuevo</string>
     <string name="failed_to_check_updates">Error al buscar actualizaciones: %s</string>
     <string name="failed_to_download_update">Error al descargar la actualización: %s</string>
-    <string name="download_confirmation_metered">"Actualmente estás en una conexión de uso medido y podrían aplicarse cargos por datos de tu proveedor de servicios.
-
-¿Deseas continuar de todos modos?"</string>
+    <string name="download_confirmation_metered">Actualmente estás en una conexión de uso medido y podrían aplicarse cargos por datos de tu proveedor de servicios</string>
     <string name="download_update_confirmation">¿Descargar actualización?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

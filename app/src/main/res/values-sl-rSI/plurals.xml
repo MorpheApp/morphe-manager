@@ -7,11 +7,24 @@
         <item quantity="few">%s uporabnikov</item>
         <item quantity="other">%s uporabnikov</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s zaveza</item>
+        <item quantity="two">+%s zavezi</item>
+        <item quantity="few">+%s zaveze</item>
+        <item quantity="other">+%s zavez</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s popravek</item>
         <item quantity="two">%s Popravka</item>
         <item quantity="few">%s popravki</item>
         <item quantity="other">%s popravkov </item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s univerzalni popravek</item>
+        <item quantity="two">%s univerzalna popravka</item>
+        <item quantity="few">%s univerzalni popravki</item>
+        <item quantity="other">%s univerzalnih popravkov</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -131,6 +144,20 @@
         <item quantity="few">%s aplikacije so pripravljene za popravljanje</item>
         <item quantity="other">%s aplikacij je pripravljenih za popravljanje</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s opozorilo</item>
+        <item quantity="two">%s opozorila</item>
+        <item quantity="few">%s opozoril</item>
+        <item quantity="other">%s opozoril</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s aplikacija je bila popravljena z opozorili</item>
+        <item quantity="two">%s aplikaciji je bilo popravljeno z opozorili</item>
+        <item quantity="few">%s aplikacij je bilo popravljenih z opozorili</item>
+        <item quantity="other">%s aplikacij je bilo popravljenih z opozorili</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s aplikacije bo izpuščena, dokler nima APK datoteke, iz katere bi bilo mogoče opraviti popravek</item>
         <item quantity="two">%s aplikaciji bo izpuščeno, dokler nimata APK datoteke, iz katere bi bilo mogoče opraviti popravek</item>
@@ -173,12 +200,6 @@
         <item quantity="two">Uvoženo, razen izbir %s virov, ki niso dodane na tej napravi</item>
         <item quantity="few">Uvoženo, razen izbir %s virov, ki niso dodane na tej napravi</item>
         <item quantity="other">Uvoženo, razen izbir %s virov, ki niso dodane na tej napravi</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Odstranjena %s zastarela posodobitev iz shranjenega izbora</item>
-        <item quantity="two">Odstranjena %s zastarela popravka iz shranjenega izbora</item>
-        <item quantity="few">Odstranjenih %s zastarelih popravkov iz shranjene izbire</item>
-        <item quantity="other">Odstranjenih %s zastarelih popravkov iz shranjene izbire</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s vir nameščen</item>

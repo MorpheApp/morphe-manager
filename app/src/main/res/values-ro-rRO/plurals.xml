@@ -6,10 +6,21 @@
         <item quantity="few">%s utilizatori</item>
         <item quantity="other">%s utilizatori</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s commit</item>
+        <item quantity="few">+%s commituri</item>
+        <item quantity="other">+%s de commituri</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s patch</item>
         <item quantity="few">%s patch-uri</item>
         <item quantity="other">%s de patch-uri</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s patch universal</item>
+        <item quantity="few">%s patch-uri universale</item>
+        <item quantity="other">%s patch-uri universale</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -110,6 +121,18 @@
         <item quantity="few">%s aplicaţii gata de patch</item>
         <item quantity="other">%s de aplicaţii gata de patch</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s avertisment</item>
+        <item quantity="few">%s avertismente</item>
+        <item quantity="other">%s avertismente</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s aplicație a fost patch-uită cu avertismente</item>
+        <item quantity="few">%s aplicații au fost patch-uite cu avertismente</item>
+        <item quantity="other">%s aplicații au fost patch-uite cu avertismente</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s aplicație va fi exclusă până când va avea un APK din care poate fi patch-uită</item>
         <item quantity="few">%s aplicații vor fi excluse până când vor avea un APK din care pot fi patch-uite</item>
@@ -145,11 +168,6 @@
         <item quantity="one">Importat, cu excepția selecțiilor din %s sursă neadăugată pe acest dispozitiv</item>
         <item quantity="few">Importat, cu excepția selecțiilor din %s surse neadăugate pe acest dispozitiv</item>
         <item quantity="other">Importat, cu excepția selecțiilor din %s surse neadăugate pe acest dispozitiv</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">A fost eliminat %s patch vechi din selecție salvată</item>
-        <item quantity="few">Eliminat %s patch-uri vechi din selecție salvată</item>
-        <item quantity="other">Au fost eliminate %s de patch-uri vechi din selecție salvată</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s sursă instalată</item>

@@ -5,9 +5,18 @@
         <item quantity="one">%s коллеги</item>
         <item quantity="other">%s коллеги</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s коммит</item>
+        <item quantity="other">+%s коммит</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s патч</item>
         <item quantity="other">%s патч</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s универсалдуу патч</item>
+        <item quantity="other">%s универсалдуу патчтар</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -89,6 +98,16 @@
         <item quantity="one">%s тиркеме патчтоого даяр</item>
         <item quantity="other">%s тиркеме патчтоого даяр</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s эскертүү</item>
+        <item quantity="other">%s эскертүү</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s колдонмо эскертүүлөр менен патчталды</item>
+        <item quantity="other">%s колдонмо эскертүүлөр менен патчталды</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s колдонмосунда патчтоо үчүн APK жок болгонго чейин ал калтырылат</item>
         <item quantity="other">%s колдонмолорунда патчтоо үчүн APK жок болгонго чейин алар калтырылат</item>
@@ -117,10 +136,6 @@
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">Импортталды, бул түзүлүшкө кошулбаган %s булактын тандоолорунан тышкары</item>
         <item quantity="other">Импортталды, бул түзүлүшкө кошулбаган %s булактардын тандоолорунан тышкары</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Сакталган тандоодон %s эскирген патч алынды</item>
-        <item quantity="other">Сакталган тандоодон %s эскирген патчтар алынды</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s булак орнотулду</item>

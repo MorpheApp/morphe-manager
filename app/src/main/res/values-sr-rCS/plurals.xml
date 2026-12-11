@@ -6,10 +6,21 @@
         <item quantity="few">%s korisnika</item>
         <item quantity="other">%s korisnika</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s commit</item>
+        <item quantity="few">+%s commita</item>
+        <item quantity="other">+%s commitova</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s patch</item>
         <item quantity="few">%s zakrpa</item>
         <item quantity="other">%s patches</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s univerzalna zakrpa</item>
+        <item quantity="few">%s univerzalne zakrpe</item>
+        <item quantity="other">%s univerzalnih zakrpa</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -110,6 +121,18 @@
         <item quantity="few">%s aplikacije su spremne za zakrpu</item>
         <item quantity="other">%s aplikacija je spremno za zakrpu</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s upozorenje</item>
+        <item quantity="few">%s upozorenja</item>
+        <item quantity="other">%s upozorenja</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s aplikacija je patchirana sa upozorenjima</item>
+        <item quantity="few">%s aplikacija je zakrpljeno uz upozorenja</item>
+        <item quantity="other">%s aplikacija je zakrpljeno uz upozorenja</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s aplikacija će biti izostavljena dok ne bude imala APK iz kojeg može biti zakrpljena</item>
         <item quantity="few">%s aplikacija će biti izostavljene dok ne budu imale APK iz kojeg mogu biti zakrpljene</item>
@@ -145,11 +168,6 @@
         <item quantity="one">Uvezeno, osim izbora za %s izvor koji nije dodat na ovom uređaju</item>
         <item quantity="few">Uvezeno, osim izbora za %s izvora koji nisu dodati na ovom uređaju</item>
         <item quantity="other">Uvezeno, osim izbora za %s izvora koji nisu dodati na ovom uređaju</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Uklonio %s zastarjeo patch iz spremljenog odabira</item>
-        <item quantity="few">Uklonio %s zastarjele patches iz spremljenog odabira</item>
-        <item quantity="other">Uklonio %s zastarjele patches iz spremljenog odabira</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s izvor instaliran</item>

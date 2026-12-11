@@ -67,16 +67,8 @@ class PM(
 
     val application: Application get() = app
 
-    @Suppress("DEPRECATION")
     fun getPackageInfo(packageName: String, flags: Int = 0): PackageInfo? =
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-                app.packageManager.getPackageInfo(packageName, PackageInfoFlags.of(flags.toLong()))
-            else
-                app.packageManager.getPackageInfo(packageName, flags)
-        } catch (_: NameNotFoundException) {
-            null
-        }
+        packageInfo(packageName, flags.toLong())
 
     @Suppress("DEPRECATION")
     fun getApplicationInfo(packageName: String, flags: Int = 0): ApplicationInfo? =
@@ -90,7 +82,8 @@ class PM(
         }
 
     // Also finds packages not installed for this user: in another profile or user, archived, or
-    // uninstalled with their data kept, whose signers the system holds all the same
+    // uninstalled with their data kept, whose signers the system holds all the same. Archived ones
+    // are only asked for where the Long flags API exists, which the Int range cannot carry
     private fun knownPackageFlags(flags: Int): Long {
         val archived = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
             PackageManager.MATCH_ARCHIVED_PACKAGES
@@ -101,27 +94,23 @@ class PM(
     }
 
     /** [getPackageInfo] that also finds the package where it is not installed for this user. */
-    @Suppress("DEPRECATION")
     fun getKnownPackageInfo(packageName: String, flags: Int = 0): PackageInfo? =
+        packageInfo(packageName, knownPackageFlags(flags))
+
+    @Suppress("DEPRECATION")
+    private fun packageInfo(packageName: String, flags: Long): PackageInfo? =
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                app.packageManager.getPackageInfo(packageName, PackageInfoFlags.of(knownPackageFlags(flags)))
+                app.packageManager.getPackageInfo(packageName, PackageInfoFlags.of(flags))
             } else {
-                app.packageManager.getPackageInfo(packageName, knownPackageFlags(flags).toInt())
+                app.packageManager.getPackageInfo(packageName, flags.toInt())
             }
         } catch (_: NameNotFoundException) {
             null
         }
 
-    @Suppress("DEPRECATION", "QueryPermissionsNeeded")
-    private fun getKnownPackagesWithPermissions(): List<PackageInfo> {
-        val flags = knownPackageFlags(PackageManager.GET_PERMISSIONS)
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            app.packageManager.getInstalledPackages(PackageInfoFlags.of(flags))
-        } else {
-            app.packageManager.getInstalledPackages(flags.toInt())
-        }
-    }
+    private fun getKnownPackagesWithPermissions(): List<PackageInfo> =
+        installedPackages(knownPackageFlags(PackageManager.GET_PERMISSIONS))
 
     /** Who holds [packageName] on this device, or null when the system knows no such package. */
     fun packageOwner(packageName: String): PackageOwner? {
@@ -219,12 +208,15 @@ class PM(
     fun requirePackageInfo(file: File, flags: Int = PackageManager.GET_META_DATA): PackageInfo =
         checkNotNull(getPackageInfo(file, flags)) { "Failed to load application info" }
 
+    fun getInstalledPackages(flags: Int = 0): List<PackageInfo> = installedPackages(flags.toLong())
+
     @Suppress("DEPRECATION", "QueryPermissionsNeeded")
-    fun getInstalledPackages(flags: Int = 0): List<PackageInfo> =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-            app.packageManager.getInstalledPackages(PackageInfoFlags.of(flags.toLong()))
-        else
-            app.packageManager.getInstalledPackages(flags)
+    private fun installedPackages(flags: Long): List<PackageInfo> =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            app.packageManager.getInstalledPackages(PackageInfoFlags.of(flags))
+        } else {
+            app.packageManager.getInstalledPackages(flags.toInt())
+        }
 
     fun PackageInfo.label(): String {
         val raw = this.applicationInfo!!.loadLabel(app.packageManager).toString()

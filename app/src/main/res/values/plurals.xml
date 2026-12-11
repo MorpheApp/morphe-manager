@@ -5,9 +5,18 @@
         <item quantity="one">%s user</item>
         <item quantity="other">%s users</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s commit</item>
+        <item quantity="other">+%s commits</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s patch</item>
         <item quantity="other">%s patches</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s universal patch</item>
+        <item quantity="other">%s universal patches</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -89,6 +98,16 @@
         <item quantity="one">%s app ready to patch</item>
         <item quantity="other">%s apps ready to patch</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s warning</item>
+        <item quantity="other">%s warnings</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s app was patched with warnings</item>
+        <item quantity="other">%s apps were patched with warnings</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s app will be left out until it has an APK it can be patched from</item>
         <item quantity="other">%s apps will be left out until they have an APK they can be patched from</item>
@@ -117,10 +136,6 @@
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">Imported, except for the selections of %s source not added on this device</item>
         <item quantity="other">Imported, except for the selections of %s sources not added on this device</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Removed %s outdated patch from saved selection</item>
-        <item quantity="other">Removed %s outdated patches from saved selection</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s source installed</item>

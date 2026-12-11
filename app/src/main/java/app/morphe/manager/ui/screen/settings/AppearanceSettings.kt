@@ -18,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
+import app.morphe.manager.domain.manager.AppIcon
 import app.morphe.manager.ui.screen.settings.appearance.*
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.theme.SeasonalEvent
@@ -95,7 +96,9 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
                     themeViewModel.setUiScale(scale).join()
                     (context as? Activity)?.recreate()
                 }
-            }
+            },
+            appIcon = themeViewModel.appIcon,
+            onAppIconApply = themeViewModel::applyAppIcon
         )
 
         ThemeSection(
@@ -178,7 +181,9 @@ private fun DisplaySection(
     appLanguage: String,
     uiScale: Float,
     onLanguageClick: () -> Unit,
-    onUiScaleApply: (Float) -> Unit
+    onUiScaleApply: (Float) -> Unit,
+    appIcon: AppIcon,
+    onAppIconApply: (AppIcon) -> Unit
 ) {
     val context = LocalContext.current
     val currentLanguage = remember(appLanguage, context) {
@@ -209,7 +214,7 @@ private fun DisplaySection(
             )
             UiScaleSetting(currentScale = uiScale, onApply = onUiScaleApply)
             // How the manager shows on the launcher, as the language and scale say how it reads
-            AppIconSettingsItem()
+            AppIconSettingsItem(currentIcon = appIcon, onApply = onAppIconApply)
         }
     }
 }

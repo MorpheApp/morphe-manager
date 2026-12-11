@@ -5,6 +5,7 @@
 
 package app.morphe.manager.ui.screen.home
 
+import app.morphe.manager.ui.model.homeAppItem
 import app.morphe.manager.ui.model.patchedAppItem
 import kotlin.test.Test
 import kotlin.test.assertFalse
@@ -28,6 +29,16 @@ class HomeAppFilterModeTest {
         assertTrue(HomeAppFilterMode.INSTALLED.matches(item))
         assertFalse(HomeAppFilterMode.UNINSTALLED.matches(item))
         assertFalse(item.status.offersRebuild)
+    }
+
+    @Test
+    fun `an app on the device that was never patched is installed and not patched`() {
+        val onDevice = homeAppItem().copy(isInstalledOnDevice = true)
+
+        assertTrue(HomeAppFilterMode.INSTALLED_NOT_PATCHED.matches(onDevice))
+        assertTrue(HomeAppFilterMode.INSTALLED.matches(onDevice))
+        assertFalse(HomeAppFilterMode.INSTALLED_NOT_PATCHED.matches(homeAppItem()))
+        assertFalse(HomeAppFilterMode.INSTALLED_NOT_PATCHED.matches(patchedAppItem()))
     }
 
     @Test

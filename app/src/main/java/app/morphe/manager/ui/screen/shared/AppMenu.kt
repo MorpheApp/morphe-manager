@@ -36,14 +36,14 @@ import com.composables.icons.materialsymbols.rounded.*
 private val MenuItemInset = Defaults.SpaceSmall
 private val MenuShape = RoundedCornerShape(Defaults.CornerLarge)
 private val MenuItemShape = RoundedCornerShape(Defaults.CornerLarge - MenuItemInset)
-private val MenuShadowElevation = 6.dp
+internal val MenuShadowElevation = 6.dp
 
 /** Card color of the app's surfaces, which a menu takes so it reads as one of them. */
 @Composable
-private fun menuContainerColor() = MaterialTheme.colorScheme.surfaceColorAtElevation(3.dp)
+internal fun menuContainerColor() = MaterialTheme.colorScheme.surfaceColorAtElevation(3.dp)
 
 @Composable
-private fun menuBorder() = CardBorder.of(MaterialTheme.colorScheme.outlineVariant)
+internal fun menuBorder() = CardBorder.of(MaterialTheme.colorScheme.outlineVariant)
 
 /**
  * Popup menu in the app's own look: a rounded card outlined as the app's cards are, in place of

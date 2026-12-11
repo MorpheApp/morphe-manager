@@ -28,9 +28,12 @@
     <string name="list_sort_name_desc">பெயர் (Z–A)</string>
     <string name="home_app_filter_all">அனைத்தும்</string>
     <string name="home_app_filter_not_patched">பேட்ச் செய்யப்படவில்லை</string>
+    <string name="home_app_filter_installed_not_patched">நிறுவப்பட்டது, பேட்ச் செய்யப்படவில்லை</string>
     <string name="home_app_sort_manual_hint">ஒரு செயலியை நீண்ட நேரம் அழுத்திப் பிடித்து, பின் மறுவரிசைப்படுத்தும் பொத்தானைத் தட்டவும்</string>
     <string name="home_app_sort_recommended">பரிந்துரைக்கப்பட்டது</string>
     <string name="home_app_sort_updates_first">புதுப்பிப்புகள் முதலில்</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">உங்கள் ஆதாரங்களில் விடுபட்டவை</string>
     <string name="home_app_grouping_categories">வகைகள்</string>
     <string name="home_category_name_description">முகப்புத் திரை அதன் செயலிகளை இந்தப் பெயரின் கீழ் குழுப்படுத்துகிறது</string>
     <!-- %s is the name of the category -->
@@ -170,6 +173,10 @@
     <!-- Fastest read or write rate reached while patching, in data per second -->
     <!-- Value of "Libraries": the libraries this device cannot use were dropped from the patched APK -->
     <!-- Value of "Libraries": every library was left in the patched APK -->
+    <string name="patcher_awaiting_installer_subtitle">சிஸ்டம் இன்ஸ்டாலருக்காக காத்திருக்கிறது</string>
+    <string name="patcher_report_title">பேட்ச் அறிக்கை</string>
+    <string name="patcher_report_warnings">எச்சரிக்கைகள்</string>
+    <string name="patcher_report_no_warnings">எச்சரிக்கைகள் இல்லை</string>
     <string name="patcher_conflict_unremovable_subtitle">தற்போதைய பதிப்பை இங்கிருந்து அகற்ற முடியாது</string>
     <string name="patcher_conflict_permissions_subtitle">மற்ற செயலிகள் அது அறிவித்த அனுமதிகளைக் கொண்டுள்ளன</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
@@ -245,16 +252,29 @@
     <string name="notification_channel_patching_results_description">Morphe பின்னணியில் இருக்கும்போது, பேட்ச் செய்தல் முடிந்தாலோ அல்லது நிறுவல் உங்களுக்காகக் காத்திருக்கும்போதோ</string>
     <!-- Settings - Advanced Tab - Expert settings Section -->
     <string name="settings_advanced_strip_unused_libs_description">பேட்ச் செய்யப்பட்ட ஆப்ஸ் மற்றும் சேமிக்கப்பட்ட அசல்களில் இருந்து பயன்படுத்தப்படாத நேட்டிவ் லைப்ரரிகள் மற்றும் APK ஸ்ப்ளிட்களை நீக்குகிறது</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <!-- "%s" is the GitHub account name -->
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">அணுகல் டோக்கன்கள்</string>
+    <string name="settings_advanced_gitlab_pat_description">தனியார் GitLab களஞ்சியங்களில் உள்ள ஆதாரங்களுக்காக</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">%s இல் ஒரு டோக்கனை உருவாக்கவும்</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">%2$s நோக்கம் ஏற்கனவே தேர்ந்தெடுக்கப்பட்ட நிலையில் %1$s ஐத் திறக்கிறது</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">%s மூலம் சரிபார்க்கப்படுகிறது…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">%1$s இல் %2$s ஆக உள்நுழைந்துள்ளீர்கள்</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">இந்த டோக்கனை %s நிராகரித்துவிட்டது. இது காலாவதியாகியிருக்கலாம் அல்லது ரத்து செய்யப்பட்டிருக்கலாம்</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">இந்த டோக்கனைச் சரிபார்க்க %s ஐத் தொடர்பு கொள்ள முடியவில்லை</string>
+    <string name="settings_advanced_access_token_export_include_supporting">ஏற்றுமதி செய்யப்பட்ட Morphe அமைப்புகளில் உங்கள் டோக்கன்களைச் சேர்க்கிறது</string>
+    <string name="settings_advanced_access_token_export_warning">உங்கள் டோக்கன்களைப் பகிர வேண்டாம். அமைப்புகள் ஏற்றுமதியில் அவற்றைச் சேர்த்தால், அந்த கோப்பில் அவை உள்ளதால் அதை ரகசியமாக வைத்திருக்கவும்</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <!-- Settings - System Tab - Installer Section -->
+    <string name="installer_play_store_description">சிஸ்டம் இன்ஸ்டாலரைப் பயன்படுத்தி, கூகுள் பிளே ஸ்டோரை இன்ஸ்டால் மூலமாக அமைக்கக் கோருகிறது</string>
     <string name="installer_root_description">ரூட் மூலம் அமைதியாக நிறுவுகிறது</string>
     <string name="installer_mount_warning_install">பேட்ச் பயன்முறை ரூட் மவுண்டிற்கு அமைக்கப்பட்டுள்ளது. இந்த சேமிக்கப்பட்ட ஆப் மவுண்ட் மூலம் நிறுவப்படவில்லை</string>
     <string name="mount_stock_mismatch_message">நிறுவப்பட்ட ஆப் அசல் ஆப் இல்லை. அசல் APK-வை தேர்வு செய்யவும் அல்லது ஸ்டாக் பதிப்பை மீண்டும் நிறுவவும், பிறகு மீண்டும் Mount செய்ய முயற்சிக்கவும்</string>
@@ -262,6 +282,7 @@
     <string name="installer_hint_conflict_elsewhere">இந்த செயலியின் வேறு கையொப்பம் கொண்ட நகல், வேலை சுயவிவரம் அல்லது தனிப்பட்ட இடம் போன்ற மற்றொரு சுயவிவரத்தில் நிறுவப்பட்டுள்ளது. தரவுகள் தக்கவைக்கப்பட்டு அகற்றப்பட்ட ஒன்றாகவும் இருக்கலாம். தொடர அந்த நகலை நீக்கவும்</string>
     <string name="installer_hint_conflict_permissions">இந்த செயலிகளுடன் அனுமதிகளைப் பகிர்ந்து கொள்கின்றன மற்றும் அவை வேறுவிதமாக கையொப்பமிடப்பட்டுள்ளன: %s. அவற்றை அகற்றவும், அல்லது இந்த செயலியை அதன் சொந்த தொகுப்பு பெயரின் கீழ் பேட்ச் செய்யவும்</string>
     <string name="installer_hint_conflict_permissions_unremovable">இந்த செயலிகள் இந்த செயலியுடன் அனுமதிகளைப் பகிர்ந்து கொள்கின்றன மற்றும் அவை வேறுவிதமாக கையொப்பமிடப்பட்டுள்ளன: %s. சிலவற்றை இங்கிருந்து அகற்ற முடியாது, எனவே இந்த செயலியை அதன் சொந்த தொகுப்பு பெயரின் கீழ் பேட்ச் செய்யவும்</string>
+    <string name="installer_reopen">இன்ஸ்டாலரைத் திறக்கவும்</string>
     <string name="settings_section_patch_mode">பேட்ச் பயன்முறை</string>
     <string name="settings_patch_mode_ask">ஒவ்வொரு முறையும் கேட்கவும்</string>
     <string name="settings_patch_mode_ask_description">ஒவ்வொரு ஆப்பையும் பேட்ச் செய்வதற்கு முன்னால், அதை ரூட் மவுண்ட் அல்லது நிலையான நிறுவலுக்கு பேட்ச் செய்ய வேண்டுமா என்று கேட்கும்</string>
@@ -333,6 +354,10 @@
     <string name="contributors_all_time">எல்லா நேரமும்</string>
     <string name="contributors_6_months">6 மாதங்கள்</string>
     <string name="contributors_3_months">3 மாதங்கள்</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">GitHub சுயவிவரம்</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">GitHub-இல் அவர்களின் கமிட்களைத் தேடுங்கள்</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">ஆதரவாளர்கள்</string>
     <string name="supporters_description">Open Collective-இல் ஆதரவாளர்கள்</string>
@@ -360,6 +385,7 @@
     <string name="download_waiting_for_network">பிணையத்திற்காக காத்திருக்கிறது</string>
     <!-- Shown while downloading when the server does not report the total size. "%1$s" is the megabytes so far. -->
     <!-- Shown under the download percentage. "%1$s" is the megabytes so far, "%2$s" the total. -->
+    <string name="download_confirmation_metered">நீங்கள் தற்போது அளவிடப்பட்ட இணைப்பில் இருக்கிறீர்கள், உங்கள் சேவை வழங்குநரிடமிருந்து தரவு கட்டணங்கள் வசூலிக்கப்படலாம்</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->
     <!-- Translate "System" the same way as the System settings tab -->

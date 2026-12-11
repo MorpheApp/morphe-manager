@@ -68,6 +68,7 @@
     <string name="home_update_success">اكتمل تحديث المصادر</string>
     <string name="home_update_success_subtitle">تم تحديث المصادر</string>
     <string name="home_sources_are_loading">جارٍ تحميل المصادر، يرجى الانتظار…</string>
+    <string name="home_sources_no_patches">لا تحتوي أي من المصادر المفعّلة على تعديلات</string>
     <string name="home_search_apps">البحث عن التطبيقات</string>
     <string name="list_options_title">فرز وتصفية</string>
     <string name="list_options_state_description">تم الفرز حسب %1$s، تمت التصفية حسب %2$s</string>
@@ -77,6 +78,7 @@
     <string name="list_sort_name_desc">الاسم (Z–A)</string>
     <string name="home_app_filter_all">الكل</string>
     <string name="home_app_filter_not_patched">لم يتم تعديله</string>
+    <string name="home_app_filter_installed_not_patched">مثبّت، غير مُعدّل</string>
     <string name="home_app_filter_clones">المستنسخة</string>
     <string name="home_app_grouping_none">بدون</string>
     <string name="home_app_sort_manual_hint">اضغط مطولًا على تطبيق، ثم انقر على زر إعادة الترتيب</string>
@@ -84,8 +86,10 @@
     <string name="home_app_sort_updates_first">التحديثات أولًا</string>
     <string name="home_app_sort_recently_patched">تم تعديلها مؤخرًا</string>
     <string name="home_no_apps_title">لا توجد تطبيقات متاحة</string>
-    <string name="home_no_apps_subtitle">أضِف مصدرًا للتعديل أو قم بتمكين مصدر موجود في %s</string>
+    <string name="home_no_apps_subtitle">أضِف مصدرًا للتعديل أو قم بتفعيل مصدر موجود في %s</string>
     <string name="home_no_apps_search_subtitle">لا توجد تطبيقات تطابق \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">المستبعدة من مصادرك</string>
     <string name="home_all_apps_hidden_title">تم إخفاء جميع التطبيقات</string>
     <string name="home_all_apps_hidden_subtitle">لقد أخفيت جميع التطبيقات من الشاشة الرئيسية</string>
     <string name="home_no_apps_filter_title">لا توجد تطبيقات تطابق عامل التصفية هذا</string>
@@ -194,15 +198,15 @@
     <string name="sources_apps_new_apps_description">التطبيقات التي يتم إضافتها لاحقًا تظهر على الشاشة الرئيسية</string>
     <string name="sources_management_prerelease_toggle">إصدارات ما قبل الإطلاق</string>
     <string name="sources_management_prerelease_toggle_description">احصل على وصول مبكر إلى إصدارات التعديل التجريبية الجديدة</string>
-    <string name="sources_prerelease_warning_title">تمكين إصدارات تعديلات ما قبل الإطلاق؟</string>
+    <string name="sources_prerelease_warning_title">تفعيل إصدارات تعديلات ما قبل الإطلاق؟</string>
     <string name="sources_prerelease_warning_message">إصدارات ما قبل الإطلاق لا تزال قيد التطوير. قد تفشل التعديلات أو تتسبب في تعطل التطبيق، ويمكن أن تتغير الميزات دون إشعار مسبق</string>
     <string name="expert_mode_unstable_notice">قد تكون تعديلات ما قبل الإطلاق أو التجريبية غير مستقرة</string>
     <string name="sources_management_experimental_versions_toggle">إصدارات تجريبية للتطبيقات</string>
     <string name="sources_management_experimental_versions_toggle_description">عرض وتعديل التطبيقات المستهدفة التجريبية</string>
     <!-- Actions of the panel for several selected sources at once -->
-    <string name="sources_management_prerelease_enable">تمكين تعديلات ما قبل الإطلاق</string>
+    <string name="sources_management_prerelease_enable">تفعيل تعديلات ما قبل الإطلاق</string>
     <string name="sources_management_prerelease_disable">تعطيل تعديلات ما قبل الإطلاق</string>
-    <string name="sources_management_experimental_versions_enable">تمكين إصدارات التطبيقات التجريبية</string>
+    <string name="sources_management_experimental_versions_enable">تفعيل إصدارات التطبيقات التجريبية</string>
     <string name="sources_management_experimental_versions_disable">تعطيل إصدارات التطبيقات التجريبية</string>
     <string name="sources_management_already_exists">تمت إضافة هذا المصدر بالفعل</string>
     <string name="sources_management_invalid_url">عنوان URL المصدر غير صالح. يرجى التحقق من العنوان والمحاولة مرة أخرى</string>
@@ -220,7 +224,7 @@
     <string name="sources_management_signed_by">موقّع من قبل</string>
     <string name="sources_management_signing_key_changed_badge">تم تغيير المفتاح</string>
     <string name="sources_management_signing_key_changed_hint">الإصدار الأخير غير موقّع بالمفتاح الذي استخدمه هذا المصدر سابقاً، لذا لم يتم تثبيته. انقر للمراجعة</string>
-    <string name="sources_management_source_enabled">تم تمكين المصدر</string>
+    <string name="sources_management_source_enabled">تم تفعيل المصدر</string>
     <string name="sources_management_source_disabled">تم تعطيل المصدر</string>
     <string name="sources_management_source_updating">جارٍ تحديث المصدر</string>
     <!-- Home Screen - Sources Dialogs -->
@@ -266,7 +270,7 @@
     <string name="sources_signing_key_new">مفتاح جديد</string>
     <string name="sources_patch_expert_badge">وضع الخبير</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Expert mode", built from the names on those screens. -->
-    <string name="sources_patch_expert_badge_tooltip">قم بتمكين %1$s لتضمين هذا التعديل يدويًا</string>
+    <string name="sources_patch_expert_badge_tooltip">قم بتفعيل %1$s لتضمين هذا التعديل يدويًا</string>
     <!-- Home Screen - Dialog 1: APK Availability -->
     <string name="home_apk_availability_title">هل تحتاج إلى مساعدة في العثور على ملف APK؟</string>
     <string name="home_apk_availability_dialog_simple">لتعديل &lt;b&gt;%s&lt;/b&gt;، تحتاج إلى ملف APK غير معدل بالإصدار:</string>
@@ -359,8 +363,8 @@
     <!-- Home Screen - Dialog 4: Expert Mode Dialog -->
     <string name="expert_mode_search">البحث عن التعديلات</string>
     <string name="expert_mode_enable_all_universal_pending">انقر مرة أخرى لتطبيق التعديلات الشاملة</string>
-    <string name="expert_mode_universal_all_warning_title">تمكين كل التعديلات الشاملة؟</string>
-    <string name="expert_mode_universal_all_warning_message">التعديلات الشاملة لم تُختبر معًا. قد يؤدي تمكين جميعها مرةً واحدة إلى حدوث تعارضات، فشل في تطبيق التعديل، أو أعطال</string>
+    <string name="expert_mode_universal_all_warning_title">تفعيل كل التعديلات الشاملة؟</string>
+    <string name="expert_mode_universal_all_warning_message">التعديلات الشاملة لم تُختبر معًا. قد يؤدي تفعيل جميعها مرةً واحدة إلى حدوث تعارضات، فشل في تطبيق التعديل، أو أعطال</string>
     <string name="expert_mode_recommended">التعديلات الموصى بها</string>
     <string name="expert_mode_reset_to_default_done">تم تطبيق التعديلات الموصى بها</string>
     <string name="expert_mode_selected_count">%1$s من %2$s محدد</string>
@@ -589,20 +593,20 @@
     <string name="app_links_description">على أندرويد 12+، تُفتح روابط النطاقات المدعومة في متصفحك افتراضيًا ما لم تتم الموافقة عليها</string>
     <string name="app_links_unverified_banner_title">روابط الويب غير الموثَّقة</string>
     <string name="app_links_unverified_banner_description">تُفتح روابط الويب المدعومة حاليًا في متصفحك بدلًا من هذا التطبيق</string>
-    <string name="app_links_enable_auto">تمكين تلقائيًا</string>
-    <string name="app_links_enable_auto_in_progress">جارٍ تمكين الروابط…</string>
+    <string name="app_links_enable_auto">تفعيل تلقائيًا</string>
+    <string name="app_links_enable_auto_in_progress">جارٍ تفعيل الروابط…</string>
     <string name="app_links_disable_all_in_progress">جارٍ تعطيل الروابط…</string>
     <string name="app_links_open_settings">فتح إعدادات الروابط</string>
-    <string name="app_links_repair_success">تم تمكين روابط التطبيق بنجاح</string>
-    <string name="app_links_repair_failed">تعذّر تمكين روابط التطبيقات تلقائيًا</string>
+    <string name="app_links_repair_success">تم تفعيل روابط التطبيق بنجاح</string>
+    <string name="app_links_repair_failed">تعذّر تفعيل روابط التطبيقات تلقائيًا</string>
     <string name="app_links_disable_success">تم تعطيل روابط التطبيق</string>
     <string name="app_links_disable_failed">فشل تعطيل روابط التطبيق</string>
     <string name="app_links_change_failed">فشل تغيير روابط التطبيق</string>
     <string name="app_links_all_verified">تم تكوين جميع الروابط المدعومة لتُفتح في هذا التطبيق</string>
     <string name="app_links_fix">إصلاح الروابط</string>
     <string name="app_links_allow_shizuku">السماح لوصول Shizuku</string>
-    <string name="app_links_shizuku_permission_hint">اسمح لـ Morphe باستخدام Shizuku لتمكين هذه الروابط لك</string>
-    <string name="app_links_shizuku_not_running_hint">قم بتشغيل Shizuku للسماح لـ Morphe بتمكين هذه الروابط من لك</string>
+    <string name="app_links_shizuku_permission_hint">اسمح لـ Morphe باستخدام Shizuku لتفعيل هذه الروابط لك</string>
+    <string name="app_links_shizuku_not_running_hint">قم بتشغيل Shizuku للسماح لـ Morphe بتفعيل هذه الروابط لك</string>
     <string name="configure">تكوين</string>
     <string name="patcher_rename_title">سيؤدي هذا إلى تثبيت نسخة مستنسخة</string>
     <string name="patcher_rename_description">تم إنشاء هذا التطبيق باستخدام اسم حزمة مختلف بسبب التعديلات، لذا فإن تثبيته سيضيف نسخة مستنسخة إلى جانب &lt;b&gt;%s&lt;/b&gt; بدلًا من تحديثه</string>
@@ -662,6 +666,7 @@
     <string name="patcher_logs_lost">لا يتم الاحتفاظ بمخرجات السجل بعد إعادة تشغيل التطبيق</string>
     <string name="patcher_long_step_warning">قد تستغرق هذه الخطوة بعض الوقت. يرجى الانتظار…</string>
     <string name="patcher_installing_subtitle">على وشك أن نكون جاهزين للانطلاق! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">بانتظار أداة تثبيت النظام</string>
     <string name="patcher_success_title">تم الانتهاء! 🎉</string>
     <string name="patcher_success_subtitle">تم تعديل تطبيقك وتثبيته!</string>
     <string name="patcher_mounted_subtitle">تم تعديل تطبيقك وتركيبه!</string>
@@ -669,6 +674,9 @@
     <string name="patcher_failed_title">عفوًا! حدث خطأ ما</string>
     <string name="patcher_failed_dialog_title">فشل التعديل</string>
     <string name="patcher_error_details">تفاصيل الخطأ</string>
+    <string name="patcher_report_title">تقرير التعديل</string>
+    <string name="patcher_report_warnings">تحذيرات</string>
+    <string name="patcher_report_no_warnings">لا توجد تحذيرات</string>
     <string name="patcher_change_patches">تغيير التعديلات</string>
     <string name="patcher_unknown_error">حدث خطأ غير معروف</string>
     <string name="patcher_split_step_extracting">استخراج ملفات APK المقسمة</string>
@@ -774,7 +782,6 @@
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">جارٍ تطبيق التعديلات</string>
     <string name="failed_to_execute_patch">فشل تطبيق %s</string>
-    <string name="patched_app_save_failed_toast">فشل حفظ التطبيق المعدل</string>
     <string name="plugin_activity_dialog_body">يلزم تفاعل المستخدم للمتابعة باستخدام هذا المكون الإضافي</string>
     <string name="patcher_process_killed_message">أوقف النظام أداة التعديل قبل إتمام عملها، وعادةً ما يحدث ذلك لتوفير مساحة في الذاكرة. أغلق التطبيقات الأخرى وحاول مجددًا</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -948,11 +955,11 @@
     <string name="settings_advanced_updates_manager_prereleases">تحديثات ما قبل الإطلاق</string>
     <!-- "Morphe" here is the app itself, not the patches. Do not translate this as pre-release patches -->
     <string name="settings_advanced_updates_manager_prereleases_description">الوصول المبكر لإصدارات Morphe الجديدة</string>
-    <string name="settings_advanced_updates_prerelease_warning_title">تمكين تحديثات ما قبل الإطلاق؟</string>
+    <string name="settings_advanced_updates_prerelease_warning_title">تفعيل تحديثات ما قبل الإطلاق؟</string>
     <!-- Shown before pre-release updates are turned on for the app itself. Patches have their own toggle in each patch source -->
     <string name="settings_advanced_updates_prerelease_warning_message">"الإصدارات السابقة للإطلاق من Morphe لا تزال قيد التطوير وقد تكون غير مستقرة.
 
-لا تتأثر التعديلات بذلك: قم بتمكين تعديلات ما قبل الإطلاق لكل مصدر في قائمة مصادر التعديل"</string>
+لا تتأثر التعديلات بذلك: قم بتفعيل تعديلات ما قبل الإطلاق لكل مصدر في قائمة مصادر التعديل"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">التحديثات التلقائية</string>
     <string name="settings_auto_updates_description">ما يفعله Morphe بشأن التحديثات عند فتحه. السحب للتحديث يتحقق دائمًا</string>
@@ -1002,27 +1009,31 @@
     <!-- Settings - Advanced Tab - Expert settings Section -->
     <string name="settings_advanced_expert_mode">وضع الخبير</string>
     <string name="settings_advanced_expert_mode_description">يفتح إعدادات التعديل المتقدمة وخيارات التعديل</string>
-    <string name="settings_advanced_expert_mode_dialog_title">تمكين وضع الخبير؟</string>
+    <string name="settings_advanced_expert_mode_dialog_title">تفعيل وضع الخبير؟</string>
     <string name="settings_advanced_expert_mode_dialog_message">وضع الخبير يوفر مزيدًا من التحكم في كيفية تطبيق التعديلات، ولكن الإعداد الخاطئ لوضع الخبير يمكن أن يوقف التطبيق عن العمل</string>
     <string name="settings_advanced_strip_unused_libs">تحسين وفق معمارية الجهاز</string>
     <string name="settings_advanced_strip_unused_libs_description">إزالة المكتبات الأصلية غير المستخدمة وتقسيمات APK من التطبيقات المعدلة والأصلية المحفوظة</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">رموز الوصول</string>
     <string name="settings_advanced_github_pat_summary">يفتح مصادر طلبات السحب والمستودعات الخاصة</string>
     <string name="settings_advanced_github_pat_description">لمصادر طلبات السحب والمستودعات الخاصة وللحصول على حد معدل أعلى في GitHub</string>
+    <string name="settings_advanced_gitlab_pat_description">للمصادر في مستودعات GitLab الخاصة</string>
     <string name="settings_advanced_github_pat_configured">تم تكوين الرمز</string>
-    <string name="settings_advanced_github_pat_create">إنشاء رمز على GitHub</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">يفتح GitHub مع نطاق %s مُحددًا بالفعل</string>
-    <string name="settings_advanced_github_pat_checking">جارٍ التحقق مع GitHub…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">تم تسجيل الدخول إلى GitHub باسم %s</string>
-    <string name="settings_advanced_github_pat_rejected">رفض GitHub هذا الرمز. قد يكون منتهي الصلاحية أو ملغى</string>
-    <string name="settings_advanced_github_pat_unreachable">تعذر الاتصال بـGitHub للتحقق من هذا الرمز</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">إنشاء رمز على %s</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">يفتح %1$s مع نطاق %2$s مُحددًا بالفعل</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">جارٍ التحقق مع %s…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">تم تسجيل الدخول إلى %1$s باسم %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">رفض %s هذا الرمز. قد يكون منتهي الصلاحية أو ملغى</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">تعذر الاتصال بـ %s للتحقق من هذا الرمز</string>
     <string name="settings_advanced_github_pat_export_include_label">تضمين في تصدير الإعدادات</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">يضيف هذا الرمز المميز PAT إلى إعدادات Morphe المصدرة</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">لا تشارك رمز PAT الخاص بك. إذا قمت بتضمينه في إعدادات التصدير، فاحتفظ بهذا الملف خاصًا لأنه يحتوي على الرمز المميز</string>
+    <string name="settings_advanced_access_token_export_include_supporting">يضيف الرموز المميزة الخاصة بك إلى إعدادات Morphe المصدرة</string>
+    <string name="settings_advanced_access_token_export_warning">لا تشارك رموزك المميزة. إذا قمت بتضمينها في تصدير الإعدادات، فاحتفظ بهذا الملف خاصًا لأنه يحتوي عليها</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">خيارات التعديل</string>
     <string name="settings_advanced_patch_options_restart_message">يتطلب تغيير خيارات التعديل إعادة تعديل التطبيق حتى تسري التغييرات</string>
@@ -1104,7 +1115,7 @@ morphe_adaptive_monochrome_custom.xml
     <string name="settings_installation">التثبيت</string>
     <string name="installer_title">اختر أداة التثبيت</string>
     <string name="installer_internal_description">يستخدم أداة تثبيت حزم Android</string>
-    <string name="installer_play_store_description">يستخدم أداة تثبيت النظام ويحدد متجر Google Play كمصدر للتثبيت</string>
+    <string name="installer_play_store_description">يستخدم أداة تثبيت النظام ويطلب منها تعيين متجر Google Play كمصدر للتثبيت</string>
     <string name="installer_root_description">يتم التثبيت بصمت باستخدام root</string>
     <string name="installer_root_play_store_description">يقوم بالتثبيت تلقائيًا باستخدام صلاحيات Root ويضبط متجر Google Play كمصدر للتثبيت</string>
     <string name="installer_shizuku_description">يُثبّت تلقائيًا باستخدام Shizuku أو Sui</string>
@@ -1130,6 +1141,7 @@ morphe_adaptive_monochrome_custom.xml
     <string name="installer_hint_conflict_permissions_unremovable">تتشارك هذه التطبيقات الأذونات مع هذا التطبيق وهي موقعة بشكل مختلف: %s. لا يمكن إلغاء تثبيت بعضها من هنا، لذا قم بتعديل هذا التطبيق تحت اسم حزمة خاص به</string>
     <string name="installer_confirm_notification_title">تأكيد التثبيت</string>
     <string name="installer_confirm_notification_text">انقر لإنهاء تثبيت التطبيق المعدّل</string>
+    <string name="installer_reopen">فتح أداة التثبيت</string>
     <string name="installer_external_launched">جارٍ فتح %s…</string>
     <string name="installer_external_timeout">لم يؤكد %s التثبيت. تحقق من التطبيق الآخر وحاول مرة أخرى</string>
     <string name="installer_external_success">أفاد %s عن نجاح التثبيت</string>
@@ -1159,8 +1171,8 @@ morphe_adaptive_monochrome_custom.xml
     <string name="settings_auto_uninstall_with_shizuku">إلغاء التثبيت التلقائي في حالة وجود تعارض</string>
     <string name="settings_auto_uninstall_with_shizuku_description">يقوم بإلغاء تثبيت التطبيق الحالي عند حدوث تعارض في التوقيع. قد يؤدي هذا إلى إزالة بيانات التطبيق</string>
     <string name="settings_ignore_install_target_rules">تجاهل متطلبات هدف التثبيت</string>
-    <string name="settings_ignore_install_target_rules_description">يتيح تعطيل التعديلات التي يتطلبها هدف التثبيت وتمكين التعديلات التي يستبعدها. قد لا يعمل التطبيق المعدّل</string>
-    <string name="settings_auto_uninstall_warning_title">تمكين إلغاء التثبيت التلقائي؟</string>
+    <string name="settings_ignore_install_target_rules_description">يتيح تعطيل التعديلات التي يتطلبها هدف التثبيت وتفعيل التعديلات التي يستبعدها. قد لا يعمل التطبيق المعدّل</string>
+    <string name="settings_auto_uninstall_warning_title">تفعيل إلغاء التثبيت التلقائي؟</string>
     <string name="settings_auto_uninstall_warning_message">إذا أبلغ Android عن تعارض في التوقيع أثناء التثبيت التلقائي لـ Shizuku ، فسيقوم Morphe بإلغاء تثبيت التطبيق الحالي قبل تثبيت ملف APK الذي تم تعديله</string>
     <string name="settings_auto_uninstall_warning_risk">يمكن أن يؤدي ذلك إلى إزالة بيانات التطبيق. إذا فشل ملف APK الذي تم تعديله في التثبيت بعد إلغاء التثبيت، فمن المحتمل أن يكون التطبيق السابق قد اختفى بالفعل</string>
     <string name="installer_shizuku_status_action">تحقق من حالة Shizuku</string>
@@ -1411,6 +1423,10 @@ morphe_adaptive_monochrome_custom.xml
     <string name="contributors_all_time">كل الوقت</string>
     <string name="contributors_6_months">6 أشهر</string>
     <string name="contributors_3_months">3 أشهر</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">الملف الشخصي على GitHub</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">البحث عن اعتماداتهم على GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">الداعمون</string>
     <string name="supporters_description">الداعمون على Open Collective</string>
@@ -1486,8 +1502,8 @@ morphe_adaptive_monochrome_custom.xml
     <string name="excluded">مستبعد</string>
     <string name="include">إدراج</string>
     <string name="disable">تعطيل</string>
-    <string name="enable">تمكين</string>
-    <string name="enable_all">تمكين الكل</string>
+    <string name="enable">تفعيل</string>
+    <string name="enable_all">تفعيل الكل</string>
     <string name="disable_all">تعطيل الكل</string>
     <string name="trust">موثوق</string>
     <string name="loading">جارٍ التحميل…</string>
@@ -1623,9 +1639,7 @@ morphe_adaptive_monochrome_custom.xml
     <string name="update_download_missing">التحديث الذي تم تنزيله لم يعد متاحًا. يرجى تنزيله مرة أخرى</string>
     <string name="failed_to_check_updates">فشل التحقق من التحديثات: %s</string>
     <string name="failed_to_download_update">فشل تنزيل التحديث: %s</string>
-    <string name="download_confirmation_metered">"أنت حاليًا على اتصال محدود البيانات، وقد يتم تطبيق رسوم بيانات من مزود الخدمة الخاص بك.
-
-هل لا تزال ترغب في المتابعة؟"</string>
+    <string name="download_confirmation_metered">أنت حاليًا على اتصال محدود البيانات، وقد يتم تطبيق رسوم بيانات من مزود الخدمة الخاص بك</string>
     <string name="download_update_confirmation">تنزيل التحديث؟</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->
@@ -1640,12 +1654,12 @@ morphe_adaptive_monochrome_custom.xml
     <string name="onboarding_sources_patches_desc">انقر لعرض جميع التعديلات المتاحة من هذا المصدر</string>
     <string name="onboarding_sources_version_desc">انقر على الإصدار لعرض سجل التغييرات الكامل لهذا المصدر</string>
     <string name="onboarding_sources_apps_desc">انقر لرؤية التطبيقات التي يوفر لها هذا المصدر التعديلات واختر أي منها تريد الحصول على تعديلات لها</string>
-    <string name="onboarding_sources_prerelease_desc">قم بتمكين هذا لتلقي إصدارات تعديلات ما قبل الإطلاق من هذا المصدر</string>
+    <string name="onboarding_sources_prerelease_desc">قم بتفعيل هذا لتلقي إصدارات تعديلات ما قبل الإطلاق من هذا المصدر</string>
     <string name="onboarding_appearance_tab_desc">تخصيص مظهر التطبيق: السمة، لون التمييز، والخلفية</string>
-    <string name="onboarding_expert_mode_desc">قم بتمكين وضع الخبير لفتح اختيار التعديل، الخيارات المخصصة، والميزات المتقدمة الأخرى</string>
+    <string name="onboarding_expert_mode_desc">قم بتفعيل وضع الخبير لفتح اختيار التعديل، الخيارات المخصصة، والميزات المتقدمة الأخرى</string>
     <!-- Translate "System" the same way as the System settings tab -->
     <string name="onboarding_system_installer_desc">اختر كيفية تثبيت التطبيقات التي تم تعديلها: قياسي، Root Mount، أو Shizuku</string>
-    <string name="onboarding_system_file_picker_desc">قم بتمكين هذا لاستخدام مستعرض الملفات المدمج بدلًا من مستعرض النظام عند اختيار ملفات APK أو Keystores</string>
+    <string name="onboarding_system_file_picker_desc">قم بتفعيل هذا لاستخدام مستعرض الملفات المدمج بدلًا من مستعرض النظام عند اختيار ملفات APK أو Keystores</string>
     <!-- Tour prompt dialog shown after first successful patch install -->
     <string name="tour_prompt_title">جولة سريعة في الميزات</string>
     <string name="tour_prompt_desc">هل تريد جولة سريعة في الميزات الرئيسية لـ Morphe؟</string>

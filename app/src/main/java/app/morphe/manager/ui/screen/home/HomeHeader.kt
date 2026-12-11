@@ -42,6 +42,7 @@ import app.morphe.manager.ui.screen.shared.ReorderHeaderActions
 import app.morphe.manager.ui.screen.shared.SearchFieldState
 import app.morphe.manager.ui.screen.shared.TitleAction
 import app.morphe.manager.ui.screen.shared.TitleActionStyle
+import app.morphe.manager.ui.screen.shared.WordmarkDecoration
 import app.morphe.manager.ui.screen.shared.rememberLatest
 import app.morphe.manager.util.contrastingContent
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -53,6 +54,7 @@ import com.composables.icons.materialsymbols.rounded.*
  * its APK and search the list. While [reorder] is under way they give way to its own, see
  * [ReorderHeaderActions].
  *
+ * @param wordmarkDecoration What the wordmark wears, see [MorpheWordmark].
  * @param sortEnabled Whether the list's options can be opened, which a selection under way holds off.
  * @param sortOpen Whether the list's options are docked under the list, which the button then closes.
  */
@@ -65,6 +67,7 @@ internal fun HomeHeader(
     sortOpen: Boolean,
     onSortClick: () -> Unit,
     onPatchFileClick: () -> Unit,
+    wordmarkDecoration: WordmarkDecoration? = null,
     reorder: ListReorder? = null,
     // Set while the tour runs, which points at the button for other apps
     tour: OnboardingState? = null
@@ -80,7 +83,8 @@ internal fun HomeHeader(
                         .semantics {
                             heading()
                             contentDescription = appName
-                        }
+                        },
+                    decoration = wordmarkDecoration
                 )
                 if (reorder != null) PageSubtitle(stringResource(R.string.reorder_list_hint))
             }

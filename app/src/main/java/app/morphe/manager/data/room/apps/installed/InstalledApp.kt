@@ -18,6 +18,7 @@ import kotlinx.serialization.Serializable
 
 enum class InstallType(val stringResource: Int) {
     DEFAULT(R.string.home_app_info_install_type_system_installer),
+    /** The system installer asked to attribute the install to Google Play. */
     PLAY_STORE(R.string.home_app_info_install_type_play_store),
     ROOT(R.string.home_app_info_install_type_root),
     ROOT_PLAY_STORE(R.string.home_app_info_install_type_root_play_store),

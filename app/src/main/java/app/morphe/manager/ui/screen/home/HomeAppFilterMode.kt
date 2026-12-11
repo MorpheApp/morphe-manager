@@ -18,6 +18,7 @@ enum class HomeAppFilterMode(
     PATCHED(R.string.patched),
     NOT_PATCHED(R.string.home_app_filter_not_patched),
     INSTALLED(R.string.installed),
+    INSTALLED_NOT_PATCHED(R.string.home_app_filter_installed_not_patched),
     UNINSTALLED(R.string.uninstalled),
     CLONES(R.string.home_app_filter_clones);
 
@@ -28,6 +29,8 @@ enum class HomeAppFilterMode(
         PATCHED -> item.installedApp != null
         NOT_PATCHED -> item.installedApp == null
         INSTALLED -> item.isInstalledOnDevice && !item.isDeleted
+        // An install with no record is the app as it came, not a build of Morphe's
+        INSTALLED_NOT_PATCHED -> item.installedApp == null && item.isInstalledOnDevice
         UNINSTALLED -> item.installedApp != null && (!item.isInstalledOnDevice || item.isDeleted)
         CLONES -> item.isClone
     }

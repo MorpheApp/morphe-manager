@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Namn (Ö–A)</string>
     <string name="home_app_filter_all">Alla</string>
     <string name="home_app_filter_not_patched">Inte modifierad</string>
+    <string name="home_app_filter_installed_not_patched">Installerad, ej modifierad</string>
     <string name="home_app_filter_clones">Kloner</string>
     <string name="home_app_grouping_none">Ingen</string>
     <string name="home_app_sort_manual_hint">Tryck länge på en app och tryck sedan på knappen för att ändra ordning</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Inga appar är tillgängliga</string>
     <string name="home_no_apps_subtitle">Lägg till en källa eller aktivera en befintlig i %s</string>
     <string name="home_no_apps_search_subtitle">Inga appar matchar \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Utesluts från dina källor</string>
     <string name="home_all_apps_hidden_title">Alla appar är dolda</string>
     <string name="home_all_apps_hidden_subtitle">Du har dolt alla appar från startskärmen</string>
     <string name="home_no_apps_filter_title">Inga appar matchar det här filtret</string>
@@ -662,6 +665,7 @@ För bästa resultat rekommenderar den här appen att du modifierar en &lt;b&gt;
     <string name="patcher_logs_lost">Loggutdata sparas inte när appen startas om</string>
     <string name="patcher_long_step_warning">Det här steget kan ta en stund. Vänta …</string>
     <string name="patcher_installing_subtitle">Nästan redo att rocka loss! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Väntar på systemets installerare</string>
     <string name="patcher_success_title">Allt är klart! 🎉</string>
     <string name="patcher_success_subtitle">Appen är modifierad och installerad!</string>
     <string name="patcher_mounted_subtitle">Appen är modifierad och monterad!</string>
@@ -669,6 +673,9 @@ För bästa resultat rekommenderar den här appen att du modifierar en &lt;b&gt;
     <string name="patcher_failed_title">Hoppsan! Något gick fel</string>
     <string name="patcher_failed_dialog_title">Modifieringen misslyckades</string>
     <string name="patcher_error_details">Feluppgifter</string>
+    <string name="patcher_report_title">Modifieringsrapport</string>
+    <string name="patcher_report_warnings">Varningar</string>
+    <string name="patcher_report_no_warnings">Inga varningar</string>
     <string name="patcher_change_patches">Ändra tillägg</string>
     <string name="patcher_unknown_error">Okänt fel uppstod</string>
     <string name="patcher_split_step_extracting">Extraherar delade APK-filer</string>
@@ -773,7 +780,6 @@ Om du avinstallerar raderas alla appdata permanent"</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Tillämpar tillägg</string>
     <string name="failed_to_execute_patch">Det gick inte att tillämpa %s</string>
-    <string name="patched_app_save_failed_toast">Det gick inte att spara den modifierade appen</string>
     <string name="plugin_activity_dialog_body">Användarinteraktion krävs för att fortsätta med den här insticksmodulen</string>
     <string name="patcher_process_killed_message">Systemet stoppade modifieringsverktyget innan det var klart, oftast för att frigöra minne. Stäng andra appar och försök igen</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1003,23 +1009,27 @@ Tillägg påverkas inte: aktivera förhandsversioner av tillägg för varje käl
     <string name="settings_advanced_expert_mode_dialog_message">Expertläget ger mer kontroll över hur tilläggen tillämpas, men om du felaktigt konfigurerar inställningarna i expertläget kan det leda till att appen inte fungerar</string>
     <string name="settings_advanced_strip_unused_libs">Optimera för enhetsarkitektur</string>
     <string name="settings_advanced_strip_unused_libs_description">Tar bort oanvända nativa bibliotek och APK-splits från patchade appar och sparade original</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Åtkomsttoken</string>
     <string name="settings_advanced_github_pat_summary">Låser upp möjligheten att använda pull-begäranden som källor och privata lagringsplatser</string>
     <string name="settings_advanced_github_pat_description">För pull-begäranden som källor, privata lagringsplatser och en högre frekvensgräns för GitHub</string>
+    <string name="settings_advanced_gitlab_pat_description">För källor i privata GitLab-arkiv</string>
     <string name="settings_advanced_github_pat_configured">Token konfigurerades</string>
-    <string name="settings_advanced_github_pat_create">Skapa en token på GitHub</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">Öppnar GitHub med omfattningen %s redan valt</string>
-    <string name="settings_advanced_github_pat_checking">Kontrollerar med GitHub …</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">Inloggad på GitHub som %s</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub har nekat denna token. Den kan ha gått ut eller återkallats</string>
-    <string name="settings_advanced_github_pat_unreachable">Det gick inte att nå GitHub för att kontrollera denna token</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">Skapa en token på %s</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">Öppnar %1$s med omfattningen %2$s redan vald</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">Kontrollerar med %s…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">Inloggad på %1$s som %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s har nekat denna token. Den kan ha gått ut eller återkallats</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">Kunde inte nå %s för att kontrollera denna token</string>
     <string name="settings_advanced_github_pat_export_include_label">Inkludera i inställningsexport</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Lägger till denna PAT i exporterade Morphe-inställningar</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">Dela inte din PAT. Om du inkluderar den i en inställningsexport ska du hålla filen privat eftersom den innehåller din token</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Lägger till dina tokens i exporterade Morphe-inställningar</string>
+    <string name="settings_advanced_access_token_export_warning">Dela inte dina tokens. Om du inkluderar dem i en inställningsexport ska du hålla filen privat eftersom den innehåller dem</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Tilläggsalternativ</string>
     <string name="settings_advanced_patch_options_restart_message">Om du ändrar tilläggsalternativen måste du modifiera appen igen för att ändringarna ska träda i kraft</string>
@@ -1101,7 +1111,7 @@ Bildernas mått ska vara följande:
     <string name="settings_installation">Installation</string>
     <string name="installer_title">Välj installerare</string>
     <string name="installer_internal_description">Använder Androids paketinstallerare</string>
-    <string name="installer_play_store_description">Använder systemets installerare och anger Google Play Butik som installationskälla</string>
+    <string name="installer_play_store_description">Använder systemets installerare och ber den att ange Google Play Butik som installationskälla</string>
     <string name="installer_root_description">Installeras tyst med root</string>
     <string name="installer_root_play_store_description">Installerar tyst med rotbehörigheter och anger Google Play Butik som installationskälla</string>
     <string name="installer_shizuku_description">Installerar tyst med Shizuku eller Sui</string>
@@ -1127,6 +1137,7 @@ Bildernas mått ska vara följande:
     <string name="installer_hint_conflict_permissions_unremovable">Dessa appar delar behörigheter med den här appen och är signerade på olika sätt: %s. Vissa kan inte avinstalleras härifrån, så patcha den här appen under ett eget paketnamn</string>
     <string name="installer_confirm_notification_title">Bekräfta installationen</string>
     <string name="installer_confirm_notification_text">Tryck för att slutföra installationen av den modifierade appen</string>
+    <string name="installer_reopen">Öppna installerare</string>
     <string name="installer_external_launched">Öppnar %s …</string>
     <string name="installer_external_timeout">%s bekräftade inte installationen. Kontrollera den andra appen och försök igen</string>
     <string name="installer_external_success">%s meddelade om en lyckad installation</string>
@@ -1407,6 +1418,10 @@ Information: %2$s"</string>
     <string name="contributors_all_time">Hela tiden</string>
     <string name="contributors_6_months">6 månader</string>
     <string name="contributors_3_months">3 månader</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">GitHub-profil</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Sök efter deras commits på GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Supportrar</string>
     <string name="supporters_description">Backers på Open Collective</string>
@@ -1619,9 +1634,7 @@ Information: %2$s"</string>
     <string name="update_download_missing">Den nedladdade uppdateringen är inte längre tillgänglig. Ladda ned den igen</string>
     <string name="failed_to_check_updates">Det gick inte att söka efter uppdateringar: %s</string>
     <string name="failed_to_download_update">Det gick inte att ladda ned uppdateringen: %s</string>
-    <string name="download_confirmation_metered">"Du använder för närvarande en anslutning med datapriser, och dataavgifter från din internetleverantör kan tillkomma.
-
-Vill du fortsätta ändå?"</string>
+    <string name="download_confirmation_metered">Du använder för närvarande en anslutning med datapriser, och dataavgifter från din internetleverantör kan tillkomma</string>
     <string name="download_update_confirmation">Ladda ned uppdatering?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

@@ -10,7 +10,10 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -37,10 +40,12 @@ import app.morphe.manager.R
 import app.morphe.manager.data.room.apps.installed.trackingKey
 import app.morphe.manager.domain.batch.*
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.usesPrerelease
+import app.morphe.manager.ui.model.AppChangelogRequest
 import app.morphe.manager.ui.screen.home.*
 import app.morphe.manager.ui.screen.patcher.ExpertPatchingInProgress
 import app.morphe.manager.ui.screen.patcher.PatcherErrorDialog
 import app.morphe.manager.ui.screen.patcher.PatcherErrorInfo
+import app.morphe.manager.ui.screen.patcher.PatchRunReportDialog
 import app.morphe.manager.ui.screen.patcher.PatchingBackgroundSpeedEffect
 import app.morphe.manager.ui.screen.patcher.PostPatchPromptDialogs
 import app.morphe.manager.ui.screen.patcher.SimplePatchingInProgress
@@ -48,8 +53,7 @@ import app.morphe.manager.ui.screen.patcher.rememberDisplayedPatchProgress
 import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
 import app.morphe.manager.ui.screen.settings.system.PrePatchInstallerDialog
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.ui.screen.sources.BundleChangelogHost
-import app.morphe.manager.ui.screen.sources.BundleChangelogRequest
+import app.morphe.manager.ui.screen.sources.AppChangelogHost
 import app.morphe.manager.ui.viewmodel.BatchPatcherViewModel
 import app.morphe.manager.ui.viewmodel.HomeApps
 import app.morphe.manager.ui.viewmodel.InstallQueueRequest
@@ -79,7 +83,6 @@ fun BatchPatcherScreen(
     onDeclineTour: () -> Unit = {},
     viewModel: BatchPatcherViewModel = koinViewModel(),
     installViewModel: InstallViewModel = koinViewModel(),
-    onAppStateChanged: (String) -> Unit = {},
     onBackgroundSpeedChange: (Float) -> Unit = {},
     onPatchingCompleted: () -> Unit = {},
     onOpenGames: (() -> Unit)? = null
@@ -114,37 +117,12 @@ fun BatchPatcherScreen(
     )
 
     val current = state
-    // Apps already on the device drop out, so "Install all" means what is left and a card
-    // that is done stops offering the button. One list drives both
-    // Keyed by item rather than by package: an app queued in several cloned copies produces one
-    // request per copy, and they all share the package name they were cloned from
-    val installRequestsByItem: Map<String, InstallQueueRequest> = remember(current?.items) {
-        current?.patchedItems.orEmpty().mapNotNull { item ->
-            if (item.installOutcome == BatchInstallOutcome.INSTALLED) return@mapNotNull null
-            val file = item.patchedBuild?.file ?: return@mapNotNull null
-            item.id to InstallQueueRequest(
-                file = file,
-                appName = item.appName,
-                originalPackageName = item.packageName,
-                builtForMount = item.useMount,
-                onPersistApp = { packageName, installType ->
-                    viewModel.persistInstalled(item, packageName, installType)
-                },
-                onInstalled = { installedPackage ->
-                    viewModel.markInstalled(item.id, installedPackage)
-                    onAppStateChanged(installedPackage)
-                },
-                onFailed = { message -> viewModel.markInstallFailed(item.id, message) }
-            )
-        }.toMap()
-    }
+    // One list drives both "Install all" and the button of each card
+    val installRequestsByItem = remember(current?.items) { viewModel.installRequests(current) }
     val installRequests: List<InstallQueueRequest> = installRequestsByItem.values.toList()
 
     val useExpertMode by viewModel.useExpertMode.getAsState()
     val autoDownloadApkHelpers by viewModel.autoDownloadApkHelpers.getAsState()
-
-    // The app last patched keeps its name and color on the progress once the queue moves past it
-    val shownPackageName = rememberLatest(current?.activeItem?.packageName)
 
     // The queue's end gets the same finish as a single run, once per queue and only for one the
     // user watched run out. Opening the summary of a queue that ended earlier stays quiet
@@ -397,7 +375,7 @@ fun BatchPatcherScreen(
                             allPatchesInfo = edit.allPatchesInfo,
                             options = edit.options,
                             totalSelectedCount = edit.totalSelectedCount,
-                            newPatches = edit.newPatches,
+                            changes = edit.changes,
                             lockStateOf = edit::lockState,
                             holdsUniversalPatches = edit::selectAllHoldsUniversal
                         ),
@@ -453,11 +431,11 @@ fun BatchPatcherScreen(
     val appChangelogs by homeApps.appChangelogs.collectAsStateWithLifecycle()
     // Keyed the way queued items are, which tells a clone apart from the app it was made from
     val updateChangelogs = remember(appChangelogs) {
-        appChangelogs.values.filter { it.update != null }.associateBy { it.app.trackingKey }
+        appChangelogs.values.filter { it.updates.isNotEmpty() }.associateBy { it.app.trackingKey }
     }
-    var changelogRequest by remember { mutableStateOf<BundleChangelogRequest?>(null) }
+    var changelogRequest by remember { mutableStateOf<AppChangelogRequest?>(null) }
     val changelogSources by viewModel.sources.collectAsStateWithLifecycle()
-    BundleChangelogHost(
+    AppChangelogHost(
         request = changelogRequest,
         sources = changelogSources,
         onDismissRequest = { changelogRequest = null }
@@ -482,8 +460,20 @@ fun BatchPatcherScreen(
         )
     }
 
+    // What the run of one app logged, which the summary still has once the queue moved past it
+    var reportItem by remember { mutableStateOf<BatchPatchItem?>(null) }
+    DialogHost(target = reportItem) { item ->
+        item.report?.let { report ->
+            PatchRunReportDialog(
+                title = item.appName,
+                packageName = item.packageName,
+                report = report,
+                onDismiss = { reportItem = null }
+            )
+        }
+    }
+
     val listState = rememberLazyListState()
-    val shownRun = current?.activeRun
 
     // Patching an app looks exactly like a single run, with a queue counter on top
     if (current != null && current.phase == BatchPhase.RUNNING) {
@@ -491,23 +481,42 @@ fun BatchPatcherScreen(
         // patcher fades in on its own to soften the switch
         val appear = remember { MutableTransitionState(false).apply { targetState = true } }
 
-        // The progress takes the app's color from here, as it does from a single run's screen
+        // The progress takes the app's color from here, as it does from a single run's screen. The
+        // next app's color eases in, though not on a device with no CPU time to spare for it
+        val shownPackageName = current.activeItem?.packageName
+        val appAccent = usableAppAccent(rememberAppColor(shownPackageName))
+        val shownAccent = appAccent?.let {
+            animateColorAsState(
+                targetValue = it,
+                animationSpec = if (isSlowPatchingDevice) snap() else tween(Defaults.ANIMATION_DURATION * 2),
+                label = "batch_run_accent"
+            ).value
+        }
+        val shownRun = current.activeRun
+        // What the queue is busy with once the run on screen is over, which its steps cannot say
+        val stepLabel = stringResource(R.string.batch_patch_preparing_next).takeIf { current.preparingNext }
+
         AnimatedVisibility(visibleState = appear, enter = Animations.fadeIn) {
-            ProvideAccent(rememberAppColor(shownPackageName)) {
-                Column(
+            CompositionLocalProvider(LocalAccent provides shownAccent) {
+                // The run changes from one app to the next while the screen stays as it is. Only
+                // the first app has it come in, over the wait for a run to show
+                AnimatedContent(
+                    targetState = shownRun == null,
                     modifier = Modifier
                         .fillMaxSize()
-                        .statusBarsPadding()
-                ) {
-                    if (shownRun == null) {
-                        BatchRunHeader(state = current)
+                        .statusBarsPadding(),
+                    transitionSpec = Animations.fadeCrossfade(),
+                    label = "batch_run"
+                ) { waiting ->
+                    if (waiting || shownRun == null) {
+                        Column(modifier = Modifier.fillMaxSize()) {
+                            BatchRunHeader(state = current)
 
-                        // Between apps: the previous run is over and the next has not started, so
-                        // there are no live steps to show
-                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            PulsingLogoWithCaption(
-                                caption = stringResource(R.string.batch_patch_preparing_next)
-                            )
+                            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                PulsingLogoWithCaption(
+                                    caption = stringResource(R.string.batch_patch_preparing_next)
+                                )
+                            }
                         }
                     } else {
                         // Paced as that of a single run is
@@ -527,6 +536,7 @@ fun BatchPatcherScreen(
                                 patchProgress = shownRun,
                                 packageName = shownPackageName,
                                 queueHeader = { BatchRunHeader(state = current) },
+                                stepLabel = stepLabel,
                                 onCancelClick = { showCancelDialog = true },
                                 onGamesClick = onOpenGames
                             )
@@ -538,6 +548,7 @@ fun BatchPatcherScreen(
                                 patchProgress = shownRun,
                                 showLongStepWarning = longStepWarning,
                                 queueHeader = { BatchRunHeader(state = current) },
+                                stepLabel = stepLabel,
                                 onCancelClick = { showCancelDialog = true },
                                 onGamesClick = onOpenGames
                             )
@@ -681,6 +692,23 @@ fun BatchPatcherScreen(
                     }
                 }
 
+                // Counted as patched all the same, so the apps whose patches warned are pointed at
+                if (current.phase == BatchPhase.FINISHED && current.warned > 0) {
+                    item(key = "warned") {
+                        Notice(
+                            text = pluralStringResource(
+                                R.plurals.batch_patch_warned_count,
+                                current.warned,
+                                current.warned.toString()
+                            ),
+                            icon = MaterialSymbols.Rounded.Info,
+                            tone = SemanticTone.Neutral,
+                            density = NoticeDensity.Compact,
+                            modifier = Modifier.animateItem()
+                        )
+                    }
+                }
+
                 // Says where the APKs still to install went, which is nowhere once the run is
                 // left when retention is off
                 if (current.phase == BatchPhase.FINISHED && installRequests.isNotEmpty()) {
@@ -726,6 +754,7 @@ fun BatchPatcherScreen(
                         onOpen = item.installedPackageName
                             ?.takeIf { item.installOutcome == BatchInstallOutcome.INSTALLED }
                             ?.let { { viewModel.openApp(it) } },
+                        onShowReport = item.report?.let { { reportItem = item } },
                         onShowError = { errorItem = item }
                     )
                 }
@@ -824,11 +853,8 @@ private fun BatchRunHeader(state: BatchRunState) {
             )
         }
 
-        // Between apps there is no active item, and dropping the line would shift everything below
-        val appName = rememberLatest(state.activeItem?.appName).orEmpty()
-
         CrossfadeText(
-            text = appName,
+            text = state.activeItem?.appName.orEmpty(),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface,
@@ -906,12 +932,14 @@ private fun BatchItemCard(
     onExport: (() -> Unit)? = null,
     onShare: (() -> Unit)? = null,
     onOpen: (() -> Unit)? = null,
+    onShowReport: (() -> Unit)? = null,
     onShowError: () -> Unit = {}
 ) {
     val excluded = item.state == BatchItemState.EXCLUDED
     val failed = !editable && item.state == BatchItemState.FAILED && !item.message.isNullOrBlank()
     val hasResultActions = !editable &&
-            (onInstall != null || onExport != null || onOpen != null || failed)
+            (onInstall != null || onExport != null || onOpen != null || onShowReport != null || failed)
+    val warningCount = item.warnings.size
 
     // Worn the way the home screen wears it, so the app reads as itself in the queue too. Looked
     // up by the app's own package, which a clone being rebuilt does not carry
@@ -973,6 +1001,20 @@ private fun BatchItemCard(
                             )
 
                             null -> BatchStateBadge(item.state)
+                        }
+
+                        // A patch that cannot do its work on this app warns and still succeeds,
+                        // so the app reads as done with part of what was picked missing from it
+                        if (warningCount > 0) {
+                            StatusBadge(
+                                text = pluralStringResource(
+                                    R.plurals.patcher_warning_count,
+                                    warningCount,
+                                    warningCount.toString()
+                                ),
+                                icon = MaterialSymbols.Rounded.Info,
+                                tone = SemanticTone.Neutral
+                            )
                         }
 
                         // The build is as old as the APK on hand, which the home card would go
@@ -1140,6 +1182,15 @@ private fun BatchItemCard(
                                 icon = MaterialSymbols.Rounded.Error,
                                 contentDescription = errorLabel,
                                 destructive = true
+                            )
+                        }
+
+                        if (onShowReport != null) {
+                            val reportLabel = stringResource(R.string.patcher_report_title)
+                            ActionPillButton(
+                                onClick = onShowReport,
+                                icon = MaterialSymbols.Rounded.Article.autoMirrored,
+                                contentDescription = reportLabel
                             )
                         }
 

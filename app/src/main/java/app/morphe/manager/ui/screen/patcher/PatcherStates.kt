@@ -104,17 +104,22 @@ private val PatchingFailedStatus = ResultStatus(
     subtitle = R.string.patcher_failed_title
 )
 
-/** Where the install of a patched app stands, as the result screen tells it. */
+/**
+ * Where the install of a patched app stands, as the result screen tells it.
+ *
+ * @param awaitingConfirmation See [awaitsHiddenConfirmation].
+ */
 private fun installStatus(
     installState: InstallState,
     installedPackageName: String?,
-    usingMountInstall: Boolean
+    usingMountInstall: Boolean,
+    awaitingConfirmation: Boolean
 ): ResultStatus = when {
     installState is InstallState.Installing -> ResultStatus(
         tone = SemanticTone.Neutral,
         icon = if (usingMountInstall) MaterialSymbols.Rounded.Link else MaterialSymbols.Rounded.Install_mobile,
         label = if (usingMountInstall) R.string.mounting_ellipsis else R.string.installing_ellipsis,
-        subtitle = R.string.patcher_installing_subtitle
+        subtitle = if (awaitingConfirmation) R.string.patcher_awaiting_installer_subtitle else R.string.patcher_installing_subtitle
     )
     installedPackageName != null || installState is InstallState.Installed -> ResultStatus(
         tone = SemanticTone.Success,
@@ -144,28 +149,6 @@ private fun installStatus(
         label = R.string.patched,
         // The install button says as much, so only mounting, which works differently, is explained
         subtitle = R.string.patcher_ready_to_mount_subtitle.takeIf { usingMountInstall }
-    )
-}
-
-/**
- * The way back to the result screen from the logs, told as that screen's own status and as briefly
- * as the bar allows, so a failure reads as one word whatever went wrong.
- */
-fun resultButton(
-    installState: InstallState,
-    installedPackageName: String?,
-    usingMountInstall: Boolean
-): ResultButton {
-    val status = installStatus(installState, installedPackageName, usingMountInstall)
-    return ResultButton(
-        label = if (status.failed) R.string.failed else status.label,
-        icon = status.icon,
-        tone = when (status.tone) {
-            SemanticTone.Neutral -> BottomActionTone.Neutral
-            SemanticTone.Error -> BottomActionTone.Destructive
-            else -> BottomActionTone.Accent
-        },
-        busy = installState is InstallState.Installing
     )
 }
 
@@ -223,7 +206,9 @@ class InstallResultActions(
     val onUninstall: (packageName: String) -> Unit,
     val onIgnoreSignatureMismatch: () -> Unit,
     val onOpen: () -> Unit,
-    val onShowInstallError: () -> Unit
+    val onShowInstallError: () -> Unit,
+    val onReopenInstaller: () -> Unit,
+    val onCancelInstall: () -> Unit
 )
 
 /**
@@ -231,6 +216,9 @@ class InstallResultActions(
  *
  * @param foreignFormFactor The device the patched APK is built for when it is not this one. Saving
  *   then leads the actions, as the APK is meant to be carried over, while installing stays offered.
+ * @param warningCount How many warnings the run logged, null for a run whose log is gone. A patch
+ *   that cannot do its work on this app warns and still succeeds, so the summary counts them on
+ *   the row that opens the log of the run through [onReportClick].
  */
 @Composable
 fun PatchingSuccess(
@@ -240,21 +228,25 @@ fun PatchingSuccess(
     usingMountInstall: Boolean,
     installActions: InstallResultActions,
     excludedPatches: List<String> = emptyList(),
+    warningCount: Int? = null,
+    onReportClick: () -> Unit = {},
     foreignFormFactor: FormFactor? = null,
-    isExpertMode: Boolean = false,
     onConfigureAppLinks: (() -> Unit)? = null,
     onHomeClick: () -> Unit,
-    onLogsClick: () -> Unit,
     onSaveClick: () -> Unit,
     onShareClick: () -> Unit,
     isSaving: Boolean,
     onGamesClick: (() -> Unit)? = null
 ) {
-    val status = installStatus(installState, installedPackageName, usingMountInstall)
+    // An install left waiting on a system dialog says so, and takes the bar until it is answered
+    val awaitingConfirmation = installState.awaitsHiddenConfirmation()
+    val status = installStatus(installState, installedPackageName, usingMountInstall, awaitingConfirmation)
 
     ResultScreen(
         status = status,
         summary = summary,
+        warningCount = warningCount,
+        onReportClick = onReportClick,
         notices = {
             val foreignMark = foreignFormFactor?.mark()
             ResultNotice(
@@ -306,11 +298,12 @@ fun PatchingSuccess(
         bottomBar = { horizontalPadding ->
             PatcherBottomActionBar(
                 horizontalPadding = horizontalPadding,
-                showCancelButton = false,
-                showLogsButton = isExpertMode,
-                onLogsClick = onLogsClick,
+                showCancelButton = awaitingConfirmation,
+                showHomeButton = !awaitingConfirmation,
+                onCancelClick = installActions.onCancelInstall,
                 onHomeClick = onHomeClick,
-                onGamesClick = onGamesClick
+                onGamesClick = onGamesClick.takeUnless { awaitingConfirmation },
+                onReopenInstallerClick = installActions.onReopenInstaller.takeIf { awaitingConfirmation }
             )
         }
     )
@@ -319,6 +312,9 @@ fun PatchingSuccess(
 /**
  * Patching failed screen. It names the failure where the success screen names the install, so a
  * run reads the same whichever way it ends.
+ *
+ * @param warningCount See [PatchingSuccess]. The error names what failed, while what led up to it
+ *   is in the log of the run.
  */
 @Composable
 fun PatchingFailed(
@@ -327,12 +323,16 @@ fun PatchingFailed(
     failedPatch: String?,
     onHomeClick: () -> Unit,
     onErrorClick: () -> Unit,
+    warningCount: Int? = null,
+    onReportClick: () -> Unit = {},
     onChangePatchesClick: (() -> Unit)? = null,
     onGamesClick: (() -> Unit)? = null
 ) {
     ResultScreen(
         status = PatchingFailedStatus,
         summary = summary,
+        warningCount = warningCount,
+        onReportClick = onReportClick,
         notices = {
             // The notice opens the whole error, so a long one is only cut short here. Shown even
             // without a message, as the error dialog still has the diagnostics to offer
@@ -379,6 +379,8 @@ fun PatchingFailed(
 private fun ResultScreen(
     status: ResultStatus,
     summary: PatchedAppSummary,
+    warningCount: Int?,
+    onReportClick: () -> Unit,
     notices: @Composable ColumnScope.() -> Unit,
     actions: (@Composable () -> Unit)?,
     bottomBar: @Composable ColumnScope.(horizontalPadding: Dp) -> Unit
@@ -395,7 +397,7 @@ private fun ResultScreen(
         windowSize = windowSize,
         header = { ResultHeader(status, summary, windowSize, condensed) },
         details = {
-            ResultSummary(summary.version, summary.patchCount, summary.sources)
+            ResultSummary(summary, warningCount, onReportClick)
             notices()
         },
         actions = actions,
@@ -680,11 +682,16 @@ private fun ResultIcon(status: ResultStatus, app: PatchedAppSummary, iconSize: D
     }
 }
 
-/** Version, patch count and sources of what was patched, one labeled row each. */
+/**
+ * Version, patch count and sources of what was patched, one labeled row each, closed by the row
+ * that opens the report of the run and counts its warnings.
+ *
+ * @param warningCount Null for a run whose log is gone, which has no report to open.
+ */
 @Composable
-private fun ResultSummary(version: String?, patchCount: Int, sources: List<PatchSourceRef>) {
+private fun ResultSummary(summary: PatchedAppSummary, warningCount: Int?, onReportClick: () -> Unit) {
     InfoPanel {
-        version?.let {
+        summary.version?.let {
             InfoRow(
                 icon = MaterialSymbols.Rounded.Update,
                 label = stringResource(R.string.version),
@@ -695,14 +702,27 @@ private fun ResultSummary(version: String?, patchCount: Int, sources: List<Patch
         InfoRow(
             icon = MaterialSymbols.Rounded.Done_all,
             label = stringResource(R.string.patches),
-            value = pluralStringResource(R.plurals.patch_count, patchCount, patchCount.toString())
+            value = pluralStringResource(R.plurals.patch_count, summary.patchCount, summary.patchCount.toString())
         )
-        if (sources.isNotEmpty()) {
+        if (summary.sources.isNotEmpty()) {
             SettingsDivider()
             InfoRow(
                 icon = MaterialSymbols.Rounded.Folder_code,
                 label = stringResource(R.string.patcher_field_source),
-                value = sources.joinToString(", ") { listOfNotNull(it.name, it.version).joinToString(" ") }
+                value = summary.sources.joinToString(", ") { listOfNotNull(it.name, it.version).joinToString(" ") }
+            )
+        }
+        warningCount?.let { count ->
+            SettingsDivider()
+            InfoRow(
+                icon = MaterialSymbols.Rounded.Article.autoMirrored,
+                label = stringResource(R.string.patcher_report_title),
+                value = if (count > 0) {
+                    pluralStringResource(R.plurals.patcher_warning_count, count, count.toString())
+                } else {
+                    stringResource(R.string.patcher_report_no_warnings)
+                },
+                onClick = onReportClick
             )
         }
     }

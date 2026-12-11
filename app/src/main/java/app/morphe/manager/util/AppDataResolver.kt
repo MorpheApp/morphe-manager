@@ -13,7 +13,6 @@ import android.graphics.drawable.Drawable
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.graphics.drawable.toDrawable
-import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.data.room.apps.original.OriginalApk
 import app.morphe.manager.domain.repository.InstalledAppRepository
@@ -89,7 +88,6 @@ class AppDataResolver(
     private val pm: PM,
     private val originalApkRepository: OriginalApkRepository,
     private val installedAppRepository: InstalledAppRepository,
-    private val filesystem: Filesystem,
     private val patchBundleRepository: PatchBundleRepository,
     scope: AppCoroutineScope
 ) {
@@ -331,8 +329,9 @@ class AppDataResolver(
         return try {
             val originalApk = records.original(packageName) ?: return null
             val file = File(originalApk.filePath).takeIf { it.exists() } ?: return null
+            val packageInfo = pm.getPackageInfo(file) ?: return null
 
-            readApkArchive(packageName, file, originalApk.version, AppDataSource.ORIGINAL_APK)
+            readApkArchive(packageName, packageInfo, originalApk.version, AppDataSource.ORIGINAL_APK)
         } catch (_: Exception) {
             null
         }
@@ -342,27 +341,21 @@ class AppDataResolver(
     private fun tryGetFromPatchedApk(packageName: String, records: ResolverRecords): ResolvedAppData? {
         return try {
             val installedApp = records.installed(packageName) ?: return null
+            val (_, packageInfo) = installedAppRepository.savedPatchedApk(installedApp) ?: return null
 
-            // Get saved APK file from filesystem - try both current and original package names
-            val savedFile = listOf(
-                filesystem.getPatchedAppFile(installedApp.currentPackageName, installedApp.version),
-                filesystem.getPatchedAppFile(installedApp.originalPackageName, installedApp.version)
-            ).distinct().firstOrNull { it.exists() } ?: return null
-
-            readApkArchive(packageName, savedFile, installedApp.version, AppDataSource.PATCHED_APK)
+            readApkArchive(packageName, packageInfo, installedApp.version, AppDataSource.PATCHED_APK)
         } catch (_: Exception) {
             null
         }
     }
 
-    /** Reads an APK on disk as an app data source, or null when it cannot be parsed. */
+    /** Describes an APK on disk, already parsed into [packageInfo], as an app data source. */
     private fun readApkArchive(
         packageName: String,
-        file: File,
+        packageInfo: PackageInfo,
         version: String?,
         source: AppDataSource
-    ): ResolvedAppData? {
-        val packageInfo = pm.getPackageInfo(file) ?: return null
+    ): ResolvedAppData {
         val appInfo = packageInfo.applicationInfo
 
         return ResolvedAppData(

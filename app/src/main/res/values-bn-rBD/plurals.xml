@@ -5,9 +5,18 @@
         <item quantity="one">%s জন ব্যবহারকারী</item>
         <item quantity="other">%s জন ব্যবহারকারী</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s কমিট</item>
+        <item quantity="other">+%s কমিট</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s টি প্যাচ</item>
         <item quantity="other">%s টি প্যাচ</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%sটি ইউনিভার্সাল প্যাচ</item>
+        <item quantity="other">%sটি ইউনিভার্সাল প্যাচ</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -89,6 +98,16 @@
         <item quantity="one">%s অ্যাপ প্যাচ করার জন্য প্রস্তুত</item>
         <item quantity="other">%s অ্যাপ প্যাচ করার জন্য প্রস্তুত</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s সতর্কবার্তা</item>
+        <item quantity="other">%s সতর্কবার্তা</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s টি অ্যাপ সতর্কবার্তাসহ প্যাচ করা হয়েছে</item>
+        <item quantity="other">%s টি অ্যাপ সতর্কবার্তাসহ প্যাচ করা হয়েছে</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">যতক্ষণ না এর একটি APK থাকে যা থেকে প্যাচ করা সম্ভব, ততক্ষণ %s অ্যাপটি বাদ দেওয়া হবে</item>
         <item quantity="other">যতক্ষণ না তাদের এমন APK থাকে যা থেকে প্যাচ করা সম্ভব, ততক্ষণ %s অ্যাপগুলি বাদ দেওয়া হবে</item>
@@ -117,10 +136,6 @@
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">আমদানি করা হয়েছে, তবে এই ডিভাইসে যোগ করা হয়নি এমন %s সোর্সের সিলেকশনগুলো বাদ দেওয়া হয়েছে</item>
         <item quantity="other">আমদানি করা হয়েছে, তবে এই ডিভাইসে যোগ করা হয়নি এমন %s সোর্সের সিলেকশনগুলো বাদ দেওয়া হয়েছে</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">সেভ করা নির্বাচনের থেকে %s টি পুরানো প্যাচ সরিয়ে দেওয়া হয়েছে</item>
-        <item quantity="other">সেভ করা নির্বাচনের থেকে %s টি পুরানো প্যাচ সরিয়ে দেওয়া হয়েছে</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s টি সোর্স ইনস্টল রয়েছে</item>

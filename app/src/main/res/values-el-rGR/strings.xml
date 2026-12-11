@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Όνομα (Ω–Α)</string>
     <string name="home_app_filter_all">Όλα</string>
     <string name="home_app_filter_not_patched">Μη τροποποιημένα</string>
+    <string name="home_app_filter_installed_not_patched">Εγκατεστημένες, μη τροποποιημένες</string>
     <string name="home_app_filter_clones">Κλώνοι</string>
     <string name="home_app_grouping_none">Καμία</string>
     <string name="home_app_sort_manual_hint">Πατήστε παρατεταμένα μια εφαρμογή και, στη συνέχεια, πατήστε το κουμπί αναδιάταξης</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Καμία διαθέσιμη εφαρμογή</string>
     <string name="home_no_apps_subtitle">Προσθέστε μια πηγή τροποποιήσεων ή ενεργοποιήστε μια υπάρχουσα στο %s</string>
     <string name="home_no_apps_search_subtitle">Καμία εφαρμογή δεν αντιστοιχεί στο «%s»</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Παραλειφθέν από τις πηγές σας</string>
     <string name="home_all_apps_hidden_title">Όλες οι εφαρμογές είναι κρυμμένες</string>
     <string name="home_all_apps_hidden_subtitle">Έχετε αποκρύψει όλες τις εφαρμογές από την αρχική οθόνη</string>
     <string name="home_no_apps_filter_title">Καμία εφαρμογή δεν αντιστοιχεί σε αυτό το φίλτρο</string>
@@ -662,6 +665,7 @@
     <string name="patcher_logs_lost">Η έξοδος καταγραφής δεν διατηρείται μετά την επανεκκίνηση της εφαρμογής</string>
     <string name="patcher_long_step_warning">Αυτό το βήμα μπορεί να διαρκέσει αρκετή ώρα. Περιμένετε…</string>
     <string name="patcher_installing_subtitle">Σχεδόν έτοιμο για δράση! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Αναμονή για το πρόγραμμα εγκατάστασης συστήματος</string>
     <string name="patcher_success_title">Ολοκληρώθηκε! 🎉</string>
     <string name="patcher_success_subtitle">Η εφαρμογή σας έχει τροποποιηθεί και εγκατασταθεί!</string>
     <string name="patcher_mounted_subtitle">Η εφαρμογή σας έχει τροποποιηθεί και προσαρτηθεί!</string>
@@ -669,6 +673,9 @@
     <string name="patcher_failed_title">Ωχ! Κάτι πήγε στραβά</string>
     <string name="patcher_failed_dialog_title">Η τροποποίηση απέτυχε</string>
     <string name="patcher_error_details">Λεπτομέρειες σφάλματος</string>
+    <string name="patcher_report_title">Αναφορά τροποποίησης</string>
+    <string name="patcher_report_warnings">Προειδοποιήσεις</string>
+    <string name="patcher_report_no_warnings">Καμία προειδοποίηση</string>
     <string name="patcher_change_patches">Αλλαγή τροποποιήσεων</string>
     <string name="patcher_unknown_error">Παρουσιάστηκε άγνωστο σφάλμα</string>
     <string name="patcher_split_step_extracting">Εξαγωγή διαχωρισμένων APK</string>
@@ -773,7 +780,6 @@
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Εφαρμογή τροποποιήσεων</string>
     <string name="failed_to_execute_patch">Αποτυχία εφαρμογής του %s</string>
-    <string name="patched_app_save_failed_toast">Αποτυχία αποθήκευσης της τροποποιημένης εφαρμογής</string>
     <string name="plugin_activity_dialog_body">Απαιτείται αλληλεπίδραση με τον χρήστη για να προχωρήσει η διαδικασία με αυτό το πρόσθετο</string>
     <string name="patcher_process_killed_message">Το σύστημα διέκοψε το πρόγραμμα τροποποίησης πριν τελειώσει, το οποίο γίνεται συνήθως για απελευθέρωση μνήμης. Κλείστε άλλες εφαρμογές και δοκιμάστε ξανά</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1003,23 +1009,27 @@
     <string name="settings_advanced_expert_mode_dialog_message">Η εξειδικευμένη λειτουργία δίνει περισσότερο έλεγχο όσον αφορά τον τρόπο εφαρμογής των τροποποιήσεων, αλλά τυχόν εσφαλμένες ρυθμίσεις στη λειτουργία αυτή μπορεί να οδηγήσουν σε μη λειτουργικές εφαρμογές</string>
     <string name="settings_advanced_strip_unused_libs">Βελτιστοποίηση για αρχιτεκτονική συσκευής</string>
     <string name="settings_advanced_strip_unused_libs_description">Αφαιρεί περιττές εγγενείς βιβλιοθήκες και APK split από τις τροποποιημένες εφαρμογές και τα αποθηκευμένα αρχικά αρχεία</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Tokens πρόσβασης</string>
     <string name="settings_advanced_github_pat_summary">Ξεκλειδώνει τις πηγές αιτημάτων ενσωμάτωσης και τα ιδιωτικά αποθετήρια</string>
     <string name="settings_advanced_github_pat_description">Για αιτήματα ενσωμάτωσης, ιδιωτικά αποθετήρια και μεγαλύτερο όριο ρυθμού για το GitHub</string>
+    <string name="settings_advanced_gitlab_pat_description">Για πηγές σε ιδιωτικά αποθετήρια GitLab</string>
     <string name="settings_advanced_github_pat_configured">Διαμορφωμένο διακριτικό</string>
-    <string name="settings_advanced_github_pat_create">Δημιουργήστε ένα διακριτικό στο GitHub</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">Ανοίγει το GitHub με την ενότητα «%s» ήδη επιλεγμένη</string>
-    <string name="settings_advanced_github_pat_checking">Διασταύρωση με το GitHub…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">Έχετε συνδεθεί στο GitHub ως %s</string>
-    <string name="settings_advanced_github_pat_rejected">Το GitHub απέρριψε αυτό το διακριτικό. Μπορεί να έχει λήξει ή ανακληθεί</string>
-    <string name="settings_advanced_github_pat_unreachable">Δεν ήταν δυνατή η επικοινωνία με το GitHub για τον έλεγχο αυτού του διακριτικού</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">Δημιουργήστε ένα token στο %s</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">Ανοίγει το %1$s με την ενότητα «%2$s» ήδη επιλεγμένη</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">Διασταύρωση με το %s…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">Έχετε συνδεθεί στο %1$s ως %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">Το %s απέρριψε αυτό το διακριτικό. Μπορεί να έχει λήξει ή ανακληθεί</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">Δεν ήταν δυνατή η επικοινωνία με το %s για τον έλεγχο αυτού του διακριτικού</string>
     <string name="settings_advanced_github_pat_export_include_label">Συμπερίληψη στις ρυθμίσεις εξαγωγής</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Προσθέτει αυτό το PAT στις εξαγόμενες ρυθμίσεις του Morphe</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">Δεν πρέπει να μοιράζεστε το PAT σας. Εάν το συμπεριλάβετε στις εξαγόμενες ρυθμίσεις, διατηρήστε το αρχείο ιδιωτικό διότι περιέχει το διακριτικό</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Προσθέτει τα διακριτικά σας στις εξαγόμενες ρυθμίσεις του Morphe</string>
+    <string name="settings_advanced_access_token_export_warning">Μην μοιράζεστε τα διακριτικά σας. Εάν τα συμπεριλάβετε σε μια εξαγωγή ρυθμίσεων, διατηρήστε το αρχείο ιδιωτικό διότι τα περιέχει</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Επιλογές τροποποιήσεων</string>
     <string name="settings_advanced_patch_options_restart_message">Εφόσον αλλάξετε τις επιλογές τροποποίησης, απαιτείται εκ νέου τροποποίηση της εφαρμογής για να τεθούν σε ισχύ</string>
@@ -1101,7 +1111,7 @@ morphe_header_custom_dark.png
     <string name="settings_installation">Εγκατάσταση</string>
     <string name="installer_title">Επιλέξτε εγκαταστάτη</string>
     <string name="installer_internal_description">Χρησιμοποιεί το πρόγραμμα εγκατάστασης πακέτων του Android</string>
-    <string name="installer_play_store_description">Χρησιμοποιεί το πρόγραμμα εγκατάστασης του συστήματος και ορίζει το Google Play Store ως πηγή εγκατάστασης</string>
+    <string name="installer_play_store_description">Χρησιμοποιεί το πρόγραμμα εγκατάστασης του συστήματος και του ζητά να ορίσει το Google Play Store ως πηγή εγκατάστασης</string>
     <string name="installer_root_description">Κάνει σιωπηλή εγκατάσταση με πρόσβαση root</string>
     <string name="installer_root_play_store_description">Εγκαθιστά αθόρυβα με δικαιώματα root και ορίζει το Google Play Store ως πηγή εγκατάστασης</string>
     <string name="installer_shizuku_description">Κάνει σιωπηλή εγκατάσταση μέσω του Shizuku ή του Sui</string>
@@ -1127,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">Αυτές οι εφαρμογές μοιράζονται δικαιώματα με αυτήν την εφαρμογή και έχουν διαφορετική υπογραφή: %s. Ορισμένες δεν μπορούν να απεγκατασταθούν από εδώ, επομένως εφαρμόστε το patch σε αυτήν την εφαρμογή υπό ένα δικό της όνομα πακέτου</string>
     <string name="installer_confirm_notification_title">Επιβεβαιώστε την εγκατάσταση</string>
     <string name="installer_confirm_notification_text">Πατήστε για να ολοκληρώσετε την εγκατάσταση της τροποποιημένης εφαρμογής</string>
+    <string name="installer_reopen">Άνοιγμα προγράμματος εγκατάστασης</string>
     <string name="installer_external_launched">Άνοιγμα του %s…</string>
     <string name="installer_external_timeout">Το %s δεν επιβεβαίωσε την εγκατάσταση. Ελέγξτε την άλλη εφαρμογή και δοκιμάστε ξανά</string>
     <string name="installer_external_success">Το %s ανέφερε μια επιτυχή εγκατάσταση</string>
@@ -1407,6 +1418,10 @@ morphe_header_custom_dark.png
     <string name="contributors_all_time">Όλος ο χρόνος</string>
     <string name="contributors_6_months">6 μήνες</string>
     <string name="contributors_3_months">3 μήνες</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">Προφίλ GitHub</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Αναζήτηση των commits τους στο GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Υποστηρικτές</string>
     <string name="supporters_description">Χρηματοδότες στο Open Collective</string>
@@ -1619,9 +1634,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">Η ληφθείσα ενημέρωση δεν είναι πλέον διαθέσιμη. Κατεβάστε την ξανά</string>
     <string name="failed_to_check_updates">Ο έλεγχος για ενημερώσεις απέτυχε: %s</string>
     <string name="failed_to_download_update">Η λήψη ενημέρωσης απέτυχε: %s</string>
-    <string name="download_confirmation_metered">"Είστε συνδεδεμένοι σε σύνδεση με ογκοχρέωση και ενδέχεται να ισχύουν χρεώσεις δεδομένων από τον πάροχο υπηρεσιών σας.
-
-Θέλετε ακόμα να συνεχίσετε;"</string>
+    <string name="download_confirmation_metered">Είστε συνδεδεμένοι σε σύνδεση με ογκοχρέωση και ενδέχεται να ισχύουν χρεώσεις δεδομένων από τον πάροχο υπηρεσιών σας</string>
     <string name="download_update_confirmation">Λήψη ενημέρωσης;</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

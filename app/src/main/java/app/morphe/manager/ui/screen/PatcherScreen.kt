@@ -24,10 +24,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
-import app.morphe.manager.domain.links.AppLinksManager
-import app.morphe.manager.domain.links.AppLinksStatus
 import app.morphe.manager.domain.manager.PreferencesManager
-import app.morphe.manager.patcher.patch.installerTypeFor
 import app.morphe.manager.ui.screen.home.AppLinksDialog
 import app.morphe.manager.ui.screen.patcher.*
 import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
@@ -38,7 +35,6 @@ import app.morphe.manager.util.APK_MIMETYPE
 import app.morphe.manager.util.EventEffect
 import app.morphe.manager.util.rememberDocumentSaver
 import app.morphe.manager.util.shareApks
-import app.morphe.patcher.patch.FormFactor
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
@@ -182,8 +178,7 @@ private fun PatcherScreenContent(
     val targetInstalledPackage = installedPackageName ?: patcherViewModel.packageName
 
     // Re-signing drops the verified web links of the original publisher, worth a word once installed
-    val appLinksManager: AppLinksManager = koinInject()
-    var appLinksStatus by remember { mutableStateOf<AppLinksStatus?>(null) }
+    val appLinksStatus = patcherViewModel.appLinksStatus
     var showAppLinksDialog by remember { mutableStateOf(false) }
     val ignoredAppLinksPackages by prefs.ignoredAppLinksPackages.getAsState()
     val linksOpenInBrowser = appLinksStatus?.opensInBrowser == true &&
@@ -192,21 +187,13 @@ private fun PatcherScreenContent(
     val showInstalledSourceConflictDialog = remember { mutableStateOf(false) }
 
     // Named on the success screen so the finished app says what the install method left out
-    var excludedPatches by remember { mutableStateOf(emptyList<String>()) }
-    LaunchedEffect(usingMountInstall) {
-        excludedPatches = patcherViewModel.unavailablePatchNames(installerTypeFor(usingMountInstall))
-    }
-
-    // Read once the patched APK is there, see PatcherViewModel.foreignFormFactor
-    var foreignFormFactor by remember { mutableStateOf<FormFactor?>(null) }
-    LaunchedEffect(patcherSucceeded) {
-        if (patcherSucceeded == true) foreignFormFactor = patcherViewModel.foreignFormFactor()
-    }
+    val excludedPatches by patcherViewModel.excludedPatches.collectAsStateWithLifecycle()
+    val foreignFormFactor by patcherViewModel.foreignFormFactor.collectAsStateWithLifecycle()
 
     LaunchedEffect(installState, targetInstalledPackage) {
         if (installState is InstallViewModel.InstallState.Installed) {
             patcherViewModel.postPatchPrompts.trigger()
-            appLinksStatus = appLinksManager.getStatus(targetInstalledPackage)
+            patcherViewModel.refreshAppLinks(targetInstalledPackage)
         }
         if (installState is InstallViewModel.InstallState.Conflict && autoHandleConflict) {
             showInstalledSourceConflictDialog.value = true
@@ -220,7 +207,7 @@ private fun PatcherScreenContent(
             accentColor = LocalAccent.current,
             packageName = targetInstalledPackage,
             status = shownAppLinksStatus,
-            onRefresh = { appLinksStatus = appLinksManager.getStatus(targetInstalledPackage) },
+            onRefresh = { patcherViewModel.refreshAppLinks(targetInstalledPackage) },
             onDismiss = { showAppLinksDialog = false }
         )
     }
@@ -280,6 +267,20 @@ private fun PatcherScreenContent(
             onConfirm = patcherViewModel::allowInteraction,
             onDismiss = patcherViewModel::rejectInteraction
         )
+    }
+
+    // What the run logged, opened from the result that says how it went
+    val runReport = patcherViewModel.runReport
+    var showReport by rememberSaveable { mutableStateOf(false) }
+    DialogHost(visible = showReport && runReport != null) {
+        runReport?.let { report ->
+            PatchRunReportDialog(
+                title = stringResource(R.string.patcher_report_title),
+                packageName = patcherViewModel.packageName,
+                report = report,
+                onDismiss = { showReport = false }
+            )
+        }
     }
 
     // Cancel patching confirmation dialog
@@ -379,10 +380,7 @@ private fun PatcherScreenContent(
 
     if (installPromptsShown) InstallerFlowDialogs(installViewModel)
 
-    // Named on the success screen, read once since the run's selection no longer changes
-    val patchSources by produceState(emptyList(), patcherViewModel) {
-        value = patcherViewModel.collectSelectedBundleMetadata()
-    }
+    val patchSources by patcherViewModel.patchSources.collectAsStateWithLifecycle()
     val patchedAppSummary = PatchedAppSummary(
         // The build as it stands until it is installed, then the app it became
         packageName = targetInstalledPackage,
@@ -435,8 +433,6 @@ private fun PatcherScreenContent(
                             packageName = patcherViewModel.packageName,
                             patcherSucceeded = patcherSucceeded,
                             onCancelClick = { showCancelDialog = true },
-                            resultButton = resultButton(shownInstallState, installedPackageName, usingMountInstall),
-                            onResultClick = { patcherViewModel.showSuccess() },
                             onGamesClick = onOpenGames
                         )
                     } else {
@@ -470,13 +466,15 @@ private fun PatcherScreenContent(
                                     if (errorInfo == null) errorInfo = patcherViewModel.buildErrorInfo()
                                     shownFailure = PatcherFailure.INSTALL
                                 }
-                            }
+                            },
+                            onReopenInstaller = installViewModel::reopenInstaller,
+                            onCancelInstall = installViewModel::cancelAwaitingInstall
                         ),
                         excludedPatches = excludedPatches,
+                        warningCount = runReport?.warnings?.size,
+                        onReportClick = { showReport = true },
                         foreignFormFactor = foreignFormFactor,
-                        isExpertMode = useExpertMode,
                         onConfigureAppLinks = { showAppLinksDialog = true }.takeIf { linksOpenInBrowser },
-                        onLogsClick = patcherViewModel::hideSuccessScreen,
                         onHomeClick = onBackClick,
                         onSaveClick = {
                             if (!isSaving) {
@@ -502,6 +500,8 @@ private fun PatcherScreenContent(
                         failedPatch = patcherViewModel.patchRun.failedPatch,
                         onHomeClick = onBackClick,
                         onErrorClick = { shownFailure = PatcherFailure.PATCHING },
+                        warningCount = runReport?.warnings?.size,
+                        onReportClick = { showReport = true },
                         // Simple mode keeps no selection of its own to return to
                         onChangePatchesClick = onChangePatches.takeIf { useExpertMode },
                         onGamesClick = onOpenGames

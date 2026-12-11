@@ -103,13 +103,7 @@ class ShizukuInstaller(private val app: Application) {
         var completed = false
 
         try {
-            sourceFile.inputStream().use { input ->
-                session.openWrite(BASE_APK_NAME, 0, sourceFile.length()).use { output ->
-                    input.copyTo(output)
-                    session.fsync(output)
-                }
-            }
-            dexMetadataOf(sourceFile)?.let(session::writeDexMetadata)
+            session.writeApk(sourceFile)
 
             val operation = PendingOperation()
             session.commit(operation.intentSender)
@@ -208,7 +202,6 @@ class ShizukuInstaller(private val app: Application) {
     class InstallerOperationException(val status: Int, override val message: String?) : Exception(message)
 
     companion object {
-        private const val BASE_APK_NAME = "base.apk"
         private val INSTALL_RESULT_TIMEOUT = 5.minutes
         private val UNINSTALL_RESULT_TIMEOUT = 30.seconds
     }

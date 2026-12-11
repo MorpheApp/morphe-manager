@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">नाम (Z–A)</string>
     <string name="home_app_filter_all">सभी</string>
     <string name="home_app_filter_not_patched">पैच नहीं किया गया</string>
+    <string name="home_app_filter_installed_not_patched">इंस्टॉल किया गया, पैच नहीं किया गया</string>
     <string name="home_app_filter_clones">क्लोन</string>
     <string name="home_app_grouping_none">कोई नहीं</string>
     <string name="home_app_sort_manual_hint">किसी ऐप को देर तक दबाकर रखें, फिर रीऑर्डर बटन पर टैप करें</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">कोई ऐप्स उपलब्ध नहीं हैं</string>
     <string name="home_no_apps_subtitle">पैच स्रोत जोड़ें या %s में मौजूदा स्रोत सक्षम करें</string>
     <string name="home_no_apps_search_subtitle">\"%s\" से मेल खाने वाला कोई ऐप नहीं है</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">आपके स्रोतों से बाहर रखा गया</string>
     <string name="home_all_apps_hidden_title">सभी ऐप्स छिपे हुए हैं</string>
     <string name="home_all_apps_hidden_subtitle">आपने होम स्क्रीन से सभी ऐप्स छिपा दिए हैं</string>
     <string name="home_no_apps_filter_title">इस फ़िल्टर से कोई ऐप मेल नहीं खाता</string>
@@ -662,6 +665,7 @@
     <string name="patcher_logs_lost">ऐप रीस्टार्ट होने पर लॉग आउटपुट सहेजा नहीं जाता है</string>
     <string name="patcher_long_step_warning">यह चरण कुछ समय ले सकता है। कृपया प्रतीक्षा करें…</string>
     <string name="patcher_installing_subtitle">लगभग तैयार! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">सिस्टम इन्स्टॉलर का इंतज़ार किया जा रहा है</string>
     <string name="patcher_success_title">हो गया! 🎉</string>
     <string name="patcher_success_subtitle">आपका ऐप पैच और इंस्टॉल हो गया है!</string>
     <string name="patcher_mounted_subtitle">आपका ऐप पैच और माउंट हो गया है!</string>
@@ -669,6 +673,9 @@
     <string name="patcher_failed_title">उफ़! कुछ गलत हो गया</string>
     <string name="patcher_failed_dialog_title">पैचिंग विफल रही</string>
     <string name="patcher_error_details">गड़बड़ी का विवरण</string>
+    <string name="patcher_report_title">पैचिंग रिपोर्ट</string>
+    <string name="patcher_report_warnings">चेतावनी</string>
+    <string name="patcher_report_no_warnings">कोई चेतावनी नहीं</string>
     <string name="patcher_change_patches">पैच बदलें</string>
     <string name="patcher_unknown_error">अज्ञात त्रुटि हुई</string>
     <string name="patcher_split_step_extracting">स्प्लिट APK निकाल रहे हैं</string>
@@ -773,7 +780,6 @@
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">पैच लागू करना</string>
     <string name="failed_to_execute_patch">%s लागू करने में विफल</string>
-    <string name="patched_app_save_failed_toast">पैच किया गया ऐप सहेजने में विफल</string>
     <string name="plugin_activity_dialog_body">इस प्लगइन के लिए आगे बढ़ने के लिए उपयोगकर्ता इंटरैक्शन आवश्यक है।</string>
     <string name="patcher_process_killed_message">सिस्टम ने पैचर को पूरा होने से पहले ही बंद कर दिया, आमतौर पर मेमोरी खाली करने के लिए। अन्य ऐप्स बंद करें और फिर से प्रयास करें</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1003,23 +1009,27 @@
     <string name="settings_advanced_expert_mode_dialog_message">एक्सपर्ट मोड पैच लागू होने के तरीके पर अधिक नियंत्रण देता है, लेकिन एक्सपर्ट मोड में सेटिंग्स गलत करने से ऐप काम नहीं कर सकता</string>
     <string name="settings_advanced_strip_unused_libs">डिवाइस आर्किटेक्चर के लिए अनुकूलित करें</string>
     <string name="settings_advanced_strip_unused_libs_description">पैच किए गए ऐप्स और सहेजे गए मूल ऐप्स से अप्रयुक्त नेटिव लाइब्रेरी और APK स्प्लिट्स को हटाता है</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">एक्सेस टोकन</string>
     <string name="settings_advanced_github_pat_summary">पुल अनुरोध स्रोतों और निजी रिपाजिटरीज़ को अनलॉक करता है</string>
     <string name="settings_advanced_github_pat_description">पुल अनुरोध स्रोतों, निजी रिपाजिटरीज़ और उच्च GitHub दर सीमा के लिए</string>
+    <string name="settings_advanced_gitlab_pat_description">निजी GitLab रिपॉजिटरी में स्रोतों के लिए</string>
     <string name="settings_advanced_github_pat_configured">टोकन विन्यासित</string>
-    <string name="settings_advanced_github_pat_create">GitHub पर टोकन बनाएँ</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">GitHub खोलता है जहां %s स्कोप पहले से ही चुना गया है</string>
-    <string name="settings_advanced_github_pat_checking">GitHub के साथ जांच रहे हैं…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">%s के रूप में GitHub पर साइन इन किया गया है</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub ने इस टोकन को अस्वीकार कर दिया। यह समाप्त या रद्द हो सकता है</string>
-    <string name="settings_advanced_github_pat_unreachable">इस टोकन की जांच करने के लिए GitHub तक पहुंच नहीं पाई</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">%s पर टोकन बनाएँ</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">%1$s को खोलता है जिसमें %2$s स्कोप पहले से चुना गया है</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">%s के साथ जाँच की जा रही है…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">%1$s में %2$s के रूप में साइन इन किया गया</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s ने इस टोकन को अस्वीकार कर दिया। यह समाप्त हो गया होगा या इसे रद्द कर दिया गया होगा</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">इस टोकन की जाँच करने के लिए %s से संपर्क नहीं किया जा सका</string>
     <string name="settings_advanced_github_pat_export_include_label">सेटिंग्स एक्सपोर्ट में शामिल करें</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">निर्यातित Morphe सेटिंग्स में यह PAT जोड़ता है</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">अपना PAT साझा न करें। यदि आप इसे सेटिंग्स निर्यात में शामिल करते हैं, तो उस फ़ाइल को निजी रखें क्योंकि इसमें टोकन है</string>
+    <string name="settings_advanced_access_token_export_include_supporting">आपके टोकन को निर्यातित Morphe सेटिंग्स में जोड़ता है</string>
+    <string name="settings_advanced_access_token_export_warning">अपने टोकन साझा न करें। यदि आप उन्हें सेटिंग्स निर्यात में शामिल करते हैं, तो उस फ़ाइल को निजी रखें क्योंकि इसमें वे शामिल हैं</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">पैच ऑप्शंस</string>
     <string name="settings_advanced_patch_options_restart_message">पैच ऑप्शंस को बदलने के लिए फिर से पैच करना आवश्यक होगा</string>
@@ -1101,7 +1111,7 @@ morphe_header_custom_dark.png
     <string name="settings_installation">इंस्टॉलेशन</string>
     <string name="installer_title">इंस्टॉलर चुनें</string>
     <string name="installer_internal_description">एंड्रॉइड पैकेज इंस्टॉलर का उपयोग करें।</string>
-    <string name="installer_play_store_description">सिस्टम इंस्टॉलर का उपयोग करता है और Google Play Store को इंस्टॉल स्रोत के रूप में सेट करता है</string>
+    <string name="installer_play_store_description">सिस्टम इंस्टॉलर का उपयोग करता है और उससे Google Play Store को इंस्टाल स्रोत के रूप में सेट करने के लिए कहता है</string>
     <string name="installer_root_description">रूट के साथ चुपचाप इंस्टॉल करता है</string>
     <string name="installer_root_play_store_description">रूट के साथ चुपचाप इंस्टॉल करता है और Google Play Store को इंस्टॉलेशन स्रोत के रूप में सेट करता है</string>
     <string name="installer_shizuku_description">Shizuku या Sui का उपयोग करके चुपचाप इंस्टॉल करता है।</string>
@@ -1127,6 +1137,7 @@ morphe_header_custom_dark.png
     <string name="installer_hint_conflict_permissions_unremovable">ये ऐप्स इस ऐप के साथ अनुमतियाँ साझा करते हैं और अलग तरह से हस्ताक्षरित हैं: %s। कुछ को यहाँ से अनइंस्टॉल नहीं किया जा सकता, इसलिए इस ऐप को इसके अपने पैकेज नाम के तहत पैच करें</string>
     <string name="installer_confirm_notification_title">इंस्टॉलेशन की पुष्टि करें</string>
     <string name="installer_confirm_notification_text">पैच किए गए ऐप की इंस्टॉलेशन पूरी करने के लिए टैप करें</string>
+    <string name="installer_reopen">इन्स्टॉलर खोलें</string>
     <string name="installer_external_launched">%s खोला जा रहा है</string>
     <string name="installer_external_timeout">%s ने स्थापना की पुष्टि नहीं की। दूसरे ऐप की जांच करें और फिर से प्रयास करें।</string>
     <string name="installer_external_success">%s ने सफल स्थापना की सूचना दी।</string>
@@ -1407,6 +1418,10 @@ morphe_header_custom_dark.png
     <string name="contributors_all_time">हर समय</string>
     <string name="contributors_6_months">6 महीने</string>
     <string name="contributors_3_months">3 महीने</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">GitHub प्रोफ़ाइल</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">GitHub पर उनके कमिट खोजें</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">समर्थक</string>
     <string name="supporters_description">Open Collective पर बैकर्स</string>
@@ -1619,9 +1634,7 @@ morphe_header_custom_dark.png
     <string name="update_download_missing">डाउनलोड किया गया अपडेट अब उपलब्ध नहीं है। इसे फिर से डाउनलोड करें</string>
     <string name="failed_to_check_updates">अपडेट के लिए जाँच करने में विफल: %s</string>
     <string name="failed_to_download_update">अपडेट डाउनलोड करने में विफल: %s</string>
-    <string name="download_confirmation_metered">"आप मापित कनेक्शन पर हैं, और आपके सेवा प्रदाता से डेटा चार्ज लागू हो सकते हैं.
-
-क्या आप अभी भी आगे बढ़ना चाहते हैं?"</string>
+    <string name="download_confirmation_metered">आप अभी एक मापित कनेक्शन पर हैं, और आपके सेवा प्रदाता से डेटा शुल्क लागू हो सकते हैं</string>
     <string name="download_update_confirmation">अपडेट डाउनलोड करें?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

@@ -60,7 +60,7 @@ sealed interface RunPlan {
      * @param allBundles Every source the app has patches in, those in [mutedSources] included,
      *   which the dialog can offer back.
      * @param leadingBundleUid The source the dialog opens on.
-     * @param removedCount Saved patches the sources no longer carry, which were left out.
+     * @param changes What the sources changed since the selection was saved, see [PatchChanges].
      */
     class Expert(
         val allBundles: List<PatchBundleInfo.Scoped>,
@@ -68,9 +68,8 @@ sealed interface RunPlan {
         val leadingBundleUid: Int?,
         val patches: PatchSelection,
         val options: Options,
-        val newPatches: Map<Int, Set<String>>,
-        val target: PatchTarget,
-        val removedCount: Int
+        val changes: PatchChanges,
+        val target: PatchTarget
     ) : RunPlan
 
     /** Simple mode found patches in several sources, and the user picks the one to patch from. */
@@ -207,8 +206,7 @@ class RunPlanner(
         fun expert(
             patches: PatchSelection,
             options: Options,
-            newPatches: Map<Int, Set<String>> = emptyMap(),
-            removedCount: Int = 0
+            changes: PatchChanges = PatchChanges()
         ) = RunPlan.Expert(
             allBundles = availableBundles,
             mutedSources = heldBackSources,
@@ -219,9 +217,8 @@ class RunPlanner(
                 ?.firstOrNull()?.uid,
             patches = target.applyTo(patches, allBundles),
             options = options,
-            newPatches = newPatches,
-            target = target,
-            removedCount = removedCount
+            changes = changes,
+            target = target
         )
 
         val picked = request.picked
@@ -256,8 +253,7 @@ class RunPlanner(
             return expert(
                 patches = heldBackSelections + patches,
                 options = options,
-                newPatches = saved?.newPatches.orEmpty(),
-                removedCount = saved?.removedCount ?: 0
+                changes = saved?.changes ?: PatchChanges()
             )
         }
 
@@ -265,10 +261,14 @@ class RunPlanner(
             // Hidden sources are read here too, for the same reason the expert branch reads
             // them: the dialog can offer one back, and it has to have something to offer.
             // Validated as the expert branch does, so patches the sources dropped are not offered
-            SimpleChoice.NothingByDefault -> expert(
-                savedConfiguration.validSelection(configurationKey, availableBundles),
-                savedConfiguration.options(configurationKey, availableBundles)
-            )
+            SimpleChoice.NothingByDefault -> {
+                val saved = savedConfiguration.savedSelection(configurationKey, availableBundles)
+                expert(
+                    saved?.patches.orEmpty(),
+                    savedConfiguration.options(configurationKey, availableBundles),
+                    saved?.changes ?: PatchChanges()
+                )
+            }
 
             is SimpleChoice.Choose -> RunPlan.ChooseSource(choice.candidates)
 

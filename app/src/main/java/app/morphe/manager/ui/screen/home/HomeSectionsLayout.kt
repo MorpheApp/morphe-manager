@@ -42,7 +42,9 @@ import app.morphe.manager.domain.manager.HomeAppCategoryState
 import app.morphe.manager.domain.manager.HomeAppCategoryViewMode
 import app.morphe.manager.domain.manager.HomeAppSortMode
 import app.morphe.manager.ui.model.HomeAppItem
+import app.morphe.manager.ui.model.LeftOutApp
 import app.morphe.manager.ui.screen.shared.*
+import app.morphe.manager.ui.screen.sources.appMatchesQuery
 import app.morphe.manager.ui.viewmodel.HomeAppSourceGroup
 import app.morphe.manager.util.KnownApps
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -59,6 +61,8 @@ internal fun HomeCategoryGroup.selectionKey(): String =
 data class HomeAppListUi(
     val visible: List<HomeAppItem>,
     val hidden: List<HomeAppItem>,
+    /** Apps of the enabled sources that none of them brings here, which only a search shows. */
+    val leftOut: List<LeftOutApp> = emptyList(),
     val installedAppsLoading: Boolean,
     val showGestureHint: Boolean,
     val sortMode: HomeAppSortMode,
@@ -84,6 +88,8 @@ class HomeAppActions(
     val onReinstallMultiple: (List<HomeAppItem>) -> Unit,
     val onPatchMultiple: (List<HomeAppItem>) -> Unit,
     val onUnhideApp: (String) -> Unit,
+    /** Brings an app the sources left out to the home screen, from a search that found it. */
+    val onBringLeftOutApp: (LeftOutApp) -> Unit,
     val onShowPatches: (HomeAppItem) -> Unit,
     val onGestureHintShown: () -> Unit,
     val onSaveOrder: (List<String>) -> Unit,
@@ -116,6 +122,7 @@ class HomeChromeActions(
  * The apps page of the main screen: the list of apps under the page's header, opened by the
  * greeting, with the bars of a selection or a reorder docked over its lower edge.
  *
+ * @param wordmarkDecoration What the wordmark in the header wears, see [HomeHeader].
  * @param state The list's selection and reorder, held by the screen, whose navigation gives way to
  *   the docked bars.
  * @param bottomBarHeight Height of the navigation floating over the page, which the list ends clear of.
@@ -130,6 +137,7 @@ internal fun SectionsLayout(
     appActions: HomeAppActions,
     chromeActions: HomeChromeActions,
     greetingMessage: String?,
+    wordmarkDecoration: WordmarkDecoration?,
     state: HomeAppsSectionState,
     bottomBarHeight: Dp,
     alerts: HomeAlerts,
@@ -164,6 +172,7 @@ internal fun SectionsLayout(
                 sortOpen = state.isListOptionsOpen,
                 onSortClick = { state.isListOptionsOpen = !state.isListOptionsOpen },
                 onPatchFileClick = chromeActions.onOtherAppsClick,
+                wordmarkDecoration = wordmarkDecoration,
                 reorder = footerBar.content?.listReorder(),
                 tour = onboardingState
             )
@@ -291,22 +300,7 @@ internal fun MainAppsSection(
         }
     }
     // Sync selection and local order with current item list
-    LaunchedEffect(homeAppItems) {
-        val currentPackages = homeAppItems.mapTo(mutableSetOf()) { it.id }
-        selectedPackages.retain { it in currentPackages }
-        if (selectedPackages.isEmpty) state.isMultiSelectMode = false
-
-        if (!state.isReorderMode) {
-            state.localOrder = homeAppItems.map { it.id }
-        } else {
-            val pkgSet = homeAppItems.mapTo(mutableSetOf()) { it.id }
-            state.scopedSourceOrder = state.scopedSourceOrder?.filter { it in pkgSet }
-            val kept = state.localOrder.filter { it in pkgSet }
-            val keptSet = kept.toSet()
-            val added = pkgSet.filter { it !in keptSet }
-            state.localOrder = kept + added
-        }
-    }
+    LaunchedEffect(homeAppItems) { state.syncApps(homeAppItems.map { it.id }) }
 
     LaunchedEffect(apps.installedAppsLoading, homeAppItems.size, hiddenAppItems.size) {
         val hasItems = homeAppItems.isNotEmpty() || hiddenAppItems.isNotEmpty()
@@ -333,14 +327,13 @@ internal fun MainAppsSection(
     HomeAppsSectionDialogs(
         state = state,
         apps = apps,
-        appActions = appActions
+        appActions = appActions,
+        searchQuery = searchQuery
     )
 
+    // By the package a clone is installed as too, which is all that tells it from its app
     fun HomeAppItem.matchesSearch(): Boolean =
-        searchQuery.isBlank() ||
-                displayName.contains(searchQuery, ignoreCase = true) ||
-                packageName.contains(searchQuery, ignoreCase = true) ||
-                id.contains(searchQuery, ignoreCase = true)
+        appMatchesQuery(packageName, displayName, searchQuery) || id.contains(searchQuery, ignoreCase = true)
 
     // Filtered visible items based on selected status filter and search query
     val filteredItems = remember(homeAppItems, searchQuery, filterMode) {
@@ -355,6 +348,13 @@ internal fun MainAppsSection(
         else hiddenAppItems.filter { item ->
             filterMode.matches(item) && item.matchesSearch()
         }
+    }
+
+    // Apps the sources left out surface only while searching, and only with no status filter on,
+    // as none of its statuses is theirs
+    val filteredLeftOutApps = remember(apps.leftOut, searchQuery, filterMode) {
+        if (searchQuery.isBlank() || filterMode.isActive) emptyList()
+        else apps.leftOut.filter { appMatchesQuery(it.packageName, it.displayName, searchQuery) }
     }
 
     // Only the grouping on screen is built, since the query rebuilds it on every keystroke
@@ -393,10 +393,8 @@ internal fun MainAppsSection(
     }
     LaunchedEffect(apps.sourceGroups, state.isCategoryReorderMode, isSourceCategoryView) {
         if (state.isCategoryReorderMode && isSourceCategoryView) return@LaunchedEffect
-        val sourceUids = apps.sourceGroups.map { it.uid }
-        val kept = state.localSourceGroupOrder.filter { it in sourceUids }
-        val added = sourceUids.filter { it !in kept }
-        state.localSourceGroupOrder = kept + added
+        state.localSourceGroupOrder =
+            state.localSourceGroupOrder.reconciledWith(apps.sourceGroups.map { it.uid })
     }
     val displayedSourceCategoryGroups = remember(
         sourceCategoryGroups,
@@ -407,23 +405,13 @@ internal fun MainAppsSection(
         if (!state.isCategoryReorderMode || !isSourceCategoryView) {
             sourceCategoryGroups
         } else {
-            val byUid = sourceCategoryGroups.mapNotNull { group ->
-                group.sourceUid?.let { uid -> uid to group }
-            }.toMap()
-            val orderedGroups = state.localSourceGroupOrder.mapNotNull { byUid[it] }
-            val orderedUids = orderedGroups.mapNotNullTo(mutableSetOf()) { it.sourceUid }
-            orderedGroups + sourceCategoryGroups.filter { group ->
-                val uid = group.sourceUid
-                uid == null || uid !in orderedUids
-            }
+            sourceCategoryGroups.orderedBy(state.localSourceGroupOrder) { it.sourceUid }
         }
     }
     LaunchedEffect(apps.categoryState.categories, state.isCategoryReorderMode, isSourceCategoryView) {
         if (state.isCategoryReorderMode && !isSourceCategoryView) return@LaunchedEffect
-        val categoryIds = apps.categoryState.categories.map { it.id }
-        val kept = state.localCategoryOrder.filter { it in categoryIds }
-        val added = categoryIds.filter { it !in kept }
-        state.localCategoryOrder = kept + added
+        state.localCategoryOrder =
+            state.localCategoryOrder.reconciledWith(apps.categoryState.categories.map { it.id })
     }
     val displayedCategoryGroups = remember(
         categoryGroups,
@@ -434,15 +422,7 @@ internal fun MainAppsSection(
         if (!state.isCategoryReorderMode || isSourceCategoryView) {
             categoryGroups
         } else {
-            val byId = categoryGroups.mapNotNull { group ->
-                group.id?.let { id -> id to group }
-            }.toMap()
-            val orderedGroups = state.localCategoryOrder.mapNotNull { byId[it] }
-            val orderedIds = orderedGroups.mapNotNullTo(mutableSetOf()) { it.id }
-            orderedGroups + categoryGroups.filter { group ->
-                val id = group.id
-                id == null || id !in orderedIds
-            }
+            categoryGroups.orderedBy(state.localCategoryOrder) { it.id }
         }
     }
     LaunchedEffect(sourceCategoryGroups) {
@@ -711,12 +691,17 @@ internal fun MainAppsSection(
     val isEmptyState = isNoSourcesState || isAllHiddenState
     // Nothing left to show: items exist but neither the filter nor the query matches any of them
     val isListEmpty = !state.isLoading && homeAppItems.isNotEmpty() &&
-            filteredItems.isEmpty() && filteredHiddenItems.isEmpty()
+            filteredItems.isEmpty() && filteredHiddenItems.isEmpty() && filteredLeftOutApps.isEmpty()
     // An active filter takes the empty state, since clearing it is the way out the user needs
     val isFilterEmpty = isListEmpty && isFilterActive
     val isSearchEmpty = isListEmpty && !isFilterActive && searchQuery.isNotBlank()
     val showMoreAppsCard = apps.showMoreAppsCard && !isFilteringList && !state.isEditing
-    val openCommunityPatches = rememberOpenCommunityPatches(onNoticeNeeded = { state.showCommunityNotice = true })
+    // Opened on the search that found nothing. The card closing the whole list opens it as it
+    // is, since that card is only there while nothing is searched for
+    val openCommunityPatches = rememberOpenCommunityPatches(
+        search = searchQuery,
+        onNoticeNeeded = { state.showCommunityNotice = true }
+    )
 
     Box(
         modifier = modifier.fillMaxSize(),
@@ -828,80 +813,63 @@ internal fun MainAppsSection(
                                         reorderableState = reorderableState,
                                         haptic = haptic
                                     )
-                                } else if (isGroupedAppView) {
-                                    groupedAppCards(
-                                        state = state,
-                                        groups = displayedAppGroups,
-                                        appGrouping = appGrouping,
-                                        firstFilteredPackage = filteredItems.firstOrNull()?.id,
-                                        showGestureHint = apps.showGestureHint,
-                                        appActions = appActions,
-                                        categoryReorderableState = categoryReorderableState,
-                                        haptic = haptic,
-                                        messages = messages,
-                                        categoryActionsUnavailableMessage = categoryActionsUnavailableMessage
-                                    )
+                                } else {
+                                    if (isGroupedAppView) {
+                                        groupedAppCards(
+                                            state = state,
+                                            groups = displayedAppGroups,
+                                            appGrouping = appGrouping,
+                                            firstFilteredPackage = filteredItems.firstOrNull()?.id,
+                                            showGestureHint = apps.showGestureHint,
+                                            appActions = appActions,
+                                            categoryReorderableState = categoryReorderableState,
+                                            haptic = haptic,
+                                            messages = messages,
+                                            categoryActionsUnavailableMessage = categoryActionsUnavailableMessage
+                                        )
+                                    } else {
+                                        flatAppCards(
+                                            state = state,
+                                            items = filteredItems,
+                                            showGestureHint = apps.showGestureHint,
+                                            // Direct reorder a11y actions are exposed only when the list is
+                                            // unfiltered and no multi-select is active, so the indices
+                                            // match state.localOrder
+                                            directReorderAllowed = !isFilteringList && !state.isMultiSelectMode,
+                                            appActions = appActions,
+                                            haptic = haptic,
+                                            onboardingState = onboardingState,
+                                            moveAnnouncementFormat = moveAnnouncementFormat,
+                                            onMoveAnnouncement = { moveAnnouncement = it }
+                                        )
+                                    }
+
+                                    val keyPrefix = if (isGroupedAppView) "category_" else ""
 
                                     filterEmptyState(
                                         isFilterEmpty = isFilterEmpty,
                                         filterMode = filterMode,
                                         onClearFilter = onClearFilter,
-                                        keyPrefix = "category_"
+                                        keyPrefix = keyPrefix
                                     )
 
                                     moreAppsCard(
                                         visible = showMoreAppsCard,
                                         onOpen = openCommunityPatches,
                                         onHide = onHideMoreAppsCard,
-                                        keyPrefix = "category_"
+                                        keyPrefix = keyPrefix
                                     )
 
                                     hiddenSearchAndShowHiddenItems(
                                         hiddenAppItems = hiddenAppItems,
                                         filteredHiddenItems = filteredHiddenItems,
+                                        filteredLeftOutApps = filteredLeftOutApps,
                                         searchQuery = searchQuery,
                                         isSearchEmpty = isSearchEmpty,
                                         appActions = appActions,
                                         onShowHiddenApps = { state.showHiddenAppsDialog = true },
                                         onOpenCommunityPatches = openCommunityPatches,
-                                        keyPrefix = "category_"
-                                    )
-                                } else {
-                                    flatAppCards(
-                                        state = state,
-                                        items = filteredItems,
-                                        showGestureHint = apps.showGestureHint,
-                                        // Direct reorder a11y actions are exposed only when the list is
-                                        // unfiltered and no multi-select is active, so the indices
-                                        // match state.localOrder
-                                        directReorderAllowed = !isFilteringList && !state.isMultiSelectMode,
-                                        appActions = appActions,
-                                        haptic = haptic,
-                                        onboardingState = onboardingState,
-                                        moveAnnouncementFormat = moveAnnouncementFormat,
-                                        onMoveAnnouncement = { moveAnnouncement = it }
-                                    )
-
-                                    filterEmptyState(
-                                        isFilterEmpty = isFilterEmpty,
-                                        filterMode = filterMode,
-                                        onClearFilter = onClearFilter
-                                    )
-
-                                    moreAppsCard(
-                                        visible = showMoreAppsCard,
-                                        onOpen = openCommunityPatches,
-                                        onHide = onHideMoreAppsCard
-                                    )
-
-                                    hiddenSearchAndShowHiddenItems(
-                                        hiddenAppItems = hiddenAppItems,
-                                        filteredHiddenItems = filteredHiddenItems,
-                                        searchQuery = searchQuery,
-                                        isSearchEmpty = isSearchEmpty,
-                                        appActions = appActions,
-                                        onShowHiddenApps = { state.showHiddenAppsDialog = true },
-                                        onOpenCommunityPatches = openCommunityPatches
+                                        keyPrefix = keyPrefix
                                     )
                                 }
                             }

@@ -5,9 +5,18 @@
         <item quantity="one">%s bruger</item>
         <item quantity="other">%s brugere</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s commit</item>
+        <item quantity="other">+%s commits</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s patch</item>
         <item quantity="other">%s patches</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s universel patch</item>
+        <item quantity="other">%s universelle patches</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -89,6 +98,16 @@
         <item quantity="one">%s app klar til patching</item>
         <item quantity="other">%s apps klar til patching</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s advarsel</item>
+        <item quantity="other">%s advarsler</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s app blev patchet med advarsler</item>
+        <item quantity="other">%s apps blev patchet med advarsler</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s app vil blive udeladt, indtil den har en APK, den kan patches fra</item>
         <item quantity="other">%s apps vil blive udeladt, indtil de har en APK, de kan patches fra</item>
@@ -117,10 +136,6 @@
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">Importeret, undtagen markeringer fra %s kilde, der ikke er tilføjet på denne enhed</item>
         <item quantity="other">Importeret, undtagen markeringer fra %s kilder, der ikke er tilføjet på denne enhed</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">Fjernet %s forældet patch fra gemt udvalg</item>
-        <item quantity="other">Fjernet %s forældede patches fra gemt udvalg</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s kilde installeret</item>

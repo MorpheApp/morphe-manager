@@ -355,6 +355,23 @@ fun rememberSourceAccent(isDefault: Boolean, avatarUrl: String?, fallbackAvatarU
 }
 
 /**
+ * The avatar at [url], or at [fallbackUrl] where that one fails to load. Null until one has
+ * loaded, while one already cached is there from the first frame.
+ */
+@Composable
+fun rememberAvatarBitmap(url: String?, fallbackUrl: String? = null): Bitmap? {
+    val cached = remember(url) { url?.let { AvatarCache[it] } }
+    var bitmap by remember(url, fallbackUrl) { mutableStateOf(cached ?: fallbackUrl?.let { AvatarCache[it] }) }
+    LaunchedEffect(url, fallbackUrl) {
+        // A cached fallback only stands in while the avatar it backs up is tried
+        if (cached == null) {
+            bitmap = loadAvatar(url, fallbackUrl)?.let { AvatarCache[it] } ?: bitmap
+        }
+    }
+    return bitmap
+}
+
+/**
  * Displays a remote avatar image loaded from [url].
  * If [url] fails to load, falls back to [fallbackUrl].
  * Renders nothing until a bitmap is available, then fades in over whatever stood in for it. One
@@ -366,15 +383,10 @@ fun RemoteAvatar(
     url: String,
     fallbackUrl: String? = null
 ) {
-    val cached = remember(url) { AvatarCache[url] }
-    var bitmap by remember(url) { mutableStateOf(cached ?: fallbackUrl?.let { AvatarCache[it] }) }
+    val bitmap = rememberAvatarBitmap(url, fallbackUrl)
     val alpha = remember(url) { Animatable(if (bitmap != null) 1f else 0f) }
 
-    LaunchedEffect(url, fallbackUrl) {
-        // A cached fallback only stands in while the avatar it backs up is tried
-        if (cached == null) {
-            bitmap = loadAvatar(url, fallbackUrl)?.let { AvatarCache[it] } ?: bitmap
-        }
+    LaunchedEffect(url, bitmap != null) {
         if (bitmap != null) alpha.animateTo(1f, tween(Defaults.ANIMATION_DURATION))
     }
 

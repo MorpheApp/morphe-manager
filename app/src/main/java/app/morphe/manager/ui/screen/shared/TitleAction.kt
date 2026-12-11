@@ -96,7 +96,7 @@ fun TitleAction(
         IconTooltip(text = contentDescription) {
             val contentTarget = when (style) {
                 TitleActionStyle.Destructive -> destructiveColor()
-                else -> HeaderControlDefaults.content(containerColor, active = engaged || style == TitleActionStyle.Accent)
+                else -> HeaderControlDefaults.content(containerColor)
             }
             // A toggle engaging or letting go blends into its next look rather than snapping, its edge
             // fading in and out of the color it takes while engaged

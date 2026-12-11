@@ -61,6 +61,66 @@ class SourceUrlTest {
     }
 
     @Test
+    fun `gitlab repository in nested groups keeps its whole path`() {
+        val source = parse("https://gitlab.com/group/subgroup/repo/-/raw/dev/patches-bundle.json")
+        assertEquals("group/subgroup", source.owner)
+        assertEquals("repo", source.repo)
+        assertEquals("https://gitlab.com/group/subgroup/repo", source.repositoryUrl)
+        assertEquals("gitlab=group/subgroup/repo", source.repositoryKey)
+        assertEquals("dev", source.branch)
+        assertEquals("https://unavatar.io/gitlab/group", source.ownerAvatarUrl)
+        assertEquals("gitlab=group/subgroup/repo", parse("https://gitlab.com/group/subgroup/repo").repositoryKey)
+    }
+
+    private fun tokenUrl(url: String) = parse(url).tokenUrl
+
+    @Test
+    fun `raw github link takes a token itself, other github links take none`() {
+        val raw = "https://raw.githubusercontent.com/owner/repo/dev/patches-bundle.json"
+        assertEquals(raw, tokenUrl(raw))
+        assertNull(tokenUrl("https://github.com/owner/repo/releases/download/v1.0.0/patches.mpp"))
+    }
+
+    @Test
+    fun `gitlab raw file is read by a token through the api`() {
+        assertEquals(
+            "https://gitlab.com/api/v4/projects/owner%2Frepo/repository/files/patches-bundle.json/raw?ref=dev",
+            tokenUrl("https://gitlab.com/owner/repo/-/raw/dev/patches-bundle.json?inline=false")
+        )
+        assertEquals(
+            "https://gitlab.com/api/v4/projects/group%2Fsubgroup%2Frepo/repository/files/bundles%2Fmy%20bundle.json/raw?ref=main",
+            tokenUrl("https://gitlab.com/group/subgroup/repo/-/raw/main/bundles/my%20bundle.json")
+        )
+    }
+
+    @Test
+    fun `gitlab release asset is read by a token through the api`() {
+        assertEquals(
+            "https://gitlab.com/api/v4/projects/owner%2Frepo/releases/v1.0.0/downloads/bin/patches.mpp",
+            tokenUrl("https://gitlab.com/owner/repo/-/releases/v1.0.0/downloads/bin/patches.mpp")
+        )
+        assertEquals(
+            "https://gitlab.com/api/v4/projects/owner%2Frepo/releases/permalink/latest/downloads/patches.mpp",
+            tokenUrl("https://gitlab.com/owner/repo/-/releases/permalink/latest/downloads/patches.mpp")
+        )
+    }
+
+    @Test
+    fun `gitlab api link takes a token itself`() {
+        val api = "https://gitlab.com/api/v4/projects/owner%2Frepo/packages/generic/patches/1.0.0/patches.mpp"
+        assertEquals(api, tokenUrl(api))
+    }
+
+    @Test
+    fun `links no token reaches have no token address`() {
+        assertNull(tokenUrl("https://gitlab.com/owner/repo"))
+        assertNull(tokenUrl("https://gitlab.com/owner/repo/-/releases/v1.0.0"))
+        assertNull(tokenUrl("https://gitlab.com/owner/repo/-/raw/dev"))
+        assertNull(tokenUrl("https://codeberg.org/owner/repo/raw/branch/dev/patches-bundle.json"))
+        assertNull(tokenUrl("https://example.com/patches/bundle.json"))
+    }
+
+    @Test
     fun `codeberg raw and source links name their repository and branch`() {
         val source = parse("https://codeberg.org/owner/repo/raw/branch/dev/patches-bundle.json")
         assertEquals(CodeHost.CODEBERG, source.codeHost)
@@ -149,6 +209,18 @@ class SourceUrlTest {
         assertEquals(
             "https://gitlab.com/owner/repo/-/raw/dev/bundle.json?inline=false",
             normalize("https://gitlab.com/owner/repo/-/raw/dev/bundle.json?inline=false")
+        )
+    }
+
+    @Test
+    fun `gitlab page in nested groups resolves to its raw file`() {
+        assertEquals(
+            "https://gitlab.com/group/subgroup/repo/-/raw/main/patches-bundle.json",
+            normalize("https://gitlab.com/group/subgroup/repo")
+        )
+        assertEquals(
+            "https://gitlab.com/group/subgroup/repo/-/raw/dev/patches-bundle.json",
+            normalize("https://gitlab.com/group/subgroup/repo/-/tree/dev")
         )
     }
 

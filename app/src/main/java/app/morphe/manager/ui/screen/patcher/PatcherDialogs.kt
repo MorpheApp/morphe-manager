@@ -8,6 +8,7 @@ package app.morphe.manager.ui.screen.patcher
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -407,6 +408,12 @@ fun DialogHostScope.PatcherErrorDialog(
         }
     }
 
+    val diagnosticsExpanded = remember { MutableTransitionState(true) }
+    val errorExpanded = remember { MutableTransitionState(true) }
+    // Kept out of the cards, so folding one does not lose how far it was scrolled
+    val diagnosticsScrollState = rememberScrollState()
+    val errorScrollState = rememberScrollState()
+
     AppDialog(
         onDismissRequest = onDismiss,
         accentColor = rememberAppColor(errorInfo?.packageName),
@@ -422,65 +429,55 @@ fun DialogHostScope.PatcherErrorDialog(
             )
         }
     ) {
-        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-            val diagnosticsMaxHeight = maxHeight * DiagnosticsMaxHeightFraction
-            Column(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
+        FoldingCardStack(
+            fillExpanded = errorExpanded,
+            upperShare = DiagnosticsMaxHeightFraction,
+            modifier = Modifier.fillMaxSize()
+        ) {
+            // Held to part of the room and scrolled within it while the log is open, so a
+            // large font cannot leave the log, which is what the dialog is opened for, a line
+            // or two under it
+            FoldingSectionCard(
+                title = stringResource(R.string.patcher_error_dialog_diagnostics),
+                icon = MaterialSymbols.Rounded.Info,
+                expandedState = diagnosticsExpanded
             ) {
-                // Held to part of the room and scrolled within it, so a large font cannot leave the
-                // log, which is what the dialog is opened for, a line or two under it
-                SectionCard(
-                    modifier = Modifier.heightIn(max = diagnosticsMaxHeight),
-                    accentColor = LocalAccent.current
+                Box(
+                    modifier = Modifier
+                        .verticalScrollFade(diagnosticsScrollState)
+                        .verticalScroll(diagnosticsScrollState)
                 ) {
-                    Column {
-                        CardHeader(
-                            title = stringResource(R.string.patcher_error_dialog_diagnostics),
-                            icon = MaterialSymbols.Rounded.Info
-                        )
-                        val diagnosticsScrollState = rememberScrollState()
-                        Box(
-                            modifier = Modifier
-                                .verticalScrollFade(diagnosticsScrollState)
-                                .verticalScroll(diagnosticsScrollState)
-                        ) {
-                            DiagnosticsContent(diagnostics)
-                        }
-                    }
+                    DiagnosticsContent(diagnostics)
                 }
+            }
 
-                // Error log card
-                SectionCard(modifier = Modifier.weight(1f), accentColor = LocalAccent.current) {
-                    Column {
-                        CardHeader(
-                            title = stringResource(R.string.patcher_error_log),
-                            icon = MaterialSymbols.Rounded.Bug_report,
-                            trailing = {
-                                StatusBadge(
-                                    text = stringResource(R.string.patcher_error_technical),
-                                    tone = SemanticTone.Error
-                                )
-                            },
-                            wrapTrailing = true
-                        )
-                        val errorScrollState = rememberScrollState()
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .verticalScrollFade(errorScrollState)
-                                .verticalScroll(errorScrollState)
-                                .padding(horizontal = Defaults.SpaceLarge, vertical = Defaults.SpaceExtraSmall),
-                        ) {
-                            Text(
-                                text = errorMessage,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontFamily = FontFamily.Monospace,
-                                lineHeight = 16.sp
-                            )
-                        }
-                    }
+            // Error log card
+            FoldingSectionCard(
+                title = stringResource(R.string.patcher_error_log),
+                icon = MaterialSymbols.Rounded.Bug_report,
+                expandedState = errorExpanded,
+                trailing = {
+                    StatusBadge(
+                        text = stringResource(R.string.patcher_error_technical),
+                        tone = SemanticTone.Error
+                    )
+                },
+                wrapTrailing = true
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScrollFade(errorScrollState)
+                        .verticalScroll(errorScrollState)
+                        .padding(horizontal = Defaults.SpaceLarge, vertical = Defaults.SpaceExtraSmall),
+                ) {
+                    Text(
+                        text = errorMessage,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontFamily = FontFamily.Monospace,
+                        lineHeight = 16.sp
+                    )
                 }
             }
         }

@@ -249,3 +249,87 @@ class PatchesToKeepTest {
         )
     }
 }
+
+/**
+ * What the expert dialog marks as new and lists as no longer offered. Both lean on the seen-patch
+ * snapshot, so a patch the user turned off is not new and one long gone is not dropped twice.
+ */
+class PatchChangesTest {
+    private fun patch(name: String) = PatchInfo(
+        name = name,
+        description = null,
+        include = true,
+        compatiblePackages = null,
+        options = null
+    )
+
+    private fun bundle(uid: Int, vararg names: String) = PatchBundleInfo.Scoped(
+        name = "Source $uid",
+        version = null,
+        uid = uid,
+        enabled = true,
+        patches = names.map(::patch),
+        compatible = emptyList(),
+        incompatible = emptyList(),
+        universal = emptyList()
+    )
+
+    private fun changes(
+        bundles: List<PatchBundleInfo.Scoped>,
+        saved: PatchSelection,
+        known: Map<Int, Set<String>?>
+    ): PatchChanges {
+        val validated = saved.mapValues { (uid, names) ->
+            names intersect bundles.first { it.uid == uid }.patches.mapTo(mutableSetOf()) { it.name }
+        }
+        return patchChangesSince(bundles, saved, validated) { known[it] }
+    }
+
+    @Test
+    fun `a saved patch the source dropped is named under its source`() {
+        assertEquals(
+            PatchChanges(removed = mapOf(1 to setOf("Dropped"))),
+            changes(
+                bundles = listOf(bundle(1, "Kept"), bundle(2, "Other")),
+                saved = mapOf(1 to setOf("Kept", "Dropped"), 2 to setOf("Other")),
+                known = mapOf(1 to setOf("Kept", "Dropped"), 2 to setOf("Other"))
+            )
+        )
+    }
+
+    @Test
+    fun `a patch already gone when the selection was last saved is not dropped again`() {
+        assertEquals(
+            PatchChanges(),
+            changes(
+                bundles = listOf(bundle(1, "Kept")),
+                saved = mapOf(1 to setOf("Kept", "Long gone")),
+                known = mapOf(1 to setOf("Kept"))
+            )
+        )
+    }
+
+    @Test
+    fun `a rename reads as one patch dropped and one added`() {
+        assertEquals(
+            PatchChanges(added = mapOf(1 to setOf("New name")), removed = mapOf(1 to setOf("Old name"))),
+            changes(
+                bundles = listOf(bundle(1, "New name")),
+                saved = mapOf(1 to setOf("Old name")),
+                known = mapOf(1 to setOf("Old name"))
+            )
+        )
+    }
+
+    @Test
+    fun `without a snapshot nothing is new and every missing patch is dropped`() {
+        assertEquals(
+            PatchChanges(removed = mapOf(1 to setOf("Dropped"))),
+            changes(
+                bundles = listOf(bundle(1, "Kept", "Unseen")),
+                saved = mapOf(1 to setOf("Kept", "Dropped")),
+                known = emptyMap()
+            )
+        )
+    }
+}

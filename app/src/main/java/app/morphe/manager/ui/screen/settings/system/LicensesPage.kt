@@ -107,7 +107,7 @@ fun LicensesPage(onBack: () -> Unit) {
     SearchFieldBackHandler(search)
     val shown = remember(licenses, search.query) {
         val loaded = licenses ?: return@remember emptyList()
-        val query = search.query.trim()
+        val query = search.query
         if (query.isEmpty()) loaded.index.libraries
         else loaded.index.libraries.filter { library ->
             library.name.contains(query, ignoreCase = true) ||

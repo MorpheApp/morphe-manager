@@ -77,6 +77,7 @@
     <string name="list_sort_name_desc">Jina (Z–A)</string>
     <string name="home_app_filter_all">Zote</string>
     <string name="home_app_filter_not_patched">Hazijarekebishwa</string>
+    <string name="home_app_filter_installed_not_patched">Imesakinishwa, haijarekebishwa</string>
     <string name="home_app_filter_clones">Nakala</string>
     <string name="home_app_grouping_none">Hakuna</string>
     <string name="home_app_sort_manual_hint">Bonyeza na ushikilie programu, kisha gusa kitufe cha kupanga upya</string>
@@ -86,6 +87,8 @@
     <string name="home_no_apps_title">Hakuna programu zinazopatikana</string>
     <string name="home_no_apps_subtitle">Ongeza chanzo cha patch au wezesha kilichopo katika %s</string>
     <string name="home_no_apps_search_subtitle">Hakuna programu zinazolingana na \"%s\"</string>
+    <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
+    <string name="home_search_left_out">Imeachwa nje ya vyanzo vyako</string>
     <string name="home_all_apps_hidden_title">Programu zote zimefichwa</string>
     <string name="home_all_apps_hidden_subtitle">Umeficha programu zote kwenye skrini ya nyumbani</string>
     <string name="home_no_apps_filter_title">Hakuna programu zinazolingana na chujio hili</string>
@@ -662,6 +665,7 @@ Kwa matokeo bora, programu hii inapendekeza kutumia &lt;b&gt;full APK&lt;/b&gt;"
     <string name="patcher_logs_lost">Matokeo ya log hayahifadhiwi baada ya kuanzisha programu upya</string>
     <string name="patcher_long_step_warning">Hatua hii inaweza kuchukua muda. Tafadhali subiri…</string>
     <string name="patcher_installing_subtitle">Karibu tuwe tayari kuanza! 🎸</string>
+    <string name="patcher_awaiting_installer_subtitle">Inasubiri kisakinishi cha mfumo</string>
     <string name="patcher_success_title">Kukamilika! 🎉</string>
     <string name="patcher_success_subtitle">Programu yako imerekebishwa na imewekwa!</string>
     <string name="patcher_mounted_subtitle">Programu yako imepachikwa na kuunganishwa!</string>
@@ -669,6 +673,9 @@ Kwa matokeo bora, programu hii inapendekeza kutumia &lt;b&gt;full APK&lt;/b&gt;"
     <string name="patcher_failed_title">Oops! Kitu fulani kimeenda vibaya</string>
     <string name="patcher_failed_dialog_title">Kupatch kumeshindwa</string>
     <string name="patcher_error_details">Maelezo ya hitilafu</string>
+    <string name="patcher_report_title">Ripoti ya urekebishaji</string>
+    <string name="patcher_report_warnings">Onyo</string>
+    <string name="patcher_report_no_warnings">Hakuna onyo</string>
     <string name="patcher_change_patches">Badilisha patch</string>
     <string name="patcher_unknown_error">Kosa lisilojulikana limetokea</string>
     <string name="patcher_split_step_extracting">Inatoa APK zilizogawanywa</string>
@@ -773,7 +780,6 @@ Kuondoa programu kutaondoa data zote za programu kabisa"</string>
     <!-- Patcher Screen - Other hidden strings -->
     <string name="applying_patches">Inatumia patch</string>
     <string name="failed_to_execute_patch">Imeshindwa kutumia %s</string>
-    <string name="patched_app_save_failed_toast">Imeshindwa kuhifadhi programu iliyorekebishwa</string>
     <string name="plugin_activity_dialog_body">Mwingiliano wa mtumiaji unahitajika ili kuendelea na plugin hii</string>
     <string name="patcher_process_killed_message">Mfumo ulisimamisha patcher kabla haijamaliza, kwa kawaida ili kuachilia kumbukumbu. Funga programu zingine na ujaribu tena</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
@@ -1003,23 +1009,27 @@ Patch haziaathiriwi: wezesha patch za matoleo ya awali kwa kila chanzo katika or
     <string name="settings_advanced_expert_mode_dialog_message">Hali ya mtaalamu inatoa udhibiti zaidi wa jinsi viraka vinavyotumika, lakini kukosea kusanidi mipangilio katika hali ya mtaalamu kunaweza kusababisha programu kutofanya kazi</string>
     <string name="settings_advanced_strip_unused_libs">Optimize kwa ajili ya usanifu wa kifaa</string>
     <string name="settings_advanced_strip_unused_libs_description">Huondoa maktaba asilia zisizotumika na APK splits kutoka kwenye programu zilizopatchwa na asilia zilizohifadhiwa</string>
-    <!-- Settings - Advanced Tab - GitHub PAT Settings -->
+    <!-- Settings - Advanced Tab - Access Token Settings -->
+    <string name="settings_advanced_access_tokens">Token za ufikiaji</string>
     <string name="settings_advanced_github_pat_summary">Hufungua vyanzo vya ombi la kuvuta na hifadhi binafsi</string>
     <string name="settings_advanced_github_pat_description">Kwa vyanzo vya ombi la kuvuta, hifadhi binafsi na kikomo cha juu cha GitHub</string>
+    <string name="settings_advanced_gitlab_pat_description">Kwa vyanzo katika hifadhi za GitLab za siri</string>
     <string name="settings_advanced_github_pat_configured">Token imesanidiwa</string>
-    <string name="settings_advanced_github_pat_create">Tengeneza tokeni kwenye GitHub</string>
-    <!-- "%s" is the GitHub scope name, keep it as is -->
-    <string name="settings_advanced_github_pat_create_description">Hufungua GitHub huku wigo wa %s ukiwa tayari umechaguliwa</string>
-    <string name="settings_advanced_github_pat_checking">Inahakiki na GitHub…</string>
-    <!-- "%s" is the GitHub account name -->
-    <string name="settings_advanced_github_pat_account">Umeingia kwenye GitHub kama %s</string>
-    <string name="settings_advanced_github_pat_rejected">GitHub imekataa tokeni hii. Inaweza kuwa imeisha muda wake au imefutwa</string>
-    <string name="settings_advanced_github_pat_unreachable">Hakuweza kuwasiliana na GitHub ili kuhakiki tokeni hii</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_create">Tengeneza token kwenye %s</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
+    <string name="settings_advanced_access_token_create_description">Inafungua %1$s ikiwa upeo wa %2$s umechaguliwa tayari</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_checking">Inakagua na %s…</string>
+    <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
+    <string name="settings_advanced_access_token_account">Umeingia kwenye %1$s kama %2$s</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_rejected">%s imekataa token hii. Inaweza kuwa imeisha muda wake au imefutwa</string>
+    <!-- "%s" is the name of the code host, GitHub or GitLab -->
+    <string name="settings_advanced_access_token_unreachable">Hakuweza kufikiwa %s ili kukagua token hii</string>
     <string name="settings_advanced_github_pat_export_include_label">Jumuisha katika usafirishaji wa mipangilio</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_include_supporting">Huongeza PAT hii kwenye mipangilio ya Morphe iliyosafirishwa</string>
-    <!-- "PAT" is a GitHub Personal Access Token, keep it in English because GitHub has no localized UI -->
-    <string name="settings_advanced_github_pat_export_warning">Usishiriki PAT yako. Ikiwa utaijumuisha katika usafirishaji wa mipangilio, weka faili hiyo kuwa ya siri kwa sababu ina token</string>
+    <string name="settings_advanced_access_token_export_include_supporting">Hutumia token zako kwenye mipangilio ya Morphe iliyosafirishwa</string>
+    <string name="settings_advanced_access_token_export_warning">Usishiriki token zako. Ikiwa utazijumuisha katika usafirishaji wa mipangilio, weka faili hiyo kuwa ya siri kwa sababu ina token hizo</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Chaguo za patch</string>
     <string name="settings_advanced_patch_options_restart_message">Kubadilisha chaguo za patch kunahitaji kupatch programu tena ili zifanye kazi</string>
@@ -1101,7 +1111,7 @@ Vipimo vya picha lazima viwe kama vifuatavyo:
     <string name="settings_installation">Usakinishaji</string>
     <string name="installer_title">Chagua kisakinishi</string>
     <string name="installer_internal_description">Hutumia kisakinishi cha kifurushi cha Android</string>
-    <string name="installer_play_store_description">Hutumia kifunguzi cha mfumo na kuweka Google Play Store kama chanzo cha ufungaji</string>
+    <string name="installer_play_store_description">Hutumia kisakinisha cha mfumo na kuiomba kiweke Google Play Store kama chanzo cha usakinishaji</string>
     <string name="installer_root_description">Husanikisha kimya kimya kwa kutumia root</string>
     <string name="installer_root_play_store_description">Husakinisha kimya kimya kwa kutumia root na kuweka Google Play Store kama chanzo cha usakinishaji</string>
     <string name="installer_shizuku_description">Husakinisha kimyakimya kwa kutumia Shizuku au Sui</string>
@@ -1127,6 +1137,7 @@ Vipimo vya picha lazima viwe kama vifuatavyo:
     <string name="installer_hint_conflict_permissions_unremovable">Programu hizi zinashiriki ruhusa na programu hii na zimesainiwa tofauti: %s. Baadhi haziwezi kuondolewa hapa, hivyo fanyia programu hii patch chini ya jina lake la kifurushi</string>
     <string name="installer_confirm_notification_title">Thibitisha usakinishaji</string>
     <string name="installer_confirm_notification_text">Gusa ili kumalizia kusakinisha programu iliyorekebishwa</string>
+    <string name="installer_reopen">Fungua kisakinishi</string>
     <string name="installer_external_launched">Inafungua %s…</string>
     <string name="installer_external_timeout">%s haikuthibitisha usakinishaji. Angalia programu nyingine na ujaribu tena</string>
     <string name="installer_external_success">%s imeripoti usakinishaji wa mafanikio</string>
@@ -1407,6 +1418,10 @@ Maelezo: %2$s"</string>
     <string name="contributors_all_time">Muda wote</string>
     <string name="contributors_6_months">Miezi 6</string>
     <string name="contributors_3_months">Miezi 3</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
+    <string name="contributor_profile">Wasifu wa GitHub</string>
+    <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
+    <string name="contributor_commits_search">Tafuta commit zao kwenye GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Wafadhili</string>
     <string name="supporters_description">Wafadhili kwenye Open Collective</string>
@@ -1619,9 +1634,7 @@ Maelezo: %2$s"</string>
     <string name="update_download_missing">Sasisho lililopakuliwa halipatikaniki tena. Lipakulie tena</string>
     <string name="failed_to_check_updates">Imeshindwa kuangalia sasisho: %s</string>
     <string name="failed_to_download_update">Imeshindwa kupakua sasisho: %s</string>
-    <string name="download_confirmation_metered">"Hivi sasa uko kwenye muunganisho wa gharama, na ada za data kutoka kwa mtoa huduma wako zinaweza kutumika.
-
-Je, bado unataka kuendelea?"</string>
+    <string name="download_confirmation_metered">Hivi sasa uko kwenye muunganisho wenye kipimo, na gharama za data kutoka kwa mtoa huduma wako zinaweza kutumika</string>
     <string name="download_update_confirmation">Pakua sasisho?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->

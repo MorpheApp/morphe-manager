@@ -15,6 +15,8 @@ import android.content.IntentFilter
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.Process
 import android.util.Log
 import app.morphe.manager.ManagerApplication
@@ -22,15 +24,20 @@ import app.morphe.manager.R
 import app.morphe.manager.notification.PatchingNotifications
 import app.morphe.manager.util.APK_MIMETYPE
 import app.morphe.manager.util.PLAY_STORE_INSTALLER_PACKAGE
+import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import rikka.shizuku.Shizuku
 import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -51,7 +58,7 @@ private val SESSION_GONE_GRACE = 5.seconds
  *
  * [installInternal] suspends until the system confirms or the user cancels.
  * On some devices a system component may kill the session before the user confirms,
- * in which case [SessionDeadException] is thrown so the caller can fall back to [launchIntentInstall].
+ * in which case [SessionDeadException] is thrown so the caller can fall back to [installWithIntent].
  *
  * Shizuku silent installation is handled via [ShizukuInstaller].
  */
@@ -59,11 +66,21 @@ class SessionInstaller(private val app: Application) {
 
     private val shizuku = ShizukuEnvironment(app)
     private val shizukuInstaller = ShizukuInstaller(app)
-    private val uninstallRequestIds = AtomicInteger()
+    // Tells apart concurrent uninstalls and intent installs, each by its own action or map
+    private val requestIds = AtomicInteger()
+    private val intentInstalls = ConcurrentHashMap<Int, CancellableContinuation<InstallResult>>()
 
     /** Set once the platform has refused a silent session, so the next install stops asking. */
     @Volatile
     private var silentUpdatesRefused = false
+
+    private val pendingConfirmation = MutableStateFlow<PendingConfirmation?>(null)
+
+    /**
+     * Whether an install waits on the system dialog. Some systems close that dialog, or never
+     * show it, without reporting back, so the user can [reopenConfirmation] or [cancelConfirmation].
+     */
+    val awaitingConfirmation: Flow<Boolean> = pendingConfirmation.map { it != null }
 
     /**
      * Installs an APK using the PackageInstaller session API.
@@ -139,14 +156,7 @@ class SessionInstaller(private val app: Application) {
         try {
             // The copy and fsync of a multi-hundred-megabyte archive must not run on the caller's thread
             withContext(Dispatchers.IO) {
-                installer.openSession(sessionId).use { session ->
-                    session.openWrite("base.apk", 0, apkFile.length()).use { out ->
-                        apkFile.inputStream().use { it.copyTo(out) }
-                        session.fsync(out)
-                    }
-                    // Has the app compiled with its baseline profile at install, as a store installs it
-                    dexMetadataOf(apkFile)?.let(session::writeDexMetadata)
-                }
+                installer.openSession(sessionId).use { it.writeApk(apkFile) }
             }
         } catch (e: Throwable) {
             // Cancellation too: it surfaces once the copy is done, and a session left behind holds
@@ -154,6 +164,18 @@ class SessionInstaller(private val app: Application) {
             runCatching { installer.abandonSession(sessionId) }
             throw e
         }
+
+        // The session turns active again once the user accepts its dialog, which ends the wait on it
+        val acceptance = object : PackageInstaller.SessionCallback() {
+            override fun onActiveChanged(id: Int, active: Boolean) {
+                if (id == sessionId && active) pendingConfirmation.value = null
+            }
+            override fun onCreated(id: Int) = Unit
+            override fun onBadgingChanged(id: Int) = Unit
+            override fun onProgressChanged(id: Int, progress: Float) = Unit
+            override fun onFinished(id: Int, success: Boolean) = Unit
+        }
+        installer.registerSessionCallback(acceptance, Handler(Looper.getMainLooper()))
 
         // Some systems end a session without its status broadcast, which would leave the install
         // waiting for good. Once the session is gone, the caller checks what was installed instead
@@ -167,6 +189,15 @@ class SessionInstaller(private val app: Application) {
             try {
                 suspendCancellableCoroutine { cont ->
                     var registered: BroadcastReceiver? = null
+
+                    // Ends the wait without the status broadcast, which a closed dialog may never send
+                    fun abort(error: Throwable) {
+                        if (!cont.isActive) return
+                        registered?.let { runCatching { app.unregisterReceiver(it) } }
+                        runCatching { installer.abandonSession(sessionId) }
+                        cont.resumeWithException(error)
+                    }
+
                     try {
                         installer.openSession(sessionId).use { session ->
                             val pi = statusPendingIntent(ACTION_INSTALL_STATUS, EXTRA_SESSION_ID, sessionId)
@@ -188,7 +219,15 @@ class SessionInstaller(private val app: Application) {
                                             // The session may be killed by a system component after this
                                             // broadcast, so the receiver is kept alive intentionally.
                                             userActionShown = true
-                                            launchUserConfirmation(intent)
+                                            try {
+                                                val confirmIntent = confirmationIntentOf(intent)
+                                                pendingConfirmation.value = PendingConfirmation(confirmIntent, ::abort)
+                                                showConfirmation(confirmIntent)
+                                            } catch (e: Exception) {
+                                                // Left waiting, the install would spin on a dialog nobody sees
+                                                Log.e(TAG, "Session $sessionId confirmation could not be shown", e)
+                                                abort(SessionDeadException(e.message))
+                                            }
                                         }
 
                                         PackageInstaller.STATUS_FAILURE_ABORTED -> {
@@ -239,6 +278,8 @@ class SessionInstaller(private val app: Application) {
                 }
             } finally {
                 watchdog.cancel()
+                installer.unregisterSessionCallback(acceptance)
+                pendingConfirmation.value = null
             }
         }
     }
@@ -281,46 +322,42 @@ class SessionInstaller(private val app: Application) {
     }
 
     /**
-     * Launches [Intent.ACTION_INSTALL_PACKAGE] for the given [apkFile].
-     * Carries the manager's own update, and the fallback for when [installInternal] throws
-     * [SessionDeadException].
-     * The caller is responsible for monitoring completion via package broadcasts.
-     */
-    fun launchIntentInstall(apkFile: File) {
-        launchPackageInstall(apkFile, app.packageName)
-    }
-
-    /**
-     * Launches the system package installer while asking Android to record Google Play Store
-     * as the installer package. This mirrors KingInstaller's non-root install behavior.
-     */
-    fun launchPlayStoreInstall(apkFile: File) {
-        launchPackageInstall(apkFile, PLAY_STORE_INSTALLER_PACKAGE)
-    }
-
-    /**
-     * Fires the legacy [Intent.ACTION_INSTALL_PACKAGE] flow attributing the install to
-     * [installerPackageName]. Used as the fallback path when session-based installs are
-     * unavailable. All install flows are user-initiated from patcher/installer UI, which
-     * satisfies the REQUEST_INSTALL_PACKAGES policy.
+     * Installs [apkFile] through the install screen of the system installer, attributed to Google
+     * Play when [asPlayStore]. Suspends until that screen answers. Carries the manager's own update,
+     * and the fallback for when [installInternal] throws [SessionDeadException].
+     *
+     * @throws InstallCancelledException if the user dismissed the installer.
      */
     @SuppressLint("RequestInstallPackagesPolicy")
     @Suppress("DEPRECATION")
-    private fun launchPackageInstall(apkFile: File, installerPackageName: String) {
+    suspend fun installWithIntent(apkFile: File, asPlayStore: Boolean = false): InstallResult {
         requireApkPresent(apkFile)
-        Log.d(TAG, "launchPackageInstall: ${apkFile.name}, installer=$installerPackageName")
-        val uri = InstallerFileProvider.getUriForFile(app, apkFile)
-        val intent = Intent(Intent.ACTION_INSTALL_PACKAGE).apply {
-            setDataAndType(uri, APK_MIMETYPE)
-            addFlags(
-                Intent.FLAG_GRANT_READ_URI_PERMISSION or
-                        Intent.FLAG_ACTIVITY_NEW_TASK
-            )
+        val installerPackageName = if (asPlayStore) PLAY_STORE_INSTALLER_PACKAGE else app.packageName
+        Log.d(TAG, "installWithIntent: ${apkFile.name}, installer=$installerPackageName")
+        val install = Intent(Intent.ACTION_INSTALL_PACKAGE).apply {
+            setDataAndType(InstallerFileProvider.getUriForFile(app, apkFile), APK_MIMETYPE)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             putExtra(Intent.EXTRA_NOT_UNKNOWN_SOURCE, true)
-            putExtra(Intent.EXTRA_RETURN_RESULT, false)
+            putExtra(Intent.EXTRA_RETURN_RESULT, true)
             putExtra(Intent.EXTRA_INSTALLER_PACKAGE_NAME, installerPackageName)
         }
-        app.startActivity(intent)
+
+        val requestId = requestIds.incrementAndGet()
+        return suspendCancellableCoroutine { cont ->
+            intentInstalls[requestId] = cont
+            cont.invokeOnCancellation { intentInstalls.remove(requestId) }
+            try {
+                app.startActivity(IntentInstallActivity.intent(app, requestId, install))
+            } catch (e: Exception) {
+                intentInstalls.remove(requestId)
+                cont.resumeWithException(e)
+            }
+        }
+    }
+
+    /** Ends the [installWithIntent] waiting under [requestId], if it still does. */
+    internal fun completeIntentInstall(requestId: Int, outcome: Result<InstallResult>) {
+        intentInstalls.remove(requestId)?.resumeWith(outcome)
     }
 
     /**
@@ -398,7 +435,7 @@ class SessionInstaller(private val app: Application) {
      */
     suspend fun uninstall(packageName: String) = suspendCancellableCoroutine { cont ->
         val installer = app.packageManager.packageInstaller
-        val requestId = uninstallRequestIds.incrementAndGet()
+        val requestId = requestIds.incrementAndGet()
         val pi = statusPendingIntent(ACTION_UNINSTALL_STATUS, EXTRA_UNINSTALL_REQUEST_ID, requestId)
 
         val receiver = object : BroadcastReceiver() {
@@ -414,7 +451,12 @@ class SessionInstaller(private val app: Application) {
                         cont.resume(Unit)
                     }
 
-                    PackageInstaller.STATUS_PENDING_USER_ACTION -> launchUserConfirmation(intent)
+                    PackageInstaller.STATUS_PENDING_USER_ACTION -> try {
+                        showConfirmation(confirmationIntentOf(intent))
+                    } catch (e: Exception) {
+                        runCatching { app.unregisterReceiver(this) }
+                        cont.resumeWithException(e)
+                    }
 
                     PackageInstaller.STATUS_FAILURE_ABORTED -> {
                         runCatching { app.unregisterReceiver(this) }
@@ -540,8 +582,24 @@ class SessionInstaller(private val app: Application) {
         )
     }
 
-    /** Shows the system dialog carried by a [PackageInstaller.STATUS_PENDING_USER_ACTION] broadcast. */
-    private fun launchUserConfirmation(statusIntent: Intent) {
+    /** Brings back the system dialog an install waits on, see [awaitingConfirmation]. */
+    fun reopenConfirmation() {
+        val pending = pendingConfirmation.value ?: return
+        try {
+            app.startActivity(pending.intent)
+        } catch (e: Exception) {
+            Log.e(TAG, "Confirmation could not be reopened", e)
+            pending.abort(SessionDeadException(e.message))
+        }
+    }
+
+    /** Gives up on the install waiting on the system dialog, as dismissing that dialog would. */
+    fun cancelConfirmation() {
+        pendingConfirmation.value?.abort(InstallCancelledException())
+    }
+
+    /** The system dialog carried by a [PackageInstaller.STATUS_PENDING_USER_ACTION] broadcast. */
+    private fun confirmationIntentOf(statusIntent: Intent): Intent {
         @Suppress("DEPRECATION", "UnsafeIntentLaunch")
         val confirmIntent = if (Build.VERSION.SDK_INT >= 33) {
             statusIntent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)
@@ -550,8 +608,12 @@ class SessionInstaller(private val app: Application) {
         }
         // Safe to launch: intent originates from the system PackageInstaller.
         @Suppress("UnsafeIntentLaunch")
-        confirmIntent?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) ?: return
+        return checkNotNull(confirmIntent) { "The status broadcast carries no confirmation dialog" }
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
 
+    /** Shows [confirmIntent], the dialog a session or an uninstall waits on. */
+    private fun showConfirmation(confirmIntent: Intent) {
         // Android drops an activity started from the background, which is where an install that
         // began on its own usually ends up, so the dialog is handed over as a notification
         if (ManagerApplication.isInForeground) {
@@ -623,10 +685,16 @@ internal fun allowsSilentUpdate(
         ?: (installerPackageName == selfPackageName)
 }
 
+/** The dialog an install waits on, and how to end that wait when the dialog cannot be shown. */
+private class PendingConfirmation(val intent: Intent, val abort: (Throwable) -> Unit)
+
 sealed class InstallResult {
     data object Success : InstallResult()
     data class Conflict(val message: String?) : InstallResult()
     data class Failure(val message: String?) : InstallResult()
+
+    /** Handed to [installerLabel], an app that never confirmed the install, see [awaitHandedOffInstall]. */
+    data class Unconfirmed(val installerLabel: String) : InstallResult()
 }
 
 sealed class UninstallResult {

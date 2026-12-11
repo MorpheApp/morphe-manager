@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-03T08:56:51",
-  "description": "## [2.10.2](https://github.com/MorpheApp/morphe-manager/compare/v2.10.1...v2.10.2) (2026-12-03)\n\n### Bug Fixes\n\n* Update smali dependency ([8618ce1](https://github.com/MorpheApp/morphe-manager/commit/8618ce192e6b86bdd5fc715a4ba5e348d9bf34ba))",
-  "download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.10.2/morphe-manager-2.10.2.apk",
-  "signature_download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.10.2/morphe-manager-2.10.2.apk.asc",
-  "version": "2.10.2"
+  "created_at": "2026-12-10T10:21:18",
+  "description": "## [2.11.0-dev.13](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0-dev.12...v2.11.0-dev.13) (2026-12-10)\n\n### Features\n\n* Bring back Install as Play Store for the system installer ([23867d5](https://github.com/MorpheApp/morphe-manager/commit/23867d531f1bf6f42d503662acc67a03a6b6061f))",
+  "download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.11.0-dev.13/morphe-manager-2.11.0-dev.13.apk",
+  "signature_download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.11.0-dev.13/morphe-manager-2.11.0-dev.13.apk.asc",
+  "version": "2.11.0-dev.13"
 }

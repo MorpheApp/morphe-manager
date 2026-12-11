@@ -174,7 +174,8 @@ class StorageStatsRepository(
                 entry != filesystem.homeCardCacheDir &&
                 entry != filesystem.avatarCacheDir &&
                 entry != filesystem.playStoreIconCacheDir &&
-                entry != filesystem.peopleCacheFile
+                entry != filesystem.peopleCacheFile &&
+                entry != filesystem.peopleSummariesCacheFile
         } ?: emptyList()
     }
 }

@@ -79,7 +79,6 @@ object GlassButtonDefaults {
 enum class BottomActionTone {
     Neutral,
     Accent,
-    Highlight,
     Destructive
 }
 
@@ -92,7 +91,6 @@ internal data class BottomActionColors(
 
 @Composable
 internal fun BottomActionTone.colors(): BottomActionColors {
-    val scheme = MaterialTheme.colorScheme
     // Every tone but Neutral borrows the selected treatment of the tab bar, so an emphasized
     // action reads at the same weight as the active settings tab
     return when (this) {
@@ -106,12 +104,6 @@ internal fun BottomActionTone.colors(): BottomActionColors {
             container = GlassButtonDefaults.containerColor(selected = true),
             content = GlassButtonDefaults.contentColor(selected = true),
             border = GlassButtonDefaults.borderColor(selected = true)
-        )
-
-        BottomActionTone.Highlight -> BottomActionColors(
-            container = GlassButtonDefaults.containerColor(scheme.tertiaryContainer, selected = true),
-            content = GlassButtonDefaults.contentColor(scheme.onTertiaryContainer, selected = true),
-            border = GlassButtonDefaults.borderColor(scheme.tertiary, selected = true)
         )
 
         // The neutral glass with a red label and edge, see [destructiveColor]

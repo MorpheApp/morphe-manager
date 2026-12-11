@@ -6,10 +6,21 @@
         <item quantity="one">%s lietotājs</item>
         <item quantity="other">%s lietotāji</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="zero">+%s commitu</item>
+        <item quantity="one">+%s commits</item>
+        <item quantity="other">+%s commiti</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="zero">%s labojums</item>
         <item quantity="one">%s labojums</item>
         <item quantity="other">%s labojumi</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="zero">%s universālie labojumi</item>
+        <item quantity="one">%s universāls labojums</item>
+        <item quantity="other">%s universālie labojumi</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -110,6 +121,18 @@
         <item quantity="one">%s lietotne gatava patchošanai</item>
         <item quantity="other">%s lietotnes gatavas patchošanai</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="zero">%s brīdinājumi</item>
+        <item quantity="one">%s brīdinājums</item>
+        <item quantity="other">%s brīdinājumi</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="zero">%s lietotnes tika pielāgotas ar brīdinājumiem</item>
+        <item quantity="one">%s lietotne tika patched ar brīdinājumiem</item>
+        <item quantity="other">%s lietotnes tika patched ar brīdinājumiem</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="zero">%s lietotnes tiks izlaistas, līdz tām būs APK, no kuras tās varēs patched</item>
         <item quantity="one">%s lietotne tiks izlaista, līdz tai būs APK, no kuras tā varēs patched</item>
@@ -145,11 +168,6 @@
         <item quantity="zero">Importēts, izņemot %s avotu atlases, kas nav pievienotas šai ierīcei</item>
         <item quantity="one">Importēts, izņemot %s avota atlasi, kas nav pievienota šai ierīcei</item>
         <item quantity="other">Importēts, izņemot %s avotu atlases, kas nav pievienotas šai ierīcei</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="zero">No saglabātās atlases izremoved %s novecojuši patchi</item>
-        <item quantity="one">No saglabātās atlases izremoved %s novecojušu patchu</item>
-        <item quantity="other">No saglabātās atlases izremoved %s novecojušu patchu</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="zero">%s avoti uzstādīti</item>

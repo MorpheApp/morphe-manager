@@ -283,6 +283,7 @@ private sealed interface PatchBlockRow<out T> {
  *
  * There is nothing worth folding away when the list is a single block, and a filter already
  * narrows it far enough that a fold would only hide results, so both keep every block open.
+ * [foldable] says otherwise for a lone block that stands beside the list rather than being it.
  *
  * [row] draws one patch in the [ListSegment] it is handed and stays with the caller, since the
  * lists differ in what a row carries and in what it can be toggled into.
@@ -299,9 +300,10 @@ internal fun <T> LazyListScope.patchGroupRows(
     onToggle: (PatchGroup<T>) -> Unit,
     accentColor: Color? = null,
     head: PatchBlockHead? = null,
+    foldable: Boolean = groups.size > 1,
     row: @Composable LazyItemScope.(T, ListSegment) -> Unit
 ) {
-    val alwaysOpen = isFiltering || groups.size == 1
+    val alwaysOpen = isFiltering || !foldable
     val groupRows = { group: PatchGroup<T> ->
         val expanded = group.title == null || alwaysOpen || folds.isExpanded(sectionKey, group)
         buildList {

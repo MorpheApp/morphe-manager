@@ -14,6 +14,7 @@ import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.patcher.util.NativeLibs
 import app.morphe.manager.util.FilenameUtils
 import app.morphe.manager.util.PM
+import app.morphe.manager.util.UNSPECIFIED_VERSION
 import app.morphe.patcher.apk.SplitArchive
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -164,7 +165,7 @@ class OriginalApkRepository(
         }
         // Create new file path
         val safePackage = FilenameUtils.sanitize(packageName)
-        val safeVersion = FilenameUtils.sanitize(version.ifBlank { "unspecified" })
+        val safeVersion = FilenameUtils.sanitize(version.ifBlank { UNSPECIFIED_VERSION })
         val targetFile = originalApksDir.resolve("${safePackage}_${safeVersion}_original.apk")
 
         try {

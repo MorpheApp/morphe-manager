@@ -5,9 +5,18 @@
         <item quantity="one">%s felhasználó</item>
         <item quantity="other">%s felhasználó</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s commit</item>
+        <item quantity="other">+%s commit</item>
+    </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s módosítás</item>
         <item quantity="other">%s módosítás</item>
+    </plurals>
+    <plurals name="universal_patch_count">
+        <item quantity="one">%s univerzális módosítás</item>
+        <item quantity="other">%s univerzális módosítás</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -89,6 +98,16 @@
         <item quantity="one">%s alkalmazás javításra kész</item>
         <item quantity="other">%s alkalmazás javításra kész</item>
     </plurals>
+    <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
+    <plurals name="patcher_warning_count">
+        <item quantity="one">%s figyelmeztetés</item>
+        <item quantity="other">%s figyelmeztetés</item>
+    </plurals>
+    <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
+    <plurals name="batch_patch_warned_count">
+        <item quantity="one">%s alkalmazást figyelmeztetésekkel módosították</item>
+        <item quantity="other">%s alkalmazást figyelmeztetésekkel módosították</item>
+    </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s alkalmazást lesz kihagyni, amíg nincs olyan APK-ja, amelyből patchelhető</item>
         <item quantity="other">%s alkalmazást lesz kihagyni, amíg nincs olyan APK-juk, amelyből patchelhésők</item>
@@ -117,10 +136,6 @@
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">Importálva, kivéve a %s forrás kijelöléseit, amelyek nem kerültek hozzáadásra ezen a eszközön</item>
         <item quantity="other">Importálva, kivéve a %s forrás kijelöléseit, amelyek nem kerültek hozzáadásra ezen a eszközön</item>
-    </plurals>
-    <plurals name="home_app_info_repatch_cleaned_invalid_data">
-        <item quantity="one">%s elavult módosítás eltávolítva a mentett kiválasztásból</item>
-        <item quantity="other">%s elavult módosítás eltávolítva a mentett kiválasztásból</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s forrás telepítve</item>

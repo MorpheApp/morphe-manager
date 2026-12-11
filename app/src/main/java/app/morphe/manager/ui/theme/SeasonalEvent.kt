@@ -7,23 +7,27 @@ package app.morphe.manager.ui.theme
 
 import app.morphe.manager.R
 import app.morphe.manager.ui.screen.shared.BackgroundType
+import app.morphe.manager.ui.screen.shared.WordmarkDecoration
 import java.time.LocalDate
 import java.time.MonthDay
 
 /**
  * Calendar events the app dresses up for. Each one comes back on the same dates every year and,
- * while it runs, takes over the background and the home greetings unless seasonal themes are off.
+ * while it runs, takes over the background and the home greetings and may dress up the wordmark,
+ * unless seasonal themes are off.
  *
  * @param start First day of the event.
  * @param end Last day of the event, inclusive. It may come before [start], for an event that runs
  *   over New Year.
  * @param greetings Home greetings shown instead of the time-of-day ones while the event runs.
+ * @param wordmarkDecoration What the Morphe wordmark wears while the event runs, if anything.
  */
 enum class SeasonalEvent(
     private val start: MonthDay,
     private val end: MonthDay,
     val background: BackgroundType,
-    val greetings: List<Int>
+    val greetings: List<Int>,
+    val wordmarkDecoration: WordmarkDecoration? = null
 ) {
     HALLOWEEN(
         start = MonthDay.of(10, 24),
@@ -47,7 +51,8 @@ enum class SeasonalEvent(
             R.string.home_greeting_new_year_2,
             R.string.home_greeting_new_year_3,
             R.string.home_greeting_new_year_4
-        )
+        ),
+        wordmarkDecoration = WordmarkDecoration.SANTA_HAT
     ),
 
     // Christmas through New Year, up to Orthodox Christmas on January 7
@@ -60,7 +65,8 @@ enum class SeasonalEvent(
             R.string.home_greeting_winter_2,
             R.string.home_greeting_winter_3,
             R.string.home_greeting_winter_4
-        )
+        ),
+        wordmarkDecoration = WordmarkDecoration.SANTA_HAT
     );
 
     private fun isRunningOn(day: MonthDay) =
