@@ -1,3 +1,10 @@
+## [2.11.1-dev.2](https://github.com/MorpheApp/morphe-manager/compare/v2.11.1-dev.1...v2.11.1-dev.2) (2026-12-12)
+
+### Bug Fixes
+
+* Correct math results while patching on 32-bit ARM ([a4e0ae7](https://github.com/MorpheApp/morphe-manager/commit/a4e0ae740e31e847aabca1b46fb05013153d3fc1))
+* Let patches download over HTTPS in the patcher JVM ([6c8e1f7](https://github.com/MorpheApp/morphe-manager/commit/6c8e1f7160825c07c6a65b7c2dc1f94b9b2a5406))
+
 ## [2.11.1-dev.1](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0...v2.11.1-dev.1) (2026-12-12)
 
 ### Bug Fixes
