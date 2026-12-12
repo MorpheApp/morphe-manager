@@ -149,7 +149,7 @@ val translationTags = translations.joinToString(prefix = "{", postfix = "}") { (
  * The release of MorpheApp/morphe-jvm the runtimes come from: the OpenJDK that Termux builds for
  * Android, with the patches Morphe needs on top.
  */
-val embeddedJvmRelease = "jdk-25.0.5.1-2"
+val embeddedJvmRelease = "jdk-25.0.5.1-3"
 
 /** The feature release of [embeddedJvmRelease], which the JDK that links its image has to match. */
 val embeddedJvmFeature = embeddedJvmRelease.removePrefix("jdk-").substringBefore('.').toInt()
@@ -172,9 +172,9 @@ data class EmbeddedJvm(val arch: String, val sha256: String) {
  * patches, see its README.
  */
 val embeddedJvms = mapOf(
-    "arm64-v8a" to EmbeddedJvm(arch = "aarch64", sha256 = "88f7d91ae6fdd5c12341566b0ebff8c16353bcca4735ecad47e8d9a52162f2df"),
-    "armeabi-v7a" to EmbeddedJvm(arch = "arm", sha256 = "5784c5f41ac389f00e27709ea0b3a537c0a924fe627a93a70626f7bae726608e"),
-    "x86_64" to EmbeddedJvm(arch = "x86_64", sha256 = "e8275c6ba1c5e3a19801cc91ae2b1ab6c6d9ebe1ec4b221486568497a5d7cdaa")
+    "arm64-v8a" to EmbeddedJvm(arch = "aarch64", sha256 = "eb40bfc0f032fc2850c47d6d6dfeadd8aaa482ac67e0f20e65cc414596c4b5f3"),
+    "armeabi-v7a" to EmbeddedJvm(arch = "arm", sha256 = "5278a39d0db903e341d0c8a5b71587b9e7a7457ca02d7eca6fe784721329a186"),
+    "x86_64" to EmbeddedJvm(arch = "x86_64", sha256 = "909a4e87c7b7c1ac4b589a2765c623707f30182e6eef273ca8127d3604515303")
 )
 
 /**
