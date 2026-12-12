@@ -195,19 +195,16 @@ private fun SimpleAppIcon(
     // list of icons pays for it on every measure pass. The loading state is cheap to overlay here
     val painter = rememberAsyncImagePainter(request, onSuccess = { shownKey = cacheKey })
     val state = painter.state
-    val fadeIn = rememberIconFadeIn(painter)
 
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
-        if (state is AsyncImagePainter.State.Loading && state.painter == null || fadeIn.isFading) {
+        if (state is AsyncImagePainter.State.Loading && state.painter == null) {
             AppIconShimmer()
         }
 
         Image(
             painter = painter,
             contentDescription = contentDescription,
-            modifier = Modifier
-                .fillMaxSize()
-                .graphicsLayer { alpha = fadeIn.alpha }
+            modifier = Modifier.fillMaxSize()
         )
     }
 }
@@ -280,11 +277,11 @@ private fun PlayStoreIcon(
 /**
  * Fades an icon in once [painter] has loaded it, over what stands in for it, as
  * [app.morphe.manager.util.RemoteAvatar] fades in an avatar. An icon Coil had in memory shows at
- * once, and so does one taking the place of an icon the slot already shows. Started over for each
- * [key].
+ * once. Started over for each [key]. Only for icons from the network: one on the device loads so
+ * fast that a fade would just keep its placeholder up longer.
  */
 @Composable
-private fun rememberIconFadeIn(painter: AsyncImagePainter, key: Any? = null): IconFadeIn {
+private fun rememberIconFadeIn(painter: AsyncImagePainter, key: Any): IconFadeIn {
     val fadeIn = remember(painter, key) { IconFadeIn(painter) }
     LaunchedEffect(fadeIn) { fadeIn.run() }
     return fadeIn
@@ -312,13 +309,9 @@ private class IconFadeIn(private val painter: AsyncImagePainter) {
 
     suspend fun run() {
         snapshotFlow { painter.state }.collect { state ->
-            when {
-                // Coil draws the icon shown before while the next one loads
-                state is AsyncImagePainter.State.Loading && state.painter != null -> progress.snapTo(1f)
-                state is AsyncImagePainter.State.Success -> {
-                    if (state.result.dataSource == DataSource.MEMORY_CACHE) progress.snapTo(1f)
-                    else progress.animateTo(1f, tween(Defaults.ANIMATION_DURATION))
-                }
+            if (state is AsyncImagePainter.State.Success) {
+                if (state.result.dataSource == DataSource.MEMORY_CACHE) progress.snapTo(1f)
+                else progress.animateTo(1f, tween(Defaults.ANIMATION_DURATION))
             }
         }
     }
