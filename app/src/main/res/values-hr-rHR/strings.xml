@@ -68,6 +68,7 @@
     <string name="home_update_success">Ažuriranje izvora dovršeno</string>
     <string name="home_update_success_subtitle">Vaši izvori su ažurirani</string>
     <string name="home_sources_are_loading">Izvori se učitavaju, molimo pričekajte…</string>
+    <string name="home_sources_no_patches">Nijedan od omogućenih izvora nema patcheve</string>
     <string name="home_search_apps">Pretraživanje aplikacija</string>
     <string name="list_options_title">Sortiraj i filtriraj</string>
     <string name="list_options_state_description">Sortirano po %1$s, filtrirano po %2$s</string>

@@ -68,6 +68,7 @@
     <string name="home_update_success">Atualização de fontes concluída</string>
     <string name="home_update_success_subtitle">Suas fontes estão atualizadas</string>
     <string name="home_sources_are_loading">Carregando fontes, por favor aguarde…</string>
+    <string name="home_sources_no_patches">Nenhuma das fontes ativadas contém modificações</string>
     <string name="home_search_apps">Pesquisar aplicativos</string>
     <string name="list_options_title">Ordenar e filtrar</string>
     <string name="list_options_state_description">Ordenado por %1$s, filtrado por %2$s</string>

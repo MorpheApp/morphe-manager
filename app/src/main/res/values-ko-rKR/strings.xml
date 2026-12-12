@@ -68,6 +68,7 @@
     <string name="home_update_success">소스 업데이트 완료</string>
     <string name="home_update_success_subtitle">소스가 최신 상태입니다</string>
     <string name="home_sources_are_loading">소스를 불러오는 중, 잠시만 기다려 주세요…</string>
+    <string name="home_sources_no_patches">활성화된 소스 중 패치가 있는 소스가 없습니다</string>
     <string name="home_search_apps">앱 검색</string>
     <string name="list_options_title">정렬 및 필터</string>
     <string name="list_options_state_description">%1$s 기준으로 정렬, %2$s 기준으로 필터링됨</string>
