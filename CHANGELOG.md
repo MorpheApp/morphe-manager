@@ -1,3 +1,12 @@
+## [2.11.1-dev.1](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0...v2.11.1-dev.1) (2026-12-12)
+
+### Bug Fixes
+
+* Fold notices away together with the gap around them ([68b2117](https://github.com/MorpheApp/morphe-manager/commit/68b21179105fc64f5d750a87a31dbd77693e67e3))
+* Keep home cards in order while installs are being checked ([88a3085](https://github.com/MorpheApp/morphe-manager/commit/88a308540eefd0abf2bb38d43369172b2412a5b3))
+* Show icons of apps on the device without a fade ([08fdd06](https://github.com/MorpheApp/morphe-manager/commit/08fdd068ba585370d1317d1c82dcbc9f3f95cb1d))
+* Swap home placeholders for the cards without a crossfade ([9ce6215](https://github.com/MorpheApp/morphe-manager/commit/9ce62150d4b67ab0378718bbe1d708a90bf82664))
+
 ## [2.11.0](https://github.com/MorpheApp/morphe-manager/compare/v2.10.2...v2.11.0) (2026-12-11)
 
 ### Features
