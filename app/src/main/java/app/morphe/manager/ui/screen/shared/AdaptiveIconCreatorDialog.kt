@@ -292,20 +292,22 @@ fun DialogHostScope.AdaptiveIconCreatorDialog(
                     )
                 }
 
-                AppDialogOutlinedButton(
-                    text = stringResource(R.string.adaptive_icon_change_image),
-                    onClick = { openForegroundPicker() },
-                    icon = MaterialSymbols.Rounded.Image,
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
+                FoldingColumn(spacing = Defaults.SpaceMedium) {
+                    AppDialogOutlinedButton(
+                        text = stringResource(R.string.adaptive_icon_change_image),
+                        onClick = { openForegroundPicker() },
+                        icon = MaterialSymbols.Rounded.Image,
+                        modifier = Modifier.fillMaxWidth()
+                    )
 
-            // Transparency warning shown when the selected image has no transparent pixels
-            FoldingVisibility(visible = foreground.value?.isOpaque == true) {
-                Footnote(
-                    text = stringResource(R.string.adaptive_icon_no_transparency_warning),
-                    tone = SemanticTone.Warning
-                )
+                    // Transparency warning shown when the selected image has no transparent pixels
+                    FoldingVisibility(visible = picked.isOpaque) {
+                        Footnote(
+                            text = stringResource(R.string.adaptive_icon_no_transparency_warning),
+                            tone = SemanticTone.Warning
+                        )
+                    }
+                }
             }
         }
 

@@ -302,14 +302,11 @@ fun DialogHostScope.UnusableOptionPathsDialog(
             )
         }
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
-        ) {
+        FoldingColumn(spacing = Defaults.SpaceLarge, modifier = Modifier.fillMaxWidth()) {
             // Shown on Android 10 and below after the user taps "Deny" on the
             // WRITE_EXTERNAL_STORAGE prompt. Explains they must either grant the
             // permission or move the files to the private app directory
-            if (permissionDenied.value) {
+            FoldingVisibility(visible = permissionDenied.value) {
                 Notice(
                     text = stringResource(R.string.patcher_storage_permission_denied_warning),
                     tone = SemanticTone.Error,

@@ -568,10 +568,7 @@ private fun ExpertProgressHeader(
     // The eased progress moves every frame, so only the whole percent is read while composing
     val percent by remember(progress) { derivedStateOf { (progress() * 100).toInt() } }
 
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(rememberWindowSize().itemSpacing)
-    ) {
+    FoldingColumn(spacing = rememberWindowSize().itemSpacing, modifier = Modifier.fillMaxWidth()) {
         // Screen name, live step and both counters read as one block, with the bar closing it
         Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
             Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall)) {

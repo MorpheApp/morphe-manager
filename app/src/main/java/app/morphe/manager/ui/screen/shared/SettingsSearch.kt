@@ -9,12 +9,12 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import kotlin.math.roundToInt
 
@@ -167,29 +167,10 @@ fun SettingsSection(
     }
 }
 
-/**
- * Stacks the blocks of a page of settings [Defaults.SpaceLarge] apart, closing up over any a search
- * folds away, which a column spaced by its arrangement would still leave a gap for. A block opens
- * the gap above it no wider than itself, so the gap folds away along with it rather than at its end.
- */
+/** Stacks the blocks of a page of settings, closing up over any a search folds away. */
 @Composable
 fun SettingsColumn(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    Layout(content = content, modifier = modifier) { measurables, constraints ->
-        val gap = Defaults.SpaceLarge.roundToPx()
-        val placeables = measurables.map { it.measure(constraints.copy(minHeight = 0)) }
-        val tops = IntArray(placeables.size)
-        var height = 0
-        placeables.forEachIndexed { index, placeable ->
-            // Nothing above the first block it shows, however many folded ones stand before it
-            height += minOf(gap, placeable.height, height)
-            tops[index] = height
-            height += placeable.height
-        }
-        // Held to the least height it is given, which a short page would otherwise be centered in
-        layout(constraints.maxWidth, height.coerceAtLeast(constraints.minHeight)) {
-            placeables.forEachIndexed { index, placeable -> placeable.place(0, tops[index]) }
-        }
-    }
+    FoldingColumn(spacing = Defaults.SpaceLarge, modifier = modifier.fillMaxWidth(), content = content)
 }
 
 /** A [SettingsGroup]'s column, folding away whole while a search leaves none of its rows. */
