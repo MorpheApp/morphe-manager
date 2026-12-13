@@ -954,8 +954,8 @@ class BatchPatcherViewModel(
                     )) {
                         AutoDownload.FETCH -> candidates += AutoDownloadCandidate(item, newest, compatible)
                         AutoDownload.SKIP -> Unit
-                        // An app that cannot run is left behind, and so is one behind the newest
-                        // version it could have moved up to, so both reasons are worth telling
+                        // Worth telling only where a download would have helped: an app that
+                        // cannot run, or one patched from an older version
                         else -> if (item.state.needsAttention || item.newerVersion != null) {
                             skips[item.id] = decision
                         }

@@ -217,13 +217,8 @@ class PreferencesManager(
     /** Whether a batch queue asks the trusted helper for APKs that are missing or behind on its own. */
     val autoDownloadApkHelpersInBatch = booleanPreference("auto_download_apk_helpers_in_batch", false)
 
-    /**
-     * Whether that automatic pass also downloads APKs whose signature Morphe cannot check, which is
-     * the case for an app no bundle declares signatures for. Off by default: the pass then leaves
-     * such an app to the picker, where the unverified warning is shown.
-     */
-    val autoDownloadUnverifiableApkHelpers =
-        booleanPreference("auto_download_unverifiable_apk_helpers", false)
+    /** Whether that queue also asks for APKs whose signature cannot be checked, with no warning shown for each. */
+    val autoDownloadUnverifiableApkHelpers = booleanPreference("auto_download_unverifiable_apk_helpers", false)
 
     val lastFilePickerPath = stringPreference("last_file_picker_path", "")
     val filePickerSortMode = stringPreference("file_picker_sort_mode", "DATE_DESC")

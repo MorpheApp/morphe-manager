@@ -120,15 +120,15 @@ fun ApkDownloadHelpersSettings(
                     subtitle = stringResource(R.string.settings_system_apk_download_helper_auto_batch_description)
                 )
 
-                SettingsSwitchItem(
-                    checked = autoUnverifiable,
-                    onToggle = {
-                        settingsViewModel.setAutoDownloadUnverifiableApkHelpers(!autoUnverifiable)
-                    },
-                    icon = MaterialSymbols.Rounded.Warning,
-                    title = stringResource(R.string.settings_system_apk_download_helper_auto_unverifiable),
-                    subtitle = stringResource(R.string.settings_system_apk_download_helper_auto_unverifiable_description)
-                )
+                FoldingVisibility(visible = autoInBatch) {
+                    SettingsSwitchItem(
+                        checked = autoUnverifiable,
+                        onToggle = { settingsViewModel.setAutoDownloadUnverifiableApkHelpers(!autoUnverifiable) },
+                        icon = MaterialSymbols.Rounded.Warning,
+                        title = stringResource(R.string.settings_system_apk_download_helper_auto_unverifiable),
+                        subtitle = stringResource(R.string.settings_system_apk_download_helper_auto_unverifiable_description)
+                    )
+                }
             }
         }
 

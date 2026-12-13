@@ -8,7 +8,7 @@ package app.morphe.manager.domain.batch
 import app.morphe.manager.domain.bundles.BundledAppTarget
 import app.morphe.patcher.patch.compareVersions
 
-/** What the automatic pass does with a queued app, and why it leaves behind one that cannot run. */
+/** What the automatic pass does with a queued app, and why it leaves one without the APK it needs. */
 internal enum class AutoDownload {
     /** Fetches the recommended version. */
     FETCH,
@@ -35,8 +35,7 @@ internal enum class AutoDownload {
  * since a new APK resolves the app from scratch.
  *
  * @param patchedVersion The newest version among the installs the run rebuilds, see [replacedBy].
- * @param allowUnverifiable Whether the user opted into downloading APKs whose signature cannot be
- *   checked, see [app.morphe.manager.domain.manager.PreferencesManager.autoDownloadUnverifiableApkHelpers].
+ * @param allowUnverifiable Whether the user accepts APKs whose signature cannot be checked.
  */
 internal fun BatchPatchItem.autoDownload(
     newest: BundledAppTarget?,
