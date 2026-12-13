@@ -39,9 +39,10 @@ fun DialogHostScope.SignatureConflictDialog(
         description = message,
         footer = {
             when {
-                // Split in two groups, so the note stands right above the button it describes
+                // The note is kept close to the button it describes and apart from the uninstall one,
+                // which does erase the app data
                 onIgnore != null -> Column(
-                    verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
+                    verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
                 ) {
                     onUninstall?.let {
                         AppDialogActions(
@@ -55,32 +56,34 @@ fun DialogHostScope.SignatureConflictDialog(
                             layout = DialogButtonLayout.Vertical
                         )
                     }
-                    Text(
-                        text = stringResource(R.string.install_ignore_signature_description),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = dialogSecondaryTextColor(),
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    AppDialogActions(
-                        actions = listOf(
-                            DialogAction(
-                                text = stringResource(R.string.install_ignore_signature),
-                                onClick = onIgnore,
-                                // Leads the dialog only where there is nothing to uninstall
-                                emphasis = if (onUninstall == null) {
-                                    DialogActionEmphasis.Filled
-                                } else {
-                                    DialogActionEmphasis.Outlined
-                                }
+                    Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
+                        Text(
+                            text = stringResource(R.string.install_ignore_signature_description),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = dialogSecondaryTextColor(),
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        AppDialogActions(
+                            actions = listOf(
+                                DialogAction(
+                                    text = stringResource(R.string.install_ignore_signature),
+                                    onClick = onIgnore,
+                                    // Leads the dialog only where there is nothing to uninstall
+                                    emphasis = if (onUninstall == null) {
+                                        DialogActionEmphasis.Filled
+                                    } else {
+                                        DialogActionEmphasis.Outlined
+                                    }
+                                ),
+                                DialogAction(
+                                    text = stringResource(android.R.string.cancel),
+                                    onClick = onDismiss
+                                )
                             ),
-                            DialogAction(
-                                text = stringResource(android.R.string.cancel),
-                                onClick = onDismiss
-                            )
-                        ),
-                        layout = DialogButtonLayout.Vertical
-                    )
+                            layout = DialogButtonLayout.Vertical
+                        )
+                    }
                 }
 
                 onUninstall != null -> AppDialogButtonRow(
