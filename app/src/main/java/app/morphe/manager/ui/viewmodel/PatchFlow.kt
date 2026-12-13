@@ -906,6 +906,9 @@ class PatchFlow(
      * dialog of the flow that is turned down ends the run this way.
      */
     fun dismiss() {
+        // The step that answers this dialog may still be suspended (planning, checking for bundle
+        // updates); turning the dialog down must stop it from handing the run to the patcher
+        stepJob?.cancel()
         pendingPatchAction = null
         endRun()
     }
