@@ -139,8 +139,18 @@ class Filesystem(
     private fun invalidatePatcherWorkspaceOnUpgrade() {
         val current = BuildConfig.VERSION_CODE
         if (markedVersion != null && markedVersion != current) {
-            listOf("framework", "patcher").forEach { name ->
-                runCatching { app.cacheDir.resolve(name).deleteRecursively() }
+            val wiped = listOf("framework", "patcher").all { name ->
+                runCatching { app.cacheDir.resolve(name).deleteRecursively() }.getOrDefault(false)
+            }
+            if (!wiped) {
+                // Advancing the marker here would record the wipe as done and never retry it, so
+                // the stale workspace survives until the next version bump instead of the next launch
+                Log.w(
+                    TAG,
+                    "Manager version changed ($markedVersion -> $current) but the patcher workspace " +
+                        "could not be fully wiped; retrying on the next launch"
+                )
+                return
             }
             Log.i(TAG, "Manager version changed ($markedVersion -> $current), wiped patcher workspace")
         }
