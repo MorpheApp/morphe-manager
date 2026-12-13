@@ -8,7 +8,7 @@ package app.morphe.manager.domain.batch
 import app.morphe.manager.domain.bundles.BundledAppTarget
 import app.morphe.patcher.patch.compareVersions
 
-/** What the automatic pass does with a queued app, and why it leaves behind one that cannot run. */
+/** What the automatic pass does with a queued app, and why it leaves one without the APK it needs. */
 internal enum class AutoDownload {
     /** Fetches the recommended version. */
     FETCH,
@@ -35,12 +35,14 @@ internal enum class AutoDownload {
  * since a new APK resolves the app from scratch.
  *
  * @param patchedVersion The newest version among the installs the run rebuilds, see [replacedBy].
+ * @param allowUnverifiable Whether the user accepts APKs whose signature cannot be checked.
  */
 internal fun BatchPatchItem.autoDownload(
     newest: BundledAppTarget?,
     canVerifySignature: Boolean,
     ignoredVersion: String? = null,
-    patchedVersion: String? = null
+    patchedVersion: String? = null,
+    allowUnverifiable: Boolean = false
 ): AutoDownload {
     if (selectionEdited || forceVersionMismatch) return AutoDownload.SKIP
     when (state) {
@@ -50,7 +52,7 @@ internal fun BatchPatchItem.autoDownload(
         BatchItemState.UNVERIFIED_SIGNATURE -> Unit
         else -> return AutoDownload.SKIP
     }
-    if (!canVerifySignature) return AutoDownload.UNVERIFIABLE
+    if (!canVerifySignature && !allowUnverifiable) return AutoDownload.UNVERIFIABLE
     if (ignoredVersion != null && newest?.target?.version == ignoredVersion) return AutoDownload.IGNORED_VERSION
 
     // Nothing names a version, so only an app without an APK has something to download

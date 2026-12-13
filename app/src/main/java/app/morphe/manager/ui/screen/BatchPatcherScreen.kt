@@ -1073,7 +1073,7 @@ private fun BatchItemCard(
                         )
                     }
 
-                    // Why Start will not fetch the APK this app is waiting for
+                    // Why Start will not fetch the APK this app is missing or behind on
                     autoDownloadSkip?.reasonRes?.takeIf { editable }?.let { reason ->
                         Text(
                             text = stringResource(reason),

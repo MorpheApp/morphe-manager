@@ -24,8 +24,10 @@ class BatchApkAutoDownloadTest {
         newest: BundledAppTarget?,
         canVerifySignature: Boolean,
         ignoredVersion: String? = null,
-        patchedVersion: String? = null
-    ) = autoDownload(newest, canVerifySignature, ignoredVersion, patchedVersion) == AutoDownload.FETCH
+        patchedVersion: String? = null,
+        allowUnverifiable: Boolean = false
+    ) = autoDownload(newest, canVerifySignature, ignoredVersion, patchedVersion, allowUnverifiable) ==
+            AutoDownload.FETCH
 
     @Test
     fun `an app without an APK is always worth a download`() {
@@ -134,6 +136,21 @@ class BatchApkAutoDownloadTest {
     @Test
     fun `an APK whose signature cannot be checked is left to the user`() {
         assertFalse(item(BatchItemState.NEEDS_APK).autoDownloadWanted(target("20.0"), canVerifySignature = false))
+    }
+
+    @Test
+    fun `an unverifiable APK is fetched only where the user opted into it`() {
+        assertTrue(
+            item(BatchItemState.NEEDS_APK)
+                .autoDownloadWanted(target("20.0"), canVerifySignature = false, allowUnverifiable = true)
+        )
+        val behind = item(BatchItemState.READY, source = saved("19.0"))
+        assertTrue(
+            behind.autoDownloadWanted(target("20.0"), canVerifySignature = false, allowUnverifiable = true)
+        )
+        assertFalse(
+            behind.autoDownloadWanted(target("20.0"), canVerifySignature = false, allowUnverifiable = false)
+        )
     }
 
     @Test
