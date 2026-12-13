@@ -20,8 +20,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.morphe.manager.R
 import app.morphe.manager.ui.screen.shared.Defaults
 import app.morphe.manager.ui.screen.shared.shapedIndication
 import app.morphe.manager.ui.theme.MorpheBrandBlue
@@ -175,6 +179,15 @@ private fun PairsCard(state: PairsGameState, index: Int, size: Dp) {
     )
     val cardShape = RoundedCornerShape(size * 0.16f)
 
+    // A card's symbol is an unlabeled icon, so a screen reader cannot tell the cards apart at
+    // all; the label names the symbol while face up and says so once it is matched
+    val symbolName = stringResource(PairsSymbolNames[state.cards[index]])
+    val description = when {
+        !faceUp -> stringResource(R.string.mini_game_card_face_down)
+        state.matched[index] -> stringResource(R.string.mini_game_card_matched, symbolName)
+        else -> stringResource(R.string.mini_game_card_face_up, symbolName)
+    }
+
     Box(
         modifier = Modifier
             .size(size)
@@ -185,7 +198,8 @@ private fun PairsCard(state: PairsGameState, index: Int, size: Dp) {
             }
             .clip(cardShape)
             .background(if (rotation > 90f) PairsCardFace else PairsCardBack)
-            .clickable(interactionSource = null, indication = shapedIndication(cardShape)) { state.flip(index) },
+            .clickable(interactionSource = null, indication = shapedIndication(cardShape)) { state.flip(index) }
+            .semantics(mergeDescendants = true) { contentDescription = description },
         contentAlignment = Alignment.Center
     ) {
         // Past the halfway point the back is facing away, so the symbol takes over and is
@@ -219,6 +233,18 @@ private val PairsSymbols: List<ImageVector> = listOf(
     MaterialSymbols.Rounded.Music_note,
     MaterialSymbols.Rounded.Anchor,
     MaterialSymbols.Rounded.Umbrella
+)
+
+// The spoken name of each symbol in [PairsSymbols], in the same order
+private val PairsSymbolNames = listOf(
+    R.string.mini_game_pairs_star,
+    R.string.mini_game_pairs_favorite,
+    R.string.mini_game_pairs_bolt,
+    R.string.mini_game_pairs_cloud,
+    R.string.mini_game_pairs_pets,
+    R.string.mini_game_pairs_music_note,
+    R.string.mini_game_pairs_anchor,
+    R.string.mini_game_pairs_umbrella
 )
 
 private val PairsSymbolColors = listOf(

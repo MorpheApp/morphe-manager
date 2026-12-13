@@ -206,4 +206,9 @@
         <item quantity="one">%d unverified link</item>
         <item quantity="other">%d unverified links</item>
     </plurals>
+    <!-- How many mines touch a revealed Miner cell, read out by screen readers -->
+    <plurals name="mini_game_neighboring_mines">
+        <item quantity="one">%d neighboring mine</item>
+        <item quantity="other">%d neighboring mines</item>
+    </plurals>
 </resources>

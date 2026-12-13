@@ -17,6 +17,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -209,6 +216,20 @@ private fun MineCell(state: MinerGameState, index: Int, size: Dp) {
     val count = state.neighborMines(index)
     val cellShape = RoundedCornerShape(size * 0.14f)
 
+    // A cell shows only a color, a digit, or a flag icon, none of which a screen reader can
+    // describe, so each state carries its own label here and flagging is offered as an action
+    // (the long-press that sets a flag has no equivalent reachable by touch exploration alone)
+    val description = when {
+        revealed && mine -> stringResource(R.string.mini_game_cell_mine)
+        revealed && count > 0 -> pluralStringResource(R.plurals.mini_game_neighboring_mines, count, count)
+        revealed -> stringResource(R.string.mini_game_cell_empty)
+        flagged -> stringResource(R.string.mini_game_cell_flagged)
+        else -> stringResource(R.string.mini_game_cell_hidden)
+    }
+    val flagLabel = stringResource(
+        if (flagged) R.string.mini_game_unflag_cell else R.string.mini_game_flag_cell
+    )
+
     Box(
         modifier = Modifier
             .size(size)
@@ -226,7 +247,15 @@ private fun MineCell(state: MinerGameState, index: Int, size: Dp) {
                 indication = shapedIndication(cellShape),
                 onClick = { state.reveal(index) },
                 onLongClick = { state.toggleFlag(index) }
-            ),
+            )
+            .semantics(mergeDescendants = true) {
+                contentDescription = description
+                if (!revealed) {
+                    customActions = listOf(
+                        CustomAccessibilityAction(flagLabel) { state.toggleFlag(index); true }
+                    )
+                }
+            },
         contentAlignment = Alignment.Center
     ) {
         when {
@@ -237,6 +266,7 @@ private fun MineCell(state: MinerGameState, index: Int, size: Dp) {
                     .background(Color.Black)
             )
             revealed && count > 0 -> Text(
+                modifier = Modifier.clearAndSetSemantics { },
                 text = count.toString(),
                 color = MineNumberColors[count - 1],
                 fontWeight = FontWeight.Bold,

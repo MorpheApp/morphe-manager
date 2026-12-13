@@ -888,6 +888,25 @@ Uninstalling will permanently erase all app data"</string>
     <string name="mini_game_pairs" translatable="false">Pairs</string>
     <string name="mini_game_pairs_picker_subtitle">Flip cards, find the match</string>
 
+    <!-- Spoken labels for the Miner cells and Pairs cards, which have no text of their own -->
+    <string name="mini_game_cell_hidden">Hidden cell</string>
+    <string name="mini_game_cell_flagged">Flagged cell</string>
+    <string name="mini_game_cell_empty">Empty cell</string>
+    <string name="mini_game_cell_mine">Mine</string>
+    <string name="mini_game_flag_cell">Flag cell</string>
+    <string name="mini_game_unflag_cell">Remove flag</string>
+    <string name="mini_game_card_face_down">Face-down card</string>
+    <string name="mini_game_card_face_up">%1$s, face up</string>
+    <string name="mini_game_card_matched">%1$s, matched</string>
+    <string name="mini_game_pairs_star">Star</string>
+    <string name="mini_game_pairs_favorite">Heart</string>
+    <string name="mini_game_pairs_bolt">Lightning bolt</string>
+    <string name="mini_game_pairs_cloud">Cloud</string>
+    <string name="mini_game_pairs_pets">Paw</string>
+    <string name="mini_game_pairs_music_note">Music note</string>
+    <string name="mini_game_pairs_anchor">Anchor</string>
+    <string name="mini_game_pairs_umbrella">Umbrella</string>
+
     <!-- Settings -->
     <string name="appearance">Appearance</string>
     <string name="system">System</string>
