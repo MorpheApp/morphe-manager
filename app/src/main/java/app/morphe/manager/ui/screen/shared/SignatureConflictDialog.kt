@@ -39,8 +39,7 @@ fun DialogHostScope.SignatureConflictDialog(
         description = message,
         footer = {
             when {
-                // The note describes installing anyway, so it sits directly above that button
-                // rather than above the uninstall button the stack used to start with
+                // Split in two groups, so the note stands right above the button it describes
                 onIgnore != null -> Column(
                     verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
                 ) {
@@ -68,12 +67,16 @@ fun DialogHostScope.SignatureConflictDialog(
                             DialogAction(
                                 text = stringResource(R.string.install_ignore_signature),
                                 onClick = onIgnore,
-                                emphasis = DialogActionEmphasis.Outlined
+                                // Leads the dialog only where there is nothing to uninstall
+                                emphasis = if (onUninstall == null) {
+                                    DialogActionEmphasis.Filled
+                                } else {
+                                    DialogActionEmphasis.Outlined
+                                }
                             ),
                             DialogAction(
                                 text = stringResource(android.R.string.cancel),
-                                onClick = onDismiss,
-                                emphasis = DialogActionEmphasis.Outlined
+                                onClick = onDismiss
                             )
                         ),
                         layout = DialogButtonLayout.Vertical
@@ -94,5 +97,5 @@ fun DialogHostScope.SignatureConflictDialog(
                 )
             }
         }
-    ) {}
+    )
 }
