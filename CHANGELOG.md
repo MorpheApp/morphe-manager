@@ -1,3 +1,15 @@
+## [2.12.0-dev.1](https://github.com/MorpheApp/morphe-manager/compare/v2.11.1-dev.2...v2.12.0-dev.1) (2026-12-13)
+
+### Features
+
+* Opt in to automatic batch downloads of unverified APKs ([#1628](https://github.com/MorpheApp/morphe-manager/issues/1628)) ([922f878](https://github.com/MorpheApp/morphe-manager/commit/922f878a4637f8c3ac84cb8d6519f414c8b50abb))
+* Outline the source tabs in the patch selection ([149dc0a](https://github.com/MorpheApp/morphe-manager/commit/149dc0a2d724514edf04b97a953f33ff6d45a41b))
+
+### Bug Fixes
+
+* Move the root-module note above the button it describes ([#1639](https://github.com/MorpheApp/morphe-manager/issues/1639)) ([315b6ec](https://github.com/MorpheApp/morphe-manager/commit/315b6ec41e5606f4be22f29b1b11b7fc858377d7))
+* Stop canceled patch runs from starting ([#1638](https://github.com/MorpheApp/morphe-manager/issues/1638)) ([461a198](https://github.com/MorpheApp/morphe-manager/commit/461a198f40dcf4d7990be9c5f02992f063d345b0))
+
 ## [2.11.1-dev.2](https://github.com/MorpheApp/morphe-manager/compare/v2.11.1-dev.1...v2.11.1-dev.2) (2026-12-12)
 
 ### Bug Fixes
