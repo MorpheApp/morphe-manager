@@ -55,9 +55,10 @@ class PatchBundleLoadGuard(
         synchronized(lock) {
             val strike = strikes[uid]
             if (strike != null) {
-                if (strike.stamp != stamp) {
-                    // A replaced bundle ships a different dex and gets a cache of its own, so
-                    // the old file's crashes say nothing about this one
+                // An empty stamp means the file that died could not be told apart from this one,
+                // so it holds this one back too; any other stamp that differs is a replaced bundle,
+                // which ships a different dex and gets a cache of its own
+                if (strike.stamp.isNotEmpty() && strike.stamp != stamp) {
                     strikes.remove(uid)
                     writeLedger()
                 } else if (strike.count >= HELD_BACK_AFTER) {
@@ -67,8 +68,22 @@ class PatchBundleLoadGuard(
         }
 
         val marker = inFlightFileFor(uid)
-        runCatching { marker.writeText(stamp) }
+        val marked = runCatching { marker.writeText(stamp) }
             .onFailure { Log.e(LOG_TAG, "Could not mark bundle $uid as loading", it) }
+            .isSuccess
+        if (!marked) {
+            // Without its marker a death inside this read cannot be traced back to the bundle, so
+            // leaving it uncounted would retry a crashing bundle on every launch. Count the
+            // unmarked read itself and hold the bundle back once it reaches the limit
+            val heldBack = synchronized(lock) {
+                val previous = strikes[uid]?.takeIf { it.stamp == stamp }
+                val count = (previous?.count ?: 0) + 1
+                strikes[uid] = Strike(count, stamp)
+                writeLedger()
+                count >= HELD_BACK_AFTER
+            }
+            if (heldBack) throw PatchBundleHeldBackException(uid)
+        }
 
         try {
             return load().also {
@@ -102,15 +117,21 @@ class PatchBundleLoadGuard(
         val identity = installIdentity()
         if (runCatching { dexCacheStamp.readText() }.getOrNull() == identity) return
 
+        var purged = true
         bundlesDir.listFiles()?.forEach { entry ->
             val oat = entry.resolve(DEX_CACHE_DIR)
             if (!oat.isDirectory) return@forEach
             if (oat.deleteRecursively()) {
                 Log.d(LOG_TAG, "Dropped the stale dex cache of bundle ${entry.name}")
             } else {
+                purged = false
                 Log.w(LOG_TAG, "Could not drop the stale dex cache of bundle ${entry.name}")
             }
         }
+
+        // Recording the identity while a stale cache survives would never retry the purge, so an
+        // updated manager would keep calling through its vtable indices and dying on a signal
+        if (!purged) return
 
         runCatching { dexCacheStamp.writeText(identity) }
             .onFailure { Log.e(LOG_TAG, "Could not record the dex cache identity", it) }
@@ -127,9 +148,14 @@ class PatchBundleLoadGuard(
             runCatching { marker.delete() }
             if (uid == null) return@forEach
 
-            val previous = strikes[uid]?.takeIf { it.stamp == stamp }
+            // A marker can be left half-written by the death it records. Such a stamp matches no
+            // file, so comparing it would reset the count on every death and never hold the bundle
+            // back; an illegible stamp instead extends the previous strike, keeping its stamp, or
+            // records an unattributed strike (empty stamp) where there is none yet
+            val legible = STAMP.matches(stamp)
+            val previous = strikes[uid]?.takeIf { !legible || it.stamp == stamp }
             val count = (previous?.count ?: 0) + 1
-            strikes[uid] = Strike(count, stamp)
+            strikes[uid] = Strike(count, if (legible) stamp else previous?.stamp.orEmpty())
 
             // A process can also die mid-read because the user swiped it away or the system
             // reclaimed it, so one interrupted read is not yet a verdict on the bundle
@@ -186,6 +212,9 @@ class PatchBundleLoadGuard(
         const val DEX_CACHE_STAMP_FILE = "dex-cache-identity"
         const val IN_FLIGHT_PREFIX = "reading-"
         const val LEDGER_FILE = "read-failures"
+
+        /** A [stampOf] value: the file's last-modified time and length joined by a dash. */
+        val STAMP = Regex("""\d+-\d+""")
 
         /** Interrupted reads of the same file tolerated before the bundle is held back. */
         const val HELD_BACK_AFTER = 2
