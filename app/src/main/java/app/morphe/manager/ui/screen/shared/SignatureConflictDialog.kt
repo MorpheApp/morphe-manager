@@ -5,9 +5,9 @@
 
 package app.morphe.manager.ui.screen.shared
 
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,26 +39,46 @@ fun DialogHostScope.SignatureConflictDialog(
         description = message,
         footer = {
             when {
-                onIgnore != null -> AppDialogActions(
-                    actions = listOfNotNull(
-                        onUninstall?.let {
-                            DialogAction(
-                                text = stringResource(R.string.uninstall),
-                                onClick = it,
-                                isDestructive = true
-                            )
-                        },
-                        DialogAction(
-                            text = stringResource(R.string.install_ignore_signature),
-                            onClick = onIgnore
-                        ),
-                        DialogAction(
-                            text = stringResource(android.R.string.cancel),
-                            onClick = onDismiss
+                // The note describes installing anyway, so it sits directly above that button
+                // rather than above the uninstall button the stack used to start with
+                onIgnore != null -> Column(
+                    verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
+                ) {
+                    onUninstall?.let {
+                        AppDialogActions(
+                            actions = listOf(
+                                DialogAction(
+                                    text = stringResource(R.string.uninstall),
+                                    onClick = it,
+                                    isDestructive = true
+                                )
+                            ),
+                            layout = DialogButtonLayout.Vertical
                         )
-                    ),
-                    layout = DialogButtonLayout.Vertical
-                )
+                    }
+                    Text(
+                        text = stringResource(R.string.install_ignore_signature_description),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = dialogSecondaryTextColor(),
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    AppDialogActions(
+                        actions = listOf(
+                            DialogAction(
+                                text = stringResource(R.string.install_ignore_signature),
+                                onClick = onIgnore,
+                                emphasis = DialogActionEmphasis.Outlined
+                            ),
+                            DialogAction(
+                                text = stringResource(android.R.string.cancel),
+                                onClick = onDismiss,
+                                emphasis = DialogActionEmphasis.Outlined
+                            )
+                        ),
+                        layout = DialogButtonLayout.Vertical
+                    )
+                }
 
                 onUninstall != null -> AppDialogButtonRow(
                     primaryText = stringResource(R.string.uninstall),
@@ -74,17 +94,5 @@ fun DialogHostScope.SignatureConflictDialog(
                 )
             }
         }
-    ) {
-        if (onIgnore != null) {
-            Spacer(Modifier.height(Defaults.SpaceLarge))
-
-            Text(
-                text = stringResource(R.string.install_ignore_signature_description),
-                style = MaterialTheme.typography.bodyMedium,
-                color = dialogSecondaryTextColor(),
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
-    }
+    ) {}
 }
