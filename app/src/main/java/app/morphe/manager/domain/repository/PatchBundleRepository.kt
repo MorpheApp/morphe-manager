@@ -1924,6 +1924,8 @@ class PatchBundleRepository(
                 return@coroutineScope
             }
 
+            updated.keys.forEach { it.clearChangelogCache() }
+
             dispatchAction("Apply updated bundles") {
                 updated.forEach { (src, downloadResult) ->
                     if (dao.getProps(src.uid) == null) return@forEach
