@@ -3,7 +3,7 @@ activity = "1.13.0"
 android-gradle-plugin = "9.5.3"
 app-icon-loader-coil = "1.5.0"
 # Keep in step with morphe-patcher: Gradle ships only one of the two, picked by comparing hashes as versions
-arsclib = "e016e76dcc"
+arsclib = "07bc67108b"
 coil = "2.7.0"
 collection = "0.5.2"
 compose-bom = "2026.12.00"
