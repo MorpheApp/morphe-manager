@@ -1,3 +1,9 @@
+## [2.12.0-dev.2](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0-dev.1...v2.12.0-dev.2) (2026-12-14)
+
+### Bug Fixes
+
+* Update ARSCLib to read APKs in parallel safely ([8857005](https://github.com/MorpheApp/morphe-manager/commit/88570052e8822660d00c7217746eb3fa4ba4e2d9))
+
 ## [2.12.0-dev.1](https://github.com/MorpheApp/morphe-manager/compare/v2.11.1-dev.2...v2.12.0-dev.1) (2026-12-13)
 
 ### Features
