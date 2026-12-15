@@ -214,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">Заблоковано</string>
     <string name="sources_management_metadata_unavailable">Метадані недоступні</string>
     <string name="sources_management_bundle_missing_badge">Не завантажено</string>
-    <string name="sources_management_metadata_unavailable_hint">Віддалений файл метаданих недоступний. Патчинг із встановленим пакетом усе ще працює, але автоматичне оновлення цього джерела недоступне</string>
+    <string name="sources_management_metadata_unavailable_hint">Не вдалося перевірити останній реліз. Патчинг з установленим пакетом усе одно працює, а наступна перевірка оновлень спробує ще раз</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Не вдалося завантажити пакет патчів. Можливо, URL-адреса джерела неправильна або файл не існує</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Не вдалося завантажити пакет патчів. Імовірно, URL джерела неправильний або файл не існує. Натисніть, щоб змінити його</string>
     <string name="sources_management_outdated_manager_badge">Оновити Morphe</string>
@@ -224,6 +224,8 @@
     <string name="sources_management_signed_by">Підписано</string>
     <string name="sources_management_signing_key_changed_badge">Ключ змінено</string>
     <string name="sources_management_signing_key_changed_hint">Останній реліз не підписано ключем, який це джерело використовувало раніше, тому його не встановлено. Натисніть, щоб переглянути його</string>
+    <string name="sources_management_release_incomplete_badge">Несправний реліз</string>
+    <string name="sources_management_release_incomplete_hint">Останній реліз не містить патчів, які Morphe може завантажити, тому його не встановлено. Його автор має опублікувати виправлений</string>
     <string name="sources_management_source_enabled">Джерело увімкнено</string>
     <string name="sources_management_source_disabled">Джерело вимкнено</string>
     <string name="sources_management_source_updating">Оновлення джерела</string>
@@ -263,6 +265,8 @@
     <string name="sources_local_network_denied">Джерела у вашій локальній мережі неможливо оновити без дозволу на доступ до пристроїв поблизу</string>
     <string name="sources_signing_key_changed_named">\"%s\" не оновлено, оскільки його останній реліз не підписано ключем, який він використовував раніше</string>
     <string name="sources_signing_key_changed_local">Файл не підписано ключем, який це джерело використовувало раніше. Щоб довіряти йому, видаліть джерело та додайте файл знову</string>
+    <string name="sources_release_incomplete_named">\"%s\" не оновлено, бо його останній реліз не містить патчів, які Morphe може завантажити</string>
+    <string name="sources_release_incomplete_local">Файл не містить патчів, які Morphe може завантажити. Імовірно, його зібрано без підтримки Android</string>
     <string name="sources_signing_key_trust_title">Довіряти новому ключу?</string>
     <string name="sources_signing_key_trust_message">Останній реліз підписано іншим ключем. Або розробник замінив свій ключ, або цей реліз опублікував хтось інший. Довіряйте йому лише якщо розробник оголосив про новий ключ</string>
     <string name="sources_signing_key_trust_message_unsigned">Останній реліз не підписано. Або розробник припинив підписувати релізи, або цей реліз опублікував хтось інший. Довіряйте йому лише якщо розробник оголосив про це</string>
@@ -1380,6 +1384,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">Пропускає інструкції із завантаження та відкриває довірений допоміжний застосунок</string>
     <string name="settings_system_apk_download_helper_auto_batch">Автоматично завантажувати APK пакетно</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Перевіряє кожен застосунок у черзі на наявність найновішої версії, яку підтримують його патчі, і завантажує її за допомогою першого довіреного помічника, якщо її немає або вона застаріла</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Автоматично завантажувати неперевірені файли APK</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Також завантажує файли APK, підпис яких Morphe не може перевірити, тому модифікований файл не буде виявлено</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Тут немає файлів</string>
     <string name="file_picker_read_error">Не вдалося прочитати цю теку</string>

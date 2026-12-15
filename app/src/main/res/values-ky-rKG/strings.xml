@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Блоктолгон</string>
     <string name="sources_management_metadata_unavailable">Метамаалымат жок</string>
     <string name="sources_management_bundle_missing_badge">Жүктөлгөн эмес</string>
-    <string name="sources_management_metadata_unavailable_hint">Алыстагы метамаалымат файлы жеткиликсиз. Орнотулган пакет менен патч жасоо дагы деле иштейт, бирок бул булак үчүн авто-жаңыртуу өчүрүлгөн</string>
+    <string name="sources_management_metadata_unavailable_hint">Акыркы чыгарылышын текшерүү мүмкүн болгон жок. Орнотулган пакет менен жамалоо дагы деле иштейт, ал эми кийинки жаңыртуу текшерүүсү кайрадан аракет кылат</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Патч пакетин жүктөө мүмкүн болгон жок. Булактын URL дареги ката болушу мүмкүн же файл жок</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Патч топтомун жүктөө мүмкүн болгон жок. Булак URL-дарегі туура эмес болушу мүмкүн же файл жок. Өзгөртүү үчүн басыңыз</string>
     <string name="sources_management_outdated_manager_badge">Morphe колдонмосун жаңыртоо</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Кол коюлган</string>
     <string name="sources_management_signing_key_changed_badge">Ачкыч өзгөрдү</string>
     <string name="sources_management_signing_key_changed_hint">Акыркы версия бул булак мурда колдонгон ачкыч менен кол коюлган эмес, ошондуктан ал орнотулган жок. Карап чыгуу үчүн басыңыз</string>
+    <string name="sources_management_release_incomplete_badge">Бузулган чыгарылышы</string>
+    <string name="sources_management_release_incomplete_hint">Акыркы чыгарылышында Morphe жүктөй ала турган жамалоолор жок, ошондуктан ал орнотулган жок. Анын автору оңдолган версиясын жарыялашы керек</string>
     <string name="sources_management_source_enabled">Булак иштетилген</string>
     <string name="sources_management_source_disabled">Булак өчүрүлгөн</string>
     <string name="sources_management_source_updating">Булак жаңыртылууда</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Жакынкы түзүлүштөр уруксаты жок жерде жергиликтүү тармактарыңыздагы булактарды жаңырто албайсыз</string>
     <string name="sources_signing_key_changed_named">\'%s\' жаңыланган жок, анткени анын акыркы версиясы мурда колдонулган ачкыч менен кол коюлган эмес</string>
     <string name="sources_signing_key_changed_local">Файл бул булак мурда колдонгон ачкыч менен кол коюлган эмес. Ага ишенүү үчүн, булакты өчүрүп, файлды кайра кошуңуз</string>
+    <string name="sources_release_incomplete_named">\'%s\' жаңыртылган жок, себеби анын акыркы чыгарылышында Morphe жүктөй ала турган жамалоолор жок</string>
+    <string name="sources_release_incomplete_local">Файлде Morphe жүктөй ала турган жамалоолор жок. Ал, кыязы, Android колдоосусуз түзүлгөн</string>
     <string name="sources_signing_key_trust_title">Жаңы ачкычка ишенсеңизби?</string>
     <string name="sources_signing_key_trust_message">Акыркы версия башка ачкыч менен кол коюлган. Же иштеп чыгуучу өзүнүн ачкычын алмаштырган, же бул версияны башка бирөө жарыялаган. Эгерде иштеп чыгуучу жаңы ачкыч жөнүндө жарыялаган болсо гана ишениңиз</string>
     <string name="sources_signing_key_trust_message_unsigned">Акыркы версия кол коюлган эмес. Же иштеп чыгуучу версияларга кол коюуну токтоткон, же бул версияны башка бирөө жарыялаган. Эгерде иштеп чыгуучу аны жарыялаган болсо гана ишениңиз</string>
@@ -1379,6 +1383,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">Жүктөө боюнча нускамаларды өткөрүп жиберип, ишенимдүү жардамчыны ачат</string>
     <string name="settings_system_apk_download_helper_auto_batch">APK файлдарын топтүк түрдө автоматтык түрдө жүктөө</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Кезектеги ар бир колдонмонун патчтары колдогон эң акыркы версиясын текшерет жана ал жок болсо же эскирген болсо, аны биринчи ишенимдүү жардамчы аркылуу жүктөп алат</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Тастыкталбаган APK файлдарын автоматтык түрдө жүктөө</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Ошондой эле Morphe кол тамгасын текшере албаган APK файлдарын да жүктөйт, ошондуктан өзгөртүлгөн файл аныкталбайт</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Бул жерде файлдар жок</string>
     <string name="file_picker_read_error">Бул каталогду окуу мүмкүн эмес</string>

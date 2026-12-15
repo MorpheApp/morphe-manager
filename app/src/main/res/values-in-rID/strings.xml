@@ -214,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">Diblokir</string>
     <string name="sources_management_metadata_unavailable">Metadata Tidak Tersedia</string>
     <string name="sources_management_bundle_missing_badge">Belum diunduh</string>
-    <string name="sources_management_metadata_unavailable_hint">Berkas metadata jarak jauh tidak tersedia. Penambalan dengan paket terpasang masih berfungsi, tetapi pembaruan otomatis dinonaktifkan untuk sumber ini</string>
+    <string name="sources_management_metadata_unavailable_hint">Rilis terbaru tidak dapat diperiksa. Penambalan dengan bundel yang terinstal masih berfungsi, dan pemeriksaan pembaruan berikutnya akan mencoba lagi</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Paket tambalan tidak dapat diunduh. Sumber URL mungkin salah atau berkas tidak ada</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Paket tambalan tidak dapat diunduh. Sumber URL mungkin salah atau berkas tidak ada. Ketuk untuk mengubahnya</string>
     <string name="sources_management_outdated_manager_badge">Perbarui Morphe</string>
@@ -224,6 +224,8 @@
     <string name="sources_management_signed_by">Ditandatangani oleh</string>
     <string name="sources_management_signing_key_changed_badge">Kunci berubah</string>
     <string name="sources_management_signing_key_changed_hint">Rilis terbaru tidak ditandatangani oleh kunci yang digunakan sumber ini sebelumnya, sehingga tidak diinstal. Ketuk untuk meninjaunya</string>
+    <string name="sources_management_release_incomplete_badge">Rilis rusak</string>
+    <string name="sources_management_release_incomplete_hint">Rilis terbaru tidak memiliki patch yang dapat dimuat Morphe, sehingga tidak diinstal. Penulisnya harus memublikasikan versi yang telah diperbaiki</string>
     <string name="sources_management_source_enabled">Sumber diaktifkan</string>
     <string name="sources_management_source_disabled">Sumber dinonaktifkan</string>
     <string name="sources_management_source_updating">Memperbarui sumber</string>
@@ -263,6 +265,8 @@
     <string name="sources_local_network_denied">Sumber di jaringan lokal Anda tidak dapat diperbarui tanpa izin Perangkat di sekitar</string>
     <string name="sources_signing_key_changed_named">\'%s\' tidak diperbarui karena rilis terbarunya tidak ditandatangani oleh kunci yang digunakan sebelumnya</string>
     <string name="sources_signing_key_changed_local">Berkas tidak ditandatangani oleh kunci yang digunakan sumber ini sebelumnya. Untuk mempercayainya, hapus sumber dan tambahkan berkas kembali</string>
+    <string name="sources_release_incomplete_named">\'%s\' tidak diperbarui karena rilis terbarunya tidak memiliki patch yang dapat dimuat Morphe</string>
+    <string name="sources_release_incomplete_local">File tidak memiliki patch yang dapat dimuat Morphe. Kemungkinan besar dibuat tanpa dukungan Android</string>
     <string name="sources_signing_key_trust_title">Percayai kunci baru?</string>
     <string name="sources_signing_key_trust_message">Rilis terbaru ditandatangani oleh kunci yang berbeda. Pengembang mungkin telah mengganti kunci mereka, atau orang lain yang menerbitkan rilis ini. Hanya percayai jika pengembang telah mengumumkan kunci baru</string>
     <string name="sources_signing_key_trust_message_unsigned">Rilis terbaru tidak ditandatangani. Pengembang mungkin telah berhenti menandatangani rilis, atau orang lain yang menerbitkan rilis ini. Hanya percayai jika pengembang telah mengumumkannya</string>
@@ -1380,6 +1384,8 @@ Rincian: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Melewati instruksi pengunduhan dan membuka pembantu terpercaya</string>
     <string name="settings_system_apk_download_helper_auto_batch">Unduh APK secara otomatis dalam batch</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Memeriksa setiap aplikasi dalam antrean untuk versi terbaru yang didukung oleh patch-nya dan mengunduhnya dengan helper terpercaya pertama saat versi tersebut hilang atau tertinggal</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Unduh APK yang tidak terverifikasi secara otomatis</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Juga mengunduh APK yang tanda tangannya tidak dapat diperiksa oleh Morphe, sehingga file yang dimodifikasi tidak akan terdeteksi</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Tidak ada berkas di sini</string>
     <string name="file_picker_read_error">Tidak dapat membaca direktori ini</string>

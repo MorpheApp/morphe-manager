@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Zablokováno</string>
     <string name="sources_management_metadata_unavailable">Metadata N/A</string>
     <string name="sources_management_bundle_missing_badge">Staženo nebylo</string>
-    <string name="sources_management_metadata_unavailable_hint">Soubor s metadaty na vzdáleném serveru není dostupný. Záplatování pomocí nainstalovaného balíčku stále funguje, ale automatická aktualizace je pro tento zdroj zakázána</string>
+    <string name="sources_management_metadata_unavailable_hint">Nepodařilo se zkontrolovat nejnovější verzi. Opravování s nainstalovaným balíčkem stále funguje a při příští kontrole aktualizace bude zkuseno znovu</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Balíček oprav nemohl být stažen. Adresa URL zdroje může být neplatná nebo soubor nemusí existovat</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Balíček záplat nešlo stáhnout. Zdrojová URL adresa může být nesprávná nebo soubor neexistuje. Klepnutím ji změňte</string>
     <string name="sources_management_outdated_manager_badge">Aktualizovat Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Podepsáno</string>
     <string name="sources_management_signing_key_changed_badge">Klíč byl změněn</string>
     <string name="sources_management_signing_key_changed_hint">Nejnovější verze není podepsána klíčem, který tento zdroj používal dříve, a proto nebyla instalována. Klepnutím ji zkontrolujte</string>
+    <string name="sources_management_release_incomplete_badge">Poškozená verze</string>
+    <string name="sources_management_release_incomplete_hint">Nejnovější verze neobsahuje žádné záplaty, které by Morphe mohl načíst, a proto nebyla nainstalována. Autor musí publikovat opravenou verzi</string>
     <string name="sources_management_source_enabled">Zdroj aktivován</string>
     <string name="sources_management_source_disabled">Zdroj deaktivován</string>
     <string name="sources_management_source_updating">Aktualizace zdroje</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Zdroje ve vaší lokální síti nelze aktualizovat bez oprávnění k přístupu k zařízením v blízkosti</string>
     <string name="sources_signing_key_changed_named">\'%s\' nebyla aktualizována, protože její nejnovější verze není podepsána klíčem, který byl použit dříve</string>
     <string name="sources_signing_key_changed_local">Soubor není podepsán klíčem, který tento zdroj používal dříve. Chcete-li mu důvěřovat, smažte zdroj a znovu přidejte soubor</string>
+    <string name="sources_release_incomplete_named">\'%s\' nebyla aktualizována, protože její nejnovější verze neobsahuje žádné záplaty, které by Morphe mohl načíst</string>
+    <string name="sources_release_incomplete_local">Soubor neobsahuje žádné záplaty, které by Morphe mohl načíst. Pravděpodobně byl sestaven bez podpory Androidu</string>
     <string name="sources_signing_key_trust_title">Důvěřovat novému klíči?</string>
     <string name="sources_signing_key_trust_message">Poslední verze je podepsána jiným klíčem. Buď vývojář svůj klíč nahradil, nebo tuto verzi publikoval někdo jiný. Důvěřujte jí pouze v případě, že vývojář oznámil nový klíč</string>
     <string name="sources_signing_key_trust_message_unsigned">Poslední verze není podepsána. Buď vývojář přestal verze podepisovat, nebo tuto verzi publikoval někdo jiný. Důvěřujte jí pouze v případě, že to vývojář oznámil</string>
@@ -1379,6 +1383,8 @@ Podrobnosti: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Přeskočí pokyny ke stažení a otevře důvěryhodného pomocníka</string>
     <string name="settings_system_apk_download_helper_auto_batch">Automaticky stahovat soubory APK hromadně</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Kontroluje každou aplikaci ve frontě, zda existuje novější verze, kterou její opravy podporují, a pomocí prvního důvěryhodného pomocníka ji stáhne, pokud chybí nebo je zastaralá</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Automaticky stahovat neověřené APK</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Stahuje také APK, jejichž podpis Morphe nemůže zkontrolovat, takže modifikovaný soubor by nebyl detekován</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Zde nejsou žádné soubory</string>
     <string name="file_picker_read_error">Nelze přečíst tento adresář</string>

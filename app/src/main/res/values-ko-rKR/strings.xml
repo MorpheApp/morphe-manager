@@ -68,6 +68,7 @@
     <string name="home_update_success">소스 업데이트 완료</string>
     <string name="home_update_success_subtitle">소스가 최신 상태입니다</string>
     <string name="home_sources_are_loading">소스를 불러오는 중, 잠시만 기다려 주세요…</string>
+    <string name="home_sources_no_patches">활성화된 소스 중 패치가 있는 소스가 없습니다</string>
     <string name="home_search_apps">앱 검색</string>
     <string name="list_options_title">정렬 및 필터</string>
     <string name="list_options_state_description">%1$s 기준으로 정렬, %2$s 기준으로 필터링됨</string>
@@ -213,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">차단됨</string>
     <string name="sources_management_metadata_unavailable">메타데이터 없음</string>
     <string name="sources_management_bundle_missing_badge">다운로드되지 않음</string>
-    <string name="sources_management_metadata_unavailable_hint">원격 메타데이터 파일을 사용할 수 없습니다. 설치된 번들로 패치는 계속 가능하지만, 이 소스에 대한 자동 업데이트는 비활성화됩니다</string>
+    <string name="sources_management_metadata_unavailable_hint">최신 릴리스를 확인하지 못했습니다. 설치된 번들을 사용한 패칭은 여전히 작동하며, 다음 업데이트 확인 시 다시 시도합니다</string>
     <string name="sources_management_metadata_unavailable_hint_missing">패치 번들을 다운로드할 수 없습니다. 소스 URL이 올바르지 않거나 파일이 존재하지 않을 수 있습니다</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">패치 번들을 다운로드할 수 없습니다. 소스 URL이 잘못되었거나 파일이 존재하지 않을 수 있습니다. 변경하려면 탭하세요</string>
     <string name="sources_management_outdated_manager_badge">Morphe 업데이트</string>
@@ -223,6 +224,8 @@
     <string name="sources_management_signed_by">서명자</string>
     <string name="sources_management_signing_key_changed_badge">키 변경됨</string>
     <string name="sources_management_signing_key_changed_hint">이 소스에서 이전에 사용하던 키로 서명되지 않아 최신 릴리스가 설치되지 않았습니다. 검토하려면 탭하세요</string>
+    <string name="sources_management_release_incomplete_badge">손상된 릴리스</string>
+    <string name="sources_management_release_incomplete_hint">최신 릴리스에 Morphe가 로드할 수 있는 패치가 없으므로 설치되지 않았습니다. 작성자가 수정된 버전을 게시해야 합니다</string>
     <string name="sources_management_source_enabled">소스가 활성화됨</string>
     <string name="sources_management_source_disabled">소스가 비활성화됨</string>
     <string name="sources_management_source_updating">소스를 업데이트하는 중</string>
@@ -262,6 +265,8 @@
     <string name="sources_local_network_denied">근처 기기 권한이 없으면 로컬 네트워크의 소스를 업데이트할 수 없습니다</string>
     <string name="sources_signing_key_changed_named">\'%s\' 앱은 최신 릴리스가 이전에 사용하던 키로 서명되지 않아 업데이트되지 않았습니다</string>
     <string name="sources_signing_key_changed_local">이 파일은 이 소스에서 이전에 사용하던 키로 서명되지 않았습니다. 이 파일을 신뢰하려면 해당 소스를 삭제한 다음 파일을 다시 추가하세요</string>
+    <string name="sources_release_incomplete_named">\'%s\'의 최신 릴리스에 Morphe가 로드할 수 있는 패치가 없으므로 업데이트되지 않았습니다</string>
+    <string name="sources_release_incomplete_local">파일에 Morphe가 로드할 수 있는 패치가 없습니다. Android 지원 없이 빌드되었을 가능성이 높습니다</string>
     <string name="sources_signing_key_trust_title">새 키를 신뢰하시겠습니까?</string>
     <string name="sources_signing_key_trust_message">최신 릴리스가 다른 키로 서명되었습니다. 개발자가 키를 교체했거나 다른 사람이 이 릴리스를 게시했을 수 있습니다. 개발자가 새 키를 공지한 경우에만 신뢰하세요</string>
     <string name="sources_signing_key_trust_message_unsigned">최신 릴리스에 서명되지 않았습니다. 개발자가 릴리스 서명을 중단했거나 다른 사람이 이 릴리스를 게시했을 수 있습니다. 개발자가 공지한 경우에만 신뢰하세요</string>
@@ -1379,6 +1384,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">다운로드 안내를 건너뛰고 신뢰할 수 있는 Helper 앱을 실행합니다</string>
     <string name="settings_system_apk_download_helper_auto_batch">APK 일괄 자동 다운로드</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">대기열에 있는 모든 앱에 대해 패치가 지원하는 최신 버전을 확인하고, 해당 버전이 없거나 구버전인 경우 첫 번째 신뢰할 수 있는 헬퍼를 통해 다운로드합니다</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">검증되지 않은 APK 자동 다운로드</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Morphe가 서명을 확인할 수 없는 APK도 다운로드하므로, 수정된 파일이 감지되지 않을 수 있습니다</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">파일이 없습니다</string>
     <string name="file_picker_read_error">이 디렉토리를 읽을 수 없습니다</string>

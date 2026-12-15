@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Bloqueado</string>
     <string name="sources_management_metadata_unavailable">Metadatos N/A</string>
     <string name="sources_management_bundle_missing_badge">Non descargado</string>
-    <string name="sources_management_metadata_unavailable_hint">O arquivo de metadatos remoto está dispoñible. O parcheado cos datos instalados segue funcionando, pero a actualización automática está desactivada para esta fonte</string>
+    <string name="sources_management_metadata_unavailable_hint">Non se puido comprobar a última versión. O parcheo co paquete instalado segue funcionando, e a próxima comprobación de actualización volverá intentalo</string>
     <string name="sources_management_metadata_unavailable_hint_missing">O paquete de parches non se puido descargar. A URL de orixe pode ser incorrecta ou o ficheiro non existe</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">O paquete de parches non se puido descargar. A URL de orixe pode ser incorrecta ou o ficheiro non existe. Toca para cambiala</string>
     <string name="sources_management_outdated_manager_badge">Actualizar Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Asinado por</string>
     <string name="sources_management_signing_key_changed_badge">Clave cambiada</string>
     <string name="sources_management_signing_key_changed_hint">A última versión non está asinadoa pola clave que esta fonte usaba anteriormente, polo que non foi instalada. Toca para revisala</string>
+    <string name="sources_management_release_incomplete_badge">Versión danada</string>
+    <string name="sources_management_release_incomplete_hint">A última versión non ten parches que Morphe poida cargar, polo que non foi instalada. O seu autor debe publicar unha versión correxida</string>
     <string name="sources_management_source_enabled">Fonte activada</string>
     <string name="sources_management_source_disabled">Fonte desactivada</string>
     <string name="sources_management_source_updating">Actualizando fonte</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">As fontes na túa rede local non se poden actualizar sen o permiso de Dispositivos próximos</string>
     <string name="sources_signing_key_changed_named">\'%s\' non se actualizou porque a súa última versión non está asinada coa clave que utilizaba anteriormente</string>
     <string name="sources_signing_key_changed_local">O ficheiro non está asinado coa clave que esta fonte utilizaba anteriormente. Para confiar nel, elimine a fonte e engada o ficheiro de novo</string>
+    <string name="sources_release_incomplete_named">\'%s\' non se actualizou porque a súa última versión non ten parches que Morphe poida cargar</string>
+    <string name="sources_release_incomplete_local">O ficheiro non ten parches que Morphe poida cargar. Probablemente foi construído sen soporte para Android</string>
     <string name="sources_signing_key_trust_title">Confiar na nova clave?</string>
     <string name="sources_signing_key_trust_message">A última versión está asinada cunha clave diferente. Ou ben o desenvolvedor substituíu a súa clave, ou ben alguén máis publicou esta versión. Confíe nela só se o desenvolvedor anunciou unha nova clave</string>
     <string name="sources_signing_key_trust_message_unsigned">A última versión non está asinada. Ou ben o desenvolvedor deixou de asinar as versións, ou ben alguén máis publicou esta versión. Confíe nela só se o desenvolvedor o anunciou</string>
@@ -1380,6 +1384,8 @@ Detalles: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Salta as instrucións de descarga e abre o axudante de confianza</string>
     <string name="settings_system_apk_download_helper_auto_batch">Descargar APKs automaticamente en lote</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Comprobea cada aplicación na cola para buscar a versión máis recente que soportan os seus parches e descárgaa co primeiro axudante fiable cando falte ou sexa máis antiga</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Descargar APKs non verificados automaticamente</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Tamén descarga APKs cuxaasinatura Morphe non pode comprobar, polo que un ficheiro modificado non sería detectado</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Non hai ficheiros aquí</string>
     <string name="file_picker_read_error">Non se pode ler este directorio</string>

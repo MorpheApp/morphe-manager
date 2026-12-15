@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Disekat</string>
     <string name="sources_management_metadata_unavailable">Metadata tidak tersedia</string>
     <string name="sources_management_bundle_missing_badge">Tidak dimuat turun</string>
-    <string name="sources_management_metadata_unavailable_hint">Fail metadata jauh tidak tersedia. Menampal dengan berkas terpasang masih berfungsi, tetapi kemas kini automatik dilumpuhkan untuk sumber ini</string>
+    <string name="sources_management_metadata_unavailable_hint">Keluaran terbaru tidak dapat disemak. Menampal dengan bundle yang dipasang masih boleh berfungsi, dan semakan kemas kini seterusnya akan cuba lagi</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Berkas tampalan tidak dapat dimuat turun. URL sumber mungkin salah atau fail itu tidak ada</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Fail tampalan tidak dapat dimuat turun. URL sumber mungkin salah atau fail itu tidak wujud. Ketik untuk mengubahnya</string>
     <string name="sources_management_outdated_manager_badge">Kemas kini Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Ditandatangani oleh</string>
     <string name="sources_management_signing_key_changed_badge">Kunci berubah</string>
     <string name="sources_management_signing_key_changed_hint">Keluaran terbaru tidak ditandatangani oleh kunci yang digunakan oleh sumber ini sebelum ini, jadi ia tidak dipasang. Ketik untuk menyemaknya</string>
+    <string name="sources_management_release_incomplete_badge">Keluaran rosak</string>
+    <string name="sources_management_release_incomplete_hint">Keluaran terbaru tidak mempunyai tampalan yang boleh dimuatkan oleh Morphe, jadi ia tidak dipasang. Penulisnya perlu menerbitkan versi yang telah diperbaiki</string>
     <string name="sources_management_source_enabled">Sumber didayakan</string>
     <string name="sources_management_source_disabled">Sumber dilumpuhkan</string>
     <string name="sources_management_source_updating">Mengemas kini sumber</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Sumber pada rangkaian tempatan anda tidak dapat dikemas kini tanpa kebenaran Peranti Berdekatan</string>
     <string name="sources_signing_key_changed_named">\'%s\' tidak dikemas kini kerana keluaran terbaharunya tidak ditandatangani oleh kunci yang digunakan sebelum ini</string>
     <string name="sources_signing_key_changed_local">Fail ini tidak ditandatangani oleh kunci yang digunakan oleh sumber ini sebelum ini. Untuk mempercayainya, padam sumber tersebut dan tambah fail itu sekali lagi</string>
+    <string name="sources_release_incomplete_named">\'%s\' tidak dikemas kini kerana keluaran terbarunya tidak mempunyai tampalan yang boleh dimuatkan oleh Morphe</string>
+    <string name="sources_release_incomplete_local">Fail ini tidak mempunyai tampalan yang boleh dimuatkan oleh Morphe. Ia berkemungkinan dibina tanpa sokongan Android</string>
     <string name="sources_signing_key_trust_title">Percayai kunci baharu?</string>
     <string name="sources_signing_key_trust_message">Keluaran terbaru ditandatangani oleh kunci yang berbeza. Sama ada pembangun telah menggantikan kunci mereka, atau orang lain telah menerbitkan keluaran ini. Hanya percayainya jika pembangun telah mengumumkan kunci baharu</string>
     <string name="sources_signing_key_trust_message_unsigned">Keluaran terbaru tidak ditandatangani. Sama ada pembangun telah berhenti menandatangani keluaran, atau orang lain telah menerbitkan keluaran ini. Hanya percayainya jika pembangun telah mengumumkannya</string>
@@ -1380,6 +1384,8 @@ Butiran: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Melepasi arahan muat turun dan membuka pembantu yang dipercayai</string>
     <string name="settings_system_apk_download_helper_auto_batch">Muat turun APK secara automatik dalam kelompok</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Menyemak setiap aplikasi yang sedang dalam giliran untuk versi terbaharu yang disokong oleh tampalannya dan memuat turunnya dengan pembantu dipercayai pertama apabila ia tiada atau ketinggalan</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Muat turun APK yang tidak disahkan secara automatik</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Juga memuat turun APK yang tandatangannya tidak dapat diperiksa oleh Morphe, jadi fail yang diubah suai tidak akan dikesan</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Tiada fail di sini</string>
     <string name="file_picker_read_error">Tidak dapat membaca direktori ini</string>

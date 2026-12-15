@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Bloķēts</string>
     <string name="sources_management_metadata_unavailable">Metadati nav pieejami</string>
     <string name="sources_management_bundle_missing_badge">Nelejupielādēts</string>
-    <string name="sources_management_metadata_unavailable_hint">Attālinātais metadatu fails nav pieejams. Labošana ar instalēto pakotni joprojām darbojas, taču šim avotam automātiskie atjauninājumi ir izslēgti</string>
+    <string name="sources_management_metadata_unavailable_hint">Neizdevās pārbaudīt jaunāko izlaidi. Patching ar instalēto pakaupi joprojām darbojas, un nākamā atjauninājumu pārbaude mēģinās vēlreiz</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Labojumu pakotni neizdevās lejupielādēt. Avota URL var būt nepareizs vai fails neeksistē</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Patchu pakotni neizdevās lejupielādēt. Avota URL adrese var būt nepareiza vai fails neeksistē. Pieskarieties, lai to mainītu</string>
     <string name="sources_management_outdated_manager_badge">Atjaunināt Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Parakstījis</string>
     <string name="sources_management_signing_key_changed_badge">Atslēga mainīta</string>
     <string name="sources_management_signing_key_changed_hint">Jaunākais izlaidums nav parakstīts ar atslēgu, ko šis avots izmantoja iepriekš, tāpēc tas netika instalēts. Pieskarieties, lai to pārskatītu</string>
+    <string name="sources_management_release_incomplete_badge">Bojāta izlaide</string>
+    <string name="sources_management_release_incomplete_hint">Jaunākajai izlaidai nav patchu, kurus Morphe var ielādēt, tāpēc tā netika instalēta. Tās autoram ir jāpublicē labota versija</string>
     <string name="sources_management_source_enabled">Avots iespējots</string>
     <string name="sources_management_source_disabled">Avots atspējots</string>
     <string name="sources_management_source_updating">Atjaunina avotu</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Avotusēktiesi jūsu vietējā tīklā nevar tikt atjaunināti bez atļaujas piekļūt tuvē esošajām ierīcēm</string>
     <string name="sources_signing_key_changed_named">\'%s\' netika atjaunināts, jo tā jaunākā versija nav parakstīta ar iepriekš izmantoto atslēgu</string>
     <string name="sources_signing_key_changed_local">Fails nav parakstīts ar atslēgu, ko šis avots izmantoja iepriekš. Lai uzticētos tam, dzēsiet avotu un pievienojiet failu vēlreiz</string>
+    <string name="sources_release_incomplete_named">\'%s\' netika atjaunināts, jo tā jaunākajai izlaidai nav patchu, kurus Morphe var ielādēt</string>
+    <string name="sources_release_incomplete_local">Failam nav patchu, kurus Morphe var ielādēt. Visticamāk, tas ir izveidots bez Android atbalsta</string>
     <string name="sources_signing_key_trust_title">Uzticēties jaunajai atslēgai?</string>
     <string name="sources_signing_key_trust_message">Jaunākā versija ir parakstīta ar citu atslēgu. Iespējams, izstrādātājs ir nomainījis atslēgu vai šo versiju ir publicējis kāds cits. Uzticieties tai tikai tad, ja izstrādātājs ir paziņojis par jaunu atslēgu</string>
     <string name="sources_signing_key_trust_message_unsigned">Jaunākā versija nav parakstīta. Iespējams, izstrādātājs ir pārstājis parakstīt versijas vai šo versiju ir publicējis kāds cits. Uzticieties tai tikai tad, ja izstrādātājs to ir paziņojis</string>
@@ -1379,6 +1383,8 @@ Sīkāk: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Izlaiž lejupielādes norādījumus un atver uzticamo palīgu</string>
     <string name="settings_system_apk_download_helper_auto_batch">Automātiski lejupielādēt APK grupās</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Pārbauda katru rindā esošu lietotni, lai atrastu jaunāko versiju, ko atbalsta tās lapisi, un lejupielādē to, izmantojot pirmo uzticamo palīgu, ja tā trūkst vai ir novecotēja</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Automātiski lejupielādēt nepārbaudītas APK</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Tārpēc lejupielādē arī APK, kuru parakstu Morphe nevar pārbaudīt, tāpēc modificētu failu nevarētu atklāt</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Šeit nav failu</string>
     <string name="file_picker_read_error">Nevar izlasīt šo katalogu</string>

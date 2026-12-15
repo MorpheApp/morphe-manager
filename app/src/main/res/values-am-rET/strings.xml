@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">ታግዷል</string>
     <string name="sources_management_metadata_unavailable">ሜታዳታ አይገኝም</string>
     <string name="sources_management_bundle_missing_badge">አልወረደም</string>
-    <string name="sources_management_metadata_unavailable_hint">የርቀት ሜታዳታ ፋይሉ አይገኝም። ከተጫነው ባንድል ጋር ፓች ማድረግ አሁንም ይሰራል፣ ነገር ግን ለዚህ ምንጭ አውቶ-አፕዴት ተዘግቷል</string>
+    <string name="sources_management_metadata_unavailable_hint">የቅርብ ጊዜው ልቀት መፈተሽ አልቻለም። ከተጫነው ጥቅል ጋር ማስተካከያ ማድረግ አሁንም ይሠራል፣ እና የሚቀጥለው የዘመና aggiornamento ፍተሻ እንደገና ይሞክራል</string>
     <string name="sources_management_metadata_unavailable_hint_missing">የፓች ባንድሉን ማውረድ አልተቻለም። የምንጭ URL ስህተት ሊሆን ይችላል ወይም ፋይሉ የለም</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">የፓች ባንድሉ ሊወርድ አልቻለም። የምንጩ URL ስህተት ሊሆን ይችላል ወይም ፋይሉ የለም። ለመቀየር ይጫኑ</string>
     <string name="sources_management_outdated_manager_badge">Morpheን ያዘምኑ</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">የተፈረመው በ</string>
     <string name="sources_management_signing_key_changed_badge">ቁልፍ ተቀይሯል</string>
     <string name="sources_management_signing_key_changed_hint">የመጨረሻው ስሪት ይህ ምንጭ ቀደም ሲል የተጠቀመው ቁልፍ አልተፈረመበትም፣ ስለዚህ አልተጫነም። ለመገምገም ይጫኑት</string>
+    <string name="sources_management_release_incomplete_badge">የተበላሸ ልቀት</string>
+    <string name="sources_management_release_incomplete_hint">የቅርብ ጊዜው ልቀት Morphe ሊጭናቸው የሚችላቸው ማስተካከያዎች የሉትም፣ ስለዚህ አልተጫነም። ደራሲው የተስተካከለውን ማተም አለበት</string>
     <string name="sources_management_source_enabled">ምንጭ ነቅቷል</string>
     <string name="sources_management_source_disabled">ምንጭ ተሰናክሏል</string>
     <string name="sources_management_source_updating">ምንጩን በማዘመን ላይ</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">በአቅራቢያ ያሉ መሳሪያዎች ፈቃድ ሳይኖር በየአካባቢው መረብ ላይ ያሉ ምንጮችን ማዘመን አይቻልም</string>
     <string name="sources_signing_key_changed_named">\'%s\' የቅርብ ጊዜ ስሪቱ ቀደም ሲል በተጠቀመው ቁልፍ ስላልተፈረመ አልተዘመናም</string>
     <string name="sources_signing_key_changed_local">ፋይሉ ይህ ምንጭ ቀደም ሲል የተጠቀመው ቁልፍ አልተፈረመበትም። ለማመን፣ ምንጩን ያጥፉ እና ፋይሉን እንደገና ያክሉ</string>
+    <string name="sources_release_incomplete_named">\'%s\' አልተዘመናም ምክንያቱም የቅርብ ጊዜው ልቀቱ Morphe ሊጭናቸው የሚችላቸው ማስተካከያዎች የሉትም</string>
+    <string name="sources_release_incomplete_local">ፋይሉ Morphe ሊጭናቸው የሚችላቸው ማስተካከያዎች የሉትም። ምናልባትም ያለ አንድሮይድ ድጋፍ የተገነባ ነው</string>
     <string name="sources_signing_key_trust_title">አዲሱን ቁልፍ ያምኑ?</string>
     <string name="sources_signing_key_trust_message">የመጨረሻው ስሪት በተለየ ቁልፍ ተፈርሟል። ወይ አልሚው ቁልፉን ቀይሯል፣ ወይም ሌላ ሰው ይህንን ስሪት አውጥቷል። አልሚው አዲስ ቁልፍ ማሳወቁን ካረጋገጡ ብቻ ያምኑት</string>
     <string name="sources_signing_key_trust_message_unsigned">የመጨረሻው ስሪት አልተፈረመም። ወይ አልሚው ስሪቶችን መፈረም አቁሟል፣ ወይም ሌላ ሰው ይህንን ስሪት አውጥቷል። አልሚው ካሳወቀው ብቻ ያምኑት</string>
@@ -1379,6 +1383,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">የማውረጃ መመሪያዎችን ይዘልላል እና የታመነውን ረዳት ይከፍታል</string>
     <string name="settings_system_apk_download_helper_auto_batch">APKዎችን በጅምላ በራስ-ሰር አውርድ</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">በጥበቃ ዝርዝር ውስጥ ያሉ እያንዳንዱን መተግበሪያ ፓቾቹ የሚደግፉትን የቅርብ ጊዜ ስሪት እንዲያረጋግጥ ያደርጋል፣ እና ስሪቱ ከሌለ ወይም የቆየ ከሆነ በመጀመሪያው የታመነ ረዳት አማካኝነት ያወርደዋል</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">ያልተረጋገጡ APKዎችን በራስ-ሰር አውርድ</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Morphe ፊርማውን ሊያረጋግጥ የማይችላቸውን APKዎችም አውርዶ ያቀርባል፣ ስለዚህ የተሻሻለ ፋይል ቢኖር አይታወቅም</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">እዚህ ምንም ፋይሎች የሉም</string>
     <string name="file_picker_read_error">ይህንን ማህደር ማንበብ አይቻልም</string>

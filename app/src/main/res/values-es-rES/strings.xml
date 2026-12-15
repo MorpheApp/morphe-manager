@@ -214,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">Bloqueado</string>
     <string name="sources_management_metadata_unavailable">Metadatos no disponibles</string>
     <string name="sources_management_bundle_missing_badge">No descargado</string>
-    <string name="sources_management_metadata_unavailable_hint">El archivo de metadatos remoto no está disponible. La aplicación de parches con el paquete instalado sigue funcionando, pero la actualización automática está desactivada para esta fuente</string>
+    <string name="sources_management_metadata_unavailable_hint">No se pudo comprobar la última versión. El parcheo con el paquete instalado sigue funcionando y el próximo control de actualizaciones lo intentará de nuevo</string>
     <string name="sources_management_metadata_unavailable_hint_missing">No se ha podido descargar el paquete de parches. Es posible que la URL de la fuente sea incorrecta o que el archivo no exista</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">No se ha podido descargar el paquete de parches. Es posible que la URL de la fuente sea incorrecta o que el archivo no exista. Pulsa para cambiarla</string>
     <string name="sources_management_outdated_manager_badge">Actualizar Morphe</string>
@@ -224,6 +224,8 @@
     <string name="sources_management_signed_by">Firmado por</string>
     <string name="sources_management_signing_key_changed_badge">Clave cambiada</string>
     <string name="sources_management_signing_key_changed_hint">La última versión no está firmada con la clave que esta fuente utilizaba anteriormente, por lo que no se instaló. Toca para revisarla</string>
+    <string name="sources_management_release_incomplete_badge">Versión corrupta</string>
+    <string name="sources_management_release_incomplete_hint">La última versión no tiene parches que Morphe pueda cargar, por lo que no se instaló. Su autor debe publicar una versión corregida</string>
     <string name="sources_management_source_enabled">Fuente activada</string>
     <string name="sources_management_source_disabled">Fuente desactivada</string>
     <string name="sources_management_source_updating">Actualizando fuente</string>
@@ -263,6 +265,8 @@
     <string name="sources_local_network_denied">Las fuentes de tu red local no se pueden actualizar sin el permiso de Dispositivos cercanos</string>
     <string name="sources_signing_key_changed_named">\'%s\' no se actualizó porque su última versión no está firmada con la clave que utilizaba anteriormente</string>
     <string name="sources_signing_key_changed_local">El archivo no está firmado con la clave que esta fuente utilizaba anteriormente. Para confiar en él, elimina la fuente y añade el archivo de nuevo</string>
+    <string name="sources_release_incomplete_named">«%s» no se ha actualizado porque su última versión no tiene parches que Morphe pueda cargar</string>
+    <string name="sources_release_incomplete_local">El archivo no tiene parches que Morphe pueda cargar. Probablemente fue compilado sin soporte para Android</string>
     <string name="sources_signing_key_trust_title">¿Confiar en la nueva clave?</string>
     <string name="sources_signing_key_trust_message">La última versión está firmada con una clave diferente. Es posible que el desarrollador haya reemplazado su clave o que alguien más haya publicado esta versión. Confía solo si el desarrollador ha anunciado una nueva clave</string>
     <string name="sources_signing_key_trust_message_unsigned">La última versión no está firmada. Es posible que el desarrollador haya dejado de firmar las versiones o que alguien más haya publicado esta versión. Confía solo si el desarrollador lo ha anunciado</string>
@@ -1380,6 +1384,8 @@ Detalles: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Omite las instrucciones de descarga y abre la app auxiliar de confianza</string>
     <string name="settings_system_apk_download_helper_auto_batch">Descargar APK en lote automáticamente</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Comprueba todas las aplicaciones en cola para ver cuál es la versión más reciente compatible con sus parches y la descarga con la primera app auxiliar de confianza cuando falte o esté desactualizada.</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Descargar APK no verificados automáticamente</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">También descarga APK cuya firma Morphe no puede comprobar, por lo que no se detectaría un archivo modificado</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">No hay archivos aquí</string>
     <string name="file_picker_read_error">No se puede leer este directorio</string>

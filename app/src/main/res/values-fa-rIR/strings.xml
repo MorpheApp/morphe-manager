@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">مسدودشده</string>
     <string name="sources_management_metadata_unavailable">فراداده در دسترس نیست</string>
     <string name="sources_management_bundle_missing_badge">دانلود نشده است</string>
-    <string name="sources_management_metadata_unavailable_hint">فایل فرادادهٔ راه دور در دسترس نیست. پچ‌کردن با بستهٔ نصب‌شده همچنان کار می‌کند، اما به‌روزرسانی خودکار برای این منبع غیرفعال است</string>
+    <string name="sources_management_metadata_unavailable_hint">امکان بررسی آخرین نسخه وجود نداشت. وصله کردن با بسته نصب شده همچنان کار می‌کند و در بررسی بعدی به‌روزرسانی، دوباره تلاش خواهد شد</string>
     <string name="sources_management_metadata_unavailable_hint_missing">بستهٔ پچ قابل دانلود نیست. ممکن است نشانی منبع نادرست باشد یا فایل وجود نداشته باشد</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">بستهٔ پچ قابل دانلود نیست. ممکن است نشانی منبع نادرست باشد یا فایل وجود نداشته باشد. برای تغییر آن ضربه بزنید</string>
     <string name="sources_management_outdated_manager_badge">به‌روزرسانی Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">امضا شده توسط</string>
     <string name="sources_management_signing_key_changed_badge">کلید تغییر کرده است</string>
     <string name="sources_management_signing_key_changed_hint">آخرین نسخه توسط کلیدی که این منبع قبلاً استفاده می‌کرد امضا نشده است، بنابراین نصب نشد. برای بررسی آن ضربه بزنید</string>
+    <string name="sources_management_release_incomplete_badge">نسخه ناقص</string>
+    <string name="sources_management_release_incomplete_hint">آخرین نسخه هیچ وصله‌ای که Morphe بتواند بارگذاری کند ندارد، بنابراین نصب نشد. نویسنده آن باید یک نسخه اصلاح‌شده منتشر کند</string>
     <string name="sources_management_source_enabled">منبع فعال شد</string>
     <string name="sources_management_source_disabled">منبع غیرفعال شد</string>
     <string name="sources_management_source_updating">در حال به‌روزرسانی منبع</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">منابع موجود در شبکه محلی شما بدون مجوز دستگاه‌های نزدیک قابل به‌روزرسانی نیستند</string>
     <string name="sources_signing_key_changed_named">\'%s\' به‌روزرسانی نشد زیرا آخرین نسخه آن توسط کلیدی که قبلاً استفاده می‌کرد امضا نشده است</string>
     <string name="sources_signing_key_changed_local">این فایل با کلیدی که این منبع قبلاً استفاده می‌کرد، امضا نشده است. برای اعتماد به آن، منبع را حذف کرده و فایل را دوباره اضافه کنید</string>
+    <string name="sources_release_incomplete_named">\'%s\' به‌روزرسانی نشد زیرا آخرین نسخه آن هیچ وصله‌ای که Morphe بتواند بارگذاری کند ندارد</string>
+    <string name="sources_release_incomplete_local">این فایل هیچ وصله‌ای که Morphe بتواند بارگذاری کند ندارد. احتمالاً بدون پشتیبانی از اندروید ساخته شده است</string>
     <string name="sources_signing_key_trust_title">به کلید جدید اعتماد کنید؟</string>
     <string name="sources_signing_key_trust_message">آخرین نسخه با کلید متفاوتی امضا شده است. یا توسعه‌دهنده کلید خود را جایگزین کرده است، یا شخص دیگری این نسخه را منتشر کرده است. تنها در صورتی به آن اعتماد کنید که توسعه‌دهنده کلید جدیدی را اعلام کرده باشد</string>
     <string name="sources_signing_key_trust_message_unsigned">آخرین نسخه امضا نشده است. یا توسعه‌دهنده امضای نسخه‌ها را متوقف کرده است، یا شخص دیگری این نسخه را منتشر کرده است. تنها در صورتی به آن اعتماد کنید که توسعه‌دهنده آن را اعلام کرده باشد</string>
@@ -1379,6 +1383,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">دستورالعمل‌های دانلود را نادیده می‌گیرد و کمک‌کننده مورد اعتماد را باز می‌کند</string>
     <string name="settings_system_apk_download_helper_auto_batch">دانلود خودکار APKها به صورت دسته‌ای</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">هر اپلیکیشن در صف را برای جدیدترین نسخه‌ای که وصله‌هایش پشتیبانی می‌کنند بررسی می‌کند و در صورت نبودن یا قدیمی بودن، آن را با اولین کمکی مورد اعتماد دانلود می‌کند</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">دانلود خودکار APKهای تأیید نشده</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">همچنین APKهایی را که Morphe نمی‌تواند امضای آن‌ها را بررسی کند دانلود می‌کند، بنابراین فایل‌های تغییریافته شناسایی نخواهند شد</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">اینجا فایلی نیست</string>
     <string name="file_picker_read_error">خواندن این پوشه ممکن نیست</string>

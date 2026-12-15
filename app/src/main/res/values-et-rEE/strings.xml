@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Blokeeritud</string>
     <string name="sources_management_metadata_unavailable">Metaandmed puuduvad</string>
     <string name="sources_management_bundle_missing_badge">Ei ole allalaaditud</string>
-    <string name="sources_management_metadata_unavailable_hint">Kaugmetaandmete fail ei ole saadaval. Installitud paketiga paikamine toimib endiselt, kuid selle allika automaatne värskendamine on keelatud</string>
+    <string name="sources_management_metadata_unavailable_hint">Uusima versiooni kontrollimist ei õnnestunud. Paigutamine installitud paketiga toimib ikka ning järgmine uuenduskontroll proovib uuesti</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Paigapaketti ei õnnestunud alla laadida. Allika URL võib olla vale või fail puudub</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Paigapaketti ei õnnestunud alla laadida. Allika URL võib olla vale või fail puudub. Muutmiseks puuduta</string>
     <string name="sources_management_outdated_manager_badge">Uuenda Morphet</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Allkirjastaja</string>
     <string name="sources_management_signing_key_changed_badge">Võti on muutunud</string>
     <string name="sources_management_signing_key_changed_hint">Uusim versioon ei ole allkirjastatud võtmega, mida see allikas varem kasutas, mistõttu seda ei installitud. Puuduta ülevaatamiseks</string>
+    <string name="sources_management_release_incomplete_badge">Riikutud versioon</string>
+    <string name="sources_management_release_incomplete_hint">Uusimal versioonil ei ole paiku, mida Morphe saaks laadida, seega ei installitud seda. Autor peab avaldama parandatud versiooni</string>
     <string name="sources_management_source_enabled">Allikas on lubatud</string>
     <string name="sources_management_source_disabled">Allikas on keelatud</string>
     <string name="sources_management_source_updating">Allika uuendamine</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Allikaid teie kohalikus võrgus ei saa uuendada ilma lähedaste seadmete loaga</string>
     <string name="sources_signing_key_changed_named">\'%s\' ei uuendatud, sest selle uusim versioon ei ole allkirjastatud võtmega, mida see varem kasutas</string>
     <string name="sources_signing_key_changed_local">Fail ei ole allkirjastatud võtmega, mida see allikas varem kasutas. Selle usaldamiseks kustuta allikas ja lisa fail uuesti</string>
+    <string name="sources_release_incomplete_named">\'%s\' ei uuendatud, sest selle uusimal versioonil ei ole paiku, mida Morphe saaks laadida</string>
+    <string name="sources_release_incomplete_local">Failil ei ole paiku, mida Morphe saaks laadida. See on tõenäoliselt loodud ilma Androidi toetusega</string>
     <string name="sources_signing_key_trust_title">Kas usaldada uut võtit?</string>
     <string name="sources_signing_key_trust_message">Uusim versioon on allkirjastatud teise võtme abil. Kas arendaja asendas oma võtme või on selle versiooni avaldanud keegi muu. Usalda seda ainult juhul, kui arendaja on teatanud uuest võtmest</string>
     <string name="sources_signing_key_trust_message_unsigned">Uusim versioon pole allkirjastatud. Kas arendaja lõpetas versioonide allkirjastamise või on selle versiooni avaldanud keegi muu. Usalda seda ainult juhul, kui arendaja on seda teatanud</string>
@@ -1379,6 +1383,8 @@ Piltide mõõtmed peavad olema järgmised:
     <string name="settings_system_apk_download_helper_open_directly_description">Jätab allalaadimisjuhised vahele ja avab usaldatud abirakenduse</string>
     <string name="settings_system_apk_download_helper_auto_batch">Laadi APK-d automaatselt partiina alla</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Kontrollib iga järjekorra all oleva rakenduse puhul uusimat versiooni, mida selle parandused toetavad, ning laadib selle esimese usaldatud abilise abil alla, kui see puudub või on vananenud</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Laadi alla tõendamata APK-d automaatselt</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Laadib alla ka APK-d, mille allkirja Morphe ei saa kontrollida, mistõttu muudetud faili ei tuvastataks</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Siin pole faile</string>
     <string name="file_picker_read_error">Seda kataloogi ei õnnestunud lugeda</string>

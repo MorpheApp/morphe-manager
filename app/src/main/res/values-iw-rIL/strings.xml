@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">חסום</string>
     <string name="sources_management_metadata_unavailable">מטא-נתונים לא זמינים</string>
     <string name="sources_management_bundle_missing_badge">לא הורד</string>
-    <string name="sources_management_metadata_unavailable_hint">קובץ המטא-נתונים המרוחק לא זמין. תיקון באמצעות החבילה המותקנת עדיין עובד, אך עדכון אוטומטי מושבת עבור מקור זה</string>
+    <string name="sources_management_metadata_unavailable_hint">לא ניתן היה לבדוק את הגרסה האחרונה. תיקון באמצעות החבילה המותקנת עדיין עובד, והבדיקה הבאה לעדכונים תנסה שוב</string>
     <string name="sources_management_metadata_unavailable_hint_missing">לא ניתן להוריד את חבילת התיקון. כתובת ה-URL של המקור עשויה להיות שגויה או שהקובץ אינו קיים</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">לא ניתן היה להוריד את חבילת התיקונים. ייתכן שכתובת ה-URL של המקור אינה נכונה או שהקובץ אינו קיים. לחץ כדי לשנות אותה</string>
     <string name="sources_management_outdated_manager_badge">עדכן Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">נחתם על ידי</string>
     <string name="sources_management_signing_key_changed_badge">המפתח שונה</string>
     <string name="sources_management_signing_key_changed_hint">הגרסה האחרונה לא נחתמה באמצעות המפתח שהמקור הזה השתמש בו בעבר, ולכן היא לא הותקנה. הקש כדי לבחון אותה</string>
+    <string name="sources_management_release_incomplete_badge">גרסה פגומה</string>
+    <string name="sources_management_release_incomplete_hint">בגרסה האחרונה אין תיקונים ש-Morphe יכולה לטעון, לכן היא לא הותקנה. על מחברה לפרסם גרסה מתוקנת</string>
     <string name="sources_management_source_enabled">מקור מופעל</string>
     <string name="sources_management_source_disabled">מקור מושבת</string>
     <string name="sources_management_source_updating">עדכון מקור</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">לא ניתן לעדכן מקורות ברשת המקומית שלך ללא הרשאת \"מכשירים בקרבת מקום\"</string>
     <string name="sources_signing_key_changed_named">\'%s\' לא עודכן מכיוון שהגרסה האחרונה שלו לא נחתמה באמצעות המפתח שבו הוא השתמש בעבר</string>
     <string name="sources_signing_key_changed_local">הקובץ אינו חתום על ידי המפתח שבו השתמש מקור זה בעבר. כדי לסמוך עליו, מחק את המקור והוסף את הקובץ שוב</string>
+    <string name="sources_release_incomplete_named">\'%s\' לא עודכן מכיוון שבגרסה האחרונה שלו אין תיקונים ש-Morphe יכולה לטעון</string>
+    <string name="sources_release_incomplete_local">בקובץ אין תיקונים ש-Morphe יכולה לטעון. סביר להניח שהוא נבנה ללא תמיכה ב-Android</string>
     <string name="sources_signing_key_trust_title">סמוך על המפתח החדש?</string>
     <string name="sources_signing_key_trust_message">הגרסה האחרונה חתומה על ידי מפתח שונה. ייתכן שהמפתח החליף את המפתח שלו, או שמישהו אחר פרסם את הגרסה הזו. סמוך עליה רק אם המפתח הודיע על מפתח חדש</string>
     <string name="sources_signing_key_trust_message_unsigned">הגרסה האחרונה אינה חתומה. ייתכן שהמפתח הפסיק לחתום על גרסאות, או שמישהו אחר פרסם את הגרסה הזו. סמוך עליה רק אם המפתח הודיע על כך</string>
@@ -1389,6 +1393,8 @@ drawable-xxhdpi: 387x144 פיקסלים
     <string name="settings_system_apk_download_helper_open_directly_description">מדלג על הוראות ההורדה ופותח את העוזר המהימן</string>
     <string name="settings_system_apk_download_helper_auto_batch">הורד קובצי APK באופן אוטומטי במקבץ</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">בודק עבור כל אפליקציה בתור את הגרסה החדשה ביותר שהתיקונים שלה תומכים בה, ומוריד אותה באמצעות העוזר המהימן הראשון כאשר היא חסרה או מיושנת</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">הורד קבצי APK שלא אומתו באופן אוטומטי</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">מוריד גם קבצי APK שהחתימה שלהם Morphe אינו יכול לבדוק, כך שקובץ שעבר שינוי לא יזוהה</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">אין קבצים כאן</string>
     <string name="file_picker_read_error">לא ניתן לקרוא תיקייה זו</string>

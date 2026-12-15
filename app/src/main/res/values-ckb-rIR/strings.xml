@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">بلۆکراو</string>
     <string name="sources_management_metadata_unavailable">مێتاداتا N/A</string>
     <string name="sources_management_bundle_missing_badge">داگرای نەبووە</string>
-    <string name="sources_management_metadata_unavailable_hint">فایلی مێتاداتای دوور بەردەست نیە. پینەکردن لەگەڵ گورزەی دامەزراو هێشتا کاردەکات، بەڵام نوێکردنەوەی خۆکار بۆ ئەم سەرچاوەیە ناچالاک کراوە</string>
+    <string name="sources_management_metadata_unavailable_hint">ناوتۆکی نوێترین وەشان نەگاترا. چاککردنەوە بەو کۆمەڵە دامەزراوەیانەی کە جێگیرکراون هێشتا کار دەکات، و لە پشکنینی داهاتووی نوێکردنەوە دووبارە هەوڵ دەدرێت</string>
     <string name="sources_management_metadata_unavailable_hint_missing">نەتوانرا گورزەی پینەکردن دابەزێنرێت. سەرچاوەی بەستەر لەوانەیە هەڵە بێت یان فایلەکە بوونی نەبێت</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">نەتوانرا گورزەی پینەکردن دابەزێنرێت. سەرچاوەی بەستەر لەوانەیە هەڵە بێت یان فایلەکە بوونی نەبێت. کلیک بکە بۆ گۆڕینی</string>
     <string name="sources_management_outdated_manager_badge">نوێکردنەوەی Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">واژۆکراوە لەلایەن</string>
     <string name="sources_management_signing_key_changed_badge">کلیل گۆڕاوە</string>
     <string name="sources_management_signing_key_changed_hint">دەرچوونی نوێترین بەو کلیلەی کە ئەم سەرچاوەیە پێشتر بەکارهێنابووە واژۆ نەکراوە، بۆیە دامەزراندنی نەکرا. بۆ پێداچوونەوەی کلیک بکە</string>
+    <string name="sources_management_release_incomplete_badge">وەشانی تێکشاو</string>
+    <string name="sources_management_release_incomplete_hint">نوێترین وەشان هیچ چاککردنەوەیەکی تێدا نییە کە Morphe بتوانێت لایبەرێت، بۆیە جێگیر نەکرا. پێویستە نووسەرەکەی وەشانێکی چاککراو بڵاو بکاتەوە</string>
     <string name="sources_management_source_enabled">سەرچاوە چالاککرا</string>
     <string name="sources_management_source_disabled">سەرچاوە ناچالاککرا</string>
     <string name="sources_management_source_updating">نوێکردنەوەی سەرچاوە</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">سەرچاوەکانی تۆڕی ناوخۆییت ناتوانرێت نوێ بکرێنەوە بەبێ مۆڵەتی ئامێرەکانی نزیک</string>
     <string name="sources_signing_key_changed_named">\'%s\' نوێ نەکراوەوە چونکە دەرچوونی نوێترینی بەو کلیلە واژۆ نەکراوە کە پێشتر بەکارهێنابووە</string>
     <string name="sources_signing_key_changed_local">فایلەکە بەو کلیلە واژۆ نەکراوە کە ئەم سەرچاوەیە پێشتر بەکارهێنابووە. بۆ متمانەپێکردنی، سەرچاوەکە بسڕەوە و دووبارە فایلەکە زیاد بکە</string>
+    <string name="sources_release_incomplete_named">\'%s\' نوێ نەکراوە چونکە نوێترین وەشانەکەی هیچ چاککردنەوەیەکی تێدا نییە کە Morphe بتوانێت لایبەرێت</string>
+    <string name="sources_release_incomplete_local">فایلەکە هیچ چاککردنەوەیەکی تێدا نییە کە Morphe بتوانێت لایبەرێت. ئەگەری زۆرە بێ پشتیوانیکردنی Android دروست کرابێت</string>
     <string name="sources_signing_key_trust_title">متمانە بە کلیلی نوێیەکە بکەین؟</string>
     <string name="sources_signing_key_trust_message">دوایین وەشان بە کلیلێکی جیاواز واژۆکراوە. یان گەشەپێدەر کلیلەکەی گۆڕیوە، یان کەسێکی تر ئەم وەشانەی بڵاو کردووەتەوە. تەنها متمانەی پێ بکە ئەگەر گەشەپێدەر کلیلێکی نوێی ڕاگەیاندبێت</string>
     <string name="sources_signing_key_trust_message_unsigned">دەرچوونی نوێترین واژۆ نەکراوە. یان گەشەپێدەر واژۆکردنی دەرچوونەکانی ڕاگرتین، یان کەسێکی تر ئەم دەرچوونەی بڵاوکردووەتەوە. تەنها ئەگەر گەشەپێدەر ڕایگەیاند، متمانەی پێ بکە</string>
@@ -1380,6 +1384,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">ڕێنماییەکانی داگرتن دەپەڕاندێت و یارمەتیدەری جێی متمانە دەکاتەوە</string>
     <string name="settings_system_apk_download_helper_auto_batch">داگرتنی APK-کان بە شێوەی خۆکار و بە کۆمەڵ</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">پشکنینی هەموو ئەپڵیکەیشنە ڕیزکراوەکان دەکات بۆ نوێترین وەشان کە پاتچەکانی پشتگیری دەکات و دایبەزێنێت بە یەکەم یاریدەدەری جێگەی متمانە کاتێک نەبووبێت یان کۆن بووبێت</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">داگراند کردنی ئۆتۆماتیکی APK-ـەکانی سەلمێنراو نەبوونی</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">هەروەها ئەو APK-انەش دابەزێنێت کە Morphe ناتوانێت واژۆیەکانیان بپشکنێت، بۆیە فایلێکی دەستکاری کراو نابێت دەستنیشان بکرێت</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">هیچ فایلێک لێرە نییە</string>
     <string name="file_picker_read_error">ناتوانرێت ئەم فۆڵدەرە بخوێندرێت</string>

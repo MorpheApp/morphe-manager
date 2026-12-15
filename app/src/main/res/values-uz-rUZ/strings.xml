@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Bloklangan</string>
     <string name="sources_management_metadata_unavailable">Metadata mavjud emas</string>
     <string name="sources_management_bundle_missing_badge">Yuklab olinmagan</string>
-    <string name="sources_management_metadata_unavailable_hint">Masofaviy metadata fayli mavjud emas. O‘rnatilgan to‘plam bilan patchlash ishlaydi, lekin ushbu manba uchun avtomatik yangilash o‘chirilgan</string>
+    <string name="sources_management_metadata_unavailable_hint">Oxirgi versiyani tekshirib bo\'lmadi. O\'rnatilgan paket bilan yamama qilish hali ham ishlaydi va keyingi yangilanish tekshiruvi qayta urinib ko\'radi</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Patch to‘plamini yuklab olish imkoniyati yo‘q. Manba URL noto‘g‘ri yoki fayl mavjud emas</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Patch paketi yuklab olunamadi. Manba URL manzili noto\"g\'ri bo\'lishi mumkin yoki fayl mavjud emas. Uni o\'zgartirish uchun bosing</string>
     <string name="sources_management_outdated_manager_badge">Morphe ni yangilang</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Imzolangan:</string>
     <string name="sources_management_signing_key_changed_badge">Kalit o\'zgardi</string>
     <string name="sources_management_signing_key_changed_hint">Oxirgi versiya ushbu manba avval ishlatgan kalit bilan imzolanmagan, shuning uchun u o\'rnatilmadi. Ko\'rib chiqish uchun bosing</string>
+    <string name="sources_management_release_incomplete_badge">Buzilgan versiya</string>
+    <string name="sources_management_release_incomplete_hint">Oxirgi versiyada Morphe yuklay oladigan yamamalar yo\'q, shuning uchun u o\'rnatilmadi. Muallifi tuzatilgan versiyani nashr qilishi kerak</string>
     <string name="sources_management_source_enabled">Manba faol</string>
     <string name="sources_management_source_disabled">Manba faol emas</string>
     <string name="sources_management_source_updating">Manbani yangilash</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Yaqin atrofdagi qurilmalar ruxsatisiz mahalliy tarmogingizdagi manbalarni yangilab bo\"lib bo\"lmaydi</string>
     <string name="sources_signing_key_changed_named">\'%s\' yangilanmadi, chunki uning oxirgi versiyasi avval ishlatilgan kalit bilan imzolanmagan</string>
     <string name="sources_signing_key_changed_local">Fayl ushbu manba avval ishlatgan kalit bilan imzolanmagan. Unga ishonish uchun manbani o\'chirib, faylni qaytadan qo\'shing</string>
+    <string name="sources_release_incomplete_named">\'%s\' yangilanmadi, chunki uning oxirgi versiyasida Morphe yuklay oladigan yamamalar yo\'q</string>
+    <string name="sources_release_incomplete_local">Faylda Morphe yuklay oladigan yamamalar yo\'q. U katta ehtimol bilan Android qo\'llab-quvvatlanmasdan yaratilgan</string>
     <string name="sources_signing_key_trust_title">Yangi kalitga ishonasizmi?</string>
     <string name="sources_signing_key_trust_message">Oxirgi versiya boshqa kalit bilan imzolangan. Yo dasturchi kalitini almashtirgan, yoki ushbu versiyani boshqa kimdir nashr etgan. Faqat dasturchi yangi kalit haqida e\'lon qilgan bo\'lsagina unga ishoning</string>
     <string name="sources_signing_key_trust_message_unsigned">Oxirgi versiya imzolanmagan. Yoki dasturchi versiyalarni imzolashni to\'xtatgan, yoki ushbu versiyani boshqa kimdir nashr qilgan. Faqat dasturchi buni e\'lon qilgan bo\'lsagina ishoning</string>
@@ -1379,6 +1383,8 @@ Ma’lumotlar: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Yuklab olish ko\'rsatmalarini tashlab o\'tadi va ishonchli yordamchini ochadi</string>
     <string name="settings_system_apk_download_helper_auto_batch">APK fayllarini guruhda avtomatik yuklab olish</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Navbatdagi har bir ilova uchun uning patchlari qo\'llab-quvvatlaydigan eng yangi versiyani tekshiradi va u yo\'q bo\'lsa yoki eskirgan bo\'lsa, birinchi ishonchli yordamchi orqali uni yuklab oladi</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Tasdiqlanmagan APK-larni avtomatik yuklab olish</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Shuningdek, Morphe imzosini tekshira olmaydigan APK-larni ham yuklab oladi, shuning uchun o\'zgartirilgan fayl aniqlanmasligi mumkin</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Bu yerda fayllar yo‘q</string>
     <string name="file_picker_read_error">Ushbu katalogdan o\'qib bo\'lmaydi</string>

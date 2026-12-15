@@ -214,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">Блокиран</string>
     <string name="sources_management_metadata_unavailable">Метаданни не са налични</string>
     <string name="sources_management_bundle_missing_badge">Не е изтеглено</string>
-    <string name="sources_management_metadata_unavailable_hint">Отдалеченият файл с метаданни не е достъпен. Пачването с инсталирания пакет все още работи, но автоматичната актуализация е деактивирана за този източник</string>
+    <string name="sources_management_metadata_unavailable_hint">Последната версия не можа да бъде проверена. Пачването с инсталирания пакет все още работи, а следващата проверка за актуализации ще опита отново</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Пакетът с пачове не може да бъде изтеглен. URL адресът на източника може да е неверен или файлът не съществува</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Пакетът с пачове не можа да бъде изтеглен. URL адресът на източника може да е неправилен или файлът не съществува. Докоснете, за да го промените</string>
     <string name="sources_management_outdated_manager_badge">Актуализиране на Morphe</string>
@@ -224,6 +224,8 @@
     <string name="sources_management_signed_by">Подписано от</string>
     <string name="sources_management_signing_key_changed_badge">Ключът е променен</string>
     <string name="sources_management_signing_key_changed_hint">Последната версия не е подписана с ключа, който този източник е използвал преди, затова не беше инсталирана. Докоснете, за да я прегледате</string>
+    <string name="sources_management_release_incomplete_badge">Повредена версия</string>
+    <string name="sources_management_release_incomplete_hint">Последната версия няма пачове, които Morphe да може да зареди, затова тя не беше инсталирана. Авторът ѝ трябва да публикува коригирана версия</string>
     <string name="sources_management_source_enabled">Източникът е активиран</string>
     <string name="sources_management_source_disabled">Източникът е деактивиран</string>
     <string name="sources_management_source_updating">Актуализиране на източник</string>
@@ -263,6 +265,8 @@
     <string name="sources_local_network_denied">Източниците във вашата локална мрежа не могат да бъдат актуализирани без разрешение за „Съседни устройства“</string>
     <string name="sources_signing_key_changed_named">\'%s\' не беше актуализиран, защото последната му версия не е подписана с ключа, който е използван преди</string>
     <string name="sources_signing_key_changed_local">Файлът не е подписан с ключа, който този източник е използвал преди. За да му се доверите, изтрийте източника и добавете файла отново</string>
+    <string name="sources_release_incomplete_named">\"%s\" не беше актуализиран, защото последната му версия няма пачове, които Morphe да може да зареди</string>
+    <string name="sources_release_incomplete_local">Файлът няма пачове, които Morphe да може да зареди. Вероятно е създаден без поддръжка за Android</string>
     <string name="sources_signing_key_trust_title">Да се доверите ли на новия ключ?</string>
     <string name="sources_signing_key_trust_message">Последната версия е подписана с различен ключ. Или разработчикът е заменил ключа си, или някой друг е публикувал тази версия. Доверете се на нея само ако разработчикът е обявил нов ключ</string>
     <string name="sources_signing_key_trust_message_unsigned">Последната версия не е подписана. Или разработчикът е спрял да подписва версиите, или някой друг е публикувал тази версия. Доверете се на нея само ако разработчикът е обявил това</string>
@@ -1382,6 +1386,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">Пропуска инструкциите за изтегляне и отваря доверения помощник</string>
     <string name="settings_system_apk_download_helper_auto_batch">Автоматично изтегляне на APK файлове на пакети</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Проверява всяко приложение в опашката за най-новата версия, поддържана от неговите пачове, и я изтегля с първия доверен помощник, когато липсва или е остаряла</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Автоматично изтегляне на неверифицирани APK</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Изтегля и APK, чийто подпис Morphe не може да провери, така че модифициран файл няма да бъде открит</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Няма файлове тук</string>
     <string name="file_picker_read_error">Невъзможно е да се прочете тази директория</string>

@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">ຖືກບລັອກ</string>
     <string name="sources_management_metadata_unavailable">ຂໍ້ມູນກຳກັບບໍ່ມີ</string>
     <string name="sources_management_bundle_missing_badge">ບໍ່ໄດ້ດາວໂຫຼດ</string>
-    <string name="sources_management_metadata_unavailable_hint">ໄຟລ໌ຂໍ້ມູນກຳກັບຣີໂມດບໍ່ສາມາດໃຊ້ໄດ້. ການແພດດ້ວຍຊຸດທີ່ຕິດຕັ້ງໄວ້ຍັງເຮັດວຽກໄດ້, ແຕ່ການອັບເດດອັດຕະໂນມັດຈະຖືກປິດສຳລັບແຫຼ່ງນີ້</string>
+    <string name="sources_management_metadata_unavailable_hint">ບໍ່ສາມາດກວດສອບເວີຊັນຫຼ້າສຸດໄດ້. ການປັບປຸງດ້ວຍຊຸດທີ່ຕິດຕັ້ງໄວ້ຍັງຄົງໃຊ້ງານໄດ້, ແລະ ການກວດສອບການອັບເດດຄັ້ງຕໍ່ໄປຈະພະຍາຍາມອີກຄັ້ງ</string>
     <string name="sources_management_metadata_unavailable_hint_missing">ບໍ່ສາມາດດາວໂຫຼດຊຸດແພດໄດ້. URL ແຫຼ່ງຂໍ້ມູນອາດບໍ່ຖືກຕ້ອງ ຫຼືໄຟລ໌ບໍ່ມີຢູ່</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">ບໍ່ສາມາດດາວໂຫຼດຊຸດແພັດໄດ້. URL ຕົ້ນທາງອາດຈະບໍ່ຖືກຕ້ອງ ຫຼື ໄຟລ໌ບໍ່ມີຢູ່. ແຕະເພື່ອປ່ຽນມັນ</string>
     <string name="sources_management_outdated_manager_badge">ອັບເດດ Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">ລົງນາມໂດຍ</string>
     <string name="sources_management_signing_key_changed_badge">ຄີຖືກປ່ຽນແປງ</string>
     <string name="sources_management_signing_key_changed_hint">ເວີຊັນຫຼ້າສຸດບໍ່ໄດ້ຖືກລົງນາມດ້ວຍຄີທີ່ແຫຼ່ງນີ້ເຄີຍໃຊ້ມາກ່ອນ, ດັ່ງນັ້ນມັນຈຶ່ງບໍ່ໄດ້ຖືກຕິດຕັ້ງ. ແຕະເພື່ອທົບທວນມັນ</string>
+    <string name="sources_management_release_incomplete_badge">ເວີຊັນທີ່ບົກພ່ອງ</string>
+    <string name="sources_management_release_incomplete_hint">ເວີຊັນຫຼ້າສຸດບໍ່ມີ patch ທີ່ Morphe ສາມາດໂຫຼດໄດ້, ດັ່ງນັ້ນມັນຈຶ່ງບໍ່ໄດ້ຖືກຕິດຕັ້ງ. ຜູ້ສ້າງຕ້ອງເຜີຍແພ່ເວີຊັນທີ່ໄດ້ຮັບການແກ້ໄຂແລ້ວ</string>
     <string name="sources_management_source_enabled">ເປີດແຫຼ່ງຂໍ້ມູນແລ້ວ</string>
     <string name="sources_management_source_disabled">ປິດແຫຼ່ງຂໍ້ມູນແລ້ວ</string>
     <string name="sources_management_source_updating">ກຳລັງອັບເດດແຫຼ່ງຂໍ້ມູນ</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">ແຫຼ່ງຂໍ້ມູນໃນເຄືອຂ່າຍທ້ອງຖິ່ນຂອງທ່ານບໍ່ສາມາດອັບເດດໄດ້ ຫາກບໍ່ມີການອະນຸຍາດໃຫ້ເຂົ້າເຖິງອຸປະກອນທີ່ຢູ່ໃກ້ຄຽງ</string>
     <string name="sources_signing_key_changed_named">\'%s\' ບໍ່ໄດ້ຖືກອັບເດດ ເນື່ອງຈາກເວີຊັນຫຼ້າສຸດຂອງມັນບໍ່ໄດ້ຖືກລົງນາມດ້ວຍຄີທີ່ມັນເຄີຍໃຊ້ມາກ່ອນ</string>
     <string name="sources_signing_key_changed_local">ໄຟລ໌ບໍ່ໄດ້ຖືກລົງນາມດ້ວຍຄີທີ່ແຫຼ່ງນີ້ເຄີຍໃຊ້ມາກ່ອນ. ເພື່ອໃຫ້ຄວາມໄວ້ວາງໃຈມັນ, ໃຫ້ລຶບແຫຼ່ງອອກ ແລະ ເພີ່ມໄຟລ໌ອີກຄັ້ງ</string>
+    <string name="sources_release_incomplete_named">\'%s\' ບໍ່ໄດ້ຖືກອັບເດດ ເພາະວ່າເວີຊັນຫຼ້າສຸດຂອງມັນບໍ່ມີ patch ທີ່ Morphe ສາມາດໂຫຼດໄດ້</string>
+    <string name="sources_release_incomplete_local">ໄຟລ໌ນີ້ບໍ່ມີ patch ທີ່ Morphe ສາມາດໂຫຼດໄດ້. ມັນອາດຈະຖືກສ້າງຂຶ້ນໂດຍບໍ່ມີການຮອງຮັບ Android</string>
     <string name="sources_signing_key_trust_title">ເຊື່ອໝັ້ນຄີໃໝ່ຫຼືບໍ່?</string>
     <string name="sources_signing_key_trust_message">ເວີຊັນຫຼ້າສຸດຖືກລົງນາມດ້ວຍຄີທີ່ແຕກຕ່າງ. ບໍ່ວ່າຈະເປັນເພາະຜູ້ພັດທະນາໄດ້ປ່ຽນຄີຂອງພວກເຂົາ ຫຼື ມີບາງຄົນເຜີຍແຜ່ເວີຊັນນີ້. ໃຫ້ເຊື່ອໝັ້ນມັນສະເພາະໃນກໍລະນີທີ່ຜູ້ພັດທະນາໄດ້ແຈ້ງຄີໃໝ່ເທົ່ານັ້ນ</string>
     <string name="sources_signing_key_trust_message_unsigned">ເວີຊັນຫຼ້າສຸດບໍ່ໄດ້ຖືກລົງນາມ. ບໍ່ວ່າຈະເປັນເພາະຜູ້ພັດທະນາຢຸດການລົງນາມໃນເວີຊັນຕ່າງໆ ຫຼື ມີບາງຄົນເຜີຍແຜ່ເວີຊັນນີ້. ໃຫ້ເຊື່ອໝັ້ນມັນສະເພາະໃນກໍລະນີທີ່ຜູ້ພັດທະນາໄດ້ແຈ້ງໃຫ້ຊາບເທົ່ານັ້ນ</string>
@@ -1379,6 +1383,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">ຂ້າມຄຳແນະນຳການດາວໂຫຼດ ແລະ ເປີດຕົວຊ່ວຍທີ່ເຊື່ອຖືໄດ້</string>
     <string name="settings_system_apk_download_helper_auto_batch">ດາວໂຫຼດ APK ແບບກຸ່ມອັດຕະໂນມັດ</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">ກວດສອບທຸກແອັບທີ່ຢູ່ໃນຄິວສຳລັບເວີຊັນຫຼ້າສຸດທີ່ patch ຂອງມັນຮອງຮັບ ແລະ ດາວໂຫຼດມັນດ້ວຍຕົວຊ່ວຍທີ່ເຊື່ອຖືໄດ້ທຳອິດ ເມື່ອມັນຂາດຫາຍໄປ ຫຼື ເປັນເວີຊັນເກົ່າ</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">ດາວໂຫລດ APK ທີ່ບໍ່ໄດ້ຮັບການຢືນຢັນໂດຍອັດຕະໂນມັດ</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">ຍັງດາວໂຫລດ APK ທີ່ Morphe ບໍ່ສາມາດກວດສອບລາຍເຊັນໄດ້, ດັ່ງນັ້ນ ໄຟລ໌ທີ່ຖືກດັດແກ້ຈະບໍ່ຖືກກວດພົບ</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">ບໍ່ມີໄຟລ໌ຢູ່ນີ້</string>
     <string name="file_picker_read_error">ບໍ່ສາມາດອ່ານໄດເລັກທໍຣີນີ້ໄດ້</string>

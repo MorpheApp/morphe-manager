@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Geblokkeerd</string>
     <string name="sources_management_metadata_unavailable">Metadata niet beschikbaar</string>
     <string name="sources_management_bundle_missing_badge">Niet gedownload</string>
-    <string name="sources_management_metadata_unavailable_hint">Het externe metadabestand is niet beschikbaar. Patchen met het geïnstalleerde bundel werkt nog steeds, maar automatische update is uitgeschakeld voor deze bron</string>
+    <string name="sources_management_metadata_unavailable_hint">De nieuwste release kon niet worden gecontroleerd. Patchen met het geïnstalleerde pakket werkt nog steeds, en bij de volgende updatecontrole wordt het opnieuw geprobeerd</string>
     <string name="sources_management_metadata_unavailable_hint_missing">De patch-bundel kon niet worden gedownload. De bron-URL is mogelijk onjuist of het bestand bestaat niet</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">De patchbundel kon niet worden gedownload. De bron-URL is mogelijk onjuist of het bestand bestaat niet. Tik om deze te wijzigen</string>
     <string name="sources_management_outdated_manager_badge">Update Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Ondertekend door</string>
     <string name="sources_management_signing_key_changed_badge">Sleutel gewijzigd</string>
     <string name="sources_management_signing_key_changed_hint">De laatste release is niet ondertekend met de sleutel die deze bron eerder gebruikte, waardoor deze niet is geïnstalleerd. Tik om deze te beoordelen</string>
+    <string name="sources_management_release_incomplete_badge">Defecte release</string>
+    <string name="sources_management_release_incomplete_hint">De nieuwste release heeft geen patches die Morphe kan laden, dus is deze niet geïnstalleerd. De auteur moet een gecorrigeerde versie publiceren</string>
     <string name="sources_management_source_enabled">Bron ingeschakeld</string>
     <string name="sources_management_source_disabled">Bron uitgeschakeld</string>
     <string name="sources_management_source_updating">Bron bijwerken</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Bronnen op je lokale netwerk kunnen niet worden bijgewerkt zonder de toestemming voor nabijgelegen apparaten</string>
     <string name="sources_signing_key_changed_named">\'%s\' is niet geüpdatet omdat de nieuwste release niet ondertekend is met de laatst gebruikte sleutel</string>
     <string name="sources_signing_key_changed_local">Dit bestand is niet ondertekend met de sleutel die de vorige bron gebruikte. Om dit te vertrouwen, verwijder de bron en voeg het bestand opnieuw toe</string>
+    <string name="sources_release_incomplete_named">\'%s\' is niet bijgewerkt omdat de nieuwste release geen patches heeft die Morphe kan laden</string>
+    <string name="sources_release_incomplete_local">Het bestand heeft geen patches die Morphe kan laden. Het is waarschijnlijk gebouwd zonder Android-ondersteuning</string>
     <string name="sources_signing_key_trust_title">De nieuwe sleutel vertrouwen?</string>
     <string name="sources_signing_key_trust_message">De laatste release is met een andere sleutel ondertekend. Ofwel de ontwikkelaar heeft diens sleutel vervangen, of iemand anders heeft deze uitgave gepubliceerd. Vertrouw dit alleen als de ontwikkelaar een nieuwe sleutel heeft aangekondigd</string>
     <string name="sources_signing_key_trust_message_unsigned">De nieuwste uitgave is niet ondertekend. Ofwel de ontwikkelaar is gestopt met uitgaven ondertekenen, of iemand anders heeft deze uitgave vrijgegeven. Vertrouw dit alleen als de ontwikkelaar dit heeft aangekondigd.</string>
@@ -1379,6 +1383,8 @@ Details: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Slaat de downloadinstructies over en opent de vertrouwde helper</string>
     <string name="settings_system_apk_download_helper_auto_batch">APK\'s automatisch in batch downloaden</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Controleert elke app in de wachtrij op de nieuwste versie die door de patches wordt ondersteund en downloadt deze met de eerste vertrouwde helper wanneer deze ontbreekt of verouderd is</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Download niet-geverifieerde APK\'s automatisch</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Downloadt ook APK\'s waarvan Morphe de handtekening niet kan controleren, waardoor een gewijzigd bestand niet zou worden gedetecteerd</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Geen bestanden hier</string>
     <string name="file_picker_read_error">Kan deze map niet lezen</string>

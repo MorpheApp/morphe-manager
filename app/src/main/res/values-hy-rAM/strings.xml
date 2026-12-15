@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Արգելված է</string>
     <string name="sources_management_metadata_unavailable">Մետատվյալները հասանելի չեն</string>
     <string name="sources_management_bundle_missing_badge">Չի ներբեռնվել</string>
-    <string name="sources_management_metadata_unavailable_hint">Հեռակա մետատվյալների ֆայլը հասանելի չէ: Տեղադրված փաթեթի միջոցով փոփոխությունների կիրառումը դեռ աշխատում է, սակայն այս աղբյուրի համար ավտոմատ թարմացումը անջատված է</string>
+    <string name="sources_management_metadata_unavailable_hint">Չհաջողվեց ստուգել վերջին թողարկումը: Տեղադրված փաթեթի միջոցով թարմացումը դեռևս աշխատում է, իսկ հաջորդ ստուգման ժամանակ փորձը կկրկնվի</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Փոփոխությունների փաթեթը հնարավոր չեղավ ներբեռնել: Աղբյուրի URL-ը կարող է լինել սխալ, կամ ֆայլը գոյություն չունի</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Թարմացման փաթեթը հնարավոր չեղավ ներբեռնել: Աղբյուրի URL-ը կարող է լինել սխալ, կամ ֆայլը գոյություն չունի: Պատկերեք փոփոխելու համար</string>
     <string name="sources_management_outdated_manager_badge">Թարմացնել Morphe-ը</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Ստորագրված է</string>
     <string name="sources_management_signing_key_changed_badge">Բանալին փոխվել է</string>
     <string name="sources_management_signing_key_changed_hint">Հպեք՝ վերանայելու համար</string>
+    <string name="sources_management_release_incomplete_badge">Խափոնված թողարկում</string>
+    <string name="sources_management_release_incomplete_hint">Վերջին թողարկումը չունի Morphe-ի կողմից բեռնվող թարմացումներ, ուստի այն չի տեղադրվել: Հեղինակը պետք է հրապարակի ուղղված տարբերակը</string>
     <string name="sources_management_source_enabled">Աղբյուրը միացված է</string>
     <string name="sources_management_source_disabled">Աղբյուրը անջատված է</string>
     <string name="sources_management_source_updating">Աղբյուրի թարմացում</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Ձեր տեղային ցանցի աղբյուրները չեն կարող թարմացվել առանց «Մոտակա սարքեր» թույլտվության</string>
     <string name="sources_signing_key_changed_named">\'%s\'-ը չի թարմացվել, քանի որ դրա վերջին թողարկումը ստորագրված չէ նախկինում օգտագործված բանալիով</string>
     <string name="sources_signing_key_changed_local">Ֆայլը ստորագրված չէ այն բանալիով, որն այս աղբյուրն օգտագործում էր նախկինում: Վստահելու համար ջնջեք աղբյուրը և կրկին ավելացրեք ֆայլը</string>
+    <string name="sources_release_incomplete_named">\'%s\'-ը չի թարմացվել, քանի որ դրա վերջին թողարկումը չունի Morphe-ի կողմից բեռնվող թարմացումներ</string>
+    <string name="sources_release_incomplete_local">Ֆայլը չունի Morphe-ի կողմից բեռնվող թարմացումներ: Հավանաբար այն ստեղծվել է առանց Android-ի աջակցության</string>
     <string name="sources_signing_key_trust_title">Վստահե՞լ նոր բանալին։</string>
     <string name="sources_signing_key_trust_message">Վերջին թողարկումը ստորագրված է այլ բանալիով: Կամ մշակողը փոխել է իր բանալին, կամ ինչ-որ մեկն է հրապարակել այս թողարկումը: Վստահեք միայն, եթե մշակողը հայտարարել է նոր բանալիի մասին</string>
     <string name="sources_signing_key_trust_message_unsigned">Վերջին թողարկումը ստորագրված չէ: Կամ մշակողը դադարել է ստորագրել թողարկումները, կամ ինչ-որ մեկն է հրապարակել այս թողարկումը: Վստահեք միայն, եթե մշակողը հայտարարել է այդ մասին</string>
@@ -1379,6 +1383,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">Բաց է թողնում ներբեռնման հրահանգները և բացում վստահելի օգնականը</string>
     <string name="settings_system_apk_download_helper_auto_batch">Ավտոմատ ներբեռնել APK-ները խմբով</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Ստուգում է հերթի բոլոր հավելվածները՝ իրենց փաթեթների կողմից աջակցվող նորագույն տարբերակի համար, և ներբեռնում է այն առաջին վստահ օգնականի միջոցով, երբ այն բացակայում է կամ հնացած է</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Ավտոմատ ներբեռնել չվերիֆիկացված APK-ները</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Ներբեռնում է նաև այն APK-ները, որոնց ստորագրությունը Morphe-ը չի կարող ստուգել, അതിനാൽ փոփոխված ֆայլը չի հայտնաբերվի</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Այստեղ ֆայլեր չկան</string>
     <string name="file_picker_read_error">Չի հաջողվում կարդալ այս թղթապանակը</string>

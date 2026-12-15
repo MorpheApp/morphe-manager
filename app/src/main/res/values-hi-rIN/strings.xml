@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">अवरुद्ध</string>
     <string name="sources_management_metadata_unavailable">मेटाडेटा उपलब्ध नहीं है</string>
     <string name="sources_management_bundle_missing_badge">डाउनलोड नहीं किया गया</string>
-    <string name="sources_management_metadata_unavailable_hint">रिमोट मेटाडेटा फ़ाइल अनुपलब्ध है। स्थापित बंडल के साथ पैचिंग अभी भी काम करती है, लेकिन इस स्रोत के लिए ऑटो-अपडेट अक्षम कर दिया गया है</string>
+    <string name="sources_management_metadata_unavailable_hint">नवीनतम रिलीज़ की जाँच नहीं की जा सकी। इंस्टॉल किए गए बंडल के साथ पैचिंग अभी भी काम कर रही है, और अगली अपडेट जाँच फिर से प्रयास करेगी</string>
     <string name="sources_management_metadata_unavailable_hint_missing">पैच बंडल डाउनलोड नहीं किया जा सका। स्रोत URL गलत हो सकता है या फ़ाइल मौजूद नहीं है</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">पैच बंडल डाउनलोड नहीं किया जा सका। स्रोत URL गलत हो सकता है या फ़ाइल मौजूद नहीं है। इसे बदलने के लिए टैप करें</string>
     <string name="sources_management_outdated_manager_badge">Morphe को अपडेट करें</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">द्वारा हस्ताक्षरित</string>
     <string name="sources_management_signing_key_changed_badge">कुंजी बदली गई</string>
     <string name="sources_management_signing_key_changed_hint">नवीनतम रिलीज़ उस कुंजी से हस्ताक्षरित नहीं है जिसका इस स्रोत ने पहले उपयोग किया था, इसलिए इसे इंस्टॉल नहीं किया गया। समीक्षा के लिए टैप करें</string>
+    <string name="sources_management_release_incomplete_badge">टूटी हुई रिलीज़</string>
+    <string name="sources_management_release_incomplete_hint">नवीनतम रिलीज़ में ऐसे कोई पैच नहीं हैं जिन्हें Morphe लोड कर सके, इसलिए इसे इंस्टॉल नहीं किया गया था। इसके लेखक को एक ठीक की हुई रिलीज़ प्रकाशित करनी होगी</string>
     <string name="sources_management_source_enabled">स्रोत सक्षम किया गया</string>
     <string name="sources_management_source_disabled">स्रोत अक्षम किया गया</string>
     <string name="sources_management_source_updating">स्रोत अपडेट किया जा रहा है</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Nearby devices अनुमति के बिना आपके स्थानीय नेटवर्क पर मौजूद सोर्स को अपडेट नहीं किया जा सकता</string>
     <string name="sources_signing_key_changed_named">\'%s\' को अपडेट नहीं किया गया क्योंकि इसकी नवीनतम रिलीज़ उस कुंजी से हस्ताक्षरित नहीं है जिसका इसने पहले उपयोग किया था</string>
     <string name="sources_signing_key_changed_local">फ़ाइल उस कुंजी द्वारा हस्ताक्षरित नहीं है जिसे इस स्रोत ने पहले उपयोग किया था। इस पर भरोसा करने के लिए, स्रोत को हटा दें और फ़ाइल को फिर से जोड़ें</string>
+    <string name="sources_release_incomplete_named">\'%s\' को अपडेट नहीं किया गया क्योंकि इसकी नवीनतम रिलीज़ में ऐसे कोई पैच नहीं हैं जिन्हें Morphe लोड कर सके</string>
+    <string name="sources_release_incomplete_local">फ़ाइल में ऐसे कोई पैच नहीं हैं जिन्हें Morphe लोड कर सके। संभवतः इसे Android सपोर्ट के बिना बनाया गया था</string>
     <string name="sources_signing_key_trust_title">क्या आप नई कुंजी पर भरोसा करते हैं?</string>
     <string name="sources_signing_key_trust_message">नवीनतम रिलीज़ एक अलग कुंजी द्वारा हस्ताक्षरित है। या तो डेवलपर ने अपनी कुंजी बदल दी है, या किसी और ने इस रिलीज़ को प्रकाशित किया है। इस पर तभी भरोसा करें जब डेवलपर ने नई कुंजी की घोषणा की हो</string>
     <string name="sources_signing_key_trust_message_unsigned">नवीनतम रिलीज़ हस्ताक्षरित नहीं है। या तो डेवलपर ने रिलीज़ को हस्ताक्षरित करना बंद कर दिया है, या किसी और ने इस रिलीज़ को प्रकाशित किया है। इस पर तभी भरोसा करें जब डेवलपर ने इसकी घोषणा की हो</string>
@@ -1379,6 +1383,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">डाउनलोड निर्देशों को छोड़ देता है और भरोसेमंद हेल्पर को खोलता है</string>
     <string name="settings_system_apk_download_helper_auto_batch">बैच में ऑटोमैटिक रूप से APK डाउनलोड करें</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">हर कतारबद्ध ऐप के लिए उस नवीनतम वर्शन की जाँच करता है जिसे उसके पैच सपोर्ट करते हैं और जब वह अनुपलब्ध हो या पुराना हो, तो पहले भरोसेमंद हेल्पर के साथ उसे डाउनलोड करता है</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">अपुष्ट APKs को स्वचालित रूप से डाउनलोड करें</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">उन APKs को भी डाउनलोड करता है जिनके हस्ताक्षर Morphe जाँच नहीं सकता, इसलिए संशोधित फ़ाइल का पता नहीं चल पाएगा</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">यहां कोई फ़ाइलें नहीं हैं</string>
     <string name="file_picker_read_error">इस डाइरेक्टरी को पढ़ने में असमर्थ</string>

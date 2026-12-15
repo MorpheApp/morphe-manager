@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Блокирано</string>
     <string name="sources_management_metadata_unavailable">Метаподатоци N/A</string>
     <string name="sources_management_bundle_missing_badge">Не е преземено</string>
-    <string name="sources_management_metadata_unavailable_hint">На далечина датотеката со метаподатоци не е достапна. Закрпувањето со инсталираниот пакување сѐ уште функционира, но автоматското ажурирање е деактивирано за овој извор</string>
+    <string name="sources_management_metadata_unavailable_hint">Не можеше да се провери најновиот релиза. Крпењето со инсталираниот пакет сè уште работи, а следната проверка за ажурирање ќе се обиде повторно</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Не можеше да се преземе пакувањето со закрпи. URL адресата на изворот можеби е неточна или датотеката не постои</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Пакетот со закрпи не можеше да се преземе. Изворниот URL можеби е неправилен или датотеката не постои. Допрете за да го промените</string>
     <string name="sources_management_outdated_manager_badge">Ажурирај Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Потпишано од</string>
     <string name="sources_management_signing_key_changed_badge">Клучот е променет</string>
     <string name="sources_management_signing_key_changed_hint">Најновото издание не е потпишано со клучот што овој извор го користеше претходно, па затоа не беше инсталирано. Допрете за да го прегледате</string>
+    <string name="sources_management_release_incomplete_badge">Оштетен релиза</string>
+    <string name="sources_management_release_incomplete_hint">Најновиот релиза нема крпи што Morphe може да ги вчита, па затоа не беше инсталиран. Неговиот автор мора да објави поправен релиза</string>
     <string name="sources_management_source_enabled">Извор овозможен</string>
     <string name="sources_management_source_disabled">Извор оневозможен</string>
     <string name="sources_management_source_updating">Извор во ажурирање</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Изворите на вашата локална мрежа не можат да се ажурираат без дозвола за уреди во близина</string>
     <string name="sources_signing_key_changed_named">\'%s\' не беше ажурирано бидејќи најновото издание не е потпишано со клучот што го користеше претходно</string>
     <string name="sources_signing_key_changed_local">Датотеката не е потпишана со клучот што овој извор го користеше претходно. За да и се довериме, избришете го изворот и додадете ја датотеката повторно</string>
+    <string name="sources_release_incomplete_named">\'%s\' не беше ажуриран бидејќи неговиот најнов релиза нема крпи што Morphe може да ги вчита</string>
+    <string name="sources_release_incomplete_local">Датотеката нема крпи што Morphe може да ги вчита. Најверојатно е изградена без поддршка за Android</string>
     <string name="sources_signing_key_trust_title">Да се довериме на новиот клуч?</string>
     <string name="sources_signing_key_trust_message">Најновото издание е потпишано со различен клуч. Или развивачот го замени својот клуч, или некој друг го објави ова издание. Доверете му се само ако развивачот најави нов клуч</string>
     <string name="sources_signing_key_trust_message_unsigned">Најновото издание не е потпишано. Или развивачот престана да потпишува изданија, или некој друг го објави ова издание. Доверете му се само ако развивачот го најави тоа</string>
@@ -1378,6 +1382,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">Ги прескокнува упатствата за преземање и го отвора доверливиот помошник</string>
     <string name="settings_system_apk_download_helper_auto_batch">Автоматски преземај APK фајлови во група</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Проверува секоја апликација во редот за најновата верзија што ја поддржуваат нејзините закрпи и ја презема со првиот доверлив помошник кога таа недостасува или е застарена</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Автоматски преземај неверификувани APK-а</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Исто така презема APK-а чиј потпис Morphe не може да го провери, па модификувана датотека нема да биде детектирана</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Нема датотеки овде</string>
     <string name="file_picker_read_error">Не може да се чита оваа директорија на датотеките</string>

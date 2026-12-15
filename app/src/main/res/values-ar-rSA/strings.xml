@@ -214,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">محظور</string>
     <string name="sources_management_metadata_unavailable">البيانات الوصفية غير متوفرة</string>
     <string name="sources_management_bundle_missing_badge">لم يتم التنزيل</string>
-    <string name="sources_management_metadata_unavailable_hint">ملف البيانات الوصفية عن بعد غير متوفر. لا يزال التعديل بالحزمة المثبتة يعمل، ولكن التحديث التلقائي معطل لهذا المصدر.</string>
+    <string name="sources_management_metadata_unavailable_hint">تعذر التحقق من الإصدار الأخير. لا يزال التصحيح باستخدام الحزمة المثبتة يعمل، وسيحاول التحقق من التحديث التالي مرة أخرى</string>
     <string name="sources_management_metadata_unavailable_hint_missing">تعذر تنزيل حزمة التعديل. قد يكون عنوان URL المصدر غير صحيح أو أن الملف غير موجود.</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">تعذر تنزيل حزمة التعديل. قد يكون عنوان URL المصدر غير صحيح أو أن الملف غير موجود. انقر لتغييره</string>
     <string name="sources_management_outdated_manager_badge">تحديث Morphe</string>
@@ -224,6 +224,8 @@
     <string name="sources_management_signed_by">موقّع من قبل</string>
     <string name="sources_management_signing_key_changed_badge">تم تغيير المفتاح</string>
     <string name="sources_management_signing_key_changed_hint">الإصدار الأخير غير موقّع بالمفتاح الذي استخدمه هذا المصدر سابقاً، لذا لم يتم تثبيته. انقر للمراجعة</string>
+    <string name="sources_management_release_incomplete_badge">إصدار تالف</string>
+    <string name="sources_management_release_incomplete_hint">لا يحتوي الإصدار الأخير على أي تصحيحات يمكن لـ Morphe تحميلها، لذا لم يتم تثبيته. يجب على مؤلفه نشر إصدار مُصلح</string>
     <string name="sources_management_source_enabled">تم تفعيل المصدر</string>
     <string name="sources_management_source_disabled">تم تعطيل المصدر</string>
     <string name="sources_management_source_updating">جارٍ تحديث المصدر</string>
@@ -263,6 +265,8 @@
     <string name="sources_local_network_denied">لا يمكن تحديث المصادر الموجودة على شبكتك المحلية بدون إذن \'الأجهزة القريبة\'</string>
     <string name="sources_signing_key_changed_named">لم يتم تحديث \'%s\' لأن إصداره الأخير غير موقّع بالمفتاح الذي استخدمه سابقًا</string>
     <string name="sources_signing_key_changed_local">الملف غير موقّع بواسطة المفتاح الذي استخدمه هذا المصدر من قبل. للثقة به، احذف المصدر وأضف الملف مرة أخرى</string>
+    <string name="sources_release_incomplete_named">لم يتم تحديث \'%s\' لأن إصداره الأخير لا يحتوي على تصحيحات يمكن لـ Morphe تحميلها</string>
+    <string name="sources_release_incomplete_local">لا يحتوي الملف على أي تصحيحات يمكن لـ Morphe تحميلها. من المحتمل أنه تم بناؤه بدون دعم Android</string>
     <string name="sources_signing_key_trust_title">هل تثق بالمفتاح الجديد؟</string>
     <string name="sources_signing_key_trust_message">الإصدار الأخير موقّع بمفتاح مختلف. إما أن المطور استبدل مفتاحه، أو أن شخصًا آخر نشر هذا الإصدار. لا تثق به إلا إذا أعلن المطور عن مفتاح جديد.</string>
     <string name="sources_signing_key_trust_message_unsigned">الإصدار الأخير غير موقّع. إما أن المطور توقف عن توقيع الإصدارات، أو أن شخصًا آخر نشر هذا الإصدار. لا تثق به إلا إذا أعلن عنه المطور</string>
@@ -1384,6 +1388,8 @@ morphe_adaptive_monochrome_custom.xml
     <string name="settings_system_apk_download_helper_open_directly_description">يتخطى تعليمات التنزيل ويفتح المساعد الموثوق</string>
     <string name="settings_system_apk_download_helper_auto_batch">تنزيل ملفات APK تلقائيًا في مجموعة</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">يفحص كل تطبيق في قائمة الانتظار بحثًا عن أحدث إصدار تدعمه التعديلات الخاصة به، ويقوم بتنزيله باستخدام أول مساعد موثوق عند فقدانه أو وجود إصدار أحدث</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">تنزيل ملفات APK غير المتحقق منها تلقائيًا</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">يقوم أيضًا بتنزيل ملفات APK التي لا يستطيع Morphe التحقق من توقيعها، لذا لن يتم اكتشاف الملفات المعدلة</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">لا توجد ملفات هنا</string>
     <string name="file_picker_read_error">لا يمكن قراءة هذا المجلد</string>
