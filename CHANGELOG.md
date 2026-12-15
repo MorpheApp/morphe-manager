@@ -1,3 +1,9 @@
+## [2.12.0-dev.3](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0-dev.2...v2.12.0-dev.3) (2026-12-15)
+
+### Bug Fixes
+
+* Keep the installed bundle when an update has no dex ([e6c1f28](https://github.com/MorpheApp/morphe-manager/commit/e6c1f285c6eef279b659767eb1152d38872fd626))
+
 ## [2.12.0-dev.2](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0-dev.1...v2.12.0-dev.2) (2026-12-14)
 
 ### Bug Fixes
