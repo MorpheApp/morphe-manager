@@ -218,7 +218,7 @@
     <string name="sources_management_source_blocked_badge">Blocked</string>
     <string name="sources_management_metadata_unavailable">Metadata N/A</string>
     <string name="sources_management_bundle_missing_badge">Not downloaded</string>
-    <string name="sources_management_metadata_unavailable_hint">The remote metadata file is unavailable. Patching with the installed bundle still works, but auto-update is disabled for this source</string>
+    <string name="sources_management_metadata_unavailable_hint">The latest release could not be checked. Patching with the installed bundle still works, and the next update check tries again</string>
     <string name="sources_management_metadata_unavailable_hint_missing">The patch bundle could not be downloaded. The source URL may be incorrect or the file does not exist</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">The patch bundle could not be downloaded. The source URL may be incorrect or the file does not exist. Tap to change it</string>
     <string name="sources_management_outdated_manager_badge">Update Morphe</string>
@@ -228,6 +228,8 @@
     <string name="sources_management_signed_by">Signed by</string>
     <string name="sources_management_signing_key_changed_badge">Key changed</string>
     <string name="sources_management_signing_key_changed_hint">The latest release is not signed by the key this source used before, so it was not installed. Tap to review it</string>
+    <string name="sources_management_release_incomplete_badge">Broken release</string>
+    <string name="sources_management_release_incomplete_hint">The latest release has no patches Morphe can load, so it was not installed. Its author has to publish a fixed one</string>
     <string name="sources_management_source_enabled">Source enabled</string>
     <string name="sources_management_source_disabled">Source disabled</string>
     <string name="sources_management_source_updating">Updating source</string>
@@ -268,6 +270,8 @@
     <string name="sources_local_network_denied">Sources on your local network can\'t be updated without the Nearby devices permission</string>
     <string name="sources_signing_key_changed_named">\'%s\' was not updated because its latest release is not signed by the key it used before</string>
     <string name="sources_signing_key_changed_local">The file is not signed by the key this source used before. To trust it, delete the source and add the file again</string>
+    <string name="sources_release_incomplete_named">\'%s\' was not updated because its latest release has no patches Morphe can load</string>
+    <string name="sources_release_incomplete_local">The file has no patches Morphe can load. It was likely built without Android support</string>
     <string name="sources_signing_key_trust_title">Trust the new key?</string>
     <string name="sources_signing_key_trust_message">The latest release is signed by a different key. Either the developer replaced their key, or someone else published this release. Only trust it if the developer announced a new key</string>
     <string name="sources_signing_key_trust_message_unsigned">The latest release is not signed. Either the developer stopped signing releases, or someone else published this release. Only trust it if the developer announced it</string>

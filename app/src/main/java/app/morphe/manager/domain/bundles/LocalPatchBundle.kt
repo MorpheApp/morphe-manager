@@ -33,7 +33,7 @@ class LocalPatchBundle(
         onProgress: ((bytesRead: Long, totalBytes: Long?) -> Unit)? = null
     ) {
         withContext(Dispatchers.IO) {
-            installPatchBundle("Importing patch bundle") { staging ->
+            installPatchBundle(IMPORT_CONTEXT) { staging ->
                 staging.outputStream().use { outputStream ->
                     val buffer = ByteArray(256 * 1024)
                     var readTotal = 0L
@@ -54,20 +54,9 @@ class LocalPatchBundle(
         totalBytes: Long? = null,
         onProgress: ((bytesRead: Long, totalBytes: Long?) -> Unit)? = null
     ): Boolean = withContext(Dispatchers.IO) {
-        val target = patchesJarFile
-        target.parentFile?.mkdirs()
-        // Made read-only before the swap rather than after: the rename replaces the installed
-        // bundle in one step, so a concurrent reader never sees a writable dex container
-        // Checked before the swap, so a broken file never takes the place of a working bundle
-        val signer = requireTrustedSigner(tempFile, "Importing patch bundle")
-        tempFile.setReadOnly()
-        if (!tempFile.renameTo(target)) {
-            runCatching { tempFile.setWritable(true, true) }
-            return@withContext false
+        moveIntoPlace(tempFile, IMPORT_CONTEXT).also { moved ->
+            if (moved) onProgress?.invoke(0L, totalBytes)
         }
-        pinSigningKey(signer)
-        onProgress?.invoke(0L, totalBytes)
-        return@withContext true
     }
 
     override fun copy(
@@ -87,4 +76,8 @@ class LocalPatchBundle(
         directory,
         enabled
     )
+
+    private companion object {
+        const val IMPORT_CONTEXT = "Importing patch bundle"
+    }
 }
