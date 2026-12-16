@@ -137,6 +137,17 @@ class InstallViewModel(
     )
 
     /**
+     * A mount install about to put back an older stock version of [label] than the one installed.
+     * Android keeps the app data across the downgrade, which an app that migrated it when updating
+     * may no longer open.
+     */
+    data class MountDowngradeState(
+        val label: String,
+        val installedVersion: String,
+        val stockVersion: String
+    )
+
+    /**
      * Mount operation state.
      */
     enum class MountOperation { UNMOUNTING, MOUNTING }
@@ -163,6 +174,12 @@ class InstallViewModel(
 
     var showInstallerSelectionDialog by mutableStateOf(false)
         private set
+
+    /** A mount install waiting for the user to allow the stock app it restores to be older. */
+    var mountDowngradeDialog by mutableStateOf<MountDowngradeState?>(null)
+        private set
+
+    private var mountDowngradeAnswer: CompletableDeferred<Boolean>? = null
 
     /** Installs one after another through this installer, see [InstallQueue]. */
     val installQueue = InstallQueue(this, viewModelScope, app, messages)
@@ -410,7 +427,7 @@ class InstallViewModel(
         onPersistApp: suspend (String, InstallType) -> Boolean,
         waitForStockInstall: Boolean = false
     ) {
-        if (installState is InstallState.Installing) return
+        if (installState is InstallState.Installing || mountDowngradeDialog != null) return
 
         // Leaving the screen must not stop the install between writing the module and
         // recording it, or the app runs a build the record does not know
@@ -489,6 +506,22 @@ class InstallViewModel(
                     }
                 }
 
+                // The stock app is installed again with downgrades allowed, so an older one only goes
+                // over a newer install once the user agrees to it
+                if (stockInfo != null && stockCandidate != null &&
+                    pm.getVersionCode(stockCandidate.info) < pm.getVersionCode(stockInfo)
+                ) {
+                    Log.i(TAG, "Mount restores an older stock version of $packageName - asking first")
+                    val proceed = confirmMountDowngrade(
+                        MountDowngradeState(
+                            label = label,
+                            installedVersion = stockVersion ?: "unknown",
+                            stockVersion = stockCandidate.info.versionName ?: "unknown"
+                        )
+                    )
+                    if (!proceed) return@launchInstall
+                }
+
                 // Install as root. The build is recorded once the module is staged, and before it
                 // is switched in, so the record never trails what the module mounts at boot
                 rootInstaller.install(
@@ -564,6 +597,33 @@ class InstallViewModel(
                 handleInstallError(mountFailureMessage(e))
             }
         }
+    }
+
+    /**
+     * Asks the user about [state] and waits for the answer. Ready while the dialog is up, so the
+     * install queue makes way for it, and Ready again when the user declines.
+     */
+    private suspend fun confirmMountDowngrade(state: MountDowngradeState): Boolean {
+        val answer = CompletableDeferred<Boolean>()
+        mountDowngradeAnswer = answer
+        mountDowngradeDialog = state
+        installState = InstallState.Ready
+        return answer.await()
+    }
+
+    /** Answers [mountDowngradeDialog], going on with the mount install when [proceed]. */
+    fun answerMountDowngrade(proceed: Boolean) {
+        val answer = mountDowngradeAnswer ?: return
+        mountDowngradeAnswer = null
+        // Installing before the dialog goes, so the install queue never sees a Ready without it
+        if (proceed) installState = InstallState.Installing()
+        mountDowngradeDialog = null
+        answer.complete(proceed)
+    }
+
+    override fun onCleared() {
+        // A mount install waiting on a dialog that is gone would hold its foreground work forever
+        answerMountDowngrade(proceed = false)
     }
 
     private fun mountFailureMessage(e: Exception): String = when (e) {
