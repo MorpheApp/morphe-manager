@@ -139,12 +139,13 @@ class InstallViewModel(
     /**
      * A mount install about to put back an older stock version of [label] than the one installed.
      * Android keeps the app data across the downgrade, which an app that migrated it when updating
-     * may no longer open.
+     * may no longer open. [proceed] starts the same install again with the downgrade allowed.
      */
     data class MountDowngradeState(
         val label: String,
         val installedVersion: String,
-        val stockVersion: String
+        val stockVersion: String,
+        val proceed: () -> Unit
     )
 
     /**
@@ -175,11 +176,9 @@ class InstallViewModel(
     var showInstallerSelectionDialog by mutableStateOf(false)
         private set
 
-    /** A mount install waiting for the user to allow the stock app it restores to be older. */
+    /** A mount install stopped until the user allows the stock app it restores to be older. */
     var mountDowngradeDialog by mutableStateOf<MountDowngradeState?>(null)
         private set
-
-    private var mountDowngradeAnswer: CompletableDeferred<Boolean>? = null
 
     /** Installs one after another through this installer, see [InstallQueue]. */
     val installQueue = InstallQueue(this, viewModelScope, app, messages)
@@ -425,9 +424,10 @@ class InstallViewModel(
         inputIsTemporary: Boolean,
         packageName: String,
         onPersistApp: suspend (String, InstallType) -> Boolean,
-        waitForStockInstall: Boolean = false
+        waitForStockInstall: Boolean = false,
+        allowDowngrade: Boolean = false
     ) {
-        if (installState is InstallState.Installing || mountDowngradeDialog != null) return
+        if (installState is InstallState.Installing) return
 
         // Leaving the screen must not stop the install between writing the module and
         // recording it, or the app runs a build the record does not know
@@ -508,18 +508,14 @@ class InstallViewModel(
 
                 // The stock app is installed again with downgrades allowed, so an older one only goes
                 // over a newer install once the user agrees to it
-                if (stockInfo != null && stockCandidate != null &&
-                    pm.getVersionCode(stockCandidate.info) < pm.getVersionCode(stockInfo)
-                ) {
-                    Log.i(TAG, "Mount restores an older stock version of $packageName - asking first")
-                    val proceed = confirmMountDowngrade(
-                        MountDowngradeState(
-                            label = label,
-                            installedVersion = stockVersion ?: "unknown",
-                            stockVersion = stockCandidate.info.versionName ?: "unknown"
-                        )
+                val retry = {
+                    installMount(
+                        outputFile, inputFile, inputIsTemporary, packageName, onPersistApp,
+                        waitForStockInstall, allowDowngrade = true
                     )
-                    if (!proceed) return@launchInstall
+                }
+                if (!allowDowngrade && stopsForDowngrade(label, stockInfo, stockCandidate?.info, retry)) {
+                    return@launchInstall
                 }
 
                 // Install as root. The build is recorded once the module is staged, and before it
@@ -580,13 +576,20 @@ class InstallViewModel(
      * Puts a mount another version replaced back from the copies its root module keeps, for an app
      * whose saved builds are gone, see [RootInstaller.restoreFromModule].
      */
-    fun restoreMountFromModule(packageName: String, version: String) {
+    fun restoreMountFromModule(packageName: String, version: String, allowDowngrade: Boolean = false) {
         if (installState is InstallState.Installing) return
 
         launchInstall(R.string.mounting_ellipsis) {
             currentInstallType = InstallType.MOUNT
             installState = InstallState.Installing()
             try {
+                if (!allowDowngrade) {
+                    val installed = withContext(Dispatchers.IO) { pm.getPackageInfo(packageName) }
+                    val stock = rootInstaller.moduleStockInfo(packageName)
+                    val label = installed?.let { with(pm) { it.label() } } ?: packageName
+                    val retry = { restoreMountFromModule(packageName, version, allowDowngrade = true) }
+                    if (stopsForDowngrade(label, installed, stock, retry)) return@launchInstall
+                }
                 rootInstaller.restoreFromModule(packageName, version) { installState = InstallState.Installing(it) }
                 installState = InstallState.Installing(MountStage.MOUNTING)
                 rootInstaller.mount(packageName)
@@ -600,30 +603,34 @@ class InstallViewModel(
     }
 
     /**
-     * Asks the user about [state] and waits for the answer. Ready while the dialog is up, so the
-     * install queue makes way for it, and Ready again when the user declines.
+     * Whether a mount install stops at [mountDowngradeDialog], as [stock] it installs with downgrades
+     * allowed is older than the [installed] app. The install ends Ready, and [retry] starts it again
+     * once the user agrees, rather than holding its foreground work while the dialog waits.
      */
-    private suspend fun confirmMountDowngrade(state: MountDowngradeState): Boolean {
-        val answer = CompletableDeferred<Boolean>()
-        mountDowngradeAnswer = answer
-        mountDowngradeDialog = state
+    private fun stopsForDowngrade(
+        label: String,
+        installed: PackageInfo?,
+        stock: PackageInfo?,
+        retry: () -> Unit
+    ): Boolean {
+        if (installed == null || stock == null || pm.getVersionCode(stock) >= pm.getVersionCode(installed)) return false
+        Log.i(TAG, "Mount restores an older stock version of ${installed.packageName} - asking first")
+        mountDowngradeDialog = MountDowngradeState(
+            label = label,
+            installedVersion = installed.versionName ?: "unknown",
+            stockVersion = stock.versionName ?: "unknown",
+            proceed = retry
+        )
         installState = InstallState.Ready
-        return answer.await()
+        return true
     }
 
-    /** Answers [mountDowngradeDialog], going on with the mount install when [proceed]. */
+    /** Answers [mountDowngradeDialog], starting the mount install again when [proceed]. */
     fun answerMountDowngrade(proceed: Boolean) {
-        val answer = mountDowngradeAnswer ?: return
-        mountDowngradeAnswer = null
-        // Installing before the dialog goes, so the install queue never sees a Ready without it
-        if (proceed) installState = InstallState.Installing()
+        val dialog = mountDowngradeDialog ?: return
+        // Started before the dialog goes, so the install queue never sees a Ready without it
+        if (proceed) dialog.proceed()
         mountDowngradeDialog = null
-        answer.complete(proceed)
-    }
-
-    override fun onCleared() {
-        // A mount install waiting on a dialog that is gone would hold its foreground work forever
-        answerMountDowngrade(proceed = false)
     }
 
     private fun mountFailureMessage(e: Exception): String = when (e) {
