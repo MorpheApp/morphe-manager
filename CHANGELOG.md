@@ -1,3 +1,9 @@
+## [2.12.0-dev.4](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0-dev.3...v2.12.0-dev.4) (2026-12-16)
+
+### Bug Fixes
+
+* Ask before a root mount install restores an older stock version ([#1662](https://github.com/MorpheApp/morphe-manager/issues/1662)) ([56e0ead](https://github.com/MorpheApp/morphe-manager/commit/56e0ead25cb36c2ac6c91698a20278c2548c68db))
+
 ## [2.12.0-dev.3](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0-dev.2...v2.12.0-dev.3) (2026-12-15)
 
 ### Bug Fixes
