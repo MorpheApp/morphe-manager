@@ -93,7 +93,8 @@ class InstallQueue internal constructor(
 
     /** Whether the installer has a dialog of its own up, which the overlay makes way for. */
     val installerDialogShowing: Boolean
-        get() = installer.installerUnavailableDialog != null || installer.showInstallerSelectionDialog
+        get() = installer.installerUnavailableDialog != null || installer.showInstallerSelectionDialog ||
+                installer.mountDowngradeDialog != null
 
     /**
      * Whether the overlay standing for the queue is up. Up for the whole queue, also while the next
@@ -106,9 +107,8 @@ class InstallQueue internal constructor(
 
     init {
         scope.launch {
-            snapshotFlow {
-                Triple(installer.installState, installer.installerUnavailableDialog, installer.showInstallerSelectionDialog)
-            }.collect { onInstallerChanged() }
+            snapshotFlow { installer.installState to installerDialogShowing }
+                .collect { onInstallerChanged() }
         }
     }
 
