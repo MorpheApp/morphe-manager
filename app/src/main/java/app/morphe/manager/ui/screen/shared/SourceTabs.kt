@@ -62,7 +62,8 @@ fun SourceTabRow(
 /**
  * One source's tab: the icon the source wears everywhere else, beside its name over [detail], what
  * the dialog tells its sources apart by. Stacked rather than in a line, so the row fits more
- * sources before it scrolls. Each sits on a pill, the open one filled with the accent.
+ * sources before it scrolls. Each sits on a pill edged in its source's color, the open one filled
+ * with the accent.
  *
  * @param universalOnly Whether the source has nothing for the app beyond its universal patches,
  *   marked next to the detail so such tabs need not be opened to tell.
@@ -81,6 +82,8 @@ fun SourceTab(
 ) {
     val accent = usableAppAccent(accentColor)
     val selectedFill = accent?.copy(alpha = AccentAlpha.LEAD) ?: MaterialTheme.colorScheme.primaryContainer
+    // Edged in the source's own color, so the tabs stand apart from the dark background
+    val borderColor = appAccentBorder(source?.let { rememberBundleAccent(it) })
     val fill by animateColorAsState(
         // A faint pill of its own while closed, so every tab reads as the button it is
         targetValue = if (selected) {
@@ -109,6 +112,7 @@ fun SourceTab(
         modifier = Modifier
             .padding(end = Defaults.SpaceSmall)
             .background(fill, Defaults.PillShape)
+            .cardBorder(CardBorder.of(borderColor), Defaults.PillShape)
             .shapedSelectable(Defaults.PillShape, selected = selected, role = Role.Tab, onClick = onClick)
             .padding(horizontal = Defaults.SpaceMedium, vertical = Defaults.SpaceSmall),
         verticalAlignment = Alignment.CenterVertically,
