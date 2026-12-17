@@ -1,3 +1,9 @@
+## [2.12.0-dev.5](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0-dev.4...v2.12.0-dev.5) (2026-12-17)
+
+### Features
+
+* Badge apps for shared changelog scopes and their applied patches ([5772368](https://github.com/MorpheApp/morphe-manager/commit/5772368e98f7a60cf686852ca4e50f54d06c1324))
+
 ## [2.12.0-dev.4](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0-dev.3...v2.12.0-dev.4) (2026-12-16)
 
 ### Bug Fixes
