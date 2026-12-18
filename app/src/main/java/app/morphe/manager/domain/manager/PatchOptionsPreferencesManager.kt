@@ -91,7 +91,7 @@ The image dimensions must be as follows:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"""
+- drawable-xxxhdpi: 516x192 px"""
     }
 
     /** Value of a string patch option, blank when the user left it unset. */
