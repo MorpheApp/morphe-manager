@@ -1,3 +1,9 @@
+## [2.12.0-dev.6](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0-dev.5...v2.12.0-dev.6) (2026-12-18)
+
+### Features
+
+* Warn about APKs without native code for the device ABI ([c9e9d61](https://github.com/MorpheApp/morphe-manager/commit/c9e9d61a979f24780043022b45f77937cc130de6))
+
 ## [2.12.0-dev.5](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0-dev.4...v2.12.0-dev.5) (2026-12-17)
 
 ### Features
