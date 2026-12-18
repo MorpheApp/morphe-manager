@@ -278,6 +278,10 @@ class SettingsViewModel(
         prefs.autoDownloadApkHelpersInBatch.update(enabled)
     }
 
+    fun setAutoDownloadUnverifiableApkHelpers(enabled: Boolean) = viewModelScope.launch {
+        prefs.autoDownloadUnverifiableApkHelpers.update(enabled)
+    }
+
     fun setPatcherCompletionSound(enabled: Boolean) = viewModelScope.launch {
         prefs.patcherCompletionSound.update(enabled)
     }

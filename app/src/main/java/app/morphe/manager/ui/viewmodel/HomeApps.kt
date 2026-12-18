@@ -818,7 +818,7 @@ class HomeApps(
         // Cards of the same app share a name and a package, so the card id decides between them
         val morpheComparator = compareByDescending<HomeAppItem> { it.installedApp != null }
             .thenByDescending { it.isPinnedByDefault }
-            .thenByDescending { it.packageInfo != null }
+            .thenByDescending { it.hasBuild }
             .thenBy(String.CASE_INSENSITIVE_ORDER) { it.displayName }
             .thenBy(String.CASE_INSENSITIVE_ORDER) { it.id }
 
@@ -844,7 +844,7 @@ class HomeApps(
             )
             HomeAppSortMode.UPDATES_FIRST -> items.sortedWith(
                 // Every card offering a rebuild, newer patches and a newer app version alike
-                compareByDescending<HomeAppItem> { it.status.offersRebuild }
+                compareByDescending<HomeAppItem> { it.expectedStatus.offersRebuild }
                     .then(morpheComparator)
             )
             HomeAppSortMode.RECENTLY_PATCHED -> items.sortedWith(

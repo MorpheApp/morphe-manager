@@ -19,6 +19,7 @@ import org.tukaani.xz.XZInputStream
 import java.io.File
 import java.io.IOException
 import java.io.RandomAccessFile
+import java.security.GeneralSecurityException
 import java.util.zip.CRC32
 import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
@@ -50,7 +51,12 @@ class JvmInstallation(private val app: Application) {
     // the cache from the app info or the app's storage settings deletes, as Android may on its own
     private val aotDir = app.cacheDir.resolve(AOT_DIR)
 
+    private val trustStore = root.resolve(TRUST_STORE)
+
     private val lock = Mutex()
+
+    // Once per process, as the system's certificates rarely change
+    private var trustStoreWritten = false
 
     /** The runtime and host ready to start, unpacked first if they are not yet. */
     suspend fun install(): Installed = lock.withLock {
@@ -66,9 +72,11 @@ class JvmInstallation(private val app: Application) {
                 val hostJar = root.resolve("host-${BuildConfig.VERSION_CODE}-${BuildConfig.BUILD_ID}.jar")
                 if (!hostJar.isFile) unpackHost(hostJar)
 
-                val installed = Installed(home, hostJar, aotDir, launcher())
+                if (!trustStoreWritten) writeTrustStore()
+
+                val installed = Installed(home, hostJar, aotDir, trustStore.takeIf { it.isFile }, launcher())
                 // Whatever an earlier version of the app unpacked or recorded is of no use to this one
-                val keep = setOf(home, hostJar)
+                val keep = setOf(home, hostJar, trustStore)
                 root.listFiles()?.filter { it !in keep }?.forEach { it.deleteRecursively() }
                 val keepAot = installed.aotFiles.toSet()
                 aotDir.listFiles()?.filter { it !in keepAot }?.forEach { it.deleteRecursively() }
@@ -87,6 +95,22 @@ class JvmInstallation(private val app: Application) {
      */
     private fun launcher() = File(app.applicationInfo.nativeLibraryDir, BuildConfig.EMBEDDED_JVM_LAUNCHER_LIBRARY)
         .takeIf { it.isFile } ?: throw IOException("The app ships no ${BuildConfig.EMBEDDED_JVM_LAUNCHER_LIBRARY}")
+
+    // Few patches download anything, so a run goes on without it, or with the one written before
+    private fun writeTrustStore() {
+        try {
+            JvmTrustStore.write(
+                JvmTrustStore.systemCertificates(),
+                trustStore,
+                staging = File(trustStore.path + STAGING_SUFFIX)
+            )
+            trustStoreWritten = true
+        } catch (e: IOException) {
+            Log.e(LOG_TAG, "Could not write the trust store of the patcher JVM", e)
+        } catch (e: GeneralSecurityException) {
+            Log.e(LOG_TAG, "Could not read the certificates of the system", e)
+        }
+    }
 
     // Unpacked beside the destination and renamed into place, so a half unpacked runtime left by
     // a process that died midway is never taken for a complete one
@@ -179,12 +203,14 @@ class JvmInstallation(private val app: Application) {
 
     /**
      * @param aotDir Where the files of the AOT cache are kept, see [aotCache].
+     * @param trustStore The certificates the JVM trusts, see [JvmTrustStore], null if they could not be written.
      * @param launcher The launcher of the runtime, see [command].
      */
     class Installed(
         val home: File,
         val hostJar: File,
         val aotDir: File,
+        val trustStore: File?,
         private val launcher: File
     ) {
         /** The command that starts the JVM as a process of its own. */
@@ -226,6 +252,7 @@ class JvmInstallation(private val app: Application) {
         const val AOT_DIR = "jvm-aot"
         const val ASSETS_DIR = "jvm"
         const val HOST_ARCHIVE = "patcher-host.jar.xz"
+        const val TRUST_STORE = "cacerts"
         const val STAGING_SUFFIX = ".staging"
         const val IMAGE_ASSET = "modules.xz"
         const val DELTA_SUFFIX = ".modules.delta.xz"

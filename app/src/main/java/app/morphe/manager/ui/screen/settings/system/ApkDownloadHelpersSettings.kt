@@ -46,6 +46,7 @@ fun ApkDownloadHelpersSettings(
     val trustedPackages by settingsViewModel.prefs.trustedApkDownloadHelpers.getAsState()
     val openDirectly by settingsViewModel.prefs.openApkDownloadHelperDirectly.getAsState()
     val autoInBatch by settingsViewModel.prefs.autoDownloadApkHelpersInBatch.getAsState()
+    val autoUnverifiable by settingsViewModel.prefs.autoDownloadUnverifiableApkHelpers.getAsState()
     val unknownInstaller = stringResource(R.string.settings_system_apk_download_helper_installed_by_unknown)
 
     DialogHost(target = pendingTrust) { helper ->
@@ -118,6 +119,16 @@ fun ApkDownloadHelpersSettings(
                     title = stringResource(R.string.settings_system_apk_download_helper_auto_batch),
                     subtitle = stringResource(R.string.settings_system_apk_download_helper_auto_batch_description)
                 )
+
+                FoldingVisibility(visible = autoInBatch) {
+                    SettingsSwitchItem(
+                        checked = autoUnverifiable,
+                        onToggle = { settingsViewModel.setAutoDownloadUnverifiableApkHelpers(!autoUnverifiable) },
+                        icon = MaterialSymbols.Rounded.Warning,
+                        title = stringResource(R.string.settings_system_apk_download_helper_auto_unverifiable),
+                        subtitle = stringResource(R.string.settings_system_apk_download_helper_auto_unverifiable_description)
+                    )
+                }
             }
         }
 

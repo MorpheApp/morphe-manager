@@ -214,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">ブロック済み</string>
     <string name="sources_management_metadata_unavailable">メタデータがありません</string>
     <string name="sources_management_bundle_missing_badge">未ダウンロード</string>
-    <string name="sources_management_metadata_unavailable_hint">接続先のメタデータファイルを取得できません。インストール済みのバンドルでのパッチ適用は引き続き可能ですが、このソースの自動更新は無効になります</string>
+    <string name="sources_management_metadata_unavailable_hint">最新リリースの確認ができませんでした。インストール済みのバンドルを使用したパッチ適用は引き続き可能で、次回の更新確認時に再試行します</string>
     <string name="sources_management_metadata_unavailable_hint_missing">パッチバンドルをダウンロードできませんでした。ソース URL が正しくないか、ファイルが存在しない可能性があります</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">パッチバンドルをダウンロードできませんでした。ソース URL が正しくないか、ファイルが存在しない可能性があります。タップして変更してください</string>
     <string name="sources_management_outdated_manager_badge">Morphe を更新</string>
@@ -224,6 +224,8 @@
     <string name="sources_management_signed_by">署名者</string>
     <string name="sources_management_signing_key_changed_badge">署名キーが変更されました</string>
     <string name="sources_management_signing_key_changed_hint">最新のリリースは、このソースで以前使用されていた署名キーで署名されていないため、インストールされませんでした。タップして確認してください</string>
+    <string name="sources_management_release_incomplete_badge">不完全なリリース</string>
+    <string name="sources_management_release_incomplete_hint">最新リリースにMorpheがロードできるパッチが含まれていないため、インストールされませんでした。作成者が修正版を公開する必要があります</string>
     <string name="sources_management_source_enabled">有効にしました</string>
     <string name="sources_management_source_disabled">無効にしました</string>
     <string name="sources_management_source_updating">ソースを更新中</string>
@@ -263,6 +265,8 @@
     <string name="sources_local_network_denied">ローカル ネットワーク上のソースは、「付近のデバイス」権限がないと更新できません</string>
     <string name="sources_signing_key_changed_named">「%s」の最新リリースは、以前に使用されていた署名キーで署名されていないため、更新されませんでした</string>
     <string name="sources_signing_key_changed_local">このファイルは、このソースで以前使用されていた署名キーで署名されていません。信頼するには、ソースを削除してからファイルを再度追加してください</string>
+    <string name="sources_release_incomplete_named">「%s」の最新リリースにMorpheがロードできるパッチが含まれていないため、更新されませんでした</string>
+    <string name="sources_release_incomplete_local">このファイルにはMorpheがロードできるパッチが含まれていません。Androidサポートなしでビルドされた可能性があります</string>
     <string name="sources_signing_key_trust_title">新しい署名キーを信頼しますか？</string>
     <string name="sources_signing_key_trust_message">最新のリリースは以前とは異なる署名キーで署名されています。開発者が署名キーを変更したか、第三者がこのリリースを公開した可能性があります。開発者が新しい署名キーへの変更を告知している場合に限り、信頼してください</string>
     <string name="sources_signing_key_trust_message_unsigned">最新のリリースには署名がありません。開発者がリリースへの署名をやめたか、第三者がこのリリースを公開した可能性があります。開発者が公開を告知している場合に限り、信頼してください</string>
@@ -1381,6 +1385,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">ダウンロード手順をスキップして、信頼できるヘルパーを開きます</string>
     <string name="settings_system_apk_download_helper_auto_batch">APKをバッチで自動的にダウンロードする</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">キューに登録されているすべてのアプリについて、パッチがサポートする最新バージョンを確認し、不足している場合やバージョンが古い場合に、最初の信頼できるヘルパーを使用してダウンロードします</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">未検証のAPKを自動的にダウンロードする</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Morpheが署名を確認できないAPKもダウンロードされるため、改ざんされたファイルが検出されない可能性があります</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">ファイルが見つかりません</string>
     <string name="file_picker_read_error">このディレクトリを読み取ることができません</string>

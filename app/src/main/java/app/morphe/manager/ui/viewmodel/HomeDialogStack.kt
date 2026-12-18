@@ -38,6 +38,13 @@ sealed interface HomeDialog {
 
     data class WrongPackage(val state: WrongPackageDialogState) : HomeDialog
     data class SplitApkWarning(val packageName: String) : HomeDialog
+
+    /** The picked APK has native code for [apkAbis] only, none of which [deviceAbis] includes. */
+    data class ForeignAbiWarning(
+        val packageName: String,
+        val apkAbis: List<String>,
+        val deviceAbis: List<String>
+    ) : HomeDialog
     data class InvalidSignature(val state: InvalidSignatureDialogState) : HomeDialog
     data class UnsupportedVersion(val state: UnsupportedVersionDialogState) : HomeDialog
     data class ExperimentalVersion(val state: UnsupportedVersionDialogState) : HomeDialog

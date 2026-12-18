@@ -214,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">Zablokowane</string>
     <string name="sources_management_metadata_unavailable">Brak metadanych</string>
     <string name="sources_management_bundle_missing_badge">Nie pobrano</string>
-    <string name="sources_management_metadata_unavailable_hint">Zdalny plik metadanych jest niedostępny. Modyfikowanie przy użyciu zainstalowanego pakietu nadal działa, ale automatyczna aktualizacja dla tego źródła została wyłączona</string>
+    <string name="sources_management_metadata_unavailable_hint">Nie udało się sprawdzić najnowszej wersji. Patchowanie za pomocą zainstalowanego pakietu nadal działa, a kolejna próba sprawdzania aktualizacji zostanie podjęta później</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Nie udało się pobrać pakietu modyfikacji. Adres źródła może być nieprawidłowy lub plik nie istnieje</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Nie udało się pobrać pakietu modyfikacji. Adres źródła może być nieprawidłowy lub plik nie istnieje. Dotknij, aby go zmienić</string>
     <string name="sources_management_outdated_manager_badge">Zaktualizuj Morphe</string>
@@ -225,6 +225,8 @@
     <string name="sources_management_signed_by">Podpisano przez</string>
     <string name="sources_management_signing_key_changed_badge">Zmieniono klucz</string>
     <string name="sources_management_signing_key_changed_hint">Najnowsze wydanie nie zostało podpisane kluczem używanym wcześniej przez to źródło, dlatego nie zostało zainstalowane. Dotknij, aby je przejrzeć</string>
+    <string name="sources_management_release_incomplete_badge">Uszkodzona wersja</string>
+    <string name="sources_management_release_incomplete_hint">Najnowsza wersja nie zawiera patchy, które Morphe może załadować, dlatego nie została zainstalowana. Jej autor musi opublikować poprawioną wersję</string>
     <string name="sources_management_source_enabled">Źródło włączone</string>
     <string name="sources_management_source_disabled">Źródło wyłączone</string>
     <string name="sources_management_source_updating">Aktualizowanie źródła</string>
@@ -264,6 +266,8 @@
     <string name="sources_local_network_denied">Nie można zaktualizować źródeł w sieci lokalnej bez uprawnienia \"Urządzenia w pobliżu\"</string>
     <string name="sources_signing_key_changed_named">Nie zaktualizowano źródła \"%s\", ponieważ jego najnowsze wydanie nie zostało podpisane używanym wcześniej kluczem</string>
     <string name="sources_signing_key_changed_local">Plik nie jest podpisany kluczem używanym wcześniej przez to źródło. Aby mu zaufać, usuń to źródło i dodaj plik ponownie</string>
+    <string name="sources_release_incomplete_named">\"%s\" nie zostało zaktualizowane, ponieważ jego najnowsza wersja nie zawiera patchy, które Morphe może załadować</string>
+    <string name="sources_release_incomplete_local">Plik nie zawiera patchy, które Morphe może załadować. Prawdopodobnie został zbudowany bez wsparcia dla Androida</string>
     <string name="sources_signing_key_trust_title">Zaufać nowemu kluczowi?</string>
     <string name="sources_signing_key_trust_message">Najnowsze wydanie jest podpisane innym kluczem. Programista zmienił swój klucz lub wydanie opublikował ktoś inny. Zaufaj mu tylko wtedy, gdy programista poinformował o nowym kluczu</string>
     <string name="sources_signing_key_trust_message_unsigned">Najnowsze wydanie nie jest podpisane. Programista przestał podpisywać wydania lub opublikował je ktoś inny. Zaufaj mu tylko wtedy, gdy programista o tym poinformował</string>
@@ -1381,6 +1385,8 @@ Wymagane są następujące wymiary obrazów:
     <string name="settings_system_apk_download_helper_open_directly_description">Pomija instrukcje pobierania i otwiera zaufanego asystenta</string>
     <string name="settings_system_apk_download_helper_auto_batch">Pobieraj pliki APK automatycznie w trybie grupowym</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Sprawdza dla każdej aplikacji w kolejce najnowszą wersję obsługiwaną przez jej modyfikacje i pobiera ją za pomocą pierwszego zaufanego asystenta, jeśli pliku brakuje lub jest nieaktualny</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Automatycznie pobieraj niezweryfikowane pliki APK</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Pobiera również pliki APK, których podpisu Morphe nie może sprawdzić, przez co zmodyfikowany plik nie zostałby wykryty</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Brak plików</string>
     <string name="file_picker_read_error">Nie można odczytać tego folderu</string>

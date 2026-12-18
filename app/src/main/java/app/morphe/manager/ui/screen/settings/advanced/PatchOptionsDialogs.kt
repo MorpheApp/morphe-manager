@@ -104,19 +104,21 @@ fun DialogHostScope.CustomBrandingDialog(
                     missing = missingCustomIcon
                 )
             ) {
-                DropdownOptionField(
-                    value = appIconStyle.value,
-                    presets = appIconStyles,
-                    // The patch builds only the icon styles it ships
-                    allowCustomValue = false,
-                    onValueChange = { appIconStyle.value = it?.toString().orEmpty() }
-                )
-
-                if (missingCustomIcon) {
-                    Footnote(
-                        text = stringResource(R.string.settings_advanced_patch_options_custom_branding_app_icon_needs_folder),
-                        tone = SemanticTone.Error
+                FoldingColumn(spacing = Defaults.SpaceMedium) {
+                    DropdownOptionField(
+                        value = appIconStyle.value,
+                        presets = appIconStyles,
+                        // The patch builds only the icon styles it ships
+                        allowCustomValue = false,
+                        onValueChange = { appIconStyle.value = it?.toString().orEmpty() }
                     )
+
+                    FoldingVisibility(visible = missingCustomIcon) {
+                        Footnote(
+                            text = stringResource(R.string.settings_advanced_patch_options_custom_branding_app_icon_needs_folder),
+                            tone = SemanticTone.Error
+                        )
+                    }
                 }
             }
         }

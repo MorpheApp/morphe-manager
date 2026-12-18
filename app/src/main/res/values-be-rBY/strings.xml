@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Заблакавана</string>
     <string name="sources_management_metadata_unavailable">Метаданыя недаступны</string>
     <string name="sources_management_bundle_missing_badge">Не спампавана</string>
-    <string name="sources_management_metadata_unavailable_hint">Знешні файл метаданых недаступны. Патчынг з усталяваным пакетам яшчэ працуе, але аўтаматычныя абнаўленні для гэтай крыніцы адключаны</string>
+    <string name="sources_management_metadata_unavailable_hint">Не ўдалося праверыць апошні рэліз. Патчынг з усталяваным пакетам усё яшчэ працуе, а пры наступнай праверы абнаўлення спроба будзе паўторна</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Не ўдалося спампаваць пакет патчаў. Магчыма, URL-адрас крыніцы няправільны або файл не існуе</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Не ўдалося спампаваць пакет патчаў. Магчыма, URL крыніцы няправільны або файл не існуе. Націсніце, каб змяніць яго</string>
     <string name="sources_management_outdated_manager_badge">Абнавіць Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Падпісана</string>
     <string name="sources_management_signing_key_changed_badge">Ключ зменены</string>
     <string name="sources_management_signing_key_changed_hint">Апошні рэліз не падпісаны ключом, які гэтая крыніца выкарыстоўвала раней, таму ён не быў усталяваны. Націсніце, каб праверыць яго</string>
+    <string name="sources_management_release_incomplete_badge">Пашкоджаны рэліз</string>
+    <string name="sources_management_release_incomplete_hint">Апошні рэліз не мае патчаў, якія Morphe можа загрузіць, таму ён не быў усталяваны. Яго аўтар павінен апублікаваць выпраўлены рэліз</string>
     <string name="sources_management_source_enabled">Крыніца ўключана</string>
     <string name="sources_management_source_disabled">Крыніца адключана</string>
     <string name="sources_management_source_updating">Абнаўленне крыніцы</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Крыніцы ў вашай лакальнай сетцы не могуць быць абноўлены без дазволу на доступ да прылад побач</string>
     <string name="sources_signing_key_changed_named">\'%s\' не была абноўлена, бо яе апошні рэліз не падпісаны ключом, якім яна выкарыстоўвалася раней</string>
     <string name="sources_signing_key_changed_local">Файл не падпісаны ключом, які гэтая крыніца выкарыстоўвала раней. Каб давяраць яму, выдаліце крыніцу і дадайце файл зноў</string>
+    <string name="sources_release_incomplete_named">\'%s\' не быў абноўлены, бо яго апошні рэліз не мае патчаў, якія Morphe можа загрузіць</string>
+    <string name="sources_release_incomplete_local">Файл не мае патчаў, якія Morphe можа загрузіць. Верагодна, ён быў створаны без падтрымкі Android</string>
     <string name="sources_signing_key_trust_title">Давяраць новаму ключу?</string>
     <string name="sources_signing_key_trust_message">Апошні выпуск падпісаны іншым ключом. Або распрацоўшчык замяніў свой ключ, або гэты выпуск апублікаваў хтосьці іншы. Давярайце яму толькі ў выпадку, калі распрацоўшчык абявіў пра новы ключ</string>
     <string name="sources_signing_key_trust_message_unsigned">Апошні рэліз не падпісаны. Або распрацоўшчык перастаў падпісваць рэлізы, або гэты рэліз быў апублікаваны кімсьці іншым. Давярайце яму толькі ў выпадку, калі распрацоўшчык паведаміў пра гэта</string>
@@ -1380,6 +1384,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">Прапускае інструкцыі па загрузцы і адкрывае даверанага памочніка</string>
     <string name="settings_system_apk_download_helper_auto_batch">Спампоўваць APK аўтаматычна пакіроўкамі</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Праверяе кожную праграму ў чарзе на наяўнасць найноўшай версіі, якую падтрымліваюць яе патчы, і спампліўвае яе з дапамогай першага давернага памочніка, калі яна адсутнічае або састарэла</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Спампаваць неправераныя APK аўтаматычна</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Таксама спампоўвае APK, подпіс якіх Morphe не можа праверыць, таму зменены файл не будзе выяўлены</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Тут няма файлаў</string>
     <string name="file_picker_read_error">Нельга прачытаць гэтую дырэкторыю</string>

@@ -32,6 +32,7 @@ import app.morphe.manager.patcher.logger.LogLevel
 import app.morphe.manager.patcher.logger.Logger
 import app.morphe.manager.patcher.runtime.jvm.JvmInstallation
 import app.morphe.manager.patcher.runtime.jvm.JvmLaunch
+import app.morphe.manager.patcher.runtime.jvm.JvmTrustStore
 import app.morphe.manager.util.AppCoroutineScope
 import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.util.bytesToMebibytes
@@ -47,7 +48,6 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.ReceiveChannel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
@@ -414,7 +414,12 @@ class PatcherProcesses(
         "-XX:-UsePerfData",
         // The working directory of an app is not writable, which is where the report would go
         "-XX:ErrorFile=${errorFile("%p")}"
-    )
+    ) + installed.trustStore?.let {
+        listOf(
+            "-Djavax.net.ssl.trustStore=$it",
+            "-Djavax.net.ssl.trustStoreType=${JvmTrustStore.TYPE}"
+        )
+    }.orEmpty()
 
     /**
      * The options that tune the JVM to the process and its heap of [heapLimitMb], then [aot], the

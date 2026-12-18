@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Blokeatuta</string>
     <string name="sources_management_metadata_unavailable">Metadatuak ez daude eskuragarri</string>
     <string name="sources_management_bundle_missing_badge">Ez da deskargatu</string>
-    <string name="sources_management_metadata_unavailable_hint">Urruneko metadatuen fitxategia ez dago eskuragarri. Instalatutako bundle-arekin patchatzeak funtzionatzen jarraitzen du, baina automatikoki eguneratzea desaktibatuta dago iturri honentzat</string>
+    <string name="sources_management_metadata_unavailable_hint">Azken bertsioa ezin izan da egiaztatu. Instalatutako paketearekin patching egiteak oraindik funtzionatzen du, eta hurrengo eguneratze-egiaztapenak berriro saiatuko da</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Patch-bundle-a ezin izan da deskargatu. Iturri-URLa okerra izan daiteke edo fitxategia ez dago</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Patch-bundlea ezin da deskargatu. Iturriaren URLa okerra izan daiteke edo fitxategia ez da existitzen. Sakatu aldatzeko</string>
     <string name="sources_management_outdated_manager_badge">Eguneratu Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Sinatzailea</string>
     <string name="sources_management_signing_key_changed_badge">Giltza aldatu da</string>
     <string name="sources_management_signing_key_changed_hint">Azken bertsioa ez dago iturri honek lehenago erabili zuen gakoarekin sinatuta, beraz ez da instalatu. Sakatu berrikusteko</string>
+    <string name="sources_management_release_incomplete_badge">Bertsio hondatua</string>
+    <string name="sources_management_release_incomplete_hint">Azken bertsioak ez ditu Morphek kargatu ditzakeen patching-ik, beraz, ez da instalatu. Egileak bertsio konpondua publikatu behar du</string>
     <string name="sources_management_source_enabled">Iturria gaituta</string>
     <string name="sources_management_source_disabled">Iturria desgaituta</string>
     <string name="sources_management_source_updating">Iturria eguneratzen</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Zure sare lokalko iturriak ezin dira eguneratu Hurbilko gailuen baimenik gabe</string>
     <string name="sources_signing_key_changed_named">\'%s\' ez da eguneratzen, azken bertsioa lehenago erabili zuen gakoarekin ez dagoelako sinatuta</string>
     <string name="sources_signing_key_changed_local">Fitxategia ez dago iturri honek lehenago erabili zuen gakoarekin sinatuta. Fidagarritzat hartzeko, ezabatu iturria eta gehitu berriro fitxategia</string>
+    <string name="sources_release_incomplete_named">\'%s\' ez da eguneratu, azken bertsioak ez duelako dituen Morphek kargatu ditzakeen patching-ik</string>
+    <string name="sources_release_incomplete_local">Fitxari ez zaizkio Morphek kargatu ditzakeen patching-ik. Probabilmente Android support gabe build egin zen</string>
     <string name="sources_signing_key_trust_title">Gako berriak konfiantza eman?</string>
     <string name="sources_signing_key_trust_message">Azken bertsioa gako desberdin batek sinatu du. Garatzaileak gakoa aldatu du, edo beste norbaitek argitaratu du bertsio hau. Garatzaileak gako berri bat jakinarazi badu soilik eman konfiantza</string>
     <string name="sources_signing_key_trust_message_unsigned">Azken bertsioa ez dago sinatuta. Garatzaileak sinatzeari utzi dio, edo beste norbaitek argitaratu du bertsio hau. Garatzaileak jakinarazi badu soilik eman konfiantza</string>
@@ -1379,6 +1383,8 @@ Xehetasunak: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Saltatu deskarga-instrukzioak eta irekitzen du konfiantza duen laguntzailea</string>
     <string name="settings_system_apk_download_helper_auto_batch">Deskargatu APKak automatikoki txoketan</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Herren egutegian dauden aplikazio guztiek bere patch-ek onartzen duten azken bertsioa duten ala ez egiaztatzen du, eta faltatzen badu edo zaharkatuta dagoenean, lehenengo helper fidagarriarekin deskargatzen du</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Deskargatu automatikoki egiaztatu gabeko APKak</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Morphek ezin dituen sinpatziak egiaztatu APKak ere deskargatzen ditu, beraz, fitxarru aldatua ez litzateke detektatuko</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Ez da fitxategirik hemen</string>
     <string name="file_picker_read_error">Ezin da direktorio hau irakurri</string>

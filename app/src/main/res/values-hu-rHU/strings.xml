@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Blokkolt</string>
     <string name="sources_management_metadata_unavailable">Metaadatok nem állnak rendelkezésre</string>
     <string name="sources_management_bundle_missing_badge">Nincs letöltve</string>
-    <string name="sources_management_metadata_unavailable_hint">A távoli metaadatfájl nem érhető el. A telepített csomaggal történő módosítás továbbra is működik, de az automatikus frissítés le van tiltva ehhez a forráshoz.</string>
+    <string name="sources_management_metadata_unavailable_hint">A legújabb kiadás nem ellenőrizhető volt. A telepített csomaggal való javítás továbbra is működik, a következő frissítési ellenőrzés pedig újra megpróbálja</string>
     <string name="sources_management_metadata_unavailable_hint_missing">A módosítócsomag letöltése nem sikerült. A forrás URL helytelen lehet, vagy a fájl nem létezik.</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">A módosítócsomag nem tölthető le. A forrás URL-címe helytelen lehet, vagy a fájl nem létezik. Koppints a megváltoztatáshoz</string>
     <string name="sources_management_outdated_manager_badge">Morphe frissítése</string>
@@ -224,6 +224,8 @@ Az újrapróbáláshoz frissítsd vagy importáld újra</string>
     <string name="sources_management_signed_by">Aláírás</string>
     <string name="sources_management_signing_key_changed_badge">A kulcs megváltozott</string>
     <string name="sources_management_signing_key_changed_hint">A legújabb kiadás nem azzal a kulccsal van aláírva, amelyet ez a forrás korábban használt, ezért nem lett telepítve. Koppints az áttekintéshez</string>
+    <string name="sources_management_release_incomplete_badge">Hibás kiadás</string>
+    <string name="sources_management_release_incomplete_hint">A legújabb kiadás nem tartalmaz olyan javításokat, amelyeket a Morphe be tudna tölteni, ezért nem lett telepítve. A szerzőjének egy javított verziót kell közzétennie</string>
     <string name="sources_management_source_enabled">Engedélyezett forrás</string>
     <string name="sources_management_source_disabled">Letiltott forrás</string>
     <string name="sources_management_source_updating">Forrás frissítése</string>
@@ -263,6 +265,8 @@ Az újrapróbáláshoz frissítsd vagy importáld újra</string>
     <string name="sources_local_network_denied">A helyi hálózaton található források nem frissíthetők a „Közeli készülékek” engedély nélkül</string>
     <string name="sources_signing_key_changed_named">A(z) \'%s\' nem frissült, mert a legújabb kiadása nem azzal a kulccsal van aláírva, amelyet korábban használt</string>
     <string name="sources_signing_key_changed_local">A fájlt nem azzal kulccsal írták alá, mint amit ez a forrás korábban használt. Ha megbízol benne töröld a forrást, majd add hozzá újra a fájlt</string>
+    <string name="sources_release_incomplete_named">A(z) \'%s\' nem frissült, mert a legújabb kiadása nem tartalmaz olyan javításokat, amelyeket a Morphe be tudna tölteni</string>
+    <string name="sources_release_incomplete_local">A fájl nem tartalmaz olyan javításokat, amelyeket a Morphe be tudna tölteni. Valószínűleg Android-támogatás nélkül épült</string>
     <string name="sources_signing_key_trust_title">Bízol az új kulcsban?</string>
     <string name="sources_signing_key_trust_message">A legújabb kiadás egy másik kulccsal van aláírva. A fejlesztő lecserélte a kulcsát vagy valaki más publikálta ezt a kiadást. Csak akkor bízz meg benne, ha a fejlesztő bejelentette az új kulcsot</string>
     <string name="sources_signing_key_trust_message_unsigned">A legújabb kiadás nincs aláírva. A fejlesztő abbahagyta a kiadások aláírását vagy valaki más publikálta ezt a kiadást. Csak akkor bízz meg benne, ha a fejlesztő bejelentette ezt</string>
@@ -1380,6 +1384,8 @@ Részletek: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Átlépi a letöltési útmutatót, és megnyitja a megbízható segítőt</string>
     <string name="settings_system_apk_download_helper_auto_batch">APK-k automatikus letöltése csomagban</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Ellenőrzi a sorban álló összes alkalmazást a foltok által támogatott legújabb verzió tekintetében, és letölti az első megbízható segéddelűvel, ha az hiányzik vagy elavult</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Ellenőrizetlen APK-k automatikus letöltése</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Az olyan APK-kat is letölti, amelyek aláírását a Morphe nem tud ellenőrizni, így a módosított fájlok nem lesznek észrevehetők</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Nincs itt fájl</string>
     <string name="file_picker_read_error">Nem lehet beolvasni ezt a könyvtárat</string>

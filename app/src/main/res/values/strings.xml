@@ -218,7 +218,7 @@
     <string name="sources_management_source_blocked_badge">Blocked</string>
     <string name="sources_management_metadata_unavailable">Metadata N/A</string>
     <string name="sources_management_bundle_missing_badge">Not downloaded</string>
-    <string name="sources_management_metadata_unavailable_hint">The remote metadata file is unavailable. Patching with the installed bundle still works, but auto-update is disabled for this source</string>
+    <string name="sources_management_metadata_unavailable_hint">The latest release could not be checked. Patching with the installed bundle still works, and the next update check tries again</string>
     <string name="sources_management_metadata_unavailable_hint_missing">The patch bundle could not be downloaded. The source URL may be incorrect or the file does not exist</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">The patch bundle could not be downloaded. The source URL may be incorrect or the file does not exist. Tap to change it</string>
     <string name="sources_management_outdated_manager_badge">Update Morphe</string>
@@ -228,6 +228,8 @@
     <string name="sources_management_signed_by">Signed by</string>
     <string name="sources_management_signing_key_changed_badge">Key changed</string>
     <string name="sources_management_signing_key_changed_hint">The latest release is not signed by the key this source used before, so it was not installed. Tap to review it</string>
+    <string name="sources_management_release_incomplete_badge">Broken release</string>
+    <string name="sources_management_release_incomplete_hint">The latest release has no patches Morphe can load, so it was not installed. Its author has to publish a fixed one</string>
     <string name="sources_management_source_enabled">Source enabled</string>
     <string name="sources_management_source_disabled">Source disabled</string>
     <string name="sources_management_source_updating">Updating source</string>
@@ -268,6 +270,8 @@
     <string name="sources_local_network_denied">Sources on your local network can\'t be updated without the Nearby devices permission</string>
     <string name="sources_signing_key_changed_named">\'%s\' was not updated because its latest release is not signed by the key it used before</string>
     <string name="sources_signing_key_changed_local">The file is not signed by the key this source used before. To trust it, delete the source and add the file again</string>
+    <string name="sources_release_incomplete_named">\'%s\' was not updated because its latest release has no patches Morphe can load</string>
+    <string name="sources_release_incomplete_local">The file has no patches Morphe can load. It was likely built without Android support</string>
     <string name="sources_signing_key_trust_title">Trust the new key?</string>
     <string name="sources_signing_key_trust_message">The latest release is signed by a different key. Either the developer replaced their key, or someone else published this release. Only trust it if the developer announced a new key</string>
     <string name="sources_signing_key_trust_message_unsigned">The latest release is not signed. Either the developer stopped signing releases, or someone else published this release. Only trust it if the developer announced it</string>
@@ -393,6 +397,7 @@ Choose where to take its APK from"</string>
     <string name="expert_mode_options_customized">Customized</string>
     <string name="expert_mode_patch_required_by_installer">Required for the selected install target</string>
     <string name="expert_mode_patch_unavailable_for_installer">Not available for the selected install target</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Needs an APK built for %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Multiple patch sources selected</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Patches from different sources are not made to work together and may conflict or break the app</string>
 
@@ -411,6 +416,10 @@ Choose where to take its APK from"</string>
 
 For the best results, this app recommends patching a &lt;b&gt;full APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Pick another APK</string>
+    <string name="home_foreign_abi_warning_title">APK for another device</string>
+    <string name="home_foreign_abi_warning_message">"This APK only has native code for &lt;b&gt;%1$s&lt;/b&gt;, which this device (&lt;b&gt;%2$s&lt;/b&gt;) cannot run.
+
+The patched app will not install here. Pick an APK built for this device instead"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Experimental</string>
     <string name="home_dialog_unsupported_version_experimental_description">This version has experimental support and may be unstable or incomplete</string>
     <string name="morphe_experimental_app_version_dialog_title">Do you want to experiment? 🧪</string>
@@ -1167,7 +1176,7 @@ The image dimensions must be as follows:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
 
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Hide Shorts app shortcut</string>
@@ -1197,6 +1206,9 @@ The image dimensions must be as follows:
     <string name="mount_version_mismatch_message">Stock app version (%2$s) does not match patched app version (%1$s). Mount the matching stock version, then try again</string>
     <string name="mount_stock_restore_failed_message">Android rejected the saved original APK. Install the matching stock version, then try Mount again</string>
     <string name="mount_stock_mismatch_message">The installed app is not the original one. Choose the original APK or reinstall the stock version, then try Mount again</string>
+    <string name="mount_downgrade_title">Install an older version?</string>
+    <string name="mount_downgrade_message">%1$s %2$s is installed. Mounting this patch installs the older version %3$s over it and keeps the app data</string>
+    <string name="mount_downgrade_notice">Data saved by the newer version may not open in the older one, and the app can then crash on start until its data is cleared</string>
     <string name="installer_status_shizuku_unsupported">The installed Shizuku version is not supported</string>
     <string name="installer_action_open_shizuku">Open Shizuku</string>
     <string name="installer_hint_generic">The installation failed. Try again or switch to a different installer</string>
@@ -1462,6 +1474,8 @@ Details: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Skips the download instructions and opens the trusted helper</string>
     <string name="settings_system_apk_download_helper_auto_batch">Download APKs automatically in batch</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Checks every queued app for the newest version its patches support and downloads it with the first trusted helper when it is missing or behind</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Download unverified APKs automatically</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Also downloads APKs whose signature Morphe cannot check, so a modified file would not be detected</string>
 
     <!-- File Picker -->
     <string name="file_picker_no_files">No files here</string>

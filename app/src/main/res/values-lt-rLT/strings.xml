@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Užblokuota</string>
     <string name="sources_management_metadata_unavailable">Metaduomenys N/A</string>
     <string name="sources_management_bundle_missing_badge">Nusiunčiamas</string>
-    <string name="sources_management_metadata_unavailable_hint">Nutolusių metaduomenų failas nepasiekiamas. Programėlė vis tiek funkcionuos su įdiegtu paketu, bet automatinis atnaujinimas šitam šaltiniui bus išjungtas</string>
+    <string name="sources_management_metadata_unavailable_hint">Nepavyko patikrinti naujausio versijos išleidimo. Patikslinimas su įdiegtu paketu vis dar veikia, o kitos atnaujinimo patikros metu bus pabandytumėte dar kartą</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Šaltinio paketo rinkinys nepavyko atsisiųsti. Galbūt neteisingas šaltinio URL arba failas neegzistuoja.</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Pataisų rinkinio nepavyko atsisiųsti. Šaltinio URL gali būti neteisingas arba failo nėra. Bakstelėkite, kad jį pakeistumėte</string>
     <string name="sources_management_outdated_manager_badge">Atnaujinti „Morphe“</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Pasirašyta</string>
     <string name="sources_management_signing_key_changed_badge">Raktas pakeistas</string>
     <string name="sources_management_signing_key_changed_hint">Naujausia versija nėra pasirašyta raktu, kurio šis šaltinis naudojo anksčiau, todėl ji nebuvo įdiegta. Bakstelėkite, kad peržiūrėtumėte</string>
+    <string name="sources_management_release_incomplete_badge">Sugadintas išleidimas</string>
+    <string name="sources_management_release_incomplete_hint">Naujausiame išleidime nėra patch\'ų, kuriuos Morphe galėtų įkrauti, todėl jis nebuvo įdiegtas. Autorius turi paskelbti sutvarkytą versiją</string>
     <string name="sources_management_source_enabled">Šaltinis įjungtas</string>
     <string name="sources_management_source_disabled">Šaltinis išjungtas</string>
     <string name="sources_management_source_updating">Atnaujinamas šaltinis</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Šaltinių jūsų vietiniame tinkle neįmanoma atnaujinti be leidimo naudoti aplinkinius įrenginius</string>
     <string name="sources_signing_key_changed_named">\"%s\" nebuvo atnaujinta, nes naujausia versija nėra pasirašyta raktu, kurio ji naudojo anksčiau</string>
     <string name="sources_signing_key_changed_local">Failas nėra pasirašytas raktu, kurio šis šaltinis naudojo anksčiau. Norėdami jį patikėti, ištrinkite šaltinį ir pridėkite failą iš naujo</string>
+    <string name="sources_release_incomplete_named">\"%s\" nebuvo atnaujinta, nes naujausiame išleidime nėra patch\'ų, kuriuos Morphe galėtų įkrauti</string>
+    <string name="sources_release_incomplete_local">Faile nėra patch\'ų, kuriuos Morphe galėtų įkrauti. Tikriausiai jis buvo sukurtas be \"Android\" palaikymo</string>
     <string name="sources_signing_key_trust_title">Pasitikėti nauju raktu?</string>
     <string name="sources_signing_key_trust_message">Naujausia versija pasirašyta kitu raktu. Galbūt kūrėjas pakeitė savo raktą arba šią versiją paskelbė kažkas kitas. Pasitikėkite ja tik tada, jei kūrėjas pranešė apie naują raktą</string>
     <string name="sources_signing_key_trust_message_unsigned">Naujausia versija nėra pasirašyta. Galbūt kūrėjas nustojo pasirašyti versijas arba šią versiją paskelbė kažkas kitas. Pasitikėkite ja tik tada, jei kūrėjas tai pranešė</string>
@@ -1379,6 +1383,8 @@ Išsami informacija: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Praleidžia atsisiuntimo instrukcijas ir atidaro patikimą pagalbiniką</string>
     <string name="settings_system_apk_download_helper_auto_batch">Automatiškai atsisiųsti APK grupiniai failai</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Tikrina kiekvieną eilėje esančią programėlę, ar yra naujausia jos pataisų palaikoma versija, ir atsisiunčia ją naudojant pirmąjį patikimą pagalbininką, jei jos trūksta arba ji yra senesnė</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Automatiškai atsisiųsti nepatikrintų APK</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Taip pat atsisiunčiami APK, kurių parašo \"Morphe\" negali patikrinti, todėl modifikuotas failas nebus aptiktas</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Čia nėra failų</string>
     <string name="file_picker_read_error">Nepavyksta perskaityti šio katalogo</string>

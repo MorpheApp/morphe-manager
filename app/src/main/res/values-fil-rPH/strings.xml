@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Naka-block</string>
     <string name="sources_management_metadata_unavailable">Hindi available ang Metadata</string>
     <string name="sources_management_bundle_missing_badge">Hindi na-download</string>
-    <string name="sources_management_metadata_unavailable_hint">Hindi available ang remote metadata file. Gumagana pa rin ang pag-patch gamit ang naka-install na bundle, ngunit hindi pinagana ang auto-update para sa source na ito.</string>
+    <string name="sources_management_metadata_unavailable_hint">Hindi masuri ang pinakabagong release. Gumagana pa rin ang pag-patch gamit ang nakainstall na bundle, at susubukan muli ang susunod na update check</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Hindi ma-download ang patch bundle. Maaaring mali ang source URL o hindi umiiral ang file.</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Hindi ma-download ang patch bundle. Maaaring mali ang source URL o hindi umiiral ang file. I-tap para baguhin ito</string>
     <string name="sources_management_outdated_manager_badge">I-update ang Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Nilagdaan ni</string>
     <string name="sources_management_signing_key_changed_badge">Nabago ang key</string>
     <string name="sources_management_signing_key_changed_hint">Ang pinakabagong release ay hindi nilagdaan ng key na ginamit ng source na ito noon, kaya hindi ito na-install. I-tap upang suriin ito</string>
+    <string name="sources_management_release_incomplete_badge">Sira na release</string>
+    <string name="sources_management_release_incomplete_hint">Ang pinakabagong release ay walang mga patch na maaaring i-load ng Morphe, kaya hindi ito na-install. Kailangang mag-publish ang may-akda nito ng isang fixed na version</string>
     <string name="sources_management_source_enabled">Pinagana ang pagkuha</string>
     <string name="sources_management_source_disabled">Hindi pinagana ang pagkuha</string>
     <string name="sources_management_source_updating">Inu-update ang pagkuha</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Hindi ma-a-update ang mga source sa iyong local network nang walang Nearby devices permission</string>
     <string name="sources_signing_key_changed_named">Hindi na-update ang \'%s\' dahil ang pinakabagong release nito ay hindi nilagdaan ng key na ginamit nito noon</string>
     <string name="sources_signing_key_changed_local">Ang file ay hindi nilagdaan ng key na ginamit ng source na ito noon. Para pagkatiwalaan ito, burahin ang source at idagdag muli ang file</string>
+    <string name="sources_release_incomplete_named">Hindi na-update ang \'%s\' dahil ang pinakabagong release nito ay walang mga patch na maaaring i-load ang Morphe</string>
+    <string name="sources_release_incomplete_local">Ang file ay walang mga patch na maaaring i-load ang Morphe. Malamang na binuo ito nang walang suporta para sa Android</string>
     <string name="sources_signing_key_trust_title">Pagkakatiwalaan ang bagong key?</string>
     <string name="sources_signing_key_trust_message">Ang pinakabagong release ay nilagdaan ng ibang key. Maaaring pinalitan ng developer ang kanilang key, o may ibang nag-publish ng release na ito. Pagkatiwalaan lamang ito kung nag-anunsyo ang developer ng bagong key</string>
     <string name="sources_signing_key_trust_message_unsigned">Ang pinakabagong release ay hindi nilagdaan. Maaaring itinigil ng developer ang paglagda sa mga release, o may ibang nag-publish ng release na ito. Pagkatiwalaan lamang ito kung inanunsyo ito ng developer</string>
@@ -1379,6 +1383,8 @@ Mga Detalye: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Lalaktawan ang mga tagubilin sa pag-download at bubuksan ang pinagkakatiwalaang helper</string>
     <string name="settings_system_apk_download_helper_auto_batch">I-download ang mga APK nang automatic sa batch</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Sinusuri ang bawat nakapila na app para sa pinakabagong bersyon na suportado ng mga patch nito at idodownload ito gamit ang unang pinagkakatiwalaang helper kapag wala ito o luma na</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Awtomatikong i-download ang mga hindi beripikadong APK</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Nag-da-download din ng mga APK na ang lagda ay hindi masuri ng Morphe, kaya ang binagong file ay hindi matutukoy</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Walang mga file dito</string>
     <string name="file_picker_read_error">Hindi mabasa ang direktoryong ito</string>

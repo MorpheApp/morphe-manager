@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Bloquejat</string>
     <string name="sources_management_metadata_unavailable">Metadades N/A</string>
     <string name="sources_management_bundle_missing_badge">No descarregat</string>
-    <string name="sources_management_metadata_unavailable_hint">El fitxer de metadades remot no està disponible. El pegat amb el paquet instal·lat segueix funcionant, però l\'actualització automàtica està desactivada per a aquesta font</string>
+    <string name="sources_management_metadata_unavailable_hint">No s\'ha pogut comprovar l\'última versió. El retallat amb el paquet instal·lat continua funcionant, i la propera comprova d\'actualització ho intentarà de nou</string>
     <string name="sources_management_metadata_unavailable_hint_missing">No s\'ha pogut descarregar el paquet del pegat. La URL de la font pot ser incorrecta o el fitxer no existeix</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">No s\'ha pogut descarregar el paquet de patxes. És possible que l\'URL d\'origen sigui incorrecte o que el fitxer no existeixi. Toca per canviar-lo</string>
     <string name="sources_management_outdated_manager_badge">Actualitza Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Signat per</string>
     <string name="sources_management_signing_key_changed_badge">Clau canviada</string>
     <string name="sources_management_signing_key_changed_hint">L\'última versió no està signada per la clau que aquesta font utilitzava anteriorment, per la qual cosa no s\'ha instal·lat. Toca per revisar-la</string>
+    <string name="sources_management_release_incomplete_badge">Versió corrupta</string>
+    <string name="sources_management_release_incomplete_hint">L\'última versió no té cap retallat que Morphe pugui carregar, per això no s\'ha instal·lat. L\'autor ha de publicar-ne una corregida</string>
     <string name="sources_management_source_enabled">Font activada</string>
     <string name="sources_management_source_disabled">Font desactivada</string>
     <string name="sources_management_source_updating">Actualitzant la font</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Les fonts de la vostra xarxa local no es poden actualitzar sense el permís de dispositius propers</string>
     <string name="sources_signing_key_changed_named">\'%s\' no s\'ha actualitzat perquè la seva última versió no està signada per la clau que utilitzava anteriorment</string>
     <string name="sources_signing_key_changed_local">El fitxer no està signat per la clau que aquesta font utilitzava anteriorment. Per confiar-hi, elimina la font i torna a afegir el fitxer</string>
+    <string name="sources_release_incomplete_named">\'%s\' no s\'ha actualitzat perquè la seva última versió no té cap retallat que Morphe pugui carregar</string>
+    <string name="sources_release_incomplete_local">El fitxer no té cap retallat que Morphe pugui carregar. Probablement s\'ha creat sense suport per a Android</string>
     <string name="sources_signing_key_trust_title">Confies en la nova clau?</string>
     <string name="sources_signing_key_trust_message">L\'últim llançament està signat per una clau diferent. O bé el desenvolupador ha substituït la seva clau, o bé algú més ha publicat aquest llançament. Confia-hi només si el desenvolupador ha anunciat una clau nova</string>
     <string name="sources_signing_key_trust_message_unsigned">L\'última versió no està signada. O bé el desenvolupador ha deixat de signar les versions, o bé algú més ha publicat aquesta versió. Confia-hi només si el desenvolupador ho ha anunciat</string>
@@ -1379,6 +1383,8 @@ Detalls: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Omet les instruccions de descàrrega i obre l\'ajudant fiable</string>
     <string name="settings_system_apk_download_helper_auto_batch">Descarrega APKs automàticament en lots</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Comprova cada aplicació en cola per veure si hi ha una versió més recent que els seus mosaics suportin i la descarrega amb el primer ajudant fiable quan falti o estigui desactualitzada</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Descarregar APKs no verificats automàticament</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">També descarrega APKs on Morphe no pot comprovar la signatura, per la qual cosa no es detectaria un fitxer modificat</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">No hi ha fitxers aquí</string>
     <string name="file_picker_read_error">No es pot llegir aquest directori</string>

@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">ব্লক করা হয়েছে</string>
     <string name="sources_management_metadata_unavailable">মেটাডেটা উপলব্ধ নয়</string>
     <string name="sources_management_bundle_missing_badge">ডাউনলোড করা হয়নি</string>
-    <string name="sources_management_metadata_unavailable_hint">রিমোট মেটাডেটা ফাইলটি পাওয়া যাচ্ছে না। ইনস্টল করা বান্ডেলের সাথে প্যাচিং এখনও কাজ করে, তবে এই উৎসের জন্য স্বয়ংক্রিয় আপডেট নিষ্ক্রিয় করা হয়েছে</string>
+    <string name="sources_management_metadata_unavailable_hint">সর্বশেষ রিলিজটি পরীক্ষা করা যায়নি। ইনস্টল করা বান্ডিল দিয়ে প্যাচিং এখনও কাজ করছে এবং পরবর্তী আপডেট পরীক্ষার সময় পুনরায় চেষ্টা করা হবে</string>
     <string name="sources_management_metadata_unavailable_hint_missing">প্যাচ বান্ডেল ডাউনলোড করা যায়নি। উৎস URL ভুল হতে পারে অথবা ফাইলটি বিদ্যমান নেই</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">প্যাচ বান্ডিলটি ডাউনলোড করা যায়নি। সোর্স URL-টি ভুল হতে পারে অথবা ফাইলটি বিদ্যমান নেই। এটি পরিবর্তন করতে ট্যাপ করুন</string>
     <string name="sources_management_outdated_manager_badge">Morphe আপডেট করুন</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">স্বাক্ষরিত হয়েছে</string>
     <string name="sources_management_signing_key_changed_badge">কী পরিবর্তিত হয়েছে</string>
     <string name="sources_management_signing_key_changed_hint">সর্বশেষ রিলিজটি এই সোর্স আগে যে কী ব্যবহার করেছিল তা দ্বারা স্বাক্ষরিত নয়, তাই এটি ইনস্টল করা হয়নি। এটি পর্যালোচনা করতে ট্যাপ করুন</string>
+    <string name="sources_management_release_incomplete_badge">ত্রুটিপূর্ণ রিলিজ</string>
+    <string name="sources_management_release_incomplete_hint">সর্বশেষ রিলিজটিতে Morphe লোড করতে পারে এমন কোনো প্যাচ নেই, তাই এটি ইনস্টল করা হয়নি। এর লেখককে একটি ফিক্সড ভার্সন প্রকাশ করতে হবে</string>
     <string name="sources_management_source_enabled">সোর্স সক্রিয় করা হয়েছে</string>
     <string name="sources_management_source_disabled">সোর্স নিষ্ক্রিয় করা হয়েছে</string>
     <string name="sources_management_source_updating">সোর্স আপডেট করা হচ্ছে</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Nearby devices অনুমতি ছাড়া আপনার লোকাল নেটওয়ার্কের সোর্সগুলো আপডেট করা যাবে না</string>
     <string name="sources_signing_key_changed_named">\'%s\' আপডেট করা হয়নি কারণ এর সর্বশেষ রিলিজটি আগে ব্যবহৃত কী দ্বারা স্বাক্ষরিত নয়</string>
     <string name="sources_signing_key_changed_local">ফাইলটি এই সোর্স আগে যে কী ব্যবহার করেছিল তা দিয়ে সাইন করা হয়নি। এটিকে বিশ্বাস করতে, সোর্সটি মুছে ফেলুন এবং ফাইলটি আবার যোগ করুন</string>
+    <string name="sources_release_incomplete_named">\'%s\' আপডেট করা হয়নি কারণ এর সর্বশেষ রিলিজটিতে Morphe লোড করতে পারে এমন কোনো প্যাচ নেই</string>
+    <string name="sources_release_incomplete_local">ফাইলটিতে Morphe লোড করতে পারে এমন কোনো প্যাচ নেই। এটি সম্ভবত অ্যান্ড্রয়েড সাপোর্ট ছাড়াই তৈরি করা হয়েছে</string>
     <string name="sources_signing_key_trust_title">নতুন কী-টি কি বিশ্বাস করবেন?</string>
     <string name="sources_signing_key_trust_message">সর্বশেষ রিলিজটি একটি ভিন্ন কী দ্বারা সাইন করা হয়েছে। হয়তো ডেভেলপার তাদের কী পরিবর্তন করেছেন, অথবা অন্য কেউ এই রিলিজটি প্রকাশ করেছেন। ডেভেলপার একটি নতুন কী ঘোষণা করলে তবেই এটিকে বিশ্বাস করুন</string>
     <string name="sources_signing_key_trust_message_unsigned">সর্বশেষ রিলিজটি সাইন করা নেই। হয়তো ডেভেলপার রিলিজ সাইন করা বন্ধ করে দিয়েছেন, অথবা অন্য কেউ এই রিলিজটি প্রকাশ করেছেন। ডেভেলপার এটি ঘোষণা করলে তবেই এটিকে বিশ্বাস করুন</string>
@@ -1379,6 +1383,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">ডাউনলোড নির্দেশাবলী এড়িয়ে যায় এবং বিশ্বস্ত হেল্পারটি ওপেন করে</string>
     <string name="settings_system_apk_download_helper_auto_batch">ব্যাচ হিসেবে স্বয়ংক্রিয়ভাবে APK ডাউনলোড করুন</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">কিউ করা প্রতিটি অ্যাপের জন্য তার প্যাচগুলো সমর্থন করে এমন সর্বশেষ সংস্করণটি পরীক্ষা করে এবং সেটি অনুপস্থিত থাকলে বা পুরনো হলে প্রথম বিশ্বস্ত হেল্পারের মাধ্যমে ডাউনলোড করে</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">অপ্রমাণিত APK-গুলি স্বয়ংক্রিয়ভাবে ডাউনলোড করুন</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">সেই APK-গুলিও ডাউনলোড করে যেগুলোর সিগনেচার Morphe যাচাই করতে পারে না, তাই কোনো পরিবর্তিত ফাইল শনাক্ত করা যাবে না</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">এখানে কোনো ফাইল নেই</string>
     <string name="file_picker_read_error">এই ডিরেক্টরিটি পড়া সম্ভব নয়</string>

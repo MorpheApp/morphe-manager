@@ -614,13 +614,10 @@ private fun ColorOptionWithPresets(
         }
 
         // A named choice shows its name, while a swatch carries none of its own, so the one in
-        // effect is named under the grid. The name keeps its gap to the grid inside the fold, so
-        // the line leaves no gap behind once it has folded away
+        // effect is named under the grid
         val swatchName = if (selectedSwatch != null || isCustom) selectedSwatch?.label ?: value else null
-        var lastSwatchName by remember { mutableStateOf(swatchName.orEmpty()) }
-        LaunchedEffect(swatchName) { swatchName?.let { lastSwatchName = it } }
 
-        Column {
+        FoldingColumn(spacing = Defaults.SpaceMedium) {
             ColorPresetGrid(
                 presets = swatches,
                 selectedKey = selectedSwatch?.key,
@@ -629,16 +626,14 @@ private fun ColorOptionWithPresets(
                 onCustomClick = onCustomColorClick
             )
 
-            FoldingVisibility(visible = swatchName != null) {
+            FoldingContent(value = swatchName) {
                 CrossfadeText(
-                    text = swatchName ?: lastSwatchName,
+                    text = it,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = dialogTextColor(),
                     textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = Defaults.SpaceMedium),
+                    modifier = Modifier.fillMaxWidth(),
                     label = "colorOptionSwatchName"
                 )
             }

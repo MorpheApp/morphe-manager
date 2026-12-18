@@ -8,7 +8,6 @@ package app.morphe.manager.ui.screen.patcher
 import android.content.pm.PackageInfo
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -381,7 +380,7 @@ private fun ResultScreen(
     summary: PatchedAppSummary,
     warningCount: Int?,
     onReportClick: () -> Unit,
-    notices: @Composable ColumnScope.() -> Unit,
+    notices: @Composable () -> Unit,
     actions: (@Composable () -> Unit)?,
     bottomBar: @Composable ColumnScope.(horizontalPadding: Dp) -> Unit
 ) {
@@ -414,7 +413,7 @@ private fun ResultScreen(
 private fun ResultLayout(
     windowSize: WindowSize,
     header: @Composable () -> Unit,
-    details: @Composable ColumnScope.() -> Unit,
+    details: @Composable () -> Unit,
     actions: (@Composable () -> Unit)?,
     bottomBar: @Composable ColumnScope.(horizontalPadding: Dp) -> Unit
 ) {
@@ -520,20 +519,25 @@ private fun ResultActionsDock(
 private fun CenteredScrollColumn(
     modifier: Modifier,
     spacing: Dp,
-    content: @Composable ColumnScope.() -> Unit
+    content: @Composable () -> Unit
 ) {
     val scrollState = rememberScrollState()
     BoxWithConstraints(modifier = modifier, contentAlignment = Alignment.TopCenter) {
-        Column(
+        Box(
             modifier = Modifier
                 .verticalScrollFade(scrollState)
                 .verticalScroll(scrollState)
                 .heightIn(min = maxHeight)
                 .contentColumn(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(spacing, Alignment.CenterVertically),
-            content = content
-        )
+            contentAlignment = Alignment.Center
+        ) {
+            FoldingColumn(
+                spacing = spacing,
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                content = content
+            )
+        }
     }
 }
 
@@ -728,7 +732,7 @@ private fun ResultSummary(summary: PatchedAppSummary, warningCount: Int?, onRepo
     }
 }
 
-/** A [Notice] explaining the result, easing in and out as [text] comes and goes. */
+/** A [Notice] explaining the result, folding in and out as [text] comes and goes. */
 @Composable
 private fun ResultNotice(
     text: String?,
@@ -739,14 +743,7 @@ private fun ResultNotice(
     overflowAction: NoticeAction? = null,
     action: NoticeAction? = null
 ) {
-    AnimatedVisibility(
-        visible = text != null,
-        enter = Animations.fadeIn,
-        exit = Animations.fadeOut
-    ) {
-        // Kept through the exit, so the notice fades with what it said rather than going blank
-        var shown by remember { mutableStateOf(text.orEmpty()) }
-        if (text != null) shown = text
+    FoldingContent(value = text) { shown ->
         Notice(
             text = shown,
             title = title,
@@ -782,10 +779,7 @@ private fun InstallActions(
         ?.takeIf { it.canUninstall }
         ?.packageName
 
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
-    ) {
+    FoldingColumn(spacing = Defaults.SpaceMedium, horizontalAlignment = Alignment.CenterHorizontally) {
         // One connected group, so the file buttons read as part of the install rather than as a
         // row of their own. They take its height, which a large font can raise
         ButtonGroupRow {
@@ -885,11 +879,7 @@ private fun InstallActions(
             )
         }
 
-        AnimatedVisibility(
-            visible = (installState as? InstallState.Conflict)?.canIgnoreSignatureMismatch == true,
-            enter = Animations.fadeIn,
-            exit = Animations.fadeOut
-        ) {
+        FoldingVisibility(visible = (installState as? InstallState.Conflict)?.canIgnoreSignatureMismatch == true) {
             AppDialogOutlinedButton(
                 text = stringResource(R.string.install_ignore_signature),
                 onClick = actions.onIgnoreSignatureMismatch,

@@ -246,8 +246,9 @@ private fun HomeAppStatus.line(): AppCardLine? = when (this) {
 }
 
 /**
- * [HomeAppItem.status] as the card shows it. A pending check reads as the settled build until it
- * has taken a moment, as most are answered from cache before it would be worth saying.
+ * [HomeAppItem.status] as the card shows it. A pending check reads as the state it is expected to
+ * settle on until it has taken a moment, as most are answered from cache before it would be worth
+ * saying.
  */
 @Composable
 private fun HomeAppItem.shownStatus(): HomeAppStatus {
@@ -260,7 +261,7 @@ private fun HomeAppItem.shownStatus(): HomeAppStatus {
             value = true
         }
     }
-    return if (checking && !showsChecking) HomeAppStatus.Patched(version) else status
+    return if (showsChecking) status else expectedStatus
 }
 
 /**

@@ -79,46 +79,39 @@ private enum class HeaderTheme(
 private class HeaderDensity(val folderName: String, val width: Int, val height: Int)
 
 /**
- * How an app lays out its header logo, measured from its own: the image slot, where the stock logo
- * sits in it, and the gap the app bar leaves before it. The densities are the sizes the patch takes.
+ * How an app lays out its header logo, measured from its own: where the stock logo sits in the image
+ * slot, and the gap the app bar leaves before it. Both apps take one slot, in the sizes of [densities].
  */
 private enum class HeaderLayout(
     val folderName: String,
-    val slot: DpSize,
     /** The stock logo within [slot], in dp. */
     val logoArea: Rect,
     val startInset: Dp,
-    val themes: List<HeaderTheme>,
-    val densities: List<HeaderDensity>
+    val themes: List<HeaderTheme>
 ) {
     YouTube(
         folderName = "morphe_header_youtube",
-        slot = DpSize(129.dp, 48.dp),
         logoArea = Rect(16f, 14f, 117f, 34f),
         startInset = 0.dp,
-        themes = listOf(HeaderTheme.Light, HeaderTheme.Dark),
-        densities = listOf(
-            HeaderDensity("drawable-hdpi", 194, 72),
-            HeaderDensity("drawable-xhdpi", 258, 96),
-            HeaderDensity("drawable-xxhdpi", 387, 144),
-            HeaderDensity("drawable-xxxhdpi", 516, 192)
-        )
+        themes = listOf(HeaderTheme.Light, HeaderTheme.Dark)
     ),
 
-    // YouTube Music has no light theme, and its logo fills its slot
+    // YouTube Music has no light theme, and its logo starts at the slot, centered in its height
     Music(
         folderName = "morphe_header_music",
-        slot = DpSize(80.dp, 24.dp),
-        logoArea = Rect(0f, 0f, 80f, 24f),
+        logoArea = Rect(0f, 11f, 77f, 37f),
         startInset = 16.dp,
-        themes = listOf(HeaderTheme.Dark),
-        densities = listOf(
-            HeaderDensity("drawable-hdpi", 121, 36),
-            HeaderDensity("drawable-xhdpi", 160, 48),
-            HeaderDensity("drawable-xxhdpi", 240, 72),
-            HeaderDensity("drawable-xxxhdpi", 320, 96)
-        )
+        themes = listOf(HeaderTheme.Dark)
     );
+
+    val slot = DpSize(129.dp, 48.dp)
+
+    val densities = listOf(
+        HeaderDensity("drawable-hdpi", 194, 72),
+        HeaderDensity("drawable-xhdpi", 258, 96),
+        HeaderDensity("drawable-xxhdpi", 387, 144),
+        HeaderDensity("drawable-xxxhdpi", 516, 192)
+    )
 
     val aspectRatio get() = slot.width / slot.height
 

@@ -256,10 +256,7 @@ private fun SliderOptionFrame(
     input: @Composable () -> Unit,
     slider: @Composable () -> Unit
 ) {
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
-    ) {
+    FoldingColumn(spacing = Defaults.SpaceSmall, modifier = Modifier.fillMaxWidth()) {
         slider()
 
         Row(

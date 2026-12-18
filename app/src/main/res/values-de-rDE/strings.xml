@@ -68,6 +68,7 @@
     <string name="home_update_success">Aktualisierung der Quellen abgeschlossen</string>
     <string name="home_update_success_subtitle">Deine Quellen sind auf dem neuesten Stand</string>
     <string name="home_sources_are_loading"> Quellen werden geladen, bitte warten…</string>
+    <string name="home_sources_no_patches">Keine der aktivierten Quellen enthält Patches.</string>
     <string name="home_search_apps">Apps suchen</string>
     <string name="list_options_title">Sortieren und filtern</string>
     <string name="list_options_state_description">Sortiert nach %1$s, gefiltert nach %2$s</string>
@@ -213,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">Blockiert</string>
     <string name="sources_management_metadata_unavailable">Metadaten nicht verfügbar</string>
     <string name="sources_management_bundle_missing_badge">Nicht heruntergeladen</string>
-    <string name="sources_management_metadata_unavailable_hint">Die Metadaten des Remote-Servers sind nicht verfügbar. Das Patchen mit dem installierten Paket funktioniert weiterhin, die automatische Aktualisierung ist jedoch für diese Quelle deaktiviert</string>
+    <string name="sources_management_metadata_unavailable_hint">Die neueste Version konnte nicht überprüft werden. Das Patchen mit dem installierten Bundle funktioniert weiterhin, und beim nächsten Update-Check wird es erneut versucht</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Das Patch-Bundle konnte nicht heruntergeladen werden. Die Quell-URL ist möglicherweise falsch oder die Datei existiert nicht</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Das Patch-Bundle konnte nicht heruntergeladen werden. Die Quell-URL ist möglicherweise falsch oder die Datei existiert nicht. Tippe hier, um sie zu ändern</string>
     <string name="sources_management_outdated_manager_badge">Morphe aktualisieren</string>
@@ -223,6 +224,8 @@
     <string name="sources_management_signed_by">Signiert von</string>
     <string name="sources_management_signing_key_changed_badge">Schlüssel geändert</string>
     <string name="sources_management_signing_key_changed_hint">Die neueste Version ist nicht mit dem Schlüssel signiert, den diese Quelle zuvor verwendet hat, und wurde daher nicht installiert. Zum Überprüfen tippen</string>
+    <string name="sources_management_release_incomplete_badge">Defekte Version</string>
+    <string name="sources_management_release_incomplete_hint">Die neueste Version enthält keine Patches, die Morphe laden kann, daher wurde sie nicht installiert. Der Autor muss eine korrigierte Version veröffentlichen</string>
     <string name="sources_management_source_enabled">Quelle aktiviert</string>
     <string name="sources_management_source_disabled">Quelle deaktiviert</string>
     <string name="sources_management_source_updating">Quellen werden aktualisiert</string>
@@ -262,6 +265,8 @@
     <string name="sources_local_network_denied">Quellen in Ihrem lokalen Netzwerk können ohne die Berechtigung für Geräte in der Nähe nicht aktualisiert werden</string>
     <string name="sources_signing_key_changed_named">\'%s\' wurde nicht aktualisiert, da die neueste Version nicht mit dem zuvor verwendeten Schlüssel signiert ist</string>
     <string name="sources_signing_key_changed_local">Die Datei ist nicht mit dem Schlüssel signiert, den diese Quelle zuvor verwendet hat. Um ihr zu vertrauen, lösche die Quelle und füge die Datei erneut hinzu</string>
+    <string name="sources_release_incomplete_named">\'%s\' wurde nicht aktualisiert, da die neueste Version keine Patches enthält, die Morphe laden kann</string>
+    <string name="sources_release_incomplete_local">Die Datei enthält keine Patches, die Morphe laden kann. Sie wurde wahrscheinlich ohne Android-Unterstützung erstellt</string>
     <string name="sources_signing_key_trust_title">Dem neuen Schlüssel vertrauen?</string>
     <string name="sources_signing_key_trust_message">Das neueste Release ist mit einem anderen Schlüssel signiert. Entweder hat der Entwickler seinen Schlüssel ersetzt oder jemand anderes hat dieses Release veröffentlicht. Vertraue ihm nur, wenn der Entwickler einen neuen Schlüssel angekündigt hat</string>
     <string name="sources_signing_key_trust_message_unsigned">Das neueste Release ist nicht signiert. Entweder hat der Entwickler aufgehört, Releases zu signieren, oder jemand anderes hat dieses Release veröffentlicht. Vertraue ihm nur, wenn der Entwickler dies angekündigt hat</string>
@@ -1380,6 +1385,8 @@ Details: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Überspringt die Download-Anleitungen und öffnet die vertrauenswürdige Hilfs-App</string>
     <string name="settings_system_apk_download_helper_auto_batch">APKs automatisch im Batch herunterladen</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Prüft jede in der Warteschlange befindliche App auf die neueste Version, die von ihren Patches unterstützt wird, und lädt sie mit dem ersten vertrauenswürdigen Helper herunter, wenn sie fehlt oder veraltet ist</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Unverifizierte APKs automatisch herunterladen</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Lädt auch APKs herunter, deren Signatur Morphe nicht prüfen kann, sodass eine modifizierte Datei nicht erkannt würde</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Keine Dateien hier</string>
     <string name="file_picker_read_error">Kann dieses Verzeichnis nicht lesen</string>

@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Blocată</string>
     <string name="sources_management_metadata_unavailable">Metadate indisponibile</string>
     <string name="sources_management_bundle_missing_badge">Nedescărcat</string>
-    <string name="sources_management_metadata_unavailable_hint">Fișierul de metadate de la distanță nu este disponibil. Aplicarea pachetului instalat funcționează în continuare, dar actualizarea automată este dezactivată pentru această sursă</string>
+    <string name="sources_management_metadata_unavailable_hint">Nu a putut fi verificată cea mai recentă versiune. Aplicarea patch-urilor cu pachetul instalat încă funcționează, iar următoarea verificare de actualizare va încerca din nou</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Pachetul de patch-uri nu a putut fi descărcat. URL-ul sursei poate fi incorect sau fișierul nu există</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Pachetul de patch-uri nu a putut fi descărcat. URL-ul sursei ar putea fi incorect sau fișierul nu există. Apasă pentru a-l schimba</string>
     <string name="sources_management_outdated_manager_badge">Actualizează Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Semnat de</string>
     <string name="sources_management_signing_key_changed_badge">Cheia a fost schimbată</string>
     <string name="sources_management_signing_key_changed_hint">Cea mai recentă versiune nu este semnată cu cheia pe care această sursă a folosit-o anterior, deci nu a fost instalată. Apasă pentru a o revizui</string>
+    <string name="sources_management_release_incomplete_badge">Versiune defectă</string>
+    <string name="sources_management_release_incomplete_hint">Cea mai recentă versiune nu are patch-uri pe care Morphe să le poată încărca, deci nu a fost instalată. Autorul acesteia trebuie să publice una corectată</string>
     <string name="sources_management_source_enabled">Sursă activată</string>
     <string name="sources_management_source_disabled">Sursă dezactivată</string>
     <string name="sources_management_source_updating">Se actualizează sursa</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Sursele din rețeaua locală nu pot fi actualizate fără permisiunea pentru Dispozitive din apropiere</string>
     <string name="sources_signing_key_changed_named">\"%s\" nu a fost actualizat deoarece cea mai recentă versiune nu este semnată cu cheia folosită anterior</string>
     <string name="sources_signing_key_changed_local">Fișierul nu este semnat cu cheia pe care această sursă a folosit-o anterior. Pentru a avea încredere în el, ștergeți sursa și adăugați fișierul din nou</string>
+    <string name="sources_release_incomplete_named">\"%s\" nu a fost actualizat deoarece cea mai recentă versiune a sa nu are patch-uri pe care Morphe să le poată încărca</string>
+    <string name="sources_release_incomplete_local">Fișierul nu are patch-uri pe care Morphe să le poată încărca. Cel mai probabil a fost creat fără suport pentru Android</string>
     <string name="sources_signing_key_trust_title">Aveți încredere în noua cheie?</string>
     <string name="sources_signing_key_trust_message">Ultima versiune este semnată cu o cheie diferită. Fie dezvoltatorul și-a înlocuit cheia, fie altcineva a publicat această versiune. Aveți încredere în ea doar dacă dezvoltatorul a anunțat o cheie nouă</string>
     <string name="sources_signing_key_trust_message_unsigned">Ultima versiune nu este semnată. Fie dezvoltatorul a încetat să semneze versiunile, fie altcineva a publicat această versiune. Aveți încredere în ea doar dacă dezvoltatorul a anunțat acest lucru</string>
@@ -1379,6 +1383,8 @@ Detalii: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Omite instrucțiunile de descărcare și deschide helperul de încredere</string>
     <string name="settings_system_apk_download_helper_auto_batch">Descărcați APK-urile automat în lot</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Verifică fiecare aplicație din coadă pentru cea mai nouă versiune suportată de patch-urile sale și o descarcă cu primul helper de încredere atunci când aceasta lipsește sau este învechită</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Descărcați automat APK-urile neverificate</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">De asemenea, descarcă APK-urile a căror semnătură Morphe nu poate verifica, deci un fișier modificat nu ar fi detectat</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Nu există fișiere aici</string>
     <string name="file_picker_read_error">Nu se poate citi acest director</string>

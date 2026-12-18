@@ -214,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">Blocáilte</string>
     <string name="sources_management_metadata_unavailable">Meiteashonraí N/B</string>
     <string name="sources_management_bundle_missing_badge">Gan íoslódáil</string>
-    <string name="sources_management_metadata_unavailable_hint">Níl an cianchomhad meiteashonraí ar fáil. Oibríonn paistí leis an mbeart suiteáilte fós, ach tá uath-nuashonrú díchumasaithe don fhoinse seo</string>
+    <string name="sources_management_metadata_unavailable_hint">Ní féidir an release is déanaí a sheiceáil. Leanann an patching leis an bundle atá suite i gcead, agus déanfaidh an chéad sheiceáil nuashonraithe eile iarracht arís</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Níorbh fhéidir an pacáiste paiste a íoslódáil. B’fhéidir go bhfuil an URL foinse mícheart nó nach bhfuil an comhad ann.</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Níorbh fhéidir an pacáiste paiste a íoslódáil. D’fhéadfadh sé go bhfuil an URL foinse mícheart, nó nach bhfuil an comhad ann. Beartaigh air chun é a athrú.</string>
     <string name="sources_management_outdated_manager_badge">Nuashonraigh Morphe</string>
@@ -224,6 +224,8 @@
     <string name="sources_management_signed_by">Sínithe ag</string>
     <string name="sources_management_signing_key_changed_badge">Athraithe an eochair</string>
     <string name="sources_management_signing_key_changed_hint">Níl an eisiúint is déanaí sínithe leis an eochair a d’úsáid an fhoinse seo roimhe seo, mar sin níor suiteáladh í. Beartaigh air chun é a athbhreithniú.</string>
+    <string name="sources_management_release_incomplete_badge">Release briste</string>
+    <string name="sources_management_release_incomplete_hint">Níl aon phataí sa release is déanaí ar féidir le Morphe a Lódáil, mar sin níor shuiteáil sé. Caithfidh an údar release ceartaithe a fhoilsiú</string>
     <string name="sources_management_source_enabled">Foinse cumasaithe</string>
     <string name="sources_management_source_disabled">Foinse díchumasaithe</string>
     <string name="sources_management_source_updating">Foinse á nuashonrú</string>
@@ -263,6 +265,8 @@
     <string name="sources_local_network_denied">Ní féidir foinsí ar do líonra áitiúil a nuashonrú gan an cead do ghléasanna in aice láimhe.</string>
     <string name="sources_signing_key_changed_named">Níor nuashonraíodh \'%s\' toisc nach bhfuil an eisiúint is déanaí sínithe leis an eochair a d\'úsáid sé roimhe seo</string>
     <string name="sources_signing_key_changed_local">Níl an comhad sínithe leis an eochair a d\'úsáid an fhoinse seo roimhe seo. Chun muinín a bheith agat as, scrios an fhoinse agus cuir an comhad leis arís.</string>
+    <string name="sources_release_incomplete_named">Níor nuashonraíodh \'%s\' toisc nach bhfuil aon phataí sa release is déanaí ar féidir le Morphe a lódáil</string>
+    <string name="sources_release_incomplete_local">Níl aon phataí sa comhad ar féidir le Morphe a lódáil. Is dócha gur tógadh é gan tacaíocht Android</string>
     <string name="sources_signing_key_trust_title">Muinín a chur sa eochair nua?</string>
     <string name="sources_signing_key_trust_message">Tá an eisiúint is déanaí sínithe le heochair dhifriúil. Is dócha gur chuir an forbróir eochair nua in áit na seaneochrach, nó gur fhoilsigh duine éigin eile an eisiúint seo. Ná cuir muinín inti ach amháin má d’fhógair an forbróir eochair nua.</string>
     <string name="sources_signing_key_trust_message_unsigned">Níl an eisiúint is déanaí sínithe. Is dócha gur stop an forbróir ag síniú eisiúintí, nó gur fhoilsigh duine éigin eile an eisiúint seo. Ná cuir muinín inti ach amháin má d’fhógair an forbróir í.</string>
@@ -1378,6 +1382,8 @@ Sonraí: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Léim thar na treoracha íoslódála agus osclaíonn sé an cúntóir iontaofa</string>
     <string name="settings_system_apk_download_helper_auto_batch">Íoslódáil APKanna go huathoibríoch i mbaisceanna</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Déanann sé seiceáil ar gach aip atá sa scuaine chun an leagan is déanaí a fháil a thacaíonn a paistí leis, agus íoslódálann sé é leis an gcéad chúntóir iontaofa má tá sé ar iarraidh nó má tá leagan níos sine i gceist.</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Íoslódáil comhaid APK neamhfhíoraithe go huathoibríoch</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Íoslódálann sé comhaid APK freisin nach féidir le Morphe a síniú a sheiceáil; mar sin, ní bheadh ​​comhad modhnaithe braite.</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Níl aon chomhaid anseo</string>
     <string name="file_picker_read_error">Ní féidir an t-eolaire seo a léamh</string>

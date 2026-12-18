@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Kuvinyele</string>
     <string name="sources_management_metadata_unavailable">I-Metadata ayitholakali</string>
     <string name="sources_management_bundle_missing_badge">Alukalandwa</string>
-    <string name="sources_management_metadata_unavailable_hint">Ifayela le-metadata elikude alitholakali. I-Patching nge-bundle efakwe isasebenza, kodwa i-auto-update icishiwe kulo mthombo</string>
+    <string name="sources_management_metadata_unavailable_hint">Kukwazile ukuhlolwa kokukhipha kwakugcina. Ukulungisa ngebhande elifakile kusasebenza, kanti ukuhlolwa okulandelayo kokuvuselelwa kuzozama futhi</string>
     <string name="sources_management_metadata_unavailable_hint_missing">I-patch bundle ayikwazanga ukulandwa. I-URL komthombo kungenzeka ayilungile noma ifayela alikho</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">I-patch bundle ayikwazanga ukulandwa. I-URL yomthombo kungenzeka ukuthi ayilungile noma ifayela alikho. Thinta ukuze uyishintshe</string>
     <string name="sources_management_outdated_manager_badge">Update iMorphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Sayinwe ngu</string>
     <string name="sources_management_signing_key_changed_badge">Ikey ishintshile</string>
     <string name="sources_management_signing_key_changed_hint">Ukukhishwa kwamanje akusayinwa ngokhiye walo mthombo owawusetshenziswa ngaphambilini, ngakho akuzange kufakwe. Thinta ukuze ukubuyekeze</string>
+    <string name="sources_management_release_incomplete_badge">Ukukhipha okonakele</string>
+    <string name="sources_management_release_incomplete_hint">Ukukhipha kwakugcina akunazo izinhlelo zokulungisa iMorphe ekwazi ukuzilanda, ngakho akuzifakwanga. Umbhali wayo kumele ukhiphe olulungisiwe</string>
     <string name="sources_management_source_enabled">Umthombo uvuliwe</string>
     <string name="sources_management_source_disabled">Umthombo uvaliwe</string>
     <string name="sources_management_source_updating">Uvuselelwa umthombo</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Imithombo onetwork yakho yasendaweni ayikwazi ukubuyiselwa kalusha ngaphandle kwemvume yezinto eziseduze</string>
     <string name="sources_signing_key_changed_named">\'%s\' ayizange ibuyekezwe ngoba ukukhishwa kwayo kwamanje akusayinwa ngekey eyayisebenzisa ngaphambilini</string>
     <string name="sources_signing_key_changed_local">Ifayela alusayinwa ngokhiye walo mthombo owawusetshenziswa ngaphambilini. Ukuze ulithembe, susa umthombo bese wengeza ifayela futhi</string>
+    <string name="sources_release_incomplete_named">\'%s\' ayivuselelwa ngoba ukukhipha kwayo kwakugcina kunazo izinhlelo zokulungisa iMorphe ekwazi ukuzilanda</string>
+    <string name="sources_release_incomplete_local">Ifayela alinazo izinhlelo zokulungisa iMorphe ekwazi ukuzilanda. Kungenzeka lakhiwa ngaphandle kokusekelwa kwe-Android</string>
     <string name="sources_signing_key_trust_title">Uthemba ikey entsha?</string>
     <string name="sources_signing_key_trust_message">I-release yakamuva isayiniwe nge-key ehlukile. Kungaba wukuthi umsayili ushintshe i-key yakhe, noma omunye umuntu uxhumise le release. Yithembe kuphela uma umsayili ememezela i-key entsha</string>
     <string name="sources_signing_key_trust_message_unsigned">I-release yakamuva ayisayiniwe. Kungaba wukuthi umsayili uyekile ukusayina ama-release, noma omunye umuntu uxhumise le release. Yithembe kuphela uma umsayili ekumemezile</string>
@@ -1379,6 +1383,8 @@ Imininingwane: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Iqeda imiyalelo yokulanda futhi ivula usizo olithembekile</string>
     <string name="settings_system_apk_download_helper_auto_batch">Landa ama-APK ngokuzenzakalelayo ngamaqoqo</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Ihlola wonke ama-app akulindile ukuze athole inguqulo yakamuva esekelwa ama-patches ayo, futhi iyilanda ngosizo lwesizalo sokuqala esithembekile lapho isishodile noma iselemuva</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Landa ama-APK angaqinisekiswanga ngokuzenzakalela</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Futhi ilanda ama-APK lapho uMorphe engakwazi ukuhlola isignesha sawo, ngakho ifayela elishintshiwe ngeke libonakale</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Azikho izifayela lapha</string>
     <string name="file_picker_read_error">Angeke kufundwe le ndlela</string>

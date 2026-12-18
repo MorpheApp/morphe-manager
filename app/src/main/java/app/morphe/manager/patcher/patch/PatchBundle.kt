@@ -18,7 +18,7 @@ import app.morphe.patcher.patch.loadPatchesFromDex
 import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
 import java.io.File
-import java.util.jar.JarFile
+import java.util.zip.ZipFile
 
 @Parcelize
 data class PatchBundle(val patchesJar: String) : Parcelable {
@@ -29,9 +29,9 @@ data class PatchBundle(val patchesJar: String) : Parcelable {
     object Loader {
         /** Every patch [bundle] declares, read from its dex into this process. */
         fun patches(bundle: PatchBundle): Collection<Patch> {
-            validateDexEntries(bundle.patchesJar)
+            val jarFile = File(bundle.patchesJar)
+            requireDex(jarFile)
             val patchFiles = runCatching {
-                val jarFile = File(bundle.patchesJar)
                 loadPatchesFromDex(
                     setOf(jarFile),
                     if (Build.VERSION.SDK_INT > Build.VERSION_CODES.O) {
@@ -58,21 +58,30 @@ data class PatchBundle(val patchesJar: String) : Parcelable {
             bundles.associateWith(::metadataFor)
 
         fun metadata(bundle: PatchBundle) = metadataFor(bundle)
+    }
 
-        private fun validateDexEntries(jarPath: String) {
-            JarFile(jarPath).use { jar ->
-                val dexEntries = jar.entries().toList().filter { entry ->
-                    val name = entry.name.lowercase()
-                    name.endsWith(".dex")
-                }
-                if (dexEntries.isEmpty()) {
-                    throw IllegalStateException("Patch bundle is missing dex entries")
-                }
-                val hasEmptyDex = dexEntries.any { it.size <= 0L }
-                if (hasEmptyDex) {
-                    throw IllegalStateException("Patch bundle contains empty dex entries")
-                }
+    companion object {
+        /**
+         * Throws [PatchBundleIncompleteException] unless [jar] holds the dex its patches load from.
+         * ART loads no class files, so a bundle built without dex cannot even list its patches here.
+         */
+        fun requireDex(jar: File) {
+            // Only the central directory is read, the dex itself is not
+            val dexSizes = ZipFile(jar).use { zip ->
+                zip.entries().asSequence()
+                    .filter { it.name.endsWith(".dex", ignoreCase = true) }
+                    .map { it.size }
+                    .toList()
             }
+            val problem = when {
+                dexSizes.isEmpty() -> "Patch bundle is missing dex entries"
+                dexSizes.any { it <= 0L } -> "Patch bundle contains empty dex entries"
+                else -> return
+            }
+            throw PatchBundleIncompleteException(problem)
         }
     }
 }
+
+/** A bundle built without what its patches load from here, which no retry of the same file fixes. */
+class PatchBundleIncompleteException(message: String) : IllegalStateException(message)

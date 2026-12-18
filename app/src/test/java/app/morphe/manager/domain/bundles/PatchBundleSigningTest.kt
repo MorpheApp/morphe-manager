@@ -5,6 +5,7 @@
 
 package app.morphe.manager.domain.bundles
 
+import app.morphe.manager.patcher.patch.PatchBundleIncompleteException
 import app.morphe.patcher.patch.PatchBundleSignature
 import kotlinx.coroutines.runBlocking
 import java.io.File
@@ -29,10 +30,15 @@ class PatchBundleSigningTest {
     // A new instance each time, the way the repository reloads its sources
     private fun source() = LocalPatchBundle("bundle", 1, null, null, null, null, directory.resolve("source"), true)
 
-    private fun bundle(content: Int, privateKey: String? = null) = directory.resolve("bundle-$content.mpp").apply {
+    private fun bundle(
+        content: Int,
+        privateKey: String? = null,
+        entry: String = "classes.dex",
+        size: Int = 1024
+    ) = directory.resolve("bundle-$content.mpp").apply {
         ZipOutputStream(outputStream()).use { zip ->
-            zip.putNextEntry(ZipEntry("classes.dex"))
-            zip.write(ByteArray(1024) { content.toByte() })
+            zip.putNextEntry(ZipEntry(entry))
+            zip.write(ByteArray(size) { content.toByte() })
             zip.closeEntry()
         }
         privateKey?.let { PatchBundleSignature.sign(this, it) }
@@ -123,6 +129,27 @@ class PatchBundleSigningTest {
 
         assertFailsWith<SecurityException> { install(bundle) }
         assertFalse(source().patchesJarFile.exists())
+    }
+
+    @Test
+    fun `bundle without dex is refused and the installed one kept`() {
+        install(bundle(1))
+        val installed = source().patchesJarFile.readBytes()
+
+        assertFailsWith<PatchBundleIncompleteException> { install(bundle(2, entry = "app/Patch.class")) }
+        assertFailsWith<PatchBundleIncompleteException> { install(bundle(3, size = 0)) }
+
+        assertContentEquals(installed, source().patchesJarFile.readBytes())
+    }
+
+    @Test
+    fun `imported file without dex is refused`() {
+        val file = bundle(1, entry = "app/Patch.class")
+
+        assertFailsWith<PatchBundleIncompleteException> { runBlocking { source().replaceFromTempFile(file) } }
+
+        assertFalse(source().patchesJarFile.exists())
+        assertTrue(file.exists())
     }
 
     private companion object {

@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Blokkert</string>
     <string name="sources_management_metadata_unavailable">Metadata ikke tilgjengelig</string>
     <string name="sources_management_bundle_missing_badge">Ikke nedlastet</string>
-    <string name="sources_management_metadata_unavailable_hint">Den eksterne metadatafilen er ikke tilgjengelig. Patching med den installerte pakken fungerer fortsatt, men automatisk oppdatering er deaktivert for denne kilden</string>
+    <string name="sources_management_metadata_unavailable_hint">Kunne ikke sjekke den nyeste utgivelsen. Patching med den installerte pakken fungerer fortsatt, og neste oppdateringssjekk vil prøve igjen</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Patch-pakken kunne ikke lastes ned. Kilde-URL-en kan være feil eller filen finnes ikke</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Patch-pakken kunne ikke lastes ned. Kilde-URL-en kan være feil, eller filen eksisterer ikke. Trykk for å endre den</string>
     <string name="sources_management_outdated_manager_badge">Oppdater Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Signert av</string>
     <string name="sources_management_signing_key_changed_badge">Nøkkel endret</string>
     <string name="sources_management_signing_key_changed_hint">Den nyeste utgivelsen er ikke signert med nøkkelen denne kilden brukte tidligere, så den ble ikke installert. Trykk for å se over den</string>
+    <string name="sources_management_release_incomplete_badge">Ødelagt utgivelse</string>
+    <string name="sources_management_release_incomplete_hint">Den nyeste utgivelsen har ingen patcher som Morphe kan laste, så den ble ikke installert. Forfatteren må publisere en rettet versjon</string>
     <string name="sources_management_source_enabled">Kilde aktivert</string>
     <string name="sources_management_source_disabled">Kilde deaktivert</string>
     <string name="sources_management_source_updating">Oppdaterer kilde</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Kilder på det lokale nettverket ditt kan ikke oppdateres uten tillatelse for enheter i nærheten</string>
     <string name="sources_signing_key_changed_named">\'%s\' ble ikke oppdatert fordi den nyeste utgivelsen ikke er signert med nøkkelen den brukte tidligere</string>
     <string name="sources_signing_key_changed_local">Filen er ikke signert med nøkkelen denne kilden brukte tidligere. For å stole på den, slett kilden og legg til filen på nytt</string>
+    <string name="sources_release_incomplete_named">\'%s\' ble ikke oppdatert fordi den nyeste utgivelsen ikke har patcher som Morphe kan laste</string>
+    <string name="sources_release_incomplete_local">Filen har ingen patcher som Morphe kan laste. Den ble sannsynligvis bygget uten Android-støtte</string>
     <string name="sources_signing_key_trust_title">Stol på den nye nøkkelen?</string>
     <string name="sources_signing_key_trust_message">Den nyeste utgivelsen er signert med en annen nøkkel. Enten har utvikleren byttet ut nøkkelen sin, eller så har noen andre publisert denne utgivelsen. Stol kun på den hvis utvikleren har kunngjort en ny nøkkel</string>
     <string name="sources_signing_key_trust_message_unsigned">Den nyeste utgivelsen er ikke signert. Enten har utvikleren sluttet å signere utgivelser, eller så har noen andre publisert denne utgivelsen. Stol kun på den hvis utvikleren har kunngjort det</string>
@@ -1379,6 +1383,8 @@ Detaljer: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Hopper over nedlastingsinstruksjonene og åpner den betrodde hjelperen</string>
     <string name="settings_system_apk_download_helper_auto_batch">Last ned APK-filer automatisk i batch</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Sjekker alle apper i køen for nyeste versjon som deres patcher støtter, og laster den ned med den første betrodde hjelperen når den mangler eller er utdatert</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Last ned uverifiserte APK-er automatisk</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Laster også ned APK-er som Morphe ikke kan kontrollere signaturen til, slik at en modifisert fil ikke vil bli oppdaget</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Ingen filer her</string>
     <string name="file_picker_read_error">Kan ikke lese denne mappen</string>

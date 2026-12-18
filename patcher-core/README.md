@@ -61,6 +61,9 @@ preload bundles and start the run, and `HostEvent` for what the run reports.
   no run took.
 - **Priority**: only the binding with `BIND_IMPORTANT` keeps `:patcher` off the slow background
   cores.
+- **HTTPS in patches**: the runtime ships no `cacerts`, so the app writes the certificate authorities
+  of the system to `no_backup/jvm/cacerts` once per process (`JvmTrustStore`) and points
+  `javax.net.ssl.trustStore` at it. As for any app, those the user installed are left out.
 - **Stdio**: the host replaces `System.out` and `System.err`, so what patches print goes into the
   log of the run as `[STDIO]` warnings, and the output of the JVM itself to logcat.
 

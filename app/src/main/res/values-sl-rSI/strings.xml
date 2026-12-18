@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Blokirano</string>
     <string name="sources_management_metadata_unavailable">Ni metapodatkov</string>
     <string name="sources_management_bundle_missing_badge">Ni preneseno</string>
-    <string name="sources_management_metadata_unavailable_hint">Dostop do datoteke z metapodatki na daljavo ni možen. Uporaba popravka z nameščenim paketom še vedno deluje, vendar je samodejno posodabljanje za ta vir onemogočeno.</string>
+    <string name="sources_management_metadata_unavailable_hint">Nije bilo mogoče preveriti najnovejše izdaje. Popravljanje z nameščenim paketom še vedno deluje, naslednje preverjanje posodobitve pa bo poskusilo znova</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Paketa s popravki ni bilo mogoče prenesti. Izvorni URL naslov je lahko napačen ali pa datoteka ne obstaja.</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Paketa s popravki ni bilo mogoče prenesti. Izvorni URL naslov je lahko napačen ali pa datoteka ne obstaja. Dotaknite se za spremembo</string>
     <string name="sources_management_outdated_manager_badge">Posodobite Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Podpisal</string>
     <string name="sources_management_signing_key_changed_badge">Ključ spremenjen</string>
     <string name="sources_management_signing_key_changed_hint">Najnovejša različica ni podpisana s ključem, ki ga je ta vir uporabljal prej, zato ni bila nameščena. Tapnite za pregled</string>
+    <string name="sources_management_release_incomplete_badge">Poškodovana izdaja</string>
+    <string name="sources_management_release_incomplete_hint">Najnovejša izdaja nima popravkov, ki jih lahko Morphe naloži, zato je bila nameščena. Avtor mora objaviti popravljeno različico</string>
     <string name="sources_management_source_enabled">Vir omogočen</string>
     <string name="sources_management_source_disabled">Vir onemogočen</string>
     <string name="sources_management_source_updating">Posodabljanje vira</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Virov na vašem lokalnem omrežju ni mogoče posodobiti brez dovoljenja za bližnje naprave</string>
     <string name="sources_signing_key_changed_named">\'%s\' ni bilo posodobljeno, ker najnovejša različica ni podpisana s ključem, ki ga je uporabljal prej</string>
     <string name="sources_signing_key_changed_local">Datoteka ni podpisana s ključem, ki ga je ta vir uporabljal prej. Če ji želite zaupati, izbrišite vir in datoteko dodajte ponovno</string>
+    <string name="sources_release_incomplete_named">\'%s\' ni bilo posodobljeno, saj najnovejša izdaja nima popravkov, ki jih lahko Morphe naloži</string>
+    <string name="sources_release_incomplete_local">Datoteka nima popravkov, ki jih lahko Morphe naloži. Verjetno je bila ustvarjena brez podpore za Android</string>
     <string name="sources_signing_key_trust_title">Zaupate novemu ključu?</string>
     <string name="sources_signing_key_trust_message">Najnovejša različica je podpisana z drugim ključem. Razvijalec je zamenjal svoj ključ ali pa je to različico objavil nekdo drug. Zaupajte ji le, če je razvijalec napovedal nov ključ</string>
     <string name="sources_signing_key_trust_message_unsigned">Najnovejša različica ni podpisana. Razvijalec je prenehal podpisovati različice ali pa je to različico objavil nekdo drug. Zaupajte ji le, če je to razvijalec napovedal</string>
@@ -1379,6 +1383,8 @@ Podrobnosti: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Preskoči navodila za prenos in odpri zaupanja vreden pomočnik</string>
     <string name="settings_system_apk_download_helper_auto_batch">Samodejno prenesi APK v paketu</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Preveri vse vrstene aplikacije za najnovejšo različico, ki jo podpirajo njuni popravki, ter jo prenese z prvim zaupanim pomočnikom, če je aplikacija odsotna ali zastarela</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Samodejno naloži nepreverjene APK-je</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Naloži tudi APK-je, katerih podpisa Morphe ne more preveriti, zato spremenjena datoteka ne bi bila zaznana</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Ni datotek tukaj</string>
     <string name="file_picker_read_error">Ni mogoče prebrati te mape</string>

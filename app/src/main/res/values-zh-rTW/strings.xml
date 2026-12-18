@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">已封鎖</string>
     <string name="sources_management_metadata_unavailable">中繼資料無法使用</string>
     <string name="sources_management_bundle_missing_badge">尚未下載</string>
-    <string name="sources_management_metadata_unavailable_hint">遠端中繼資料檔案無法使用。您仍可使用已安裝的修補程式集修補，但 Morphe 已停用此來源的自動更新</string>
+    <string name="sources_management_metadata_unavailable_hint">無法檢查最新版本。使用已安裝的組合包進行修補仍然有效，下次檢查更新時將再次嘗試</string>
     <string name="sources_management_metadata_unavailable_hint_missing">無法下載修補程式集。來源 URL 可能不正確，或檔案不存在</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">無法下載修補程式集。來源 URL 可能不正確，或檔案不存在。輕觸以變更</string>
     <string name="sources_management_outdated_manager_badge">更新 Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">簽署者</string>
     <string name="sources_management_signing_key_changed_badge">金鑰已變更</string>
     <string name="sources_management_signing_key_changed_hint">最新版本並非使用此來源先前的金鑰簽署，因此 Morphe 未安裝此版本。輕觸以檢視</string>
+    <string name="sources_management_release_incomplete_badge">損壞的發行版本</string>
+    <string name="sources_management_release_incomplete_hint">最新版本沒有 Morphe 可以載入的修補程式，因此未安裝。其作者必須發佈修正版本</string>
     <string name="sources_management_source_enabled">來源已啟用</string>
     <string name="sources_management_source_disabled">來源已停用</string>
     <string name="sources_management_source_updating">正在更新來源…</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">若未授予「附近裝置」權限，則無法更新您區域網路上的來源</string>
     <string name="sources_signing_key_changed_named">「%s」未更新，因為最新版本並非由先前使用的金鑰簽署</string>
     <string name="sources_signing_key_changed_local">該檔案並非由此來源之前使用的金鑰所簽署。若要信任該檔案，請刪除來源並重新新增該檔案</string>
+    <string name="sources_release_incomplete_named">「%s」未更新，因為其最新版本沒有 Morphe 可以載入的修補程式</string>
+    <string name="sources_release_incomplete_local">該檔案沒有 Morphe 可以載入的修補程式。它可能是在沒有 Android 支援的情況下構建的</string>
     <string name="sources_signing_key_trust_title">確定要信任新金鑰？</string>
     <string name="sources_signing_key_trust_message">最新版本使用不同的金鑰簽署，原因可能是開發人員更換金鑰，也可能是此版本由他人發行。請先確認開發人員已公告新金鑰，再選擇信任</string>
     <string name="sources_signing_key_trust_message_unsigned">最新版本未經簽署，原因可能是開發人員不再簽署版本，也可能是此版本由他人發行。請先確認開發人員已公告此變更，再選擇信任</string>
@@ -1379,6 +1383,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">略過下載說明並開啟信任的輔助程式</string>
     <string name="settings_system_apk_download_helper_auto_batch">自動批次下載 APK</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">檢查佇列中的每個應用程式支援修補的最新版本。如果尚未下載或版本過舊，則使用第一個受信任的輔助程式下載</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">自動下載未驗證的 APK</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">同時也會下載 Morphe 無法檢查簽名的 APK，因此無法偵測到經過修改的文件</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">此處沒有檔案</string>
     <string name="file_picker_read_error">無法讀取此目錄</string>

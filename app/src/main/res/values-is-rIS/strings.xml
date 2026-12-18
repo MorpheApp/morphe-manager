@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Lokuð</string>
     <string name="sources_management_metadata_unavailable">Lýsigögn ekki tiltæk</string>
     <string name="sources_management_bundle_missing_badge">Ekki sótt</string>
-    <string name="sources_management_metadata_unavailable_hint">Ekki er hægt að nálgast skrána með lýsigögnum. Breyting með uppsetta pakkanum virkar enn, en sjálfvirk uppfærsla er óvirk fyrir þessa uppsprettu</string>
+    <string name="sources_management_metadata_unavailable_hint">Gatl ekki athuga nýjasta útgáfuna. Patchun með uppsettum pakka virkar enn og næsta uppfærslukall mun reyna aftur</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Ekki tókst að sækja breytistillingapakkann. Vefslóð uppsprettunnar gæti verið röng eða skráin er ekki til</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Ekki tókst að sækja plástrasafnið. Vefslóð uppsprettunnar gæti verið röng eða skráin er ekki til. Ýttu til að breyta henni</string>
     <string name="sources_management_outdated_manager_badge">Uppfæra Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Undirritað af</string>
     <string name="sources_management_signing_key_changed_badge">Lykill breytt</string>
     <string name="sources_management_signing_key_changed_hint">Nýjasta útgáfan er ekki undirrituð með lykilnum sem þessi uppspretta notaði áður, svo hún var ekki sett upp. Ýttu til að skoða hana</string>
+    <string name="sources_management_release_incomplete_badge">Galli í útgáfu</string>
+    <string name="sources_management_release_incomplete_hint">Nýjasta útgáfan hefur engar patchanir sem Morphe getur hlaðið, svo hún var ekki uppsett. Höfundur hennar verður að gefa út lagaða útgáfu</string>
     <string name="sources_management_source_enabled">Heimild virkjuð</string>
     <string name="sources_management_source_disabled">Heimild óvirkjuð</string>
     <string name="sources_management_source_updating">Uppfæri heimild</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Upplýsingagjafar á staðbundnu netinu þínu geta ekki verið uppfærðar án leyfis fyrir tæki í nágrenni</string>
     <string name="sources_signing_key_changed_named">\'%s\' var ekki uppfært því nýjasta útgáfan er ekki undirrituð með lykilnum sem hún notaði áður</string>
     <string name="sources_signing_key_changed_local">Skráin er ekki undirrituð með lyklinum sem þessi uppspretta notaði áður. Til að treysta henni, eyddu uppsprettunni og bættu skránni aftur við</string>
+    <string name="sources_release_incomplete_named">\'%s\' var ekki uppfærð því nýjasta útgáfan hennar hefur engar patchanir sem Morphe getur hlaðið</string>
+    <string name="sources_release_incomplete_local">Skráin hefur engar patchanir sem Morphe getur hlaðið. Hún var líklega búin til án Android stuðnings</string>
     <string name="sources_signing_key_trust_title">Treysta nýjum lykli?</string>
     <string name="sources_signing_key_trust_message">Nýjasta útgáfan er undirrituð með öðrum lykli. Annaðhvort skipti þróunaraðilinn um lykil, eða einhver annar gaf út þessa útgáfu. Treystu henni aðeins ef þróunaraðilinn tilkynnti nýjan lykil</string>
     <string name="sources_signing_key_trust_message_unsigned">Nýjasta útgáfan er ekki undirrituð. Annaðhvort hætti þróunaraðilinn að undirrita útgáfur, eða einhver annar gaf út þessa útgáfu. Treystu henni aðeins ef þróunaraðilinn tilkynnti það</string>
@@ -1378,6 +1382,8 @@ Nánari upplýsingar: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Sleppir niðurhalsleiðbeiningunum og opnar treyst hjálparforrit</string>
     <string name="settings_system_apk_download_helper_auto_batch">Hlaða APK-skrám niður sjálfkrafa í hróp</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Athugar hverja biðraðaforrit fyrir nýjasta útgáfuna sem váðir hennar styðja og hleður henni niður með fyrsta trausta hjálparforritinu ef hún vantar eða er úrelt</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Sæktu óstaðstaðfestar APK-skrár sjálfkrafa</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Sækir einnig APK-skrár sem Morphe getur ekki staðfest undirskrift á, svo breyttar skrár myndu ekki vera greindar</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Engar skrár hér</string>
     <string name="file_picker_read_error">Ekki er hægt að lesa þessa möppu</string>

@@ -91,6 +91,12 @@ fun SourceTab(
         animationSpec = tween(Defaults.ANIMATION_DURATION),
         label = "source_tab_fill"
     )
+    val borderColor by animateColorAsState(
+        // Neutral while closed, as the faint fill alone blends into a black background
+        targetValue = appAccentBorder(accent.takeIf { selected }),
+        animationSpec = tween(Defaults.ANIMATION_DURATION),
+        label = "source_tab_border"
+    )
 
     val contentColor by animateColorAsState(
         targetValue = when {
@@ -109,6 +115,7 @@ fun SourceTab(
         modifier = Modifier
             .padding(end = Defaults.SpaceSmall)
             .background(fill, Defaults.PillShape)
+            .cardBorder(CardBorder.of(borderColor), Defaults.PillShape)
             .shapedSelectable(Defaults.PillShape, selected = selected, role = Role.Tab, onClick = onClick)
             .padding(horizontal = Defaults.SpaceMedium, vertical = Defaults.SpaceSmall),
         verticalAlignment = Alignment.CenterVertically,

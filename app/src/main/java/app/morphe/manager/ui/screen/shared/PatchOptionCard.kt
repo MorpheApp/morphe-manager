@@ -238,30 +238,32 @@ fun FolderOptionCard(
     val folderPicker = rememberFolderPickerWithPermission { uri -> onValueChange(uri.toFilePath()) }
 
     OptionCard(heading.copy(missing = heading.missing || isGone), showDescription = false) {
-        if (typed) {
-            PickerButtonRow(
-                label = stringResource(R.string.select_folder),
-                selectedPath = value,
-                icon = MaterialSymbols.Rounded.Folder,
-                onPick = { folderPicker() },
-                onClear = { onValueChange("") }
-            )
-        } else {
-            AppDialogTextField(
-                value = value,
-                onValueChange = onValueChange,
-                placeholder = { Text(placeholder, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                isError = heading.missing || isGone,
-                showClearButton = true,
-                onFolderPickerClick = { folderPicker() }
-            )
-        }
+        FoldingColumn(spacing = Defaults.SpaceMedium) {
+            if (typed) {
+                PickerButtonRow(
+                    label = stringResource(R.string.select_folder),
+                    selectedPath = value,
+                    icon = MaterialSymbols.Rounded.Folder,
+                    onPick = { folderPicker() },
+                    onClear = { onValueChange("") }
+                )
+            } else {
+                AppDialogTextField(
+                    value = value,
+                    onValueChange = onValueChange,
+                    placeholder = { Text(placeholder, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    isError = heading.missing || isGone,
+                    showClearButton = true,
+                    onFolderPickerClick = { folderPicker() }
+                )
+            }
 
-        if (isGone) {
-            Footnote(
-                text = stringResource(R.string.settings_advanced_patch_options_path_gone),
-                tone = SemanticTone.Error
-            )
+            FoldingVisibility(visible = isGone) {
+                Footnote(
+                    text = stringResource(R.string.settings_advanced_patch_options_path_gone),
+                    tone = SemanticTone.Error
+                )
+            }
         }
 
         if (asset != null) AssetCreatorAction(asset, packageName, onCreated = onValueChange)

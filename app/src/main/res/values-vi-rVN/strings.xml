@@ -3,7 +3,7 @@
     <!-- Home Screen -->
     <string name="home_other_apps">Các ứng dụng khác</string>
     <string name="home_other_apps_action">Chọn ứng dụng khác</string>
-    <string name="home_not_patched_yet">Chưa vá</string>
+    <string name="home_not_patched_yet">Chưa được vá</string>
     <string name="home_unpatched_version_installed">Đã cài đặt phiên bản chưa vá</string>
     <string name="home_app_status_newer_version">Cập nhật lên %s</string>
     <string name="home_app_status_newer_patches">Các bản vá mới</string>
@@ -12,7 +12,7 @@
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
     <string name="form_factor_mobile">Điện thoại</string>
     <string name="form_factor_automotive">Màn hình ô tô</string>
-    <string name="home_no_patches_available">Không có bản vá nào</string>
+    <string name="home_no_patches_available">Hiện không có bản vá nào</string>
     <string name="home_no_patches_for_build">Không có bản vá nào cho bản build %s của ứng dụng này</string>
     <string name="home_no_patches_for_phone_build">Không có bản vá nào cho bản build điện thoại của ứng dụng này</string>
     <string name="home_app_hide_title">Ẩn ứng dụng này?</string>
@@ -23,7 +23,7 @@
     <string name="home_app_hide_message">Ứng dụng này sẽ bị ẩn khỏi trang chủ. Bạn có thể khôi phục lại từ danh sách ứng dụng đang ẩn ở cuối danh sách</string>
     <string name="home_app_will_be_hidden">Ứng dụng này sẽ bị ẩn</string>
     <string name="home_app_hidden_named">%s ẩn</string>
-    <string name="home_app_shown_named">%s hiển thị</string>
+    <string name="home_app_shown_named">%s được hiển thị</string>
     <string name="home_app_no_hidden">Không có ứng dụng nào đang ẩn</string>
     <string name="home_app_hidden_apps_title">Ứng dụng đã ẩn</string>
     <string name="home_app_hidden_apps_hint">Bấm để hiện lại</string>
@@ -33,7 +33,7 @@
     <string name="home_app_patch_sources_covers">Có bản vá cho %1$s trong số %2$s</string>
     <string name="home_app_patch_sources_last">Mọi ứng dụng cần một nguồn còn lại để vá từ đó</string>
     <string name="android_11_bug_dialog_title">Lỗi trên Android 11</string>
-    <string name="android_11_bug_dialog_description">Vui lòng cấp quyền cài đặt ứng dụng không rõ nguồn gốc để tránh lỗi trên Android 11 có thể ảnh hưởng đến trải nghiệm</string>
+    <string name="android_11_bug_dialog_description">Cần cấp quyền cài đặt ứng dụng từ trước để tránh một lỗi trong hệ thống Android 11 mà có thể gây ảnh hưởng tiêu cực đến trải nghiệm người dùng</string>
     <string name="deep_link_add_source_title">Thêm nguồn</string>
     <string name="deep_link_add_source_message">Bạn có muốn thêm nguồn vá này vào Morphe không?</string>
     <string name="deep_link_add_source_warning">Chỉ thêm nguồn mà bạn tin tưởng</string>
@@ -68,6 +68,7 @@
     <string name="home_update_success">Cập nhật nguồn hoàn tất</string>
     <string name="home_update_success_subtitle">Đã cập nhật tất cả nguồn lên mới nhất</string>
     <string name="home_sources_are_loading">Đang tải nguồn, vui lòng chờ…</string>
+    <string name="home_sources_no_patches">Không có nguồn nào được kích hoạt có bản vá lỗi</string>
     <string name="home_search_apps">Tìm ứng dụng</string>
     <string name="list_options_title">Sắp xếp và lọc</string>
     <string name="list_options_state_description">Đã xếp theo %1$s và lọc theo %2$s</string>
@@ -83,7 +84,7 @@
     <string name="home_app_sort_manual_hint">Nhấn giữ một ứng dụng, sau đó chọn nút sắp xếp lại</string>
     <string name="home_app_sort_recommended">Khuyên dùng</string>
     <string name="home_app_sort_updates_first">Ưu tiên bản cập nhật</string>
-    <string name="home_app_sort_recently_patched">Mới vá gần đây</string>
+    <string name="home_app_sort_recently_patched">Vừa mới được vá</string>
     <string name="home_no_apps_title">Không có ứng dụng nào có sẵn</string>
     <string name="home_no_apps_subtitle">Thêm nguồn vá mới hoặc bật nguồn có sẵn trong %s</string>
     <string name="home_no_apps_search_subtitle">Không có ứng dụng nào khớp với \"%s\"</string>
@@ -125,9 +126,9 @@
     <!-- From mediocrity to amazing -->
     <string name="home_greeting_8">Sẵn sàng thay đổi từ tầm thường lên đến đỉnh cao?</string>
     <!-- Playful exaggeration, making patching feel heroic -->
-    <string name="home_greeting_9">Cứu chúng khỏi chính chúng ngay từ hôm nay</string>
+    <string name="home_greeting_9">Cứu những ứng dụng khỏi chính chúng ngay từ hôm nay</string>
     <!-- Light sarcasm, casual and tech-savvy humor -->
-    <string name="home_greeting_10">Nạp caffein có ngay bản vá xịn</string>
+    <string name="home_greeting_10">Hoạt động nhờ caffeine và bản vá xịn</string>
     <!-- Morning greetings (5:00–11:59) -->
     <string name="home_greeting_morning_1">Dậy đi, vá thôi</string>
     <string name="home_greeting_morning_2">Chào ngày mới! Ứng dụng không tự vá được đâu đấy</string>
@@ -137,10 +138,10 @@
     <string name="home_greeting_afternoon_3">Nhiệm vụ ca chiều: vá ứng dụng</string>
     <!-- Evening greetings (17:00–21:59) -->
     <string name="home_greeting_evening_1">Trời tối rồi! Thử vá đi, khác bọt lắm đấy</string>
-    <string name="home_greeting_evening_2">Đang thư giãn đấy ah? Hay là vá một ứng dụng đi</string>
+    <string name="home_greeting_evening_2">Đang thư giãn đấy à? Hay là vá một ứng dụng đi</string>
     <string name="home_greeting_evening_3">Sắp tan làm chưa? Về nhớ vá đấy</string>
     <!-- Late night greetings (22:00–23:59) -->
-    <string name="home_greeting_late_night_1">Chưa vá mà cũng chưa ngủ nữa, trời ơi..</string>
+    <string name="home_greeting_late_night_1">Vẫn còn thức à? Các ứng dụng đang cần được vá cũng vậy đó</string>
     <string name="home_greeting_late_night_2">Thức khuya để vá luôn? Respect</string>
     <string name="home_greeting_late_night_3">Cú đêm đã vào vị trí</string>
     <!-- Super late night greetings (0:00–4:59) -->
@@ -152,7 +153,7 @@
     <!-- Halloween greetings, shown instead of the ones above around October 31 -->
     <!-- Pun on "Trick or treat" -->
     <string name="home_greeting_halloween_1">Bị ghẹo hay vá lỗi?</string>
-    <string name="home_greeting_halloween_2">Không có ma nào trong các APK này, chúng tôi đã kiểm tra</string>
+    <string name="home_greeting_halloween_2">Không có con ma nào trong các APK này, chúng tôi đã kiểm tra</string>
     <string name="home_greeting_halloween_3">Mùa ma quái, bản vá mới</string>
     <!-- Pun on "Something wicked this way comes", a line from Shakespeare's Macbeth -->
     <string name="home_greeting_halloween_4">Có gì đó nham hiểm đang vá đến</string>
@@ -213,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">Bị chặn</string>
     <string name="sources_management_metadata_unavailable">Không có metadata</string>
     <string name="sources_management_bundle_missing_badge">Chưa tải xuống</string>
-    <string name="sources_management_metadata_unavailable_hint">Không thể truy cập tệp metadata từ máy chủ. Bạn vẫn có thể vá bằng gói ứng dụng đã cài, nhưng tính năng tự động cập nhật sẽ bị tắt cho nguồn này</string>
+    <string name="sources_management_metadata_unavailable_hint">Không thể kiểm tra bản phát hành mới nhất. Việc vá lỗi bằng gói đã cài đặt vẫn hoạt động và lần kiểm tra cập nhật tiếp theo sẽ thử lại</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Không thể tải gói vá. URL nguồn có thể không đúng hoặc file không tồn tại</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Không thể tải gói vá. URL nguồn có thể không đúng hoặc file không tồn tại. Nhấn để thay đổi</string>
     <string name="sources_management_outdated_manager_badge">Cập nhật Morphe</string>
@@ -223,6 +224,8 @@
     <string name="sources_management_signed_by">Đã ký bởi</string>
     <string name="sources_management_signing_key_changed_badge">Khóa đã thay đổi</string>
     <string name="sources_management_signing_key_changed_hint">Bản phát hành mới nhất không được ký bằng khóa mà nguồn này đã sử dụng trước đó, vì vậy nó không được cài đặt. Nhấn để xem xét</string>
+    <string name="sources_management_release_incomplete_badge">Bản phát hành bị lỗi</string>
+    <string name="sources_management_release_incomplete_hint">Bản phát hành mới nhất không có bản vá nào mà Morphe có thể tải, vì vậy nó không được cài đặt. Tác giả của bản phát hành phải xuất bản một bản vá đã được sửa</string>
     <string name="sources_management_source_enabled">Nguồn đã bật</string>
     <string name="sources_management_source_disabled">Nguồn đã tắt</string>
     <string name="sources_management_source_updating">Đang cập nhật nguồn</string>
@@ -262,6 +265,8 @@
     <string name="sources_local_network_denied">Các nguồn trên mạng cục bộ của bạn không thể được cập nhật nếu không có quyền Thiết bị ở gần</string>
     <string name="sources_signing_key_changed_named">\'%s\' không được cập nhật vì bản phát hành mới nhất của nó không được ký bằng khóa đã sử dụng trước đó</string>
     <string name="sources_signing_key_changed_local">Tệp không được ký bằng khóa mà nguồn này đã sử dụng trước đó. Để tin cậy tệp này, hãy xóa nguồn và thêm tệp một lần nữa</string>
+    <string name="sources_release_incomplete_named">\'%s\' không được cập nhật vì bản phát hành mới nhất của nó không có bản vá nào mà Morphe có thể tải</string>
+    <string name="sources_release_incomplete_local">Tệp không có bản vá nào mà Morphe có thể tải. Có khả năng tệp này được xây dựng mà không có hỗ trợ Android</string>
     <string name="sources_signing_key_trust_title">Tin cậy khóa mới?</string>
     <string name="sources_signing_key_trust_message">Bản phát hành mới nhất được ký bởi một khóa khác. Có thể nhà phát triển đã thay thế khóa của họ, hoặc ai đó khác đã xuất bản bản phát hành này. Chỉ tin cậy nếu nhà phát triển đã thông báo về khóa mới</string>
     <string name="sources_signing_key_trust_message_unsigned">Bản phát hành mới nhất không được ký. Có thể nhà phát triển đã ngừng ký các bản phát hành, hoặc ai đó khác đã xuất bản bản phát hành này. Chỉ tin cậy nếu nhà phát triển đã thông báo về điều này</string>
@@ -283,11 +288,11 @@
     <string name="home_apk_availability_have">Không, tôi có rồi</string>
     <string name="home_apk_helper_download">Dùng ứng dụng hỗ trợ</string>
     <string name="home_apk_helper_untrusted">Một ứng dụng trợ lý đã được cài đặt nhưng chưa được tin tưởng, vì vậy nó không được hiển thị ở đây</string>
-    <string name="home_apk_helper_untrusted_action">Xem lại các ứng dụng trợ lý</string>
+    <string name="home_apk_helper_untrusted_action">Xem lại các ứng dụng hỗ trợ</string>
     <string name="home_apk_helper_title">Tải bằng ứng dụng hỗ trợ</string>
     <string name="home_apk_helper_description">Morphe sẽ yêu cầu ứng dụng hỗ trợ bên dưới tải APK gốc rồi gửi lại tệp cho Morphe</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
-    <string name="home_apk_helper_continue">Mở trợ giúp</string>
+    <string name="home_apk_helper_continue">Mở ứng dụng hỗ trợ</string>
     <string name="home_apk_helper_warning">Chỉ tiếp tục khi bạn tin tưởng ứng dụng hỗ trợ này. Trước khi vá, Morphe sẽ kiểm tra tên gói, phiên bản và chữ ký của mọi tệp nhận được</string>
     <string name="home_apk_helper_warning_unverified">Chỉ tiếp tục khi bạn tin tưởng ứng dụng hỗ trợ này. Vì Morphe không thể xác minh chữ ký của APK này, nên sẽ không thể phát hiện nếu tệp đã bị sửa đổi</string>
     <string name="home_apk_helper_no_result">Không nhận được APK từ ứng dụng hỗ trợ</string>
@@ -1382,6 +1387,8 @@ Chi tiết: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Bỏ qua hướng dẫn tải xuống và mở trình hỗ trợ đáng tin cậy</string>
     <string name="settings_system_apk_download_helper_auto_batch">Tự động tải xuống APK hàng loạt</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Kiểm tra mọi ứng dụng trong hàng đợi để tìm phiên bản mới nhất mà các bản vá hỗ trợ và tải xuống bằng trình hỗ trợ tin cậy đầu tiên khi phiên bản đó bị thiếu hoặc cũ hơn</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Tự động tải xuống các APK chưa được xác minh</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Đồng thời tải xuống các APK mà Morphe không thể kiểm tra chữ ký, vì vậy các tệp đã bị chỉnh sửa sẽ không được phát hiện</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Chẳng có gì ở đây cả</string>
     <string name="file_picker_read_error">Không thể đọc thư mục này</string>

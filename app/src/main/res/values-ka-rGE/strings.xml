@@ -4,8 +4,8 @@
     <string name="home_other_apps">სხვა აპლიკაციები</string>
     <string name="home_other_apps_action">სხვა აპლიკაციების არჩევა</string>
     <string name="home_not_patched_yet">ჯერ არ არის პატჩირებული</string>
-    <string name="home_unpatched_version_installed">ინსტალირებულია დააპატჩერებელი ვერსია</string>
-    <string name="home_app_status_newer_version">განახლება %s-მდე</string>
+    <string name="home_unpatched_version_installed">ვერსია პატჩის გარეშე დაინსტალირდა</string>
+    <string name="home_app_status_newer_version">განახლება %s-მდე </string>
     <string name="home_app_status_newer_patches">ახალი პატჩები</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">ტელევიზორი</string>
@@ -61,7 +61,7 @@
     <string name="home_source_updates_title">პატჩის განახლებები ხელმისაწვდომია</string>
     <string name="home_source_updates_subtitle">დააჭირეთ მათ გადმოსაწერად</string>
     <string name="home_repatch_available_subtitle">ახალი პატჩები ან აპლიკაციის ვერსიები</string>
-    <string name="home_repatch_available_add_subtitle">დააკლიკეთ რიგში დასამატებლად</string>
+    <string name="home_repatch_available_add_subtitle">დააჭირეთ რიგში დასამატებლად</string>
     <string name="home_update_error">განახლება ვერ მოხერხდა</string>
     <string name="home_update_error_subtitle">წყაროების განახლებისას მოხდა შეცდომა</string>
     <string name="home_updating_sources">წყაროების განახლება…</string>
@@ -119,7 +119,7 @@
     <!-- "Watch ads" refers to watching video ads in unpatched apps -->
     <string name="home_greeting_5">გსურთ რეკლამების ნახვა? მეც არა</string>
     <!-- Friendly, slightly mischievous joke about controlling app behavior -->
-    <string name="home_greeting_6">მოდით, თქვენს აპლიკაციებს წესრიგი დავამყაროთ</string>
+    <string name="home_greeting_6">მოდით, თქვენს აპლიკაციებს ქცევა ვასწავლოთ</string>
     <!-- Whimsical forecast-style joke, not meant literally -->
     <string name="home_greeting_7" formatted="false">დღევანდელი პროგნოზი: პატჩირების 100%-იანი შანსი</string>
     <!-- From mediocrity to amazing -->
@@ -151,7 +151,7 @@
     <string name="home_greeting_super_late_5">ღამისფრიანი და პროდუქტიული</string>
     <!-- Halloween greetings, shown instead of the ones above around October 31 -->
     <!-- Pun on "Trick or treat" -->
-    <string name="home_greeting_halloween_1">ტრიუკა თუ პატჩი?</string>
+    <string name="home_greeting_halloween_1">ტრიუკი თუ პატჩი?</string>
     <string name="home_greeting_halloween_2">ამ APK-ებში მოჩვენებები არ გვხვდება, შევამოწმეთ</string>
     <string name="home_greeting_halloween_3">საშინელებათა სეზონი, ახალი პატჩები</string>
     <!-- Pun on "Something wicked this way comes", a line from Shakespeare's Macbeth -->
@@ -166,7 +166,7 @@
     <!-- New Year greetings, shown instead of the ones above on December 31 and January 1 -->
     <string name="home_greeting_new_year_1">გილოცავთ ახალ წელს!</string>
     <string name="home_greeting_new_year_2">ვიმგზავრებთ ახალი პატჩებისკენ</string>
-    <string name="home_greeting_new_year_3">ახალი წელი, ისევ რეკლამების გარეშე აპლიკაციები</string>
+    <string name="home_greeting_new_year_3">ახალი წელი, ისევ ურეკლამო აპლიკაციები</string>
     <!-- Pun on the saying "Out with the old, in with the new" -->
     <string name="home_greeting_new_year_4">ძველი ვერსიები წარსულს ჩაბარდა, ახლები კი მოდის</string>
     <!-- Home Screen - Sources Management -->
@@ -186,7 +186,7 @@
     <string name="sources_management_failed_to_open_url">URL-ის გახსნა ვერ მოხერხდა</string>
     <string name="sources_apps">აპლიკაციები</string>
     <string name="sources_apps_description">მონიშნული აპლიკაციები მოდის ამ წყაროდან. შეეხ impeding აპლიკაციას მის გამოსარიკვად ან დასაბრუნებლად, გადასვލეთ მის სანახავად პატჩების. აპლიკაცია, რომელსაც არ აქვს წყარო, ტოვებს მთავარ ეკრანს, თუ მას არ დააპატჩეთ</string>
-    <string name="sources_apps_brought">მოტანილია ამ წყაროს მიერ</string>
+    <string name="sources_apps_brought">ამ წყაროს მიერ დამატებული</string>
     <string name="sources_apps_left_out">გამოტოვებულია ამ წყაროსგან</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
     <string name="sources_apps_stays_patched">შენარჩუნებულია როგორც დაპატჩილი</string>
@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">დაბლოკილი</string>
     <string name="sources_management_metadata_unavailable">მეტამონაცემები მიუწვდომელია</string>
     <string name="sources_management_bundle_missing_badge">არ არის ჩამოტვირთული</string>
-    <string name="sources_management_metadata_unavailable_hint">დისტანციური მეტამონაცემთა ფაილი მიუწვდომელია. დაპატჩვა დაინსტალირებული პაკეტით კვლავ მუშაობს, თუმცა ამ წყაროსთვის ავტო-განახლება გამორთულია</string>
+    <string name="sources_management_metadata_unavailable_hint">უახლეს რელიზზე შემოწმება ვერ მოხერხდა. დაინსტალირებული პაკეტის გამოყენებით პატჩირება კვლავ მუშაობს, ხოლო განახლების შემდეგი შემოწმებისას სისტემა ხელახლა სცადებს ამას</string>
     <string name="sources_management_metadata_unavailable_hint_missing">პატჩის პაკეტის ჩამოტვირთვა ვერ მოხერხდა. შესაძლოა წყაროს URL არასწორია ან ფაილი არ არსებობს</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">პატჩების პაკეტის ჩამოტვირთვა ვერ მოხერხდა. შესაძლოა წყაროს URL არასწორია ან ფაილი არ არსებობს. შეცვლისთვის დააჭირეთ</string>
     <string name="sources_management_outdated_manager_badge">განაახლეთ Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">ხელმოწერილია</string>
     <string name="sources_management_signing_key_changed_badge">გასაღები შეიცვალა</string>
     <string name="sources_management_signing_key_changed_hint">უახლესი რელიზი არ არის ხელმოწერილი იმ გასაღებით, რომელსაც ეს წყარო მანამდე იყენებდა, ამიტომ ის არ დაინსტალირდა. გადახედეთ მას დაჭერით</string>
+    <string name="sources_management_release_incomplete_badge">დაზიანებული რელიზი</string>
+    <string name="sources_management_release_incomplete_hint">უახლეს რელიზს არ აქვს პატჩები, რომელთა ჩატვირთვაც Morphe-ს შეუძლია, ამიტომ ის არ დაინსტალირებულა. ავტორმა უნდა გამოაქვეყნოს გასწორებული ვერსია</string>
     <string name="sources_management_source_enabled">წყარო ჩართულია</string>
     <string name="sources_management_source_disabled">წყარო გამორთულია</string>
     <string name="sources_management_source_updating">წყაროს განახლება</string>
@@ -239,7 +241,7 @@
     <string name="sources_dialog_remote_url">წყაროს URL</string>
     <string name="sources_dialog_remote_url_hint">რეპოზიტორიუმის ან პატჩის პაკეტის .json ბმული. ჩასვით რამდენიმე ერთად ყველას დასამატებლად</string>
     <string name="sources_dialog_paste_no_links">ბმულები ბუფერში ვერ მოიძებნა</string>
-    <string name="sources_dialog_local">ლოკალური</string>
+    <string name="sources_dialog_local">ადგილობრივი</string>
     <string name="sources_dialog_local_files">აირჩიეთ პატჩის წყარო ფაილები</string>
     <string name="sources_dialog_local_invalid_extension">ფაილს უნდა ჰქონდეს .mpp გაფართოება</string>
     <!-- %s is the name of the local source that another version of the same bundle replaces -->
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">თქვენი локаლური ქსელის წყაროების განახლება შეუძლებელია \"ახლოს მდებარე მოწყობილებების\" ნებართვის გარეშე</string>
     <string name="sources_signing_key_changed_named">\'%s\' არ განახლდა, რადგან მისი ბოლო რელიზი არ არის ხელმოწერილი იმ გასაღებით, რომელიც მანამდე გამოიყენებოდა</string>
     <string name="sources_signing_key_changed_local">ფაილი არ არის ხელმოწერილი იმ გასაღებით, რომელსაც ეს წყარო მანამდე იყენებდა. მის გასენდობად, წაშალეთ წყარო და დაამატეთ ფაილი თავიდან</string>
+    <string name="sources_release_incomplete_named">\'%s\' არ განახლდა, რადგან მის უახლეს რელიზს არ აქვს პატჩები, რომელთა ჩატვირთვაც Morphe-ს შეუძლია</string>
+    <string name="sources_release_incomplete_local">ფაილს არ აქვს პატჩები, რომელთა ჩატვირთვაც Morphe-ს შეუძლია. სავარაუდოდ, ის Android-ის მხარდაჭერის გარეშეა შექმნილი</string>
     <string name="sources_signing_key_trust_title">გსურთ ახალი გასაღების დანდობა?</string>
     <string name="sources_signing_key_trust_message">ბოლო რელიზზე ხელმოწერილია სხვა გასაღებით. შესაძლოა დეველოპერმა შეცვალა გასაღები, ან ეს რელიზი სხვამ გამოაქვეყნა. დაენდეთ მას მხოლოდ იმ შემთხვევაში, თუ დეველოპერმა ახალი გასაღების შესახებ განაცხადა</string>
     <string name="sources_signing_key_trust_message_unsigned">ბოლო რელიზი არ არის ხელმოწერილი. შესაძლოა დეველოპერმა შეწყვიტა რელიზების ხელმოწერა, ან ეს რელიზი სხვამ გამოაქვეყნა. დაენდეთ მას მხოლოდ იმ შემთხვევაში, თუ დეველოპერმა ეს განაცხადა</string>
@@ -1379,6 +1383,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">გამოტოვებს ჩამოტვირთვის ინსტრუქციებს და ხსნის სანდო დამხმარე პროგრამას</string>
     <string name="settings_system_apk_download_helper_auto_batch">APK-ების ავტომატური მასიური ჩამოტვირთვა</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">ამოწმებს რიგში არსებულ ყველა აპლიკაციას იმ უახლეს ვერსიაზე, რომელსაც მისი პატჩები უჭერენ მხარს და ჩამოტვირთვისას იყენებს პირველ სანდო დამხმარე პროგრამას, თუ ვერსია აკლია ან მოძველებულია</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">გადმოწერეთ unverified APK-ები ავტომატურად</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">ასევე გადმოწერს APK-ებს, რომელთა ხელმოწერასაც Morphe ვერ ამოწმებს, ამიტომ მოდიფიცირებული ფაილი ვერ tespitდება</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">აქ ფაილები არ არის</string>
     <string name="file_picker_read_error">ამ დირექტორიის წაკითხვა შეუძლებელია</string>

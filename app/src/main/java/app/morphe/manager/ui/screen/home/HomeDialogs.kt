@@ -291,9 +291,25 @@ private fun DialogHostScope.PatchFlowDialog(
         )
 
         // Shown when user picks a split APK for an app that prefers full APK
-        is HomeDialog.SplitApkWarning -> SplitApkWarningDialog(
+        is HomeDialog.SplitApkWarning -> ApkFileWarningDialog(
             packageName = dialog.packageName,
+            title = stringResource(R.string.home_split_apk_warning_title),
+            message = stringResource(R.string.home_split_apk_warning_message),
             onProceed = flow::proceedWithSplitApk,
+            onPickAnother = storagePickerLauncher,
+            onDismiss = dismiss
+        )
+
+        // Shown when the APK carries native code only for ABIs the device cannot run
+        is HomeDialog.ForeignAbiWarning -> ApkFileWarningDialog(
+            packageName = dialog.packageName,
+            title = stringResource(R.string.home_foreign_abi_warning_title),
+            message = stringResource(
+                R.string.home_foreign_abi_warning_message,
+                dialog.apkAbis.joinToString(),
+                dialog.deviceAbis.joinToString()
+            ),
+            onProceed = flow::proceedWithForeignAbi,
             onPickAnother = storagePickerLauncher,
             onDismiss = dismiss
         )

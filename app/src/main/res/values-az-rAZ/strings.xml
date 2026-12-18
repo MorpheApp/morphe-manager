@@ -68,6 +68,7 @@
     <string name="home_update_success">Mənbələri yeniləmə tamamlandı</string>
     <string name="home_update_success_subtitle">Mənbələriniz yenilənib</string>
     <string name="home_sources_are_loading">Mənbələr yüklənilir, xahiş olunur gözləyin...</string>
+    <string name="home_sources_no_patches">Aktivləşdirilmiş mənbələrin heç birində yamaqlar yoxdur </string>
     <string name="home_search_apps">Tətbiqləri axtar</string>
     <string name="list_options_title">Sırala və filtrlə</string>
     <string name="list_options_state_description">%1$s üzrə sıralanıb, %2$s üzrə filtrlənib</string>
@@ -213,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">Bloklanıb</string>
     <string name="sources_management_metadata_unavailable">Əlavə Məlumat Yoxdur</string>
     <string name="sources_management_bundle_missing_badge">Yüklənilməyib</string>
-    <string name="sources_management_metadata_unavailable_hint">Uzaq üst məlumatı faylı mövcud deyil. Quraşdırılan paketlə yamaqlanma hələ də işləyir, lakin bu mənbə üçün birbaşa yenilənmə qapadılıb</string>
+    <string name="sources_management_metadata_unavailable_hint">Son buraxılış yoxlanıla bilmədi. Quraşdırılmış paketlə yamalama hələ də işləyir və növbəti yeniləmə yoxlaması yenidən cəhd edəcək</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Yamaq paketin yükləmək olmadı. Mənbə URL-si səhv ola bilər və ya fayl mövcud deyil</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Yamaq paketin yükləmək olmadı. Mənbə URL-si səhv ola bilər və ya fayl mövcud deyil. Dəyişdirmək üçün toxun</string>
     <string name="sources_management_outdated_manager_badge">Morphe-ni Yenilə</string>
@@ -223,6 +224,8 @@
     <string name="sources_management_signed_by">İmzalanan</string>
     <string name="sources_management_signing_key_changed_badge">Açar dəyişdirildi</string>
     <string name="sources_management_signing_key_changed_hint">Son buraxılış bu mənbənin əvvəlki açarı ilə imzalanmayıb, buna görə də quraşdırılmadı. Nəzərdən keçirmək üçün toxun</string>
+    <string name="sources_management_release_incomplete_badge">Sıradan çıxmış buraxılış</string>
+    <string name="sources_management_release_incomplete_hint">Son buraxılışda Morphe-nin yükləyə biləcəyi yamalar yoxdur, buna görə də o quraşdırılmadı. Müəllifi düzəldilmiş versiyanı dərc etməlidir</string>
     <string name="sources_management_source_enabled">Mənbə işləkdir</string>
     <string name="sources_management_source_disabled">Mənbə qapalıdır</string>
     <string name="sources_management_source_updating">Mənbə yenilənir</string>
@@ -262,6 +265,8 @@
     <string name="sources_local_network_denied">Yaxınlıqdakı cihazlar icazəsi olmadan yerli şəbəkənizdəki mənbələr yenilənə bilməz</string>
     <string name="sources_signing_key_changed_named">\'%s\' yenilənmədi, çünki onun son buraxılışı əvvəllər istifadə edilən açarla imzalanmadı</string>
     <string name="sources_signing_key_changed_local">Fayl bu mənbənin əvvəlki açarı ilə imzalanmayıb. Ona etibar etmək üçün mənbəni sil və faylı təkrar əlavə et</string>
+    <string name="sources_release_incomplete_named">\'%s\' yenilənmədi, çünki onun son buraxılışında Morphe-nin yükləyə biləcəyi yamalar yoxdur</string>
+    <string name="sources_release_incomplete_local">Faylda Morphe-nin yükləyə biləcəyi yamalar yoxdur. Çox güman ki, o, Android dəstəyi olmadan yaradılıb</string>
     <string name="sources_signing_key_trust_title">Yeni açara etibar edilsin?</string>
     <string name="sources_signing_key_trust_message">Ən son buraxılış başqa açarla imzalanıb. Ya tərtibatçı açarını dəyişib, ya da bu buraxılışı başqası dərc edib. Yalnız tərtibatçı yeni açar elan edibsə, ona etibar edin</string>
     <string name="sources_signing_key_trust_message_unsigned">Ən son buraxılış imzalanmayıb. Ya tərtibatçı buraxılışları imzalamağı dayandırıb, ya da bu buraxılışı başqası dərc edib. Yalnız tərtibatçı bunu elan edibsə, ona etibar edin</string>
@@ -1378,6 +1383,8 @@ Təfərrüatlar: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Yükləmə təlimatlarını ötürür və etibarlı köməkçini açır</string>
     <string name="settings_system_apk_download_helper_auto_batch">APK-ları avtomatik olaraq toplu şəkildə yüklə</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Növbədəki hər bir tətbiqi, yamaqların dəstəklədiyi ən yeni versiya üçün yoxlayır; əgər versiya çatışmırsa və ya köhnəlibsə, onu ilk etibarlı köməkçi vasitəsilə yükləyir</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Təsdiqlənməmiş APK-ları avtomatik yüklə</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Həmçinin Morphe-nin imzasını yoxlaya bilmədiyi APK-ları da yükləyir, buna görə də dəyişdirilmiş fayl aşkar edilməyəcək</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Burada fayl yoxdur</string>
     <string name="file_picker_read_error">Bu kataloqu oxumaq olmur</string>

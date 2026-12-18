@@ -1,3 +1,61 @@
+## [2.12.0-dev.6](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0-dev.5...v2.12.0-dev.6) (2026-12-18)
+
+### Features
+
+* Warn about APKs without native code for the device ABI ([c9e9d61](https://github.com/MorpheApp/morphe-manager/commit/c9e9d61a979f24780043022b45f77937cc130de6))
+
+## [2.12.0-dev.5](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0-dev.4...v2.12.0-dev.5) (2026-12-17)
+
+### Features
+
+* Badge apps for shared changelog scopes and their applied patches ([5772368](https://github.com/MorpheApp/morphe-manager/commit/5772368e98f7a60cf686852ca4e50f54d06c1324))
+
+## [2.12.0-dev.4](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0-dev.3...v2.12.0-dev.4) (2026-12-16)
+
+### Bug Fixes
+
+* Ask before a root mount install restores an older stock version ([#1662](https://github.com/MorpheApp/morphe-manager/issues/1662)) ([56e0ead](https://github.com/MorpheApp/morphe-manager/commit/56e0ead25cb36c2ac6c91698a20278c2548c68db))
+
+## [2.12.0-dev.3](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0-dev.2...v2.12.0-dev.3) (2026-12-15)
+
+### Bug Fixes
+
+* Keep the installed bundle when an update has no dex ([e6c1f28](https://github.com/MorpheApp/morphe-manager/commit/e6c1f285c6eef279b659767eb1152d38872fd626))
+
+## [2.12.0-dev.2](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0-dev.1...v2.12.0-dev.2) (2026-12-14)
+
+### Bug Fixes
+
+* Update ARSCLib to read APKs in parallel safely ([8857005](https://github.com/MorpheApp/morphe-manager/commit/88570052e8822660d00c7217746eb3fa4ba4e2d9))
+
+## [2.12.0-dev.1](https://github.com/MorpheApp/morphe-manager/compare/v2.11.1-dev.2...v2.12.0-dev.1) (2026-12-13)
+
+### Features
+
+* Opt in to automatic batch downloads of unverified APKs ([#1628](https://github.com/MorpheApp/morphe-manager/issues/1628)) ([922f878](https://github.com/MorpheApp/morphe-manager/commit/922f878a4637f8c3ac84cb8d6519f414c8b50abb))
+* Outline the source tabs in the patch selection ([149dc0a](https://github.com/MorpheApp/morphe-manager/commit/149dc0a2d724514edf04b97a953f33ff6d45a41b))
+
+### Bug Fixes
+
+* Move the root-module note above the button it describes ([#1639](https://github.com/MorpheApp/morphe-manager/issues/1639)) ([315b6ec](https://github.com/MorpheApp/morphe-manager/commit/315b6ec41e5606f4be22f29b1b11b7fc858377d7))
+* Stop canceled patch runs from starting ([#1638](https://github.com/MorpheApp/morphe-manager/issues/1638)) ([461a198](https://github.com/MorpheApp/morphe-manager/commit/461a198f40dcf4d7990be9c5f02992f063d345b0))
+
+## [2.11.1-dev.2](https://github.com/MorpheApp/morphe-manager/compare/v2.11.1-dev.1...v2.11.1-dev.2) (2026-12-12)
+
+### Bug Fixes
+
+* Correct math results while patching on 32-bit ARM ([a4e0ae7](https://github.com/MorpheApp/morphe-manager/commit/a4e0ae740e31e847aabca1b46fb05013153d3fc1))
+* Let patches download over HTTPS in the patcher JVM ([6c8e1f7](https://github.com/MorpheApp/morphe-manager/commit/6c8e1f7160825c07c6a65b7c2dc1f94b9b2a5406))
+
+## [2.11.1-dev.1](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0...v2.11.1-dev.1) (2026-12-12)
+
+### Bug Fixes
+
+* Fold notices away together with the gap around them ([68b2117](https://github.com/MorpheApp/morphe-manager/commit/68b21179105fc64f5d750a87a31dbd77693e67e3))
+* Keep home cards in order while installs are being checked ([88a3085](https://github.com/MorpheApp/morphe-manager/commit/88a308540eefd0abf2bb38d43369172b2412a5b3))
+* Show icons of apps on the device without a fade ([08fdd06](https://github.com/MorpheApp/morphe-manager/commit/08fdd068ba585370d1317d1c82dcbc9f3f95cb1d))
+* Swap home placeholders for the cards without a crossfade ([9ce6215](https://github.com/MorpheApp/morphe-manager/commit/9ce62150d4b67ab0378718bbe1d708a90bf82664))
+
 ## [2.11.0](https://github.com/MorpheApp/morphe-manager/compare/v2.10.2...v2.11.0) (2026-12-11)
 
 ### Features

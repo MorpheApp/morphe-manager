@@ -34,7 +34,7 @@ class PatchAvailabilityTest {
         assertEquals(true, patch(include = true).defaultSelected(installer, architecture))
         assertEquals(false, patch(include = false).defaultSelected(installer, architecture))
         assertEquals(
-            PatchLockState.NONE,
+            PatchLockState.None,
             patch(include = true).lockState(installer, architecture)
         )
     }
@@ -44,9 +44,9 @@ class PatchAvailabilityTest {
         val patch = patch { _, _ -> PatchAvailability.REQUIRED }
 
         assertEquals(true, patch.defaultSelected(installer, architecture))
-        assertEquals(PatchLockState.LOCKED_ON, patch.lockState(installer, architecture))
+        assertEquals(PatchLockState.LockedOn, patch.lockState(installer, architecture))
         assertEquals(
-            PatchLockState.NONE,
+            PatchLockState.None,
             patch.lockState(installer, architecture, enforceRequired = false)
         )
     }
@@ -57,7 +57,7 @@ class PatchAvailabilityTest {
 
         assertEquals(false, patch.defaultSelected(installer, architecture))
         assertEquals(
-            PatchLockState.LOCKED_OFF,
+            PatchLockState.LockedOff(),
             patch.lockState(installer, architecture, enforceRequired = false)
         )
     }
@@ -73,12 +73,25 @@ class PatchAvailabilityTest {
         }
 
         assertEquals(
-            PatchLockState.LOCKED_ON,
+            PatchLockState.LockedOn,
             gmsCore.lockState(InstallerType.STANDARD, architecture)
         )
         assertEquals(
-            PatchLockState.LOCKED_OFF,
+            PatchLockState.LockedOff(),
             gmsCore.lockState(InstallerType.MOUNT, architecture)
         )
+    }
+
+    @Test
+    fun `a patch the APK's architecture rules out names the ones it is available for`() {
+        val arm64Only = patch { _, arch ->
+            if (arch == ApkArchitecture.ARM64_V8A) PatchAvailability.ENABLED else PatchAvailability.UNAVAILABLE
+        }
+
+        assertEquals(
+            PatchLockState.LockedOff(listOf("arm64-v8a")),
+            arm64Only.lockState(installer, ApkArchitecture.ARMEABI_V7A)
+        )
+        assertEquals(PatchLockState.None, arm64Only.lockState(installer, ApkArchitecture.ARM64_V8A))
     }
 }

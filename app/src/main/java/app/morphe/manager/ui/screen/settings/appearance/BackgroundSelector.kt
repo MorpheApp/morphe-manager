@@ -114,9 +114,9 @@ fun DialogHostScope.BackgroundPickerDialog(
         // spacedBy gap would vanish in one frame while the surrounding block is still shrinking
         Column {
             // The dialog shows what the app shows, so a running event explains why that is not the pick
-            FoldingVisibility(visible = shownBackground != selectedBackground && seasonalNotice != null) {
+            FoldingContent(value = seasonalNotice.takeIf { shownBackground != selectedBackground }) {
                 Notice(
-                    text = seasonalNotice.orEmpty(),
+                    text = it,
                     icon = MaterialSymbols.Rounded.Celebration,
                     tone = SemanticTone.Primary,
                     density = NoticeDensity.Compact,

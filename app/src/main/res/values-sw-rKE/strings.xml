@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Imezuiwa</string>
     <string name="sources_management_metadata_unavailable">Metadata haipatikani</string>
     <string name="sources_management_bundle_missing_badge">Haijapakiwa</string>
-    <string name="sources_management_metadata_unavailable_hint">Faili ya metadata ya mbali haipatikani. Kufanya patching kwa bundle iliyosakinishwa bado inafanya kazi, lakini sasisho la kiotomatiki limezimwa kwa chanzo hiki</string>
+    <string name="sources_management_metadata_unavailable_hint">Toleo la hivi karibuni halikuweza kukaguliwa. Kupakia kwa kifurushi kilichosakinishwa bado inafanya kazi, na ukaguzi wa sasisho ujao utajaribu tena</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Bundle ya patch haikuweza kupakuliwa. URL ya chanzo inaweza kuwa si sahihi au faili haipo</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Kifurushi cha patch hakikuweza kupakuliwa. URL ya chanzo inaweza kuwa si sahihi au faili haipo. Gusa ili kuibadilisha</string>
     <string name="sources_management_outdated_manager_badge">Sasisha Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Imesainiwa na</string>
     <string name="sources_management_signing_key_changed_badge">Ufunguo umebadilika</string>
     <string name="sources_management_signing_key_changed_hint">Toleo la hivi karibuni halijasainiwa na ufunguo ambao chanzo hiki kilitumia hapo awali, hivyo halikuwekwa. Gusa ili kukikagua</string>
+    <string name="sources_management_release_incomplete_badge">Toleo lililovunjika</string>
+    <string name="sources_management_release_incomplete_hint">Toleo la hivi karibuni halina viraka ambavyo Morphe inaweza kupakia, hivyo halikusakinishwa. Mwandishi wake lazima achapishe toleo lililorekebishwa</string>
     <string name="sources_management_source_enabled">Chanzo kimewezeshwa</string>
     <string name="sources_management_source_disabled">Chanzo kimezimwa</string>
     <string name="sources_management_source_updating">Kusasisha chanzo</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Vyanzo kwenye mtandao wako wa ndani haviwezi kuhuishwa bila ruhusa ya Vifaa vya karibu</string>
     <string name="sources_signing_key_changed_named">\'%s\' haikusasishwa kwa sababu toleo lake la hivi karibuni halijasainiwa na ufunguo uliotumika hapo awali</string>
     <string name="sources_signing_key_changed_local">Faili halijasainiwa na ufunguo ambao chanzo hiki kilitumia hapo awali. Ili kuliamini, futa chanzo na uongeze faili hili tena</string>
+    <string name="sources_release_incomplete_named">\'%s\' haikusasishwa kwa sababu toleo lake la hivi karibuni halina viraka ambavyo Morphe inaweza kupakia</string>
+    <string name="sources_release_incomplete_local">Faili hili halina viraka ambavyo Morphe inaweza kupakia. Inawezekana lilijengwa bila msaada wa Android</string>
     <string name="sources_signing_key_trust_title">Uamini ufunguo mpya?</string>
     <string name="sources_signing_key_trust_message">Toleo la hivi karibuni limesainiwa na ufunguo tofauti. Ama msanidi programu alibadilisha ufunguo wake, au mtu mwingine alichapisha toleo hili. Liamini tu ikiwa msanidi programu alitangaza ufunguo mpya</string>
     <string name="sources_signing_key_trust_message_unsigned">Toleo la hivi karibuni halijasainiwa. Ama msanidi programu aliaacha kusaini matoleo, au mtu mwingine alichapisha toleo hili. Liamini tu ikiwa msanidi programu alitangaza hivyo</string>
@@ -1379,6 +1383,8 @@ Maelezo: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Ruka maelekezo ya kupakua na ufungue msaidizi anayeaminika</string>
     <string name="settings_system_apk_download_helper_auto_batch">Pakua APK kiotomatiki kwa pamoja</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Hukagua kila programu iliyowekwa kwenye foleni kwa ajili ya toleo jipya ambalo viraka vyake vinasupport na kuipakua kwa msaidizi wa kwanza anayeaminika inapokosekana au kuwa ya zamani</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Pakua APK zisizothibitishwa kiotomatiki</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Pia pakua APK ambazo saini yake Morphe haiwezi kukagua, hivyo faili iliyobadilishwa haitagundulika</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Hakuna faili hapa</string>
     <string name="file_picker_read_error">Huwezi kusoma folda hii</string>

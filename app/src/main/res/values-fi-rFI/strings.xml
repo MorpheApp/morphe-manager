@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Estetty</string>
     <string name="sources_management_metadata_unavailable">Metatietoja ei ole saatavilla</string>
     <string name="sources_management_bundle_missing_badge">Ei ladattu</string>
-    <string name="sources_management_metadata_unavailable_hint">Etämetatietotiedosto ei ole saatavilla. Muokkaaminen asennetulla lisäosapaketilla onnistuu edelleen, mutta automaattinen päivitys on poistettu käytöstä tässä lähteessä</string>
+    <string name="sources_management_metadata_unavailable_hint">Uusinta julkaisua ei voitu tarkistaa. Paikkaus asennetulla paketilla toimii edelleen, ja seuraava päivitystarkistus yrittää uudelleen</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Lisäosapaketin lataaminen epäonnistui. Lähteen URL-osoite saattaa olla virheellinen tai tiedostoa ei ole olemassa</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Lisäosapaketin lataaminen epäonnistui. Lähteen URL-osoite saattaa olla virheellinen tai tiedostoa ei ole olemassa. Napauta muuttaaksesi sitä</string>
     <string name="sources_management_outdated_manager_badge">Päivitä Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Allekirjoittanut</string>
     <string name="sources_management_signing_key_changed_badge">Avain muuttunut</string>
     <string name="sources_management_signing_key_changed_hint">Uusin julkaisu ei ole allekirjoitettu avaimella, jota tämä lähde käytti aiemmin, joten sitä ei asennettu. Napauta tarkistaaksesi sen</string>
+    <string name="sources_management_release_incomplete_badge">Viallinen julkaisu</string>
+    <string name="sources_management_release_incomplete_hint">Uusimmassa julkaisussa ei ole paikkoja, joita Morphe voi ladata, joten sitä ei asennettu. Sen tekijän on julkaistava korjattu versio</string>
     <string name="sources_management_source_enabled">Lähde käytössä</string>
     <string name="sources_management_source_disabled">Lähde poistettu käytöstä</string>
     <string name="sources_management_source_updating">Päivitetään lähdettä</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Paikallisen verkkosi lähteitä ei voida päivittää ilman Lähellä olevat laitteet -lupaa</string>
     <string name="sources_signing_key_changed_named">\'%s\'-lähdettä ei päivitetty, koska sen uusin julkaisu ei ole allekirjoitettu avaimella, jota se käytti aiemmin</string>
     <string name="sources_signing_key_changed_local">Tiedostoa ei ole allekirjoitettu avaimella, jota tämä lähde käytti aiemmin. Luottaaksesi siihen, poista lähde ja lisää tiedosto uudelleen</string>
+    <string name="sources_release_incomplete_named">\'%s\'-lähdettä ei päivitetty, koska sen uusimmassa julkaisussa ei ole paikkoja, joita Morphe voi ladata</string>
+    <string name="sources_release_incomplete_local">Tiedostossa ei ole paikkoja, joita Morphe voi ladata. Se on todennäköisesti koottu ilman Android-tukea</string>
     <string name="sources_signing_key_trust_title">Luotatko uuteen avaimeen?</string>
     <string name="sources_signing_key_trust_message">Uusin julkaisu on allekirjoitettu eri avaimella. Joko kehittäjä on vaihtanut avaimensa tai joku muu on julkaissut tämän version. Luota siihen vain, jos kehittäjä on ilmoittanut uudesta avaimesta</string>
     <string name="sources_signing_key_trust_message_unsigned">Uusin julkaisu ei ole allekirjoitettu. Joko kehittäjä on lopettanut julkaisujen allekirjoittamisen tai joku muu on julkaissut tämän version. Luota siihen vain, jos kehittäjä on ilmoittanut siitä</string>
@@ -1379,6 +1383,8 @@ Yksityiskohdat: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Ohittaa latausohjeet ja avaa luotettavan apuohjelman</string>
     <string name="settings_system_apk_download_helper_auto_batch">Lataa APK-tiedostot automaattisesti erissä</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Tarkistaa jokaisen jonossa olevan sovelluksen uusimman version, jota sen paikkaukset tukevat, ja lataa sen ensimmäisellä luotettavalla apuohjelmalla, jos se puuttuu tai on vanhentunut</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Lataa varmistamattomat APK-tiedostot automaattisesti</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Lataa myös APK-tiedostot, joiden allekirjoitusta Morphe ei voi tarkistaa, jolloin muokattua tiedostoa ei tunnistettaisi</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Täällä ei ole tiedostoja</string>
     <string name="file_picker_read_error">Tätä hakemistoa ei voida lukea</string>

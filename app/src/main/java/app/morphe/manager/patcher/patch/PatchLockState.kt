@@ -5,6 +5,7 @@
 
 package app.morphe.manager.patcher.patch
 
+import androidx.compose.runtime.Immutable
 import app.morphe.patcher.patch.InstallerType
 
 /**
@@ -13,15 +14,22 @@ import app.morphe.patcher.patch.InstallerType
  * Not stored anywhere; computed on demand by [PatchInfo.lockState] and consumed by the expert-mode
  * dialog to disable checkboxes and surface the reason the patch cannot be toggled.
  */
-enum class PatchLockState {
+@Immutable
+sealed interface PatchLockState {
     /** Patch can be toggled freely by the user. */
-    NONE,
+    data object None : PatchLockState
 
     /** Patch is required for the current install target and cannot be unchecked. */
-    LOCKED_ON,
+    data object LockedOn : PatchLockState
 
-    /** Patch is not available for the current install target and cannot be checked. */
-    LOCKED_OFF,
+    /**
+     * Patch is not available for the current install target and cannot be checked.
+     *
+     * [neededAbis] names the ABIs of the APKs it is available for when the APK's own architecture
+     * is what rules it out, so the user learns which APK to get instead. Empty when the install
+     * target rules it out.
+     */
+    data class LockedOff(val neededAbis: List<String> = emptyList()) : PatchLockState
 }
 
 /**
@@ -31,9 +39,9 @@ enum class PatchLockState {
  * keeps the one way back open for a patch the rules left out of a bundle the run does not use yet.
  */
 fun PatchLockState.blocksToggle(selected: Boolean) = when (this) {
-    PatchLockState.NONE       -> false
-    PatchLockState.LOCKED_ON  -> selected
-    PatchLockState.LOCKED_OFF -> true
+    PatchLockState.None         -> false
+    PatchLockState.LockedOn     -> selected
+    is PatchLockState.LockedOff -> true
 }
 
 /**

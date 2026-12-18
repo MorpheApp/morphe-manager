@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Хаагдсан</string>
     <string name="sources_management_metadata_unavailable">Мета өгөгдөл олдохгүй байна</string>
     <string name="sources_management_bundle_missing_badge">Татаж аваагүй</string>
-    <string name="sources_management_metadata_unavailable_hint">Алсын мета өгөгдлийн файл олдохгүй байна. Суурилуулсан багцаар патчлах боломжтой хэвээр байгаа ч энэ эх сурвалжийн автоматаар шинэчлэх функцийг идэвхгүй болголоо</string>
+    <string name="sources_management_metadata_unavailable_hint">Хамгийн сүүлийн хувилбарыг шалгаж чадсангүй. Суурилуулсан багцаар нөхөх үйлдлийг гүйцэтгэх боломжтой бөгөөд дараагийн шинэчлэлтийн шалгалт дахин хийгдэнэ</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Патчийн багцыг татаж авж чадсангүй. Эх сурвалжийн URL буруу эсвэл файл байхгүй байж болзошгүй</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Патчийн багцыг татаж авч чадсангүй. Эх сурвалжийн URL буруу байх эсвэл файл байхгүй байж болзошгүй. Өөрчлөхийн тулд товшино уу</string>
     <string name="sources_management_outdated_manager_badge">Morphe-ийг шинэчлэх</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Гарын үсэг зурсан</string>
     <string name="sources_management_signing_key_changed_badge">Түлхүүр өөрчлөгдсөн</string>
     <string name="sources_management_signing_key_changed_hint">Хамгийн сүүлийн хувилбар нь энэ эх сурвалжийн өмнө ашиглаж байсан түлхүүрээр гарын үсэг зураагүй тул суулгаж чадсангүй. Хянаж үзэхийн тулд товшино уу</string>
+    <string name="sources_management_release_incomplete_badge">Гэмтэлтэй хувилбар</string>
+    <string name="sources_management_release_incomplete_hint">Хамгийн сүүлийн хувилбарт Morphe-ийн ачаалж чадах нөхцөл байхгүй тул суулгаж чадсангүй. Зохиогч нь зассан хувилбарыг нийтлэх шаардлагатай</string>
     <string name="sources_management_source_enabled">Эх сурвалж идэвхжсэн</string>
     <string name="sources_management_source_disabled">Эх сурвалж идэвхгүй болсон</string>
     <string name="sources_management_source_updating">Эх сурвалжийг шинэчилж байна</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Ойр тутмын төхөөрөмжийн зөвшөөрөлгүйгээр таны дотоод сүлжээн дэх эх сурвалжуудыг шинэчлэх боломжгүй</string>
     <string name="sources_signing_key_changed_named">\'%s\'-ийн хамгийн сүүлийн хувилбар нь өмнө нь ашиглаж байсан түлхүүрээр гарын үсэг зураагүй тул шинэчлэгдээгүй байна</string>
     <string name="sources_signing_key_changed_local">Файл нь энэ эх сурвалжийн өмнө нь ашиглаж байсан түлхүүрээр гарын үсэг зураагүй байна. Үүнийг итгэх бол эх сурвалжийг устгаад файлыг дахин нэмнэ үү</string>
+    <string name="sources_release_incomplete_named">\'%s\'-ийн хамгийн сүүлийн хувилбарт Morphe-ийн ачаалж чадах нөхцөл байхгүй тул шинэчлэгдээгүй байна</string>
+    <string name="sources_release_incomplete_local">Энэ файлд Morphe-ийн ачаалж чадах нөхцөл байхгүй байна. Энэ нь Android-ийн дэмжлэггүйгээр бүтээгдсэн байх магадлалтай</string>
     <string name="sources_signing_key_trust_title">Шинэ түлхүүрийг итгэх үү?</string>
     <string name="sources_signing_key_trust_message">Хамгийн сүүлийн хувилбарыг өөр түлхүүрээр гарын үсэг зурсан байна. Хөгжүүлэгч түлхүүрээ сольсон эсвэл өөр хэн нэгэн энэ хувилбарыг нийтлэгдүүлсэн байж болзошгүй. Хөгжүүлэгч шинэ түлхүүрийн талаар зарласан тохиолдолд л итгээрэй</string>
     <string name="sources_signing_key_trust_message_unsigned">Хамгийн сүүлийн хувилбар нь гарын үсэггүй байна. Хөгжүүлэгч хувилбаруудад гарын үсэг зурахаа зогсоосон, эсвэл өөр хүн энэ хувилбарыг нийтлэгдүүлсэн байж болзошгүй. Зөвхөн хөгжүүлэгч үүнийг зарласан тохиолдолд л итгээрэй</string>
@@ -1379,6 +1383,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">Татаж авах зааврыг алгасаад итгэмжлэгдсэн туслахыг нээнэ</string>
     <string name="settings_system_apk_download_helper_auto_batch">APK файлуудыг багцаар автоматаар татаж авах</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Дарааллын бүх апп-ыг нөхцөл бүрт дэмжигдэх хамгийн сүүлийн хувилбартай эсэхийг шалгаж, хэрэв байхгүй эсвэл хуучин байвал хамгийн эхний итгэмжлэгдсэн туслах ашиглан татаж авна</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Баталгаажаагүй APK-нуудыг автоматаар татаж авах</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Morphe-ийн шалгах боломжгүй гарын үсэгтэй APK-нуудыг мөн татаж авах тул өөрчлөлт оруулсан файлыг илрүүлж чадахгүй</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Энд файл байхгүй байна</string>
     <string name="file_picker_read_error">Энэхүү хавтсыг унших боломжгүй</string>
