@@ -397,6 +397,7 @@ Choose where to take its APK from"</string>
     <string name="expert_mode_options_customized">Customized</string>
     <string name="expert_mode_patch_required_by_installer">Required for the selected install target</string>
     <string name="expert_mode_patch_unavailable_for_installer">Not available for the selected install target</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Needs an APK built for %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Multiple patch sources selected</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Patches from different sources are not made to work together and may conflict or break the app</string>
 
@@ -415,6 +416,10 @@ Choose where to take its APK from"</string>
 
 For the best results, this app recommends patching a &lt;b&gt;full APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Pick another APK</string>
+    <string name="home_foreign_abi_warning_title">APK for another device</string>
+    <string name="home_foreign_abi_warning_message">"This APK only has native code for &lt;b&gt;%1$s&lt;/b&gt;, which this device (&lt;b&gt;%2$s&lt;/b&gt;) cannot run.
+
+The patched app will not install here. Pick an APK built for this device instead"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Experimental</string>
     <string name="home_dialog_unsupported_version_experimental_description">This version has experimental support and may be unstable or incomplete</string>
     <string name="morphe_experimental_app_version_dialog_title">Do you want to experiment? 🧪</string>

@@ -605,9 +605,9 @@ class PatchFlow(
             logMessage = "Failed to prepare APK from picker",
             failureMessage = R.string.home_invalid_apk_io_error,
             prepare = { apks.copyInstalled(item.packageName, item.info) },
-            // The picker only offers unpatched installs - skip split and signature checks.
+            // The picker only offers unpatched installs - skip the file checks.
             // Version/versionCode check still runs via processSelectedApp.
-            proceed = { processSelectedApp(it, skipSplitCheck = true) }
+            proceed = { processSelectedApp(it, skipFileChecks = true) }
         )
     }
 
@@ -672,7 +672,7 @@ class PatchFlow(
             },
             // Saved file may be signed with our keystore - skip signature check.
             // Version/versionCode check still runs via processSelectedApp.
-            proceed = { processSelectedApp(it, skipSplitCheck = true) }
+            proceed = { processSelectedApp(it, skipFileChecks = true) }
         )
     }
 
@@ -682,12 +682,16 @@ class PatchFlow(
      * This function only answers: "do any patches EXIST for this APK?"
      * The include/selection logic is handled in [startPatchingWithApp].
      *
+     * @param skipFileChecks Skips the checks of the picked file itself: its ABIs, split format and
+     *   signature.
+     * @param abiAccepted The user chose to patch the file although the device runs none of its ABIs.
      * @param apkCertificates Certificate fingerprints of the file, when the pass that loaded it
      *   already read them, see [ApkLoadResult.Success.certificates].
      */
     private suspend fun processSelectedApp(
         selectedApp: SelectedApp,
-        skipSplitCheck: Boolean = false,
+        skipFileChecks: Boolean = false,
+        abiAccepted: Boolean = false,
         apkCertificates: Set<String>? = null
     ) {
         // Validate package name if expected (known-app flow sets the session's package)
@@ -706,11 +710,29 @@ class PatchFlow(
             return
         }
 
+        // Native code the device cannot run fails the install only after the whole run, so it is
+        // asked about before anything else of the file. Still allowed, as the app may be meant
+        // for another device
+        if (selectedApp is SelectedApp.Local && !skipFileChecks && !abiAccepted) {
+            val foreignAbis = ApkArchitectureResolver.abisForeignToDevice(selectedApp.file)
+            if (foreignAbis.isNotEmpty()) {
+                holdFor(
+                    HomeDialog.ForeignAbiWarning(
+                        packageName = selectedApp.packageName,
+                        apkAbis = foreignAbis,
+                        deviceAbis = Build.SUPPORTED_ABIS.toList()
+                    ),
+                    selectedApp
+                )
+                return
+            }
+        }
+
         // Warn when the selected file is a split APK while the bundle requires a full APK.
         // This must happen BEFORE signature verification - split archives (.apkm/.apks/.xapk)
         // are not valid APKs so PackageManager cannot read their signature, which would cause
         // a false "invalid signature" dialog instead of the correct "split APK" warning.
-        if (selectedApp is SelectedApp.Local && !skipSplitCheck) {
+        if (selectedApp is SelectedApp.Local && !skipFileChecks) {
             val requiredApkFileType = appMetadata[selectedApp.packageName]?.apkFileType
 
             val isSplitFile = SplitArchive.isSplitArchive(selectedApp.file)
@@ -872,7 +894,12 @@ class PatchFlow(
 
     /** User chose to proceed with patching despite the split APK warning. */
     fun proceedWithSplitApk() = resumeHeld { app, _ ->
-        processSelectedApp(app, skipSplitCheck = true)
+        processSelectedApp(app, skipFileChecks = true)
+    }
+
+    /** User chose to patch an APK whose native code the device cannot run. */
+    fun proceedWithForeignAbi() = resumeHeld { app, _ ->
+        processSelectedApp(app, abiAccepted = true)
     }
 
     /**

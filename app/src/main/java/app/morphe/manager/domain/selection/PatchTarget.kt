@@ -27,7 +27,7 @@ data class PatchTarget(
 
     /** Lock state of [patch], which a REQUIRED patch only reaches while the run is [singleBundle]. */
     fun lockState(patch: PatchInfo, singleBundle: Boolean) =
-        if (ignoresRules) PatchLockState.NONE else patch.lockState(installerType, apkArchitecture, singleBundle)
+        if (ignoresRules) PatchLockState.None else patch.lockState(installerType, apkArchitecture, singleBundle)
 
     /**
      * [selection] under this target's availability rules, which have the final say on what the run

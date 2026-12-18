@@ -56,7 +56,7 @@ data class ExpertPatchSelection(
     val options: Options,
     val totalSelectedCount: Int,
     val changes: PatchChanges = PatchChanges(),
-    val lockStateOf: (PatchInfo) -> PatchLockState = { PatchLockState.NONE },
+    val lockStateOf: (PatchInfo) -> PatchLockState = { PatchLockState.None },
     /** True while "Enable all" still holds the universal patches of the given list back. */
     val holdsUniversalPatches: (bundleUid: Int, patches: List<Pair<PatchInfo, Boolean>>) -> Boolean = { _, _ -> false }
 )
@@ -711,10 +711,10 @@ private fun BundleControls(
     val holdsUniversal = holdsUniversalPatches(bundle.uid, patches)
     // Locked patches stay as they are either way, so they decide neither
     val canEnableMore = patches.any { (patch, isEnabled) ->
-        !isEnabled && lockStateOf(patch) != PatchLockState.LOCKED_OFF
+        !isEnabled && lockStateOf(patch) !is PatchLockState.LockedOff
     }
     val canDisable = patches.any { (patch, isEnabled) ->
-        isEnabled && lockStateOf(patch) != PatchLockState.LOCKED_ON
+        isEnabled && lockStateOf(patch) != PatchLockState.LockedOn
     }
 
     BulkSelectActions(

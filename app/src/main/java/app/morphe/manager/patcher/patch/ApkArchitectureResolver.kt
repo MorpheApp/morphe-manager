@@ -47,7 +47,7 @@ object ApkArchitectureResolver {
 
     /** Architecture an APK carrying [abis] under lib/ is patched for on this device. */
     fun of(abis: Collection<String>): ApkArchitecture =
-        of(abis, Build.SUPPORTED_ABIS?.toList().orEmpty())
+        of(abis, deviceAbis)
 
     internal fun of(abis: Collection<String>, deviceAbis: List<String>): ApkArchitecture {
         val present = abis.mapNotNullTo(mutableSetOf()) { abi ->
@@ -64,8 +64,34 @@ object ApkArchitectureResolver {
         return Abi.architectureOf(abi) ?: ApkArchitecture.UNIVERSAL
     }
 
+    /**
+     * The ABIs [file] ships native code for when this device runs none of them, which leaves the
+     * patched app nothing to install with here. Empty for an APK the device runs or one without
+     * native code.
+     */
+    suspend fun abisForeignToDevice(file: File): List<String> = withContext(Dispatchers.IO) {
+        abisForeignTo(NativeLibs.abisOf(file), deviceAbis)
+    }
+
+    internal fun abisForeignTo(abis: Collection<String>, deviceAbis: List<String>): List<String> {
+        val present = abis.mapTo(mutableSetOf()) { it.lowercase(Locale.ROOT) }
+        val device = deviceAbis.map { it.lowercase(Locale.ROOT) }
+        // A device that names no ABI cannot be told apart from one running anything
+        if (device.isEmpty()) return emptyList()
+        return if (NativeLibs.preferredAbi(present, device) == null) present.sorted() else emptyList()
+    }
+
+    private val deviceAbis get() = Build.SUPPORTED_ABIS?.toList().orEmpty()
+
     private fun installedApks(packageName: String, pm: PM): List<File> {
         val info = pm.getPackageInfo(packageName)?.applicationInfo ?: return emptyList()
         return (listOf(info.sourceDir) + info.splitSourceDirs?.toList().orEmpty()).map(::File)
     }
 }
+
+/**
+ * The ABI name Android gives [this] architecture, null for [ApkArchitecture.UNIVERSAL], which is no
+ * build anyone can go and get.
+ */
+val ApkArchitecture.abiName: String?
+    get() = Abi.NAMES.firstOrNull { Abi.architectureOf(it) == this }

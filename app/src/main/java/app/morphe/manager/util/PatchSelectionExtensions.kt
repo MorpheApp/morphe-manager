@@ -130,7 +130,7 @@ object PatchSelectionUtils {
 
     /** Patches the user is allowed to turn on, i.e. everything except the locked off ones. */
     private fun List<Pair<PatchInfo, Boolean>>.selectable(lockStateOf: (PatchInfo) -> PatchLockState) =
-        filterNot { (patch, _) -> lockStateOf(patch) == PatchLockState.LOCKED_OFF }
+        filterNot { (patch, _) -> lockStateOf(patch) is PatchLockState.LockedOff }
 
     private fun List<Pair<PatchInfo, Boolean>>.allRegularSelected() =
         none { (patch, enabled) -> !patch.isUniversal && !enabled }

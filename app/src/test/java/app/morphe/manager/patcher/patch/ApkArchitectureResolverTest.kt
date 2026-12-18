@@ -16,6 +16,7 @@ import kotlin.test.assertEquals
 class ApkArchitectureResolverTest {
     private val arm64Device = listOf("arm64-v8a", "armeabi-v7a", "armeabi")
     private val arm32Device = listOf("armeabi-v7a", "armeabi")
+    private val arm64OnlyDevice = listOf("arm64-v8a")
 
     private fun resolve(vararg abis: String, device: List<String> = arm64Device) =
         ApkArchitectureResolver.of(abis.toList(), device)
@@ -55,5 +56,26 @@ class ApkArchitectureResolverTest {
     @Test
     fun `legacy armeabi counts as the 32 bit ARM target`() {
         assertEquals(ApkArchitecture.ARMEABI_V7A, resolve("armeabi", device = arm32Device))
+    }
+
+    @Test
+    fun `an APK the device runs any ABI of is not foreign to it`() {
+        assertEquals(emptyList(), ApkArchitectureResolver.abisForeignTo(listOf("armeabi-v7a"), arm64Device))
+        assertEquals(emptyList(), ApkArchitectureResolver.abisForeignTo(emptyList(), arm64OnlyDevice))
+    }
+
+    @Test
+    fun `a 32 bit APK is foreign to a device that runs 64 bit code only`() {
+        assertEquals(
+            listOf("armeabi", "armeabi-v7a"),
+            ApkArchitectureResolver.abisForeignTo(listOf("armeabi-v7a", "armeabi"), arm64OnlyDevice)
+        )
+    }
+
+    @Test
+    fun `an architecture is named as Android names its ABI`() {
+        assertEquals("arm64-v8a", ApkArchitecture.ARM64_V8A.abiName)
+        assertEquals("armeabi-v7a", ApkArchitecture.ARMEABI_V7A.abiName)
+        assertEquals(null, ApkArchitecture.UNIVERSAL.abiName)
     }
 }

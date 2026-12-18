@@ -94,7 +94,7 @@ abstract class PatchSelectionEditor(protected val scope: CoroutineScope) : Selec
 
     /**
      * Selects every patch in [patches], the list the dialog currently shows, so an active search
-     * narrows both stages. LOCKED_OFF patches are skipped, and universal patches are staged
+     * narrows both stages. Locked off patches are skipped, and universal patches are staged
      * behind the regular ones for a second call, see [PatchSelectionUtils.bulkEnablePatches].
      */
     fun selectAll(bundleUid: Int, patches: List<Pair<PatchInfo, Boolean>>) {
@@ -117,10 +117,10 @@ abstract class PatchSelectionEditor(protected val scope: CoroutineScope) : Selec
     private fun universalArmed(bundleUid: Int, selected: Set<String>) =
         universalArmedFor == (bundleUid to selected)
 
-    /** Deselects every patch in [patches] but the LOCKED_ON ones. */
+    /** Deselects every patch in [patches] but the locked on ones. */
     fun deselectAll(bundleUid: Int, patches: List<Pair<PatchInfo, Boolean>>) {
         val removed = patches
-            .filterNot { (patch, _) -> lockState(patch) == PatchLockState.LOCKED_ON }
+            .filterNot { (patch, _) -> lockState(patch) == PatchLockState.LockedOn }
             .mapTo(mutableSetOf()) { (patch, _) -> patch.name }
         replaceBundle(bundleUid, selection[bundleUid].orEmpty() - removed)
     }
