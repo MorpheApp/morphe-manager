@@ -387,6 +387,7 @@
     <string name="expert_mode_options_customized">По нарачка</string>
     <string name="expert_mode_patch_required_by_installer">Потребно за избраната цел за инсталација</string>
     <string name="expert_mode_patch_unavailable_for_installer">Не е достапно за избраната цел за инсталација</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Потребен е APK изграден за %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Избрани повеќе извори за закрпување</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Крпите од различни извори не се направени да работат заедно и може да се судираат или да ја оневозможат апликацијата</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -403,6 +404,10 @@
 
 За најдобри резултати, оваа апликација препорачува закрпување на &lt;b&gt;цел APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Избери друг APK</string>
+    <string name="home_foreign_abi_warning_title">APK за друг уред</string>
+    <string name="home_foreign_abi_warning_message">"Овој APK има нативен код само за &lt;b&gt;%1$s&lt;/b&gt;, што овој уред (&lt;b&gt;%2$s&lt;/b&gt;) не може да го изврши.
+
+Крпаната апликација нема да се инсталира овде. Наместо тоа, изберете APK изграден за овој уред"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Експериментален</string>
     <string name="home_dialog_unsupported_version_experimental_description">Оваа верзија има експериментална поддршка и можеби е нестабилна или нецелосна</string>
     <string name="morphe_experimental_app_version_dialog_title">Дали сакате да експериментирате? 🧪</string>
@@ -1086,23 +1091,23 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Прилагоден лого на горниот дел</string>
     <string name="settings_advanced_patch_options_custom_header_description">Промена на логото на заглавието</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Папка со слики за да се користи како прилагоден лого на горниот дел.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Папка со слики што ќе се користат како прилагодено лого во заглавието.
 
-Папката мора да содржи една или повеќе од следните папки, во зависност од DPI на уредот:
+Папката мора да содржи една или повеќе од следниве папки, во зависност од DPI на уредот:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Секоја од папките мора да содржи ги следните датотеки:
+Секоја од папките мора да ги содржи сите следниве датотеки:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Димензиите на сликата мора да бидат следните:
+Димензиите на сликите мора да бидат следниве:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Скриј ја пречицата на апликацијата Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Отстранување на Shorts од менито со долго притискање на стартерот</string>
@@ -1130,6 +1135,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">Верзијата на инсталираната апликација (%2$s) не одговара на верзијата на закрпената апликација (%1$s). Монтирајте ја соодветната верзија на инсталираната апликација, а потоа обидете повторно.</string>
     <string name="mount_stock_restore_failed_message">Android го одби зачуваниот оригинален APK. Инсталирајте ја соодветната оригинална верзија, па потоа обидете се повторно со Монтирање</string>
     <string name="mount_stock_mismatch_message">Инсталираната апликација не е оригиналната. Изберете го оригиналниот APK или реинсталирајте ја фабричката верзија, па потоа обидете се повторно со Mount</string>
+    <string name="mount_downgrade_title">Инсталирајте постара верзија?</string>
+    <string name="mount_downgrade_message">%1$s %2$s е инсталирано. Монтирањето на овој закрпа го инсталира постарата верзија %3$s врз неа и ги зачувува податоците на апликацијата</string>
+    <string name="mount_downgrade_notice">Податоците зачувани од поновата верзија можеби нема да се отворат во постарата, и апликацијата потоа може да прекине со работа при стартување додека не се избришат нејзините податоци</string>
     <string name="installer_status_shizuku_unsupported">Неподдржана верзија на Shizuku</string>
     <string name="installer_action_open_shizuku">Отвори Shizuku</string>
     <string name="installer_hint_generic">Инсталацијата не успеа. Обидете се повторно или префрлете се на друг инсталер</string>

@@ -214,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">Blocáilte</string>
     <string name="sources_management_metadata_unavailable">Meiteashonraí N/B</string>
     <string name="sources_management_bundle_missing_badge">Gan íoslódáil</string>
-    <string name="sources_management_metadata_unavailable_hint">Ní féidir an release is déanaí a sheiceáil. Leanann an patching leis an bundle atá suite i gcead, agus déanfaidh an chéad sheiceáil nuashonraithe eile iarracht arís</string>
+    <string name="sources_management_metadata_unavailable_hint">Níorbh fhéidir an eisiúint is déanaí a sheiceáil. Tá an paisteáil leis an mbeart atá suiteáilte fós ag obair, agus déanfar iarracht eile nuair a sheiceáilfear an chéad nuashonrú eile.</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Níorbh fhéidir an pacáiste paiste a íoslódáil. B’fhéidir go bhfuil an URL foinse mícheart nó nach bhfuil an comhad ann.</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Níorbh fhéidir an pacáiste paiste a íoslódáil. D’fhéadfadh sé go bhfuil an URL foinse mícheart, nó nach bhfuil an comhad ann. Beartaigh air chun é a athrú.</string>
     <string name="sources_management_outdated_manager_badge">Nuashonraigh Morphe</string>
@@ -224,8 +224,8 @@
     <string name="sources_management_signed_by">Sínithe ag</string>
     <string name="sources_management_signing_key_changed_badge">Athraithe an eochair</string>
     <string name="sources_management_signing_key_changed_hint">Níl an eisiúint is déanaí sínithe leis an eochair a d’úsáid an fhoinse seo roimhe seo, mar sin níor suiteáladh í. Beartaigh air chun é a athbhreithniú.</string>
-    <string name="sources_management_release_incomplete_badge">Release briste</string>
-    <string name="sources_management_release_incomplete_hint">Níl aon phataí sa release is déanaí ar féidir le Morphe a Lódáil, mar sin níor shuiteáil sé. Caithfidh an údar release ceartaithe a fhoilsiú</string>
+    <string name="sources_management_release_incomplete_badge">Eisiúint lochtach</string>
+    <string name="sources_management_release_incomplete_hint">Níl aon phaistí ag an eisiúint is déanaí ar féidir le Morphe iad a luchtú, mar sin níor suiteáladh í. Caithfidh an t-údar leagan ceartaithe a fhoilsiú.</string>
     <string name="sources_management_source_enabled">Foinse cumasaithe</string>
     <string name="sources_management_source_disabled">Foinse díchumasaithe</string>
     <string name="sources_management_source_updating">Foinse á nuashonrú</string>
@@ -265,8 +265,8 @@
     <string name="sources_local_network_denied">Ní féidir foinsí ar do líonra áitiúil a nuashonrú gan an cead do ghléasanna in aice láimhe.</string>
     <string name="sources_signing_key_changed_named">Níor nuashonraíodh \'%s\' toisc nach bhfuil an eisiúint is déanaí sínithe leis an eochair a d\'úsáid sé roimhe seo</string>
     <string name="sources_signing_key_changed_local">Níl an comhad sínithe leis an eochair a d\'úsáid an fhoinse seo roimhe seo. Chun muinín a bheith agat as, scrios an fhoinse agus cuir an comhad leis arís.</string>
-    <string name="sources_release_incomplete_named">Níor nuashonraíodh \'%s\' toisc nach bhfuil aon phataí sa release is déanaí ar féidir le Morphe a lódáil</string>
-    <string name="sources_release_incomplete_local">Níl aon phataí sa comhad ar féidir le Morphe a lódáil. Is dócha gur tógadh é gan tacaíocht Android</string>
+    <string name="sources_release_incomplete_named">Níor nuashonraíodh \'%s\' toisc nach bhfuil paistí ar bith sa leagan is déanaí de ar féidir le Morphe iad a luchtú.</string>
+    <string name="sources_release_incomplete_local">Níl paistí ar bith sa chomhad ar féidir le Morphe iad a luchtú. Is dócha gur tógadh é gan tacaíocht d\'Android.</string>
     <string name="sources_signing_key_trust_title">Muinín a chur sa eochair nua?</string>
     <string name="sources_signing_key_trust_message">Tá an eisiúint is déanaí sínithe le heochair dhifriúil. Is dócha gur chuir an forbróir eochair nua in áit na seaneochrach, nó gur fhoilsigh duine éigin eile an eisiúint seo. Ná cuir muinín inti ach amháin má d’fhógair an forbróir eochair nua.</string>
     <string name="sources_signing_key_trust_message_unsigned">Níl an eisiúint is déanaí sínithe. Is dócha gur stop an forbróir ag síniú eisiúintí, nó gur fhoilsigh duine éigin eile an eisiúint seo. Ná cuir muinín inti ach amháin má d’fhógair an forbróir í.</string>
@@ -388,6 +388,7 @@ Roghnaigh cá as a bhfaighfear an APK"</string>
     <string name="expert_mode_options_customized">Saincheaptha</string>
     <string name="expert_mode_patch_required_by_installer">Riachtanach don sprioc suiteála roghnaithe</string>
     <string name="expert_mode_patch_unavailable_for_installer">Níl ar fáil don sprioc suiteála a roghnaíodh</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Teastaíonn APK tógtha do %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Ilfhoinsí paiste roghnaithe</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Níl paistí ó fhoinsí éagsúla deartha chun oibriú le chéile; d’fhéadfadh coinbhleacht a bheith eatarthu nó d’fhéadfaidís an aip a bhriseadh.</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -405,6 +406,10 @@ Roghnaigh cá as a bhfaighfear an APK"</string>
 
 Chun na torthaí is fearr a fháil, molann an aip seo paiste a chur ar &lt;b&gt;APK iomlán&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Roghnaigh APK eile</string>
+    <string name="home_foreign_abi_warning_title">APK do ghléas eile</string>
+    <string name="home_foreign_abi_warning_message">"Níl cód dúchasach san APK seo ach le haghaidh &lt;b&gt;%1$s&lt;/b&gt;, rud nach féidir leis an ngléas seo (&lt;b&gt;%2$s&lt;/b&gt;) a rith.
+
+Ní shuiteálfar an aip phaisteáilte anseo. Roghnaigh APK a tógadh don gléas seo ina áit sin."</string>
     <string name="home_dialog_unsupported_version_experimental_label">Turgnamhach</string>
     <string name="home_dialog_unsupported_version_experimental_description">Tá tacaíocht thurgnamhach ag an leagan seo agus d\'fhéadfadh sé a bheith éagobhsaí nó neamhiomlán</string>
     <string name="morphe_experimental_app_version_dialog_title">Ar mhaith leat turgnamh a dhéanamh? 🧪</string>
@@ -1086,23 +1091,23 @@ drawable-xxxhdpi/morphe_notification_icon_custom.png (96x96 px)"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Lógó ceanntásc saincheaptha</string>
     <string name="settings_advanced_patch_options_custom_header_description">Athraíonn lógó an cheanntásca</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Fillteán le híomhánna le húsáid mar lógó ceanntásca saincheaptha.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Foldar le híomhánna le húsáid mar lógó ceannair pearsanaithe.
 
-Ní mór ceann amháin nó níos mó de na fillteáin seo a leanas a bheith sa fhillteán, ag brath ar DPI an fheiste:
+Caithfidh an foldar aon Focaldar nó níos mó as na foldair seo a pháirceáil, ag brath ar DPI an ghléas:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Ní mór na comhaid seo a leanas a bheith i ngach fillteán:
+Caithfidh gach ceannas na bhfoldar na comhaid seo go léir a chomhfháil:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Ní mór toisí na híomhá a bheith mar seo a leanas:
+Caithfidh thoisí an íomhánach a bheith mar seo:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Folaigh aicearra aip Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Baintear Shorts as roghchlár brúigh fhada an lainseálaí</string>
@@ -1130,6 +1135,9 @@ Ní mór toisí na híomhá a bheith mar seo a leanas:
     <string name="mount_version_mismatch_message">Ní hionann leagan stoic an aip (%2$s) agus an leagan paisteáilte den aip (%1$s). Suiteáil an leagan stoic comhoiriúnach, agus déan iarracht arís</string>
     <string name="mount_stock_restore_failed_message">Dhiúltaigh Android don APK bunaidh sábháilte. Suiteáil an leagan stoic comhoiriúnach, ansin déan iarracht an Suiteáil arís.</string>
     <string name="mount_stock_mismatch_message">Ní hé an bunleagan an aip atá suiteáilte. Roghnaigh an bun-APK nó athshuiteáil an leagan bunaidh, agus ansin déan iarracht \'Mount\' a dhéanamh arís.</string>
+    <string name="mount_downgrade_title">Leagan níos sine a shuiteáil?</string>
+    <string name="mount_downgrade_message">Tá %1$s %2$s suiteáilte. Má chuirtear an paiste seo i bhfeidhm, suiteálfar an leagan níos sine, %3$s, ina áit, agus coimeádfar sonraí an aip</string>
+    <string name="mount_downgrade_notice">D’fhéadfadh sé nach n-osclóidh sonraí a sábháladh leis an leagan níos nuaí sa leagan níos sine; sa chás sin, d’fhéadfadh an aip tuairteáil nuair a osclaítear í, go dtí go scriostar na sonraí sin</string>
     <string name="installer_status_shizuku_unsupported">Ní thacaítear leis an leagan Shizuku atá suiteáilte</string>
     <string name="installer_action_open_shizuku">Oscail Shizuku</string>
     <string name="installer_hint_generic">Theip ar an suiteáil. Bain triail eile as nó aistrigh go suiteálaí eile</string>

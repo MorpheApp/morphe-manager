@@ -387,6 +387,7 @@
     <string name="expert_mode_options_customized">Ылайыкташтырылган</string>
     <string name="expert_mode_patch_required_by_installer">Тандалган орнотуу максаты үчүн талап кылынат</string>
     <string name="expert_mode_patch_unavailable_for_installer">Тандалган орнотуу максаты үчүн жеткиликтүү эмес</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">%s үчүн APK түзүү керек</string>
     <string name="expert_mode_multiple_sources_warning_title">Бир нече патч булактары тандалды</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Ар кандай булактардан алынган патчтар бирге иштөө үчүн жасалган эмес жана алар карама-каршылыкка алып келиши же тиркемени бузушу мүмкүн</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -404,6 +405,10 @@
 
 Эң жакшы жыйынтык үчүн, бул колдонмо &lt;b&gt;толук APK&lt;/b&gt; файлын патчтоону сунуштайт"</string>
     <string name="home_split_apk_warning_pick_another">Башка APK тандаңыз</string>
+    <string name="home_foreign_abi_warning_title">Башка түзүлүш үчүн APK</string>
+    <string name="home_foreign_abi_warning_message">"Бул APK-да &lt;b&gt;%1$s&lt;/b&gt; үчүн гана жергиликтүү код бар, аны бул түзүлүш (&lt;b&gt;%2$s&lt;/b&gt;) иштете албайт.
+
+Патчтелген колдонмо бул жерге орнотулбайт. Анын ордуна ушул түзүлүш үчүн түзүлгөн APK-ны тандаңыз"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Эксперименталык</string>
     <string name="home_dialog_unsupported_version_experimental_description">Бул версия эксперименттик колдоого ээ жана туруксуз же толук эмес болушу мүмкүн</string>
     <string name="morphe_experimental_app_version_dialog_title">Эксперимент жасап көргүңүз келеби? 🧪</string>
@@ -1087,9 +1092,9 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Ыңгайлаштырылган башкы логотип</string>
     <string name="settings_advanced_patch_options_custom_header_description">Жогору жактагы логотипти өзгөртөт</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Жакшыртылган башкы логотип катары колдонулуучу сүрөттөр салынган папка.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Жашыруу логотип катары колдонулуучу сүрөттөр салынган папка.
 
-Түзүлүштүн DPI көрсөткүчүнө жараша, папка төмөнкү папкалардын бирин же бир нечесин камтышы керек:
+Түзмөктүн DPI көрсөткүчүнө жараша, папка төмөнкү папкалардын бирин же бир нечесин камтышы керек:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
@@ -1103,7 +1108,7 @@ morphe_header_custom_dark.png
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Shorts тиркемесинин кыска жолду жашыруу</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Лоунчердин узак басуу менюсунан Shorts бөлүмүн алып салат</string>
@@ -1131,6 +1136,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">Стоктун тиркеме версиясы (%2$s) патчталган тиркеме версиясына (%1$s) дал келбейт. Тиешелүү сток версиясын mount кылып, андан кийин кайра аракет кылыңыз</string>
     <string name="mount_stock_restore_failed_message">Android сакталган түпкүл APK-ны четке какты. Тиешелүү сток версиясын орнотуп, андан кийин кайра Mount кылууга аракет кылыңыз</string>
     <string name="mount_stock_mismatch_message">Орунноштурулган колдонмо түп нусқа эмес. Түп APK файлды тандаңыз же стандарттык версияны кайра орнотуңуз, андан кийин Mount кылууну кайра аракет кылыңыз</string>
+    <string name="mount_downgrade_title">Эски версиясын орнотойбу?</string>
+    <string name="mount_downgrade_message">%1$s %2$s орнотулган. Бул патчты орнотуу эски версияны %3$s анын үстүнө орнотот жана тиркеменин маалыматтарын сактайт</string>
+    <string name="mount_downgrade_notice">Жаңы версия тарабынан сакталган маалыматтар эски версияда ачылбашы мүмкүн, ошондой эле маалыматтар тазаланганга чейин тиркеме иштей электе эле жабылып калышы мүмкүн</string>
     <string name="installer_status_shizuku_unsupported">Орнотулган Shizuku версиясы колдоого алынбайт</string>
     <string name="installer_action_open_shizuku">Shizuku\'ну ачуу</string>
     <string name="installer_hint_generic">Орнотуу бузулду. Кайра аракет кылыңыз же башка орнотуучуну тандаңыз</string>

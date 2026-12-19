@@ -20,7 +20,7 @@
     <string name="home_more_apps_hide_title">Itago ang card na ito?</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Appearance > Home screen", built from the names on those screens. -->
     <string name="home_more_apps_hide_message">Maaari mo itong ibalik anumang oras sa %1$s</string>
-    <string name="home_app_hide_message">Itatago ang aplikasyong ito mula sa home screen. Maaari mo itong buksan muli gamit ang button sa ibaba ng listahan</string>
+    <string name="home_app_hide_message">Itatago ang aplikasyong ito mula sa home screen. Maaari mo itong i-restore gamit ang button sa ibaba ng listahan</string>
     <string name="home_app_will_be_hidden">Itatago ang aplikasyong ito</string>
     <string name="home_app_hidden_named">%s nakatago</string>
     <string name="home_app_shown_named">%s ipinapakita</string>
@@ -68,6 +68,7 @@
     <string name="home_update_success">Nakumpleto ang mga mapagkukunan ng update</string>
     <string name="home_update_success_subtitle">Napapanahon ang iyong mga mapagkukunan</string>
     <string name="home_sources_are_loading">Naglo-load ang iyong mga mapagkukunan, mangyaring maghintay…</string>
+    <string name="home_sources_no_patches">Wala sa mga nakaenable na sources ang mayroong patches</string>
     <string name="home_search_apps">Maghanap ng mga app</string>
     <string name="list_options_title">I-uri at i-filter</string>
     <string name="list_options_state_description">Na-sort ayon kay %1$s, na-filter ayon kay %2$s</string>
@@ -387,6 +388,7 @@ Pumili kung saan kukunin ang APK nito"</string>
     <string name="expert_mode_options_customized">Naka-customize</string>
     <string name="expert_mode_patch_required_by_installer">Kinakailangan para sa napiling target ng pag-install</string>
     <string name="expert_mode_patch_unavailable_for_installer">Hindi magagamit para sa napiling target ng pag-install</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Kailangan ng APK na ginawa para sa %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Maramihang mga mapagkukunang patch ang napili</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Ang mga patch mula sa iba\'t ibang source ay hindi ginawa para gumana nang magkasama at maaaring magkaroon ng conflict o makasira sa app</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -404,6 +406,10 @@ Pumili kung saan kukunin ang APK nito"</string>
 
 Para sa pinakamahusay na resulta, nirerekomenda ng app na ito na i-patch ang isang &lt;b&gt;buong APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Pumili ng ibang APK</string>
+    <string name="home_foreign_abi_warning_title">APK para sa ibang device</string>
+    <string name="home_foreign_abi_warning_message">"Ang APK na ito ay may native code lamang para sa &lt;b&gt;%1$s&lt;/b&gt;, na hindi kayang patakbuhin ng device na ito (&lt;b&gt;%2$s&lt;/b&gt;).
+
+Hindi mai-i-install dito ang patched app. Pumili na lang ng APK na ginawa para sa device na ito"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Pang-eksperimentong</string>
     <string name="home_dialog_unsupported_version_experimental_description">Ang bersyong ito ay may pang-eksperimentong suporta at maaaring hindi matatag o hindi kumpleto</string>
     <string name="morphe_experimental_app_version_dialog_title">Gusto mo bang mag-eksperimento? 🧪</string>
@@ -1087,23 +1093,23 @@ Opsyonal, ang path ay naglalaman ng isang notification icon sa isa sa mga sumusu
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Pasadyang tatak ng header</string>
     <string name="settings_advanced_patch_options_custom_header_description">Binabago ang tatak ng header</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Folder na may mga larawan na gagamitin bilang pasadyang tatak ng header.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Folder na may mga imahe na gagamitin bilang custom header logo.
 
-Kailangan ng isa o higit pang mga sumusunod na folder ang folder na ito, depende sa DPI ng device:
+Ang folder ay dapat maglaman ng isa o higit pa sa mga sumusunod na folder, depende sa DPI ng device:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Dapat naglalaman ng bawat folder ang lahat ng sumusunod na mga file:
+Ang bawat folder ay dapat maglaman ng lahat ng mga sumusunod na file:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Dapat ang mga sumusunod na sukat ng larawan ay:
+Ang mga dimensyon ng imahe ay dapat na gaya ng mga sumusunod:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Itago ang Shorts app shortcut</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Inaalis ang Shorts mula sa launcher long-press menu</string>
@@ -1131,6 +1137,9 @@ Dapat ang mga sumusunod na sukat ng larawan ay:
     <string name="mount_version_mismatch_message">Hindi tumutugma sa na-patch na bersyon ng aplikasyon (%1$s) ang stock na bersyon ng aplikasyon (%2$s). I-mount ang tumutugmang stock na bersyon, at subukan muli</string>
     <string name="mount_stock_restore_failed_message">Tinanggihan ng Android ang na-save na orihinal na APK. I-install ang katumbas na stock na bersyon, pagkatapos ay subukang Mount muli.</string>
     <string name="mount_stock_mismatch_message">Ang nakainstall na app ay hindi ang original. Piliin ang original na APK o i-reinstall ang stock version, pagkatapos ay subukang i-Mount muli</string>
+    <string name="mount_downgrade_title">Mag-i-install ng mas lumang bersyon?</string>
+    <string name="mount_downgrade_message">Naka-install ang %1$s %2$s. Ang pag-mount ng patch na ito ay mag-i-install ng mas lumang bersyon %3$s sa ibabaw nito at pananatilihin ang data ng app</string>
+    <string name="mount_downgrade_notice">Ang data na na-save ng mas bagong bersyon ay maaaring hindi bumukas sa mas lumang bersyon, at maaaring mag-crash ang app sa pagsisimula hanggang sa malinis ang data nito</string>
     <string name="installer_status_shizuku_unsupported">Hindi suportado ang naka-install na bersyon ng Shizuku</string>
     <string name="installer_action_open_shizuku">Buksan ang Shizuku</string>
     <string name="installer_hint_generic">Nabigo ang pag-install. Subukan muli o lumipat sa ibang installer</string>

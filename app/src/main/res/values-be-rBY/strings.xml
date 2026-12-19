@@ -388,6 +388,7 @@
     <string name="expert_mode_options_customized">Карыстальніцкае</string>
     <string name="expert_mode_patch_required_by_installer">Патрабуецца для выбранай мэты ўсталёўкі</string>
     <string name="expert_mode_patch_unavailable_for_installer">Не даступна для выбранай мэты ўсталёўкі</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Патрабуецца APK, створаны для %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Выбрана некалькі крыніц патчаў</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Патчы з розных крыніц не прызначаны для сумеснай працы і могуць канфліктаваць або прывесці да збою праграмы</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -405,6 +406,10 @@
 
 Для лепшых вынікаў гэтая праграма рэкамендуе патчыць &lt;b&gt;поўны APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Выберыце іншы APK</string>
+    <string name="home_foreign_abi_warning_title">APK для іншай прылады</string>
+    <string name="home_foreign_abi_warning_message">"Гэты APK змяшчае толькі ўродны код для &lt;b&gt;%1$s&lt;/b&gt;, які гэтая прылада (&lt;b&gt;%2$s&lt;/b&gt;) не можа запусціць.
+
+Патэчаная праграма не будзе ўсталявана тут. Замест гэтага выберыце APK, створаны для гэтай прылады"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Эксперыментальны</string>
     <string name="home_dialog_unsupported_version_experimental_description">Гэтая версія мае эксперыментальную падтрымку і можа быць нестабільнай або няпоўнай</string>
     <string name="morphe_experimental_app_version_dialog_title">Хочаце папрабуваць? 🧪</string>
@@ -1088,9 +1093,9 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Уласны лагатып загалоўка</string>
     <string name="settings_advanced_patch_options_custom_header_description">Змяняе лагатып у загалоўку</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Папка з выявамі, якія будуць выкарыстаны як уласны лагатып загалоўка.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Папка з выявамі, якія будуць выкарыстоўвацца як кастомны лагатып загалоўка.
 
-Папка павінна ўтрымліваць адну або некалькі з наступных папак, залежна ад DPI прылады:
+Папка павінна ўтрымліваць адну або некалькі з наступных папак, у залежнасці ад DPI прылады:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
@@ -1100,11 +1105,11 @@ morphe_adaptive_monochrome_custom.xml
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Памеры выяў павінны быць наступнымі:
+Памеры выяваў павінны быць наступнымі:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Схаваць ярлык праграмы Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Выдаляе Shorts з меню доўгага націску ланчэра</string>
@@ -1132,6 +1137,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">Версія стандартнай праграмы (%2$s) не супадае з версіяй патчанай праграмы (%1$s). Мантуйце адпаведную стандартную версію, а затым паспрабуйце зноў</string>
     <string name="mount_stock_restore_failed_message">Android адхіліў захаваны арыгінальны APK. Усталюйце адпаведную стандартную версію, а затым паспрабуйце мантаваць зноў</string>
     <string name="mount_stock_mismatch_message">Усталяванае праграма не з\'яўляецца арыгінальнай. Выберыце арыгінальны APK або пераўсталюйце штатную версію, а затым паспрабуйце Mount зноў</string>
+    <string name="mount_downgrade_title">Усталяваць старую версію?</string>
+    <string name="mount_downgrade_message">%1$s %2$s усталяваны. Мантаж гэтага патча усталюе старэйшую версію %3$s поверх яго і захавае даныя праграмы</string>
+    <string name="mount_downgrade_notice">Даныя, захаваныя больш новай версіяй, могуць не адкрыцца ў старэйшай, і праграма можа зачыніцца пры запуску, пакуль яе даныя не будуць ачыщены</string>
     <string name="installer_status_shizuku_unsupported">Усталяваная версія Shizuku не падтрымліваецца</string>
     <string name="installer_action_open_shizuku">Адкрыць Shizuku</string>
     <string name="installer_hint_generic">Усталёўка скончылася няўдачай. Паспрабуйце зноў або пераключыцеся на іншы інсталятар</string>

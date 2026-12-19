@@ -387,6 +387,7 @@
     <string name="expert_mode_options_customized">Προσαρμοσμένο</string>
     <string name="expert_mode_patch_required_by_installer">Απαιτείται για τον επιλεγμένο προορισμό εγκατάστασης</string>
     <string name="expert_mode_patch_unavailable_for_installer">Δεν διατίθεται για τον επιλεγμένο προορισμό εγκατάστασης</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Απαιτείται η δημιουργία APK για %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Επιλέχθηκαν πολλαπλές πηγές τροποποιήσεων</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Οι τροποποιήσεις από διαφορετικές πηγές δεν είναι σχεδιασμένα να συνεργάζονται μεταξύ τους και ενδέχεται να παρουσιάσουν διενέξεις ή να προκαλέσουν δυσλειτουργία στην εφαρμογή</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -404,6 +405,10 @@
 
 Για καλύτερα αποτελέσματα, αυτή η εφαρμογή συνιστά την τροποποίηση ενός &lt;b&gt;πλήρους APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Επιλέξτε ένα άλλο APK</string>
+    <string name="home_foreign_abi_warning_title">APK για άλλη συσκευή</string>
+    <string name="home_foreign_abi_warning_message">"Αυτό το APK διαθέτει αυτό codice μόνο για &lt;b&gt;%1$s&lt;/b&gt;, το οποίο αυτή η συσκευή (&lt;b&gt;%2$s&lt;/b&gt;) δεν μπορεί να εκτελέσει.
+
+Η τροποποιημένη εφαρμογή δεν θα εγκατασταθεί εδώ. Επιλέξτε αντί για αυτό ένα APK που έχει δημιουργηθεί για αυτή τη συσκευή"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Πειραματική </string>
     <string name="home_dialog_unsupported_version_experimental_description">Αυτή η έκδοση έχει πειραματική υποστήριξη και μπορεί να είναι ασταθής ή ελλιπής</string>
     <string name="morphe_experimental_app_version_dialog_title">Θέλετε να πειραματιστείτε; 🧪</string>
@@ -1087,7 +1092,7 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Προσαρμοσμένο λογότυπο επικεφαλίδας</string>
     <string name="settings_advanced_patch_options_custom_header_description">Αλλαγή λογότυπου επικεφαλίδας</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Φάκελος με εικόνες για χρήση ως προσαρμοσμένο λογότυπο επικεφαλίδας.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Φάκελος με εικόνες για χρήση ως προσαρμοσμένο λογότυπο κεφαλίδας.
 
 Ο φάκελος πρέπει να περιέχει έναν ή περισσότερους από τους ακόλουθους φακέλους, ανάλογα με το DPI της συσκευής:
 - drawable-hdpi
@@ -1095,15 +1100,15 @@ morphe_adaptive_monochrome_custom.xml
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Κάθε ένας από τους φακέλους πρέπει να περιέχει όλα τα ακόλουθα αρχεία:
+Κάθε φάκελος πρέπει να περιέχει όλα τα ακόλουθα αρχεία:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Οι διαστάσεις της εικόνας πρέπει να είναι οι εξής:
+Οι διαστάσεις των εικόνων πρέπει να είναι οι εξής:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Απόκρυψη συντόμευσης Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Αφαίρει τα Shorts από το μενού παρατεταμένου πατήματος</string>
@@ -1131,6 +1136,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">Η έκδοση της αρχικής ανεπεξέργαστης εφαρμογής (%2$s) δεν ταιριάζει με την έκδοση της τροποποιημένης εφαρμογής (%1$s). Προσαρτήστε την αρχική ανεπεξέργαστη έκδοση της εφαρμογής, και μετά προσπαθήστε ξανά.</string>
     <string name="mount_stock_restore_failed_message">Το Android απέρριψε το αρχικό APK που αποθηκεύτηκε. Εγκαταστήστε την αντίστοιχη αρχική έκδοση, στη συνέχεια δοκιμάστε να προσαρτήσετε ξανά</string>
     <string name="mount_stock_mismatch_message">Η εγκατεστημένη εφαρμογή δεν είναι η αρχική. Επιλέξτε το αρχικό APK ή επανεγκαταστήστε την έκδοση εργοστασίου και στη συνέχεια δοκιμάστε ξανά το Mount</string>
+    <string name="mount_downgrade_title">Εγκατάσταση παλαιότερης έκδοσης;</string>
+    <string name="mount_downgrade_message">Το %1$s %2$s είναι εγκατεστημένο. Η τοποθέτηση αυτού του διορθωτικού εγκαθιστά την παλαιότερη έκδοση %3$s πάνω από αυτό και διατηρεί τα δεδομένα της εφαρμογής</string>
+    <string name="mount_downgrade_notice">Τα δεδομένα που αποθηκεύτηκαν από την νεότερη έκδοση ενδέχεται να μην ανοίγουν στην παλαιότερη, και η εφαρμογή μπορεί στη συνέχεια να κατάρρει κατά την εκκίνηση μέχρι να καθαριστούν τα δεδομένα της</string>
     <string name="installer_status_shizuku_unsupported">Η εγκατεστημένη έκδοση του Shizuku δεν υποστηρίζεται.</string>
     <string name="installer_action_open_shizuku">Άνοιγμα Shizuku</string>
     <string name="installer_hint_generic">Η εγκατάσταση απέτυχε. Προσπαθήστε ξανά ή χρησιμοποιήστε διαφορετικό εγκαταστάτη.</string>

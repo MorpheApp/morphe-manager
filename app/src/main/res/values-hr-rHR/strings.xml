@@ -390,6 +390,7 @@ Odaberite odakle ćete preuzeti APK datoteku"</string>
     <string name="expert_mode_options_customized">Prilagođeno</string>
     <string name="expert_mode_patch_required_by_installer">Obavezno za odabrani cilj instalacije</string>
     <string name="expert_mode_patch_unavailable_for_installer">Nije dostupno za odabranu ciljnu instalaciju</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Potreban je APK izgrađen za %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Odabrano više izvora patcheva</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Patchevi iz različitih izvora nisu osmišljeni za zajedničko funkcioniranje te mogu doći u sukob ili uzrokovati pogrešku aplikacije</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -407,6 +408,10 @@ Odaberite odakle ćete preuzeti APK datoteku"</string>
 
 Za najbolje rezultate,  patchanje ove aplikacija preporučuje &lt;b&gt;cijeli APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Odaberite drugu aplikaciju</string>
+    <string name="home_foreign_abi_warning_title">APK za drugi uređaj</string>
+    <string name="home_foreign_abi_warning_message">"Ovaj APK sadrži samo izvorni kod za &lt;b&gt;%1$s&lt;/b&gt;, koji ovaj uređaj (&lt;b&gt;%2$s&lt;/b&gt;) ne može pokrenuti.
+
+Zakrpljena aplikacija se ovdje neće instalirati. Umjesto toga odaberite APK izgrađen za ovaj uređaj"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperimentalno</string>
     <string name="home_dialog_unsupported_version_experimental_description">Ova verzija ima eksperimentalnu podršku i možda je nestabilna ili nepotpuna</string>
     <string name="morphe_experimental_app_version_dialog_title">Želite li eksperimentirati? 🧪</string>
@@ -1090,23 +1095,23 @@ drawable-xxxhdpi/morphe_notification_icon_custom.png (96x96 px)"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Prilagođeni logo zaglavlja </string>
     <string name="settings_advanced_patch_options_custom_header_description">Promijeni logo zaglavlja</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Mapa sa slikama za korištenje prilagođenog loga zaglavlja.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Mapa s slikama koje će se koristiti kao prilagođeni logotip zaglavlja.
 
-Mapa mora sadržavati jednu ili više sljedećih mapa, ovisno o DPI-u uređaja:
+Mapa mora sadržavati jednu ili više sljedećih mapa, ovisno o DPI-ju uređaja:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Svaka od mapa mora sadržavati sljedeće datoteke:
+Svaka od mapa mora sadržavati sve sljedeće datoteke:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Dimenzije slike moraju biti sljedeće:
+Dimenzije slika moraju biti sljedeće:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Sakrij prečac Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Ukloni Shorts iz izbornika pokretača dužim pritiskom</string>
@@ -1134,6 +1139,9 @@ Dimenzije slike moraju biti sljedeće:
     <string name="mount_version_mismatch_message">Standardna verzija aplikacije (%2$s) ne odgovara patchanoj verziji aplikacije (%1$s). Montirajte odgovarajuću standardnu ​​verziju, a zatim pokušajte ponovno.</string>
     <string name="mount_stock_restore_failed_message">Android je odbacio spremljeni originalni APK. Instalirajte odgovarajuću standardnu ​​verziju, a zatim pokušajte ponovno s montiranjem.</string>
     <string name="mount_stock_mismatch_message">Instalirana aplikacija nije originalna. Odaberite originalni APK ili ponovno instalirajte tvorničku verziju, a zatim ponovite Mount</string>
+    <string name="mount_downgrade_title">Instalirati stariju verziju?</string>
+    <string name="mount_downgrade_message">%1$s %2$s je instaliran. Montiranje ovog zakrpa instalira stariju verziju %3$s preko nje i zadržava podatke aplikacije</string>
+    <string name="mount_downgrade_notice">Podaci spremljeni novijom verzijom možda se neće otvoriti u starijoj, te aplikacija tada može zakazati pri pokretanju sve dok se njeni podaci ne očiste</string>
     <string name="installer_status_shizuku_unsupported">Instalirana verzija Shizuku nije podržana</string>
     <string name="installer_action_open_shizuku">Otvorite Shizuku</string>
     <string name="installer_hint_generic">Instalacija nije uspjela. Pokušajte ponovno ili promjenite instalacijski program.</string>

@@ -214,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">Zablokowane</string>
     <string name="sources_management_metadata_unavailable">Brak metadanych</string>
     <string name="sources_management_bundle_missing_badge">Nie pobrano</string>
-    <string name="sources_management_metadata_unavailable_hint">Nie udało się sprawdzić najnowszej wersji. Patchowanie za pomocą zainstalowanego pakietu nadal działa, a kolejna próba sprawdzania aktualizacji zostanie podjęta później</string>
+    <string name="sources_management_metadata_unavailable_hint">Nie udało się sprawdzić najnowszego wydania. Modyfikowanie przy użyciu zainstalowanego pakietu nadal działa, a kolejne sprawdzenie aktualizacji spróbuje ponownie</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Nie udało się pobrać pakietu modyfikacji. Adres źródła może być nieprawidłowy lub plik nie istnieje</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Nie udało się pobrać pakietu modyfikacji. Adres źródła może być nieprawidłowy lub plik nie istnieje. Dotknij, aby go zmienić</string>
     <string name="sources_management_outdated_manager_badge">Zaktualizuj Morphe</string>
@@ -225,8 +225,8 @@
     <string name="sources_management_signed_by">Podpisano przez</string>
     <string name="sources_management_signing_key_changed_badge">Zmieniono klucz</string>
     <string name="sources_management_signing_key_changed_hint">Najnowsze wydanie nie zostało podpisane kluczem używanym wcześniej przez to źródło, dlatego nie zostało zainstalowane. Dotknij, aby je przejrzeć</string>
-    <string name="sources_management_release_incomplete_badge">Uszkodzona wersja</string>
-    <string name="sources_management_release_incomplete_hint">Najnowsza wersja nie zawiera patchy, które Morphe może załadować, dlatego nie została zainstalowana. Jej autor musi opublikować poprawioną wersję</string>
+    <string name="sources_management_release_incomplete_badge">Uszkodzone wydanie</string>
+    <string name="sources_management_release_incomplete_hint">Najnowsze wydanie nie zawiera modyfikacji, które Morphe może wczytać, dlatego nie zostało zainstalowane. Jego autor musi opublikować poprawioną wersję</string>
     <string name="sources_management_source_enabled">Źródło włączone</string>
     <string name="sources_management_source_disabled">Źródło wyłączone</string>
     <string name="sources_management_source_updating">Aktualizowanie źródła</string>
@@ -266,8 +266,8 @@
     <string name="sources_local_network_denied">Nie można zaktualizować źródeł w sieci lokalnej bez uprawnienia \"Urządzenia w pobliżu\"</string>
     <string name="sources_signing_key_changed_named">Nie zaktualizowano źródła \"%s\", ponieważ jego najnowsze wydanie nie zostało podpisane używanym wcześniej kluczem</string>
     <string name="sources_signing_key_changed_local">Plik nie jest podpisany kluczem używanym wcześniej przez to źródło. Aby mu zaufać, usuń to źródło i dodaj plik ponownie</string>
-    <string name="sources_release_incomplete_named">\"%s\" nie zostało zaktualizowane, ponieważ jego najnowsza wersja nie zawiera patchy, które Morphe może załadować</string>
-    <string name="sources_release_incomplete_local">Plik nie zawiera patchy, które Morphe może załadować. Prawdopodobnie został zbudowany bez wsparcia dla Androida</string>
+    <string name="sources_release_incomplete_named">Nie zaktualizowano \"%s\", ponieważ jego najnowsze wydanie nie zawiera modyfikacji, które Morphe może wczytać</string>
+    <string name="sources_release_incomplete_local">Plik nie zawiera modyfikacji, które Morphe może wczytać. Prawdopodobnie został skompilowany bez obsługi systemu Android</string>
     <string name="sources_signing_key_trust_title">Zaufać nowemu kluczowi?</string>
     <string name="sources_signing_key_trust_message">Najnowsze wydanie jest podpisane innym kluczem. Programista zmienił swój klucz lub wydanie opublikował ktoś inny. Zaufaj mu tylko wtedy, gdy programista poinformował o nowym kluczu</string>
     <string name="sources_signing_key_trust_message_unsigned">Najnowsze wydanie nie jest podpisane. Programista przestał podpisywać wydania lub opublikował je ktoś inny. Zaufaj mu tylko wtedy, gdy programista o tym poinformował</string>
@@ -389,6 +389,7 @@
     <string name="expert_mode_options_customized">Dostosowane</string>
     <string name="expert_mode_patch_required_by_installer">Wymagane dla wybranego celu instalacji</string>
     <string name="expert_mode_patch_unavailable_for_installer">Niedostępne dla wybranego celu instalacji</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Wymaga pliku APK zbudowanego dla architektury %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Wybrano wiele źródeł modyfikacji</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Modyfikacje z różnych źródeł nie są przystosowane do wspólnego działania i mogą powodować konflikty lub zepsuć aplikację</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -406,6 +407,10 @@
 
 Aby uzyskać najlepszy efekt, zalecamy zmodyfikowanie &lt;b&gt;pełnego pliku APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Wybierz inny plik APK</string>
+    <string name="home_foreign_abi_warning_title">Plik APK dla innego urządzenia</string>
+    <string name="home_foreign_abi_warning_message">"Ten plik APK zawiera kod natywny tylko dla &lt;b&gt;%1$s&lt;/b&gt;, którego to urządzenie (&lt;b&gt;%2$s&lt;/b&gt;) nie może uruchomić.
+
+Zmodyfikowana aplikacja nie zainstaluje się tutaj. Wybierz zamiast tego plik APK zbudowany dla tego urządzenia"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperymentalna</string>
     <string name="home_dialog_unsupported_version_experimental_description">Ta wersja ma wsparcie eksperymentalne i może działać niestabilnie lub być niekompletna</string>
     <string name="morphe_experimental_app_version_dialog_title">Chcesz poeksperymentować? 🧪</string>
@@ -1105,7 +1110,7 @@ Wymagane są następujące wymiary obrazów:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Ukryj skrót Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Usuwa Shorts z menu przytrzymania w launcherze</string>
@@ -1133,6 +1138,9 @@ Wymagane są następujące wymiary obrazów:
     <string name="mount_version_mismatch_message">Wersja oryginalnej aplikacji (%2$s) nie jest zgodna z wersją zmodyfikowanej aplikacji (%1$s). Zamontuj zgodną wersję oryginalną, a następnie spróbuj ponownie</string>
     <string name="mount_stock_restore_failed_message">Android odrzucił zapisany, oryginalny plik APK. Zainstaluj odpowiednią, oryginalną wersję, a następnie spróbuj zamontować ponownie</string>
     <string name="mount_stock_mismatch_message">Zainstalowana aplikacja nie jest oryginalna. Wybierz oryginalny plik APK lub zainstaluj ponownie wersję fabryczną, a następnie spróbuj ponownie użyć opcji \"Zamontuj\"</string>
+    <string name="mount_downgrade_title">Zainstalować starszą wersję?</string>
+    <string name="mount_downgrade_message">Zainstalowano %1$s %2$s. Zamontowanie tej modyfikacji nadpisze ją starszą wersją %3$s z zachowaniem danych aplikacji</string>
+    <string name="mount_downgrade_notice">Dane zapisane przez nowszą wersję mogą nie otwierać się w starszej, przez co aplikacja może ulegać awarii przy uruchomieniu do czasu wyczyszczenia jej danych</string>
     <string name="installer_status_shizuku_unsupported">Zainstalowana wersja Shizuku nie jest obsługiwana</string>
     <string name="installer_action_open_shizuku">Otwórz Shizuku</string>
     <string name="installer_hint_generic">Instalacja nie powiodła się. Spróbuj ponownie lub wybierz inny instalator</string>

@@ -387,6 +387,7 @@ Tria d'on vols obtenir l'APK"</string>
     <string name="expert_mode_options_customized">Personalitzat</string>
     <string name="expert_mode_patch_required_by_installer">Requisit per al destí d\'instal·lació seleccionat</string>
     <string name="expert_mode_patch_unavailable_for_installer">No disponible per al destí d\'instal·lació seleccionat</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Necessita un APK construit per a %s</string>
     <string name="expert_mode_multiple_sources_warning_title">S\'han seleccionat diverses fonts de pegats</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Els patxes de diferents fonts no estan fets per funcionar junts i poden entrar en conflicte o fer que l\'aplicació deixi de funcionar</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -404,6 +405,10 @@ Tria d'on vols obtenir l'APK"</string>
 
 Per obtenir els millors resultats, aquesta aplicació recomana patxar un &lt;b&gt;APK complet&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Trieu un altre APK</string>
+    <string name="home_foreign_abi_warning_title">APK per a un altre dispositiu</string>
+    <string name="home_foreign_abi_warning_message">"Aquest APK només té codi natiu per a &lt;b&gt;%1$s&lt;/b&gt;, que aquest dispositiu (&lt;b&gt;%2$s&lt;/b&gt;) no pot executar.
+
+L'aplicació amb el petxe no s'instal·larà aquí. Tria un APK construit per a aquest dispositiu en el seu lloc"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Experimental</string>
     <string name="home_dialog_unsupported_version_experimental_description">Aquesta versió té suport experimental i pot ser inestable o incompleta</string>
     <string name="morphe_experimental_app_version_dialog_title">Vols experimentar? 🧪</string>
@@ -1089,7 +1094,7 @@ Opcionalment, la ruta conté una icona de notificació en un dels formats següe
     <string name="settings_advanced_patch_options_custom_header_description">Canvia el logotip de la capçalera</string>
     <string name="settings_advanced_patch_options_custom_header_instruction">"Carpeta amb imatges per utilitzar com a logotip de capçalera personalitzat.
 
-La carpeta ha de contenir una o més de les carpetes següents, depenent del DPI del dispositiu:
+La carpeta ha de contenir una o més de les following carpetes, depenent del DPI del dispositiu:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
@@ -1103,7 +1108,7 @@ Les dimensions de la imatge han de ser les següents:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Ocultar l\'accés directe a l\'aplicació Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Elimina els Shorts del menú de pressió llarga del llançador</string>
@@ -1131,6 +1136,9 @@ Les dimensions de la imatge han de ser les següents:
     <string name="mount_version_mismatch_message">La versió de l\'aplicació original (%2$s) no coincideix amb la versió de l\'aplicació modificada (%1$s). Munta la versió original corresponent i torna-ho a intentar</string>
     <string name="mount_stock_restore_failed_message">Android ha rebutjat l\'APK original desat. Instal·la la versió stock corresponent i torna a provar el muntatge</string>
     <string name="mount_stock_mismatch_message">L\'aplicació instal·lada no és l\'original. Tria l\'APK original o reinstal·la la versió de stock i torna a intentar el Muntatge</string>
+    <string name="mount_downgrade_title">Instal·lar una versió anterior?</string>
+    <string name="mount_downgrade_message">%1$s %2$s està instal·lat. Muntar aquest pegat instal·la la versió anterior %3$s per sobre i manté les dades de l\'app</string>
+    <string name="mount_downgrade_notice">Les dades guardades per la versió més recent potser no s\'obririn a la versió anterior, i l\'app pot bloquejar-se en l\'inici fins que es netejin les dades</string>
     <string name="installer_status_shizuku_unsupported">La versió de Shizuku instal·lada no és compatible</string>
     <string name="installer_action_open_shizuku">Obre Shizuku</string>
     <string name="installer_hint_generic">La instal·lació ha fallat. Torna-ho a intentar o canvia a un instal·lador diferent</string>

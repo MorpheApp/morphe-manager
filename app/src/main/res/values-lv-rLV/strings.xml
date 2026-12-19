@@ -387,6 +387,7 @@ Izvēlieties, no kurienes ņemt tās APK"</string>
     <string name="expert_mode_options_customized">Pielāgots</string>
     <string name="expert_mode_patch_required_by_installer">Nepieciešams izvēlētajam instalācijas mērķim</string>
     <string name="expert_mode_patch_unavailable_for_installer">Nav pieejams izvēlētajam instalācijas mērķim</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Nepieciešams izveidot APK failu %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Atlasīti vairāki labojumu avoti</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Lapiņi no dažādiem avotiem nav paredzēti kopīgai darbībai un var radīt konfliktu vai sabojāt lietotni</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -404,6 +405,10 @@ Izvēlieties, no kurienes ņemt tās APK"</string>
 
 Lai iegūtu labākos rezultātus, šī lietotne iesaka labot &lt;b&gt;pilnu APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Izvēlieties citu APK</string>
+    <string name="home_foreign_abi_warning_title">APK failu citai ierīcei</string>
+    <string name="home_foreign_abi_warning_message">"Šim APK failam ir tikai natīvais kods &lt;b&gt;%1$s&lt;/b&gt;, kuru šī ierīce (&lt;b&gt;%2$s&lt;/b&gt;) nevar palaist.
+
+Pārveidotā lietotne šeit netiks instalēta. Tā vietā izvēlieties APK failu, kas izveidots šai ierīcei"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperimentāls</string>
     <string name="home_dialog_unsupported_version_experimental_description">Šai versijai ir eksperimentāls atbalsts, un tā var būt nestabila vai nepilnīga</string>
     <string name="morphe_experimental_app_version_dialog_title">Vai vēlaties eksperimentēt? 🧪</string>
@@ -1087,15 +1092,15 @@ Papildinājumā ceļā var būt paziņojuma ikona vienā no šādiem formātiem:
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Pielāgots galvenes logotips</string>
     <string name="settings_advanced_patch_options_custom_header_description">Maina galvenes logo</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Mape ar attēliem, kurus izmantot kā pielāgotu galvenes logotipu.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Mapes ar attēliem, kurus izmantot kā pielāgotu galvene logotipu.
 
-Mapē jābūt vienai vai vairākām no šīm mapēm atkarībā no ierīces DPI:
+Mapē jābūt vienai vai vairākām no šādām mapēm, atkarībā no ierīces DPI:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Katrā no mapēm jābūt visiem šiem failiem:
+Kattrai no mapēm jābūt visiem šādiem failiem:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
@@ -1103,7 +1108,7 @@ Attēlu izmēriem jābūt šādiem:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Slēpt Shorts lietotnes īsceļu</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Noņem Shorts no palaidēja ilgas nospiešanas izvēlnes</string>
@@ -1131,6 +1136,9 @@ Attēlu izmēriem jābūt šādiem:
     <string name="mount_version_mismatch_message">Oriģinālās lietotnes versija (%2$s) nesakrīt ar patched lietotnes versiju (%1$s). Veiciet mount atbilstošajai oriģinālajai versijai un pēc tam mēģiniet vēlreiz</string>
     <string name="mount_stock_restore_failed_message">Android noraidīja saglabāto oriģinālo APK. Instalējiet atbilstošo stock versiju, pēc tam mēģiniet montēt vēlreiz</string>
     <string name="mount_stock_mismatch_message">Instalētā lietotne nav oriģinālā. Izvēlieties oriģinālo APK vai atkārtoti instalējiet rūpnīcas versiju, pēc tam mēģiniet veikt Mount vēlreiz</string>
+    <string name="mount_downgrade_title">Instalēt vecāku versiju?</string>
+    <string name="mount_downgrade_message">%1$s %2$s ir instalēts. Šīs lapas montēšana instalē vecāku versiju %3$s tās vietā un saglabā lietotnes datus</string>
+    <string name="mount_downgrade_notice">Jaunākās versijas saglabātie dati var nebūt atverami vecākajā, un lietotne var izslēgties startēšanas laikā, līdz tās dati tiks dzēsti</string>
     <string name="installer_status_shizuku_unsupported">Instalētā Shizuku versija netiek atbalstīta</string>
     <string name="installer_action_open_shizuku">Atvērt Shizuku</string>
     <string name="installer_hint_generic">Instalēšana neizdevās. Mēģiniet vēlreiz vai pārslēdzieties uz citu instalatoru</string>

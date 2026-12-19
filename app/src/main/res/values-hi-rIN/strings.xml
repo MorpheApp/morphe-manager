@@ -387,6 +387,7 @@
     <string name="expert_mode_options_customized">अनुकूलित</string>
     <string name="expert_mode_patch_required_by_installer">चयनित इंस्टॉलेशन लक्ष्य के लिए आवश्यक</string>
     <string name="expert_mode_patch_unavailable_for_installer">चयनित इंस्टॉलेशन लक्ष्य के लिए उपलब्ध नहीं है</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">%s के लिए एक APK बिल्ट करने की आवश्यकता है</string>
     <string name="expert_mode_multiple_sources_warning_title">कई पैच स्रोत चुने गए हैं</string>
     <string name="expert_mode_multiple_sources_warning_conflict">अलग-अलग स्रोतों से मिले पैच एक साथ काम करने के लिए नहीं बने होते हैं और वे आपस में टकरा सकते हैं या ऐप को खराब कर सकते हैं</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -404,6 +405,10 @@
 
 सर्वोत्तम परिणामों के लिए, यह ऐप एक &lt;b&gt;पूर्ण APK&lt;/b&gt; को पैच करने की अनुशंसा करता है"</string>
     <string name="home_split_apk_warning_pick_another">कोई दूसरा APK चुनें</string>
+    <string name="home_foreign_abi_warning_title">किसी अन्य डिवाइस के लिए APK</string>
+    <string name="home_foreign_abi_warning_message">"इस APK में केवल &lt;b&gt;%1$s&lt;/b&gt; के लिए नेटिव कोड है, जिसे यह डिवाइस (&lt;b&gt;%2$s&lt;/b&gt;) नहीं चला सकता।
+
+पैच किया गया ऐप यहाँ इंस्टॉल नहीं होगा। इसके बजाय इस डिवाइस के लिए बिल्ट APK चुनें"</string>
     <string name="home_dialog_unsupported_version_experimental_label">प्रायोगिक</string>
     <string name="home_dialog_unsupported_version_experimental_description">इस संस्करण का प्रायोगिक समर्थन है और अस्थिर या अधूरा हो सकता है</string>
     <string name="morphe_experimental_app_version_dialog_title">क्या आप प्रयोग करना चाहेंगे? 🧪</string>
@@ -1087,23 +1092,23 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">कस्टम हेडर लोगो</string>
     <string name="settings_advanced_patch_options_custom_header_description">हेडर लोगो बदलता है।</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"कस्टम हेडर लोगो के लिए उपयोग किए जाने वाले चित्रों के फोल्डर का पथ
+    <string name="settings_advanced_patch_options_custom_header_instruction">"कस्टम हेडर लोगो के रूप में उपयोग करने के लिए छवियों वाला फ़ोल्डर।
 
-डिवाइस के DPI पर निर्भर करता है, फोल्डर में निम्नलिखित किसी एक या अधिक फ़ोल्डर होनी चाहिए:
+डिवाइस के DPI के आधार पर, फ़ोल्डर में निम्नलिखित में से एक या अधिक फ़ोल्डर होने चाहिए:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-हर फोल्डर में निम्नलिखित सभी फ़ाइलें होनी चाहिए:
+प्रत्येक फ़ोल्डर में निम्नलिखित सभी फ़ाइलें होनी चाहिए:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-फ़ाइलें निम्नलिखित आयामों में होनी चाहिए:
+छवि का आयाम इस प्रकार होना चाहिए:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">शॉर्ट्स एप्लिकेशन शॉर्टकट छिपाएं</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">लॉन्चर के लंबे प्रेस मेनू से शॉर्ट्स को हटाता है।</string>
@@ -1131,6 +1136,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">स्टॉक ऐप संस्करण (%2$s) पैच किए गए ऐप संस्करण (%1$s) से मेल नहीं खाता। मेल खाने वाला स्टॉक संस्करण माउंट करें, फिर से प्रयास करें।</string>
     <string name="mount_stock_restore_failed_message">Android ने सहेजे गए मूल APK को अस्वीकार कर दिया है। मिलान करने वाले स्टॉक संस्करण को इंस्टॉल करें, फिर माउंट करने का प्रयास करें।</string>
     <string name="mount_stock_mismatch_message">इंस्टॉल किया गया ऐप मूल नहीं है। मूल APK चुनें या स्टॉक वर्ज़न को फिर से इंस्टॉल करें, और फिर दोबारा Mount करने का प्रयास करें</string>
+    <string name="mount_downgrade_title">पुराना वर्शन इंस्टॉल करें?</string>
+    <string name="mount_downgrade_message">%1$s %2$s इंस्टॉल है। इस पैच को माउंट करने से इसके ऊपर पुराना वर्शन %3$s इंस्टॉल हो जाएगा और ऐप डेटा सुरक्षित रहेगा</string>
+    <string name="mount_downgrade_notice">नए वर्शन द्वारा सेव किया गया डेटा पुराने वर्शन में नहीं खुल सकता है, और डेटा क्लियर होने तक ऐप शुरू होते समय क्रैश हो सकता है</string>
     <string name="installer_status_shizuku_unsupported">इंस्टॉल किया गया शिज़ुकू वर्जन समर्थित नहीं है</string>
     <string name="installer_action_open_shizuku">Shizuku खोलें</string>
     <string name="installer_hint_generic">इंस्टॉलेशन विफल रही. पुन: प्रयास करें या अलग इंस्टॉलर का उपयोग करें।</string>

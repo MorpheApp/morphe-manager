@@ -388,6 +388,7 @@
     <string name="expert_mode_options_customized">تایبەتکراو</string>
     <string name="expert_mode_patch_required_by_installer">پێویستە بۆ ئامانجی دامەزراندنی هەڵبژێردراو</string>
     <string name="expert_mode_patch_unavailable_for_installer">بەردەست نییە بۆ ئامانجی دامەزراندنی هەڵبژێردراو</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">پێویستی بە APKـێکە کە بۆ %s دروستکراوە</string>
     <string name="expert_mode_multiple_sources_warning_title">سەرچاوە هەمەجۆرەکانی پینە دەسنیشان کراوە</string>
     <string name="expert_mode_multiple_sources_warning_conflict">پاتچەکانی سەرچاوەی جیاواز بۆ ئەوە دروست نەکراون کە پێکەوە کار بکەن و ڕەنگە ببێتە هۆی تێکهەڵاوێ یان تێکدانی ئەپەکە</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -405,6 +406,10 @@
 
  بۆ باشترین ئەنجام، ئەم ئەپە پێشنیاری پینەکردنی &lt;b&gt;full APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">هەڵبژاردنی APKێکی تر</string>
+    <string name="home_foreign_abi_warning_title">APK بۆ ئامێرێکی تر</string>
+    <string name="home_foreign_abi_warning_message">"ئەم APKـە تەنها کۆدی ناتڤ بۆ &lt;b&gt;%1$s&lt;/b&gt; هەیە، کە ئەم ئامێرە (&lt;b&gt;%2$s&lt;/b&gt;) ناتوانێت ڕەوی بکات.
+
+ئەپڵیکەیشنی پاتچکراو لێرەدا نาสەندرێت. لە جیاتی ئەوە، APK'ێک هەڵبژێرە کە بۆ ئەم ئامێرە دروستکراوە"</string>
     <string name="home_dialog_unsupported_version_experimental_label">تاقیکاری</string>
     <string name="home_dialog_unsupported_version_experimental_description">ئەم وەشانە پشتیوانی ئەزموونی هەیە و لەوانەیە ناجێگیر یان ناتەواو بێت</string>
     <string name="morphe_experimental_app_version_dialog_title">دەتەوێت تاقی بکەیتەوە؟ 🧪</string>
@@ -1088,15 +1093,15 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">لۆگۆی سەری تایبەت</string>
     <string name="settings_advanced_patch_options_custom_header_description">لۆگۆی سەری دەگۆڕێت</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"فۆڵدەرێک لە وێنەکان کە وەک لۆگۆی سەری تایبەت بەکاردێت.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"فۆڵدەرێک لە وێنه‌ها بۆ بەکارهێنان وەک لۆگۆی سەری تایبەت.
 
-فۆڵدەرەکە دەبێت یەکێک یان زیاتر لەم فۆڵدەرانەی خوارەوەی تێبێت، بەپێی DPIی ئامێرەکە:
+فۆڵدەرەکە دەبێت یەکێک یان زیاتر لەم فۆڵدەرانەی خوارەوەی تێدا بێت، بەپێی DPIی ئامێرەکە:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-هەر یەکێک لە فۆڵدەرەکان دەبێت هەموو ئەم فایلانەی خوارەوەی تێبێت:
+هەر یەکێک لە فۆڵدەرەکان دەبێت هەموو ئەم فایلانەی خوارەوەی تێدا بێت:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
@@ -1104,7 +1109,7 @@ morphe_header_custom_dark.png
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">شاردرەوەی کورتکراوەی ئەپی Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Shorts لە مینیۆی پەستکردنی درێژی لانچەر لادەبات</string>
@@ -1132,6 +1137,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">وەشانى ئەپی ڕەسەن (%2$s) لەگەڵ وەشانى ئەپی دەستکاریکراو (%1$s) ناگونجێت. وەشانی ڕەسەنی گونجاو mount بکە، پاشان دووبارە هەوڵ بدەرەوە</string>
     <string name="mount_stock_restore_failed_message">ئەندرۆید APK-ی ڕەسەنی پاشەکەوتکراوی ڕەتکردەوە. وەشانی ڕەسەنی گونجاو دامەزرێنە، پاشان دووبارە هەوڵی بەستن بدەرەوە</string>
     <string name="mount_stock_mismatch_message">ئەپڵیکەیشنی دامەزراوەوە ئەسڵى نییە. APK ئەسڵى هەڵبژێرە یان وەشانە ستۆکەکە دووبارە دامەزراوە، پاشان دووبارە هەوڵی Mount بدەرەوە</string>
+    <string name="mount_downgrade_title">وەشانێکی کۆنترا دامەزێنم؟</string>
+    <string name="mount_downgrade_message">%1$s %2$s دامەزراندراوە. بەکارهێنانی ئەم پاتچە وەشانە کۆنتر %3$s لەسەری دامەزناند و داتای ئەپەکە دەپارێزێت</string>
+    <string name="mount_downgrade_notice">ئەو داتایانەی لەلایەن وەشانە نوێیەکەوە پاشکەوت کراون، ڕەنگە لە وەشانە کۆنترەکەدا نەکرێنەوە، و ئەپەکە لە کاتی دەستپێکردندا ڕەنگە تێکبچێت تا ئەو کاتەی داتاکانی پاک بکرێنەوە</string>
     <string name="installer_status_shizuku_unsupported">وەشانی دامەزراندنی Shizuku پشتگیری ناکرێت</string>
     <string name="installer_action_open_shizuku">کردنەوەی Shizuku</string>
     <string name="installer_hint_generic">دامەزراندنەکە سەرکەوتوو نەبوو. دووبارە هەوڵ بدەرەوە یان بگۆڕە بۆ دامەزراندنێکی تر</string>

@@ -387,6 +387,7 @@
     <string name="expert_mode_options_customized">მორგებული</string>
     <string name="expert_mode_patch_required_by_installer">აუცილებელია არჩეული ინსტალაციის მიზნისთვის</string>
     <string name="expert_mode_patch_unavailable_for_installer">ხელმისაწვდომი არ არის არჩეული ინსტალაციის მიზნისთვის</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">საჭიროა %s-ისთვის შექმნილი APK</string>
     <string name="expert_mode_multiple_sources_warning_title">შერჩეულია პატჩების რამდენიმე წყარო</string>
     <string name="expert_mode_multiple_sources_warning_conflict">სხვადასხვა წყაროდან აღებული პატჩები არ არის გათვლილი ერთად მუშაობაზე და შესაძლოა კონფლიქტში მოვიდნენ ან გააფუჭონ აპლიკაცია</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -404,6 +405,10 @@
 
 საუკეთესო შედეგისთვის, ეს აპლიკაცია რეკომენდაციას გიწევთ გამოიყენოთ &lt;b&gt;სრული APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">აირჩიეთ სხვა APK</string>
+    <string name="home_foreign_abi_warning_title">APK სხვა მოწყობილობისთვის</string>
+    <string name="home_foreign_abi_warning_message">"ამ APK-ს აქვს მხოლოდ ნატიური კოდი &lt;b&gt;%1$s&lt;/b&gt;თვის, რომლის გაშვებაც ამ მოწყობილობას (&lt;b&gt;%2$s&lt;/b&gt;) არ შეუძლია.
+
+პატჩირებული აპლიკაცია აქ ვერ დაინსტალირდება. ამის ნაცვლად აირჩიეთ ამ მოწყობილობისთვის შექმნილი APK"</string>
     <string name="home_dialog_unsupported_version_experimental_label">ექსპერიმენტული</string>
     <string name="home_dialog_unsupported_version_experimental_description">ამ ვერსიას აქვს ექსპერიმენტული მხარდაჭერა და შესაძლოა იყოს არასტაბილური ან არასრული</string>
     <string name="morphe_experimental_app_version_dialog_title">გსურთ ექსპერიმენტის ჩატარება? 🧪</string>
@@ -1087,9 +1092,9 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">საკუთარი ჰედერის ლოგო</string>
     <string name="settings_advanced_patch_options_custom_header_description">ცვლის ჰედერის ლოგოს</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"სურათების საქაღალდე, რომელიც გამოყენებული იქნება ჰედერის პერსონალიზებული ლოგოსთვის.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"სურათების საქაღალდე, რომელიც გამოიყენება როგორც ჰედერის პერსონალიზებული ლოგო.
 
-საქაღალდე უნდა შეიცავდეს ერთ ან რამდენიმე შემდეგ საქაღალდეს, მოწყობილობის DPI-ს გათვალისწინებით:
+საქაღალდე უნდა შეიცავდეს ერთ ან მეტ შემდეგ საქაღალდეს, მოწყობილობის DPI-ის მიხედვით:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
@@ -1103,7 +1108,7 @@ morphe_header_custom_dark.png
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Shorts აპლიკაციის მალსახმობის დამალვა</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">შლის Shorts-ს ლაუნჩერის გრძელი დაჭერის მენიუდან</string>
@@ -1131,6 +1136,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">სტოკ აპლიკაციის ვერსია (%2$s) არ შეესაბამება პატჩირებული აპლიკაციის ვერსიას (%1$s). მოაწყვეტინეთ შესაბამისი სტოკ ვერსია და სცადეთ ხელახლა</string>
     <string name="mount_stock_restore_failed_message">Android-მა უარყო შენახული ორიგინალი APK. დააინსტალირეთ შესაბამისი სტოკ ვერსია და შემდეგ სცადეთ Mount ხელახლა</string>
     <string name="mount_stock_mismatch_message">ინსტალირებული აპლიკაცია არ არის ორიგინალი. აირჩიეთ ორიგინალი APK ან ხელახლა დააინსტალირეთ სტოკ ვერსია, შემდეგ კი სცადეთ Mount-ის ხელახლა გაშვება</string>
+    <string name="mount_downgrade_title">გსურთ უფრო ძველი ვერსიის ინსტალაცია?</string>
+    <string name="mount_downgrade_message">%1$s %2$s ინსტალირებულია. ამ პატჩის დამაუნტება დააინსტალირებს მასზე უფრო ძველ ვერსიას %3$s და შეინარჩუნებს აპლიკაციის მონაცემებს</string>
+    <string name="mount_downgrade_notice">შესაძლოა ახალი ვერსიით შენახული მონაცემები არ გაიხსნას ძველ ვერსიაში, რის გამოც აპლიკაცია შესაძლოა გაითიშოს გაშვებისას, სანამ მონაცემები არ zostanie წაშლილი</string>
     <string name="installer_status_shizuku_unsupported">დაინსტალირებული Shizuku-ს ვერსია არ არის მხარდაჭერილი</string>
     <string name="installer_action_open_shizuku">გახსენით Shizuku</string>
     <string name="installer_hint_generic">ინსტალაცია ჩაიშალა. სცადეთ ხელახლა ან გამოიყენეთ სხვა ინსტალატორი</string>

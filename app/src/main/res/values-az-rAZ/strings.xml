@@ -388,6 +388,7 @@ APK-nı haradan götürəcəyinizi seçin"</string>
     <string name="expert_mode_options_customized">Fərdiləşdirilib</string>
     <string name="expert_mode_patch_required_by_installer">Seçilmiş quraşdırma hədəfi üçün tələb olunur</string>
     <string name="expert_mode_patch_unavailable_for_installer">Seçilmiş quraşdırma hədəfi üçün əlçatan deyil</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">%s üçün APK qurulmalıdır</string>
     <string name="expert_mode_multiple_sources_warning_title">Çoxlu yamaq mənbəyi seçilib</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Müxtəlif mənbələrdən yamaqlar birlikdə işləmək üçün nəzərdə tutulmayıb və ziddiyyət təşkil edə və ya tətbiqi işləməz hala gətirə bilər</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -405,6 +406,10 @@ APK-nı haradan götürəcəyinizi seçin"</string>
 
 Ən yaxşı nəticələr üçün bu tətbiq &lt;b&gt;tam APK&lt;/b&gt; yamaqlamağı tövsiyə edir"</string>
     <string name="home_split_apk_warning_pick_another">Başqa APK seç</string>
+    <string name="home_foreign_abi_warning_title">Başqa cihaz üçün APK</string>
+    <string name="home_foreign_abi_warning_message">"Bu APK yalnız &lt;b&gt;%1$s&lt;/b&gt; üçün yerli koda malikdir və bu cihaz (&lt;b&gt;%2$s&lt;/b&gt;) onu işlədə bilməz.
+
+Yamalanmış tətbiq burada quraşdırılmayacaq. Bunun əvəzinə bu cihaz üçün qurulmuş APK seçin"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Təcrübi</string>
     <string name="home_dialog_unsupported_version_experimental_description">Bu versiya təcrübi dəstəyə sahibdir və dəyişkən yaxud qüsurlu ola bilər</string>
     <string name="morphe_experimental_app_version_dialog_title">Təcrübə üçün istəyirsiniz? 🧪</string>
@@ -1088,22 +1093,23 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Xüsusi sərlövhə simvolu</string>
     <string name="settings_advanced_patch_options_custom_header_description">Sərlövhə simvolun dəyişdirir</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Xüsusi sərlövhə simvolu kimi istifadə ediləcək şəkilləri olan qovluq.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Fərdi başlıq loqosu kimi istifadə olunacaq şəkillərin olduğu qovluq.
 
-Cihazın DPI-dən asılı olaraq, qovluq aşağıdakı qovluqların birini və ya daha çoxunu əhatə etməlidir:
+Qovluq, cihazın DPI-dan asılı olaraq aşağıdakı qovluqlardan birini və ya bir neçəsini ehtiva etməlidir:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Qovluqların hər biri aşağıdakı faylların hamısın əhatə etməlidir:
-morphe_header_custom_light.png morphe_header_custom_dark.png
+Hər bir qovluq aşağıdakı faylların hamısını ehtiva etməlidir:
+morphe_header_custom_light.png
+morphe_header_custom_dark.png
 
 Şəkil ölçüləri aşağıdakı kimi olmalıdır:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Shorts tətbiq qısayolunu gizlət</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Başladıcı uzun basma menyusundan Shorts-u silir</string>
@@ -1131,6 +1137,9 @@ morphe_header_custom_light.png morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">Əsas tətbiq versiyası (%2$s) yamaqlanan tətbiq versiyasına (%1$s) uyğun deyil. Uyuşan əsas versiyanı montajla, sonra təkrar sına</string>
     <string name="mount_stock_restore_failed_message">Android saxlanılan orijinal APK-nı qəbul etmədi. Uyğun əsas versiyanı quraşdır, sonra təkrar montaj etməyə çalış</string>
     <string name="mount_stock_mismatch_message">Quraşdırılmış tətbiq orijinal deyil. Orijinal APK-nı seçin və ya əsas versiyanı yenidən quraşdırın, sonra təkrar montajlamağa çalışın</string>
+    <string name="mount_downgrade_title">Köhnə versiyanı quraşdırmaq?</string>
+    <string name="mount_downgrade_message">%1$s %2$s quraşdırılıb. Bu yamayı yerləşdirmək, onun üzərinə daha köhnə versiyanı %3$s quraşdırır və tətbiq məlumatlarını saxlayır</string>
+    <string name="mount_downgrade_notice">Yeni versiya tərəfindən yadda saxlanılan məlumatlar köhnə versiyada açılmaya bilər və məlumatlar təmizlənənə qədər tətbiq start zamanı çökə bilər</string>
     <string name="installer_status_shizuku_unsupported">Quraşdırılan Shizuku versiyası dəstəklənmir</string>
     <string name="installer_action_open_shizuku">Shizuku-nu Aç</string>
     <string name="installer_hint_generic">Quraşdırma uğursuz oldu. Təkrar sına yaxud fərqli quraşdırıcıya keç</string>

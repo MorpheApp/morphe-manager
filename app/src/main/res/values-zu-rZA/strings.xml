@@ -387,6 +387,7 @@ Khetha ukuthi uthathe i-APK yayo kuphi"</string>
     <string name="expert_mode_options_customized">Okuhlelwe ngokukhethekile</string>
     <string name="expert_mode_patch_required_by_installer">Kudingeka ekuhlanganiseni okukhethiwe</string>
     <string name="expert_mode_patch_unavailable_for_installer">Alitholakali ekuhlanganiseni okukhethiwe</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Kudingeka kube ne-APK eyakhelwe u-%s</string>
     <string name="expert_mode_multiple_sources_warning_title">Kukhethwe izimithombo yezipathi eziningi</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Ama-patches avela emithombeni eyahlukene awenziwe ukuthi asebenze ndawonye futhi angase ashayisane noma onakale i-app</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -404,6 +405,10 @@ Khetha ukuthi uthathe i-APK yayo kuphi"</string>
 
 Ukuze uthole imiphumela engcono kakhulu, lolu hlelo luhlanganisa ukulungisa i-&lt;b&gt;full APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Khetha i-APK enye</string>
+    <string name="home_foreign_abi_warning_title">i-APK yelinye idivayisi</string>
+    <string name="home_foreign_abi_warning_message">"Le APK inamakhodi aqondile we-&lt;b&gt;%1$s&lt;/b&gt; kuphela, okungakwazi ukuluthatha lolu hlobo lwedivayisi (&lt;b&gt;%2$s&lt;/b&gt;).
+
+I-app eyilungisiwe ngeke ifakwe lapha. Khetha i-APK eyakhelwe le divayisi esikhundleni sayo"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Okuzama</string>
     <string name="home_dialog_unsupported_version_experimental_description">Le nguquzelo inokusekelwa okuzivivela futhi ingase ingabi qinile noma ingaphelele</string>
     <string name="morphe_experimental_app_version_dialog_title">Uyafuna ukuzivivela? 🧪</string>
@@ -1087,23 +1092,23 @@ Ngokukhetha, indlela iqukethe i-icon yezaziso kunye nanye yalezi zinhlobo:
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">I-logo yesihloko ekhethekile</string>
     <string name="settings_advanced_patch_options_custom_header_description">Ishintsha ilogo yesihloko</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Ifolda enemifanekiso ezisetshenziswa njenge-logo yomcimbi ekhethekile.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Ifolder enemifanekiso ezisetshenziswa njengophawu lwe-header olulandela imingcele.
 
-Ifolda kumele ibe nezinye zezifolda ezilandelayo, kuye nge-DPI yedivayisi:
+Ifolder kumele ibe namafolder ayedwa noma amaningi alandela, kuye nge-DPI yedivayisi:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Izinye zezifolda kumele zibe nazo zonke lezi zifayela ezilandelayo:
+Ifolder ngalinye kumele libe nawo wonke amafayela alandela:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Ubukhulu bemiyalo yemifanekiso kumele kube kanje:
+Ubukhulu bezithombe kumele kube yilokhu:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Fihla i-shortcut yohlelo lwe-Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Isusa i-Shorts kumehu loku-long-press lwe-launcher</string>
@@ -1131,6 +1136,9 @@ Ubukhulu bemiyalo yemifanekiso kumele kube kanje:
     <string name="mount_version_mismatch_message">Inguqulo yohlelo lwasemqoka (%2$s) ayihambisani nenguqulo yohlelo olulungisiwe (%1$s). Gibela (mount) inguqulo yasemqoka efanele, bese uzama futhi</string>
     <string name="mount_stock_restore_failed_message">I-Android yenqabe i-APK yokuqala egcinwe. Faka inguqulo efanele ye-stock, bese uzama i-Mount futhi</string>
     <string name="mount_stock_mismatch_message">I-app efakwe ayiyona eyokuqala. Khetha i-APK yokuqala noma ufake kabusha uhlobo lwe-stock, bese uzama uku-Mount futhi</string>
+    <string name="mount_downgrade_title">Faka inguqulo endala?</string>
+    <string name="mount_downgrade_message">%1$s %2$s isebile. Ukufaka le patch kufaka inguqulo endala %3$s phezu kwayo futhi kugcine idatha yohlelo</string>
+    <string name="mount_downgrade_notice">Idatha egcinwe yinguqulo entsha kungenzeka ingavulwa kwenguqulo endala, futhi uhlelo lungase luhluleke lapho luqala kuze kube yilapho idatha yalo isulwe</string>
     <string name="installer_status_shizuku_unsupported">Inguqulo yeShizuku efakiwe ayisekelwa</string>
     <string name="installer_action_open_shizuku">Vula i-Shizuku</string>
     <string name="installer_hint_generic">Ukufaka kuhleleke. Zama futhi noma ushintshe uye kokunye ufaka-ohlelo</string>

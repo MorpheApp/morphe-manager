@@ -387,6 +387,7 @@
     <string name="expert_mode_options_customized">מותאם אישית</string>
     <string name="expert_mode_patch_required_by_installer">נדרש עבור יעד ההתקנה הנבחר</string>
     <string name="expert_mode_patch_unavailable_for_installer">לא זמין עבור יעד ההתקנה הנבחר</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">נדרש APK שנבנה עבור %s</string>
     <string name="expert_mode_multiple_sources_warning_title">נבחרו מקורות טלאים מרובים</string>
     <string name="expert_mode_multiple_sources_warning_conflict">תיקונים ממקורות שונים אינם מיועדים לעבוד יחד ועלולים להתנגש או לשבור את האפליקציה</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -404,6 +405,10 @@
 
 לתוצאות הטובות ביותר, האפליקציה הזו ממליצה על תיקון &lt;b&gt;APK מלא&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">בחר APK אחר</string>
+    <string name="home_foreign_abi_warning_title">APK עבור מכשיר אחר</string>
+    <string name="home_foreign_abi_warning_message">"ל-APK זה יש קוד מקורי רק עבור &lt;b&gt;%1$s&lt;/b&gt;, אותו מכשיר זה (&lt;b&gt;%2$s&lt;/b&gt;) אינו יכול להריץ.
+
+האפליקציה שעברה תיקון לא תותקן כאן. בחר במקום זאת ב-APK שנבנה עבור מכשיר זה"</string>
     <string name="home_dialog_unsupported_version_experimental_label">ניסיוני</string>
     <string name="home_dialog_unsupported_version_experimental_description">גרסה זו בעלת תמיכה ניסיונית ועשויה להיות לא יציבה או לא שלמה</string>
     <string name="morphe_experimental_app_version_dialog_title">האם תרצה להתנסות? 🧪</string>
@@ -1087,33 +1092,23 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">לוגו כותרת מותאם אישית</string>
     <string name="settings_advanced_patch_options_custom_header_description">משנה את הלוגו בכותרת</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"תיקייה עם תמונות לשימוש כבלוג כותרת מותאם אישית.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"תיקייה עם תמונות לשימוש כלוגו כותרת מותאם אישית.
 
 התיקייה חייבת להכיל אחת או יותר מהתיקיות הבאות, בהתאם ל-DPI של המכשיר:
-
 - drawable-hdpi
-
 - drawable-xhdpi
-
 - drawable-xxhdpi
-
 - drawable-xxxhdpi
 
 כל אחת מהתיקיות חייבת להכיל את כל הקבצים הבאים:
-
 morphe_header_custom_light.png
-
 morphe_header_custom_dark.png
 
-מידות התמונה חייבות להיות כדלקמן:
-
-- drawable-hdpi: 194x72 פיקסלים
-
-- drawable-xhdpi: 258x96 פיקסלים
-
-drawable-xxhdpi: 387x144 פיקסלים
-
-- drawable-xxxhdpi: 512x192 פיקסלים"</string>
+מימדי התמונה חייבים להיות כדלקמן:
+- drawable-hdpi: 194x72 px
+- drawable-xhdpi: 258x96 px
+- drawable-xxhdpi: 387x144 px
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">הסתר קיצור דרך לאפליקציית Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">מסיר Shorts מתפריט הלחיצה הארוכה של המשגר</string>
@@ -1141,6 +1136,9 @@ drawable-xxhdpi: 387x144 פיקסלים
     <string name="mount_version_mismatch_message">גרסת האפליקציה המקורית (%2$s) אינה תואמת לגרסת האפליקציה המתוקנת (%1$s). התקן את הגרסה המקורית התואמת, ואז נסה שוב</string>
     <string name="mount_stock_restore_failed_message">Android דחה את קובץ ה-APK המקורי השמור. התקן את הגרסה המקורית התואמת, ואז נסה לעגן שוב</string>
     <string name="mount_stock_mismatch_message">האפליקציה המותקנת אינה המקורית. בחר את ה-APK המקורי או התקן מחדש את גרסת המלאי, ואז נסה לבצע Mount שוב</string>
+    <string name="mount_downgrade_title">להתקין גרסה ישנה יותר?</string>
+    <string name="mount_downgrade_message">%1$s %2$s מותקנת. טעינת תיקון זה תתקין את הגרסה הישנה יותר %3$s מעליה ותשמור את נתוני האפליקציה</string>
+    <string name="mount_downgrade_notice">ייתכן שנתונים שנשמרו בגרסה החדשה יותר לא ייפתחו בגרסה הישנה, והאפליקציה עלולה לקרוס בהפעלה עד שנתוניה ינוקו</string>
     <string name="installer_status_shizuku_unsupported">גרסת שיזוקה המותקנת אינה נתמכת</string>
     <string name="installer_action_open_shizuku">פתח את Shizuku</string>
     <string name="installer_hint_generic">ההתקנה נכשלה. נסה שוב או בחר מתקין אחר</string>

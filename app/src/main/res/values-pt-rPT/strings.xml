@@ -387,6 +387,7 @@ Escolha de onde obter o seu APK"</string>
     <string name="expert_mode_options_customized">Personalizado</string>
     <string name="expert_mode_patch_required_by_installer">Necessário para o alvo de instalação selecionado</string>
     <string name="expert_mode_patch_unavailable_for_installer">Não disponível para o alvo de instalação selecionado</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Precisa de um APK compilado para %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Várias fontes de modificações selecionadas</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Patches de fontes diferentes não são feitos para funcionar juntos e podem entrar em conflito ou corromper o app</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -404,6 +405,10 @@ Escolha de onde obter o seu APK"</string>
 
 Para obteres os melhores resultados, este ficheiro recomenda a modificação de um &lt;b&gt;APK completo&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Escolhe outro APK</string>
+    <string name="home_foreign_abi_warning_title">APK para outro dispositivo</string>
+    <string name="home_foreign_abi_warning_message">"Este APK possui apenas código nativo para &lt;b&gt;%1$s&lt;/b&gt;, que este dispositivo (&lt;b&gt;%2$s&lt;/b&gt;) não consegue executar.
+
+O app patcheado não será instalado aqui. Em vez disso, escolha um APK compilado para este dispositivo"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Experimental</string>
     <string name="home_dialog_unsupported_version_experimental_description">Esta versão tem suporte experimental e pode ser instável ou estar incompleta</string>
     <string name="morphe_experimental_app_version_dialog_title">Queres experimentar? 🧪</string>
@@ -1087,9 +1092,9 @@ Opcionalmente, o caminho contém um ícone de notificação num dos seguintes fo
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Logótipo de cabeçalho personalizado</string>
     <string name="settings_advanced_patch_options_custom_header_description">Alterar logótipo de cabeçalho</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Pasta com imagens para usar como um logótipo de cabeçalho personalizado.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Pasta com imagens para usar como um logotipo de cabeçalho personalizado.
 
-A pasta deve conter uma ou mais das seguintes pastas, de acordo com a DPI do dispositivo:
+A pasta deve conter uma ou mais das seguintes pastas, dependendo do DPI do dispositivo:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
@@ -1099,11 +1104,11 @@ Cada uma das pastas deve conter todos os seguintes arquivos:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-As dimensões das imagens devem ser as seguintes:
+As dimensões da imagem devem ser as seguintes:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Ocultar atalho dos Shorts na aplicação</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Remover o atalho dos Shorts do menu de toque prolongado do lançador</string>
@@ -1131,6 +1136,9 @@ As dimensões das imagens devem ser as seguintes:
     <string name="mount_version_mismatch_message">A versão da aplicação original (%2$s) não corresponde à versão da aplicação modificada (%1$s). Monta a versão original correspondente, e tenta de novo</string>
     <string name="mount_stock_restore_failed_message">O Android rejeitou o APK original guardado. Instale a versão original correspondente e tente montar novamente.</string>
     <string name="mount_stock_mismatch_message">O app instalado não é o original. Escolha o APK original ou reinstale a versão de fábrica e, em seguida, tente montar novamente</string>
+    <string name="mount_downgrade_title">Instalar uma versão anterior?</string>
+    <string name="mount_downgrade_message">%1$s %2$s está instalado. Montar este patch instala a versão anterior %3$s sobre ele e mantém os dados do app</string>
+    <string name="mount_downgrade_notice">Dados salvos pela versão mais recente podem não abrir na versão anterior, e o app pode travar ao iniciar até que seus dados sejam limpos</string>
     <string name="installer_status_shizuku_unsupported">A versão do Shizuku instalada não é suportada</string>
     <string name="installer_action_open_shizuku">Abrir Shizuku</string>
     <string name="installer_hint_generic">A instalação falhou. Tenta de novo ou muda para um instalador diferente</string>

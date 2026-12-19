@@ -387,6 +387,7 @@ Escolle de onde collegar o seu APK"</string>
     <string name="expert_mode_options_customized">Personalizado</string>
     <string name="expert_mode_patch_required_by_installer">Necesario para o obxectivo de instalación seleccionado</string>
     <string name="expert_mode_patch_unavailable_for_installer">Non dispoñible para o obxectivo de instalación seleccionado</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Necesita un APK construído para %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Múltiples fontes de parche seleccionadas</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Os parches de diferentes orixes non están feitos para funcionar xuntos e poden entrar en conflito ou romper a aplicación</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -405,6 +406,10 @@ Escolle de onde collegar o seu APK"</string>
 Para obter os mellores resultados, esta aplicación recomenda parchear &lt;b&gt;APK completo&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">
 Elixe outro APK</string>
+    <string name="home_foreign_abi_warning_title">APK para outro dispositivo</string>
+    <string name="home_foreign_abi_warning_message">"Este APK só ten código nativo para &lt;b&gt;%1$s&lt;/b&gt;, que este dispositivo (&lt;b&gt;%2$s&lt;/b&gt;) non pode executar.
+
+A aplicación parcheada non se instalará aquí. Escolla en seu lugar un APK construído para este dispositivo"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Experimental</string>
     <string name="home_dialog_unsupported_version_experimental_description">Esta versión ten soporte experimental e pode ser inestable ou incompleta</string>
     <string name="morphe_experimental_app_version_dialog_title">Queres experimentar? 🧪</string>
@@ -1088,7 +1093,7 @@ Opcionalmente, a ruta contén unha icona de notificación nun dos seguintes form
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Logo do cabeceiro personalizado</string>
     <string name="settings_advanced_patch_options_custom_header_description">Cambia o logo do cabeceiro</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Carpeta coas imaxes para usar como logo do cabeceiro personalizado.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Carpeta con imaxes para usar como logotipo de cabeceira personalizado.
 
 A carpeta debe conter unha ou máis das seguintes carpetas, dependendo do DPI do dispositivo:
 - drawable-hdpi
@@ -1104,7 +1109,7 @@ As dimensións da imaxe deben ser as seguintes:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Ocultar o atallo da aplicación Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Elimina Shorts do menú de presión longa do lanzador</string>
@@ -1132,6 +1137,9 @@ As dimensións da imaxe deben ser as seguintes:
     <string name="mount_version_mismatch_message">A versión da aplicación orixinal (%2$s) non coincide coa versión da aplicación parcheada (%1$s). Monta a versión orixinal correspondente e tenta de novo</string>
     <string name="mount_stock_restore_failed_message">Android rexeitou o APK orixinal gardado. Instala a versión de fábrica correspondente e intenta montar de novo</string>
     <string name="mount_stock_mismatch_message">A aplicación instalada non é a orixinal. Escolla o APK orixinal ou reinstale a versión de fábrica, e logo intente montar de novo</string>
+    <string name="mount_downgrade_title">Instalar unha versión máis antiga?</string>
+    <string name="mount_downgrade_message">%1$s %2$s está instalado. Ao montar este parche instálase a versión máis antiga %3$s sobre el e mantense a data da aplicación</string>
+    <string name="mount_downgrade_notice">É posible que os datos gardados pola versión máis nova non se abran na máis antiga, e a aplicación pode fallar ao iniciar ata que se limpien os seus datos</string>
     <string name="installer_status_shizuku_unsupported">A versión de Shizuku instalada non é compatible</string>
     <string name="installer_action_open_shizuku">Abrir Shizuku</string>
     <string name="installer_hint_generic">A instalación fallou. Tenta de novo ou cambia a un instalador diferente</string>
