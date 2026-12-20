@@ -387,6 +387,7 @@
     <string name="expert_mode_options_customized">Անհատականացված</string>
     <string name="expert_mode_patch_required_by_installer">Պահանջվում է ընտրված տեղադրման թիրախի համար</string>
     <string name="expert_mode_patch_unavailable_for_installer">Հասանելի չէ ընտրված տեղակայման թիրախի համար</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Անհրաժեշտ է %s-ի համար ստեղծված APK</string>
     <string name="expert_mode_multiple_sources_warning_title">Ընտրված են փեթչի մի քանի աղբյուրներ</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Տարբեր աղբյուրներից ստացված փաթեթները նախատեսված չեն միասին աշխատելու համար և կարող են հակասել միմյանց կամ խափանել հավելվածի աշխատանքը</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -404,6 +405,10 @@
 
 Լավագույն արդյունքների համար այս հավելվածը խորհուրդ է տալիս փոփոխել &lt;b&gt;լիարժեք APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Ընտրեք մեկ այլ APK</string>
+    <string name="home_foreign_abi_warning_title">APK այլ սարքի համար</string>
+    <string name="home_foreign_abi_warning_message">"Այս APK-ն ունի native կոդ միայն &lt;b&gt;%1$s&lt;/b&gt;-ի համար, որը այս սարքը (&lt;b&gt;%2$s&lt;/b&gt;) չի կարող աշխատեցնել
+
+Փոփոխված հավելվածը չի տեղադրվի այստեղ: Փոխարենը ընտրեք այս սարքի համար ստեղծված APK"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Փորձարարական</string>
     <string name="home_dialog_unsupported_version_experimental_description">Այս տարբերակն ունի փորձարարական աջակցություն և կարող է լինել անկայուն կամ թերի</string>
     <string name="morphe_experimental_app_version_dialog_title">Ցանկանո՞ւմ եք փորձարկել: 🧪</string>
@@ -1095,7 +1100,7 @@ morphe_adaptive_monochrome_custom.xml
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Յուրաքանչյուր թղթապանակ պետք է պարունակի հետևյալ բոլոր ֆայլերը.
+Թղթապանակներից յուրաքանչյուրը պետք է պարունակի հետևյալ բոլոր ֆայլերը.
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
@@ -1103,7 +1108,7 @@ morphe_header_custom_dark.png
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Թաքցնել Shorts հավելվածի կրճատամասը</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Հեռացնում է Shorts-ը լաունչերի երկար սեղմման մենյուից</string>
@@ -1131,6 +1136,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">Stock հավելվածի տարբերակը (%2$s) չի համընկնում փոփոխված հավելվածի տարբերակի հետ (%1$s): Mount արեք համապատասխան stock տարբերակը, ապա փորձեք նորից</string>
     <string name="mount_stock_restore_failed_message">Android-ը մերժեց պահպանված բնօրինակ APK-ն: Տեղադրեք համապատասխան ստանդարտ տարբերակը, ապա կրկին փորձեք Mount-ը</string>
     <string name="mount_stock_mismatch_message">Տեղադրված հավելվածը բնօրինակը չէ: Ընտրեք բնօրինակ APK-ն կամ վերատեղադրեք գործարանային տարբերակը, այնուհետև փորձեք նորից Mount անել</string>
+    <string name="mount_downgrade_title">Տեղադրե՞լ ավելի հին տարբերակը։</string>
+    <string name="mount_downgrade_message">%1$s %2$s-ը տեղադրված է: Այս փաթեթի տեղադրումը կտեղադրի ավելի հին %3$s տարբերակը դրա վրա և կպահպանի հավելվածի տվյալները</string>
+    <string name="mount_downgrade_notice">Ավելի նոր տարբերակի կողմից պահպանված տվյալները հնարավոր է չբացվեն հին տարբերակում, և հավելվածը կարող է փակվել միացմանពេល, մինչև տվյալները մաքրվեն</string>
     <string name="installer_status_shizuku_unsupported">Տեղադրված Shizuku-ի տարբերակը չի աջակցվի</string>
     <string name="installer_action_open_shizuku">Բացել Shizuku-ն</string>
     <string name="installer_hint_generic">Տեղադրումը ձախողվեց: Փորձեք նորից կամ անցեք այլ տեղադրողի</string>

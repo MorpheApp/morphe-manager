@@ -387,6 +387,7 @@ Izberite,  iz kje izbrati APK"</string>
     <string name="expert_mode_options_customized">Prilagojeno</string>
     <string name="expert_mode_patch_required_by_installer">Obvezno za izbrano ciljno namestitev</string>
     <string name="expert_mode_patch_unavailable_for_installer">Ni na voljo za izbrano ciljno namestitev</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Za %s je potreben zgrajen APK</string>
     <string name="expert_mode_multiple_sources_warning_title">Izbranih je več virov popravkov</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Popravki iz različnih virov niso izdelani za skupno delovanje in lahko pride do konfliktov ali okvare aplikacije</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -404,6 +405,10 @@ Izberite,  iz kje izbrati APK"</string>
 
 Za najboljše rezultate ta aplikacija priporoča popravljanje &lt;b&gt;polnega APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Izberite drug APK</string>
+    <string name="home_foreign_abi_warning_title">APK za drugo napravo</string>
+    <string name="home_foreign_abi_warning_message">"Ta APK vsebuje native kodo samo za &lt;b&gt;%1$s&lt;/b&gt;, ki je ta naprava (&lt;b&gt;%2$s&lt;/b&gt;) ne more pogoniti.
+
+Popravljena aplikacija se tukaj ne bo namestila. Namesto tega izberite APK, zgrajen za to napravo"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperimentalna</string>
     <string name="home_dialog_unsupported_version_experimental_description">Ta različica ima eksperimentalno podporo in je morda nestabilna ali nepopolna</string>
     <string name="morphe_experimental_app_version_dialog_title">Želite eksperimentirati? 🧪</string>
@@ -1087,7 +1092,7 @@ Neobvezno, pot vsebuje ikono obvestila v enem od naslednjih formatov:
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Prilagojeni logotip glave</string>
     <string name="settings_advanced_patch_options_custom_header_description">Spremeni logotip glave</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Mapa s slikami, ki se bodo uporabljale kot prilagojeni logotip glave.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Mapa s slikami, ki jih želite uporabiti kot prilagojen logotip v zaglavju.
 
 Mapa mora vsebovati eno ali več naslednjih map, odvisno od DPI naprave:
 - drawable-hdpi
@@ -1099,11 +1104,11 @@ Vsaka od map mora vsebovati vse naslednje datoteke:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Dimenzije slike morajo biti naslednje:
+Dimenzije slik morajo biti naslednje:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Skrij bližnjico aplikacije Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Odstrani Shorts iz dolgega pritiska v meniju začetnega zaslona</string>
@@ -1131,6 +1136,9 @@ Dimenzije slike morajo biti naslednje:
     <string name="mount_version_mismatch_message">Originalna različica aplikacije (%2$s) se ne ujema s popravljeno različico aplikacije (%1$s). Namestite ustrezno originalno različico, nato poskusite znova</string>
     <string name="mount_stock_restore_failed_message">Android je zavrnil shranjeno originalno datoteko APK. Namestite ustrezno originalno različico, nato pa poskusite znova montirati.</string>
     <string name="mount_stock_mismatch_message">Nameščena aplikacija ni izvirna. Izberite izvirni APK ali ponovno nameščite tovarniško različico in nato ponovite ukaz Mount</string>
+    <string name="mount_downgrade_title">Namestiti starejšo različico?</string>
+    <string name="mount_downgrade_message">Namestiti je %1$s %2$s. Z uporabo tega popravka bo čez njejo nameščena starejša različica %3$s, podatki aplikacije pa bodo ohranjeni</string>
+    <string name="mount_downgrade_notice">Podatki, shranjeni z novejšo različico, se v starejši morda ne bodo odprli, aplikacija pa lahko ob zagonsku zmrznila, dokler podatki niso počiščeni</string>
     <string name="installer_status_shizuku_unsupported">Nameščena različica Shizuku ni podprta.</string>
     <string name="installer_action_open_shizuku">Odprite Shizuku</string>
     <string name="installer_hint_generic">Namestitev je zatajila. Poskusite znova ali preklopite na drug namestitveni program.</string>

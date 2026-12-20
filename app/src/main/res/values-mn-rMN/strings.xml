@@ -387,6 +387,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="expert_mode_options_customized">Тохируулсан</string>
     <string name="expert_mode_patch_required_by_installer">Сонгосон суулгах зорилгод шаардлагатай</string>
     <string name="expert_mode_patch_unavailable_for_installer">Сонгосон суулгах зорилгод боломжгүй</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">%s архитектурт зориулсан APK файл шаардлагатай</string>
     <string name="expert_mode_multiple_sources_warning_title">Олон патчийн эх сурвалж сонгогдсон байна</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Өөр өөр эх сурвалжаас авсан патчууд нь хооронд нь зохицохгүй байх эсвэл аппликейшнийг эвдэх магадлалтай</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -404,6 +405,10 @@ APK-г хаанаас авахыг сонгоно уу"</string>
 
 Хамгийн сайн үр дүнд хүрэхийн тулд энэ аппликейшн &lt;b&gt;бүрэн APK&lt;/b&gt; файлыг патчлахыг зөвлөж байна"</string>
     <string name="home_split_apk_warning_pick_another">Өөр APK сонгох</string>
+    <string name="home_foreign_abi_warning_title">Өөр төхөөрөмжийн APK</string>
+    <string name="home_foreign_abi_warning_message">"Энэхүү APK нь зөвхөн &lt;b&gt;%1$s&lt;/b&gt; архитектурт зориулсан кодтой бөгөөд энэ төхөөрөмж (&lt;b&gt;%2$s&lt;/b&gt;) дээр ажиллах боломжгүй.
+
+Засварласан аппликейшн энд суугдахгүй. Үүний оронд энэ төхөөрөмжид зориулж бүтээсэн APK-г сонгоно уу"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Туршилт</string>
     <string name="home_dialog_unsupported_version_experimental_description">Энэхүү хувилбар нь туршилтын дэмжлэгтэй тул тогтворгүй эсвэл дутуу байж болзошгүй</string>
     <string name="morphe_experimental_app_version_dialog_title">Та туршиж үзэх үү? 🧪</string>
@@ -1087,9 +1092,9 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Дээд хэсгийн логог өөрчлөх</string>
     <string name="settings_advanced_patch_options_custom_header_description">Толгой хэсгийн логог өөрчлөх</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Тусгай толгойны лого болгон ашиглах зургийн хавтас.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Тусгай толгой лого болгон ашиглах зургуудын хавтас.
 
-Хавтас нь төхөөрөмжийн DPI-аас хамааран дараах хавтсуудын нэгийг эсвэл хэдэн нэгийг агуулсан байх ёстой:
+Төхөөрөмжийн DPI-аас хамаарч хавтас нь дараах хавтаснуудын нэгийг эсвэл хэдэн нэгийг агуулсан байх ёстой:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
@@ -1103,7 +1108,7 @@ morphe_header_custom_dark.png
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Shorts аппликейшны товчлолыг нуух</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Launcher-ийн удаан дарж нээх цэснээс Shorts-ийг устгана</string>
@@ -1131,6 +1136,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">Үндсэн апп-ны хувилбар (%2$s) нь патч хийсэн апп-ны хувилбартай (%1$s) тохирохгүй байна. Тохирох үндсэн хувилбарыг mount хийгээд дахин оролдоно уу</string>
     <string name="mount_stock_restore_failed_message">Android хадгалсан эх APK-г татгалзлаа. Тохирох стандарт хувилбарыг суулгаад, Mount-ийг дахин оролдоно уу</string>
     <string name="mount_stock_mismatch_message">Суурилуулсан аппликейшн нь эх хувилбар биш байна. Эх APK-г сонгох эсвэл үйлдвэрийн хувилбарыг дахин суулгаад Mount-ийг дахин оролдоно уу</string>
+    <string name="mount_downgrade_title">Хуучин хувилбарыг суулгах уу?</string>
+    <string name="mount_downgrade_message">%1$s %2$s суулгагдсан байна. Энэхүү нөхөвчийг ачаалах нь хуучин %3$s хувилбарыг дээрээс нь суулгах бөгөөд аппликейшны өгөгдлийг хадгалах болно</string>
+    <string name="mount_downgrade_notice">Шинэ хувилбараар хадгалсан өгөгдөл хуучин хувилбарт нээгдэхгүй байж болзошгүй бөгөөд өгөгдлийг цэвэрлэх хүртэл аппликейшн эхлэх үед гацах магадлалтай</string>
     <string name="installer_status_shizuku_unsupported">Суулгасан Shizuku хувилбар дэмжигдэхгүй байна</string>
     <string name="installer_action_open_shizuku">Shizuku-г нээх</string>
     <string name="installer_hint_generic">Суурилуулалт амжилтгүй боллоо. Дахин оролдох эсвэл өөр суурилуулагч сонгоно уу</string>

@@ -388,6 +388,7 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="expert_mode_options_customized">사용자 정의</string>
     <string name="expert_mode_patch_required_by_installer">선택한 설치 대상에 필요합니다</string>
     <string name="expert_mode_patch_unavailable_for_installer">선택한 설치 대상에 사용할 수 없습니다</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">%s용으로 빌드된 APK가 필요합니다</string>
     <string name="expert_mode_multiple_sources_warning_title">여러 패치 소스가 선택됨</string>
     <string name="expert_mode_multiple_sources_warning_conflict">다른 소스의 패치는 함께 작동하도록 만들어지지 않았으며 충돌하거나 앱을 손상시킬 수 있습니다</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -405,6 +406,10 @@ APK를 가져올 위치를 선택하세요"</string>
 
 최상의 결과를 얻으려면 이 앱은 &lt;b&gt;완전한 APK&lt;/b&gt;를 패치하는 것을 권장합니다"</string>
     <string name="home_split_apk_warning_pick_another">다른 APK를 선택하세요</string>
+    <string name="home_foreign_abi_warning_title">다른 기기용 APK</string>
+    <string name="home_foreign_abi_warning_message">"이 APK에는 &lt;b&gt;%1$s&lt;/b&gt;용 네이티브 코드만 포함되어 있어 이 기기(&lt;b&gt;%2$s&lt;/b&gt;)에서는 실행할 수 없습니다.
+
+패치된 앱을 여기에 설치할 수 없습니다. 대신 이 기기용으로 빌드된 APK를 선택하세요"</string>
     <string name="home_dialog_unsupported_version_experimental_label">실험 버전</string>
     <string name="home_dialog_unsupported_version_experimental_description">이 버전은 실험적 지원이 포함되어 있으며, 불안정하거나 완전하지 않을 수 있습니다</string>
     <string name="morphe_experimental_app_version_dialog_title">실험해 보시겠습니까? 🧪</string>
@@ -1088,15 +1093,15 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">커스텀 헤더 로고</string>
     <string name="settings_advanced_patch_options_custom_header_description">헤더 로고를 변경합니다</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"커스텀 헤더 로고로 사용될 이미지가 있는 폴더.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"커스텀 헤더 로고로 사용할 이미지가 포함된 폴더입니다.
 
-폴더에는 이 기기의 DPI에 따라 다음 폴더 중 하나 이상이 포함되어야 합니다:
+폴더에는 기기의 DPI에 따라 다음 폴더 중 하나 이상이 포함되어야 합니다:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-각 폴더에는 다음 파일이 모두 포함되어야 합니다:
+각 폴더에는 다음 파일들이 모두 포함되어야 합니다:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
@@ -1104,7 +1109,7 @@ morphe_header_custom_dark.png
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Shorts 앱 바로가기 숨기기</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">앱 아이콘 길게 탭하기 메뉴에서 Shorts를 제거합니다</string>
@@ -1132,6 +1137,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">순정 앱 버전(%2$s)이 패치된 앱 버전(%1$s)과 일치하지 않습니다. 일치하는 순정 버전을 마운트한 다음에 다시 시도하세요</string>
     <string name="mount_stock_restore_failed_message">Android에서 저장된 원본 APK를 거부하였습니다. 해당 버전과 일치하는 순정 앱을 설치한 후에 다시 마운트를 시도하세요</string>
     <string name="mount_stock_mismatch_message">설치된 앱이 원본이 아닙니다. 원본 APK를 선택하거나 순정 버전을 재설치한 후 다시 마운트를 시도하세요</string>
+    <string name="mount_downgrade_title">이전 버전을 설치하시겠습니까?</string>
+    <string name="mount_downgrade_message">%1$s %2$s 버전이 설치되어 있습니다. 이 패치를 마운트하면 이전 버전인 %3$s 버전이 그 위에 설치되며 앱 데이터는 유지됩니다</string>
+    <string name="mount_downgrade_notice">최신 버전에서 저장한 데이터는 이전 버전에서 열리지 않을 수 있으며, 데이터를 삭제하기 전까지 앱 시작 시 충돌이 발생할 수 있습니다</string>
     <string name="installer_status_shizuku_unsupported">설치된 Shizuku 버전은 지원되지 않습니다</string>
     <string name="installer_action_open_shizuku">Shizuku 열기</string>
     <string name="installer_hint_generic">설치할 수 없습니다. 다시 시도하거나 다른 설치 프로그램으로 변경하세요</string>

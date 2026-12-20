@@ -178,7 +178,7 @@
     <string name="sources_sort_manual_hint">Pressione e segure uma fonte para reordenar</string>
     <string name="sources_sort_last_updated">Última atualização</string>
     <string name="sources_sort_enabled_first">Habilitados primeiro</string>
-    <string name="sources_patches_source_disabled_hint">Esta fonte está desativada. Suas modificações estão listadas para referência e não são aplicadas</string>
+    <string name="sources_patches_source_disabled_hint">Esta fonte está desativada. Suas modificações estão listadas para referência e não são aplicadas </string>
     <string name="sources_management_open_in_browser">Abrir no navegador</string>
     <string name="sources_management_report_issue">Relatar um problema</string>
     <string name="sources_management_export_patches">Exportar arquivo de modificações</string>
@@ -198,7 +198,7 @@
     <string name="sources_apps_new_apps_description">Os aplicativos adicionados posteriormente aparecem na tela inicial</string>
     <string name="sources_management_prerelease_toggle">Patches pré-lançamento</string>
     <string name="sources_management_prerelease_toggle_description">Receber acesso antecipado a novas versões experimentais de patches</string>
-    <string name="sources_prerelease_warning_title">Ativar pré-lançamento de patches?</string>
+    <string name="sources_prerelease_warning_title">Ativar pré-lançamento de modificações?</string>
     <string name="sources_prerelease_warning_message">Compilações de pré-lançamento ainda estão em desenvolvimento. Os patches podem falhar ou corromper o aplicativo, e os recursos podem mudar sem aviso</string>
     <string name="expert_mode_unstable_notice">Modificações pré-lançamento ou experimentais podem ser instáveis</string>
     <string name="sources_management_experimental_versions_toggle">Versões experimentais do aplicativo</string>
@@ -218,7 +218,7 @@
     <string name="sources_management_metadata_unavailable_hint_missing">O pacote de modificações não pôde ser baixado. A URL de origem pode estar incorreta ou o arquivo não existe</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">O pacote de modificações não pôde ser baixado. A URL de origem pode estar incorreta ou o arquivo não existir. Toque para alterá-la</string>
     <string name="sources_management_outdated_manager_badge">Atualize o Morphe</string>
-    <string name="sources_management_outdated_manager_hint">Esta fonte foi criada para o patcher %1$s, mas o Morphe %2$s já inclui o patcher %3$s. Atualize o Morphe para usá-lo</string>
+    <string name="sources_management_outdated_manager_hint">Esta fonte foi criada para o patcher %1$s, mas o Morphe %2$s só inclui o patcher %3$s. Atualize o Morphe para usá-lo</string>
     <string name="sources_management_held_back_badge">Falhou</string>
     <string name="sources_management_held_back_hint">Esta fonte causou a falha do Morphe durante o carregamento, por isso está sendo ignorada. Atualize ou reimporte para tentar novamente</string>
     <string name="sources_management_signed_by">Assinado por</string>
@@ -262,7 +262,7 @@
     <string name="sources_download_fail_named">\'%s\' não pôde ser atualizado. Verifique sua conexão com a Internet e tente novamente</string>
     <string name="sources_download_endpoint_not_found">\'%s\': metadados do patch não encontrados</string>
     <!-- Shown on Android 17 when the Nearby devices permission, which covers the local network, is refused while a source is hosted there -->
-    <string name="sources_local_network_denied">Fontes na sua rede local não podem ser atualizadas sem a permissão de \"Dispositivos próximos\"</string>
+    <string name="sources_local_network_denied">Fontes na sua rede local não podem ser atualizadas sem a permissão Dispositivos próximos</string>
     <string name="sources_signing_key_changed_named">\'%s\' não foi atualizado porque sua versão mais recente não foi assinada pela chave que utilizava anteriormente</string>
     <string name="sources_signing_key_changed_local">O arquivo não está assinado pela chave que esta fonte usou anteriormente. Para confiá-lo, exclua a fonte e adicione o arquivo novamente</string>
     <string name="sources_release_incomplete_named">\'%s\' não foi atualizado porque o seu lançamento mais recente não possui patches que o Morphe possa carregar</string>
@@ -292,7 +292,7 @@
     <string name="home_apk_helper_title">Fazer o download com um aplicativo auxiliar</string>
     <string name="home_apk_helper_description">O Morphe solicitará que o aplicativo auxiliar abaixo baixe o APK original e devolva o arquivo</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
-    <string name="home_apk_helper_continue">Abrir auxiliar</string>
+    <string name="home_apk_helper_continue">Abrir o aplicativo auxiliar</string>
     <string name="home_apk_helper_warning">Apenas continue se você confiar neste aplicativo auxiliar. O Morphe verifica o pacote, a versão e a assinatura de tudo o que receber antes de aplicar as modificações</string>
     <string name="home_apk_helper_warning_unverified">Apenas continue se você confiar neste aplicativo auxiliar. O Morphe não pode verificar a assinatura deste APK, portanto, um arquivo modificado não seria detectado</string>
     <string name="home_apk_helper_no_result">O aplicativo auxiliar não devolveu um APK</string>
@@ -311,7 +311,7 @@
     <string name="home_app_info_no_saved_apk">Nenhum APK salvo. A modificação exigirá selecionar o arquivo APK novamente</string>
     <string name="home_version_requires_android">Requer Android %s+</string>
     <string name="home_apk_no_compatible_versions_title">Não suportado neste dispositivo</string>
-    <string name="home_apk_no_compatible_versions_message">&lt;b&gt;%1$s&lt;/b&gt; Não tem versões compatíveis para Android %2$s (API %3$s). Todas as versões declaradas exigem uma versão do Android mais recente</string>
+    <string name="home_apk_no_compatible_versions_message">&lt;b&gt;%1$s&lt;/b&gt; não tem versões compatíveis para Android %2$s (API %3$s). Todas as versões declaradas exigem uma versão do Android mais recente</string>
     <!-- Home Screen - Dialog 2: Download Instructions -->
     <string name="home_download_instructions_title">Baixar o APK original</string>
     <string name="home_download_instructions_finding">Procurando a página de download…</string>
@@ -324,10 +324,10 @@
     <string name="home_download_instructions_step2_search_note">O Morphe não se responsabiliza por esses sites. Ignore os que oferecem uma loja de aplicativos própria em vez de um arquivo APK</string>
     <string name="home_download_instructions_step3_search">Nesse site, baixe o APK da versão &lt;b&gt;%s&lt;/b&gt; e não a mais recente</string>
     <string name="home_download_instructions_step3_search_any">Nesse site, baixe o APK do aplicativo. É possível aplicar modificações em &lt;b&gt;Qualquer versão&lt;/b&gt;</string>
-    <string name="home_download_instructions_step2_github">Em &lt;b&gt;Assets&lt;/b&gt; da versão &lt;b&gt;%s&lt;/b&gt;, pressione o arquivo terminado em &lt;b&gt;.apk&lt;/b&gt;;</string>
-    <string name="home_download_instructions_step2_github_latest">Em &lt;b&gt;Assets&lt;/b&gt; da versão mais recente, pressione o arquivo terminado em &lt;b&gt;.apk&lt;/b&gt;;</string>
+    <string name="home_download_instructions_step2_github">Em &lt;b&gt;Assets&lt;/b&gt; da versão &lt;b&gt;%s&lt;/b&gt;, pressione o arquivo terminado em &lt;b&gt;.apk&lt;/b&gt;</string>
+    <string name="home_download_instructions_step2_github_latest">Em &lt;b&gt;Assets&lt;/b&gt; da versão mais recente, pressione o arquivo terminado em &lt;b&gt;.apk&lt;/b&gt;</string>
     <string name="home_download_instructions_step2_github_note">Se houver vários arquivos APK, escolha aquele com o nome %s ou o universal</string>
-    <string name="home_download_instructions_download_button_toast">Pressione o botão \"baixar\" no site, não aqui 😊</string>
+    <string name="home_download_instructions_download_button_toast">Pressione o botão de download no site, e não aqui 😊</string>
     <string name="home_download_instructions_download_button_toast_2">Ótimo! Agora clique em continuar e vá para o site 👆</string>
     <string name="home_download_instructions_download_button_toast_3">A prática leva à perfeição e você está chegando lá 💪</string>
     <string name="home_download_instructions_download_button_toast_4">Ainda não chegou… ainda não chegou… 🙈</string>
@@ -388,6 +388,7 @@ Escolha de onde obter o APK"</string>
     <string name="expert_mode_options_customized">Personalizado</string>
     <string name="expert_mode_patch_required_by_installer">Obrigatório para o destino de instalação selecionado</string>
     <string name="expert_mode_patch_unavailable_for_installer">Não disponível para o destino de instalação selecionado</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Necessita de um APK criado para %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Várias fontes de modificações selecionadas</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Patches de fontes diferentes não são feitos para funcionar em conjunto e podem entrar em conflito ou quebrar o aplicativo</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -405,6 +406,10 @@ Escolha de onde obter o APK"</string>
 
 Para obter os melhores resultados, este aplicativo recomenda modificar um &lt;b&gt;APK completo&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Escolha outro APK</string>
+    <string name="home_foreign_abi_warning_title">APK para outro dispositivo</string>
+    <string name="home_foreign_abi_warning_message">"Este APK possui apenas código nativo para &lt;b&gt;%1$s&lt;/b&gt;, que este dispositivo (&lt;b&gt;%2$s&lt;/b&gt;) não consegue executar.
+
+O app patcheado não será instalado aqui. Em vez disso, escolha um APK criado para este dispositivo"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Experimental</string>
     <string name="home_dialog_unsupported_version_experimental_description">Esta versão tem suporte experimental e pode ser instável ou incompleta</string>
     <string name="morphe_experimental_app_version_dialog_title">Você quer experimentar? 🧪</string>
@@ -428,12 +433,12 @@ Para obter os melhores resultados, este aplicativo recomenda modificar um &lt;b&
     <string name="home_dialog_selected_package">Pacote selecionado:</string>
     <string name="home_outdated_patches_dialog_title">Os patches podem estar desatualizados</string>
     <string name="home_outdated_patches_dialog_message">Patches mais recentes disponíveis, mas ainda não foram baixados</string>
-    <string name="home_outdated_patches_dialog_warning">Usar patches desatualizadas pode resultar em um aplicativo quebrado</string>
+    <string name="home_outdated_patches_dialog_warning">Usar modificações desatualizadas pode resultar em um aplicativo quebrado</string>
     <string name="home_outdated_patches_dialog_update_and_patch">Atualizar &amp; aplicar patch</string>
     <string name="home_low_disk_space_dialog_title">Pouco espaço</string>
     <!-- "%1$s" is the free storage and "%2$s" the amount patching needs, both in gigabytes. -->
     <string name="home_low_disk_space_dialog_message">Apenas %1$s GB de espaço de armazenamento livre disponível. A aplicação de modificações requer pelo menos %2$s GB de espaço livre para funcionar corretamente.</string>
-    <string name="home_low_disk_space_dialog_warning">Continuar pode resultar em um erro de \'arquivo não encontrado\' ou em um APK de saída corrompido</string>
+    <string name="home_low_disk_space_dialog_warning">Prosseguir pode resultar em um erro de \"arquivo não encontrado\" ou um APK de saída corrompido</string>
     <string name="home_simple_bundle_select_title">Selecione a fonte de modificações</string>
     <string name="home_simple_bundle_select_remember">Sempre use esta fonte para este aplicativo</string>
     <!-- Color picker -->
@@ -531,7 +536,7 @@ Para obter os melhores resultados, este aplicativo recomenda modificar um &lt;b&
     <string name="batch_patch_state_no_apk">Sem APK</string>
     <string name="batch_patch_state_no_patches">Sem modificações</string>
     <string name="batch_patch_state_no_selection">Nenhum selecionado</string>
-    <string name="batch_patch_no_selection">Nenhuma das modificações disponíveis estão selecionadas</string>
+    <string name="batch_patch_no_selection">Nenhuma das modificações disponíveis está selecionada</string>
     <string name="batch_patch_policy_install">Instalar quando terminar</string>
     <string name="batch_patch_policy_install_description">Instala cada aplicativo modificado assim que a fila terminar. Desativado deixa os APKs nesta tela</string>
     <string name="batch_patch_policy_mount">Montar quando terminar</string>
@@ -573,7 +578,7 @@ Para obter os melhores resultados, este aplicativo recomenda modificar um &lt;b&
     <string name="home_app_info_patches_replace_fail">Falha ao importar modificações: %s</string>
     <string name="home_app_info_repatch_no_original_apk">APK original não encontrado. Não é possível aplicar patch novamente neste aplicativo</string>
     <string name="home_app_info_original_package_name">Nome do pacote original</string>
-    <string name="home_app_info_applied_patches">Modificações aplicados</string>
+    <string name="home_app_info_applied_patches">Modificações aplicadas</string>
     <string name="home_app_info_patch_source_used">Fonte de patch utilizada</string>
     <string name="home_app_info_install_type_custom_installer">Instalador personalizado</string>
     <string name="home_app_info_install_type_system_installer">Instalador do sistema</string>
@@ -624,7 +629,7 @@ Para obter os melhores resultados, este aplicativo recomenda modificar um &lt;b&
     <string name="root_pre_patch_installer_description">Seu dispositivo tem acesso root. Escolha se este aplicativo deve ser modificado para montar em root ou instalação padrão</string>
     <string name="root_pre_patch_installer_mount_title">Modo de montagem root</string>
     <string name="root_pre_patch_installer_mount_description">Aplica patch para montagem via root e, em seguida, monta o APK sobre o aplicativo original correspondente. Sem necessidade de GmsCore</string>
-    <string name="root_mount_module_unmount_warning">Se o KernelSU tiver “Desmontar módulos por padrão” ativado, abra o KernelSU &gt; Superusuário &gt; o aplicativo que você montou &gt; Perfil &gt; Personalizado e desative “Desmontar módulos”. Caso contrário, o APK montado com patch pode não ter efeito, mesmo que o Morphe mostre que ele está montado</string>
+    <string name="root_mount_module_unmount_warning">Se o KernelSU tiver \"Desmontar módulos por padrão\" ativado, abra o KernelSU &gt; Superusuário &gt; o aplicativo que você montou &gt; Perfil &gt; Personalizado e desative \"Desmontar módulos\". Caso contrário, o APK montado com modificação pode não ter efeito, mesmo que o Morphe mostre que ele está montado</string>
     <string name="root_pre_patch_installer_standard_title">Modo de instalação padrão</string>
     <string name="root_pre_patch_installer_standard_description">Modifica como um APK normal com suporte ao GmsCore. Sua configuração de instalador é usada após a modificação</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
@@ -663,9 +668,9 @@ Para obter os melhores resultados, este aplicativo recomenda modificar um &lt;b&
     <string name="patcher_field_io_peak">Pico de E/S de armazenamento</string>
     <string name="patcher_field_value_unknown">desconhecido</string>
     <!-- Value of "Libraries": the libraries this device cannot use were dropped from the patched APK -->
-    <string name="patcher_field_value_stripped">Removidas</string>
+    <string name="patcher_field_value_stripped">removidas</string>
     <!-- Value of "Libraries": every library was left in the patched APK -->
-    <string name="patcher_field_value_kept">Mantidas</string>
+    <string name="patcher_field_value_kept">mantidas</string>
     <string name="patcher_logs_waiting">Aguardando saída do log…</string>
     <string name="patcher_logs_lost">A saída do log não é mantida entre reinicializações do aplicativo</string>
     <string name="patcher_long_step_warning">Esta etapa pode demorar um pouco. Por favor, aguarde…</string>
@@ -746,7 +751,7 @@ A desinstalação apagará permanentemente todos os dados do aplicativo"</string
     <string name="battery_optimization_not_now">Não agora</string>
     <!-- Patcher Screen - Patcher Worker -->
     <string name="patcher_notification_title">Modificações em andamento...</string>
-    <string name="patcher_notification_text">Toque para retornar patcher</string>
+    <string name="patcher_notification_text">Toque para retornar ao patcher</string>
     <string name="patcher_stop_title">Parar de aplicar patch?</string>
     <string name="patcher_stop_discards">O progresso até agora será descartado e nada será instalado</string>
     <!-- Keeps the run going, the way out of a dialog that asks whether to stop it -->
@@ -1088,9 +1093,9 @@ Opcionalmente, o caminho contém um ícone de notificação em um dos seguintes 
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Logo personalizado do cabeçalho</string>
     <string name="settings_advanced_patch_options_custom_header_description">Altera o logo do cabeçalho</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Pasta com imagens para usar como logo personalizado no cabeçalho.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Pasta com imagens para usar como um logotipo de cabeçalho personalizado.
 
-A pasta deve conter uma ou mais das seguintes pastas, de acordo com a DPI do dispositivo:
+A pasta deve conter uma ou mais das seguintes pastas, dependendo do DPI do dispositivo:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
@@ -1100,11 +1105,11 @@ Cada uma das pastas deve conter todos os seguintes arquivos:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-As dimensões das imagens devem ser as seguintes:
+As dimensões da imagem devem ser as seguintes:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Ocultar atalho Shorts do aplicativo</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Remove Shorts do menu de longo toque do launcher</string>
@@ -1132,6 +1137,9 @@ As dimensões das imagens devem ser as seguintes:
     <string name="mount_version_mismatch_message">A versão do aplicativo original (%2$s) não corresponde à versão do aplicativo modificado (%1$s). Monte a versão original correspondente, depois tente novamente</string>
     <string name="mount_stock_restore_failed_message">O Android rejeitou o APK original salvo. Instale a versão original correspondente e tente Montar novamente</string>
     <string name="mount_stock_mismatch_message">O app instalado não é o original. Escolha o APK original ou reinstale a versão de fábrica e tente Montar novamente</string>
+    <string name="mount_downgrade_title">Instalar uma versão anterior?</string>
+    <string name="mount_downgrade_message">%1$s %2$s está instalado. Montar esta modificação instala a versão anterior %3$s sobre ela e mantém os dados do aplicativo</string>
+    <string name="mount_downgrade_notice">Dados salvos pela versão mais recente podem não abrir na versão anterior, e o aplicativo poderá travar ao iniciar até que seus dados sejam limpos</string>
     <string name="installer_status_shizuku_unsupported">A versão do Shizuku instalada não é suportada</string>
     <string name="installer_action_open_shizuku">Abrir o Shizuku</string>
     <string name="installer_hint_generic">A instalação falhou. Tente novamente ou mude para um instalador diferente</string>
@@ -1466,7 +1474,7 @@ Detalhes: %2$s"</string>
     <string name="settings_section_patch_options_summary">O que o modo simples usa para modificar os aplicativos</string>
     <string name="settings_section_general">Gerais</string>
     <string name="settings_section_patcher_summary">Como os aplicativos são modificados neste dispositivo</string>
-    <string name="settings_section_help_info">Ajuda e informações</string>
+    <string name="settings_section_help_info">Ajuda &amp; informação</string>
     <string name="settings_section_about_summary">Mais sobre Morphe e como obter ajuda</string>
     <string name="settings_section_local_files">Arquivos</string>
     <string name="settings_section_backup">Backup</string>
@@ -1535,7 +1543,7 @@ Detalhes: %2$s"</string>
     <string name="accessibility_select_source">Selecionar fonte</string>
     <string name="accessibility_move_up">Mover para cima</string>
     <string name="accessibility_move_down">Mover para baixo</string>
-    <string name="accessibility_app_moved_announcement">%1$s Movido para a posição %2$s de %3$s</string>
+    <string name="accessibility_app_moved_announcement">%1$s movido para a posição %2$s de %3$s</string>
     <string name="accessibility_scroll_to_top">Ir para o topo da lista</string>
     <string name="rename">Renomear</string>
     <string name="more_options">Mais opções</string>

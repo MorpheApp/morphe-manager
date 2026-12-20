@@ -214,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">محظور</string>
     <string name="sources_management_metadata_unavailable">البيانات الوصفية غير متوفرة</string>
     <string name="sources_management_bundle_missing_badge">لم يتم التنزيل</string>
-    <string name="sources_management_metadata_unavailable_hint">تعذر التحقق من الإصدار الأخير. لا يزال التصحيح باستخدام الحزمة المثبتة يعمل، وسيحاول التحقق من التحديث التالي مرة أخرى</string>
+    <string name="sources_management_metadata_unavailable_hint">تعذر التحقق من الإصدار الأخير. لا يزال التعديل باستخدام الحزمة المثبتة يعمل، وسيحاول التحقق من التحديث التالي مرة أخرى</string>
     <string name="sources_management_metadata_unavailable_hint_missing">تعذر تنزيل حزمة التعديل. قد يكون عنوان URL المصدر غير صحيح أو أن الملف غير موجود.</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">تعذر تنزيل حزمة التعديل. قد يكون عنوان URL المصدر غير صحيح أو أن الملف غير موجود. انقر لتغييره</string>
     <string name="sources_management_outdated_manager_badge">تحديث Morphe</string>
@@ -225,7 +225,7 @@
     <string name="sources_management_signing_key_changed_badge">تم تغيير المفتاح</string>
     <string name="sources_management_signing_key_changed_hint">الإصدار الأخير غير موقّع بالمفتاح الذي استخدمه هذا المصدر سابقاً، لذا لم يتم تثبيته. انقر للمراجعة</string>
     <string name="sources_management_release_incomplete_badge">إصدار تالف</string>
-    <string name="sources_management_release_incomplete_hint">لا يحتوي الإصدار الأخير على أي تصحيحات يمكن لـ Morphe تحميلها، لذا لم يتم تثبيته. يجب على مؤلفه نشر إصدار مُصلح</string>
+    <string name="sources_management_release_incomplete_hint">لا يحتوي الإصدار الأخير على أي تعديلات يمكن لـ Morphe تحميلها، لذا لم يتم تثبيته. يجب على مؤلفه نشر إصدار مُصلح</string>
     <string name="sources_management_source_enabled">تم تفعيل المصدر</string>
     <string name="sources_management_source_disabled">تم تعطيل المصدر</string>
     <string name="sources_management_source_updating">جارٍ تحديث المصدر</string>
@@ -265,8 +265,8 @@
     <string name="sources_local_network_denied">لا يمكن تحديث المصادر الموجودة على شبكتك المحلية بدون إذن \'الأجهزة القريبة\'</string>
     <string name="sources_signing_key_changed_named">لم يتم تحديث \'%s\' لأن إصداره الأخير غير موقّع بالمفتاح الذي استخدمه سابقًا</string>
     <string name="sources_signing_key_changed_local">الملف غير موقّع بواسطة المفتاح الذي استخدمه هذا المصدر من قبل. للثقة به، احذف المصدر وأضف الملف مرة أخرى</string>
-    <string name="sources_release_incomplete_named">لم يتم تحديث \'%s\' لأن إصداره الأخير لا يحتوي على تصحيحات يمكن لـ Morphe تحميلها</string>
-    <string name="sources_release_incomplete_local">لا يحتوي الملف على أي تصحيحات يمكن لـ Morphe تحميلها. من المحتمل أنه تم بناؤه بدون دعم Android</string>
+    <string name="sources_release_incomplete_named">لم يتم تحديث \'%s\' لأن إصداره الأخير لا يحتوي على تعديلات يمكن لـ Morphe تحميلها</string>
+    <string name="sources_release_incomplete_local">لا يحتوي الملف على أي تعديلات يمكن لـ Morphe تحميلها. من المحتمل أنه تم بناؤه بدون دعم Android</string>
     <string name="sources_signing_key_trust_title">هل تثق بالمفتاح الجديد؟</string>
     <string name="sources_signing_key_trust_message">الإصدار الأخير موقّع بمفتاح مختلف. إما أن المطور استبدل مفتاحه، أو أن شخصًا آخر نشر هذا الإصدار. لا تثق به إلا إذا أعلن المطور عن مفتاح جديد.</string>
     <string name="sources_signing_key_trust_message_unsigned">الإصدار الأخير غير موقّع. إما أن المطور توقف عن توقيع الإصدارات، أو أن شخصًا آخر نشر هذا الإصدار. لا تثق به إلا إذا أعلن عنه المطور</string>
@@ -388,6 +388,7 @@
     <string name="expert_mode_options_customized">مخصص</string>
     <string name="expert_mode_patch_required_by_installer">مطلوب لوجهة التثبيت المحددة</string>
     <string name="expert_mode_patch_unavailable_for_installer">غير متاح لوجهة التثبيت المحددة</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">يتطلب ملف APK مبني لـ %s</string>
     <string name="expert_mode_multiple_sources_warning_title">تم تحديد مصادر تعديل متعددة</string>
     <string name="expert_mode_multiple_sources_warning_conflict">التعديلات من مصادر مختلفة غير مصممة للعمل معًا وقد تتعارض أو تؤدي إلى توقف التطبيق عن العمل</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -405,6 +406,10 @@
 
 للحصول على أفضل النتائج، يوصي هذا التطبيق بتعديل &lt;b&gt;APK كامل&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">اختر ملف APK آخر</string>
+    <string name="home_foreign_abi_warning_title">ملف APK لجهاز آخر</string>
+    <string name="home_foreign_abi_warning_message">"يحتوي ملف APK هذا على كود أصلي لـ &lt;b&gt;%1$s&lt;/b&gt; فقط، وهو ما لا يمكن لهذا الجهاز (&lt;b&gt;%2$s&lt;/b&gt;) تشغيله.
+
+لن يتم تثبيت التطبيق المعدل هنا. اختر بدلًا من ذلك ملف APK مبني لهذا الجهاز"</string>
     <string name="home_dialog_unsupported_version_experimental_label">تجريبي</string>
     <string name="home_dialog_unsupported_version_experimental_description">يوفر هذا الإصدار دعمًا تجريبيًا، وقد يكون غير مستقر أو غير مكتمل</string>
     <string name="morphe_experimental_app_version_dialog_title">هل تريد التجربة؟ 🧪</string>
@@ -1091,23 +1096,23 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">علامة شعار مخصصة</string>
     <string name="settings_advanced_patch_options_custom_header_description">يغيّر علامة الشعار</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"مجلد يحتوي على صور لاستخدامها كشعار مخصّص للشريط العلوي.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"مجلد يحتوي على صور لاستخدامها كشعار مخصص للشريط العلوي.
 
 يجب أن يحتوي المجلد على مجلد واحد أو أكثر من المجلدات التالية، حسب كثافة شاشة الجهاز (DPI):
-• drawable-hdpi
-• drawable-xhdpi
-• drawable-xxhdpi
-• drawable-xxxhdpi
+- drawable-hdpi
+- drawable-xhdpi
+- drawable-xxhdpi
+- drawable-xxxhdpi
 
 يجب أن يحتوي كل مجلد منها على جميع الملفات التالية:
-• morphe_header_custom_light.png
-• morphe_header_custom_dark.png
+morphe_header_custom_light.png
+morphe_header_custom_dark.png
 
-يجب أن تكون أبعاد الصورة كما يلي:
-• drawable-hdpi: 194x72 px
-• drawable-xhdpi: 258x96 px
-• drawable-xxhdpi: 387x144 px
-• drawable-xxxhdpi: 512x192 px"</string>
+يجب أن تكون أبعاد الصور كما يلي:
+- drawable-hdpi: 194x72 px
+- drawable-xhdpi: 258x96 px
+- drawable-xxhdpi: 387x144 px
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">إخفاء اختصار تطبيق Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">يُزيل Shorts من قائمة الضغط المطوّل على الأيقونة في Widget الشاشة الرئيسية</string>
@@ -1135,6 +1140,9 @@ morphe_adaptive_monochrome_custom.xml
     <string name="mount_version_mismatch_message">إصدار التطبيق الأصلي (%2$s) لا يتطابق مع إصدار التطبيق المعدل (%1$s). قم بتركيب الإصدار الأصلي المطابق، ثم حاول مرة أخرى</string>
     <string name="mount_stock_restore_failed_message">رفض Android ملف APK الأصلي المحفوظ. قم بتثبيت الإصدار الأصلي المطابق، ثم حاول التركيب مرة أخرى</string>
     <string name="mount_stock_mismatch_message">التطبيق المثبت ليس هو التطبيق الأصلي. اختر ملف APK الأصلي أو أعد تثبيت الإصدار الأصلي، ثم حاول عملية التثبيت Mount مرة أخرى</string>
+    <string name="mount_downgrade_title">تثبيت إصدار أقدم؟</string>
+    <string name="mount_downgrade_message">تم تثبيت %1$s %2$s. سيؤدي تثبيت هذا التعديل إلى تثبيت الإصدار الأقدم %3$s فوقه مع الاحتفاظ ببيانات التطبيق</string>
+    <string name="mount_downgrade_notice">قد لا تفتح البيانات التي تم حفظها بواسطة الإصدار الأحدث في الإصدار الأقدم، وقد يتوقف التطبيق عن العمل عند التشغيل حتى يتم مسح بياناته</string>
     <string name="installer_status_shizuku_unsupported">إصدار Shizuku المثبت غير مدعوم</string>
     <string name="installer_action_open_shizuku">فتح Shizuku</string>
     <string name="installer_hint_generic">فشل التثبيت. حاول مرة أخرى أو قم بالتبديل إلى أداة تثبيت أخرى</string>

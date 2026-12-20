@@ -388,6 +388,7 @@
     <string name="expert_mode_options_customized">Настроено</string>
     <string name="expert_mode_patch_required_by_installer">Требуется для выбранного способа установки</string>
     <string name="expert_mode_patch_unavailable_for_installer">Недоступно для выбранного способа установки</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Требуется APK, созданный для %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Выбрано несколько источников патчей</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Патчи из разных источников не предназначены для совместной работы и могут конфликтовать или нарушать работу программы</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -405,6 +406,10 @@
 
 Для наилучших результатов рекомендуется патчить &lt;b&gt;полный APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Выберите другой APK</string>
+    <string name="home_foreign_abi_warning_title">APK для другого устройства</string>
+    <string name="home_foreign_abi_warning_message">"Этот APK содержит нативный код только для &lt;b&gt;%1$s&lt;/b&gt;, который данное устройство (&lt;b&gt;%2$s&lt;/b&gt;) не может запустить.
+
+Патченное приложение не будет установлено здесь. Вместо этого выберите APK, созданный для этого устройства"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Экспериментальный</string>
     <string name="home_dialog_unsupported_version_experimental_description">Эта версия имеет экспериментальную поддержку и может быть нестабильной или неполной</string>
     <string name="morphe_experimental_app_version_dialog_title">Хотите поэкспериментировать? 🧪</string>
@@ -1088,7 +1093,7 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Свой логотип в заголовке</string>
     <string name="settings_advanced_patch_options_custom_header_description">Изменяет логотип в заголовке</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Папка с изображениями для своего логотипа в заголовке.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Папка с изображениями, которые будут использоваться в качестве пользовательского логотипа в заголовке.
 
 Папка должна содержать одну или несколько из следующих папок, в зависимости от DPI устройства:
 - drawable-hdpi
@@ -1096,15 +1101,15 @@ morphe_adaptive_monochrome_custom.xml
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-В каждой из папок должны быть все следующие файлы:
+Каждая из папок должна содержать все следующие файлы:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Размеры изображений должны быть такими:
+Размеры изображений должны быть следующими:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Скрыть ярлык Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Убирает Shorts из меню долгого нажатия на значок в лаунчере</string>
@@ -1132,6 +1137,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">Версия оригинального приложения (%2$s) не совпадает с версией пропатченного приложения (%1$s). Смонтируйте подходящую оригинальную версию, затем повторите попытку</string>
     <string name="mount_stock_restore_failed_message">Android отклонил сохраненный оригинальный APK. Установите соответствующую версию приложения, затем попробуйте смонтировать снова</string>
     <string name="mount_stock_mismatch_message">Установленное приложение не является оригинальным. Выберите оригинальный APK или переустановите стоковую версию, затем попробуйте смонтировать снова</string>
+    <string name="mount_downgrade_title">Установить более старую версию?</string>
+    <string name="mount_downgrade_message">Установлен %1$s %2$s. Монтирование этого патча установит поверх него более старую версию %3$s и сохранит данные приложения</string>
+    <string name="mount_downgrade_notice">Данные, сохраненные более новой версией, могут не открыться в старой, и приложение может вылетать при запуске, пока его данные не будут очищены</string>
     <string name="installer_status_shizuku_unsupported">Версия установленного Shizuku не поддерживается</string>
     <string name="installer_action_open_shizuku">Открыть Shizuku</string>
     <string name="installer_hint_generic">Установка не удалась. Повторите попытку или переключитесь на другой установщик</string>

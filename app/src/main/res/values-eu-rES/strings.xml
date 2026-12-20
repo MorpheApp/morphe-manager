@@ -387,6 +387,7 @@ Aukeratu non hartu APK-a"</string>
     <string name="expert_mode_options_customized">Pertsonalizatua</string>
     <string name="expert_mode_patch_required_by_installer">Hautatutako instalazio helburuetarako beharrezkoa</string>
     <string name="expert_mode_patch_unavailable_for_installer">Ez dago eskuragarri hautatutako instalazio helburuetarako</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">%s rakuin buildatutako APK bat behar du</string>
     <string name="expert_mode_multiple_sources_warning_title">Iturri anitz hautatuta</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Iturri desberdinetako patch-ak ez daude elkarrekin funtzionatzeko diseinatuta eta gatazka sortu ditzakete edo aplikazioa hondatu dezakete</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -404,6 +405,10 @@ Aukeratu non hartu APK-a"</string>
 
 Emaitza onenak lortzeko, aplikazio honek &lt;b&gt;APK osoa&lt;/b&gt; patchatzea gomendatzen du"</string>
     <string name="home_split_apk_warning_pick_another">Hautatu beste APK bat</string>
+    <string name="home_foreign_abi_warning_title">Beste gailu batentzat egindako APK bat</string>
+    <string name="home_foreign_abi_warning_message">"APK honek &lt;b&gt;%1$s&lt;/b&gt; rakuin kode nativoa soilik du, eta gailu honek (&lt;b&gt;%2$s&lt;/b&gt;) ezin du exekutatu.
+
+Patchatutako aplikazioa ez da hemen instalatuko. Gailu honentzat buildatutako APK bat aukeratu hobeki"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Experimentala</string>
     <string name="home_dialog_unsupported_version_experimental_description">Bertsio honek laguntza esperimentala du, eta ezegonkorra edo osatugabea izan daiteke</string>
     <string name="morphe_experimental_app_version_dialog_title">Experimentatu nahi duzu? 🧪</string>
@@ -1087,23 +1092,23 @@ Nahi izanez gero, bideak jakinarazpen-ikono bat izan dezake formatu hauetako bat
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Goiburuko logotipo pertsonalizatua</string>
     <string name="settings_advanced_patch_options_custom_header_description">Goiburuko logotipoa aldatzen du</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Header logo pertsonalizatua gisa erabiliko diren irudiak dituen karpeta.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Kopuru, goiburuko logotipo pertsonalizatua gisa erabiliko diren irudiek duten karpeta.
 
-Karpetak gailuaren DPIaren arabera honako karpeta hauetako bat edo batzuk izan behar ditu:
+Karpetak honako karpeta hauetako bat edo bat gehiago izan behar ditu, gailuaren DPIaren arabera:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Karpeta bakoitzak fitxategi hauek izan behar ditu:
+Karpeta bakoitzak honako fitxamen guztiak izan behar ditu:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Irudien dimentsioak hauek izan behar dira:
+Irudien dimentsioak honako hauek izan behar dira:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Ezkutatu Shorts aplikazioaren lasterbidea</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Shorts kentzen du abiarazlearen luze-sakatze menutik</string>
@@ -1131,6 +1136,9 @@ Irudien dimentsioak hauek izan behar dira:
     <string name="mount_version_mismatch_message">Stock aplikazioaren bertsioa (%2$s) ez dator bat patched aplikazioaren bertsioarekin (%1$s). Muntatu bat datorren stock bertsioa, eta saiatu berriro</string>
     <string name="mount_stock_restore_failed_message">Android-ek uste du gorde zen APK originala. Instalatu bertsio stock dagokiona, eta saiatu Mount berriro</string>
     <string name="mount_stock_mismatch_message">Instalatu den aplikazioa ez da jatorrizkoa. Aukeratu APK jatorrizkoa edo instalatu berriz jatorrizko bertsioa, eta saiatu berriz Mount egiteko</string>
+    <string name="mount_downgrade_title">Bertsio zahago bat instalatu?</string>
+    <string name="mount_downgrade_message">%1$s %2$s instalatuta dago. Patch hau mount egiteak bertsio zahagoa %3$s instalatzea dakar gainean, eta aplikazioaren datuak gordetzen ditu</string>
+    <string name="mount_downgrade_notice">Bertsio berriagoak gordetako datuak agian ez dira zahagoan irekiko, eta aplikazioa crash egin dezake hasieran datuak garbitu arte</string>
     <string name="installer_status_shizuku_unsupported">Instalatutako Shizuku bertsioa ez da onartzen</string>
     <string name="installer_action_open_shizuku">Ireki Shizuku</string>
     <string name="installer_hint_generic">Instalazioak huts egin du. Saiatu berriro edo aldatu beste instalatzaile batera</string>

@@ -387,6 +387,7 @@ Velg hvor APK-filen skal hentes fra"</string>
     <string name="expert_mode_options_customized">Tilpasset</string>
     <string name="expert_mode_patch_required_by_installer">Kreves for det valgte installasjonsmålet</string>
     <string name="expert_mode_patch_unavailable_for_installer">Ikke tilgjengelig for det valgte installasjonsmålet</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Trenger en APK bygget for %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Flere patch-kilder valgt</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Patches fra ulike kilder er ikke laget for å fungere sammen og kan føre til konflikter eller ødelegge appen</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -404,6 +405,10 @@ Velg hvor APK-filen skal hentes fra"</string>
 
 For de beste resultatene anbefaler denne appen å patche en &lt;b&gt;full APK-fil&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Velg en annen APK-fil</string>
+    <string name="home_foreign_abi_warning_title">APK for en annen enhet</string>
+    <string name="home_foreign_abi_warning_message">"Denne APK-en har bare nativ kode for &lt;b&gt;%1$s&lt;/b&gt;, som denne enheten (&lt;b&gt;%2$s&lt;/b&gt;) ikke kan kjøre.
+
+Den patchede appen vil ikke installeres her. Velg i stedet en APK bygget for denne enheten"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperimentell</string>
     <string name="home_dialog_unsupported_version_experimental_description">Denne versjonen har eksperimentell støtte og kan være ustabil eller ufullstendig</string>
     <string name="morphe_experimental_app_version_dialog_title">Vil du eksperimentere? 🧪</string>
@@ -1087,9 +1092,9 @@ Eventuelt inneholder banen et varslingsikon i et av følgende formater:
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Egendefinert header-logo</string>
     <string name="settings_advanced_patch_options_custom_header_description">Endrer header-logoen</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Mappe med bilder som skal brukes som en egendefinert header-logo.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Mappe med bilder som skal brukes som en tilpasset header-logo.
 
- Mappen må inneholde en eller flere av følgende mapper, avhengig av enhetens DPI:
+Mappen må inneholde en eller flere av følgende mapper, avhengig av DPI-en til enheten:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
@@ -1099,11 +1104,11 @@ Hver av mappene må inneholde alle følgende filer:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
- Bilde dimensjoner må være som følger:
+Bildedimensjonene må være som følger:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Skjul Shorts-app-snarvei</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Fjerner Shorts fra langtrykkmenyen for startskjermen</string>
@@ -1131,6 +1136,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">Standardversjonen (%2$s) stemmer ikke overens med den patchede appversjonen (%1$s). Monter den matchende standardversjonen, og prøv igjen</string>
     <string name="mount_stock_restore_failed_message">Android avviste den lagrede originale APK-en. Installer den matchende standardversjonen, og prøv å montere igjen.</string>
     <string name="mount_stock_mismatch_message">Den installerte appen er ikke den originale. Velg den originale APK-filen eller installer fabrikkversjonen på nytt, og prøv Monter igjen</string>
+    <string name="mount_downgrade_title">Installere en eldre versjon?</string>
+    <string name="mount_downgrade_message">%1$s %2$s er installert. Ved å montere denne patchen installeres den eldre versjonen %3$s over den, og appdataene bevares</string>
+    <string name="mount_downgrade_notice">Data lagret av den nyere versjonen åpnes kanskje ikke i den eldre, og appen kan da krasje ved oppstart frem til dataene slettes</string>
     <string name="installer_status_shizuku_unsupported">Den installerte Shizuku-versjonen støttes ikke</string>
     <string name="installer_action_open_shizuku">Åpne Shizuku</string>
     <string name="installer_hint_generic">Installeringen mislyktes. Prøv igjen eller bytt til et annet installasjonsprogram</string>

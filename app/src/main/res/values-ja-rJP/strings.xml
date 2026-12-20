@@ -225,7 +225,7 @@
     <string name="sources_management_signing_key_changed_badge">署名キーが変更されました</string>
     <string name="sources_management_signing_key_changed_hint">最新のリリースは、このソースで以前使用されていた署名キーで署名されていないため、インストールされませんでした。タップして確認してください</string>
     <string name="sources_management_release_incomplete_badge">不完全なリリース</string>
-    <string name="sources_management_release_incomplete_hint">最新リリースにMorpheがロードできるパッチが含まれていないため、インストールされませんでした。作成者が修正版を公開する必要があります</string>
+    <string name="sources_management_release_incomplete_hint">最新リリースには Morphe が読み込めるパッチが含まれていないため、インストールされませんでした。パッチ作成者が修正版を公開するまでお待ちください</string>
     <string name="sources_management_source_enabled">有効にしました</string>
     <string name="sources_management_source_disabled">無効にしました</string>
     <string name="sources_management_source_updating">ソースを更新中</string>
@@ -265,8 +265,8 @@
     <string name="sources_local_network_denied">ローカル ネットワーク上のソースは、「付近のデバイス」権限がないと更新できません</string>
     <string name="sources_signing_key_changed_named">「%s」の最新リリースは、以前に使用されていた署名キーで署名されていないため、更新されませんでした</string>
     <string name="sources_signing_key_changed_local">このファイルは、このソースで以前使用されていた署名キーで署名されていません。信頼するには、ソースを削除してからファイルを再度追加してください</string>
-    <string name="sources_release_incomplete_named">「%s」の最新リリースにMorpheがロードできるパッチが含まれていないため、更新されませんでした</string>
-    <string name="sources_release_incomplete_local">このファイルにはMorpheがロードできるパッチが含まれていません。Androidサポートなしでビルドされた可能性があります</string>
+    <string name="sources_release_incomplete_named">「%s」の最新リリースに Morphe が読み込めるパッチが含まれていないため、更新されませんでした</string>
+    <string name="sources_release_incomplete_local">このファイルには、Morphe が読み込めるパッチが含まれていません。Android に対応していない状態でビルドされた可能性があります</string>
     <string name="sources_signing_key_trust_title">新しい署名キーを信頼しますか？</string>
     <string name="sources_signing_key_trust_message">最新のリリースは以前とは異なる署名キーで署名されています。開発者が署名キーを変更したか、第三者がこのリリースを公開した可能性があります。開発者が新しい署名キーへの変更を告知している場合に限り、信頼してください</string>
     <string name="sources_signing_key_trust_message_unsigned">最新のリリースには署名がありません。開発者がリリースへの署名をやめたか、第三者がこのリリースを公開した可能性があります。開発者が公開を告知している場合に限り、信頼してください</string>
@@ -388,6 +388,7 @@ APK ファイルの取得元を選択してください"</string>
     <string name="expert_mode_options_customized">カスタマイズ済み</string>
     <string name="expert_mode_patch_required_by_installer">選択したインストール対象に必要です</string>
     <string name="expert_mode_patch_unavailable_for_installer">選択したインストール対象では利用できません</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">%s用にビルドされたAPKが必要です</string>
     <string name="expert_mode_multiple_sources_warning_title">複数のパッチソースが選択されました</string>
     <string name="expert_mode_multiple_sources_warning_conflict">異なるソースのパッチは併用を想定していないため、競合したり、アプリが正常に動作しなくなったりする場合があります</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -405,6 +406,10 @@ APK ファイルの取得元を選択してください"</string>
 
 このアプリのパッチには、&lt;b&gt;フル APK&lt;/b&gt; を使用することをお勧めします"</string>
     <string name="home_split_apk_warning_pick_another">別の APK を選択してください</string>
+    <string name="home_foreign_abi_warning_title">別のデバイス用APK</string>
+    <string name="home_foreign_abi_warning_message">"このAPKには&lt;b&gt;%1$s&lt;/b&gt;用のネイティブコードしか含まれていないため、このデバイス(&lt;b&gt;%2$s&lt;/b&gt;)では実行できません。
+
+パッチ適用後のアプリはここにインストールできません。代わりに、このデバイス用にビルドされたAPKを選択してください"</string>
     <string name="home_dialog_unsupported_version_experimental_label">実験的</string>
     <string name="home_dialog_unsupported_version_experimental_description">このバージョンは実験的な機能を含んでおり、不安定または不完全である可能性があります</string>
     <string name="morphe_experimental_app_version_dialog_title">試してみますか？ 🧪</string>
@@ -1105,7 +1110,7 @@ morphe_header_custom_dark.png
 - drawable-hdpi: 194x72 ピクセル
 - drawable-xhdpi: 258x96 ピクセル
 - drawable-xxhdpi: 387x144 ピクセル
-- drawable-xxxhdpi: 512x192 ピクセル"</string>
+- drawable-xxxhdpi: 516x192 ピクセル"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">ショートカットを非表示</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">ホーム画面の長押しメニューからショートの項目を削除します</string>
@@ -1133,6 +1138,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">オリジナルのアプリのバージョン (%2$s) がパッチ適用済みアプリのバージョン (%1$s) と一致しません。対応するオリジナルのアプリをマウントしてから、再度お試しください</string>
     <string name="mount_stock_restore_failed_message">Android が保存済みのオリジナルの APK を拒否しました。対応する純正バージョンをインストールしてから、再度マウントしてください</string>
     <string name="mount_stock_mismatch_message">インストールされているアプリはオリジナル版ではありません。オリジナルの APK を選択するか、純正バージョンを再インストールしてから、再度マウントしてください</string>
+    <string name="mount_downgrade_title">古いバージョンをインストールしますか？</string>
+    <string name="mount_downgrade_message">%1$s %2$s がインストールされています。このパッチをマウントすると、古いバージョン %3$s が上書きインストールされ、アプリデータは保持されます</string>
+    <string name="mount_downgrade_notice">新しいバージョンで保存されたデータは、古いバージョンでは開けない可能性があり、その場合、データを消去するまでアプリの起動時にクラッシュすることがあります</string>
     <string name="installer_status_shizuku_unsupported">インストールされている Shizuku のバージョンはサポートされていません</string>
     <string name="installer_action_open_shizuku">Shizuku を開く</string>
     <string name="installer_hint_generic">インストールに失敗しました。もう一度試すか、別のインストーラーを使用してください</string>
@@ -1385,8 +1393,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">ダウンロード手順をスキップして、信頼できるヘルパーを開きます</string>
     <string name="settings_system_apk_download_helper_auto_batch">APKをバッチで自動的にダウンロードする</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">キューに登録されているすべてのアプリについて、パッチがサポートする最新バージョンを確認し、不足している場合やバージョンが古い場合に、最初の信頼できるヘルパーを使用してダウンロードします</string>
-    <string name="settings_system_apk_download_helper_auto_unverifiable">未検証のAPKを自動的にダウンロードする</string>
-    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Morpheが署名を確認できないAPKもダウンロードされるため、改ざんされたファイルが検出されない可能性があります</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">未検証の APK を自動的にダウンロード</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Morphe が署名を検証できない APK もダウンロードされるため、改ざんされたファイルが検出されない可能性があります</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">ファイルが見つかりません</string>
     <string name="file_picker_read_error">このディレクトリを読み取ることができません</string>

@@ -387,6 +387,7 @@
     <string name="expert_mode_options_customized">自訂</string>
     <string name="expert_mode_patch_required_by_installer">選定安裝目標需要</string>
     <string name="expert_mode_patch_unavailable_for_installer">未針對選定的安裝目標提供</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">需要為 %s 建置 APK</string>
     <string name="expert_mode_multiple_sources_warning_title">已選取多個修補來源</string>
     <string name="expert_mode_multiple_sources_warning_conflict">不同來源的修補程式並非設計為彼此相容，可能會互相衝突或導致應用程式無法正常運作</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -404,6 +405,10 @@
 
 為取得最佳結果，建議使用&lt;b&gt;完整 APK&lt;/b&gt;檔案修補"</string>
     <string name="home_split_apk_warning_pick_another">選擇其他 APK</string>
+    <string name="home_foreign_abi_warning_title">適用於其他裝置的 APK</string>
+    <string name="home_foreign_abi_warning_message">"此 APK 僅包含 &lt;b&gt;%1$s&lt;/b&gt; 的原生代碼，而此裝置 (&lt;b&gt;%2$s&lt;/b&gt;) 無法執行。
+
+修補後的應用程式將無法在此安裝。請選擇一個為此裝置建置的 APK"</string>
     <string name="home_dialog_unsupported_version_experimental_label">實驗性</string>
     <string name="home_dialog_unsupported_version_experimental_description">此版本具有實驗性支援，可能不穩定或不完整</string>
     <string name="morphe_experimental_app_version_dialog_title">確定要嘗試實驗性版本？ 🧪</string>
@@ -1087,15 +1092,15 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">自訂標頭標誌</string>
     <string name="settings_advanced_patch_options_custom_header_description">變更標頭標誌</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"存放自訂標頭標誌圖片的資料夾。
+    <string name="settings_advanced_patch_options_custom_header_instruction">"包含可用作自定義標題圖標圖片的資料夾。
 
-請依裝置的 DPI，在資料夾中放入下列一或多個子資料夾：
+根據裝置的 DPI，該資料夾必須包含以下一個或多個資料夾：
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-每個子資料夾都必須包含下列所有檔案：
+每個資料夾必須包含以下所有文件：
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
@@ -1103,7 +1108,7 @@ morphe_header_custom_dark.png
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">隱藏 Shorts 應用程式捷徑</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">從主畫面圖示的長按選單中移除 Shorts</string>
@@ -1131,6 +1136,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">原廠應用程式版本（%2$s）與修補後的應用程式版本（%1$s）不符。請掛載相符的原廠版本，然後再試一次</string>
     <string name="mount_stock_restore_failed_message">Android 已拒絕儲存的原始 APK。請安裝相符的原始版本，再重新掛載</string>
     <string name="mount_stock_mismatch_message">已安裝的應用程式並非原版。請選擇原版 APK 或重新安裝原廠版本，然後再次嘗試掛載</string>
+    <string name="mount_downgrade_title">安裝較舊版本？</string>
+    <string name="mount_downgrade_message">已安裝 %1$s %2$s。掛載此補丁將在其上安裝較舊版本 %3$s 並保留應用程式數據</string>
+    <string name="mount_downgrade_notice">較新版本儲存的數據可能無法在較舊版本中開啟，且在清除數據之前，應用程式可能會在啟動時崩潰</string>
     <string name="installer_status_shizuku_unsupported">安裝的 Shizuku 版本不受支援</string>
     <string name="installer_action_open_shizuku">開啟 Shizuku</string>
     <string name="installer_hint_generic">安裝失敗。請再試一次，或切換至其他安裝程式</string>

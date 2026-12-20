@@ -387,6 +387,7 @@ Chagua mahali pa kuchukulia APK yake"</string>
     <string name="expert_mode_options_customized">Iliyoboreshwa</string>
     <string name="expert_mode_patch_required_by_installer">Inahitajika kwa lengo la usakinishaji lililochaguliwa</string>
     <string name="expert_mode_patch_unavailable_for_installer">Haikupatikana kwa lengo la usakinishaji lililochaguliwa</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Inahitaji APK iliyojengwa kwa ajili ya %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Vyanzo vingi vya patch vimechaguliwa</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Patch kutoka vyanzo tofauti hazijatengenezwa kufanya kazi pamoja na zinaweza kugongana au kuharibu programu</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -404,6 +405,10 @@ Chagua mahali pa kuchukulia APK yake"</string>
 
 Kwa matokeo bora, programu hii inapendekeza kutumia &lt;b&gt;full APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Chagua APK nyingine</string>
+    <string name="home_foreign_abi_warning_title">APK ya kifaa kingine</string>
+    <string name="home_foreign_abi_warning_message">"APK hii ina msimbo asilia wa &lt;b&gt;%1$s&lt;/b&gt; pekee, ambao kifaa hiki (&lt;b&gt;%2$s&lt;/b&gt;) hakiwezi kuendesha.
+
+Programu iliyorekebishwa haitaidhinishwa hapa. Badala yake chagua APK iliyojengwa kwa ajili ya kifaa hiki"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Ya majaribio</string>
     <string name="home_dialog_unsupported_version_experimental_description">Toleo hili lina msaada wa majaribio na linaweza kuwa lisilo thabiti au lisilo kamili</string>
     <string name="morphe_experimental_app_version_dialog_title">Je, unataka kufanya majaribio? 🧪</string>
@@ -1087,7 +1092,7 @@ Hiari, njia hiyo ina aikoni ya taarifa katika moja ya mifumo ifuatayo:
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Nembo maalum ya kichwa</string>
     <string name="settings_advanced_patch_options_custom_header_description">Inabadilisha nembo ya kichwa cha habari</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Folda yenye picha za kutumia kama nembo ya kichwa ya kioo.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Folda yenye picha za kutumia kama nembo ya kichwa cha habari ya kioja.
 
 Folda lazima iwe na moja au zaidi ya folda zifuatazo, kulingana na DPI ya kifaa:
 - drawable-hdpi
@@ -1099,11 +1104,11 @@ Kila folda lazima iwe na faili zote zifuatazo:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Vipimo vya picha lazima viwe kama vifuatavyo:
+Vipimo vya picha lazima viwe kama ifuatavyo:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Ficha njia ya mkato ya programu ya Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Huondoa Shorts kwenye menyu ya kubonyeza kwa muda mrefu ya launcher</string>
@@ -1131,6 +1136,9 @@ Vipimo vya picha lazima viwe kama vifuatavyo:
     <string name="mount_version_mismatch_message">Toleo la programu ya awali (%2$s) halilingani na toleo la programu iliyorekebishwa (%1$s). Weka toleo la awali linalolingana, kisha jaribu tena</string>
     <string name="mount_stock_restore_failed_message">Android imekataa APK asili iliyohifadhiwa. Sakinisha toleo sahihi la stock, kisha jaribu Mount tena</string>
     <string name="mount_stock_mismatch_message">App iliyosakinishwa si ya asili. Chagua APK ya asili au sakinisha tena toleo la stock, kisha jaribu Mount tena</string>
+    <string name="mount_downgrade_title">Sakinisha toleo la zamani?</string>
+    <string name="mount_downgrade_message">%1$s %2$s imesakinishwa. Kusakinisha patch hii kutasakinisha toleo la zamani %3$s juu yake na kuhifadhi data ya programu</string>
+    <string name="mount_downgrade_notice">Data iliyohifadhiwa na toleo jipya inaweza isiweze kufunguka katika toleo la zamani, na programu inaweza kufungwa ghafla wakati wa kuanza hadi data yake ifutwe</string>
     <string name="installer_status_shizuku_unsupported">Toleo la Shizuku lililosakinishwa halitungwi</string>
     <string name="installer_action_open_shizuku">Fungua Shizuku</string>
     <string name="installer_hint_generic">Usakinishaji umefeli. Jaribu tena au badilisha kwenda kwa kisakinishi kingine</string>

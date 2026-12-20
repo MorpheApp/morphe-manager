@@ -22,11 +22,11 @@
     <string name="home_more_apps_hide_message">می‌توانید در هر زمان آن را از %1$s بازگردانید</string>
     <string name="home_app_hide_message">این برنامه از صفحهٔ اصلی پنهان خواهد شد. بعداً می‌توانید آن را با دکمهٔ انتهای فهرست، از بخش برنامه‌های پنهان بازیابی کنید.</string>
     <string name="home_app_will_be_hidden">این برنامه پنهان خواهد شد</string>
-    <string name="home_app_hidden_named">%s hidden</string>
-    <string name="home_app_shown_named">%s shown</string>
+    <string name="home_app_hidden_named">%s پنهان</string>
+    <string name="home_app_shown_named">%s نمایان</string>
     <string name="home_app_no_hidden">هیچ برنامهٔ پنهانی وجود ندارد</string>
     <string name="home_app_hidden_apps_title">برنامه‌های پنهان</string>
-    <string name="home_app_hidden_apps_hint">برای آشکارسازی ضربه بزنید</string>
+    <string name="home_app_hidden_apps_hint">برای لغو پنهان‌سازی ضربه بزنید</string>
     <string name="home_apps_unhide_message">برنامه‌های پنهان‌نشده به صفحه اصلی باز می‌گردند</string>
     <string name="home_app_patch_sources_description">منابعی که تیک نخورده بمانند هنگام پچ کردن این برنامه‌ها ارائه نمی‌شوند و پچ‌های آن‌ها هرگز خودبه‌خود به انتخاب اضافه نمی‌شوند. هر منبع برای سایر برنامه‌ها فعال می‌ماند.</string>
     <string name="home_app_patch_sources_mixed">ارائه‌شده برای %1$s از %2$s</string>
@@ -68,6 +68,7 @@
     <string name="home_update_success">به روزرسانی منابع کامل شد</string>
     <string name="home_update_success_subtitle">منابع شما به‌روز هستند</string>
     <string name="home_sources_are_loading">منابع در حال بارگذاری هستند، لطفاً صبر کنید…</string>
+    <string name="home_sources_no_patches">هیچکدام از منابع فعال‌شده پچ ندارند</string>
     <string name="home_search_apps">جستجوی برنامه‌ها</string>
     <string name="list_options_title">مرتب‌سازی و فیلتر</string>
     <string name="list_options_state_description">مرتب‌شده بر اساس %1$s، فیلترشده بر اساس %2$s</string>
@@ -387,6 +388,7 @@
     <string name="expert_mode_options_customized">سفارشی‌شده</string>
     <string name="expert_mode_patch_required_by_installer">برای هدف نصب انتخاب‌شده لازم است</string>
     <string name="expert_mode_patch_unavailable_for_installer">برای هدف نصب انتخاب‌شده در دسترس نیست</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">به یک APK ساخته شده برای %s نیاز است</string>
     <string name="expert_mode_multiple_sources_warning_title">چند منبع پچ انتخاب شده‌اند</string>
     <string name="expert_mode_multiple_sources_warning_conflict">پچ‌های منابع مختلف برای کار با یکدیگر ساخته نشده‌اند و ممکن است باعث تداخل شوند یا برنامه را خراب کنند</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -404,6 +406,10 @@
 
 برای دریافت بهترین نتیجه، این برنامه پچ‌کردن یک فایل &lt;b&gt;APK کامل&lt;/b&gt; را توصیه می‌کند."</string>
     <string name="home_split_apk_warning_pick_another">یک APK دیگر انتخاب کنید</string>
+    <string name="home_foreign_abi_warning_title">APK برای دستگاهی دیگر</string>
+    <string name="home_foreign_abi_warning_message">"این APK فقط دارای کد نیتیو برای &lt;b&gt;%1$s&lt;/b&gt; است که این دستگاه (&lt;b&gt;%2$s&lt;/b&gt;) نمی‌تواند آن را اجرا کند.
+
+برنامه پچ شده در اینجا نصب نخواهد شد. در عوض، یک APK ساخته شده برای این دستگاه را انتخاب کنید"</string>
     <string name="home_dialog_unsupported_version_experimental_label">آزمایشی</string>
     <string name="home_dialog_unsupported_version_experimental_description">این نسخه از پشتیبانی آزمایشی برخوردار است و ممکن است ناپایدار یا ناقص باشد</string>
     <string name="morphe_experimental_app_version_dialog_title">می‌خواهید آزمایش کنید؟ 🧪</string>
@@ -1087,23 +1093,23 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">لوگوی سربرگ سفارشی</string>
     <string name="settings_advanced_patch_options_custom_header_description">لوگوی سربرگ را تغییر می‌دهد</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"پوشه‌ای با تصاویری که به‌عنوان لوگوی سربرگ سفارشی استفاده می‌شوند.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"پوشه‌ای شامل تصاویر برای استفاده به عنوان لوگوی سفارشی هدر.
 
-پوشه باید، بسته به DPI دستگاه، یک یا چند مورد از پوشه‌های زیر را داشته باشد:
+این پوشه بسته به DPI دستگاه، باید شامل یک یا چند مورد از پوشه‌های زیر باشد:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-هر پوشه باید همهٔ فایل‌های زیر را داشته باشد:
+هر یک از این پوشه‌ها باید شامل تمامی فایل‌های زیر باشد:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-ابعاد تصویر باید به این صورت باشد:
+ابعاد تصاویر باید به شرح زیر باشد:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">پنهان‌کردن میان‌بر برنامهٔ Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Shorts را از منوی لانچرِ لمس طولانی حذف می‌کند</string>
@@ -1131,6 +1137,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">نسخهٔ برنامهٔ سیستمی (%2$s) با نسخهٔ برنامهٔ پچ‌شده (%1$s) مطابقت ندارد. نسخهٔ سیستمی منطبق را مانت کنید و سپس دوباره تلاش کنید</string>
     <string name="mount_stock_restore_failed_message">Android APK اصلی ذخیره‌شده را رد کرد. نسخهٔ سیستمی منطبق را نصب کنید و سپس دوباره مانت را بزنید</string>
     <string name="mount_stock_mismatch_message">برنامه‌ی نصب شده، نسخه‌ی اصلی نیست. APK اصلی را انتخاب کنید یا نسخه‌ی استوک را مجدداً نصب نمایید و سپس دوباره برای Mount تلاش کنید</string>
+    <string name="mount_downgrade_title">نسخه قدیمی‌تری نصب شود؟</string>
+    <string name="mount_downgrade_message">%1$s %2$s نصب شده است. اعمال این پچ، نسخه قدیمی‌تر %3$s را روی آن نصب می‌کند و داده‌های برنامه را حفظ می‌کند</string>
+    <string name="mount_downgrade_notice">داده‌های ذخیره شده توسط نسخه جدیدتر ممکن است در نسخه قدیمی‌تر باز نشوند و برنامه تا زمانی که داده‌هایش پاک شود، ممکن است هنگام شروع به کار کرش کند</string>
     <string name="installer_status_shizuku_unsupported">نسخهٔ نصب‌شدهٔ Shizuku پشتیبانی نمی‌شود</string>
     <string name="installer_action_open_shizuku">باز کردن Shizuku</string>
     <string name="installer_hint_generic">نصب ناموفق بود. دوباره تلاش کنید یا نصب‌کنندهٔ دیگری انتخاب کنید</string>
