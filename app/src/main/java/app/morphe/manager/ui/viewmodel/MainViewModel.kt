@@ -57,7 +57,7 @@ class MainViewModel(
     var pendingIncomingFile: IncomingFile? by mutableStateOf(null)
 
     /** Batch patch request received from another app, waiting to be gated. */
-    var pendingBatchPatch: BatchPatchRequest? by mutableStateOf(null)
+    var pendingBatchPatch: ExternalBatchRequest? by mutableStateOf(null)
 
     /** Set by the launcher shortcut, which asks the app to work out what needs re-patching. */
     var pendingOutdatedBatch by mutableStateOf(false)
@@ -68,7 +68,7 @@ class MainViewModel(
     /** Set when an automatic re-patch notification asks to reopen its queue. */
     var pendingBatchResult by mutableStateOf(false)
 
-    /** True once a shortcut run found nothing to do, so the UI can say so and move on. */
+    /** True once a run asked for outdated apps found none, so the UI can say so and move on. */
     var nothingToRepatch by mutableStateOf(false)
         private set
 
@@ -85,16 +85,25 @@ class MainViewModel(
      * so an unknown caller never gets through without the user saying so, and the whole
      * entry point stays off until it is enabled in settings.
      */
-    fun onExternalBatchRequest(request: BatchPatchRequest) {
+    fun onExternalBatchRequest(request: ExternalBatchRequest) {
         pendingBatchPatch = null
         viewModelScope.launch {
             if (!prefs.externalBatchPatchEnabled.get()) return@launch
 
             // Resolved before gating, so the dialog names the same apps the queue gets
-            val resolved = request.copy(
-                targets = batchPlanResolver.targetsFor(request.targets.map { it.packageName })
-            )
-            val caller = resolved.callerPackage
+            val packageNames = request.packageNames
+            val targets = if (packageNames == null || request.outdatedOnly) {
+                batchPlanResolver.findOutdatedTargets(packageNames)
+            } else {
+                batchPlanResolver.targetsFor(packageNames)
+            }
+            if (targets.isEmpty()) {
+                nothingToRepatch = true
+                return@launch
+            }
+
+            val caller = request.callerPackage
+            val resolved = BatchPatchRequest(targets, caller)
             if (caller != null && caller in prefs.externalBatchPatchAllowlist.get()) {
                 approvedBatchPatch = resolved
             } else {
@@ -121,9 +130,9 @@ class MainViewModel(
     }
 
     /**
-     * Resolves the apps the launcher shortcut or the re-patch notification asked about. No
-     * confirmation dialog here: the request comes from Morphe itself and only opens the
-     * preflight list, which the user still has to start by hand.
+     * Resolves the apps the launcher shortcut asked about. No confirmation dialog here: the
+     * request comes from Morphe itself and only opens the preflight list, which the user still
+     * has to start by hand.
      */
     fun onShortcutBatchRequest() {
         pendingOutdatedBatch = false
@@ -174,7 +183,21 @@ class MainViewModel(
     )
 
     /**
-     * A batch patch run requested through [app.morphe.manager.MainActivity.ACTION_BATCH_PATCH].
+     * What another app asked for through [app.morphe.manager.MainActivity.ACTION_BATCH_PATCH],
+     * before it is resolved to the apps to queue.
+     *
+     * @param packageNames The apps named, null for every app newer patches are out for.
+     * @param outdatedOnly Whether only those of [packageNames] newer patches are out for are queued.
+     * @param callerPackage Package that sent the intent, null when it could not be determined.
+     */
+    data class ExternalBatchRequest(
+        val packageNames: List<String>?,
+        val outdatedOnly: Boolean,
+        val callerPackage: String?
+    )
+
+    /**
+     * A batch patch run, resolved to the apps it queues.
      *
      * @param callerPackage Package that sent the intent, null when it could not be determined.
      */

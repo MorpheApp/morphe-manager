@@ -158,6 +158,13 @@
             </intent-filter>
         </activity>
 
+        <!-- Target of the re-patch launcher shortcut. Not exported, so no other app can send a
+             request through it that skips the checks external requests go through -->
+        <activity-alias
+            android:name="app.morphe.manager.RepatchShortcut"
+            android:targetActivity="app.morphe.manager.MainActivity"
+            android:exported="false" />
+
         <!-- Invisible, waits under the system install screen for how the user leaves it -->
         <activity
             android:name="app.morphe.manager.domain.installer.IntentInstallActivity"

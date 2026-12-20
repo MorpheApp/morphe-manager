@@ -151,7 +151,13 @@ adb shell am start -n app.morphe.manager/app.morphe.manager.MainActivity \
   --esa packages com.google.android.youtube,com.reddit.frontpage
 ```
 
-`packages` takes a string array or a comma-separated string of package names.
+`packages` takes a string array or a comma-separated string of package names. Without it,
+the queue holds every patched app newer patches are out for, the same apps the home screen
+marks for re-patching.
+
+Add `--ez outdated_only true` to queue only the apps from `packages` that newer patches are out
+for. When none of them are, Morphe says every patched app is up to date and opens no queue, so a
+scheduled automation only interrupts you when there is something to patch.
 
 This is off by default. Turn on **Allow external triggers** in **Settings → Patcher**, and
 every request asks for your confirmation first. A request never starts patching by itself: it

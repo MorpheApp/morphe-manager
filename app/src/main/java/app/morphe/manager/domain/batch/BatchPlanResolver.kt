@@ -219,16 +219,21 @@ class BatchPlanResolver(
      * Every install is answered for separately, so an app kept in several cloned copies has each
      * of them rebuilt rather than only whichever copy the app's package name resolves to.
      *
-     * Shared by the automatic schedule and the launcher shortcut, both of which need the same
+     * Shared by the launcher shortcut and requests from other apps, both of which need the same
      * answer to the question "what is worth re-patching right now".
+     *
+     * @param packageNames The installed package names to look at, null for every install.
      */
-    suspend fun findOutdatedTargets(): List<BatchTarget> = withContext(Dispatchers.IO) {
+    suspend fun findOutdatedTargets(
+        packageNames: Collection<String>? = null
+    ): List<BatchTarget> = withContext(Dispatchers.IO) {
         // Scoped to the sources planning will actually use. A disabled or blocked source moving
         // on is not a reason to re-patch, and the plan would only report No patches anyway
         val enabledUids = patchBundleRepository.awaitSnapshot().enabledInfo.keys
         if (enabledUids.isEmpty()) return@withContext emptyList()
 
         val installedApps = installedAppRepository.getAll().first()
+            .filter { packageNames == null || it.currentPackageName in packageNames }
         val updates = appPatchUpdates.offered(installedApps)
         installedApps
             .filter { installed ->

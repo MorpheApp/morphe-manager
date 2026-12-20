@@ -298,6 +298,7 @@ class ManagerApplication : Application() {
                 icon = IconCompat.createWithResource(this, R.drawable.ic_shortcut_repatch),
                 rank = 0,
                 intent = shortcutIntent(MainActivity.ACTION_BATCH_PATCH)
+                    .setClassName(this, MainActivity.REPATCH_SHORTCUT_ACTIVITY)
             ),
             shortcut(
                 id = SHORTCUT_ID_UPDATES,
