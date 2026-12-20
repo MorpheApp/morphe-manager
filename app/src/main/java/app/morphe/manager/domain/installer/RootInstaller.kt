@@ -563,10 +563,17 @@ class RootInstaller(
                 "(nsenter -t 1 -m -- sh $script $action </dev/null >/dev/null 2>&1 &); fi"
     }
 
-    /** Sets the description root managers show for the module, so it does not read as mounted once unmounted. */
+    /**
+     * Sets the description root managers show for the module, so it does not read as mounted once
+     * unmounted. Written the way set_status in service.sh writes it, see there why.
+     */
     private fun moduleStatusCommand(packageName: String, status: String): String {
-        val prop = "$MODULES_PATH/${moduleId(packageName)}/module.prop".shellQuote()
-        return "sed -i ${"s|^description=.*|description=$status|".shellQuote()} $prop 2>/dev/null"
+        val path = "$MODULES_PATH/${moduleId(packageName)}/module.prop"
+        val prop = path.shellQuote()
+        val staging = staged(path).shellQuote()
+        val line = "description=$status"
+        return "{ grep -qxF ${line.shellQuote()} $prop || " +
+                "{ sed ${"s|^description=.*|$line|".shellQuote()} $prop > $staging && sync && mv -f $staging $prop; }; } 2>/dev/null"
     }
 
     /**
