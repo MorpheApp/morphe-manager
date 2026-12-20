@@ -96,12 +96,13 @@
             android:multiprocess="false"
             android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
-        <!-- Main Activity without launcher -->
+        <!-- Main Activity without launcher. Compose follows the night mode by itself, so a theme
+             change redraws the screen rather than recreating it -->
         <activity
             android:name="app.morphe.manager.MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
-            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|uiMode"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.MorpheManager">
 
