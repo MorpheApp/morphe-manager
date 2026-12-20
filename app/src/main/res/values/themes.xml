@@ -6,4 +6,8 @@
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
     </style>
+
+    <!-- Splash of the pure black theme, handed to the system for the launches after it is
+         turned on. Only the dark variant differs -->
+    <style name="Theme.MorpheManager.PureBlack" />
 </resources>

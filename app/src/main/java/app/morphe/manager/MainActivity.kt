@@ -139,6 +139,18 @@ class MainActivity : ComponentActivity() {
 
         val vm: MainViewModel = getActivityViewModel()
 
+        // The system draws the splash before any of the app runs, so it is told ahead of the next
+        // launch. Older versions only ever take the manifest theme
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            lifecycleScope.launch {
+                vm.prefs.pureBlackTheme.flow.collect { pureBlack ->
+                    splashScreen.setSplashScreenTheme(
+                        if (pureBlack) R.style.Theme_MorpheManager_PureBlack else R.style.Theme_MorpheManager
+                    )
+                }
+            }
+        }
+
         // A recreated activity keeps the background RANDOM drew, only a fresh launch draws again
         if (savedInstanceState == null) RandomBackground.newLaunch()
 
