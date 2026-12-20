@@ -33,6 +33,7 @@ import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.patcher.patch.BundleAppMetadata
 import app.morphe.manager.patcher.patch.PatchBundle
 import app.morphe.manager.patcher.patch.PatchBundleIncompleteException
+import app.morphe.manager.patcher.patch.Option
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.patcher.patch.splitsBuildsOf
@@ -89,6 +90,9 @@ class PatchBundleRepository(
 
     private data class CachedMetadata(val stamp: String, val patches: List<PatchInfo>)
 
+    private val progressiveGeneration = AtomicInteger(0)
+    private var progressiveJob: Job? = null
+
     private val scope = CoroutineScope(Dispatchers.Default)
     private val store = Store<BundleState>(scope, BundleState.Loading)
 
@@ -110,7 +114,7 @@ class PatchBundleRepository(
         }.stateIn(scope, SharingStarted.Eagerly, null)
 
     /** [snapshot] once the sources have been read, for a reader that acts on them once. */
-    suspend fun awaitSnapshot(): SourcesSnapshot = snapshot.filterNotNull().first()
+    suspend fun awaitSnapshot(): SourcesSnapshot = snapshot.filterNotNull().first { !it.metadataLoading }
 
     val allBundlesInfoFlow = snapshot.map { it?.info ?: persistentMapOf() }
 
@@ -514,11 +518,15 @@ class PatchBundleRepository(
      * Performs a reload. Do not call this outside of a store action.
      */
     private suspend fun doReload(): BundleState.Ready {
+        val generation = progressiveGeneration.incrementAndGet()
+        progressiveJob?.cancel()
         loadGuard.prepare()
 
         val entities = loadEntitiesEnforcingOfficialOrder()
 
-        val sources = entities.associate { it.uid to it.load() }.toMutableMap()
+        // Read the preferences once for the whole list rather than blocking on them per source
+        val prereleaseUids = prefs.bundlePrereleasesEnabled.get()
+        val sources = entities.associate { it.uid to it.load(prereleaseUids) }.toMutableMap()
 
         val hasOutOfDateNames = sources.values.any { it.isNameOutOfDate }
         if (hasOutOfDateNames) dispatchAction(
@@ -542,18 +550,6 @@ class PatchBundleRepository(
 
             ready.copy(sources = sources.toPersistentMap(), info = info.toPersistentMap())
         }
-        // Only enabled sources hold the screens back. Disabled ones are read in an action of their
-        // own, so the list is ready without waiting on sources nothing is patched with
-        val info = loadMetadata(sources.filterValues { it.enabled }).toMutableMap()
-        if (sources.values.any { !it.enabled && it.patchBundle != null }) dispatchAction(
-            "Load disabled bundles"
-        ) { state ->
-            val ready = state as? BundleState.Ready ?: return@dispatchAction state
-            // Read from the sources as they are now, as actions queued ahead may have changed them
-            val unread = ready.sources.filter { (uid, src) -> uid !in ready.info && src.patchBundle != null }
-            if (unread.isEmpty()) return@dispatchAction state
-            ready.copy(info = ready.info.puttingAll(loadMetadata(unread)))
-        }
 
         // Ensure official bundle has default display name if none is set
         val officialSource = sources[0]
@@ -562,7 +558,141 @@ class PatchBundleRepository(
             sources[officialSource.uid] = officialSource.copy(displayName = SOURCE_NAME)
         }
 
-        return BundleState.Ready(sources.toPersistentMap(), info.toPersistentMap())
+        // Publish the source list immediately and read the bundles' metadata in the background,
+        // so the sources page is usable while the slower dex reads are still running.
+        val initial = BundleState.Ready(
+            sources = sources.toPersistentMap(),
+            info = persistentMapOf(),
+            metadataLoading = true,
+        )
+        startProgressiveMetadataLoad(sources.toMap(), generation)
+        return initial
+    }
+
+    private fun startProgressiveMetadataLoad(
+        sources: Map<Int, PatchBundleSource>,
+        generation: Int,
+    ) {
+        val allEntries = sources.values.mapNotNull { src ->
+            (src.patchBundle ?: return@mapNotNull null) to src
+        }
+        if (allEntries.isEmpty()) {
+            scope.launch {
+                dispatchAction("Finish metadata", await = true) { state ->
+                    val ready = state as? BundleState.Ready ?: return@dispatchAction state
+                    if (progressiveGeneration.get() != generation) return@dispatchAction state
+                    ready.copy(metadataLoading = false)
+                }
+            }
+            return
+        }
+
+        val enabledEntries = allEntries.filter { it.second.enabled }
+        val disabledEntries = allEntries.filterNot { it.second.enabled }
+
+        progressiveJob = scope.launch {
+            if (enabledEntries.isNotEmpty()) {
+                val outcomes = loadMetadataEntries(enabledEntries)
+                val (metadata, failures) = collectMetadata(outcomes, generation)
+                    ?: return@launch
+                publishMetadata(
+                    actionName = "Finish metadata",
+                    metadata = metadata,
+                    failures = failures,
+                    generation = generation,
+                    markLoaded = true,
+                )
+            } else {
+                dispatchAction("Finish metadata", await = true) { state ->
+                    val ready = state as? BundleState.Ready ?: return@dispatchAction state
+                    if (progressiveGeneration.get() != generation) return@dispatchAction state
+                    ready.copy(metadataLoading = false)
+                }
+            }
+
+            if (disabledEntries.isNotEmpty()) {
+                val outcomes = loadMetadataEntries(disabledEntries)
+                val (metadata, failures) = collectMetadata(outcomes, generation) ?: return@launch
+                publishMetadata(
+                    actionName = "Load disabled bundles",
+                    metadata = metadata,
+                    failures = failures,
+                    generation = generation,
+                    markLoaded = false,
+                )
+            }
+        }
+    }
+
+    private suspend fun loadMetadataEntries(
+        entries: List<Pair<PatchBundle, PatchBundleSource>>,
+    ): List<Pair<PatchBundleSource, Result<PatchBundleInfo.Global>>> {
+        // Heaviest bundles start first, so no long-running source is left queued at the end of
+        // the last worker wave.
+        val ordered = entries.sortedByDescending { it.second.patchesJarFile.length() }
+        val workers = minOf(ordered.size, METADATA_LOAD_PARALLELISM)
+        val readDispatcher = Dispatchers.Default.limitedParallelism(workers)
+        return coroutineScope {
+            ordered.map { (bundle, src) ->
+                async(readDispatcher) {
+                    src to readBundleMetadata(bundle, src)
+                }
+            }.awaitAll()
+        }
+    }
+
+    private suspend fun collectMetadata(
+        outcomes: List<Pair<PatchBundleSource, Result<PatchBundleInfo.Global>>>,
+        generation: Int,
+    ): Pair<Map<Int, PatchBundleInfo.Global>, List<Pair<Int, Throwable>>>? {
+        if (progressiveGeneration.get() != generation) return null
+        val metadata = mutableMapOf<Int, PatchBundleInfo.Global>()
+        val failures = mutableListOf<Pair<Int, Throwable>>()
+        for ((src, outcome) in outcomes) {
+            outcome.fold(
+                onSuccess = { metadata[src.uid] = it },
+                onFailure = { error ->
+                    val bundle = src.patchBundle
+                    if (bundle != null) logMetadataFailure(src, bundle, error)
+                    failures += src.uid to error
+                }
+            )
+        }
+        try {
+            sourceMuteRepository.leaveOutNewApps(metadata)
+        } catch (e: SQLException) {
+            Log.e(LOG_TAG, "Failed to leave out new apps", e)
+        }
+        return metadata to failures
+    }
+
+    private suspend fun publishMetadata(
+        actionName: String,
+        metadata: Map<Int, PatchBundleInfo.Global>,
+        failures: List<Pair<Int, Throwable>>,
+        generation: Int,
+        markLoaded: Boolean,
+    ) {
+        dispatchAction(actionName, await = true) { state ->
+            val ready = state as? BundleState.Ready ?: return@dispatchAction state
+            if (progressiveGeneration.get() != generation) return@dispatchAction state
+            val updatedSources = if (failures.isEmpty()) ready.sources else ready.sources.mutate { mut ->
+                failures.forEach { (uid, throwable) ->
+                    mut[uid] = mut[uid]?.copy(error = throwable) ?: return@forEach
+                }
+            }
+            // Keep the name and enabled state the source carries now, in case a toggle or
+            // the name sync action landed while the bundles were being read.
+            val currentInfo = metadata.mapValues { (uid, info) ->
+                val src = ready.sources[uid]
+                if (src == null) info else info.copy(name = src.displayTitle, enabled = src.enabled)
+            }
+            ready.copy(
+                sources = updatedSources,
+                info = ready.info.puttingAll(currentInfo),
+                metadataLoading = if (markLoaded) false else ready.metadataLoading,
+            )
+        }
     }
 
     suspend fun reload() = dispatchAction("Full reload") {
@@ -581,78 +711,91 @@ class PatchBundleRepository(
         return all
     }
 
-    private suspend fun loadMetadata(sources: Map<Int, PatchBundleSource>): Map<Int, PatchBundleInfo.Global> {
-        // Map bundles -> sources
-        val map = sources.mapNotNull { (_, src) ->
-            (src.patchBundle ?: return@mapNotNull null) to src
-        }.toMap()
-
-        if (map.isEmpty()) return emptyMap()
-
-        val failures = mutableListOf<Pair<Int, Throwable>>()
-
-        val metadata = map.mapNotNull { (bundle, src) ->
-            try {
-                src.uid to PatchBundleInfo.Global(
-                    name = src.displayTitle,
-                    version = bundle.manifest?.version,
-                    uid = src.uid,
-                    enabled = src.enabled,
-                    patches = readPatches(src.uid, src.patchesJarFile, bundle),
-                    patcherVersion = bundle.manifest?.patcherVersion,
-                    requiresNewerPatcher = bundle.manifest?.requiresNewerPatcher() == true,
-                )
-            } catch (error: Throwable) {
-                failures += src.uid to error
-                if (error is PatchBundleHeldBackException) {
-                    // The bundle took the process down with it, so the launch it would break is
-                    // worth more than the patches it carries
-                    Log.e(LOG_TAG, "Held back bundle ${src.name}", error)
-                } else if (bundle.manifest?.requiresNewerPatcher() == true) {
-                    // Loading fails with linkage errors when the bundle uses patcher APIs this
-                    // manager does not have. Spell it out so logs are not just a NoSuchMethodError
-                    Log.e(
-                        LOG_TAG,
-                        "Failed to load bundle ${src.name}: it requires patcher ${bundle.manifest?.patcherVersion}, " +
-                                "but this manager ships ${currentPatcherVersion.orEmpty()}. Update the manager",
-                        error
-                    )
-                } else {
-                    Log.e(LOG_TAG, "Failed to load bundle ${src.name}", error)
-                }
-                null
-            }
-        }.toMap()
-
-        // Recorded before the patches are published, so an app a source leaves out never gets a
-        // card first. A failure here costs the leaving out, not the source
-        try {
-            sourceMuteRepository.leaveOutNewApps(metadata)
-        } catch (e: SQLException) {
-            Log.e(LOG_TAG, "Failed to leave out new apps", e)
-        }
-
-        if (failures.isNotEmpty()) {
-            dispatchAction("Mark bundles as failed") { state ->
-                val ready = state as? BundleState.Ready ?: return@dispatchAction state
-                ready.copy(sources = ready.sources.mutate {
-                    failures.forEach { (uid, throwable) ->
-                        it[uid] = it[uid]?.copy(error = throwable) ?: return@forEach
-                    }
-                })
-            }
-        }
-
-        return metadata
+    private fun readBundleMetadata(
+        bundle: PatchBundle,
+        src: PatchBundleSource,
+    ): Result<PatchBundleInfo.Global> = try {
+        Result.success(
+            PatchBundleInfo.Global(
+                name = src.displayTitle,
+                version = bundle.manifest?.version,
+                uid = src.uid,
+                enabled = src.enabled,
+                patches = readPatches(src.uid, src.patchesJarFile, bundle),
+                patcherVersion = bundle.manifest?.patcherVersion,
+                requiresNewerPatcher = bundle.manifest?.requiresNewerPatcher() == true,
+            )
+        )
+    } catch (e: CancellationException) {
+        throw e
+    } catch (error: Throwable) {
+        Result.failure(error)
     }
 
-    /** The patches in [bundle], read from its dex only when the file changed since the last read. */
+    private fun logMetadataFailure(
+        src: PatchBundleSource,
+        bundle: PatchBundle,
+        error: Throwable,
+    ) {
+        if (error is PatchBundleHeldBackException) {
+            // The bundle took the process down with it, so the launch it would break is
+            // worth more than the patches it carries
+            Log.e(LOG_TAG, "Held back bundle ${src.name}", error)
+        } else if (bundle.manifest?.requiresNewerPatcher() == true) {
+            // Loading fails with linkage errors when the bundle uses patcher APIs this
+            // manager does not have. Spell it out so logs are not just a NoSuchMethodError
+            Log.e(
+                LOG_TAG,
+                "Failed to load bundle ${src.name}: it requires patcher ${bundle.manifest?.patcherVersion}, " +
+                        "but this manager ships ${currentPatcherVersion.orEmpty()}. Update the manager",
+                error
+            )
+        } else {
+            Log.e(LOG_TAG, "Failed to load bundle ${src.name}", error)
+        }
+    }
+
+    /**
+     * The patches in [bundle], read from its dex only when the file changed since the last read.
+     * A cache on disk avoids loading the dex again on the next process start.
+     */
     private fun readPatches(uid: Int, patchesJar: File, bundle: PatchBundle): List<PatchInfo> {
         val stamp = loadGuard.stampOf(patchesJar)
         metadataCache[uid]?.takeIf { it.stamp == stamp }?.let { return it.patches }
 
-        return loadGuard.read(uid, patchesJar) { PatchBundle.Loader.metadata(bundle) }
-            .also { metadataCache[uid] = CachedMetadata(stamp, it) }
+        val freshPatches = lazy {
+            loadGuard.read(uid, patchesJar) { PatchBundle.Loader.metadata(bundle) }
+        }
+        PatchMetadataCache.read(
+            patchesJar,
+            stamp,
+            object : PatchMetadataCache.CachedOptionValidator {
+                override fun accepts(
+                    patchIndex: Int,
+                    optionIndex: Int,
+                    optionKey: String,
+                    value: Any?,
+                ): Boolean {
+                    val freshPatch = freshPatches.value.getOrNull(patchIndex)
+                        ?: error("Cached patch $patchIndex is missing from a fresh read")
+                    val options = freshPatch.options
+                        ?: error("Cached option $optionKey is missing from a fresh read")
+                    val freshOption = options.getOrNull(optionIndex)?.takeIf { it.key == optionKey }
+                        ?: options.firstOrNull { it.key == optionKey }
+                        ?: error("Cached option $optionKey is missing from a fresh read")
+                    @Suppress("UNCHECKED_CAST")
+                    return (freshOption as Option<Any?>).validator(value)
+                }
+            }
+        )?.let { cached ->
+            metadataCache[uid] = CachedMetadata(stamp, cached)
+            return cached
+        }
+
+        val result = loadGuard.read(uid, patchesJar) { PatchBundle.Loader.metadata(bundle) }
+        metadataCache[uid] = CachedMetadata(stamp, result)
+        PatchMetadataCache.write(patchesJar, stamp, result)
+        return result
     }
 
     /** Drops everything kept about [uid], for a bundle that is being taken off disk. */
@@ -666,7 +809,7 @@ class PatchBundleRepository(
      */
     private fun directoryOf(uid: Int) = bundlesDir.resolve(uid.toString()).also { it.mkdirs() }
 
-    private fun PatchBundleEntity.load(): PatchBundleSource {
+    private fun PatchBundleEntity.load(prereleaseUids: Set<String>): PatchBundleSource {
         val dir = directoryOf(uid)
         val actualName =
             name.ifEmpty { app.getString(if (uid == 0) R.string.home_app_info_patches_name_default else R.string.home_app_info_patches_name_fallback) }
@@ -695,7 +838,7 @@ class PatchBundleRepository(
                 SourceInfo.API.SENTINEL,
                 enabled,
                 remoteBundleServices,
-                usePrerelease = prefs.bundlePrereleasesEnabled.getBlocking().contains(uid.toString()),
+                usePrerelease = uid.toString() in prereleaseUids,
             )
 
             is SourceInfo.Remote -> JsonPatchBundle(
@@ -710,7 +853,7 @@ class PatchBundleRepository(
                 source.url.toString(),
                 enabled,
                 remoteBundleServices,
-                usePrerelease = shouldUsePrerelease(uid, source.url.toString()),
+                usePrerelease = shouldUsePrerelease(uid, source.url.toString(), prereleaseUids),
             )
             is SourceInfo.GitHubPullRequest -> GitHubPullRequestBundle(
                 actualName,
@@ -1232,7 +1375,7 @@ class PatchBundleRepository(
                         displayName = existingProps?.displayName,
                         keepName = nameToKeep != null
                     )
-                    val localBundle = entity.load() as LocalPatchBundle
+                    val localBundle = entity.load(emptySet()) as LocalPatchBundle
 
                     try {
                         val moved = localBundle.replaceFromTempFile(
@@ -1384,7 +1527,8 @@ class PatchBundleRepository(
             forgetBundle(current.uid)
             metadataFetchErrorsFlow.update { it - current.uid }
 
-            val changed = createEntity("", SourceInfo.from(endpoint), uid = current.uid).load() as RemotePatchBundle
+            val changed = createEntity("", SourceInfo.from(endpoint), uid = current.uid)
+                .load(prefs.bundlePrereleasesEnabled.get()) as RemotePatchBundle
             update(changed)
             ready.copy(sources = ready.sources.putting(changed.uid, changed))
         }
@@ -1455,13 +1599,14 @@ class PatchBundleRepository(
      * it can be. Do not use this outside an action.
      */
     private suspend fun createRemoteEntity(endpoint: String, usePrerelease: Boolean): RemotePatchBundle {
-        val src = createEntity("", SourceInfo.from(endpoint)).load() as RemotePatchBundle
+        val prereleaseUids = prefs.bundlePrereleasesEnabled.get()
+        val src = createEntity("", SourceInfo.from(endpoint)).load(prereleaseUids) as RemotePatchBundle
 
         // Auto-enable prerelease if asked for or if the URL explicitly targets the "dev" branch
         if (src is JsonPatchBundle &&
             (src.endpointBranch == BRANCH_DEV || usePrerelease && src.supportsPrerelease)
         ) {
-            val current = prefs.bundlePrereleasesEnabled.get().toMutableSet()
+            val current = prereleaseUids.toMutableSet()
             current.add(src.uid.toString())
             prefs.bundlePrereleasesEnabled.update(current)
             return src.copy(usePrerelease = true)
@@ -1475,8 +1620,8 @@ class PatchBundleRepository(
      * - the uid is already stored in [PreferencesManager.bundlePrereleasesEnabled] (user toggled it on)
      * - the endpoint URL explicitly targets the [BRANCH_DEV] branch.
      */
-    private fun shouldUsePrerelease(uid: Int, url: String): Boolean =
-        prefs.bundlePrereleasesEnabled.getBlocking().contains(uid.toString()) ||
+    private fun shouldUsePrerelease(uid: Int, url: String, prereleaseUids: Set<String>): Boolean =
+        uid.toString() in prereleaseUids ||
                 SourceUrl.parse(url)?.branch == BRANCH_DEV
 
     /**
@@ -1534,7 +1679,7 @@ class PatchBundleRepository(
 
     /** Suspends until the sources have been read from the database for the first time. */
     suspend fun awaitReady(): BundleState.Ready =
-        bundleState.filterIsInstance<BundleState.Ready>().first()
+        bundleState.filterIsInstance<BundleState.Ready>().first { !it.metadataLoading }
 
     /** Returns the blocklist key for a normalized bundle URL, or null for hosts other than a [CodeHost]. */
     private fun toBlocklistKey(normalizedUrl: String): String? =
@@ -1983,6 +2128,9 @@ class PatchBundleRepository(
 
     /** See [snapshot]. */
     class SourcesSnapshot(ready: BundleState.Ready, val blocked: Map<Int, BlocklistRepository.BlockedEntry>) {
+        /** Whether some source's metadata is still being read. */
+        val metadataLoading: Boolean = ready.metadataLoading
+
         /** Every source, in the order the user arranged them. */
         val sources: List<PatchBundleSource> = ready.sources.values.toList()
 
@@ -2018,6 +2166,8 @@ class PatchBundleRepository(
         data class Ready(
             val sources: PersistentMap<Int, PatchBundleSource> = persistentMapOf(),
             val info: PersistentMap<Int, PatchBundleInfo.Global> = persistentMapOf(),
+            /** True while enabled sources are still being read in the background. */
+            val metadataLoading: Boolean = false,
         ) : BundleState()
     }
 
@@ -2298,6 +2448,9 @@ class PatchBundleRepository(
     internal companion object {
         const val DEFAULT_SOURCE_UID = 0
         const val LOCAL_IMPORT_STEPS = 2
+
+        /** Sources whose bundles are read at once, see [loadMetadata]. */
+        private const val METADATA_LOAD_PARALLELISM = 4
 
         // Create default entity with sortOrder 0
         fun createDefaultEntity() = PatchBundleEntity(
