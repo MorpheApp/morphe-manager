@@ -5,8 +5,6 @@
 
 package app.morphe.manager.ui.screen.shared
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -70,7 +68,7 @@ fun DialogHostScope.TextInputDialog(
             )
         }
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)) {
+        FoldingColumn(spacing = Defaults.SpaceMedium) {
             AppDialogTextField(
                 value = value,
                 onValueChange = onValueChange,

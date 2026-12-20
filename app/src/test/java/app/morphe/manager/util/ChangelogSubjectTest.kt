@@ -39,6 +39,35 @@ class ChangelogSubjectTest {
     }
 
     @Test
+    fun `a scope shared by several apps matches each of them`() {
+        assertTrue(changesFor("* **YouTube / YouTube Music - Settings:** fix search", "YouTube Music"))
+        assertTrue(changesFor("* **YouTube & YT Music - Settings:** fix search", "YouTube"))
+        assertTrue(changesFor("* **YouTube, YouTube Music:** fix search", "YouTube Music"))
+    }
+
+    @Test
+    fun `a scope of no app matches an applied patch`() {
+        val patches = setOf("Floating navigation bar", "Spoof video streams")
+        assertTrue(changesFor("* **Shared - Floating navigation bar:** fix blur", "Proton Mail", patchNames = patches))
+        assertTrue(changesFor("* **Spoof video streams:** fix playback", "YouTube Music", patchNames = patches))
+        assertFalse(changesFor("* **Shared - Hide ads:** hide banner", "Proton Mail", patchNames = patches))
+    }
+
+    @Test
+    fun `a patch in the scope of another app does not count`() {
+        val patches = setOf("Hide ads")
+        assertFalse(
+            changesFor("* **Reddit - Hide ads:** hide banner", "YouTube", patchNames = patches, otherAppNames = setOf("Reddit"))
+        )
+        assertFalse(
+            changesFor(
+                "* **YouTube / YouTube Music - Hide ads:** hide banner", "Reddit",
+                patchNames = patches, otherAppNames = setOf("YouTube", "YouTube Music")
+            )
+        )
+    }
+
+    @Test
     fun `a scope matches a distinctive package name segment`() {
         assertTrue(changesFor("* **brave:** unlock origin", "Brave Browser", packageName = "com.brave.browser"))
         assertFalse(changesFor("* **messenger:** hide ads", "Telegram", packageName = "org.telegram.messenger"))

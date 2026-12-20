@@ -68,6 +68,7 @@
     <string name="home_update_success">Mənbələri yeniləmə tamamlandı</string>
     <string name="home_update_success_subtitle">Mənbələriniz yenilənib</string>
     <string name="home_sources_are_loading">Mənbələr yüklənilir, xahiş olunur gözləyin...</string>
+    <string name="home_sources_no_patches">Aktivləşdirilmiş mənbələrin heç birində yamaqlar yoxdur </string>
     <string name="home_search_apps">Tətbiqləri axtar</string>
     <string name="list_options_title">Sırala və filtrlə</string>
     <string name="list_options_state_description">%1$s üzrə sıralanıb, %2$s üzrə filtrlənib</string>
@@ -213,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">Bloklanıb</string>
     <string name="sources_management_metadata_unavailable">Əlavə Məlumat Yoxdur</string>
     <string name="sources_management_bundle_missing_badge">Yüklənilməyib</string>
-    <string name="sources_management_metadata_unavailable_hint">Uzaq üst məlumatı faylı mövcud deyil. Quraşdırılan paketlə yamaqlanma hələ də işləyir, lakin bu mənbə üçün birbaşa yenilənmə qapadılıb</string>
+    <string name="sources_management_metadata_unavailable_hint">Son buraxılış yoxlanıla bilmədi. Quraşdırılmış paketlə yamalama hələ də işləyir və növbəti yeniləmə yoxlaması yenidən cəhd edəcək</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Yamaq paketin yükləmək olmadı. Mənbə URL-si səhv ola bilər və ya fayl mövcud deyil</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Yamaq paketin yükləmək olmadı. Mənbə URL-si səhv ola bilər və ya fayl mövcud deyil. Dəyişdirmək üçün toxun</string>
     <string name="sources_management_outdated_manager_badge">Morphe-ni Yenilə</string>
@@ -223,6 +224,8 @@
     <string name="sources_management_signed_by">İmzalanan</string>
     <string name="sources_management_signing_key_changed_badge">Açar dəyişdirildi</string>
     <string name="sources_management_signing_key_changed_hint">Son buraxılış bu mənbənin əvvəlki açarı ilə imzalanmayıb, buna görə də quraşdırılmadı. Nəzərdən keçirmək üçün toxun</string>
+    <string name="sources_management_release_incomplete_badge">Sıradan çıxmış buraxılış</string>
+    <string name="sources_management_release_incomplete_hint">Son buraxılışda Morphe-nin yükləyə biləcəyi yamalar yoxdur, buna görə də o quraşdırılmadı. Müəllifi düzəldilmiş versiyanı dərc etməlidir</string>
     <string name="sources_management_source_enabled">Mənbə işləkdir</string>
     <string name="sources_management_source_disabled">Mənbə qapalıdır</string>
     <string name="sources_management_source_updating">Mənbə yenilənir</string>
@@ -262,6 +265,8 @@
     <string name="sources_local_network_denied">Yaxınlıqdakı cihazlar icazəsi olmadan yerli şəbəkənizdəki mənbələr yenilənə bilməz</string>
     <string name="sources_signing_key_changed_named">\'%s\' yenilənmədi, çünki onun son buraxılışı əvvəllər istifadə edilən açarla imzalanmadı</string>
     <string name="sources_signing_key_changed_local">Fayl bu mənbənin əvvəlki açarı ilə imzalanmayıb. Ona etibar etmək üçün mənbəni sil və faylı təkrar əlavə et</string>
+    <string name="sources_release_incomplete_named">\'%s\' yenilənmədi, çünki onun son buraxılışında Morphe-nin yükləyə biləcəyi yamalar yoxdur</string>
+    <string name="sources_release_incomplete_local">Faylda Morphe-nin yükləyə biləcəyi yamalar yoxdur. Çox güman ki, o, Android dəstəyi olmadan yaradılıb</string>
     <string name="sources_signing_key_trust_title">Yeni açara etibar edilsin?</string>
     <string name="sources_signing_key_trust_message">Ən son buraxılış başqa açarla imzalanıb. Ya tərtibatçı açarını dəyişib, ya da bu buraxılışı başqası dərc edib. Yalnız tərtibatçı yeni açar elan edibsə, ona etibar edin</string>
     <string name="sources_signing_key_trust_message_unsigned">Ən son buraxılış imzalanmayıb. Ya tərtibatçı buraxılışları imzalamağı dayandırıb, ya da bu buraxılışı başqası dərc edib. Yalnız tərtibatçı bunu elan edibsə, ona etibar edin</string>
@@ -383,6 +388,7 @@ APK-nı haradan götürəcəyinizi seçin"</string>
     <string name="expert_mode_options_customized">Fərdiləşdirilib</string>
     <string name="expert_mode_patch_required_by_installer">Seçilmiş quraşdırma hədəfi üçün tələb olunur</string>
     <string name="expert_mode_patch_unavailable_for_installer">Seçilmiş quraşdırma hədəfi üçün əlçatan deyil</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">%s üçün APK qurulmalıdır</string>
     <string name="expert_mode_multiple_sources_warning_title">Çoxlu yamaq mənbəyi seçilib</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Müxtəlif mənbələrdən yamaqlar birlikdə işləmək üçün nəzərdə tutulmayıb və ziddiyyət təşkil edə və ya tətbiqi işləməz hala gətirə bilər</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -400,6 +406,10 @@ APK-nı haradan götürəcəyinizi seçin"</string>
 
 Ən yaxşı nəticələr üçün bu tətbiq &lt;b&gt;tam APK&lt;/b&gt; yamaqlamağı tövsiyə edir"</string>
     <string name="home_split_apk_warning_pick_another">Başqa APK seç</string>
+    <string name="home_foreign_abi_warning_title">Başqa cihaz üçün APK</string>
+    <string name="home_foreign_abi_warning_message">"Bu APK yalnız &lt;b&gt;%1$s&lt;/b&gt; üçün yerli koda malikdir və bu cihaz (&lt;b&gt;%2$s&lt;/b&gt;) onu işlədə bilməz.
+
+Yamalanmış tətbiq burada quraşdırılmayacaq. Bunun əvəzinə bu cihaz üçün qurulmuş APK seçin"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Təcrübi</string>
     <string name="home_dialog_unsupported_version_experimental_description">Bu versiya təcrübi dəstəyə sahibdir və dəyişkən yaxud qüsurlu ola bilər</string>
     <string name="morphe_experimental_app_version_dialog_title">Təcrübə üçün istəyirsiniz? 🧪</string>
@@ -1083,22 +1093,23 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Xüsusi sərlövhə simvolu</string>
     <string name="settings_advanced_patch_options_custom_header_description">Sərlövhə simvolun dəyişdirir</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Xüsusi sərlövhə simvolu kimi istifadə ediləcək şəkilləri olan qovluq.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Fərdi başlıq loqosu kimi istifadə olunacaq şəkillərin olduğu qovluq.
 
-Cihazın DPI-dən asılı olaraq, qovluq aşağıdakı qovluqların birini və ya daha çoxunu əhatə etməlidir:
+Qovluq, cihazın DPI-dan asılı olaraq aşağıdakı qovluqlardan birini və ya bir neçəsini ehtiva etməlidir:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Qovluqların hər biri aşağıdakı faylların hamısın əhatə etməlidir:
-morphe_header_custom_light.png morphe_header_custom_dark.png
+Hər bir qovluq aşağıdakı faylların hamısını ehtiva etməlidir:
+morphe_header_custom_light.png
+morphe_header_custom_dark.png
 
 Şəkil ölçüləri aşağıdakı kimi olmalıdır:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Shorts tətbiq qısayolunu gizlət</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Başladıcı uzun basma menyusundan Shorts-u silir</string>
@@ -1126,6 +1137,9 @@ morphe_header_custom_light.png morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">Əsas tətbiq versiyası (%2$s) yamaqlanan tətbiq versiyasına (%1$s) uyğun deyil. Uyuşan əsas versiyanı montajla, sonra təkrar sına</string>
     <string name="mount_stock_restore_failed_message">Android saxlanılan orijinal APK-nı qəbul etmədi. Uyğun əsas versiyanı quraşdır, sonra təkrar montaj etməyə çalış</string>
     <string name="mount_stock_mismatch_message">Quraşdırılmış tətbiq orijinal deyil. Orijinal APK-nı seçin və ya əsas versiyanı yenidən quraşdırın, sonra təkrar montajlamağa çalışın</string>
+    <string name="mount_downgrade_title">Köhnə versiyanı quraşdırmaq?</string>
+    <string name="mount_downgrade_message">%1$s %2$s quraşdırılıb. Bu yamayı yerləşdirmək, onun üzərinə daha köhnə versiyanı %3$s quraşdırır və tətbiq məlumatlarını saxlayır</string>
+    <string name="mount_downgrade_notice">Yeni versiya tərəfindən yadda saxlanılan məlumatlar köhnə versiyada açılmaya bilər və məlumatlar təmizlənənə qədər tətbiq start zamanı çökə bilər</string>
     <string name="installer_status_shizuku_unsupported">Quraşdırılan Shizuku versiyası dəstəklənmir</string>
     <string name="installer_action_open_shizuku">Shizuku-nu Aç</string>
     <string name="installer_hint_generic">Quraşdırma uğursuz oldu. Təkrar sına yaxud fərqli quraşdırıcıya keç</string>
@@ -1378,6 +1392,8 @@ Təfərrüatlar: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Yükləmə təlimatlarını ötürür və etibarlı köməkçini açır</string>
     <string name="settings_system_apk_download_helper_auto_batch">APK-ları avtomatik olaraq toplu şəkildə yüklə</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Növbədəki hər bir tətbiqi, yamaqların dəstəklədiyi ən yeni versiya üçün yoxlayır; əgər versiya çatışmırsa və ya köhnəlibsə, onu ilk etibarlı köməkçi vasitəsilə yükləyir</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Təsdiqlənməmiş APK-ları avtomatik yüklə</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Həmçinin Morphe-nin imzasını yoxlaya bilmədiyi APK-ları da yükləyir, buna görə də dəyişdirilmiş fayl aşkar edilməyəcək</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Burada fayl yoxdur</string>
     <string name="file_picker_read_error">Bu kataloqu oxumaq olmur</string>

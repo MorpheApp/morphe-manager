@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Блокиран</string>
     <string name="sources_management_metadata_unavailable">Метаподаци нису доступни</string>
     <string name="sources_management_bundle_missing_badge">Није преузето</string>
-    <string name="sources_management_metadata_unavailable_hint">Датотека метаподатка са удаљеног извора није доступна. Поправка са инсталираним пакетом и даље функционише, али аутоматска ажурирања су искључена за овај извор</string>
+    <string name="sources_management_metadata_unavailable_hint">Најнови издање није могло бити проверено. Крпљење помоћу инсталираног пакета и даље ради, а следећа провера ажурирања ће покушати поново</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Пакет закрпа није могао да се преузме. УРЛ адреса извора може бити неисправна или датотека не постоји</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Пакет за закрпљивање није могао да се преузме. URL извора може бити нетачан или датотека не постоји. Додирните да га промените</string>
     <string name="sources_management_outdated_manager_badge">Ажурирај Морфе</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Потписано од</string>
     <string name="sources_management_signing_key_changed_badge">Кључ је измењен</string>
     <string name="sources_management_signing_key_changed_hint">Најновије издање није потписано кључем који је овај извор раније користио, па није инсталирано. Додирните да га прегледате</string>
+    <string name="sources_management_release_incomplete_badge">Некомплетно издање</string>
+    <string name="sources_management_release_incomplete_hint">Најновије издање нема крпове које Morphe може да учита, па није инсталирано. Аутор мора објавити исправно издање</string>
     <string name="sources_management_source_enabled">Извор омогућен</string>
     <string name="sources_management_source_disabled">Извор онемогућен</string>
     <string name="sources_management_source_updating">Ажурирање извора</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Извори на вашој локалној мрежи не могу се ажурирати без дозволе за уређаје у близини</string>
     <string name="sources_signing_key_changed_named">\'%s\' није ажуриран јер његово најновије издање није потписано кључем који је раније користио</string>
     <string name="sources_signing_key_changed_local">Датотека није потписана кључем који је овај извор претходно користио. Да бисте јој присудили, обришите извор и поново додајте датотеку</string>
+    <string name="sources_release_incomplete_named">\'%s\' није ажуриран јер његово најновије издање нема крпове које Morphe може да учита</string>
+    <string name="sources_release_incomplete_local">Датотека нема крпове које Morphe може да учита. Вероватно је изграђена без подршке за Android</string>
     <string name="sources_signing_key_trust_title">Присудити новом кључу?</string>
     <string name="sources_signing_key_trust_message">Најновије издање је потписано другим кључем. Или је програмер заменио свој кључ, или је неко други објавио ово издање. Присудите му само ако је програмер најавио нови кључ</string>
     <string name="sources_signing_key_trust_message_unsigned">Најновије издање није потписано. Или је програмер престао да потписује издања, или је неко други објавио ово издање. Присудите му само ако је програмер то најавио</string>
@@ -383,6 +387,7 @@
     <string name="expert_mode_options_customized">Прилагођено</string>
     <string name="expert_mode_patch_required_by_installer">Захтевно за изабрану циљну инсталацију</string>
     <string name="expert_mode_patch_unavailable_for_installer">Није доступно за изабрану циљну инсталацију</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Потребан је APK изграђен за %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Одабрана су више извора за патч</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Закрпе из различитих извора нису направљене да раде заједно и могу довести до конфликта или онеспособљити апликацију</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -400,6 +405,10 @@
 
 За најбоље резултате, ова апликација препоручује поправку &lt;b&gt;целог APK-а&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Изаберите другу APK</string>
+    <string name="home_foreign_abi_warning_title">APK за други уређај</string>
+    <string name="home_foreign_abi_warning_message">"Овај APK има само нативни код за &lt;b&gt;%1$s&lt;/b&gt;, који овај уређај (&lt;b&gt;%2$s&lt;/b&gt;) не може да покрене.
+
+Пачирана апликација неће бити инсталирана овде. Уместо тога, изаберите APK изграђен за овај уређај"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Експериментално</string>
     <string name="home_dialog_unsupported_version_experimental_description">Ова верзија има експерименталну подршку и може бити нестабилна или непотпуна</string>
     <string name="morphe_experimental_app_version_dialog_title">Желите ли да експериментишете? 🧪</string>
@@ -1083,23 +1092,23 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Прилагођено заглавље</string>
     <string name="settings_advanced_patch_options_custom_header_description">Мења логотип заглавља</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Папка са сликама за прилагођено заглавље.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Фолдер са сликама које ће се користити као прилагођени лого за заглавље.
 
-Папка мора да садржи једну од следећих папки, у зависности од DPI уређаја:
+Фолдер мора садржати један или више од следећих фолдера, у зависности од DPI-а уређаја:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Сва од ових папки мора да садрже оба од следећих фајла:
+Сваки од фолдера мора садржати све следеће датотеке:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Димензије слика мора бити следеће:
+Димензије слика морају бити следеће:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Сакрити Shorts ап икону</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Уклања Shorts из дугог притиска на почетни екран</string>
@@ -1127,6 +1136,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">Верзија оригиналне апликације (%2$s) не одговара верзији патчене апликације (%1$s). Монтирајте одговарајућу оригиналну верзију, а затим покушајте поново.</string>
     <string name="mount_stock_restore_failed_message">Андроид је одбио сачувани оригинални APK. Инсталирајте одговарајућу оригиналну верзију, па покушајте да поново монтирате.</string>
     <string name="mount_stock_mismatch_message">Инсталирана апликација није оригинална. Изаберите оригинални APK или поново инсталирајте фабричку верзију, а затим поново покушајте Mount</string>
+    <string name="mount_downgrade_title">Инсталирати старију верзију?</string>
+    <string name="mount_downgrade_message">%1$s %2$s је инсталиран. Монтирање овог патча инсталира старију верзију %3$s преко ње и задржава податке апликације</string>
+    <string name="mount_downgrade_notice">Подаци сачувани у новијој верзији можда се неће отворити у старијој, па апликација може да се сруши при покретању све док се њени подаци не очисте</string>
     <string name="installer_status_shizuku_unsupported">Верзија Шизуку која је инсталирана није подржана.</string>
     <string name="installer_action_open_shizuku">Отвори Схизуку</string>
     <string name="installer_hint_generic">Инсталација је неуспела. Покушајте поново или пребаците на други инсталатор.</string>
@@ -1379,6 +1391,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">Заобилази упутства за преузимање и отвара поверљивог помоћника</string>
     <string name="settings_system_apk_download_helper_auto_batch">Автоматски преузми APK датотеке у групи</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Проверава сваку чекајућу апликацију за најновију верзију коју њени патчеви подржавају и преузима је помоћу првог поузданог помоћника када недостаје или је застарела</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Аутоматски преузми неверификоване APK датотеке</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Такође преузима APK датотеке чији Morphe не може проверити потпис, па модификована датотека неће бити детектована</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Нема фајлова овде</string>
     <string name="file_picker_read_error">Не могу да прочитам ову директорију</string>

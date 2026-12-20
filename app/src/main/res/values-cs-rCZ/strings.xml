@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Zablokováno</string>
     <string name="sources_management_metadata_unavailable">Metadata N/A</string>
     <string name="sources_management_bundle_missing_badge">Staženo nebylo</string>
-    <string name="sources_management_metadata_unavailable_hint">Soubor s metadaty na vzdáleném serveru není dostupný. Záplatování pomocí nainstalovaného balíčku stále funguje, ale automatická aktualizace je pro tento zdroj zakázána</string>
+    <string name="sources_management_metadata_unavailable_hint">Nepodařilo se zkontrolovat nejnovější verzi. Opravování s nainstalovaným balíčkem stále funguje a při příští kontrole aktualizace bude zkuseno znovu</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Balíček oprav nemohl být stažen. Adresa URL zdroje může být neplatná nebo soubor nemusí existovat</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Balíček záplat nešlo stáhnout. Zdrojová URL adresa může být nesprávná nebo soubor neexistuje. Klepnutím ji změňte</string>
     <string name="sources_management_outdated_manager_badge">Aktualizovat Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Podepsáno</string>
     <string name="sources_management_signing_key_changed_badge">Klíč byl změněn</string>
     <string name="sources_management_signing_key_changed_hint">Nejnovější verze není podepsána klíčem, který tento zdroj používal dříve, a proto nebyla instalována. Klepnutím ji zkontrolujte</string>
+    <string name="sources_management_release_incomplete_badge">Poškozená verze</string>
+    <string name="sources_management_release_incomplete_hint">Nejnovější verze neobsahuje žádné záplaty, které by Morphe mohl načíst, a proto nebyla nainstalována. Autor musí publikovat opravenou verzi</string>
     <string name="sources_management_source_enabled">Zdroj aktivován</string>
     <string name="sources_management_source_disabled">Zdroj deaktivován</string>
     <string name="sources_management_source_updating">Aktualizace zdroje</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Zdroje ve vaší lokální síti nelze aktualizovat bez oprávnění k přístupu k zařízením v blízkosti</string>
     <string name="sources_signing_key_changed_named">\'%s\' nebyla aktualizována, protože její nejnovější verze není podepsána klíčem, který byl použit dříve</string>
     <string name="sources_signing_key_changed_local">Soubor není podepsán klíčem, který tento zdroj používal dříve. Chcete-li mu důvěřovat, smažte zdroj a znovu přidejte soubor</string>
+    <string name="sources_release_incomplete_named">\'%s\' nebyla aktualizována, protože její nejnovější verze neobsahuje žádné záplaty, které by Morphe mohl načíst</string>
+    <string name="sources_release_incomplete_local">Soubor neobsahuje žádné záplaty, které by Morphe mohl načíst. Pravděpodobně byl sestaven bez podpory Androidu</string>
     <string name="sources_signing_key_trust_title">Důvěřovat novému klíči?</string>
     <string name="sources_signing_key_trust_message">Poslední verze je podepsána jiným klíčem. Buď vývojář svůj klíč nahradil, nebo tuto verzi publikoval někdo jiný. Důvěřujte jí pouze v případě, že vývojář oznámil nový klíč</string>
     <string name="sources_signing_key_trust_message_unsigned">Poslední verze není podepsána. Buď vývojář přestal verze podepisovat, nebo tuto verzi publikoval někdo jiný. Důvěřujte jí pouze v případě, že to vývojář oznámil</string>
@@ -383,6 +387,7 @@ Vyberte, odkud vzít její APK"</string>
     <string name="expert_mode_options_customized">Přizpůsobené</string>
     <string name="expert_mode_patch_required_by_installer">Vyžadováno pro vybraný cíl instalace</string>
     <string name="expert_mode_patch_unavailable_for_installer">Není k dispozici pro vybraný cíl instalace</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Vyžaduje APK sestavenou pro %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Vybráno více zdrojů záplat</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Záplaty z různých zdrojů nejsou navrženy tak, aby spolu fungovaly, a mohou do sebe zasahovat nebo aplikaci poškodit</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -400,6 +405,10 @@ Vyberte, odkud vzít její APK"</string>
 
 Pro nejlepší výsledky doporučujeme záplatovat &lt;b&gt;úplný APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Vyberte jinou APK</string>
+    <string name="home_foreign_abi_warning_title">APK pro jiné zařízení</string>
+    <string name="home_foreign_abi_warning_message">"Tento APK obsahuje nativní kód pouze pro &lt;b&gt;%1$s&lt;/b&gt;, který toto zařízení (&lt;b&gt;%2$s&lt;/b&gt;) neumí spustit
+
+Upravená aplikace se sem nenainstaluje. Vyberte místo toho APK sestavenou pro toto zařízení"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Experimentální</string>
     <string name="home_dialog_unsupported_version_experimental_description">Tato verze má experimentální podporu a může být nestabilní nebo neúplná</string>
     <string name="morphe_experimental_app_version_dialog_title">Chcete experimentovat? 🧪</string>
@@ -1083,15 +1092,15 @@ Volitelně cesta obsahuje ikonu oznámení v jednom z následujících formátů
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Vlastní logo v hlavičce</string>
     <string name="settings_advanced_patch_options_custom_header_description">Změní logo v záhlaví</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Složka s obrázky pro použití jako vlastní logo v hlavičce.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Složka s obrázky, které se použijí jako vlastní logo v záhlaví.
 
-Složka musí obsahovat jednu nebo více z následujících složek, v závislosti na DPI zařízení:
+Složka musí obsahovat jednu nebo více následujících složek v závislosti na DPI zařízení:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Každá z těchto složek musí obsahovat všechny následující soubory:
+Každá ze složek musí obsahovat všechny následující soubory:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
@@ -1099,7 +1108,7 @@ Rozměry obrázků musí být následující:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Skrýt odkaz na aplikaci Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Odebere Shorts z nabídky při dlouhém podržení ikony aplikace na domovské obrazovce</string>
@@ -1127,6 +1136,9 @@ Rozměry obrázků musí být následující:
     <string name="mount_version_mismatch_message">Verze původní aplikace (%2$s) se neshoduje s verzí upravené aplikace (%1$s). Připojte odpovídající původní verzi, pak zkuste to znovu</string>
     <string name="mount_stock_restore_failed_message">Android odmítl uložený původní APK. Nainstalujte odpovídající verzi původní aplikace a poté zkuste znovu připojit</string>
     <string name="mount_stock_mismatch_message">Instalovaná aplikace není původní. Vyberte původní APK nebo reinstalujte základní verzi a poté zkuste Mount znovu</string>
+    <string name="mount_downgrade_title">Instalovat starší verzi?</string>
+    <string name="mount_downgrade_message">%1$s %2$s je nainstalováno. Namontování této záplaty nainstaluje starší verzi %3$s přes stávající a zachová data aplikace</string>
+    <string name="mount_downgrade_notice">Data uložená novější verzí nemusí být v tu starší otevřena, což může způsobit pád aplikace při startu, dokud nebudou její data vymazána</string>
     <string name="installer_status_shizuku_unsupported">Použitá verze Shizuku není podporována</string>
     <string name="installer_action_open_shizuku">Otevřít Shizuku</string>
     <string name="installer_hint_generic">Instalace selhala. Zkuste to znovu nebo přepněte na jiný instalátor</string>
@@ -1379,6 +1391,8 @@ Podrobnosti: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Přeskočí pokyny ke stažení a otevře důvěryhodného pomocníka</string>
     <string name="settings_system_apk_download_helper_auto_batch">Automaticky stahovat soubory APK hromadně</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Kontroluje každou aplikaci ve frontě, zda existuje novější verze, kterou její opravy podporují, a pomocí prvního důvěryhodného pomocníka ji stáhne, pokud chybí nebo je zastaralá</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Automaticky stahovat neověřené APK</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Stahuje také APK, jejichž podpis Morphe nemůže zkontrolovat, takže modifikovaný soubor by nebyl detekován</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Zde nejsou žádné soubory</string>
     <string name="file_picker_read_error">Nelze přečíst tento adresář</string>

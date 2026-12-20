@@ -214,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">Блокиран</string>
     <string name="sources_management_metadata_unavailable">Метаданни не са налични</string>
     <string name="sources_management_bundle_missing_badge">Не е изтеглено</string>
-    <string name="sources_management_metadata_unavailable_hint">Отдалеченият файл с метаданни не е достъпен. Пачването с инсталирания пакет все още работи, но автоматичната актуализация е деактивирана за този източник</string>
+    <string name="sources_management_metadata_unavailable_hint">Последната версия не можа да бъде проверена. Пачването с инсталирания пакет все още работи, а следващата проверка за актуализации ще опита отново</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Пакетът с пачове не може да бъде изтеглен. URL адресът на източника може да е неверен или файлът не съществува</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Пакетът с пачове не можа да бъде изтеглен. URL адресът на източника може да е неправилен или файлът не съществува. Докоснете, за да го промените</string>
     <string name="sources_management_outdated_manager_badge">Актуализиране на Morphe</string>
@@ -224,6 +224,8 @@
     <string name="sources_management_signed_by">Подписано от</string>
     <string name="sources_management_signing_key_changed_badge">Ключът е променен</string>
     <string name="sources_management_signing_key_changed_hint">Последната версия не е подписана с ключа, който този източник е използвал преди, затова не беше инсталирана. Докоснете, за да я прегледате</string>
+    <string name="sources_management_release_incomplete_badge">Повредена версия</string>
+    <string name="sources_management_release_incomplete_hint">Последната версия няма пачове, които Morphe да може да зареди, затова тя не беше инсталирана. Авторът ѝ трябва да публикува коригирана версия</string>
     <string name="sources_management_source_enabled">Източникът е активиран</string>
     <string name="sources_management_source_disabled">Източникът е деактивиран</string>
     <string name="sources_management_source_updating">Актуализиране на източник</string>
@@ -263,6 +265,8 @@
     <string name="sources_local_network_denied">Източниците във вашата локална мрежа не могат да бъдат актуализирани без разрешение за „Съседни устройства“</string>
     <string name="sources_signing_key_changed_named">\'%s\' не беше актуализиран, защото последната му версия не е подписана с ключа, който е използван преди</string>
     <string name="sources_signing_key_changed_local">Файлът не е подписан с ключа, който този източник е използвал преди. За да му се доверите, изтрийте източника и добавете файла отново</string>
+    <string name="sources_release_incomplete_named">\"%s\" не беше актуализиран, защото последната му версия няма пачове, които Morphe да може да зареди</string>
+    <string name="sources_release_incomplete_local">Файлът няма пачове, които Morphe да може да зареди. Вероятно е създаден без поддръжка за Android</string>
     <string name="sources_signing_key_trust_title">Да се доверите ли на новия ключ?</string>
     <string name="sources_signing_key_trust_message">Последната версия е подписана с различен ключ. Или разработчикът е заменил ключа си, или някой друг е публикувал тази версия. Доверете се на нея само ако разработчикът е обявил нов ключ</string>
     <string name="sources_signing_key_trust_message_unsigned">Последната версия не е подписана. Или разработчикът е спрял да подписва версиите, или някой друг е публикувал тази версия. Доверете се на нея само ако разработчикът е обявил това</string>
@@ -386,6 +390,7 @@
     <string name="expert_mode_options_customized">Персонализиран</string>
     <string name="expert_mode_patch_required_by_installer">Изисква се за избраната инсталационна цел</string>
     <string name="expert_mode_patch_unavailable_for_installer">Не е налично за избраната инсталационна цел</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Изисква APK, създаден за %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Избрани са пачове от различни източници</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Пачове от различни източници не са създадени да работят заедно и може да си противоречат или да повредят приложението</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -403,6 +408,10 @@
 
 За най-добри резултати, това приложение препоръчва да се приложи &lt;b&gt;пълен APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Изберете друг APK</string>
+    <string name="home_foreign_abi_warning_title">APK за друго устройство</string>
+    <string name="home_foreign_abi_warning_message">"Този APK съдържа само нативен код за &lt;b&gt;%1$s&lt;/b&gt;, който това устройство (&lt;b&gt;%2$s&lt;/b&gt;) не може да изпълни.
+
+Патчното приложение няма да бъде инсталирано тук. Вместо това изберете APK, създаден за това устройство"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Експериментално</string>
     <string name="home_dialog_unsupported_version_experimental_description">Тази версия има експериментална поддръжка и може да е нестабилна или непълна</string>
     <string name="morphe_experimental_app_version_dialog_title">Искате ли да експериментирате? 🧪</string>
@@ -1086,7 +1095,7 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Персонализирано лого на заглавката</string>
     <string name="settings_advanced_patch_options_custom_header_description">Променя логото на заглавката</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Папка с изображения за използване като лого на заглавката.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Папка с изображения за използване като персонализирано лого в заглавната част.
 
 Папката трябва да съдържа една или повече от следните папки, в зависимост от DPI на устройството:
 - drawable-hdpi
@@ -1094,15 +1103,15 @@ morphe_adaptive_monochrome_custom.xml
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Всяка от папките трябва да съдържа всички следните файлове:
+Всяка от папките трябва да съдържа всички от следните файлове:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Размерите на изображението трябва да бъдат както следва:
+Размерите на изображенията трябва да бъдат следните:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Скриване на пряк път към Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Премахва Shorts от контекстното меню за дълго натискане на стартовия екран.</string>
@@ -1130,6 +1139,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">Версията на оригиналното приложение (%2$s) не съвпада с версията на пачнатото приложение (%1$s). Монтирайте съответстващата версия на оригиналното приложение, след което опитайте отново</string>
     <string name="mount_stock_restore_failed_message">Android отхвърли запазения оригинален APK. Инсталирайте съответстващата стокова версия, след това опитайте да монтирате отново.</string>
     <string name="mount_stock_mismatch_message">Инсталираното приложение не е оригиналното. Изберете оригиналния APK или преинсталирайте фабричната версия, след което опитайте Mount отново</string>
+    <string name="mount_downgrade_title">Инсталиране на по-стара версия?</string>
+    <string name="mount_downgrade_message">%1$s %2$s е инсталиран. Монтирането на този пач инсталира по-старата версия %3$s върху него и запазва данните на приложението</string>
+    <string name="mount_downgrade_notice">Данните, запазени от по-новата версия, може да не се отворят в по-старата, и приложението може да забива при стартиране, докато данните му бъдат изчистени</string>
     <string name="installer_status_shizuku_unsupported">Версията на инсталирания Shizuku не е поддържана.</string>
     <string name="installer_action_open_shizuku">Отваряне на Shizuku</string>
     <string name="installer_hint_generic">Инсталирането се провали. Опитайте отново или превключете на различен инсталатор.</string>
@@ -1382,6 +1394,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">Пропуска инструкциите за изтегляне и отваря доверения помощник</string>
     <string name="settings_system_apk_download_helper_auto_batch">Автоматично изтегляне на APK файлове на пакети</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Проверява всяко приложение в опашката за най-новата версия, поддържана от неговите пачове, и я изтегля с първия доверен помощник, когато липсва или е остаряла</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Автоматично изтегляне на неверифицирани APK</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Изтегля и APK, чийто подпис Morphe не може да провери, така че модифициран файл няма да бъде открит</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Няма файлове тук</string>
     <string name="file_picker_read_error">Невъзможно е да се прочете тази директория</string>

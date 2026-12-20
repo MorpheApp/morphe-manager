@@ -109,12 +109,12 @@
         <item quantity="other">%s uygulama uyarılarla yamalandı</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
-        <item quantity="one">%s uygulama, yamalanabileceği bir APK\'sı olana kadar dışarıda bırakılacak</item>
-        <item quantity="other">%s uygulama, yamalanabilecekleri bir APK\'ları olana kadar dışarıda bırakılacak</item>
+        <item quantity="one">%s uygulama, yamalanabileceği bir APK olana kadar dışarıda bırakılacak</item>
+        <item quantity="other">%s uygulama, yamalanabilecekleri APK\'leri olana kadar dışarıda bırakılacak</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">Kuyrukta %s uygulama</item>
-        <item quantity="other">Kuyrukta %s uygulama</item>
+        <item quantity="one">%s uygulama kuyrukta</item>
+        <item quantity="other">%s uygulama kuyrukta</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s gizli bildirim, göstermek için dokunun</item>
@@ -142,16 +142,16 @@
         <item quantity="other">%s kaynak yüklendi</item>
     </plurals>
     <plurals name="home_apps_hidden_count">
-        <item quantity="one">%s uygulama gizlendi</item>
-        <item quantity="other">%s uygulama gizlendi</item>
+        <item quantity="one">%s uygulama gizli</item>
+        <item quantity="other">%s uygulama gizli</item>
     </plurals>
     <plurals name="home_apps_shown_count">
         <item quantity="one">%s uygulama gösteriliyor</item>
         <item quantity="other">%s uygulama gösteriliyor</item>
     </plurals>
     <plurals name="home_apps_unhide_title">
-        <item quantity="one">%s uygulamasını gizlemesini kaldır?</item>
-        <item quantity="other">%s uygulamayı gizlemesini kaldır?</item>
+        <item quantity="one">%s uygulamanın gizliliği kaldırılsın mı?</item>
+        <item quantity="other">%s uygulamanın gizliliği kaldırılsın mı?</item>
     </plurals>
     <plurals name="home_app_show_hidden_count">
         <item quantity="one">%s gizli uygulama</item>
@@ -200,7 +200,7 @@
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d bağlantı etkinleştirildi</item>
-        <item quantity="other">%d bağlantılar etkinleştirildi</item>
+        <item quantity="other">%d bağlantı etkinleştirildi</item>
     </plurals>
     <plurals name="app_links_count_unverified">
         <item quantity="one">%d doğrulanmamış bağlantı</item>

@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Astengkirî</string>
     <string name="sources_management_metadata_unavailable">Metadata tune ye</string>
     <string name="sources_management_bundle_missing_badge">Nehatî daxistin</string>
-    <string name="sources_management_metadata_unavailable_hint">Pelgeya metadateya dûr nepehwîze. Lê dîsa jî nûkirina bi pakêta ku hatiye saz kirin dixebite, lê nûvekirina otomatîkî ji bo vê çavkaniyê nehate çalak kirin</string>
+    <string name="sources_management_metadata_unavailable_hint">Nefuwan herî dawî nehat kontrolkirin. Patchkirin bi bundleya hatî sazkirin hîna dixebite, û kontrolkirina nûvekirina dêduhê dê dîsa hewl bide</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Pakêta patchê nehat daxistin. URL-ya çavkaniyê dibe ku ne rast be an pel tune be</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Paketa patchê nehat daxistin. URL-ya çavkaniyê dibe ku ne rast be an pel tune be. Ji bo guherandinê bitikîne</string>
     <string name="sources_management_outdated_manager_badge">Morphe nûve bike</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Ji hêla ... hatî îmzekirin</string>
     <string name="sources_management_signing_key_changed_badge">Kîlî hat guhertin</string>
     <string name="sources_management_signing_key_changed_hint">Ji bo vekolînê bitikîne</string>
+    <string name="sources_management_release_incomplete_badge">Releaseyê şikestî</string>
+    <string name="sources_management_release_incomplete_hint">Releaseyê herî dawî tu patchên ku Morphe bikar bîne tune ne, lewma nehat sazkirin. Nivîsêrê wê divê yekî rastkirî weş bike</string>
     <string name="sources_management_source_enabled">Çavkanî çalak bû</string>
     <string name="sources_management_source_disabled">Çavkanî neçalak bû</string>
     <string name="sources_management_source_updating">Çavkanî tê nûvekirin</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Çavkaniyên li ser tora we ya herêmî bêyî destûra amirên nêzîk nanishin</string>
     <string name="sources_signing_key_changed_named">\'%s\' nehat nûkirin ji ber ku îsdara wê ya herî dawî bi kîlîya ku wê berê bikar anî nehatî îmzekirin</string>
     <string name="sources_signing_key_changed_local">Pel bi kîlîya ku vê çavkaniyê berê bikar anî nehatî îmzekirin. Ji bo baweriyê pê bînî, çavkaniyê jêbide û pelê dîsa zêde bike</string>
+    <string name="sources_release_incomplete_named">\'%s\' nehat nûkirin ji ber ku releaseyê herî dawî tu patchên ku Morphe bikar bîne tune ne</string>
+    <string name="sources_release_incomplete_local">Fayla tu patchên ku Morphe bikar bîne tune ne. Dibe ku bêyî piştgiriya Android hatibe çêkirin</string>
     <string name="sources_signing_key_trust_title">Bawerî bi kîlîya nû bike?</string>
     <string name="sources_signing_key_trust_message">Îsdara herî dawî bi kîlîyekî din hatî îmzekirin. An pêşdevekereyî kîlîya xwe guhertiye, an kesekî din vê îsdarê weşarkiriye. Tenê heger pêşdevekereyî kîlîyek nû ragihandibe, bawerî pê bike</string>
     <string name="sources_signing_key_trust_message_unsigned">Îsdara herî dawî nehatî îmzekirin. An pêşdevekereyî îmzekirina îsdaran rawestandiye, an kesekî din vê îsdarê weşarkiriye. Tenê heger pêşdevekereyî ragihandibe, bawerî pê bike</string>
@@ -383,6 +387,7 @@ Hilbijêre ku APK ya wê ji ku derê bê"</string>
     <string name="expert_mode_options_customized">xweserkirî</string>
     <string name="expert_mode_patch_required_by_installer">Ji bo hedefa sazkirinê ya hilbijartî pêwist e</string>
     <string name="expert_mode_patch_unavailable_for_installer">Ji bo hedefa sazkirinê ya hilbijartî peyda nabe</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Pêdiviya bi APKyeke ku ji bo %s hatiye çêkirin heye</string>
     <string name="expert_mode_multiple_sources_warning_title">Çend çavkaniyên patchê hatin hilbijartin</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Patchên ji çavkaniyên cuda ne ji bo xebata bi hev re hatine çêkirin û dibe ku li dijî hev bin an appê xira bikin</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -400,6 +405,10 @@ Hilbijêre ku APK ya wê ji ku derê bê"</string>
 
 Ji bo encamên çêtir, ev app pêşniyar dike ku APKya &lt;b&gt;tam&lt;/b&gt; were patchkirin"</string>
     <string name="home_split_apk_warning_pick_another">APK-ya din hilbijêre</string>
+    <string name="home_foreign_abi_warning_title">APK ji bo amûreke din</string>
+    <string name="home_foreign_abi_warning_message">"Ev APK tenê koda native ya ji bo &lt;b&gt;%1$s&lt;/b&gt; heye, ku ev amûr (&lt;b&gt;%2$s&lt;/b&gt;) nikare bixebitîne.
+
+Bernameya patchkirî li vir nayê sazkirin. Li şûma wê, APKyeke ku ji bo vê amûrê hatiye çêkirin hilbijêre"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Ceribandinî</string>
     <string name="home_dialog_unsupported_version_experimental_description">Ev versiyon piştgiriya ceribandinê heye û dibe ku nebaş an neqedandî be</string>
     <string name="morphe_experimental_app_version_dialog_title">Ma tu dixwazî ceribandinê bikî? 🧪</string>
@@ -1083,23 +1092,23 @@ Bi taybetî, rêzê pêde dest wan folder kontrol e, ikonê ragihîner di yek ji
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Logoya serê taybet</string>
     <string name="settings_advanced_patch_options_custom_header_description">Logoya serî diguherîne</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Folderekî bi wêneyan re ku weke logo serê logo xwerûst bikaribin.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Foldera bi wêneyên ku dê wek logo ya sernavê taybet werin bikaranîn.
 
-Folderek divê yek an zêdetir ji folderekê pêwist be, li gor DPI yê cûre cihazê:
+Divê foldera li gorî DPI ya amûrê, yek an zêdetir ji van folderan hebe:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Her folderek divê hemî pelgirtinên jêrîn pêwist be:
+Divê di her folderê de hemû van faylan hebin:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Qasîyên wêneyan divê wiha bin:
+Mezinahiya wêneyan divê wiha be:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Şortkata appê ya Shorts veşêre</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Shorts ji menuya dirêj-pêl a launcherê rake</string>
@@ -1127,6 +1136,9 @@ Qasîyên wêneyan divê wiha bin:
     <string name="mount_version_mismatch_message">Guhertoya sepana orîjînal (%2$s) bi guhertoya sepana patchkirî (%1$s) li hev nayê. Guhertoya orîjînal a hevgirtî saz bike, paşê dîsa biceribîne</string>
     <string name="mount_stock_restore_failed_message">Android APKya orîjînal a tomarkirî qebûl nekir. Versiyona stock a hevgirtî saz bike, paşê dîsa Mount biceribîne</string>
     <string name="mount_stock_mismatch_message">Appê hatî sazkirin ne yê orjînal e. APKya orjînal hilbijêre an jî versiyona stok dubare sazbike, piştre dubare Mount bicerxe</string>
+    <string name="mount_downgrade_title">Versiyoneke kevn hatî sazkirin?</string>
+    <string name="mount_downgrade_message">%1$s %2$s hatî sazkirin. Bi sazkirina vê patchê, versiyona kevn %3$s li ser wê tê sazkirin û daneyên aplikasyonê tên parastin</string>
+    <string name="mount_downgrade_notice">Daneyên ku ji hêla versiyona nû ve hatine savekirin dibe ku di versiyona kevn de neyên vekirin, û aplikasyon dikare heta ku daneyên wê werin paqijkirin di destpêkê de xira bibe</string>
     <string name="installer_status_shizuku_unsupported">Versiyona sazkirî ya Şizuku piştgirî nadê</string>
     <string name="installer_action_open_shizuku">Shizuku veke</string>
     <string name="installer_hint_generic">Sazkirin bi ser neket. Dîsa biceribîne an sazkerek din hilbijêre</string>
@@ -1379,6 +1391,8 @@ Detay: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Rênimayên daxistinê derbas dike û arîkarê bawerkirî veke</string>
     <string name="settings_system_apk_download_helper_auto_batch">APKyên bi kom otomatik daxistine</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Her aplikasyona li rêzê ji bo vêrsiyona herî nû ya ku patchên wê piştgirî didin kontrol dike û gava kêm be an jî kevneşop be, bi yekem alîkarê bawer kirî daxîze</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">APKyên neyê hatine pişkirin bi awayê otomatîk daxine</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Her wiha APKyên ku Morphe nikare îmzaya wan kontrol bike daxîne, lewma dosyeyeke guhertî nayê tespîtkirin</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Li vir pel nehatine dîtin</string>
     <string name="file_picker_read_error">Nikare vê peldankê bixwîne</string>

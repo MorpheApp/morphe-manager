@@ -29,9 +29,14 @@ log_msg() {
   echo "$*" >> "$log"
 }
 
-# The root manager shows the description, so it carries the outcome of this boot.
+# The root manager shows the description, so it carries the outcome of this boot. Most boots end
+# the same way and leave the file alone. A new one is synced before it replaces the file, as a crash
+# after an unsynced rename can leave the file at its length with nothing but zeros in it.
 set_status() {
-  sed -i "s|^description=.*|description=$1|" "$module_dir/module.prop"
+  module_prop="$module_dir/module.prop"
+  grep -qxF "description=$1" "$module_prop" && return
+  sed "s|^description=.*|description=$1|" "$module_prop" > "$module_prop.tmp" &&
+    sync && mv -f "$module_prop.tmp" "$module_prop"
 }
 
 # Logs why the patched APK was not mounted, shows it on the module and stops.

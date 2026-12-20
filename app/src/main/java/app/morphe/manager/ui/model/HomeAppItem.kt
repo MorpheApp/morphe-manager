@@ -53,6 +53,22 @@ data class HomeAppItem(
     val hasSavedCopy: Boolean get() = savedApkFile != null
 
     /**
+     * Whether a build of the app is at hand, on the device or saved. An install still being checked
+     * has no [packageInfo] yet and counts by being there, so cards hold their order as each check lands.
+     */
+    val hasBuild: Boolean get() = packageInfo != null || (isInstallStatePending && isInstalledOnDevice)
+
+    /** What an install with its patches in place says. */
+    private val patchedStatus: HomeAppStatus = run {
+        val newerVersion = versionStatus?.takeIf { it.isBehind }?.supportedVersion
+        when {
+            newerVersion != null -> HomeAppStatus.NewerVersion(newerVersion)
+            hasUpdate -> HomeAppStatus.NewerPatches
+            else -> HomeAppStatus.Patched(version)
+        }
+    }
+
+    /**
      * What the card says about the app, the most pressing state first. A record that is gone,
      * replaced or unchecked keeps its update flags but is described by the state it is in, and a
      * newer app version leads newer patches, as only it asks for a newer APK.
@@ -62,19 +78,18 @@ data class HomeAppItem(
      *
      * Settled once per item, as cards read it on every recomposition and sorting on every comparison.
      */
-    val status: HomeAppStatus = run {
-        val newerVersion = versionStatus?.takeIf { it.isBehind }?.supportedVersion
-        when {
-            installedApp == null -> HomeAppStatus.NotPatchedYet
-            isInstallStatePending -> HomeAppStatus.Pending
-            isInstallStateNotPatched -> HomeAppStatus.UnpatchedInstall
-            isDeleted -> HomeAppStatus.Uninstalled
-            isInstallStateUnknown -> HomeAppStatus.Unverified
-            newerVersion != null -> HomeAppStatus.NewerVersion(newerVersion)
-            hasUpdate -> HomeAppStatus.NewerPatches
-            else -> HomeAppStatus.Patched(version)
-        }
+    val status: HomeAppStatus = when {
+        installedApp == null -> HomeAppStatus.NotPatchedYet
+        isInstallStatePending -> HomeAppStatus.Pending
+        isInstallStateNotPatched -> HomeAppStatus.UnpatchedInstall
+        isDeleted -> HomeAppStatus.Uninstalled
+        isInstallStateUnknown -> HomeAppStatus.Unverified
+        else -> patchedStatus
     }
+
+    /** [status], with a check still running taken to find the patches in place, as most do. */
+    val expectedStatus: HomeAppStatus
+        get() = if (status == HomeAppStatus.Pending) patchedStatus else status
 }
 
 /**

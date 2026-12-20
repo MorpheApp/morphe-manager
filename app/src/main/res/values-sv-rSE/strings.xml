@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Blockerad</string>
     <string name="sources_management_metadata_unavailable">Metadata är inte tillgängliga</string>
     <string name="sources_management_bundle_missing_badge">Ej nedladdad</string>
-    <string name="sources_management_metadata_unavailable_hint">Fjärrfilen för metadata är inte tillgänglig. Modifiering med det installerade arkivet fungerar fortfarande, men automatisk uppdatering är inaktiverad för den här källan</string>
+    <string name="sources_management_metadata_unavailable_hint">Den senaste versionen kunde inte kontrolleras. Patchning med det installerade paketet fungerar fortfarande, och nästa uppdateringskontroll försöker igen</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Det gick inte att ladda ned tilläggsarkivet. Källadressen kan vara felaktig eller så finns inte filen</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Det gick inte att ladda ned tilläggsarkivet. Källadressen kan vara felaktig eller så finns inte filen. Tryck för att ändra den</string>
     <string name="sources_management_outdated_manager_badge">Uppdatera Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Signerad av</string>
     <string name="sources_management_signing_key_changed_badge">Nyckel ändrad</string>
     <string name="sources_management_signing_key_changed_hint">Den senaste versionen är inte signerad med den nyckel som den här källan använde tidigare, så den installerades inte. Tryck för att granska den</string>
+    <string name="sources_management_release_incomplete_badge">Trasig version</string>
+    <string name="sources_management_release_incomplete_hint">Den senaste versionen har inga patchar som Morphe kan ladda, så den installerades inte. Dess författare måste publicera en korrigerad version</string>
     <string name="sources_management_source_enabled">Källan har aktiverats</string>
     <string name="sources_management_source_disabled">Källan har inaktiverats</string>
     <string name="sources_management_source_updating">Uppdaterar källan</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Källor på ditt lokala nätverk kan inte uppdateras utan behörighet för enheter i närheten</string>
     <string name="sources_signing_key_changed_named">\'%s\' uppdaterades inte eftersom dess senaste version inte är signerad med den nyckel som användes tidigare</string>
     <string name="sources_signing_key_changed_local">Filen är inte signerad med den nyckel som den här källan använde tidigare. För att lita på den, ta bort källan och lägg till filen igen</string>
+    <string name="sources_release_incomplete_named">\'%s\' uppdaterades inte eftersom dess senaste version inte har några patchar som Morphe kan ladda</string>
+    <string name="sources_release_incomplete_local">Filen har inga patchar som Morphe kan ladda. Den byggdes sannolikt utan Android-stöd</string>
     <string name="sources_signing_key_trust_title">Lita på den nya nyckeln?</string>
     <string name="sources_signing_key_trust_message">Den senaste versionen är signerad med en annan nyckel. Antingen har utvecklaren bytt ut sin nyckel, eller så har någon annan publicerat den här versionen. Lita bara på den om utvecklaren har meddelat en ny nyckel</string>
     <string name="sources_signing_key_trust_message_unsigned">Den senaste versionen är inte signerad. Antingen har utvecklaren slutat signera versioner, eller så har någon annan publicerat den här versionen. Lita bara på den om utvecklaren har meddelat det</string>
@@ -383,6 +387,7 @@ Välj var dess APK ska hämtas ifrån"</string>
     <string name="expert_mode_options_customized">Anpassad</string>
     <string name="expert_mode_patch_required_by_installer">Krävs för det valda installationsmålet</string>
     <string name="expert_mode_patch_unavailable_for_installer">Inte tillgängligt för det valda installationsmålet</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Behöver en APK byggd för %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Flera tilläggskällor har valts</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Patchar från olika källor är inte gjorda för att fungera tillsammans och kan krocka eller göra appen obrukbar</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -400,6 +405,10 @@ Välj var dess APK ska hämtas ifrån"</string>
 
 För bästa resultat rekommenderar den här appen att du modifierar en &lt;b&gt;fullständig APK-fil&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Välj en annan APK-fil</string>
+    <string name="home_foreign_abi_warning_title">APK för en annan enhet</string>
+    <string name="home_foreign_abi_warning_message">"Denna APK har endast nativ kod för &lt;b&gt;%1$s&lt;/b&gt;, vilket denna enhet (&lt;b&gt;%2$s&lt;/b&gt;) inte kan köra.
+
+Den patchade appen kommer inte att installeras här. Välj istället en APK byggd för denna enhet"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Experimentell</string>
     <string name="home_dialog_unsupported_version_experimental_description">Den här versionen har experimentellt stöd och kan vara instabil eller ofullständig</string>
     <string name="morphe_experimental_app_version_dialog_title">Vill du experimentera? 🧪</string>
@@ -1085,21 +1094,21 @@ Valfritt: Sökvägen innehåller en aviseringsikon i ett av följande format:
     <string name="settings_advanced_patch_options_custom_header_description">Ändrar logotyp i sidhuvudet</string>
     <string name="settings_advanced_patch_options_custom_header_instruction">"Mapp med bilder som ska användas som anpassad logotyp i sidhuvudet.
 
-Mappen måste innehålla en eller flera av följande mappar beroende på enhetens DPI:
+Mappen måste innehålla en eller flera av följande mappar, beroende på enhetens DPI:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Varje mapp måste innehålla följande filer:
+Var och en av mapparna måste innehålla alla följande filer:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Bildernas mått ska vara följande:
-- drawable-hdpi: 194 x 72 px
-- drawable-xhdpi: 258 x 96 px
-- drawable-xxhdpi: 387 x 144 px
-- drawable-xxxhdpi: 512 x 192 px"</string>
+Bilddimensionerna måste vara följande:
+- drawable-hdpi: 194x72 px
+- drawable-xhdpi: 258x96 px
+- drawable-xxhdpi: 387x144 px
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Dölj appgenvägen Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Tar bort Shorts från långtrycksmenyn i startprogrammet</string>
@@ -1127,6 +1136,9 @@ Bildernas mått ska vara följande:
     <string name="mount_version_mismatch_message">Den ursprungliga appens version (%2$s) matchar inte den modifierade appens version (%1$s). Montera den matchande ursprungliga versionen och försök igen</string>
     <string name="mount_stock_restore_failed_message">Android avvisade den sparade ursprungliga APK-filen. Installera den matchande ursprungliga versionen och försök sedan montera igen</string>
     <string name="mount_stock_mismatch_message">Den installerade appen är inte originalversionen. Välj original-APK:n eller installera om fabriksversionen, och försök sedan att montera igen</string>
+    <string name="mount_downgrade_title">Installera en äldre version?</string>
+    <string name="mount_downgrade_message">%1$s %2$s är installerad. Genom att montera denna patch installeras den äldre versionen %3$s över den och appdata behålls</string>
+    <string name="mount_downgrade_notice">Data som sparats av den nyare versionen kanske inte kan öppnas i den äldre, och appen kan då krascha vid start tills dess data rensas</string>
     <string name="installer_status_shizuku_unsupported">Den installerade Shizuku-versionen stöds inte</string>
     <string name="installer_action_open_shizuku">Öppna Shizuku</string>
     <string name="installer_hint_generic">Installationen misslyckades. Försök igen eller byt till en annan installerare</string>
@@ -1379,6 +1391,8 @@ Information: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Hoppar över nedladdningsinstruktionerna och öppnar det betrodda hjälpprogrammet</string>
     <string name="settings_system_apk_download_helper_auto_batch">Ladda ner APK-filer automatiskt i batch</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Kontrollerar varje köad app efter den senaste versionen som dess patchar stöder och laddar ner den med den första betrodda hjälparen när den saknas eller är föråldrad</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Ladda ner obekräftade APK:er automatiskt</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Laddar även ner APK:er vars signatur Morphe inte kan kontrollera, så en modifierad fil skulle inte upptäckas</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Inga filer här</string>
     <string name="file_picker_read_error">Det går inte att läsa den här katalogen</string>

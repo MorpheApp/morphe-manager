@@ -73,7 +73,10 @@
     <string name="expert_mode_unstable_notice">முன்பதிவு அல்லது சோதனை முயற்சியிலான பேட்ச்கள் நிலையற்றதாக இருக்கலாம்</string>
     <!-- Actions of the panel for several selected sources at once -->
     <string name="sources_management_bundle_missing_badge">பதிவிறக்கம் செய்யப்படவில்லை</string>
+    <string name="sources_management_metadata_unavailable_hint">சமீபத்திய வெளியீட்டைச் சரிபார்க்க முடியவில்லை. நிறுவப்பட்ட தொகுப்பைக் கொண்டு பேட்ச் செய்வது இன்னும் செயல்படுகிறது, அடுத்த புதுப்பிப்புச் சரிபார்ப்பு மீண்டும் முயற்சிக்கும்</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">பேட்ச் பண்டிலை பதிவிறக்க முடியவில்லை. மூல URL தவறாக இருக்கலாம் அல்லது கோப்பு இல்லை. அதை மாற்ற தட்டவும்</string>
+    <string name="sources_management_release_incomplete_badge">முறிந்த வெளியீடு</string>
+    <string name="sources_management_release_incomplete_hint">சமீபத்திய வெளியீட்டில் Morphe ஏற்றக்கூடிய பேட்ச்கள் ஏதுமில்லை, எனவே அது நிறுவப்படவில்லை. அதன் ஆசிரியர் சரிசெய்யப்பட்ட ஒன்றை வெளியிட வேண்டும்</string>
     <!-- Home Screen - Sources Dialogs -->
     <string name="sources_dialog_renamed">%s என பெயர் மாற்றப்பட்டது</string>
     <string name="sources_dialog_change_url">பேட்ச் மூலப்பொருள் பதிவிறக்கம் செய்யப்படும் இடத்தை மாற்றவும்</string>
@@ -82,6 +85,8 @@
     <!-- Shown before leaving Morphe for the community patches website. The sources listed there are not reviewed by Morphe -->
     <!-- Shown on Android 17 when the Nearby devices permission, which covers the local network, is refused while a source is hosted there -->
     <string name="sources_local_network_denied">அருகிலுள்ள சாதனங்கள் அனுமதி இல்லாமல் உங்கள் உள்ளூர் நெட்வொர்க்கில் உள்ள ஆதாரங்களை மேம்படுத்த முடியாது</string>
+    <string name="sources_release_incomplete_named">\'%s\' புதுப்பிக்கப்படவில்லை, ஏனெனில் அதன் சமீபத்திய வெளியீட்டில் Morphe ஏற்றக்கூடிய பேட்ச்கள் ஏதுமில்லை</string>
+    <string name="sources_release_incomplete_local">இந்தக் கோப்பில் Morphe ஏற்றக்கூடிய பேட்ச்கள் ஏதுமில்லை. இது Android ஆதரவு இல்லாமல் உருவாக்கப்பட்டிருக்கலாம்</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Expert mode", built from the names on those screens. -->
     <string name="sources_patch_expert_badge_tooltip">இந்த பேட்ச்-ஐ கைமுறையாகச் சேர்க்க %1$s-ஐ ஆன் செய்யவும்</string>
     <!-- Home Screen - Dialog 1: APK Availability -->
@@ -104,12 +109,17 @@
     <!-- The same for the phone build, named as a common noun rather than by its mark -->
     <string name="expert_mode_form_factor_mobile">போன் பில்டுக்காக</string>
     <string name="expert_mode_saved_selection">சேமிக்கப்பட்ட தேர்வு</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">%s-க்காக ஒரு APK உருவாக்கப்பட வேண்டும்</string>
     <!-- Home Screen - Home Sub-Dialogs -->
     <string name="home_invalid_signature_broken_message">&lt;b&gt;%s&lt;/b&gt; க்காக நீங்கள் தேர்ந்தெடுத்த APK அதன் கையொப்பச் சரிபார்ப்பில் தோல்வியுற்றது. இது சேதமடைந்திருக்கலாம் அல்லது இன்னும் முழுமையாகப் பதிவிறக்கம் செய்யப்படவில்லை, எனவே மீண்டும் பதிவிறக்கவும் அல்லது மற்றொரு கோப்பைத் தேர்ந்தெடுக்கவும்</string>
     <string name="home_invalid_signature_broken_badge">இந்த APK சேதமடைந்திருக்கலாம் அல்லது முழுமையற்றதாக இருக்கலாம்</string>
     <string name="home_invalid_signature_expected">எதிர்பார்க்கப்படும் சான்றிதழ்</string>
     <string name="home_invalid_signature_actual">APK-இன் சான்றிதழ்</string>
     <string name="home_invalid_signature_none">செல்லுபடியாகும் கையொப்பம் இல்லை</string>
+    <string name="home_foreign_abi_warning_title">மற்றொரு சாதனத்திற்கான APK</string>
+    <string name="home_foreign_abi_warning_message">"இந்த APK-வில் &lt;b&gt;%1$s&lt;/b&gt;க்கான நேட்டிவ் கோட் மட்டுமே உள்ளது, அதை இந்த சாதனத்தால் (&lt;b&gt;%2$s&lt;/b&gt;) இயக்க முடியாது.
+
+பேட்ச் செய்யப்பட்ட ஆப் இங்கே நிறுவப்படாது. அதற்கு பதிலாக இந்த சாதனத்திற்காக உருவாக்கப்பட்ட APK-வை தேர்வு செய்யவும்"</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_version_copy">பதிப்பை நகலெடு</string>
     <string name="home_version_copied">பதிப்பு நகலெடுக்கப்பட்டது</string>
@@ -272,12 +282,32 @@
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
+    <string name="settings_advanced_patch_options_custom_header_instruction">"தனிப்பயன் ஹெடர் லோகோவாகப் பயன்படுத்த வேண்டிய படங்களைக் கொண்ட கோப்புறை.
+
+சாதனத்தின் DPI-ஐப் பொறுத்து, கோப்புறை பின்வரும் கோப்புறைகளில் ஒன்றை அல்லது அதற்கு மேற்பட்டவற்றை கொண்டிருக்க வேண்டும்:
+- drawable-hdpi
+- drawable-xhdpi
+- drawable-xxhdpi
+- drawable-xxxhdpi
+
+ஒவ்வொரு கோப்புறையும் பின்வரும் அனைத்துக் கோப்புகளையும் கொண்டிருக்க வேண்டும்:
+morphe_header_custom_light.png
+morphe_header_custom_dark.png
+
+படத்தின் அளவுகள் பின்வருமாறு இருக்க வேண்டும்:
+- drawable-hdpi: 194x72 px
+- drawable-xhdpi: 258x96 px
+- drawable-xxhdpi: 387x144 px
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <!-- Settings - System Tab - Installer Section -->
     <string name="installer_play_store_description">சிஸ்டம் இன்ஸ்டாலரைப் பயன்படுத்தி, கூகுள் பிளே ஸ்டோரை இன்ஸ்டால் மூலமாக அமைக்கக் கோருகிறது</string>
     <string name="installer_root_description">ரூட் மூலம் அமைதியாக நிறுவுகிறது</string>
     <string name="installer_mount_warning_install">பேட்ச் பயன்முறை ரூட் மவுண்டிற்கு அமைக்கப்பட்டுள்ளது. இந்த சேமிக்கப்பட்ட ஆப் மவுண்ட் மூலம் நிறுவப்படவில்லை</string>
     <string name="mount_stock_mismatch_message">நிறுவப்பட்ட ஆப் அசல் ஆப் இல்லை. அசல் APK-வை தேர்வு செய்யவும் அல்லது ஸ்டாக் பதிப்பை மீண்டும் நிறுவவும், பிறகு மீண்டும் Mount செய்ய முயற்சிக்கவும்</string>
+    <string name="mount_downgrade_title">பழைய பதிப்பை நிறுவ வேண்டுமா?</string>
+    <string name="mount_downgrade_message">%1$s %2$s நிறுவப்பட்டுள்ளது. இந்த பேட்ச்-ஐ மவுண்ட் செய்வது, பழைய பதிப்பான %3$s-ஐ அதன் மேல் நிறுவி, ஆப் தரவை அப்படியே வைத்திருக்கும்</string>
+    <string name="mount_downgrade_notice">புதிய பதிப்பால் சேமிக்கப்பட்ட தரவு பழைய பதிப்பில் திறக்கப்படாமல் இருக்கலாம், மேலும் தரவை அழிக்கும் வரை ஆப் தொடங்கும் போது கிராஷ் ஆகலாம்</string>
     <string name="installer_hint_conflict_system">இந்த தொகுப்பு பெயருடன் ஒரு கணினி செயலி நிறுவப்பட்டுள்ளது, மேலும் கணினி செயலிகளை அகற்ற முடியாது. அதன் சொந்த தொகுப்பு பெயரின் கீழ் அதை பேட்ச் செய்யவும், அல்லது ரூட் மூலம் மவுண்ட் செய்யவும்</string>
     <string name="installer_hint_conflict_elsewhere">இந்த செயலியின் வேறு கையொப்பம் கொண்ட நகல், வேலை சுயவிவரம் அல்லது தனிப்பட்ட இடம் போன்ற மற்றொரு சுயவிவரத்தில் நிறுவப்பட்டுள்ளது. தரவுகள் தக்கவைக்கப்பட்டு அகற்றப்பட்ட ஒன்றாகவும் இருக்கலாம். தொடர அந்த நகலை நீக்கவும்</string>
     <string name="installer_hint_conflict_permissions">இந்த செயலிகளுடன் அனுமதிகளைப் பகிர்ந்து கொள்கின்றன மற்றும் அவை வேறுவிதமாக கையொப்பமிடப்பட்டுள்ளன: %s. அவற்றை அகற்றவும், அல்லது இந்த செயலியை அதன் சொந்த தொகுப்பு பெயரின் கீழ் பேட்ச் செய்யவும்</string>
@@ -333,6 +363,8 @@
     <!-- Settings - System Tab - APK download helper -->
     <string name="settings_system_apk_download_helper_auto_batch">APK-களை தொகுப்பாகத் தானாகவே பதிவிறக்கவும்</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">வரிசையிடை உள்ள ஒவ்வொரு ஆப்-க்கும் அதன் பேட்ச்கள் ஆதரவளிக்கும் சமீபத்திய பதிப்பைச் சரிபார்த்து, அது விடுபட்டிருந்தாலோ அல்லது பழைய பதிப்பாக இருந்தாலோ முதல் நம்பகமான ஹெல்பர் மூலம் அதைப் பதிவிறக்கம் செய்கிறது</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">சரிபார்க்கப்படாத APK-களை தானாகவே பதிவிறக்கவும்</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Morphe-ஆல் சரிபார்க்க முடியாத கையொப்பம் கொண்ட APK-களையும் இது பதிவிறக்கும், எனவே மாற்றியமைக்கப்பட்ட கோப்பு கண்டறியப்படாது</string>
     <!-- File Picker -->
     <string name="file_picker_new_folder">புதிய கோப்புறை</string>
     <string name="file_picker_folder_name">கோப்புறை பெயர்</string>

@@ -214,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">Diblokir</string>
     <string name="sources_management_metadata_unavailable">Metadata Tidak Tersedia</string>
     <string name="sources_management_bundle_missing_badge">Belum diunduh</string>
-    <string name="sources_management_metadata_unavailable_hint">Berkas metadata jarak jauh tidak tersedia. Penambalan dengan paket terpasang masih berfungsi, tetapi pembaruan otomatis dinonaktifkan untuk sumber ini</string>
+    <string name="sources_management_metadata_unavailable_hint">Rilis terbaru tidak dapat diperiksa. Penambalan dengan bundel yang terinstal masih berfungsi, dan pemeriksaan pembaruan berikutnya akan mencoba lagi</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Paket tambalan tidak dapat diunduh. Sumber URL mungkin salah atau berkas tidak ada</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Paket tambalan tidak dapat diunduh. Sumber URL mungkin salah atau berkas tidak ada. Ketuk untuk mengubahnya</string>
     <string name="sources_management_outdated_manager_badge">Perbarui Morphe</string>
@@ -224,6 +224,8 @@
     <string name="sources_management_signed_by">Ditandatangani oleh</string>
     <string name="sources_management_signing_key_changed_badge">Kunci berubah</string>
     <string name="sources_management_signing_key_changed_hint">Rilis terbaru tidak ditandatangani oleh kunci yang digunakan sumber ini sebelumnya, sehingga tidak diinstal. Ketuk untuk meninjaunya</string>
+    <string name="sources_management_release_incomplete_badge">Rilis rusak</string>
+    <string name="sources_management_release_incomplete_hint">Rilis terbaru tidak memiliki patch yang dapat dimuat Morphe, sehingga tidak diinstal. Penulisnya harus memublikasikan versi yang telah diperbaiki</string>
     <string name="sources_management_source_enabled">Sumber diaktifkan</string>
     <string name="sources_management_source_disabled">Sumber dinonaktifkan</string>
     <string name="sources_management_source_updating">Memperbarui sumber</string>
@@ -263,6 +265,8 @@
     <string name="sources_local_network_denied">Sumber di jaringan lokal Anda tidak dapat diperbarui tanpa izin Perangkat di sekitar</string>
     <string name="sources_signing_key_changed_named">\'%s\' tidak diperbarui karena rilis terbarunya tidak ditandatangani oleh kunci yang digunakan sebelumnya</string>
     <string name="sources_signing_key_changed_local">Berkas tidak ditandatangani oleh kunci yang digunakan sumber ini sebelumnya. Untuk mempercayainya, hapus sumber dan tambahkan berkas kembali</string>
+    <string name="sources_release_incomplete_named">\'%s\' tidak diperbarui karena rilis terbarunya tidak memiliki patch yang dapat dimuat Morphe</string>
+    <string name="sources_release_incomplete_local">File tidak memiliki patch yang dapat dimuat Morphe. Kemungkinan besar dibuat tanpa dukungan Android</string>
     <string name="sources_signing_key_trust_title">Percayai kunci baru?</string>
     <string name="sources_signing_key_trust_message">Rilis terbaru ditandatangani oleh kunci yang berbeda. Pengembang mungkin telah mengganti kunci mereka, atau orang lain yang menerbitkan rilis ini. Hanya percayai jika pengembang telah mengumumkan kunci baru</string>
     <string name="sources_signing_key_trust_message_unsigned">Rilis terbaru tidak ditandatangani. Pengembang mungkin telah berhenti menandatangani rilis, atau orang lain yang menerbitkan rilis ini. Hanya percayai jika pengembang telah mengumumkannya</string>
@@ -384,6 +388,7 @@ Pilih dari mana Anda ingin mengambil APK-nya"</string>
     <string name="expert_mode_options_customized">Kustom</string>
     <string name="expert_mode_patch_required_by_installer">Diperlukan untuk target pemasangan yang dipilih</string>
     <string name="expert_mode_patch_unavailable_for_installer">Tidak tersedia untuk target pemasangan yang dipilih</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Membutuhkan APK yang dibuat untuk %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Beberapa sumber tambalan telah dipilih</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Tambalan yang berasal dari sumber berbeda tidak dirancang untuk digunakan bersama dan dapat menimbulkan konflik atau menyebabkan aplikasi rusak</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -401,6 +406,10 @@ Pilih dari mana Anda ingin mengambil APK-nya"</string>
 
 Untuk hasil terbaik, aplikasi ini merekomendasikan untuk menambal &lt;b&gt;APK lengkap&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Pilih APK lain</string>
+    <string name="home_foreign_abi_warning_title">APK untuk perangkat lain</string>
+    <string name="home_foreign_abi_warning_message">"APK ini hanya memiliki kode native untuk &lt;b&gt;%1$s&lt;/b&gt;, yang tidak dapat dijalankan oleh perangkat ini (&lt;b&gt;%2$s&lt;/b&gt;).
+
+Aplikasi yang telah dipatch tidak akan terinstal di sini. Pilih APK yang dibuat untuk perangkat ini sebagai gantinya"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperimental</string>
     <string name="home_dialog_unsupported_version_experimental_description">Versi ini memiliki dukungan eksperimental dan mungkin tidak stabil atau tidak lengkap</string>
     <string name="morphe_experimental_app_version_dialog_title">Apakah Anda ingin bereksperimen? 🧪</string>
@@ -1100,7 +1109,7 @@ Dimensi gambar harus sebagai berikut:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Sembunyikan pintasan aplikasi Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Menghapus Shorts dari menu tekan lama peluncur</string>
@@ -1128,6 +1137,9 @@ Dimensi gambar harus sebagai berikut:
     <string name="mount_version_mismatch_message">Versi aplikasi bawaan (%2$s) tidak cocok dengan versi aplikasi yang ditambal (%1$s). Pasang versi bawaan yang cocok, lalu coba lagi</string>
     <string name="mount_stock_restore_failed_message">Android menolak APK asli yang disimpan. Pasang versi bawaan yang sesuai, lalu coba Pasang lagi</string>
     <string name="mount_stock_mismatch_message">Aplikasi yang terinstal bukan versi aslinya. Pilih APK asli atau instal ulang versi stok, lalu coba Mount kembali</string>
+    <string name="mount_downgrade_title">Instal versi yang lebih lama?</string>
+    <string name="mount_downgrade_message">%1$s %2$s terinstal. Memasang patch ini akan menginstal versi yang lebih lama %3$s di atasnya dan tetap menyimpan data aplikasi</string>
+    <string name="mount_downgrade_notice">Data yang disimpan oleh versi yang lebih baru mungkin tidak dapat dibuka di versi yang lebih lama, dan aplikasi kemudian dapat crash saat dimulai sampai datanya dihapus</string>
     <string name="installer_status_shizuku_unsupported">Versi Shizuku yang terpasang tidak didukung</string>
     <string name="installer_action_open_shizuku">Buka Shizuku</string>
     <string name="installer_hint_generic">Pemasangan gagal. Coba lagi atau ganti pemasang</string>
@@ -1380,6 +1392,8 @@ Rincian: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Melewati instruksi pengunduhan dan membuka pembantu terpercaya</string>
     <string name="settings_system_apk_download_helper_auto_batch">Unduh APK secara otomatis dalam batch</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Memeriksa setiap aplikasi dalam antrean untuk versi terbaru yang didukung oleh patch-nya dan mengunduhnya dengan helper terpercaya pertama saat versi tersebut hilang atau tertinggal</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Unduh APK yang tidak terverifikasi secara otomatis</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Juga mengunduh APK yang tanda tangannya tidak dapat diperiksa oleh Morphe, sehingga file yang dimodifikasi tidak akan terdeteksi</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Tidak ada berkas di sini</string>
     <string name="file_picker_read_error">Tidak dapat membaca direktori ini</string>

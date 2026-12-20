@@ -68,6 +68,7 @@
     <string name="home_update_success">Ažuriranje izvora dovršeno</string>
     <string name="home_update_success_subtitle">Vaši izvori su ažurirani</string>
     <string name="home_sources_are_loading">Izvori se učitavaju, molimo pričekajte…</string>
+    <string name="home_sources_no_patches">Nijedan od omogućenih izvora nema patcheve</string>
     <string name="home_search_apps">Pretraživanje aplikacija</string>
     <string name="list_options_title">Sortiraj i filtriraj</string>
     <string name="list_options_state_description">Sortirano po %1$s, filtrirano po %2$s</string>
@@ -213,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">Blokirano</string>
     <string name="sources_management_metadata_unavailable">Metapodaci N/A</string>
     <string name="sources_management_bundle_missing_badge">Nije preuzeto</string>
-    <string name="sources_management_metadata_unavailable_hint">Datoteka udaljenih metapodataka nije dostupna. Patchanje s instaliranim paketom i dalje radi, ali automatsko ažuriranje je onemogućeno za ovaj izvor</string>
+    <string name="sources_management_metadata_unavailable_hint">Nije bilo moguće provjeriti najnovije izdanje. Krpanje s instaliranim paketom i dalje radi, a sljedeća provjera ažuriranja će pokušati ponovno</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Paket patcheva nije moguće preuzeti. Izvorna poveznica možda nije ispravna ili datoteka ne postoji.</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Paket patcheva nije bilo moguće preuzeti. Izvorna poveznica je možda netočna ili datoteka ne postoji. Dodirnite za promjenu.</string>
     <string name="sources_management_outdated_manager_badge">Ažururajte Morphe</string>
@@ -223,6 +224,8 @@
     <string name="sources_management_signed_by">Potpisao</string>
     <string name="sources_management_signing_key_changed_badge">Promijenjen ključ</string>
     <string name="sources_management_signing_key_changed_hint">Najnovije izdanje nije potpisano ključem koji je ovaj izvor ranije koristio, stoga nije instalirano. Dodirnite za pregled</string>
+    <string name="sources_management_release_incomplete_badge">Neispravno izdanje</string>
+    <string name="sources_management_release_incomplete_hint">Najnovije izdanje nema zakrpe koje Morphe može učitati, stoga nije instalirano. Autor mora objaviti ispravljeno izdanje</string>
     <string name="sources_management_source_enabled">Izvor omogućen</string>
     <string name="sources_management_source_disabled">Izvor onemogućen</string>
     <string name="sources_management_source_updating">Ažuriranje izvora</string>
@@ -262,6 +265,8 @@
     <string name="sources_local_network_denied">Izvori na vašoj lokalnoj mreži ne mogu se ažurirati bez dopuštenja za uređaje u blizini</string>
     <string name="sources_signing_key_changed_named">\'%s\' nije ažuriran jer njegovo najnovije izdanje nije potpisano ključem koji je ranije koristio</string>
     <string name="sources_signing_key_changed_local">Datoteka nije potpisana ključem koji je ovaj izvor prethodno koristio. Da biste joj vjerovali, izbrišite izvor i ponovno dodajte datoteku</string>
+    <string name="sources_release_incomplete_named">\'%s\' nije ažuriran jer najnovije izdanje nema zakrpe koje Morphe može učitati</string>
+    <string name="sources_release_incomplete_local">Datoteka nema zakrpe koje Morphe može učitati. Vjerojatno je izgrađena bez podrške za Android</string>
     <string name="sources_signing_key_trust_title">Vjerujete li novom ključu?</string>
     <string name="sources_signing_key_trust_message">Najnovije izdanje je potpisano drugim ključem. Ili je programer zamijenio svoj ključ, ili je ovo izdanje objavio netko drugi. Vjerujte mu samo ako je programer najavio novi ključ</string>
     <string name="sources_signing_key_trust_message_unsigned">Najnovije izdanje nije potpisano. Ili je programer prestao potpisivati izdanja, ili je ovo izdanje objavio netko drugi. Vjerujte mu samo ako je programer to najavio</string>
@@ -385,6 +390,7 @@ Odaberite odakle ćete preuzeti APK datoteku"</string>
     <string name="expert_mode_options_customized">Prilagođeno</string>
     <string name="expert_mode_patch_required_by_installer">Obavezno za odabrani cilj instalacije</string>
     <string name="expert_mode_patch_unavailable_for_installer">Nije dostupno za odabranu ciljnu instalaciju</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Potreban je APK izgrađen za %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Odabrano više izvora patcheva</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Patchevi iz različitih izvora nisu osmišljeni za zajedničko funkcioniranje te mogu doći u sukob ili uzrokovati pogrešku aplikacije</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -402,6 +408,10 @@ Odaberite odakle ćete preuzeti APK datoteku"</string>
 
 Za najbolje rezultate,  patchanje ove aplikacija preporučuje &lt;b&gt;cijeli APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Odaberite drugu aplikaciju</string>
+    <string name="home_foreign_abi_warning_title">APK za drugi uređaj</string>
+    <string name="home_foreign_abi_warning_message">"Ovaj APK sadrži samo izvorni kod za &lt;b&gt;%1$s&lt;/b&gt;, koji ovaj uređaj (&lt;b&gt;%2$s&lt;/b&gt;) ne može pokrenuti.
+
+Zakrpljena aplikacija se ovdje neće instalirati. Umjesto toga odaberite APK izgrađen za ovaj uređaj"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperimentalno</string>
     <string name="home_dialog_unsupported_version_experimental_description">Ova verzija ima eksperimentalnu podršku i možda je nestabilna ili nepotpuna</string>
     <string name="morphe_experimental_app_version_dialog_title">Želite li eksperimentirati? 🧪</string>
@@ -1085,23 +1095,23 @@ drawable-xxxhdpi/morphe_notification_icon_custom.png (96x96 px)"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Prilagođeni logo zaglavlja </string>
     <string name="settings_advanced_patch_options_custom_header_description">Promijeni logo zaglavlja</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Mapa sa slikama za korištenje prilagođenog loga zaglavlja.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Mapa s slikama koje će se koristiti kao prilagođeni logotip zaglavlja.
 
-Mapa mora sadržavati jednu ili više sljedećih mapa, ovisno o DPI-u uređaja:
+Mapa mora sadržavati jednu ili više sljedećih mapa, ovisno o DPI-ju uređaja:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Svaka od mapa mora sadržavati sljedeće datoteke:
+Svaka od mapa mora sadržavati sve sljedeće datoteke:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Dimenzije slike moraju biti sljedeće:
+Dimenzije slika moraju biti sljedeće:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Sakrij prečac Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Ukloni Shorts iz izbornika pokretača dužim pritiskom</string>
@@ -1129,6 +1139,9 @@ Dimenzije slike moraju biti sljedeće:
     <string name="mount_version_mismatch_message">Standardna verzija aplikacije (%2$s) ne odgovara patchanoj verziji aplikacije (%1$s). Montirajte odgovarajuću standardnu ​​verziju, a zatim pokušajte ponovno.</string>
     <string name="mount_stock_restore_failed_message">Android je odbacio spremljeni originalni APK. Instalirajte odgovarajuću standardnu ​​verziju, a zatim pokušajte ponovno s montiranjem.</string>
     <string name="mount_stock_mismatch_message">Instalirana aplikacija nije originalna. Odaberite originalni APK ili ponovno instalirajte tvorničku verziju, a zatim ponovite Mount</string>
+    <string name="mount_downgrade_title">Instalirati stariju verziju?</string>
+    <string name="mount_downgrade_message">%1$s %2$s je instaliran. Montiranje ovog zakrpa instalira stariju verziju %3$s preko nje i zadržava podatke aplikacije</string>
+    <string name="mount_downgrade_notice">Podaci spremljeni novijom verzijom možda se neće otvoriti u starijoj, te aplikacija tada može zakazati pri pokretanju sve dok se njeni podaci ne očiste</string>
     <string name="installer_status_shizuku_unsupported">Instalirana verzija Shizuku nije podržana</string>
     <string name="installer_action_open_shizuku">Otvorite Shizuku</string>
     <string name="installer_hint_generic">Instalacija nije uspjela. Pokušajte ponovno ili promjenite instalacijski program.</string>
@@ -1381,6 +1394,8 @@ Detalji: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Preskače upute za preuzimanje i otvara pouzdanog pomoćnika</string>
     <string name="settings_system_apk_download_helper_auto_batch">Automatski preuzmi APK-ove u skupu</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Provjerava svaku aplikaciju u redu čekanja za najnoviju verziju koju njezini patchevi podržavaju i preuzima je pomoću prvog pouzdanog pomoćnika kada nedostaje ili je zastarjela</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Automatski preuzmi neprovjerene APK-ove</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Također preuzima APK-ove čiji potpis Morphe ne može provjeriti, stoga izmijenjena datoteka neće biti otkrivena</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Nema datoteka ovdje</string>
     <string name="file_picker_read_error">Nije moguće pročitati ovu mapu</string>

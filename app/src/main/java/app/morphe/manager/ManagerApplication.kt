@@ -12,6 +12,7 @@ package app.morphe.manager
 
 import android.app.Activity
 import android.app.Application
+import android.app.UiModeManager
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -38,6 +39,7 @@ import app.morphe.manager.notification.PatchingNotifications
 import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.notification.UpdateNotifications
 import app.morphe.manager.ui.screen.shared.AppIconPixels
+import app.morphe.manager.ui.theme.Theme
 import app.morphe.manager.util.*
 import coil.Coil
 import coil.ImageLoader
@@ -157,6 +159,7 @@ class ManagerApplication : Application() {
 
         observeLanguage()
         observeLauncherShortcuts()
+        observeNightMode()
 
         // Preload preferences and kick off background worker/FCM sync
         scope.launch {
@@ -289,6 +292,26 @@ class ManagerApplication : Application() {
         }
     }
 
+    /**
+     * Hands the theme picked in the app to the system on Android 12+, which draws the splash in
+     * it before any of the app runs. Lower versions have no per-app night mode.
+     */
+    private fun observeNightMode() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        val uiModeManager = getSystemService(UiModeManager::class.java)
+        scope.launch(Dispatchers.IO) {
+            prefs.theme.flow.collect { theme ->
+                uiModeManager.setApplicationNightMode(
+                    when (theme) {
+                        Theme.SYSTEM -> UiModeManager.MODE_NIGHT_AUTO
+                        Theme.LIGHT -> UiModeManager.MODE_NIGHT_NO
+                        Theme.DARK -> UiModeManager.MODE_NIGHT_YES
+                    }
+                )
+            }
+        }
+    }
+
     private fun publishLauncherShortcuts() {
         val shortcuts = listOf(
             shortcut(
@@ -298,6 +321,7 @@ class ManagerApplication : Application() {
                 icon = IconCompat.createWithResource(this, R.drawable.ic_shortcut_repatch),
                 rank = 0,
                 intent = shortcutIntent(MainActivity.ACTION_BATCH_PATCH)
+                    .setClassName(this, MainActivity.REPATCH_SHORTCUT_ACTIVITY)
             ),
             shortcut(
                 id = SHORTCUT_ID_UPDATES,

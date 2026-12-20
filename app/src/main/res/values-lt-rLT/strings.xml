@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Užblokuota</string>
     <string name="sources_management_metadata_unavailable">Metaduomenys N/A</string>
     <string name="sources_management_bundle_missing_badge">Nusiunčiamas</string>
-    <string name="sources_management_metadata_unavailable_hint">Nutolusių metaduomenų failas nepasiekiamas. Programėlė vis tiek funkcionuos su įdiegtu paketu, bet automatinis atnaujinimas šitam šaltiniui bus išjungtas</string>
+    <string name="sources_management_metadata_unavailable_hint">Nepavyko patikrinti naujausio versijos išleidimo. Patikslinimas su įdiegtu paketu vis dar veikia, o kitos atnaujinimo patikros metu bus pabandytumėte dar kartą</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Šaltinio paketo rinkinys nepavyko atsisiųsti. Galbūt neteisingas šaltinio URL arba failas neegzistuoja.</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Pataisų rinkinio nepavyko atsisiųsti. Šaltinio URL gali būti neteisingas arba failo nėra. Bakstelėkite, kad jį pakeistumėte</string>
     <string name="sources_management_outdated_manager_badge">Atnaujinti „Morphe“</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Pasirašyta</string>
     <string name="sources_management_signing_key_changed_badge">Raktas pakeistas</string>
     <string name="sources_management_signing_key_changed_hint">Naujausia versija nėra pasirašyta raktu, kurio šis šaltinis naudojo anksčiau, todėl ji nebuvo įdiegta. Bakstelėkite, kad peržiūrėtumėte</string>
+    <string name="sources_management_release_incomplete_badge">Sugadintas išleidimas</string>
+    <string name="sources_management_release_incomplete_hint">Naujausiame išleidime nėra patch\'ų, kuriuos Morphe galėtų įkrauti, todėl jis nebuvo įdiegtas. Autorius turi paskelbti sutvarkytą versiją</string>
     <string name="sources_management_source_enabled">Šaltinis įjungtas</string>
     <string name="sources_management_source_disabled">Šaltinis išjungtas</string>
     <string name="sources_management_source_updating">Atnaujinamas šaltinis</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Šaltinių jūsų vietiniame tinkle neįmanoma atnaujinti be leidimo naudoti aplinkinius įrenginius</string>
     <string name="sources_signing_key_changed_named">\"%s\" nebuvo atnaujinta, nes naujausia versija nėra pasirašyta raktu, kurio ji naudojo anksčiau</string>
     <string name="sources_signing_key_changed_local">Failas nėra pasirašytas raktu, kurio šis šaltinis naudojo anksčiau. Norėdami jį patikėti, ištrinkite šaltinį ir pridėkite failą iš naujo</string>
+    <string name="sources_release_incomplete_named">\"%s\" nebuvo atnaujinta, nes naujausiame išleidime nėra patch\'ų, kuriuos Morphe galėtų įkrauti</string>
+    <string name="sources_release_incomplete_local">Faile nėra patch\'ų, kuriuos Morphe galėtų įkrauti. Tikriausiai jis buvo sukurtas be \"Android\" palaikymo</string>
     <string name="sources_signing_key_trust_title">Pasitikėti nauju raktu?</string>
     <string name="sources_signing_key_trust_message">Naujausia versija pasirašyta kitu raktu. Galbūt kūrėjas pakeitė savo raktą arba šią versiją paskelbė kažkas kitas. Pasitikėkite ja tik tada, jei kūrėjas pranešė apie naują raktą</string>
     <string name="sources_signing_key_trust_message_unsigned">Naujausia versija nėra pasirašyta. Galbūt kūrėjas nustojo pasirašyti versijas arba šią versiją paskelbė kažkas kitas. Pasitikėkite ja tik tada, jei kūrėjas tai pranešė</string>
@@ -383,6 +387,7 @@ Pasirinkite, iš kur paimti jos APK"</string>
     <string name="expert_mode_options_customized">Pritaikyta</string>
     <string name="expert_mode_patch_required_by_installer">Būtina pasirinktam diegimo tikslui</string>
     <string name="expert_mode_patch_unavailable_for_installer">Neprieinama pasirinktam diegimo tikslui</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Reikia APK, sukurto %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Pasirinkta keli šaltiniai</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Pataisos iš skirtingų šaltinių nėra skirtos veikti kartu ir gali sukelti konfliktų arba sugadinti programėlę</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -400,6 +405,10 @@ Pasirinkite, iš kur paimti jos APK"</string>
 
 Norint gauti geriausią rezultatą, ši programa rekomenduoja pataisyti &lt;b&gt;visą APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Pasirinkite kitą APK</string>
+    <string name="home_foreign_abi_warning_title">APK kitam įrenginiui</string>
+    <string name="home_foreign_abi_warning_message">"Šis APK turi tik natyvų kodą &lt;b&gt;%1$s&lt;/b&gt;, kurio šis įrenginys (&lt;b&gt;%2$s&lt;/b&gt;) paleidžti negali.
+
+Patikslinta programėlė čia nebus įdiegta. Vietoje to pasirinkite šiam įrenginiui skirtą APK"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperimentinis</string>
     <string name="home_dialog_unsupported_version_experimental_description">Ši versija turi eksperimentinę palaikymą ir gali būti nestabili arba nebaigta</string>
     <string name="morphe_experimental_app_version_dialog_title">Ar norite eksperimentuoti? 🧪</string>
@@ -1083,15 +1092,15 @@ Pasirinktinai, nuoroda gali turėti pranešimo piktogramą viename iš išvardin
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Pasirinktinis antraštės logotipas</string>
     <string name="settings_advanced_patch_options_custom_header_description">Keičia antraštės logotipą</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Aplankas su vaizdais, naudojamais kaip pasirinktinis antraštės logotipas.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Aplankas su vaizdais, kurie bus naudojami kaip pasirinktas antraštės logotipas.
 
-Aplanke turi būti vienas ar daugiau iš šių aplankų, priklausomai nuo įrenginio DPI:
+Aplanke turi būti vienas ar daugiau šių aplankų, priklausomai nuo įrenginio DPI:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Kiekviename iš šių aplankų turi būti visi šie failai:
+Kiekviename aplanke turi būti visi šie failai:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
@@ -1099,7 +1108,7 @@ Vaizdų matmenys turi būti tokie:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Slėpti „Shorts“ programos nuorodą</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Pašalina „Shorts“ iš launcher ilgo paspaudimo meniu</string>
@@ -1127,6 +1136,9 @@ Vaizdų matmenys turi būti tokie:
     <string name="mount_version_mismatch_message">Originalios programos versija (%2$s) neatitinka pataisytos programos versijos (%1$s). Prijunkite atitinkančią originalią versiją ir bandykite dar kartą</string>
     <string name="mount_stock_restore_failed_message">„Android“ atmetė išsaugotą originalų APK. Įdiekite atitinkančią originalią versiją ir bandykite prijungti dar kartą</string>
     <string name="mount_stock_mismatch_message">Įdiegta programėlė nėra originali. Pasirinkite originalų APK arba pakartotinai įdiekite gamyklinę versiją ir dar kartą pabandykite prijungti (Mount)</string>
+    <string name="mount_downgrade_title">Įdiegti senesnę versiją?</string>
+    <string name="mount_downgrade_message">%1$s %2$s yra įdiegta. Montuojant šį pataikymą, ant jos bus įdiegta senesnė versija %3$s ir išsaugomi programėlės duomenys</string>
+    <string name="mount_downgrade_notice">Naujesnės versijos išsaugoti duomenys gali neatsidaryti senesnėje, todėl programėlė gali lūžti paleidžiant, kol duomenys bus išvalyti</string>
     <string name="installer_status_shizuku_unsupported">Įdiegta „Shizuku“ versija nepalaikoma</string>
     <string name="installer_action_open_shizuku">Atidaryti „Shizuku“</string>
     <string name="installer_hint_generic">Diegimas nepavyko. Bandykite dar kartą arba pasirinkite kitą diegimo įrankį</string>
@@ -1379,6 +1391,8 @@ Išsami informacija: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Praleidžia atsisiuntimo instrukcijas ir atidaro patikimą pagalbiniką</string>
     <string name="settings_system_apk_download_helper_auto_batch">Automatiškai atsisiųsti APK grupiniai failai</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Tikrina kiekvieną eilėje esančią programėlę, ar yra naujausia jos pataisų palaikoma versija, ir atsisiunčia ją naudojant pirmąjį patikimą pagalbininką, jei jos trūksta arba ji yra senesnė</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Automatiškai atsisiųsti nepatikrintų APK</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Taip pat atsisiunčiami APK, kurių parašo \"Morphe\" negali patikrinti, todėl modifikuotas failas nebus aptiktas</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Čia nėra failų</string>
     <string name="file_picker_read_error">Nepavyksta perskaityti šio katalogo</string>

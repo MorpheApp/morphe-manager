@@ -68,6 +68,7 @@
     <string name="home_update_success">源更新完成</string>
     <string name="home_update_success_subtitle">您的源已是最新的</string>
     <string name="home_sources_are_loading">源正在加载，请稍等…</string>
+    <string name="home_sources_no_patches">已启用的来源中均没有补丁</string>
     <string name="home_search_apps">搜索应用</string>
     <string name="list_options_title">排序和筛选</string>
     <string name="list_options_state_description">按 %1$s 排序，按 %2$s 筛选</string>
@@ -213,7 +214,7 @@
     <string name="sources_management_source_blocked_badge">已阻止</string>
     <string name="sources_management_metadata_unavailable">元数据不可用</string>
     <string name="sources_management_bundle_missing_badge">未下载</string>
-    <string name="sources_management_metadata_unavailable_hint">远程元数据文件不可用。使用已安装的程序包进行修补仍然有效，但此源的自动更新已禁用</string>
+    <string name="sources_management_metadata_unavailable_hint">无法检查最新版本。使用已安装的包进行补丁修复仍然有效，下次更新检查时将重试</string>
     <string name="sources_management_metadata_unavailable_hint_missing">无法下载补丁包。源URL可能不正确或文件不存在</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">无法下载补丁包。源 URL 可能不正确或文件不存在。点击以更改</string>
     <string name="sources_management_outdated_manager_badge">更新 Morphe</string>
@@ -223,6 +224,8 @@
     <string name="sources_management_signed_by">签名者</string>
     <string name="sources_management_signing_key_changed_badge">密钥已更改</string>
     <string name="sources_management_signing_key_changed_hint">最新版本未由该来源之前使用的密钥签名，因此未安装。点击以查看</string>
+    <string name="sources_management_release_incomplete_badge">损坏的版本</string>
+    <string name="sources_management_release_incomplete_hint">最新版本没有 Morphe 可以加载的补丁，因此未安装。其作者必须发布一个修复版本</string>
     <string name="sources_management_source_enabled">源已启用</string>
     <string name="sources_management_source_disabled">源已禁用</string>
     <string name="sources_management_source_updating">正在更新源</string>
@@ -262,6 +265,8 @@
     <string name="sources_local_network_denied">如果没有“附近设备”权限，则无法更新本地网络上的来源</string>
     <string name="sources_signing_key_changed_named">\'%s\' 未更新，因为其最新版本未由之前使用的密钥签名</string>
     <string name="sources_signing_key_changed_local">该文件未由该源之前使用的密钥签名。要信任它，请删除该源并重新添加文件</string>
+    <string name="sources_release_incomplete_named">\'%s\' 未更新，因为其最新版本没有 Morphe 可以加载的补丁</string>
+    <string name="sources_release_incomplete_local">该文件没有 Morphe 可以加载的补丁。它可能在构建时未启用 Android 支持</string>
     <string name="sources_signing_key_trust_title">信任新密钥？</string>
     <string name="sources_signing_key_trust_message">最新版本由不同的密钥签名。可能是开发人员更换了密钥，或者由他人发布了此版本。仅在开发人员宣布新密钥的情况下才信任它</string>
     <string name="sources_signing_key_trust_message_unsigned">最新版本未签名。可能是开发人员停止了版本签名，或者由他人发布了此版本。仅在开发人员宣布的情况下才信任它</string>
@@ -383,6 +388,7 @@
     <string name="expert_mode_options_customized">自定义</string>
     <string name="expert_mode_patch_required_by_installer">所选安装目标需要</string>
     <string name="expert_mode_patch_unavailable_for_installer">不适用于所选安装目标</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">需要为 %s 构建 APK</string>
     <string name="expert_mode_multiple_sources_warning_title">已选择多个补丁源</string>
     <string name="expert_mode_multiple_sources_warning_conflict">来自不同来源的补丁并非为了协同工作而设计，可能会产生冲突或导致应用崩溃</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -400,6 +406,10 @@
 
 为获得最佳结果，此应用建议在 &lt;b&gt;完整 APK&lt;/b&gt; 上进行修补"</string>
     <string name="home_split_apk_warning_pick_another">选择另一个 APK</string>
+    <string name="home_foreign_abi_warning_title">适用于其他设备的 APK</string>
+    <string name="home_foreign_abi_warning_message">"此 APK 仅包含 &lt;b&gt;%1$s&lt;/b&gt; 的原生代码，此设备 (&lt;b&gt;%2$s&lt;/b&gt;) 无法运行。
+
+补丁后的应用将无法在此安装。请选择一个为该设备构建的 APK"</string>
     <string name="home_dialog_unsupported_version_experimental_label">实验性</string>
     <string name="home_dialog_unsupported_version_experimental_description">此版本具有实验性支持，可能不稳定或不完整</string>
     <string name="morphe_experimental_app_version_dialog_title">您想进行实验吗？ 🧪</string>
@@ -1083,9 +1093,9 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">自定义标题logo</string>
     <string name="settings_advanced_patch_options_custom_header_description">更改标题 Logo</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"包含图像用作自定义标题logo 的文件夹。
+    <string name="settings_advanced_patch_options_custom_header_instruction">"包含用作自定义页眉徽标图像的文件夹。
 
-文件夹必须包含一个或多个以下文件夹，取决于设备的 DPI：
+根据设备的 DPI，该文件夹必须包含以下一个或多个文件夹：
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
@@ -1095,11 +1105,11 @@ morphe_adaptive_monochrome_custom.xml
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-图像维度必须如下：
+图像尺寸必须如下：
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">隐藏 Shorts 应用快捷方式</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">从启动器长按菜单中删除 Shorts</string>
@@ -1127,6 +1137,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">原始应用版本（%2$s）与修补后的应用版本（%1$s）不匹配。挂载匹配的原始版本，然后重试</string>
     <string name="mount_stock_restore_failed_message">Android 拒绝了保存的原始 APK。请安装匹配的系统版本，然后重试挂载。</string>
     <string name="mount_stock_mismatch_message">已安装的应用程序不是原版。请选择原版 APK 或重新安装原厂版本，然后再次尝试挂载</string>
+    <string name="mount_downgrade_title">安装旧版本？</string>
+    <string name="mount_downgrade_message">%1$s %2$s 已安装。挂载此补丁将安装旧版本 %3$s 并保留应用数据</string>
+    <string name="mount_downgrade_notice">由新版本保存的数据可能无法在旧版本中打开，且在清除数据之前，应用在启动时可能会崩溃</string>
     <string name="installer_status_shizuku_unsupported">已安装的 Shizuku 版本不受支持</string>
     <string name="installer_action_open_shizuku">打开 Shizuku</string>
     <string name="installer_hint_generic">安装失败。请重试或切换到其他安装程序</string>
@@ -1379,6 +1392,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">跳过下载说明并打开可信助手</string>
     <string name="settings_system_apk_download_helper_auto_batch">批量自动下载 APK</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">检查队列中应用补丁支持的最新版本，并在版本缺失或落后时，使用第一个受信任的助手进行下载</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">自动下载未验证的 APK</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">同时会下载 Morphe 无法检查签名的 APK，因此无法检测到被修改的文件</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">这里没有文件</string>
     <string name="file_picker_read_error">无法读取此目录</string>

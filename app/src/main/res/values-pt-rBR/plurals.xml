@@ -39,16 +39,16 @@
     </plurals>
     <!-- Button that adds every source waiting in the add source dialog -->
     <plurals name="sources_dialog_add_count">
-        <item quantity="one">Adicionar %s origem</item>
-        <item quantity="other">Adicionar %s origens</item>
+        <item quantity="one">Adicionar %s fonte</item>
+        <item quantity="other">Adicionar %s fontes</item>
     </plurals>
     <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Fontes de modificações para %s aplicativo</item>
-        <item quantity="other">Fontes de modificações para %s aplicativos</item>
+        <item quantity="one">Fontes de modificações para o aplicativo %s</item>
+        <item quantity="other">Fontes de modificações para os aplicativos %s</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">A fonte %s está oculta para este aplicativo. Selecione o aplicativo na guia Aplicativos e abra Patch sources para trazê-la de volta</item>
-        <item quantity="other">As fontes %s estão ocultas para este aplicativo. Selecione o aplicativo na guia Aplicativos e abra Patch sources para trazê-las de volta</item>
+        <item quantity="one">A fonte %s está oculta para este aplicativo. Selecione o aplicativo na guia Aplicativos e abra fonte de modificações para trazê-la de volta</item>
+        <item quantity="other">As fontes %s estão ocultas para este aplicativo. Selecione o aplicativo na guia Aplicativos e abra fonte de modificações para trazê-las de volta</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s fonte oculta. Toque para exibir</item>
@@ -59,8 +59,8 @@
         <item quantity="other">%s fontes</item>
     </plurals>
     <plurals name="selection_set_count">
-        <item quantity="one">%s conjunto</item>
-        <item quantity="other">%s conjuntos</item>
+        <item quantity="one">%s coleção</item>
+        <item quantity="other">%s coleções</item>
     </plurals>
     <plurals name="package_count">
         <item quantity="one">%s pacote</item>

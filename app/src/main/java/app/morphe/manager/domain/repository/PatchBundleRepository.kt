@@ -32,6 +32,7 @@ import app.morphe.manager.network.utils.APIError
 import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.patcher.patch.BundleAppMetadata
 import app.morphe.manager.patcher.patch.PatchBundle
+import app.morphe.manager.patcher.patch.PatchBundleIncompleteException
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.patcher.patch.splitsBuildsOf
@@ -1156,10 +1157,12 @@ class PatchBundleRepository(
         fun reportFailure(e: Exception) {
             if (e is CancellationException) throw e
             Log.e(LOG_TAG, "Got exception while importing bundle", e)
-            if (e is PatchBundleSignerChangedException) {
-                messages.showIfInForeground(R.string.sources_signing_key_changed_local)
-            } else {
-                messages.showIfInForeground(R.string.home_app_info_patches_replace_fail, e.simpleMessage())
+            when (e) {
+                is PatchBundleSignerChangedException ->
+                    messages.showIfInForeground(R.string.sources_signing_key_changed_local)
+                is PatchBundleIncompleteException ->
+                    messages.showIfInForeground(R.string.sources_release_incomplete_local)
+                else -> messages.showIfInForeground(R.string.home_app_info_patches_replace_fail, e.simpleMessage())
             }
         }
         enqueueLocalImport()
@@ -1495,15 +1498,14 @@ class PatchBundleRepository(
         val code = e.httpCodeOrNull()
         Log.e(LOG_TAG, "Failed to update bundle ${bundle.name} (HTTP $code)", e)
         if (!announce) return
-        if (e is PatchBundleSignerChangedException) {
-            messages.showIfInForeground(R.string.sources_signing_key_changed_named, bundle.displayTitle)
-        } else if (code != null && code in 400..499
-            && bundle is JsonPatchBundle && bundle.supportsPrerelease
-        ) {
-            messages.showIfInForeground(R.string.sources_download_endpoint_not_found, bundle.displayTitle)
-        } else {
-            messages.showIfInForeground(R.string.sources_download_fail_named, bundle.displayTitle)
+        val message = when {
+            e is PatchBundleSignerChangedException -> R.string.sources_signing_key_changed_named
+            e is PatchBundleIncompleteException -> R.string.sources_release_incomplete_named
+            code != null && code in 400..499 && bundle is JsonPatchBundle && bundle.supportsPrerelease ->
+                R.string.sources_download_endpoint_not_found
+            else -> R.string.sources_download_fail_named
         }
+        messages.showIfInForeground(message, bundle.displayTitle)
     }
 
     private fun isSourceBlocked(src: RemotePatchBundle): Boolean =

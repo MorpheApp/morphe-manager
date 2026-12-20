@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">ታግዷል</string>
     <string name="sources_management_metadata_unavailable">ሜታዳታ አይገኝም</string>
     <string name="sources_management_bundle_missing_badge">አልወረደም</string>
-    <string name="sources_management_metadata_unavailable_hint">የርቀት ሜታዳታ ፋይሉ አይገኝም። ከተጫነው ባንድል ጋር ፓች ማድረግ አሁንም ይሰራል፣ ነገር ግን ለዚህ ምንጭ አውቶ-አፕዴት ተዘግቷል</string>
+    <string name="sources_management_metadata_unavailable_hint">የቅርብ ጊዜው ልቀት መፈተሽ አልቻለም። ከተጫነው ጥቅል ጋር ማስተካከያ ማድረግ አሁንም ይሠራል፣ እና የሚቀጥለው የዘመና aggiornamento ፍተሻ እንደገና ይሞክራል</string>
     <string name="sources_management_metadata_unavailable_hint_missing">የፓች ባንድሉን ማውረድ አልተቻለም። የምንጭ URL ስህተት ሊሆን ይችላል ወይም ፋይሉ የለም</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">የፓች ባንድሉ ሊወርድ አልቻለም። የምንጩ URL ስህተት ሊሆን ይችላል ወይም ፋይሉ የለም። ለመቀየር ይጫኑ</string>
     <string name="sources_management_outdated_manager_badge">Morpheን ያዘምኑ</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">የተፈረመው በ</string>
     <string name="sources_management_signing_key_changed_badge">ቁልፍ ተቀይሯል</string>
     <string name="sources_management_signing_key_changed_hint">የመጨረሻው ስሪት ይህ ምንጭ ቀደም ሲል የተጠቀመው ቁልፍ አልተፈረመበትም፣ ስለዚህ አልተጫነም። ለመገምገም ይጫኑት</string>
+    <string name="sources_management_release_incomplete_badge">የተበላሸ ልቀት</string>
+    <string name="sources_management_release_incomplete_hint">የቅርብ ጊዜው ልቀት Morphe ሊጭናቸው የሚችላቸው ማስተካከያዎች የሉትም፣ ስለዚህ አልተጫነም። ደራሲው የተስተካከለውን ማተም አለበት</string>
     <string name="sources_management_source_enabled">ምንጭ ነቅቷል</string>
     <string name="sources_management_source_disabled">ምንጭ ተሰናክሏል</string>
     <string name="sources_management_source_updating">ምንጩን በማዘመን ላይ</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">በአቅራቢያ ያሉ መሳሪያዎች ፈቃድ ሳይኖር በየአካባቢው መረብ ላይ ያሉ ምንጮችን ማዘመን አይቻልም</string>
     <string name="sources_signing_key_changed_named">\'%s\' የቅርብ ጊዜ ስሪቱ ቀደም ሲል በተጠቀመው ቁልፍ ስላልተፈረመ አልተዘመናም</string>
     <string name="sources_signing_key_changed_local">ፋይሉ ይህ ምንጭ ቀደም ሲል የተጠቀመው ቁልፍ አልተፈረመበትም። ለማመን፣ ምንጩን ያጥፉ እና ፋይሉን እንደገና ያክሉ</string>
+    <string name="sources_release_incomplete_named">\'%s\' አልተዘመናም ምክንያቱም የቅርብ ጊዜው ልቀቱ Morphe ሊጭናቸው የሚችላቸው ማስተካከያዎች የሉትም</string>
+    <string name="sources_release_incomplete_local">ፋይሉ Morphe ሊጭናቸው የሚችላቸው ማስተካከያዎች የሉትም። ምናልባትም ያለ አንድሮይድ ድጋፍ የተገነባ ነው</string>
     <string name="sources_signing_key_trust_title">አዲሱን ቁልፍ ያምኑ?</string>
     <string name="sources_signing_key_trust_message">የመጨረሻው ስሪት በተለየ ቁልፍ ተፈርሟል። ወይ አልሚው ቁልፉን ቀይሯል፣ ወይም ሌላ ሰው ይህንን ስሪት አውጥቷል። አልሚው አዲስ ቁልፍ ማሳወቁን ካረጋገጡ ብቻ ያምኑት</string>
     <string name="sources_signing_key_trust_message_unsigned">የመጨረሻው ስሪት አልተፈረመም። ወይ አልሚው ስሪቶችን መፈረም አቁሟል፣ ወይም ሌላ ሰው ይህንን ስሪት አውጥቷል። አልሚው ካሳወቀው ብቻ ያምኑት</string>
@@ -383,6 +387,7 @@
     <string name="expert_mode_options_customized">የተበጀ</string>
     <string name="expert_mode_patch_required_by_installer">ለተመረጠው የጫኚ ኢላማ አስፈላጊ ነው</string>
     <string name="expert_mode_patch_unavailable_for_installer">ለተመረጠው የጫኚ ኢላማ አይገኝም</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">ለ %s የተገነባ APK ያስፈልጋል</string>
     <string name="expert_mode_multiple_sources_warning_title">በርካታ የፓች ምንጮች ተመርጠዋል</string>
     <string name="expert_mode_multiple_sources_warning_conflict">ከተለያዩ ምንጮች የተገኙ ፓቾች አብረው እንዲሰሩ ተደርገው አልተሰሩም እና ግጭት ሊፈጥሩ ወይም መተግበሪያውን ሊያበላሹ ይችላሉ</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -400,6 +405,10 @@
 
 ለተሻለ ውጤት፣ ይህ መተግበሪያ &lt;b&gt;ሙሉ APK&lt;/b&gt; እንዲያስተካክሉ ይመክራል"</string>
     <string name="home_split_apk_warning_pick_another">ሌላ APK ይምረጡ</string>
+    <string name="home_foreign_abi_warning_title">ለሌላ መሳሪያ የተዘጋጀ APK</string>
+    <string name="home_foreign_abi_warning_message">"ይህ APK የnative ኮድ ያለው ለ &lt;b&gt;%1$s&lt;/b&gt; ብቻ ሲሆን፣ ይህ መሳሪያ (&lt;b&gt;%2$s&lt;/b&gt;) ሊያነበው አይችልም።
+
+የተስተካከለው መተግበሪያ እዚህ ላይ አይጫንም። በምትኩ ለዚህ መሳሪያ የተገነባ APK ይምረጡ"</string>
     <string name="home_dialog_unsupported_version_experimental_label">ሙከራ</string>
     <string name="home_dialog_unsupported_version_experimental_description">ይህ ስሪት የሙከራ ድጋፍ ያለው ሲሆን ያልተረጋጋ ወይም ያልተሟላ ሊሆን ይችላል</string>
     <string name="morphe_experimental_app_version_dialog_title">መሞከር ይፈልጋሉ? 🧪</string>
@@ -1083,7 +1092,7 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">የተፈለገ የራስጌ አርማ</string>
     <string name="settings_advanced_patch_options_custom_header_description">የራስጌ አርማውን ይቀይራል</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"እንደ ተፈለገ የራስጌ አርማ የሚያገለግሉ ምስሎች ያሉበት ፎልደር።
+    <string name="settings_advanced_patch_options_custom_header_instruction">"እንደ ብጁ የራስጌ አርማ የሚያገለግሉ ምስሎች ያሉበት ፎልደር።
 
 ፎልደሩ እንደ መሳሪያው DPI መጠን የሚከተሉትን አንድ ወይም ከዚያ በላይ ፎልደሮች መያዝ አለበት፦
 - drawable-hdpi
@@ -1091,7 +1100,7 @@ morphe_adaptive_monochrome_custom.xml
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-እያንዳንዱ ፎልደር የሚከተሉትን ፋይሎች በሙሉ መያዝ አለበት፦
+እያንዳንዱ ፎልደር የሚከተሉትን ሁሉንም ፋይሎች መያዝ አለበት፦
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
@@ -1099,7 +1108,7 @@ morphe_header_custom_dark.png
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">የ Shorts መተግበሪያ አቋራጭን ደብቅ</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Shortsን ከላንቸር ረጅም ተጭነው የሚቆዩበት ዝርዝር ውስጥ ያስወግዳል</string>
@@ -1127,6 +1136,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">የመጀመሪያው የመተግበሪያ ስሪት (%2$s) ከተስተካከለው የመተግበሪያ ስሪት (%1$s) ጋር አይዛመድም። ተዛማጅ የሆነውን የመጀመሪያ ስሪት mount ያድርጉ፣ ከዚያ እንደገና ይሞክሩ</string>
     <string name="mount_stock_restore_failed_message">አንድሮይድ የተቀመጠውን ኦሪጅናል APK ውድቅ አድርጓል። የሚዛመደውን stock ስሪት ይጫኑ፣ ከዚያም Mountን እንደገና ይሞክሩ</string>
     <string name="mount_stock_mismatch_message">የተጫነው መተግበሪያ ዋናው አይደለም። ዋናውን APK ይምረጡ ወይም የፋብሪካውን ስሪት እንደገና ይጫኑ፣ ከዚያ Mount እንደገና ይሞክሩ</string>
+    <string name="mount_downgrade_title">የቆየ ስሪት ይጫኑ?</string>
+    <string name="mount_downgrade_message">%1$s %2$s ተጭኗል። ይህን ፓች መጫን የቆየውን ስሪት %3$s በላዩ ላይ ይጭናል እንዲሁም የሥርዓተ-መተግበሪያውን መረጃ ይያዛል</string>
+    <string name="mount_downgrade_notice">በአዲሱ ስሪት የተቀመጠ መረጃ በቆየው ስሪት ላይ ላይከፈት ይችላል፣ እና መረጃው እስኪጠፋ ድረስ መተግበሪያው ሲጀምር ሊቋረጥ ይችላል</string>
     <string name="installer_status_shizuku_unsupported">የተጫነው የ Shizuku ስሪት ተቀባይነት የለውም</string>
     <string name="installer_action_open_shizuku">Shizukuን ክፈት</string>
     <string name="installer_hint_generic">መጫኑ አልተሳካም። እንደገና ይሞክሩ ወይም ወደ ሌላ ጫኝ ይቀይሩ</string>
@@ -1379,6 +1391,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">የማውረጃ መመሪያዎችን ይዘልላል እና የታመነውን ረዳት ይከፍታል</string>
     <string name="settings_system_apk_download_helper_auto_batch">APKዎችን በጅምላ በራስ-ሰር አውርድ</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">በጥበቃ ዝርዝር ውስጥ ያሉ እያንዳንዱን መተግበሪያ ፓቾቹ የሚደግፉትን የቅርብ ጊዜ ስሪት እንዲያረጋግጥ ያደርጋል፣ እና ስሪቱ ከሌለ ወይም የቆየ ከሆነ በመጀመሪያው የታመነ ረዳት አማካኝነት ያወርደዋል</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">ያልተረጋገጡ APKዎችን በራስ-ሰር አውርድ</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Morphe ፊርማውን ሊያረጋግጥ የማይችላቸውን APKዎችም አውርዶ ያቀርባል፣ ስለዚህ የተሻሻለ ፋይል ቢኖር አይታወቅም</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">እዚህ ምንም ፋይሎች የሉም</string>
     <string name="file_picker_read_error">ይህንን ማህደር ማንበብ አይቻልም</string>

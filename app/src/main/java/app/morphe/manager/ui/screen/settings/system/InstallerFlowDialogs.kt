@@ -8,12 +8,15 @@ package app.morphe.manager.ui.screen.settings.system
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.morphe.manager.R
+import app.morphe.manager.ui.screen.shared.ConfirmDialog
 import app.morphe.manager.ui.screen.shared.DialogHost
 import app.morphe.manager.ui.viewmodel.InstallViewModel
 
 /**
- * Renders the installer-selection and installer-unavailable dialogs driven by
+ * Renders the installer-selection, installer-unavailable and mount downgrade dialogs driven by
  * [InstallViewModel] state. Called from any screen that triggers an install
  * ([app.morphe.manager.ui.screen.HomeScreen], [app.morphe.manager.ui.screen.PatcherScreen],
  * [ApkManagementPage], etc.).
@@ -31,6 +34,22 @@ fun InstallerFlowDialogs(
             onRetry = installViewModel::retryWithPreferredInstaller,
             onChooseAnother = installViewModel::chooseAnotherInstaller,
             onDismiss = installViewModel::dismissInstallerUnavailableDialog
+        )
+    }
+
+    DialogHost(target = installViewModel.mountDowngradeDialog) { dialogState ->
+        ConfirmDialog(
+            title = stringResource(R.string.mount_downgrade_title),
+            message = stringResource(
+                R.string.mount_downgrade_message,
+                dialogState.label,
+                dialogState.installedVersion,
+                dialogState.stockVersion
+            ),
+            primaryText = stringResource(R.string.continue_),
+            onConfirm = { installViewModel.answerMountDowngrade(proceed = true) },
+            onDismiss = { installViewModel.answerMountDowngrade(proceed = false) },
+            notice = stringResource(R.string.mount_downgrade_notice)
         )
     }
 

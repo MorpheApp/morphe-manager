@@ -284,10 +284,7 @@ fun DialogHostScope.InstallerSelectionDialog(
             )
         },
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
-        ) {
+        FoldingColumn(spacing = Defaults.SpaceMedium, modifier = Modifier.fillMaxWidth()) {
             InstallerChoice(
                 options = options,
                 selected = choice,
@@ -671,10 +668,7 @@ fun DialogHostScope.PrePatchInstallerDialog(
             )
         }
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
-        ) {
+        FoldingColumn(spacing = Defaults.SpaceLarge, modifier = Modifier.fillMaxWidth()) {
             SettingsGroup {
                 SettingsItem(
                     onClick = onSelectMount,

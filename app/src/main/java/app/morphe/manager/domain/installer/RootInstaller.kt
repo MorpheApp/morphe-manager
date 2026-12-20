@@ -16,6 +16,7 @@ import app.morphe.manager.util.PLAY_STORE_INSTALLER_PACKAGE
 import app.morphe.manager.util.PM
 import app.morphe.patcher.apk.SplitArchive
 import com.topjohnwu.superuser.Shell
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -365,19 +366,49 @@ class RootInstaller(
      */
     private suspend fun snapshotInstalledStock(packageName: String, path: String): File? = withContext(Dispatchers.IO) {
         val expected = pm.getSignature(packageName) ?: return@withContext null
-        // Created by the app and only filled by root, so the app can still read it
-        val copy = File.createTempFile("stock-", ".apk", app.cacheDir)
+        // A copy cut short, by a full disk say, says nothing about the APK, so it fails the
+        // install rather than reinstalling the stock app
+        val copy = copyStockForApp(path)
         var genuine = false
         try {
-            // A copy cut short, by a full disk say, says nothing about the APK, so it fails the
-            // install rather than reinstalling the stock app
-            execute("cat ${path.shellQuote()} > ${copy.absolutePath.shellQuote()}")
-                .assertSuccess("Failed to copy the stock APK")
             genuine = pm.getArchiveSignature(copy) == expected
         } finally {
             if (!genuine) copy.delete()
         }
         copy.takeIf { genuine }
+    }
+
+    /** Copies the stock APK at [path], readable only by root, into the cache. */
+    private suspend fun copyStockForApp(path: String): File = withContext(Dispatchers.IO) {
+        // Created by the app and only filled by root, so the app can still read it
+        val copy = File.createTempFile("stock-", ".apk", app.cacheDir)
+        try {
+            execute("cat ${path.shellQuote()} > ${copy.absolutePath.shellQuote()}")
+                .assertSuccess("Failed to copy the stock APK")
+        } catch (e: Exception) {
+            copy.delete()
+            throw e
+        }
+        copy
+    }
+
+    /**
+     * The package info of the base stock APK the module of [packageName] keeps, which
+     * [restoreFromModule] installs again, or null when it cannot be read.
+     */
+    suspend fun moduleStockInfo(packageName: String): PackageInfo? = withContext(Dispatchers.IO) {
+        val path = "$MODULES_PATH/${moduleId(packageName)}/$packageName-stock.apk"
+        val copy = try {
+            copyStockForApp(path)
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            return@withContext null
+        }
+        try {
+            pm.getPackageInfo(copy)
+        } finally {
+            copy.delete()
+        }
     }
 
     /** Stages and switches in the module of [install], keeping [stockSnapshot] as its stock APK. */
@@ -532,10 +563,17 @@ class RootInstaller(
                 "(nsenter -t 1 -m -- sh $script $action </dev/null >/dev/null 2>&1 &); fi"
     }
 
-    /** Sets the description root managers show for the module, so it does not read as mounted once unmounted. */
+    /**
+     * Sets the description root managers show for the module, so it does not read as mounted once
+     * unmounted. Written the way set_status in service.sh writes it, see there why.
+     */
     private fun moduleStatusCommand(packageName: String, status: String): String {
-        val prop = "$MODULES_PATH/${moduleId(packageName)}/module.prop".shellQuote()
-        return "sed -i ${"s|^description=.*|description=$status|".shellQuote()} $prop 2>/dev/null"
+        val path = "$MODULES_PATH/${moduleId(packageName)}/module.prop"
+        val prop = path.shellQuote()
+        val staging = staged(path).shellQuote()
+        val line = "description=$status"
+        return "{ grep -qxF ${line.shellQuote()} $prop || " +
+                "{ sed ${"s|^description=.*|$line|".shellQuote()} $prop > $staging && sync && mv -f $staging $prop; }; } 2>/dev/null"
     }
 
     /**

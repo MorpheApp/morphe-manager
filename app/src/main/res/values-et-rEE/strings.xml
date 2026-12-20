@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Blokeeritud</string>
     <string name="sources_management_metadata_unavailable">Metaandmed puuduvad</string>
     <string name="sources_management_bundle_missing_badge">Ei ole allalaaditud</string>
-    <string name="sources_management_metadata_unavailable_hint">Kaugmetaandmete fail ei ole saadaval. Installitud paketiga paikamine toimib endiselt, kuid selle allika automaatne värskendamine on keelatud</string>
+    <string name="sources_management_metadata_unavailable_hint">Uusima versiooni kontrollimine ei õnnestunud. Parandamine installitud paketiga toimib ikka ning järgmine uuenduskontroll proovib uuesti</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Paigapaketti ei õnnestunud alla laadida. Allika URL võib olla vale või fail puudub</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Paigapaketti ei õnnestunud alla laadida. Allika URL võib olla vale või fail puudub. Muutmiseks puuduta</string>
     <string name="sources_management_outdated_manager_badge">Uuenda Morphet</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Allkirjastaja</string>
     <string name="sources_management_signing_key_changed_badge">Võti on muutunud</string>
     <string name="sources_management_signing_key_changed_hint">Uusim versioon ei ole allkirjastatud võtmega, mida see allikas varem kasutas, mistõttu seda ei installitud. Puuduta ülevaatamiseks</string>
+    <string name="sources_management_release_incomplete_badge">Katkenud versioon</string>
+    <string name="sources_management_release_incomplete_hint">Uusimal versioonil ei ole paiku, mida Morphe saaks laadida, seega ei installitud seda. Autor peab avaldama parandatud versiooni</string>
     <string name="sources_management_source_enabled">Allikas on lubatud</string>
     <string name="sources_management_source_disabled">Allikas on keelatud</string>
     <string name="sources_management_source_updating">Allika uuendamine</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Allikaid teie kohalikus võrgus ei saa uuendada ilma lähedaste seadmete loaga</string>
     <string name="sources_signing_key_changed_named">\'%s\' ei uuendatud, sest selle uusim versioon ei ole allkirjastatud võtmega, mida see varem kasutas</string>
     <string name="sources_signing_key_changed_local">Fail ei ole allkirjastatud võtmega, mida see allikas varem kasutas. Selle usaldamiseks kustuta allikas ja lisa fail uuesti</string>
+    <string name="sources_release_incomplete_named">\'%s\' ei uuendatud, sest selle uusimal versioonil ei ole paiku, mida Morphe saaks laadida</string>
+    <string name="sources_release_incomplete_local">Failil ei ole paiku, mida Morphe saaks laadida. See on tõenäoliselt loodud ilma Androidi toetusega</string>
     <string name="sources_signing_key_trust_title">Kas usaldada uut võtit?</string>
     <string name="sources_signing_key_trust_message">Uusim versioon on allkirjastatud teise võtme abil. Kas arendaja asendas oma võtme või on selle versiooni avaldanud keegi muu. Usalda seda ainult juhul, kui arendaja on teatanud uuest võtmest</string>
     <string name="sources_signing_key_trust_message_unsigned">Uusim versioon pole allkirjastatud. Kas arendaja lõpetas versioonide allkirjastamise või on selle versiooni avaldanud keegi muu. Usalda seda ainult juhul, kui arendaja on seda teatanud</string>
@@ -383,6 +387,7 @@ Vali, kust selle APK võtta"</string>
     <string name="expert_mode_options_customized">Kohandatud</string>
     <string name="expert_mode_patch_required_by_installer">Nõutav valitud installimissihtkoha jaoks</string>
     <string name="expert_mode_patch_unavailable_for_installer">Valitud installamise sihtkohaga ei ole saadaval</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Vajalik %s jaoks ehitatud APK</string>
     <string name="expert_mode_multiple_sources_warning_title">Valitud on mitu paigaallikat</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Erinevatest allikatest pärit paigad ei ole loodud koos töötama ning võivad tekitada konflikte või rakendust rikkuda</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -400,6 +405,10 @@ Vali, kust selle APK võtta"</string>
 
 Parimate tulemuste saamiseks soovitab see rakendus kasutada &lt;b&gt;täielikku APK-faili&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Vali teine APK</string>
+    <string name="home_foreign_abi_warning_title">APK teise seadme jaoks</string>
+    <string name="home_foreign_abi_warning_message">"Sellel APK-l on kohalik kood ainult arhitektuurile &lt;b&gt;%1$s&lt;/b&gt;, mida see seade (&lt;b&gt;%2$s&lt;/b&gt;) ei saa käivitada.
+
+Paigutatud rakendust ei installita siia. Vali selle asemel selle seadme jaoks ehitatud APK"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperimentaalne</string>
     <string name="home_dialog_unsupported_version_experimental_description">Selle versiooni tugi on eksperimentaalne ning see võib olla ebastabiilne või mittetäielik</string>
     <string name="morphe_experimental_app_version_dialog_title">Kas soovid eksperimenteerida? 🧪</string>
@@ -1085,7 +1094,7 @@ Valikuliselt võib tee sisaldada teavituse ikooni ühes järgmistest vormingutes
     <string name="settings_advanced_patch_options_custom_header_description">Muudab päise logot</string>
     <string name="settings_advanced_patch_options_custom_header_instruction">"Kaust piltidega, mida kasutada kohandatud päislogona.
 
-Kaust peab sisaldama ühte või rohkem järgmisi kaustu, sõltuvalt seadme DPI-st:
+Kaust peab sisaldama ühte või rohkem järgmistest kaustadest, sõltuvalt seadme DPI-st:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
@@ -1095,11 +1104,11 @@ Iga kaust peab sisaldama kõiki järgmisi faile:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Piltide mõõtmed peavad olema järgmised:
+Piltide mõõdud peavad olema järgmised:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Peida Shorts rakenduse otsetee</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Eemaldab Shortsid käivitusmenüü pika vajutuse menüüst</string>
@@ -1127,6 +1136,9 @@ Piltide mõõtmed peavad olema järgmised:
     <string name="mount_version_mismatch_message">Algse rakenduse versioon (%2$s) ei ühti paigutatud versiooniga (%1$s). Kinnita vastav algne versioon ja proovi uuesti</string>
     <string name="mount_stock_restore_failed_message">Android lükkas salvestatud algse APK tagasi. Paigalda sobiv algversioon ja proovi seejärel uuesti haakida</string>
     <string name="mount_stock_mismatch_message">Installitud rakendus ei ole algnel. Vali algne APK või installi uuesti tehaseversioon ja proovi uuesti haakida</string>
+    <string name="mount_downgrade_title">Kas installida vanem versioon?</string>
+    <string name="mount_downgrade_message">%1$s %2$s on installitud. Selle plaastri kasutamine installib sellele vanema versiooni %3$s ja säilitab rakenduse andmed</string>
+    <string name="mount_downgrade_notice">Uuema versiooniga salvestatud andmed ei pruugi vanemas versioonis avaneda ning rakendus võib siis käivitamisel kokku pangeda, kuni andmed tühistatakse</string>
     <string name="installer_status_shizuku_unsupported">Installitud Shizuku versioon ei ole toetatud</string>
     <string name="installer_action_open_shizuku">Ava Shizuku</string>
     <string name="installer_hint_generic">Installimine ebaõnnestus. Proovi uuesti või vali teine installija</string>
@@ -1379,6 +1391,8 @@ Piltide mõõtmed peavad olema järgmised:
     <string name="settings_system_apk_download_helper_open_directly_description">Jätab allalaadimisjuhised vahele ja avab usaldatud abirakenduse</string>
     <string name="settings_system_apk_download_helper_auto_batch">Laadi APK-d automaatselt partiina alla</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Kontrollib iga järjekorra all oleva rakenduse puhul uusimat versiooni, mida selle parandused toetavad, ning laadib selle esimese usaldatud abilise abil alla, kui see puudub või on vananenud</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Laadi alla tõendamata APK-d automaatselt</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Laadib alla ka APK-d, mille allkirja Morphe ei saa kontrollida, mistõttu muudetud faili ei tuvastataks</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Siin pole faile</string>
     <string name="file_picker_read_error">Seda kataloogi ei õnnestunud lugeda</string>

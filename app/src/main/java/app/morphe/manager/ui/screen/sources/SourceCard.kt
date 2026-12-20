@@ -36,6 +36,7 @@ import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.isHeldBack
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.sourceType
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.usesPrerelease
 import app.morphe.manager.domain.repository.BlocklistRepository
+import app.morphe.manager.patcher.patch.PatchBundleIncompleteException
 import app.morphe.manager.ui.screen.home.*
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.SourceAppCount
@@ -142,8 +143,9 @@ internal fun BundleManagementCard(
     val isMissing = bundle.state is PatchBundleSource.State.Missing
     val isUnavailable = info.metadataFetchError != null || isMissing
     val signingKeyChanged = info.metadataFetchError is PatchBundleSignerChangedException
+    val releaseIncomplete = info.metadataFetchError is PatchBundleIncompleteException
 
-    val problem = sourceProblem(bundle, isBlocked, signingKeyChanged, isUnavailable)
+    val problem = sourceProblem(bundle, isBlocked, signingKeyChanged, releaseIncomplete, isUnavailable)
 
     // A glass card like an app's on the home screen, in one color rather than a gradient: the
     // source's own while it works, after the card colors the appearance settings pick, the
@@ -302,7 +304,7 @@ internal fun BundleManagementCard(
 
                                 // Metadata unavailable hint (shown when patches-bundle.json / remote fetch failed)
                                 CardNotice(
-                                    visible = isUnavailable && !signingKeyChanged,
+                                    visible = isUnavailable && !signingKeyChanged && !releaseIncomplete,
                                     text = stringResource(
                                         when {
                                             actions.onChangeLink != null -> R.string.sources_management_metadata_unavailable_hint_missing_editable
@@ -320,6 +322,13 @@ internal fun BundleManagementCard(
                                     text = stringResource(R.string.sources_management_signing_key_changed_hint),
                                     icon = SourceProblem.SigningKeyChanged.icon,
                                     onClick = actions.onReviewSigningKey
+                                )
+
+                                // Incomplete release hint (shown when an update was refused for having no dex)
+                                CardNotice(
+                                    visible = releaseIncomplete,
+                                    text = stringResource(R.string.sources_management_release_incomplete_hint),
+                                    icon = SourceProblem.ReleaseIncomplete.icon
                                 )
 
                                 // Held back hint (shown when reading the source killed the process)
@@ -753,6 +762,11 @@ private enum class SourceProblem(@StringRes val label: Int, val tone: SemanticTo
         SemanticTone.Warning,
         MaterialSymbols.Rounded.Gpp_bad
     ),
+    ReleaseIncomplete(
+        R.string.sources_management_release_incomplete_badge,
+        SemanticTone.Warning,
+        MaterialSymbols.Rounded.Deployed_code_alert
+    ),
     Missing(
         R.string.sources_management_bundle_missing_badge,
         SemanticTone.Warning,
@@ -775,11 +789,13 @@ private fun sourceProblem(
     bundle: PatchBundleSource,
     blocked: Boolean,
     signingKeyChanged: Boolean,
+    releaseIncomplete: Boolean,
     unavailable: Boolean
 ): SourceProblem? = when {
     blocked -> SourceProblem.Blocked
     bundle.isHeldBack -> SourceProblem.HeldBack
     signingKeyChanged -> SourceProblem.SigningKeyChanged
+    releaseIncomplete -> SourceProblem.ReleaseIncomplete
     bundle.state is PatchBundleSource.State.Missing -> SourceProblem.Missing
     unavailable -> SourceProblem.Unavailable
     bundle.requiresManagerUpdate -> SourceProblem.OutdatedManager

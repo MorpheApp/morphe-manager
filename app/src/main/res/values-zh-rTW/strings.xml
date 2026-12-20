@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">已封鎖</string>
     <string name="sources_management_metadata_unavailable">中繼資料無法使用</string>
     <string name="sources_management_bundle_missing_badge">尚未下載</string>
-    <string name="sources_management_metadata_unavailable_hint">遠端中繼資料檔案無法使用。您仍可使用已安裝的修補程式集修補，但 Morphe 已停用此來源的自動更新</string>
+    <string name="sources_management_metadata_unavailable_hint">無法檢查最新版本。使用已安裝的組合包進行修補仍然有效，下次檢查更新時將再次嘗試</string>
     <string name="sources_management_metadata_unavailable_hint_missing">無法下載修補程式集。來源 URL 可能不正確，或檔案不存在</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">無法下載修補程式集。來源 URL 可能不正確，或檔案不存在。輕觸以變更</string>
     <string name="sources_management_outdated_manager_badge">更新 Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">簽署者</string>
     <string name="sources_management_signing_key_changed_badge">金鑰已變更</string>
     <string name="sources_management_signing_key_changed_hint">最新版本並非使用此來源先前的金鑰簽署，因此 Morphe 未安裝此版本。輕觸以檢視</string>
+    <string name="sources_management_release_incomplete_badge">損壞的發行版本</string>
+    <string name="sources_management_release_incomplete_hint">最新版本沒有 Morphe 可以載入的修補程式，因此未安裝。其作者必須發佈修正版本</string>
     <string name="sources_management_source_enabled">來源已啟用</string>
     <string name="sources_management_source_disabled">來源已停用</string>
     <string name="sources_management_source_updating">正在更新來源…</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">若未授予「附近裝置」權限，則無法更新您區域網路上的來源</string>
     <string name="sources_signing_key_changed_named">「%s」未更新，因為最新版本並非由先前使用的金鑰簽署</string>
     <string name="sources_signing_key_changed_local">該檔案並非由此來源之前使用的金鑰所簽署。若要信任該檔案，請刪除來源並重新新增該檔案</string>
+    <string name="sources_release_incomplete_named">「%s」未更新，因為其最新版本沒有 Morphe 可以載入的修補程式</string>
+    <string name="sources_release_incomplete_local">該檔案沒有 Morphe 可以載入的修補程式。它可能是在沒有 Android 支援的情況下構建的</string>
     <string name="sources_signing_key_trust_title">確定要信任新金鑰？</string>
     <string name="sources_signing_key_trust_message">最新版本使用不同的金鑰簽署，原因可能是開發人員更換金鑰，也可能是此版本由他人發行。請先確認開發人員已公告新金鑰，再選擇信任</string>
     <string name="sources_signing_key_trust_message_unsigned">最新版本未經簽署，原因可能是開發人員不再簽署版本，也可能是此版本由他人發行。請先確認開發人員已公告此變更，再選擇信任</string>
@@ -383,6 +387,7 @@
     <string name="expert_mode_options_customized">自訂</string>
     <string name="expert_mode_patch_required_by_installer">選定安裝目標需要</string>
     <string name="expert_mode_patch_unavailable_for_installer">未針對選定的安裝目標提供</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">需要為 %s 建置 APK</string>
     <string name="expert_mode_multiple_sources_warning_title">已選取多個修補來源</string>
     <string name="expert_mode_multiple_sources_warning_conflict">不同來源的修補程式並非設計為彼此相容，可能會互相衝突或導致應用程式無法正常運作</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -400,6 +405,10 @@
 
 為取得最佳結果，建議使用&lt;b&gt;完整 APK&lt;/b&gt;檔案修補"</string>
     <string name="home_split_apk_warning_pick_another">選擇其他 APK</string>
+    <string name="home_foreign_abi_warning_title">適用於其他裝置的 APK</string>
+    <string name="home_foreign_abi_warning_message">"此 APK 僅包含 &lt;b&gt;%1$s&lt;/b&gt; 的原生代碼，而此裝置 (&lt;b&gt;%2$s&lt;/b&gt;) 無法執行。
+
+修補後的應用程式將無法在此安裝。請選擇一個為此裝置建置的 APK"</string>
     <string name="home_dialog_unsupported_version_experimental_label">實驗性</string>
     <string name="home_dialog_unsupported_version_experimental_description">此版本具有實驗性支援，可能不穩定或不完整</string>
     <string name="morphe_experimental_app_version_dialog_title">確定要嘗試實驗性版本？ 🧪</string>
@@ -1083,15 +1092,15 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">自訂標頭標誌</string>
     <string name="settings_advanced_patch_options_custom_header_description">變更標頭標誌</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"存放自訂標頭標誌圖片的資料夾。
+    <string name="settings_advanced_patch_options_custom_header_instruction">"包含可用作自定義標題圖標圖片的資料夾。
 
-請依裝置的 DPI，在資料夾中放入下列一或多個子資料夾：
+根據裝置的 DPI，該資料夾必須包含以下一個或多個資料夾：
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-每個子資料夾都必須包含下列所有檔案：
+每個資料夾必須包含以下所有文件：
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
@@ -1099,7 +1108,7 @@ morphe_header_custom_dark.png
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">隱藏 Shorts 應用程式捷徑</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">從主畫面圖示的長按選單中移除 Shorts</string>
@@ -1127,6 +1136,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">原廠應用程式版本（%2$s）與修補後的應用程式版本（%1$s）不符。請掛載相符的原廠版本，然後再試一次</string>
     <string name="mount_stock_restore_failed_message">Android 已拒絕儲存的原始 APK。請安裝相符的原始版本，再重新掛載</string>
     <string name="mount_stock_mismatch_message">已安裝的應用程式並非原版。請選擇原版 APK 或重新安裝原廠版本，然後再次嘗試掛載</string>
+    <string name="mount_downgrade_title">安裝較舊版本？</string>
+    <string name="mount_downgrade_message">已安裝 %1$s %2$s。掛載此補丁將在其上安裝較舊版本 %3$s 並保留應用程式數據</string>
+    <string name="mount_downgrade_notice">較新版本儲存的數據可能無法在較舊版本中開啟，且在清除數據之前，應用程式可能會在啟動時崩潰</string>
     <string name="installer_status_shizuku_unsupported">安裝的 Shizuku 版本不受支援</string>
     <string name="installer_action_open_shizuku">開啟 Shizuku</string>
     <string name="installer_hint_generic">安裝失敗。請再試一次，或切換至其他安裝程式</string>
@@ -1379,6 +1391,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">略過下載說明並開啟信任的輔助程式</string>
     <string name="settings_system_apk_download_helper_auto_batch">自動批次下載 APK</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">檢查佇列中的每個應用程式支援修補的最新版本。如果尚未下載或版本過舊，則使用第一個受信任的輔助程式下載</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">自動下載未驗證的 APK</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">同時也會下載 Morphe 無法檢查簽名的 APK，因此無法偵測到經過修改的文件</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">此處沒有檔案</string>
     <string name="file_picker_read_error">無法讀取此目錄</string>

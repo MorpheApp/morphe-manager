@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Blokirano</string>
     <string name="sources_management_metadata_unavailable">Ni metapodatkov</string>
     <string name="sources_management_bundle_missing_badge">Ni preneseno</string>
-    <string name="sources_management_metadata_unavailable_hint">Dostop do datoteke z metapodatki na daljavo ni možen. Uporaba popravka z nameščenim paketom še vedno deluje, vendar je samodejno posodabljanje za ta vir onemogočeno.</string>
+    <string name="sources_management_metadata_unavailable_hint">Nije bilo mogoče preveriti najnovejše izdaje. Popravljanje z nameščenim paketom še vedno deluje, naslednje preverjanje posodobitve pa bo poskusilo znova</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Paketa s popravki ni bilo mogoče prenesti. Izvorni URL naslov je lahko napačen ali pa datoteka ne obstaja.</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Paketa s popravki ni bilo mogoče prenesti. Izvorni URL naslov je lahko napačen ali pa datoteka ne obstaja. Dotaknite se za spremembo</string>
     <string name="sources_management_outdated_manager_badge">Posodobite Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Podpisal</string>
     <string name="sources_management_signing_key_changed_badge">Ključ spremenjen</string>
     <string name="sources_management_signing_key_changed_hint">Najnovejša različica ni podpisana s ključem, ki ga je ta vir uporabljal prej, zato ni bila nameščena. Tapnite za pregled</string>
+    <string name="sources_management_release_incomplete_badge">Poškodovana izdaja</string>
+    <string name="sources_management_release_incomplete_hint">Najnovejša izdaja nima popravkov, ki jih lahko Morphe naloži, zato je bila nameščena. Avtor mora objaviti popravljeno različico</string>
     <string name="sources_management_source_enabled">Vir omogočen</string>
     <string name="sources_management_source_disabled">Vir onemogočen</string>
     <string name="sources_management_source_updating">Posodabljanje vira</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Virov na vašem lokalnem omrežju ni mogoče posodobiti brez dovoljenja za bližnje naprave</string>
     <string name="sources_signing_key_changed_named">\'%s\' ni bilo posodobljeno, ker najnovejša različica ni podpisana s ključem, ki ga je uporabljal prej</string>
     <string name="sources_signing_key_changed_local">Datoteka ni podpisana s ključem, ki ga je ta vir uporabljal prej. Če ji želite zaupati, izbrišite vir in datoteko dodajte ponovno</string>
+    <string name="sources_release_incomplete_named">\'%s\' ni bilo posodobljeno, saj najnovejša izdaja nima popravkov, ki jih lahko Morphe naloži</string>
+    <string name="sources_release_incomplete_local">Datoteka nima popravkov, ki jih lahko Morphe naloži. Verjetno je bila ustvarjena brez podpore za Android</string>
     <string name="sources_signing_key_trust_title">Zaupate novemu ključu?</string>
     <string name="sources_signing_key_trust_message">Najnovejša različica je podpisana z drugim ključem. Razvijalec je zamenjal svoj ključ ali pa je to različico objavil nekdo drug. Zaupajte ji le, če je razvijalec napovedal nov ključ</string>
     <string name="sources_signing_key_trust_message_unsigned">Najnovejša različica ni podpisana. Razvijalec je prenehal podpisovati različice ali pa je to različico objavil nekdo drug. Zaupajte ji le, če je to razvijalec napovedal</string>
@@ -383,6 +387,7 @@ Izberite,  iz kje izbrati APK"</string>
     <string name="expert_mode_options_customized">Prilagojeno</string>
     <string name="expert_mode_patch_required_by_installer">Obvezno za izbrano ciljno namestitev</string>
     <string name="expert_mode_patch_unavailable_for_installer">Ni na voljo za izbrano ciljno namestitev</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Za %s je potreben zgrajen APK</string>
     <string name="expert_mode_multiple_sources_warning_title">Izbranih je več virov popravkov</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Popravki iz različnih virov niso izdelani za skupno delovanje in lahko pride do konfliktov ali okvare aplikacije</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -400,6 +405,10 @@ Izberite,  iz kje izbrati APK"</string>
 
 Za najboljše rezultate ta aplikacija priporoča popravljanje &lt;b&gt;polnega APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Izberite drug APK</string>
+    <string name="home_foreign_abi_warning_title">APK za drugo napravo</string>
+    <string name="home_foreign_abi_warning_message">"Ta APK vsebuje native kodo samo za &lt;b&gt;%1$s&lt;/b&gt;, ki je ta naprava (&lt;b&gt;%2$s&lt;/b&gt;) ne more pogoniti.
+
+Popravljena aplikacija se tukaj ne bo namestila. Namesto tega izberite APK, zgrajen za to napravo"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperimentalna</string>
     <string name="home_dialog_unsupported_version_experimental_description">Ta različica ima eksperimentalno podporo in je morda nestabilna ali nepopolna</string>
     <string name="morphe_experimental_app_version_dialog_title">Želite eksperimentirati? 🧪</string>
@@ -1083,7 +1092,7 @@ Neobvezno, pot vsebuje ikono obvestila v enem od naslednjih formatov:
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Prilagojeni logotip glave</string>
     <string name="settings_advanced_patch_options_custom_header_description">Spremeni logotip glave</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Mapa s slikami, ki se bodo uporabljale kot prilagojeni logotip glave.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Mapa s slikami, ki jih želite uporabiti kot prilagojen logotip v zaglavju.
 
 Mapa mora vsebovati eno ali več naslednjih map, odvisno od DPI naprave:
 - drawable-hdpi
@@ -1095,11 +1104,11 @@ Vsaka od map mora vsebovati vse naslednje datoteke:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Dimenzije slike morajo biti naslednje:
+Dimenzije slik morajo biti naslednje:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Skrij bližnjico aplikacije Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Odstrani Shorts iz dolgega pritiska v meniju začetnega zaslona</string>
@@ -1127,6 +1136,9 @@ Dimenzije slike morajo biti naslednje:
     <string name="mount_version_mismatch_message">Originalna različica aplikacije (%2$s) se ne ujema s popravljeno različico aplikacije (%1$s). Namestite ustrezno originalno različico, nato poskusite znova</string>
     <string name="mount_stock_restore_failed_message">Android je zavrnil shranjeno originalno datoteko APK. Namestite ustrezno originalno različico, nato pa poskusite znova montirati.</string>
     <string name="mount_stock_mismatch_message">Nameščena aplikacija ni izvirna. Izberite izvirni APK ali ponovno nameščite tovarniško različico in nato ponovite ukaz Mount</string>
+    <string name="mount_downgrade_title">Namestiti starejšo različico?</string>
+    <string name="mount_downgrade_message">Namestiti je %1$s %2$s. Z uporabo tega popravka bo čez njejo nameščena starejša različica %3$s, podatki aplikacije pa bodo ohranjeni</string>
+    <string name="mount_downgrade_notice">Podatki, shranjeni z novejšo različico, se v starejši morda ne bodo odprli, aplikacija pa lahko ob zagonsku zmrznila, dokler podatki niso počiščeni</string>
     <string name="installer_status_shizuku_unsupported">Nameščena različica Shizuku ni podprta.</string>
     <string name="installer_action_open_shizuku">Odprite Shizuku</string>
     <string name="installer_hint_generic">Namestitev je zatajila. Poskusite znova ali preklopite na drug namestitveni program.</string>
@@ -1379,6 +1391,8 @@ Podrobnosti: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Preskoči navodila za prenos in odpri zaupanja vreden pomočnik</string>
     <string name="settings_system_apk_download_helper_auto_batch">Samodejno prenesi APK v paketu</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Preveri vse vrstene aplikacije za najnovejšo različico, ki jo podpirajo njuni popravki, ter jo prenese z prvim zaupanim pomočnikom, če je aplikacija odsotna ali zastarela</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Samodejno naloži nepreverjene APK-je</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Naloži tudi APK-je, katerih podpisa Morphe ne more preveriti, zato spremenjena datoteka ne bi bila zaznana</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Ni datotek tukaj</string>
     <string name="file_picker_read_error">Ni mogoče prebrati te mape</string>

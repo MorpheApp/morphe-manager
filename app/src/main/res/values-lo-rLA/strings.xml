@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">ຖືກບລັອກ</string>
     <string name="sources_management_metadata_unavailable">ຂໍ້ມູນກຳກັບບໍ່ມີ</string>
     <string name="sources_management_bundle_missing_badge">ບໍ່ໄດ້ດາວໂຫຼດ</string>
-    <string name="sources_management_metadata_unavailable_hint">ໄຟລ໌ຂໍ້ມູນກຳກັບຣີໂມດບໍ່ສາມາດໃຊ້ໄດ້. ການແພດດ້ວຍຊຸດທີ່ຕິດຕັ້ງໄວ້ຍັງເຮັດວຽກໄດ້, ແຕ່ການອັບເດດອັດຕະໂນມັດຈະຖືກປິດສຳລັບແຫຼ່ງນີ້</string>
+    <string name="sources_management_metadata_unavailable_hint">ບໍ່ສາມາດກວດສອບເວີຊັນຫຼ້າສຸດໄດ້. ການປັບປຸງດ້ວຍຊຸດທີ່ຕິດຕັ້ງໄວ້ຍັງຄົງໃຊ້ງານໄດ້, ແລະ ການກວດສອບການອັບເດດຄັ້ງຕໍ່ໄປຈະພະຍາຍາມອີກຄັ້ງ</string>
     <string name="sources_management_metadata_unavailable_hint_missing">ບໍ່ສາມາດດາວໂຫຼດຊຸດແພດໄດ້. URL ແຫຼ່ງຂໍ້ມູນອາດບໍ່ຖືກຕ້ອງ ຫຼືໄຟລ໌ບໍ່ມີຢູ່</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">ບໍ່ສາມາດດາວໂຫຼດຊຸດແພັດໄດ້. URL ຕົ້ນທາງອາດຈະບໍ່ຖືກຕ້ອງ ຫຼື ໄຟລ໌ບໍ່ມີຢູ່. ແຕະເພື່ອປ່ຽນມັນ</string>
     <string name="sources_management_outdated_manager_badge">ອັບເດດ Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">ລົງນາມໂດຍ</string>
     <string name="sources_management_signing_key_changed_badge">ຄີຖືກປ່ຽນແປງ</string>
     <string name="sources_management_signing_key_changed_hint">ເວີຊັນຫຼ້າສຸດບໍ່ໄດ້ຖືກລົງນາມດ້ວຍຄີທີ່ແຫຼ່ງນີ້ເຄີຍໃຊ້ມາກ່ອນ, ດັ່ງນັ້ນມັນຈຶ່ງບໍ່ໄດ້ຖືກຕິດຕັ້ງ. ແຕະເພື່ອທົບທວນມັນ</string>
+    <string name="sources_management_release_incomplete_badge">ເວີຊັນທີ່ບົກພ່ອງ</string>
+    <string name="sources_management_release_incomplete_hint">ເວີຊັນຫຼ້າສຸດບໍ່ມີ patch ທີ່ Morphe ສາມາດໂຫຼດໄດ້, ດັ່ງນັ້ນມັນຈຶ່ງບໍ່ໄດ້ຖືກຕິດຕັ້ງ. ຜູ້ສ້າງຕ້ອງເຜີຍແພ່ເວີຊັນທີ່ໄດ້ຮັບການແກ້ໄຂແລ້ວ</string>
     <string name="sources_management_source_enabled">ເປີດແຫຼ່ງຂໍ້ມູນແລ້ວ</string>
     <string name="sources_management_source_disabled">ປິດແຫຼ່ງຂໍ້ມູນແລ້ວ</string>
     <string name="sources_management_source_updating">ກຳລັງອັບເດດແຫຼ່ງຂໍ້ມູນ</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">ແຫຼ່ງຂໍ້ມູນໃນເຄືອຂ່າຍທ້ອງຖິ່ນຂອງທ່ານບໍ່ສາມາດອັບເດດໄດ້ ຫາກບໍ່ມີການອະນຸຍາດໃຫ້ເຂົ້າເຖິງອຸປະກອນທີ່ຢູ່ໃກ້ຄຽງ</string>
     <string name="sources_signing_key_changed_named">\'%s\' ບໍ່ໄດ້ຖືກອັບເດດ ເນື່ອງຈາກເວີຊັນຫຼ້າສຸດຂອງມັນບໍ່ໄດ້ຖືກລົງນາມດ້ວຍຄີທີ່ມັນເຄີຍໃຊ້ມາກ່ອນ</string>
     <string name="sources_signing_key_changed_local">ໄຟລ໌ບໍ່ໄດ້ຖືກລົງນາມດ້ວຍຄີທີ່ແຫຼ່ງນີ້ເຄີຍໃຊ້ມາກ່ອນ. ເພື່ອໃຫ້ຄວາມໄວ້ວາງໃຈມັນ, ໃຫ້ລຶບແຫຼ່ງອອກ ແລະ ເພີ່ມໄຟລ໌ອີກຄັ້ງ</string>
+    <string name="sources_release_incomplete_named">\'%s\' ບໍ່ໄດ້ຖືກອັບເດດ ເພາະວ່າເວີຊັນຫຼ້າສຸດຂອງມັນບໍ່ມີ patch ທີ່ Morphe ສາມາດໂຫຼດໄດ້</string>
+    <string name="sources_release_incomplete_local">ໄຟລ໌ນີ້ບໍ່ມີ patch ທີ່ Morphe ສາມາດໂຫຼດໄດ້. ມັນອາດຈະຖືກສ້າງຂຶ້ນໂດຍບໍ່ມີການຮອງຮັບ Android</string>
     <string name="sources_signing_key_trust_title">ເຊື່ອໝັ້ນຄີໃໝ່ຫຼືບໍ່?</string>
     <string name="sources_signing_key_trust_message">ເວີຊັນຫຼ້າສຸດຖືກລົງນາມດ້ວຍຄີທີ່ແຕກຕ່າງ. ບໍ່ວ່າຈະເປັນເພາະຜູ້ພັດທະນາໄດ້ປ່ຽນຄີຂອງພວກເຂົາ ຫຼື ມີບາງຄົນເຜີຍແຜ່ເວີຊັນນີ້. ໃຫ້ເຊື່ອໝັ້ນມັນສະເພາະໃນກໍລະນີທີ່ຜູ້ພັດທະນາໄດ້ແຈ້ງຄີໃໝ່ເທົ່ານັ້ນ</string>
     <string name="sources_signing_key_trust_message_unsigned">ເວີຊັນຫຼ້າສຸດບໍ່ໄດ້ຖືກລົງນາມ. ບໍ່ວ່າຈະເປັນເພາະຜູ້ພັດທະນາຢຸດການລົງນາມໃນເວີຊັນຕ່າງໆ ຫຼື ມີບາງຄົນເຜີຍແຜ່ເວີຊັນນີ້. ໃຫ້ເຊື່ອໝັ້ນມັນສະເພາະໃນກໍລະນີທີ່ຜູ້ພັດທະນາໄດ້ແຈ້ງໃຫ້ຊາບເທົ່ານັ້ນ</string>
@@ -383,6 +387,7 @@
     <string name="expert_mode_options_customized">ປັບແຕ່ງແລ້ວ</string>
     <string name="expert_mode_patch_required_by_installer">ຈຳເປັນສຳລັບເປົ້າໝາຍການຕິດຕັ້ງທີ່ເລືອກ</string>
     <string name="expert_mode_patch_unavailable_for_installer">ບໍ່ມີໃຫ້ໃຊ້ສຳລັບເປົ້າໝາຍການຕິດຕັ້ງທີ່ເລືອກ</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">ຕ້ອງມີ APK ທີ່ສ້າງຂຶ້ນສຳລັບ %s</string>
     <string name="expert_mode_multiple_sources_warning_title">ເລືອກຫຼາຍແຫຼ່ງຊຸດແພດ</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Patch ຈາກແຫຼ່ງທີ່ມາທີ່ແຕກຕ່າງກັນ ບໍ່ໄດ້ຖືກສ້າງມາເພື່ອໃຫ້ເຮັດວຽກຮ່ວມກັນ ແລະ ອາດຈະເກີດການຂັດແຍ່ງ ຫຼື ເຮັດໃຫ້ແອັບພັງ</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -400,6 +405,10 @@
 
 ສຳລັບຜົນລັບທີ່ດີທີ່ສຸດ, ແອັບນີ້ແນະນຳໃຫ້ແພດ &lt;b&gt;APK ເຕັມ&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">ເລືອກ APK ອື່ນ</string>
+    <string name="home_foreign_abi_warning_title">APK ສຳລັບອຸປະກອນອື່ນ</string>
+    <string name="home_foreign_abi_warning_message">"APK ນີ້ມີພຽງແຕ່ native code ສຳລັບ &lt;b&gt;%1$s&lt;/b&gt;, ເຊິ່ງອຸປະກອນນີ້ (&lt;b&gt;%2$s&lt;/b&gt;) ບໍ່ສາມາດໃຊ້ງານໄດ້.
+
+ແອັບທີ່ຖືກ patch ຈະບໍ່ສາມາດຕິດຕັ້ງໄດ້ທີ່ນີ້. ກະລຸນາເລືອກ APK ທີ່ສ້າງຂຶ້ນສຳລັບອຸປະກອນນີ້ແທນ"</string>
     <string name="home_dialog_unsupported_version_experimental_label">ທົດລອງ</string>
     <string name="home_dialog_unsupported_version_experimental_description">ເວີຊັນນີ້ມີການຮອງຮັບແບບທົດລອງ ແລະອາດບໍ່ຄົງທີ່ ຫຼືບໍ່ສົມບູນ</string>
     <string name="morphe_experimental_app_version_dialog_title">ທ່ານຕ້ອງການທົດລອງບໍ? 🧪</string>
@@ -1083,23 +1092,23 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">ໂລໂກ້ສ່ວນຫົວທີ່ກຳນົດເອງ</string>
     <string name="settings_advanced_patch_options_custom_header_description">ປ່ຽນໂລໂກ້ສ່ວນຫົວ</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"ໂຟນເດີທີ່ມີຮູບພາບສຳລັບໃຊ້ເປັນໂລໂກ້ສ່ວນຫົວທີ່ກຳນົດເອງ.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"ໂຟນເດີທີ່ມີຮູບພາບເພື່ອໃຊ້ເປັນໂລໂກ້ຫົວຂໍ້ແບບກຳໜົດເອງ.
 
-ໂຟນເດີຕ້ອງມີໂຟນເດີຍ່ອຍອັນໃດອັນໜຶ່ງ ຫຼືຫຼາຍອັນຕໍ່ໄປນີ້, ຂຶ້ນກັບ DPI ຂອງອຸປະກອນ:
+ໂຟນເດີຕ້ອງມີໂຟນເດີໃດໜຶ່ງ ຫຼື ຫຼາຍໂຟນເດີຕໍ່ໄປນີ້, ອີງຕາມ DPI ຂອງອຸປະກອນ:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-ແຕ່ລະໂຟນເດີຕ້ອງມີໄຟລ໌ຕໍ່ໄປນີ້ທັງໝົດ:
+ແຕ່ລະໂຟນເດີຕ້ອງມີໄຟລ໌ທັງໝົດດັ່ງນີ້:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-ຂະໜາດຮູບພາບຕ້ອງເປັນດັ່ງນີ້:
+ຂະໜາດຂອງຮູບພາບຕ້ອງເປັນດັ່ງນີ້:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">ເຊື່ອງທາງລັດແອັບ Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">ລຶບ Shorts ອອກຈາກເມນູກົດຄ້າງຂອງ launcher</string>
@@ -1127,6 +1136,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">ເວີຊັນແອັບຕົ້ນສະບັບ (%2$s) ບໍ່ກົງກັບເວີຊັນແອັບທີ່ແພດແລ້ວ (%1$s). ແນບເວີຊັນຕົ້ນສະບັບທີ່ກົງກັນ, ແລ້ວລອງໃໝ່</string>
     <string name="mount_stock_restore_failed_message">Android ປະຕິເສດ APK ຕົ້ນສະບັບທີ່ບັນທຶກໄວ້. ກະລຸນາຕິດຕັ້ງເວີຊັນດັ້ງເດີມທີ່ກົງກັນ, ຈາກນັ້ນລອງ Mount ອີກຄັ້ງ</string>
     <string name="mount_stock_mismatch_message">ແອັບທີ່ຕິດຕັ້ງບໍ່ແມ່ນແອັບຕົ້ນສະບັບ. ກະລຸນາເລືອກ APK ຕົ້ນສະບັບ ຫຼື ຕິດຕັ້ງເວີຊັນດັ້ງເດີມຄືນໃໝ່, ແລ້ວລອງ Mount ອີກຄັ້ງ</string>
+    <string name="mount_downgrade_title">ຕິດຕັ້ງເວີຊັນທີ່ເກົ່າກວ່າບໍ?</string>
+    <string name="mount_downgrade_message">%1$s %2$s ຖືກຕິດຕັ້ງແລ້ວ. ການຕິດຕັ້ງແພັດນີ້ຈະຕິດຕັ້ງເວີຊັນທີ່ເກົ່າກວ່າ %3$s ທັບລົງໄປ ແລະ ຈະຮັກສາຂໍ້ມູນຂອງແອັບໄວ້</string>
+    <string name="mount_downgrade_notice">ຂໍ້ມູນທີ່ຖືກບັນທຶກໂດຍເວີຊັນທີ່ໃໝ່ກວ່າອາດຈະບໍ່ສາມາດເປີດໃນເວີຊັນທີ່ເກົ່າກວ່າໄດ້, ແລະ ແອັບອາດຈະຢຸດເຮັດວຽກໃນເວີຊັນເລີ່ມຕົ້ນ ຈົນກວ່າຂໍ້ມູນຂອງມັນຈະຖືກລຶບອອກ</string>
     <string name="installer_status_shizuku_unsupported">ເວີຊັນ Shizuku ທີ່ຕິດຕັ້ງໄວ້ບໍ່ຮອງຮັບ</string>
     <string name="installer_action_open_shizuku">ເປີດ Shizuku</string>
     <string name="installer_hint_generic">ການຕິດຕັ້ງລົ້ມເຫຼວ. ລອງໃໝ່ ຫຼືປ່ຽນໄປໃຊ້ຕົວຕິດຕັ້ງອື່ນ</string>
@@ -1379,6 +1391,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">ຂ້າມຄຳແນະນຳການດາວໂຫຼດ ແລະ ເປີດຕົວຊ່ວຍທີ່ເຊື່ອຖືໄດ້</string>
     <string name="settings_system_apk_download_helper_auto_batch">ດາວໂຫຼດ APK ແບບກຸ່ມອັດຕະໂນມັດ</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">ກວດສອບທຸກແອັບທີ່ຢູ່ໃນຄິວສຳລັບເວີຊັນຫຼ້າສຸດທີ່ patch ຂອງມັນຮອງຮັບ ແລະ ດາວໂຫຼດມັນດ້ວຍຕົວຊ່ວຍທີ່ເຊື່ອຖືໄດ້ທຳອິດ ເມື່ອມັນຂາດຫາຍໄປ ຫຼື ເປັນເວີຊັນເກົ່າ</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">ດາວໂຫລດ APK ທີ່ບໍ່ໄດ້ຮັບການຢືນຢັນໂດຍອັດຕະໂນມັດ</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">ຍັງດາວໂຫລດ APK ທີ່ Morphe ບໍ່ສາມາດກວດສອບລາຍເຊັນໄດ້, ດັ່ງນັ້ນ ໄຟລ໌ທີ່ຖືກດັດແກ້ຈະບໍ່ຖືກກວດພົບ</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">ບໍ່ມີໄຟລ໌ຢູ່ນີ້</string>
     <string name="file_picker_read_error">ບໍ່ສາມາດອ່ານໄດເລັກທໍຣີນີ້ໄດ້</string>

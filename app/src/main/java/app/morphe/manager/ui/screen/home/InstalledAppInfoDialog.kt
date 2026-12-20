@@ -996,14 +996,14 @@ private fun WarningBanner(
     val borderColor = if (isError) destructiveEdgeColor() else appAccentBorder(accentColor)
 
     ProvideCardAccent(accentColor, fill) {
-        Column(
+        FoldingColumn(
+            spacing = Defaults.SpaceSmall,
             modifier = modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(Defaults.CornerMedium))
                 .cardBorder(CardBorder.of(borderColor), RoundedCornerShape(Defaults.CornerMedium))
                 .background(fill)
                 .padding(Defaults.SpaceMedium),
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // Header with icon
@@ -1037,18 +1037,12 @@ private fun WarningBanner(
 
             // The versions and the extra actions depend on what the sources say, which can arrive
             // after the banner is already up
-            val shownVersions = rememberLatest(versions)
-            FoldingVisibility(visible = versions != null) {
-                shownVersions?.let {
-                    VersionTransition(versions = it, contentColor = contentColor, readOutRes = versionsReadOutRes)
-                }
+            FoldingContent(value = versions) {
+                VersionTransition(versions = it, contentColor = contentColor, readOutRes = versionsReadOutRes)
             }
 
             // Buttons sit as far apart as the dialog's own, only the text over them sits closer
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
-            ) {
+            FoldingColumn(spacing = Defaults.SpaceMedium, modifier = Modifier.fillMaxWidth()) {
                 // Action button
                 PrimaryActionButton(
                     action = action,
@@ -1057,10 +1051,7 @@ private fun WarningBanner(
 
                 // One joined group, because the banner's own button is the one meant to stand out
                 // and separate buttons under it would read as offers of equal weight
-                val shownActions = rememberLatest(secondaryActions.takeIf { it.isNotEmpty() })
-                FoldingVisibility(visible = secondaryActions.isNotEmpty()) {
-                    shownActions?.let { ActionGroup(actions = it) }
-                }
+                FoldingContent(value = secondaryActions.takeIf { it.isNotEmpty() }) { ActionGroup(actions = it) }
             }
         }
     }
@@ -1280,13 +1271,10 @@ private fun IgnorableInfoRow(
  */
 @Composable
 private fun <T : Any> InfoSlot(value: T?, content: @Composable (T) -> Unit) {
-    val shown = rememberLatest(value)
-    FoldingVisibility(visible = value != null) {
-        shown?.let {
-            Column {
-                SettingsDivider()
-                content(it)
-            }
+    FoldingContent(value = value) {
+        Column {
+            SettingsDivider()
+            content(it)
         }
     }
 }

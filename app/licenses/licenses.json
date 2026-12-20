@@ -1,5 +1,9 @@
 {
   "licenses": {
+    "0BSD": {
+      "name": "BSD Zero Clause License",
+      "url": "https://spdx.org/licenses/0BSD.html"
+    },
     "ANTLR-BSD": {
       "name": "BSD License",
       "url": "http://www.antlr.org/license.html"

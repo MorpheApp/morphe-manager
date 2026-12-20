@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Geblokkeer</string>
     <string name="sources_management_metadata_unavailable">Metadata nie beskikbaar nie</string>
     <string name="sources_management_bundle_missing_badge">Nie afgelaai nie</string>
-    <string name="sources_management_metadata_unavailable_hint">Die afstandmetadata lêer is nie beskikbaar nie. Patches met die geïnstalleerde bundel werk steeds, maar outo-opdatering is vir hierdie bron afgeskakel</string>
+    <string name="sources_management_metadata_unavailable_hint">Die nuutste vrystelling kon nie nagegaan word nie. Regmaak met die geïnstalleerde bondel werk steeds, en die volgende opdateringnasien sal weer probeer</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Die patch bundel kon nie afgelaai word nie. Die bron-URL kan verkeerd wees of die lêer bestaan ​​nie</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Die patchbundel kon nie afgelaai word nie. Die bron-URL is moontlik foutief of die lêer bestaan nie. Tik om dit te verander</string>
     <string name="sources_management_outdated_manager_badge">Opdateer Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Geteken deur</string>
     <string name="sources_management_signing_key_changed_badge">Sleutel verander</string>
     <string name="sources_management_signing_key_changed_hint">Die nuutste vrystelling is nie geteken deur die sleutel wat hierdie bron voorheen gebruik het nie, dus is dit nie geïnstalleer nie. Tik om dit te hersien</string>
+    <string name="sources_management_release_incomplete_badge">Gebroke vrystelling</string>
+    <string name="sources_management_release_incomplete_hint">Die nuutste vrystelling het geen regmaakprogramme wat Morphe kan laai nie, dus is dit nie geïnstalleer nie. Die outeur moet \'n reggestelde een publiseer</string>
     <string name="sources_management_source_enabled">Bron geaktiveer</string>
     <string name="sources_management_source_disabled">Bron gedeaktiveer</string>
     <string name="sources_management_source_updating">Bron besig om op te dateer</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Bronne op jou plaaslike netwerk kan nie opgedateer word sonder die \"Nabygeleë toestelle\"-toestemming nie</string>
     <string name="sources_signing_key_changed_named">\'%s\' is nie opgedateer nie omdat die nuutste vrystelling nie geteken is deur die sleutel wat dit voorheen gebruik het nie</string>
     <string name="sources_signing_key_changed_local">Die lêer is nie deur die sleutel onderteken wat hierdie bron voorheen gebruik het nie. Om dit te vertrou, verwyder die bron en voeg die lêer weer by</string>
+    <string name="sources_release_incomplete_named">\'%s\' is nie opgedateer nie omdat die nuutste vrystelling geen regmaakprogramme het wat Morphe kan laai nie</string>
+    <string name="sources_release_incomplete_local">Die lêer het geen regmaakprogramme wat Morphe kan laai nie. Dit is waarskynlik gebou sonder Android-ondersteuning</string>
     <string name="sources_signing_key_trust_title">Vertrou die nuwe sleutel?</string>
     <string name="sources_signing_key_trust_message">Die nuutste vrystelling is deur \'n ander sleutel onderteken. Of die ontwikkelaar het hul sleutel vervang, of iemand anders het hierdie vrystelling gepubliseer. Vertrou dit slegs as die ontwikkelaar \'n nuwe sleutel aangekondig het</string>
     <string name="sources_signing_key_trust_message_unsigned">Die nuutste vrystelling is nie onderteken nie. Of die ontwikkelaar het opgehou om vrystellings te teken, of iemand anders het hierdie vrystelling gepubliseer. Vertrou dit slegs as die ontwikkelaar dit aangekondig het</string>
@@ -383,6 +387,7 @@ Kies waar om die APK vandaan te kry"</string>
     <string name="expert_mode_options_customized">Aangepas</string>
     <string name="expert_mode_patch_required_by_installer">Vereis vir die gekose installasie-teiken</string>
     <string name="expert_mode_patch_unavailable_for_installer">Nie beskikbaar vir die gekose installasie-teiken nie</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Benodig \'n APK wat gebou is vir %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Meerdere patch-bronne gekies</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Patches uit verskillende bronne is nie ontwerp om saam te werk nie en kan bots of die app breek</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -400,6 +405,10 @@ Kies waar om die APK vandaan te kry"</string>
 
 Vir die beste resultate beveel hierdie app aan om 'n &lt;b&gt;volle APK&lt;/b&gt; te pleister."</string>
     <string name="home_split_apk_warning_pick_another">Kies \'n ander APK</string>
+    <string name="home_foreign_abi_warning_title">APK vir \'n ander toestel</string>
+    <string name="home_foreign_abi_warning_message">"Hierdie APK het slegs inheemse kode vir &lt;b&gt;%1$s&lt;/b&gt;, wat hierdie toestel (&lt;b&gt;%2$s&lt;/b&gt;) nie kan hardloop nie.
+
+Die gepatchte toepassing sal nie hier geïnstalleer word nie. Kies eerder 'n APK wat vir hierdie toestel gebou is"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperimenteel</string>
     <string name="home_dialog_unsupported_version_experimental_description">Hierdie weergawe het eksperimentele ondersteuning en kan onstabiel of onvolledig wees</string>
     <string name="morphe_experimental_app_version_dialog_title">Wil jy eksperimenteer? 🧪</string>
@@ -1083,23 +1092,23 @@ Opsioneel bevat die pad 'n kennisgewingikoon in een van die volgende formate:
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Pasgemaakte koplogo</string>
     <string name="settings_advanced_patch_options_custom_header_description">Verander die koplogo</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Vouer met beelde wat as 'n pasgemaakte koplogo gebruik kan word.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Folder met beelde om as 'n pasgemaakte koplogo te gebruik.
 
-Die vouer moet een of meer van die volgende vouers bevat, afhangende van die DPI van die toestel:
+Die folder moet een of meer van die volgende folders bevat, afhangend van die DPI van die toestel:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Elk van die vouers moet al die volgende lêers bevat:
+Elke folder moet al die volgende lêers bevat:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Die beeldafmetings moet soos volg wees:
+Die beeld-afmetings moet as volg wees:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Verberg Shorts app kortpad</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Verwyder Shorts uit die langdruk-kieslys van die lanseerder</string>
@@ -1127,6 +1136,9 @@ Die beeldafmetings moet soos volg wees:
     <string name="mount_version_mismatch_message">Die standaard-app se weergawe (%2$s) stem nie ooreen met die gepleisterde app se weergawe (%1$s). Monteer die ooreenstemmende standaardweergawe, en probeer weer</string>
     <string name="mount_stock_restore_failed_message">Android het die gestoorde oorspronklike APK verwerp. Installeer die ooreenstemmende standaardweergawe, en probeer dan weer monteer.</string>
     <string name="mount_stock_mismatch_message">Die geïnstalleerde toepassing is nie die oorspronklike een nie. Kies die oorspronklike APK of herinstalleer die standaardweergawe, en probeer dan weer om te Mount</string>
+    <string name="mount_downgrade_title">Installeer \'n ouer weergawe?</string>
+    <string name="mount_downgrade_message">%1$s %2$s is geïnstalleer. Die montering van hierdie kolle installeer die ouer weergawe %3$s daaroor en behou die app-data</string>
+    <string name="mount_downgrade_notice">Data wat deur die nuwer weergawe gestoor is, mag dalk nie in die ouer een oopmaak nie, en die app kan dan by begin vasloop totdat die data geklaar is</string>
     <string name="installer_status_shizuku_unsupported">Die geïnstalleerde Shizuku weergawe is nie ondersteun nie</string>
     <string name="installer_action_open_shizuku">Maak Shizuku oop</string>
     <string name="installer_hint_generic">Die installasie het misluk. Probeer weer of skakel oor na \'n ander installer</string>
@@ -1379,6 +1391,8 @@ Besonderhede: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Slaan die aflaai-instruksies oor en maak die vertroude helper oop</string>
     <string name="settings_system_apk_download_helper_auto_batch">Laai APK\'s outomaties in groepe af</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Kontroleer elke in die ry-toepassing vir die nuutste weergawe wat die kolle daarvan ondersteun en laai dit af met die eerste vertroude helper wanneer dit ontbreek of agterloop</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Laai ongeverifieerde APK\'s outomaties af</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Laai ook APK\'s af waarvan Morphe die handtekening nie kan kontroleer nie, dus sal \'n gewysigde lêer nie opgemerk word nie</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Geen lêers hier</string>
     <string name="file_picker_read_error">Kan hierdie vouer nie lees nie</string>

@@ -43,7 +43,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import app.morphe.manager.domain.batch.BatchTarget
 import app.morphe.manager.domain.manager.HomeAppButtonPreferences
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.PatchBundleRepository
@@ -139,6 +138,18 @@ class MainActivity : ComponentActivity() {
         }
 
         val vm: MainViewModel = getActivityViewModel()
+
+        // The system draws the splash before any of the app runs, so it is told ahead of the next
+        // launch. Older versions only ever take the manifest theme
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            lifecycleScope.launch {
+                vm.prefs.pureBlackTheme.flow.collect { pureBlack ->
+                    splashScreen.setSplashScreenTheme(
+                        if (pureBlack) R.style.Theme_MorpheManager_PureBlack else R.style.Theme_MorpheManager
+                    )
+                }
+            }
+        }
 
         // A recreated activity keeps the background RANDOM drew, only a fresh launch draws again
         if (savedInstanceState == null) RandomBackground.newLaunch()
@@ -261,30 +272,31 @@ class MainActivity : ComponentActivity() {
             return
         }
 
-        // Batch patch requested by another app, for example an automation tool.
-        // The request is only recorded here; MorpheManager gates it before anything runs
+        // Batch patch asked for by the launcher shortcut or by another app, for example an
+        // automation tool. The request is only recorded here; MorpheManager gates it before
+        // anything runs
         if (intent?.action == ACTION_BATCH_PATCH) {
+            // Only the shortcut can reach the alias, which is not exported. It only opens the
+            // preflight list, so it needs no caller gate
+            if (intent.component?.className == REPATCH_SHORTCUT_ACTIVITY) {
+                vm.pendingOutdatedBatch = true
+                return
+            }
+
             val packageNames = intent.getStringArrayExtra(EXTRA_BATCH_PACKAGES)?.toList()
                 ?: intent.getStringExtra(EXTRA_BATCH_PACKAGES)
                     ?.split(',')
                     ?.map(String::trim)
                     ?.filter(String::isNotBlank)
 
-            if (packageNames.isNullOrEmpty()) {
-                // No list means the launcher shortcut or the re-patch notification, which
-                // ask the app to work out what is outdated. Either only opens the preflight
-                // list, so neither needs a caller gate
-                vm.pendingOutdatedBatch = true
-            } else {
-                vm.pendingBatchPatch = MainViewModel.BatchPatchRequest(
-                    // An external request names apps, so it rebuilds each one's own install
-                    targets = packageNames.map { BatchTarget(it) },
-                    // Only the system-supplied caller is trustworthy here. getReferrer() reads
-                    // EXTRA_REFERRER, which the sender fills in itself, so it could name any
-                    // package and both skip the confirmation and misname it in the dialog
-                    callerPackage = callingPackage
-                )
-            }
+            vm.pendingBatchPatch = MainViewModel.ExternalBatchRequest(
+                packageNames = packageNames?.takeIf { it.isNotEmpty() },
+                outdatedOnly = intent.getBooleanExtra(EXTRA_BATCH_OUTDATED_ONLY, false),
+                // Only the system-supplied caller is trustworthy here. getReferrer() reads
+                // EXTRA_REFERRER, which the sender fills in itself, so it could name any
+                // package and both skip the confirmation and misname it in the dialog
+                callerPackage = callingPackage
+            )
             return
         }
 
@@ -330,8 +342,17 @@ class MainActivity : ComponentActivity() {
         /** Action other apps use to queue a batch patch run. */
         const val ACTION_BATCH_PATCH = "app.morphe.manager.action.BATCH_PATCH"
 
-        /** Package names to patch, either a string array or a comma-separated string. */
+        /**
+         * Package names to patch, either a string array or a comma-separated string. Left out,
+         * the request queues every patched app newer patches are out for.
+         */
         const val EXTRA_BATCH_PACKAGES = "packages"
+
+        /** Boolean that narrows [EXTRA_BATCH_PACKAGES] to the apps newer patches are out for. */
+        const val EXTRA_BATCH_OUTDATED_ONLY = "outdated_only"
+
+        /** Activity alias the re-patch launcher shortcut opens, see [ACTION_BATCH_PATCH]. */
+        const val REPATCH_SHORTCUT_ACTIVITY = "app.morphe.manager.RepatchShortcut"
 
         /** Identifies the launcher shortcut an intent came from, for usage reporting. */
         const val EXTRA_SHORTCUT_ID = "shortcut_id"

@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Бұғатталған</string>
     <string name="sources_management_metadata_unavailable">Метадеректер қолжетімсіз</string>
     <string name="sources_management_bundle_missing_badge">Жүктелмеген</string>
-    <string name="sources_management_metadata_unavailable_hint">Қашықтағы метадеректер файлы қолжетімді емес. Орнатылған пакетпен патчтау әлі де жұмыс істейді, бірақ бұл дереккөз үшін автожаңарту өшірілген</string>
+    <string name="sources_management_metadata_unavailable_hint">Соңғы нұсқаны тексеру мүмкін болмады. Орнатылған пакетпен патчтау әлі де жұмыс істейді, ал келесі жаңарту тексеруі қайтадан әрекет етеді</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Патч пакетін жүктеу мүмкін болмады. Дереккөз URL-мекенжайы қате болуы мүмкін немесе файл жоқ</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Патчтар жиынтығын жүктеп алу мүмкін болмады. Дереккөзі URL-мекені қате болуы мүмкін немесе файл жоқ. Өзгерту үшін басыңыз</string>
     <string name="sources_management_outdated_manager_badge">Morphe-ні жаңарту</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Қол қойылған</string>
     <string name="sources_management_signing_key_changed_badge">Кілт өзгертілді</string>
     <string name="sources_management_signing_key_changed_hint">Соңғы нұсқа бұл дереккөз бұрын қолданған кілтпен қол қойылмаған, сондықтан ол орнатылмады. Қарап шығу үшін басыңыз</string>
+    <string name="sources_management_release_incomplete_badge">Бұзылған нұсқа</string>
+    <string name="sources_management_release_incomplete_hint">Соңғы нұсқада Morphe жүктей алатын патчтар жоқ, сондықтан ол орнатылмады. Оның авторы түзетілген нұсқаны жариялауы керек</string>
     <string name="sources_management_source_enabled">Дереккөз қосылды</string>
     <string name="sources_management_source_disabled">Дереккөз өшірілді</string>
     <string name="sources_management_source_updating">Дереккөз жаңартылуда</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Жергілікті желідегі дереккөздерді \"Жақындағы құрылғылар\" рұқсатысыз жаңарту мүмкін емес</string>
     <string name="sources_signing_key_changed_named">\'%s\' жаңартылмады, өйткені оның соңғы нұсқасы бұрын қолданылған кілтпен қол қойылмаған</string>
     <string name="sources_signing_key_changed_local">Файлға бұл дереккөз бұрын қолданған кілтпен қол қойылмаған. Оған сену үшін дереккөзді өшіріп, файлды қайта қосыңыз</string>
+    <string name="sources_release_incomplete_named">\'%s\' жаңартылмады, өйткені оның соңғы нұсқасында Morphe жүктей алатын патчтар жоқ</string>
+    <string name="sources_release_incomplete_local">Файлде Morphe жүктей алатын патчтар жоқ. Ол, сірә, Android қолдауысыз жасалған</string>
     <string name="sources_signing_key_trust_title">Жаңа кілтке сену керек пе?</string>
     <string name="sources_signing_key_trust_message">Соңғы нұсқа басқа кілтпен қол қойылған. Әзірлеуші кілтін ауыстырған немесе бұл нұсқаны басқа біреу жариялаған. Тек әзірлеуші жаңа кілт туралы хабарлаған жағдайда ғана сеніңіз</string>
     <string name="sources_signing_key_trust_message_unsigned">Соңғы нұсқаға қол қойылмаған. Бұл әзірлеуші нұсқаларға қол қоюды тоқтатқанын немесе бұл нұсқаны басқа біреу жариялағанын білдіреді. Оған тек әзірлеуші хабарлаған жағдайда ғана сеніңіз</string>
@@ -383,6 +387,7 @@
     <string name="expert_mode_options_customized">Жеке бапталды</string>
     <string name="expert_mode_patch_required_by_installer">Таңдалған орнату нысаны үшін қажетті</string>
     <string name="expert_mode_patch_unavailable_for_installer">Таңдалған орнату нысаны үшін қолжетімді емес</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">%s үшін құрастырылған APK қажет</string>
     <string name="expert_mode_multiple_sources_warning_title">Бірнеше патч дереккөзі таңдалды</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Әртүрлі дереккөздерден алынған патчтар бір-бірімен үйлесімді болуы мүмкін емес және қайшылық тудыруы немесе қолданбаның жұмысын бұзуы мүмкін</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -400,6 +405,10 @@
 
 Үздік нәтижелер үшін бұл қолданба &lt;b&gt;толық APK&lt;/b&gt; файлын патчтеуді ұсынады"</string>
     <string name="home_split_apk_warning_pick_another">Басқа APK таңдаңыз</string>
+    <string name="home_foreign_abi_warning_title">Басқа құрылғыға арналған APK</string>
+    <string name="home_foreign_abi_warning_message">"Бұл APK-да тек &lt;b&gt;%1$s&lt;/b&gt; үшін тізбелі код бар, ал бұл құрылғы (&lt;b&gt;%2$s&lt;/b&gt;) оны іске қоса алмайды.
+
+Патчтелген қолданба осы жерге орнатылмайды. Оның орнына осы құрылғы үшін құрастырылған APK-ны таңдаңыз"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Эксперименталдық</string>
     <string name="home_dialog_unsupported_version_experimental_description">Бұл нұсқада эксперименттік қолдау бар және ол тұрақсыз немесе толық емес болуы мүмкін</string>
     <string name="morphe_experimental_app_version_dialog_title">Эксперимент жасағыңыз келе ме? 🧪</string>
@@ -1083,15 +1092,15 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Жеке тақырып логотипі</string>
     <string name="settings_advanced_patch_options_custom_header_description">Жоғарғы бөліктің логотипін өзгертеді</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Жеке тақырып логотипі ретінде қолданылатын кескіндері бар папка.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Жобада қолданылатын жеке тақырып логотипі бар папка.
 
-Құрылғының DPI көрсеткішіне байланысты папкада келесі папкалардың бірі немесе бірнешеуі болуы тиіс:
+Құрылғының DPI көрсеткішіне байланысты папка келесі папкалардың біреуін немесе бірнешеуін қамтуы тиіс:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Әрбір папкада келесі файлдардың барлығы болуы керек:
+Әр папкада келесі файлдардың барлығы болуы керек:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
@@ -1099,7 +1108,7 @@ morphe_header_custom_dark.png
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Shorts қолданбасының қысқа жолын жасыру</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Ланчердің ұзақ басу мәзірінен Shorts бөлімін алып тастайды</string>
@@ -1127,6 +1136,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">Стоктық қолданба нұсқасы (%2$s) патчтелген қолданба нұсқасына (%1$s) сәйкес келмейді. Сәйкес келетін стоктық нұсқаны монтаждап, қайта көріңіз</string>
     <string name="mount_stock_restore_failed_message">Android сақталған түпнұсқа APK-ны қабылдамады. Сәйкес келетін зауыттық нұсқаны орнатып, содан кейін Монтажты қайта көріңіз</string>
     <string name="mount_stock_mismatch_message">Орнатылған қолданба түпнұсқа емес. Түпнұсқа APK-ны таңдаңыз немесе зауыттық нұсқасын қайта орнатып, содан кейін Mount әрекетін қайталаңыз</string>
+    <string name="mount_downgrade_title">Ескі нұсқаны орнату керек пе?</string>
+    <string name="mount_downgrade_message">%1$s %2$s орнатылған. Бұл патчты орнату оның үстіне ескірек %3$s нұсқасын орнатады және қолданба деректерін сақтайды</string>
+    <string name="mount_downgrade_notice">Жаңа нұсқада сақталған деректер ескі нұсқада ашылмауы мүмкін, сондай-ақ деректер тазаланғанға дейін қолданба іске қосылу кезінде жабылып қалуы мүмкін</string>
     <string name="installer_status_shizuku_unsupported">Орнатылған Shizuku нұсқасы қолдау көрсетілмейді</string>
     <string name="installer_action_open_shizuku">Shizuku-ны ашу</string>
     <string name="installer_hint_generic">Орнату сәтсіз аяқталды. Қайта көріңіз немесе басқа орнатушыға ауысыңыз</string>
@@ -1379,6 +1391,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">Жүктеу нұсқаулықтарын өткізіп, сенімді көмекшіні ашады</string>
     <string name="settings_system_apk_download_helper_auto_batch">APK файлдарын топтық түрде автоматты жүктеу</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Кезектегі әрбір қолданбаның патчтары қолдайтын ең жаңа нұсқасын тексереді және ол жоқ болса немесе ескірген болса, оны бірінші сенімді көмекші арқылы жүктейді</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Растасталмаған APK-ларды автоматты түрде жүктеу</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Сондай-ақ Morphe қолына қойылған қолтаңбасын тексере алмайтын APK-ларды да жүктейді, сондықтан өзгертілген файл анықталмауы мүмкін</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Мұнда файлдар жоқ</string>
     <string name="file_picker_read_error">Бұл каталогты оқу мүмкін емес</string>

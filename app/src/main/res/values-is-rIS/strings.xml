@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Lokuð</string>
     <string name="sources_management_metadata_unavailable">Lýsigögn ekki tiltæk</string>
     <string name="sources_management_bundle_missing_badge">Ekki sótt</string>
-    <string name="sources_management_metadata_unavailable_hint">Ekki er hægt að nálgast skrána með lýsigögnum. Breyting með uppsetta pakkanum virkar enn, en sjálfvirk uppfærsla er óvirk fyrir þessa uppsprettu</string>
+    <string name="sources_management_metadata_unavailable_hint">Gatl ekki athuga nýjasta útgáfuna. Patchun með uppsettum pakka virkar enn og næsta uppfærslukall mun reyna aftur</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Ekki tókst að sækja breytistillingapakkann. Vefslóð uppsprettunnar gæti verið röng eða skráin er ekki til</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Ekki tókst að sækja plástrasafnið. Vefslóð uppsprettunnar gæti verið röng eða skráin er ekki til. Ýttu til að breyta henni</string>
     <string name="sources_management_outdated_manager_badge">Uppfæra Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">Undirritað af</string>
     <string name="sources_management_signing_key_changed_badge">Lykill breytt</string>
     <string name="sources_management_signing_key_changed_hint">Nýjasta útgáfan er ekki undirrituð með lykilnum sem þessi uppspretta notaði áður, svo hún var ekki sett upp. Ýttu til að skoða hana</string>
+    <string name="sources_management_release_incomplete_badge">Galli í útgáfu</string>
+    <string name="sources_management_release_incomplete_hint">Nýjasta útgáfan hefur engar patchanir sem Morphe getur hlaðið, svo hún var ekki uppsett. Höfundur hennar verður að gefa út lagaða útgáfu</string>
     <string name="sources_management_source_enabled">Heimild virkjuð</string>
     <string name="sources_management_source_disabled">Heimild óvirkjuð</string>
     <string name="sources_management_source_updating">Uppfæri heimild</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">Upplýsingagjafar á staðbundnu netinu þínu geta ekki verið uppfærðar án leyfis fyrir tæki í nágrenni</string>
     <string name="sources_signing_key_changed_named">\'%s\' var ekki uppfært því nýjasta útgáfan er ekki undirrituð með lykilnum sem hún notaði áður</string>
     <string name="sources_signing_key_changed_local">Skráin er ekki undirrituð með lyklinum sem þessi uppspretta notaði áður. Til að treysta henni, eyddu uppsprettunni og bættu skránni aftur við</string>
+    <string name="sources_release_incomplete_named">\'%s\' var ekki uppfærð því nýjasta útgáfan hennar hefur engar patchanir sem Morphe getur hlaðið</string>
+    <string name="sources_release_incomplete_local">Skráin hefur engar patchanir sem Morphe getur hlaðið. Hún var líklega búin til án Android stuðnings</string>
     <string name="sources_signing_key_trust_title">Treysta nýjum lykli?</string>
     <string name="sources_signing_key_trust_message">Nýjasta útgáfan er undirrituð með öðrum lykli. Annaðhvort skipti þróunaraðilinn um lykil, eða einhver annar gaf út þessa útgáfu. Treystu henni aðeins ef þróunaraðilinn tilkynnti nýjan lykil</string>
     <string name="sources_signing_key_trust_message_unsigned">Nýjasta útgáfan er ekki undirrituð. Annaðhvort hætti þróunaraðilinn að undirrita útgáfur, eða einhver annar gaf út þessa útgáfu. Treystu henni aðeins ef þróunaraðilinn tilkynnti það</string>
@@ -383,6 +387,7 @@ Veldu hvaðan á að sækja APK-skrána"</string>
     <string name="expert_mode_options_customized">Sérsniðið</string>
     <string name="expert_mode_patch_required_by_installer">Krafist fyrir valið uppsetningarmarkmið</string>
     <string name="expert_mode_patch_unavailable_for_installer">Ekki í boði fyrir valið uppsetningarmarkmið</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Þarf að byggja APK fyrir %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Margar heimildir breytistillinga valdar</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Plástrar frá mismunandi uppsprettum eru ekki hannaðir til að vinna saman og gætu valdið árekstrum eða skemmt appið</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -399,6 +404,10 @@ Veldu hvaðan á að sækja APK-skrána"</string>
 
 Til að ná bestum árangri mælir þetta app með því að breyta &lt;b&gt;heilu APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Veldu annað APK</string>
+    <string name="home_foreign_abi_warning_title">APK fyrir annað tæki</string>
+    <string name="home_foreign_abi_warning_message">"Þessi APK inniheldur aðeins native kóða fyrir &lt;b&gt;%1$s&lt;/b&gt;, sem þetta tæki (&lt;b&gt;%2$s&lt;/b&gt;) getur ekki keyrt.
+
+Uppfæraða forritinu mun ekki hæga að uppsetja hér. Veldu frekar APK sem er byggður fyrir þetta tæki"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Tilraunakennt</string>
     <string name="home_dialog_unsupported_version_experimental_description">Þessi útgáfa hefur tilraunastuðning og gæti verið óstöðug eða ófullkomin</string>
     <string name="morphe_experimental_app_version_dialog_title">Viltu gera tilraunir? 🧪</string>
@@ -1082,23 +1091,23 @@ Valfrjálst er að slóðin innihaldi tilkynningartákn á einu af eftirfarandi 
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Sérsniðinn haus</string>
     <string name="settings_advanced_patch_options_custom_header_description">Breytir merki hauss</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Mappa með myndum til að nota sem sérsniðið hausmerki.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Möppu með myndum til að nota sem sérsniðna yfirbúrsstærð.
 
-Mappan verður að innihalda eina eða fleiri af eftirfarandi möppum, eftir DPI tækisins:
+Mappan verður að innihalda einar eða fleiri af eftirfarandi möppum, eftir DPI tækisins:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Hver mappa verður að innihalda allar eftirfarandi skrár:
+Hver möppu verður að innihalda allar eftirfarandi skrár:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Stærð myndanna verður að vera sem hér segir:
+Stærð myndanna verður að vera eftirfarandi:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Fela Shorts app-flýtileið</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Fjarlægir Shorts úr valmynd sem birtist við langa ýtingu á heimaskjá</string>
@@ -1126,6 +1135,9 @@ Stærð myndanna verður að vera sem hér segir:
     <string name="mount_version_mismatch_message">Upprunaleg útgáfa appsins (%2$s) passar ekki við breytta útgáfu appsins (%1$s). Settu upp samsvarandi upprunalega útgáfu og reyndu aftur</string>
     <string name="mount_stock_restore_failed_message">Android hafnaði vistaðri upprunalegri APK. Settu upp samsvarandi upprunalega útgáfu, prófaðu síðan Tengja aftur</string>
     <string name="mount_stock_mismatch_message">Uppsett forritið er ekki upprunalega útgáfan. Veldu upprunalega APK skrána eða settu upp upprunalega útgáfuna aftur og reyndu að festa Mount aftur</string>
+    <string name="mount_downgrade_title">Uppsetja eldri útgáfu?</string>
+    <string name="mount_downgrade_message">%1$s %2$s er uppsett. Með því að setja upp þetta plástur uppsetja eldri útgáfan %3$s yfir hana og halda gögnum forritsins</string>
+    <string name="mount_downgrade_notice">Gögnum sem nýri útgáfan vistaði gæti ekki opnast í eldri útgáfunni, og forritið gæti þá hrunið við ræsingu þar til gögnin eru hreinsuð</string>
     <string name="installer_status_shizuku_unsupported">Uppsett útgáfa Shizuku er ekki studd</string>
     <string name="installer_action_open_shizuku">Opna Shizuku</string>
     <string name="installer_hint_generic">Uppsetningin mistókst. Reyndu aftur eða skiptu yfir í annað uppsetningarforrit</string>
@@ -1378,6 +1390,8 @@ Nánari upplýsingar: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Sleppir niðurhalsleiðbeiningunum og opnar treyst hjálparforrit</string>
     <string name="settings_system_apk_download_helper_auto_batch">Hlaða APK-skrám niður sjálfkrafa í hróp</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Athugar hverja biðraðaforrit fyrir nýjasta útgáfuna sem váðir hennar styðja og hleður henni niður með fyrsta trausta hjálparforritinu ef hún vantar eða er úrelt</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Sæktu óstaðstaðfestar APK-skrár sjálfkrafa</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Sækir einnig APK-skrár sem Morphe getur ekki staðfest undirskrift á, svo breyttar skrár myndu ekki vera greindar</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Engar skrár hér</string>
     <string name="file_picker_read_error">Ekki er hægt að lesa þessa möppu</string>

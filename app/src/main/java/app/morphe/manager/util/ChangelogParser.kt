@@ -28,8 +28,9 @@ data class ChangelogEntry(
 /**
  * What a changelog may call one app, to narrow it to that app: [appNames] in a bullet's scope or
  * text, the distinctive segments of [packageName] in a scope, and [patchNames], the patches
- * applied to it, quoted in backticks in an unscoped bullet. [otherAppNames], the rest of the
- * apps the same bundle patches, keep their names from counting for this one.
+ * applied to it, quoted in backticks in an unscoped bullet or named by a scope of no other app.
+ * [otherAppNames], the rest of the apps the same bundle patches, keep their names from counting
+ * for this one.
  */
 data class ChangelogSubject(
     val appNames: Set<String>,
@@ -171,6 +172,9 @@ object ChangelogParser {
     /** Shorter app names, such as `X`, turn up in too many unrelated words to count as a mention. */
     private const val MIN_MENTIONED_NAME_LENGTH = 3
 
+    /** Separates the apps one scope is shared by, as in `YouTube / YouTube Music`. */
+    private val SCOPE_APPS_SEPARATOR_RE = Regex("[/&,]")
+
     /** Package name segments too common across apps to tell one apart in a scope. */
     private val GENERIC_PACKAGE_SEGMENTS = setOf(
         "com", "org", "net", "app", "apps", "android", "google", "mobile", "client", "free", "pro",
@@ -299,9 +303,11 @@ object ChangelogParser {
      *
      * Third-party changelogs rarely follow one convention, so a bullet is matched heuristically:
      * - a scoped one by its scope, which names one of the app names or one of its sub-scopes
-     *   (`YouTube - Hide ads`), or a distinctive package name segment (`brave` for
-     *   `com.brave.browser`). Only letters and digits are compared, so `google-photos` is
-     *   Google Photos. Its text is not read, as the scope already says whose change it is
+     *   (`YouTube - Hide ads`), alone or among other apps (`YouTube / YouTube Music`), or a
+     *   distinctive package name segment (`brave` for `com.brave.browser`). A scope of no app
+     *   of the bundle counts when it names an applied patch (`Shared - Hide ads`). Only letters
+     *   and digits are compared, so `google-photos` is Google Photos. Its text is not read, as
+     *   the scope already says whose change it is
      * - an unscoped one by its text, which names the app as a whole word outside a dotted
      *   identifier, or quotes one of its patches in backticks. Plain patch names are too often
      *   common words to count
@@ -374,12 +380,22 @@ object ChangelogParser {
             subject.appNames.any { other.length > it.length && other.contains(it, ignoreCase = true) }
         }
         private val quotedPatches = subject.patchNames.map { "`$it`" }
+        private val patches = subject.patchNames.mapTo(mutableSetOf()) { it.compact() }
 
-        /** True when the scope names the app, exactly or as one of its sub-scopes. */
+        /**
+         * True when the scope names the app, exactly, as one of its sub-scopes or among the apps
+         * it is shared by, or names one of its patches without naming another app.
+         */
         fun matchesScope(scope: String): Boolean {
-            val keys = setOf(scope.compact(), scope.substringBefore(" - ").compact())
-            // A segment can be the vendor's, as facebook is Messenger's, so another app's name wins
-            return names.any { it in keys } || keys.none { it in otherNames } && keys.any { it in segments }
+            val apps = scope.substringBefore(" - ")
+            val keys = (apps.split(SCOPE_APPS_SEPARATOR_RE) + apps + scope)
+                .mapTo(mutableSetOf()) { it.compact() }
+                .apply { remove("") }
+            if (names.any { it in keys }) return true
+            // A segment can be the vendor's, as facebook is Messenger's, and apps share patch
+            // names, as Hide ads, so another app's name wins over both
+            if (keys.any { it in otherNames }) return false
+            return keys.any { it in segments } || scope.substringAfter(" - ").compact() in patches
         }
 
         /** True when unscoped bullet text names the app or quotes one of its patches. */

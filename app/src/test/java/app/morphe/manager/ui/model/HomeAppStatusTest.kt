@@ -59,5 +59,22 @@ class HomeAppStatusTest {
         assertFalse(item.status.offersRebuild)
     }
 
+    @Test
+    fun `a running check is expected to find the patches in place`() {
+        val checking = patchedAppItem().copy(isInstallStatePending = true, hasUpdate = true)
+
+        assertEquals(HomeAppStatus.Pending, checking.status)
+        assertEquals(HomeAppStatus.NewerPatches, checking.expectedStatus)
+        assertEquals(HomeAppStatus.Uninstalled, patchedAppItem().copy(isDeleted = true).expectedStatus)
+    }
+
+    @Test
+    fun `an install being checked counts as a build by being on the device`() {
+        val checking = patchedAppItem().copy(isInstallStatePending = true)
+
+        assertTrue(checking.hasBuild)
+        assertFalse(checking.copy(isInstalledOnDevice = false).hasBuild)
+    }
+
     private fun behind() = AppVersionStatus("9.12.51", "9.13.50", isBehind = true)
 }

@@ -379,7 +379,7 @@ class PatcherViewModel(
                 val selected = appliedSelection[bundle.uid].orEmpty()
                 bundle.patches.filter { it.name !in selected }
             }
-            .filter { it.lockState(installerType, architecture) == PatchLockState.LOCKED_OFF }
+            .filter { it.lockState(installerType, architecture) is PatchLockState.LockedOff }
             .map { it.displayName }
             .distinct()
             .sorted()

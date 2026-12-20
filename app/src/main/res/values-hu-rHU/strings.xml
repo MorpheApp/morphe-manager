@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">Blokkolt</string>
     <string name="sources_management_metadata_unavailable">Metaadatok nem állnak rendelkezésre</string>
     <string name="sources_management_bundle_missing_badge">Nincs letöltve</string>
-    <string name="sources_management_metadata_unavailable_hint">A távoli metaadatfájl nem érhető el. A telepített csomaggal történő módosítás továbbra is működik, de az automatikus frissítés le van tiltva ehhez a forráshoz.</string>
+    <string name="sources_management_metadata_unavailable_hint">A legújabb kiadás nem ellenőrizhető volt. A telepített csomaggal való javítás továbbra is működik, a következő frissítési ellenőrzés pedig újra megpróbálja</string>
     <string name="sources_management_metadata_unavailable_hint_missing">A módosítócsomag letöltése nem sikerült. A forrás URL helytelen lehet, vagy a fájl nem létezik.</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">A módosítócsomag nem tölthető le. A forrás URL-címe helytelen lehet, vagy a fájl nem létezik. Koppints a megváltoztatáshoz</string>
     <string name="sources_management_outdated_manager_badge">Morphe frissítése</string>
@@ -224,6 +224,8 @@ Az újrapróbáláshoz frissítsd vagy importáld újra</string>
     <string name="sources_management_signed_by">Aláírás</string>
     <string name="sources_management_signing_key_changed_badge">A kulcs megváltozott</string>
     <string name="sources_management_signing_key_changed_hint">A legújabb kiadás nem azzal a kulccsal van aláírva, amelyet ez a forrás korábban használt, ezért nem lett telepítve. Koppints az áttekintéshez</string>
+    <string name="sources_management_release_incomplete_badge">Hibás kiadás</string>
+    <string name="sources_management_release_incomplete_hint">A legújabb kiadás nem tartalmaz olyan javításokat, amelyeket a Morphe be tudna tölteni, ezért nem lett telepítve. A szerzőjének egy javított verziót kell közzétennie</string>
     <string name="sources_management_source_enabled">Engedélyezett forrás</string>
     <string name="sources_management_source_disabled">Letiltott forrás</string>
     <string name="sources_management_source_updating">Forrás frissítése</string>
@@ -263,6 +265,8 @@ Az újrapróbáláshoz frissítsd vagy importáld újra</string>
     <string name="sources_local_network_denied">A helyi hálózaton található források nem frissíthetők a „Közeli készülékek” engedély nélkül</string>
     <string name="sources_signing_key_changed_named">A(z) \'%s\' nem frissült, mert a legújabb kiadása nem azzal a kulccsal van aláírva, amelyet korábban használt</string>
     <string name="sources_signing_key_changed_local">A fájlt nem azzal kulccsal írták alá, mint amit ez a forrás korábban használt. Ha megbízol benne töröld a forrást, majd add hozzá újra a fájlt</string>
+    <string name="sources_release_incomplete_named">A(z) \'%s\' nem frissült, mert a legújabb kiadása nem tartalmaz olyan javításokat, amelyeket a Morphe be tudna tölteni</string>
+    <string name="sources_release_incomplete_local">A fájl nem tartalmaz olyan javításokat, amelyeket a Morphe be tudna tölteni. Valószínűleg Android-támogatás nélkül épült</string>
     <string name="sources_signing_key_trust_title">Bízol az új kulcsban?</string>
     <string name="sources_signing_key_trust_message">A legújabb kiadás egy másik kulccsal van aláírva. A fejlesztő lecserélte a kulcsát vagy valaki más publikálta ezt a kiadást. Csak akkor bízz meg benne, ha a fejlesztő bejelentette az új kulcsot</string>
     <string name="sources_signing_key_trust_message_unsigned">A legújabb kiadás nincs aláírva. A fejlesztő abbahagyta a kiadások aláírását vagy valaki más publikálta ezt a kiadást. Csak akkor bízz meg benne, ha a fejlesztő bejelentette ezt</string>
@@ -384,6 +388,7 @@ Válaszd ki, honnan szerezd be az APK-t"</string>
     <string name="expert_mode_options_customized">Testreszabott</string>
     <string name="expert_mode_patch_required_by_installer">Szükséges a kiválasztott telepítési célhoz.</string>
     <string name="expert_mode_patch_unavailable_for_installer">Nem érhető el a kiválasztott telepítési célhoz.</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">Szükség van egy %s architektúrára épített APK-ra</string>
     <string name="expert_mode_multiple_sources_warning_title">Több patchforrás van kiválasztva</string>
     <string name="expert_mode_multiple_sources_warning_conflict">A különböző forrásokból származó javítások nem működnek együtt, és ütközhetnek, vagy meghibásíthatják az alkalmazást</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -401,6 +406,10 @@ Válaszd ki, honnan szerezd be az APK-t"</string>
 
 A legjobb eredmény érdekében az alkalmazás javasolja a &lt;b&gt;teljes APK&lt;/b&gt; javítását"</string>
     <string name="home_split_apk_warning_pick_another">Válassz egy másik APK-t</string>
+    <string name="home_foreign_abi_warning_title">APK egy másik eszközhöz</string>
+    <string name="home_foreign_abi_warning_message">"Ez az APK csak natív kódot tartalmaz a(z) &lt;b&gt;%1$s&lt;/b&gt; architektúrához, amelyet ez az eszköz (&lt;b&gt;%2$s&lt;/b&gt;) nem tud futtatni.
+
+A módosított alkalmazás nem telepíthető ide. Válasszon helyette egy ehhez az eszközhöz épített APK-t"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Kísérleti</string>
     <string name="home_dialog_unsupported_version_experimental_description">Ez a verzió kísérleti támogatással rendelkezik, így instabil vagy hiányos lehet.</string>
     <string name="morphe_experimental_app_version_dialog_title">Kísérletezni szeretnél? 🧪</string>
@@ -1084,23 +1093,23 @@ Opcionálisan, a mappa tartalmazhat egy értesítési ikont az alábbi formátum
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Egyedi fejléclogó</string>
     <string name="settings_advanced_patch_options_custom_header_description">Fejléclogó megváltoztatása</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Mappa, mely tartalmazza az egyedi fejléclogó használata céljából szükséges képeket.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Képekkel telt mappa, amelyeket egy egyedi fejléc logóként használhatunk.
 
-A mappa tartalmazhat egy vagy több könyvtárat a DPI alapján:
+A mappának a készülék DPI-értéktől függően az alábbi mappák egy vagy többét kell tartalmaznia:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Minden mappának tartalmaznia kell az alábbi fájlokat:
+Minden mappának az alábbi fájlok összesét kell tartalmaznia:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-A képek méreteinek a következőknek kell lennie:
+A képek méretei a következőknek kell lenniük:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Shorts gyorselérési menü elrejtése</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Shorts eltávolítása a kezdőképernyő hosszan nyomási menüjéből</string>
@@ -1128,6 +1137,9 @@ A képek méreteinek a következőknek kell lennie:
     <string name="mount_version_mismatch_message">A telepített alapverzió (%2$s) nem egyezik a módosított alkalmazás verziójával (%1$s). Csatold a megfelelő alapverziót, majd próbáld újra</string>
     <string name="mount_stock_restore_failed_message">Az Android elutasította a mentett eredeti APK-t. Telepítsd a megfelelő gyári verziót, majd próbáld meg újra a csatolást.</string>
     <string name="mount_stock_mismatch_message">A telepített alkalmazás nem az eredeti. Válassza ki az eredeti APK-t, vagy telepítse újra a gyári verziót, majd próbálja meg újra a csatolást</string>
+    <string name="mount_downgrade_title">Régebbi verzió telepítése?</string>
+    <string name="mount_downgrade_message">A %1$s %2$s telepítve van. A patch alkalmazása a régebbi %3$s verziót telepíti rá, az alkalmazás adatainak megőrzésével</string>
+    <string name="mount_downgrade_notice">A újabb verzió által mentett adatokt nem lehet megnyitni a régebbi verzióban, és az alkalmazás összeomlhat az indításkor, amíg az adatokat töröljük</string>
     <string name="installer_status_shizuku_unsupported">A telepített Shizuku verzió nem támogatott</string>
     <string name="installer_action_open_shizuku">Shizuku megnyitása</string>
     <string name="installer_hint_generic">A telepítés sikertelen volt. Próbáld újra, vagy válts egy másik telepítőre</string>
@@ -1380,6 +1392,8 @@ Részletek: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Átlépi a letöltési útmutatót, és megnyitja a megbízható segítőt</string>
     <string name="settings_system_apk_download_helper_auto_batch">APK-k automatikus letöltése csomagban</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">Ellenőrzi a sorban álló összes alkalmazást a foltok által támogatott legújabb verzió tekintetében, és letölti az első megbízható segéddelűvel, ha az hiányzik vagy elavult</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Ellenőrizetlen APK-k automatikus letöltése</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Az olyan APK-kat is letölti, amelyek aláírását a Morphe nem tud ellenőrizni, így a módosított fájlok nem lesznek észrevehetők</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Nincs itt fájl</string>
     <string name="file_picker_read_error">Nem lehet beolvasni ezt a könyvtárat</string>

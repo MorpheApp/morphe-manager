@@ -5,6 +5,7 @@
 
 package app.morphe.manager.domain.batch
 
+import android.content.pm.PackageInfo
 import android.os.Parcelable
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.data.room.apps.installed.trackingKey
@@ -134,11 +135,14 @@ enum class BatchItemState {
  *
  * @param kept whether a copy outlives the run in the patched APK list, rather than only the
  * workspace file the next run drops.
+ * @param packageInfo The APK as the run built it, which shows the name and icon a patch gave it.
+ *   Null where the APK could not be read.
  */
 data class PatchedBuild(
     val file: File,
     val exportData: ApkExportData,
-    val kept: Boolean
+    val kept: Boolean,
+    val packageInfo: PackageInfo?
 ) {
     val exportFileName get() = ExportNameFormatter.format(exportData)
 }
@@ -236,6 +240,9 @@ data class BatchPatchItem(
 ) {
     val id get() = target.id
     val packageName get() = target.packageName
+
+    /** The name the app goes by: the one a patch gave the build once there is one, else [appName]. */
+    val shownName get() = patchedBuild?.exportData?.appName ?: appName
 
     /** Where this item's patches and options are saved, which for a clone is its own package. */
     val configurationKey get() = target.id

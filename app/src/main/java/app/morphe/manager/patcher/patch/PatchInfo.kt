@@ -138,12 +138,16 @@ data class PatchInfo(
         apkArchitecture: ApkArchitecture,
         enforceRequired: Boolean = true
     ): PatchLockState {
-        val resolver = availabilityResolver ?: return PatchLockState.NONE
+        val resolver = availabilityResolver ?: return PatchLockState.None
         return when (resolver.resolve(installerType, apkArchitecture)) {
-            PatchAvailability.REQUIRED    -> if (enforceRequired) PatchLockState.LOCKED_ON else PatchLockState.NONE
-            PatchAvailability.UNAVAILABLE -> PatchLockState.LOCKED_OFF
+            PatchAvailability.REQUIRED    -> if (enforceRequired) PatchLockState.LockedOn else PatchLockState.None
+            PatchAvailability.UNAVAILABLE -> PatchLockState.LockedOff(
+                ApkArchitecture.entries
+                    .filter { it != apkArchitecture && resolver.resolve(installerType, it) != PatchAvailability.UNAVAILABLE }
+                    .mapNotNull { it.abiName }
+            )
             PatchAvailability.ENABLED,
-            PatchAvailability.DISABLED    -> PatchLockState.NONE
+            PatchAvailability.DISABLED    -> PatchLockState.None
         }
     }
 

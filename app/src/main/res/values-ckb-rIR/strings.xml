@@ -213,7 +213,7 @@
     <string name="sources_management_source_blocked_badge">بلۆکراو</string>
     <string name="sources_management_metadata_unavailable">مێتاداتا N/A</string>
     <string name="sources_management_bundle_missing_badge">داگرای نەبووە</string>
-    <string name="sources_management_metadata_unavailable_hint">فایلی مێتاداتای دوور بەردەست نیە. پینەکردن لەگەڵ گورزەی دامەزراو هێشتا کاردەکات، بەڵام نوێکردنەوەی خۆکار بۆ ئەم سەرچاوەیە ناچالاک کراوە</string>
+    <string name="sources_management_metadata_unavailable_hint">ناوتۆکی نوێترین وەشان نەگاترا. چاککردنەوە بەو کۆمەڵە دامەزراوەیانەی کە جێگیرکراون هێشتا کار دەکات، و لە پشکنینی داهاتووی نوێکردنەوە دووبارە هەوڵ دەدرێت</string>
     <string name="sources_management_metadata_unavailable_hint_missing">نەتوانرا گورزەی پینەکردن دابەزێنرێت. سەرچاوەی بەستەر لەوانەیە هەڵە بێت یان فایلەکە بوونی نەبێت</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">نەتوانرا گورزەی پینەکردن دابەزێنرێت. سەرچاوەی بەستەر لەوانەیە هەڵە بێت یان فایلەکە بوونی نەبێت. کلیک بکە بۆ گۆڕینی</string>
     <string name="sources_management_outdated_manager_badge">نوێکردنەوەی Morphe</string>
@@ -223,6 +223,8 @@
     <string name="sources_management_signed_by">واژۆکراوە لەلایەن</string>
     <string name="sources_management_signing_key_changed_badge">کلیل گۆڕاوە</string>
     <string name="sources_management_signing_key_changed_hint">دەرچوونی نوێترین بەو کلیلەی کە ئەم سەرچاوەیە پێشتر بەکارهێنابووە واژۆ نەکراوە، بۆیە دامەزراندنی نەکرا. بۆ پێداچوونەوەی کلیک بکە</string>
+    <string name="sources_management_release_incomplete_badge">وەشانی تێکشاو</string>
+    <string name="sources_management_release_incomplete_hint">نوێترین وەشان هیچ چاککردنەوەیەکی تێدا نییە کە Morphe بتوانێت لایبەرێت، بۆیە جێگیر نەکرا. پێویستە نووسەرەکەی وەشانێکی چاککراو بڵاو بکاتەوە</string>
     <string name="sources_management_source_enabled">سەرچاوە چالاککرا</string>
     <string name="sources_management_source_disabled">سەرچاوە ناچالاککرا</string>
     <string name="sources_management_source_updating">نوێکردنەوەی سەرچاوە</string>
@@ -262,6 +264,8 @@
     <string name="sources_local_network_denied">سەرچاوەکانی تۆڕی ناوخۆییت ناتوانرێت نوێ بکرێنەوە بەبێ مۆڵەتی ئامێرەکانی نزیک</string>
     <string name="sources_signing_key_changed_named">\'%s\' نوێ نەکراوەوە چونکە دەرچوونی نوێترینی بەو کلیلە واژۆ نەکراوە کە پێشتر بەکارهێنابووە</string>
     <string name="sources_signing_key_changed_local">فایلەکە بەو کلیلە واژۆ نەکراوە کە ئەم سەرچاوەیە پێشتر بەکارهێنابووە. بۆ متمانەپێکردنی، سەرچاوەکە بسڕەوە و دووبارە فایلەکە زیاد بکە</string>
+    <string name="sources_release_incomplete_named">\'%s\' نوێ نەکراوە چونکە نوێترین وەشانەکەی هیچ چاککردنەوەیەکی تێدا نییە کە Morphe بتوانێت لایبەرێت</string>
+    <string name="sources_release_incomplete_local">فایلەکە هیچ چاککردنەوەیەکی تێدا نییە کە Morphe بتوانێت لایبەرێت. ئەگەری زۆرە بێ پشتیوانیکردنی Android دروست کرابێت</string>
     <string name="sources_signing_key_trust_title">متمانە بە کلیلی نوێیەکە بکەین؟</string>
     <string name="sources_signing_key_trust_message">دوایین وەشان بە کلیلێکی جیاواز واژۆکراوە. یان گەشەپێدەر کلیلەکەی گۆڕیوە، یان کەسێکی تر ئەم وەشانەی بڵاو کردووەتەوە. تەنها متمانەی پێ بکە ئەگەر گەشەپێدەر کلیلێکی نوێی ڕاگەیاندبێت</string>
     <string name="sources_signing_key_trust_message_unsigned">دەرچوونی نوێترین واژۆ نەکراوە. یان گەشەپێدەر واژۆکردنی دەرچوونەکانی ڕاگرتین، یان کەسێکی تر ئەم دەرچوونەی بڵاوکردووەتەوە. تەنها ئەگەر گەشەپێدەر ڕایگەیاند، متمانەی پێ بکە</string>
@@ -384,6 +388,7 @@
     <string name="expert_mode_options_customized">تایبەتکراو</string>
     <string name="expert_mode_patch_required_by_installer">پێویستە بۆ ئامانجی دامەزراندنی هەڵبژێردراو</string>
     <string name="expert_mode_patch_unavailable_for_installer">بەردەست نییە بۆ ئامانجی دامەزراندنی هەڵبژێردراو</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">پێویستی بە APKـێکە کە بۆ %s دروستکراوە</string>
     <string name="expert_mode_multiple_sources_warning_title">سەرچاوە هەمەجۆرەکانی پینە دەسنیشان کراوە</string>
     <string name="expert_mode_multiple_sources_warning_conflict">پاتچەکانی سەرچاوەی جیاواز بۆ ئەوە دروست نەکراون کە پێکەوە کار بکەن و ڕەنگە ببێتە هۆی تێکهەڵاوێ یان تێکدانی ئەپەکە</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -401,6 +406,10 @@
 
  بۆ باشترین ئەنجام، ئەم ئەپە پێشنیاری پینەکردنی &lt;b&gt;full APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">هەڵبژاردنی APKێکی تر</string>
+    <string name="home_foreign_abi_warning_title">APK بۆ ئامێرێکی تر</string>
+    <string name="home_foreign_abi_warning_message">"ئەم APKـە تەنها کۆدی ناتڤ بۆ &lt;b&gt;%1$s&lt;/b&gt; هەیە، کە ئەم ئامێرە (&lt;b&gt;%2$s&lt;/b&gt;) ناتوانێت ڕەوی بکات.
+
+ئەپڵیکەیشنی پاتچکراو لێرەدا نาสەندرێت. لە جیاتی ئەوە، APK'ێک هەڵبژێرە کە بۆ ئەم ئامێرە دروستکراوە"</string>
     <string name="home_dialog_unsupported_version_experimental_label">تاقیکاری</string>
     <string name="home_dialog_unsupported_version_experimental_description">ئەم وەشانە پشتیوانی ئەزموونی هەیە و لەوانەیە ناجێگیر یان ناتەواو بێت</string>
     <string name="morphe_experimental_app_version_dialog_title">دەتەوێت تاقی بکەیتەوە؟ 🧪</string>
@@ -1084,15 +1093,15 @@ morphe_adaptive_monochrome_custom.xml
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">لۆگۆی سەری تایبەت</string>
     <string name="settings_advanced_patch_options_custom_header_description">لۆگۆی سەری دەگۆڕێت</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"فۆڵدەرێک لە وێنەکان کە وەک لۆگۆی سەری تایبەت بەکاردێت.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"فۆڵدەرێک لە وێنه‌ها بۆ بەکارهێنان وەک لۆگۆی سەری تایبەت.
 
-فۆڵدەرەکە دەبێت یەکێک یان زیاتر لەم فۆڵدەرانەی خوارەوەی تێبێت، بەپێی DPIی ئامێرەکە:
+فۆڵدەرەکە دەبێت یەکێک یان زیاتر لەم فۆڵدەرانەی خوارەوەی تێدا بێت، بەپێی DPIی ئامێرەکە:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-هەر یەکێک لە فۆڵدەرەکان دەبێت هەموو ئەم فایلانەی خوارەوەی تێبێت:
+هەر یەکێک لە فۆڵدەرەکان دەبێت هەموو ئەم فایلانەی خوارەوەی تێدا بێت:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
@@ -1100,7 +1109,7 @@ morphe_header_custom_dark.png
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
-- drawable-xxxhdpi: 512x192 px"</string>
+- drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">شاردرەوەی کورتکراوەی ئەپی Shorts</string>
     <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">Shorts لە مینیۆی پەستکردنی درێژی لانچەر لادەبات</string>
@@ -1128,6 +1137,9 @@ morphe_header_custom_dark.png
     <string name="mount_version_mismatch_message">وەشانى ئەپی ڕەسەن (%2$s) لەگەڵ وەشانى ئەپی دەستکاریکراو (%1$s) ناگونجێت. وەشانی ڕەسەنی گونجاو mount بکە، پاشان دووبارە هەوڵ بدەرەوە</string>
     <string name="mount_stock_restore_failed_message">ئەندرۆید APK-ی ڕەسەنی پاشەکەوتکراوی ڕەتکردەوە. وەشانی ڕەسەنی گونجاو دامەزرێنە، پاشان دووبارە هەوڵی بەستن بدەرەوە</string>
     <string name="mount_stock_mismatch_message">ئەپڵیکەیشنی دامەزراوەوە ئەسڵى نییە. APK ئەسڵى هەڵبژێرە یان وەشانە ستۆکەکە دووبارە دامەزراوە، پاشان دووبارە هەوڵی Mount بدەرەوە</string>
+    <string name="mount_downgrade_title">وەشانێکی کۆنترا دامەزێنم؟</string>
+    <string name="mount_downgrade_message">%1$s %2$s دامەزراندراوە. بەکارهێنانی ئەم پاتچە وەشانە کۆنتر %3$s لەسەری دامەزناند و داتای ئەپەکە دەپارێزێت</string>
+    <string name="mount_downgrade_notice">ئەو داتایانەی لەلایەن وەشانە نوێیەکەوە پاشکەوت کراون، ڕەنگە لە وەشانە کۆنترەکەدا نەکرێنەوە، و ئەپەکە لە کاتی دەستپێکردندا ڕەنگە تێکبچێت تا ئەو کاتەی داتاکانی پاک بکرێنەوە</string>
     <string name="installer_status_shizuku_unsupported">وەشانی دامەزراندنی Shizuku پشتگیری ناکرێت</string>
     <string name="installer_action_open_shizuku">کردنەوەی Shizuku</string>
     <string name="installer_hint_generic">دامەزراندنەکە سەرکەوتوو نەبوو. دووبارە هەوڵ بدەرەوە یان بگۆڕە بۆ دامەزراندنێکی تر</string>
@@ -1380,6 +1392,8 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly_description">ڕێنماییەکانی داگرتن دەپەڕاندێت و یارمەتیدەری جێی متمانە دەکاتەوە</string>
     <string name="settings_system_apk_download_helper_auto_batch">داگرتنی APK-کان بە شێوەی خۆکار و بە کۆمەڵ</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">پشکنینی هەموو ئەپڵیکەیشنە ڕیزکراوەکان دەکات بۆ نوێترین وەشان کە پاتچەکانی پشتگیری دەکات و دایبەزێنێت بە یەکەم یاریدەدەری جێگەی متمانە کاتێک نەبووبێت یان کۆن بووبێت</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">داگراند کردنی ئۆتۆماتیکی APK-ـەکانی سەلمێنراو نەبوونی</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">هەروەها ئەو APK-انەش دابەزێنێت کە Morphe ناتوانێت واژۆیەکانیان بپشکنێت، بۆیە فایلێکی دەستکاری کراو نابێت دەستنیشان بکرێت</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">هیچ فایلێک لێرە نییە</string>
     <string name="file_picker_read_error">ناتوانرێت ئەم فۆڵدەرە بخوێندرێت</string>

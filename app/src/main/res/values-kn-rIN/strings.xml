@@ -14,9 +14,14 @@
     <string name="form_factor_mobile">ಫೋನ್</string>
     <string name="form_factor_automotive">ಆಟೋಮೋಟಿವ್</string>
     <string name="home_no_patches_available">ಯಾವುದೇ ಪ್ಯಾಚ್‌ಗಳು ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="home_no_patches_for_build">ಈ ಅನ್ವಯದ %s ನಿರ್ಮಾಣಕ್ಕೆ ಯಾವುದೇ ತಿದ್ದುಪಡಿಗಳಿಲ್ಲ</string>
+    <string name="home_no_patches_for_phone_build">ಈ ಅನ್ವಯದ ದೂರವಾಣಿ ನಿರ್ಮಾಣಕ್ಕೆ ಯಾವುದೇ ತಿದ್ದುಪಡಿಗಳಿಲ್ಲ</string>
     <string name="home_app_hide_title">ಈ ಅಪ್ಲಿಕೇಶನ್ ಮರೆಮಾಡಬೇಕೇ?</string>
     <string name="home_more_apps_title">ಹೆಚ್ಚಿನ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು</string>
+    <string name="home_more_apps_hide_title">ಈ ಫಲಕವನ್ನು ಮರೆಮಾಡುವುದೇ?</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Appearance > Home screen", built from the names on those screens. -->
+    <string name="home_more_apps_hide_message">ನೀವು ಇದನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ %1$s ನಲ್ಲಿ ಮರಳಿ ತರಬಹುದು</string>
+    <string name="home_app_hide_message">ಈ ಅನ್ವಯವನ್ನು ಮುಖಪರದೆಯಿಂದ ಮರೆಮಾಡಲಾಗುತ್ತದೆ. ನೀವು ನಂತರ ಪಟ್ಟಿಯ ಕೆಳಭಾಗದಲ್ಲಿರುವ ಗುಂಡಿಯನ್ನು ಬಳಸಿ, ಮರೆಮಾಡಿದ ಅನ್ವಯಗಳಿಂದ ಇದನ್ನು ಮರುಸ್ಥಾಪಿಸಬಹುದು</string>
     <!-- Shown under the app a link was opened for -->
     <!-- Shown when the link was opened for the universal patches of a source, which no app is added with -->
     <!-- Asked when the link names an app of a source that is already added -->

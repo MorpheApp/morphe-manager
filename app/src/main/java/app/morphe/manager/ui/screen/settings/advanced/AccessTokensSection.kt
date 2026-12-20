@@ -5,7 +5,6 @@
 
 package app.morphe.manager.ui.screen.settings.advanced
 
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -205,21 +204,13 @@ private fun TokenCheckFooter(hostName: String, check: TokenCheck?, checking: Boo
         else -> null
     }
 
-    FoldingVisibility(visible = footer != null) {
-        AnimatedContent(
-            targetState = rememberLatest(footer),
-            transitionSpec = Animations.fadeCrossfade(),
-            label = "tokenCheck"
-        ) { shown ->
-            if (shown != null) {
-                SettingsFooter(
-                    text = shown.text,
-                    modifier = Modifier.padding(top = Defaults.SpaceSmall),
-                    tone = shown.tone,
-                    icon = shown.icon
-                )
-            }
-        }
+    FoldingCrossfade(value = footer) { shown ->
+        SettingsFooter(
+            text = shown.text,
+            modifier = Modifier.padding(top = Defaults.SpaceSmall),
+            tone = shown.tone,
+            icon = shown.icon
+        )
     }
 }
 
