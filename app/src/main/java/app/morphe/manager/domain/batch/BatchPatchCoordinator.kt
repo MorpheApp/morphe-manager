@@ -826,7 +826,7 @@ class BatchPatchCoordinator(
             patchSelection = item.selection
         )
 
-        PatchedBuild(retained ?: outputFile, exportData, kept = retained != null)
+        PatchedBuild(retained ?: outputFile, exportData, kept = retained != null, packageInfo = patchedInfo)
     }
 
     /**

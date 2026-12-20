@@ -885,7 +885,7 @@ class BatchPatcherViewModel(
             val file = item.patchedBuild?.file ?: return@mapNotNull null
             item.id to InstallQueueRequest(
                 file = file,
-                appName = item.appName,
+                appName = item.shownName,
                 originalPackageName = item.packageName,
                 builtForMount = item.useMount,
                 onPersistApp = { packageName, installType ->
