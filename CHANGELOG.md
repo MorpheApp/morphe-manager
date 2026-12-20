@@ -1,3 +1,17 @@
+## [2.12.0-dev.7](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0-dev.6...v2.12.0-dev.7) (2026-12-20)
+
+### Features
+
+* Show a pure black splash when Pure black is on ([0eff4f2](https://github.com/MorpheApp/morphe-manager/commit/0eff4f29990e83d5c60e8eade89ea4629c365561))
+* Show the patched app's own name and icon in the batch summary ([fd2b8ed](https://github.com/MorpheApp/morphe-manager/commit/fd2b8ed5e60b1268fb4a0064e9f5aa98a59a0a03))
+* Show the splash in the theme picked in the app ([cc3847a](https://github.com/MorpheApp/morphe-manager/commit/cc3847a65103104967649c9950b3a3f251ee6dbe))
+
+### Bug Fixes
+
+* Create YouTube Music headers in the size the patch takes ([c62a4c0](https://github.com/MorpheApp/morphe-manager/commit/c62a4c019432caade189b24b2eddf65eb925ed8b))
+* Gate external batch requests that name no apps ([bc524f2](https://github.com/MorpheApp/morphe-manager/commit/bc524f232769f15b76c673f9c079eea757260dd0))
+* Keep root module metadata intact across crashes during boot ([4a2285d](https://github.com/MorpheApp/morphe-manager/commit/4a2285d8bc6a581f4896a98e4696c0ca2d8134cd))
+
 ## [2.12.0-dev.6](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0-dev.5...v2.12.0-dev.6) (2026-12-18)
 
 ### Features
