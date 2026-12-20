@@ -451,6 +451,7 @@ val licensesByUrl = mapOf(
     "https://github.com/composablehorizons/composeicons/blob/main/LICENSE" to "MIT",
     "https://github.com/RikkaApps/Shizuku-API/blob/master/LICENSE" to "MIT",
     "https://opensource.org/license/mit" to "MIT",
+    "https://tukaani.org/xz/xz-java-0bsd.txt" to "0BSD",
 )
 
 // A dependency under any other license fails the build, as the app could not be shipped with it

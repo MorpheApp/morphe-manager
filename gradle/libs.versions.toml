@@ -1,5 +1,5 @@
 [versions]
-activity = "1.13.0"
+activity = "1.13.1"
 android-gradle-plugin = "9.5.3"
 app-icon-loader-coil = "1.5.0"
 # Keep in step with morphe-patcher: Gradle ships only one of the two, picked by comparing hashes as versions
@@ -10,9 +10,9 @@ compose-bom = "2026.12.00"
 composables-icons = "2.2.1"
 dev-tools-gradle-plugin = "2.3.12"
 documentfile = "1.1.0"
-firebase-bom = "35.2.0"
+firebase-bom = "35.3.0"
 google-services = "4.6.0"
-haze = "2.2.0"
+haze = "2.3.0"
 hidden-api-stub = "4.4.0"
 hiddenapibypass = "6.2"
 koin = "4.2.2"
@@ -20,8 +20,8 @@ koin = "4.2.2"
 # and 7.10 knows 2.4 at most
 kotlin = "2.4.21"
 kotlinx-coroutines = "1.11.0"
-ktor = "3.6.2"
-ktx = "1.19.1"
+ktor = "3.6.3"
+ktx = "1.20.0"
 libsu = "6.0.0"
 licensee = "1.14.1"
 morphe-patcher = "2.9.1-dev.13"
@@ -37,7 +37,7 @@ shizuku = "13.1.5"
 splash-screen = "1.2.0"
 viewmodel-lifecycle = "2.11.1"
 work-runtime = "2.12.0"
-xz = "1.12"
+xz = "1.13"
 
 [libraries]
 # AndroidX Core
