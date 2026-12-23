@@ -12,7 +12,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.morphe.manager.R
 import app.morphe.manager.domain.apk.AppDataResolver
-import app.morphe.manager.domain.manager.loadCopySelectionCandidates
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchOptionsRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
@@ -20,6 +19,7 @@ import app.morphe.manager.domain.repository.SelectionSetRepository
 import app.morphe.manager.domain.repository.SelectionSetSummary
 import app.morphe.manager.domain.repository.SelectionSnapshot
 import app.morphe.manager.domain.selection.CopySelectionCandidate
+import app.morphe.manager.domain.selection.loadCopySelectionCandidates
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
