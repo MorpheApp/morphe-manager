@@ -7,6 +7,7 @@ package app.morphe.manager.ui.screen.shared
 
 import android.content.Context
 import android.os.Build
+import android.util.Log
 import android.view.accessibility.AccessibilityManager
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
@@ -31,8 +32,11 @@ import androidx.compose.ui.unit.dp
 import app.morphe.manager.ManagerApplication
 import app.morphe.manager.R
 import app.morphe.manager.util.AppCoroutineScope
+import app.morphe.manager.util.LOG_TAG
+import app.morphe.manager.util.simpleMessage
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.Close
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
@@ -300,3 +304,23 @@ private const val MessageFadeDuration = 200
 
 /** The height Material gives a snackbar, kept by the pill drawn in its place. */
 private val MessageMinHeight = 48.dp
+
+/**
+ * Runs [block], and should it fail, logs the error and tells the user, so a failed action never
+ * crashes the app.
+ *
+ * @param failure The message to show if [block] throws, given the error's message.
+ * @param logMsg The log message.
+ */
+inline fun UserMessages.reportingFailure(@StringRes failure: Int, logMsg: String, block: () -> Unit) {
+    try {
+        block()
+    } catch (error: Exception) {
+        // Cancellation is how a screen that goes away stops its own work, so reporting it would
+        // put an error in front of the user for something they did on purpose
+        if (error is CancellationException) throw error
+
+        show(failure, error.simpleMessage())
+        Log.e(LOG_TAG, logMsg, error)
+    }
+}

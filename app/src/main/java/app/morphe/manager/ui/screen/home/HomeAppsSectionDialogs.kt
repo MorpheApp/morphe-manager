@@ -13,7 +13,7 @@ import app.morphe.manager.R
 import app.morphe.manager.ui.screen.shared.CommunityPatchesNoticeDialog
 import app.morphe.manager.ui.screen.shared.ConfirmDialog
 import app.morphe.manager.ui.screen.shared.DialogHost
-import app.morphe.manager.util.htmlAnnotatedString
+import app.morphe.manager.ui.screen.shared.htmlAnnotatedString
 
 /**
  * Dialogs the apps section can raise. Split out so the section itself reads as list and bar

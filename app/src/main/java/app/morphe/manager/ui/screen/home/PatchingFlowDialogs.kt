@@ -51,7 +51,6 @@ import app.morphe.manager.util.AppCardColorDefaults
 import app.morphe.manager.util.androidVersionName
 import app.morphe.manager.util.copyableVersion
 import app.morphe.manager.util.getRelativeTimeString
-import app.morphe.manager.util.htmlAnnotatedString
 import app.morphe.manager.util.shortFingerprint
 import app.morphe.manager.util.withVersionPrefix
 import app.morphe.patcher.patch.AppTarget
