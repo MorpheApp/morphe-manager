@@ -23,7 +23,6 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import app.morphe.manager.util.isRtl
 
 /** How far into a row its edge fades, enough to read as more to come without hiding a label. */
 val EdgeFadeWidth = 24.dp

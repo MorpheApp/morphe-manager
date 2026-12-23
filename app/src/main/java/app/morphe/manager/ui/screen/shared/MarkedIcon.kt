@@ -26,10 +26,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import app.morphe.manager.util.contrastingContent
-import app.morphe.manager.util.endEdgeX
-import app.morphe.manager.util.isRtl
-import app.morphe.manager.util.startEdgeX
+import app.morphe.manager.ui.theme.contrastingContent
 
 /** The most a mark hangs past the corner of its icon, room a caller may need to leave for it. */
 val IconMarkOverhang = 6.dp

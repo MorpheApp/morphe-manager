@@ -9,10 +9,6 @@ import androidx.compose.ui.graphics.Color
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.AppCardColorMode
 import app.morphe.manager.patcher.patch.BundleAppMetadata
-import app.morphe.manager.util.darken
-import app.morphe.manager.util.lighten
-import app.morphe.manager.util.requiresLightContent
-import app.morphe.manager.util.toColorOrNull
 
 enum class AppCardColorStop(val titleResId: Int) {
     START(R.string.settings_appearance_app_card_colors_start),

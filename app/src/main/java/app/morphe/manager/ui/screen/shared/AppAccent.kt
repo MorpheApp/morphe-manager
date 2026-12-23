@@ -25,11 +25,11 @@ import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.isDefault
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.patcher.patch.BundleAppMetadata
 import app.morphe.manager.ui.theme.ThemeTraitsDefaults
-import app.morphe.manager.util.compositeOpaqueOver
-import app.morphe.manager.util.contrastingContent
-import app.morphe.manager.util.isDarkBackground
-import app.morphe.manager.util.isExtremeAccent
-import app.morphe.manager.util.raisedOn
+import app.morphe.manager.ui.theme.compositeOpaqueOver
+import app.morphe.manager.ui.theme.contrastingContent
+import app.morphe.manager.ui.theme.isDarkBackground
+import app.morphe.manager.ui.theme.isExtremeAccent
+import app.morphe.manager.ui.theme.raisedOn
 import org.koin.compose.koinInject
 
 /**

@@ -45,7 +45,7 @@ import app.morphe.manager.ui.screen.shared.TitleAction
 import app.morphe.manager.ui.screen.shared.TitleActionStyle
 import app.morphe.manager.ui.screen.shared.WordmarkDecoration
 import app.morphe.manager.ui.screen.shared.rememberLatest
-import app.morphe.manager.util.contrastingContent
+import app.morphe.manager.ui.theme.contrastingContent
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 

@@ -6,18 +6,9 @@
 package app.morphe.manager.util
 
 import android.graphics.BitmapFactory
-import coil.ImageLoader
-import coil.decode.DataSource
-import coil.decode.ImageSource
-import coil.fetch.FetchResult
-import coil.fetch.Fetcher
-import coil.fetch.SourceResult
-import coil.key.Keyer
 import coil.request.Options
 import okhttp3.OkHttpClient
-import okio.Buffer
 import java.io.File
-import java.io.IOException
 
 /** What the icon service takes as a package name, so nothing else becomes a request or a file name. */
 private val PACKAGE_NAME = Regex("""[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+""")
@@ -57,37 +48,4 @@ object PlayStoreIcons {
         BitmapFactory.decodeByteArray(this, 0, size, bounds)
         return bounds.outWidth > 0 && bounds.outHeight > 0
     }
-}
-
-/** Coil data for the Play Store icon of [packageName], loaded through [PlayStoreIcons]. */
-data class PlayStoreIconData(val packageName: String)
-
-/** Fails a Coil load, as fetchers do, for an app with no Play Store icon to show right now. */
-class PlayStoreIconUnavailableException(packageName: String) :
-    IOException("No Play Store icon for $packageName")
-
-/** Loads [PlayStoreIconData] through [PlayStoreIcons], whose disk cache stands in for Coil's own. */
-class PlayStoreIconFetcher(
-    private val data: PlayStoreIconData,
-    private val options: Options
-) : Fetcher {
-    override suspend fun fetch(): FetchResult {
-        val bytes = PlayStoreIcons.load(data.packageName)
-            ?: throw PlayStoreIconUnavailableException(data.packageName)
-        return SourceResult(
-            source = ImageSource(Buffer().write(bytes), options.context),
-            mimeType = null,
-            dataSource = DataSource.DISK
-        )
-    }
-
-    class Factory : Fetcher.Factory<PlayStoreIconData> {
-        override fun create(data: PlayStoreIconData, options: Options, imageLoader: ImageLoader): Fetcher =
-            PlayStoreIconFetcher(data, options)
-    }
-}
-
-/** Keys [PlayStoreIconData] by package, so Coil's memory cache keeps the drawn icon for the run. */
-class PlayStoreIconKeyer : Keyer<PlayStoreIconData> {
-    override fun key(data: PlayStoreIconData, options: Options): String = "play_store_icon:${data.packageName}"
 }

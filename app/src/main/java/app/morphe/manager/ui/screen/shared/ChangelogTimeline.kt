@@ -48,8 +48,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import app.morphe.manager.R
 import app.morphe.manager.util.*
-import app.morphe.manager.util.isRtl
-import app.morphe.manager.util.startEdgeX
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import java.time.LocalDate

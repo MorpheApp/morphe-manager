@@ -45,11 +45,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toDrawable
-import app.morphe.manager.util.PlayStoreIconData
 import app.morphe.manager.util.PlayStoreIcons
-import app.morphe.manager.util.endEdgeX
-import app.morphe.manager.util.isRtl
-import app.morphe.manager.util.startEdgeX
 import coil.compose.AsyncImage
 import coil.compose.AsyncImagePainter
 import coil.compose.rememberAsyncImagePainter

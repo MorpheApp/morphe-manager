@@ -17,9 +17,9 @@ import app.morphe.manager.ui.theme.AppCardColorResolver
 import app.morphe.manager.ui.theme.LocalAppCardColorResolver
 import app.morphe.manager.ui.theme.LocalThemeTraits
 import app.morphe.manager.ui.theme.ThemeTraitsDefaults
+import app.morphe.manager.ui.theme.blend
 import app.morphe.manager.ui.theme.headerTitle
-import app.morphe.manager.util.blend
-import app.morphe.manager.util.requiresLightContent
+import app.morphe.manager.ui.theme.requiresLightContent
 
 /**
  * Look of the glass cards the home screen lists apps on and the sources page lists sources on: a

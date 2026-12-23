@@ -27,9 +27,6 @@ import androidx.core.graphics.ColorUtils
 import androidx.core.view.WindowCompat
 import app.morphe.manager.domain.manager.AppCardColorMode
 import app.morphe.manager.domain.manager.ThemeStyle
-import app.morphe.manager.util.contrastingContent
-import app.morphe.manager.util.isDarkBackground
-import app.morphe.manager.util.toColorOrNull
 
 private val DarkColorScheme = darkColorScheme(
     primary = theme_dark_primary,

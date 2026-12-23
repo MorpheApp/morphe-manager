@@ -39,6 +39,8 @@ import app.morphe.manager.domain.repository.BlocklistRepository
 import app.morphe.manager.patcher.patch.PatchBundleIncompleteException
 import app.morphe.manager.ui.screen.home.*
 import app.morphe.manager.ui.screen.shared.*
+import app.morphe.manager.ui.theme.compositeOpaqueOver
+import app.morphe.manager.ui.theme.darken
 import app.morphe.manager.ui.viewmodel.SourceAppCount
 import app.morphe.manager.ui.viewmodel.SourceSearchMatches
 import app.morphe.manager.util.*

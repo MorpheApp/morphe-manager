@@ -40,6 +40,8 @@ import app.morphe.manager.notification.PatchingNotifications
 import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.notification.UpdateNotifications
 import app.morphe.manager.ui.screen.shared.AppIconPixels
+import app.morphe.manager.ui.screen.shared.PlayStoreIconFetcher
+import app.morphe.manager.ui.screen.shared.PlayStoreIconKeyer
 import app.morphe.manager.util.*
 import coil.Coil
 import coil.ImageLoader

@@ -25,9 +25,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import app.morphe.manager.ui.screen.shared.colorpicker.*
-import app.morphe.manager.util.toColorOrNull
-import app.morphe.manager.util.toHexString
-import app.morphe.manager.util.toHsv
+import app.morphe.manager.ui.theme.toColorOrNull
+import app.morphe.manager.ui.theme.toHexString
+import app.morphe.manager.ui.theme.toHsv
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 

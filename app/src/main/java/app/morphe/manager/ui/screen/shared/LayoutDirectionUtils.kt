@@ -3,7 +3,7 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.util
+package app.morphe.manager.ui.screen.shared
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
