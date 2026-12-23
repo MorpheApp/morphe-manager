@@ -27,10 +27,12 @@ import app.morphe.manager.util.PLAY_STORE_INSTALLER_PACKAGE
 import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -531,8 +533,7 @@ class SessionInstaller(private val app: Application) {
      * Dispatches Shizuku's permission prompt for this app. Returns false when Shizuku is
      * missing, unsupported, not running, permission is already granted, or the IPC call failed.
      *
-     * The prompt result is observed by callers via [shizukuStatus] or [observeShizukuPermission],
-     * so no [Shizuku.OnRequestPermissionResultListener] is registered here.
+     * The answer to the prompt is among the [shizukuChanges].
      */
     fun requestShizukuPermission(): Boolean {
         val status = shizukuStatus()
@@ -546,13 +547,21 @@ class SessionInstaller(private val app: Application) {
     }
 
     /**
-     * Calls [onAnswer] whenever a Shizuku permission prompt is answered, until the returned handle
-     * is closed. Some prompts never take the screen from Morphe, so a return to it can't tell.
+     * Emits whenever the Shizuku server starts or stops and on every answer to its permission
+     * prompt. Some prompts never take the screen from Morphe, so a return to it can't tell.
      */
-    fun observeShizukuPermission(onAnswer: () -> Unit): AutoCloseable {
-        val listener = Shizuku.OnRequestPermissionResultListener { _, _ -> onAnswer() }
-        Shizuku.addRequestPermissionResultListener(listener)
-        return AutoCloseable { Shizuku.removeRequestPermissionResultListener(listener) }
+    val shizukuChanges: Flow<Unit> = callbackFlow {
+        val onReceived = Shizuku.OnBinderReceivedListener { trySend(Unit) }
+        val onDead = Shizuku.OnBinderDeadListener { trySend(Unit) }
+        val onAnswer = Shizuku.OnRequestPermissionResultListener { _, _ -> trySend(Unit) }
+        Shizuku.addBinderReceivedListener(onReceived)
+        Shizuku.addBinderDeadListener(onDead)
+        Shizuku.addRequestPermissionResultListener(onAnswer)
+        awaitClose {
+            Shizuku.removeBinderReceivedListener(onReceived)
+            Shizuku.removeBinderDeadListener(onDead)
+            Shizuku.removeRequestPermissionResultListener(onAnswer)
+        }
     }
 
     /** Launches the Shizuku app. Returns false if it is not installed. */

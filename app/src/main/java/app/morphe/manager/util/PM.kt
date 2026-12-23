@@ -12,8 +12,10 @@ package app.morphe.manager.util
 
 import android.annotation.SuppressLint
 import android.app.Application
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
@@ -26,14 +28,18 @@ import android.os.Build
 import android.provider.Settings
 import android.util.Log
 import androidx.activity.result.contract.ActivityResultContract
+import androidx.core.content.ContextCompat
 import androidx.core.content.pm.PackageInfoCompat
 import app.morphe.manager.domain.apk.ApkIdentity
 import app.morphe.manager.domain.apk.ApkSignatureCache
 import app.morphe.patcher.apk.ApkManifest
 import app.morphe.patcher.apk.ApkUtils
 import app.morphe.patcher.patch.FormFactor
+import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import java.io.File
@@ -66,6 +72,29 @@ class PM(
     }
 
     val application: Application get() = app
+
+    /** The name of each package installed, updated or removed while this is collected. */
+    val packageChanges: Flow<String> = callbackFlow {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                intent?.data?.schemeSpecificPart?.let { trySend(it) }
+            }
+        }
+        ContextCompat.registerReceiver(
+            app,
+            receiver,
+            IntentFilter().apply {
+                addAction(Intent.ACTION_PACKAGE_ADDED)
+                addAction(Intent.ACTION_PACKAGE_REMOVED)
+                addAction(Intent.ACTION_PACKAGE_REPLACED)
+                addDataScheme("package")
+            },
+            // Only the system can send these protected broadcasts, so the receiver never has to
+            // be reachable by other apps.
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
+        awaitClose { app.unregisterReceiver(receiver) }
+    }
 
     fun getPackageInfo(packageName: String, flags: Int = 0): PackageInfo? =
         packageInfo(packageName, flags.toLong())

@@ -490,7 +490,6 @@ class HomeViewModel(
     }
 
     override fun onCleared() {
-        apps.close()
         // The system can destroy the ViewModel while a temporary APK is still held for a run
         patchFlow.close()
     }

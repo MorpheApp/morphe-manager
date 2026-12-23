@@ -34,27 +34,27 @@ import app.morphe.manager.util.AOSP_INSTALLER_PACKAGE
 import app.morphe.manager.util.AOSP_INSTALLER_PACKAGE_LEGACY
 import app.morphe.manager.util.APK_MIMETYPE
 import app.morphe.manager.util.PLAY_STORE_INSTALLER_PACKAGE
+import app.morphe.manager.util.PM
 import app.morphe.manager.util.isSystemApp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.withContext
 import java.io.File
-import kotlin.time.Duration.Companion.seconds
 
 private const val TAG = "Morphe InstallerManager"
-
-private val POLL_INTERVAL = 1.5.seconds
 
 class InstallerManager(
     private val app: Application,
     private val prefs: PreferencesManager,
+    private val pm: PM,
     private val rootInstaller: RootInstaller,
     private val sessionInstaller: SessionInstaller
 ) {
@@ -144,28 +144,29 @@ class InstallerManager(
     private val preferredToken: Flow<Token> =
         prefs.installerPrimary.flow.map(::parseToken).distinctUntilChanged()
 
-    /** [listEntries] of the preferred installer, kept current as [polled] does. */
+    /** [listEntries] of the preferred installer, kept current as [current] does. */
     @OptIn(ExperimentalCoroutinesApi::class)
-    val preferredEntries: Flow<List<Entry>> = preferredToken.flatMapLatest { token -> polled { listEntries(token) } }
+    val preferredEntries: Flow<List<Entry>> = preferredToken.flatMapLatest { token -> current { listEntries(token) } }
 
-    /** [describeEntry] of the preferred installer, kept current as [polled] does. */
+    /** [describeEntry] of the preferred installer, kept current as [current] does. */
     @OptIn(ExperimentalCoroutinesApi::class)
-    val preferredEntry: Flow<Entry> = preferredToken.flatMapLatest { token -> polled { describeEntry(token) } }
+    val preferredEntry: Flow<Entry> = preferredToken.flatMapLatest { token -> current { describeEntry(token) } }
 
-    /** [shizukuStatus], kept current as [polled] does. */
-    val shizukuStatusUpdates: Flow<SessionInstaller.ShizukuStatus> = polled(::shizukuStatus)
+    /** [shizukuStatus], kept current as [current] does. */
+    val shizukuStatusUpdates: Flow<SessionInstaller.ShizukuStatus> = current(::shizukuStatus)
 
     /**
-     * What [read] returns, read again every so often while collected, so an installer that came,
-     * went or changed its availability shows up on its own. Each read asks PackageManager or
-     * Shizuku, so it stays off the main thread, and one equal to the last is not emitted again.
+     * What [read] returns, read again while collected whenever an app or Shizuku changes, so an
+     * installer that came, went or changed its availability shows up on its own. Each read asks
+     * PackageManager or Shizuku, so it stays off the main thread, and a burst of changes is read once.
      */
-    private fun <T> polled(read: () -> T): Flow<T> = flow {
-        while (true) {
-            emit(read())
-            delay(POLL_INTERVAL)
-        }
-    }.distinctUntilChanged().flowOn(Dispatchers.IO)
+    private fun <T> current(read: () -> T): Flow<T> =
+        merge(pm.packageChanges.map { }, sessionInstaller.shizukuChanges)
+            .onStart { emit(Unit) }
+            .conflate()
+            .map { read() }
+            .distinctUntilChanged()
+            .flowOn(Dispatchers.IO)
 
     /** Whether apps are patched for root mount without asking first. */
     fun mountsByDefault(): Boolean =
@@ -380,7 +381,7 @@ class InstallerManager(
 
     /**
      * How [token] is offered. Availability is only what can be told without asking for root, since
-     * entries are read again and again while an installer choice is on screen.
+     * entries are read again on every change while an installer choice is on screen.
      */
     private fun entryFor(token: Token): Entry {
         val (label, description) = when (token) {
@@ -538,7 +539,7 @@ class InstallerManager(
 
     /**
      * An installer as it is offered. Holds no drawable, so two reads that found the same compare
-     * equal and polling them recomposes nothing until something changes.
+     * equal and reading them again recomposes nothing until something changes.
      *
      * @param activityLabel What tells the activity from the others its app may offer, null for one
      *   named as the app and for an installer that is no activity.
