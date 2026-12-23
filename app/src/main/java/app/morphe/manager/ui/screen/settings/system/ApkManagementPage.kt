@@ -33,7 +33,6 @@ import app.morphe.manager.R
 import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.ui.theme.ThemeTraitsDefaults
 import app.morphe.manager.ui.viewmodel.InstallViewModel
 import app.morphe.manager.ui.viewmodel.OriginalApksViewModel
 import app.morphe.manager.ui.viewmodel.PatchedApksViewModel
@@ -773,9 +772,7 @@ private fun ApkConfirmSubject(data: ApkItemData) {
  */
 @Composable
 private fun ApkAppIcon(data: ApkItemData, modifier: Modifier = Modifier) {
-    val accentColor = ThemeTraitsDefaults.accentColor(
-        rememberAppColor(data.originalPackageName) ?: AppCardColorDefaults.defaultDownloadColor
-    )
+    val accentColor = rememberAppColor(data.originalPackageName) ?: AppCardColorDefaults.defaultDownloadColor
     AppIcon(
         packageInfo = data.packageInfo,
         packageName = data.packageName,

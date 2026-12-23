@@ -173,11 +173,14 @@ fun rememberAppMetadata(): Map<String, BundleAppMetadata> {
     return metadata
 }
 
-/** Color the sources declare [packageName] with, or null where none of them does or there is no app. */
+/**
+ * Color the sources declare [packageName] with, after [ThemeTraitsDefaults.accentColorOrNull]. Null
+ * where none of them declares one or there is no app.
+ */
 @Composable
 fun rememberAppColor(packageName: String?): Color? {
     val metadata = rememberAppMetadata()
-    return packageName?.let { metadata[it]?.downloadColor }
+    return packageName?.let { ThemeTraitsDefaults.accentColorOrNull(metadata[it]?.downloadColor) }
 }
 
 /**

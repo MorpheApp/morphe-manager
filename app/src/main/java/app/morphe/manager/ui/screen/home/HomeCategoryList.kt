@@ -290,7 +290,9 @@ internal fun HomeCategoryHeader(
     val hasPendingUpdate = group.items.any { it.status.offersRebuild }
     val folderTint = if (hasPendingUpdate) MaterialTheme.colorScheme.primary else mutedContentColor
     // A source's group takes on the color of its icon, as the source's own dialogs do
-    val sourceAccent = rememberSourceAccent(group.sourceIsDefault, group.sourceAvatarUrl, group.sourceFallbackAvatarUrl)
+    val sourceAccent = if (isSourceGroup) {
+        rememberSourceAccent(group.sourceIsDefault, group.sourceAvatarUrl, group.sourceFallbackAvatarUrl)
+    } else null
 
     HomeGlassCategoryRow(
         title = group.title,

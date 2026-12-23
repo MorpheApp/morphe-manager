@@ -58,7 +58,6 @@ import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.screen.sources.*
 import app.morphe.manager.ui.screen.shared.Animations
-import app.morphe.manager.ui.theme.ThemeTraitsDefaults
 import app.morphe.manager.ui.viewmodel.HomeViewModel
 import app.morphe.manager.ui.viewmodel.InstallViewModel
 import app.morphe.manager.ui.viewmodel.InstalledAppInfoViewModel
@@ -175,9 +174,8 @@ fun DialogHostScope.InstalledAppInfoDialog(
     // Accent color resolution order: bundle metadata (appIconColor) -> default. Read from every
     // source, a disabled one included, so the app keeps its color with nothing left to patch it.
     // originalPackageName needed because metadata is keyed by original pkg, not patched.
-    val appAccentColor = rememberAppColor(viewModel.installedApp?.originalPackageName ?: packageName)
+    val infoAccentColor = rememberAppColor(viewModel.installedApp?.originalPackageName ?: packageName)
         ?: AppCardColorDefaults.defaultDownloadColor
-    val infoAccentColor = ThemeTraitsDefaults.accentColor(appAccentColor)
 
     // Dialog states
     val showUninstallConfirm = remember { mutableStateOf(false) }

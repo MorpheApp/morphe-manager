@@ -25,6 +25,7 @@ import androidx.core.graphics.drawable.toBitmap
 import androidx.core.graphics.scale
 import app.morphe.manager.R
 import app.morphe.manager.ui.screen.shared.Defaults
+import app.morphe.manager.ui.theme.ThemeTraitsDefaults
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
@@ -335,7 +336,8 @@ fun rememberAvatarAccent(url: String?, fallbackUrl: String? = null): Color? {
 
 /**
  * [accentColor] of a source's icon: the app's own for the source that ships with it, the avatar's
- * for the rest. Null while the avatar loads, or where the icon has no color of its own.
+ * for the rest, after [ThemeTraitsDefaults.accentColorOrNull]. Null while the avatar loads, or where
+ * the icon has no color of its own.
  */
 @Composable
 fun rememberSourceAccent(isDefault: Boolean, avatarUrl: String?, fallbackAvatarUrl: String?): Color? {
@@ -351,7 +353,7 @@ fun rememberSourceAccent(isDefault: Boolean, avatarUrl: String?, fallbackAvatarU
         url = avatarUrl.takeUnless { isDefault },
         fallbackUrl = fallbackAvatarUrl.takeUnless { isDefault }
     )
-    return defaultAccent ?: avatarAccent
+    return ThemeTraitsDefaults.accentColorOrNull(defaultAccent ?: avatarAccent)
 }
 
 /**

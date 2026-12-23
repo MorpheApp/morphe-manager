@@ -47,13 +47,24 @@ object ThemeTraitsDefaults {
     private val traits: ThemeTraits
         @Composable @ReadOnlyComposable get() = LocalThemeTraits.current
 
+    /** The theme's accent where every app and source wears it, or null while they keep their own colors. */
+    private val sharedAccent: Color?
+        @Composable @ReadOnlyComposable get() =
+            if (traits.monochrome || !traits.colorAccents) MaterialTheme.colorScheme.primary else null
+
     /**
      * [base], an app's or a source's own color, or the theme's accent in its place where monochrome
      * or the appearance settings leave apps and sources without colors of their own.
      */
     @Composable
-    fun accentColor(base: Color): Color =
-        if (traits.monochrome || !traits.colorAccents) MaterialTheme.colorScheme.primary else base
+    fun accentColor(base: Color): Color = sharedAccent ?: base
+
+    /**
+     * [accentColor] for an app or a source that may have no color. It wears the theme's accent along
+     * with the rest, so null is left only where they keep their own colors and it has none.
+     */
+    @Composable
+    fun accentColorOrNull(base: Color?): Color? = sharedAccent ?: base
 
     @Composable
     fun surfaceColor(base: Color, selected: Boolean = false): Color {
