@@ -82,7 +82,7 @@ class PatcherWorker(
     private val messages: UserMessages
 ) : Worker<PatcherWorker.Args>(context, parameters) {
     private fun runtime(vm: PatcherVm) =
-        Runtime(applicationContext, fs, patchBundleRepository, patcherProcesses, vm, ::getForegroundInfo)
+        Runtime(applicationContext, fs, patcherProcesses, vm, ::getForegroundInfo)
 
     class Args(
         val input: SelectedApp,
@@ -343,6 +343,7 @@ class PatcherWorker(
             args.logger.logRuntime(vm)
 
             val options = args.options.restrictTo(args.selectedPatches)
+            val patchFiles = patchBundleRepository.awaitPatchFiles()
 
             // After merging a split archive (in either runtime), save the resulting mono-APK
             // directly to originalApksDir so it is used for repatching instead of the archive.
@@ -370,6 +371,7 @@ class PatcherWorker(
                 args.packageName,
                 args.selectedPatches,
                 options,
+                patchFiles,
                 args.logger,
                 onPatchCompleted,
                 args.onPatchFailed,

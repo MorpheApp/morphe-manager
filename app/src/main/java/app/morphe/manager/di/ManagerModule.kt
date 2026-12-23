@@ -30,6 +30,7 @@ import app.morphe.manager.domain.installer.RootInstaller
 import app.morphe.manager.domain.installer.SessionInstaller
 import app.morphe.manager.domain.links.AppLinksManager
 import app.morphe.manager.domain.manager.*
+import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.selection.RunPlanner
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
 import app.morphe.manager.domain.translation.ContentTranslator
@@ -81,7 +82,16 @@ val managerModule = module {
     singleOf(::AppLinksManager)
     singleOf(::UserMessages)
     singleOf(::JvmInstallation)
-    singleOf(::PatcherProcesses)
+    single {
+        PatcherProcesses(
+            app = get(),
+            fs = get(),
+            installation = get(),
+            scope = get(),
+            jvmEnabled = get<PreferencesManager>().useJvmRuntime::get,
+            enabledPatchFiles = { get<PatchBundleRepository>().awaitPatchFiles(enabledOnly = true).values.toList() }
+        )
+    }
     singleOf(::MiniGameState)
     single { ForegroundWork(ForegroundHoldService.Host(androidContext())) }
 }

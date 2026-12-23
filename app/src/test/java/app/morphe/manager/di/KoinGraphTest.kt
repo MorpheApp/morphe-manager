@@ -9,6 +9,7 @@ import android.app.Application
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.work.WorkerParameters
+import app.morphe.manager.patcher.runtime.PatcherProcesses
 import app.morphe.manager.service.ForegroundHost
 import app.morphe.manager.ui.model.navigation.Patcher
 import app.morphe.manager.ui.viewmodel.HomeApps
@@ -76,7 +77,8 @@ class KoinGraphTest {
                 definition<HomeSourceList>(CoroutineScope::class),
                 definition<PatchFlow>(CoroutineScope::class, StateFlow::class),
                 definition<PatcherViewModel>(Patcher.ViewModelParams::class),
-                definition<InstalledAppInfoViewModel>(String::class)
+                definition<InstalledAppInfoViewModel>(String::class),
+                definition<PatcherProcesses>(Function1::class)
             )
         )
     }

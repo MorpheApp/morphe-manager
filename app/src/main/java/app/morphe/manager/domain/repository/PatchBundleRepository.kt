@@ -108,6 +108,12 @@ class PatchBundleRepository(
     /** [snapshot] once the sources have been read, for a reader that acts on them once. */
     suspend fun awaitSnapshot(): SourcesSnapshot = snapshot.filterNotNull().first()
 
+    /** Path of the installed patches of each source, or of the enabled ones alone. */
+    suspend fun awaitPatchFiles(enabledOnly: Boolean = false): Map<Int, String> = awaitSnapshot()
+        .let { if (enabledOnly) it.enabledSources else it.sources }
+        .mapNotNull { source -> source.patchBundle?.let { source.uid to it.patchesJar } }
+        .toMap()
+
     val allBundlesInfoFlow = snapshot.map { it?.info ?: persistentMapOf() }
 
     /**
