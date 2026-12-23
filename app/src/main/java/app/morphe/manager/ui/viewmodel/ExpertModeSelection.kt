@@ -8,6 +8,7 @@ package app.morphe.manager.ui.viewmodel
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import app.morphe.manager.domain.apk.SelectedApp
 import app.morphe.manager.domain.repository.SelectionSetSummary
 import app.morphe.manager.domain.repository.withoutMutedSources
 import app.morphe.manager.domain.selection.PatchChanges
@@ -16,7 +17,6 @@ import app.morphe.manager.domain.selection.PatchSelectionUtils.mergeBundleOption
 import app.morphe.manager.domain.selection.PatchSelectionUtils.spansMultipleBundles
 import app.morphe.manager.domain.selection.PatchTarget
 import app.morphe.manager.patcher.patch.*
-import app.morphe.manager.ui.model.SelectedApp
 import app.morphe.manager.ui.screen.shared.CopySelectionCandidate
 import app.morphe.manager.util.*
 import kotlinx.coroutines.CoroutineScope

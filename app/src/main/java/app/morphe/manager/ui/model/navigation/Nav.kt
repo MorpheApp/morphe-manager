@@ -11,8 +11,8 @@
 package app.morphe.manager.ui.model.navigation
 
 import android.os.Parcelable
+import app.morphe.manager.domain.apk.SelectedApp
 import app.morphe.manager.domain.batch.BatchTarget
-import app.morphe.manager.ui.model.SelectedApp
 import app.morphe.manager.util.Options
 import app.morphe.manager.util.PatchSelection
 import kotlinx.parcelize.Parcelize

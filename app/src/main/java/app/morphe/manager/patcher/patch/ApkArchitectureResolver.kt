@@ -6,8 +6,8 @@
 package app.morphe.manager.patcher.patch
 
 import android.os.Build
+import app.morphe.manager.domain.apk.SelectedApp
 import app.morphe.manager.patcher.util.NativeLibs
-import app.morphe.manager.ui.model.SelectedApp
 import app.morphe.manager.util.PM
 import app.morphe.patcher.apk.Abi
 import app.morphe.patcher.patch.ApkArchitecture

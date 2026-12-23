@@ -14,6 +14,7 @@ import app.morphe.manager.R
 import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.domain.apk.ApkExportData
+import app.morphe.manager.domain.apk.SelectedApp
 import app.morphe.manager.domain.apk.exportData
 import app.morphe.manager.domain.installer.ApkInstaller
 import app.morphe.manager.domain.installer.InstallResult
@@ -30,7 +31,6 @@ import app.morphe.manager.patcher.split.SplitApkPreparer
 import app.morphe.manager.patcher.worker.PatcherWorker
 import app.morphe.manager.service.ForegroundWork
 import app.morphe.manager.ui.model.PatchRunProgress
-import app.morphe.manager.ui.model.SelectedApp
 import app.morphe.manager.ui.model.builtConfigurationKey
 import app.morphe.manager.util.AppCoroutineScope
 import app.morphe.manager.util.Options
