@@ -8757,7 +8757,7 @@ HSPLapp/morphe/manager/patcher/runtime/jvm/JvmLaunch;->getHeapLimitMb()I
 HSPLapp/morphe/manager/patcher/runtime/jvm/JvmLaunch;->getMainClass()Ljava/lang/String;
 HSPLapp/morphe/manager/patcher/runtime/jvm/JvmLaunch;->getOptions()Ljava/util/List;
 HPLapp/morphe/manager/patcher/util/NativeLibs;->access$extractAbiFromEntry(Lapp/morphe/manager/patcher/util/NativeLibs;Ljava/lang/String;)Ljava/lang/String;
-Lapp/morphe/manager/patcher/worker/PatcherWorker;
+Lapp/morphe/manager/domain/worker/PatcherWorker;
 Lapp/morphe/manager/service/ForegroundHoldService$Host;
 HSPLapp/morphe/manager/service/ForegroundHoldService$Host;-><clinit>()V
 HSPLapp/morphe/manager/service/ForegroundHoldService$Host;-><init>(Landroid/content/Context;)V

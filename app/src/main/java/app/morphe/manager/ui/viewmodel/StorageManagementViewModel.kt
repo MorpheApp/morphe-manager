@@ -10,8 +10,8 @@ import androidx.lifecycle.viewModelScope
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.StorageStats
 import app.morphe.manager.domain.repository.StorageStatsRepository
+import app.morphe.manager.domain.worker.PatcherWorker
 import app.morphe.manager.domain.worker.WorkerRepository
-import app.morphe.manager.patcher.worker.PatcherWorker
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn

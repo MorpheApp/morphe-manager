@@ -31,6 +31,12 @@ class LayerDependencyTest {
     )
 
     @Test
+    fun `the patcher does not know the app that runs it`() = assertNoImports(
+        layers = listOf("patcher"),
+        forbidden = listOf("domain", "network", "notification", "service", "worker").map { "$APP.$it." }
+    )
+
+    @Test
     fun `utilities stand on their own`() = assertNoImports(
         layers = listOf("util"),
         forbidden = listOf("data", "domain", "network", "notification", "patcher", "service", "worker").map { "$APP.$it." }

@@ -56,6 +56,7 @@ import app.morphe.manager.domain.selection.configurationKey
 import app.morphe.manager.domain.selection.declaresPackageName
 import app.morphe.manager.domain.selection.patchDeclaresPackageName
 import app.morphe.manager.domain.selection.producesClone
+import app.morphe.manager.domain.worker.PatcherWorker
 import app.morphe.manager.domain.worker.WorkerRepository
 import app.morphe.manager.notification.OngoingContent
 import app.morphe.manager.notification.UpdateNotificationDelivery
@@ -77,7 +78,6 @@ import app.morphe.manager.patcher.progress.State
 import app.morphe.manager.patcher.progress.Step
 import app.morphe.manager.patcher.progress.StepProgressProvider
 import app.morphe.manager.patcher.progress.toLogText
-import app.morphe.manager.patcher.worker.PatcherWorker
 import app.morphe.manager.service.ForegroundWork
 import app.morphe.manager.ui.model.*
 import app.morphe.manager.ui.model.navigation.Patcher

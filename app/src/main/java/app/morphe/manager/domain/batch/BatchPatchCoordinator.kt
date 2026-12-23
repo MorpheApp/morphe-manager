@@ -25,13 +25,13 @@ import app.morphe.manager.domain.repository.*
 import app.morphe.manager.domain.selection.PatchSelectionUtils.sanitizeForPatcher
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
 import app.morphe.manager.domain.selection.builtConfigurationKey
+import app.morphe.manager.domain.worker.PatcherWorker
 import app.morphe.manager.domain.worker.WorkerRepository
 import app.morphe.manager.notification.CompletionSound
 import app.morphe.manager.notification.OngoingContent
 import app.morphe.manager.notification.PatchingNotifications
 import app.morphe.manager.patcher.progress.PatchRunProgress
 import app.morphe.manager.patcher.split.SplitApkPreparer
-import app.morphe.manager.patcher.worker.PatcherWorker
 import app.morphe.manager.service.ForegroundWork
 import app.morphe.manager.util.AppCoroutineScope
 import app.morphe.manager.util.Options

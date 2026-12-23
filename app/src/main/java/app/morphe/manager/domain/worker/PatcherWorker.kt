@@ -8,7 +8,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
 
-package app.morphe.manager.patcher.worker
+package app.morphe.manager.domain.worker
 
 import android.app.ApplicationExitInfo
 import android.content.Context
@@ -32,28 +32,26 @@ import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
-import app.morphe.manager.domain.worker.Worker
-import app.morphe.manager.domain.worker.WorkerRepository
+import app.morphe.manager.domain.selection.PatchSelectionUtils.restrictTo
+import app.morphe.manager.notification.CompletionSound
 import app.morphe.manager.notification.OngoingContent
 import app.morphe.manager.notification.PatchingNotifications
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.patcher.logger.Logger
 import app.morphe.manager.patcher.patch.PatchSourceRef
+import app.morphe.manager.patcher.progress.PatchRunLog
+import app.morphe.manager.patcher.progress.ProgressEventHandler
+import app.morphe.manager.patcher.progress.State
+import app.morphe.manager.patcher.progress.TaskProgressHandler
 import app.morphe.manager.patcher.runtime.HeapExhaustedException
 import app.morphe.manager.patcher.runtime.JvmUnavailableException
 import app.morphe.manager.patcher.runtime.PatcherFailureException
 import app.morphe.manager.patcher.runtime.PatcherKilledException
 import app.morphe.manager.patcher.runtime.PatcherProcesses
-import app.morphe.manager.patcher.runtime.Runtime
 import app.morphe.manager.patcher.runtime.PatcherVm
+import app.morphe.manager.patcher.runtime.Runtime
 import app.morphe.manager.service.ForegroundWork
 import app.morphe.manager.util.*
-import app.morphe.manager.domain.selection.PatchSelectionUtils.restrictTo
-import app.morphe.manager.notification.CompletionSound
-import app.morphe.manager.notification.UserMessages
-import app.morphe.manager.patcher.progress.PatchRunLog
-import app.morphe.manager.patcher.progress.ProgressEventHandler
-import app.morphe.manager.patcher.progress.State
-import app.morphe.manager.patcher.progress.TaskProgressHandler
 import app.morphe.patcher.apk.SplitArchive
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
