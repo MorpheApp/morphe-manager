@@ -30,6 +30,7 @@ import app.morphe.manager.di.*
 import app.morphe.manager.domain.backup.AutoBackup
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.avatarUrls
 import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.domain.manager.Theme
 import app.morphe.manager.domain.repository.BlocklistRepository
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
@@ -39,7 +40,6 @@ import app.morphe.manager.notification.PatchingNotifications
 import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.notification.UpdateNotifications
 import app.morphe.manager.ui.screen.shared.AppIconPixels
-import app.morphe.manager.ui.theme.Theme
 import app.morphe.manager.util.*
 import coil.Coil
 import coil.ImageLoader

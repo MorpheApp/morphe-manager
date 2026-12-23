@@ -25,12 +25,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.WindowCompat
-import app.morphe.manager.R
 import app.morphe.manager.domain.manager.AppCardColorMode
+import app.morphe.manager.domain.manager.ThemeStyle
 import app.morphe.manager.util.contrastingContent
 import app.morphe.manager.util.isDarkBackground
 import app.morphe.manager.util.toColorOrNull
-import kotlinx.serialization.Serializable
 
 private val DarkColorScheme = darkColorScheme(
     primary = theme_dark_primary,
@@ -285,20 +284,6 @@ fun ManagerTheme(
             )
         }
     }
-}
-
-@Serializable
-enum class Theme(val displayName: Int) {
-    SYSTEM(R.string.settings_appearance_system),
-    LIGHT(R.string.settings_appearance_light),
-    DARK(R.string.settings_appearance_dark);
-}
-
-@Serializable
-enum class ThemeStyle(val displayName: Int) {
-    MORPHE(R.string.settings_appearance_style_morphe),
-    MATERIAL_YOU(R.string.settings_appearance_dynamic),
-    MONOCHROME(R.string.settings_appearance_monochrome);
 }
 
 /**

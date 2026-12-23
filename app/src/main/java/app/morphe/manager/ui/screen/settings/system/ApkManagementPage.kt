@@ -9,7 +9,6 @@ import android.content.pm.PackageInfo
 import android.net.Uri
 import android.view.HapticFeedbackConstants
 import androidx.annotation.PluralsRes
-import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.items
@@ -32,6 +31,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.domain.apk.exportFileName
+import app.morphe.manager.domain.manager.ApkSortMode
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.theme.AppCardColorDefaults
@@ -86,23 +86,14 @@ private fun List<ApkItemData>.exportedFiles(): Map<File, String> =
 private val ApkItemData.isInstallableFromStorage: Boolean
     get() = file != null && installType != InstallType.MOUNT
 
-/** Order of the saved APK lists. Entries of the same size keep to the order of their names. */
-enum class ApkSortMode(@param:StringRes val labelRes: Int) {
-    NAME(R.string.list_sort_name_asc),
-    SIZE_DESC(R.string.file_picker_sort_size_desc),
-    SIZE_ASC(R.string.file_picker_sort_size_asc);
+private val byDisplayName = compareBy<ApkItemData> { it.displayName.lowercase(Locale.ROOT) }
 
-    val comparator: Comparator<ApkItemData>
-        get() = when (this) {
-            NAME -> byDisplayName
-            SIZE_DESC -> compareByDescending<ApkItemData> { it.fileSize }.then(byDisplayName)
-            SIZE_ASC -> compareBy<ApkItemData> { it.fileSize }.then(byDisplayName)
-        }
-
-    private companion object {
-        val byDisplayName = compareBy<ApkItemData> { it.displayName.lowercase(Locale.ROOT) }
+private val ApkSortMode.comparator: Comparator<ApkItemData>
+    get() = when (this) {
+        ApkSortMode.NAME -> byDisplayName
+        ApkSortMode.SIZE_DESC -> compareByDescending<ApkItemData> { it.fileSize }.then(byDisplayName)
+        ApkSortMode.SIZE_ASC -> compareBy<ApkItemData> { it.fileSize }.then(byDisplayName)
     }
-}
 
 private val ApkItemData.installLabelRes: Int
     get() = when (installType) {

@@ -19,14 +19,6 @@ import app.morphe.manager.domain.backup.BundleSnapshot
 import app.morphe.manager.domain.batch.BatchInstallPolicy
 import app.morphe.manager.domain.manager.base.BasePreferencesManager
 import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFAULT_SOURCE_UID
-import app.morphe.manager.ui.screen.settings.system.ApkSortMode
-import app.morphe.manager.ui.screen.shared.BackgroundType
-import app.morphe.manager.ui.theme.SeasonalEvent
-import app.morphe.manager.ui.theme.Theme
-import app.morphe.manager.ui.theme.ThemeStyle
-import app.morphe.manager.ui.theme.UI_SCALE_DEFAULT
-import app.morphe.manager.ui.theme.coerceToUiScale
-import app.morphe.manager.ui.viewmodel.RandomInterval
 import app.morphe.manager.util.ApkDownloadHelperContract
 import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.worker.ScheduleInterval
@@ -64,7 +56,7 @@ class PreferencesManager(
     /** Whether the hidden Matrix background has been found and taken. */
     val matrixBackgroundUnlocked = booleanPreference("matrix_background_unlocked", false)
 
-    /** Whether a running [SeasonalEvent] dresses up the background, the home greetings and the wordmark. */
+    /** Whether a seasonal event dresses up the background, the home greetings and the wordmark. */
     val seasonalThemes = booleanPreference("seasonal_themes", true)
 
     val pureBlackTheme = booleanPreference("pure_black_theme", false)

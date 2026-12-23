@@ -9,8 +9,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import app.morphe.manager.domain.manager.BackgroundType
 import app.morphe.manager.domain.manager.PreferencesManager
-import app.morphe.manager.ui.viewmodel.RandomInterval
+import app.morphe.manager.domain.manager.RandomInterval
 import app.morphe.manager.util.enumByNameOrNull
 import java.time.LocalDate
 import kotlin.random.Random
