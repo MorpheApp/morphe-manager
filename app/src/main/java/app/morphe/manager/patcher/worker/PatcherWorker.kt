@@ -18,7 +18,6 @@ import android.util.Log
 import androidx.work.ForegroundInfo
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
-import app.morphe.manager.BuildConfig
 import app.morphe.manager.ManagerApplication
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.Filesystem
@@ -51,10 +50,11 @@ import app.morphe.manager.util.*
 import app.morphe.manager.domain.selection.PatchSelectionUtils.restrictTo
 import app.morphe.manager.notification.CompletionSound
 import app.morphe.manager.notification.UserMessages
+import app.morphe.manager.patcher.progress.PatchRunLog
+import app.morphe.manager.patcher.progress.ProgressEventHandler
 import app.morphe.manager.patcher.progress.State
-import app.morphe.patcher.PatcherTask
+import app.morphe.manager.patcher.progress.TaskProgressHandler
 import app.morphe.patcher.apk.SplitArchive
-import app.morphe.patcher.currentPatcherVersion
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -63,11 +63,6 @@ import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import kotlin.time.measureTime
-
-typealias ProgressEventHandler = (name: String?, state: State?, message: String?) -> Unit
-
-/** Called from the threads of the patcher, so it must be thread-safe. */
-typealias TaskProgressHandler = (task: PatcherTask, done: Long, total: Long) -> Unit
 
 class PatcherWorker(
     context: Context,
@@ -326,58 +321,25 @@ class PatcherWorker(
 
             val vm = patcherProcesses.preferredVm()
             val stripNativeLibs = prefs.stripUnusedNativeLibs.get()
-            val inputIsSplitArchive = SplitArchive.isSplitArchive(inputFile)
             // The architecture the patches were selected against, worth a line of its own now
             // that a patch can declare itself unavailable for the one the input carries. Read
             // from the app rather than from [inputFile], which for an installed one is the base
             // APK alone and says nothing about the split its native libraries live in
             val apkArchitecture = ApkArchitectureResolver.resolve(args.input, pm)
-            val selectedCount = args.selectedPatches.values.sumOf { it.size }
 
-            // Log device environment for diagnostics
-            val deviceStats = applicationContext.deviceStats()
-
-            // What this build of Morphe brings to the run. Every bug report needs the versions,
-            // and native lib stripping silently changes what ends up in the output APK
+            args.logger.info(PatchRunLog.build(stripNativeLibs))
+            args.logger.info(PatchRunLog.device(applicationContext.deviceStats()))
             args.logger.info(
-                "$LOG_WORKER_PREFIX_BUILD " +
-                        "$LOG_WORKER_FIELD_MANAGER=${BuildConfig.VERSION_NAME} " +
-                        "$LOG_WORKER_FIELD_PATCHER=${currentPatcherVersion.orEmpty()} " +
-                        "$LOG_WORKER_FIELD_NATIVE_LIBS=$stripNativeLibs"
-            )
-
-            args.logger.info(
-                "$LOG_WORKER_PREFIX_DEVICE " +
-                        "$LOG_WORKER_FIELD_ANDROID=${Build.VERSION.RELEASE} " +
-                        "$LOG_WORKER_FIELD_API=${Build.VERSION.SDK_INT} " +
-                        "$LOG_WORKER_FIELD_RAM_AVAIL=\"${formatBytesForReport(deviceStats?.ramAvailable ?: 0L)}\" " +
-                        "$LOG_WORKER_FIELD_RAM_TOTAL=\"${formatBytesForReport(deviceStats?.ramTotal ?: 0L)}\" " +
-                        "$LOG_WORKER_FIELD_STORAGE_AVAIL=\"${formatBytesForReport(deviceStats?.storageAvailable ?: 0L)}\" " +
-                        "$LOG_WORKER_FIELD_STORAGE_TOTAL=\"${formatBytesForReport(deviceStats?.storageTotal ?: 0L)}\""
-            )
-
-            args.logger.info(
-                "$LOG_WORKER_PREFIX_STARTED ${System.currentTimeMillis()} " +
-                        "$LOG_WORKER_FIELD_PACKAGE=${args.packageName} " +
-                        "$LOG_WORKER_FIELD_VERSION=${args.input.version} " +
-                        "$LOG_WORKER_FIELD_INPUT=${inputFile.absolutePath} " +
-                        "$LOG_WORKER_FIELD_SIZE=${inputFile.length()} " +
-                        "$LOG_WORKER_FIELD_SPLIT=$inputIsSplitArchive " +
-                        "$LOG_WORKER_FIELD_ARCH=$apkArchitecture " +
-                        "$LOG_WORKER_FIELD_PATCHES=$selectedCount " +
-                        "$LOG_WORKER_FIELD_DEVICE=${Build.MANUFACTURER} " +
-                        "$LOG_WORKER_FIELD_MODEL=${Build.MODEL}"
-            )
-
-            // One line per source rather than a joined list, so a name and its version stay
-            // together no matter how many sources contributed to this run
-            args.patchSources.forEach { source ->
-                args.logger.info(
-                    "$LOG_WORKER_PREFIX_SOURCE $LOG_WORKER_FIELD_NAME=\"${source.name}\" " +
-                            "$LOG_WORKER_FIELD_VERSION=\"${source.version ?: "?"}\""
+                PatchRunLog.started(
+                    packageName = args.packageName,
+                    version = args.input.version,
+                    input = inputFile,
+                    isSplit = SplitArchive.isSplitArchive(inputFile),
+                    architecture = apkArchitecture,
+                    patchCount = totalPatches
                 )
-            }
-
+            )
+            args.patchSources.forEach { args.logger.info(PatchRunLog.source(it)) }
             args.logger.logRuntime(vm)
 
             val options = args.options.restrictTo(args.selectedPatches)
@@ -439,11 +401,7 @@ class PatcherWorker(
             args.logger.info("Signed apk in ${signTime.toLogString()}")
             updateProgress(state = State.COMPLETED) // Signing
 
-            args.logger.info(
-                "$LOG_WORKER_PREFIX_SUCCEEDED $LOG_WORKER_FIELD_OUTPUT=${args.output} " +
-                        "$LOG_WORKER_FIELD_SIZE=${File(args.output).length()} " +
-                        "$LOG_WORKER_FIELD_ELAPSED=${elapsed.inWholeMilliseconds}ms"
-            )
+            args.logger.info(PatchRunLog.succeeded(File(args.output), elapsed))
 
             Log.i(LOG_TAG, "Patching succeeded".logFmt())
             val outputPackageName = pm.getPackageInfo(File(args.output))?.packageName ?: args.packageName
@@ -523,14 +481,7 @@ class PatcherWorker(
         }
     }
 
-    private fun Logger.logRuntime(vm: PatcherVm) {
-        val name = when (vm) {
-            PatcherVm.JVM -> RUNTIME_JVM
-            PatcherVm.ART -> RUNTIME_ART
-        }
-        val heapLimitMb = patcherProcesses.heapLimitMb(vm)
-        info("$LOG_WORKER_PREFIX_RUNTIME $LOG_WORKER_FIELD_NAME=$name $LOG_WORKER_FIELD_MEMORY_LIMIT=$heapLimitMb")
-    }
+    private fun Logger.logRuntime(vm: PatcherVm) = info(PatchRunLog.runtime(vm, patcherProcesses.heapLimitMb(vm)))
 
     companion object {
         private const val LOG_PREFIX = "[Worker]"
@@ -544,38 +495,5 @@ class PatcherWorker(
 
         /** What a failed run failed on, in the output data of the work. */
         const val FAILURE_MESSAGE_KEY = "failure_message"
-
-        const val RUNTIME_JVM = "jvm"
-        const val RUNTIME_ART = "art"
-
-        const val LOG_WORKER_PREFIX_STARTED = "Patching started at"
-        const val LOG_WORKER_PREFIX_SUCCEEDED = "Patching succeeded:"
-        const val LOG_WORKER_PREFIX_DEVICE = "Device:"
-        const val LOG_WORKER_PREFIX_RUNTIME = "Runtime:"
-        const val LOG_WORKER_PREFIX_SOURCE = "Source:"
-        const val LOG_WORKER_PREFIX_BUILD = "Build:"
-
-        const val LOG_WORKER_FIELD_PACKAGE = "pkg"
-        const val LOG_WORKER_FIELD_INPUT = "input"
-        const val LOG_WORKER_FIELD_SPLIT = "split"
-        const val LOG_WORKER_FIELD_ARCH = "arch"
-        const val LOG_WORKER_FIELD_PATCHES = "patches"
-        const val LOG_WORKER_FIELD_DEVICE = "device"
-        const val LOG_WORKER_FIELD_MODEL = "model"
-        const val LOG_WORKER_FIELD_OUTPUT = "output"
-        const val LOG_WORKER_FIELD_NAME = "name"
-        const val LOG_WORKER_FIELD_VERSION = "version"
-        const val LOG_WORKER_FIELD_MANAGER = "manager"
-        const val LOG_WORKER_FIELD_PATCHER = "patcher"
-        const val LOG_WORKER_FIELD_NATIVE_LIBS = "nativeLibs"
-        const val LOG_WORKER_FIELD_SIZE = "size"
-        const val LOG_WORKER_FIELD_MEMORY_LIMIT = "memoryLimit"
-        const val LOG_WORKER_FIELD_ELAPSED = "elapsed"
-        const val LOG_WORKER_FIELD_ANDROID = "android"
-        const val LOG_WORKER_FIELD_API = "api"
-        const val LOG_WORKER_FIELD_RAM_AVAIL = "ramAvail"
-        const val LOG_WORKER_FIELD_RAM_TOTAL = "ramTotal"
-        const val LOG_WORKER_FIELD_STORAGE_AVAIL = "storageAvail"
-        const val LOG_WORKER_FIELD_STORAGE_TOTAL = "storageTotal"
     }
 }

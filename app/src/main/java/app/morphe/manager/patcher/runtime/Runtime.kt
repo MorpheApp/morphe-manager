@@ -21,8 +21,8 @@ import app.morphe.manager.patcher.PatchRequest
 import app.morphe.manager.patcher.PatchingListener
 import app.morphe.manager.patcher.logger.Logger
 import app.morphe.manager.patcher.patch.optionValueToJson
-import app.morphe.manager.patcher.worker.ProgressEventHandler
-import app.morphe.manager.patcher.worker.TaskProgressHandler
+import app.morphe.manager.patcher.progress.ProgressEventHandler
+import app.morphe.manager.patcher.progress.TaskProgressHandler
 import app.morphe.manager.util.Options
 import app.morphe.manager.util.PatchSelection
 import kotlinx.coroutines.Dispatchers

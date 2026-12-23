@@ -70,6 +70,7 @@ import app.morphe.manager.patcher.patch.PathValidationResult
 import app.morphe.manager.patcher.patch.installerTypeFor
 import app.morphe.manager.patcher.patch.validateOptionPaths
 import app.morphe.manager.patcher.patch.withoutFailingPaths
+import app.morphe.manager.patcher.progress.PatchRunLog
 import app.morphe.manager.patcher.progress.PatchRunProgress
 import app.morphe.manager.patcher.progress.PatchRunReport
 import app.morphe.manager.patcher.progress.State
@@ -102,9 +103,9 @@ import kotlin.time.Duration.Companion.seconds
  * from the log it falls back to so the same values are not read twice.
  */
 private val SummarisedLogPrefixes = listOf(
-    PatcherWorker.LOG_WORKER_PREFIX_BUILD,
-    PatcherWorker.LOG_WORKER_PREFIX_DEVICE,
-    PatcherWorker.LOG_WORKER_PREFIX_SOURCE
+    PatchRunLog.PREFIX_BUILD,
+    PatchRunLog.PREFIX_DEVICE,
+    PatchRunLog.PREFIX_SOURCE
 )
 
 /**

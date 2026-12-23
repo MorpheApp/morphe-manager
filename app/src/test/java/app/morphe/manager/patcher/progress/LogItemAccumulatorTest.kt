@@ -7,10 +7,14 @@ package app.morphe.manager.patcher.progress
 
 import app.morphe.manager.patcher.logger.LogLevel
 import app.morphe.manager.patcher.patch.PatchSourceRef
+import app.morphe.manager.patcher.runtime.PatcherVm
+import app.morphe.patcher.patch.ApkArchitecture
+import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
 
 class LogItemAccumulatorTest {
 
@@ -165,5 +169,32 @@ class LogItemAccumulatorTest {
 
         assertEquals("Line 1", assertIs<LogItem.Entry>(first.single()).message)
         assertEquals(2, accumulator.items.size)
+    }
+
+    @Test
+    fun `lines a run logs about itself are read back`() {
+        val output = File.createTempFile("patched", ".apk").apply { writeBytes(ByteArray(2048)) }
+        val items = try {
+            LogItemAccumulator().appendAll(
+                listOf(
+                    PatchRunLog.build(stripsNativeLibs = true),
+                    PatchRunLog.device(stats = null),
+                    PatchRunLog.started("com.example.app", "1.2.3", output, isSplit = true, ApkArchitecture.ARM64_V8A, patchCount = 12),
+                    PatchRunLog.source(PatchSourceRef(name = "Two words", version = null)),
+                    PatchRunLog.runtime(PatcherVm.JVM, heapLimitMb = 512),
+                    PatchRunLog.succeeded(output, 65.seconds)
+                ).map { LogLevel.INFO to it }
+            )
+        } finally {
+            output.delete()
+        }
+
+        assertEquals(2, items.size)
+        val banner = assertIs<LogItem.StartBanner>(items[0])
+        assertEquals("com.example.app" to "1.2.3", banner.packageName to banner.version)
+        assertEquals(listOf(PatchSourceRef(name = "Two words", version = null)), banner.sources)
+        assertEquals(PatchRunLog.RUNTIME_JVM to "512MB", banner.runtimeName to banner.runtimeMemoryLimitMb)
+        assertEquals(Triple(true, true, 12), Triple(banner.stripsNativeLibs, banner.isSplit, banner.patchCount))
+        assertEquals("1m 5s", assertIs<LogItem.SuccessSummary>(items[1]).elapsedSec)
     }
 }

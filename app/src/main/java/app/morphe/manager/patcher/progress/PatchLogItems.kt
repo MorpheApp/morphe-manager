@@ -8,37 +8,37 @@ package app.morphe.manager.patcher.progress
 import app.morphe.manager.patcher.logger.LogLevel
 import app.morphe.manager.patcher.logger.logField
 import app.morphe.manager.patcher.patch.PatchSourceRef
+import app.morphe.manager.patcher.progress.PatchRunLog.FIELD_ANDROID
+import app.morphe.manager.patcher.progress.PatchRunLog.FIELD_API
+import app.morphe.manager.patcher.progress.PatchRunLog.FIELD_DEVICE
+import app.morphe.manager.patcher.progress.PatchRunLog.FIELD_ELAPSED
+import app.morphe.manager.patcher.progress.PatchRunLog.FIELD_MANAGER
+import app.morphe.manager.patcher.progress.PatchRunLog.FIELD_MEMORY_LIMIT
+import app.morphe.manager.patcher.progress.PatchRunLog.FIELD_MODEL
+import app.morphe.manager.patcher.progress.PatchRunLog.FIELD_NAME
+import app.morphe.manager.patcher.progress.PatchRunLog.FIELD_NATIVE_LIBS
+import app.morphe.manager.patcher.progress.PatchRunLog.FIELD_PACKAGE
+import app.morphe.manager.patcher.progress.PatchRunLog.FIELD_PATCHER
+import app.morphe.manager.patcher.progress.PatchRunLog.FIELD_PATCHES
+import app.morphe.manager.patcher.progress.PatchRunLog.FIELD_RAM_AVAIL
+import app.morphe.manager.patcher.progress.PatchRunLog.FIELD_RAM_TOTAL
+import app.morphe.manager.patcher.progress.PatchRunLog.FIELD_SIZE
+import app.morphe.manager.patcher.progress.PatchRunLog.FIELD_SPLIT
+import app.morphe.manager.patcher.progress.PatchRunLog.FIELD_STORAGE_AVAIL
+import app.morphe.manager.patcher.progress.PatchRunLog.FIELD_STORAGE_TOTAL
+import app.morphe.manager.patcher.progress.PatchRunLog.FIELD_VERSION
+import app.morphe.manager.patcher.progress.PatchRunLog.PREFIX_BUILD
+import app.morphe.manager.patcher.progress.PatchRunLog.PREFIX_DEVICE
+import app.morphe.manager.patcher.progress.PatchRunLog.PREFIX_RUNTIME
+import app.morphe.manager.patcher.progress.PatchRunLog.PREFIX_SOURCE
+import app.morphe.manager.patcher.progress.PatchRunLog.PREFIX_STARTED
+import app.morphe.manager.patcher.progress.PatchRunLog.PREFIX_SUCCEEDED
 import app.morphe.manager.patcher.runtime.ResourceMonitor.LOG_HEAP_LIMIT_PREFIX
 import app.morphe.manager.patcher.runtime.ResourceMonitor.LOG_MEMORY_FIELD_AVERAGE
 import app.morphe.manager.patcher.runtime.ResourceMonitor.LOG_MEMORY_FIELD_MAX
 import app.morphe.manager.patcher.runtime.ResourceMonitor.LOG_MEMORY_PREFIX_DONE
 import app.morphe.manager.patcher.runtime.ResourceMonitor.LOG_USAGE_FIELD_IO_PEAK
 import app.morphe.manager.patcher.runtime.ResourceMonitor.LOG_USAGE_PREFIX_DONE
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_FIELD_ANDROID
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_FIELD_API
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_FIELD_DEVICE
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_FIELD_ELAPSED
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_FIELD_MANAGER
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_FIELD_MEMORY_LIMIT
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_FIELD_MODEL
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_FIELD_NAME
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_FIELD_NATIVE_LIBS
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_FIELD_PACKAGE
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_FIELD_PATCHER
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_FIELD_PATCHES
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_FIELD_RAM_AVAIL
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_FIELD_RAM_TOTAL
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_FIELD_SIZE
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_FIELD_SPLIT
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_FIELD_STORAGE_AVAIL
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_FIELD_STORAGE_TOTAL
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_FIELD_VERSION
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_PREFIX_BUILD
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_PREFIX_DEVICE
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_PREFIX_RUNTIME
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_PREFIX_SOURCE
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_PREFIX_STARTED
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_PREFIX_SUCCEEDED
 import app.morphe.manager.util.formatBytesForReport
 import kotlinx.collections.immutable.persistentListOf
 
@@ -146,34 +146,34 @@ internal class LogItemAccumulator(private val maxItems: Int = Int.MAX_VALUE) {
 
     fun append(level: LogLevel, message: String): List<LogItem> {
         when {
-            message.startsWith(LOG_WORKER_PREFIX_BUILD) -> {
-                managerVersion = message.logField(LOG_WORKER_FIELD_MANAGER)
-                patcherVersion = message.logField(LOG_WORKER_FIELD_PATCHER)
-                stripsNativeLibs = message.logField(LOG_WORKER_FIELD_NATIVE_LIBS)?.toBooleanStrictOrNull()
+            message.startsWith(PREFIX_BUILD) -> {
+                managerVersion = message.logField(FIELD_MANAGER)
+                patcherVersion = message.logField(FIELD_PATCHER)
+                stripsNativeLibs = message.logField(FIELD_NATIVE_LIBS)?.toBooleanStrictOrNull()
                 updateStartBanner()
             }
-            message.startsWith(LOG_WORKER_PREFIX_SOURCE) -> {
-                message.logField(LOG_WORKER_FIELD_NAME)?.let { name ->
+            message.startsWith(PREFIX_SOURCE) -> {
+                message.logField(FIELD_NAME)?.let { name ->
                     sources += PatchSourceRef(
                         name = name,
-                        version = message.logField(LOG_WORKER_FIELD_VERSION)?.takeIf { it != "?" }
+                        version = message.logField(FIELD_VERSION)?.takeIf { it != "?" }
                     )
                     updateStartBanner()
                 }
             }
-            message.startsWith(LOG_WORKER_PREFIX_RUNTIME) -> {
-                runtimeName = message.logField(LOG_WORKER_FIELD_NAME)
-                runtimeMemoryLimitMb = message.logField(LOG_WORKER_FIELD_MEMORY_LIMIT)?.let { "${it}MB" }
+            message.startsWith(PREFIX_RUNTIME) -> {
+                runtimeName = message.logField(FIELD_NAME)
+                runtimeMemoryLimitMb = message.logField(FIELD_MEMORY_LIMIT)?.let { "${it}MB" }
                 updateStartBanner()
             }
-            message.startsWith(LOG_WORKER_PREFIX_DEVICE) -> {
-                androidVersion = message.logField(LOG_WORKER_FIELD_ANDROID)?.let { v ->
-                    message.logField(LOG_WORKER_FIELD_API)?.let { "$v (API $it)" } ?: v
+            message.startsWith(PREFIX_DEVICE) -> {
+                androidVersion = message.logField(FIELD_ANDROID)?.let { v ->
+                    message.logField(FIELD_API)?.let { "$v (API $it)" } ?: v
                 }
-                ramAvailable = message.logField(LOG_WORKER_FIELD_RAM_AVAIL)
-                ramTotal     = message.logField(LOG_WORKER_FIELD_RAM_TOTAL)
-                storageAvailable = message.logField(LOG_WORKER_FIELD_STORAGE_AVAIL)
-                storageTotal     = message.logField(LOG_WORKER_FIELD_STORAGE_TOTAL)
+                ramAvailable = message.logField(FIELD_RAM_AVAIL)
+                ramTotal     = message.logField(FIELD_RAM_TOTAL)
+                storageAvailable = message.logField(FIELD_STORAGE_AVAIL)
+                storageTotal     = message.logField(FIELD_STORAGE_TOTAL)
                 updateStartBanner()
             }
             message.startsWith(LOG_MEMORY_PREFIX_DONE) -> {
@@ -188,26 +188,26 @@ internal class LogItemAccumulator(private val maxItems: Int = Int.MAX_VALUE) {
             message.startsWith(LOG_HEAP_LIMIT_PREFIX) -> {
                 // Auxiliary lines consumed without emitting a LogItem
             }
-            message.startsWith(LOG_WORKER_PREFIX_STARTED) -> {
-                val pkg = message.logField(LOG_WORKER_FIELD_PACKAGE)
-                deviceManufacturer = message.logField(LOG_WORKER_FIELD_DEVICE)
-                deviceModel = message.logField(LOG_WORKER_FIELD_MODEL)
+            message.startsWith(PREFIX_STARTED) -> {
+                val pkg = message.logField(FIELD_PACKAGE)
+                deviceManufacturer = message.logField(FIELD_DEVICE)
+                deviceModel = message.logField(FIELD_MODEL)
                 if (pkg != null) {
                     startPackage = pkg
-                    startVersion = message.logField(LOG_WORKER_FIELD_VERSION) ?: "?"
-                    startApkSize = message.logBytes(LOG_WORKER_FIELD_SIZE)
-                    startPatchCount = message.logField(LOG_WORKER_FIELD_PATCHES)?.toIntOrNull() ?: 0
-                    startIsSplit = message.logField(LOG_WORKER_FIELD_SPLIT) == "true"
+                    startVersion = message.logField(FIELD_VERSION) ?: "?"
+                    startApkSize = message.logBytes(FIELD_SIZE)
+                    startPatchCount = message.logField(FIELD_PATCHES)?.toIntOrNull() ?: 0
+                    startIsSplit = message.logField(FIELD_SPLIT) == "true"
                     startBannerIndex = targetList.size
                     addItem(buildStartBanner())
                 } else {
                     addItem(LogItem.Entry(level, message))
                 }
             }
-            message.startsWith(LOG_WORKER_PREFIX_SUCCEEDED) -> {
-                successOutputSize = message.logBytes(LOG_WORKER_FIELD_SIZE)
+            message.startsWith(PREFIX_SUCCEEDED) -> {
+                successOutputSize = message.logBytes(FIELD_SIZE)
                 successElapsedSec = formatElapsed(
-                    message.logField(LOG_WORKER_FIELD_ELAPSED)?.filter { it.isDigit() }?.toLongOrNull()
+                    message.logField(FIELD_ELAPSED)?.filter { it.isDigit() }?.toLongOrNull()
                 )
                 successSummaryIndex = targetList.size
                 addItem(buildSuccessSummary())

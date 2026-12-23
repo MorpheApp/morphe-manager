@@ -40,8 +40,8 @@ import app.morphe.manager.R
 import app.morphe.manager.patcher.logger.LogLevel
 import app.morphe.manager.patcher.progress.LogItem
 import app.morphe.manager.patcher.progress.PatchProgressSource
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.RUNTIME_ART
-import app.morphe.manager.patcher.worker.PatcherWorker.Companion.RUNTIME_JVM
+import app.morphe.manager.patcher.progress.PatchRunLog.RUNTIME_ART
+import app.morphe.manager.patcher.progress.PatchRunLog.RUNTIME_JVM
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.screen.shared.Animations
 import app.morphe.manager.ui.theme.MorpheBrandTeal

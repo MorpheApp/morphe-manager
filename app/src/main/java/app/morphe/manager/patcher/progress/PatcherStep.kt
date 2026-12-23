@@ -13,6 +13,7 @@ package app.morphe.manager.patcher.progress
 import android.os.Parcelable
 import androidx.annotation.StringRes
 import app.morphe.manager.R
+import app.morphe.patcher.PatcherTask
 import kotlinx.parcelize.Parcelize
 
 enum class StepCategory(@param:StringRes val displayName: Int) {
@@ -48,3 +49,8 @@ data class Step(
     val state: State = State.WAITING,
     val message: String? = null
 ) : Parcelable
+
+typealias ProgressEventHandler = (name: String?, state: State?, message: String?) -> Unit
+
+/** Called from the threads of the patcher, so it must be thread-safe. */
+typealias TaskProgressHandler = (task: PatcherTask, done: Long, total: Long) -> Unit
