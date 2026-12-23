@@ -13,6 +13,8 @@ import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.data.room.apps.installed.reinstallsByMount
 import app.morphe.manager.data.room.apps.installed.trackingKey
 import app.morphe.manager.domain.apk.ApkSignatureCheck
+import app.morphe.manager.domain.apk.AppDataResolver
+import app.morphe.manager.domain.apk.AppDataSource
 import app.morphe.manager.domain.apk.LocalApkSources
 import app.morphe.manager.domain.apk.apkSignatureCheck
 import app.morphe.manager.domain.bundles.AppPatchUpdateChecker
@@ -38,8 +40,6 @@ import app.morphe.manager.patcher.patch.VersionSupport
 import app.morphe.manager.patcher.patch.installerTypeFor
 import app.morphe.manager.patcher.split.SplitApkInspector
 import app.morphe.manager.ui.model.declaresPackageName
-import app.morphe.manager.util.AppDataResolver
-import app.morphe.manager.util.AppDataSource
 import app.morphe.manager.util.Options
 import app.morphe.manager.util.PM
 import app.morphe.manager.util.PatchSelection

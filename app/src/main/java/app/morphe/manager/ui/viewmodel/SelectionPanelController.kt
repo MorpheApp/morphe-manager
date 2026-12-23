@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.morphe.manager.R
+import app.morphe.manager.domain.apk.AppDataResolver
 import app.morphe.manager.domain.manager.loadCopySelectionCandidates
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchOptionsRepository
@@ -23,7 +24,6 @@ import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.ui.screen.shared.CopySelectionCandidate
 import app.morphe.manager.ui.screen.shared.UserMessages
-import app.morphe.manager.util.AppDataResolver
 import app.morphe.manager.util.Options
 import app.morphe.manager.util.PatchSelection
 import kotlinx.coroutines.CoroutineScope

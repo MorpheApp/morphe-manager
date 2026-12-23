@@ -16,8 +16,11 @@ import androidx.lifecycle.viewModelScope
 import app.morphe.manager.R
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.data.room.apps.original.OriginalApk
+import app.morphe.manager.domain.apk.AppDataResolver
+import app.morphe.manager.domain.apk.AppDataSource
 import app.morphe.manager.domain.apk.InstalledPatchState
 import app.morphe.manager.domain.apk.LocalApkSources
+import app.morphe.manager.domain.apk.ResolverRecords
 import app.morphe.manager.domain.installer.BatchUninstaller
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.OriginalApkRepository

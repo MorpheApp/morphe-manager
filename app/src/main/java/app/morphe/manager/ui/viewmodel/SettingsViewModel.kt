@@ -16,6 +16,8 @@ import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.morphe.manager.domain.apk.AppDataResolver
+import app.morphe.manager.domain.apk.AppDataSource
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.installer.RootInstaller
 import app.morphe.manager.domain.installer.SessionInstaller
@@ -40,8 +42,6 @@ import app.morphe.manager.ui.screen.shared.CopySelectionCandidate
 import app.morphe.manager.ui.screen.shared.PatchEntry
 import app.morphe.manager.ui.screen.shared.patchEntries
 import app.morphe.manager.util.ApkDownloadHelperContract
-import app.morphe.manager.util.AppDataResolver
-import app.morphe.manager.util.AppDataSource
 import app.morphe.manager.util.PM
 import app.morphe.manager.worker.ScheduleInterval
 import kotlinx.coroutines.Dispatchers

@@ -45,8 +45,6 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toDrawable
-import app.morphe.manager.util.AppDataResolver
-import app.morphe.manager.util.AppDataSource
 import app.morphe.manager.util.PlayStoreIconData
 import app.morphe.manager.util.PlayStoreIcons
 import app.morphe.manager.util.endEdgeX
@@ -65,6 +63,8 @@ import me.zhanghai.android.appiconloader.iconloaderlib.BaseIconFactory
 import me.zhanghai.android.appiconloader.iconloaderlib.IconNormalizer
 import org.koin.compose.koinInject
 import android.graphics.Path as AndroidPath
+import app.morphe.manager.domain.apk.AppDataResolver
+import app.morphe.manager.domain.apk.AppDataSource
 import coil.size.Size as CoilSize
 
 /**

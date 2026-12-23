@@ -12,6 +12,7 @@ import android.net.Uri
 import android.os.Build
 import android.util.Log
 import app.morphe.manager.data.platform.Filesystem
+import app.morphe.manager.domain.apk.AppDataResolver
 import app.morphe.manager.domain.apk.InstalledApkInfo
 import app.morphe.manager.domain.apk.LocalApkSources
 import app.morphe.manager.domain.apk.SavedApkInfo
@@ -23,7 +24,6 @@ import app.morphe.manager.patcher.split.SplitApkInspector
 import app.morphe.manager.patcher.split.SplitApkPreparer
 import app.morphe.manager.ui.model.SelectedApp
 import app.morphe.manager.ui.screen.shared.readableLabel
-import app.morphe.manager.util.AppDataResolver
 import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.util.PM
 import app.morphe.manager.util.copyApkInto

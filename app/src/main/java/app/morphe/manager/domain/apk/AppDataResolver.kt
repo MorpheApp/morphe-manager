@@ -3,7 +3,7 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.util
+package app.morphe.manager.domain.apk
 
 import android.content.Context
 import android.content.pm.ApplicationInfo
@@ -18,6 +18,11 @@ import app.morphe.manager.data.room.apps.original.OriginalApk
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
+import app.morphe.manager.util.AppCoroutineScope
+import app.morphe.manager.util.KnownApps
+import app.morphe.manager.util.PM
+import app.morphe.manager.util.cleanPackageLabel
+import app.morphe.manager.util.displayName
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
