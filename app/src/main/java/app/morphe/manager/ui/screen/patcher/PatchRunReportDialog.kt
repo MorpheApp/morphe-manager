@@ -43,7 +43,7 @@ fun DialogHostScope.PatchRunReportDialog(
 ) {
     val copyToClipboard = rememberCopyToClipboard()
     // Laid out as the expert log panel lays out a live run
-    val logItems = remember(report) { LogItemAccumulator().appendAll(report.log).toList() }
+    val logItems = remember(report) { LogItemAccumulator().appendAll(report.log) }
 
     val warningsExpanded = remember { MutableTransitionState(true) }
     val logExpanded = remember { MutableTransitionState(true) }

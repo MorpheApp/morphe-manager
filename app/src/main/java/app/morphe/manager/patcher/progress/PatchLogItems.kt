@@ -40,6 +40,7 @@ import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_PREF
 import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_PREFIX_STARTED
 import app.morphe.manager.patcher.worker.PatcherWorker.Companion.LOG_WORKER_PREFIX_SUCCEEDED
 import app.morphe.manager.util.formatBytesForReport
+import kotlinx.collections.immutable.persistentListOf
 
 /** An entry of the log panel: a line as it was logged, or a card gathering what several lines say. */
 sealed interface LogItem {
@@ -106,11 +107,12 @@ private fun formatElapsed(ms: Long?): String {
  * Consumes auxiliary metadata lines for [LogItem.StartBanner] and [LogItem.SuccessSummary],
  * updating banners in-place when metadata arrives before or after the banner marker.
  */
-internal class LogItemAccumulator(
-    private val targetList: MutableList<LogItem> = mutableListOf(),
-    private val maxItems: Int = Int.MAX_VALUE
-) {
-    val items: List<LogItem> get() = targetList
+internal class LogItemAccumulator(private val maxItems: Int = Int.MAX_VALUE) {
+    // Shares its structure with every list handed out, so a line added to a long log does not copy it
+    private val targetList = persistentListOf<LogItem>().builder()
+
+    /** The items as they stand, which later lines leave alone. */
+    val items: List<LogItem> get() = targetList.build()
 
     private var startBannerIndex = -1
     private var successSummaryIndex = -1
@@ -214,43 +216,14 @@ internal class LogItemAccumulator(
                 addItem(LogItem.Entry(level, message))
             }
         }
-        return targetList
+        return items
     }
 
     fun appendAll(entries: List<Pair<LogLevel, String>>): List<LogItem> {
         for ((level, message) in entries) {
             append(level, message)
         }
-        return targetList
-    }
-
-    fun reset() {
-        targetList.clear()
-        startBannerIndex = -1
-        successSummaryIndex = -1
-        managerVersion = null
-        patcherVersion = null
-        stripsNativeLibs = null
-        sources.clear()
-        runtimeName = null
-        runtimeMemoryLimitMb = null
-        androidVersion = null
-        ramAvailable = null
-        ramTotal = null
-        storageAvailable = null
-        storageTotal = null
-        startPackage = null
-        startVersion = null
-        startApkSize = null
-        startPatchCount = 0
-        startIsSplit = false
-        deviceManufacturer = null
-        deviceModel = null
-        successOutputSize = null
-        successElapsedSec = null
-        processHeapAverageMb = null
-        processHeapMaxMb = null
-        ioPeakKbPerSec = null
+        return items
     }
 
     private fun addItem(item: LogItem) {

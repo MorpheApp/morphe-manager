@@ -135,7 +135,6 @@ private fun PatcherScreenContent(
         }
     }
 
-    val patchesProgress = patcherViewModel.patchesProgress
     val unknownErrorText = stringResource(R.string.patcher_unknown_error)
 
     // A failed run opens the error dialog once. The event is not heard again by a recreated
@@ -424,7 +423,6 @@ private fun PatcherScreenContent(
                     if (useExpertMode) {
                         ExpertPatchingInProgress(
                             progress = { displayProgress.value },
-                            patchesProgress = patchesProgress,
                             patchProgress = patcherViewModel.patchRun,
                             packageName = patcherViewModel.packageName,
                             patcherSucceeded = patcherSucceeded,
@@ -434,7 +432,6 @@ private fun PatcherScreenContent(
                     } else {
                         SimplePatchingInProgress(
                             progress = { displayProgress.value },
-                            patchesProgress = patchesProgress,
                             patchProgress = patcherViewModel.patchRun,
                             showLongStepWarning = showLongStepWarning,
                             onCancelClick = { showCancelDialog = true },
@@ -493,7 +490,7 @@ private fun PatcherScreenContent(
                     PatchingFailed(
                         summary = patchedAppSummary,
                         errorMessage = patcherViewModel.failureMessage,
-                        failedPatch = patcherViewModel.patchRun.failedPatch,
+                        failedPatch = patcherViewModel.failedPatch,
                         onHomeClick = onBackClick,
                         onErrorClick = { shownFailure = PatcherFailure.PATCHING },
                         warningCount = runReport?.warnings?.size,

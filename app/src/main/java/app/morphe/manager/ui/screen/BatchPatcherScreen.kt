@@ -533,7 +533,6 @@ fun BatchPatcherScreen(
                         if (useExpertMode) {
                             ExpertPatchingInProgress(
                                 progress = { displayProgress.value },
-                                patchesProgress = shownRun.patchesProgress,
                                 patchProgress = shownRun,
                                 packageName = shownPackageName,
                                 queueHeader = { BatchRunHeader(state = current) },
@@ -545,7 +544,6 @@ fun BatchPatcherScreen(
                             val longStepWarning by shownRun.showLongStepWarning.collectAsStateWithLifecycle()
                             SimplePatchingInProgress(
                                 progress = { displayProgress.value },
-                                patchesProgress = shownRun.patchesProgress,
                                 patchProgress = shownRun,
                                 showLongStepWarning = longStepWarning,
                                 queueHeader = { BatchRunHeader(state = current) },

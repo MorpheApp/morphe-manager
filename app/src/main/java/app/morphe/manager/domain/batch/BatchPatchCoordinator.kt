@@ -611,7 +611,7 @@ class BatchPatchCoordinator(
 
         val selectedApp = withContext(Dispatchers.IO) { materialize(item) }
         if (selectedApp == null) {
-            runProgress.finish()
+            runProgress.stopStallWatch()
             updateItem(index) {
                 it.copy(
                     state = BatchItemState.FAILED,
@@ -636,12 +636,9 @@ class BatchPatchCoordinator(
             onPatchCompleted = { runProgress.onPatchCompleted() },
             onPatchFailed = runProgress::onPatchFailed,
             onPatchingRestarted = { runProgress.onRestart() },
-            // Called on the worker's thread, while the steps are only ever changed on the main one
             setInputFile = { file, needsSplit, merged ->
-                withContext(Dispatchers.Main) {
-                    if (merged) mergedApkKept = true
-                    runProgress.updateSplitRequirement(file, needsSplit, merged)
-                }
+                if (merged) mergedApkKept = true
+                runProgress.updateSplitRequirement(file, needsSplit, merged)
             },
             onProgress = runProgress::onProgress,
             onTaskProgress = runProgress::onTaskProgress,
@@ -688,7 +685,7 @@ class BatchPatchCoordinator(
                         ?.lineSequence()
                         ?.firstOrNull { it.isNotBlank() }
                     updateItem(index) {
-                        it.copy(state = BatchItemState.FAILED, message = failure, failedPatch = runProgress.failedPatch)
+                        it.copy(state = BatchItemState.FAILED, message = failure, failedPatch = runProgress.state.value.failedPatch)
                     }
                 }
             }
@@ -697,7 +694,7 @@ class BatchPatchCoordinator(
             // the application scope, so it would otherwise poll forever
             withContext(NonCancellable) {
                 activeWorkId = null
-                runProgress.finish()
+                runProgress.stopStallWatch()
                 // The log goes with the run, so what the summary has to say of it is taken now
                 val report = runProgress.report()
                 updateItem(index) { it.copy(report = report) }

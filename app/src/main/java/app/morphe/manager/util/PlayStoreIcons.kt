@@ -7,7 +7,6 @@ package app.morphe.manager.util
 
 import android.graphics.BitmapFactory
 import app.morphe.manager.data.platform.Filesystem
-import coil.request.Options
 import okhttp3.OkHttpClient
 
 /** What the icon service takes as a package name, so nothing else becomes a request or a file name. */

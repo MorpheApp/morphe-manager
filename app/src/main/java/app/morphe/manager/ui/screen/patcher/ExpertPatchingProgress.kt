@@ -24,8 +24,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -40,7 +40,6 @@ import app.morphe.manager.R
 import app.morphe.manager.patcher.logger.LogLevel
 import app.morphe.manager.patcher.progress.LogItem
 import app.morphe.manager.patcher.progress.PatchProgressSource
-import app.morphe.manager.patcher.progress.State
 import app.morphe.manager.patcher.worker.PatcherWorker.Companion.RUNTIME_ART
 import app.morphe.manager.patcher.worker.PatcherWorker.Companion.RUNTIME_JVM
 import app.morphe.manager.ui.screen.shared.*
@@ -65,7 +64,7 @@ private const val SCROLL_THROTTLE_MS = 150L
  * Expert mode patching screen.
  *
  * Shows a horizontal linear progress bar, step pipeline, and real-time log
- * output sourced directly from [PatchProgressSource.logs].
+ * output sourced directly from [PatchProgressSource.logItems].
  *
  * @param stepLabel Shown in place of the step the run is on, for a queue to say what it is busy
  *   with once the run it shows is over.
@@ -73,7 +72,6 @@ private const val SCROLL_THROTTLE_MS = 150L
 @Composable
 fun ExpertPatchingInProgress(
     progress: () -> Float,
-    patchesProgress: Pair<Int, Int>,
     patchProgress: PatchProgressSource,
     packageName: String? = null,
     patcherSucceeded: Boolean? = null,
@@ -82,16 +80,17 @@ fun ExpertPatchingInProgress(
     onCancelClick: () -> Unit,
     onGamesClick: (() -> Unit)? = null
 ) {
-    val (completed, total) = patchesProgress
-    val initialIndex = (patchProgress.logs.size - 1).coerceAtLeast(0)
+    // Read by the log panel alone, so a line logged leaves the rest of the screen as it is
+    val logItems = patchProgress.logItems.collectAsRunState()
+    val initialIndex = remember { logItems.value.lastIndex.coerceAtLeast(0) }
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = initialIndex)
     val windowSize = rememberWindowSize()
 
     LaunchedEffect(patchProgress, patcherSucceeded) {
         var lastScrollTime = 0L
-        snapshotFlow { patchProgress.totalLogCount }
-            .collect { count ->
-                if (count > 0 && patchProgress.logItems.isNotEmpty()) {
+        snapshotFlow { logItems.value }
+            .collect { items ->
+                if (items.isNotEmpty()) {
                     val now = System.currentTimeMillis()
                     val elapsed = now - lastScrollTime
                     if (elapsed < SCROLL_THROTTLE_MS && patcherSucceeded == null) {
@@ -99,7 +98,7 @@ fun ExpertPatchingInProgress(
                     } else if (lastScrollTime == 0L) {
                         delay(50.milliseconds)
                     }
-                    val targetIndex = (patchProgress.logItems.size - 1).coerceAtLeast(0)
+                    val targetIndex = logItems.value.lastIndex.coerceAtLeast(0)
                     // A slow device has no CPU time to spare for scrolling there while patching
                     if (patcherSucceeded == null && isSlowPatchingDevice) {
                         listState.scrollToItem(targetIndex)
@@ -130,8 +129,6 @@ fun ExpertPatchingInProgress(
     val header: @Composable () -> Unit = {
         ExpertProgressHeader(
             progress = progress,
-            completed = completed,
-            total = total,
             patchProgress = patchProgress,
             packageName = packageName,
             patcherSucceeded = patcherSucceeded,
@@ -142,6 +139,7 @@ fun ExpertPatchingInProgress(
     val logPanel: @Composable (Modifier) -> Unit = { panelModifier ->
         ExpertLogPanel(
             patchProgress = patchProgress,
+            logItems = { logItems.value },
             listState = listState,
             modifier = panelModifier
         )
@@ -236,25 +234,17 @@ fun ExpertPatchingInProgress(
 @Composable
 private fun ExpertProgressHeader(
     progress: () -> Float,
-    completed: Int,
-    total: Int,
     patchProgress: PatchProgressSource,
     packageName: String? = null,
     patcherSucceeded: Boolean? = null,
     showScreenLabel: Boolean = true,
     stepLabel: String? = null
 ) {
-    // Keyed on the run: a queue swaps in a new source without leaving composition
-    val currentStep by remember(patchProgress) {
-        derivedStateOf {
-            patchProgress.steps.firstOrNull { it.state == State.RUNNING }
-        }
-    }
+    val run = patchProgress.state.collectAsRunState()
+    val currentStep by remember(run) { derivedStateOf { run.value.runningStep } }
     // Only which task runs, so its count moving on leaves the step name alone
-    val runningTask by remember(patchProgress) {
-        derivedStateOf {
-            patchProgress.runningTask?.task?.takeIf { patchProgress.steps.any { it.state == State.RUNNING } }
-        }
+    val runningTask by remember(run) {
+        derivedStateOf { run.value.run { runningTask?.task?.takeIf { runningStep != null } } }
     }
 
     // The eased progress moves every frame, so only the whole percent is read while composing
@@ -300,8 +290,6 @@ private fun ExpertProgressHeader(
 
                     CountBadge(
                         patchProgress = patchProgress,
-                        completed = completed,
-                        total = total,
                         patcherSucceeded = patcherSucceeded
                     )
 
@@ -335,12 +323,11 @@ private fun ExpertProgressHeader(
 @Composable
 private fun CountBadge(
     patchProgress: PatchProgressSource,
-    completed: Int,
-    total: Int,
     patcherSucceeded: Boolean?
 ) {
     val context = LocalContext.current
-    val task = patchProgress.runningTask?.takeIf { it.task.countsItems }
+    val run by patchProgress.state.collectAsRunState()
+    val task = run.runningTask?.takeIf { it.task.countsItems }
     when {
         task != null -> StatusBadge(
             text = stringResource(
@@ -352,8 +339,8 @@ private fun CountBadge(
         )
 
         // A finished run wears the same success tone as the success card
-        total > 0 -> StatusBadge(
-            text = stringResource(R.string.patcher_patches_progress_format, completed, total),
+        run.totalPatches > 0 -> StatusBadge(
+            text = stringResource(R.string.patcher_patches_progress_format, run.completedPatches, run.totalPatches),
             tone = if (patcherSucceeded == true) SemanticTone.Success else SemanticTone.Primary
         )
     }
@@ -384,14 +371,14 @@ private val PatcherTask.labelRes: Int
         PatcherTask.WRITING_APK -> R.string.patcher_task_writing_apk
     }
 
-/** Scrollable log panel backed directly by [PatchProgressSource.logs]. */
+/** Scrollable panel of the [logItems] of a run, which only its list reads. */
 @Composable
 private fun ExpertLogPanel(
     modifier: Modifier = Modifier,
     patchProgress: PatchProgressSource,
+    logItems: () -> List<LogItem>,
     listState: LazyListState
 ) {
-    val logItems = patchProgress.logItems
     // Decoration only: the log's own colors keep telling warnings and errors apart
     val appAccent = LocalAccent.current
     val dotColor = appAccent ?: MorpheBrandTeal
@@ -420,7 +407,8 @@ private fun ExpertLogPanel(
                 .verticalScrollFade(listState),
             contentPadding = PaddingValues(vertical = PatcherCardMargin)
         ) {
-            if (logItems.isEmpty()) {
+            val items = logItems()
+            if (items.isEmpty()) {
                 item {
                     Box(
                         modifier = Modifier
@@ -454,10 +442,10 @@ private fun ExpertLogPanel(
             }
 
             items(
-                count = logItems.size,
+                count = items.size,
                 key = { index -> index }
             ) { index ->
-                LogItemContent(logItems[index])
+                LogItemContent(items[index])
             }
         }
     }

@@ -126,21 +126,6 @@ class LogItemAccumulatorTest {
     }
 
     @Test
-    fun `reset clears items and banner indices`() {
-        val accumulator = LogItemAccumulator()
-        accumulator.appendAll(sampleLogStream())
-        assertTrue(accumulator.items.isNotEmpty())
-
-        accumulator.reset()
-        assertTrue(accumulator.items.isEmpty())
-
-        accumulator.append(LogLevel.INFO, "New run first line")
-        assertEquals(1, accumulator.items.size)
-        val entry = assertIs<LogItem.Entry>(accumulator.items[0])
-        assertEquals("New run first line", entry.message)
-    }
-
-    @Test
     fun `accumulator caps maximum item retention while preserving start banner`() {
         val accumulator = LogItemAccumulator(maxItems = 5)
 
@@ -173,11 +158,12 @@ class LogItemAccumulatorTest {
     }
 
     @Test
-    fun `accumulator mutates external target list directly`() {
-        val externalList = mutableListOf<LogItem>()
-        val accumulator = LogItemAccumulator(targetList = externalList)
-        accumulator.append(LogLevel.INFO, "Line 1")
-        assertEquals(1, externalList.size)
-        assertEquals("Line 1", assertIs<LogItem.Entry>(externalList[0]).message)
+    fun `items handed out are left alone by later lines`() {
+        val accumulator = LogItemAccumulator()
+        val first = accumulator.append(LogLevel.INFO, "Line 1")
+        accumulator.append(LogLevel.INFO, "Line 2")
+
+        assertEquals("Line 1", assertIs<LogItem.Entry>(first.single()).message)
+        assertEquals(2, accumulator.items.size)
     }
 }
