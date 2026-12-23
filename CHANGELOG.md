@@ -1,3 +1,27 @@
+## [2.13.0-dev.1](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0...v2.13.0-dev.1) (2026-12-23)
+
+### Features
+
+* Add a refresh button on Android TV ([6d138a4](https://github.com/MorpheApp/morphe-manager/commit/6d138a4d5d753e6d9913f0715d6f204bdacf2926))
+* Close the settings backup dialogs once a transfer is done ([1e13435](https://github.com/MorpheApp/morphe-manager/commit/1e13435a51a7048d8ce4eaaeca382a112b586bef))
+* Pick the language content is translated into ([92139f2](https://github.com/MorpheApp/morphe-manager/commit/92139f210a79dfb2867c2a2c109728df06c8ff92))
+
+### Performance Improvements
+
+* Follow installer and Shizuku changes instead of polling them ([961200b](https://github.com/MorpheApp/morphe-manager/commit/961200beb90b0de654ffc6ee9abeee5922b23c8c))
+
+### Bug Fixes
+
+* Apply the chosen card color to sources with a colorless icon ([046c6da](https://github.com/MorpheApp/morphe-manager/commit/046c6da536c3079faa12a26c160595b31e34bad2))
+* Give sources and apps without a color the theme accent too ([755fc9c](https://github.com/MorpheApp/morphe-manager/commit/755fc9c446c335d9489db8abc1e5ca32413464c0))
+* Keep a refreshed picture from being replaced by the older one ([38d36fc](https://github.com/MorpheApp/morphe-manager/commit/38d36fc750349053000701bee28ebf2e3d4f1db6))
+* Keep a source update asked for as another one ends ([674d08e](https://github.com/MorpheApp/morphe-manager/commit/674d08e46b52394014bbc6f5c74654de5902daec))
+* Keep split archives under the version they hold ([#1702](https://github.com/MorpheApp/morphe-manager/issues/1702)) ([8457d53](https://github.com/MorpheApp/morphe-manager/commit/8457d5343e085c591fd68ae57b80edec26c46ce0))
+* Keep the screen on while apps are installing ([da35d54](https://github.com/MorpheApp/morphe-manager/commit/da35d54a6e0d6e40262c89f226f15eaf2a8a330c))
+* List every installer activity an app offers ([51ae9a8](https://github.com/MorpheApp/morphe-manager/commit/51ae9a851e0c03980607e8e4d0b1e48a79816f61))
+* Offer to open Shizuku when it is not running or lacks access ([f093b0a](https://github.com/MorpheApp/morphe-manager/commit/f093b0a189c8e47ab762aadc863e870f4640eafb))
+* Use the system installer when the selected one is gone ([e002bd5](https://github.com/MorpheApp/morphe-manager/commit/e002bd5004ecc8c51f9ba82454c52429ddbddf30))
+
 ## [2.12.0](https://github.com/MorpheApp/morphe-manager/compare/v2.11.0...v2.12.0) (2026-12-20)
 
 ### Features
