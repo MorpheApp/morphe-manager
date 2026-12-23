@@ -26,11 +26,14 @@ import app.morphe.manager.domain.bundles.*
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.manager.*
 import app.morphe.manager.domain.repository.*
+import app.morphe.manager.domain.selection.PatchSelectionUtils.restrictTo
+import app.morphe.manager.domain.selection.PatchSelectionUtils.sanitizeForPatcher
 import app.morphe.manager.domain.selection.PickedConfiguration
 import app.morphe.manager.domain.selection.RunPlan
 import app.morphe.manager.domain.selection.RunPlanner
 import app.morphe.manager.domain.selection.RunRequest
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
+import app.morphe.manager.domain.selection.appliedPatches
 import app.morphe.manager.patcher.patch.*
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.otherBuildPatchesByUid
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchNamesByUid
@@ -40,8 +43,6 @@ import app.morphe.manager.ui.model.navigation.Patcher
 import app.morphe.manager.ui.screen.home.buildText
 import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
-import app.morphe.manager.util.PatchSelectionUtils.restrictTo
-import app.morphe.manager.util.PatchSelectionUtils.sanitizeForPatcher
 import app.morphe.patcher.apk.SplitArchive
 import app.morphe.patcher.patch.AppTarget
 import kotlinx.coroutines.*

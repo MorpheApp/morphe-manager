@@ -3,24 +3,25 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.util
+package app.morphe.manager.domain.selection
 
 import app.morphe.manager.data.room.apps.installed.SelectionPayload
+import app.morphe.manager.domain.selection.PatchSelectionUtils.applyAvailability
+import app.morphe.manager.domain.selection.PatchSelectionUtils.hasCustomizedOptions
+import app.morphe.manager.domain.selection.PatchSelectionUtils.hasMissingRequiredOptions
+import app.morphe.manager.domain.selection.PatchSelectionUtils.listedWith
+import app.morphe.manager.domain.selection.PatchSelectionUtils.resetOptionsForPatch
+import app.morphe.manager.domain.selection.PatchSelectionUtils.sanitizeForPatcher
+import app.morphe.manager.domain.selection.PatchSelectionUtils.togglePatch
+import app.morphe.manager.domain.selection.PatchSelectionUtils.updateOption
+import app.morphe.manager.domain.selection.PatchSelectionUtils.validatePatchOptions
+import app.morphe.manager.domain.selection.PatchSelectionUtils.validatePatchSelection
+import app.morphe.manager.domain.selection.PatchSelectionUtils.withBundle
 import app.morphe.manager.patcher.patch.CompatiblePackage
 import app.morphe.manager.patcher.patch.Option
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchInfo
-import app.morphe.manager.util.PatchSelectionUtils.applyAvailability
-import app.morphe.manager.util.PatchSelectionUtils.hasCustomizedOptions
-import app.morphe.manager.util.PatchSelectionUtils.hasMissingRequiredOptions
-import app.morphe.manager.util.PatchSelectionUtils.listedWith
-import app.morphe.manager.util.PatchSelectionUtils.resetOptionsForPatch
-import app.morphe.manager.util.PatchSelectionUtils.sanitizeForPatcher
-import app.morphe.manager.util.PatchSelectionUtils.togglePatch
-import app.morphe.manager.util.PatchSelectionUtils.updateOption
-import app.morphe.manager.util.PatchSelectionUtils.validatePatchOptions
-import app.morphe.manager.util.PatchSelectionUtils.validatePatchSelection
-import app.morphe.manager.util.PatchSelectionUtils.withBundle
+import app.morphe.manager.util.Options
 import app.morphe.patcher.patch.ApkArchitecture
 import app.morphe.patcher.patch.AvailabilityResolver
 import app.morphe.patcher.patch.InstallerType

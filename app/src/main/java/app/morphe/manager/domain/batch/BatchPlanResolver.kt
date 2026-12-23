@@ -29,6 +29,7 @@ import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
+import app.morphe.manager.domain.selection.PatchSelectionUtils.applyAvailability
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
 import app.morphe.manager.patcher.patch.ApkArchitectureResolver
 import app.morphe.manager.patcher.patch.ApkFormFactorResolver
@@ -43,7 +44,6 @@ import app.morphe.manager.ui.model.declaresPackageName
 import app.morphe.manager.util.Options
 import app.morphe.manager.util.PM
 import app.morphe.manager.util.PatchSelection
-import app.morphe.manager.util.PatchSelectionUtils.applyAvailability
 import app.morphe.manager.util.UNSPECIFIED_VERSION
 import app.morphe.manager.util.validateOptionPaths
 import app.morphe.manager.util.withoutFailingPaths

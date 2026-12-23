@@ -24,6 +24,7 @@ import app.morphe.manager.domain.bundles.*
 import app.morphe.manager.domain.installer.BatchUninstaller
 import app.morphe.manager.domain.manager.*
 import app.morphe.manager.domain.repository.*
+import app.morphe.manager.domain.selection.appliedPatches
 import app.morphe.manager.network.dto.AppUpdateCheck
 import app.morphe.manager.patcher.patch.*
 import app.morphe.manager.ui.model.*

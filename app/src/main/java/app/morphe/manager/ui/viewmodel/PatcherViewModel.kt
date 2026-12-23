@@ -59,8 +59,8 @@ import app.morphe.manager.ui.model.navigation.Patcher
 import app.morphe.manager.ui.screen.patcher.PatcherErrorInfo
 import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
-import app.morphe.manager.util.PatchSelectionUtils.restrictTo
-import app.morphe.manager.util.PatchSelectionUtils.validatePatchOptions
+import app.morphe.manager.domain.selection.PatchSelectionUtils.restrictTo
+import app.morphe.manager.domain.selection.PatchSelectionUtils.validatePatchOptions
 import app.morphe.patcher.apk.ApkManifest
 import app.morphe.patcher.apk.SplitArchive
 import app.morphe.patcher.patch.ApkArchitecture

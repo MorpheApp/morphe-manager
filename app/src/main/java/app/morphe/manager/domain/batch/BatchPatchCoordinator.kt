@@ -18,6 +18,7 @@ import app.morphe.manager.domain.installer.InstallResult
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.*
+import app.morphe.manager.domain.selection.PatchSelectionUtils.sanitizeForPatcher
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
 import app.morphe.manager.domain.worker.WorkerRepository
 import app.morphe.manager.notification.OngoingContent
@@ -34,7 +35,6 @@ import app.morphe.manager.util.CompletionSound
 import app.morphe.manager.util.Options
 import app.morphe.manager.util.PM
 import app.morphe.manager.util.PatchSelection
-import app.morphe.manager.util.PatchSelectionUtils.sanitizeForPatcher
 import app.morphe.manager.util.UNSPECIFIED_VERSION
 import app.morphe.manager.util.exportData
 import app.morphe.patcher.apk.SplitArchive

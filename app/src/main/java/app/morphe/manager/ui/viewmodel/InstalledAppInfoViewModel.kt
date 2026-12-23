@@ -37,6 +37,7 @@ import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchOptionsRepository
+import app.morphe.manager.domain.selection.appliedPatches
 import app.morphe.manager.patcher.patch.ApkFormFactorResolver
 import app.morphe.manager.patcher.util.NativeLibs
 import app.morphe.manager.ui.model.displayedPackageInfo

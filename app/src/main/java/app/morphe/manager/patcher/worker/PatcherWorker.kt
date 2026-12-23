@@ -49,7 +49,7 @@ import app.morphe.manager.ui.model.SelectedApp
 import app.morphe.manager.ui.model.State
 import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
-import app.morphe.manager.util.PatchSelectionUtils.restrictTo
+import app.morphe.manager.domain.selection.PatchSelectionUtils.restrictTo
 import app.morphe.patcher.PatcherTask
 import app.morphe.patcher.apk.SplitArchive
 import app.morphe.patcher.currentPatcherVersion

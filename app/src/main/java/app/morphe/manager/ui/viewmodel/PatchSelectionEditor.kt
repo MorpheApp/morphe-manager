@@ -9,18 +9,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.morphe.manager.domain.repository.SelectionSetSummary
+import app.morphe.manager.domain.selection.PatchSelectionUtils
+import app.morphe.manager.domain.selection.PatchSelectionUtils.bulkEnableHoldsUniversal
+import app.morphe.manager.domain.selection.PatchSelectionUtils.bulkEnablePatches
+import app.morphe.manager.domain.selection.PatchSelectionUtils.resetOptionsForPatch
+import app.morphe.manager.domain.selection.PatchSelectionUtils.togglePatch
+import app.morphe.manager.domain.selection.PatchSelectionUtils.updateOption
+import app.morphe.manager.domain.selection.PatchSelectionUtils.withBundle
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.patcher.patch.PatchLockState
 import app.morphe.manager.patcher.patch.blocksToggle
 import app.morphe.manager.util.Options
 import app.morphe.manager.util.PatchSelection
-import app.morphe.manager.util.PatchSelectionUtils
-import app.morphe.manager.util.PatchSelectionUtils.bulkEnableHoldsUniversal
-import app.morphe.manager.util.PatchSelectionUtils.bulkEnablePatches
-import app.morphe.manager.util.PatchSelectionUtils.resetOptionsForPatch
-import app.morphe.manager.util.PatchSelectionUtils.togglePatch
-import app.morphe.manager.util.PatchSelectionUtils.updateOption
-import app.morphe.manager.util.PatchSelectionUtils.withBundle
 import kotlinx.coroutines.CoroutineScope
 
 /**

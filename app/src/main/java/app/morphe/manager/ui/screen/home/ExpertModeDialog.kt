@@ -37,9 +37,9 @@ import app.morphe.manager.ui.model.renamesByDefault
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.SelectionPanelHost
 import app.morphe.manager.util.Options
-import app.morphe.manager.util.PatchSelectionUtils.hasCustomizedOptions
-import app.morphe.manager.util.PatchSelectionUtils.hasMissingRequiredOptions
-import app.morphe.manager.util.PatchSelectionUtils.hasUniversalToEnable
+import app.morphe.manager.domain.selection.PatchSelectionUtils.hasCustomizedOptions
+import app.morphe.manager.domain.selection.PatchSelectionUtils.hasMissingRequiredOptions
+import app.morphe.manager.domain.selection.PatchSelectionUtils.hasUniversalToEnable
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.delay

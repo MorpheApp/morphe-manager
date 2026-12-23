@@ -52,6 +52,7 @@ import app.morphe.manager.data.room.apps.installed.*
 import app.morphe.manager.domain.bundles.AppVersionStatus
 import app.morphe.manager.domain.bundles.versionStatus
 import app.morphe.manager.domain.links.AppLinksStatus
+import app.morphe.manager.domain.selection.appliedPatches
 import app.morphe.manager.ui.model.AppChangelogRequest
 import app.morphe.manager.ui.model.installOffers
 import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
