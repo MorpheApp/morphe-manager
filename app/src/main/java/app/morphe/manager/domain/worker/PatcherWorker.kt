@@ -60,6 +60,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import kotlin.time.Duration
 import kotlin.time.measureTime
 
 class PatcherWorker(
@@ -79,9 +80,6 @@ class PatcherWorker(
     private val foregroundWork: ForegroundWork,
     private val messages: UserMessages
 ) : Worker<PatcherWorker.Args>(context, parameters) {
-    private fun runtime(vm: PatcherVm) =
-        Runtime(applicationContext, fs, patcherProcesses, vm, ::getForegroundInfo)
-
     class Args(
         val input: SelectedApp,
         val output: String,
@@ -232,231 +230,40 @@ class PatcherWorker(
     }
 
     private suspend fun runPatcher(args: Args): Result {
-
-        val totalPatches = args.selectedPatches.values.sumOf { it.size }
-        var completedPatches = 0
-        // Cached so onPatchCompleted can update the title without a string lookup race
-        val applyingPatchesLabel = applicationContext.getString(R.string.applying_patches)
-        val writingApkLabel = applicationContext.getString(R.string.patcher_step_write_patched)
-        val signingApkLabel = applicationContext.getString(R.string.patcher_step_sign_apk)
-        val isExpertMode = prefs.useExpertMode.get()
-        // Flipped once when the patching phase completes to trigger the writing-step notification
-        var patchingPhaseCompleted = false
-
-        fun updateProgress(name: String? = null, state: State? = null, message: String? = null) {
-            if (state == State.RUNNING) {
-                if (name != null) {
-                    updatePatcherNotification(stepName = name, patchProgress = null)
-                } else if (totalPatches > 0) {
-                    updatePatcherNotification(
-                        stepName = applyingPatchesLabel,
-                        patchProgress = completedPatches to totalPatches
-                    )
-                }
-            } else if (state == State.COMPLETED && !patchingPhaseCompleted
-                && completedPatches == totalPatches && totalPatches > 0
-            ) {
-                patchingPhaseCompleted = true
-                updatePatcherNotification(stepName = writingApkLabel, patchProgress = null)
-            }
-            args.onProgress(name, state, message)
-        }
-
-        val onPatchCompleted: suspend (String) -> Unit = { patchName ->
-            completedPatches++
-            // Update both title and progress bar together on every completed patch;
-            // in expert mode also show which patch just finished
-            updatePatcherNotification(
-                stepName = applyingPatchesLabel,
-                patchProgress = completedPatches to totalPatches,
-                contentText = if (isExpertMode && patchName.isNotBlank()) patchName else null,
-            )
-            args.onPatchCompleted()
-        }
-
-        // The notification carries a patch count of its own, which would otherwise keep
-        // climbing past the total once a restarted attempt reports the same patches again.
-        // It goes back to the indeterminate form because the next attempt starts at loading
-        // patches, not at applying them
-        val onRestart: suspend () -> Unit = {
-            completedPatches = 0
-            patchingPhaseCompleted = false
-            updatePatcherNotification(stepName = null, patchProgress = null)
-            args.onPatchingRestarted()
-        }
-
+        val reports = RunReports(args, showPatchNames = prefs.useExpertMode.get())
         val patchedApk = fs.tempDir.resolve("patched.apk")
+        val output = File(args.output)
+        var unmounted = false
         var succeeded = false
         var autoInstallPending = false
 
-        var unmounted = false
-
         return try {
-            if (args.input is SelectedApp.Installed &&
-                installedAppRepository.get(args.packageName)?.installType == InstallType.MOUNT
-            ) {
-                rootInstaller.unmount(args.packageName, recompile = false)
-                unmounted = true
-            }
-
-            val inputFile = when (val selectedApp = args.input) {
-                is SelectedApp.Local -> {
-                    val needsSplit = SplitArchive.isSplitArchive(selectedApp.file)
-                    args.setInputFile(selectedApp.file, needsSplit, false)
-                    selectedApp.file
-                }
-
-                is SelectedApp.Installed -> {
-                    val sourceDir = pm.getPackageInfo(selectedApp.packageName)?.applicationInfo?.sourceDir
-                        ?: error("${selectedApp.packageName} is no longer installed")
-                    val source = File(sourceDir)
-                    args.setInputFile(source, false, false)
-                    source
-                }
-            }
-
+            unmounted = unmountForInput(args)
+            val inputFile = resolveInput(args)
             keystoreManager.preloadSigner()
 
-            val vm = patcherProcesses.preferredVm()
-            val stripNativeLibs = prefs.stripUnusedNativeLibs.get()
-            // The architecture the patches were selected against, worth a line of its own now
-            // that a patch can declare itself unavailable for the one the input carries. Read
-            // from the app rather than from [inputFile], which for an installed one is the base
-            // APK alone and says nothing about the split its native libraries live in
-            val apkArchitecture = ApkArchitectureResolver.resolve(args.input, pm)
+            val elapsed = patch(args, inputFile, patchedApk, reports)
 
-            args.logger.info(PatchRunLog.build(stripNativeLibs))
-            args.logger.info(PatchRunLog.device(applicationContext.deviceStats()))
-            args.logger.info(
-                PatchRunLog.started(
-                    packageName = args.packageName,
-                    version = args.input.version,
-                    input = inputFile,
-                    isSplit = SplitArchive.isSplitArchive(inputFile),
-                    architecture = apkArchitecture,
-                    patchCount = totalPatches
-                )
-            )
-            args.patchSources.forEach { args.logger.info(PatchRunLog.source(it)) }
-            args.logger.logRuntime(vm)
-
-            val options = args.options.restrictTo(args.selectedPatches)
-            val patchFiles = patchBundleRepository.awaitPatchFiles()
-
-            // After merging a split archive (in either runtime), save the resulting mono-APK
-            // directly to originalApksDir so it is used for repatching instead of the archive.
-            // The runtime is done with the file by then, so it is moved rather than copied.
-            // A mount keeps the archive instead: the stock app it restores has to carry the
-            // original signatures, which no longer verify on the merged APK. An archive with OBB
-            // files is kept too, as the runtime does not hand over a merged APK that lacks them
-            val onMergedApkReady: suspend (File) -> Unit = { mergedFile ->
-                val version = pm.getPackageInfo(mergedFile)?.versionName
-                    ?.takeUnless { it.isBlank() }
-                    ?: args.input.version
-                    ?: "unknown"
-                val savedFile = originalApkRepository.saveOriginalApk(
-                    packageName = args.packageName,
-                    version = version,
-                    sourceFile = mergedFile,
-                    moveSource = true
-                )
-                args.setInputFile(savedFile ?: mergedFile, true, true)
-            }
-
-            suspend fun Runtime.patchInput() = execute(
-                inputFile.absolutePath,
-                patchedApk.absolutePath,
-                args.packageName,
-                args.selectedPatches,
-                options,
-                patchFiles,
-                args.logger,
-                onPatchCompleted,
-                args.onPatchFailed,
-                ::updateProgress,
-                args.onTaskProgress,
-                stripNativeLibs,
-                onMergedApkReady.takeUnless { args.useMount }
-            )
-
-            val elapsed = try {
-                runtime(vm).patchInput()
-            } catch (e: JvmUnavailableException) {
-                // Nothing was patched yet, and ART can still take the run
-                // The cause tells a JVM that crashed on start from one the device had no room for
-                args.logger.warn("${e.message} (${e.cause?.javaClass?.simpleName}), patching on ART instead")
-                Log.w(LOG_TAG, "Patcher JVM unavailable".logFmt(), e)
-                onRestart()
-                args.logger.logRuntime(PatcherVm.ART)
-                runtime(PatcherVm.ART).patchInput()
-            }
-
-            updatePatcherNotification(stepName = signingApkLabel, patchProgress = null)
+            reports.onSigning()
             val signTime = measureTime {
                 keystoreManager.sign(patchedApk)
                 withContext(Dispatchers.IO) {
-                    Files.move(patchedApk.toPath(), File(args.output).toPath(), StandardCopyOption.REPLACE_EXISTING)
+                    Files.move(patchedApk.toPath(), output.toPath(), StandardCopyOption.REPLACE_EXISTING)
                 }
             }
             args.logger.info("Signed apk in ${signTime.toLogString()}")
-            updateProgress(state = State.COMPLETED) // Signing
-
-            args.logger.info(PatchRunLog.succeeded(File(args.output), elapsed))
+            reports.onProgress(state = State.COMPLETED) // Signing
+            args.logger.info(PatchRunLog.succeeded(output, elapsed))
 
             Log.i(LOG_TAG, "Patching succeeded".logFmt())
-            val outputPackageName = pm.getPackageInfo(File(args.output))?.packageName ?: args.packageName
+            val outputPackageName = pm.getPackageInfo(output)?.packageName ?: args.packageName
             autoInstallPending = installerManager.autoInstallAllowed(outputPackageName, mount = args.useMount)
             succeeded = true
             Result.success()
-        } catch (e: PatcherKilledException) {
-            Log.e(LOG_TAG, "Patcher process ended: ${e.reason}".logFmt(), e)
-            args.logger.error("Patcher process ended: ${e.reason}")
-            val message = if (e.crashed) {
-                applicationContext.getString(
-                    R.string.patcher_process_crashed_message,
-                    applicationContext.settingsPath(R.string.settings_section_patcher, R.string.settings_system_jvm_runtime_enable)
-                )
-            } else {
-                applicationContext.getString(R.string.patcher_process_killed_message)
-            }
-            updateProgress(state = State.FAILED, message = message)
-            Result.failure(
-                workDataOf(FAILURE_MESSAGE_KEY to message)
-            )
-        } catch (e: HeapExhaustedException) {
-            Log.e(
-                LOG_TAG,
-                "Patcher exhausted its ${e.heapLimitMb}MB heap. ${e.originalStackTrace}".logFmt()
-            )
-            // The stack trace is already in the log; the failure itself says what the user can
-            // act on, since no memory limit this device allows would have been enough
-            val message = applicationContext.getString(
-                R.string.patcher_out_of_memory_message,
-                e.heapLimitMb.toString()
-            )
-            updateProgress(state = State.FAILED, message = message)
-            Result.failure(
-                workDataOf(FAILURE_MESSAGE_KEY to message)
-            )
-        } catch (e: PatcherFailureException) {
-            Log.e(
-                LOG_TAG,
-                "An exception occurred in the patcher process while patching. ${e.originalStackTrace}".logFmt()
-            )
-            updateProgress(state = State.FAILED, message = e.originalStackTrace)
-            Result.failure(
-                workDataOf(FAILURE_MESSAGE_KEY to e.originalStackTrace.truncateForWorkData())
-            )
         } catch (e: Exception) {
-            if (isStopped || e is CancellationException) {
-                Log.i(LOG_TAG, "Patching was cancelled".logFmt())
-                throw e
-            }
-            Log.e(LOG_TAG, "An exception occurred while patching".logFmt(), e)
-            updateProgress(state = State.FAILED, message = e.stackTraceToString())
-            Result.failure(
-                workDataOf(FAILURE_MESSAGE_KEY to e.stackTraceToString().truncateForWorkData())
-            )
+            val message = failureMessage(e, args.logger)
+            reports.onProgress(state = State.FAILED, message = message)
+            Result.failure(workDataOf(FAILURE_MESSAGE_KEY to message.truncateForWorkData()))
         } finally {
             // Unmounted only to read the stock APK, so a run that produced nothing puts the patched one back
             if (unmounted && !succeeded) withContext(NonCancellable) {
@@ -481,7 +288,209 @@ class PatcherWorker(
         }
     }
 
-    private fun Logger.logRuntime(vm: PatcherVm) = info(PatchRunLog.runtime(vm, patcherProcesses.heapLimitMb(vm)))
+    /** Takes a mounted build off the stock app the run reads its input from. Returns whether there was one. */
+    private suspend fun unmountForInput(args: Args): Boolean {
+        val mounted = args.input is SelectedApp.Installed &&
+                installedAppRepository.get(args.packageName)?.installType == InstallType.MOUNT
+        if (mounted) rootInstaller.unmount(args.packageName, recompile = false)
+        return mounted
+    }
+
+    /** The APK or split archive the run patches, which the screen is told of. */
+    private suspend fun resolveInput(args: Args): File = when (val selectedApp = args.input) {
+        is SelectedApp.Local -> selectedApp.file.also { file ->
+            args.setInputFile(file, SplitArchive.isSplitArchive(file), false)
+        }
+
+        is SelectedApp.Installed -> {
+            val sourceDir = pm.getPackageInfo(selectedApp.packageName)?.applicationInfo?.sourceDir
+                ?: error("${selectedApp.packageName} is no longer installed")
+            File(sourceDir).also { args.setInputFile(it, false, false) }
+        }
+    }
+
+    /** Patches [inputFile] into [patchedApk], on ART where the JVM is not to be had. Returns how long it took. */
+    private suspend fun patch(args: Args, inputFile: File, patchedApk: File, reports: RunReports): Duration {
+        val vm = patcherProcesses.preferredVm()
+        val stripNativeLibs = prefs.stripUnusedNativeLibs.get()
+
+        args.logger.info(PatchRunLog.build(stripNativeLibs))
+        args.logger.info(PatchRunLog.device(applicationContext.deviceStats()))
+        args.logger.info(
+            PatchRunLog.started(
+                packageName = args.packageName,
+                version = args.input.version,
+                input = inputFile,
+                isSplit = SplitArchive.isSplitArchive(inputFile),
+                // The architecture the patches were selected against, worth a line of its own now
+                // that a patch can declare itself unavailable for the one the input carries. Read
+                // from the app rather than from [inputFile], which for an installed one is the base
+                // APK alone and says nothing about the split its native libraries live in
+                architecture = ApkArchitectureResolver.resolve(args.input, pm),
+                patchCount = reports.totalPatches
+            )
+        )
+        args.patchSources.forEach { args.logger.info(PatchRunLog.source(it)) }
+
+        val options = args.options.restrictTo(args.selectedPatches)
+        val patchFiles = patchBundleRepository.awaitPatchFiles()
+
+        // A mount keeps the archive instead: the stock app it restores has to carry the original
+        // signatures, which no longer verify on the merged APK. An archive with OBB files is kept
+        // too, as the runtime does not hand over a merged APK that lacks them
+        val onMergedApkReady: (suspend (File) -> Unit)? =
+            if (args.useMount) null else { mergedFile -> keepMergedApk(args, mergedFile) }
+
+        suspend fun patchOn(vm: PatcherVm): Duration {
+            args.logger.info(PatchRunLog.runtime(vm, patcherProcesses.heapLimitMb(vm)))
+            return Runtime(applicationContext, fs, patcherProcesses, vm, ::getForegroundInfo).execute(
+                inputFile = inputFile.absolutePath,
+                outputFile = patchedApk.absolutePath,
+                packageName = args.packageName,
+                selectedPatches = args.selectedPatches,
+                options = options,
+                patchFiles = patchFiles,
+                logger = args.logger,
+                onPatchCompleted = reports::onPatchCompleted,
+                onPatchFailed = args.onPatchFailed,
+                onProgress = reports::onProgress,
+                onTaskProgress = args.onTaskProgress,
+                stripUnusedNativeLibs = stripNativeLibs,
+                onMergedApkReady = onMergedApkReady
+            )
+        }
+
+        return try {
+            patchOn(vm)
+        } catch (e: JvmUnavailableException) {
+            // Nothing was patched yet, and ART can still take the run
+            // The cause tells a JVM that crashed on start from one the device had no room for
+            args.logger.warn("${e.message} (${e.cause?.javaClass?.simpleName}), patching on ART instead")
+            Log.w(LOG_TAG, "Patcher JVM unavailable".logFmt(), e)
+            reports.onRestart()
+            patchOn(PatcherVm.ART)
+        }
+    }
+
+    /**
+     * Saves the APK a split archive was merged into directly to originalApksDir, so it is used for
+     * repatching instead of the archive. The runtime is done with the file by then, so it is moved
+     * rather than copied.
+     */
+    private suspend fun keepMergedApk(args: Args, mergedFile: File) {
+        val version = pm.getPackageInfo(mergedFile)?.versionName
+            ?.takeUnless { it.isBlank() }
+            ?: args.input.version
+            ?: "unknown"
+        val savedFile = originalApkRepository.saveOriginalApk(
+            packageName = args.packageName,
+            version = version,
+            sourceFile = mergedFile,
+            moveSource = true
+        )
+        args.setInputFile(savedFile ?: mergedFile, true, true)
+    }
+
+    /** What the user is told of the run that ended with [e], which is thrown on when it was canceled. */
+    private fun failureMessage(e: Exception, logger: Logger): String = when (e) {
+        is PatcherKilledException -> {
+            Log.e(LOG_TAG, "Patcher process ended: ${e.reason}".logFmt(), e)
+            logger.error("Patcher process ended: ${e.reason}")
+            if (e.crashed) {
+                applicationContext.getString(
+                    R.string.patcher_process_crashed_message,
+                    applicationContext.settingsPath(R.string.settings_section_patcher, R.string.settings_system_jvm_runtime_enable)
+                )
+            } else {
+                applicationContext.getString(R.string.patcher_process_killed_message)
+            }
+        }
+
+        is HeapExhaustedException -> {
+            Log.e(LOG_TAG, "Patcher exhausted its ${e.heapLimitMb}MB heap. ${e.originalStackTrace}".logFmt())
+            // The stack trace is already in the log; the failure itself says what the user can
+            // act on, since no memory limit this device allows would have been enough
+            applicationContext.getString(R.string.patcher_out_of_memory_message, e.heapLimitMb.toString())
+        }
+
+        is PatcherFailureException -> {
+            Log.e(
+                LOG_TAG,
+                "An exception occurred in the patcher process while patching. ${e.originalStackTrace}".logFmt()
+            )
+            e.originalStackTrace
+        }
+
+        else -> {
+            if (isStopped || e is CancellationException) {
+                Log.i(LOG_TAG, "Patching was cancelled".logFmt())
+                throw e
+            }
+            Log.e(LOG_TAG, "An exception occurred while patching".logFmt(), e)
+            e.stackTraceToString()
+        }
+    }
+
+    /**
+     * Shows what the run reports in the ongoing notification, and passes it on to whoever started it.
+     *
+     * @param showPatchNames Whether the notification names each patch that finished.
+     */
+    private inner class RunReports(private val args: Args, private val showPatchNames: Boolean) {
+        val totalPatches = args.selectedPatches.values.sumOf { it.size }
+        private var completedPatches = 0
+
+        // Cached so onPatchCompleted can update the title without a string lookup race
+        private val applyingPatchesLabel = applicationContext.getString(R.string.applying_patches)
+
+        // Flipped once when the patching phase completes to trigger the writing-step notification
+        private var patchingPhaseCompleted = false
+
+        fun onProgress(name: String? = null, state: State? = null, message: String? = null) {
+            if (state == State.RUNNING) {
+                if (name != null) {
+                    updatePatcherNotification(stepName = name)
+                } else if (totalPatches > 0) {
+                    updatePatcherNotification(
+                        stepName = applyingPatchesLabel,
+                        patchProgress = completedPatches to totalPatches
+                    )
+                }
+            } else if (state == State.COMPLETED && !patchingPhaseCompleted
+                && completedPatches == totalPatches && totalPatches > 0
+            ) {
+                patchingPhaseCompleted = true
+                updatePatcherNotification(stepName = applicationContext.getString(R.string.patcher_step_write_patched))
+            }
+            args.onProgress(name, state, message)
+        }
+
+        suspend fun onPatchCompleted(patchName: String) {
+            completedPatches++
+            // Update both title and progress bar together on every completed patch
+            updatePatcherNotification(
+                stepName = applyingPatchesLabel,
+                patchProgress = completedPatches to totalPatches,
+                contentText = patchName.takeIf { showPatchNames && it.isNotBlank() },
+            )
+            args.onPatchCompleted()
+        }
+
+        fun onSigning() =
+            updatePatcherNotification(stepName = applicationContext.getString(R.string.patcher_step_sign_apk))
+
+        /**
+         * The notification carries a patch count of its own, which would otherwise keep climbing past
+         * the total once a restarted attempt reports the same patches again. It goes back to the
+         * indeterminate form because the next attempt starts at loading patches, not at applying them.
+         */
+        suspend fun onRestart() {
+            completedPatches = 0
+            patchingPhaseCompleted = false
+            updatePatcherNotification(stepName = null)
+            args.onPatchingRestarted()
+        }
+    }
 
     companion object {
         private const val LOG_PREFIX = "[Worker]"
