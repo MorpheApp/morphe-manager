@@ -17,6 +17,7 @@ import app.morphe.manager.di.preferencesModule
 import app.morphe.manager.di.repositoryModule
 import app.morphe.manager.di.serviceModule
 import app.morphe.manager.di.workerModule
+import app.morphe.manager.domain.bundles.BundleUpdateResult
 import app.morphe.manager.domain.bundles.PatchBundleSource
 import app.morphe.manager.domain.bundles.RemotePatchBundle
 import app.morphe.manager.domain.bundles.RemoteSourceRejection
@@ -24,7 +25,6 @@ import app.morphe.manager.domain.bundles.RemoteUrlCheck
 import app.morphe.manager.domain.manager.AutoUpdates
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.PatchBundleRepository.BundleState
-import app.morphe.manager.domain.repository.PatchBundleRepository.BundleUpdateResult
 import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFAULT_SOURCE_UID
 import app.morphe.manager.domain.repository.PatchBundleRepository.LocalFileCheck
 import kotlinx.coroutines.CoroutineScope

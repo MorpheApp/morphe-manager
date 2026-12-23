@@ -977,8 +977,8 @@ class HomeApps(
                 // (progress == null). Never trigger mid-update (None) to avoid checking against
                 // incomplete bundle data.
                 val updateCompleted = progress == null ||
-                        progress.result == PatchBundleRepository.BundleUpdateResult.Success ||
-                        progress.result == PatchBundleRepository.BundleUpdateResult.NoUpdates
+                        progress.result == BundleUpdateResult.Success ||
+                        progress.result == BundleUpdateResult.NoUpdates
                 Triple(installedApps, sources, updateCompleted)
             }
                 .filter { (installedApps, sources, updateCompleted) ->

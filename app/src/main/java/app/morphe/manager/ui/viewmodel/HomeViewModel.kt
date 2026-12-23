@@ -89,7 +89,7 @@ class HomeViewModel(
 
     /** Whether a source download is held up by the device being offline. */
     val bundleDownloadWaiting: StateFlow<Boolean> = networkInfo
-        .offlineWhile(bundleUpdateProgress.map { it?.phase == PatchBundleRepository.BundleUpdatePhase.Downloading })
+        .offlineWhile(bundleUpdateProgress.map { it?.phase == BundleUpdatePhase.Downloading })
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
     private val contentResolver: ContentResolver = app.contentResolver
 
@@ -158,7 +158,7 @@ class HomeViewModel(
                 availablePatches
             ) { progress, sources, installedApps, patchCount ->
                 val isBundleUpdateInProgress =
-                    progress?.result == PatchBundleRepository.BundleUpdateResult.None
+                    progress?.result == BundleUpdateResult.None
                 val hasEnabledSources = sources.any { it.enabled }
                 // Guard: sources list is empty on the very first emission before the DB is read.
                 // Treat that transient state as "still loading" so we never flash the empty-state
@@ -167,9 +167,9 @@ class HomeViewModel(
                 // An update that ended without patches, offline on a first launch for one, brings
                 // nothing more to wait for
                 val updateEnded = progress?.result in setOf(
-                    PatchBundleRepository.BundleUpdateResult.NoInternet,
-                    PatchBundleRepository.BundleUpdateResult.Error,
-                    PatchBundleRepository.BundleUpdateResult.UpdatesAvailable
+                    BundleUpdateResult.NoInternet,
+                    BundleUpdateResult.Error,
+                    BundleUpdateResult.UpdatesAvailable
                 )
                 // If no sources are enabled (and we know the DB has been read), there is nothing
                 // to load - this is a valid terminal state, not a loading state.
@@ -194,15 +194,15 @@ class HomeViewModel(
                 // and a quiet check shows nothing until something is downloading.
                 // Updates left to download stay on their own alert, which outlasts this one
                 val checkingQuietly = progress?.quiet == true &&
-                        progress.phase == PatchBundleRepository.BundleUpdatePhase.Checking
+                        progress.phase == BundleUpdatePhase.Checking
                 val status = when (progress?.result) {
-                    null, PatchBundleRepository.BundleUpdateResult.UpdatesAvailable -> null
-                    PatchBundleRepository.BundleUpdateResult.None ->
+                    null, BundleUpdateResult.UpdatesAvailable -> null
+                    BundleUpdateResult.None ->
                         BundleUpdateStatus.Updating.takeUnless { refreshing || checkingQuietly }
-                    PatchBundleRepository.BundleUpdateResult.Success,
-                    PatchBundleRepository.BundleUpdateResult.NoUpdates -> BundleUpdateStatus.Success
-                    PatchBundleRepository.BundleUpdateResult.NoInternet -> BundleUpdateStatus.Offline
-                    PatchBundleRepository.BundleUpdateResult.Error -> BundleUpdateStatus.Error
+                    BundleUpdateResult.Success,
+                    BundleUpdateResult.NoUpdates -> BundleUpdateStatus.Success
+                    BundleUpdateResult.NoInternet -> BundleUpdateStatus.Offline
+                    BundleUpdateResult.Error -> BundleUpdateStatus.Error
                 }
                 showBundleUpdateSnackbar = status != null
                 status?.let { snackbarStatus = it }
