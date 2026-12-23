@@ -72,7 +72,6 @@ import app.morphe.manager.ui.viewmodel.AboutViewModel
 import app.morphe.manager.util.GITHUB_HOST
 import app.morphe.manager.util.MANAGER_REPO_URL
 import app.morphe.manager.util.MORPHE_GITHUB_ORG
-import app.morphe.manager.util.rememberAvatarBitmap
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import org.koin.androidx.compose.koinViewModel

@@ -7,25 +7,9 @@ package app.morphe.manager.util
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Color as AndroidColor
 import android.os.Build
 import android.os.SystemClock
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Image
-import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
-import androidx.core.content.ContextCompat
-import androidx.core.graphics.drawable.toBitmap
-import androidx.core.graphics.scale
-import app.morphe.manager.R
-import app.morphe.manager.ui.screen.shared.Defaults
-import app.morphe.manager.ui.theme.ThemeTraitsDefaults
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
@@ -33,21 +17,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileNotFoundException
 import java.net.URL
 import java.util.concurrent.ConcurrentHashMap
-
-/** Side of the thumbnail an accent is read from: enough for a logo's colors, cheap to walk. */
-private const val ACCENT_SAMPLE_SIZE = 24
-
-/** Hue bands pixels are sorted into, so shades of one color pool rather than compete. */
-private const val ACCENT_HUE_BUCKETS = 24
-
-// Below these a pixel is gray or near black, which carries no hue worth taking on
-private const val ACCENT_MIN_SATURATION = 0.25f
-private const val ACCENT_MIN_VALUE = 0.2f
 
 /**
  * Avatar cache scoped to the process lifetime, backed by a directory on disk once [useDiskCache]
@@ -95,10 +68,6 @@ object AvatarCache {
     /** An avatar's accent, [color] null for one with no color of its own, which the map cannot hold bare. */
     class Accent(val color: Color?)
 }
-
-/** [accentColor] of the app's own icon, which never changes while the app runs. */
-@Volatile
-private var launcherAccent: AvatarCache.Accent? = null
 
 /** Connect and read timeout of an avatar download. */
 private const val AVATAR_TIMEOUT_MILLIS = 5000
@@ -274,130 +243,3 @@ private val failedAvatars = FailedUrlCache(retryAfterMillis = 5 * 60_000L, clock
 
 /** Longest side an avatar is kept at, which covers its largest slot on a high density screen. */
 private const val AVATAR_MAX_SIDE = 256
-
-/**
- * The color a picture reads as: the hue most of its vivid pixels share, averaged over them. Null
- * for a picture with no color to speak of, such as a black or white logo.
- */
-fun Bitmap.accentColor(): Color? {
-    val sample = scale(ACCENT_SAMPLE_SIZE, ACCENT_SAMPLE_SIZE)
-    val pixels = IntArray(ACCENT_SAMPLE_SIZE * ACCENT_SAMPLE_SIZE)
-    sample.getPixels(pixels, 0, ACCENT_SAMPLE_SIZE, 0, 0, ACCENT_SAMPLE_SIZE, ACCENT_SAMPLE_SIZE)
-    // A picture already that small comes back as itself, which may be the cached one
-    if (sample !== this) sample.recycle()
-
-    // Weighted by how vivid a pixel is, so a logo's color outweighs its shading
-    val weights = FloatArray(ACCENT_HUE_BUCKETS)
-    val reds = FloatArray(ACCENT_HUE_BUCKETS)
-    val greens = FloatArray(ACCENT_HUE_BUCKETS)
-    val blues = FloatArray(ACCENT_HUE_BUCKETS)
-    val hsv = FloatArray(3)
-    for (pixel in pixels) {
-        if (AndroidColor.alpha(pixel) < 128) continue
-        AndroidColor.colorToHSV(pixel, hsv)
-        if (hsv[1] < ACCENT_MIN_SATURATION || hsv[2] < ACCENT_MIN_VALUE) continue
-
-        val bucket = (hsv[0] / 360f * ACCENT_HUE_BUCKETS).toInt().coerceAtMost(ACCENT_HUE_BUCKETS - 1)
-        val weight = hsv[1] * hsv[2]
-        weights[bucket] += weight
-        reds[bucket] += AndroidColor.red(pixel) * weight
-        greens[bucket] += AndroidColor.green(pixel) * weight
-        blues[bucket] += AndroidColor.blue(pixel) * weight
-    }
-
-    val bucket = weights.indices.maxBy { weights[it] }
-    val weight = weights[bucket].takeIf { it > 0f } ?: return null
-    return Color(
-        red = reds[bucket] / weight / 255f,
-        green = greens[bucket] / weight / 255f,
-        blue = blues[bucket] / weight / 255f
-    )
-}
-
-/**
- * [accentColor] of the avatar at [url], or at [fallbackUrl] where that one fails to load. Null
- * until it has loaded, or where the avatar has no color of its own.
- */
-@Composable
-fun rememberAvatarAccent(url: String?, fallbackUrl: String? = null): Color? {
-    // An avatar already in the cache is read right away, so what shows it opens in its color. The
-    // fallback's only stands in while the avatar it backs up is tried
-    val known = remember(url) { url?.let(AvatarCache::accent) }
-    var accent by remember(url, fallbackUrl) {
-        mutableStateOf((known ?: fallbackUrl?.let(AvatarCache::accent))?.color)
-    }
-    LaunchedEffect(url, fallbackUrl) {
-        if (known != null) return@LaunchedEffect
-        val loadedUrl = loadAvatar(url, fallbackUrl) ?: return@LaunchedEffect
-        accent = withContext(Dispatchers.Default) { AvatarCache.accent(loadedUrl)?.color }
-    }
-    return accent
-}
-
-/**
- * [accentColor] of a source's icon: the app's own for the source that ships with it, the avatar's
- * for the rest, after [ThemeTraitsDefaults.accentColorOrNull]. Null while the avatar loads, or where
- * the icon has no color of its own.
- */
-@Composable
-fun rememberSourceAccent(isDefault: Boolean, avatarUrl: String?, fallbackAvatarUrl: String?): Color? {
-    val context = LocalContext.current
-    val defaultAccent = remember(isDefault) {
-        if (isDefault) {
-            (launcherAccent ?: AvatarCache.Accent(
-                ContextCompat.getDrawable(context, R.drawable.ic_launcher_foreground)?.toBitmap()?.accentColor()
-            ).also { launcherAccent = it }).color
-        } else null
-    }
-    val avatarAccent = rememberAvatarAccent(
-        url = avatarUrl.takeUnless { isDefault },
-        fallbackUrl = fallbackAvatarUrl.takeUnless { isDefault }
-    )
-    return ThemeTraitsDefaults.accentColorOrNull(defaultAccent ?: avatarAccent)
-}
-
-/**
- * The avatar at [url], or at [fallbackUrl] where that one fails to load. Null until one has
- * loaded, while one already cached is there from the first frame.
- */
-@Composable
-fun rememberAvatarBitmap(url: String?, fallbackUrl: String? = null): Bitmap? {
-    val cached = remember(url) { url?.let { AvatarCache[it] } }
-    var bitmap by remember(url, fallbackUrl) { mutableStateOf(cached ?: fallbackUrl?.let { AvatarCache[it] }) }
-    LaunchedEffect(url, fallbackUrl) {
-        // A cached fallback only stands in while the avatar it backs up is tried
-        if (cached == null) {
-            bitmap = loadAvatar(url, fallbackUrl)?.let { AvatarCache[it] } ?: bitmap
-        }
-    }
-    return bitmap
-}
-
-/**
- * Displays a remote avatar image loaded from [url].
- * If [url] fails to load, falls back to [fallbackUrl].
- * Renders nothing until a bitmap is available, then fades in over whatever stood in for it. One
- * already cached shows at once.
- */
-@Composable
-fun RemoteAvatar(
-    modifier: Modifier = Modifier,
-    url: String,
-    fallbackUrl: String? = null
-) {
-    val bitmap = rememberAvatarBitmap(url, fallbackUrl)
-    val alpha = remember(url) { Animatable(if (bitmap != null) 1f else 0f) }
-
-    LaunchedEffect(url, bitmap != null) {
-        if (bitmap != null) alpha.animateTo(1f, tween(Defaults.ANIMATION_DURATION))
-    }
-
-    bitmap?.let {
-        Image(
-            bitmap = it.asImageBitmap(),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = modifier.graphicsLayer { this.alpha = alpha.value }
-        )
-    }
-}
