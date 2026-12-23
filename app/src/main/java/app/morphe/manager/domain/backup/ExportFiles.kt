@@ -12,7 +12,6 @@ package app.morphe.manager.domain.backup
 
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.SelectionSetRepository
-import app.morphe.manager.util.*
 import kotlinx.serialization.Serializable
 
 /** The settings of the manager as a backup carries them, with the selections kept beside them. */

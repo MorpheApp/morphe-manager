@@ -30,7 +30,7 @@ import kotlin.time.Duration.Companion.seconds
 
 /**
  * Short messages for the user, shown as a snackbar over the app's screens and dialogs, see
- * [MessageHost]. A screen or the work behind it raises one without holding a [Context], as a
+ * `MessageHost`. A screen or the work behind it raises one without holding a [Context], as a
  * string resource is resolved by the host that shows it.
  *
  * The messages are played here, one at a time and on a clock of their own, while the host only

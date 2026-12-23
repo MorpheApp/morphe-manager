@@ -276,7 +276,7 @@ private fun PlayStoreIcon(
 
 /**
  * Fades an icon in once [painter] has loaded it, over what stands in for it, as
- * [app.morphe.manager.util.RemoteAvatar] fades in an avatar. An icon Coil had in memory shows at
+ * [RemoteAvatar] fades in an avatar. An icon Coil had in memory shows at
  * once. Started over for each [key]. Only for icons from the network: one on the device loads so
  * fast that a fade would just keep its placeholder up longer.
  */

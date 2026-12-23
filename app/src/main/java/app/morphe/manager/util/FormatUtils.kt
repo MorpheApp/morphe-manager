@@ -45,7 +45,7 @@ private val numberFormats = ConcurrentHashMap<Pair<Locale, Int>, NumberFormat>()
  * The unit comes from the locale data the platform ships, so nothing here is ours to translate.
  * The count is SI, like the system settings and like the vendor of the disk. The platform would
  * format the whole reading too, but it drops the decimals above a hundred, and a list of APKs is
- * easier to compare with them kept. Memory does not follow any of this: see [bytesToMebibytes].
+ * easier to compare with them kept. Memory does not follow any of this: see [formatMebibytes].
  */
 fun Context.formatBytes(bytes: Long): String {
     val (value, unit) = scaleBytes(bytes)

@@ -130,7 +130,7 @@ class ExpertModeSelection(
 
     /**
      * All patches per bundle with their enabled state, in the order the dialog lists them, see
-     * [PatchSelectionUtils.listedWith]. The final per-section ordering (new patches first) is
+     * [listedWith]. The final per-section ordering (new patches first) is
      * applied in the UI layer.
      */
     val allPatchesInfo: List<Pair<PatchBundleInfo.Scoped, List<Pair<PatchInfo, Boolean>>>>

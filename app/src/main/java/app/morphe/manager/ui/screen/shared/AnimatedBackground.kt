@@ -19,7 +19,7 @@ import app.morphe.manager.ui.screen.shared.backgrounds.*
  * Animated background with multiple visual styles.
  * Creates subtle floating effects that can be used across all screens.
  *
- * When [type] is [BackgroundType.RANDOM], [resolvedType] must be provided —
+ * When [type] is [BackgroundType.RANDOM], [resolvedType] must be provided,
  * it holds the already-resolved random type from the ViewModel so the choice
  * stays stable for the current session/interval.
  *

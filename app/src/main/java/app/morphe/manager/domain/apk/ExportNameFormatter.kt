@@ -22,7 +22,7 @@ import app.morphe.manager.util.normalizeVersion
  *
  * @param sources The sources the APK was patched from, none for an APK as the app ships.
  * @param isClone Whether the build is a copy of the app the user asked for, see
- *   [app.morphe.manager.ui.model.producesClone].
+ *   [app.morphe.manager.domain.selection.producesClone].
  */
 data class ApkExportData(
     val appName: String?,

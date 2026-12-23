@@ -44,7 +44,7 @@ fun rememberFolderPickerWithPermission(onFolderPicked: (Uri) -> Unit): () -> Uni
     rememberFolderPicker(byPath = true, suggestedFolderName = null, onFolderPicked)
 
 /**
- * Folder picker for a folder written through DocumentFile, see [pickedFolder]. The system picker
+ * Folder picker for a folder written through DocumentFile, see `Context.pickedFolder`. The system picker
  * grants such a folder by itself, so storage access is only asked for Morphe's own [FilePicker].
  * [suggestedFolderName] names a folder made in Morphe's own picker until the user types another.
  */

@@ -505,7 +505,7 @@ class PatcherViewModel(
 
     /**
      * Step, log and progress state of this run. Shared with the patching screens through
-     * [PatchProgressSource] so the batch queue can render the very same UI, and restored
+     * [PatchProgressSource][app.morphe.manager.patcher.progress.PatchProgressSource] so the batch queue can render the very same UI, and restored
      * from [SavedStateHandle] when the process was killed while the worker kept going.
      */
     val patchRun = PatchRunProgress(
