@@ -3,13 +3,13 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.util
+package app.morphe.manager.domain.installer
 
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import app.morphe.manager.domain.installer.InstallerFileProvider
+import app.morphe.manager.util.APK_MIMETYPE
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File

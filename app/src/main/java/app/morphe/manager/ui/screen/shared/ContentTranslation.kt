@@ -11,10 +11,10 @@ import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.NetworkInfo
 import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.domain.translation.ContentTranslator
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.util.AppLocale
 import app.morphe.manager.util.ChangelogSection
-import app.morphe.manager.util.ContentTranslator
 import app.morphe.manager.util.mapItemTexts
 import app.morphe.manager.util.simpleMessage
 import com.composables.icons.materialsymbols.MaterialSymbols

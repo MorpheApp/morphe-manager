@@ -6,6 +6,7 @@
 package app.morphe.manager.domain.bundles
 
 import app.morphe.manager.data.room.apps.installed.InstalledApp
+import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.asRemoteOrNull
 import app.morphe.manager.domain.manager.HomeAppButtonPreferences
 import app.morphe.manager.domain.repository.PatchBundleRepository
@@ -15,7 +16,6 @@ import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.util.ChangelogParser
 import app.morphe.manager.util.ChangelogSubject
 import app.morphe.manager.util.KnownApps
-import app.morphe.manager.util.PM
 import app.morphe.manager.util.isNewerVersion
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first

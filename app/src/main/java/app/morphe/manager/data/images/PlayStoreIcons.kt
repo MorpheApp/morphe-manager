@@ -3,10 +3,12 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.util
+package app.morphe.manager.data.images
 
 import android.graphics.BitmapFactory
 import app.morphe.manager.data.platform.Filesystem
+import app.morphe.manager.util.Options
+import app.morphe.manager.util.PLAY_STORE_ICON_URL
 import okhttp3.OkHttpClient
 
 /** What the icon service takes as a package name, so nothing else becomes a request or a file name. */

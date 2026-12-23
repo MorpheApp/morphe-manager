@@ -3,7 +3,7 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.util
+package app.morphe.manager.data.images
 
 import android.app.Application
 import kotlinx.coroutines.runBlocking

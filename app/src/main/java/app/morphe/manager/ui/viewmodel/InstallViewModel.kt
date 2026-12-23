@@ -19,6 +19,8 @@ import androidx.lifecycle.viewModelScope
 import app.morphe.manager.R
 import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.domain.apk.AppDataResolver
+import app.morphe.manager.domain.apk.PM
+import app.morphe.manager.domain.apk.PackageOwner
 import app.morphe.manager.domain.installer.*
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.OriginalApkRepository

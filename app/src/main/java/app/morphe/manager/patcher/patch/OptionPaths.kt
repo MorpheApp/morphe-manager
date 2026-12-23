@@ -3,10 +3,9 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.util
+package app.morphe.manager.patcher.patch
 
-import app.morphe.manager.patcher.patch.PatchBundleInfo
-import app.morphe.manager.patcher.patch.PatchInfo
+import app.morphe.manager.util.Options
 import java.io.File
 
 /**

@@ -27,7 +27,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import app.morphe.manager.R
 import app.morphe.manager.domain.apk.AppDataResolver
 import app.morphe.manager.domain.apk.AppDataSource
-import app.morphe.manager.util.readableLabel
+import app.morphe.manager.domain.apk.readableLabel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.koin.compose.koinInject

@@ -3,12 +3,8 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.util
+package app.morphe.manager.patcher.patch
 
-import app.morphe.manager.patcher.patch.CompatiblePackage
-import app.morphe.manager.patcher.patch.Option
-import app.morphe.manager.patcher.patch.PatchBundleInfo
-import app.morphe.manager.patcher.patch.PatchInfo
 import kotlinx.collections.immutable.persistentListOf
 import kotlin.io.path.createTempDirectory
 import kotlin.reflect.typeOf

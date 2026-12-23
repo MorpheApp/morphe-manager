@@ -18,6 +18,7 @@ import androidx.core.net.toUri
 import app.morphe.manager.R
 import app.morphe.manager.domain.backup.AutoBackup
 import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.domain.manager.ScheduleInterval
 import app.morphe.manager.domain.manager.SettingsSection
 import app.morphe.manager.ui.screen.settings.SettingsSubpage
 import app.morphe.manager.ui.screen.shared.*
@@ -28,7 +29,6 @@ import app.morphe.manager.util.TEXT_MIMETYPE
 import app.morphe.manager.util.getRelativeTimeString
 import app.morphe.manager.util.pickedFolder
 import app.morphe.manager.util.toFilePath
-import app.morphe.manager.worker.ScheduleInterval
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.Dispatchers

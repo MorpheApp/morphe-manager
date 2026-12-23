@@ -24,6 +24,7 @@ import app.morphe.manager.domain.apk.DownloadedApk
 import app.morphe.manager.domain.apk.DownloadedApkFinder
 import app.morphe.manager.domain.apk.InstalledApkInfo
 import app.morphe.manager.domain.apk.LocalApkSources
+import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.apk.SavedApkInfo
 import app.morphe.manager.domain.apk.exportData
 import app.morphe.manager.domain.batch.*

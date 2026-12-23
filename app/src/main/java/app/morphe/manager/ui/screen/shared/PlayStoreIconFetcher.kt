@@ -5,7 +5,7 @@
 
 package app.morphe.manager.ui.screen.shared
 
-import app.morphe.manager.util.PlayStoreIcons
+import app.morphe.manager.data.images.PlayStoreIcons
 import coil.ImageLoader
 import coil.decode.DataSource
 import coil.decode.ImageSource

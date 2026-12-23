@@ -3,7 +3,7 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.worker
+package app.morphe.manager.domain.manager
 
 import app.morphe.manager.R
 

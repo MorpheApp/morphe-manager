@@ -46,9 +46,9 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toDrawable
+import app.morphe.manager.data.images.PlayStoreIcons
 import app.morphe.manager.domain.apk.AppDataResolver
 import app.morphe.manager.domain.apk.AppDataSource
-import app.morphe.manager.util.PlayStoreIcons
 import coil.compose.AsyncImage
 import coil.compose.AsyncImagePainter
 import coil.compose.rememberAsyncImagePainter

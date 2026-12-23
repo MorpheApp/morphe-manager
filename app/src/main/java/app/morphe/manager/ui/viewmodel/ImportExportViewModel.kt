@@ -35,6 +35,7 @@ import app.morphe.manager.domain.backup.SettingsExporter.Companion.settingsJson
 import app.morphe.manager.domain.manager.HomeAppButtonPreferences
 import app.morphe.manager.domain.manager.KeystoreManager
 import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.domain.manager.ScheduleInterval
 import app.morphe.manager.domain.manager.SettingsSection
 import app.morphe.manager.domain.manager.SigningKeyInfo
 import app.morphe.manager.domain.repository.PatchBundleRepository
@@ -46,7 +47,6 @@ import app.morphe.manager.domain.repository.StoredSelectionSet
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.notification.reportingFailure
 import app.morphe.manager.util.*
-import app.morphe.manager.worker.ScheduleInterval
 import app.morphe.patcher.apk.ApkSigner
 import com.topjohnwu.superuser.Shell
 import kotlinx.coroutines.CancellationException

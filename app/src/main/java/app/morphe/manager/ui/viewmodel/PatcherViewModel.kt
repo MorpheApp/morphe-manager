@@ -35,6 +35,7 @@ import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.domain.apk.ApkExportData
 import app.morphe.manager.domain.apk.ExportNameFormatter
+import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.apk.SelectedApp
 import app.morphe.manager.domain.apk.exportData
 import app.morphe.manager.domain.apk.exportFileName
@@ -65,7 +66,10 @@ import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchNamesByU
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
 import app.morphe.manager.patcher.patch.PatchLockState
 import app.morphe.manager.patcher.patch.PatchSourceRef
+import app.morphe.manager.patcher.patch.PathValidationResult
 import app.morphe.manager.patcher.patch.installerTypeFor
+import app.morphe.manager.patcher.patch.validateOptionPaths
+import app.morphe.manager.patcher.patch.withoutFailingPaths
 import app.morphe.manager.patcher.progress.PatchRunProgress
 import app.morphe.manager.patcher.progress.PatchRunReport
 import app.morphe.manager.patcher.progress.State

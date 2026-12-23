@@ -3,7 +3,7 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.util
+package app.morphe.manager.domain.translation
 
 import android.app.Application
 import android.os.SystemClock
@@ -12,6 +12,11 @@ import app.morphe.manager.network.service.HttpService
 import app.morphe.manager.network.utils.APIError
 import app.morphe.manager.network.utils.APIFailure
 import app.morphe.manager.network.utils.getOrThrow
+import app.morphe.manager.util.AppCoroutineScope
+import app.morphe.manager.util.AppLocale
+import app.morphe.manager.util.LOG_TAG
+import app.morphe.manager.util.TRADITIONAL_CHINESE_REGIONS
+import app.morphe.manager.util.writeTextAtomically
 import io.ktor.client.request.forms.FormDataContent
 import io.ktor.client.request.parameter
 import io.ktor.client.request.setBody

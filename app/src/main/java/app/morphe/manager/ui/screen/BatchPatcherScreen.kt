@@ -41,6 +41,7 @@ import app.morphe.manager.data.room.apps.installed.trackingKey
 import app.morphe.manager.domain.apk.exportFileName
 import app.morphe.manager.domain.batch.*
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.usesPrerelease
+import app.morphe.manager.domain.installer.shareApks
 import app.morphe.manager.ui.model.AppChangelogRequest
 import app.morphe.manager.ui.model.PatcherErrorInfo
 import app.morphe.manager.ui.screen.home.*

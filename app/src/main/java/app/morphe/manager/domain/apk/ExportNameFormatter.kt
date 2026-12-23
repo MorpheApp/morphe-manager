@@ -14,7 +14,6 @@ import android.content.pm.PackageInfo
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.patcher.patch.PatchSourceRef
 import app.morphe.manager.util.FilenameUtils
-import app.morphe.manager.util.PM
 import app.morphe.manager.util.normalizeVersion
 
 /**

@@ -21,7 +21,6 @@ import app.morphe.manager.domain.manager.base.BasePreferencesManager
 import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFAULT_SOURCE_UID
 import app.morphe.manager.util.ApkDownloadHelperContract
 import app.morphe.manager.util.LOG_TAG
-import app.morphe.manager.worker.ScheduleInterval
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.Serializable

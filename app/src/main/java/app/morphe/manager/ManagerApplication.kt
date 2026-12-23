@@ -25,6 +25,8 @@ import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import androidx.work.WorkManager
+import app.morphe.manager.data.images.AvatarCache
+import app.morphe.manager.data.images.PlayStoreIcons
 import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.di.*
 import app.morphe.manager.domain.backup.AutoBackup

@@ -10,9 +10,12 @@
 
 package app.morphe.manager.di
 
+import app.morphe.manager.data.images.AvatarCache
+import app.morphe.manager.data.images.PlayStoreIcons
 import app.morphe.manager.domain.apk.ApkSignatureCache
 import app.morphe.manager.domain.apk.DownloadedApkFinder
 import app.morphe.manager.domain.apk.LocalApkSources
+import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.backup.AutoBackup
 import app.morphe.manager.domain.backup.SettingsExporter
 import app.morphe.manager.domain.batch.BatchPatchCoordinator
@@ -28,6 +31,7 @@ import app.morphe.manager.domain.links.AppLinksManager
 import app.morphe.manager.domain.manager.*
 import app.morphe.manager.domain.selection.RunPlanner
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
+import app.morphe.manager.domain.translation.ContentTranslator
 import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.notification.UpdateNotifications
 import app.morphe.manager.notification.UserMessages
@@ -38,10 +42,6 @@ import app.morphe.manager.service.ForegroundWork
 import app.morphe.manager.ui.screen.games.MiniGameState
 import app.morphe.manager.ui.screen.shared.ContentTranslation
 import app.morphe.manager.util.AppCoroutineScope
-import app.morphe.manager.util.AvatarCache
-import app.morphe.manager.util.ContentTranslator
-import app.morphe.manager.util.PM
-import app.morphe.manager.util.PlayStoreIcons
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module

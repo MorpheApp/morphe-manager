@@ -22,6 +22,7 @@ import app.morphe.manager.domain.apk.AppDataSource
 import app.morphe.manager.domain.apk.ExportNameFormatter
 import app.morphe.manager.domain.apk.InstalledPatchState
 import app.morphe.manager.domain.apk.LocalApkSources
+import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.apk.ResolverRecords
 import app.morphe.manager.domain.apk.exportFileName
 import app.morphe.manager.domain.installer.BatchUninstaller

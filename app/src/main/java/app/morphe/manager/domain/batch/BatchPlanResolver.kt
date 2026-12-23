@@ -16,6 +16,7 @@ import app.morphe.manager.domain.apk.ApkSignatureCheck
 import app.morphe.manager.domain.apk.AppDataResolver
 import app.morphe.manager.domain.apk.AppDataSource
 import app.morphe.manager.domain.apk.LocalApkSources
+import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.apk.apkSignatureCheck
 import app.morphe.manager.domain.bundles.AppPatchUpdateChecker
 import app.morphe.manager.domain.bundles.AppVersionCatalog
@@ -40,13 +41,12 @@ import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.toPatchSelection
 import app.morphe.manager.patcher.patch.VersionSupport
 import app.morphe.manager.patcher.patch.installerTypeFor
+import app.morphe.manager.patcher.patch.validateOptionPaths
+import app.morphe.manager.patcher.patch.withoutFailingPaths
 import app.morphe.manager.patcher.split.SplitApkInspector
 import app.morphe.manager.util.Options
-import app.morphe.manager.util.PM
 import app.morphe.manager.util.PatchSelection
 import app.morphe.manager.util.UNSPECIFIED_VERSION
-import app.morphe.manager.util.validateOptionPaths
-import app.morphe.manager.util.withoutFailingPaths
 import app.morphe.patcher.patch.ApkArchitecture
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async

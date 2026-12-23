@@ -24,8 +24,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
 import app.morphe.manager.R
+import app.morphe.manager.data.images.AvatarCache
 import app.morphe.manager.ui.theme.ThemeTraitsDefaults
-import app.morphe.manager.util.AvatarCache
 import app.morphe.manager.util.accentColor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

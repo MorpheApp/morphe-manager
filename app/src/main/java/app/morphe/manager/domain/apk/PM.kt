@@ -8,7 +8,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
 
-package app.morphe.manager.util
+package app.morphe.manager.domain.apk
 
 import android.annotation.SuppressLint
 import android.app.Application
@@ -27,8 +27,7 @@ import android.os.Build
 import android.util.Log
 import androidx.core.content.ContextCompat
 import androidx.core.content.pm.PackageInfoCompat
-import app.morphe.manager.domain.apk.ApkIdentity
-import app.morphe.manager.domain.apk.ApkSignatureCache
+import app.morphe.manager.util.sha256Fingerprint
 import app.morphe.patcher.apk.ApkManifest
 import app.morphe.patcher.apk.ApkUtils
 import app.morphe.patcher.patch.FormFactor

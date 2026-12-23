@@ -10,10 +10,10 @@ import android.content.pm.PackageInfo
 import android.os.Process
 import android.os.SystemClock
 import android.util.Log
+import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.patcher.split.SplitApkInspector
 import app.morphe.manager.util.PLAY_STORE_INSTALLER_PACKAGE
-import app.morphe.manager.util.PM
 import app.morphe.patcher.apk.SplitArchive
 import com.topjohnwu.superuser.Shell
 import kotlinx.coroutines.CancellationException

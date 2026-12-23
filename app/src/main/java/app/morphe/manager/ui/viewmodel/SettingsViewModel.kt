@@ -18,6 +18,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.morphe.manager.domain.apk.AppDataResolver
 import app.morphe.manager.domain.apk.AppDataSource
+import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.installer.RootInstaller
 import app.morphe.manager.domain.installer.SessionInstaller
@@ -25,6 +26,7 @@ import app.morphe.manager.domain.manager.AfterPatching
 import app.morphe.manager.domain.manager.AutoUpdates
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.manager.RootPatchMode
+import app.morphe.manager.domain.manager.ScheduleInterval
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchOptionsRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
@@ -42,8 +44,6 @@ import app.morphe.manager.ui.model.CopyTarget
 import app.morphe.manager.ui.model.PatchEntry
 import app.morphe.manager.ui.model.patchEntries
 import app.morphe.manager.util.ApkDownloadHelperContract
-import app.morphe.manager.util.PM
-import app.morphe.manager.worker.ScheduleInterval
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async

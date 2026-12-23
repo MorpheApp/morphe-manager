@@ -30,6 +30,12 @@ class LayerDependencyTest {
         forbidden = listOf("$APP.ui.screen.")
     )
 
+    @Test
+    fun `utilities stand on their own`() = assertNoImports(
+        layers = listOf("util"),
+        forbidden = listOf("data", "domain", "network", "notification", "patcher", "service", "worker").map { "$APP.$it." }
+    )
+
     private fun assertNoImports(
         layers: List<String>,
         forbidden: List<String>,

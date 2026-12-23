@@ -15,6 +15,7 @@ import androidx.documentfile.provider.DocumentFile
 import app.morphe.manager.domain.backup.SettingsExporter.Companion.settingsJson
 import app.morphe.manager.domain.manager.KeystoreManager
 import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.domain.manager.ScheduleInterval
 import app.morphe.manager.domain.manager.SettingsSection
 import app.morphe.manager.util.FilenameUtils
 import app.morphe.manager.util.JSON_MIMETYPE
@@ -24,7 +25,6 @@ import app.morphe.manager.util.getOrCreateFile
 import app.morphe.manager.util.pickedFolder
 import app.morphe.manager.util.sha256Fingerprint
 import app.morphe.manager.worker.AutoBackupWorker
-import app.morphe.manager.worker.ScheduleInterval
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable

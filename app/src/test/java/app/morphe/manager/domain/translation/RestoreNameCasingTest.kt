@@ -3,7 +3,7 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.util
+package app.morphe.manager.domain.translation
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

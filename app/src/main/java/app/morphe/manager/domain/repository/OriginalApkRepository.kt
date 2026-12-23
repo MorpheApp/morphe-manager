@@ -10,10 +10,10 @@ import android.util.Log
 import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.data.room.AppDatabase
 import app.morphe.manager.data.room.apps.original.OriginalApk
+import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.patcher.util.NativeLibs
 import app.morphe.manager.util.FilenameUtils
-import app.morphe.manager.util.PM
 import app.morphe.manager.util.UNSPECIFIED_VERSION
 import app.morphe.patcher.apk.SplitArchive
 import kotlinx.coroutines.Dispatchers

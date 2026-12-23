@@ -20,8 +20,6 @@ import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.util.AppCoroutineScope
 import app.morphe.manager.util.KnownApps
-import app.morphe.manager.util.PM
-import app.morphe.manager.util.cleanPackageLabel
 import app.morphe.manager.util.displayName
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged

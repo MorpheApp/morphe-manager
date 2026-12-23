@@ -3,13 +3,17 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.util
+package app.morphe.manager.data.images
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Build
 import androidx.annotation.ColorInt
 import app.morphe.manager.data.platform.Filesystem
+import app.morphe.manager.util.Options
+import app.morphe.manager.util.accentColor
+import app.morphe.manager.util.calculateSampleSize
+import app.morphe.manager.util.sha256Fingerprint
 import okhttp3.OkHttpClient
 import java.io.ByteArrayOutputStream
 import java.util.concurrent.ConcurrentHashMap
