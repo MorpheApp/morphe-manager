@@ -23,11 +23,8 @@ import android.content.pm.PackageManager.ApplicationInfoFlags
 import android.content.pm.PackageManager.NameNotFoundException
 import android.content.pm.PackageManager.PackageInfoFlags
 import android.content.pm.Signature
-import android.net.Uri
 import android.os.Build
-import android.provider.Settings
 import android.util.Log
-import androidx.activity.result.contract.ActivityResultContract
 import androidx.core.content.ContextCompat
 import androidx.core.content.pm.PackageInfoCompat
 import app.morphe.manager.domain.apk.ApkIdentity
@@ -36,16 +33,9 @@ import app.morphe.patcher.apk.ApkManifest
 import app.morphe.patcher.apk.ApkUtils
 import app.morphe.patcher.patch.FormFactor
 import kotlinx.coroutines.channels.awaitClose
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
 import java.io.File
-import java.io.IOException
-import java.io.InputStream
-import java.security.MessageDigest
 
 @SuppressLint("QueryPermissionsNeeded")
 class PM(
@@ -547,53 +537,6 @@ internal fun matchesSavedApkRecord(
     archivePackageName in trackedPackageNames &&
             archiveVersionName == trackedVersion &&
             isSigned()
-
-/** Lowercase hex of these bytes, the form every digest and fingerprint here is compared in. */
-private fun ByteArray.toHex(): String = joinToString("") { byte -> "%02x".format(byte) }
-
-/** SHA-256 fingerprint of an encoded certificate, alike from the platform, the APK signer or a keystore. */
-fun ByteArray.sha256Fingerprint(): String = MessageDigest.getInstance("SHA-256").digest(this).toHex()
-
-/**
- * A short form of a [sha256Fingerprint] for people to compare, its first 8 bytes in groups of
- * four. The same form `PatchBundleSignature.fingerprint` gives a patch bundle key, which hashes
- * the key itself first, so the two read alike side by side.
- */
-fun shortFingerprint(fingerprint: String): String = fingerprint.take(16).chunked(4).joinToString(" ")
-
-/** Reads this stream to its end, handing each chunk to [onChunk] as it goes, and returns its SHA-256. */
-inline fun InputStream.sha256Digest(onChunk: (buffer: ByteArray, read: Int) -> Unit = { _, _ -> }): ByteArray {
-    val digest = MessageDigest.getInstance("SHA-256")
-    val buffer = ByteArray(256 * 1024)
-    while (true) {
-        val read = read(buffer)
-        if (read == -1) break
-        digest.update(buffer, 0, read)
-        onChunk(buffer, read)
-    }
-    return digest.digest()
-}
-
-/** SHA-256 of this file, or null when it cannot be read. Stops reading as soon as its caller is canceled. */
-suspend fun File.sha256OrNull(): String? {
-    if (!isFile) return null
-    return try {
-        inputStream().use { input -> input.sha256Digest { _, _ -> currentCoroutineContext().ensureActive() } }.toHex()
-    } catch (_: IOException) {
-        null
-    }
-}
-
-/** Opens the system screen that lets the user grant the "install unknown apps" permission. */
-object RequestInstallAppsContract : ActivityResultContract<String, Boolean>(), KoinComponent {
-    private val pm: PM by inject()
-    override fun createIntent(context: Context, input: String) =
-        Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.fromParts("package", input, null))
-
-    override fun parseResult(resultCode: Int, intent: Intent?): Boolean {
-        return pm.canInstallPackages()
-    }
-}
 
 /**
  * Whether the app ships on the system image. An update keeps it one, as uninstalling only goes back
