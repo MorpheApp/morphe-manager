@@ -8,6 +8,8 @@ package app.morphe.manager.service
 import app.morphe.manager.notification.OngoingContent
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 /**
  * The notification has to show work that is still under way, and the foreground has to go with
@@ -109,5 +111,18 @@ class ForegroundWorkTest {
         work.hold(content("install"))
 
         assertEquals(listOf("show install"), events)
+    }
+
+    @Test
+    fun `work is under way until the last of it is closed`() {
+        assertFalse(work.underWay.value)
+
+        val run = work.hold(content("run"))
+        val install = work.hold(content("install"))
+        run.close()
+        assertTrue(work.underWay.value)
+
+        install.close()
+        assertFalse(work.underWay.value)
     }
 }

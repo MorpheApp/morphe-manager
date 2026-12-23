@@ -162,8 +162,6 @@ private fun PatcherScreenContent(
         }
     }
 
-    KeepScreenOn(patcherViewModel.isPatching)
-
     val exportApk = rememberDocumentSaver(APK_MIMETYPE, patcherViewModel::export)
 
     // Post-patch prompts follow a successful install
