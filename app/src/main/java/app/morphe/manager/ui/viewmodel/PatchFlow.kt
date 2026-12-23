@@ -1329,8 +1329,7 @@ class PatchFlow(
 
     /** Starts the flow for [appName], an app no source names, at picking its APK. */
     fun startOtherAppsFlow(appName: String) {
-        stepJob?.cancel()
-        endRun()
+        dismiss()
         session = PatchFlowSession(packageName = null, appName = appName)
         patcherProcesses.startAhead()
         dialogs.open(HomeDialog.FilePickerPrompt)

@@ -589,7 +589,7 @@ class BatchPlanResolver(
     private suspend fun savedOriginalSource(packageName: String): BatchApkSource.SavedOriginal? =
         originalApkRepository.saved(packageName)?.let { saved ->
             BatchApkSource.SavedOriginal(
-                file = saved.file,
+                file = File(saved.filePath),
                 version = saved.version,
                 versionCode = saved.versionCode
             )

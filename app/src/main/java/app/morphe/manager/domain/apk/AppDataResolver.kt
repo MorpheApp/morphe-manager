@@ -50,7 +50,6 @@ enum class AppDataSource {
 data class ResolvedAppData(
     val packageName: String,
     val displayName: String,
-    val version: String?,
     val packageInfo: PackageInfo?,
     val source: AppDataSource,
     private val loadIcon: () -> Drawable? = { null }
@@ -238,7 +237,6 @@ class AppDataResolver(
         ResolvedAppData(
             packageName = packageName,
             displayName = displayName,
-            version = apkResult?.version,
             packageInfo = apkResult?.packageInfo,
             source = apkResult?.source
                 ?: if (bundleName != null) AppDataSource.BUNDLE_METADATA else AppDataSource.CONSTANTS,
@@ -304,7 +302,6 @@ class AppDataResolver(
             ResolvedAppData(
                 packageName = packageName,
                 displayName = cleanPackageLabel(appInfo.loadLabel(packageManager).toString(), packageName),
-                version = packageInfo.versionName,
                 packageInfo = packageInfo,
                 source = AppDataSource.INSTALLED,
                 loadIcon = { appInfo.loadIcon(packageManager) }
@@ -334,7 +331,7 @@ class AppDataResolver(
             val file = File(originalApk.filePath).takeIf { it.exists() } ?: return null
             val packageInfo = pm.getPackageInfo(file) ?: return null
 
-            readApkArchive(packageName, packageInfo, originalApk.version, AppDataSource.ORIGINAL_APK)
+            readApkArchive(packageName, packageInfo, AppDataSource.ORIGINAL_APK)
         } catch (_: Exception) {
             null
         }
@@ -346,7 +343,7 @@ class AppDataResolver(
             val installedApp = records.installed(packageName) ?: return null
             val (_, packageInfo) = installedAppRepository.savedPatchedApk(installedApp) ?: return null
 
-            readApkArchive(packageName, packageInfo, installedApp.version, AppDataSource.PATCHED_APK)
+            readApkArchive(packageName, packageInfo, AppDataSource.PATCHED_APK)
         } catch (_: Exception) {
             null
         }
@@ -356,7 +353,6 @@ class AppDataResolver(
     private fun readApkArchive(
         packageName: String,
         packageInfo: PackageInfo,
-        version: String?,
         source: AppDataSource
     ): ResolvedAppData {
         val appInfo = packageInfo.applicationInfo
@@ -365,7 +361,6 @@ class AppDataResolver(
             packageName = packageName,
             displayName = appInfo?.loadLabel(packageManager)?.toString()
                 ?.let { cleanPackageLabel(it, packageName) } ?: packageName,
-            version = version,
             packageInfo = packageInfo,
             source = source,
             loadIcon = { appInfo?.let(::archiveIcon) }
@@ -403,7 +398,6 @@ class AppDataResolver(
         return ResolvedAppData(
             packageName = packageName,
             displayName = displayName,
-            version = null,
             packageInfo = null,
             source = AppDataSource.BUNDLE_METADATA
         )
@@ -416,7 +410,6 @@ class AppDataResolver(
         return ResolvedAppData(
             packageName = packageName,
             displayName = KnownApps.getAppName(packageName),
-            version = null,
             packageInfo = null,
             source = AppDataSource.CONSTANTS
         )

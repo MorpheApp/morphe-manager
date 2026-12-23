@@ -13,6 +13,7 @@ import app.morphe.manager.data.room.apps.original.OriginalApk
 import app.morphe.manager.domain.apk.ApkFileStamp
 import app.morphe.manager.domain.apk.ApkIdentity
 import app.morphe.manager.domain.apk.PM
+import app.morphe.manager.domain.apk.SavedApkInfo
 import app.morphe.manager.domain.apk.apkFileStampOrNull
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.patcher.split.SplitApkInspector
@@ -100,18 +101,6 @@ internal fun retainOriginalApk(source: File, target: File, moveSource: Boolean) 
     }
 }
 
-/**
- * A kept original as its file describes it.
- *
- * @param version The version the file declares, or the recorded one where it declares none.
- * @param versionCode Null where the file cannot be read.
- */
-data class SavedOriginal(
-    val file: File,
-    val version: String,
-    val versionCode: Long?
-)
-
 class OriginalApkRepository(
     db: AppDatabase,
     private val fs: Filesystem,
@@ -133,14 +122,14 @@ class OriginalApkRepository(
     suspend fun get(packageName: String) = dao.get(packageName)
 
     /** The kept original of [packageName] as its file describes it, null when there is none on disk. */
-    suspend fun saved(packageName: String): SavedOriginal? = get(packageName)?.let { describe(it) }
+    suspend fun saved(packageName: String): SavedApkInfo? = get(packageName)?.let { describe(it) }
 
     /**
      * [record] as its file describes it, null when the file is gone. A record naming another
      * version than its file, as archives were once recorded under the version of the run, is
      * corrected on the way.
      */
-    private suspend fun describe(record: OriginalApk): SavedOriginal? = withContext(Dispatchers.IO) {
+    private suspend fun describe(record: OriginalApk): SavedApkInfo? = withContext(Dispatchers.IO) {
         val file = File(record.filePath).takeIf { it.exists() } ?: return@withContext null
         val identity = identityOf(file)
         val version = identity.declaredVersion() ?: record.version
@@ -161,7 +150,7 @@ class OriginalApkRepository(
                 Log.w(TAG, "Failed to correct the version of ${record.packageName}", e)
             }
         }
-        SavedOriginal(file, version, identity?.versionCode)
+        SavedApkInfo(file.absolutePath, version, identity?.versionCode)
     }
 
     /** Corrects every record that names another version than its file, see [describe]. */
@@ -191,7 +180,9 @@ class OriginalApkRepository(
      * signed APK replaces one saved without its signing block.
      */
     suspend fun hasOriginal(packageName: String, version: String, file: File): Boolean = withContext(Dispatchers.IO) {
-        val saved = saved(packageName)?.takeIf { it.version == version }?.file ?: return@withContext false
+        val saved = saved(packageName)?.takeIf { it.version == version }
+            ?.let { File(it.filePath) }
+            ?: return@withContext false
         when {
             SplitArchive.isSplitArchive(saved) -> true
             SplitArchive.isSplitArchive(file) -> false

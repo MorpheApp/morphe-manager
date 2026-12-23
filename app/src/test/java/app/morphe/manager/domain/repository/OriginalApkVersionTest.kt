@@ -13,6 +13,7 @@ import app.morphe.manager.data.room.AppDatabase
 import app.morphe.manager.data.room.apps.original.OriginalApk
 import app.morphe.manager.domain.apk.ApkSignatureCache
 import app.morphe.manager.domain.apk.PM
+import app.morphe.manager.domain.apk.SavedApkInfo
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.util.AppCoroutineScope
 import com.reandroid.arsc.chunk.xml.AndroidManifestBlock
@@ -101,7 +102,7 @@ class OriginalApkVersionTest {
     fun `a copy recorded under another version is offered as the version it is`() = runBlocking {
         val copy = recordAs("2.0", archive("1.0"))
 
-        assertEquals(SavedOriginal(copy, "1.0", versionCode = 1), repository.saved(PACKAGE))
+        assertEquals(SavedApkInfo(copy.absolutePath, "1.0", versionCode = 1), repository.saved(PACKAGE))
         assertEquals("1.0", repository.get(PACKAGE)?.version)
     }
 
@@ -138,7 +139,7 @@ class OriginalApkVersionTest {
 
         repository.correctVersions()
 
-        assertEquals(SavedOriginal(copy, "1.0", versionCode = 1), repository.saved(PACKAGE))
+        assertEquals(SavedApkInfo(copy.absolutePath, "1.0", versionCode = 1), repository.saved(PACKAGE))
         assertEquals("2.0", repository.get(PACKAGE)?.version)
     }
 
@@ -146,7 +147,7 @@ class OriginalApkVersionTest {
     fun `a copy that cannot be read keeps its recorded version`() = runBlocking {
         val copy = recordAs("2.0", dir.resolve("broken.apkm").apply { writeText("no archive") })
 
-        assertEquals(SavedOriginal(copy, "2.0", versionCode = null), repository.saved(PACKAGE))
+        assertEquals(SavedApkInfo(copy.absolutePath, "2.0", versionCode = null), repository.saved(PACKAGE))
     }
 
     private suspend fun save(file: File, runVersion: String) = repository.saveIfNotKept(
