@@ -478,24 +478,18 @@ class InstallerManager(
         }
     }
 
-    fun isComponentAvailable(componentName: ComponentName): Boolean {
-        val intent = Intent(Intent.ACTION_VIEW).apply {
-            setDataAndType(dummyUri, APK_MIMETYPE)
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            component = componentName
-        }
-        return intent.resolveActivity(packageManager) != null
-    }
+    // Asked of PackageManager, as Intent.resolveActivity returns a set component without looking it up
+    private fun isComponentAvailable(componentName: ComponentName): Boolean =
+        packageManager.resolveActivity(openApkIntent().setComponent(componentName), 0) != null
+
+    /** Opens an APK that does not exist, only to ask which activities would take one. */
+    private fun openApkIntent() = Intent(Intent.ACTION_VIEW)
+        .setDataAndType(dummyUri, APK_MIMETYPE)
+        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
 
     /** The activities opening an APK, of apps that may install one. Each app is asked about only once. */
     private fun queryInstallerActivities(): List<ResolveInfo> =
-        packageManager.queryIntentActivities(
-            Intent(Intent.ACTION_VIEW).apply {
-                setDataAndType(dummyUri, APK_MIMETYPE)
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            },
-            PackageManager.MATCH_DEFAULT_ONLY
-        )
+        packageManager.queryIntentActivities(openApkIntent(), PackageManager.MATCH_DEFAULT_ONLY)
             .filter { it.activityInfo.exported }
             .groupBy { it.activityInfo.packageName }
             .filterKeys(::mayInstallPackages)
