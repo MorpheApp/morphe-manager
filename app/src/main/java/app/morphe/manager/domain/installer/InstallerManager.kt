@@ -84,16 +84,23 @@ class InstallerManager(
         ).mapTo(mutableListOf()) { entryFor(it) }
 
         entries += queryInstallerActivities()
-            .asSequence()
             .filter(::isInstallerCandidate)
-            .distinctBy { it.activityInfo.packageName }
             .map { ComponentName(it.activityInfo.packageName, it.activityInfo.name) }
+            .distinct()
             .filterNot { component ->
                 isDefaultComponent(component) ||
                         component.packageName in hiddenPackages ||
                         isExcludedDuplicate(component)
             }
-            .map { entryFor(Token.Component(it)) }
+            .map { it to entryFor(Token.Component(it)) }
+            .groupBy { (_, entry) -> entry.label to entry.description }
+            .values
+            .flatMap { lookalikes ->
+                // An activity without a label of its own has the one of its app
+                lookalikes.map { (component, entry) ->
+                    if (lookalikes.size == 1) entry else entry.copy(description = component.flattenToShortString())
+                }
+            }
             .sortedBy { it.label.lowercase() }
 
         entries += readCustomInstallerTokens()
