@@ -849,6 +849,7 @@ Desinstalatzeak aplikazioaren datu guztiak betiko ezabatuko ditu"</string>
     <!-- Settings -->
     <string name="appearance">Itxura</string>
     <string name="system">Sistema</string>
+    <string name="automatic">Automatikoa</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Atzeko planoko animazioa</string>
     <string name="settings_appearance_background_description">Aplikazioaren pantailen atzean erreproduzitzen den animazioa</string>
@@ -897,6 +898,9 @@ Desinstalatzeak aplikazioaren datu guztiak betiko ezabatuko ditu"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Aplikazioaren hizkuntza</string>
     <string name="settings_appearance_app_language_current">Oraineko hizkuntza</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Itzuli edukia</string>
+    <string name="settings_appearance_translation_language_automatic_description">Aplikazioaren hizkuntza, edo gailuzko hizkuntza aplikazioa ingelesez dagoen bitartean</string>
     <string name="settings_appearance_translate">Lagundu Morphe itzultzen</string>
     <string name="settings_appearance_translations_info_title">Hizkuntza batzuen itzulpenak falta edo osatugabeak izan daitezke</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1186,7 @@ Irudien dimentsioak honako hauek izan behar dira:
     <string name="settings_auto_uninstall_warning_title">Gaitu auto-desinstalatu?</string>
     <string name="settings_auto_uninstall_warning_message">Androidek sinatura-gatazkada bat jakinarazten badu Shizuku auto-instalazioan, Morphek existitzen den aplikazioa desinstalatu egingo du patched APKa instalatu aurretik</string>
     <string name="settings_auto_uninstall_warning_risk">Honek aplikazioaren datuak ezabatu ditzake. Patched APKa instalatzea huts egiten bada desinstalatu ondoren, aplikazio aurrekoa agian galitakoa izango da</string>
-    <string name="installer_shizuku_status_action">Egiaztatu Shizuku-ren egoera</string>
+    <string name="installer_shizuku_status_action">Statusa</string>
     <string name="installer_shizuku_status_title">Shizuku-ren egoera</string>
     <string name="installer_shizuku_status_ready">Prest</string>
     <string name="installer_shizuku_status_issue">Arretuna behar du</string>

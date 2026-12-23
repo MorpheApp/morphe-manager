@@ -849,6 +849,7 @@ Dezinstalarea va șterge definitiv toate datele aplicației."</string>
     <!-- Settings -->
     <string name="appearance">Aspect</string>
     <string name="system">Sistem</string>
+    <string name="automatic">Automat</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animație de fond</string>
     <string name="settings_appearance_background_description">Animația care se redă în spatele ecranelor aplicației</string>
@@ -897,6 +898,9 @@ Dezinstalarea va șterge definitiv toate datele aplicației."</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Limbă aplicație</string>
     <string name="settings_appearance_app_language_current">Limba curentă</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Traduce conținutul în</string>
+    <string name="settings_appearance_translation_language_automatic_description">Limba aplicației sau limba dispozitivului în timp ce aplicația este în limba engleză</string>
     <string name="settings_appearance_translate">Ajută la traducerea lui Morphe</string>
     <string name="settings_appearance_translations_info_title">Traducerile pentru unele limbi pot lipsi sau pot fi incomplete</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1186,7 @@ Dimensiunile imaginilor trebuie să fie următoarele:
     <string name="settings_auto_uninstall_warning_title">Activează dezinstalarea automată?</string>
     <string name="settings_auto_uninstall_warning_message">Dacă Android raportează un conflict de semnătură în timpul instalării automate Shizuku, Morphe va dezinstala aplicația existentă înainte de a instala fișierul APK modificat.</string>
     <string name="settings_auto_uninstall_warning_risk">Acest lucru poate elimina datele aplicației. Dacă fișierul APK modificat nu se instalează după dezinstalare, este posibil ca aplicația anterioară să nu mai existe.</string>
-    <string name="installer_shizuku_status_action">Verifică starea Shizuku</string>
+    <string name="installer_shizuku_status_action">Stare</string>
     <string name="installer_shizuku_status_title">Starea Shizuku</string>
     <string name="installer_shizuku_status_ready">Pregătit</string>
     <string name="installer_shizuku_status_issue">Necesită atenție</string>

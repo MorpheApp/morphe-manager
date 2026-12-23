@@ -851,6 +851,7 @@ Odinstalowanie bezpowrotnie usunie wszystkie dane aplikacji"</string>
     <!-- Settings -->
     <string name="appearance">Wygląd</string>
     <string name="system">System</string>
+    <string name="automatic">Automatyczne</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animacja tła</string>
     <string name="settings_appearance_background_description">Animacja odtwarzana w tle ekranów aplikacji</string>
@@ -899,6 +900,9 @@ Odinstalowanie bezpowrotnie usunie wszystkie dane aplikacji"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Język aplikacji</string>
     <string name="settings_appearance_app_language_current">Bieżący język</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Tłumacz treści na</string>
+    <string name="settings_appearance_translation_language_automatic_description">Język aplikacji lub język urządzenia, gdy aplikacja jest w języku angielskim</string>
     <string name="settings_appearance_translate">Pomóż przetłumaczyć Morphe</string>
     <string name="settings_appearance_translations_info_title">Tłumaczenia dla niektórych języków mogą być niekompletne lub może ich brakować</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1184,7 +1188,7 @@ Wymagane są następujące wymiary obrazów:
     <string name="settings_auto_uninstall_warning_title">Włączyć automatyczne usuwanie?</string>
     <string name="settings_auto_uninstall_warning_message">Jeśli Android zgłosi konflikt podpisów podczas automatycznej instalacji przez Shizuku, Morphe usunie istniejącą aplikację przed instalacją zmodyfikowanego pliku APK</string>
     <string name="settings_auto_uninstall_warning_risk">Może to usunąć dane aplikacji. Jeśli instalacja zmodyfikowanego pliku APK się nie powiedzie po odinstalowaniu starej wersji, poprzednia aplikacja bezpowrotnie przepadnie</string>
-    <string name="installer_shizuku_status_action">Sprawdź status Shizuku</string>
+    <string name="installer_shizuku_status_action">Stan</string>
     <string name="installer_shizuku_status_title">Status Shizuku</string>
     <string name="installer_shizuku_status_ready">Gotowe</string>
     <string name="installer_shizuku_status_issue">Wymaga uwagi</string>

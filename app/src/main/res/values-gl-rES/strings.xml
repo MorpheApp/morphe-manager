@@ -850,6 +850,7 @@ A desinstalación borrará permanentemente todos os datos da aplicación"</strin
     <!-- Settings -->
     <string name="appearance">Apariencia</string>
     <string name="system">Sistema</string>
+    <string name="automatic">Automático</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animación do fondo</string>
     <string name="settings_appearance_background_description">A animación que se reproduce detrás das pantallas da aplicación</string>
@@ -898,6 +899,9 @@ A desinstalación borrará permanentemente todos os datos da aplicación"</strin
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Lingua da aplicación</string>
     <string name="settings_appearance_app_language_current">Lingua actual</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Traducir contido a</string>
+    <string name="settings_appearance_translation_language_automatic_description">Idioma da aplicación, ou o idioma do dispositivo mentres a aplicación estea en inglés</string>
     <string name="settings_appearance_translate">Axuda a traducir Morphe</string>
     <string name="settings_appearance_translations_info_title">As traducións de algunhas linguas poden faltar ou estar incompletas</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1183,7 +1187,7 @@ As dimensións da imaxe deben ser as seguintes:
     <string name="settings_auto_uninstall_warning_title">Activar a desinstalación automática?</string>
     <string name="settings_auto_uninstall_warning_message">Se Android informa dun conflito de firma durante a auto-instalación de Shizuku, Morphe desinstalará a aplicación existente antes de instalar o APK parcheado</string>
     <string name="settings_auto_uninstall_warning_risk">Isto pode eliminar os datos da aplicación. Se o APK parcheado falla ao instalarse despois de desinstalar, é posible que a aplicación anterior xa non estea</string>
-    <string name="installer_shizuku_status_action">Comprobar o estado de Shizuku</string>
+    <string name="installer_shizuku_status_action">Estado</string>
     <string name="installer_shizuku_status_title">Estado de Shizuku</string>
     <string name="installer_shizuku_status_ready">Listo</string>
     <string name="installer_shizuku_status_issue">Require atención</string>

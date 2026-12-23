@@ -850,6 +850,7 @@ Quraşdırma ləğvi bütün tətbiq məlumatını qalıcı siləcək"</string>
     <!-- Settings -->
     <string name="appearance">Görünüş</string>
     <string name="system">Sistem</string>
+    <string name="automatic">Avtomatik</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Fon animasiyası</string>
     <string name="settings_appearance_background_description">Tətbiq pəncərələri arxasında oynadılan animasiya</string>
@@ -898,6 +899,9 @@ Quraşdırma ləğvi bütün tətbiq məlumatını qalıcı siləcək"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Tətbiq dili</string>
     <string name="settings_appearance_app_language_current">Hazırkı dil</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Məzmunu bu dilə tərcümə et</string>
+    <string name="settings_appearance_translation_language_automatic_description">Tətbiqin dili və ya tətbiq ingilis dilində olduqda cihazın dili</string>
     <string name="settings_appearance_translate">Morphe-ni tərcümə etməyə kömək edin</string>
     <string name="settings_appearance_translations_info_title">Bəzi dillər üçün tərcümələr əskik və ya nöqsanlı ola bilər.</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1183,7 +1187,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">Avtomatik silmə aktivləşdirilsin?</string>
     <string name="settings_auto_uninstall_warning_message">Android Shizuku avtomatik quraşdırılması zamanı imza münaqişəsini bildirərsə, Morphe yamaqlanmış APK-nı quraşdırmadan əvvəl mövcud tətbiqi siləcək</string>
     <string name="settings_auto_uninstall_warning_risk">Bu, tətbiq məlumatlarını silə bilər. Silinmədən sonra yamaqlanmış APK-nı quraşdırmaq mümkün olmasa, əvvəlki tətbiq artıq itirilmiş ola bilər</string>
-    <string name="installer_shizuku_status_action">Shizuku vəziyyətini yoxla</string>
+    <string name="installer_shizuku_status_action">Vəziyyət</string>
     <string name="installer_shizuku_status_title">Shizuku vəziyyəti</string>
     <string name="installer_shizuku_status_ready">Hazır</string>
     <string name="installer_shizuku_status_issue">Diqqət tələb edir</string>

@@ -388,7 +388,7 @@ APK ファイルの取得元を選択してください"</string>
     <string name="expert_mode_options_customized">カスタマイズ済み</string>
     <string name="expert_mode_patch_required_by_installer">選択したインストール対象に必要です</string>
     <string name="expert_mode_patch_unavailable_for_installer">選択したインストール対象では利用できません</string>
-    <string name="expert_mode_patch_unavailable_for_architecture">%s用にビルドされたAPKが必要です</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">%s 向けにビルドされた APK が必要です</string>
     <string name="expert_mode_multiple_sources_warning_title">複数のパッチソースが選択されました</string>
     <string name="expert_mode_multiple_sources_warning_conflict">異なるソースのパッチは併用を想定していないため、競合したり、アプリが正常に動作しなくなったりする場合があります</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -851,6 +851,7 @@ APK ファイルの取得元を選択してください"</string>
     <!-- Settings -->
     <string name="appearance">外観</string>
     <string name="system">システム</string>
+    <string name="automatic">自動</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">背景アニメーション</string>
     <string name="settings_appearance_background_description">アプリの画面の背景で再生されます</string>
@@ -899,6 +900,9 @@ APK ファイルの取得元を選択してください"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">アプリの言語</string>
     <string name="settings_appearance_app_language_current">現在の言語</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">コンテンツを翻訳する言語</string>
+    <string name="settings_appearance_translation_language_automatic_description">アプリの言語、またはアプリが英語設定の場合のデバイスの言語</string>
     <string name="settings_appearance_translate">Morphe の翻訳に協力する</string>
     <string name="settings_appearance_translations_info_title">一部の言語では、翻訳が存在しない、または不完全である可能性があります</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1184,7 +1188,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">自動アンインストールを有効にしますか？</string>
     <string name="settings_auto_uninstall_warning_message">Shizuku での自動インストール時に Android から署名の競合が報告された場合、Morphe は既存のアプリを削除してからパッチ適用済み APK をインストールします</string>
     <string name="settings_auto_uninstall_warning_risk">これによりアプリのデータが消去される場合があります。削除後にパッチ適用済み APK のインストールが失敗した場合、元のアプリは復元できません</string>
-    <string name="installer_shizuku_status_action">Shizuku のステータスを確認</string>
+    <string name="installer_shizuku_status_action">ステータス</string>
     <string name="installer_shizuku_status_title">Shizuku のステータス</string>
     <string name="installer_shizuku_status_ready">準備完了</string>
     <string name="installer_shizuku_status_issue">要確認</string>

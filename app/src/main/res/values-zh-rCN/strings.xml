@@ -850,6 +850,7 @@
     <!-- Settings -->
     <string name="appearance">外观</string>
     <string name="system">系统</string>
+    <string name="automatic">自动</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">背景动画</string>
     <string name="settings_appearance_background_description">应用屏幕后面播放的动画</string>
@@ -898,6 +899,9 @@
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">应用语言</string>
     <string name="settings_appearance_app_language_current">当前语言</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">将内容翻译为</string>
+    <string name="settings_appearance_translation_language_automatic_description">应用语言，或在应用语言为英语时的设备语言</string>
     <string name="settings_appearance_translate">帮助翻译 Morphe</string>
     <string name="settings_appearance_translations_info_title">某些语言的翻译可能缺失或不完整</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1183,7 +1187,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">启用自动卸载？</string>
     <string name="settings_auto_uninstall_warning_message">如果在 Shizuku 自动安装期间，Android 报告签名冲突，Morphe 将在安装修补后的 APK 之前卸载现有的应用</string>
     <string name="settings_auto_uninstall_warning_risk">这可能会删除应用数据。如果卸载后修补后的 APK 安装失败，则以前的应用可能已经消失</string>
-    <string name="installer_shizuku_status_action">检查 Shizuku 状态</string>
+    <string name="installer_shizuku_status_action">状态</string>
     <string name="installer_shizuku_status_title">Shizuku 状态</string>
     <string name="installer_shizuku_status_ready">已准备就绪</string>
     <string name="installer_shizuku_status_issue">需要关注</string>

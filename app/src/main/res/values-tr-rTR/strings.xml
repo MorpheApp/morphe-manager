@@ -156,7 +156,7 @@
     <string name="home_greeting_halloween_2">Bu APK\'lerde hayalet yok, kontrol ettik</string>
     <string name="home_greeting_halloween_3">Korku sezonu, taze yamalar</string>
     <!-- Pun on "Something wicked this way comes", a line from Shakespeare's Macbeth -->
-    <string name="home_greeting_halloween_4">Bu tarafa uğursuz bir yama geliyor.</string>
+    <string name="home_greeting_halloween_4">Bu tarafa uğursuz bir yama geliyor</string>
     <!-- Winter holiday greetings, shown instead of the ones above from late December to early January -->
     <string name="home_greeting_winter_1">İyi tatiller, taze yamalar</string>
     <!-- Pun on the song "Let It Snow! Let It Snow! Let It Snow!" -->
@@ -190,7 +190,7 @@
     <string name="sources_apps_brought">Bu kaynağın getirdiği</string>
     <string name="sources_apps_left_out">Bu kaynaktan hariç tutulanlar</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
-    <string name="sources_apps_stays_patched">Yamalı haliyle korundu</string>
+    <string name="sources_apps_stays_patched">Yamalı olarak tutuldu</string>
     <!-- Marks an app (not a patch) the source started supporting since its app list was last opened -->
     <string name="sources_apps_new">Yeni</string>
     <string name="sources_apps_new_apps">Yeni uygulamalar getirin</string>
@@ -599,9 +599,9 @@ Yamalanmış uygulama buraya yüklenmeyecektir. Bunun yerine bu cihaz için olu�
     <string name="home_app_info_mount_replaced_description">Başka bir sürüm bağlı uygulamanın yerini aldı, bu nedenle yama artık uygulanmıyor. Geri yükleme, yamalı sürümü geri getirir</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play bağlı uygulamayı güncelledi, bu nedenle yama artık uygulanmıyor. Geri yükleme, yamalı sürümü geri getirir. Google Play\'de bu uygulama için otomatik güncellemeyi kapatın, böylece yamalı kalır</string>
     <string name="app_links_title">Desteklenen web bağlantıları</string>
-    <string name="app_links_description">Android 12 ve sonraki sürümlerde, desteklenen alan adlarına ait bağlantılar, onay verilmediği sürece varsayılan olarak tarayıcınızda açılır.</string>
+    <string name="app_links_description">Android 12 ve sonraki sürümlerde, desteklenen alan adlarına ait bağlantılar, onay verilmediği sürece varsayılan olarak tarayıcınızda açılır</string>
     <string name="app_links_unverified_banner_title">Web bağlantıları doğrulanmadı</string>
-    <string name="app_links_unverified_banner_description">Desteklenen web bağlantıları şu anda bu uygulama yerine tarayıcınızda açılıyor.</string>
+    <string name="app_links_unverified_banner_description">Desteklenen web bağlantıları şu anda bu uygulama yerine tarayıcınızda açılıyor</string>
     <string name="app_links_enable_auto">Otomatik olarak etkinleştir</string>
     <string name="app_links_enable_auto_in_progress">Bağlantılar etkinleştiriliyor…</string>
     <string name="app_links_disable_all_in_progress">Bağlantılar devre dışı bırakılıyor…</string>
@@ -611,7 +611,7 @@ Yamalanmış uygulama buraya yüklenmeyecektir. Bunun yerine bu cihaz için olu�
     <string name="app_links_disable_success">Uygulama bağlantıları devre dışı bırakıldı</string>
     <string name="app_links_disable_failed">Uygulama bağlantıları devre dışı bırakılamadı</string>
     <string name="app_links_change_failed">Uygulama bağlantıları değiştirilemedi</string>
-    <string name="app_links_all_verified">Desteklenen tüm bağlantılar, bu uygulamada açılacak şekilde yapılandırılmıştır.</string>
+    <string name="app_links_all_verified">Desteklenen tüm bağlantılar, bu uygulamada açılacak şekilde yapılandırılmıştır</string>
     <string name="app_links_fix">Bağlantıları düzelt</string>
     <string name="app_links_allow_shizuku">Shizuku erişimine izin ver</string>
     <string name="app_links_shizuku_permission_hint">Bu bağlantıları sizin için açması için Morphe\'nin Shizuku\'yu kullanmasına izin verin</string>
@@ -710,7 +710,7 @@ Kaldırma işlemi tüm uygulama verilerini kalıcı olarak silecektir"</string>
     <string name="patcher_patches_excluded_for_installer">Bu yükleme yöntemi için kullanılamıyor ve hariç tutuldu: %s</string>
     <string name="patcher_storage_permission_dialog_title">Depolama yoluna erişilemiyor</string>
     <string name="patcher_incompatible_patcher_title">Güncelleme gerekiyor</string>
-    <string name="patcher_incompatible_patcher_description">&lt;b&gt;%1$s&lt;/b&gt; kaynağı, &lt;b&gt;%2$s&lt;/b&gt; veya daha yeni bir yamalayıcı sürümü gerektiriyor. Bu kaynağı kullanmak için Morphe’yi güncelleyin.</string>
+    <string name="patcher_incompatible_patcher_description">&lt;b&gt;%1$s&lt;/b&gt; kaynağı, &lt;b&gt;%2$s&lt;/b&gt; veya daha yeni patcher sürümü gerektiriyor. Bunu kullanabilmek için Morphe\'yi güncelleyin</string>
     <string name="patcher_storage_permission_description_api30">Bir veya daha fazla yama seçeneği, Morphe\'nin okuyamadığı yollara işaret ediyor. Depolama erişimini verin ve düğmeye dokunun, ardından yamalama otomatik olarak başlayacaktır</string>
     <string name="patcher_storage_permission_description_legacy">Bir veya daha fazla yama seçeneği, erişilemeyen yollara işaret ediyor. Yama seçeneklerindeki yolları güncelleyin ve tekrar deneyin</string>
     <string name="patcher_storage_permission_grant">Depolama izni verin</string>
@@ -850,6 +850,7 @@ Kaldırma işlemi tüm uygulama verilerini kalıcı olarak silecektir"</string>
     <!-- Settings -->
     <string name="appearance">Görünüm</string>
     <string name="system">Sistem</string>
+    <string name="automatic">Otomatik</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Arka plan animasyonu</string>
     <string name="settings_appearance_background_description">Uygulama ekranlarının arkasında oynatılan animasyon</string>
@@ -890,7 +891,7 @@ Kaldırma işlemi tüm uygulama verilerini kalıcı olarak silecektir"</string>
     <string name="settings_appearance_pure_black">Saf Siyah</string>
     <string name="settings_appearance_pure_black_description">Gerçek siyah arka plan kullanır</string>
     <string name="settings_appearance_color_accents">Uygulama ve kaynak renkleri</string>
-    <string name="settings_appearance_color_accents_description">Vurgu rengi yerine her bir uygulamanın ve kaynağın kendi rengini kullanır.</string>
+    <string name="settings_appearance_color_accents_description">Vurgu rengi yerine her bir uygulamanın ve kaynağın kendi rengini kullanır</string>
     <string name="settings_appearance_outlines">Anahatlar</string>
     <string name="settings_appearance_outlines_description">Kartlar, paneller ve düğmelerin çevresine ince bir kenar çizer</string>
     <string name="settings_appearance_blur">Bulanıklık</string>
@@ -898,6 +899,9 @@ Kaldırma işlemi tüm uygulama verilerini kalıcı olarak silecektir"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Uygulama dili</string>
     <string name="settings_appearance_app_language_current">Mevcut dil</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">İçeriği şuna çevir</string>
+    <string name="settings_appearance_translation_language_automatic_description">Uygulama dili veya uygulama İngilizce iken cihaz dili</string>
     <string name="settings_appearance_translate">Morphe\'yi çevirmeye yardımcı olun</string>
     <string name="settings_appearance_translations_info_title">Çeviriler bazı diller için eksik veya tamamlanmamış olabilir</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -989,7 +993,7 @@ Yamalar etkilenmez: yamalama kaynakları listesindeki her kaynak için ön sür�
     <string name="settings_advanced_update_interval_monthly">Aylık</string>
     <string name="settings_advanced_update_interval_battery_warning">Arka plan kontrolleri; Xiaomi, Huawei, Samsung ve OnePlus gibi arka plan uygulamalarını kısıtlayan cihazlarda düzgün çalışmayabilir</string>
     <string name="settings_advanced_external_batch_patch">Harici tetikleyicilere izin ver</string>
-    <string name="settings_advanced_external_batch_patch_description">Otomasyon uygulamalarının toplu yama işlemlerini başlatmasını sağlar.</string>
+    <string name="settings_advanced_external_batch_patch_description">Otomasyon uygulamalarının toplu yamalama başlamasına izin verir</string>
     <string name="external_batch_patch_title">Toplu yamalamayı başlat?</string>
     <string name="external_batch_patch_description">%s, Morphe\'nin uygulama yamalamasını ve yüklemesini istiyor</string>
     <string name="external_batch_patch_trust_caller">Bu uygulamaya her zaman izin ver</string>
@@ -1014,7 +1018,7 @@ Yamalar etkilenmez: yamalama kaynakları listesindeki her kaynak için ön sür�
     <string name="notification_mount_replaced_text">v%1$s, yamalı v%2$s sürümünün yerini aldı. Geri yüklemek için Morphe\'yi açın.</string>
     <!-- Settings - Advanced Tab - Expert settings Section -->
     <string name="settings_advanced_expert_mode">Uzman modu</string>
-    <string name="settings_advanced_expert_mode_description">Gelişmiş yamalama ayarlarının ve yama seçeneklerinin kilidini açar.</string>
+    <string name="settings_advanced_expert_mode_description">Gelişmiş yamalama ayarlarının ve yama seçeneklerinin kilidini açar</string>
     <string name="settings_advanced_expert_mode_dialog_title">Uzman modu etkinleştirilsin mi?</string>
     <string name="settings_advanced_expert_mode_dialog_message">Uzman modu yamaların nasıl uygulanacağı konusunda daha fazla kontrol sağlar, ancak uzman modunda ayarların yanlış yapılandırılması işlevsiz bir uygulamayla sonuçlanabilir</string>
     <string name="settings_advanced_strip_unused_libs">Cihaz mimarisi için optimize et</string>
@@ -1177,13 +1181,13 @@ Resim boyutları şu şekilde olmalıdır:
     <string name="settings_nomount_only_description">Uygulamaları yalnızca NoMount ile bağlar ve asla bağlama mount\'a geri dönmez, böylece NoMount olmadan bağlanmamış kalırlar</string>
     <string name="settings_auto_install_with_shizuku_description">Yamalama tamamlandığında yamalı APK\'yi derhal yükler veya bağlar</string>
     <string name="settings_auto_uninstall_with_shizuku">Çakışma durumunda otomatik olarak kaldır</string>
-    <string name="settings_auto_uninstall_with_shizuku_description">İmza çakışması durumunda mevcut uygulamayı kaldırır. Bu işlem uygulama verilerini silebilir.</string>
+    <string name="settings_auto_uninstall_with_shizuku_description">İmza çakışması durumunda mevcut uygulamayı kaldırır. Bu işlem uygulama verilerini silebilir</string>
     <string name="settings_ignore_install_target_rules">Yükleme hedefi gereksinimlerini yoksay</string>
     <string name="settings_ignore_install_target_rules_description">Yükleme hedefinin gerektirdiği yamaların kapatılmasına ve dışladıklarının açılmasına izin verir. Yamalanmış uygulama çalışmayabilir</string>
     <string name="settings_auto_uninstall_warning_title">Otomatik kaldırmayı etkinleştir?</string>
-    <string name="settings_auto_uninstall_warning_message">Shizuku otomatik yüklemesi sırasında eğer bir imza çakışması bildirirse; Morphe, yamalı APK\'yi yüklemeden önce mevcut uygulamayı kaldıracaktır</string>
+    <string name="settings_auto_uninstall_warning_message">Android, Shizuku otomatik yüklemesi sırasında imza çakışması bildirirse; Morphe yamalı APK\'yi yüklemeden önce mevcut uygulamayı kaldıracaktır</string>
     <string name="settings_auto_uninstall_warning_risk">Bu, uygulama verilerini kaldırabilir. Yamalı APK, kaldırma işleminden sonra yüklenemezse, önceki uygulama zaten gitmiş olabilir.</string>
-    <string name="installer_shizuku_status_action">Shizuku durumunu kontrol et</string>
+    <string name="installer_shizuku_status_action">Durum</string>
     <string name="installer_shizuku_status_title">Shizuku durumu</string>
     <string name="installer_shizuku_status_ready">Hazır</string>
     <string name="installer_shizuku_status_issue">Dikkat gerektiriyor</string>
@@ -1227,7 +1231,7 @@ Ayrıntılar: %2$s"</string>
     <string name="settings_system_notifications_ringtone_picker_title">Bir ton seç</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">İmzalama anahtarı</string>
-    <string name="settings_system_signing_key_description">Yamalanmış uygulamaları imzalayan anahtarı yedekler veya geri yükler.</string>
+    <string name="settings_system_signing_key_description">Yamalanmış uygulamaları imzalayan anahtarı yedekler veya geri yükler</string>
     <string name="settings_system_signing_key_dialog_description">Morphe tarafından yamalanan her uygulama bu anahtarla imzalanır. Bir kopyasını saklayın: o olmadan, yamalı uygulamalar yalnızca kaldırıldıktan sonra güncellenebilir</string>
     <string name="settings_system_signing_key_missing">Morphe ilk yamanızda bir tane oluşturur</string>
     <string name="settings_system_signing_key_created">%s tarihinde oluşturuldu</string>
@@ -1301,7 +1305,7 @@ Ayrıntılar: %2$s"</string>
     <string name="settings_system_apks_export_zip_failed">Seçili APK\'lerin dışa aktarılması başarısız oldu</string>
     <!-- Settings - System Tab - Storage Management screen -->
     <string name="settings_system_storage_management_title">Depolama yönetimi</string>
-    <string name="settings_system_storage_management_description">Disk kullanımını gösterir ve önbelleğe alınmış dosyaları temizler.</string>
+    <string name="settings_system_storage_management_description">Disk kullanımını gösterir ve önbelleğe alınmış dosyaları temizler</string>
     <!-- Shown under how much Morphe takes up. "%1$s" is the space still available on the device, already formatted with its unit. "Free" as in unused, not as in free of charge. -->
     <string name="settings_system_storage_free">%1$s boş</string>
     <string name="settings_system_storage_saved_apks">Kaydedilen APK\'ler</string>
@@ -1379,7 +1383,7 @@ Ayrıntılar: %2$s"</string>
     <string name="copy_selection_available_format">%1$s / %2$s kullanılabilir</string>
     <!-- Settings - System Tab - Custom file picker -->
     <string name="settings_system_custom_file_picker">Özel dosya seçici</string>
-    <string name="settings_system_custom_file_picker_description">Sistem dosya seçicisi yerine Morphe\'nin yerleşik dosya seçicisini kullanır.</string>
+    <string name="settings_system_custom_file_picker_description">Sistem dosya seçicisi yerine Morphe\'nin yerleşik dosya seçicisini kullanır</string>
     <!-- Settings - System Tab - APK download helper -->
     <string name="settings_system_apk_download_helper">APK indirme yardımcısı</string>
     <string name="settings_system_apk_download_helper_trusted_count">Güvenilen: %1$d / %2$d</string>

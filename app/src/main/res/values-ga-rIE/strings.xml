@@ -850,6 +850,7 @@ Scriosfaidh díshuiteáil gach sonraí aip go buan."</string>
     <!-- Settings -->
     <string name="appearance">Dealramh</string>
     <string name="system">Córas</string>
+    <string name="automatic">Uathoibríoch</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Beochan cúlra</string>
     <string name="settings_appearance_background_description">An bheochan a sheinntear taobh thiar de scáileáin an aip.</string>
@@ -898,6 +899,9 @@ Scriosfaidh díshuiteáil gach sonraí aip go buan."</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Teanga an aip</string>
     <string name="settings_appearance_app_language_current">Teanga reatha</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Aistrigh ábhar go</string>
+    <string name="settings_appearance_translation_language_automatic_description">Teanga an app, nó teanga an ghléas nuair a bhíonn an app i mBéarla</string>
     <string name="settings_appearance_translate">Cabhraigh le Morphe a aistriú</string>
     <string name="settings_appearance_translations_info_title">D’fhéadfadh aistriúcháin do roinnt teangacha a bheith ar iarraidh nó neamhiomlán</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1091,19 +1095,19 @@ drawable-xxxhdpi/morphe_notification_icon_custom.png (96x96 px)"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Lógó ceanntásc saincheaptha</string>
     <string name="settings_advanced_patch_options_custom_header_description">Athraíonn lógó an cheanntásca</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Foldar le híomhánna le húsáid mar lógó ceannair pearsanaithe.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Fillteán ina bhfuil íomhánna le húsáid mar lógó saincheaptha sa cheanntásc.
 
-Caithfidh an foldar aon Focaldar nó níos mó as na foldair seo a pháirceáil, ag brath ar DPI an ghléas:
+Caithfidh ceann amháin nó níos mó de na fillteáin seo a leanas a bheith sa bhfillteán, ag brath ar DPI na feiste:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Caithfidh gach ceannas na bhfoldar na comhaid seo go léir a chomhfháil:
+Caithfidh na comhaid seo a leanas go léir a bheith i ngach ceann de na fillteáin:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
-Caithfidh thoisí an íomhánach a bheith mar seo:
+Caithfidh toisí na n-íomhánna a bheith mar seo a leanas:
 - drawable-hdpi: 194x72 px
 - drawable-xhdpi: 258x96 px
 - drawable-xxhdpi: 387x144 px
@@ -1181,7 +1185,7 @@ Caithfidh thoisí an íomhánach a bheith mar seo:
     <string name="settings_auto_uninstall_warning_title">Cumasaigh díshuiteáil uathoibríoch?</string>
     <string name="settings_auto_uninstall_warning_message">Má thuairiscíonn Android coimhlint shínithe le linn uath-shuiteáil Shizuku, díshuiteálfaidh Morphe an aip atá ann cheana sula suiteálfar an APK paiste.</string>
     <string name="settings_auto_uninstall_warning_risk">Féadann sé seo sonraí aipeanna a bhaint. Mura n-éiríonn leis an APK paisteáilte a shuiteáil tar éis é a dhíshuiteáil, seans go bhfuil an aip roimhe seo imithe cheana féin.</string>
-    <string name="installer_shizuku_status_action">Seiceáil stádas Shizuku</string>
+    <string name="installer_shizuku_status_action">Stádas</string>
     <string name="installer_shizuku_status_title">Stádas Shizuku</string>
     <string name="installer_shizuku_status_ready">Réidh</string>
     <string name="installer_shizuku_status_issue">Teastaíonn aird</string>

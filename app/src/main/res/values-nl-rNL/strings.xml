@@ -849,6 +849,7 @@ Deïnstalleren wist alle app-gegevens permanent."</string>
     <!-- Settings -->
     <string name="appearance">Uiterlijk</string>
     <string name="system">Systeem</string>
+    <string name="automatic">Automatisch</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Achtergrondanimatie</string>
     <string name="settings_appearance_background_description">De animatie die achter de schermen van de app wordt afgespeeld</string>
@@ -897,6 +898,9 @@ Deïnstalleren wist alle app-gegevens permanent."</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">App-taal</string>
     <string name="settings_appearance_app_language_current">Huidige taal</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Vertaal inhoud naar</string>
+    <string name="settings_appearance_translation_language_automatic_description">App-taal, of de apparaattaal wanneer de app in het Engels staat</string>
     <string name="settings_appearance_translate">Help mee met het vertalen van Morphe</string>
     <string name="settings_appearance_translations_info_title">Vertalingen voor sommige talen kunnen ontbreken of onvolledig zijn</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1186,7 @@ De afmetingen van de afbeelding moeten als volgt zijn:
     <string name="settings_auto_uninstall_warning_title">Automatisch verwijderen inschakelen?</string>
     <string name="settings_auto_uninstall_warning_message">Als Android een handtekeningconflict meldt tijdens de automatische installatie via Shizuku, verwijdert Morphe de bestaande app voordat de gepatchte APK wordt geïnstalleerd.</string>
     <string name="settings_auto_uninstall_warning_risk">Dit kan app-gegevens verwijderen. Als de gepatchte APK na het verwijderen niet kan worden geïnstalleerd, is de vorige app mogelijk al verwijderd.</string>
-    <string name="installer_shizuku_status_action">Controleer de Shizuku-status</string>
+    <string name="installer_shizuku_status_action">Status</string>
     <string name="installer_shizuku_status_title">Shizuku-status</string>
     <string name="installer_shizuku_status_ready">Klaar</string>
     <string name="installer_shizuku_status_issue">Aandacht nodig</string>

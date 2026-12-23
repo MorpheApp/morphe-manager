@@ -850,6 +850,7 @@ Mencopot akan menghapus semua data aplikasi secara permanen"</string>
     <!-- Settings -->
     <string name="appearance">Tampilan</string>
     <string name="system">Sistem</string>
+    <string name="automatic">Otomatis</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animasi latar belakang</string>
     <string name="settings_appearance_background_description">Animasi yang diputar di belakang layar aplikasi</string>
@@ -898,6 +899,9 @@ Mencopot akan menghapus semua data aplikasi secara permanen"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Bahasa aplikasi</string>
     <string name="settings_appearance_app_language_current">Bahasa saat ini</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Terjemahkan konten ke dalam</string>
+    <string name="settings_appearance_translation_language_automatic_description">Bahasa aplikasi, atau bahasa perangkat saat aplikasi menggunakan bahasa Inggris</string>
     <string name="settings_appearance_translate">Bantu menerjemahkan Morphe</string>
     <string name="settings_appearance_translations_info_title">Terjemahan untuk beberapa bahasa mungkin belum tersedia atau belum lengkap</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1183,7 +1187,7 @@ Dimensi gambar harus sebagai berikut:
     <string name="settings_auto_uninstall_warning_title">Aktifkan copot otomatis?</string>
     <string name="settings_auto_uninstall_warning_message">Jika Android melaporkan konflik tanda tangan selama pemasangan otomatis Shizuku, Morphe akan mencopot aplikasi yang ada sebelum memasang APK hasil tambalan</string>
     <string name="settings_auto_uninstall_warning_risk">Ini dapat menghapus data aplikasi. Jika APK hasil tambalan gagal dipasang setelah pencopotan, aplikasi sebelumnya mungkin sudah hilang</string>
-    <string name="installer_shizuku_status_action">Periksa status Shizuku</string>
+    <string name="installer_shizuku_status_action">Status</string>
     <string name="installer_shizuku_status_title">Status Shizuku</string>
     <string name="installer_shizuku_status_ready">Siap</string>
     <string name="installer_shizuku_status_issue">Perlu perhatian</string>

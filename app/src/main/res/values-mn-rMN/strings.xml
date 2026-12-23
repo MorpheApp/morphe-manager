@@ -849,6 +849,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <!-- Settings -->
     <string name="appearance">Гадаад төрх</string>
     <string name="system">Систем</string>
+    <string name="automatic">Автомат</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Арын дэвсгэр хөдөлгөөнт дүрс</string>
     <string name="settings_appearance_background_description">Апп-ын дэлгэцүүдийн ард тоглогдох хөдөлгөөнт дүрс</string>
@@ -897,6 +898,9 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Аппликейшны хэл</string>
     <string name="settings_appearance_app_language_current">Одоогийн хэл</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Агуулгыг орчуулах хэл</string>
+    <string name="settings_appearance_translation_language_automatic_description">Апп-ны хэл, эсвэл апп Англи хэл дээр байх үед төхөөрөмжийн хэл</string>
     <string name="settings_appearance_translate">Morphe-ийг орчуулахад туслах</string>
     <string name="settings_appearance_translations_info_title">Зарим хэлний орчуулга дутуу эсвэл бүрэн бус байж болно</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1186,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">Автоматаар устгахыг идэвхжүүлэх үү?</string>
     <string name="settings_auto_uninstall_warning_message">Shizuku-ийн автоматаар суулгах явцад Android гарын үсгийн зөрчил илрүүлвэл, Morphe патч хийсэн APK-г суулгахаас өмнө одоо байгаа аппликейшнийг устгана</string>
     <string name="settings_auto_uninstall_warning_risk">Энэ нь аппликейшний өгөгдлийг устгаж болзошгүй. Устгасны дараа патч хийсэн APK суулгаж чадахгүй бол өмнөх аппликейшн аль хэдийн устсан байж болзошгүй</string>
-    <string name="installer_shizuku_status_action">Shizuku-ийн төлөв байдлыг шалгах</string>
+    <string name="installer_shizuku_status_action">Төлөв</string>
     <string name="installer_shizuku_status_title">Shizuku-ийн төлөв</string>
     <string name="installer_shizuku_status_ready">Бэлэн</string>
     <string name="installer_shizuku_status_issue">Анхаарал шаардлагатай</string>

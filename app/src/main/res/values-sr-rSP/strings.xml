@@ -849,6 +849,7 @@
     <!-- Settings -->
     <string name="appearance">Изглед</string>
     <string name="system">Систем</string>
+    <string name="automatic">Аутоматски</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Анимација позадине</string>
     <string name="settings_appearance_background_description">Анимација која се приказује иза екрана апликације</string>
@@ -897,6 +898,9 @@
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Језик апликације</string>
     <string name="settings_appearance_app_language_current">Тренутни језик</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Преведи садржај на</string>
+    <string name="settings_appearance_translation_language_automatic_description">Језик апликације или језик уређаја док је апликација на енглеском</string>
     <string name="settings_appearance_translate">Помозите у превођењу Морфеа</string>
     <string name="settings_appearance_translations_info_title">Недостаје превода за неке језике</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1186,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">Омогућите аутоматско деинсталирање?</string>
     <string name="settings_auto_uninstall_warning_message">Ако Android извештава о конфликту потписа током аутоматске инсталације преко Shizuku-а, Morphe ће деинсталирати постојећу апликацију пре инсталирања поправљеног APK-а.</string>
     <string name="settings_auto_uninstall_warning_risk">Ово може уклонити податке апликације. Ако поправљени APK не успе да се инсталира након деинсталирања, претходна апликација је можда већ нестала.</string>
-    <string name="installer_shizuku_status_action">Провери статус Shizuku-а</string>
+    <string name="installer_shizuku_status_action">Статус</string>
     <string name="installer_shizuku_status_title">Статус Shizuku-а</string>
     <string name="installer_shizuku_status_ready">Спремно</string>
     <string name="installer_shizuku_status_issue">Захтева пажњу</string>

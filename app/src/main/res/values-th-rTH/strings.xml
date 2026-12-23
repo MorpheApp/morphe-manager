@@ -849,6 +849,7 @@
     <!-- Settings -->
     <string name="appearance">หน้าตา</string>
     <string name="system">ระบบ</string>
+    <string name="automatic">อัตโนมัติ</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">ภาพเคลื่อนไหวพื้นหลัง</string>
     <string name="settings_appearance_background_description">แอนิเมชันที่เล่นอยู่เบื้องหลังหน้าจอต่างๆ ของแอป</string>
@@ -897,6 +898,9 @@
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">ภาษาของแอป</string>
     <string name="settings_appearance_app_language_current">ภาษาที่ใช้อยู่</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">แปลเนื้อหาเป็น</string>
+    <string name="settings_appearance_translation_language_automatic_description">ภาษาของแอป หรือภาษาของอุปกรณ์ในขณะที่แอปเป็นภาษาอังกฤษ</string>
     <string name="settings_appearance_translate">ช่วยแปล Morphe</string>
     <string name="settings_appearance_translations_info_title">อาจมีคำแปลสำหรับบางภาษาขาดหายไปหรือไม่สมบูรณ์</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1186,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">เปิดใช้งานการถอนการติดตั้งอัตโนมัติหรือไม่</string>
     <string name="settings_auto_uninstall_warning_message">หาก Android รายงานข้อขัดแย้งของลายเซ็นระหว่างการติดตั้งอัตโนมัติของ Shizuku, Morphe จะถอนการติดตั้งแอปที่มีอยู่ก่อนที่จะติดตั้ง APK ที่แพตช์แล้ว</string>
     <string name="settings_auto_uninstall_warning_risk">ซึ่งอาจลบข้อมูลแอปได้ หาก APK ที่แพตช์แล้วไม่สามารถติดตั้งได้หลังจากถอนการติดตั้ง แอปก่อนหน้านี้อาจหายไปแล้ว</string>
-    <string name="installer_shizuku_status_action">ตรวจสอบสถานะ Shizuku</string>
+    <string name="installer_shizuku_status_action">สถานะ</string>
     <string name="installer_shizuku_status_title">สถานะ Shizuku</string>
     <string name="installer_shizuku_status_ready">พร้อมใช้งาน</string>
     <string name="installer_shizuku_status_issue">ต้องดำเนินการ</string>

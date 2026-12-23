@@ -849,6 +849,7 @@ O‘chirish barcha ilova ma'lumotlarini butunlay o‘chirib tashlaydi"</string>
     <!-- Settings -->
     <string name="appearance">Ko‘rinish</string>
     <string name="system">Tizim</string>
+    <string name="automatic">Avtomatik</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Fon animatsiyasi</string>
     <string name="settings_appearance_background_description">Ilova ekranlari ortida o‘ynaydigan animatsiya</string>
@@ -897,6 +898,9 @@ O‘chirish barcha ilova ma'lumotlarini butunlay o‘chirib tashlaydi"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Ilova tili</string>
     <string name="settings_appearance_app_language_current">Hozirgi til</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Kontentni tarjima qilish tilini tanlang</string>
+    <string name="settings_appearance_translation_language_automatic_description">Ilova tili yoki ilova ingliz tilida bo\'lganda qurilma tili</string>
     <string name="settings_appearance_translate">Morphe\'ni tarjima qilishga yordam bering</string>
     <string name="settings_appearance_translations_info_title">Ba\'zi tillar uchun tarjimaning yo\'qligi yoki to\'liq bo\'lmasligi mumkin</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1186,7 @@ Tasvir o'lchamlari quyidagicha bo'lishi kerak:
     <string name="settings_auto_uninstall_warning_title">Avtomatik o‘chirib tashlashni yoqish kerakmi?</string>
     <string name="settings_auto_uninstall_warning_message">Agar Shizuku avtomatik o‘rnatish paytida Android imzo ziddiyati haqida xabar bersa, Morphe o‘zgartirilgan APK-ni o‘rnatishdan oldin mavjud ilovani o‘chirib tashlaydi</string>
     <string name="settings_auto_uninstall_warning_risk">Bu ilova ma’lumotlarini o‘chirib tashlashi mumkin. Agar o‘zgartirilgan APK-ni o‘chirib tashlashdan so‘ng o‘rnatish muvaffaqiyatsiz bo‘lsa, oldingi ilova allaqachon o‘chirilgan bo‘lishi mumkin</string>
-    <string name="installer_shizuku_status_action">Shizuku maqomini tekshiring</string>
+    <string name="installer_shizuku_status_action">Holat</string>
     <string name="installer_shizuku_status_title">Shizuku maqomi</string>
     <string name="installer_shizuku_status_ready">Tayyor</string>
     <string name="installer_shizuku_status_issue">E’tibor kerak</string>

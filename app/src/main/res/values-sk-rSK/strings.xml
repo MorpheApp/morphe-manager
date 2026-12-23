@@ -850,6 +850,7 @@ Odinštalovanie trvalo vymaže všetky údaje aplikácie."</string>
     <!-- Settings -->
     <string name="appearance">Vzhľad</string>
     <string name="system">Systém</string>
+    <string name="automatic">Automaticky</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animácia pozadia</string>
     <string name="settings_appearance_background_description">Animácia, ktorá sa prehráva za obrazovkami aplikácie</string>
@@ -898,6 +899,9 @@ Odinštalovanie trvalo vymaže všetky údaje aplikácie."</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Jazyk aplikácie</string>
     <string name="settings_appearance_app_language_current">Aktuálny jazyk</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Preložiť obsah do</string>
+    <string name="settings_appearance_translation_language_automatic_description">Jazyk aplikácie alebo jazyk zariadenia, keď je aplikácia v angličtine</string>
     <string name="settings_appearance_translate">Pomôcť preložiť Morphe</string>
     <string name="settings_appearance_translations_info_title">Preklady pre niektoré jazyky sa môžu byť neúplné</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1183,7 +1187,7 @@ Rozmery obrázkov musia byť nasledovné:
     <string name="settings_auto_uninstall_warning_title">Povoliť automatické odinštalovanie?</string>
     <string name="settings_auto_uninstall_warning_message">Ak Android nahlási konflikt podpisu počas automatickej inštalácie pomocou Shizuku, Morphe najprv odinštaluje existujúcu aplikáciu a potom nainštaluje opravený APK</string>
     <string name="settings_auto_uninstall_warning_risk">Týmto sa môžu odstrániť údaje aplikácie. Ak sa opravenému APK nepodarí nainštalovať po odinštalovaní, predchádzajúca aplikácia už nemusí existovať</string>
-    <string name="installer_shizuku_status_action">Skontrolovať stav Shizuku</string>
+    <string name="installer_shizuku_status_action">Stav</string>
     <string name="installer_shizuku_status_title">Stav Shizuku</string>
     <string name="installer_shizuku_status_ready">Pripravené</string>
     <string name="installer_shizuku_status_issue">Vyžaduje pozornosť</string>

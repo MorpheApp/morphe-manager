@@ -24,7 +24,7 @@
         <item quantity="other">%s bibliotecas</item>
     </plurals>
     <plurals name="option_count">
-        <item quantity="one">%s Opção de modificação</item>
+        <item quantity="one">%s opção de modificação</item>
         <item quantity="other">%s opções de modificações</item>
     </plurals>
     <!-- How many files and folders a folder holds, under its name in the file picker -->
@@ -47,8 +47,8 @@
         <item quantity="other">Fontes de modificações para os aplicativos %s</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">A fonte %s está oculta para este aplicativo. Selecione o aplicativo na guia Aplicativos e abra fonte de modificações para trazê-la de volta</item>
-        <item quantity="other">As fontes %s estão ocultas para este aplicativo. Selecione o aplicativo na guia Aplicativos e abra fonte de modificações para trazê-las de volta</item>
+        <item quantity="one">A fonte %s está oculta para este aplicativo. Selecione o aplicativo na guia Aplicativos e abra Fonte de modificações para trazê-la de volta</item>
+        <item quantity="other">As fontes %s estão ocultas para este aplicativo. Selecione o aplicativo na guia Aplicativos e abra Fonte de modificações para trazê-las de volta</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s fonte oculta. Toque para exibir</item>

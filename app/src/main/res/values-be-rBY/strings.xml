@@ -850,6 +850,7 @@
     <!-- Settings -->
     <string name="appearance">Выгляд</string>
     <string name="system">Сістэма</string>
+    <string name="automatic">Аўтаматычна</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Фонавая анімацыя</string>
     <string name="settings_appearance_background_description">Анімацыя, якая праіграваецца на фоне экранаў праграмы</string>
@@ -898,6 +899,9 @@
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Мова праграмы</string>
     <string name="settings_appearance_app_language_current">Бягучая мова</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Перакласці змест на</string>
+    <string name="settings_appearance_translation_language_automatic_description">Мова праграмы або мова прылады, калі праграма на англійскай мове</string>
     <string name="settings_appearance_translate">Дапамажці ў перакладзе Morphe</string>
     <string name="settings_appearance_translations_info_title">Пераклады для некаторых моў могуць адсутнічаць або быць няпоўнымі</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1183,7 +1187,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">Уключыць аўтаматычнае выдаленне?</string>
     <string name="settings_auto_uninstall_warning_message">Калі Android паведамляе пра канфлікт подпісаў падчас аўтаматычнай усталёўкі Shizuku, Morphe выдаліць існуючую праграму перад усталёўкай патчанага APK</string>
     <string name="settings_auto_uninstall_warning_risk">Гэта можа прывесці да выдалення даных праграмы. Калі патчаны APK не ўдаецца ўсталяваць пасля выдалення, папярэдняя праграма можа быць ужо страчаная</string>
-    <string name="installer_shizuku_status_action">Праверыць статус Shizuku</string>
+    <string name="installer_shizuku_status_action">Статус</string>
     <string name="installer_shizuku_status_title">Статус Shizuku</string>
     <string name="installer_shizuku_status_ready">Гатова</string>
     <string name="installer_shizuku_status_issue">Патрабуе ўвагі</string>

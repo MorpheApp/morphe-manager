@@ -849,6 +849,7 @@ La disinstallazione cancellerà definitivamente tutti i dati dell'app."</string>
     <!-- Settings -->
     <string name="appearance">Aspetto</string>
     <string name="system">Sistema</string>
+    <string name="automatic">Automatico</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animazione dello sfondo</string>
     <string name="settings_appearance_background_description">L\'animazione che viene riprodotta dietro le schermate dell\'app</string>
@@ -897,6 +898,9 @@ La disinstallazione cancellerà definitivamente tutti i dati dell'app."</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Lingua dell\'app</string>
     <string name="settings_appearance_app_language_current">Lingua attuale</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Traduci i contenuti in</string>
+    <string name="settings_appearance_translation_language_automatic_description">Lingua dell\'app, oppure la lingua del dispositivo quando l\'app è in inglese</string>
     <string name="settings_appearance_translate">Aiuta a tradurre Morphe</string>
     <string name="settings_appearance_translations_info_title">Le traduzioni per alcune lingue potrebbero essere incomplete o mancanti</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1186,7 @@ Le dimensioni delle immagini devono essere le seguenti:
     <string name="settings_auto_uninstall_warning_title">Abilita la disinstallazione automatica?</string>
     <string name="settings_auto_uninstall_warning_message">Se Android segnala un conflitto di firma durante l\'installazione automatica con Shizuku, Morphe disinstallerà l\'app esistente prima di installare l\'APK modificato.</string>
     <string name="settings_auto_uninstall_warning_risk">Questo può rimuovere i dati dell\'app. Se l\'APK modificato non viene installato dopo la disinstallazione, l\'app precedente potrebbe essere già stata rimossa.</string>
-    <string name="installer_shizuku_status_action">Verifica lo stato di Shizuku</string>
+    <string name="installer_shizuku_status_action">Stato</string>
     <string name="installer_shizuku_status_title">Stato di Shizuku</string>
     <string name="installer_shizuku_status_ready">Pronto</string>
     <string name="installer_shizuku_status_issue">Richiede attenzione</string>

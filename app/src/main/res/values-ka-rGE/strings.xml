@@ -849,6 +849,7 @@
     <!-- Settings -->
     <string name="appearance">გარეგნული სახე</string>
     <string name="system">სისტემა</string>
+    <string name="automatic">ავტომატური</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">ფონის ანიმაცია</string>
     <string name="settings_appearance_background_description">ანიმაცია, რომელიც უკრავს აპლიკაციის ეკრანების უკან</string>
@@ -897,6 +898,9 @@
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">აპლიკაციის ენა</string>
     <string name="settings_appearance_app_language_current">მიმდინარე ენა</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">თარგმნეთ შინაარსი ენაზე</string>
+    <string name="settings_appearance_translation_language_automatic_description">აპლიკაციის ენა, ან მოწყობილობის ენა, როდესაც აპლიკაცია ინგლისურენოვანია</string>
     <string name="settings_appearance_translate">დაგვეხმარეთ Morphe-ის თარგმნაში</string>
     <string name="settings_appearance_translations_info_title">ზოგიერთი ენის თარგმანები შესაძლოა იყოს გამოტოვებული ან არასრული</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1186,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">ჩართოთ ავტომატური წაშლა?</string>
     <string name="settings_auto_uninstall_warning_message">თუ Android დააფიქსირებს ხელმოწერის კონფლიქტს Shizuku-ს ავტომატური ინსტალაციის დროს, Morphe წაშლის არსებულ აპლიკაციას გაპატჩული APK-ს დაინსტალირებამდე</string>
     <string name="settings_auto_uninstall_warning_risk">ამან შეიძლება წაშალოს აპლიკაციის მონაცემები. თუ გაპატჩული APK-ს ინსტალაცია ჩაიშალა წაშლის შემდეგ, წინა აპლიკაცია შესაძლოა უკვე აღარ იყოს</string>
-    <string name="installer_shizuku_status_action">შეამოწმეთ Shizuku-ს სტატუსი</string>
+    <string name="installer_shizuku_status_action">სტატუსი</string>
     <string name="installer_shizuku_status_title">Shizuku-ს სტატუსი</string>
     <string name="installer_shizuku_status_ready">მზად არის</string>
     <string name="installer_shizuku_status_issue">საჭიროებს ყურადღებას</string>

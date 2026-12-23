@@ -849,6 +849,7 @@ Ukususa kuzosula uphakade yonke idatha yohlelo"</string>
     <!-- Settings -->
     <string name="appearance">Ukubukeka</string>
     <string name="system">Uhlelo</string>
+    <string name="automatic">Okuzenzela</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">I-animation yengemuva</string>
     <string name="settings_appearance_background_description">I-animation edlala ngemuva kwezikhrini ze-app</string>
@@ -897,6 +898,9 @@ Ukususa kuzosula uphakade yonke idatha yohlelo"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Ulimi lwohlelo</string>
     <string name="settings_appearance_app_language_current">Ulimi lwamanje</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Huma okuquaniswa kwalo lulimi</string>
+    <string name="settings_appearance_translation_language_automatic_description">Ulimi lwe-App, noma ulimi lwedivayisi ngenkathi i-app isebenzisa isiNgisi</string>
     <string name="settings_appearance_translate">Siza ukuhumusha i-Morphe</string>
     <string name="settings_appearance_translations_info_title">Izihumushi zezinye izilimi zingase zibe khona noma zingaphelele</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1186,7 @@ Ubukhulu bezithombe kumele kube yilokhu:
     <string name="settings_auto_uninstall_warning_title">Vula ukususa ngokuzenzakalelayo?</string>
     <string name="settings_auto_uninstall_warning_message">Uma i-Android ibika ukungahambisani kwesigilazi ngesikhathi se-Shizuku auto-install, i-Morphe izosusa uhlelo olukhona ngaphambi kokufaka i-APK elungisiwe</string>
     <string name="settings_auto_uninstall_warning_risk">Lokhu kungasusa idatha yohlelo. Uma i-APK elungisiwe ihluleka ukufakwa ngemuva kokususa uhlelo, uhlelo lwangaphambilini kungenzeka seluvele lususwe</string>
-    <string name="installer_shizuku_status_action">Hlola isimo sikaShizuku</string>
+    <string name="installer_shizuku_status_action">Isimo</string>
     <string name="installer_shizuku_status_title">Isimo sikaShizuku</string>
     <string name="installer_shizuku_status_ready">Kulungele</string>
     <string name="installer_shizuku_status_issue">Kudinga ukunakekelwa</string>

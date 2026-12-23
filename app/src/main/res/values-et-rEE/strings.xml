@@ -408,7 +408,7 @@ Parimate tulemuste saamiseks soovitab see rakendus kasutada &lt;b&gt;täielikku 
     <string name="home_foreign_abi_warning_title">APK teise seadme jaoks</string>
     <string name="home_foreign_abi_warning_message">"Sellel APK-l on kohalik kood ainult arhitektuurile &lt;b&gt;%1$s&lt;/b&gt;, mida see seade (&lt;b&gt;%2$s&lt;/b&gt;) ei saa käivitada.
 
-Paigutatud rakendust ei installita siia. Vali selle asemel selle seadme jaoks ehitatud APK"</string>
+Parandatud rakendust ei installita siia. Vali selle asemel selle seadme jaoks ehitatud APK"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperimentaalne</string>
     <string name="home_dialog_unsupported_version_experimental_description">Selle versiooni tugi on eksperimentaalne ning see võib olla ebastabiilne või mittetäielik</string>
     <string name="morphe_experimental_app_version_dialog_title">Kas soovid eksperimenteerida? 🧪</string>
@@ -849,6 +849,7 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
     <!-- Settings -->
     <string name="appearance">Välimus</string>
     <string name="system">Süsteem</string>
+    <string name="automatic">Automaatne</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Taustaanimatsioon</string>
     <string name="settings_appearance_background_description">Animatsioon, mis mängib rakenduse akende taustal</string>
@@ -897,6 +898,9 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Rakenduse keel</string>
     <string name="settings_appearance_app_language_current">Praegune keel</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Tõlgi sisu keelde</string>
+    <string name="settings_appearance_translation_language_automatic_description">Rakenduse keel või seadme keel, kui rakendus on inglise keeles</string>
     <string name="settings_appearance_translate">Aita Morphe\'i tõlkida</string>
     <string name="settings_appearance_translations_info_title">Mõne keele tõlked võivad puududa või olla mittäielikud</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1186,7 @@ Piltide mõõdud peavad olema järgmised:
     <string name="settings_auto_uninstall_warning_title">Luba automaatne eemaldamine?</string>
     <string name="settings_auto_uninstall_warning_message">Kui Android teatab allkirja konflikti Shizuku automaatse installimise ajal, eemaldab Morphe olemasoleva rakenduse enne paigatud APK installimist</string>
     <string name="settings_auto_uninstall_warning_risk">See võib kustutada rakenduse andmed. Kui paigatud APK installimine pärast eemaldamist nurjub, võib eelmine rakendus olla juba kadunud</string>
-    <string name="installer_shizuku_status_action">Kontrolli Shizuku olekut</string>
+    <string name="installer_shizuku_status_action">Olek</string>
     <string name="installer_shizuku_status_title">Shizuku staatus</string>
     <string name="installer_shizuku_status_ready">Valmis</string>
     <string name="installer_shizuku_status_issue">Vajab tähelepanu</string>

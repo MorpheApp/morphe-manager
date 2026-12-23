@@ -850,6 +850,7 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <!-- Settings -->
     <string name="appearance">Penampilan</string>
     <string name="system">Sistem</string>
+    <string name="automatic">Automatik</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animasi latar belakang</string>
     <string name="settings_appearance_background_description">Animasi yang dimainkan di belakang skrin aplikasi</string>
@@ -898,6 +899,9 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Bahasa aplikasi</string>
     <string name="settings_appearance_app_language_current">Bahasa semasa</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Terjemah kandungan ke dalam</string>
+    <string name="settings_appearance_translation_language_automatic_description">Bahasa aplikasi, atau bahasa peranti semasa aplikasi dalam bahasa Inggeris</string>
     <string name="settings_appearance_translate">Bantu terjemah Morphe</string>
     <string name="settings_appearance_translations_info_title">Terjemahan untuk sesetengah bahasa mungkin kurang atau tidak lengkap</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1183,7 +1187,7 @@ Dimensi imej mestilah seperti berikut:
     <string name="settings_auto_uninstall_warning_title">Aktifkan nyahpasang automatik?</string>
     <string name="settings_auto_uninstall_warning_message">Jika Android melaporkan konflik tandatangan semasa pemasangan automatik Shizuku, Morphe akan menyahpasang aplikasi sedia ada sebelum memasang APK bertampal</string>
     <string name="settings_auto_uninstall_warning_risk">Ini boleh mengalih keluar data aplikasi. Jika APK bertampal gagal dipasang selepas nyahpasang, aplikasi sebelumnya mungkin sudah tiada</string>
-    <string name="installer_shizuku_status_action">Semak status Shizuku</string>
+    <string name="installer_shizuku_status_action">Status</string>
     <string name="installer_shizuku_status_title">Status Shizuku</string>
     <string name="installer_shizuku_status_ready">Sedia</string>
     <string name="installer_shizuku_status_issue">Perlu perhatian</string>
