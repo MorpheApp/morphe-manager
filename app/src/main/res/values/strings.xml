@@ -1252,7 +1252,7 @@ The image dimensions must be as follows:
     <string name="settings_auto_uninstall_warning_title">Enable auto-uninstall?</string>
     <string name="settings_auto_uninstall_warning_message">If Android reports a signature conflict during Shizuku auto-install, Morphe will uninstall the existing app before installing the patched APK</string>
     <string name="settings_auto_uninstall_warning_risk">This can remove app data. If the patched APK fails to install after uninstalling, the previous app may already be gone</string>
-    <string name="installer_shizuku_status_action">Check Shizuku status</string>
+    <string name="installer_shizuku_status_action">Status</string>
     <string name="installer_shizuku_status_title">Shizuku status</string>
     <string name="installer_shizuku_status_ready">Ready</string>
     <string name="installer_shizuku_status_issue">Needs attention</string>

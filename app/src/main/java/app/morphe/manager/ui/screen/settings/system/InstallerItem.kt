@@ -111,13 +111,6 @@ internal fun InstallerChoice(
     shizukuStatus: Flow<SessionInstaller.ShizukuStatus>?,
     onRequestShizukuPermission: (() -> Boolean)?
 ) {
-    val shizukuPromptReasons = remember {
-        setOf(
-            R.string.installer_status_shizuku_not_running,
-            R.string.installer_status_shizuku_permission
-        )
-    }
-
     // One block per app, as a single app can offer several activities to install with
     val optionsByApp = remember(options) {
         options.filterNot { it.token.isPlayStoreVariant }
@@ -152,22 +145,15 @@ internal fun InstallerChoice(
             }
             val option = appOptions.single()
             val isSelected = selectedToken == option.token
-            val isShizukuOption = option.token.usesShizuku
-            val showShizukuAction = isShizukuOption &&
-                    option.availability.reason in shizukuPromptReasons &&
-                    onOpenShizuku != null
-
-            val shizukuFooterText = if (isSelected &&
-                isShizukuOption &&
-                inlineShizukuStatus != null &&
-                !inlineShizukuStatus.availability.available
-            ) {
-                inlineShizukuStatus.availability.reason?.let { stringResource(it) }
-                    ?: stringResource(R.string.installer_shizuku_status_issue)
-            } else null
-
-            val showStatusAction =
-                isSelected && isShizukuOption && shizukuStatus != null
+            val isSelectedShizuku = isSelected && option.token.usesShizuku
+            // The entry only tells whether Shizuku is installed, its status tells the rest
+            val shizukuIssue = inlineShizukuStatus?.takeIf { isSelectedShizuku && !it.availability.available }
+            val shizukuFooterText = shizukuIssue?.let {
+                stringResource(it.availability.reason ?: R.string.installer_shizuku_status_issue)
+            }
+            // Its app starts the server and grants access, but can't replace a version too old
+            val showShizukuAction = shizukuIssue?.supported == true && onOpenShizuku != null
+            val showStatusAction = isSelectedShizuku && shizukuStatus != null
             val openLabel = stringResource(R.string.installer_action_open_shizuku)
             val statusLabel = stringResource(R.string.installer_shizuku_status_action)
 
