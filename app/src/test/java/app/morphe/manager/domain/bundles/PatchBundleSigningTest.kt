@@ -51,7 +51,7 @@ class PatchBundleSigningTest {
         val kept = installed.resolveSibling("kept.jar")
         if (installed.exists()) installed.renameTo(kept)
         try {
-            bundle.inputStream().use { source().replace(it) }
+            source().replace(bundle)
         } catch (e: Exception) {
             kept.renameTo(installed)
             throw e
@@ -146,7 +146,7 @@ class PatchBundleSigningTest {
     fun `imported file without dex is refused`() {
         val file = bundle(1, entry = "app/Patch.class")
 
-        assertFailsWith<PatchBundleIncompleteException> { runBlocking { source().replaceFromTempFile(file) } }
+        assertFailsWith<PatchBundleIncompleteException> { runBlocking { source().replace(file) } }
 
         assertFalse(source().patchesJarFile.exists())
         assertTrue(file.exists())

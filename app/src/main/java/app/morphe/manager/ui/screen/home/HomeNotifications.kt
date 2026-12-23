@@ -816,7 +816,7 @@ private fun BundleUpdateCard(
 
     // One line names the source at work and how much of it has arrived, while the badge carries
     // how far along the whole update is: its share, or how many sources are done when several run
-    val activeName = progress?.activeNames?.firstOrNull() ?: progress?.currentBundleName
+    val activeName = progress?.activeNames?.firstOrNull()
     // A download held up by the device being offline says so instead of a stalled size
     val arrived = if (waitingForNetwork) {
         stringResource(R.string.download_waiting_for_network)

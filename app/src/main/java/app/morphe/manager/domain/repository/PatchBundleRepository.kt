@@ -49,7 +49,6 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.io.File
-import java.io.FileInputStream
 import java.io.InputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -273,8 +272,6 @@ class PatchBundleRepository(
      */
     val pendingUpdates: StateFlow<Map<Int, String>> = pendingUpdatesFlow.asStateFlow()
 
-    private val bundleImportProgressFlow = MutableStateFlow<ImportProgress?>(null)
-
     private val updateJobMutex = Mutex()
     private var updateJob: Job? = null
     private var activeUpdateRequest: UpdateRequest? = null
@@ -288,42 +285,6 @@ class PatchBundleRepository(
     private var cancelledUpdateUids: Set<Int> = emptySet()
     private val pendingUpdateRequests = mutableListOf<UpdateRequest>()
     private val localImportMutex = Mutex()
-    private val localImportStateMutex = Mutex()
-    private var localImportQueued = 0
-    @Volatile
-    private var localImportProcessedSteps = 0
-    @Volatile
-    private var localImportTotalSteps = 0
-
-    private var bundleImportAutoClearJob: Job? = null
-
-    fun setBundleImportProgress(progress: ImportProgress?) {
-        bundleImportProgressFlow.value = progress
-        bundleImportAutoClearJob?.cancel()
-        if (progress == null) return
-
-        val isDownloadComplete = progress.bytesTotal?.takeIf { it > 0L }?.let { total ->
-            progress.bytesRead >= total
-        } == true
-
-        val isDone = progress.processed >= progress.total &&
-                (progress.phase != BundleImportPhase.Downloading || isDownloadComplete)
-
-        if (!isDone) return
-
-        bundleImportAutoClearJob = scope.launch {
-            delay(8.seconds)
-            val current = bundleImportProgressFlow.value ?: return@launch
-            val currentDownloadComplete = current.bytesTotal?.takeIf { it > 0L }?.let { total ->
-                current.bytesRead >= total
-            } == true
-            val currentDone = current.processed >= current.total &&
-                    (current.phase != BundleImportPhase.Downloading || currentDownloadComplete)
-            if (currentDone) {
-                bundleImportProgressFlow.value = null
-            }
-        }
-    }
 
     private fun currentUpdateTotal(defaultTotal: Int): Int {
         val active = activeUpdateUids
@@ -379,59 +340,6 @@ class PatchBundleRepository(
             val clampedCompleted = progress.completed.coerceAtMost(remaining)
             progress.copy(total = remaining, completed = clampedCompleted)
         }
-    }
-
-    private suspend fun enqueueLocalImport() {
-        localImportStateMutex.withLock {
-            localImportQueued += 1
-            localImportTotalSteps += LOCAL_IMPORT_STEPS
-            val total = localImportTotalSteps
-            bundleImportProgressFlow.update { progress ->
-                if (progress?.isStepBased != true) return@update progress
-                progress.copy(
-                    total = total,
-                    processed = progress.processed.coerceAtMost(total)
-                )
-            }
-        }
-    }
-
-    private suspend fun completeLocalImport() {
-        localImportStateMutex.withLock {
-            localImportQueued = (localImportQueued - 1).coerceAtLeast(0)
-            localImportProcessedSteps += LOCAL_IMPORT_STEPS
-            if (localImportQueued == 0 && localImportProcessedSteps >= localImportTotalSteps) {
-                localImportProcessedSteps = 0
-                localImportTotalSteps = 0
-            }
-        }
-    }
-
-    private fun localImportBaseSteps(): Int = localImportProcessedSteps
-
-    private fun localImportTotalSteps(): Int = localImportTotalSteps.coerceAtLeast(LOCAL_IMPORT_STEPS)
-
-    private fun setLocalImportProgress(
-        baseProcessed: Int,
-        offset: Int,
-        displayName: String?,
-        phase: BundleImportPhase,
-        bytesRead: Long = 0L,
-        bytesTotal: Long? = null,
-    ) {
-        val total = localImportTotalSteps()
-        val processed = (baseProcessed + offset).coerceAtMost(total)
-        setBundleImportProgress(
-            ImportProgress(
-                processed = processed,
-                total = total,
-                currentBundleName = displayName?.takeIf { it.isNotBlank() },
-                phase = phase,
-                bytesRead = bytesRead,
-                bytesTotal = bytesTotal,
-                isStepBased = true
-            )
-        )
     }
 
     private fun progressLabelFor(bundle: RemotePatchBundle): String {
@@ -1128,8 +1036,7 @@ class PatchBundleRepository(
     }
 
     /** @return The uid of the source the file landed under, or null when it could not be read. */
-    suspend fun createLocal(expectedSize: Long? = null, createStream: suspend () -> InputStream) =
-        importLocal(targetUid = null, expectedSize = expectedSize, createStream = createStream)
+    suspend fun createLocal(createStream: suspend () -> InputStream) = importLocal(targetUid = null, createStream)
 
     /**
      * Replaces the file behind an existing local source instead of adding a second one.
@@ -1139,137 +1046,74 @@ class PatchBundleRepository(
      * the old entry. Reusing [uid] keeps them attached. Entries for patches the new file no
      * longer has are ignored on read, exactly as they are after a remote bundle updates.
      */
-    suspend fun replaceLocal(
-        uid: Int,
-        expectedSize: Long? = null,
-        createStream: suspend () -> InputStream
-    ) = importLocal(targetUid = uid, expectedSize = expectedSize, createStream = createStream)
+    suspend fun replaceLocal(uid: Int, createStream: suspend () -> InputStream) =
+        importLocal(targetUid = uid, createStream)
 
-    private suspend fun importLocal(
-        targetUid: Int?,
-        expectedSize: Long?,
-        createStream: suspend () -> InputStream
-    ): Int? {
-        var copyTotal: Long? = expectedSize?.takeIf { it > 0L }
-        var copyRead = 0L
-        var displayName: String? = null
-        var importedUid: Int? = null
-        fun reportFailure(e: Exception) {
-            if (e is CancellationException) throw e
-            Log.e(LOG_TAG, "Got exception while importing bundle", e)
-            when (e) {
-                is PatchBundleSignerChangedException ->
-                    messages.showIfInForeground(R.string.sources_signing_key_changed_local)
-                is PatchBundleIncompleteException ->
-                    messages.showIfInForeground(R.string.sources_release_incomplete_local)
-                else -> messages.showIfInForeground(R.string.home_app_info_patches_replace_fail, e.simpleMessage())
-            }
-        }
-        enqueueLocalImport()
+    private suspend fun importLocal(targetUid: Int?, createStream: suspend () -> InputStream): Int? =
         localImportMutex.withLock {
-            val baseProcessed = localImportBaseSteps()
-            // Every step reports against the same place in the queue, under the name read so far
-            fun reportProgress(offset: Int, phase: BundleImportPhase, bytesRead: Long = 0L, bytesTotal: Long? = null) =
-                setLocalImportProgress(baseProcessed, offset, displayName, phase, bytesRead, bytesTotal)
-            val reportProcessing = { read: Long, total: Long? ->
-                reportProgress(1, BundleImportPhase.Processing, read, total)
-            }
-
+            val tempFile = withContext(Dispatchers.IO) { File.createTempFile("local_bundle", ".jar", app.cacheDir) }
             try {
-                reportProgress(0, BundleImportPhase.Downloading)
-
-                val tempFile = withContext(Dispatchers.IO) {
-                    File.createTempFile("local_bundle", ".jar", app.cacheDir)
-                }
-                try {
-                    // A provider that went away or a read cut short ends the import, not the app
-                    val precomputedDigest = try {
-                        withContext(Dispatchers.IO) {
-                            tempFile.outputStream().use { output ->
-                                createStream().use { input ->
-                                    if (copyTotal == null) {
-                                        copyTotal = when (input) {
-                                            is FileInputStream -> runCatching { input.channel.size() }.getOrNull()
-                                            else -> runCatching { input.available().takeIf { it > 0 }?.toLong() }.getOrNull()
-                                        }
-                                    }
-                                    reportProgress(0, BundleImportPhase.Downloading, bytesTotal = copyTotal)
-
-                                    input.sha256Digest { buffer, read ->
-                                        output.write(buffer, 0, read)
-                                        copyRead += read
-                                        reportProgress(0, BundleImportPhase.Downloading, copyRead, copyTotal)
-                                    }
-                                }
+                // A provider that went away or a read cut short ends the import, not the app
+                val digest = try {
+                    withContext(Dispatchers.IO) {
+                        tempFile.outputStream().use { output ->
+                            createStream().use { input ->
+                                input.sha256Digest { buffer, read -> output.write(buffer, 0, read) }
                             }
                         }
-                    } catch (e: Exception) {
-                        reportFailure(e)
-                        return null
                     }
-                    if (copyTotal == null && copyRead > 0L) {
-                        copyTotal = copyRead
-                    }
-
-                    val manifestName = runCatching {
-                        PatchBundle(tempFile.absolutePath).manifest?.name
-                    }.getOrNull()?.takeUnless { it.isBlank() }
-
-                    val uid = targetUid ?: localUidOf(precomputedDigest)
-                    val existingProps = dao.getProps(uid)
-                    displayName = (manifestName ?: existingProps?.name).orEmpty()
-
-                    val replaceTotal = tempFile.length().takeIf { it > 0L } ?: copyTotal
-                    reportProgress(1, BundleImportPhase.Processing, bytesTotal = replaceTotal)
-
-                    // Updating a source keeps the name it is listed under: the file it points at
-                    // changed, the source did not, and renaming stays a separate action
-                    val nameToKeep = targetUid?.let { existingProps?.name }
-                    val entity = createEntity(
-                        name = nameToKeep ?: manifestName ?: existingProps?.name.orEmpty(),
-                        source = SourceInfo.Local,
-                        uid = uid,
-                        displayName = existingProps?.displayName,
-                        keepName = nameToKeep != null
-                    )
-                    val localBundle = entity.load() as LocalPatchBundle
-
-                    try {
-                        val moved = localBundle.replaceFromTempFile(
-                            tempFile,
-                            totalBytes = replaceTotal,
-                            onProgress = reportProcessing
-                        )
-                        if (!moved) {
-                            tempFile.inputStream().use { patches ->
-                                localBundle.replace(
-                                    patches,
-                                    totalBytes = replaceTotal,
-                                    onProgress = reportProcessing
-                                )
-                            }
-                        }
-                        importedUid = uid
-                    } catch (e: Exception) {
-                        reportFailure(e)
-
-                        // Both writes swap the file in one step, so a replaced bundle is still intact
-                        if (existingProps == null) withContext(Dispatchers.IO) {
-                            dao.remove(uid)
-                            directoryOf(uid).deleteRecursively()
-                        }
-                    }
-                } finally {
-                    tempFile.delete()
+                } catch (e: Exception) {
+                    reportImportFailure(e)
+                    return@withLock null
                 }
-                reportProgress(LOCAL_IMPORT_STEPS - 1, BundleImportPhase.Finalizing)
+
+                val manifestName = runCatching {
+                    PatchBundle(tempFile.absolutePath).manifest?.name
+                }.getOrNull()?.takeUnless { it.isBlank() }
+
+                val uid = targetUid ?: localUidOf(digest)
+                val existingProps = dao.getProps(uid)
+                // Updating a source keeps the name it is listed under: the file it points at
+                // changed, the source did not, and renaming stays a separate action
+                val nameToKeep = targetUid?.let { existingProps?.name }
+                val entity = createEntity(
+                    name = nameToKeep ?: manifestName ?: existingProps?.name.orEmpty(),
+                    source = SourceInfo.Local,
+                    uid = uid,
+                    displayName = existingProps?.displayName,
+                    keepName = nameToKeep != null
+                )
+
+                val imported = try {
+                    (entity.load() as LocalPatchBundle).replace(tempFile)
+                    true
+                } catch (e: Exception) {
+                    reportImportFailure(e)
+
+                    // The file is swapped in one step, so a replaced bundle is still intact
+                    if (existingProps == null) withContext(Dispatchers.IO) {
+                        dao.remove(uid)
+                        directoryOf(uid).deleteRecursively()
+                    }
+                    false
+                }
                 dispatchAction(if (targetUid != null) "Replace bundle" else "Add bundle") { doReload() }
-                reportProgress(LOCAL_IMPORT_STEPS, BundleImportPhase.Finalizing)
+                uid.takeIf { imported }
             } finally {
-                completeLocalImport()
+                tempFile.delete()
             }
         }
-        return importedUid
+
+    private fun reportImportFailure(e: Exception) {
+        if (e is CancellationException) throw e
+        Log.e(LOG_TAG, "Got exception while importing bundle", e)
+        when (e) {
+            is PatchBundleSignerChangedException ->
+                messages.showIfInForeground(R.string.sources_signing_key_changed_local)
+            is PatchBundleIncompleteException ->
+                messages.showIfInForeground(R.string.sources_release_incomplete_local)
+            else -> messages.showIfInForeground(R.string.home_app_info_patches_replace_fail, e.simpleMessage())
+        }
     }
 
     /** The uid a local source is saved under, derived from the SHA-256 of its file's contents. */
@@ -2066,7 +1910,6 @@ class PatchBundleRepository(
     data class BundleUpdateProgress(
         val total: Int,
         val completed: Int,
-        val currentBundleName: String? = null,
         val activeNames: List<String> = emptyList(),
         /** Sources being downloaded right now, read in the same pass as [activeNames]. */
         val activeUids: List<Int> = emptyList(),
@@ -2080,22 +1923,6 @@ class PatchBundleRepository(
 
     enum class BundleUpdatePhase {
         Checking,
-        Downloading,
-        Finalizing,
-    }
-
-    data class ImportProgress(
-        val processed: Int,
-        val total: Int,
-        val currentBundleName: String? = null,
-        val phase: BundleImportPhase = BundleImportPhase.Processing,
-        val bytesRead: Long = 0L,
-        val bytesTotal: Long? = null,
-        val isStepBased: Boolean = false,
-    )
-
-    enum class BundleImportPhase {
-        Processing,
         Downloading,
         Finalizing,
     }
@@ -2297,7 +2124,6 @@ class PatchBundleRepository(
 
     internal companion object {
         const val DEFAULT_SOURCE_UID = 0
-        const val LOCAL_IMPORT_STEPS = 2
 
         // Create default entity with sortOrder 0
         fun createDefaultEntity() = PatchBundleEntity(
