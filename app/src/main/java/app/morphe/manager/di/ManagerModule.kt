@@ -20,6 +20,7 @@ import app.morphe.manager.domain.backup.AutoBackup
 import app.morphe.manager.domain.backup.SettingsExporter
 import app.morphe.manager.domain.batch.BatchPatchCoordinator
 import app.morphe.manager.domain.batch.BatchPlanResolver
+import app.morphe.manager.domain.branding.BrandingImageWriter
 import app.morphe.manager.domain.bundles.AppPatchUpdateChecker
 import app.morphe.manager.domain.bundles.AppVersionCatalog
 import app.morphe.manager.domain.installer.ApkInstaller
@@ -73,6 +74,7 @@ val managerModule = module {
     singleOf(::BatchPlanResolver)
     singleOf(::BatchPatchCoordinator)
     singleOf(::AvatarCache)
+    singleOf(::BrandingImageWriter)
     singleOf(::PlayStoreIcons)
     singleOf(::ContentTranslator)
     singleOf(::ContentTranslation)
