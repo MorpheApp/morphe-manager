@@ -127,8 +127,7 @@ class ManagerApplication : Application() {
         }
 
         // Set before anything can ask for an avatar, so the first one read already comes from disk
-        AvatarCache.useDiskCache(fs.avatarCacheDir)
-        // The same for Play Store icons, which share the client so its HTTP cache decides when to ask again
+        AvatarCache.init(fs.avatarCacheDir, okHttpClient)
         PlayStoreIcons.init(fs.playStoreIconCacheDir, okHttpClient)
 
         // App icon loader (Coil)
@@ -377,7 +376,7 @@ class ManagerApplication : Application() {
             patchBundleRepository.awaitSnapshot().sources.forEach { bundle ->
                 launch {
                     val avatarUrls = bundle.avatarUrls
-                    loadAvatar(avatarUrls.primary, avatarUrls.fallback)
+                    AvatarCache.load(avatarUrls.primary, avatarUrls.fallback)
                 }
             }
         }

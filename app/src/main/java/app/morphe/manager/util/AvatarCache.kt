@@ -8,72 +8,18 @@ package app.morphe.manager.util
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Build
-import android.os.SystemClock
 import androidx.compose.ui.graphics.Color
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.Deferred
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.async
-import kotlinx.coroutines.launch
+import okhttp3.OkHttpClient
+import java.io.ByteArrayOutputStream
 import java.io.File
-import java.io.FileNotFoundException
-import java.net.URL
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.TimeUnit
 
-/**
- * Avatar cache scoped to the process lifetime, backed by a directory on disk once [useDiskCache]
- * names one, so a cold start shows the avatars it saw last time before the network answers.
- */
-object AvatarCache {
-    private val cache = ConcurrentHashMap<String, Bitmap>()
+/** Connect and read timeout of an avatar download, short as its fallback waits for it. */
+private const val AVATAR_TIMEOUT_SECONDS = 5L
 
-    // Kept beside the bitmaps, so a list that brings the same avatars back on every scroll reads
-    // each one's color once rather than every time its row returns
-    private val accents = ConcurrentHashMap<String, Accent>()
-
-    @Volatile
-    private var diskDir: File? = null
-
-    operator fun get(url: String): Bitmap? = cache[url]
-
-    operator fun set(url: String, bitmap: Bitmap) {
-        cache[url] = bitmap
-        // A picture replaced by a newer one has a color of its own
-        accents.remove(url)
-    }
-
-    fun remove(url: String) {
-        cache.remove(url)
-        accents.remove(url)
-    }
-
-    /**
-     * Keeps avatars in [dir] as well, across restarts, and clears out the ones nothing has shown
-     * for a while: a source since removed, or someone who has left a list of people.
-     */
-    fun useDiskCache(dir: File) {
-        diskDir = dir
-        avatarScope.launch { dir.deleteFilesUnusedFor(AVATAR_UNUSED_MILLIS) }
-    }
-
-    /** Where the avatar at [url] is kept on disk, or null while no directory is set. */
-    internal fun diskFile(url: String): File? = diskDir?.resolve(url.cacheKey())
-
-    /** [accentColor] of the avatar at [url], or null while its bitmap is not in the cache. */
-    fun accent(url: String): Accent? =
-        accents[url] ?: cache[url]?.let { bitmap -> Accent(bitmap.accentColor()).also { accents[url] = it } }
-
-    /** An avatar's accent, [color] null for one with no color of its own, which the map cannot hold bare. */
-    class Accent(val color: Color?)
-}
-
-/** Connect and read timeout of an avatar download. */
-private const val AVATAR_TIMEOUT_MILLIS = 5000
-
-/** How long an avatar nothing has shown stays on disk, long enough to outlast a break from the app. */
-private const val AVATAR_UNUSED_MILLIS = 30L * 24 * 60 * 60 * 1000
+/** Longest side an avatar is kept at, which covers its largest slot on a high density screen. */
+private const val AVATAR_MAX_SIDE = 256
 
 /**
  * How an avatar is kept on disk. Lossy WebP keeps a photo a fraction of its lossless size with
@@ -88,113 +34,52 @@ private val AVATAR_FORMAT = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) 
 }
 private const val AVATAR_QUALITY = 90
 
-// Outlives whoever asked, so a download a closed sheet started still lands in the cache
-private val avatarScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+/** Avatars held for as long as the process lives, by address, over the [RemoteImageStore] that keeps them on disk. */
+object AvatarCache {
+    private val cache = ConcurrentHashMap<String, Bitmap>()
 
-// One load per address at a time, so the startup preload and a sheet opened over it share a
-// download rather than racing two
-private val avatarLoads = ConcurrentHashMap<String, Deferred<Bitmap?>>()
+    // Kept beside the bitmaps, so a list that brings the same avatars back on every scroll reads
+    // each one's color once rather than every time its row returns
+    private val accents = ConcurrentHashMap<String, Accent>()
 
-/** Addresses whose kept avatar has been checked against the network in this run. */
-private val revalidatedAvatars = ConcurrentHashMap.newKeySet<String>()
-
-/**
- * Loads the avatar at [url] into [AvatarCache]: from memory, else from disk, else from the
- * network. Null when the address holds no picture or cannot be reached.
- */
-suspend fun loadRemoteAvatar(url: String): Bitmap? {
-    AvatarCache[url]?.let { return it }
-    if (failedAvatars.isRecent(url)) return null
-    val load = avatarLoads.computeIfAbsent(url) {
-        avatarScope.async(start = CoroutineStart.LAZY) { loadUncachedAvatar(url) }
-    }
-    return try {
-        load.await()
-    } finally {
-        avatarLoads.remove(url, load)
-    }
-}
-
-/**
- * Loads the avatar at [url], or at [fallbackUrl] where that one has none, and returns the address
- * that gave one, whose bitmap is then in [AvatarCache].
- */
-suspend fun loadAvatar(url: String?, fallbackUrl: String?): String? =
-    url?.takeIf { loadRemoteAvatar(it) != null }
-        ?: fallbackUrl?.takeIf { loadRemoteAvatar(it) != null }
-
-private fun loadUncachedAvatar(url: String): Bitmap? {
-    val file = AvatarCache.diskFile(url)
-    val kept = file?.takeIf { it.isFile }?.let { runCatching { it.readBytes() }.getOrNull() }
-    if (kept != null) {
-        // Dated by its last use rather than its download, which is what decides when it goes,
-        // see AvatarCache.useDiskCache. A check that finds the network away would leave it undated
-        file.setLastModified(System.currentTimeMillis())
-        // Shown as kept, and checked once a run in case the author has changed it since
-        revalidateAvatar(url, file)
-        // Kept empty for an address that held no picture, so its fallback shows right away
-        val bitmap = kept.takeIf { it.isNotEmpty() }?.let(::decodeAvatar)
-        if (bitmap != null) AvatarCache[url] = bitmap else failedAvatars.add(url)
-        return bitmap
-    }
-
-    return when (val fetched = fetchAvatar(url)) {
-        is FetchedAvatar.Picture -> fetched.bitmap.also {
-            AvatarCache[url] = it
-            file?.storeAvatar(it)
+    private val store = RemoteImageStore(
+        retryAfterMillis = 5 * 60_000L,
+        fileNameOf = { url -> url.toByteArray().sha256Fingerprint() },
+        decode = ::decodeAvatar,
+        encode = { bitmap ->
+            ByteArrayOutputStream().also { bitmap.compress(AVATAR_FORMAT, AVATAR_QUALITY, it) }.toByteArray()
+        },
+        onLoaded = { url, bitmap ->
+            if (bitmap != null) cache[url] = bitmap else cache.remove(url)
+            // A picture replaced by a newer one has a color of its own
+            accents.remove(url)
         }
-        FetchedAvatar.None -> {
-            failedAvatars.add(url)
-            file?.storeAvatar(null)
-            null
-        }
-        FetchedAvatar.Unreachable -> {
-            failedAvatars.add(url)
-            null
-        }
-    }
-}
+    )
 
-private fun revalidateAvatar(url: String, file: File) {
-    if (!revalidatedAvatars.add(url)) return
-    avatarScope.launch {
-        // Picked up by whatever shows the avatar next, the one on screen keeps its picture
-        when (val fetched = fetchAvatar(url)) {
-            is FetchedAvatar.Picture -> {
-                AvatarCache[url] = fetched.bitmap
-                file.storeAvatar(fetched.bitmap)
-            }
-            FetchedAvatar.None -> {
-                AvatarCache.remove(url)
-                file.storeAvatar(null)
-            }
-            // Offline, the kept avatar is the best there is
-            FetchedAvatar.Unreachable -> Unit
-        }
-    }
-}
+    /** Keeps avatars in [dir] across restarts and fetches them over the connections of [client]. */
+    fun init(dir: File, client: OkHttpClient) = store.init(
+        dir,
+        client.newBuilder()
+            .connectTimeout(AVATAR_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .readTimeout(AVATAR_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .build()
+    )
 
-/** What an address gave: a picture, word that it holds none, or nothing, as it was not reached. */
-private sealed interface FetchedAvatar {
-    class Picture(val bitmap: Bitmap) : FetchedAvatar
-    data object None : FetchedAvatar
-    data object Unreachable : FetchedAvatar
-}
+    operator fun get(url: String): Bitmap? = cache[url]
 
-private fun fetchAvatar(url: String): FetchedAvatar {
-    val bytes = try {
-        URL(url).openConnection().run {
-            connectTimeout = AVATAR_TIMEOUT_MILLIS
-            readTimeout = AVATAR_TIMEOUT_MILLIS
-            getInputStream().use { it.readBytes() }
-        }
-    } catch (_: FileNotFoundException) {
-        // What 404 surfaces as, typically a source that ships no picture of its own
-        return FetchedAvatar.None
-    } catch (_: Exception) {
-        return FetchedAvatar.Unreachable
-    }
-    return decodeAvatar(bytes)?.let(FetchedAvatar::Picture) ?: FetchedAvatar.None
+    /**
+     * Loads the avatar at [url], or at [fallbackUrl] where that one has none, and returns the
+     * address that gave one, whose bitmap is then in the cache.
+     */
+    suspend fun load(url: String?, fallbackUrl: String?): String? =
+        listOfNotNull(url, fallbackUrl).firstOrNull { cache.containsKey(it) || store.load(it) != null }
+
+    /** [accentColor] of the avatar at [url], or null while its bitmap is not in the cache. */
+    fun accent(url: String): Accent? =
+        accents[url] ?: cache[url]?.let { bitmap -> Accent(bitmap.accentColor()).also { accents[url] = it } }
+
+    /** An avatar's accent, [color] null for one with no color of its own, which the map cannot hold bare. */
+    class Accent(val color: Color?)
 }
 
 private fun decodeAvatar(bytes: ByteArray): Bitmap? {
@@ -205,41 +90,3 @@ private fun decodeAvatar(bytes: ByteArray): Bitmap? {
     }
     return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
 }
-
-/**
- * Keeps [bitmap] here, or an empty file for an address that holds no picture. Written beside and
- * moved into place, so a run that dies halfway never leaves a broken avatar to read back.
- */
-private fun File.storeAvatar(bitmap: Bitmap?) {
-    runCatching { writeAtomically { out -> bitmap?.compress(AVATAR_FORMAT, AVATAR_QUALITY, out) } }
-}
-
-private fun String.cacheKey(): String = toByteArray().sha256Fingerprint()
-
-/**
- * Avatars that failed to load lately. Rows show the same avatar again each time they scroll back
- * into view, and a dead address would otherwise cost its full timeout on every pass. Entries
- * expire, so an avatar missed while offline is tried again later in the same session.
- */
-internal class FailedUrlCache(
-    private val retryAfterMillis: Long,
-    private val clock: () -> Long
-) {
-    private val failedAt = ConcurrentHashMap<String, Long>()
-
-    fun add(url: String) {
-        failedAt[url] = clock()
-    }
-
-    fun isRecent(url: String): Boolean {
-        val at = failedAt[url] ?: return false
-        if (clock() - at < retryAfterMillis) return true
-        failedAt.remove(url, at)
-        return false
-    }
-}
-
-private val failedAvatars = FailedUrlCache(retryAfterMillis = 5 * 60_000L, clock = SystemClock::elapsedRealtime)
-
-/** Longest side an avatar is kept at, which covers its largest slot on a high density screen. */
-private const val AVATAR_MAX_SIDE = 256

@@ -27,7 +27,6 @@ import app.morphe.manager.R
 import app.morphe.manager.ui.theme.ThemeTraitsDefaults
 import app.morphe.manager.util.AvatarCache
 import app.morphe.manager.util.accentColor
-import app.morphe.manager.util.loadAvatar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -49,7 +48,7 @@ fun rememberAvatarAccent(url: String?, fallbackUrl: String? = null): Color? {
     }
     LaunchedEffect(url, fallbackUrl) {
         if (known != null) return@LaunchedEffect
-        val loadedUrl = loadAvatar(url, fallbackUrl) ?: return@LaunchedEffect
+        val loadedUrl = AvatarCache.load(url, fallbackUrl) ?: return@LaunchedEffect
         accent = withContext(Dispatchers.Default) { AvatarCache.accent(loadedUrl)?.color }
     }
     return accent
@@ -88,7 +87,7 @@ fun rememberAvatarBitmap(url: String?, fallbackUrl: String? = null): Bitmap? {
     LaunchedEffect(url, fallbackUrl) {
         // A cached fallback only stands in while the avatar it backs up is tried
         if (cached == null) {
-            bitmap = loadAvatar(url, fallbackUrl)?.let { AvatarCache[it] } ?: bitmap
+            bitmap = AvatarCache.load(url, fallbackUrl)?.let { AvatarCache[it] } ?: bitmap
         }
     }
     return bitmap

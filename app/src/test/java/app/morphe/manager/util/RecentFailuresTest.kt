@@ -7,9 +7,9 @@ package app.morphe.manager.util
 
 import kotlin.test.*
 
-class AvatarUtilsTest {
+class RecentFailuresTest {
     private var now = 0L
-    private val failed = FailedUrlCache(retryAfterMillis = 1_000L) { now }
+    private val failed = RecentFailures(retryAfterMillis = 1_000L) { now }
 
     @Test
     fun `an unknown address is not a recent failure`() {
