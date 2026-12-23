@@ -19,14 +19,14 @@ import app.morphe.manager.di.serviceModule
 import app.morphe.manager.di.workerModule
 import app.morphe.manager.domain.bundles.PatchBundleSource
 import app.morphe.manager.domain.bundles.RemotePatchBundle
+import app.morphe.manager.domain.bundles.RemoteSourceRejection
+import app.morphe.manager.domain.bundles.RemoteUrlCheck
 import app.morphe.manager.domain.manager.AutoUpdates
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.PatchBundleRepository.BundleState
 import app.morphe.manager.domain.repository.PatchBundleRepository.BundleUpdateResult
 import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFAULT_SOURCE_UID
 import app.morphe.manager.domain.repository.PatchBundleRepository.LocalFileCheck
-import app.morphe.manager.domain.repository.PatchBundleRepository.RemoteSourceRejection
-import app.morphe.manager.domain.repository.PatchBundleRepository.RemoteUrlCheck
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -187,6 +187,19 @@ class PatchBundleRepositoryTest {
         assertEquals(uid, repository.existingSourceUid(link))
         assertEquals(DEFAULT_SOURCE_UID, repository.existingSourceUid("github.com/MorpheApp/morphe-patches"))
         assertNull(repository.existingSourceUid("https://two.example.com/patches-bundle.json"))
+    }
+
+    @Test
+    fun `a blocked repository is turned down and marked where it is a source already`() = test {
+        val uid = repository.createRemotes(listOf("github.com/owner/blocked")).single()
+        prefs.blocklistCache.update("""[{"provider":"github","repo":"Owner/Blocked"}]""")
+        koin.get<BlocklistRepository>().loadFromCache()
+
+        assertEquals(setOf(uid), repository.blockedSources.first { it.isNotEmpty() }.keys)
+        assertEquals(
+            RemoteUrlCheck.Rejected(RemoteSourceRejection.Blocked),
+            repository.checkRemoteUrl("https://github.com/owner/blocked/tree/dev")
+        )
     }
 
     @Test

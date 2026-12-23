@@ -13,7 +13,6 @@ package app.morphe.manager.domain.repository
 import android.app.Application
 import android.database.SQLException
 import android.util.Log
-import androidx.annotation.StringRes
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.NetworkInfo
 import app.morphe.manager.data.redux.Action
@@ -59,6 +58,7 @@ import java.util.concurrent.atomic.AtomicInteger
 import kotlin.time.Duration.Companion.seconds
 import app.morphe.manager.data.room.bundles.Source as SourceInfo
 import app.morphe.manager.domain.backup.BundleSnapshot
+import app.morphe.manager.domain.repository.BlocklistRepository.Companion.entryFor
 import app.morphe.manager.notification.UserMessages
 
 class PatchBundleRepository(
@@ -68,6 +68,7 @@ class PatchBundleRepository(
     private val networkInfo: NetworkInfo,
     private val prefs: PreferencesManager,
     private val blocklistRepository: BlocklistRepository,
+    private val linkChecker: SourceLinkChecker,
     private val sourceMuteRepository: SourceMuteRepository,
     private val updateDelivery: UpdateNotificationDelivery,
     db: AppDatabase,
@@ -145,10 +146,7 @@ class PatchBundleRepository(
     ): Map<Int, BlocklistRepository.BlockedEntry> =
         ready.sources.values.asSequence()
             .filterIsInstance<RemotePatchBundle>()
-            .mapNotNull { src ->
-                val key = toBlocklistKey(src.endpoint) ?: return@mapNotNull null
-                blocklist[key]?.let { entry -> src.uid to entry }
-            }
+            .mapNotNull { src -> blocklist.entryFor(src.endpoint)?.let { entry -> src.uid to entry } }
             .toMap()
 
     /**
@@ -803,7 +801,7 @@ class PatchBundleRepository(
     private fun predicateFor(target: UpdateTarget): (RemotePatchBundle) -> Boolean = { bundle ->
         bundle.uid in target.uids ||
                 target.custom?.invoke(bundle) == true ||
-                (target.allEnabled && bundle.enabled && !isSourceBlocked(bundle))
+                (target.allEnabled && bundle.enabled && !blocklistRepository.isBlocked(bundle.endpoint))
     }
 
     private fun mergeUpdateRequests(requests: List<UpdateRequest>): UpdateRequest {
@@ -1169,12 +1167,12 @@ class PatchBundleRepository(
                 return@dispatchAction state
             }
 
-            val takenKeys = ready.remoteSourceKeys().toMutableSet()
+            val takenKeys = linkChecker.keysOf(remoteSources(ready)).toMutableSet()
             val rejections = linkedSetOf<RemoteSourceRejection>()
             val created = mutableListOf<RemotePatchBundle>()
             try {
                 for (url in urls) {
-                    when (val check = checkRemoteUrl(url, takenKeys)) {
+                    when (val check = linkChecker.check(url, takenKeys)) {
                         is RemoteUrlCheck.Rejected -> {
                             Log.i(LOG_TAG, "Skipped source $url: ${check.reason}")
                             rejections += check.reason
@@ -1215,7 +1213,7 @@ class PatchBundleRepository(
             val current = ready.sources[src.uid] as? RemotePatchBundle ?: return@dispatchAction state
             if (current.state !is PatchBundleSource.State.Missing) return@dispatchAction state
 
-            val endpoint = when (val check = checkRemoteUrl(url, ready.remoteSourceKeys(except = current))) {
+            val endpoint = when (val check = linkChecker.check(url, remoteSources(ready, except = current))) {
                 is RemoteUrlCheck.Rejected -> {
                     messages.showIfInForeground(check.reason.messageRes)
                     return@dispatchAction state
@@ -1238,61 +1236,17 @@ class PatchBundleRepository(
      * flag it before it is submitted. With [replacing], the way [changeRemoteLink] will.
      */
     fun checkRemoteUrl(url: String, replacing: RemotePatchBundle? = null): RemoteUrlCheck =
-        checkRemoteUrl(url, (store.state.value as? BundleState.Ready)?.remoteSourceKeys(except = replacing).orEmpty())
-
-    /**
-     * The link [src] reads as where it is typed: its repository when that expands to the same
-     * bundle, as a link typed in short does, and its endpoint otherwise, such as for another branch.
-     */
-    fun typedRemoteLink(src: RemotePatchBundle): String =
-        RemotePatchBundle.inferPageUrlFromEndpoint(src.endpoint)
-            ?.takeIf { runCatching { SourceUrl.normalizeBundleUrl(it) }.getOrNull() == src.endpoint }
-            ?: src.endpoint
-
-    private fun checkRemoteUrl(url: String, takenKeys: Set<String>): RemoteUrlCheck {
-        val endpoint = try {
-            SourceUrl.normalizeBundleUrl(url)
-        } catch (_: IllegalArgumentException) {
-            return RemoteUrlCheck.Rejected(RemoteSourceRejection.Invalid)
-        }
-
-        // Website gate is UX-only, so enforce the blocklist here for every code path
-        val blocklistKey = toBlocklistKey(endpoint)
-        if (blocklistKey != null && blocklistRepository.isBlocked(blocklistKey)) {
-            return RemoteUrlCheck.Rejected(RemoteSourceRejection.Blocked)
-        }
-        // A pull request is a source of its own, though it shares its repository with one
-        val repositoryKey = blocklistKey.takeUnless { SourceInfo.from(endpoint) is SourceInfo.GitHubPullRequest }
-        if (endpoint.lowercase(Locale.US) in takenKeys || repositoryKey in takenKeys) {
-            return RemoteUrlCheck.Rejected(RemoteSourceRejection.Duplicate)
-        }
-        return RemoteUrlCheck.Accepted(endpoint)
-    }
-
-    /**
-     * What the remote sources are recognized by when a new one is checked against them: each
-     * endpoint, lowercased. The built-in source's endpoint is an API identifier no link reads as,
-     * so it is also known by the repository it publishes, in the form [toBlocklistKey] gives.
-     * The source [except] is left out, as its own link does not duplicate it.
-     */
-    private fun BundleState.Ready.remoteSourceKeys(except: RemotePatchBundle? = null): Set<String> =
-        sources.values.filterIsInstance<RemotePatchBundle>()
-            .filter { it.uid != except?.uid }
-            .flatMapTo(mutableSetOf()) { it.sourceKeys() }
-
-    private fun RemotePatchBundle.sourceKeys(): Set<String> = buildSet {
-        add(endpoint.lowercase(Locale.US))
-        if (this@sourceKeys is APIPatchBundle) toBlocklistKey(SourceUrl.normalizeBundleUrl(SOURCE_REPO_URL))?.let(::add)
-    }
+        linkChecker.check(url, remoteSources(except = replacing))
 
     /** The source [url] would duplicate, by the same rule [createRemotes] turns it down with. */
-    fun existingSourceUid(url: String): Int? {
-        val ready = store.state.value as? BundleState.Ready ?: return null
-        val duplicate = RemoteUrlCheck.Rejected(RemoteSourceRejection.Duplicate)
-        return ready.sources.values.filterIsInstance<RemotePatchBundle>()
-            .firstOrNull { checkRemoteUrl(url, it.sourceKeys()) == duplicate }
-            ?.uid
-    }
+    fun existingSourceUid(url: String): Int? = linkChecker.duplicateOf(url, remoteSources())?.uid
+
+    private fun remoteSources(
+        state: BundleState = store.state.value,
+        except: RemotePatchBundle? = null
+    ): List<RemotePatchBundle> = (state as? BundleState.Ready)?.sources?.values.orEmpty()
+        .filterIsInstance<RemotePatchBundle>()
+        .filter { it.uid != except?.uid }
 
     /**
      * Saves and loads a new remote source for [endpoint], on prerelease with [usePrerelease] where
@@ -1352,9 +1306,6 @@ class PatchBundleRepository(
         messages.showIfInForeground(message, bundle.displayTitle)
     }
 
-    private fun isSourceBlocked(src: RemotePatchBundle): Boolean =
-        toBlocklistKey(src.endpoint)?.let { blocklistRepository.isBlocked(it) } == true
-
     /**
      * Logs any user sources that appear on the current blocklist. The in-app snackbar is
      * state-driven from [blockedSources], so this only exists to surface the match in
@@ -1366,8 +1317,7 @@ class PatchBundleRepository(
 
         val matched = ready.sources.values.mapNotNull { src ->
             val remote = src as? RemotePatchBundle ?: return@mapNotNull null
-            val key = toBlocklistKey(remote.endpoint) ?: return@mapNotNull null
-            val entry = blocked[key] ?: return@mapNotNull null
+            val entry = blocked.entryFor(remote.endpoint) ?: return@mapNotNull null
             Triple(remote.endpoint, remote.name, entry)
         }
         Log.d(LOG_TAG, "logBlockedSources: blocked=${blocked.size}, matched=${matched.size}")
@@ -1379,10 +1329,6 @@ class PatchBundleRepository(
     /** Suspends until the sources have been read from the database for the first time. */
     suspend fun awaitReady(): BundleState.Ready =
         bundleState.filterIsInstance<BundleState.Ready>().first()
-
-    /** Returns the blocklist key for a normalized bundle URL, or null for hosts other than a [CodeHost]. */
-    private fun toBlocklistKey(normalizedUrl: String): String? =
-        SourceUrl.parse(normalizedUrl)?.repositoryKey?.lowercase(Locale.US)
 
     /** Returns true if [uid] corresponds to a currently loaded bundle. */
     fun isUidLoaded(uid: Int): Boolean =
@@ -1865,13 +1811,6 @@ class PatchBundleRepository(
         ) : BundleState()
     }
 
-    /** Why [createRemotes] leaves a URL out. */
-    enum class RemoteSourceRejection(@StringRes val messageRes: Int) {
-        Invalid(R.string.sources_management_invalid_url),
-        Blocked(R.string.sources_management_blocked),
-        Duplicate(R.string.sources_management_already_exists),
-    }
-
     /** What importing a file as a local source would do, as [checkLocal] finds it. */
     sealed interface LocalFileCheck {
         /** Becomes a source of its own, saved under [uid]. */
@@ -1885,17 +1824,6 @@ class PatchBundleRepository(
 
         /** Is not a patch bundle at all. */
         data object NotBundle : LocalFileCheck
-    }
-
-    /** A URL checked against what [createRemotes] accepts. */
-    sealed interface RemoteUrlCheck {
-        /** Would be added, as a source reading [endpoint]. */
-        data class Accepted(val endpoint: String) : RemoteUrlCheck {
-            /** Whether the source could start on prerelease, see [createRemotes]. */
-            val supportsPrerelease get() = JsonPatchBundle.supportsPrerelease(endpoint)
-        }
-
-        data class Rejected(val reason: RemoteSourceRejection) : RemoteUrlCheck
     }
 
     enum class BundleUpdateResult {
@@ -2068,7 +1996,7 @@ class PatchBundleRepository(
                 }.getOrNull() ?: return@forEach
 
                 if (!knownEndpoints.add(normalizedUrl.lowercase(Locale.US))) return@forEach
-                if (toBlocklistKey(normalizedUrl)?.let(blocklistRepository::isBlocked) == true) return@forEach
+                if (blocklistRepository.isBlocked(normalizedUrl)) return@forEach
 
                 val created = createEntity(
                     name = snapshot.name,

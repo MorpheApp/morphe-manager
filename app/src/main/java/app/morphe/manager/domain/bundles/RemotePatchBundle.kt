@@ -214,6 +214,15 @@ sealed class RemotePatchBundle(
             ?: manifestPageUrl?.let(::inferIssuesUrlFromEndpoint)
             ?: browsePageUrl
 
+    /**
+     * The link this source reads as where it is typed: its repository when that expands to the same
+     * bundle, as a link typed in short does, and its endpoint otherwise, such as for another branch.
+     */
+    val typedLink: String
+        get() = inferPageUrlFromEndpoint(endpoint)
+            ?.takeIf { runCatching { SourceUrl.normalizeBundleUrl(it) }.getOrNull() == endpoint }
+            ?: endpoint
+
     /** Add-source link for this source, see [addSourceLinkForEndpoint]. */
     open val addSourceLink: String?
         get() = addSourceLinkForEndpoint(endpoint, name)

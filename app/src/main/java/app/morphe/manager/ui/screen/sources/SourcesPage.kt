@@ -29,8 +29,8 @@ import app.morphe.manager.domain.bundles.*
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.hasPrereleaseChannel
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.isDefault
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.usesPrerelease
+import app.morphe.manager.domain.bundles.RemoteUrlCheck
 import app.morphe.manager.domain.manager.SourceBundleSortMode
-import app.morphe.manager.domain.repository.PatchBundleRepository.RemoteUrlCheck
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.BundleChangelogRequest
 import app.morphe.manager.ui.model.SourceFilterMode
@@ -142,7 +142,6 @@ fun SourcesPage(
         onSetUseExperimentalVersions = homeViewModel.sources::setUseExperimentalVersions,
         onTrustSigningKey = homeViewModel.sources::trustNewSigningKey,
         onSortModeChange = homeViewModel.sourceList::setSortMode,
-        typedRemoteLink = homeViewModel.patchBundleRepository::typedRemoteLink,
         onCheckChangedLink = { url, bundle -> homeViewModel.patchBundleRepository.checkRemoteUrl(url, replacing = bundle) },
         onChangeLink = homeViewModel.sources::changeSourceLink
     )
@@ -168,7 +167,6 @@ private fun SourcesPageContent(
     onTrustSigningKey: (RemotePatchBundle) -> Unit,
     onSortModeChange: (SourceBundleSortMode) -> Unit,
     // The link a source was added with, as the user typed it
-    typedRemoteLink: (RemotePatchBundle) -> String,
     onCheckChangedLink: (String, RemotePatchBundle) -> RemoteUrlCheck,
     onChangeLink: (RemotePatchBundle, String) -> Unit
 ) {
@@ -658,7 +656,7 @@ private fun SourcesPageContent(
     // Link change dialog, for a source that could not download from the link it was added with
     DialogHost(target = bundleToChangeLink) { bundle ->
         ChangeSourceLinkDialog(
-            initialValue = typedRemoteLink(bundle).bareLink(),
+            initialValue = bundle.typedLink.bareLink(),
             onCheckUrl = { onCheckChangedLink(it, bundle) },
             onDismissRequest = { bundleToChangeLink = null },
             onConfirm = { url ->
