@@ -3,7 +3,7 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.ui.model
+package app.morphe.manager.domain.selection
 
 import app.morphe.manager.patcher.patch.Option
 import app.morphe.manager.patcher.patch.PatchInfo

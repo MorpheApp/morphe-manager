@@ -66,6 +66,12 @@ import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
 import app.morphe.manager.domain.selection.PatchSelectionUtils.restrictTo
 import app.morphe.manager.domain.selection.PatchSelectionUtils.validatePatchOptions
+import app.morphe.manager.domain.selection.RenameWarning
+import app.morphe.manager.domain.selection.builtConfigurationKey
+import app.morphe.manager.domain.selection.configurationKey
+import app.morphe.manager.domain.selection.declaresPackageName
+import app.morphe.manager.domain.selection.patchDeclaresPackageName
+import app.morphe.manager.domain.selection.producesClone
 import app.morphe.patcher.apk.ApkManifest
 import app.morphe.patcher.apk.SplitArchive
 import app.morphe.patcher.patch.ApkArchitecture

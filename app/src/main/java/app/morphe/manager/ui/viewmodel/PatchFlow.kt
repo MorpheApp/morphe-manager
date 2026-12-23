@@ -34,6 +34,10 @@ import app.morphe.manager.domain.selection.RunPlanner
 import app.morphe.manager.domain.selection.RunRequest
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
 import app.morphe.manager.domain.selection.appliedPatches
+import app.morphe.manager.domain.selection.configurationKey
+import app.morphe.manager.domain.selection.patchDeclaresPackageName
+import app.morphe.manager.domain.selection.pendingConfigurationKey
+import app.morphe.manager.domain.selection.selectsRename
 import app.morphe.manager.patcher.patch.*
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.otherBuildPatchesByUid
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchNamesByUid
