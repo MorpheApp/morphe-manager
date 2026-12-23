@@ -182,7 +182,7 @@ private fun rememberFolderPicker(
     onFolderPicked: (Uri) -> Unit
 ): () -> Unit {
     val context = LocalContext.current
-    val isTV = remember { context.isAndroidTv() }
+    val isTV = rememberIsAndroidTv()
     val fs: Filesystem = koinInject()
     val prefs: PreferencesManager = koinInject()
     val useCustomPicker by prefs.useCustomFilePicker.getAsState()
@@ -257,7 +257,7 @@ private fun UserMessages.showStorageAccessUnavailable(context: Context) =
 @Composable
 fun rememberDocumentSaver(mimeType: String, onTarget: (Uri) -> Unit): (String) -> Unit {
     val context = LocalContext.current
-    val isTV = remember { context.isAndroidTv() }
+    val isTV = rememberIsAndroidTv()
     val messages: UserMessages = koinInject()
     val currentOnTarget by rememberUpdatedState(onTarget)
     val contract = remember(mimeType) { ActivityResultContracts.CreateDocument(mimeType) }
@@ -386,9 +386,13 @@ private fun isClosedToApp(folder: File?): Boolean =
     folder != null && folder.exists() && !folder.canRead()
 
 /** Whether the device is an Android TV or Google TV. */
-fun Context.isAndroidTv(): Boolean {
-    val uiModeManager = getSystemService(UiModeManager::class.java)
-    return uiModeManager?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION
+@Composable
+fun rememberIsAndroidTv(): Boolean {
+    val context = LocalContext.current
+    return remember {
+        val uiModeManager = context.getSystemService(UiModeManager::class.java)
+        uiModeManager?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION
+    }
 }
 
 /**
@@ -471,7 +475,7 @@ private fun rememberAdaptivePicker(
     onResult: (List<Uri>) -> Unit
 ): () -> Unit {
     val context = LocalContext.current
-    val isTV = remember { context.isAndroidTv() }
+    val isTV = rememberIsAndroidTv()
     val prefs: PreferencesManager = koinInject()
     val fs: Filesystem = koinInject()
     val useCustomPicker by prefs.useCustomFilePicker.getAsState()

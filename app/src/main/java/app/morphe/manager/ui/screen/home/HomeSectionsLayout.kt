@@ -113,7 +113,7 @@ class HomeAppActions(
 class HomeChromeActions(
     val onOtherAppsClick: () -> Unit,
     val onOpenSources: () -> Unit,
-    val onRefreshGreeting: (() -> Unit)?,
+    val onRefresh: () -> Unit,
     val onHideMoreAppsCard: () -> Unit
 )
 
@@ -158,7 +158,7 @@ internal fun SectionsLayout(
 
     // Opens the list rather than sitting over it, so it scrolls away with the cards
     val greeting: (@Composable () -> Unit)? = greetingMessage?.takeIf { it.isNotEmpty() }?.let { message ->
-        { GreetingSection(message = message, onRefresh = chromeActions.onRefreshGreeting) }
+        { GreetingSection(message = message, onRefresh = chromeActions.onRefresh) }
     }
 
     PinnedHeaderPage(
@@ -167,8 +167,9 @@ internal fun SectionsLayout(
                 apps = apps,
                 search = search,
                 alerts = alerts,
-                sortEnabled = !state.isEditing,
+                editing = state.isEditing,
                 sortOpen = state.isListOptionsOpen,
+                onRefresh = chromeActions.onRefresh,
                 onSortClick = { state.isListOptionsOpen = !state.isListOptionsOpen },
                 onPatchFileClick = chromeActions.onOtherAppsClick,
                 wordmarkDecoration = wordmarkDecoration,
@@ -211,18 +212,15 @@ internal fun SectionsLayout(
 @Composable
 private fun GreetingSection(
     message: String,
-    modifier: Modifier = Modifier,
-    onRefresh: (() -> Unit)? = null
+    onRefresh: () -> Unit
 ) {
     val refreshLabel = stringResource(R.string.refresh)
     Box(
-        modifier = modifier.then(
-            if (onRefresh != null) Modifier.semantics {
-                customActions = listOf(
-                    CustomAccessibilityAction(refreshLabel) { onRefresh(); true }
-                )
-            } else Modifier
-        ),
+        modifier = Modifier.semantics {
+            customActions = listOf(
+                CustomAccessibilityAction(refreshLabel) { onRefresh(); true }
+            )
+        },
         contentAlignment = Alignment.Center
     ) {
         CrossfadeText(

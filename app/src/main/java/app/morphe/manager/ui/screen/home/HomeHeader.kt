@@ -38,6 +38,7 @@ import app.morphe.manager.ui.screen.shared.ListOptionsButton
 import app.morphe.manager.ui.screen.shared.ListReorder
 import app.morphe.manager.ui.screen.shared.MorpheWordmark
 import app.morphe.manager.ui.screen.shared.PageSubtitle
+import app.morphe.manager.ui.screen.shared.RefreshAction
 import app.morphe.manager.ui.screen.shared.ReorderHeaderActions
 import app.morphe.manager.ui.screen.shared.SearchFieldState
 import app.morphe.manager.ui.screen.shared.TitleAction
@@ -50,12 +51,12 @@ import com.composables.icons.materialsymbols.rounded.*
 
 /**
  * Heads the apps page with the Morphe wordmark. Its controls bring back the alerts swiped aside,
- * while there are any, open the list's order and filter, patch an app the list does not hold from
- * its APK and search the list. While [reorder] is under way they give way to its own, see
- * [ReorderHeaderActions].
+ * while there are any, refresh the list on a TV, open its order and filter, patch an app the list
+ * does not hold from its APK and search the list. While [reorder] is under way they give way to its
+ * own, see [ReorderHeaderActions].
  *
  * @param wordmarkDecoration What the wordmark wears, see [MorpheWordmark].
- * @param sortEnabled Whether the list's options can be opened, which a selection under way holds off.
+ * @param editing Whether a selection is under way, which holds off the refresh and the list's options.
  * @param sortOpen Whether the list's options are docked under the list, which the button then closes.
  */
 @Composable
@@ -63,8 +64,9 @@ internal fun HomeHeader(
     apps: HomeAppListUi,
     search: SearchFieldState,
     alerts: HomeAlerts,
-    sortEnabled: Boolean,
+    editing: Boolean,
     sortOpen: Boolean,
+    onRefresh: () -> Unit,
     onSortClick: () -> Unit,
     onPatchFileClick: () -> Unit,
     wordmarkDecoration: WordmarkDecoration? = null,
@@ -130,12 +132,14 @@ internal fun HomeHeader(
                 }
             }
 
+            RefreshAction(onRefresh = onRefresh, enabled = !editing)
+
             ListOptionsButton(
                 sortRes = apps.sortMode.labelRes,
                 filterRes = apps.filterMode.labelRes.takeIf { apps.filterMode.isActive },
                 open = sortOpen,
                 onClick = onSortClick,
-                enabled = sortEnabled
+                enabled = !editing
             )
 
             TitleAction(

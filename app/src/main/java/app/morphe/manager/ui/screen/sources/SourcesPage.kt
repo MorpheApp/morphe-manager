@@ -345,6 +345,11 @@ private fun SourcesPageContent(
         )
     } else null
 
+    // Every source an update reaches, the same as selecting them all and updating
+    val refresh = { onUpdate(sources.filter { it is RemotePatchBundle && it.uid !in blockedSources }) }
+    // Selecting, reordering and the tour each hold the list still
+    val canRefresh = !isLoadingSources && !state.isSelecting && !state.isReordering && !isTourRunning
+
     PinnedHeaderPage(
         header = {
             PageHeader(
@@ -363,6 +368,7 @@ private fun SourcesPageContent(
                     ReorderHeaderActions(reorder)
                     return@PageHeader
                 }
+                RefreshAction(onRefresh = refresh, enabled = canRefresh)
                 AnimatedVisibility(visible = isSearchable) {
                     ListOptionsButton(
                         sortRes = sourceSortMode.labelRes,
@@ -430,12 +436,8 @@ private fun SourcesPageContent(
                 AppPullToRefreshBox(
                     // The cards show which sources are being updated, and the update says how it went
                     isRefreshing = false,
-                    // Every source an update reaches, the same as selecting them all and updating
-                    onRefresh = {
-                        onUpdate(sources.filter { it is RemotePatchBundle && it.uid !in blockedSources })
-                    },
-                    // Selecting, reordering and the tour each hold the list still
-                    enabled = !isLoadingSources && !state.isSelecting && !state.isReordering && !isTourRunning,
+                    onRefresh = refresh,
+                    enabled = canRefresh,
                     modifier = Modifier.fillMaxSize(),
                     // Drawn out from under the header and the alerts rather than the status bar, as the list is
                     indicatorTop = { insets.top + alertsHeight() }

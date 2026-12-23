@@ -447,7 +447,7 @@ fun HomeScreen(
                     chromeActions = HomeChromeActions(
                         onOtherAppsClick = { homeViewModel.startOtherAppsFlow(otherAppsText) },
                         onOpenSources = { openPage(MainPage.SOURCES) },
-                        onRefreshGreeting = onRefresh,
+                        onRefresh = onRefresh,
                         onHideMoreAppsCard = { scope.launch { prefs.showMoreAppsCard.update(false) } }
                     ),
                     greetingMessage = greetingMessage,
