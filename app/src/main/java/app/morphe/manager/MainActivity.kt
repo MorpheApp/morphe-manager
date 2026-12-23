@@ -48,6 +48,7 @@ import app.morphe.manager.domain.manager.HomeAppButtonPreferences
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.notification.UpdateNotifications
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.service.ForegroundWork
 import app.morphe.manager.ui.model.BundleChangelogRequest
 import app.morphe.manager.ui.model.SourceScope
@@ -71,7 +72,6 @@ import app.morphe.manager.ui.screen.shared.MainPage
 import app.morphe.manager.ui.screen.shared.MessageHost
 import app.morphe.manager.ui.screen.shared.ModalLayer
 import app.morphe.manager.ui.screen.shared.RandomBackground
-import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.ui.screen.shared.rememberRandomBackground
 import app.morphe.manager.ui.screen.shared.sharedAxisZEnter
 import app.morphe.manager.ui.screen.shared.sharedAxisZExit

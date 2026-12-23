@@ -12,7 +12,7 @@ import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.domain.apk.InstalledPatchState
 import app.morphe.manager.domain.apk.LocalApkSources
 import app.morphe.manager.domain.repository.InstalledAppRepository
-import app.morphe.manager.ui.screen.shared.UserMessages
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.util.BATCH_UNINSTALL_TIMEOUT
 import app.morphe.manager.util.batchActionSummary
 import app.morphe.manager.util.simpleMessage

@@ -62,7 +62,6 @@ import app.morphe.manager.service.ForegroundWork
 import app.morphe.manager.ui.model.*
 import app.morphe.manager.ui.model.navigation.Patcher
 import app.morphe.manager.ui.screen.patcher.PatcherErrorInfo
-import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
 import app.morphe.manager.domain.selection.PatchSelectionUtils.restrictTo
 import app.morphe.manager.domain.selection.PatchSelectionUtils.validatePatchOptions
@@ -72,6 +71,7 @@ import app.morphe.manager.domain.selection.configurationKey
 import app.morphe.manager.domain.selection.declaresPackageName
 import app.morphe.manager.domain.selection.patchDeclaresPackageName
 import app.morphe.manager.domain.selection.producesClone
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.patcher.progress.PatchRunProgress
 import app.morphe.manager.patcher.progress.PatchRunReport
 import app.morphe.manager.patcher.progress.State

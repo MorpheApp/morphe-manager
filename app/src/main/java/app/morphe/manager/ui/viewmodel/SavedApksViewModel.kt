@@ -27,10 +27,10 @@ import app.morphe.manager.domain.apk.exportFileName
 import app.morphe.manager.domain.installer.BatchUninstaller
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.OriginalApkRepository
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.patcher.util.NativeLibs
 import app.morphe.manager.ui.screen.settings.system.ApkItemData
 import app.morphe.manager.ui.screen.settings.system.selectionKey
-import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi

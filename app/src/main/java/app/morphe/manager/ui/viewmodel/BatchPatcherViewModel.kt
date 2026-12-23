@@ -46,6 +46,7 @@ import app.morphe.manager.domain.selection.PatchSelectionUtils.mergeBundleOption
 import app.morphe.manager.domain.selection.PatchSelectionUtils.spansMultipleBundles
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
 import app.morphe.manager.notification.UpdateNotificationDelivery
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.patcher.patch.*
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
 import app.morphe.manager.ui.model.ApkDownloadHelperHost
@@ -54,7 +55,6 @@ import app.morphe.manager.ui.model.PostPatchPrompts
 import app.morphe.manager.ui.model.createApkDownloadHelperRequest
 import app.morphe.manager.ui.model.helperSignatureCheckAvailable
 import app.morphe.manager.ui.screen.shared.CopySelectionCandidate
-import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
 import app.morphe.patcher.patch.ApkArchitecture
 import app.morphe.patcher.patch.AppTarget

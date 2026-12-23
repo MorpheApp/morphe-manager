@@ -23,9 +23,9 @@ import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.ui.model.NewSourceOptions
 import app.morphe.manager.ui.model.SourceScope
-import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
 import androidx.compose.ui.graphics.Color
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.theme.gradientColors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi

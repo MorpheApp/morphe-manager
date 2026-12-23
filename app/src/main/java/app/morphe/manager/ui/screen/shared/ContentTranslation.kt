@@ -11,6 +11,7 @@ import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.NetworkInfo
 import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.util.AppLocale
 import app.morphe.manager.util.ChangelogSection
 import app.morphe.manager.util.ContentTranslator

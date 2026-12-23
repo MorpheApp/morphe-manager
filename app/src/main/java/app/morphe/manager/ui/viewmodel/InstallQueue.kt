@@ -16,7 +16,7 @@ import app.morphe.manager.R
 import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.data.room.apps.installed.reinstallsByMount
-import app.morphe.manager.ui.screen.shared.UserMessages
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.util.batchActionSummary
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch

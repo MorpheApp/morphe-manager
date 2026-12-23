@@ -36,7 +36,6 @@ import app.morphe.manager.patcher.patch.PatchBundleIncompleteException
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.patcher.patch.splitsBuildsOf
-import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
 import app.morphe.patcher.currentPatcherVersion
 import app.morphe.patcher.patch.FormFactor
@@ -61,6 +60,7 @@ import java.util.concurrent.atomic.AtomicInteger
 import kotlin.time.Duration.Companion.seconds
 import app.morphe.manager.data.room.bundles.Source as SourceInfo
 import app.morphe.manager.domain.backup.BundleSnapshot
+import app.morphe.manager.notification.UserMessages
 
 class PatchBundleRepository(
     private val app: Application,
