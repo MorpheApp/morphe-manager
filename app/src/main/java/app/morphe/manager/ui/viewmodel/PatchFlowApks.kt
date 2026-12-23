@@ -12,6 +12,7 @@ import android.net.Uri
 import android.os.Build
 import android.util.Log
 import app.morphe.manager.data.platform.Filesystem
+import app.morphe.manager.domain.apk.ApkFormFactorResolver
 import app.morphe.manager.domain.apk.AppDataResolver
 import app.morphe.manager.domain.apk.InstalledApkInfo
 import app.morphe.manager.domain.apk.LocalApkSources
@@ -23,7 +24,6 @@ import app.morphe.manager.domain.apk.isSystemApp
 import app.morphe.manager.domain.apk.readableLabel
 import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
-import app.morphe.manager.patcher.patch.ApkFormFactorResolver
 import app.morphe.manager.patcher.split.SplitApkInspector
 import app.morphe.manager.patcher.split.SplitApkPreparer
 import app.morphe.manager.util.LOG_TAG

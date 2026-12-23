@@ -11,6 +11,7 @@
 package app.morphe.manager.patcher.patch
 
 import androidx.compose.runtime.Immutable
+import app.morphe.patcher.apk.Abi
 import app.morphe.patcher.patch.*
 import kotlinx.collections.immutable.*
 import kotlin.reflect.KType
@@ -381,3 +382,10 @@ private fun extractSliderBounds(option: PatchOption<*>): SliderBounds? = when (o
     is PatchFloatRangeOption  -> SliderBounds(option.min, option.max, option.step)
     else -> null
 }
+
+/**
+ * The ABI name Android gives [this] architecture, null for [ApkArchitecture.UNIVERSAL], which is no
+ * build anyone can go and get.
+ */
+val ApkArchitecture.abiName: String?
+    get() = Abi.NAMES.firstOrNull { Abi.architectureOf(it) == this }

@@ -22,6 +22,7 @@ import androidx.lifecycle.viewModelScope
 import app.morphe.manager.R
 import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.data.room.apps.installed.InstalledApp
+import app.morphe.manager.domain.apk.ApkFormFactorResolver
 import app.morphe.manager.domain.apk.InstalledPatchState
 import app.morphe.manager.domain.apk.LocalApkSources
 import app.morphe.manager.domain.apk.PM
@@ -41,7 +42,6 @@ import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchOptionsRepository
 import app.morphe.manager.domain.selection.appliedPatches
 import app.morphe.manager.notification.UserMessages
-import app.morphe.manager.patcher.patch.ApkFormFactorResolver
 import app.morphe.manager.patcher.util.NativeLibs
 import app.morphe.manager.ui.model.AppliedPatchBundleUi
 import app.morphe.manager.ui.model.displayedPackageInfo

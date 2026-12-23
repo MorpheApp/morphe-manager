@@ -5,6 +5,8 @@
 
 package app.morphe.manager.domain.selection
 
+import app.morphe.manager.domain.apk.ApkArchitectureResolver
+import app.morphe.manager.domain.apk.ApkFormFactorResolver
 import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.apk.SelectedApp
 import app.morphe.manager.domain.installer.RootInstaller
@@ -14,8 +16,6 @@ import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
 import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.domain.repository.withoutMutedSources
-import app.morphe.manager.patcher.patch.ApkArchitectureResolver
-import app.morphe.manager.patcher.patch.ApkFormFactorResolver
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.contributingAt
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.toPatchSelection

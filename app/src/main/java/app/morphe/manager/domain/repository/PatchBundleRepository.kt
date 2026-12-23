@@ -149,7 +149,7 @@ class PatchBundleRepository(
      * The enabled sources scoped to [packageName] at [version].
      *
      * [readFormFactor] reads the build the APK is for, see
-     * [app.morphe.manager.patcher.patch.ApkFormFactorResolver]. It narrows the patches of a source
+     * [app.morphe.manager.domain.apk.ApkFormFactorResolver]. It narrows the patches of a source
      * only when that source tells builds of the package apart, see [splitsBuildsOf], and is not
      * called for any other app, which spares nearly every run reading the APK.
      */

@@ -3,11 +3,9 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.patcher.patch
+package app.morphe.manager.domain.apk
 
 import android.os.Build
-import app.morphe.manager.domain.apk.PM
-import app.morphe.manager.domain.apk.SelectedApp
 import app.morphe.manager.patcher.util.NativeLibs
 import app.morphe.patcher.apk.Abi
 import app.morphe.patcher.patch.ApkArchitecture
@@ -88,10 +86,3 @@ object ApkArchitectureResolver {
         return (listOf(info.sourceDir) + info.splitSourceDirs?.toList().orEmpty()).map(::File)
     }
 }
-
-/**
- * The ABI name Android gives [this] architecture, null for [ApkArchitecture.UNIVERSAL], which is no
- * build anyone can go and get.
- */
-val ApkArchitecture.abiName: String?
-    get() = Abi.NAMES.firstOrNull { Abi.architectureOf(it) == this }

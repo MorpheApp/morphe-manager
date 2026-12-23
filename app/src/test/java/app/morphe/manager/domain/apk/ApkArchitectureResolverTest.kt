@@ -3,8 +3,9 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.patcher.patch
+package app.morphe.manager.domain.apk
 
+import app.morphe.manager.patcher.patch.abiName
 import app.morphe.patcher.patch.ApkArchitecture
 import kotlin.test.Test
 import kotlin.test.assertEquals

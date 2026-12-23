@@ -3,11 +3,9 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.patcher.patch
+package app.morphe.manager.domain.apk
 
 import android.util.Log
-import app.morphe.manager.domain.apk.PM
-import app.morphe.manager.domain.apk.SelectedApp
 import app.morphe.manager.util.LOG_TAG
 import app.morphe.patcher.apk.ApkFormFactor
 import app.morphe.patcher.patch.FormFactor
