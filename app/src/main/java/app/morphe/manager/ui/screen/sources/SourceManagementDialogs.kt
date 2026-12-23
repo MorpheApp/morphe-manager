@@ -25,12 +25,12 @@ import app.morphe.manager.domain.bundles.RemotePatchBundle
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository.RemoteUrlCheck
 import app.morphe.manager.notification.UserMessages
-import app.morphe.manager.patcher.patch.appIconColorOf
 import app.morphe.manager.ui.model.AppChangelogRequest
 import app.morphe.manager.ui.model.BundleChangelogRequest
 import app.morphe.manager.ui.screen.home.*
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.theme.AppCardColorDefaults
+import app.morphe.manager.ui.theme.appIconColorOf
 import app.morphe.manager.ui.theme.gradientColors
 import app.morphe.manager.ui.viewmodel.SourceAppsViewModel
 import app.morphe.manager.ui.viewmodel.SourcePatches

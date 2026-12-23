@@ -323,7 +323,8 @@ internal fun MainAppsSection(
     // Shown while the sources load, each card in the color its app is known by
     val placeholderGradients = remember {
         KnownApps.all.map { app ->
-            app.brandColor?.let(AppCardColorDefaults::brandGradient) ?: AppCardColorDefaults.defaultGradientColors
+            app.brandColor?.let { AppCardColorDefaults.brandGradient(Color(it)) }
+                ?: AppCardColorDefaults.defaultGradientColors
         }
     }
 

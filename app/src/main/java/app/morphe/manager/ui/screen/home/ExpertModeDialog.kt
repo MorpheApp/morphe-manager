@@ -32,7 +32,6 @@ import app.morphe.manager.domain.selection.PatchChanges
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.patcher.patch.PatchLockState
-import app.morphe.manager.patcher.patch.appColorFor
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.SelectionPanelHost
 import app.morphe.manager.util.Options
@@ -41,6 +40,7 @@ import app.morphe.manager.domain.selection.PatchSelectionUtils.hasMissingRequire
 import app.morphe.manager.domain.selection.PatchSelectionUtils.hasUniversalToEnable
 import app.morphe.manager.domain.selection.renamesByDefault
 import app.morphe.manager.notification.UserMessages
+import app.morphe.manager.ui.theme.appColorFor
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.delay

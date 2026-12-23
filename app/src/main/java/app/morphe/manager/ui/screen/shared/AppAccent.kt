@@ -27,6 +27,7 @@ import app.morphe.manager.patcher.patch.BundleAppMetadata
 import app.morphe.manager.ui.theme.ThemeTraitsDefaults
 import app.morphe.manager.ui.theme.compositeOpaqueOver
 import app.morphe.manager.ui.theme.contrastingContent
+import app.morphe.manager.ui.theme.downloadColor
 import app.morphe.manager.ui.theme.isDarkBackground
 import app.morphe.manager.ui.theme.isExtremeAccent
 import app.morphe.manager.ui.theme.raisedOn

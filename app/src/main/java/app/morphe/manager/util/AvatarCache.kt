@@ -8,7 +8,7 @@ package app.morphe.manager.util
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Build
-import androidx.compose.ui.graphics.Color
+import androidx.annotation.ColorInt
 import okhttp3.OkHttpClient
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -79,7 +79,7 @@ object AvatarCache {
         accents[url] ?: cache[url]?.let { bitmap -> Accent(bitmap.accentColor()).also { accents[url] = it } }
 
     /** An avatar's accent, [color] null for one with no color of its own, which the map cannot hold bare. */
-    class Accent(val color: Color?)
+    class Accent(@param:ColorInt val color: Int?)
 }
 
 private fun decodeAvatar(bytes: ByteArray): Bitmap? {

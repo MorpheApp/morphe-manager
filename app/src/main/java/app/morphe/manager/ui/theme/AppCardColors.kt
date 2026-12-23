@@ -9,6 +9,8 @@ import androidx.compose.ui.graphics.Color
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.AppCardColorMode
 import app.morphe.manager.patcher.patch.BundleAppMetadata
+import app.morphe.manager.patcher.patch.PatchInfo
+import app.morphe.manager.patcher.patch.appIconArgbOf
 
 enum class AppCardColorStop(val titleResId: Int) {
     START(R.string.settings_appearance_app_card_colors_start),
@@ -215,6 +217,17 @@ object AppCardColorDefaults {
         }
     }
 }
+
+/** Color of a bundle's `appIconColor`, see [appIconArgbOf]. */
+fun appIconColorOf(rgb: Int): Color = Color(appIconArgbOf(rgb))
+
+/** Color of [packageName] as the first of these patches to declare one gives it, if any does. */
+fun Sequence<PatchInfo>.appColorFor(packageName: String): Color? =
+    firstNotNullOfOrNull { it.appIconColorFor(packageName) }?.let(::appIconColorOf)
+
+/** Color of the download button of the app. Null means use fallback. */
+val BundleAppMetadata.downloadColor: Color?
+    get() = appIconColor?.let(::appIconColorOf)
 
 /** Card gradient of the app, from the color its source declares. Null where it declares none. */
 val BundleAppMetadata.gradientColors: List<Color>?

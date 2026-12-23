@@ -30,6 +30,8 @@ import app.morphe.manager.util.accentColor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+private val AvatarCache.Accent.uiColor: Color? get() = color?.let(::Color)
+
 /** [accentColor] of the app's own icon, which never changes while the app runs. */
 @Volatile
 private var launcherAccent: AvatarCache.Accent? = null
@@ -44,12 +46,12 @@ fun rememberAvatarAccent(url: String?, fallbackUrl: String? = null): Color? {
     // fallback's only stands in while the avatar it backs up is tried
     val known = remember(url) { url?.let(AvatarCache::accent) }
     var accent by remember(url, fallbackUrl) {
-        mutableStateOf((known ?: fallbackUrl?.let(AvatarCache::accent))?.color)
+        mutableStateOf((known ?: fallbackUrl?.let(AvatarCache::accent))?.uiColor)
     }
     LaunchedEffect(url, fallbackUrl) {
         if (known != null) return@LaunchedEffect
         val loadedUrl = AvatarCache.load(url, fallbackUrl) ?: return@LaunchedEffect
-        accent = withContext(Dispatchers.Default) { AvatarCache.accent(loadedUrl)?.color }
+        accent = withContext(Dispatchers.Default) { AvatarCache.accent(loadedUrl)?.uiColor }
     }
     return accent
 }
@@ -66,7 +68,7 @@ fun rememberSourceAccent(isDefault: Boolean, avatarUrl: String?, fallbackAvatarU
         if (isDefault) {
             (launcherAccent ?: AvatarCache.Accent(
                 ContextCompat.getDrawable(context, R.drawable.ic_launcher_foreground)?.toBitmap()?.accentColor()
-            ).also { launcherAccent = it }).color
+            ).also { launcherAccent = it }).uiColor
         } else null
     }
     val avatarAccent = rememberAvatarAccent(
