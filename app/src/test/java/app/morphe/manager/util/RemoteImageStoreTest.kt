@@ -47,13 +47,15 @@ class RemoteImageStoreTest {
 
     /** A store as a new run of the app has it, over the files the last one kept. */
     private fun newRun() = RemoteImageStore(
+        dir = dir,
+        client = client,
         retryAfterMillis = 1_000L,
         urlOf = { "https://example.com/$it" },
         decode = { bytes -> String(bytes).takeIf { it.startsWith("image:") } },
         encode = String::toByteArray,
         onLoaded = { key, picture -> if (picture != null) shown[key] = picture else shown.remove(key) },
         clock = { now }
-    ).also { it.init(dir, client) }
+    )
 
     private fun RemoteImageStore<String>.get(key: String = "a") = runBlocking { load(key) }
 

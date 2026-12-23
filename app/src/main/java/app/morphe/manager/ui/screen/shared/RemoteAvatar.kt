@@ -29,6 +29,7 @@ import app.morphe.manager.util.AvatarCache
 import app.morphe.manager.util.accentColor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.koin.compose.koinInject
 
 private val AvatarCache.Accent.uiColor: Color? get() = color?.let(::Color)
 
@@ -42,16 +43,17 @@ private var launcherAccent: AvatarCache.Accent? = null
  */
 @Composable
 fun rememberAvatarAccent(url: String?, fallbackUrl: String? = null): Color? {
+    val avatars: AvatarCache = koinInject()
     // An avatar already in the cache is read right away, so what shows it opens in its color. The
     // fallback's only stands in while the avatar it backs up is tried
-    val known = remember(url) { url?.let(AvatarCache::accent) }
+    val known = remember(url) { url?.let(avatars::accent) }
     var accent by remember(url, fallbackUrl) {
-        mutableStateOf((known ?: fallbackUrl?.let(AvatarCache::accent))?.uiColor)
+        mutableStateOf((known ?: fallbackUrl?.let(avatars::accent))?.uiColor)
     }
     LaunchedEffect(url, fallbackUrl) {
         if (known != null) return@LaunchedEffect
-        val loadedUrl = AvatarCache.load(url, fallbackUrl) ?: return@LaunchedEffect
-        accent = withContext(Dispatchers.Default) { AvatarCache.accent(loadedUrl)?.uiColor }
+        val loadedUrl = avatars.load(url, fallbackUrl) ?: return@LaunchedEffect
+        accent = withContext(Dispatchers.Default) { avatars.accent(loadedUrl)?.uiColor }
     }
     return accent
 }
@@ -84,12 +86,13 @@ fun rememberSourceAccent(isDefault: Boolean, avatarUrl: String?, fallbackAvatarU
  */
 @Composable
 fun rememberAvatarBitmap(url: String?, fallbackUrl: String? = null): Bitmap? {
-    val cached = remember(url) { url?.let { AvatarCache[it] } }
-    var bitmap by remember(url, fallbackUrl) { mutableStateOf(cached ?: fallbackUrl?.let { AvatarCache[it] }) }
+    val avatars: AvatarCache = koinInject()
+    val cached = remember(url) { url?.let { avatars[it] } }
+    var bitmap by remember(url, fallbackUrl) { mutableStateOf(cached ?: fallbackUrl?.let { avatars[it] }) }
     LaunchedEffect(url, fallbackUrl) {
         // A cached fallback only stands in while the avatar it backs up is tried
         if (cached == null) {
-            bitmap = AvatarCache.load(url, fallbackUrl)?.let { AvatarCache[it] } ?: bitmap
+            bitmap = avatars.load(url, fallbackUrl)?.let { avatars[it] } ?: bitmap
         }
     }
     return bitmap

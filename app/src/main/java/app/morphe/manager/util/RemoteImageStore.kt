@@ -36,12 +36,16 @@ private val MISSING_CODES = setOf(400, 404, 410)
  * A kept picture is given as it is and asked for again once a run. That goes through the HTTP cache
  * of the client, which decides whether the answer it keeps still holds.
  *
+ * @param dir Where the pictures are kept.
+ * @param client What fetches them.
  * @param retryAfterMillis How long a key whose address could not be reached is left alone. A list
  * scrolling the same rows back would otherwise ask again on every pass.
  * @param decode Reads a picture from its file, null for bytes that are not one.
  * @param onLoaded Hears of every picture loaded or changed, null for a key that turned out to have none.
  */
 internal class RemoteImageStore<T : Any>(
+    private val dir: File,
+    private val client: OkHttpClient,
     retryAfterMillis: Long,
     private val urlOf: (key: String) -> String = { it },
     private val fileNameOf: (key: String) -> String = { it },
@@ -50,12 +54,6 @@ internal class RemoteImageStore<T : Any>(
     private val onLoaded: (key: String, picture: T?) -> Unit = { _, _ -> },
     clock: () -> Long = SystemClock::elapsedRealtime
 ) {
-    @Volatile
-    private var dir: File? = null
-
-    @Volatile
-    private var client: OkHttpClient? = null
-
     // Outlives whoever asked, so a load a closed dialog started is still kept
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -70,10 +68,7 @@ internal class RemoteImageStore<T : Any>(
 
     private val failed = RecentFailures(retryAfterMillis, clock)
 
-    /** Keeps pictures in [dir] and fetches them with [client]. */
-    fun init(dir: File, client: OkHttpClient) {
-        this.dir = dir
-        this.client = client
+    init {
         scope.launch { dir.deleteFilesUnusedFor(UNUSED_MILLIS) }
     }
 
@@ -94,10 +89,10 @@ internal class RemoteImageStore<T : Any>(
     }
 
     private fun loadUncached(key: String): T? {
-        val file = dir?.resolve(fileNameOf(key))
-        val kept = file?.takeIf { it.isFile }?.readKept()
+        val file = dir.resolve(fileNameOf(key))
+        val kept = file.takeIf { it.isFile }?.readKept()
         val picture = kept?.let(decode)
-        if (file != null && (picture != null || kept?.isEmpty() == true)) {
+        if (picture != null || kept?.isEmpty() == true) {
             file.setLastModified(System.currentTimeMillis())
             if (picture == null) missing.add(key) else onLoaded(key, picture)
             // Last, as an answer from the HTTP cache can be quick enough to be overwritten by the kept one
@@ -109,11 +104,11 @@ internal class RemoteImageStore<T : Any>(
         return when (val answer = fetch(key)) {
             is Answer.Picture -> answer.picture.also {
                 onLoaded(key, it)
-                file?.keep(it)
+                file.keep(it)
             }
             Answer.Missing -> {
                 missing.add(key)
-                file?.keep(null)
+                file.keep(null)
                 null
             }
             Answer.Unreachable -> {
@@ -150,7 +145,6 @@ internal class RemoteImageStore<T : Any>(
     }
 
     private fun fetch(key: String): Answer<T> {
-        val client = checkNotNull(client) { "RemoteImageStore.init was not called" }
         val url = urlOf(key).toHttpUrlOrNull() ?: return Answer.Unreachable
         val request = Request.Builder().url(url).header(HttpHeaders.UserAgent, MORPHE_USER_AGENT).build()
         return try {

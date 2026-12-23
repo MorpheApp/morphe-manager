@@ -54,7 +54,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import me.zhanghai.android.appiconloader.coil.AppIconFetcher
 import me.zhanghai.android.appiconloader.coil.AppIconKeyer
-import okhttp3.OkHttpClient
 import org.koin.android.ext.android.inject
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
@@ -101,7 +100,8 @@ class ManagerApplication : Application() {
     private val installedAppRepository: InstalledAppRepository by inject()
     private val autoBackup: AutoBackup by inject()
     private val updateDelivery: UpdateNotificationDelivery by inject()
-    private val okHttpClient: OkHttpClient by inject()
+    private val avatars: AvatarCache by inject()
+    private val playStoreIcons: PlayStoreIcons by inject()
 
     /** Locales the app's own strings resolve in, null until [observeLanguage] first reads them. */
     private val stringLocales = MutableStateFlow<LocaleList?>(null)
@@ -128,10 +128,6 @@ class ManagerApplication : Application() {
             )
         }
 
-        // Set before anything can ask for an avatar, so the first one read already comes from disk
-        AvatarCache.init(fs.avatarCacheDir, okHttpClient)
-        PlayStoreIcons.init(fs.playStoreIconCacheDir, okHttpClient)
-
         // App icon loader (Coil)
         // Non-adaptive icons are drawn as they are rather than shrunk onto a white plate: icon
         // packs on One UI hand out finished bitmap icons, and the plate showed around each of them
@@ -143,7 +139,7 @@ class ManagerApplication : Application() {
                     add(AppIconFetcher.Factory(AppIconPixels, shrinkNonAdaptiveIcons, this@ManagerApplication))
                     // Apps with no icon on the device show theirs from the Play Store
                     add(PlayStoreIconKeyer())
-                    add(PlayStoreIconFetcher.Factory())
+                    add(PlayStoreIconFetcher.Factory(playStoreIcons))
                 }
                 .build()
         )
@@ -371,14 +367,14 @@ class ManagerApplication : Application() {
             patchBundleRepository.updateCheck()
         }
 
-        // Preload bundle avatar images into AvatarCache while the user hasn't opened the sheet yet.
+        // Preload bundle avatar images while the user hasn't opened the sheet yet.
         // Suspends until sources are ready, then loads them all in parallel, a fallback only for
         // a source whose own picture does not load
         scope.launch(Dispatchers.IO) {
             patchBundleRepository.awaitSnapshot().sources.forEach { bundle ->
                 launch {
                     val avatarUrls = bundle.avatarUrls
-                    AvatarCache.load(avatarUrls.primary, avatarUrls.fallback)
+                    avatars.load(avatarUrls.primary, avatarUrls.fallback)
                 }
             }
         }

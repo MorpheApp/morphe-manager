@@ -26,11 +26,12 @@ class PlayStoreIconUnavailableException(packageName: String) :
 
 /** Loads [PlayStoreIconData] through [PlayStoreIcons], whose disk cache stands in for Coil's own. */
 class PlayStoreIconFetcher(
+    private val icons: PlayStoreIcons,
     private val data: PlayStoreIconData,
     private val options: Options
 ) : Fetcher {
     override suspend fun fetch(): FetchResult {
-        val bytes = PlayStoreIcons.load(data.packageName)
+        val bytes = icons.load(data.packageName)
             ?: throw PlayStoreIconUnavailableException(data.packageName)
         return SourceResult(
             source = ImageSource(Buffer().write(bytes), options.context),
@@ -39,9 +40,9 @@ class PlayStoreIconFetcher(
         )
     }
 
-    class Factory : Fetcher.Factory<PlayStoreIconData> {
+    class Factory(private val icons: PlayStoreIcons) : Fetcher.Factory<PlayStoreIconData> {
         override fun create(data: PlayStoreIconData, options: Options, imageLoader: ImageLoader): Fetcher =
-            PlayStoreIconFetcher(data, options)
+            PlayStoreIconFetcher(icons, data, options)
     }
 }
 

@@ -38,8 +38,10 @@ import app.morphe.manager.service.ForegroundWork
 import app.morphe.manager.ui.screen.games.MiniGameState
 import app.morphe.manager.ui.screen.shared.ContentTranslation
 import app.morphe.manager.util.AppCoroutineScope
+import app.morphe.manager.util.AvatarCache
 import app.morphe.manager.util.ContentTranslator
 import app.morphe.manager.util.PM
+import app.morphe.manager.util.PlayStoreIcons
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
@@ -70,6 +72,8 @@ val managerModule = module {
     singleOf(::AppPatchUpdateChecker)
     singleOf(::BatchPlanResolver)
     singleOf(::BatchPatchCoordinator)
+    singleOf(::AvatarCache)
+    singleOf(::PlayStoreIcons)
     singleOf(::ContentTranslator)
     singleOf(::ContentTranslation)
     singleOf(::AppLinksManager)

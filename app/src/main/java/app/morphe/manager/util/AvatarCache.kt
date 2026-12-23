@@ -9,9 +9,9 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Build
 import androidx.annotation.ColorInt
+import app.morphe.manager.data.platform.Filesystem
 import okhttp3.OkHttpClient
 import java.io.ByteArrayOutputStream
-import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 
@@ -35,7 +35,7 @@ private val AVATAR_FORMAT = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) 
 private const val AVATAR_QUALITY = 90
 
 /** Avatars held for as long as the process lives, by address, over the [RemoteImageStore] that keeps them on disk. */
-object AvatarCache {
+class AvatarCache(fs: Filesystem, client: OkHttpClient) {
     private val cache = ConcurrentHashMap<String, Bitmap>()
 
     // Kept beside the bitmaps, so a list that brings the same avatars back on every scroll reads
@@ -43,6 +43,11 @@ object AvatarCache {
     private val accents = ConcurrentHashMap<String, Accent>()
 
     private val store = RemoteImageStore(
+        dir = fs.avatarCacheDir,
+        client = client.newBuilder()
+            .connectTimeout(AVATAR_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .readTimeout(AVATAR_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .build(),
         retryAfterMillis = 5 * 60_000L,
         fileNameOf = { url -> url.toByteArray().sha256Fingerprint() },
         decode = ::decodeAvatar,
@@ -54,15 +59,6 @@ object AvatarCache {
             // A picture replaced by a newer one has a color of its own
             accents.remove(url)
         }
-    )
-
-    /** Keeps avatars in [dir] across restarts and fetches them over the connections of [client]. */
-    fun init(dir: File, client: OkHttpClient) = store.init(
-        dir,
-        client.newBuilder()
-            .connectTimeout(AVATAR_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-            .readTimeout(AVATAR_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-            .build()
     )
 
     operator fun get(url: String): Bitmap? = cache[url]
