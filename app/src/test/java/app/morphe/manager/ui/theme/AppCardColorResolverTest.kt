@@ -3,11 +3,12 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.util
+package app.morphe.manager.ui.theme
 
 import android.app.Application
 import androidx.compose.ui.graphics.Color
-import app.morphe.manager.util.AppCardColorDefaults.BUNDLE_COLOR_TOKEN
+import app.morphe.manager.domain.manager.AppCardColorMode
+import app.morphe.manager.ui.theme.AppCardColorDefaults.BUNDLE_COLOR_TOKEN
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config

@@ -17,6 +17,7 @@ import app.morphe.manager.ui.screen.home.AppCardLine
 import app.morphe.manager.ui.screen.home.AppCardUpdateButton
 import app.morphe.manager.ui.screen.home.AppStateIcons
 import app.morphe.manager.ui.screen.shared.rememberAppMetadata
+import app.morphe.manager.ui.theme.gradientColors
 import app.morphe.manager.util.KnownApps
 
 /**

@@ -20,6 +20,8 @@ import app.morphe.manager.patcher.patch.ApkFormFactorResolver
 import app.morphe.manager.patcher.patch.BundleAppMetadata
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.ui.model.*
+import app.morphe.manager.ui.theme.AppCardColorDefaults
+import app.morphe.manager.ui.theme.gradientColors
 import app.morphe.manager.util.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*

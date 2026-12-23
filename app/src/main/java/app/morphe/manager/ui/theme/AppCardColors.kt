@@ -3,33 +3,16 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.util
+package app.morphe.manager.ui.theme
 
 import androidx.compose.ui.graphics.Color
 import app.morphe.manager.R
-import app.morphe.manager.ui.theme.MorpheBrandBlue
-import app.morphe.manager.ui.theme.MorpheBrandTeal
-import kotlinx.serialization.Serializable
-
-@Serializable
-enum class AppCardColorMode(val labelResId: Int, val descriptionResId: Int) {
-    DEFAULT(
-        R.string.settings_appearance_app_card_colors_default,
-        R.string.settings_appearance_app_card_colors_default_description
-    ),
-    ACCENT(
-        R.string.settings_appearance_app_card_colors_accent,
-        R.string.settings_appearance_app_card_colors_accent_description
-    ),
-    GRADIENT(
-        R.string.settings_appearance_app_card_colors_gradient,
-        R.string.settings_appearance_app_card_colors_gradient_description
-    ),
-    SOLID(
-        R.string.settings_appearance_app_card_colors_solid,
-        R.string.settings_appearance_app_card_colors_solid_description
-    )
-}
+import app.morphe.manager.domain.manager.AppCardColorMode
+import app.morphe.manager.patcher.patch.BundleAppMetadata
+import app.morphe.manager.util.darken
+import app.morphe.manager.util.lighten
+import app.morphe.manager.util.requiresLightContent
+import app.morphe.manager.util.toColorOrNull
 
 enum class AppCardColorStop(val titleResId: Int) {
     START(R.string.settings_appearance_app_card_colors_start),
@@ -236,3 +219,7 @@ object AppCardColorDefaults {
         }
     }
 }
+
+/** Card gradient of the app, from the color its source declares. Null where it declares none. */
+val BundleAppMetadata.gradientColors: List<Color>?
+    get() = downloadColor?.let(AppCardColorDefaults::brandGradient)

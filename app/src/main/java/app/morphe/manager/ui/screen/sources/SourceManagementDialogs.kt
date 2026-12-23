@@ -29,6 +29,8 @@ import app.morphe.manager.ui.model.AppChangelogRequest
 import app.morphe.manager.ui.model.BundleChangelogRequest
 import app.morphe.manager.ui.screen.home.*
 import app.morphe.manager.ui.screen.shared.*
+import app.morphe.manager.ui.theme.AppCardColorDefaults
+import app.morphe.manager.ui.theme.gradientColors
 import app.morphe.manager.ui.viewmodel.SourceAppsViewModel
 import app.morphe.manager.ui.viewmodel.SourcePatches
 import app.morphe.manager.util.*

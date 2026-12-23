@@ -23,7 +23,7 @@ object KnownApps {
      *   are both unavailable. The bundle always provides the authoritative name.
      * @param brandColor App brand color for the shimmer placeholder shown before any bundle loads.
      *   Should match the appIconColor value shipped in the bundle's Compatibility declaration.
-     *   Null means fall back to [AppCardColorDefaults.defaultGradientColors].
+     *   Null means the default card colors stand in.
      */
     data class Entry(
         val packageName: String,
@@ -43,19 +43,6 @@ object KnownApps {
 
     /** Returns the [Entry] for [packageName], or null if not a known app. */
     fun fromPackage(packageName: String): Entry? = byPackage[packageName]
-
-    /**
-     * Ordered list of shimmer placeholder gradient colors shown during cold-start loading.
-     * Uses each app's [Entry.brandColor] as the gradient start, and the actual bundle colors
-     * replace them once the bundle loads. Falls back to
-     * [AppCardColorDefaults.defaultGradientColors] if no brand color is declared.
-     */
-    val defaultShimmerGradients: List<List<Color>> by lazy {
-        all.map { entry ->
-            entry.brandColor?.let(AppCardColorDefaults::brandGradient)
-                ?: AppCardColorDefaults.defaultGradientColors
-        }
-    }
 
     /**
      * Returns a display name for [packageName]: its [Entry.fallbackName], else the raw package

@@ -6,7 +6,6 @@
 package app.morphe.manager.patcher.patch
 
 import androidx.compose.ui.graphics.Color
-import app.morphe.manager.util.AppCardColorDefaults
 import app.morphe.manager.util.KnownApps
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.FormFactor
@@ -44,11 +43,6 @@ data class BundleAppMetadata(
     val signatures: Set<String>?,
     val formFactors: Set<FormFactor> = emptySet(),
 ) {
-    /** Derived gradient color list for home screen buttons. Null means use fallback. */
-    val gradientColors: List<Color>? = appIconColor?.let { rgb ->
-        AppCardColorDefaults.brandGradient(appIconColorOf(rgb))
-    }
-
     /** Derived download button color. Null means use fallback. */
     val downloadColor: Color? = appIconColor?.let(::appIconColorOf)
 

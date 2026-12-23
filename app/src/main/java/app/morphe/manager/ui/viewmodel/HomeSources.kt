@@ -26,6 +26,7 @@ import app.morphe.manager.ui.model.SourceScope
 import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
 import androidx.compose.ui.graphics.Color
+import app.morphe.manager.ui.theme.gradientColors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Dispatchers

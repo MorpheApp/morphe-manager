@@ -45,6 +45,7 @@ import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.model.LeftOutApp
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.screen.sources.appMatchesQuery
+import app.morphe.manager.ui.theme.AppCardColorDefaults
 import app.morphe.manager.ui.viewmodel.HomeAppSourceGroup
 import app.morphe.manager.util.KnownApps
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -318,7 +319,12 @@ internal fun MainAppsSection(
     }
 
     // Placeholder gradients for cold-start shimmer
-    val placeholderGradients = remember { KnownApps.defaultShimmerGradients }
+    // Shown while the sources load, each card in the color its app is known by
+    val placeholderGradients = remember {
+        KnownApps.all.map { app ->
+            app.brandColor?.let(AppCardColorDefaults::brandGradient) ?: AppCardColorDefaults.defaultGradientColors
+        }
+    }
 
     // Resolved outside the LazyColumn DSL scope since @Composable calls aren't allowed there
     val messages = koinInject<UserMessages>()

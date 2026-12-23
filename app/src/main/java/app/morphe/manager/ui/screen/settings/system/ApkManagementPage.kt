@@ -34,6 +34,7 @@ import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.domain.apk.exportFileName
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.ui.screen.shared.*
+import app.morphe.manager.ui.theme.AppCardColorDefaults
 import app.morphe.manager.ui.viewmodel.InstallViewModel
 import app.morphe.manager.ui.viewmodel.OriginalApksViewModel
 import app.morphe.manager.ui.viewmodel.PatchedApksViewModel

@@ -28,7 +28,6 @@ import app.morphe.manager.ui.theme.coerceToUiScale
 import app.morphe.manager.ui.viewmodel.BundleSnapshot
 import app.morphe.manager.ui.viewmodel.RandomInterval
 import app.morphe.manager.util.ApkDownloadHelperContract
-import app.morphe.manager.util.AppCardColorMode
 import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.worker.ScheduleInterval
 import kotlinx.coroutines.flow.first

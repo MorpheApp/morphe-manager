@@ -13,11 +13,11 @@ import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.morphe.manager.ui.theme.AppCardColorResolver
 import app.morphe.manager.ui.theme.LocalAppCardColorResolver
 import app.morphe.manager.ui.theme.LocalThemeTraits
 import app.morphe.manager.ui.theme.ThemeTraitsDefaults
 import app.morphe.manager.ui.theme.headerTitle
-import app.morphe.manager.util.AppCardColorResolver
 import app.morphe.manager.util.blend
 import app.morphe.manager.util.requiresLightContent
 

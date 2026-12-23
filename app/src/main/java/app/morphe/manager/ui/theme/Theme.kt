@@ -26,10 +26,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.WindowCompat
 import app.morphe.manager.R
-import app.morphe.manager.util.AppCardColorDefaults
-import app.morphe.manager.util.AppCardColorMode
-import app.morphe.manager.util.AppCardColorResolver
-import app.morphe.manager.util.AppCardColorValues
+import app.morphe.manager.domain.manager.AppCardColorMode
 import app.morphe.manager.util.contrastingContent
 import app.morphe.manager.util.isDarkBackground
 import app.morphe.manager.util.toColorOrNull
