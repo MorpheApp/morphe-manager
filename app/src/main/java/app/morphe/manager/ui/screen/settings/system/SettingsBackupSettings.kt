@@ -90,7 +90,8 @@ private fun lastBackupSummary(lastBackupAt: Long): String =
 
 /**
  * Export and import as rows of a settings group, each behind a dialog that picks the sections it
- * moves. One choice serves both, see [ImportExportViewModel.settingsSections].
+ * moves. One choice serves both, see [ImportExportViewModel.settingsSections]. A dialog closes once
+ * its transfer is done, and stays for another try after one that was canceled or failed.
  */
 @Composable
 private fun TransferItems(importExportViewModel: ImportExportViewModel) {
@@ -109,11 +110,13 @@ private fun TransferItems(importExportViewModel: ImportExportViewModel) {
             if (SettingsSection.SOURCES in sections || SettingsSection.PATCH_SELECTIONS in sections) {
                 pendingImportUri = uri
             } else {
-                importExportViewModel.importManagerSettings(uri)
+                importExportViewModel.importManagerSettings(uri) { showImportDialog = false }
             }
         }
     )
-    val exportSaver = rememberDocumentSaver(JSON_MIMETYPE, importExportViewModel::exportManagerSettings)
+    val exportSaver = rememberDocumentSaver(JSON_MIMETYPE) { uri ->
+        importExportViewModel.exportManagerSettings(uri) { showExportDialog = false }
+    }
 
     DialogHost(visible = showExportDialog) {
         SettingsTransferDialog(
@@ -139,7 +142,7 @@ private fun TransferItems(importExportViewModel: ImportExportViewModel) {
             descriptionRes = R.string.settings_system_import_manager_settings_mode_description,
             onDismiss = { pendingImportUri = null },
             onSelect = { mode ->
-                importExportViewModel.importManagerSettings(uri, mode)
+                importExportViewModel.importManagerSettings(uri, mode) { showImportDialog = false }
                 pendingImportUri = null
             }
         )

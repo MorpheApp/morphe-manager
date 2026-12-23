@@ -171,6 +171,7 @@ class ImportExportViewModel(
     fun importManagerSettings(
         source: Uri,
         mode: PatchBundleRepository.ImportMode = PatchBundleRepository.ImportMode.Merge,
+        onImported: () -> Unit
     ) = viewModelScope.launch {
         messages.reportingFailure(
             R.string.settings_system_import_manager_settings_fail,
@@ -204,10 +205,11 @@ class ImportExportViewModel(
             } else 0
 
             showImported(R.string.settings_system_import_manager_settings_success, skipped)
+            onImported()
         }
     }
 
-    fun exportManagerSettings(target: Uri) = viewModelScope.launch {
+    fun exportManagerSettings(target: Uri, onExported: () -> Unit) = viewModelScope.launch {
         messages.reportingFailure(
             R.string.settings_system_export_manager_settings_fail,
             "Failed to export manager settings"
@@ -220,6 +222,7 @@ class ImportExportViewModel(
             }
 
             messages.show(R.string.settings_system_export_manager_settings_success)
+            onExported()
         }
     }
 
