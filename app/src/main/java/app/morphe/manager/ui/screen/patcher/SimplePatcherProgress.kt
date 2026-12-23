@@ -20,8 +20,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.morphe.manager.R
-import app.morphe.manager.ui.model.PatchProgressSource
-import app.morphe.manager.ui.model.State
+import app.morphe.manager.patcher.progress.PatchProgressSource
+import app.morphe.manager.patcher.progress.State
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.HomeAndPatcherMessages
 import app.morphe.manager.util.isSlowPatchingDevice

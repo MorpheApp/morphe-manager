@@ -46,11 +46,11 @@ import app.morphe.manager.patcher.runtime.PatcherProcesses
 import app.morphe.manager.patcher.runtime.Runtime
 import app.morphe.manager.patcher.runtime.PatcherVm
 import app.morphe.manager.service.ForegroundWork
-import app.morphe.manager.ui.model.State
 import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
 import app.morphe.manager.domain.selection.PatchSelectionUtils.restrictTo
 import app.morphe.manager.notification.CompletionSound
+import app.morphe.manager.patcher.progress.State
 import app.morphe.patcher.PatcherTask
 import app.morphe.patcher.apk.SplitArchive
 import app.morphe.patcher.currentPatcherVersion

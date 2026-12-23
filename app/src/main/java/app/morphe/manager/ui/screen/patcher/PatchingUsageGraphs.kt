@@ -45,9 +45,9 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.morphe.manager.R
+import app.morphe.manager.patcher.progress.IoSample
+import app.morphe.manager.patcher.progress.PatchProgressSource
 import app.morphe.manager.patcher.runtime.heapLimitMebibytes
-import app.morphe.manager.ui.model.IoSample
-import app.morphe.manager.ui.model.PatchProgressSource
 import app.morphe.manager.ui.screen.shared.Animations
 import app.morphe.manager.ui.screen.shared.CardBorder
 import app.morphe.manager.ui.screen.shared.Defaults

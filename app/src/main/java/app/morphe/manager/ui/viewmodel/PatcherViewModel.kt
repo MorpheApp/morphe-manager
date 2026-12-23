@@ -72,6 +72,12 @@ import app.morphe.manager.domain.selection.configurationKey
 import app.morphe.manager.domain.selection.declaresPackageName
 import app.morphe.manager.domain.selection.patchDeclaresPackageName
 import app.morphe.manager.domain.selection.producesClone
+import app.morphe.manager.patcher.progress.PatchRunProgress
+import app.morphe.manager.patcher.progress.PatchRunReport
+import app.morphe.manager.patcher.progress.State
+import app.morphe.manager.patcher.progress.Step
+import app.morphe.manager.patcher.progress.StepProgressProvider
+import app.morphe.manager.patcher.progress.toLogText
 import app.morphe.patcher.apk.ApkManifest
 import app.morphe.patcher.apk.SplitArchive
 import app.morphe.patcher.patch.ApkArchitecture

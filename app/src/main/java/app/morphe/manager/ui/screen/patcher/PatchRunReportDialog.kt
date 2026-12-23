@@ -16,8 +16,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
-import app.morphe.manager.ui.model.PatchRunReport
-import app.morphe.manager.ui.model.toLogText
+import app.morphe.manager.patcher.progress.LogItemAccumulator
+import app.morphe.manager.patcher.progress.PatchRunReport
+import app.morphe.manager.patcher.progress.toLogText
 import app.morphe.manager.ui.screen.shared.*
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*

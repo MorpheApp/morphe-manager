@@ -3,7 +3,7 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.ui.screen.patcher
+package app.morphe.manager.patcher.progress
 
 import app.morphe.manager.patcher.logger.LogLevel
 import app.morphe.manager.patcher.patch.PatchSourceRef
@@ -181,4 +181,3 @@ class LogItemAccumulatorTest {
         assertEquals("Line 1", assertIs<LogItem.Entry>(externalList[0]).message)
     }
 }
-

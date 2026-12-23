@@ -9,7 +9,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.runtime.*
-import app.morphe.manager.ui.model.PatchRunProgress
+import app.morphe.manager.patcher.progress.PatchRunProgress
 import app.morphe.manager.ui.screen.shared.rememberAccessibilityEnabled
 import app.morphe.manager.util.isSlowPatchingDevice
 import kotlinx.coroutines.delay

@@ -8,7 +8,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
 
-package app.morphe.manager.ui.model
+package app.morphe.manager.patcher.progress
 
 import android.os.Parcelable
 import androidx.annotation.StringRes

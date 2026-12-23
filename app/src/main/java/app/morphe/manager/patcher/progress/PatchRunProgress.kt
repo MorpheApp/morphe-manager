@@ -3,7 +3,7 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.ui.model
+package app.morphe.manager.patcher.progress
 
 import android.content.Context
 import android.util.Log
@@ -19,8 +19,6 @@ import app.morphe.manager.patcher.runtime.ResourceMonitor.LOG_USAGE_FIELD_CPU
 import app.morphe.manager.patcher.runtime.ResourceMonitor.LOG_USAGE_FIELD_IO_READ
 import app.morphe.manager.patcher.runtime.ResourceMonitor.LOG_USAGE_FIELD_IO_WRITE
 import app.morphe.manager.patcher.runtime.ResourceMonitor.LOG_USAGE_PREFIX_CURRENT
-import app.morphe.manager.ui.screen.patcher.LogItem
-import app.morphe.manager.ui.screen.patcher.LogItemAccumulator
 import app.morphe.manager.util.PATCHER_LOG_TAG
 import app.morphe.manager.util.isSlowPatchingDevice
 import app.morphe.patcher.PatcherTask
@@ -34,7 +32,6 @@ import java.io.File
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.time.Duration.Companion.milliseconds
-
 
 /** One storage throughput sample of the patcher run, in kilobytes per second. */
 data class IoSample(val readKbPerSec: Int, val writeKbPerSec: Int) {
