@@ -69,9 +69,9 @@ class PatchBundleUpdater(
     private val jobMutex = Mutex()
     private var job: Job? = null
     private var activeRequest: BundleUpdateRequest? = null
+    private val pendingRequests = mutableListOf<BundleUpdateRequest>()
 
     private val stateMutex = Mutex()
-    private val pendingRequests = mutableListOf<BundleUpdateRequest>()
 
     @Volatile
     private var canceledUids: Set<Int> = emptySet()
@@ -92,11 +92,7 @@ class PatchBundleUpdater(
         }
         if (remaining == 0) {
             _progress.value = null
-            jobMutex.withLock {
-                job?.cancel()
-                job = null
-                activeRequest = null
-            }
+            jobMutex.withLock { job?.cancel() }
             return
         }
         _progress.update { it?.copy(total = remaining, completed = it.completed.coerceAtMost(remaining)) }
@@ -115,7 +111,6 @@ class PatchBundleUpdater(
 
     /** Starts [request], or has it follow the running update unless that one covers it. */
     suspend fun start(request: BundleUpdateRequest) {
-        var queued = false
         jobMutex.withLock {
             if (job?.isActive == true) {
                 // Opening the manager checks for updates from the application scope, and again
@@ -126,12 +121,11 @@ class PatchBundleUpdater(
                     Log.d(LOG_TAG, "Skipping update request already covered by the running one")
                     return
                 }
-                queued = true
+                pendingRequests += request
             } else {
                 launch(request)
             }
         }
-        if (queued) stateMutex.withLock { pendingRequests += request }
     }
 
     /**
@@ -144,11 +138,18 @@ class PatchBundleUpdater(
             try {
                 perform(request)
             } finally {
-                jobMutex.withLock {
-                    job = null
-                    activeRequest = null
+                val finished = coroutineContext.job
+                // Held in one step, so a request made as this one ends is either taken up here or
+                // starts on its own. A canceled job may be followed by another one already
+                withContext(NonCancellable) {
+                    jobMutex.withLock {
+                        if (job === finished) {
+                            job = null
+                            activeRequest = null
+                            takePending()?.let(::launch)
+                        }
+                    }
                 }
-                takePending()?.let { start(it) }
             }
         }.also { job = it }
     }
@@ -332,11 +333,10 @@ class PatchBundleUpdater(
 
     private class BundleUpdateCanceled : Exception()
 
-    /** The requests that came in during an update as one, or null when none did. */
-    private suspend fun takePending(): BundleUpdateRequest? = stateMutex.withLock {
+    /** The requests that came in during an update as one, or null when none did. Call it with [jobMutex] held. */
+    private fun takePending(): BundleUpdateRequest? =
         pendingRequests.takeIf { it.isNotEmpty() }?.let(BundleUpdateRequest::merged)
             .also { pendingRequests.clear() }
-    }
 
     private fun RemotePatchBundle.isIn(target: BundleUpdateTarget): Boolean =
         uid in target.uids ||
