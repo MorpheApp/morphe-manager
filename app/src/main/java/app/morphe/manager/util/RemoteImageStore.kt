@@ -99,8 +99,9 @@ internal class RemoteImageStore<T : Any>(
         val picture = kept?.let(decode)
         if (file != null && (picture != null || kept?.isEmpty() == true)) {
             file.setLastModified(System.currentTimeMillis())
-            refresh(key, file)
             if (picture == null) missing.add(key) else onLoaded(key, picture)
+            // Last, as an answer from the HTTP cache can be quick enough to be overwritten by the kept one
+            refresh(key, file)
             return picture
         }
 
