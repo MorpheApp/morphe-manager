@@ -16,7 +16,6 @@ import app.morphe.manager.domain.backup.SettingsExporter.Companion.settingsJson
 import app.morphe.manager.domain.manager.KeystoreManager
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.manager.SettingsSection
-import app.morphe.manager.ui.viewmodel.ManagerSettingsExportFile
 import app.morphe.manager.util.FilenameUtils
 import app.morphe.manager.util.JSON_MIMETYPE
 import app.morphe.manager.util.KEYSTORE_MIMETYPE

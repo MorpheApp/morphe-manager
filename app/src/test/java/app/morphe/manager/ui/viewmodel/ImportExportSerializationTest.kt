@@ -5,6 +5,8 @@
 
 package app.morphe.manager.ui.viewmodel
 
+import app.morphe.manager.domain.backup.BundleSnapshot
+import app.morphe.manager.domain.backup.PatchBundleDataExportFile
 import app.morphe.manager.domain.backup.SettingsExporter
 import kotlin.test.*
 
