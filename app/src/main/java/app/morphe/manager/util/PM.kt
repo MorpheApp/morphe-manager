@@ -517,6 +517,16 @@ internal fun cleanPackageLabel(raw: String, packageName: String): String {
 }
 
 /**
+ * The label worth showing for this package, cleaned as [cleanPackageLabel] does, or its
+ * non-localized label when the launcher one is no more than the package name.
+ */
+internal fun PackageInfo.readableLabel(packageManager: PackageManager): String? =
+    applicationInfo?.loadLabel(packageManager)?.toString()
+        ?.let { cleanPackageLabel(it, packageName) }
+        ?.takeIf { it.isNotBlank() && it != packageName }
+        ?: applicationInfo?.nonLocalizedLabel?.toString()?.takeIf { it.isNotBlank() }
+
+/**
  * Whether a parsed archive is the artifact a saved-APK record describes.
  *
  * The version is compared rather than inferred from the file name: the patcher persists the

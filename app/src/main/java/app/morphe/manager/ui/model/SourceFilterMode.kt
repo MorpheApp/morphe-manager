@@ -3,7 +3,7 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.ui.screen.sources
+package app.morphe.manager.ui.model
 
 import androidx.annotation.StringRes
 import app.morphe.manager.R

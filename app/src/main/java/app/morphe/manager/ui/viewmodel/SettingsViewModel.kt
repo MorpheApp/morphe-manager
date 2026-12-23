@@ -38,9 +38,9 @@ import app.morphe.manager.network.api.AccessTokens
 import app.morphe.manager.network.api.TokenHost
 import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.patcher.patch.PatchInfo
-import app.morphe.manager.ui.screen.settings.system.CopyTarget
-import app.morphe.manager.ui.screen.shared.PatchEntry
-import app.morphe.manager.ui.screen.shared.patchEntries
+import app.morphe.manager.ui.model.CopyTarget
+import app.morphe.manager.ui.model.PatchEntry
+import app.morphe.manager.ui.model.patchEntries
 import app.morphe.manager.util.ApkDownloadHelperContract
 import app.morphe.manager.util.PM
 import app.morphe.manager.worker.ScheduleInterval

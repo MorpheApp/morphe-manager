@@ -14,17 +14,28 @@ import kotlin.test.assertTrue
 class LayerDependencyTest {
     private val root = File("src/main/java/app/morphe/manager")
 
-    private val layersBelowUi =
-        listOf("data", "domain", "network", "notification", "patcher", "service", "util", "worker")
-
-    private val uiPackages = listOf("app.morphe.manager.ui.", "androidx.compose.", "androidx.lifecycle.compose.", "coil.")
-
     // Hints for the Compose compiler on models the UI shows, which bring no UI along
-    private val allowed = setOf("androidx.compose.runtime.Immutable", "androidx.compose.runtime.Stable")
+    private val composeHints = setOf("androidx.compose.runtime.Immutable", "androidx.compose.runtime.Stable")
 
     @Test
-    fun `layers below the ui do not depend on it`() {
-        val sources = layersBelowUi.flatMap { layer ->
+    fun `layers below the ui do not depend on it`() = assertNoImports(
+        layers = listOf("data", "domain", "network", "notification", "patcher", "service", "util", "worker"),
+        forbidden = listOf("$APP.ui.", "androidx.compose.", "androidx.lifecycle.compose.", "coil."),
+        allowed = composeHints
+    )
+
+    @Test
+    fun `view models and their models do not depend on screens`() = assertNoImports(
+        layers = listOf("ui/model", "ui/viewmodel"),
+        forbidden = listOf("$APP.ui.screen.")
+    )
+
+    private fun assertNoImports(
+        layers: List<String>,
+        forbidden: List<String>,
+        allowed: Set<String> = emptySet()
+    ) {
+        val sources = layers.flatMap { layer ->
             root.resolve(layer).walk().filter { it.extension == "kt" }.toList().also {
                 assertTrue(it.isNotEmpty(), "No sources in $layer")
             }
@@ -33,9 +44,13 @@ class LayerDependencyTest {
             file.readLines()
                 .filter { it.startsWith("import ") }
                 .map { it.removePrefix("import ").substringBefore(" as ").trim() }
-                .filter { name -> name !in allowed && uiPackages.any(name::startsWith) }
+                .filter { name -> name !in allowed && forbidden.any(name::startsWith) }
                 .map { "${file.relativeTo(root).invariantSeparatorsPath}: $it" }
         }
         assertEquals(emptyList(), offending)
+    }
+
+    private companion object {
+        const val APP = "app.morphe.manager"
     }
 }

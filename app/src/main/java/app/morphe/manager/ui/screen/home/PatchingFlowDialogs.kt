@@ -45,6 +45,7 @@ import app.morphe.manager.domain.apk.InstalledApkInfo
 import app.morphe.manager.domain.apk.SavedApkInfo
 import app.morphe.manager.domain.bundles.*
 import app.morphe.manager.ui.model.DownloadedApkLookup
+import app.morphe.manager.ui.model.buildText
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.theme.AppCardColorDefaults
 import app.morphe.manager.ui.theme.gradientColors

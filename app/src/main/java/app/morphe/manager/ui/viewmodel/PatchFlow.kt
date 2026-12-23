@@ -45,7 +45,6 @@ import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchNamesByU
 import app.morphe.manager.patcher.runtime.PatcherProcesses
 import app.morphe.manager.ui.model.*
 import app.morphe.manager.ui.model.navigation.Patcher
-import app.morphe.manager.ui.screen.home.buildText
 import app.morphe.manager.util.*
 import app.morphe.patcher.apk.SplitArchive
 import app.morphe.patcher.patch.AppTarget

@@ -56,6 +56,7 @@ import app.morphe.manager.domain.links.AppLinksStatus
 import app.morphe.manager.domain.selection.appliedPatches
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.AppChangelogRequest
+import app.morphe.manager.ui.model.AppliedPatchBundleUi
 import app.morphe.manager.ui.model.installOffers
 import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
 import app.morphe.manager.ui.screen.shared.*
@@ -73,40 +74,6 @@ import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
-
-/** One source an installed app was patched from, with what it applied. */
-data class AppliedPatchBundleUi(
-    val uid: Int,
-    val title: String,
-    val version: String?,
-    /** The applied patches with their options, those the source no longer has dimmed. */
-    val entries: List<PatchEntry>
-)
-
-/** How a bundle that patched an app is named and versioned in its information dialog. */
-data class AppliedBundleAttribution(
-    val title: String,
-    val version: String?
-)
-
-/**
- * Describes the bundle from the live source first, then from what patching recorded.
- * An internal uid is never part of the answer, so a deleted source reads as one.
- */
-fun resolveAppliedBundleAttribution(
-    sourceTitle: String?,
-    bundleName: String?,
-    bundleVersion: String?,
-    recorded: SelectionPayload.BundleSelection?,
-    fallbackTitle: String
-): AppliedBundleAttribution = AppliedBundleAttribution(
-    title = sourceTitle?.takeUnless { it.isBlank() }
-        ?: bundleName?.takeUnless { it.isBlank() }
-        ?: recorded?.bundleName?.takeUnless { it.isBlank() }
-        ?: fallbackTitle,
-    version = recorded?.bundleVersion?.takeUnless { it.isBlank() }
-        ?: bundleVersion?.takeUnless { it.isBlank() }
-)
 
 /**
  * Dialog for installed app info and actions.

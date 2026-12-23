@@ -23,11 +23,11 @@ import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.patcher.patch.ApkFormFactorResolver
 import app.morphe.manager.patcher.split.SplitApkInspector
 import app.morphe.manager.patcher.split.SplitApkPreparer
-import app.morphe.manager.ui.screen.shared.readableLabel
 import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.util.PM
 import app.morphe.manager.util.copyApkInto
 import app.morphe.manager.util.isSystemApp
+import app.morphe.manager.util.readableLabel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File

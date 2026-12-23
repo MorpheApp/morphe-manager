@@ -41,12 +41,11 @@ import app.morphe.manager.domain.selection.appliedPatches
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.patcher.patch.ApkFormFactorResolver
 import app.morphe.manager.patcher.util.NativeLibs
+import app.morphe.manager.ui.model.AppliedPatchBundleUi
 import app.morphe.manager.ui.model.displayedPackageInfo
+import app.morphe.manager.ui.model.patchEntries
+import app.morphe.manager.ui.model.resolveAppliedBundleAttribution
 import app.morphe.manager.ui.model.trackedInstallPresentation
-import app.morphe.manager.ui.screen.home.AppliedPatchBundleUi
-import app.morphe.manager.ui.screen.home.resolveAppliedBundleAttribution
-import app.morphe.manager.ui.screen.shared.readableLabel
-import app.morphe.manager.ui.screen.shared.patchEntries
 import app.morphe.manager.util.*
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.FormFactor

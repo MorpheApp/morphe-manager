@@ -8,37 +8,9 @@ package app.morphe.manager.ui.screen.shared
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-
-/**
- * A patch of a [PatchEntryList] with its options. [dimmed] marks one not in effect: no longer
- * described by its source, or with only its options kept.
- */
-@Immutable
-data class PatchEntry(
-    val name: String,
-    val options: Map<String, Any?> = emptyMap(),
-    val dimmed: Boolean = false
-)
-
-/**
- * Entries for stored [keys] with their [options]. Keys are suffixed on duplicate patch names, so each
- * is shown under [displayName] where the source still knows it.
- */
-fun patchEntries(
-    keys: List<String>,
-    options: Map<String, Map<String, Any?>>,
-    displayName: (String) -> String? = { null },
-    dimmed: (String) -> Boolean = { false }
-): List<PatchEntry> = keys.map { key ->
-    PatchEntry(
-        name = displayName(key) ?: key,
-        options = options[key].orEmpty(),
-        dimmed = dimmed(key)
-    )
-}
+import app.morphe.manager.ui.model.PatchEntry
 
 /**
  * [entries] in a [LabeledSection], parted by dividers. A patch's options hang under its name in a
