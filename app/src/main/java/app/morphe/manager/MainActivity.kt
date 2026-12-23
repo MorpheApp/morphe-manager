@@ -69,12 +69,13 @@ import app.morphe.manager.ui.screen.settings.system.LicensesPage
 import app.morphe.manager.ui.screen.settings.system.PatchSelectionsPage
 import app.morphe.manager.ui.screen.shared.AnimatedBackground
 import app.morphe.manager.ui.screen.shared.Animations
-import app.morphe.manager.ui.screen.shared.LocalBackdropHaze
 import app.morphe.manager.ui.screen.shared.DialogHost
+import app.morphe.manager.ui.screen.shared.LocalBackdropHaze
 import app.morphe.manager.ui.screen.shared.MainPage
 import app.morphe.manager.ui.screen.shared.MessageHost
 import app.morphe.manager.ui.screen.shared.ModalLayer
 import app.morphe.manager.ui.screen.shared.RandomBackground
+import app.morphe.manager.ui.screen.shared.getAsState
 import app.morphe.manager.ui.screen.shared.rememberRandomBackground
 import app.morphe.manager.ui.screen.shared.sharedAxisZEnter
 import app.morphe.manager.ui.screen.shared.sharedAxisZExit
@@ -91,10 +92,10 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.compose.koinViewModel
+import org.koin.androidx.viewmodel.ext.android.getViewModel as getActivityViewModel
 import org.koin.compose.koinInject
 import org.koin.core.context.GlobalContext
 import org.koin.core.parameter.parametersOf
-import org.koin.androidx.viewmodel.ext.android.getViewModel as getActivityViewModel
 
 class MainActivity : ComponentActivity() {
 

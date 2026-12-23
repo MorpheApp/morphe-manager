@@ -12,13 +12,10 @@ package app.morphe.manager.domain.manager.base
 
 import android.content.Context
 import android.util.Log
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.domain.manager.base.BasePreferencesManager.Companion.editor
 import app.morphe.manager.util.LOG_TAG
 import kotlinx.coroutines.flow.catch
@@ -129,11 +126,6 @@ abstract class Preference<T>(
 
     suspend fun get() = flow.first()
     fun getBlocking() = runBlocking { get() }
-
-    @Composable
-    fun getAsState() = flow.collectAsStateWithLifecycle(initialValue = remember {
-        getBlocking()
-    })
 
     suspend fun update(value: T) = dataStore.editor {
         this@Preference.value = value
