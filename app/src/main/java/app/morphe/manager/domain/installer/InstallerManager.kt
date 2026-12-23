@@ -61,6 +61,7 @@ class InstallerManager(
     private val packageManager: PackageManager = app.packageManager
     private val dummyUri: Uri = InstallerFileProvider.buildUri(app, "dummy.apk")
     private val defaultInstallerComponent: ComponentName? by lazy { resolveDefaultInstallerComponent() }
+    private val entryOrder = compareBy<Entry>({ it.label.lowercase() }, { it.activityLabel?.lowercase() })
     private val defaultInstallerPackage: String? get() = defaultInstallerComponent?.packageName
     private val hiddenInstallerPackages: Set<String>
         get() = prefs.installerHiddenComponents.getBlocking()
@@ -85,23 +86,22 @@ class InstallerManager(
 
         entries += queryInstallerActivities()
             .asSequence()
-            .filter(::isInstallerCandidate)
-            .distinctBy { it.activityInfo.packageName }
+            // Every activity, as in the system's own chooser: an app can open an APK in several, and
+            // nothing tells which of them installs it
             .map { ComponentName(it.activityInfo.packageName, it.activityInfo.name) }
+            .distinct()
             .filterNot { component ->
-                isDefaultComponent(component) ||
-                        component.packageName in hiddenPackages ||
-                        isExcludedDuplicate(component)
+                isDefaultComponent(component) || component.packageName in hiddenPackages
             }
             .map { entryFor(Token.Component(it)) }
-            .sortedBy { it.label.lowercase() }
+            .sortedWith(entryOrder)
 
         entries += readCustomInstallerTokens()
             .filterNot { token ->
                 token.componentName.packageName in hiddenPackages || entries.any { it.token == token }
             }
             .map { entryFor(it) }
-            .sortedBy { it.label.lowercase() }
+            .sortedWith(entryOrder)
 
         if (entries.none { it.token == selected }) entries += entryFor(selected)
 
@@ -362,18 +362,21 @@ class InstallerManager(
                     intent = intent,
                     uri = uri,
                     expectedPackage = expectedPackage,
-                    installerLabel = resolveLabel(token.componentName),
+                    installerLabel = resolveLabels(token.componentName).first,
                     token = token
                 )
             }
         }
     }
 
-    private fun resolveLabel(componentName: ComponentName): String =
+    /** The app's name with the activity's own, which is null where it only repeats the app's. */
+    private fun resolveLabels(componentName: ComponentName): Pair<String, String?> =
         runCatching {
             val activityInfo: ActivityInfo = packageManager.getActivityInfo(componentName, 0)
-            activityInfo.loadLabel(packageManager).toString()
-        }.getOrDefault(componentName.packageName)
+            val appLabel = activityInfo.applicationInfo.loadLabel(packageManager).toString()
+            val activityLabel = activityInfo.loadLabel(packageManager).toString()
+            appLabel to activityLabel.takeIf { it != appLabel }
+        }.getOrDefault(componentName.packageName to null)
 
     /**
      * How [token] is offered. Availability is only what can be told without asking for root, since
@@ -392,13 +395,17 @@ class InstallerManager(
             Token.Shizuku -> R.string.home_app_info_install_type_shizuku to R.string.installer_shizuku_description
             Token.ShizukuPlayStore ->
                 R.string.home_app_info_install_type_shizuku_play_store to R.string.installer_shizuku_play_store_description
-            is Token.Component -> return Entry(
-                token = token,
-                label = resolveLabel(token.componentName),
-                description = token.componentName.packageName,
-                availability = availabilityFor(token, checkRoot = false),
-                iconPackageName = token.componentName.packageName
-            )
+            is Token.Component -> {
+                val (appLabel, activityLabel) = resolveLabels(token.componentName)
+                return Entry(
+                    token = token,
+                    label = appLabel,
+                    activityLabel = activityLabel,
+                    description = token.componentName.packageName,
+                    availability = availabilityFor(token, checkRoot = false),
+                    iconPackageName = token.componentName.packageName
+                )
+            }
         }
         return Entry(
             token = token,
@@ -479,7 +486,8 @@ class InstallerManager(
         return intent.resolveActivity(packageManager) != null
     }
 
-    private fun queryInstallerActivities() =
+    /** The activities opening an APK, of apps that may install one. Each app is asked about only once. */
+    private fun queryInstallerActivities(): List<ResolveInfo> =
         packageManager.queryIntentActivities(
             Intent(Intent.ACTION_VIEW).apply {
                 setDataAndType(dummyUri, APK_MIMETYPE)
@@ -487,10 +495,13 @@ class InstallerManager(
             },
             PackageManager.MATCH_DEFAULT_ONLY
         )
+            .filter { it.activityInfo.exported }
+            .groupBy { it.activityInfo.packageName }
+            .filterKeys(::mayInstallPackages)
+            .values.flatten()
 
     private fun resolveDefaultInstallerComponent(): ComponentName? {
         val candidates = queryInstallerActivities()
-            .filter(::isInstallerCandidate)
             .filter { it.activityInfo.applicationInfo.isSystemApp }
 
         if (candidates.isEmpty()) return null
@@ -514,17 +525,9 @@ class InstallerManager(
     private fun isDefaultComponent(componentName: ComponentName): Boolean =
         defaultInstallerPackage == componentName.packageName
 
-    private fun isExcludedDuplicate(component: ComponentName): Boolean =
-        component.packageName == AOSP_INSTALLER_PACKAGE &&
-                resolveLabel(component).equals(AOSP_INSTALLER_LABEL, ignoreCase = true)
-
-    private fun isInstallerCandidate(info: ResolveInfo): Boolean {
-        if (!info.activityInfo.exported) return false
+    private fun mayInstallPackages(packageName: String): Boolean {
         val requestedPermissions = runCatching {
-            packageManager.getPackageInfo(
-                info.activityInfo.packageName,
-                PackageManager.GET_PERMISSIONS
-            ).requestedPermissions
+            packageManager.getPackageInfo(packageName, PackageManager.GET_PERMISSIONS).requestedPermissions
         }.getOrNull() ?: return false
 
         return requestedPermissions.any {
@@ -537,6 +540,8 @@ class InstallerManager(
      * An installer as it is offered. Holds no drawable, so two reads that found the same compare
      * equal and polling them recomposes nothing until something changes.
      *
+     * @param activityLabel What tells the activity from the others its app may offer, null for one
+     *   named as the app and for an installer that is no activity.
      * @param iconPackageName The app whose icon stands for the installer, null for a generic one.
      */
     data class Entry(
@@ -544,7 +549,8 @@ class InstallerManager(
         val label: String,
         val description: String?,
         val availability: Availability,
-        val iconPackageName: String?
+        val iconPackageName: String?,
+        val activityLabel: String? = null
     )
 
     data class Availability(
