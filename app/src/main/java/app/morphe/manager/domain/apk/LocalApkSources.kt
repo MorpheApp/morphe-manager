@@ -173,7 +173,6 @@ class LocalApkSources(
     private val originalApkRepository: OriginalApkRepository,
     private val installedAppRepository: InstalledAppRepository,
     private val patchBundleRepository: PatchBundleRepository,
-    private val appDataResolver: AppDataResolver,
     private val keystoreManager: KeystoreManager,
     private val rootInstaller: RootInstaller,
     private val pm: PM
@@ -186,22 +185,12 @@ class LocalApkSources(
 
     /** The original APK kept after a previous patch, or null when there is none on disk. */
     suspend fun saved(packageName: String): SavedApkInfo? = try {
-        val originalApk = originalApkRepository.get(packageName)
-        val file = originalApk?.let { File(it.filePath) }?.takeIf { it.exists() }
-
-        if (file == null) {
-            null
-        } else {
-            // Resolved rather than taken from the record, because the file is the truth
-            val resolved = appDataResolver.resolveAppData(
-                packageName = packageName,
-                preferredSource = AppDataSource.ORIGINAL_APK
-            )
+        originalApkRepository.saved(packageName)?.let { saved ->
             SavedApkInfo(
-                fileName = file.name,
-                filePath = file.absolutePath,
-                version = resolved.version ?: originalApk.version,
-                versionCode = resolved.packageInfo?.let { pm.getVersionCode(it) }
+                fileName = saved.file.name,
+                filePath = saved.file.absolutePath,
+                version = saved.version,
+                versionCode = saved.versionCode
             )
         }
     } catch (e: Exception) {

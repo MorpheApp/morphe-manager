@@ -252,6 +252,8 @@ class PatchFlow(
         repatchedPackageName: String? = null,
         patchedFrom: Set<Int> = emptySet()
     ) {
+        // A run still on its way to a dialog gives way, or it would go on in the session of this one
+        stepJob?.cancel()
         session = sessionFor(packageName, repatchedPackageName, patchedFrom)
         // Started while the user picks the APK and patches, so patching does not wait for it
         patcherProcesses.startAhead()
@@ -1327,6 +1329,7 @@ class PatchFlow(
 
     /** Starts the flow for [appName], an app no source names, at picking its APK. */
     fun startOtherAppsFlow(appName: String) {
+        stepJob?.cancel()
         endRun()
         session = PatchFlowSession(packageName = null, appName = appName)
         patcherProcesses.startAhead()
