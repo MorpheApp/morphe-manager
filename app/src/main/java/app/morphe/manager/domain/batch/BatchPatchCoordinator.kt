@@ -13,6 +13,8 @@ import app.morphe.manager.ManagerApplication
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.data.room.apps.installed.InstallType
+import app.morphe.manager.domain.apk.ApkExportData
+import app.morphe.manager.domain.apk.exportData
 import app.morphe.manager.domain.installer.ApkInstaller
 import app.morphe.manager.domain.installer.InstallResult
 import app.morphe.manager.domain.installer.InstallerManager
@@ -29,14 +31,12 @@ import app.morphe.manager.service.ForegroundWork
 import app.morphe.manager.ui.model.PatchRunProgress
 import app.morphe.manager.ui.model.SelectedApp
 import app.morphe.manager.ui.model.builtConfigurationKey
-import app.morphe.manager.util.ApkExportData
 import app.morphe.manager.util.AppCoroutineScope
 import app.morphe.manager.util.CompletionSound
 import app.morphe.manager.util.Options
 import app.morphe.manager.util.PM
 import app.morphe.manager.util.PatchSelection
 import app.morphe.manager.util.UNSPECIFIED_VERSION
-import app.morphe.manager.util.exportData
 import app.morphe.patcher.apk.SplitArchive
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*

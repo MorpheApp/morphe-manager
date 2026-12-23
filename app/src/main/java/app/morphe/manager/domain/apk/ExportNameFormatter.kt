@@ -8,11 +8,14 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
 
-package app.morphe.manager.util
+package app.morphe.manager.domain.apk
 
 import android.content.pm.PackageInfo
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.patcher.patch.PatchSourceRef
+import app.morphe.manager.util.FilenameUtils
+import app.morphe.manager.util.PM
+import app.morphe.manager.util.normalizeVersion
 
 /**
  * What an APK handed out of the manager is named by.

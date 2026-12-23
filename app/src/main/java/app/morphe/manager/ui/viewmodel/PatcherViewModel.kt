@@ -33,6 +33,10 @@ import androidx.work.WorkManager
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.data.room.apps.installed.InstallType
+import app.morphe.manager.domain.apk.ApkExportData
+import app.morphe.manager.domain.apk.ExportNameFormatter
+import app.morphe.manager.domain.apk.exportData
+import app.morphe.manager.domain.apk.exportFileName
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.links.AppLinksManager
 import app.morphe.manager.domain.links.AppLinksStatus

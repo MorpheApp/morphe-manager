@@ -9,6 +9,8 @@ import android.content.pm.PackageInfo
 import android.os.Parcelable
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.data.room.apps.installed.trackingKey
+import app.morphe.manager.domain.apk.ApkExportData
+import app.morphe.manager.domain.apk.ExportNameFormatter
 import app.morphe.manager.domain.bundles.BundledAppTarget
 import app.morphe.manager.domain.bundles.recommended
 import app.morphe.manager.domain.bundles.targetsFor
@@ -17,8 +19,6 @@ import app.morphe.manager.patcher.patch.PatchSourceRef
 import app.morphe.manager.ui.model.PatchRunProgress
 import app.morphe.manager.ui.model.PatchRunReport
 import app.morphe.manager.ui.model.producesClone
-import app.morphe.manager.util.ApkExportData
-import app.morphe.manager.util.ExportNameFormatter
 import app.morphe.manager.util.Options
 import app.morphe.manager.util.PatchSelection
 import app.morphe.manager.util.PathValidationResult
