@@ -772,7 +772,6 @@ class PatcherViewModel(
                 return@withLock
             }
 
-            // An archive has no package info, so the run's version stands in for it
             val moveSource = (input.selectedApp as? SelectedApp.Local)?.temporary == true
             val savedFile = originalApkRepository.saveIfNotKept(
                 packageName = packageName,

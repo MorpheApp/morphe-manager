@@ -30,9 +30,13 @@ import java.io.File
 // The record is written once the install finished, so only clock skew separates the two stamps
 private const val INSTALL_TIME_TOLERANCE_MS = 60_000L
 
-/** Saved APK information for display in APK selection dialog. */
+/**
+ * A kept original as its file describes it.
+ *
+ * @param version The version the file declares, or the recorded one where it declares none.
+ * @param versionCode Null where the file cannot be read.
+ */
 data class SavedApkInfo(
-    val fileName: String,
     val filePath: String,
     val version: String,
     val versionCode: Long? = null
@@ -173,7 +177,6 @@ class LocalApkSources(
     private val originalApkRepository: OriginalApkRepository,
     private val installedAppRepository: InstalledAppRepository,
     private val patchBundleRepository: PatchBundleRepository,
-    private val appDataResolver: AppDataResolver,
     private val keystoreManager: KeystoreManager,
     private val rootInstaller: RootInstaller,
     private val pm: PM
@@ -186,24 +189,7 @@ class LocalApkSources(
 
     /** The original APK kept after a previous patch, or null when there is none on disk. */
     suspend fun saved(packageName: String): SavedApkInfo? = try {
-        val originalApk = originalApkRepository.get(packageName)
-        val file = originalApk?.let { File(it.filePath) }?.takeIf { it.exists() }
-
-        if (file == null) {
-            null
-        } else {
-            // Resolved rather than taken from the record, because the file is the truth
-            val resolved = appDataResolver.resolveAppData(
-                packageName = packageName,
-                preferredSource = AppDataSource.ORIGINAL_APK
-            )
-            SavedApkInfo(
-                fileName = file.name,
-                filePath = file.absolutePath,
-                version = resolved.version ?: originalApk.version,
-                versionCode = resolved.packageInfo?.let { pm.getVersionCode(it) }
-            )
-        }
+        originalApkRepository.saved(packageName)
     } catch (e: Exception) {
         Log.e(LOG_TAG, "Failed to load saved APK info", e)
         null

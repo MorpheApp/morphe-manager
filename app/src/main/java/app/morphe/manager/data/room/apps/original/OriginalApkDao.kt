@@ -23,6 +23,16 @@ interface OriginalApkDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(originalApk: OriginalApk)
 
+    /**
+     * Corrects the version of the record of [filePath], unless a save has replaced it since. One
+     * of the [recorded] version takes the same path, so only the size tells its file apart.
+     */
+    @Query(
+        "UPDATE original_apks SET version = :version WHERE package_name = :packageName " +
+                "AND file_path = :filePath AND version = :recorded AND file_size = :fileSize"
+    )
+    suspend fun correctVersion(packageName: String, filePath: String, recorded: String, fileSize: Long, version: String)
+
     @Delete
     suspend fun delete(originalApk: OriginalApk)
 

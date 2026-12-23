@@ -586,16 +586,14 @@ class BatchPlanResolver(
         return installedSource(packageName)
     }
 
-    private suspend fun savedOriginalSource(packageName: String): BatchApkSource.SavedOriginal? {
-        val record = originalApkRepository.get(packageName) ?: return null
-        val file = File(record.filePath).takeIf { it.exists() } ?: return null
-        val identity = pm.getApkIdentity(file)
-        return BatchApkSource.SavedOriginal(
-            file = file,
-            version = identity?.versionName?.takeUnless { it.isBlank() } ?: record.version,
-            versionCode = identity?.versionCode
-        )
-    }
+    private suspend fun savedOriginalSource(packageName: String): BatchApkSource.SavedOriginal? =
+        originalApkRepository.saved(packageName)?.let { saved ->
+            BatchApkSource.SavedOriginal(
+                file = File(saved.filePath),
+                version = saved.version,
+                versionCode = saved.versionCode
+            )
+        }
 
     /**
      * Returns the installed APK only when it can be trusted to be the unpatched app, because

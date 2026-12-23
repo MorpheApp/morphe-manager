@@ -264,10 +264,12 @@ class OriginalApksViewModel(
     override val deletedOneMessage = R.string.settings_system_original_apks_deleted
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    override fun loadRows() = flow {
+    override fun loadRows() = channelFlow {
         // Records left behind by a file that is already gone would show a stale size and count
         originalApkRepository.pruneMissingApks()
-        emitAll(originalApkRepository.getAll())
+        // Archives are slow to read, so the rows show as recorded and follow a corrected record
+        launch { originalApkRepository.correctVersions() }
+        originalApkRepository.getAll().collect(::send)
     }.mapLatest { apks ->
         withContext(Dispatchers.IO) {
             // Records read once for all rows
