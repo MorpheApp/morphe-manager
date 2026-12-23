@@ -15,7 +15,6 @@ import app.morphe.manager.network.utils.getOrThrow
 import app.morphe.manager.util.AppCoroutineScope
 import app.morphe.manager.util.AppLocale
 import app.morphe.manager.util.LOG_TAG
-import app.morphe.manager.util.TRADITIONAL_CHINESE_REGIONS
 import app.morphe.manager.util.writeTextAtomically
 import io.ktor.client.request.forms.FormDataContent
 import io.ktor.client.request.parameter
@@ -39,14 +38,13 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonPrimitive
 import java.io.File
 import java.io.IOException
-import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
 /**
- * Translates what sources and releases write in English, changelogs and patch descriptions, into
- * the app language with Google Translate. Every translation is kept on disk, so a text is fetched
+ * Translates what sources and releases write in English, changelogs and patch descriptions, with
+ * Google Translate, see [translationLanguage]. Every translation is kept on disk, so a text is fetched
  * once and shows translated offline from then on.
  *
  * Only the prose is translated: code spans, links and emphasis markers pass through untouched, so
@@ -63,26 +61,6 @@ class ContentTranslator(
 
     // When each endpoint that answered 429 may be asked again, a timestamp of SystemClock.elapsedRealtime
     private val restingUntil = ConcurrentHashMap<Endpoint, Long>()
-
-    /**
-     * The language to translate into for an app shown in [locale], or null when there is nothing
-     * to translate into because the app is in English.
-     */
-    fun languageFor(locale: Locale): String? {
-        // A device language the app has no strings for leaves the rest of the screen in English
-        val isAppLanguage = AppLocale.translations.any { Locale.forLanguageTag(it).language == locale.language }
-        if (!isAppLanguage) return null
-
-        // The tag carries the current ISO codes, where Locale.language keeps the legacy ones
-        val language = locale.toLanguageTag().substringBefore('-').let { LANGUAGE_ALIASES[it] ?: it }
-        return when (language) {
-            AppLocale.ENGLISH -> null
-            // Google Translate tells the two Chinese scripts and the two Portuguese norms apart by region
-            "zh" -> if (locale.script == "Hant" || locale.country in TRADITIONAL_CHINESE_REGIONS) "zh-TW" else "zh-CN"
-            "pt" -> if (locale.country == "PT") "pt-PT" else "pt"
-            else -> language
-        }
-    }
 
     /** The translation of [text] into [language] when it is already at hand, or null. */
     fun cached(text: String, language: String): String? = stores[language]?.get(text)
@@ -263,13 +241,6 @@ class ContentTranslator(
         // Room for every description of a few large sources along with the changelogs
         const val MAX_ENTRIES = 8192
         val SAVE_DELAY = 2.seconds
-
-        /** App languages that Google Translate files under a different code. */
-        val LANGUAGE_ALIASES = mapOf(
-            "fil" to "tl",
-            "nb" to "no",
-            "kmr" to "ku"
-        )
 
         /** Inline code, links, bare URLs, emphasis markers and line breaks, which translation would break. */
         val PROTECTED_SPAN = Regex("""`[^`]*`|\[[^]]*]\([^)]*\)|https?://\S+|\*\*|__|\n""")

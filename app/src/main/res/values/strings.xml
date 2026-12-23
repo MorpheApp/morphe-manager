@@ -900,6 +900,7 @@ Uninstalling will permanently erase all app data"</string>
     <!-- Settings -->
     <string name="appearance">Appearance</string>
     <string name="system">System</string>
+    <string name="automatic">Automatic</string>
 
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Background animation</string>
@@ -953,6 +954,9 @@ Uninstalling will permanently erase all app data"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">App language</string>
     <string name="settings_appearance_app_language_current">Current language</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Translate content into</string>
+    <string name="settings_appearance_translation_language_automatic_description">App language, or the device language while the app is in English</string>
     <string name="settings_appearance_translate">Help translate Morphe</string>
     <string name="settings_appearance_translations_info_title">Translations for some languages may be missing or incomplete</string>
 

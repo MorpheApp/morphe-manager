@@ -72,7 +72,14 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
 
     val uiScale by themeViewModel.prefs.uiScale.getAsState()
 
+    val currentLanguage = remember(appLanguage, context) { LanguageRepository.getLanguage(appLanguage, context) }
+    val translationLanguage by themeViewModel.prefs.translationLanguage.getAsState()
+    val translationLanguages = remember(context) { LanguageRepository.getTranslationLanguages(context) }
+    val currentTranslationLanguage = translationLanguages.find { it.code == translationLanguage }
+        ?: translationLanguages.first()
+
     val showLanguageDialog = remember { mutableStateOf(false) }
+    val showTranslationLanguageDialog = remember { mutableStateOf(false) }
     val showBackgroundDialog = remember { mutableStateOf(false) }
     val appCardColorValues = remember(customAppCardColors) {
         AppCardColorDefaults.decodeColorValues(customAppCardColors)
@@ -87,9 +94,11 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
 
     SettingsColumn {
         DisplaySection(
-            appLanguage = appLanguage,
+            language = currentLanguage,
+            translationLanguage = currentTranslationLanguage,
             uiScale = uiScale,
             onLanguageClick = { showLanguageDialog.value = true },
+            onTranslationLanguageClick = { showTranslationLanguageDialog.value = true },
             // The scale lives on the activity context, so it takes effect on the next attach.
             // To write has to land first, or that attach would read the previous value
             onUiScaleApply = { scale ->
@@ -163,12 +172,29 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
     // Language picker dialog
     DialogHost(visible = showLanguageDialog.value) {
         LanguagePickerDialog(
-            currentLanguage = appLanguage,
+            title = stringResource(R.string.settings_appearance_app_language),
+            languages = remember(context) { LanguageRepository.getSupportedLanguages(context) },
+            current = currentLanguage,
+            offersTranslating = true,
             onLanguageSelected = { languageCode ->
                 themeViewModel.setAppLanguage(languageCode)
                 showLanguageDialog.value = false
             },
             onDismiss = { showLanguageDialog.value = false }
+        )
+    }
+
+    DialogHost(visible = showTranslationLanguageDialog.value) {
+        LanguagePickerDialog(
+            title = stringResource(R.string.settings_appearance_translation_language),
+            languages = translationLanguages,
+            current = currentTranslationLanguage,
+            offersTranslating = false,
+            onLanguageSelected = { languageCode ->
+                themeViewModel.setTranslationLanguage(languageCode)
+                showTranslationLanguageDialog.value = false
+            },
+            onDismiss = { showTranslationLanguageDialog.value = false }
         )
     }
 }
@@ -179,45 +205,57 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
  */
 @Composable
 private fun DisplaySection(
-    appLanguage: String,
+    language: LanguageOption,
+    translationLanguage: LanguageOption,
     uiScale: Float,
     onLanguageClick: () -> Unit,
+    onTranslationLanguageClick: () -> Unit,
     onUiScaleApply: (Float) -> Unit,
     appIcon: AppIcon,
     onAppIconApply: (AppIcon) -> Unit
 ) {
-    val context = LocalContext.current
-    val currentLanguage = remember(appLanguage, context) {
-        LanguageRepository.getLanguage(appLanguage, context)
-    }
-
     SettingsSection(
         title = stringResource(R.string.settings_appearance_display),
         icon = MaterialSymbols.Rounded.Language
     ) {
         SettingsGroup {
-            SettingsItem(
-                onClick = onLanguageClick,
+            LanguageSettingsItem(
                 title = stringResource(R.string.settings_appearance_app_language_current),
-                subtitle = currentLanguage.displayName,
-                leadingContent = {
-                    Box(
-                        modifier = Modifier.size(Defaults.IconSize),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = currentLanguage.flag,
-                            fontSize = 20.sp,
-                            lineHeight = 20.sp
-                        )
-                    }
-                }
+                language = language,
+                onClick = onLanguageClick
+            )
+            LanguageSettingsItem(
+                title = stringResource(R.string.settings_appearance_translation_language),
+                language = translationLanguage,
+                onClick = onTranslationLanguageClick
             )
             UiScaleSetting(currentScale = uiScale, onApply = onUiScaleApply)
             // How the manager shows on the launcher, as the language and scale say how it reads
             AppIconSettingsItem(currentIcon = appIcon, onApply = onAppIconApply)
         }
     }
+}
+
+/** A setting that picks a language, led by the flag of [language] in place of an icon. */
+@Composable
+private fun LanguageSettingsItem(title: String, language: LanguageOption, onClick: () -> Unit) {
+    SettingsItem(
+        onClick = onClick,
+        title = title,
+        subtitle = language.displayName,
+        leadingContent = {
+            Box(
+                modifier = Modifier.size(Defaults.IconSize),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = language.flag,
+                    fontSize = 20.sp,
+                    lineHeight = 20.sp
+                )
+            }
+        }
+    )
 }
 
 /**

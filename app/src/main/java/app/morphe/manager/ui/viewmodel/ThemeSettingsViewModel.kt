@@ -76,6 +76,10 @@ class ThemeSettingsViewModel(
      */
     fun setAppLanguage(languageCode: String) = AppLocale.select(app, languageCode)
 
+    fun setTranslationLanguage(languageCode: String) = viewModelScope.launch {
+        prefs.translationLanguage.update(languageCode)
+    }
+
     fun toggleShowGreetingPhrases(current: Boolean) = viewModelScope.launch {
         prefs.showGreetingPhrases.update(!current)
     }

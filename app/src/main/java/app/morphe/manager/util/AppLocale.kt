@@ -56,12 +56,18 @@ object AppLocale {
     /** The chosen language as a BCP 47 tag, or [SYSTEM]. */
     val selected: StateFlow<String> = _selected.asStateFlow()
 
+    /** The languages of the device in the order the user prefers them, whichever the app is in. */
+    @Volatile
+    var deviceLocales: List<Locale> = emptyList()
+        private set
+
     /**
      * Loads the choice and, on Android 12 and lower, returns the resources the application should
      * serve, so that strings resolved outside an activity follow the choice too.
      */
     fun attach(base: Context): LocalizedResources? {
         prefs = base.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        deviceLocales = readDeviceLocales(base)
 
         if (appliedBySystem) {
             handToSystem(base)
@@ -92,6 +98,7 @@ object AppLocale {
      * Android 13+, or the default locale Android 12 and lower reset to the device language.
      */
     fun onConfigurationChanged(context: Context) {
+        deviceLocales = readDeviceLocales(context)
         if (appliedBySystem) _selected.value = systemChoice(context) else applyDefaultLocale(_selected.value)
     }
 
@@ -119,6 +126,12 @@ object AppLocale {
     /** The locale of [code], or null for [SYSTEM] and anything that does not name a language. */
     fun toLocale(code: String): Locale? =
         Locale.forLanguageTag(code).takeIf { code != SYSTEM && it.language.isNotEmpty() }
+
+    // Android 13+ puts the language of the app into every configuration it hands the app
+    private fun readDeviceLocales(context: Context): List<Locale> {
+        val locales = if (appliedBySystem) localeManager(context).systemLocales else Resources.getSystem().configuration.locales
+        return List(locales.size()) { locales[it] }
+    }
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     private fun localeManager(context: Context): LocaleManager =
