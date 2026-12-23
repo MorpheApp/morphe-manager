@@ -36,9 +36,6 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.get
-import org.koin.core.parameter.parametersOf
 
 /** Bundle update status for snackbar display. */
 enum class BundleUpdateStatus {
@@ -62,8 +59,19 @@ class AppPatchesPreview(
 /**
  * The home screen: its app list, the sources and their updates, and the patch flow its apps are
  * patched through, see [PatchFlow].
+ *
+ * @param scope Scope the parts of the screen run in too, closed along with the view model.
  */
 class HomeViewModel(
+    scope: CoroutineScope,
+    /** The app list on the home screen. */
+    val apps: HomeApps,
+    /** The patch sources: adding, importing and changing them, and the dialogs that go with it. */
+    val sources: HomeSources,
+    /** The sources as their page lists them, with what their cards show. */
+    val sourceList: HomeSourceList,
+    /** Sets up a patching run for one app, and the dialogs it goes through. */
+    val patchFlow: PatchFlow,
     app: Application,
     private val messages: UserMessages,
     val patchBundleRepository: PatchBundleRepository,
@@ -75,17 +83,7 @@ class HomeViewModel(
     versionCatalog: AppVersionCatalog,
     private val batchUninstaller: BatchUninstaller,
     networkInfo: NetworkInfo
-) : ViewModel(), KoinComponent {
-
-    /** The app list on the home screen. */
-    val apps: HomeApps = get { parametersOf(viewModelScope) }
-
-    /** The patch sources: adding, importing and changing them, and the dialogs that go with it. */
-    val sources: HomeSources = get { parametersOf(viewModelScope, apps) }
-
-    /** The sources as their page lists them, with what their cards show. */
-    val sourceList: HomeSourceList = get { parametersOf(viewModelScope) }
-
+) : ViewModel(scope) {
     private val availablePatches = patchBundleRepository.availablePatchCount
     val bundleUpdateProgress = patchBundleRepository.bundleUpdateProgress
 
@@ -137,12 +135,6 @@ class HomeViewModel(
 
     // Convenience accessor - reads the current value synchronously for non-reactive call sites
     val compatibleVersions: Map<String, List<BundledAppTarget>> get() = loadedVersions.value.orEmpty()
-
-    /**
-     * Sets up a patching run for one app, and the dialogs it goes through. Given the scope of this
-     * screen to run in and the version data the app list reads too, the rest comes from Koin.
-     */
-    val patchFlow: PatchFlow = get { parametersOf(viewModelScope, loadedVersions) }
 
     init {
         observeManagerUpdate()

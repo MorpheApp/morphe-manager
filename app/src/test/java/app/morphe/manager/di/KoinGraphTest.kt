@@ -14,6 +14,7 @@ import app.morphe.manager.ui.model.navigation.Patcher
 import app.morphe.manager.ui.viewmodel.HomeApps
 import app.morphe.manager.ui.viewmodel.HomeSourceList
 import app.morphe.manager.ui.viewmodel.HomeSources
+import app.morphe.manager.ui.viewmodel.HomeViewModel
 import app.morphe.manager.ui.viewmodel.InstalledAppInfoViewModel
 import app.morphe.manager.ui.viewmodel.PatchFlow
 import app.morphe.manager.ui.viewmodel.PatcherViewModel
@@ -69,6 +70,7 @@ class KoinGraphTest {
             ),
             // What the places creating these hand in with parametersOf
             injections = injectedParameters(
+                definition<HomeViewModel>(CoroutineScope::class),
                 definition<HomeApps>(CoroutineScope::class),
                 definition<HomeSources>(CoroutineScope::class),
                 definition<HomeSourceList>(CoroutineScope::class),
