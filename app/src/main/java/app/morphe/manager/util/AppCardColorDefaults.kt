@@ -63,7 +63,8 @@ data class AppCardColorValues(
 
 /**
  * Resolves the palette of a single card. 'bundleColors' are the colors declared by that app's
- * bundle, so stops bound to the bundle can differ from card to card.
+ * bundle, so stops bound to the bundle can differ from card to card. Those stops are left out for
+ * a card with no colors of its own, which leaves nothing where every stop is bound.
  */
 fun interface AppCardColorResolver {
     fun resolve(bundleColors: List<Color>): List<Color>
@@ -130,11 +131,11 @@ object AppCardColorDefaults {
                 AppCardColorResolver { palette }
             } else {
                 AppCardColorResolver { bundleColors ->
-                    val bundleColor = bundleColors.bundleColor()
-                    listOf(
-                        start ?: bundleShade(AppCardColorStop.START, bundleColor),
-                        middle ?: bundleShade(AppCardColorStop.MIDDLE, bundleColor),
-                        end ?: bundleShade(AppCardColorStop.END, bundleColor)
+                    val bundleColor = bundleColors.firstOrNull()
+                    listOfNotNull(
+                        start ?: bundleColor?.let { bundleShade(AppCardColorStop.START, it) },
+                        middle ?: bundleColor?.let { bundleShade(AppCardColorStop.MIDDLE, it) },
+                        end ?: bundleColor?.let { bundleShade(AppCardColorStop.END, it) }
                     )
                 }
             }
@@ -148,25 +149,12 @@ object AppCardColorDefaults {
                 AppCardColorResolver { palette }
             } else {
                 AppCardColorResolver { bundleColors ->
-                    val color = bundleShade(AppCardColorStop.SOLID, bundleColors.bundleColor())
-                    listOf(color, color, color)
+                    val color = bundleColors.firstOrNull()?.let { bundleShade(AppCardColorStop.SOLID, it) }
+                    listOfNotNull(color, color, color)
                 }
             }
         }
     }
-
-    /**
-     * Card colors for [mode] without a specific app in context, used by previews. Bundle-bound
-     * stops resolve against [previewBundleColors]. Null keeps cards on their own bundle colors.
-     */
-    fun colors(
-        mode: AppCardColorMode,
-        accentHex: String,
-        accentFallback: Color,
-        values: AppCardColorValues,
-        previewBundleColors: List<Color> = defaultGradientColors
-    ): List<Color>? = resolver(mode, accentHex, accentFallback, values)
-        ?.resolve(previewBundleColors)
 
     fun encodeColorValues(values: AppCardColorValues): String =
         listOf(values.startHex, values.middleHex, values.endHex, values.solidHex)
@@ -247,6 +235,4 @@ object AppCardColorDefaults {
             bundleColor.darken(0.34f)
         }
     }
-
-    private fun List<Color>.bundleColor(): Color = firstOrNull() ?: defaultGradientColors[0]
 }

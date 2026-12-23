@@ -64,9 +64,13 @@ internal data class GlassCardStyle(
 
     /**
      * [color] after the card colors chosen in the appearance settings, read as one color, for a
-     * card drawn without a gradient. Left as given while cards keep their own colors.
+     * card drawn without a gradient. Left as given while cards keep their own colors. A card without
+     * a [color] of its own still takes a chosen one, and null means there is neither.
      */
-    fun flatColor(color: Color): Color = colorResolver?.resolve(listOf(color))?.blend() ?: color
+    fun flatColor(color: Color?): Color? {
+        val resolver = colorResolver ?: return color
+        return resolver.resolve(listOfNotNull(color)).takeIf { it.isNotEmpty() }?.blend()
+    }
 
     /** Fill of a card in [color] alone, or the neutral one without it, see [FILL_ALPHA]. */
     fun flatFill(color: Color?): Color =
