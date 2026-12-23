@@ -11,13 +11,13 @@ import androidx.compose.runtime.setValue
 import app.morphe.manager.domain.apk.SelectedApp
 import app.morphe.manager.domain.repository.SelectionSetSummary
 import app.morphe.manager.domain.repository.withoutMutedSources
+import app.morphe.manager.domain.selection.CopySelectionCandidate
 import app.morphe.manager.domain.selection.PatchChanges
 import app.morphe.manager.domain.selection.PatchSelectionUtils.listedWith
 import app.morphe.manager.domain.selection.PatchSelectionUtils.mergeBundleOptions
 import app.morphe.manager.domain.selection.PatchSelectionUtils.spansMultipleBundles
 import app.morphe.manager.domain.selection.PatchTarget
 import app.morphe.manager.patcher.patch.*
-import app.morphe.manager.ui.screen.shared.CopySelectionCandidate
 import app.morphe.manager.util.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch

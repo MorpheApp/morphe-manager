@@ -32,13 +32,13 @@ import app.morphe.manager.domain.repository.SelectionSetRepository
 import app.morphe.manager.domain.repository.SelectionSetSummary
 import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.domain.repository.displayedOptionValues
+import app.morphe.manager.domain.selection.CopySelectionCandidate
 import app.morphe.manager.patcher.runtime.jvm.JvmInstallation
 import app.morphe.manager.network.api.AccessTokens
 import app.morphe.manager.network.api.TokenHost
 import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.ui.screen.settings.system.CopyTarget
-import app.morphe.manager.ui.screen.shared.CopySelectionCandidate
 import app.morphe.manager.ui.screen.shared.PatchEntry
 import app.morphe.manager.ui.screen.shared.patchEntries
 import app.morphe.manager.util.ApkDownloadHelperContract

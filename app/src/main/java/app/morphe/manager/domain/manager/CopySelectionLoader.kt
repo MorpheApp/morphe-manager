@@ -10,7 +10,7 @@ import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
 import app.morphe.manager.domain.repository.SelectionSetRepository
 import app.morphe.manager.domain.repository.SelectionSetSummary
-import app.morphe.manager.ui.screen.shared.CopySelectionCandidate
+import app.morphe.manager.domain.selection.CopySelectionCandidate
 import app.morphe.manager.util.SourceUrl
 import kotlinx.coroutines.flow.first
 import java.util.Locale
