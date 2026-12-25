@@ -15,7 +15,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -25,113 +24,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.notification.UserMessages
-import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.ui.theme.appColorFor
 import app.morphe.manager.ui.viewmodel.SourceAppsViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
-
-/**
- * Dialog that shows available patches for a specific app, one block per source they come from.
- * Shown when the user swipes right on a home app card.
- *
- * @param onOpenApp Opens the app on the device, null when it is not installed or has no launcher.
- */
-@Composable
-fun DialogHostScope.AppPatchesDialog(
-    item: HomeAppItem,
-    patchesByBundle: Map<Int, List<PatchInfo>>,
-    bundleNames: Map<Int, String>,
-    onDismiss: () -> Unit,
-    isLoading: Boolean = false,
-    onOpenApp: (() -> Unit)? = null
-) {
-    val sourcesByUid = rememberSourcesByUid()
-    val sourceAccents = patchesByBundle.keys.associateWith { uid ->
-        key(uid) { sourcesByUid[uid]?.let { rememberBundleAccent(it) } }
-    }
-
-    // Sources with at least one patch written for this app come first, then those with universal
-    // patches alone, each by name. Within a source its specific patches lead its universal ones
-    val sections = remember(patchesByBundle, bundleNames, item.packageName, sourcesByUid, sourceAccents) {
-        val isMultiBundle = patchesByBundle.size > 1
-        patchesByBundle.entries
-            .sortedWith(
-                compareBy(
-                    { (_, patches) -> patches.all { it.isUniversal } },
-                    { (uid, _) -> bundleNames[uid] ?: uid.toString() }
-                )
-            )
-            .map { (uid, patches) ->
-                val (universal, specific) = patches.partition { it.isUniversal }
-                PatchListSection(
-                    key = uid.toString(),
-                    title = bundleNames[uid] ?: uid.toString(),
-                    patches = specific.sortedBy { it.name } + universal.sortedBy { it.name },
-                    packageName = item.packageName,
-                    // Several sources side by side each wear the color of their icon. One whose icon
-                    // has none gets a color derived from the uid, so it keeps it between openings
-                    accentColor = if (isMultiBundle) {
-                        sourceAccents[uid] ?: run {
-                            val hue = ((uid.hashCode() * 2654435761L) and 0xFFFFFFFFL).toFloat() % 360f
-                            Color.hsl(hue = hue, saturation = 0.55f, lightness = 0.60f)
-                        }
-                    } else null,
-                    icon = { modifier ->
-                        val source = sourcesByUid[uid]
-                        if (source != null) {
-                            BundleIcon(bundle = source, modifier = modifier, enabled = source.enabled)
-                        } else {
-                            Icon(
-                                imageVector = MaterialSymbols.Rounded.Layers,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = modifier
-                            )
-                        }
-                    }
-                )
-            }
-    }
-    val patchCount = sections.sumOf { it.patches.size }
-    // The app's own color, as whichever source names one declares it
-    val brandColor = remember(patchesByBundle, item.packageName) {
-        patchesByBundle.values.asSequence().flatten().appColorFor(item.packageName)
-    }
-
-    PatchListDialog(
-        icon = { modifier ->
-            AppIcon(
-                packageInfo = item.packageInfo,
-                packageName = if (item.packageInfo == null) item.packageName else null,
-                contentDescription = null,
-                placeholderGradientColors = item.gradientColors,
-                modifier = modifier
-            )
-        },
-        title = item.displayName,
-        subtitle = pluralStringResource(R.plurals.patch_count, patchCount, patchCount.toString()),
-        sections = sections,
-        isLoading = isLoading,
-        saveStateKey = "app_patches_${item.id}",
-        onDismiss = onDismiss,
-        accentColor = brandColor,
-        headerActions = {
-            if (onOpenApp != null) {
-                TitleAction(
-                    icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored,
-                    contentDescription = stringResource(R.string.open),
-                    onClick = onOpenApp,
-                    style = TitleActionStyle.Neutral
-                )
-            }
-        }
-    )
-}
 
 /**
  * Confirmation dialog asking user whether to hide the app.
@@ -475,7 +374,7 @@ fun DialogHostScope.AppPatchSourcesDialog(
                         },
                         // What the box alone cannot say: that the selected apps disagree, or that a
                         // source only has patches for some of them, which is what decides how far a
-                        // tap on it reaches. Otherwise how much the source has for them
+                        // tap on it reaches. Otherwise, how much the source has for them
                         description = when {
                             state == ToggleableState.Indeterminate -> stringResource(
                                 R.string.home_app_patch_sources_mixed,

@@ -26,6 +26,8 @@ val DialogListSpacing = Defaults.SpaceMedium
 /**
  * A dialog's lazy list, fading at whichever end has more to show, with [DialogScrollIndicators]
  * over it. Its ends leave room for the bars floating over a [ListDialog], see [LocalDialogBarInsets].
+ *
+ * @param showIndicators Off for a page of a [SourcePager], which draws them over all its pages.
  */
 @Composable
 fun DialogLazyList(
@@ -34,6 +36,7 @@ fun DialogLazyList(
     contentPadding: PaddingValues = PaddingValues(0.dp),
     verticalArrangement: Arrangement.Vertical = Arrangement.Top,
     userScrollEnabled: Boolean = true,
+    showIndicators: Boolean = true,
     content: LazyListScope.() -> Unit
 ) {
     val barInsets = LocalDialogBarInsets.current
@@ -53,7 +56,7 @@ fun DialogLazyList(
             )
         }
 
-        DialogScrollIndicators(listState = state)
+        if (showIndicators) DialogScrollIndicators(listState = state)
     }
 }
 

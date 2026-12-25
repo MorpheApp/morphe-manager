@@ -141,9 +141,7 @@ fun HomeDialogs(
         }
         AppPatchesDialog(
             item = item,
-            patchesByBundle = preview?.patchesByBundle.orEmpty(),
-            bundleNames = preview?.bundleNames.orEmpty(),
-            isLoading = preview == null,
+            sources = preview?.sources,
             onDismiss = { patchesItem.value = null },
             onOpenApp = preview?.launchPackage?.let { { homeViewModel.openApp(it) } }
         )

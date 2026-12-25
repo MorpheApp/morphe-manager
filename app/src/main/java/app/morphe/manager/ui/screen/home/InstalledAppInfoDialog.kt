@@ -54,7 +54,6 @@ import app.morphe.manager.domain.bundles.AppVersionStatus
 import app.morphe.manager.domain.bundles.versionStatus
 import app.morphe.manager.domain.installer.shareApks
 import app.morphe.manager.domain.links.AppLinksStatus
-import app.morphe.manager.domain.selection.appliedPatches
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.AppChangelogRequest
 import app.morphe.manager.ui.model.AppliedPatchBundleUi
@@ -372,7 +371,9 @@ fun DialogHostScope.InstalledAppInfoDialog(
                 subtitle = stringResource(R.string.app_links_title),
                 actions = controls.actions
             ) {
-                AppLinksContent(status = status, controls = controls)
+                DetailsBody(modifier = Modifier.fillMaxSize()) {
+                    AppLinksContent(status = status, controls = controls)
+                }
             }
         }
     }
@@ -542,7 +543,7 @@ fun DialogHostScope.InstalledAppInfoDialog(
             modifier = Modifier.fillMaxSize()
         ) { shown ->
             if (shown != null) {
-                DetailsBody(modifier = Modifier.fillMaxSize(), content = shown.content)
+                shown.content()
             } else {
                 DialogLazyList(modifier = Modifier.fillMaxSize(), content = items)
             }
@@ -563,7 +564,7 @@ fun DialogHostScope.InstalledAppInfoDialog(
                     packageName = packageName,
                     appLabel = appLabel,
                     accentColor = infoAccentColor,
-                    pageSubtitle = subpage?.subtitle,
+                    subpage = subpage,
                     installedFormFactor = installedFormFactor
                 )
             }
@@ -647,8 +648,8 @@ fun DialogHostScope.InstalledAppInfoDialog(
 
 /**
  * The head of an installed app's information: its icon, name and version over chips saying what
- * the install is and when it was made. A page opened in place of the information names itself by
- * [pageSubtitle] instead.
+ * the install is and when it was made. A [subpage] opened in place of the information names itself
+ * instead, over its tabs.
  */
 @Composable
 private fun InstalledAppHeader(
@@ -657,7 +658,7 @@ private fun InstalledAppHeader(
     packageName: String,
     appLabel: String,
     accentColor: Color,
-    pageSubtitle: String?,
+    subpage: InfoSubpage?,
     installedFormFactor: FormFactor?
 ) {
     val relativeTime = remember(installedApp.patchedAt) { installedApp.patchedAt?.let { getRelativeTimeString(it) } }
@@ -696,9 +697,10 @@ private fun InstalledAppHeader(
             )
         },
         title = appLabel,
-        subtitle = pageSubtitle ?: (appInfo?.versionName ?: installedApp.version).withVersionPrefix(),
+        subtitle = subpage?.subtitle ?: (appInfo?.versionName ?: installedApp.version).withVersionPrefix(),
         // Wraps rather than clips: a clone carries a chip more than other installs do
-        badges = if (pageSubtitle != null) null else { { badges() } },
+        badges = if (subpage != null) null else { { badges() } },
+        content = subpage?.tabs,
         alwaysShowBand = true
     )
 }
@@ -1692,20 +1694,22 @@ private fun TileActionButton(
 /** The pages of an installed app's information, each opened in place of the first under the same header. */
 private enum class InfoPage { Main, AppliedPatches, AppLinks }
 
-/** A page of an installed app's information besides the first: how the header names it, what it offers and holds. */
+/** A page of an installed app's information besides the first: what the header holds for it, what it offers and holds. */
 private class InfoSubpage(
     val page: InfoPage,
     val subtitle: String,
     val actions: List<DialogAction>,
-    val content: @Composable ColumnScope.() -> Unit
+    val tabs: (@Composable ColumnScope.() -> Unit)? = null,
+    val content: @Composable () -> Unit
 )
 
-/** What went into an installed app: its patches and their options, source by source. */
+/** What went into an installed app: its patches and their options, a tab and a page for each source. */
 @Composable
 private fun rememberAppliedPatchesPage(appLabel: String, bundles: List<AppliedPatchBundleUi>): InfoSubpage {
     val patchCount = bundles.sumOf { it.entries.size }
     val copyToClipboard = rememberCopyToClipboard()
     val sourcesByUid = rememberSourcesByUid()
+    val pagerState = rememberSourcePagerState(bundles.map { it.uid })
 
     return InfoSubpage(
         page = InfoPage.AppliedPatches,
@@ -1729,22 +1733,33 @@ private fun rememberAppliedPatchesPage(appLabel: String, bundles: List<AppliedPa
                     )
                 }
             )
-        )
-    ) {
-        val multipleSources = bundles.size > 1
-        bundles.forEach { bundle ->
-            // A lone source's count is already in the dialog header
-            val source = sourcesByUid[bundle.uid]
-            LabeledSection(
-                title = if (multipleSources) bundle.title
-                else stringResource(R.string.home_app_info_applied_patches),
-                count = bundle.entries.size.takeIf { multipleSources },
-                icon = MaterialSymbols.Rounded.Done_all,
-                leading = source?.takeIf { multipleSources }?.let {
-                    { BundleIcon(bundle = it, modifier = Modifier.size(24.dp)) }
+        ),
+        tabs = if (bundles.size > 1) {
+            {
+                SourceTabRow(pagerState, modifier = Modifier.padding(top = Defaults.SpaceSmall)) { index, selected, onClick ->
+                    val bundle = bundles.getOrNull(index) ?: return@SourceTabRow
+                    SourceTab(
+                        source = sourcesByUid[bundle.uid],
+                        name = bundle.title,
+                        detail = pluralStringResource(R.plurals.patch_count, bundle.entries.size, bundle.entries.size.toString()),
+                        selected = selected,
+                        onClick = onClick
+                    )
                 }
-            ) {
-                PatchEntryList(bundle.entries)
+            }
+        } else null
+    ) {
+        SourcePager(state = pagerState, modifier = Modifier.fillMaxSize()) { index, listState, modifier ->
+            val bundle = bundles.getOrNull(index) ?: return@SourcePager
+            DialogLazyList(modifier = modifier, state = listState, showIndicators = false) {
+                item(key = "patches") {
+                    LabeledSection(
+                        title = stringResource(R.string.home_app_info_applied_patches),
+                        icon = MaterialSymbols.Rounded.Done_all
+                    ) {
+                        PatchEntryList(bundle.entries)
+                    }
+                }
             }
         }
     }

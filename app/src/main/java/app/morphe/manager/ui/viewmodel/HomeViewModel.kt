@@ -45,10 +45,9 @@ enum class BundleUpdateStatus {
     Error     // Error occurred
 }
 
-/** What the patches dialog of an app lists: each source's patches for it, and the name the source goes by. */
+/** What the patches dialog of an app shows: its sources in the order of their tabs. */
 class AppPatchesPreview(
-    val patchesByBundle: Map<Int, List<PatchInfo>>,
-    val bundleNames: Map<Int, String>,
+    val sources: List<AppPatchSource>,
     /**
      * The package the app opens as on the device, patched or not, or null when it is not there or
      * has nothing to open. Lets the user see what the app already does before patching it.
@@ -351,30 +350,16 @@ class HomeViewModel(
     suspend fun patchesPreview(item: HomeAppItem): AppPatchesPreview = withContext(Dispatchers.Default) {
         val packageName = item.packageName
         val bundleInfo = patchBundleRepository.allBundlesInfoFlow.first()
-        val universalOnly = item.installedApp != null && packageName !in bundleAppMetadataFlow.value
-        val patchesByBundle = if (universalOnly) {
-            val applied = installedAppRepository.get(packageName)?.appliedPatches.orEmpty()
-            applied.entries.mapNotNull { (uid, patchNames) ->
-                if (patchNames.isEmpty()) return@mapNotNull null
-                val patchInfos = bundleInfo[uid]?.forPackage(packageName, null)?.patches
-                    ?.filter { it.name in patchNames }
-                    ?.sortedBy { it.name }
-                    ?: return@mapNotNull null
-                if (patchInfos.isEmpty()) null else uid to patchInfos
-            }.toMap()
-        } else {
-            buildMap {
-                bundleInfo
-                    .filter { (_, info) -> info.enabled }
-                    .forEach { (uid, info) ->
-                        val patches = info.forPackage(packageName, null).patches
-                        if (patches.isNotEmpty()) put(uid, patches)
-                    }
-            }
+        val applied = item.installedApp?.appliedPatches.orEmpty()
+        val appliedOnly = item.installedApp != null && packageName !in bundleAppMetadataFlow.value
+        val sources = bundleInfo.mapNotNull { (uid, info) ->
+            if (!info.enabled && !appliedOnly) return@mapNotNull null
+            val patches = info.forPackage(packageName, null).patches
+                .filter { !appliedOnly || it.name in applied[uid].orEmpty() }
+            if (patches.isEmpty()) null else AppPatchSource(uid, info.name, patches)
         }
         AppPatchesPreview(
-            patchesByBundle = patchesByBundle,
-            bundleNames = patchesByBundle.keys.associateWith { uid -> bundleInfo[uid]?.name ?: uid.toString() },
+            sources = sources.inTabOrder(patchedFrom = applied.keys),
             launchPackage = (item.installedApp?.currentPackageName ?: packageName)
                 .takeIf { item.isInstalledOnDevice && pm.canLaunch(it) }
         )

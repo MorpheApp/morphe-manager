@@ -8,9 +8,9 @@ package app.morphe.manager.ui.screen.sources
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -384,21 +384,17 @@ private fun DialogHostScope.AppChangelogDialog(
     pages: List<Pair<BundleChangelogRequest, RemotePatchBundle>>,
     onDismissRequest: () -> Unit
 ) {
-    val scope = rememberCoroutineScope()
     // Kept by source, so one deleted under the dialog takes only its own notes with it
     val changelogs = pages.map { (page, src) ->
         key(src.uid) { rememberBundleChangelogLoader(src, page.sinceVersion, page.subject) }
     }
 
-    val pagerState = rememberPagerState { pages.size }
-    // The pager settles its own page as the count changes, so a frame can arrive holding an
-    // index past the pages a deleted source just left
-    val openIndex = pagerState.currentPage.coerceAtMost(pages.lastIndex)
+    val pagerState = rememberSourcePagerState(pages.map { (_, src) -> src.uid })
 
     // Not before the dialog has come in, so the shimmer is always seen first, see BundleChangelogDialog
     var entered by remember { mutableStateOf(false) }
-    LaunchedEffect(entered, pagerState.settledPage, changelogs) {
-        if (entered) changelogs.getOrNull(pagerState.settledPage)?.start()
+    LaunchedEffect(entered, pagerState.settledIndex, changelogs) {
+        if (entered) changelogs.getOrNull(pagerState.settledIndex)?.start()
     }
 
     ListDialog(
@@ -419,43 +415,39 @@ private fun DialogHostScope.AppChangelogDialog(
                 subtitle = stringResource(R.string.whats_new),
                 // The tabs between the sources stay put while the notes scroll
                 content = {
-                    SourceTabRow(
-                        selectedTabIndex = openIndex,
-                        modifier = Modifier.padding(top = Defaults.SpaceSmall)
-                    ) {
-                        pages.forEachIndexed { index, (_, src) ->
-                            SourceTab(
-                                source = src,
-                                name = src.displayTitle,
-                                // The version the source is at, which its newest notes are for
-                                detail = src.installedVersionSignature?.withVersionPrefix()?.isolateLtr().orEmpty(),
-                                selected = openIndex == index,
-                                onClick = { scope.launch { pagerState.animateScrollToPage(index) } }
-                            )
-                        }
+                    SourceTabRow(pagerState, modifier = Modifier.padding(top = Defaults.SpaceSmall)) { index, selected, onClick ->
+                        val (_, src) = pages.getOrNull(index) ?: return@SourceTabRow
+                        SourceTab(
+                            source = src,
+                            name = src.displayTitle,
+                            // The version the source is at, which its newest notes are for
+                            detail = src.installedVersionSignature?.withVersionPrefix()?.isolateLtr().orEmpty(),
+                            selected = selected,
+                            onClick = onClick
+                        )
                     }
                 }
             )
         },
         // Answers for the page in view, as translating and retrying are about its notes alone
-        footer = { BundleChangelogFooter(changelogs[openIndex], onDismissRequest) }
+        footer = { BundleChangelogFooter(changelogs[pagerState.openIndex], onDismissRequest) }
     ) {
-        // A remote stays on its source's page, the tabs being the way to the others
-        val pageFocus = rememberPagerPageFocus()
-        HorizontalPager(
+        SourcePager(
             state = pagerState,
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-        ) { index ->
-            val (page, src) = pages.getOrNull(index) ?: return@HorizontalPager
+        ) { index, listState, modifier ->
+            val (page, src) = pages.getOrNull(index) ?: return@SourcePager
             val changelog = changelogs[index]
             BundleChangelogContent(
                 state = changelog.state,
                 installedVersion = src.installedVersionSignature,
                 patchedVersion = page.sinceVersion,
                 older = changelog.olderReleases(),
-                modifier = pageFocus.fillMaxSize()
+                modifier = modifier,
+                listState = listState,
+                showIndicators = false
             )
         }
     }
@@ -513,7 +505,9 @@ private fun BundleChangelogContent(
     installedVersion: String?,
     patchedVersion: String?,
     older: OlderReleases,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    listState: LazyListState = rememberLazyListState(),
+    showIndicators: Boolean = true
 ) {
     Crossfade(
         targetState = state,
@@ -552,7 +546,9 @@ private fun BundleChangelogContent(
                         },
                         olderLabel = patchedVersion?.takeUnless { isPatchedListed }?.let {
                             stringResource(R.string.changelog_patched_with, it.withVersionPrefix().isolateLtr())
-                        }
+                        },
+                        listState = listState,
+                        showIndicators = showIndicators
                     )
                 }
             }

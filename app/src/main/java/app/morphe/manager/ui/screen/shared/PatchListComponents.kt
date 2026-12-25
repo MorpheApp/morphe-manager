@@ -104,7 +104,6 @@ fun LabeledSection(
     version: String? = null,
     count: Int? = null,
     icon: ImageVector? = null,
-    leading: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val effectiveVersion = version?.takeIf { it.isNotBlank() }
@@ -115,7 +114,6 @@ fun LabeledSection(
                 CardHeader(
                     title = title,
                     icon = icon,
-                    leading = leading,
                     trailing = {
                         effectiveVersion?.let { StatusBadge(text = it) }
                         if (count != null) {

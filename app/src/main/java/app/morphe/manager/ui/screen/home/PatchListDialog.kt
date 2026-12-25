@@ -11,6 +11,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CornerBasedShape
@@ -36,7 +37,7 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
 /**
- * One block of a patch list dialog: the patches of one app, of one source, or the universal ones.
+ * One block of a patch list dialog: the patches of one app, or the universal ones.
  *
  * @param packageName App the block lists its patches for, so their cards leave out what the block
  *   already says. Null for universal patches, which target no app.
@@ -53,14 +54,13 @@ internal class PatchListSection(
 )
 
 /**
- * A patch list dialog: a header naming the app or source the list belongs to, a search, a filter
- * over [sections] when there are several, and the patches block by block.
+ * A patch list dialog: a header naming the source the list belongs to, a search, a filter over
+ * [sections] when there are several, and the patches block by block.
  *
  * @param subtitle What the header sums the list up as.
- * @param accentColor Brand color of the app the list belongs to, when its source declares one.
+ * @param accentColor Color of the source the list belongs to.
  * @param notice Shown above the list, for what the user should know before reading it.
  * @param onExpertBadgeClick Marks the patches left out by default, and explains the mark.
- * @param headerActions What the list's owner offers in the header, ahead of the filter.
  * @param initialSection Key of the block the filter opens on, the whole list where null.
  */
 @Composable
@@ -76,8 +76,7 @@ internal fun DialogHostScope.PatchListDialog(
     initialSection: String? = null,
     accentColor: Color? = null,
     notice: (@Composable () -> Unit)? = null,
-    onExpertBadgeClick: (() -> Unit)? = null,
-    headerActions: @Composable RowScope.() -> Unit = {}
+    onExpertBadgeClick: (() -> Unit)? = null
 ) {
     val search = rememberSearchFieldState(initialQuery = initialQuery)
 
@@ -93,9 +92,7 @@ internal fun DialogHostScope.PatchListDialog(
     val matchesPatch = rememberPatchMatcher(search.query, allPatches)
     val groupingOptions = rememberPatchGroupingOptions()
 
-    // Each block with what the search and the filter leave of it, grouped the way the bundle asks.
-    // A bundle may declare several patches under one name and compatibility, so rows are keyed by
-    // their place in the block rather than by anything derived from the patch
+    // Each block with what the search and the filter leave of it, grouped the way the bundle asks
     val shownSections = remember(sections, matchesPatch, selected, groupingOptions) {
         sections
             .filter { selected == null || it.key == selected }
@@ -115,11 +112,8 @@ internal fun DialogHostScope.PatchListDialog(
     val commonTargets = remember(sections) {
         sections.associate { it.key to commonTargetOf(it.patches, it.packageName) }
     }
-    // A list about one app whose blocks all target the same versions names them once, in its header
-    val headerTarget = remember(sections, commonTargets) {
-        if (sections.map { it.packageName }.distinct().singleOrNull() == null) return@remember null
-        sections.mapNotNull { commonTargets[it.key] }.distinctBy { it.versions }.singleOrNull()
-    }
+    // A list about one app names its versions in the header, having no block to name them
+    val headerTarget = sections.singleOrNull()?.let { commonTargets[it.key] }
     val isFiltering = search.isFiltering || selected != null
     val searchLabel = stringResource(R.string.expert_mode_search)
     val hasSections = sections.size > 1
@@ -135,21 +129,8 @@ internal fun DialogHostScope.PatchListDialog(
                 subtitleLoading = isLoading,
                 search = search,
                 searchLabel = searchLabel,
-                badges = if (headerTarget == null || isLoading) null else {
-                    {
-                        var expanded by rememberSaveable(saveStateKey, "header_versions") {
-                            mutableStateOf(false)
-                        }
-                        VersionBadges(
-                            versions = headerTarget.versions.orEmpty().toList(),
-                            experimental = headerTarget.experimentalVersions.orEmpty(),
-                            expanded = expanded,
-                            onToggle = { expanded = !expanded }
-                        )
-                    }
-                }
+                badges = headerTarget?.let { { VersionBadges(it, saveStateKey) } }
             ) {
-                headerActions()
                 // A source can patch dozens of apps, more than a row of chips could hold
                 if (hasSections) {
                     TitleAction(
@@ -183,23 +164,7 @@ internal fun DialogHostScope.PatchListDialog(
         BackHandler(enabled = selected != null) { selectedKey = null }
         SearchFieldBackHandler(search)
 
-        // A list read from the database arrives a frame or two late, and an empty list reads
-        // as "nothing to patch" until it does
-        AnimatedContent(
-            targetState = isLoading,
-            transitionSpec = Animations.fadeCrossfade(),
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            label = "patchListLoading"
-        ) { loading ->
-            if (loading) {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    PulsingLogoIndicator(delayed = true)
-                }
-                return@AnimatedContent
-            }
-
+        PatchListBody(isLoading) {
             val listState = rememberLazyListState()
             // The list otherwise holds on to whichever row led it, which another block leaves
             // somewhere in the middle, so picking one starts the list over from its top
@@ -222,16 +187,12 @@ internal fun DialogHostScope.PatchListDialog(
                     val isFolded = !isFiltering && section.key in foldedKeys
 
                     val target = commonTargets[section.key]
-                    val targetVersions = target?.versions.orEmpty().toList()
 
                     // A list of several apps heads each one's patches as a block of its own
                     val head = if (!hasSections) null else PatchBlockHead(
                         key = "section_${section.key}",
                         folded = isFolded
                     ) { segment ->
-                        var versionsExpanded by rememberSaveable(saveStateKey, section.key) {
-                            mutableStateOf(false)
-                        }
                         PatchGroupHeader(
                             title = section.title,
                             count = groups.sumOf { it.items.size },
@@ -242,17 +203,7 @@ internal fun DialogHostScope.PatchListDialog(
                             }),
                             leading = { section.icon(Modifier.size(24.dp)) },
                             accentColor = section.accentColor,
-                            // The versions belong to the block's app, unless the list's header names them
-                            badges = if (headerTarget == null && targetVersions.isNotEmpty()) {
-                                {
-                                    VersionBadges(
-                                        versions = targetVersions,
-                                        experimental = target?.experimentalVersions.orEmpty(),
-                                        expanded = versionsExpanded,
-                                        onToggle = { versionsExpanded = !versionsExpanded }
-                                    )
-                                }
-                            } else null,
+                            badges = target?.let { { VersionBadges(it, "$saveStateKey:${section.key}") } },
                             shape = segment.shape,
                             modifier = Modifier
                                 .animatedListItem(this)
@@ -260,29 +211,19 @@ internal fun DialogHostScope.PatchListDialog(
                         )
                     }
 
-                    patchGroupRows(
+                    patchInfoRows(
                         sectionKey = section.key,
                         groups = groups,
-                        key = { (index, _): IndexedValue<PatchInfo> -> "${section.key}:$index" },
+                        packageName = section.packageName,
+                        commonVersions = target?.versions,
+                        saveStateKey = saveStateKey,
                         isFiltering = isFiltering,
                         folds = patchFolds,
                         onToggle = { group -> patchSections.toggle(section.key, group) },
                         accentColor = section.accentColor,
-                        head = head
-                    ) { (_, patch), segment ->
-                        PatchItemCard(
-                            patch = patch,
-                            saveStateKey = "$saveStateKey:${section.key}",
-                            packageName = section.packageName,
-                            commonVersions = target?.versions,
-                            onExpertBadgeClick = onExpertBadgeClick,
-                            accentColor = section.accentColor,
-                            shape = segment.shape,
-                            modifier = Modifier
-                                .animatedListItem(this)
-                                .endsBlock(segment.endsBlock)
-                        )
-                    }
+                        head = head,
+                        onExpertBadgeClick = onExpertBadgeClick
+                    )
                 }
             }
         }
@@ -290,11 +231,76 @@ internal fun DialogHostScope.PatchListDialog(
 }
 
 /**
+ * [content] of a patch list dialog, or the loading mark until the patches are read. They arrive a
+ * frame or two late, and an empty list reads as "nothing to patch" until they do.
+ */
+@Composable
+internal fun ColumnScope.PatchListBody(isLoading: Boolean, content: @Composable () -> Unit) {
+    AnimatedContent(
+        targetState = isLoading,
+        transitionSpec = Animations.fadeCrossfade(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .weight(1f),
+        label = "patchListLoading"
+    ) { loading ->
+        if (loading) {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                PulsingLogoIndicator(delayed = true)
+            }
+        } else {
+            content()
+        }
+    }
+}
+
+/**
+ * The patches of one source or app in a [PatchItemCard] each, block by block, see [patchGroupRows].
+ * A bundle may declare several patches under one name and compatibility, so rows are keyed by their
+ * place in the section rather than by anything derived from the patch.
+ */
+internal fun LazyListScope.patchInfoRows(
+    sectionKey: String,
+    groups: List<PatchGroup<IndexedValue<PatchInfo>>>,
+    packageName: String?,
+    commonVersions: Set<String>?,
+    saveStateKey: String,
+    isFiltering: Boolean,
+    folds: PatchFolds,
+    onToggle: (PatchGroup<IndexedValue<PatchInfo>>) -> Unit,
+    accentColor: Color? = null,
+    head: PatchBlockHead? = null,
+    onExpertBadgeClick: (() -> Unit)? = null
+) = patchGroupRows(
+    sectionKey = sectionKey,
+    groups = groups,
+    key = { (index, _) -> "$sectionKey:$index" },
+    isFiltering = isFiltering,
+    folds = folds,
+    onToggle = onToggle,
+    accentColor = accentColor,
+    head = head
+) { (_, patch), segment ->
+    PatchItemCard(
+        patch = patch,
+        saveStateKey = "$saveStateKey:$sectionKey",
+        packageName = packageName,
+        commonVersions = commonVersions,
+        onExpertBadgeClick = onExpertBadgeClick,
+        accentColor = accentColor,
+        shape = segment.shape,
+        modifier = Modifier
+            .animatedListItem(this)
+            .endsBlock(segment.endsBlock)
+    )
+}
+
+/**
  * Footer of a patch list dialog: translating the descriptions beside the close button, where the
  * app language has a translation to offer.
  */
 @Composable
-private fun PatchListFooter(onClose: () -> Unit) {
+internal fun PatchListFooter(onClose: () -> Unit) {
     AppDialogActions(
         // A row lays its actions out from the right, so the close button ends up there
         actions = listOfNotNull(
@@ -369,7 +375,7 @@ private val SectionFilterMaxHeight = 280.dp
  * @param shape Its place among the rows of its block, see [ListSegment].
  */
 @Composable
-internal fun PatchItemCard(
+private fun PatchItemCard(
     patch: PatchInfo,
     saveStateKey: String,
     packageName: String?,
@@ -379,17 +385,14 @@ internal fun PatchItemCard(
     accentColor: Color? = null,
     shape: CornerBasedShape? = null
 ) {
-    var expandVersions by rememberSaveable(saveStateKey, patch.name, "versions") {
-        mutableStateOf(false)
-    }
     var expandOptions by rememberSaveable(saveStateKey, patch.name, "options") {
         mutableStateOf(false)
     }
 
     val options = patch.options.orEmpty()
-    val compatible = packageName?.let(patch::targetFor)
     // A universal patch has none, and most others share the versions their block names above them
-    val versions = compatible?.versions.orEmpty().takeIf { it != commonVersions }.orEmpty().toList()
+    val ownTarget = packageName?.let(patch::targetFor)
+        ?.takeIf { !it.versions.isNullOrEmpty() && it.versions != commonVersions }
     val isExpertOnly = !patch.include && onExpertBadgeClick != null
 
     val cardColor = cardFill()
@@ -424,18 +427,13 @@ internal fun PatchItemCard(
                     }
                 }
 
-                if (versions.isNotEmpty() || options.isNotEmpty() || isExpertOnly) {
+                if (ownTarget != null || options.isNotEmpty() || isExpertOnly) {
                     FlowRow(
                         modifier = Modifier.padding(top = Defaults.SpaceMedium),
                         horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
                         verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
                     ) {
-                        VersionBadges(
-                            versions = versions,
-                            experimental = compatible?.experimentalVersions.orEmpty(),
-                            expanded = expandVersions,
-                            onToggle = { expandVersions = !expandVersions }
-                        )
+                        if (ownTarget != null) VersionBadges(ownTarget, "$saveStateKey:${patch.name}")
 
                         if (options.isNotEmpty()) {
                             AppAccentBadge(
@@ -496,17 +494,15 @@ internal fun PatchItemCard(
 }
 
 /**
- * The versions an app is patched at: the first, then the rest behind a badge that folds them out,
+ * The versions [target] is patched at: the first, then the rest behind a badge that folds them out,
  * one after another. Emitted into the caller's row, so a card keeps its other badges beside them.
  * They wear the color of the header, block or card they belong to, see [LocalAccent].
  */
 @Composable
-private fun VersionBadges(
-    versions: List<String>,
-    experimental: Set<String>,
-    expanded: Boolean,
-    onToggle: () -> Unit
-) {
+private fun VersionBadges(target: CompatiblePackage, saveStateKey: String) {
+    var expanded by rememberSaveable(saveStateKey) { mutableStateOf(false) }
+    val versions = target.versions.orEmpty()
+    val experimental = target.experimentalVersions.orEmpty()
     val accentColor = LocalAccent.current
     versions.forEachIndexed { index, version ->
         // The first version stands from the start, and only the ones folding out animate
@@ -518,7 +514,7 @@ private fun VersionBadges(
         AppAccentBadge(
             text = if (expanded) stringResource(R.string.less) else "+${versions.size - 1}",
             accentColor = accentColor,
-            onClick = onToggle
+            onClick = { expanded = !expanded }
         )
     }
 }
@@ -554,7 +550,7 @@ private fun FoldingBadge(
  *   on as the app details' chips do. An experimental one keeps its warning.
  */
 @Composable
-private fun PatchVersionBadge(
+internal fun PatchVersionBadge(
     version: String,
     isExperimental: Boolean,
     accentColor: Color? = null
@@ -571,7 +567,7 @@ private fun PatchVersionBadge(
  * What most of [patches] target on [packageName]: the compatibility entry they share, or null
  * where they name no versions, as universal patches do.
  */
-private fun commonTargetOf(patches: List<PatchInfo>, packageName: String?): CompatiblePackage? {
+internal fun commonTargetOf(patches: List<PatchInfo>, packageName: String?): CompatiblePackage? {
     if (packageName == null) return null
     return patches
         .mapNotNull { patch -> patch.targetFor(packageName) }
