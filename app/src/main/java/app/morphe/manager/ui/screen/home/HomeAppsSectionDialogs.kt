@@ -6,14 +6,13 @@
 package app.morphe.manager.ui.screen.home
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
+import app.morphe.manager.ui.screen.shared.CategoryDialogs
 import app.morphe.manager.ui.screen.shared.CommunityPatchesNoticeDialog
 import app.morphe.manager.ui.screen.shared.ConfirmDialog
 import app.morphe.manager.ui.screen.shared.DialogHost
-import app.morphe.manager.ui.screen.shared.htmlAnnotatedString
 
 /**
  * Dialogs the apps section can raise. Split out so the section itself reads as list and bar
@@ -43,44 +42,15 @@ internal fun HomeAppsSectionDialogs(
         CommunityPatchesNoticeDialog(onDismiss = { state.showCommunityNotice = false }, search = searchQuery)
     }
 
-    DialogHost(target = state.categoryNameRequest) { request ->
-        CategoryNameDialog(
-            category = request.category,
-            onDismiss = { state.categoryNameRequest = null },
-            onConfirm = { name ->
-                val category = request.category
-                if (category == null) appActions.onCreateCategory(name)
-                else appActions.onRenameCategory(category.id, name)
-                state.categoryNameRequest = null
-            }
-        )
-    }
-
-    // Held in state so the dialog outlives the bar closing on Delete tap
-    val pendingDeleteCategory = state.pendingDeleteCategoryId?.let { pendingId ->
-        apps.categoryState.categories.firstOrNull { it.id == pendingId }
-    }
-    // A category gone from under the prompt takes the prompt with it
-    if (state.pendingDeleteCategoryId != null && pendingDeleteCategory == null) {
-        SideEffect { state.pendingDeleteCategoryId = null }
-    }
-    DialogHost(target = pendingDeleteCategory) { category ->
-        ConfirmDialog(
-            title = stringResource(R.string.home_category_delete_title, category.name),
-            message = htmlAnnotatedString(
-                stringResource(
-                    R.string.home_category_delete_moves_apps,
-                    stringResource(R.string.home_category_uncategorized)
-                )
-            ),
-            primaryText = stringResource(R.string.delete),
-            onDismiss = { state.pendingDeleteCategoryId = null },
-            onConfirm = {
-                appActions.onDeleteCategory(category.id)
-                state.pendingDeleteCategoryId = null
-            }
-        )
-    }
+    CategoryDialogs(
+        state = state.categoryDialogs,
+        actions = appActions.categories,
+        categories = apps.categoryState.categories,
+        nameDescription = R.string.home_category_name_description,
+        deleteMessage = R.string.home_category_delete_moves_apps,
+        selection = { state.selectedPackages.keys.toSet() },
+        onSelectionMoved = state::exitMultiSelect
+    )
 
     DialogHost(visible = state.showPatchSourcesDialog) {
         AppPatchSourcesDialog(
@@ -90,26 +60,6 @@ internal fun HomeAppsSectionDialogs(
             onDismiss = {
                 state.showPatchSourcesDialog = false
                 state.exitMultiSelect()
-            }
-        )
-    }
-
-    DialogHost(visible = state.showMoveCategoryDialog) {
-        MoveToCategoryDialog(
-            categories = apps.categoryState.categories,
-            onDismiss = { state.showMoveCategoryDialog = false },
-            onSelect = { categoryId ->
-                appActions.onAssignAppsToCategory(state.selectedPackages.keys.toSet(), categoryId)
-                state.exitMultiSelect()
-                state.showMoveCategoryDialog = false
-            },
-            onCreateAndSelect = { name ->
-                val categoryId = appActions.onCreateCategory(name)
-                if (categoryId.isNotBlank()) {
-                    appActions.onAssignAppsToCategory(state.selectedPackages.keys.toSet(), categoryId)
-                    state.exitMultiSelect()
-                    state.showMoveCategoryDialog = false
-                }
             }
         )
     }

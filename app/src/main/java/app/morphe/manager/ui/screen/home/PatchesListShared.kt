@@ -194,7 +194,7 @@ internal fun PatchGroupHeader(
 
     // Handed to the badges in the row, so they wear the block's color, or none, as its fill does
     ProvideCardAccent(accentColor, fill ?: GlassButtonDefaults.containerColor()) {
-        HomeGlassCategoryRow(
+        GlassCategoryRow(
             title = title,
             count = pluralStringResource(R.plurals.patch_count, count, count.toString()),
             onClick = onToggle,

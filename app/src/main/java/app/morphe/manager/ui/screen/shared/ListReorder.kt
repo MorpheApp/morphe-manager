@@ -31,13 +31,19 @@ import sh.calvin.reorderable.rememberReorderableLazyListState
  * A list being dragged into a new order, and the ways out of it: [onDone] keeps the new order,
  * [onReset] goes back to the default one, and [onCancel] drops the changes. A list with no order
  * of its own to go back to leaves [onReset] out, and one with nothing to drop [onCancel].
+ * [groupTitle] names the group being dragged alone, whose own header the list then leaves out.
  */
 @Immutable
 internal class ListReorder(
     val onDone: () -> Unit,
     val onReset: (() -> Unit)? = null,
-    val onCancel: (() -> Unit)? = null
-)
+    val onCancel: (() -> Unit)? = null,
+    val groupTitle: String? = null
+) {
+    /** The line under the page's title while the list is dragged. */
+    val subtitle: String
+        @Composable get() = listOfNotNull(groupTitle, stringResource(R.string.reorder_list_hint)).joinToString(" • ")
+}
 
 /**
  * Reorder state for a list that runs on under its page's header and bars, [top] and [bottom] deep.
@@ -53,6 +59,14 @@ internal fun rememberPageReorderState(
 ): ReorderableLazyListState {
     val edges = remember(top, bottom) { PaddingValues(top = top, bottom = bottom) }
     return rememberReorderableLazyListState(listState, edges, onMove = onMove)
+}
+
+/** Calls [onEnd] once a reorder kept to [scope] is over, with what it was kept to, see [OnValueChange]. */
+@Composable
+internal fun <T : Any> ScopedReorderEnd(scope: T?, onEnd: (T) -> Unit) {
+    OnValueChange(scope) { left ->
+        if (left != null && scope == null) onEnd(left)
+    }
 }
 
 /**
@@ -104,4 +118,39 @@ internal fun ReorderHeaderActions(reorder: ListReorder) {
         onClick = onDone,
         style = TitleActionStyle.Accent
     )
+}
+
+/** This list with the item at [from] moved to [to], or as it is when it has no such places. */
+internal fun <T> List<T>.moved(from: Int, to: Int): List<T> {
+    if (from !in indices || to !in indices || from == to) return this
+    return toMutableList().apply { add(to, removeAt(from)) }
+}
+
+/**
+ * This order with an item moved [from] one place [to] another among those of [scope] alone, the
+ * rest staying where they are. All of it is the scope when that is null.
+ */
+internal fun <T> List<T>.movedWithin(scope: Set<T>?, from: Int, to: Int): List<T> {
+    if (scope == null) return moved(from, to)
+    val scoped = filter { it in scope }.moved(from, to).iterator()
+    return map { if (it in scope) scoped.next() else it }
+}
+
+/** This order narrowed to what [current] still holds, with what it does not know yet after it. */
+internal fun <T> List<T>.reconciledWith(current: List<T>): List<T> {
+    val known = current.toSet()
+    val kept = filter { it in known }
+    val keptSet = kept.toSet()
+    return kept + current.filter { it !in keptSet }
+}
+
+/**
+ * These groups in [order] by their [key], with the ones it does not name, or that have no key,
+ * after them as they came.
+ */
+internal fun <G, K : Any> List<G>.orderedBy(order: List<K>, key: (G) -> K?): List<G> {
+    val byKey = mapNotNull { group -> key(group)?.let { it to group } }.toMap()
+    val ordered = order.mapNotNull(byKey::get)
+    val orderedKeys = ordered.mapNotNullTo(mutableSetOf(), key)
+    return ordered + filter { group -> key(group).let { it == null || it !in orderedKeys } }
 }

@@ -1,0 +1,175 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-manager
+ */
+
+package app.morphe.manager.ui.screen.shared
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CornerBasedShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import app.morphe.manager.R
+import com.composables.icons.materialsymbols.MaterialSymbols
+import com.composables.icons.materialsymbols.rounded.*
+
+/**
+ * Frosted-glass row primitive shared by [CategoryHeader] and the rows styled after it.
+ *
+ * When both [onClick] and [onLongClick] are non-null a `combinedClickable` is wired; when
+ * only [onLongClick] is present, [onClick] falls back to a no-op so long-press can still fire
+ * on a non-tappable row.
+ *
+ * A non-null [color] replaces the frosted fill, for rows that belong to something already
+ * carrying a color of its own. [below] goes under the title, in its column, as a list item's
+ * supporting line does. A [shape] given outright, as a segment of a block takes from its place,
+ * is taken over [cornerRadius] and eased into as it changes.
+ */
+@Composable
+internal fun GlassCategoryRow(
+    title: String,
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
+    leading: (@Composable () -> Unit)? = null,
+    count: String? = null,
+    cornerRadius: Dp = Defaults.CornerLargeIncreased,
+    shape: CornerBasedShape? = null,
+    color: Color? = null,
+    borderColor: Color? = null,
+    below: (@Composable () -> Unit)? = null,
+    trailing: @Composable RowScope.() -> Unit = {}
+) {
+    val shape = shape?.let { animateCornersAsState(it) } ?: RoundedCornerShape(cornerRadius)
+    val containerColor = color ?: GlassButtonDefaults.containerColor()
+    val borderColor = borderColor ?: GlassButtonDefaults.borderColor()
+    val contentColor = MaterialTheme.colorScheme.onSurface
+    val mutedContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+
+    val interactionModifier = when {
+        onLongClick != null -> Modifier.shapedCombinedClickable(
+            shape = shape,
+            onLongClick = onLongClick,
+            onClick = onClick ?: {}
+        )
+        onClick != null -> Modifier.shapedClickable(shape, onClick = onClick)
+        else -> Modifier
+    }
+
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .then(interactionModifier),
+        color = containerColor,
+        contentColor = contentColor,
+        shape = shape,
+        border = CardBorder.of(borderColor)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                // A supporting line makes it a two-line item, which keeps more room around it
+                .padding(
+                    // Inset as the cards it heads, so a block keeps one edge
+                    horizontal = Defaults.SpaceLarge,
+                    vertical = if (below != null) Defaults.SpaceMedium else Defaults.SpaceSmall
+                ),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
+        ) {
+            leading?.invoke()
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
+                ) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Medium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
+                    if (count != null) {
+                        Text(
+                            text = count,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = mutedContentColor,
+                            maxLines = 1
+                        )
+                    }
+                }
+                below?.invoke()
+            }
+            trailing()
+        }
+    }
+}
+
+/**
+ * Row that titles one collapsible section of a grouped list.
+ *
+ * @param onToggle Folds or unfolds the section, or null for one that stays as it is.
+ * @param folderTint Color of the folder, which hints at what a collapsed section holds.
+ * @param leading Stands in for the folder.
+ * @param accent Color of a section that belongs to something already carrying one.
+ */
+@Composable
+internal fun CategoryHeader(
+    title: String,
+    count: String,
+    collapsed: Boolean,
+    onToggle: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+    onLongPress: (() -> Unit)? = null,
+    folderTint: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    leading: (@Composable () -> Unit)? = null,
+    accent: Color? = null,
+    dragHandle: (@Composable () -> Unit)? = null
+) {
+    GlassCategoryRow(
+        title = title,
+        count = count,
+        onClick = onToggle,
+        onLongClick = onLongPress,
+        leading = leading ?: {
+            Icon(
+                imageVector = if (collapsed) MaterialSymbols.Rounded.Folder else MaterialSymbols.Rounded.Folder_open,
+                contentDescription = null,
+                modifier = Modifier.size(24.dp),
+                tint = folderTint
+            )
+        },
+        trailing = {
+            dragHandle?.invoke()
+            if (onToggle != null) {
+                Icon(
+                    imageVector = if (collapsed) MaterialSymbols.Rounded.Expand_more else MaterialSymbols.Rounded.Expand_less,
+                    contentDescription = stringResource(if (collapsed) R.string.expand else R.string.collapse),
+                    modifier = Modifier.size(24.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        },
+        color = appAccentCardFill(accent),
+        borderColor = accent?.let { appAccentBorder(it) },
+        modifier = modifier
+    )
+}

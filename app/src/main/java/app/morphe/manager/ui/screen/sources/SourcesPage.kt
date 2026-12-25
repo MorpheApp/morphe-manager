@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -24,19 +25,21 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import app.morphe.manager.R
-import app.morphe.manager.domain.apk.exportFileName
 import app.morphe.manager.domain.bundles.*
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.hasPrereleaseChannel
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.isDefault
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.usesPrerelease
 import app.morphe.manager.domain.bundles.RemoteUrlCheck
 import app.morphe.manager.domain.manager.SourceBundleSortMode
+import app.morphe.manager.domain.manager.SourceGrouping
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.BundleChangelogRequest
+import app.morphe.manager.ui.model.CategoryGroup
 import app.morphe.manager.ui.model.SourceFilterMode
 import app.morphe.manager.ui.screen.home.*
 import app.morphe.manager.ui.screen.patcher.IncompatiblePatcherVersionDialog
 import app.morphe.manager.ui.screen.shared.*
+import app.morphe.manager.ui.viewmodel.CategoryActions
 import app.morphe.manager.ui.viewmodel.HomeViewModel
 import app.morphe.manager.ui.viewmodel.SourceAppCount
 import app.morphe.manager.ui.viewmodel.SourceListState
@@ -52,8 +55,8 @@ private val SourceShimmerRows = (0 until 4).toList()
 
 /**
  * The sources page of the main screen: every patch source as a card folding out its details and
- * actions, searched from the page's header, sorted and filtered from a panel docked under the list,
- * and long-pressed into a selection acted on at once or dragged into order.
+ * actions, searched from the page's header, sorted, filtered and grouped from a panel docked under
+ * the list, and long-pressed into a selection acted on at once or dragged into order.
  *
  * @param bottomBarHeight Height of the navigation floating over the page, which the list ends clear of.
  * @param state The panels docked under the list, held by the screen, whose navigation gives way to them.
@@ -142,6 +145,8 @@ fun SourcesPage(
         onSetUseExperimentalVersions = homeViewModel.sources::setUseExperimentalVersions,
         onTrustSigningKey = homeViewModel.sources::trustNewSigningKey,
         onSortModeChange = homeViewModel.sourceList::setSortMode,
+        onGroupingChange = homeViewModel.sourceList::setGrouping,
+        categories = homeViewModel.sourceList.categories,
         onCheckChangedLink = { url, bundle -> homeViewModel.patchBundleRepository.checkRemoteUrl(url, replacing = bundle) },
         onChangeLink = homeViewModel.sources::changeSourceLink
     )
@@ -166,6 +171,8 @@ private fun SourcesPageContent(
     onSetUseExperimentalVersions: (List<PatchBundleSource>, Boolean) -> Unit,
     onTrustSigningKey: (RemotePatchBundle) -> Unit,
     onSortModeChange: (SourceBundleSortMode) -> Unit,
+    onGroupingChange: (SourceGrouping) -> Unit,
+    categories: CategoryActions<Int>,
     // The link a source was added with, as the user typed it
     onCheckChangedLink: (String, RemotePatchBundle) -> RemoteUrlCheck,
     onChangeLink: (RemotePatchBundle, String) -> Unit
@@ -219,47 +226,59 @@ private fun SourcesPageContent(
         // A source deleted or gone from under the selection is nothing left to act on
         state.selection.retain { it in sourceUids }
         if (isDragging) return@LaunchedEffect
-        val existing = localOrder.filter { uid -> uid in sourceUids }
-        val added = sourceUids.filter { it !in existing }
-        val merged = existing + added
-        if (merged != localOrder) localOrder = merged
+        localOrder = localOrder.reconciledWith(sourceUids)
     }
     val sourceSortMode = list.sortMode
+    // The tour points into the first source, which a collapsed category would hide
+    val isGrouped = list.grouping == SourceGrouping.CATEGORIES && isSearchable && !isTourRunning
     val isManualSort = sourceSortMode == SourceBundleSortMode.MANUAL
     // The list otherwise holds on to whichever source led it, which a new order leaves somewhere
     // in the middle, so a new order starts the list over from its top. A search ranks its results,
-    // so every new query is a new order too, and so is a new filter. Requested in the pass that
-    // brings the order, so the list is laid out from the top at once rather than a frame later
-    val order = Triple(sourceSortMode, sourceFilter, search.query)
-    val listedOrder = remember { mutableListOf(order) }
-    if (listedOrder[0] != order) {
-        listedOrder[0] = order
-        listState.requestScrollToItem(0)
-    }
+    // so every new query is a new order too, and so is a new filter or grouping. Requested in the
+    // pass that brings the order, so the list is laid out from the top at once rather than a frame
+    // later
+    val order = listOf(sourceSortMode, sourceFilter, isGrouped, search.query)
+    OnValueChange(order) { listState.requestScrollToItem(0) }
     val searchMatches = remember(list.search, search.query) { list.search.matches(search.query) }
     val visibleSources = remember(list, localOrder, sourceFilter, search.query, searchMatches) {
         list.arrange(localOrder, sourceFilter, search.query, searchMatches)
+    }
+    // What a search or a filter finds is shown whichever category it is in
+    val isExpandingAll = search.isFiltering || sourceFilter.isActive
+    val rows = remember(list, visibleSources, isGrouped, isExpandingAll, state.reorder) {
+        list.rows(visibleSources, isGrouped, isExpandingAll, state.reorder)
+    }
+    val reorderedCategory = (state.reorder as? SourceReorder.Sources)?.category
+    // The list holds on to the card that led the reorder, which leaves the header of its category
+    // above the screen, so the list goes on from that header instead
+    ScopedReorderEnd(reorderedCategory) { left ->
+        val header = rows.indexOfFirst { it is SourceRow.Header && it.group.category?.id == left.category?.id }
+        if (header >= 0) listState.requestScrollToItem(header)
     }
     // The alphabet rail reads positions off a list that is in name order, which a search ranking
     // results by relevance no longer is
     val alphabetScrollMode = !search.isFiltering &&
             (sourceSortMode == SourceBundleSortMode.NAME_ASC ||
                     sourceSortMode == SourceBundleSortMode.NAME_DESC)
-    val sourceScrollTargets = remember(alphabetScrollMode, visibleSources) {
+    val sourceScrollTargets = remember(alphabetScrollMode, rows) {
         if (!alphabetScrollMode) {
             emptyList()
         } else {
-            buildIndexedScrollTargets(visibleSources) { source -> source.displayTitle }
+            buildScrollTargets { emit ->
+                rows.forEachIndexed { index, row ->
+                    if (row is SourceRow.Card) emit(index, row.source.displayTitle)
+                }
+            }
         }
     }
     val haptic = LocalHapticFeedback.current
 
-    // A step of the reorder without the drag, which a screen reader moves a source by instead
-    fun moveSource(uid: Int, by: Int) {
-        val from = localOrder.indexOf(uid)
-        val to = from + by
-        if (from < 0 || to !in localOrder.indices) return
-        localOrder = localOrder.toMutableList().apply { add(to, removeAt(from)) }
+    fun moveRow(from: Int, to: Int) {
+        when (val reorder = state.reorder) {
+            is SourceReorder.Categories -> state.startCategoryReorder(reorder.order.moved(from, to))
+            is SourceReorder.Sources -> localOrder = localOrder.movedWithin(reorder.uids, from, to)
+            null -> Unit
+        }
     }
 
     val bundleToShowPatches = remember { mutableStateOf<PatchBundleSource?>(null) }
@@ -316,6 +335,8 @@ private fun SourcesPageContent(
     SearchFieldBackHandler(search)
     val searchLabel = stringResource(R.string.sources_search)
     val manualSortHint = stringResource(R.string.sources_sort_manual_hint)
+    val groupHint = stringResource(R.string.sources_group_categories_hint)
+    val categoryActionsUnavailable = stringResource(R.string.home_category_actions_unavailable)
 
     // What the options panel offers
     val listOptions = listOf(
@@ -330,21 +351,38 @@ private fun SourcesPageContent(
         ) {
             state.stopShowingIssues()
             pickedFilter = it
+        },
+        listOptionSection(
+            R.string.group, MaterialSymbols.Rounded.Category, list.grouping, SourceGrouping.NONE
+        ) { grouping ->
+            // Nothing on the page offers a first category until a source is selected
+            if (grouping == SourceGrouping.CATEGORIES && list.categoryState.categories.isEmpty()) {
+                messages.show(groupHint)
+            }
+            onGroupingChange(grouping)
         }
     )
 
-    val reorder = if (state.isReordering) {
+    val uncategorizedTitle = stringResource(R.string.home_category_uncategorized)
+    val listReorder = state.reorder?.let { reorder ->
         ListReorder(
             onDone = {
-                onReorder(localOrder)
+                when (reorder) {
+                    is SourceReorder.Categories -> categories.saveOrder(reorder.order)
+                    is SourceReorder.Sources -> onReorder(localOrder)
+                }
                 state.exitReorder()
             },
             onCancel = {
                 localOrder = sources.map { it.uid }
                 state.exitReorder()
-            }
+            },
+            groupTitle = reorderedCategory?.let { it.category?.name ?: uncategorizedTitle }
         )
-    } else null
+    }
+
+    // Each category orders its sources on its own, so a selection spread over several has no order to edit
+    val selectedCategory = if (isGrouped) list.categoryHolding(state.selection.keys.toSet()) else null
 
     // Every source an update reaches, the same as selecting them all and updating
     val refresh = { onUpdate(sources.filter { it is RemotePatchBundle && it.uid !in blockedSources }) }
@@ -355,18 +393,15 @@ private fun SourcesPageContent(
         header = {
             PageHeader(
                 title = stringResource(R.string.sources),
-                subtitle = if (reorder != null) {
-                    stringResource(R.string.reorder_list_hint)
-                } else {
-                    pluralStringResource(R.plurals.sources_management_subtitle, sources.size, sources.size.toString())
-                },
+                subtitle = listReorder?.subtitle
+                    ?: pluralStringResource(R.plurals.sources_management_subtitle, sources.size, sources.size.toString()),
                 // A query would narrow the list the order is being dragged on
-                search = search.takeIf { reorder == null },
+                search = search.takeIf { listReorder == null },
                 searchLabel = searchLabel,
                 searchEnabled = isSearchable
             ) {
-                if (reorder != null) {
-                    ReorderHeaderActions(reorder)
+                if (listReorder != null) {
+                    ReorderHeaderActions(listReorder)
                     return@PageHeader
                 }
                 RefreshAction(onRefresh = refresh, enabled = canRefresh)
@@ -399,7 +434,7 @@ private fun SourcesPageContent(
             SourcesSelectionBar(
                 state = state,
                 sources = sources,
-                listed = visibleSources,
+                listed = rows.filterIsInstance<SourceRow.Card>().map { it.source },
                 blocked = blockedSources.keys,
                 withExperimentalVersions = withExperimentalVersions,
                 experimentalVersionsEnabled = experimentalVersionsEnabled,
@@ -408,14 +443,35 @@ private fun SourcesPageContent(
                 onSetPrerelease = ::setPrerelease,
                 onSetExperimentalVersions = ::setExperimentalVersions,
                 onDelete = { bundlesToDelete.value = it },
+                onMoveToCategory = { state.categoryDialogs.isMovingSelection = true }.takeIf { isGrouped },
                 // Reorder maps list positions onto the full order, so a filtered list would move
                 // the wrong sources. A search is only put away, being typed again in a moment
-                onStartReorder = if (isManualSort && !sourceFilter.isActive) {
+                onStartReorder = if (
+                    isManualSort && !sourceFilter.isActive && (!isGrouped || selectedCategory != null)
+                ) {
                     {
                         search.collapse()
-                        state.startReorder()
+                        state.startReorder(selectedCategory)
                     }
                 } else null,
+                modifier = Modifier.fillMaxWidth()
+            )
+            CategoryActionBar(
+                activeCategoryTitle = state.activeCategory?.name,
+                visible = state.activeCategory != null,
+                onRename = {
+                    state.categoryDialogs.renaming = state.activeCategory
+                    state.closeCategory()
+                },
+                onDelete = {
+                    state.categoryDialogs.deleting = state.activeCategory
+                    state.closeCategory()
+                },
+                onEnterReorder = {
+                    search.collapse()
+                    state.startCategoryReorder(list.categoryState.categories.map { it.id })
+                },
+                onClose = state::closeCategory,
                 modifier = Modifier.fillMaxWidth()
             )
         },
@@ -424,10 +480,7 @@ private fun SourcesPageContent(
         // Clear of whichever floats over the list's lower edge, the navigation or the options
         val listBottom = maxOf(bottomBarHeight, insets.bottom)
         val reorderableState = rememberPageReorderState(listState, insets.top, listBottom) { from, to ->
-            val newOrder = localOrder.toMutableList()
-            val moved = newOrder.removeAt(from.index)
-            newOrder.add(to.index, moved)
-            localOrder = newOrder
+            moveRow(from.index, to.index)
         }
         // Bundle cards, running on under the header and the navigation floating over the page
         val listRowResizing = remember { ListRowResizing() }
@@ -473,7 +526,38 @@ private fun SourcesPageContent(
                             }
                         }
 
-                        items(visibleSources, key = { bundle -> bundle.uid }) { bundle ->
+                        items(rows, key = { it.key }, contentType = { it::class }) { row ->
+                            if (row is SourceRow.Header) {
+                                val category = row.group.category
+                                ReorderableItem(
+                                    reorderableState,
+                                    key = row.key,
+                                    animateItemModifier = Modifier.animatedListItem(this)
+                                ) {
+                                    SourceCategoryHeader(
+                                        group = row.group,
+                                        hasIssues = row.group.items.any { list.matches(it, SourceFilterMode.ISSUES) },
+                                        onToggle = { categories.toggleCollapsed(category?.id) }
+                                            .takeUnless { isExpandingAll },
+                                        onLongPress = {
+                                            if (category != null) state.openCategory(category)
+                                            else messages.show(categoryActionsUnavailable)
+                                        },
+                                        isSelecting = state.isSelecting,
+                                        dragHandle = if (state.isReordering) {
+                                            {
+                                                DragHandle(
+                                                    modifier = Modifier.draggableHandle(
+                                                        onDragStarted = { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
+                                                    )
+                                                )
+                                            }
+                                        } else null
+                                    )
+                                }
+                                return@items
+                            }
+                            val bundle = (row as SourceRow.Card).source
                             val useExperimentalVersions = bundle.uid.toString() in experimentalVersionsEnabled
 
                             val isFirstCard = bundle.uid == visibleSources.firstOrNull()?.uid
@@ -570,7 +654,8 @@ private fun SourcesPageContent(
                                         )
                                     } else null,
                                     onMove = if (state.isReordering) {
-                                        { by -> moveSource(bundle.uid, by) }
+                                        // A step without the drag, which a screen reader moves a source by instead
+                                        { by -> rows.indexOf(row).let { moveRow(it, it + by) } }
                                     } else null,
                                     tour = onboardingState?.takeIf { isFirstCard },
                                     modifier = Modifier.zIndex(if (itemIsDragging) 1f else 0f)
@@ -639,6 +724,16 @@ private fun SourcesPageContent(
         )
     }
 
+    CategoryDialogs(
+        state = state.categoryDialogs,
+        actions = categories,
+        categories = list.categoryState.categories,
+        nameDescription = R.string.sources_category_name_description,
+        deleteMessage = R.string.sources_category_delete_moves_sources,
+        selection = { state.selection.keys.toSet() },
+        onSelectionMoved = state::exitSelection
+    )
+
     // New signing key confirmation dialog
     DialogHost(target = bundleToTrustKey) { bundle ->
         SigningKeyTrustDialog(
@@ -697,6 +792,33 @@ private fun SourcesPageContent(
         request = bundleToShowChangelogUid?.let { BundleChangelogRequest(it) },
         sources = sources,
         onDismissRequest = { bundleToShowChangelogUid = null }
+    )
+}
+
+/**
+ * The header of a category, or of the uncategorized sources.
+ *
+ * @param hasIssues Whether a source in it needs attention, which a collapsed category still tells.
+ * @param onToggle Folds or unfolds it, or null while every category is kept open.
+ * @param dragHandle Set while the categories are being reordered, which nothing else is offered in.
+ */
+@Composable
+private fun SourceCategoryHeader(
+    group: CategoryGroup<PatchBundleSource>,
+    hasIssues: Boolean,
+    onToggle: (() -> Unit)?,
+    onLongPress: () -> Unit,
+    isSelecting: Boolean,
+    dragHandle: (@Composable () -> Unit)?
+) {
+    CategoryHeader(
+        title = group.category?.name ?: stringResource(R.string.home_category_uncategorized),
+        count = pluralStringResource(R.plurals.source_count, group.items.size, group.items.size.toString()),
+        collapsed = group.collapsed,
+        onToggle = onToggle.takeIf { dragHandle == null },
+        onLongPress = onLongPress.takeIf { dragHandle == null && !isSelecting },
+        folderTint = if (hasIssues) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+        dragHandle = dragHandle
     )
 }
 

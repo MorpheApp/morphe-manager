@@ -146,7 +146,7 @@ fun HomeScreen(
     val homeAppItems = homeAppState?.visible ?: emptyList()
     val hiddenAppItems = homeAppState?.hidden ?: emptyList()
     val leftOutApps by homeViewModel.apps.leftOutApps.collectAsStateWithLifecycle()
-    val homeAppCategoryState = homeAppState?.categoryState ?: HomeAppCategoryState(emptyList(), emptyMap())
+    val homeAppCategoryState = homeAppState?.categoryState ?: CategoryState()
     val homeAppCategoryViewMode = homeAppState?.categoryViewMode ?: HomeAppCategoryViewMode.ALL_APPS
     val homeAppSourceGroups = homeAppState?.sourceGroups ?: emptyList()
     val bundlePipelineLoading = homeAppState == null
@@ -428,23 +428,10 @@ fun HomeScreen(
                             homeAppButtonPrefs.setFilterMode(mode.name.takeIf { mode.isActive })
                         },
                         onCategoryViewModeChange = { mode -> homeViewModel.apps.setAppCategoryViewMode(mode) },
-                        onCreateCategory = { name -> homeViewModel.apps.createAppCategory(name) },
-                        onRenameCategory = { categoryId, name ->
-                            homeViewModel.apps.renameAppCategory(categoryId, name)
-                        },
-                        onDeleteCategory = { categoryId -> homeViewModel.apps.deleteAppCategory(categoryId) },
-                        onSaveCategoryOrder = { categoryIds ->
-                            homeViewModel.apps.saveAppCategoryOrder(categoryIds)
-                        },
-                        onToggleCategoryCollapsed = { categoryId ->
-                            homeViewModel.apps.toggleAppCategoryCollapsed(categoryId)
-                        },
                         onToggleSourceGroupCollapsed = { sourceUid ->
                             homeViewModel.apps.toggleAppSourceGroupCollapsed(sourceUid)
                         },
-                        onAssignAppsToCategory = { packageNames, categoryId ->
-                            homeViewModel.apps.assignAppsToCategory(packageNames, categoryId)
-                        }
+                        categories = homeViewModel.apps.categories
                     ),
                     chromeActions = HomeChromeActions(
                         onOtherAppsClick = { homeViewModel.startOtherAppsFlow(otherAppsText) },

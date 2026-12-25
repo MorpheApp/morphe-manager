@@ -23,6 +23,7 @@ import app.morphe.manager.domain.manager.HomeAppCategoryViewMode
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.screen.shared.DragHandle
+import app.morphe.manager.ui.screen.shared.moved
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.ReorderableLazyListState
 
@@ -147,7 +148,7 @@ internal fun LazyListScope.groupedAppCards(
                             appActions.onToggleSourceGroupCollapsed(sourceUid)
                         } else {
                             // null id = uncategorized bucket
-                            appActions.onToggleCategoryCollapsed(group.id)
+                            appActions.categories.toggleCollapsed(group.id)
                         }
                     },
                     onLongPress = headerLongPress,
@@ -238,14 +239,12 @@ internal fun LazyListScope.flatAppCards(
         // Moves the card one step and reports where it landed, so a screen reader user hears
         // the result of an action they cannot see
         fun moveBy(offset: Int, announcePosition: Int) {
-            val current = state.localOrder.toMutableList()
+            val current = state.localOrder
             val from = current.indexOf(item.id)
             val target = from + offset
             if (from < 0 || target !in current.indices) return
-            val moved = current.removeAt(from)
-            current.add(target, moved)
-            state.localOrder = current
-            appActions.onSaveOrder(current)
+            state.localOrder = current.moved(from, target)
+            appActions.onSaveOrder(state.localOrder)
             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
             onMoveAnnouncement(
                 moveAnnouncementFormat.format(item.displayName, from + announcePosition, current.size)

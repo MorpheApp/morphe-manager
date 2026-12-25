@@ -70,6 +70,7 @@ val managerModule = module {
     singleOf(::SavedPatchConfiguration)
     singleOf(::RunPlanner)
     singleOf(::HomeAppButtonPreferences)
+    singleOf(::SourceCategoryStore)
     singleOf(::AppCoroutineScope)
     singleOf(::AppPatchUpdateChecker)
     singleOf(::BatchPlanResolver)

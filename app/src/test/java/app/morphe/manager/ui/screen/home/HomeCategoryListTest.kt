@@ -5,8 +5,8 @@
 
 package app.morphe.manager.ui.screen.home
 
-import app.morphe.manager.domain.manager.HomeAppCategory
-import app.morphe.manager.domain.manager.HomeAppCategoryState
+import app.morphe.manager.domain.manager.Category
+import app.morphe.manager.domain.manager.CategoryState
 import app.morphe.manager.ui.model.homeAppItem
 import app.morphe.manager.ui.viewmodel.HomeAppSourceGroup
 import kotlin.test.Test
@@ -18,10 +18,7 @@ class HomeCategoryListTest {
 
     private fun categories(ignoreCollapsed: Boolean) = buildHomeCategoryGroups(
         items = items,
-        categoryState = HomeAppCategoryState(
-            listOf(HomeAppCategory("a", "Video", collapsed = true)),
-            mapOf("app.one" to "a")
-        ),
+        categoryState = CategoryState(listOf(Category("a", "Video", collapsed = true)), mapOf("app.one" to "a")),
         uncategorizedTitle = "Uncategorized",
         ignoreCollapsed = ignoreCollapsed
     )
@@ -47,5 +44,24 @@ class HomeCategoryListTest {
         val open = listOf(false to false, false to false)
         assertEquals(open, categories(true).map { it.collapsed to it.collapsible })
         assertEquals(open, sources(true).map { it.collapsed to it.collapsible })
+    }
+
+    @Test
+    fun `an app is scrolled to with its header while that is near`() {
+        val groups = buildHomeCategoryGroups(
+            items = (1..9).map { homeAppItem("app$it", "app$it") },
+            categoryState = CategoryState(
+                listOf(Category("folded", "Folded", collapsed = true), Category("open", "Open")),
+                mapOf("app1" to "folded", "app2" to "open", "app3" to "open")
+            ),
+            uncategorizedTitle = "Uncategorized",
+            ignoreCollapsed = false
+        )
+
+        assertEquals(0, groups.rowOf("category_folded", setOf("app1")))
+        assertEquals(1, groups.rowOf("category_open", setOf("app3")))
+        assertEquals(4, groups.rowOf("uncategorized", setOf("app6")))
+        assertEquals(8, groups.rowOf("uncategorized", setOf("app9", "app7")))
+        assertEquals(null, groups.rowOf("category_gone", setOf("app1")))
     }
 }

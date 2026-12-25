@@ -239,6 +239,9 @@ class PreferencesManager(
     /** Patch source list ordering mode */
     val sourceBundleSortMode = stringPreference("source_bundle_sort_mode", SourceBundleSortMode.MANUAL.name)
 
+    /** What the sources page groups the sources by */
+    val sourceGrouping = enumPreference("source_grouping", SourceGrouping.NONE)
+
     /** On-disk cache of the remote source blocklist (JSON), so offline launches still enforce it. */
     val blocklistCache = stringPreference("blocklist_cache", "")
 
@@ -406,6 +409,9 @@ class PreferencesManager(
         val autoDownloadApkHelpersInBatch: Boolean? = null,
         val autoDownloadUnverifiableApkHelpers: Boolean? = null,
         val sourceBundleSortMode: String? = null,
+        val sourceGrouping: SourceGrouping? = null,
+        /** The categories of the sources page, with the sources under their endpoints instead of uids. */
+        val sourceCategories: CategoryState? = null,
         val saveOriginalApks: Boolean? = null,
         val savePatchedApks: Boolean? = null,
         val patcherCompletionSound: Boolean? = null,
@@ -482,6 +488,8 @@ class PreferencesManager(
                 autoDownloadApkHelpersInBatch = autoDownloadApkHelpersInBatch.takeIf { patching },
                 autoDownloadUnverifiableApkHelpers = autoDownloadUnverifiableApkHelpers.takeIf { patching },
                 sourceBundleSortMode = sourceBundleSortMode.takeIf { sources },
+                sourceGrouping = sourceGrouping.takeIf { sources },
+                sourceCategories = sourceCategories.takeIf { sources },
                 saveOriginalApks = saveOriginalApks.takeIf { patching },
                 savePatchedApks = savePatchedApks.takeIf { patching },
                 patcherCompletionSound = patcherCompletionSound.takeIf { patching },
@@ -545,6 +553,7 @@ class PreferencesManager(
         autoDownloadApkHelpersInBatch = autoDownloadApkHelpersInBatch.get(),
         autoDownloadUnverifiableApkHelpers = autoDownloadUnverifiableApkHelpers.get(),
         sourceBundleSortMode = sourceBundleSortMode.get(),
+        sourceGrouping = sourceGrouping.get(),
         saveOriginalApks = saveOriginalApks.get(),
         savePatchedApks = savePatchedApks.get(),
         patcherCompletionSound = patcherCompletionSound.get(),
@@ -634,6 +643,7 @@ class PreferencesManager(
         snapshot.autoDownloadApkHelpersInBatch?.let { autoDownloadApkHelpersInBatch.value = it }
         snapshot.autoDownloadUnverifiableApkHelpers?.let { autoDownloadUnverifiableApkHelpers.value = it }
         snapshot.sourceBundleSortMode?.let { sourceBundleSortMode.value = it }
+        snapshot.sourceGrouping?.let { sourceGrouping.value = it }
         snapshot.saveOriginalApks?.let { saveOriginalApks.value = it }
         snapshot.savePatchedApks?.let { savePatchedApks.value = it }
         snapshot.patcherCompletionSound?.let { patcherCompletionSound.value = it }

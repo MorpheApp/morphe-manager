@@ -38,7 +38,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
-import app.morphe.manager.domain.manager.HomeAppCategoryState
+import app.morphe.manager.domain.manager.CategoryState
 import app.morphe.manager.domain.manager.HomeAppCategoryViewMode
 import app.morphe.manager.domain.manager.HomeAppSortMode
 import app.morphe.manager.notification.UserMessages
@@ -47,6 +47,7 @@ import app.morphe.manager.ui.model.LeftOutApp
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.screen.sources.appMatchesQuery
 import app.morphe.manager.ui.theme.AppCardColorDefaults
+import app.morphe.manager.ui.viewmodel.CategoryActions
 import app.morphe.manager.ui.viewmodel.HomeAppSourceGroup
 import app.morphe.manager.util.KnownApps
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -68,7 +69,7 @@ data class HomeAppListUi(
     val showGestureHint: Boolean,
     val sortMode: HomeAppSortMode,
     val filterMode: HomeAppFilterMode,
-    val categoryState: HomeAppCategoryState,
+    val categoryState: CategoryState,
     val categoryViewMode: HomeAppCategoryViewMode,
     val sourceGroups: List<HomeAppSourceGroup>,
     /** Whether a batch queue is waiting to be started, which patching a selection adds to. */
@@ -101,13 +102,8 @@ class HomeAppActions(
     val onSortModeChange: (HomeAppSortMode) -> Unit,
     val onFilterModeChange: (HomeAppFilterMode) -> Unit,
     val onCategoryViewModeChange: (HomeAppCategoryViewMode) -> Unit,
-    val onCreateCategory: (String) -> String,
-    val onRenameCategory: (String, String) -> Unit,
-    val onDeleteCategory: (String) -> Unit,
-    val onSaveCategoryOrder: (List<String>) -> Unit,
-    val onToggleCategoryCollapsed: (String?) -> Unit,
     val onToggleSourceGroupCollapsed: (Int) -> Unit,
-    val onAssignAppsToCategory: (Set<String>, String?) -> Unit
+    val categories: CategoryActions<String>
 )
 
 /** Callbacks of what stands around the apps: the header, the greeting, the empty state and the card closing the list. */
@@ -484,51 +480,12 @@ internal fun MainAppsSection(
 
     val listState = state.listState
 
-    fun movePackagesInOrder(
-        order: List<String>,
-        fromIndex: Int,
-        toIndex: Int
-    ): List<String> {
-        if (fromIndex !in order.indices || toIndex !in order.indices || fromIndex == toIndex) {
-            return order
-        }
-        return order.toMutableList().apply {
-            val moved = removeAt(fromIndex)
-            add(toIndex.coerceIn(0, size), moved)
-        }
-    }
-
-    fun moveAppOrder(fromIndex: Int, toIndex: Int): List<String> {
-        val scopePackages = state.reorderScopePackages ?: return movePackagesInOrder(
-            order = state.localOrder,
-            fromIndex = fromIndex,
-            toIndex = toIndex
-        )
-
-        val scopedOrder = state.localOrder.filter { it in scopePackages }
-        val movedScopedOrder = movePackagesInOrder(
-            order = scopedOrder,
-            fromIndex = fromIndex,
-            toIndex = toIndex
-        )
-        if (movedScopedOrder == scopedOrder) return state.localOrder
-
-        val movedIterator = movedScopedOrder.iterator()
-        return state.localOrder.map { packageName ->
-            if (packageName in scopePackages) {
-                movedIterator.next()
-            } else {
-                packageName
-            }
-        }
-    }
-
     fun moveReorderOrder(fromIndex: Int, toIndex: Int) {
         val sourceOrder = state.scopedSourceOrder
         if (sourceOrder != null) {
-            state.scopedSourceOrder = movePackagesInOrder(sourceOrder, fromIndex, toIndex)
+            state.scopedSourceOrder = sourceOrder.moved(fromIndex, toIndex)
         } else {
-            state.localOrder = moveAppOrder(fromIndex, toIndex)
+            state.localOrder = state.localOrder.movedWithin(state.reorderScopePackages, fromIndex, toIndex)
         }
     }
 
@@ -570,27 +527,15 @@ internal fun MainAppsSection(
             HomeAppCategoryViewMode.SOURCES -> {
                 val fromUid = fromGroup.sourceUid ?: return@rememberPageReorderState
                 val toUid = toGroup.sourceUid ?: return@rememberPageReorderState
-                val orderedUids = state.localSourceGroupOrder.toMutableList()
-                val fromPosition = orderedUids.indexOf(fromUid)
-                val toPosition = orderedUids.indexOf(toUid)
-                if (fromPosition == -1 || toPosition == -1) return@rememberPageReorderState
-
-                val moved = orderedUids.removeAt(fromPosition)
-                orderedUids.add(toPosition.coerceIn(0, orderedUids.size), moved)
-                state.localSourceGroupOrder = orderedUids
+                val order = state.localSourceGroupOrder
+                state.localSourceGroupOrder = order.moved(order.indexOf(fromUid), order.indexOf(toUid))
             }
 
             HomeAppCategoryViewMode.CUSTOM -> {
                 val fromId = fromGroup.id ?: return@rememberPageReorderState
                 val toId = toGroup.id ?: return@rememberPageReorderState
-                val orderedIds = state.localCategoryOrder.toMutableList()
-                val fromPosition = orderedIds.indexOf(fromId)
-                val toPosition = orderedIds.indexOf(toId)
-                if (fromPosition == -1 || toPosition == -1) return@rememberPageReorderState
-
-                val moved = orderedIds.removeAt(fromPosition)
-                orderedIds.add(toPosition.coerceIn(0, orderedIds.size), moved)
-                state.localCategoryOrder = orderedIds
+                val order = state.localCategoryOrder
+                state.localCategoryOrder = order.moved(order.indexOf(fromId), order.indexOf(toId))
             }
 
             HomeAppCategoryViewMode.ALL_APPS -> Unit
@@ -634,6 +579,13 @@ internal fun MainAppsSection(
             HomeAppCategoryViewMode.SOURCES -> displayedSourceCategoryGroups
             HomeAppCategoryViewMode.CUSTOM -> displayedCategoryGroups
             HomeAppCategoryViewMode.ALL_APPS -> emptyList()
+        }
+    }
+    // The rows of the scoped list say nothing about those of the grouped one, which would open on
+    // some other card or group
+    ScopedReorderEnd(state.reorderScopeGroup) { scope ->
+        displayedAppGroups.rowOf(scope.selectionKey(), state.reorderFocusPackages)?.let { row ->
+            listState.requestScrollToItem(leadingItemCount + row)
         }
     }
     // Reordering and the Sources grouping have no alphabetical order to jump through

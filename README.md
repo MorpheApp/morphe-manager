@@ -82,7 +82,7 @@ Step-by-step walkthroughs with screenshots, covering patching in both modes, ins
 - Add any compatible patch bundle via GitHub URL or deep link
 - Per-source pre-release toggle to get early patch access
 - Automatic background update notifications (even when the app is closed)
-- Sort your app list and patch sources however you like (name, install date, and more)
+- Sort your app list and patch sources however you like (name, install date, and more), and group the sources into your own categories
 
 **Installer**
 - Standard Android installer

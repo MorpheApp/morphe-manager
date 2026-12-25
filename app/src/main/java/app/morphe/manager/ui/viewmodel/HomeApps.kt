@@ -53,7 +53,7 @@ data class AppChangelog(
 data class HomeAppState(
     val visible: List<HomeAppItem>,
     val hidden: List<HomeAppItem>,
-    val categoryState: HomeAppCategoryState,
+    val categoryState: CategoryState,
     val categoryViewMode: HomeAppCategoryViewMode,
     val sourceGroups: List<HomeAppSourceGroup>
 )
@@ -97,7 +97,7 @@ internal data class HomeCards(
 )
 
 private data class HomeCategoryPrefs(
-    val categoryState: HomeAppCategoryState,
+    val categoryState: CategoryState,
     val categoryViewMode: HomeAppCategoryViewMode,
     val expandedSourceGroups: Set<Int>
 )
@@ -124,6 +124,9 @@ class HomeApps(
     private val rootInstaller: RootInstaller,
     private val appPatchUpdates: AppPatchUpdateChecker
 ) {
+    /** Changes the user's own categories, whose items are the ids of the cards. */
+    val categories = CategoryActions<String>(homeAppButtonPrefs.categories) { it }
+
     // Updates available for installed apps, one for each source that moved on since the app was
     // patched, null until the first check lands
     private val _appUpdatesAvailable = MutableStateFlow<Map<String, List<AppPatchUpdate>>?>(null)
@@ -403,7 +406,7 @@ class HomeApps(
 
     // Track when at least one third-party source is enabled
     private val _homeCategoryPrefsFlow = combine(
-        homeAppButtonPrefs.categoryState,
+        homeAppButtonPrefs.categories.state,
         homeAppButtonPrefs.categoryViewMode,
         homeAppButtonPrefs.expandedSourceGroups,
     ) { categoryState, categoryViewMode, expandedSourceGroups ->
@@ -919,31 +922,8 @@ class HomeApps(
         homeAppButtonPrefs.setCategoryViewMode(viewMode)
     }
 
-    fun createAppCategory(name: String): String =
-        homeAppButtonPrefs.createCategory(name)
-
-    fun renameAppCategory(categoryId: String, name: String) {
-        homeAppButtonPrefs.renameCategory(categoryId, name)
-    }
-
-    fun deleteAppCategory(categoryId: String) {
-        homeAppButtonPrefs.deleteCategory(categoryId)
-    }
-
-    fun saveAppCategoryOrder(categoryIds: List<String>) {
-        homeAppButtonPrefs.saveCategoryOrder(categoryIds)
-    }
-
-    fun toggleAppCategoryCollapsed(categoryId: String?) {
-        homeAppButtonPrefs.toggleCategoryCollapsed(categoryId)
-    }
-
     fun toggleAppSourceGroupCollapsed(sourceUid: Int) {
         homeAppButtonPrefs.toggleSourceGroupCollapsed(sourceUid)
-    }
-
-    fun assignAppsToCategory(packageNames: Set<String>, categoryId: String?) {
-        homeAppButtonPrefs.assignToCategory(packageNames, categoryId)
     }
 
     /**

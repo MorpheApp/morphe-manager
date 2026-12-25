@@ -32,9 +32,11 @@ import app.morphe.manager.domain.backup.SelectionSetExportFile
 import app.morphe.manager.domain.backup.SettingsExporter
 import app.morphe.manager.domain.backup.SettingsExporter.Companion.json
 import app.morphe.manager.domain.backup.SettingsExporter.Companion.settingsJson
+import app.morphe.manager.domain.manager.CategoryState
 import app.morphe.manager.domain.manager.HomeAppButtonPreferences
 import app.morphe.manager.domain.manager.KeystoreManager
 import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.domain.manager.SourceCategoryStore
 import app.morphe.manager.domain.manager.ScheduleInterval
 import app.morphe.manager.domain.manager.SettingsSection
 import app.morphe.manager.domain.manager.SigningKeyInfo
@@ -75,6 +77,7 @@ class ImportExportViewModel(
     private val keystoreManager: KeystoreManager,
     private val preferencesManager: PreferencesManager,
     private val homeAppButtonPreferences: HomeAppButtonPreferences,
+    private val sourceCategories: SourceCategoryStore,
     private val patchSelectionRepository: PatchSelectionRepository,
     private val sourceMuteRepository: SourceMuteRepository,
     private val patchOptionsRepository: PatchOptionsRepository,
@@ -196,6 +199,7 @@ class ImportExportViewModel(
             // when the backup has none, and never otherwise, so declining them leaves them alone
             if (SettingsSection.SOURCES in sections) {
                 patchBundleRepository.importCustomBundles(settings.customBundles.orEmpty(), mode)
+                settings.sourceCategories?.let { importSourceCategories(it, mode) }
             }
 
             // After the sources, so selections made against a source the backup brought back
@@ -207,6 +211,20 @@ class ImportExportViewModel(
             showImported(R.string.settings_system_import_manager_settings_success, skipped)
             onImported()
         }
+    }
+
+    /** Takes the categories of a backup over, for the sources it names by endpoint, see [SettingsExporter]. */
+    private suspend fun importSourceCategories(backup: CategoryState, mode: PatchBundleRepository.ImportMode) {
+        patchBundleRepository.awaitReady()
+        val incoming = backup.withItemKeys { source ->
+            patchBundleRepository.resolveUidForEndpoint(source)?.toString() ?: source
+        }
+        sourceCategories.replace(
+            when (mode) {
+                PatchBundleRepository.ImportMode.Replace -> incoming
+                PatchBundleRepository.ImportMode.Merge -> sourceCategories.state.value.mergedWith(incoming)
+            }
+        )
     }
 
     fun exportManagerSettings(target: Uri, onExported: () -> Unit) = viewModelScope.launch {

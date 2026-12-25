@@ -88,7 +88,7 @@ internal fun HomeHeader(
                         },
                     decoration = wordmarkDecoration
                 )
-                if (reorder != null) PageSubtitle(stringResource(R.string.reorder_list_hint))
+                if (reorder != null) PageSubtitle(reorder.subtitle)
             }
         },
         modifier = Modifier.fillMaxWidth(),

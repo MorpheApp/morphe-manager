@@ -3,14 +3,13 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.ui.screen.home
+package app.morphe.manager.ui.screen.shared
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
-import app.morphe.manager.ui.screen.shared.*
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
@@ -34,8 +33,7 @@ internal fun CategoryActionBar(
     onRename: () -> Unit,
     onDelete: () -> Unit,
     onEnterReorder: () -> Unit,
-    onCancel: () -> Unit,
-    onBack: () -> Unit,
+    onClose: () -> Unit,
     modifier: Modifier = Modifier,
     showEditActions: Boolean = true
 ) {
@@ -49,7 +47,7 @@ internal fun CategoryActionBar(
         CategoryDisplay(title = activeCategoryTitle, showEditActions = showEditActions)
     )
 
-    DockedPanel(visible = visible, modifier = modifier, onBack = onBack) {
+    DockedPanel(visible = visible, modifier = modifier, onBack = onClose) {
         Column {
             // Reordering acts on every header rather than on the one pressed, so it sits with the
             // panel's own controls, as in a selection panel
@@ -63,7 +61,7 @@ internal fun CategoryActionBar(
                 TitleAction(
                     icon = MaterialSymbols.Rounded.Close,
                     contentDescription = cancelLabel,
-                    onClick = onCancel,
+                    onClick = onClose,
                     style = TitleActionStyle.Neutral
                 )
             }

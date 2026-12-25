@@ -5,8 +5,10 @@
 
 package app.morphe.manager.domain.backup
 
+import app.morphe.manager.domain.manager.CategoryState
 import app.morphe.manager.domain.manager.HomeAppButtonPreferences
 import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.domain.manager.SourceCategoryStore
 import app.morphe.manager.domain.manager.SettingsSection
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchOptionsRepository
@@ -27,6 +29,7 @@ import java.time.format.DateTimeFormatter
 class SettingsExporter(
     private val preferencesManager: PreferencesManager,
     private val homeAppButtonPreferences: HomeAppButtonPreferences,
+    private val sourceCategories: SourceCategoryStore,
     private val patchSelectionRepository: PatchSelectionRepository,
     private val sourceMuteRepository: SourceMuteRepository,
     private val patchOptionsRepository: PatchOptionsRepository,
@@ -42,10 +45,19 @@ class SettingsExporter(
             settings = snapshot.copy(
                 appLanguage = AppLocale.selected.value,
                 customBundles = bundles.ifEmpty { null },
+                sourceCategories = sourceCategories(),
                 homeAppButtons = homeAppButtons
             ).restrictedTo(sections),
             selections = if (SettingsSection.PATCH_SELECTIONS in sections) allSelections() else null
         )
+    }
+
+    /**
+     * The categories of the sources, with the sources under their endpoints, which name them on
+     * another device too. A local source has none and keeps its uid.
+     */
+    private fun sourceCategories(): CategoryState = sourceCategories.state.value.withItemKeys { uid ->
+        uid.toIntOrNull()?.let(patchBundleRepository::getEndpointForUid) ?: uid
     }
 
     /** Every source's patch selections, options and kept apps, and every set, as one export. */
