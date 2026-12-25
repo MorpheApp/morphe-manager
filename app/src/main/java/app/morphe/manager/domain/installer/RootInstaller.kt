@@ -828,10 +828,16 @@ class RootInstaller(
 
         return $$"""
             own_ns=$(stat -Lc %i /proc/$${Process.myPid()}/ns/mnt);
+            # nsenter -m keeps the caller's PID namespace. Android tools need a procfs that
+            # can resolve that caller, so skip isolated containers with their own /proc.
+            pid_ns=$(readlink /proc/self/ns/pid);
+            proc_root=$(stat -Lc '%d:%i' /proc);
             for pid in $(grep -F " "$$targetPath" " /proc/[0-9]*/mountinfo 2>/dev/null |
                 grep -vF " "$${mountSource.shellQuote()}" "$$targetPath" " |
                 sed 's|/mountinfo:.*|/ns/mnt|' | sort -u | xargs stat -Lc '%i %n' 2>/dev/null |
                 grep -v "^$own_ns " | sort -u -k1,1 | cut -d/ -f3); do
+                [ -n "$pid_ns" ] && [ "$(readlink /proc/$pid/ns/pid 2>/dev/null)" = "$pid_ns" ] || continue;
+                [ -n "$proc_root" ] && [ "$(stat -Lc '%d:%i' /proc/$pid/root/proc 2>/dev/null)" = "$proc_root" ] || continue;
                 $${liftLayersOfPidCommand(targetPath)};
                 nsenter -t "$pid" -m -- mount -o bind $$sourcePath $$targetPath 2>/dev/null || true;
             done
