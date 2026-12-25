@@ -37,7 +37,7 @@ internal const val SOURCE_CATEGORY_ID_PREFIX = "source_"
  * UI-side group backing one collapsible section in the home list. Represents either a
  * user-defined category (has [id], [editable] true, no source fields), a source group
  * (has [sourceUid] and avatar fields, [editable] false), or the uncategorized bucket
- * ([id] null, [collapsible] false).
+ * ([id] null). None is [collapsible] while a search or a filter keeps them all open.
  */
 internal data class HomeCategoryGroup(
     val id: String?,
@@ -72,7 +72,7 @@ internal fun buildHomeCategoryGroups(
             title = category.name,
             items = categoryItems,
             collapsed = !ignoreCollapsed && category.collapsed,
-            collapsible = true,
+            collapsible = !ignoreCollapsed,
             editable = true
         )
     }
@@ -87,7 +87,7 @@ internal fun buildHomeCategoryGroups(
             title = uncategorizedTitle,
             items = it,
             collapsed = !ignoreCollapsed && categoryState.uncategorizedCollapsed,
-            collapsible = true,
+            collapsible = !ignoreCollapsed,
             editable = false
         )
     }
@@ -139,7 +139,7 @@ internal fun buildHomeSourceGroups(
                 title = sourceGroup.name,
                 items = sourceItems,
                 collapsed = !ignoreCollapsed && sourceGroup.collapsed,
-                collapsible = sourceGroup.collapsible,
+                collapsible = !ignoreCollapsed && sourceGroup.collapsible,
                 editable = false
             )
         }
@@ -152,7 +152,7 @@ internal fun buildHomeSourceGroups(
             title = uncategorizedTitle,
             items = it,
             collapsed = !ignoreCollapsed && uncategorizedCollapsed,
-            collapsible = true,
+            collapsible = !ignoreCollapsed,
             editable = false
         )
     }
