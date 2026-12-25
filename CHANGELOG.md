@@ -1,3 +1,13 @@
+## [2.13.0-dev.2](https://github.com/MorpheApp/morphe-manager/compare/v2.13.0-dev.1...v2.13.0-dev.2) (2026-12-25)
+
+### Features
+
+* Group patch sources into categories ([496e1e0](https://github.com/MorpheApp/morphe-manager/commit/496e1e0c1815954edeae0ccf73ca37f86112a113))
+
+### Bug Fixes
+
+* Keep home groups open while the list is searched ([a9fb26b](https://github.com/MorpheApp/morphe-manager/commit/a9fb26b3d85df04bd005d1695ed96746b85ffac8))
+
 ## [2.13.0-dev.1](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0...v2.13.0-dev.1) (2026-12-23)
 
 ### Features
