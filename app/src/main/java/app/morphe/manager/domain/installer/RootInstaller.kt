@@ -820,7 +820,9 @@ class RootInstaller(
     // A previous patched APK counts too, it shows up marked deleted once a new one replaced it.
     // Morphe's own namespace is skipped so the APK it reads back for patching stays the stock one.
     // Hundreds of processes share a few namespaces, and forking for each of them takes seconds.
-    // The candidates are found in single passes instead, and one per namespace is entered
+    // The candidates are found in single passes instead, and one per namespace is entered.
+    // In a container with its own /proc, Android tools fail to find themselves there and crash in a
+    // loop, so it is skipped
     private fun replaceOtherMountsCommand(patchedAPK: String, targetPath: String): String {
         val sourcePath = patchedAPK.shellQuote()
         // Mount tables name a source by its path within the data partition
@@ -832,6 +834,7 @@ class RootInstaller(
                 grep -vF " "$${mountSource.shellQuote()}" "$$targetPath" " |
                 sed 's|/mountinfo:.*|/ns/mnt|' | sort -u | xargs stat -Lc '%i %n' 2>/dev/null |
                 grep -v "^$own_ns " | sort -u -k1,1 | cut -d/ -f3); do
+                [ -e "/proc/$pid/root/proc/self/exe" ] || continue;
                 $${liftLayersOfPidCommand(targetPath)};
                 nsenter -t "$pid" -m -- mount -o bind $$sourcePath $$targetPath 2>/dev/null || true;
             done
