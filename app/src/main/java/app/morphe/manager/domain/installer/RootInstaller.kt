@@ -820,7 +820,9 @@ class RootInstaller(
     // A previous patched APK counts too, it shows up marked deleted once a new one replaced it.
     // Morphe's own namespace is skipped so the APK it reads back for patching stays the stock one.
     // Hundreds of processes share a few namespaces, and forking for each of them takes seconds.
-    // The candidates are found in single passes instead, and one per namespace is entered
+    // The candidates are found in single passes instead, and one per namespace is entered.
+    // In a container with its own /proc, Android tools fail to find themselves there and crash in a
+    // loop, so it is skipped
     private fun replaceOtherMountsCommand(patchedAPK: String, targetPath: String): String {
         val sourcePath = patchedAPK.shellQuote()
         // Mount tables name a source by its path within the data partition
@@ -828,16 +830,11 @@ class RootInstaller(
 
         return $$"""
             own_ns=$(stat -Lc %i /proc/$${Process.myPid()}/ns/mnt);
-            # nsenter -m keeps the caller's PID namespace. Android tools need a procfs that
-            # can resolve that caller, so skip isolated containers with their own /proc.
-            pid_ns=$(readlink /proc/self/ns/pid);
-            proc_root=$(stat -Lc '%d:%i' /proc);
             for pid in $(grep -F " "$$targetPath" " /proc/[0-9]*/mountinfo 2>/dev/null |
                 grep -vF " "$${mountSource.shellQuote()}" "$$targetPath" " |
                 sed 's|/mountinfo:.*|/ns/mnt|' | sort -u | xargs stat -Lc '%i %n' 2>/dev/null |
                 grep -v "^$own_ns " | sort -u -k1,1 | cut -d/ -f3); do
-                [ -n "$pid_ns" ] && [ "$(readlink /proc/$pid/ns/pid 2>/dev/null)" = "$pid_ns" ] || continue;
-                [ -n "$proc_root" ] && [ "$(stat -Lc '%d:%i' /proc/$pid/root/proc 2>/dev/null)" = "$proc_root" ] || continue;
+                [ -e "/proc/$pid/root/proc/self/exe" ] || continue;
                 $${liftLayersOfPidCommand(targetPath)};
                 nsenter -t "$pid" -m -- mount -o bind $$sourcePath $$targetPath 2>/dev/null || true;
             done
