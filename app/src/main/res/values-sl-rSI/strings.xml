@@ -100,7 +100,7 @@
     <string name="home_category_new_title">Nova kategorija</string>
     <string name="home_category_rename_title">Preimenuj kategorijo</string>
     <string name="home_category_name">Ime kategorije</string>
-    <string name="home_category_name_description">Domachi zaslon grozuje svoje aplikacije pod tem imenom</string>
+    <string name="home_category_name_description">Domači zaslon združi svoje aplikacije pod tem imenom</string>
     <string name="home_category_move_to">Premakni v kategorijo</string>
     <string name="home_category_move_selected_title">Premakni izbrane aplikacije</string>
     <!-- %s is the name of the category -->
@@ -298,7 +298,7 @@
     <string name="home_apk_helper_no_access">Pomožni program ni odobril dostopa do APK-ja, ki ga je vrnil</string>
     <string name="home_apk_helper_no_package">Pomožna aplikacija ni povedala, katero nameščeno aplikacijo uporabiti.</string>
     <string name="home_apk_helper_wrong_package">Pomožna aplikacija je vrnila drugo aplikacijo, kot je tista, ki se popravlja.</string>
-    <string name="home_apk_helper_installed_unavailable">Morphe ni mogel uporabiti nameščene aplikacije.</string>
+    <string name="home_apk_helper_installed_unavailable">Morphe ni mogel uporabiti nameščene aplikacije</string>
     <string name="home_apk_helper_installed_incompatible">Nameščene različice ni mogoče popraviti.</string>
     <string name="home_apk_use_saved_copy">Uporabi shranjeno kopijo</string>
     <string name="home_apk_use_installed_app">Uporabi nameščeno aplikacijo</string>
@@ -849,6 +849,7 @@ Odstranitev bo trajno izbrisala vse podatke aplikacije."</string>
     <!-- Settings -->
     <string name="appearance">Izgled</string>
     <string name="system">Sistem</string>
+    <string name="automatic">Avtomatsko</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animacija ozadja</string>
     <string name="settings_appearance_background_description">Animacija, ki se predvaja v ozadju zaslonov aplikacije</string>
@@ -897,6 +898,9 @@ Odstranitev bo trajno izbrisala vse podatke aplikacije."</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Jezik aplikacije</string>
     <string name="settings_appearance_app_language_current">Trenutni jezik</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Prevedi vsebino v</string>
+    <string name="settings_appearance_translation_language_automatic_description">Jezik aplikacije ali jezik naprave, ko je aplikacija v angleščini</string>
     <string name="settings_appearance_translate">Pomagajte pri prevajanju Morphe</string>
     <string name="settings_appearance_translations_info_title">Prevodi za nekatera jezika so lahko manjkajoči ali nepopolni</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1186,7 @@ Dimenzije slik morajo biti naslednje:
     <string name="settings_auto_uninstall_warning_title">Omogoči samodejno odstranitev?</string>
     <string name="settings_auto_uninstall_warning_message">Če Android med samodejno namestitvijo Shizuku zazna konflikt podpisov, bo Morphe najprej odstranil obstoječo aplikacijo, preden namesti popravljeni APK.</string>
     <string name="settings_auto_uninstall_warning_risk">To lahko odstrani podatke aplikacije. Če popravljeni APK ne uspe pri namestitvi po odstranitvi, je morda prejšnja aplikacija že odstranjena.</string>
-    <string name="installer_shizuku_status_action">Preveri status Shizuku</string>
+    <string name="installer_shizuku_status_action">Status</string>
     <string name="installer_shizuku_status_title">Status Shizuku</string>
     <string name="installer_shizuku_status_ready">Pripravljen</string>
     <string name="installer_shizuku_status_issue">Potrebna pozornost</string>
@@ -1563,7 +1567,7 @@ Podrobnosti: %2$s"</string>
     <!-- A file a patch source is added from, as a field label -->
     <string name="file">Datoteka</string>
     <!-- Chip marking an install as a copy of an app kept alongside it, a noun rather than an action -->
-    <string name="clone">Kloniraj</string>
+    <string name="clone">Klon</string>
     <!-- Button that starts patching the selected app. A verb, as in "patch this app" -->
     <string name="patch">Popravi</string>
     <string name="patching">Popravljanje</string>

@@ -853,6 +853,7 @@
     <!-- Settings -->
     <string name="appearance">المظهر</string>
     <string name="system">النظام</string>
+    <string name="automatic">تلقائي</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">خلفيّات مُتحرِّكة</string>
     <string name="settings_appearance_background_description">تأثيرات الحركة التي تُعرض خلف شاشات التطبيق</string>
@@ -901,6 +902,9 @@
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">لغة التطبيق</string>
     <string name="settings_appearance_app_language_current">اللغة الحالية</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">ترجمة المحتوى إلى</string>
+    <string name="settings_appearance_translation_language_automatic_description">لغة التطبيق، أو لغة الجهاز عندما يكون التطبيق باللغة الإنجليزية</string>
     <string name="settings_appearance_translate">ساعد في ترجمة Morphe</string>
     <string name="settings_appearance_translations_info_title">قد تكون ترجمات بعض اللغات مفقودة أو غير مكتملة</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1187,7 +1191,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">تفعيل إلغاء التثبيت التلقائي؟</string>
     <string name="settings_auto_uninstall_warning_message">إذا أبلغ Android عن تعارض في التوقيع أثناء التثبيت التلقائي لـ Shizuku ، فسيقوم Morphe بإلغاء تثبيت التطبيق الحالي قبل تثبيت ملف APK الذي تم تعديله</string>
     <string name="settings_auto_uninstall_warning_risk">يمكن أن يؤدي ذلك إلى إزالة بيانات التطبيق. إذا فشل ملف APK الذي تم تعديله في التثبيت بعد إلغاء التثبيت، فمن المحتمل أن يكون التطبيق السابق قد اختفى بالفعل</string>
-    <string name="installer_shizuku_status_action">تحقق من حالة Shizuku</string>
+    <string name="installer_shizuku_status_action">الحالة</string>
     <string name="installer_shizuku_status_title">حالة Shizuku</string>
     <string name="installer_shizuku_status_ready">جاهز</string>
     <string name="installer_shizuku_status_issue">يتطلّب إجراءًا</string>

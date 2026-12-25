@@ -5,6 +5,10 @@
 
 package app.morphe.manager.domain.selection
 
+import app.morphe.manager.domain.apk.ApkArchitectureResolver
+import app.morphe.manager.domain.apk.ApkFormFactorResolver
+import app.morphe.manager.domain.apk.PM
+import app.morphe.manager.domain.apk.SelectedApp
 import app.morphe.manager.domain.installer.RootInstaller
 import app.morphe.manager.domain.manager.PatchOptionsPreferencesManager
 import app.morphe.manager.domain.manager.PreferencesManager
@@ -12,15 +16,11 @@ import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
 import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.domain.repository.withoutMutedSources
-import app.morphe.manager.patcher.patch.ApkArchitectureResolver
-import app.morphe.manager.patcher.patch.ApkFormFactorResolver
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.contributingAt
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.toPatchSelection
 import app.morphe.manager.patcher.patch.installerTypeFor
-import app.morphe.manager.ui.model.SelectedApp
 import app.morphe.manager.util.Options
-import app.morphe.manager.util.PM
 import app.morphe.manager.util.PatchSelection
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first

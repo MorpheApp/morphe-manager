@@ -772,7 +772,7 @@ Deinstaliranje će trajno izbrisati sve podatke aplikacije"</string>
     <string name="patcher_message_10">Odlični patchevi su vrijedni čekanja… ⏳</string>
     <string name="patcher_message_11">Poliranje piksela dok ne zasjaju… 💎</string>
     <string name="patcher_message_12">Molimo vas da ostanete na svojim mjestima dok kapetan ne ugasi znak \"Patchanje u tijeku\".\"… 💺✈️</string>
-    <string name="patcher_message_13">Priprema vaše patchane aplikacija, vruće i svježe… 🍳</string>
+    <string name="patcher_message_13">Priprema vaše patchane aplikacije, vruće i svježe… 🍳</string>
     <!-- "bytecode" can be translated from "the app code" -->
     <string name="patcher_message_14">Uljudno pregovaranje s bajtkodom… 🤝</string>
     <!-- Space flight communications callout. -->
@@ -852,6 +852,7 @@ Deinstaliranje će trajno izbrisati sve podatke aplikacije"</string>
     <!-- Settings -->
     <string name="appearance">Izgled</string>
     <string name="system">Sustav</string>
+    <string name="automatic">Automatski</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Pozadinska animacija</string>
     <string name="settings_appearance_background_description">Animacija koja se reproducira iza zaslona aplikacije</string>
@@ -900,6 +901,9 @@ Deinstaliranje će trajno izbrisati sve podatke aplikacije"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Jezik aplikacije</string>
     <string name="settings_appearance_app_language_current">Trenutni jezik</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Prevedi sadržaj na</string>
+    <string name="settings_appearance_translation_language_automatic_description">Jezik aplikacije ili jezik uređaja dok je aplikacija na engleskom</string>
     <string name="settings_appearance_translate">Pomozite prevesti Morphe</string>
     <string name="settings_appearance_translations_info_title">Prijevodi za neke jezike mogu nedostajati ili biti nepotpuni</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1185,7 +1189,7 @@ Dimenzije slika moraju biti sljedeće:
     <string name="settings_auto_uninstall_warning_title">Omogućiti automatsku deinstalaciju?</string>
     <string name="settings_auto_uninstall_warning_message">Ako Android prijavi sukob potpisa tijekom automatske instalacije Shizukua, Morphe će deinstalirati postojeću aplikaciju prije instaliranja patchane APK.</string>
     <string name="settings_auto_uninstall_warning_risk">Ovo može ukloniti podatke aplikacije. Ako se patchani APK ne instalira nakon deinstalacije, prethodna je aplikacija možda već nestala.</string>
-    <string name="installer_shizuku_status_action">Provjerite Shizuku status</string>
+    <string name="installer_shizuku_status_action">Status</string>
     <string name="installer_shizuku_status_title">Shizuku status</string>
     <string name="installer_shizuku_status_ready">Spreman</string>
     <string name="installer_shizuku_status_issue">Potrebna je pažnja</string>

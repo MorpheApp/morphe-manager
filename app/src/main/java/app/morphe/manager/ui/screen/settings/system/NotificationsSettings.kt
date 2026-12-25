@@ -26,14 +26,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
 import app.morphe.manager.R
+import app.morphe.manager.domain.manager.ScheduleInterval
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.screen.settings.SettingsSubpage
 import app.morphe.manager.ui.viewmodel.SettingsViewModel
 import app.morphe.manager.util.displayName
 import app.morphe.manager.util.openAppNotificationSettings
-import app.morphe.manager.util.rememberAdaptiveFilePicker
-import app.morphe.manager.util.tryLaunch
-import app.morphe.manager.worker.ScheduleInterval
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import org.koin.androidx.compose.koinViewModel

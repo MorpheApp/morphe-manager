@@ -194,7 +194,7 @@ internal fun PatchGroupHeader(
 
     // Handed to the badges in the row, so they wear the block's color, or none, as its fill does
     ProvideCardAccent(accentColor, fill ?: GlassButtonDefaults.containerColor()) {
-        HomeGlassCategoryRow(
+        GlassCategoryRow(
             title = title,
             count = pluralStringResource(R.plurals.patch_count, count, count.toString()),
             onClick = onToggle,
@@ -260,8 +260,9 @@ internal fun PatchGroupHeader(
 }
 
 /**
- * Header gathering every group of [patchGroupRows] into one block, such as the app a section of
- * a longer list is for. [content] draws it in the place it is handed, and a [folded] one stands alone.
+ * Header gathering the groups of [patchGroupRows] into one block, such as the app a section of a
+ * longer list is for. Universal patches are for no app or version in particular, so they stay a
+ * block of their own after it. [content] draws it in the place it is handed, and a [folded] one stands alone.
  */
 internal class PatchBlockHead(
     val key: Any,
@@ -278,8 +279,8 @@ private sealed interface PatchBlockRow<out T> {
 
 /**
  * Rows of one patch list, block by block, as Material's segmented lists stand rows together. A
- * [head] gathers every group under it into one block, the groups' own headers then running on
- * as its middle rows. Without one, each group is a block of its own under its header.
+ * [head] gathers the groups under it into one block, their own headers then running on as its
+ * middle rows. Without one, each group is a block of its own under its header.
  *
  * There is nothing worth folding away when the list is a single block, and a filter already
  * narrows it far enough that a fold would only hide results, so both keep every block open.
@@ -314,7 +315,10 @@ internal fun <T> LazyListScope.patchGroupRows(
     val blocks = when {
         head == null -> groups.map(groupRows)
         head.folded -> listOf(listOf(PatchBlockRow.Head))
-        else -> listOf(listOf(PatchBlockRow.Head) + groups.flatMap(groupRows))
+        else -> {
+            val (universal, headed) = groups.partition { it.key == UNIVERSAL_GROUP_KEY }
+            listOf(listOf(PatchBlockRow.Head) + headed.flatMap(groupRows)) + universal.map(groupRows)
+        }
     }
 
     blocks.forEach { block ->

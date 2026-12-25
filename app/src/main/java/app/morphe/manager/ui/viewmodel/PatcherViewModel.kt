@@ -33,34 +33,55 @@ import androidx.work.WorkManager
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.data.room.apps.installed.InstallType
+import app.morphe.manager.domain.apk.ApkArchitectureResolver
+import app.morphe.manager.domain.apk.ApkExportData
+import app.morphe.manager.domain.apk.ApkFormFactorResolver
+import app.morphe.manager.domain.apk.ExportNameFormatter
+import app.morphe.manager.domain.apk.PM
+import app.morphe.manager.domain.apk.SelectedApp
+import app.morphe.manager.domain.apk.exportData
+import app.morphe.manager.domain.apk.exportFileName
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.links.AppLinksManager
 import app.morphe.manager.domain.links.AppLinksStatus
 import app.morphe.manager.domain.manager.PatchOptionsPreferencesManager
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.*
+import app.morphe.manager.domain.selection.PatchSelectionUtils.restrictTo
+import app.morphe.manager.domain.selection.PatchSelectionUtils.validatePatchOptions
+import app.morphe.manager.domain.selection.RenameWarning
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
+import app.morphe.manager.domain.selection.builtConfigurationKey
+import app.morphe.manager.domain.selection.configurationKey
+import app.morphe.manager.domain.selection.declaresPackageName
+import app.morphe.manager.domain.selection.patchDeclaresPackageName
+import app.morphe.manager.domain.selection.producesClone
+import app.morphe.manager.domain.worker.PatcherWorker
 import app.morphe.manager.domain.worker.WorkerRepository
 import app.morphe.manager.notification.OngoingContent
 import app.morphe.manager.notification.UpdateNotificationDelivery
-import app.morphe.manager.patcher.patch.ApkArchitectureResolver
-import app.morphe.manager.patcher.patch.ApkFormFactorResolver
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.otherBuildPatchesByUid
-import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchNamesByUid
+import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
 import app.morphe.manager.patcher.patch.PatchLockState
 import app.morphe.manager.patcher.patch.PatchSourceRef
+import app.morphe.manager.patcher.patch.PathValidationResult
 import app.morphe.manager.patcher.patch.installerTypeFor
-import app.morphe.manager.patcher.worker.PatcherWorker
+import app.morphe.manager.patcher.patch.validateOptionPaths
+import app.morphe.manager.patcher.patch.withoutFailingPaths
+import app.morphe.manager.patcher.progress.PatchRunLog
+import app.morphe.manager.patcher.progress.PatchRunProgress
+import app.morphe.manager.patcher.progress.PatchRunReport
+import app.morphe.manager.patcher.progress.State
+import app.morphe.manager.patcher.progress.Step
+import app.morphe.manager.patcher.progress.StepProgressProvider
+import app.morphe.manager.patcher.progress.toLogText
 import app.morphe.manager.service.ForegroundWork
 import app.morphe.manager.ui.model.*
 import app.morphe.manager.ui.model.navigation.Patcher
-import app.morphe.manager.ui.screen.patcher.PatcherErrorInfo
-import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
-import app.morphe.manager.util.PatchSelectionUtils.restrictTo
-import app.morphe.manager.util.PatchSelectionUtils.validatePatchOptions
 import app.morphe.patcher.apk.ApkManifest
 import app.morphe.patcher.apk.SplitArchive
 import app.morphe.patcher.patch.ApkArchitecture
@@ -82,9 +103,9 @@ import kotlin.time.Duration.Companion.seconds
  * from the log it falls back to so the same values are not read twice.
  */
 private val SummarisedLogPrefixes = listOf(
-    PatcherWorker.LOG_WORKER_PREFIX_BUILD,
-    PatcherWorker.LOG_WORKER_PREFIX_DEVICE,
-    PatcherWorker.LOG_WORKER_PREFIX_SOURCE
+    PatchRunLog.PREFIX_BUILD,
+    PatchRunLog.PREFIX_DEVICE,
+    PatchRunLog.PREFIX_SOURCE
 )
 
 /**
@@ -425,7 +446,7 @@ class PatcherViewModel(
             packageName = packageName,
             appVersion = version ?: UNSPECIFIED_VERSION,
             patchCount = patchCount,
-            failedPatch = patchRun.failedPatch,
+            failedPatch = failedPatch,
             bundles = bundles,
             stripsNativeLibs = prefs.stripUnusedNativeLibs.get()
         )
@@ -488,8 +509,8 @@ class PatcherViewModel(
 
     /**
      * Step, log and progress state of this run. Shared with the patching screens through
-     * [PatchProgressSource] so the batch queue can render the very same UI, and restored
-     * from [SavedStateHandle] when the process was killed while the worker kept going.
+     * `PatchProgressSource` so the batch queue can render the very same UI, and restored from
+     * [SavedStateHandle] when the process was killed while the worker kept going.
      */
     val patchRun = PatchRunProgress(
         context = app,
@@ -503,11 +524,12 @@ class PatcherViewModel(
         restoredFailedPatch = restoredProgress?.getString(KEY_FAILED_PATCH)
     )
 
-    val steps: List<Step> get() = patchRun.steps
+    /** The patch the run failed on, null while none has. */
+    val failedPatch: String? get() = patchRun.state.value.failedPatch
 
     /** What the failed step reported, empty while the run has not failed or where it said nothing. */
     val failureMessage: String
-        get() = steps.firstOrNull { it.state == State.FAILED }?.message.orEmpty()
+        get() = patchRun.state.value.steps.firstOrNull { it.state == State.FAILED }?.message.orEmpty()
 
     /**
      * The error as the error dialog spells it out. A failed step that says nothing falls back to
@@ -515,11 +537,10 @@ class PatcherViewModel(
      */
     val failureDetails: String
         get() = failureMessage.ifBlank {
-            patchRun.logs
+            patchRun.report().log
                 .filterNot { (_, message) -> SummarisedLogPrefixes.any { message.startsWith(it) } }
                 .toLogText()
         }
-    val patchesProgress get() = patchRun.patchesProgress
 
     private val workManager = WorkManager.getInstance(app)
     private val _patcherSucceeded = MutableStateFlow<Boolean?>(null)
@@ -592,10 +613,11 @@ class PatcherViewModel(
         // The pipeline and the outcome survive process death, so a run that continued in the
         // worker while the UI was gone comes back exactly where it was left
         savedStateHandle.setSavedStateProvider(KEY_PROGRESS) {
+            val run = patchRun.state.value
             Bundle().apply {
-                putParcelableArrayList(KEY_STEPS, ArrayList(patchRun.steps))
-                putInt(KEY_COMPLETED_PATCHES, patchRun.completedPatches)
-                putString(KEY_FAILED_PATCH, patchRun.failedPatch)
+                putParcelableArrayList(KEY_STEPS, ArrayList(run.steps))
+                putInt(KEY_COMPLETED_PATCHES, run.completedPatches)
+                putString(KEY_FAILED_PATCH, run.failedPatch)
                 putBoolean(KEY_SUCCESS_SCREEN, showSuccessScreen)
                 _patcherSucceeded.value?.let { putBoolean(KEY_SUCCEEDED, it) }
             }
@@ -658,7 +680,7 @@ class PatcherViewModel(
             runSelection = input.selectedPatches
                 .mapValues { (uid, patches) -> patches - missing[uid].orEmpty() }
                 .filterValues { it.isNotEmpty() }
-            patchRun.totalPatches = patchCount
+            patchRun.setTotalPatches(patchCount)
         }
 
         patchSourcesForLog = collectSelectedBundleMetadata()
@@ -750,7 +772,6 @@ class PatcherViewModel(
                 return@withLock
             }
 
-            // An archive has no package info, so the run's version stands in for it
             val moveSource = (input.selectedApp as? SelectedApp.Local)?.temporary == true
             val savedFile = originalApkRepository.saveIfNotKept(
                 packageName = packageName,
@@ -983,10 +1004,8 @@ class PatcherViewModel(
                     withContext(Dispatchers.IO) { previous.delete() }
                 }
 
-                withContext(Dispatchers.Main) {
-                    inputFile = storedFile
-                    patchRun.updateSplitRequirement(storedFile, needsSplit, merged)
-                }
+                withContext(Dispatchers.Main) { inputFile = storedFile }
+                patchRun.updateSplitRequirement(storedFile, needsSplit, merged)
             },
             onProgress = patchRun::onProgress,
             onTaskProgress = patchRun::onTaskProgress,
@@ -1229,7 +1248,7 @@ class PatcherViewModel(
         // A mount restores the stock app from the input, and drops it itself once done
         if (!installStarted || !usingMountInstall) cleanupTemporaryInput()
         stopCompletionSound()
-        patchRun.finish()
+        patchRun.stopStallWatch()
 
         // An install left running is still reading output.apk, which the next run or a restart
         // clears instead

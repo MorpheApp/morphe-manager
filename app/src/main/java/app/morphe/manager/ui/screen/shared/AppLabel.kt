@@ -11,7 +11,6 @@
 package app.morphe.manager.ui.screen.shared
 
 import android.content.pm.PackageInfo
-import android.content.pm.PackageManager
 import androidx.compose.foundation.background
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -26,9 +25,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import app.morphe.manager.R
-import app.morphe.manager.util.AppDataResolver
-import app.morphe.manager.util.AppDataSource
-import app.morphe.manager.util.cleanPackageLabel
+import app.morphe.manager.domain.apk.AppDataResolver
+import app.morphe.manager.domain.apk.AppDataSource
+import app.morphe.manager.domain.apk.readableLabel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.koin.compose.koinInject
@@ -187,13 +186,3 @@ private fun ResolvedAppLabel(
         )
     }
 }
-
-/**
- * The label worth showing for this package, cleaned as [app.morphe.manager.util.PM] cleans one, or its
- * non-localized label when the launcher one is no more than the package name.
- */
-internal fun PackageInfo.readableLabel(packageManager: PackageManager): String? =
-    applicationInfo?.loadLabel(packageManager)?.toString()
-        ?.let { cleanPackageLabel(it, packageName) }
-        ?.takeIf { it.isNotBlank() && it != packageName }
-        ?: applicationInfo?.nonLocalizedLabel?.toString()?.takeIf { it.isNotBlank() }

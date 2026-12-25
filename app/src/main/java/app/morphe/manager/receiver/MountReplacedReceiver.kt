@@ -9,10 +9,10 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import app.morphe.manager.data.room.apps.installed.InstallType
+import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.notification.UpdateNotifications
 import app.morphe.manager.util.AppCoroutineScope
-import app.morphe.manager.util.PM
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent

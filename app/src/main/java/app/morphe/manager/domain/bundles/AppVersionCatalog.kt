@@ -97,13 +97,6 @@ fun List<BundledAppTarget>.isPastEveryTarget(version: String): Boolean =
     }
 
 /**
- * Versions any source marks experimental. The single definition every experimental badge and
- * warning is drawn from, so a version cannot read as stable in one place and not in another.
- */
-fun List<BundledAppTarget>.experimentalVersions(): Set<String> =
-    filter { it.target.isExperimental }.mapNotNullTo(mutableSetOf()) { it.target.version }
-
-/**
  * The versions worth putting in front of the user, out of everything the sources cover.
  *
  * Experimental versions survive only for the sources switched into experimental mode: leaving

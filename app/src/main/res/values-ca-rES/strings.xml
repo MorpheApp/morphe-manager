@@ -849,6 +849,7 @@ Desinstal·lar-la esborrarà permanentment totes les dades de l'aplicació"</str
     <!-- Settings -->
     <string name="appearance">Aparença</string>
     <string name="system">Sistema</string>
+    <string name="automatic">Automàtic</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animació de fons</string>
     <string name="settings_appearance_background_description">L\'animació que es reprodueix darrere les pantalles de l\'aplicació</string>
@@ -897,6 +898,9 @@ Desinstal·lar-la esborrarà permanentment totes les dades de l'aplicació"</str
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Idioma de l\'aplicació</string>
     <string name="settings_appearance_app_language_current">Idioma actual</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Tradueix el contingut a</string>
+    <string name="settings_appearance_translation_language_automatic_description">Idioma de l\'app, o l\'idioma del dispositiu mentre l\'app estigui en anglès</string>
     <string name="settings_appearance_translate">Ajuda a traduir Morphe</string>
     <string name="settings_appearance_translations_info_title">És possible que faltin traduccions o que aquestes estiguin incompletes per a alguns idiomes</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1186,7 @@ Les dimensions de la imatge han de ser les següents:
     <string name="settings_auto_uninstall_warning_title">Activa la desinstal·lació automàtica?</string>
     <string name="settings_auto_uninstall_warning_message">Si Android informa d\'un conflicte de signatura durant la instal·lació automàtica de Shizuku, Morphe desinstal·larà l\'aplicació existent abans d\'instal·lar l\'APK modificat</string>
     <string name="settings_auto_uninstall_warning_risk">Això pot eliminar les dades de l\'aplicació. Si l\'APK patxat falla en instal·lar-se després de desinstal·lar, és possible que l\'aplicació anterior ja hagi desaparegut</string>
-    <string name="installer_shizuku_status_action">Comprova l\'estat de Shizuku</string>
+    <string name="installer_shizuku_status_action">Estat</string>
     <string name="installer_shizuku_status_title">Estat de Shizuku</string>
     <string name="installer_shizuku_status_ready">Preparat</string>
     <string name="installer_shizuku_status_issue">Requereix atenció</string>

@@ -1,0 +1,289 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-manager
+ */
+
+package app.morphe.manager.domain.repository
+
+import android.app.Application
+import android.content.Context
+import android.net.ConnectivityManager
+import androidx.room.Room
+import app.morphe.manager.data.room.AppDatabase
+import app.morphe.manager.di.databaseModule
+import app.morphe.manager.di.httpModule
+import app.morphe.manager.di.managerModule
+import app.morphe.manager.di.preferencesModule
+import app.morphe.manager.di.repositoryModule
+import app.morphe.manager.di.serviceModule
+import app.morphe.manager.di.workerModule
+import app.morphe.manager.domain.bundles.BundleUpdateResult
+import app.morphe.manager.domain.bundles.PatchBundleSource
+import app.morphe.manager.domain.bundles.RemotePatchBundle
+import app.morphe.manager.domain.bundles.RemoteSourceRejection
+import app.morphe.manager.domain.bundles.RemoteUrlCheck
+import app.morphe.manager.domain.manager.AutoUpdates
+import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.domain.repository.PatchBundleRepository.BundleState
+import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFAULT_SOURCE_UID
+import app.morphe.manager.domain.repository.PatchBundleRepository.LocalFileCheck
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
+import org.junit.runner.RunWith
+import org.koin.android.ext.koin.androidContext
+import org.koin.dsl.koinApplication
+import org.koin.dsl.module
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import java.io.ByteArrayOutputStream
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
+
+/** The repository on its real dependencies, with only the network answered from [pages]. */
+@RunWith(RobolectricTestRunner::class)
+@Config(application = Application::class)
+class PatchBundleRepositoryTest {
+    private val app: Application = RuntimeEnvironment.getApplication()
+
+    private val pages = ConcurrentHashMap<String, ByteArray>()
+    private val requests = ConcurrentHashMap<String, AtomicInteger>()
+
+    // Holds back every download until opened
+    @Volatile
+    private var downloads = CountDownLatch(0)
+
+    private val client = OkHttpClient.Builder().addInterceptor { chain ->
+        val url = chain.request().url.toString()
+        requests.getOrPut(url, ::AtomicInteger).incrementAndGet()
+        if (url.endsWith(".mpp")) downloads.await(10, TimeUnit.SECONDS)
+        val body = pages[url]
+        Response.Builder()
+            .request(chain.request())
+            .protocol(Protocol.HTTP_1_1)
+            .code(if (body != null) 200 else 404)
+            .message("")
+            .body((body ?: ByteArray(0)).toResponseBody("application/json".toMediaType()))
+            .build()
+    }.build()
+
+    private val koin = koinApplication {
+        allowOverride(true)
+        androidContext(app)
+        modules(
+            httpModule, preferencesModule, repositoryModule, serviceModule, managerModule, workerModule, databaseModule,
+            module {
+                single { client }
+                single { Room.inMemoryDatabaseBuilder(get<Context>(), AppDatabase::class.java).build() }
+            }
+        )
+    }.koin
+
+    private val repository: PatchBundleRepository = koin.get()
+    private val prefs: PreferencesManager = koin.get()
+
+    private fun test(block: suspend CoroutineScope.() -> Unit) = runBlocking { withTimeout(20.seconds, block) }
+
+    private fun bundle(content: Int) = ByteArrayOutputStream().also { out ->
+        ZipOutputStream(out).use { zip ->
+            zip.putNextEntry(ZipEntry("classes.dex"))
+            zip.write(ByteArray(1024) { content.toByte() })
+            zip.closeEntry()
+        }
+    }.toByteArray()
+
+    /** Publishes [version] of the source [name] and returns the link it is added by. */
+    private fun publish(name: String, version: String = "1.0.0"): String {
+        val link = "https://$name.example.com/patches-bundle.json"
+        val download = "https://$name.example.com/$version.mpp"
+        pages[link] = """{"download_url":"$download","created_at":"2026-01-01T00:00:00","description":"","version":"$version"}"""
+            .toByteArray()
+        pages[download] = bundle(version.hashCode())
+        return link
+    }
+
+    private fun source(uid: Int) =
+        (repository.bundleState.value as? BundleState.Ready)?.sources?.get(uid) as? RemotePatchBundle
+
+    private suspend fun awaitResult() =
+        repository.bundleUpdateProgress.first { it != null && it.result != BundleUpdateResult.None }!!.result
+
+    private suspend fun awaitInstalled(uid: Int, version: String) = repository.bundleState.first { state ->
+        val source = (state as? BundleState.Ready)?.sources?.get(uid) as? RemotePatchBundle
+        source?.installedVersionSignature == version
+    }
+
+    private suspend fun addSource(name: String): Int {
+        val uid = repository.createRemotes(listOf(publish(name))).single()
+        awaitInstalled(uid, "1.0.0")
+        repository.isUpdatingBundles.first { !it }
+        return uid
+    }
+
+    @BeforeTest
+    fun setUp() = test {
+        repository.reload()
+        repository.awaitReady()
+    }
+
+    @AfterTest
+    fun cleanUp() {
+        downloads.countDown()
+        koin.close()
+    }
+
+    @Test
+    fun `an added source is downloaded and shown with its version`() = test {
+        val uid = repository.createRemotes(listOf(publish("one"))).single()
+
+        assertEquals(BundleUpdateResult.Success, awaitResult())
+        awaitInstalled(uid, "1.0.0")
+        assertTrue(source(uid)!!.patchesJarFile.exists())
+        assertTrue(repository.activeUpdateUidsFlow.first { it.isEmpty() }.isEmpty())
+    }
+
+    @Test
+    fun `a source that cannot be reached is reported beside the ones that can`() = test {
+        val (broken, working) = repository.createRemotes(
+            listOf("https://gone.example.com/patches-bundle.json", publish("one"))
+        )
+        awaitInstalled(working, "1.0.0")
+
+        assertEquals(setOf(broken), repository.metadataFetchErrors.value.keys)
+        assertIs<PatchBundleSource.State.Missing>(source(broken)!!.state)
+    }
+
+    @Test
+    fun `an invalid, blocked or known link is turned down for its own reason`() = test {
+        val link = publish("one")
+        val uid = addSource("one")
+
+        fun reason(url: String) = assertIs<RemoteUrlCheck.Rejected>(repository.checkRemoteUrl(url)).reason
+        assertEquals(RemoteSourceRejection.Invalid, reason("https://github.com/owner"))
+        assertEquals(RemoteSourceRejection.Duplicate, reason(link.replace("one.", "ONE.")))
+        assertEquals(RemoteSourceRejection.Duplicate, reason("github.com/MorpheApp/morphe-patches"))
+        assertIs<RemoteUrlCheck.Accepted>(repository.checkRemoteUrl(link, replacing = source(uid)))
+        assertEquals(uid, repository.existingSourceUid(link))
+        assertEquals(DEFAULT_SOURCE_UID, repository.existingSourceUid("github.com/MorpheApp/morphe-patches"))
+        assertNull(repository.existingSourceUid("https://two.example.com/patches-bundle.json"))
+    }
+
+    @Test
+    fun `a blocked repository is turned down and marked where it is a source already`() = test {
+        val uid = repository.createRemotes(listOf("github.com/owner/blocked")).single()
+        prefs.blocklistCache.update("""[{"provider":"github","repo":"Owner/Blocked"}]""")
+        koin.get<BlocklistRepository>().loadFromCache()
+
+        assertEquals(setOf(uid), repository.blockedSources.first { it.isNotEmpty() }.keys)
+        assertEquals(
+            RemoteUrlCheck.Rejected(RemoteSourceRejection.Blocked),
+            repository.checkRemoteUrl("https://github.com/owner/blocked/tree/dev")
+        )
+    }
+
+    @Test
+    fun `the same link given twice adds one source`() = test {
+        val link = publish("one")
+        assertEquals(1, repository.createRemotes(listOf(link, link)).size)
+    }
+
+    @Test
+    fun `an update asked for again while it runs is not run twice`() = test {
+        val uid = addSource("one")
+        publish("one", "2.0.0")
+        downloads = CountDownLatch(1)
+
+        repository.updateCheck(allowUnsafeNetwork = true)
+        repository.activeUpdateUidsFlow.first { uid in it }
+        repository.updateCheck(allowUnsafeNetwork = true)
+        downloads.countDown()
+        repository.activeUpdateUidsFlow.first { it.isEmpty() }
+        repository.isUpdatingBundles.first { !it }
+
+        assertEquals(2, requests["https://one.example.com/patches-bundle.json"]!!.get())
+    }
+
+    @Test
+    fun `an update asked for while another source updates follows it`() = test {
+        downloads = CountDownLatch(1)
+        val first = repository.createRemotes(listOf(publish("one"))).single()
+        repository.activeUpdateUidsFlow.first { first in it }
+        val second = repository.createRemotes(listOf(publish("two"))).single()
+        downloads.countDown()
+
+        awaitInstalled(first, "1.0.0")
+        awaitInstalled(second, "1.0.0")
+    }
+
+    @Test
+    fun `removing a source stops its download and leaves nothing behind`() = test {
+        downloads = CountDownLatch(1)
+        val uid = repository.createRemotes(listOf(publish("one"))).single()
+        repository.activeUpdateUidsFlow.first { uid in it }
+        val directory = source(uid)!!.patchesJarFile.parentFile!!
+        repository.remove(source(uid)!!)
+        repository.bundleState.first { (it as? BundleState.Ready)?.sources?.containsKey(uid) == false }
+
+        assertNull(repository.bundleUpdateProgress.first { it == null })
+        assertTrue(!directory.exists())
+    }
+
+    @Test
+    fun `an update held to checking leaves the version found waiting`() = test {
+        val uid = addSource("one")
+        publish("one", "2.0.0")
+        prefs.autoUpdates.update(AutoUpdates.CHECK_ONLY)
+        source(uid)!!.clearChangelogCache()
+        repository.updateCheck()
+
+        assertEquals("2.0.0", repository.pendingUpdates.first { uid in it }[uid])
+        assertEquals("1.0.0", source(uid)!!.installedVersionSignature)
+    }
+
+    @Test
+    fun `an update without a connection says so`() = test {
+        shadowOf(app.getSystemService(ConnectivityManager::class.java)).setDefaultNetworkActive(false)
+        shadowOf(app.getSystemService(ConnectivityManager::class.java)).setActiveNetworkInfo(null)
+        repository.updateCheckAndAwait()
+
+        assertEquals(BundleUpdateResult.NoInternet, repository.bundleUpdateProgress.value?.result)
+    }
+
+    @Test
+    fun `a local file is a source of its own once`() = test {
+        val file = bundle(1)
+        assertIs<LocalFileCheck.New>(repository.checkLocal(null) { file.inputStream() })
+
+        val uid = assertNotNull(repository.createLocal { file.inputStream() })
+        repository.bundleState.first { (it as? BundleState.Ready)?.sources?.containsKey(uid) == true }
+
+        assertEquals(LocalFileCheck.Duplicate, repository.checkLocal(null) { file.inputStream() })
+    }
+
+    @Test
+    fun `a file that is no bundle adds no source`() = test {
+        assertNull(repository.createLocal { "not a zip".byteInputStream() })
+        assertEquals(setOf(DEFAULT_SOURCE_UID), repository.awaitReady().sources.keys)
+    }
+}

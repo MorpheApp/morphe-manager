@@ -14,7 +14,7 @@ import androidx.lifecycle.viewModelScope
 import app.morphe.manager.R
 import app.morphe.manager.domain.links.AppLinksManager
 import app.morphe.manager.domain.links.LinkSelectionAccess
-import app.morphe.manager.ui.screen.shared.UserMessages
+import app.morphe.manager.notification.UserMessages
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -41,11 +41,11 @@ class AppLinksViewModel(
 
     /**
      * The channel a change of the selection would go through, none until it is read. Read every
-     * time something starts showing it, a return to Morphe included, and on an answer to a Shizuku
-     * prompt, the two moments the user may have started Shizuku or granted access.
+     * time something starts showing it, a return to Morphe included, and whenever Shizuku starts,
+     * stops or has its prompt answered.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
-    val access: StateFlow<LinkSelectionAccess> = merge(accessChecks, appLinksManager.shizukuPermissionAnswers)
+    val access: StateFlow<LinkSelectionAccess> = merge(accessChecks, appLinksManager.shizukuChanges)
         .onStart { emit(Unit) }
         .mapLatest { appLinksManager.getSelectionAccess() }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), LinkSelectionAccess.NONE)

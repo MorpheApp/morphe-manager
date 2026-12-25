@@ -3,8 +3,8 @@
     <!-- Home Screen -->
     <string name="home_other_apps">Outros aplicativos</string>
     <string name="home_other_apps_action">Selecionar outros aplicativos</string>
-    <string name="home_not_patched_yet">Ainda não modificado</string>
-    <string name="home_unpatched_version_installed">Versão sem patches instalada</string>
+    <string name="home_not_patched_yet">Sem patch ainda</string>
+    <string name="home_unpatched_version_installed">Versão não modificada instalada</string>
     <string name="home_app_status_newer_version">Atualizar para %s</string>
     <string name="home_app_status_newer_patches">Novas modificações</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
@@ -35,7 +35,7 @@
     <string name="android_11_bug_dialog_title">Bug do Android 11</string>
     <string name="android_11_bug_dialog_description">A permissão de instalação do aplicativo deve ser concedida antecipadamente para evitar um bug no sistema Android 11 que afetará negativamente a experiência do usuário.</string>
     <string name="deep_link_add_source_title">Adicionar fonte</string>
-    <string name="deep_link_add_source_message">Quer adicionar essa fonte de modificações ao Morphe?</string>
+    <string name="deep_link_add_source_message">Quer adicionar essa fonte de patches ao Morphe?</string>
     <string name="deep_link_add_source_warning">Adicione apenas fontes em que você confia</string>
     <!-- Shown under the app a link was opened for -->
     <string name="deep_link_add_source_only_app">Só este aplicativo foi adicionado. Você pode adicionar outros aplicativos na lista de aplicativos da fonte</string>
@@ -46,17 +46,17 @@
     <!-- Asked when a .mpp file opened from a file manager is another version of a local source, %s being its name -->
     <string name="mpp_import_update_message">Esta é uma nova versão de %s. Deseja atualizá-la?</string>
     <string name="mpp_import_unreadable">Este arquivo não pode ser lido</string>
-    <string name="incoming_file_not_patch_source">Este arquivo não é uma fonte de modificação</string>
+    <string name="incoming_file_not_patch_source">Este arquivo não é uma fonte de modificações</string>
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Atualização do Morphe disponível</string>
     <string name="home_update_available_subtitle">Nova versão pronta para instalar</string>
-    <string name="home_blocked_source_title">Detectada fonte de modificações bloqueada</string>
+    <string name="home_blocked_source_title">Fonte de patches bloqueada detectada</string>
     <string name="home_blocked_source_subtitle">Toque para analisar e remover</string>
-    <string name="home_metadata_errors_title">Algumas fontes de modificações estão indisponíveis</string>
+    <string name="home_metadata_errors_title">Algumas fontes de patches estão indisponíveis</string>
     <string name="home_metadata_errors_subtitle">Toque para consultar as fontes</string>
     <string name="home_outdated_manager_title">O Morphe está desatualizado</string>
-    <string name="home_outdated_manager_subtitle">Algumas fontes de modificações precisam de uma nova versão</string>
-    <string name="home_held_back_title">Uma fonte de modificações causou a falha do Morphe</string>
+    <string name="home_outdated_manager_subtitle">Algumas fontes de patches precisam de uma nova versão</string>
+    <string name="home_held_back_title">Uma fonte de patch causou a falha do Morphe</string>
     <string name="home_held_back_subtitle">Essa etapa foi ignorada para que o aplicativo pudesse ser iniciado. Toque para revisar</string>
     <string name="home_source_updates_title">Atualizações de patches disponíveis</string>
     <string name="home_source_updates_subtitle">Toque para baixá-las</string>
@@ -160,10 +160,10 @@
     <!-- Winter holiday greetings, shown instead of the ones above from late December to early January -->
     <string name="home_greeting_winter_1">Boas festas, patches de presente</string>
     <!-- Pun on the song "Let It Snow! Let It Snow! Let It Snow!" -->
-    <string name="home_greeting_winter_2">Que caia a neve, que venha o patch</string>
+    <string name="home_greeting_winter_2">Deixe nevar, deixe modificar</string>
     <string name="home_greeting_winter_3">Ano novo, novas modificações</string>
     <!-- Pun on "Dashing through the snow", the opening line of "Jingle Bells" -->
-    <string name="home_greeting_winter_4">Trenó na neve, patch no ar</string>
+    <string name="home_greeting_winter_4">Modificando pela neve</string>
     <!-- New Year greetings, shown instead of the ones above on December 31 and January 1 -->
     <string name="home_greeting_new_year_1">Feliz ano novo! </string>
     <string name="home_greeting_new_year_2">Contagem regressiva para novas modificações</string>
@@ -178,7 +178,7 @@
     <string name="sources_sort_manual_hint">Pressione e segure uma fonte para reordenar</string>
     <string name="sources_sort_last_updated">Última atualização</string>
     <string name="sources_sort_enabled_first">Habilitados primeiro</string>
-    <string name="sources_patches_source_disabled_hint">Esta fonte está desativada. Suas modificações estão listadas para referência e não são aplicadas </string>
+    <string name="sources_patches_source_disabled_hint">Esta fonte está desativada. Suas modificações são listadas para referência e não são aplicadas</string>
     <string name="sources_management_open_in_browser">Abrir no navegador</string>
     <string name="sources_management_report_issue">Relatar um problema</string>
     <string name="sources_management_export_patches">Exportar arquivo de modificações</string>
@@ -198,7 +198,7 @@
     <string name="sources_apps_new_apps_description">Os aplicativos adicionados posteriormente aparecem na tela inicial</string>
     <string name="sources_management_prerelease_toggle">Patches pré-lançamento</string>
     <string name="sources_management_prerelease_toggle_description">Receber acesso antecipado a novas versões experimentais de patches</string>
-    <string name="sources_prerelease_warning_title">Ativar pré-lançamento de modificações?</string>
+    <string name="sources_prerelease_warning_title">Ativar modificações de pré-lançamento?</string>
     <string name="sources_prerelease_warning_message">Compilações de pré-lançamento ainda estão em desenvolvimento. Os patches podem falhar ou corromper o aplicativo, e os recursos podem mudar sem aviso</string>
     <string name="expert_mode_unstable_notice">Modificações pré-lançamento ou experimentais podem ser instáveis</string>
     <string name="sources_management_experimental_versions_toggle">Versões experimentais do aplicativo</string>
@@ -214,18 +214,18 @@
     <string name="sources_management_source_blocked_badge">Bloqueado</string>
     <string name="sources_management_metadata_unavailable">Metadados N/A</string>
     <string name="sources_management_bundle_missing_badge">Não baixado</string>
-    <string name="sources_management_metadata_unavailable_hint">Não foi possível verificar o lançamento mais recente. A aplicação de patches com o pacote instalado ainda funciona, e a próxima verificação de atualização tentará novamente</string>
+    <string name="sources_management_metadata_unavailable_hint">Não foi possível verificar o lançamento mais recente. A aplicação de modificações com o pacote instalado ainda funciona, e a próxima verificação de atualização tentará novamente</string>
     <string name="sources_management_metadata_unavailable_hint_missing">O pacote de modificações não pôde ser baixado. A URL de origem pode estar incorreta ou o arquivo não existe</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">O pacote de modificações não pôde ser baixado. A URL de origem pode estar incorreta ou o arquivo não existir. Toque para alterá-la</string>
     <string name="sources_management_outdated_manager_badge">Atualize o Morphe</string>
-    <string name="sources_management_outdated_manager_hint">Esta fonte foi criada para o patcher %1$s, mas o Morphe %2$s só inclui o patcher %3$s. Atualize o Morphe para usá-lo</string>
+    <string name="sources_management_outdated_manager_hint">Esta fonte foi criada para o modificador %1$s, mas o Morphe %2$s inclui o modificador %3$s. Atualize o Morphe para usá-la</string>
     <string name="sources_management_held_back_badge">Falhou</string>
     <string name="sources_management_held_back_hint">Esta fonte causou a falha do Morphe durante o carregamento, por isso está sendo ignorada. Atualize ou reimporte para tentar novamente</string>
     <string name="sources_management_signed_by">Assinado por</string>
     <string name="sources_management_signing_key_changed_badge">Chave alterada</string>
     <string name="sources_management_signing_key_changed_hint">A versão mais recente não foi assinada pela chave que esta fonte usou anteriormente, por isso não foi instalada. Toque para revisá-la</string>
     <string name="sources_management_release_incomplete_badge">Lançamento corrompido</string>
-    <string name="sources_management_release_incomplete_hint">O lançamento mais recente não possui patches que o Morphe possa carregar, por isso não foi instalado. O autor precisa publicar um corrigido</string>
+    <string name="sources_management_release_incomplete_hint">O lançamento mais recente não possui modificações que o Morphe possa carregar, por isso não foi instalado. O autor precisa publicar um corrigido</string>
     <string name="sources_management_source_enabled">Fonte ativada</string>
     <string name="sources_management_source_disabled">Fonte desativada</string>
     <string name="sources_management_source_updating">Atualizando fonte</string>
@@ -255,7 +255,7 @@
     <string name="sources_dialog_choose_apps_description">Escolha quais aplicativos dessa fonte manter depois que ela carregar.</string>
     <!-- Shown before leaving Morphe for the community patches website. The sources listed there are not reviewed by Morphe -->
     <string name="sources_dialog_community_notice_title">Fontes de modificações de terceiros</string>
-    <string name="sources_dialog_community_notice_message">"As fontes de modificações da comunidade são criadas e mantidas por seus próprios autores. O Morphe não analisa nem verifica patches de terceiros e não se responsabiliza pelo conteúdo deles ou pelo que fazem em seu dispositivo"</string>
+    <string name="sources_dialog_community_notice_message">"As fontes de modificações da comunidade são criadas e mantidas por seus próprios autores. O Morphe não analisa nem verifica modificações de terceiros e não se responsabiliza pelo conteúdo deles ou pelo que fazem em seu dispositivo"</string>
     <string name="sources_update_success">Sucesso na atualização</string>
     <string name="sources_update_unavailable">Não há atualizações disponíveis</string>
     <string name="sources_download_fail">Falha ao baixar as fontes: %s</string>
@@ -265,8 +265,8 @@
     <string name="sources_local_network_denied">Fontes na sua rede local não podem ser atualizadas sem a permissão Dispositivos próximos</string>
     <string name="sources_signing_key_changed_named">\'%s\' não foi atualizado porque sua versão mais recente não foi assinada pela chave que utilizava anteriormente</string>
     <string name="sources_signing_key_changed_local">O arquivo não está assinado pela chave que esta fonte usou anteriormente. Para confiá-lo, exclua a fonte e adicione o arquivo novamente</string>
-    <string name="sources_release_incomplete_named">\'%s\' não foi atualizado porque o seu lançamento mais recente não possui patches que o Morphe possa carregar</string>
-    <string name="sources_release_incomplete_local">O arquivo não possui patches que o Morphe possa carregar. Provavelmente foi construído sem suporte ao Android</string>
+    <string name="sources_release_incomplete_named">\'%s\' não foi atualizado porque o seu lançamento mais recente não possui modificações que o Morphe possa carregar</string>
+    <string name="sources_release_incomplete_local">O arquivo não possui modificações que o Morphe possa carregar. Provavelmente foi construído sem suporte ao Android</string>
     <string name="sources_signing_key_trust_title">Confiar na nova chave?</string>
     <string name="sources_signing_key_trust_message">A versão mais recente está assinada por uma chave diferente. Ou o desenvolvedor substituiu a chave, ou outra pessoa publicou esta versão. Confie apenas se o desenvolvedor anunciou uma nova chave</string>
     <string name="sources_signing_key_trust_message_unsigned">A versão mais recente não está assinada. Ou o desenvolvedor parou de assinar as versões, ou outra pessoa publicou esta versão. Confie apenas se o desenvolvedor anunciou isso</string>
@@ -280,7 +280,7 @@
     <string name="home_apk_availability_dialog_simple">Para aplicar o patch no &lt;b&gt;%s&lt;/b&gt;, você precisa da versão original do APK:</string>
     <string name="home_apk_availability_dialog_expert">Para aplicar patch no &lt;b&gt;%s&lt;/b&gt;, você precisa de um APK original dessas versões:</string>
     <string name="home_apk_availability_recommended_label">Recomendado</string>
-    <string name="home_apk_availability_unpatched_label">Sem patch</string>
+    <string name="home_apk_availability_unpatched_label">Não modificado</string>
     <string name="home_apk_availability_incompatible_label">Incompatível</string>
     <!-- %1$s is the app name, %2$s the version of the unpatched app installed on the device, such as v21.18.164 -->
     <string name="home_apk_availability_newer_original">O %1$s original neste dispositivo é %2$s, mais recente do que as modificações suportam</string>
@@ -407,9 +407,9 @@ Escolha de onde obter o APK"</string>
 Para obter os melhores resultados, este aplicativo recomenda modificar um &lt;b&gt;APK completo&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Escolha outro APK</string>
     <string name="home_foreign_abi_warning_title">APK para outro dispositivo</string>
-    <string name="home_foreign_abi_warning_message">"Este APK possui apenas código nativo para &lt;b&gt;%1$s&lt;/b&gt;, que este dispositivo (&lt;b&gt;%2$s&lt;/b&gt;) não consegue executar.
+    <string name="home_foreign_abi_warning_message">"Este APK possui código nativo apenas para &lt;b&gt;%1$s&lt;/b&gt;, que este dispositivo (&lt;b&gt;%2$s&lt;/b&gt;) não consegue executar.
 
-O app patcheado não será instalado aqui. Em vez disso, escolha um APK criado para este dispositivo"</string>
+O aplicativo modificado não será instalado aqui. Em vez disso, escolha um APK compilado para este dispositivo"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Experimental</string>
     <string name="home_dialog_unsupported_version_experimental_description">Esta versão tem suporte experimental e pode ser instável ou incompleta</string>
     <string name="morphe_experimental_app_version_dialog_title">Você quer experimentar? 🧪</string>
@@ -850,6 +850,7 @@ A desinstalação apagará permanentemente todos os dados do aplicativo"</string
     <!-- Settings -->
     <string name="appearance">Aparência</string>
     <string name="system">Sistema</string>
+    <string name="automatic">Automático</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animação de fundo</string>
     <string name="settings_appearance_background_description">A animação que é reproduzida atrás das telas do app</string>
@@ -898,6 +899,9 @@ A desinstalação apagará permanentemente todos os dados do aplicativo"</string
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Idioma do aplicativo</string>
     <string name="settings_appearance_app_language_current">Idioma atual</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Traduzir conteúdo para</string>
+    <string name="settings_appearance_translation_language_automatic_description">Idioma do app, ou o idioma do dispositivo enquanto o app estiver em inglês</string>
     <string name="settings_appearance_translate">Ajude a traduzir o Morphe</string>
     <string name="settings_appearance_translations_info_title">As traduções para alguns idiomas podem estar ausentes ou incompletas</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -965,12 +969,12 @@ A desinstalação apagará permanentemente todos os dados do aplicativo"</string
     <!-- Shown before pre-release updates are turned on for the app itself. Patches have their own toggle in each patch source -->
     <string name="settings_advanced_updates_prerelease_warning_message">"As versões de pré-lançamento do Morphe ainda estão em desenvolvimento e podem ser instáveis.
 
-Os patches não são afetados: ative os patches de pré-lançamento para cada fonte na lista de fontes de patches"</string>
+As modificações não são afetadas: ative as modificações de pré-lançamento para cada fonte na lista de fontes de modificações"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Atualizações automáticas</string>
     <string name="settings_auto_updates_description">O que o Morphe faz em relação às atualizações ao abrir. Arrastar para atualizar sempre verifica</string>
     <string name="settings_auto_updates_download">Baixar automaticamente</string>
-    <string name="settings_auto_updates_download_description">Verifica atualizações quando o Morphe abre e baixa atualizações de patch em qualquer rede</string>
+    <string name="settings_auto_updates_download_description">Verifica atualizações quando o Morphe abre e baixa atualizações de modificações em qualquer rede</string>
     <string name="settings_auto_updates_wifi_only">Baixar apenas via Wi-Fi</string>
     <string name="settings_auto_updates_wifi_only_description">Nos dados móveis, apenas verifica e mostra o que está disponível</string>
     <string name="settings_auto_updates_check_only">Apenas verificar</string>
@@ -991,7 +995,7 @@ Os patches não são afetados: ative os patches de pré-lançamento para cada fo
     <string name="settings_advanced_external_batch_patch">Permitir gatilhos externos</string>
     <string name="settings_advanced_external_batch_patch_description">Permite que aplicativos de automação iniciem a modificação em lote</string>
     <string name="external_batch_patch_title">Iniciar a modificação em lote?</string>
-    <string name="external_batch_patch_description">%s Quer que o Morphe modifique e instale aplicativos</string>
+    <string name="external_batch_patch_description">%s quer que o Morphe modifique e instale aplicativos</string>
     <string name="external_batch_patch_trust_caller">Sempre permitir este aplicativo</string>
     <string name="external_batch_patch_unknown_caller">Um aplicativo desconhecido</string>
     <!-- Notification content -->
@@ -1003,7 +1007,7 @@ Os patches não são afetados: ative os patches de pré-lançamento para cada fo
     <string name="notification_post_patch_dialog_title">Gostaria de ser notificado quando atualizações estiverem disponíveis?</string>
     <string name="notification_channel_manager_updates">Atualizações do Morphe</string>
     <string name="notification_channel_manager_updates_description">Notificações sobre novas versões do Morphe</string>
-    <string name="notification_channel_patch_updates">Atualizações de patches</string>
+    <string name="notification_channel_patch_updates">Atualizações de modificações</string>
     <string name="notification_channel_patch_updates_description">Notificações sobre novas versões de patches</string>
     <string name="notification_channel_patcher_description">Exibido enquanto o Morphe modifica um aplicativo em segundo plano</string>
     <string name="notification_channel_patching_results">Resultados da modificação</string>
@@ -1053,7 +1057,7 @@ Os patches não são afetados: ative os patches de pré-lançamento para cada fo
     <string name="settings_advanced_patch_options_custom_branding_description">Altera o nome de exibição do aplicativo</string>
     <string name="settings_advanced_patch_options_custom_branding_app_name">Nome do aplicativo</string>
     <string name="settings_advanced_patch_options_custom_branding_app_name_hint">Escreva o nome personalizado</string>
-    <string name="settings_advanced_patch_options_path_gone">Não é mais possível ler esta pasta. Selecione-a novamente ou remova-a; caso contrário, a aplicação de patches será interrompida e solicitará uma ação a respeito</string>
+    <string name="settings_advanced_patch_options_path_gone">Não é mais possível ler esta pasta. Selecione-a novamente ou remova-a; caso contrário, a modificação será interrompida e solicitará uma ação a respeito</string>
     <string name="settings_advanced_patch_options_custom_branding_app_icon">Ícone do aplicativo</string>
     <string name="settings_advanced_patch_options_custom_branding_app_icon_description">O ícone com o qual o aplicativo é modificado, também usado onde não pode ser alterado posteriormente, como no Android Auto</string>
     <string name="settings_advanced_patch_options_custom_branding_app_icon_needs_folder">O ícone personalizado do aplicativo requer uma pasta com imagens de ícones</string>
@@ -1183,7 +1187,7 @@ As dimensões da imagem devem ser as seguintes:
     <string name="settings_auto_uninstall_warning_title">Ativar desinstalação automática?</string>
     <string name="settings_auto_uninstall_warning_message">Se o Android relatar um conflito de assinatura durante a instalação automática do Shizuku, o Morphe desinstalará o aplicativo existente antes de instalar o APK modificado</string>
     <string name="settings_auto_uninstall_warning_risk">Isso pode remover dados do aplicativo. Se o APK modificado falhar ao instalar após a desinstalação, o aplicativo anterior pode já ter sido removido</string>
-    <string name="installer_shizuku_status_action">Verificar status do Shizuku</string>
+    <string name="installer_shizuku_status_action">Status</string>
     <string name="installer_shizuku_status_title">Status do Shizuku</string>
     <string name="installer_shizuku_status_ready">Pronto</string>
     <string name="installer_shizuku_status_issue">Precisa de atenção</string>
@@ -1213,7 +1217,7 @@ Detalhes: %2$s"</string>
     <string name="settings_system_jvm_runtime_description">Modificações na própria VM Java do Morphe, que pode usar mais memória. Desative para usar o runtime do Android</string>
     <string name="settings_system_jvm_runtime_unavailable">Necessita de um dispositivo ARM ou x86 de 64 bits</string>
     <string name="settings_system_patcher_completion_sound">Som de conclusão</string>
-    <string name="settings_system_patcher_completion_sound_description">Reproduz um tom distinto para sucesso ou falha quando a aplicação de patch for concluída</string>
+    <string name="settings_system_patcher_completion_sound_description">Reproduz um tom distinto para sucesso ou falha quando a modificação for concluída</string>
     <!-- Settings - System Tab - Notifications Section -->
     <string name="settings_system_notifications">Notificações</string>
     <string name="settings_system_notifications_description">Como o Morphe mantém você informado</string>

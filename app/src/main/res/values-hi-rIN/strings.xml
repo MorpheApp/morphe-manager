@@ -849,6 +849,7 @@
     <!-- Settings -->
     <string name="appearance">स्वरूप</string>
     <string name="system">सिस्टम</string>
+    <string name="automatic">स्वचालित</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">बैकग्राउंड एनीमेशन</string>
     <string name="settings_appearance_background_description">ऐप की स्क्रीन के पीछे चलने वाला एनीमेशन</string>
@@ -897,6 +898,9 @@
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">एप्लिकेशन भाषा</string>
     <string name="settings_appearance_app_language_current">वर्तमान भाषा</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">सामग्री का अनुवाद करें इसमें</string>
+    <string name="settings_appearance_translation_language_automatic_description">ऐप की भाषा, या डिवाइस की भाषा जब ऐप अंग्रेजी में हो</string>
     <string name="settings_appearance_translate">Morphe का अनुवाद करें</string>
     <string name="settings_appearance_translations_info_title">कुछ भाषाओं के लिए अनुवाद या अपूर्ण अनुवाद उपलब्ध हो सकते हैं</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1186,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">स्वतः अनइंस्टॉल सक्षम करें?</string>
     <string name="settings_auto_uninstall_warning_message">यदि Android Shizuku ऑटो-इंस्टॉल के दौरान हस्ताक्षर संघर्ष की रिपोर्ट करता है, तो Morphe पैच किए गए APK को इंस्टॉल करने से पहले मौजूदा ऐप को अनइंस्टॉल कर देगा</string>
     <string name="settings_auto_uninstall_warning_risk">यह ऐप डेटा को हटा सकता है। यदि अनइंस्टॉल करने के बाद पैच किया गया APK इंस्टॉल करने में विफल रहता है, तो पिछला ऐप पहले ही चला गया होगा</string>
-    <string name="installer_shizuku_status_action">Shizuku स्थिति जांचें</string>
+    <string name="installer_shizuku_status_action">स्थिति</string>
     <string name="installer_shizuku_status_title">Shizuku स्थिति</string>
     <string name="installer_shizuku_status_ready">तैयार</string>
     <string name="installer_shizuku_status_issue">ध्यान देने की आवश्यकता है</string>

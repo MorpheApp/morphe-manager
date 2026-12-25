@@ -105,7 +105,6 @@
     <string name="home_category_name">Category name</string>
     <string name="home_category_name_description">The home screen groups its apps under this name</string>
     <string name="home_category_move_to">Move to category</string>
-    <string name="home_category_move_selected_title">Move selected apps</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Delete %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -182,6 +181,10 @@
     <string name="sources_sort_manual_hint">Long-press a source to reorder</string>
     <string name="sources_sort_last_updated">Last updated</string>
     <string name="sources_sort_enabled_first">Enabled first</string>
+    <string name="sources_group_categories_hint">Long-press a source to move it to a category</string>
+    <string name="sources_category_name_description">The sources page groups its sources under this name</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Its sources move back to &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">This source is disabled. Its patches are listed for reference and are not applied</string>
     <string name="sources_management_open_in_browser">Open in browser</string>
     <string name="sources_management_report_issue">Report an issue</string>
@@ -393,6 +396,8 @@ Choose where to take its APK from"</string>
     <string name="expert_mode_selected_only_on">Showing selected patches only</string>
     <string name="expert_mode_selected_only_off">Showing all patches</string>
     <string name="expert_mode_universal_patches">Universal patches</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Compatible versions</string>
     <string name="expert_mode_new_patches">New</string>
     <string name="expert_mode_options_customized">Customized</string>
     <string name="expert_mode_patch_required_by_installer">Required for the selected install target</string>
@@ -900,6 +905,7 @@ Uninstalling will permanently erase all app data"</string>
     <!-- Settings -->
     <string name="appearance">Appearance</string>
     <string name="system">System</string>
+    <string name="automatic">Automatic</string>
 
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Background animation</string>
@@ -953,6 +959,9 @@ Uninstalling will permanently erase all app data"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">App language</string>
     <string name="settings_appearance_app_language_current">Current language</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Translate content into</string>
+    <string name="settings_appearance_translation_language_automatic_description">App language, or the device language while the app is in English</string>
     <string name="settings_appearance_translate">Help translate Morphe</string>
     <string name="settings_appearance_translations_info_title">Translations for some languages may be missing or incomplete</string>
 
@@ -1252,7 +1261,7 @@ The image dimensions must be as follows:
     <string name="settings_auto_uninstall_warning_title">Enable auto-uninstall?</string>
     <string name="settings_auto_uninstall_warning_message">If Android reports a signature conflict during Shizuku auto-install, Morphe will uninstall the existing app before installing the patched APK</string>
     <string name="settings_auto_uninstall_warning_risk">This can remove app data. If the patched APK fails to install after uninstalling, the previous app may already be gone</string>
-    <string name="installer_shizuku_status_action">Check Shizuku status</string>
+    <string name="installer_shizuku_status_action">Status</string>
     <string name="installer_shizuku_status_title">Shizuku status</string>
     <string name="installer_shizuku_status_ready">Ready</string>
     <string name="installer_shizuku_status_issue">Needs attention</string>

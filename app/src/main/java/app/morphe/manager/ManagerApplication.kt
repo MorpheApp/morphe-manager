@@ -25,11 +25,14 @@ import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import androidx.work.WorkManager
+import app.morphe.manager.data.images.AvatarCache
+import app.morphe.manager.data.images.PlayStoreIcons
 import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.di.*
 import app.morphe.manager.domain.backup.AutoBackup
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.avatarUrls
 import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.domain.manager.Theme
 import app.morphe.manager.domain.repository.BlocklistRepository
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
@@ -39,7 +42,8 @@ import app.morphe.manager.notification.PatchingNotifications
 import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.notification.UpdateNotifications
 import app.morphe.manager.ui.screen.shared.AppIconPixels
-import app.morphe.manager.ui.theme.Theme
+import app.morphe.manager.ui.screen.shared.PlayStoreIconFetcher
+import app.morphe.manager.ui.screen.shared.PlayStoreIconKeyer
 import app.morphe.manager.util.*
 import coil.Coil
 import coil.ImageLoader
@@ -52,7 +56,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import me.zhanghai.android.appiconloader.coil.AppIconFetcher
 import me.zhanghai.android.appiconloader.coil.AppIconKeyer
-import okhttp3.OkHttpClient
 import org.koin.android.ext.android.inject
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
@@ -99,7 +102,8 @@ class ManagerApplication : Application() {
     private val installedAppRepository: InstalledAppRepository by inject()
     private val autoBackup: AutoBackup by inject()
     private val updateDelivery: UpdateNotificationDelivery by inject()
-    private val okHttpClient: OkHttpClient by inject()
+    private val avatars: AvatarCache by inject()
+    private val playStoreIcons: PlayStoreIcons by inject()
 
     /** Locales the app's own strings resolve in, null until [observeLanguage] first reads them. */
     private val stringLocales = MutableStateFlow<LocaleList?>(null)
@@ -126,11 +130,6 @@ class ManagerApplication : Application() {
             )
         }
 
-        // Set before anything can ask for an avatar, so the first one read already comes from disk
-        AvatarCache.useDiskCache(fs.avatarCacheDir)
-        // The same for Play Store icons, which share the client so its HTTP cache decides when to ask again
-        PlayStoreIcons.init(fs.playStoreIconCacheDir, okHttpClient)
-
         // App icon loader (Coil)
         // Non-adaptive icons are drawn as they are rather than shrunk onto a white plate: icon
         // packs on One UI hand out finished bitmap icons, and the plate showed around each of them
@@ -142,7 +141,7 @@ class ManagerApplication : Application() {
                     add(AppIconFetcher.Factory(AppIconPixels, shrinkNonAdaptiveIcons, this@ManagerApplication))
                     // Apps with no icon on the device show theirs from the Play Store
                     add(PlayStoreIconKeyer())
-                    add(PlayStoreIconFetcher.Factory())
+                    add(PlayStoreIconFetcher.Factory(playStoreIcons))
                 }
                 .build()
         )
@@ -370,14 +369,14 @@ class ManagerApplication : Application() {
             patchBundleRepository.updateCheck()
         }
 
-        // Preload bundle avatar images into AvatarCache while the user hasn't opened the sheet yet.
+        // Preload bundle avatar images while the user hasn't opened the sheet yet.
         // Suspends until sources are ready, then loads them all in parallel, a fallback only for
         // a source whose own picture does not load
         scope.launch(Dispatchers.IO) {
             patchBundleRepository.awaitSnapshot().sources.forEach { bundle ->
                 launch {
                     val avatarUrls = bundle.avatarUrls
-                    loadAvatar(avatarUrls.primary, avatarUrls.fallback)
+                    avatars.load(avatarUrls.primary, avatarUrls.fallback)
                 }
             }
         }

@@ -13,7 +13,6 @@ package app.morphe.manager.domain.repository
 import android.app.Application
 import android.database.SQLException
 import android.util.Log
-import androidx.annotation.StringRes
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.NetworkInfo
 import app.morphe.manager.data.redux.Action
@@ -28,7 +27,6 @@ import app.morphe.manager.data.room.bundles.PatchBundleProperties
 import app.morphe.manager.data.room.bundles.Source
 import app.morphe.manager.domain.bundles.*
 import app.morphe.manager.domain.manager.PreferencesManager
-import app.morphe.manager.network.utils.APIError
 import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.patcher.patch.BundleAppMetadata
 import app.morphe.manager.patcher.patch.PatchBundle
@@ -36,12 +34,9 @@ import app.morphe.manager.patcher.patch.PatchBundleIncompleteException
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.patcher.patch.splitsBuildsOf
-import app.morphe.manager.ui.screen.shared.UserMessages
-import app.morphe.manager.ui.viewmodel.BundleSnapshot
 import app.morphe.manager.util.*
 import app.morphe.patcher.currentPatcherVersion
 import app.morphe.patcher.patch.FormFactor
-import io.ktor.client.plugins.ResponseException
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.mutate
 import kotlinx.collections.immutable.persistentMapOf
@@ -51,16 +46,16 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.io.File
-import java.io.FileInputStream
 import java.io.InputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.security.MessageDigest
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.atomic.AtomicInteger
-import kotlin.time.Duration.Companion.seconds
 import app.morphe.manager.data.room.bundles.Source as SourceInfo
+import app.morphe.manager.domain.backup.BundleSnapshot
+import app.morphe.manager.domain.repository.BlocklistRepository.Companion.entryFor
+import app.morphe.manager.notification.UserMessages
 
 class PatchBundleRepository(
     private val app: Application,
@@ -69,6 +64,7 @@ class PatchBundleRepository(
     private val networkInfo: NetworkInfo,
     private val prefs: PreferencesManager,
     private val blocklistRepository: BlocklistRepository,
+    private val linkChecker: SourceLinkChecker,
     private val sourceMuteRepository: SourceMuteRepository,
     private val updateDelivery: UpdateNotificationDelivery,
     db: AppDatabase,
@@ -112,6 +108,12 @@ class PatchBundleRepository(
     /** [snapshot] once the sources have been read, for a reader that acts on them once. */
     suspend fun awaitSnapshot(): SourcesSnapshot = snapshot.filterNotNull().first()
 
+    /** Path of the installed patches of each source, or of the enabled ones alone. */
+    suspend fun awaitPatchFiles(enabledOnly: Boolean = false): Map<Int, String> = awaitSnapshot()
+        .let { if (enabledOnly) it.enabledSources else it.sources }
+        .mapNotNull { source -> source.patchBundle?.let { source.uid to it.patchesJar } }
+        .toMap()
+
     val allBundlesInfoFlow = snapshot.map { it?.info ?: persistentMapOf() }
 
     /**
@@ -146,17 +148,14 @@ class PatchBundleRepository(
     ): Map<Int, BlocklistRepository.BlockedEntry> =
         ready.sources.values.asSequence()
             .filterIsInstance<RemotePatchBundle>()
-            .mapNotNull { src ->
-                val key = toBlocklistKey(src.endpoint) ?: return@mapNotNull null
-                blocklist[key]?.let { entry -> src.uid to entry }
-            }
+            .mapNotNull { src -> blocklist.entryFor(src.endpoint)?.let { entry -> src.uid to entry } }
             .toMap()
 
     /**
      * The enabled sources scoped to [packageName] at [version].
      *
      * [readFormFactor] reads the build the APK is for, see
-     * [app.morphe.manager.patcher.patch.ApkFormFactorResolver]. It narrows the patches of a source
+     * [app.morphe.manager.domain.apk.ApkFormFactorResolver]. It narrows the patches of a source
      * only when that source tells builds of the package apart, see [splitsBuildsOf], and is not
      * called for any other app, which spares nearly every run reading the APK.
      */
@@ -247,11 +246,22 @@ class PatchBundleRepository(
         return covering.size - covering.withoutMutedSources(muted) { it.uid }.size
     }
 
-    private val metadataFetchErrorsFlow = MutableStateFlow<Map<Int, Throwable>>(emptyMap())
-    val metadataFetchErrors: StateFlow<Map<Int, Throwable>> = metadataFetchErrorsFlow.asStateFlow()
+    private val updater = PatchBundleUpdater(
+        scope = scope,
+        messages = messages,
+        networkInfo = networkInfo,
+        prefs = prefs,
+        blocklist = blocklistRepository,
+        unnamed = app.getString(R.string.home_app_info_patches_name_fallback),
+        sources = ::remoteSources,
+        install = ::installUpdates
+    )
 
-    private val bundleUpdateProgressFlow = MutableStateFlow<BundleUpdateProgress?>(null)
-    val bundleUpdateProgress: StateFlow<BundleUpdateProgress?> = bundleUpdateProgressFlow.asStateFlow()
+    /** See [PatchBundleUpdater.fetchErrors]. */
+    val metadataFetchErrors = updater.fetchErrors
+
+    /** See [PatchBundleUpdater.progress]. */
+    val bundleUpdateProgress = updater.progress
 
     /**
      * Whether an update of the sources is running, for what only waits it out and has no use for
@@ -261,225 +271,13 @@ class PatchBundleRepository(
         .map { it?.result == BundleUpdateResult.None }
         .stateIn(scope, SharingStarted.Eagerly, false)
 
-    /** Takes down the result of the last update, see [showFinished]. */
-    private var bundleUpdateAutoClearJob: Job? = null
+    /** See [PatchBundleUpdater.pendingUpdates]. */
+    val pendingUpdates = updater.pendingUpdates
 
-    private val pendingUpdatesFlow = MutableStateFlow<Map<Int, String>>(emptyMap())
+    /** See [PatchBundleUpdater.activeUids]. */
+    val activeUpdateUidsFlow = updater.activeUids
 
-    /**
-     * Sources a check found an update for and left it to the user to download, see
-     * [PreferencesManager.autoUpdates], each with the version waiting. A source leaves it once
-     * it is updated.
-     */
-    val pendingUpdates: StateFlow<Map<Int, String>> = pendingUpdatesFlow.asStateFlow()
-
-    private val bundleImportProgressFlow = MutableStateFlow<ImportProgress?>(null)
-
-    private val updateJobMutex = Mutex()
-    private var updateJob: Job? = null
-    private var activeUpdateRequest: UpdateRequest? = null
-    private val updateStateMutex = Mutex()
-    private val _activeUpdateUidsFlow = MutableStateFlow<Set<Int>>(emptySet())
-    val activeUpdateUidsFlow: StateFlow<Set<Int>> = _activeUpdateUidsFlow.asStateFlow()
-
-    @Volatile
-    private var activeUpdateUids: Set<Int> = emptySet()
-    @Volatile
-    private var cancelledUpdateUids: Set<Int> = emptySet()
-    private val pendingUpdateRequests = mutableListOf<UpdateRequest>()
     private val localImportMutex = Mutex()
-    private val localImportStateMutex = Mutex()
-    private var localImportQueued = 0
-    @Volatile
-    private var localImportProcessedSteps = 0
-    @Volatile
-    private var localImportTotalSteps = 0
-
-    private var bundleImportAutoClearJob: Job? = null
-
-    fun setBundleImportProgress(progress: ImportProgress?) {
-        bundleImportProgressFlow.value = progress
-        bundleImportAutoClearJob?.cancel()
-        if (progress == null) return
-
-        val isDownloadComplete = progress.bytesTotal?.takeIf { it > 0L }?.let { total ->
-            progress.bytesRead >= total
-        } == true
-
-        val isDone = progress.processed >= progress.total &&
-                (progress.phase != BundleImportPhase.Downloading || isDownloadComplete)
-
-        if (!isDone) return
-
-        bundleImportAutoClearJob = scope.launch {
-            delay(8.seconds)
-            val current = bundleImportProgressFlow.value ?: return@launch
-            val currentDownloadComplete = current.bytesTotal?.takeIf { it > 0L }?.let { total ->
-                current.bytesRead >= total
-            } == true
-            val currentDone = current.processed >= current.total &&
-                    (current.phase != BundleImportPhase.Downloading || currentDownloadComplete)
-            if (currentDone) {
-                bundleImportProgressFlow.value = null
-            }
-        }
-    }
-
-    private fun currentUpdateTotal(defaultTotal: Int): Int {
-        val active = activeUpdateUids
-        return if (active.isNotEmpty()) active.size else defaultTotal
-    }
-
-    private suspend fun markActiveUpdateUids(uids: Set<Int>) {
-        updateStateMutex.withLock {
-            activeUpdateUids = uids
-            cancelledUpdateUids = emptySet()
-            _activeUpdateUidsFlow.value = uids
-        }
-    }
-
-    private suspend fun clearActiveUpdateState() {
-        updateStateMutex.withLock {
-            activeUpdateUids = emptySet()
-            cancelledUpdateUids = emptySet()
-            _activeUpdateUidsFlow.value = emptySet()
-        }
-    }
-
-    private suspend fun cancelRemoteUpdates(uids: Set<Int>): Pair<Int, Int> {
-        return updateStateMutex.withLock {
-            if (activeUpdateUids.isEmpty()) return@withLock 0 to 0
-            val affected = activeUpdateUids.intersect(uids)
-            if (affected.isEmpty()) return@withLock 0 to activeUpdateUids.size
-            activeUpdateUids = activeUpdateUids - affected
-            cancelledUpdateUids = cancelledUpdateUids + affected
-            affected.size to activeUpdateUids.size
-        }
-    }
-
-    private fun isRemoteUpdateCancelled(uid: Int): Boolean = cancelledUpdateUids.contains(uid)
-
-    private suspend fun cancelUpdateJob() {
-        updateJobMutex.withLock {
-            updateJob?.cancel()
-            updateJob = null
-            activeUpdateRequest = null
-        }
-    }
-
-    private suspend fun updateProgressAfterRemoval(affectedCount: Int, remaining: Int) {
-        if (affectedCount <= 0) return
-        if (remaining <= 0) {
-            bundleUpdateProgressFlow.value = null
-            cancelUpdateJob()
-            return
-        }
-        bundleUpdateProgressFlow.update { progress ->
-            if (progress == null) return@update null
-            val clampedCompleted = progress.completed.coerceAtMost(remaining)
-            progress.copy(total = remaining, completed = clampedCompleted)
-        }
-    }
-
-    private suspend fun enqueueLocalImport() {
-        localImportStateMutex.withLock {
-            localImportQueued += 1
-            localImportTotalSteps += LOCAL_IMPORT_STEPS
-            val total = localImportTotalSteps
-            bundleImportProgressFlow.update { progress ->
-                if (progress?.isStepBased != true) return@update progress
-                progress.copy(
-                    total = total,
-                    processed = progress.processed.coerceAtMost(total)
-                )
-            }
-        }
-    }
-
-    private suspend fun completeLocalImport() {
-        localImportStateMutex.withLock {
-            localImportQueued = (localImportQueued - 1).coerceAtLeast(0)
-            localImportProcessedSteps += LOCAL_IMPORT_STEPS
-            if (localImportQueued == 0 && localImportProcessedSteps >= localImportTotalSteps) {
-                localImportProcessedSteps = 0
-                localImportTotalSteps = 0
-            }
-        }
-    }
-
-    private fun localImportBaseSteps(): Int = localImportProcessedSteps
-
-    private fun localImportTotalSteps(): Int = localImportTotalSteps.coerceAtLeast(LOCAL_IMPORT_STEPS)
-
-    private fun setLocalImportProgress(
-        baseProcessed: Int,
-        offset: Int,
-        displayName: String?,
-        phase: BundleImportPhase,
-        bytesRead: Long = 0L,
-        bytesTotal: Long? = null,
-    ) {
-        val total = localImportTotalSteps()
-        val processed = (baseProcessed + offset).coerceAtMost(total)
-        setBundleImportProgress(
-            ImportProgress(
-                processed = processed,
-                total = total,
-                currentBundleName = displayName?.takeIf { it.isNotBlank() },
-                phase = phase,
-                bytesRead = bytesRead,
-                bytesTotal = bytesTotal,
-                isStepBased = true
-            )
-        )
-    }
-
-    private fun progressLabelFor(bundle: RemotePatchBundle): String {
-        val explicitDisplayName = bundle.displayName?.trim().takeUnless { it.isNullOrBlank() }
-        if (explicitDisplayName != null) return explicitDisplayName
-
-        val unnamed = app.getString(R.string.home_app_info_patches_name_fallback)
-        if (bundle.name == unnamed) {
-            guessNameFromEndpoint(bundle.endpoint)?.let { return it }
-        }
-        return bundle.name
-    }
-
-    private fun guessNameFromEndpoint(endpoint: String): String? {
-        val source = SourceUrl.parse(endpoint) ?: return null
-        val host = source.host
-        val segments = source.segments
-
-        // Prefer a segment containing "bundle" (case-insensitive), e.g. ".../piko-latest-patches-bundle.json".
-        val bundleCandidates = segments.filter { it.contains("bundle", ignoreCase = true) }
-        val chosen = bundleCandidates
-            .lastOrNull { seg ->
-                val normalized = seg.lowercase(Locale.US)
-                normalized !in setOf("bundle", "bundles")
-            }
-            ?: bundleCandidates.lastOrNull()
-
-        if (chosen != null) {
-            val withoutExt = chosen.replace(Regex("\\.[A-Za-z0-9]+$"), "")
-            val normalized = withoutExt
-                .replace(Regex("[._\\-]+"), " ")
-                .replace(Regex("\\s+"), " ")
-                .trim()
-                .lowercase(Locale.US)
-
-            if (normalized.isNotBlank()) {
-                return normalized.replaceFirstChar { c -> c.titlecase(Locale.US) }
-            }
-        }
-
-        // Fallbacks for code host URL patterns.
-        if (segments.isEmpty()) return host
-        return when {
-            source.codeHost != null -> source.repo ?: host
-            host == GITHUB_API_HOST && segments.size >= 3 && segments[0] == "repos" -> segments[2]
-            else -> host
-        }
-    }
 
     fun snapshotSelection(selection: PatchSelection): SelectionPayload {
         val sourcesByUid = sources.value.associateBy { it.uid }
@@ -843,88 +641,6 @@ class PatchBundleRepository(
     }
 
     /**
-     * The bundles an update pass covers. Described declaratively rather than as a bare predicate
-     * so a new request can be compared against the pass already in flight. [custom] is an opaque
-     * selection for one-off callers - a request carrying one is never folded into another.
-     */
-    private data class UpdateTarget(
-        val allEnabled: Boolean = false,
-        val uids: Set<Int> = emptySet(),
-        val custom: ((RemotePatchBundle) -> Boolean)? = null,
-    ) {
-        fun covers(other: UpdateTarget) =
-            custom == null && other.custom == null &&
-                    (allEnabled || !other.allEnabled) &&
-                    uids.containsAll(other.uids)
-
-        operator fun plus(other: UpdateTarget): UpdateTarget {
-            val customs = listOfNotNull(custom, other.custom)
-            return UpdateTarget(
-                allEnabled = allEnabled || other.allEnabled,
-                uids = uids + other.uids,
-                custom = if (customs.isEmpty()) null else ({ bundle -> customs.any { it(bundle) } }),
-            )
-        }
-    }
-
-    private data class UpdateRequest(
-        val target: UpdateTarget,
-        val force: Boolean = false,
-        val showMessage: Boolean = false,
-        val allowUnsafeNetwork: Boolean = false,
-        // False for a check that only speaks up once something arrives, and ends without a word
-        // when nothing was new
-        val reportUpToDate: Boolean = true,
-        // The check opening Morphe runs, which the auto updates setting holds to less
-        val onLaunch: Boolean = false,
-    ) {
-        /**
-         * True when running this request already does everything [other] asks for. A request
-         * carrying a message or a forced redownload has an observable effect of its own, so it
-         * always runs even when its bundles are already being updated.
-         */
-        fun covers(other: UpdateRequest) =
-            !other.force &&
-                    !other.showMessage &&
-                    (allowUnsafeNetwork || !other.allowUnsafeNetwork) &&
-                    (reportUpToDate || !other.reportUpToDate) &&
-                    (!onLaunch || other.onLaunch) &&
-                    target.covers(other.target)
-    }
-
-    private fun predicateFor(target: UpdateTarget): (RemotePatchBundle) -> Boolean = { bundle ->
-        bundle.uid in target.uids ||
-                target.custom?.invoke(bundle) == true ||
-                (target.allEnabled && bundle.enabled && !isSourceBlocked(bundle))
-    }
-
-    private fun mergeUpdateRequests(requests: List<UpdateRequest>): UpdateRequest {
-        return UpdateRequest(
-            force = requests.any { it.force },
-            showMessage = requests.any { it.showMessage },
-            allowUnsafeNetwork = requests.all { it.allowUnsafeNetwork },
-            reportUpToDate = requests.any { it.reportUpToDate },
-            onLaunch = requests.all { it.onLaunch },
-            target = requests.map { it.target }.reduce(UpdateTarget::plus),
-        )
-    }
-
-    private suspend fun enqueueUpdateRequest(request: UpdateRequest) {
-        updateStateMutex.withLock {
-            pendingUpdateRequests += request
-        }
-    }
-
-    private suspend fun drainPendingUpdateRequests(): UpdateRequest? {
-        return updateStateMutex.withLock {
-            if (pendingUpdateRequests.isEmpty()) return@withLock null
-            val drained = pendingUpdateRequests.toList()
-            pendingUpdateRequests.clear()
-            mergeUpdateRequests(drained)
-        }
-    }
-
-    /**
      * Persists a new display order for bundles.
      * [orderedUids] is the full list of bundle UIDs in the desired order.
      */
@@ -973,9 +689,9 @@ class PatchBundleRepository(
             // After store is updated, trigger update for bundles that were just enabled
             if (beingEnabledUids.isNotEmpty()) {
                 Log.d(LOG_TAG, "Triggering update for re-enabled bundles: $beingEnabledUids")
-                startRemoteUpdateJob(
-                    UpdateRequest(
-                        target = UpdateTarget(custom = { bundle ->
+                updater.start(
+                    BundleUpdateRequest(
+                        target = BundleUpdateTarget(custom = { bundle ->
                             val matches = bundle.uid in beingEnabledUids && bundle.enabled
                             Log.d(LOG_TAG, "  predicate check uid=${bundle.uid} inEnabled=${bundle.uid in beingEnabledUids} enabled=${bundle.enabled} → $matches")
                             matches
@@ -1002,10 +718,8 @@ class PatchBundleRepository(
             }
 
             val removedUids = bundles.map { it.uid }.toSet()
-            metadataFetchErrorsFlow.update { it - removedUids }
-
-            val (affectedCount, remaining) = cancelRemoteUpdates(removedUids)
-            updateProgressAfterRemoval(affectedCount, remaining)
+            updater.forgetErrors(removedUids)
+            updater.cancel(removedUids)
 
             ready.copy(sources = sources.toPersistentMap(), info = info.toPersistentMap())
         }
@@ -1102,7 +816,7 @@ class PatchBundleRepository(
                 }
             }
             if (switched.isNotEmpty()) {
-                startRemoteUpdateJob(UpdateRequest(target = UpdateTarget(uids = switched), force = true))
+                updater.start(BundleUpdateRequest(target = BundleUpdateTarget(uids = switched), force = true))
             }
             ready.copy(sources = sources)
         }
@@ -1128,8 +842,7 @@ class PatchBundleRepository(
     }
 
     /** @return The uid of the source the file landed under, or null when it could not be read. */
-    suspend fun createLocal(expectedSize: Long? = null, createStream: suspend () -> InputStream) =
-        importLocal(targetUid = null, expectedSize = expectedSize, createStream = createStream)
+    suspend fun createLocal(createStream: suspend () -> InputStream) = importLocal(targetUid = null, createStream)
 
     /**
      * Replaces the file behind an existing local source instead of adding a second one.
@@ -1139,137 +852,74 @@ class PatchBundleRepository(
      * the old entry. Reusing [uid] keeps them attached. Entries for patches the new file no
      * longer has are ignored on read, exactly as they are after a remote bundle updates.
      */
-    suspend fun replaceLocal(
-        uid: Int,
-        expectedSize: Long? = null,
-        createStream: suspend () -> InputStream
-    ) = importLocal(targetUid = uid, expectedSize = expectedSize, createStream = createStream)
+    suspend fun replaceLocal(uid: Int, createStream: suspend () -> InputStream) =
+        importLocal(targetUid = uid, createStream)
 
-    private suspend fun importLocal(
-        targetUid: Int?,
-        expectedSize: Long?,
-        createStream: suspend () -> InputStream
-    ): Int? {
-        var copyTotal: Long? = expectedSize?.takeIf { it > 0L }
-        var copyRead = 0L
-        var displayName: String? = null
-        var importedUid: Int? = null
-        fun reportFailure(e: Exception) {
-            if (e is CancellationException) throw e
-            Log.e(LOG_TAG, "Got exception while importing bundle", e)
-            when (e) {
-                is PatchBundleSignerChangedException ->
-                    messages.showIfInForeground(R.string.sources_signing_key_changed_local)
-                is PatchBundleIncompleteException ->
-                    messages.showIfInForeground(R.string.sources_release_incomplete_local)
-                else -> messages.showIfInForeground(R.string.home_app_info_patches_replace_fail, e.simpleMessage())
-            }
-        }
-        enqueueLocalImport()
+    private suspend fun importLocal(targetUid: Int?, createStream: suspend () -> InputStream): Int? =
         localImportMutex.withLock {
-            val baseProcessed = localImportBaseSteps()
-            // Every step reports against the same place in the queue, under the name read so far
-            fun reportProgress(offset: Int, phase: BundleImportPhase, bytesRead: Long = 0L, bytesTotal: Long? = null) =
-                setLocalImportProgress(baseProcessed, offset, displayName, phase, bytesRead, bytesTotal)
-            val reportProcessing = { read: Long, total: Long? ->
-                reportProgress(1, BundleImportPhase.Processing, read, total)
-            }
-
+            val tempFile = withContext(Dispatchers.IO) { File.createTempFile("local_bundle", ".jar", app.cacheDir) }
             try {
-                reportProgress(0, BundleImportPhase.Downloading)
-
-                val tempFile = withContext(Dispatchers.IO) {
-                    File.createTempFile("local_bundle", ".jar", app.cacheDir)
-                }
-                try {
-                    // A provider that went away or a read cut short ends the import, not the app
-                    val precomputedDigest = try {
-                        withContext(Dispatchers.IO) {
-                            tempFile.outputStream().use { output ->
-                                createStream().use { input ->
-                                    if (copyTotal == null) {
-                                        copyTotal = when (input) {
-                                            is FileInputStream -> runCatching { input.channel.size() }.getOrNull()
-                                            else -> runCatching { input.available().takeIf { it > 0 }?.toLong() }.getOrNull()
-                                        }
-                                    }
-                                    reportProgress(0, BundleImportPhase.Downloading, bytesTotal = copyTotal)
-
-                                    input.sha256Digest { buffer, read ->
-                                        output.write(buffer, 0, read)
-                                        copyRead += read
-                                        reportProgress(0, BundleImportPhase.Downloading, copyRead, copyTotal)
-                                    }
-                                }
+                // A provider that went away or a read cut short ends the import, not the app
+                val digest = try {
+                    withContext(Dispatchers.IO) {
+                        tempFile.outputStream().use { output ->
+                            createStream().use { input ->
+                                input.sha256Digest { buffer, read -> output.write(buffer, 0, read) }
                             }
                         }
-                    } catch (e: Exception) {
-                        reportFailure(e)
-                        return null
                     }
-                    if (copyTotal == null && copyRead > 0L) {
-                        copyTotal = copyRead
-                    }
-
-                    val manifestName = runCatching {
-                        PatchBundle(tempFile.absolutePath).manifest?.name
-                    }.getOrNull()?.takeUnless { it.isBlank() }
-
-                    val uid = targetUid ?: localUidOf(precomputedDigest)
-                    val existingProps = dao.getProps(uid)
-                    displayName = (manifestName ?: existingProps?.name).orEmpty()
-
-                    val replaceTotal = tempFile.length().takeIf { it > 0L } ?: copyTotal
-                    reportProgress(1, BundleImportPhase.Processing, bytesTotal = replaceTotal)
-
-                    // Updating a source keeps the name it is listed under: the file it points at
-                    // changed, the source did not, and renaming stays a separate action
-                    val nameToKeep = targetUid?.let { existingProps?.name }
-                    val entity = createEntity(
-                        name = nameToKeep ?: manifestName ?: existingProps?.name.orEmpty(),
-                        source = SourceInfo.Local,
-                        uid = uid,
-                        displayName = existingProps?.displayName,
-                        keepName = nameToKeep != null
-                    )
-                    val localBundle = entity.load() as LocalPatchBundle
-
-                    try {
-                        val moved = localBundle.replaceFromTempFile(
-                            tempFile,
-                            totalBytes = replaceTotal,
-                            onProgress = reportProcessing
-                        )
-                        if (!moved) {
-                            tempFile.inputStream().use { patches ->
-                                localBundle.replace(
-                                    patches,
-                                    totalBytes = replaceTotal,
-                                    onProgress = reportProcessing
-                                )
-                            }
-                        }
-                        importedUid = uid
-                    } catch (e: Exception) {
-                        reportFailure(e)
-
-                        // Both writes swap the file in one step, so a replaced bundle is still intact
-                        if (existingProps == null) withContext(Dispatchers.IO) {
-                            dao.remove(uid)
-                            directoryOf(uid).deleteRecursively()
-                        }
-                    }
-                } finally {
-                    tempFile.delete()
+                } catch (e: Exception) {
+                    reportImportFailure(e)
+                    return@withLock null
                 }
-                reportProgress(LOCAL_IMPORT_STEPS - 1, BundleImportPhase.Finalizing)
+
+                val manifestName = runCatching {
+                    PatchBundle(tempFile.absolutePath).manifest?.name
+                }.getOrNull()?.takeUnless { it.isBlank() }
+
+                val uid = targetUid ?: localUidOf(digest)
+                val existingProps = dao.getProps(uid)
+                // Updating a source keeps the name it is listed under: the file it points at
+                // changed, the source did not, and renaming stays a separate action
+                val nameToKeep = targetUid?.let { existingProps?.name }
+                val entity = createEntity(
+                    name = nameToKeep ?: manifestName ?: existingProps?.name.orEmpty(),
+                    source = SourceInfo.Local,
+                    uid = uid,
+                    displayName = existingProps?.displayName,
+                    keepName = nameToKeep != null
+                )
+
+                val imported = try {
+                    (entity.load() as LocalPatchBundle).replace(tempFile)
+                    true
+                } catch (e: Exception) {
+                    reportImportFailure(e)
+
+                    // The file is swapped in one step, so a replaced bundle is still intact
+                    if (existingProps == null) withContext(Dispatchers.IO) {
+                        dao.remove(uid)
+                        directoryOf(uid).deleteRecursively()
+                    }
+                    false
+                }
                 dispatchAction(if (targetUid != null) "Replace bundle" else "Add bundle") { doReload() }
-                reportProgress(LOCAL_IMPORT_STEPS, BundleImportPhase.Finalizing)
+                uid.takeIf { imported }
             } finally {
-                completeLocalImport()
+                tempFile.delete()
             }
         }
-        return importedUid
+
+    private fun reportImportFailure(e: Exception) {
+        if (e is CancellationException) throw e
+        Log.e(LOG_TAG, "Got exception while importing bundle", e)
+        when (e) {
+            is PatchBundleSignerChangedException ->
+                messages.showIfInForeground(R.string.sources_signing_key_changed_local)
+            is PatchBundleIncompleteException ->
+                messages.showIfInForeground(R.string.sources_release_incomplete_local)
+            else -> messages.showIfInForeground(R.string.home_app_info_patches_replace_fail, e.simpleMessage())
+        }
     }
 
     /** The uid a local source is saved under, derived from the SHA-256 of its file's contents. */
@@ -1325,12 +975,12 @@ class PatchBundleRepository(
                 return@dispatchAction state
             }
 
-            val takenKeys = ready.remoteSourceKeys().toMutableSet()
+            val takenKeys = linkChecker.keysOf(remoteSources(ready)).toMutableSet()
             val rejections = linkedSetOf<RemoteSourceRejection>()
             val created = mutableListOf<RemotePatchBundle>()
             try {
                 for (url in urls) {
-                    when (val check = checkRemoteUrl(url, takenKeys)) {
+                    when (val check = linkChecker.check(url, takenKeys)) {
                         is RemoteUrlCheck.Rejected -> {
                             Log.i(LOG_TAG, "Skipped source $url: ${check.reason}")
                             rejections += check.reason
@@ -1371,7 +1021,7 @@ class PatchBundleRepository(
             val current = ready.sources[src.uid] as? RemotePatchBundle ?: return@dispatchAction state
             if (current.state !is PatchBundleSource.State.Missing) return@dispatchAction state
 
-            val endpoint = when (val check = checkRemoteUrl(url, ready.remoteSourceKeys(except = current))) {
+            val endpoint = when (val check = linkChecker.check(url, remoteSources(ready, except = current))) {
                 is RemoteUrlCheck.Rejected -> {
                     messages.showIfInForeground(check.reason.messageRes)
                     return@dispatchAction state
@@ -1382,7 +1032,7 @@ class PatchBundleRepository(
             // Whatever the old link left behind, such as a refused release, is of no use to the new one
             directoryOf(current.uid).deleteRecursively()
             forgetBundle(current.uid)
-            metadataFetchErrorsFlow.update { it - current.uid }
+            updater.forgetErrors(setOf(current.uid))
 
             val changed = createEntity("", SourceInfo.from(endpoint), uid = current.uid).load() as RemotePatchBundle
             update(changed)
@@ -1394,61 +1044,17 @@ class PatchBundleRepository(
      * flag it before it is submitted. With [replacing], the way [changeRemoteLink] will.
      */
     fun checkRemoteUrl(url: String, replacing: RemotePatchBundle? = null): RemoteUrlCheck =
-        checkRemoteUrl(url, (store.state.value as? BundleState.Ready)?.remoteSourceKeys(except = replacing).orEmpty())
-
-    /**
-     * The link [src] reads as where it is typed: its repository when that expands to the same
-     * bundle, as a link typed in short does, and its endpoint otherwise, such as for another branch.
-     */
-    fun typedRemoteLink(src: RemotePatchBundle): String =
-        RemotePatchBundle.inferPageUrlFromEndpoint(src.endpoint)
-            ?.takeIf { runCatching { SourceUrl.normalizeBundleUrl(it) }.getOrNull() == src.endpoint }
-            ?: src.endpoint
-
-    private fun checkRemoteUrl(url: String, takenKeys: Set<String>): RemoteUrlCheck {
-        val endpoint = try {
-            SourceUrl.normalizeBundleUrl(url)
-        } catch (_: IllegalArgumentException) {
-            return RemoteUrlCheck.Rejected(RemoteSourceRejection.Invalid)
-        }
-
-        // Website gate is UX-only, so enforce the blocklist here for every code path
-        val blocklistKey = toBlocklistKey(endpoint)
-        if (blocklistKey != null && blocklistRepository.isBlocked(blocklistKey)) {
-            return RemoteUrlCheck.Rejected(RemoteSourceRejection.Blocked)
-        }
-        // A pull request is a source of its own, though it shares its repository with one
-        val repositoryKey = blocklistKey.takeUnless { SourceInfo.from(endpoint) is SourceInfo.GitHubPullRequest }
-        if (endpoint.lowercase(Locale.US) in takenKeys || repositoryKey in takenKeys) {
-            return RemoteUrlCheck.Rejected(RemoteSourceRejection.Duplicate)
-        }
-        return RemoteUrlCheck.Accepted(endpoint)
-    }
-
-    /**
-     * What the remote sources are recognized by when a new one is checked against them: each
-     * endpoint, lowercased. The built-in source's endpoint is an API identifier no link reads as,
-     * so it is also known by the repository it publishes, in the form [toBlocklistKey] gives.
-     * The source [except] is left out, as its own link does not duplicate it.
-     */
-    private fun BundleState.Ready.remoteSourceKeys(except: RemotePatchBundle? = null): Set<String> =
-        sources.values.filterIsInstance<RemotePatchBundle>()
-            .filter { it.uid != except?.uid }
-            .flatMapTo(mutableSetOf()) { it.sourceKeys() }
-
-    private fun RemotePatchBundle.sourceKeys(): Set<String> = buildSet {
-        add(endpoint.lowercase(Locale.US))
-        if (this@sourceKeys is APIPatchBundle) toBlocklistKey(SourceUrl.normalizeBundleUrl(SOURCE_REPO_URL))?.let(::add)
-    }
+        linkChecker.check(url, remoteSources(except = replacing))
 
     /** The source [url] would duplicate, by the same rule [createRemotes] turns it down with. */
-    fun existingSourceUid(url: String): Int? {
-        val ready = store.state.value as? BundleState.Ready ?: return null
-        val duplicate = RemoteUrlCheck.Rejected(RemoteSourceRejection.Duplicate)
-        return ready.sources.values.filterIsInstance<RemotePatchBundle>()
-            .firstOrNull { checkRemoteUrl(url, it.sourceKeys()) == duplicate }
-            ?.uid
-    }
+    fun existingSourceUid(url: String): Int? = linkChecker.duplicateOf(url, remoteSources())?.uid
+
+    private fun remoteSources(
+        state: BundleState = store.state.value,
+        except: RemotePatchBundle? = null
+    ): List<RemotePatchBundle> = (state as? BundleState.Ready)?.sources?.values.orEmpty()
+        .filterIsInstance<RemotePatchBundle>()
+        .filter { it.uid != except?.uid }
 
     /**
      * Saves and loads a new remote source for [endpoint], on prerelease with [usePrerelease] where
@@ -1480,38 +1086,6 @@ class PatchBundleRepository(
                 SourceUrl.parse(url)?.branch == BRANCH_DEV
 
     /**
-     * Extracts the HTTP status code from an exception.
-     */
-    private fun Exception.httpCodeOrNull(): Int? = when (this) {
-        is APIError -> statusCode.value
-        is ResponseException -> response.status.value
-        else -> null
-    }
-
-    /**
-     * Shows an appropriate message for a per-bundle download failure.
-     *
-     * @param announce False for a check nobody asked for whose failures the home screen alert
-     *   already reports and would otherwise be repeated on every launch.
-     */
-    private fun handleBundleDownloadError(e: Exception, bundle: RemotePatchBundle, announce: Boolean) {
-        val code = e.httpCodeOrNull()
-        Log.e(LOG_TAG, "Failed to update bundle ${bundle.name} (HTTP $code)", e)
-        if (!announce) return
-        val message = when {
-            e is PatchBundleSignerChangedException -> R.string.sources_signing_key_changed_named
-            e is PatchBundleIncompleteException -> R.string.sources_release_incomplete_named
-            code != null && code in 400..499 && bundle is JsonPatchBundle && bundle.supportsPrerelease ->
-                R.string.sources_download_endpoint_not_found
-            else -> R.string.sources_download_fail_named
-        }
-        messages.showIfInForeground(message, bundle.displayTitle)
-    }
-
-    private fun isSourceBlocked(src: RemotePatchBundle): Boolean =
-        toBlocklistKey(src.endpoint)?.let { blocklistRepository.isBlocked(it) } == true
-
-    /**
      * Logs any user sources that appear on the current blocklist. The in-app snackbar is
      * state-driven from [blockedSources], so this only exists to surface the match in
      * logcat for support/diagnostics.
@@ -1522,8 +1096,7 @@ class PatchBundleRepository(
 
         val matched = ready.sources.values.mapNotNull { src ->
             val remote = src as? RemotePatchBundle ?: return@mapNotNull null
-            val key = toBlocklistKey(remote.endpoint) ?: return@mapNotNull null
-            val entry = blocked[key] ?: return@mapNotNull null
+            val entry = blocked.entryFor(remote.endpoint) ?: return@mapNotNull null
             Triple(remote.endpoint, remote.name, entry)
         }
         Log.d(LOG_TAG, "logBlockedSources: blocked=${blocked.size}, matched=${matched.size}")
@@ -1535,10 +1108,6 @@ class PatchBundleRepository(
     /** Suspends until the sources have been read from the database for the first time. */
     suspend fun awaitReady(): BundleState.Ready =
         bundleState.filterIsInstance<BundleState.Ready>().first()
-
-    /** Returns the blocklist key for a normalized bundle URL, or null for hosts other than a [CodeHost]. */
-    private fun toBlocklistKey(normalizedUrl: String): String? =
-        SourceUrl.parse(normalizedUrl)?.repositoryKey?.lowercase(Locale.US)
 
     /** Returns true if [uid] corresponds to a currently loaded bundle. */
     fun isUidLoaded(uid: Int): Boolean =
@@ -1582,8 +1151,8 @@ class PatchBundleRepository(
         val uids = sources.map { it.uid }.toSet()
         store.dispatch(
             Update(
-                UpdateRequest(
-                    target = UpdateTarget(uids = uids),
+                BundleUpdateRequest(
+                    target = BundleUpdateTarget(uids = uids),
                     force = force,
                     showMessage = showMessage,
                     allowUnsafeNetwork = allowUnsafeNetwork,
@@ -1607,35 +1176,27 @@ class PatchBundleRepository(
      * not being signed by the key the source trusted, and updates the source again.
      */
     suspend fun trustNewSigningKey(source: RemotePatchBundle) {
-        val refused = metadataFetchErrorsFlow.value[source.uid] as? PatchBundleSignerChangedException ?: return
+        val refused = metadataFetchErrors.value[source.uid] as? PatchBundleSignerChangedException ?: return
         source.trustSigningKey(refused.signer)
-        metadataFetchErrorsFlow.update { it - source.uid }
+        updater.forgetErrors(setOf(source.uid))
         update(source, showMessage = true)
     }
 
     /**
      * Same as [updateCheck] but suspends until the update job fully completes.
-     * Waits for any in-progress update to finish first, then runs its own one as [updateJob].
+     * Waits for any in-progress update to finish first, then runs its own one.
      *
      * @param reportUpToDate False for a check whose caller already shows it ran, which then ends
      *   without a progress result when nothing was new.
      */
     suspend fun updateCheckAndAwait(allowUnsafeNetwork: Boolean = false, reportUpToDate: Boolean = true) {
         awaitReady()
-        val request = UpdateRequest(
-            target = UpdateTarget(allEnabled = true),
+        val request = BundleUpdateRequest(
+            target = BundleUpdateTarget(allEnabled = true),
             allowUnsafeNetwork = allowUnsafeNetwork,
             reportUpToDate = reportUpToDate,
         )
-        // Run as the one update job, since two updates of a source share its staging file
-        while (true) {
-            val (job, ours) = updateJobMutex.withLock {
-                updateJob?.takeIf { it.isActive }?.let { it to false }
-                    ?: (launchRemoteUpdateJob(request) to true)
-            }
-            job.join()
-            if (ours) return
-        }
+        updater.runAndAwait(request)
     }
 
     /**
@@ -1654,19 +1215,16 @@ class PatchBundleRepository(
         // finds no sources and leaves the whole launch without updates. Started past the store
         // queue, so it does not wait out the disabled sources being read in the meantime
         awaitReady()
-        startRemoteUpdateJob(
+        updater.start(
             // Nobody asked for it, so it only tells what it brought or what went wrong
-            UpdateRequest(
-                target = UpdateTarget(allEnabled = true),
+            BundleUpdateRequest(
+                target = BundleUpdateTarget(allEnabled = true),
                 allowUnsafeNetwork = allowUnsafeNetwork,
                 reportUpToDate = false,
                 onLaunch = true,
             )
         )
     }
-
-    /** A remote source that has an update waiting, and the version waiting for it. */
-    data class AvailableBundleUpdate(val bundleUid: Int, val version: String)
 
     /**
      * Silently checks whether any remote bundle has a newer version available.
@@ -1684,53 +1242,39 @@ class PatchBundleRepository(
         // The background check can run before the app has read them, so it waits for that
         val remoteBundles = awaitSnapshot().enabledSources.filterIsInstance<RemotePatchBundle>()
 
-        return availableUpdates(remoteBundles).firstOrNull()
+        return updater.availableUpdates(remoteBundles).firstOrNull()
     }
 
-    /**
-     * The [bundles] with a newer release than the one installed, read from the versions alone,
-     * which costs a few kilobytes rather than the bundles themselves. A source that cannot be
-     * reached is left out.
-     */
-    private suspend fun availableUpdates(bundles: List<RemotePatchBundle>): List<AvailableBundleUpdate> {
-        if (bundles.isEmpty()) return emptyList()
+    private suspend fun installUpdates(updated: Map<RemotePatchBundle, PatchBundleDownloadResult>) =
+        dispatchAction("Apply updated bundles") {
+            updated.forEach { (src, downloadResult) ->
+                if (dao.getProps(src.uid) == null) return@forEach
+                val rawName = runCatching {
+                    PatchBundle(src.patchesJarFile.absolutePath).manifest?.name
+                }.getOrNull()?.trim().takeUnless { it.isNullOrBlank() } ?: src.name
+                val name = if (src.uid == DEFAULT_SOURCE_UID) rawName else ensureUniqueName(rawName, src.uid)
+                val now = System.currentTimeMillis()
 
-        return try {
-            // Checked in parallel, as each one waits on the network
-            coroutineScope {
-                bundles
-                    .map { bundle ->
-                        async {
-                            try {
-                                val latest = bundle.fetchLatestReleaseInfo().version.normalizeVersion()
-                                // The installed signature keeps the tag's prefix, so both sides are normalized
-                                val installed = bundle.installedVersionSignature?.normalizeVersion()
-                                if (latest.isNotEmpty() && installed != latest)
-                                    AvailableBundleUpdate(bundle.uid, latest)
-                                else
-                                    null
-                            } catch (e: Exception) {
-                                Log.w(LOG_TAG, "Failed to check update for bundle ${bundle.name}", e)
-                                null
-                            }
-                        }
-                    }
-                    .awaitAll()
-                    .filterNotNull()
+                updateDb(src.uid) {
+                    it.copy(
+                        versionHash = downloadResult.versionSignature,
+                        name = name,
+                        createdAt = downloadResult.assetCreatedAtMillis ?: it.createdAt,
+                        updatedAt = now
+                    )
+                }
             }
-        } catch (e: Exception) {
-            Log.e(LOG_TAG, "Failed to quietly check for bundle updates", e)
-            emptyList()
-        }
-    }
 
-    private inner class Update(private val request: UpdateRequest) : Action<BundleState> {
+            doReload()
+        }
+
+    private inner class Update(private val request: BundleUpdateRequest) : Action<BundleState> {
         override fun toString() = if (request.force) "Redownload remote bundles" else "Update check"
 
         override suspend fun ActionContext.execute(
             current: BundleState
         ): BundleState {
-            startRemoteUpdateJob(request)
+            updater.start(request)
             return current
         }
 
@@ -1739,247 +1283,6 @@ class PatchBundleRepository(
             messages.showIfInForeground(R.string.sources_download_fail, exception.simpleMessage())
         }
     }
-
-    private suspend fun startRemoteUpdateJob(request: UpdateRequest) {
-        var queued = false
-        updateJobMutex.withLock {
-            if (updateJob?.isActive == true) {
-                // Opening the manager checks for updates from the application scope, and again
-                // from HomeScreen when it was launched from an update notification. Both ask for
-                // the same bundles, so running the second one would download them twice and raise
-                // a duplicate progress snackbar
-                if (activeUpdateRequest?.covers(request) == true) {
-                    Log.d(LOG_TAG, "Skipping update request already covered by the running one")
-                    return
-                }
-                queued = true
-            } else {
-                launchRemoteUpdateJob(request)
-            }
-        }
-        if (queued) {
-            enqueueUpdateRequest(request)
-        }
-    }
-
-    /**
-     * Starts [request] as [updateJob], which then takes up the requests queued meanwhile.
-     * Call it with [updateJobMutex] held and no job active.
-     */
-    private fun launchRemoteUpdateJob(request: UpdateRequest): Job {
-        activeUpdateRequest = request
-        return scope.launch {
-            try {
-                performRemoteUpdateWithResult(request)
-            } finally {
-                updateJobMutex.withLock {
-                    updateJob = null
-                    activeUpdateRequest = null
-                }
-                val next = drainPendingUpdateRequests()
-                if (next != null) {
-                    startRemoteUpdateJob(next)
-                }
-            }
-        }.also { updateJob = it }
-    }
-
-    private suspend fun performRemoteUpdateWithResult(request: UpdateRequest) = coroutineScope {
-        val force = request.force
-        val showMessage = request.showMessage
-        val allowUnsafeNetwork = request.allowUnsafeNetwork
-        val predicate = predicateFor(request.target)
-        val autoUpdates = prefs.autoUpdates.get()
-        try {
-            // Turned off, the launch check does not even say it is offline
-            if (request.onLaunch && !allowUnsafeNetwork && !autoUpdates.checksOnLaunch) return@coroutineScope
-
-            if (!networkInfo.isConnected()) {
-                Log.d(LOG_TAG, "No internet connection for bundle update")
-                showFinished(BundleUpdateResult.NoInternet)
-                return@coroutineScope
-            }
-
-            val targets = (store.state.value as? BundleState.Ready)?.sources?.values
-                .orEmpty()
-                .filterIsInstance<RemotePatchBundle>()
-                .filter { predicate(it) }
-
-            if (targets.isEmpty()) {
-                if (showMessage) messages.showIfInForeground(R.string.sources_update_unavailable)
-                bundleUpdateProgressFlow.value = null
-                return@coroutineScope
-            }
-
-            val metered = networkInfo.isMetered()
-            val downloads = allowUnsafeNetwork || if (request.onLaunch) {
-                autoUpdates.downloadsOnLaunch(metered)
-            } else {
-                !autoUpdates.sparesMobileData || !metered
-            }
-            if (!downloads) {
-                // The versions alone cost a few kilobytes, so what is waiting is still known
-                val available = availableUpdates(targets).associate { it.bundleUid to it.version }
-                pendingUpdatesFlow.update { it - targets.uids() + available }
-                if (available.isNotEmpty()) showFinished(BundleUpdateResult.UpdatesAvailable, targets.size)
-                else showUpToDate(request, targets.size)
-                return@coroutineScope
-            }
-
-            markActiveUpdateUids(targets.uids())
-
-            bundleUpdateProgressFlow.value = BundleUpdateProgress(
-                total = currentUpdateTotal(targets.size),
-                completed = 0,
-                phase = BundleUpdatePhase.Checking,
-                result = BundleUpdateResult.None,
-                quiet = !request.reportUpToDate,
-            )
-
-            val bundleBytes = ConcurrentHashMap<Int, Pair<Long, Long?>>()
-            val completedCount = AtomicInteger(0)
-            val downloadDispatcher = Dispatchers.IO.limitedParallelism(4)
-
-            // Read snapshots below use toMutableList() rather than toList(): the latter's
-            // size==1 fast path calls iterator().next() without a hasNext() guard, so
-            // concurrent removal (many parallel downloads race here) can throw
-            // NoSuchElementException between the size check and the read
-            val activeNamesMap = ConcurrentHashMap<Int, String>()
-
-            val updated: Map<RemotePatchBundle, PatchBundleDownloadResult> = try {
-                coroutineScope {
-                    targets.map { bundle ->
-                        async(downloadDispatcher) {
-                            if (isRemoteUpdateCancelled(bundle.uid)) return@async null
-
-                            Log.d(LOG_TAG, "Updating patch bundle: ${bundle.name}")
-
-                            activeNamesMap[bundle.uid] = progressLabelFor(bundle)
-                            val active = activeNamesMap.entries.toMutableList()
-                            bundleUpdateProgressFlow.update {
-                                it?.copy(activeNames = active.map { e -> e.value }, activeUids = active.map { e -> e.key })
-                            }
-
-                            val result = try {
-                                val onProgress: PatchBundleDownloadProgress = { bytesRead, bytesTotal ->
-                                    if (isRemoteUpdateCancelled(bundle.uid)) throw BundleUpdateCancelled()
-                                    bundleBytes[bundle.uid] = bytesRead to bytesTotal
-                                    val snapshot = bundleBytes.values.toList()
-                                    val aggRead = snapshot.sumOf { it.first }
-                                    val knownTotals = snapshot.mapNotNull { it.second }
-                                    val aggTotal = if (knownTotals.size == snapshot.size) knownTotals.sum() else null
-                                    bundleUpdateProgressFlow.update { progress ->
-                                        progress?.copy(
-                                            phase = BundleUpdatePhase.Downloading,
-                                            bytesRead = aggRead,
-                                            bytesTotal = aggTotal,
-                                        )
-                                    }
-                                }
-                                val r = if (force) bundle.downloadLatest(onProgress) else bundle.update(onProgress)
-                                // Clear any previous metadata error on success
-                                metadataFetchErrorsFlow.update { it - bundle.uid }
-                                r
-                            } catch (_: BundleUpdateCancelled) {
-                                bundleBytes.remove(bundle.uid)
-                                null
-                            } catch (e: CancellationException) {
-                                bundleBytes.remove(bundle.uid)
-                                activeNamesMap.remove(bundle.uid)
-                                throw e
-                            } catch (e: Exception) {
-                                bundleBytes.remove(bundle.uid)
-                                metadataFetchErrorsFlow.update { it + (bundle.uid to e) }
-                                handleBundleDownloadError(e, bundle, announce = !request.onLaunch)
-                                null
-                            }
-
-                            val nextTotal = currentUpdateTotal(targets.size)
-                            val newCompleted = completedCount.incrementAndGet().coerceAtMost(nextTotal)
-                            activeNamesMap.remove(bundle.uid)
-                            val stillActive = activeNamesMap.entries.toMutableList()
-                            bundleUpdateProgressFlow.update { progress ->
-                                progress?.copy(
-                                    completed = newCompleted,
-                                    activeNames = stillActive.map { it.value },
-                                    activeUids = stillActive.map { it.key },
-                                )
-                            }
-
-                            if (result != null) bundle to result else null
-                        }
-                    }.awaitAll().filterNotNull().toMap()
-                }
-            } catch (e: Exception) {
-                Log.e(LOG_TAG, "Failed to update patches", e)
-                showFinished(BundleUpdateResult.Error, phase = BundleUpdatePhase.Finalizing)
-                messages.showIfInForeground(R.string.sources_download_fail, e.simpleMessage())
-                return@coroutineScope
-            }
-
-            // Updated, or found to have nothing newer, so nothing waits on the user anymore
-            pendingUpdatesFlow.update { it - targets.uids() }
-
-            if (updated.isEmpty()) {
-                if (showMessage) messages.showIfInForeground(R.string.sources_update_unavailable)
-                showUpToDate(request, targets.size)
-                return@coroutineScope
-            }
-
-            dispatchAction("Apply updated bundles") {
-                updated.forEach { (src, downloadResult) ->
-                    if (dao.getProps(src.uid) == null) return@forEach
-                    val rawName = runCatching {
-                        PatchBundle(src.patchesJarFile.absolutePath).manifest?.name
-                    }.getOrNull()?.trim().takeUnless { it.isNullOrBlank() } ?: src.name
-                    val name = if (src.uid == DEFAULT_SOURCE_UID) rawName else ensureUniqueName(rawName, src.uid)
-                    val now = System.currentTimeMillis()
-
-                    updateDb(src.uid) {
-                        it.copy(
-                            versionHash = downloadResult.versionSignature,
-                            name = name,
-                            createdAt = downloadResult.assetCreatedAtMillis ?: it.createdAt,
-                            updatedAt = now
-                        )
-                    }
-                }
-
-                doReload()
-            }
-
-            if (showMessage) messages.showIfInForeground(R.string.sources_update_success)
-            showFinished(BundleUpdateResult.Success, targets.size, BundleUpdatePhase.Finalizing)
-        } finally {
-            clearActiveUpdateState()
-        }
-    }
-
-    /** Ends a check of [count] sources that found nothing new, said only by a check that reports it. */
-    private fun showUpToDate(request: UpdateRequest, count: Int) {
-        if (request.reportUpToDate) showFinished(BundleUpdateResult.NoUpdates, count)
-        else bundleUpdateProgressFlow.value = null
-    }
-
-    /** Shows how an update of [count] sources ended, until the next one starts or for a few seconds. */
-    private fun showFinished(
-        result: BundleUpdateResult,
-        count: Int = 1,
-        phase: BundleUpdatePhase = BundleUpdatePhase.Checking
-    ) {
-        val finished = BundleUpdateProgress(total = count, completed = count, phase = phase, result = result)
-        bundleUpdateProgressFlow.value = finished
-        // A result equal to the one before would otherwise be taken down on the earlier clock
-        bundleUpdateAutoClearJob?.cancel()
-        bundleUpdateAutoClearJob = scope.launch {
-            delay(4.seconds)
-            bundleUpdateProgressFlow.compareAndSet(finished, null)
-        }
-    }
-
-    private fun List<RemotePatchBundle>.uids() = mapTo(mutableSetOf(), RemotePatchBundle::uid)
-
-    private class BundleUpdateCancelled : Exception()
 
     /** See [snapshot]. */
     class SourcesSnapshot(ready: BundleState.Ready, val blocked: Map<Int, BlocklistRepository.BlockedEntry>) {
@@ -2021,13 +1324,6 @@ class PatchBundleRepository(
         ) : BundleState()
     }
 
-    /** Why [createRemotes] leaves a URL out. */
-    enum class RemoteSourceRejection(@StringRes val messageRes: Int) {
-        Invalid(R.string.sources_management_invalid_url),
-        Blocked(R.string.sources_management_blocked),
-        Duplicate(R.string.sources_management_already_exists),
-    }
-
     /** What importing a file as a local source would do, as [checkLocal] finds it. */
     sealed interface LocalFileCheck {
         /** Becomes a source of its own, saved under [uid]. */
@@ -2041,63 +1337,6 @@ class PatchBundleRepository(
 
         /** Is not a patch bundle at all. */
         data object NotBundle : LocalFileCheck
-    }
-
-    /** A URL checked against what [createRemotes] accepts. */
-    sealed interface RemoteUrlCheck {
-        /** Would be added, as a source reading [endpoint]. */
-        data class Accepted(val endpoint: String) : RemoteUrlCheck {
-            /** Whether the source could start on prerelease, see [createRemotes]. */
-            val supportsPrerelease get() = JsonPatchBundle.supportsPrerelease(endpoint)
-        }
-
-        data class Rejected(val reason: RemoteSourceRejection) : RemoteUrlCheck
-    }
-
-    enum class BundleUpdateResult {
-        None,           // Update in progress
-        Success,        // Successfully updated
-        NoUpdates,      // Already up to date
-        NoInternet,     // No internet connection
-        Error,          // Error occurred
-        UpdatesAvailable, // Checked only, the updates found wait in pendingUpdates
-    }
-
-    data class BundleUpdateProgress(
-        val total: Int,
-        val completed: Int,
-        val currentBundleName: String? = null,
-        val activeNames: List<String> = emptyList(),
-        /** Sources being downloaded right now, read in the same pass as [activeNames]. */
-        val activeUids: List<Int> = emptyList(),
-        val phase: BundleUpdatePhase = BundleUpdatePhase.Checking,
-        val bytesRead: Long = 0L,
-        val bytesTotal: Long? = null,
-        val result: BundleUpdateResult = BundleUpdateResult.None, // Morphe
-        /** Whether the update says nothing while it only checks, as nothing new may turn up. */
-        val quiet: Boolean = false,
-    )
-
-    enum class BundleUpdatePhase {
-        Checking,
-        Downloading,
-        Finalizing,
-    }
-
-    data class ImportProgress(
-        val processed: Int,
-        val total: Int,
-        val currentBundleName: String? = null,
-        val phase: BundleImportPhase = BundleImportPhase.Processing,
-        val bytesRead: Long = 0L,
-        val bytesTotal: Long? = null,
-        val isStepBased: Boolean = false,
-    )
-
-    enum class BundleImportPhase {
-        Processing,
-        Downloading,
-        Finalizing,
     }
 
     /**
@@ -2196,9 +1435,8 @@ class PatchBundleRepository(
                         togglesChanged = prereleaseUids.toggleUid(uid, false) || togglesChanged
                         togglesChanged = experimentalUids.toggleUid(uid, false) || togglesChanged
                     }
-                    metadataFetchErrorsFlow.update { it - removedUids }
-                    val (affectedCount, remaining) = cancelRemoteUpdates(removedUids)
-                    updateProgressAfterRemoval(affectedCount, remaining)
+                    updater.forgetErrors(removedUids)
+                    updater.cancel(removedUids)
                     changedAny = true
                 }
             }
@@ -2241,7 +1479,7 @@ class PatchBundleRepository(
                 }.getOrNull() ?: return@forEach
 
                 if (!knownEndpoints.add(normalizedUrl.lowercase(Locale.US))) return@forEach
-                if (toBlocklistKey(normalizedUrl)?.let(blocklistRepository::isBlocked) == true) return@forEach
+                if (blocklistRepository.isBlocked(normalizedUrl)) return@forEach
 
                 val created = createEntity(
                     name = snapshot.name,
@@ -2274,9 +1512,9 @@ class PatchBundleRepository(
 
             val newState = doReload()
 
-            startRemoteUpdateJob(
-                UpdateRequest(
-                    target = UpdateTarget(custom = { bundle ->
+            updater.start(
+                BundleUpdateRequest(
+                    target = BundleUpdateTarget(custom = { bundle ->
                         bundle.uid != DEFAULT_SOURCE_UID &&
                                 // Disabled bundles are not refreshed, but ones that were never
                                 // downloaded still need their initial fetch
@@ -2297,7 +1535,6 @@ class PatchBundleRepository(
 
     internal companion object {
         const val DEFAULT_SOURCE_UID = 0
-        const val LOCAL_IMPORT_STEPS = 2
 
         // Create default entity with sortOrder 0
         fun createDefaultEntity() = PatchBundleEntity(

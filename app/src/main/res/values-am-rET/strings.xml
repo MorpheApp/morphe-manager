@@ -849,6 +849,7 @@
     <!-- Settings -->
     <string name="appearance">ገጽታ</string>
     <string name="system">ስርዓት</string>
+    <string name="automatic">ራስ-ሰር</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">የጀርባ አኒሜሽን</string>
     <string name="settings_appearance_background_description">በመተግበሪያው ስክሪኖች ጀርባ የሚጫወተው አኒሜሽን</string>
@@ -897,6 +898,9 @@
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">የመተግበሪያ ቋንቋ</string>
     <string name="settings_appearance_app_language_current">የአሁኑ ቋንቋ</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">ይዘቱን ወደዚህ ተርጉም</string>
+    <string name="settings_appearance_translation_language_automatic_description">የመተግበሪያው ቋንቋ፣ ወይም መተግበሪያው በእንግሊዝኛ በሆነበት ወቅት የመሳሪያው ቋንቋ</string>
     <string name="settings_appearance_translate">Morpheን ለመተርጎም ይርዱ</string>
     <string name="settings_appearance_translations_info_title">የአንዳንድ ቋንቋዎች ትርጉሞች ሊጠፉ ወይም ያልተሟሉ ሊሆኑ ይችላሉ</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1186,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">በራስ-ሰር ማራገፍን ያብሩ?</string>
     <string name="settings_auto_uninstall_warning_message">Android በ Shizuku አውቶ-ጭነት ወቅት የፊርማ ግጭት ካሳወቀ፣ Morphe የተስተካከለውን APK ከመጫኑ በፊት ያለውን መተግበሪያ ያራግፈዋል</string>
     <string name="settings_auto_uninstall_warning_risk">ይህ የመተግበሪያ ዳታን ሊያጠፋ ይችላል። ከተራገፈ በኋላ የተስተካከለው APK ለመጫን ካልተቻለ፣ የቀድሞው መተግበሪያ ቀድሞውኑ ጠፍቶ ሊሆን ይችላል</string>
-    <string name="installer_shizuku_status_action">የ Shizuku ሁኔታን ያረጋግጡ</string>
+    <string name="installer_shizuku_status_action">ሁኔታ</string>
     <string name="installer_shizuku_status_title">የ Shizuku ሁኔታ</string>
     <string name="installer_shizuku_status_ready">ዝግጁ ነው</string>
     <string name="installer_shizuku_status_issue">ትኩረት ይፈልጋል</string>

@@ -32,6 +32,8 @@ import com.composables.icons.materialsymbols.rounded.*
  * @param blocked Uids of the sources the blocklist names.
  * @param withExperimentalVersions Uids of the sources declaring experimental app versions.
  * @param experimentalVersionsEnabled Uids of the sources with experimental app versions switched on.
+ * @param onMoveToCategory Opens the categories the selection can go to, or null while the list is
+ *   not grouped by them.
  * @param onStartReorder Leaves the selection for the reorder, or null while the list's order is not
  *   the user's own to drag. The page header carries the reorder from there.
  */
@@ -48,6 +50,7 @@ internal fun SourcesSelectionBar(
     onSetPrerelease: (List<PatchBundleSource>, Boolean) -> Unit,
     onSetExperimentalVersions: (List<PatchBundleSource>, Boolean) -> Unit,
     onDelete: (List<PatchBundleSource>) -> Unit,
+    onMoveToCategory: (() -> Unit)?,
     onStartReorder: (() -> Unit)?,
     modifier: Modifier = Modifier
 ) {
@@ -66,6 +69,7 @@ internal fun SourcesSelectionBar(
     val prereleaseDisableLabel = stringResource(R.string.sources_management_prerelease_disable)
     val experimentalEnableLabel = stringResource(R.string.sources_management_experimental_versions_enable)
     val experimentalDisableLabel = stringResource(R.string.sources_management_experimental_versions_disable)
+    val moveToCategoryLabel = stringResource(R.string.home_category_move_to)
     val deleteLabel = stringResource(R.string.delete)
 
     // Every action but deleting and confirming pre-releases is done at once, which the
@@ -152,6 +156,9 @@ internal fun SourcesSelectionBar(
                 icon = MaterialSymbols.Rounded.Science,
                 onSet = onSetExperimentalVersions
             )
+        }
+        if (onMoveToCategory != null) {
+            add(SelectionAction(MaterialSymbols.Rounded.Folder_open, moveToCategoryLabel, onMoveToCategory))
         }
         add(
             SelectionAction(

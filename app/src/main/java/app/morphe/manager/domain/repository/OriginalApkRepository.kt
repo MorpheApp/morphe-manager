@@ -10,15 +10,24 @@ import android.util.Log
 import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.data.room.AppDatabase
 import app.morphe.manager.data.room.apps.original.OriginalApk
+import app.morphe.manager.domain.apk.ApkFileStamp
+import app.morphe.manager.domain.apk.ApkIdentity
+import app.morphe.manager.domain.apk.PM
+import app.morphe.manager.domain.apk.SavedApkInfo
+import app.morphe.manager.domain.apk.apkFileStampOrNull
 import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.patcher.split.SplitApkInspector
 import app.morphe.manager.patcher.util.NativeLibs
 import app.morphe.manager.util.FilenameUtils
-import app.morphe.manager.util.PM
 import app.morphe.manager.util.UNSPECIFIED_VERSION
 import app.morphe.patcher.apk.SplitArchive
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.nio.file.AtomicMoveNotSupportedException
@@ -94,7 +103,7 @@ internal fun retainOriginalApk(source: File, target: File, moveSource: Boolean) 
 
 class OriginalApkRepository(
     db: AppDatabase,
-    fs: Filesystem,
+    private val fs: Filesystem,
     private val prefs: PreferencesManager,
     private val pm: PM
 ) {
@@ -102,9 +111,68 @@ class OriginalApkRepository(
     // Use permanent directory from Filesystem instead of temporary directory
     private val originalApksDir: File = fs.originalApksDir
 
+    // A split archive is unpacked to be read, so each revision of a file is read only once
+    private val identities = HashMap<ApkFileStamp, ApkIdentity>()
+
+    // One archive at a time, as each takes the space of its base module while it is read
+    private val identityMutex = Mutex()
+
     fun getAll() = dao.getAll().distinctUntilChanged()
 
     suspend fun get(packageName: String) = dao.get(packageName)
+
+    /** The kept original of [packageName] as its file describes it, null when there is none on disk. */
+    suspend fun saved(packageName: String): SavedApkInfo? = get(packageName)?.let { describe(it) }
+
+    /**
+     * [record] as its file describes it, null when the file is gone. A record naming another
+     * version than its file, as archives were once recorded under the version of the run, is
+     * corrected on the way.
+     */
+    private suspend fun describe(record: OriginalApk): SavedApkInfo? = withContext(Dispatchers.IO) {
+        val file = File(record.filePath).takeIf { it.exists() } ?: return@withContext null
+        val identity = identityOf(file)
+        val version = identity.declaredVersion() ?: record.version
+        if (version != record.version) {
+            Log.i(TAG, "Original APK of ${record.packageName} is v$version, not v${record.version} as recorded")
+            try {
+                dao.correctVersion(
+                    packageName = record.packageName,
+                    filePath = record.filePath,
+                    recorded = record.version,
+                    fileSize = record.fileSize,
+                    version = version
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // The copy is usable all the same, as on full storage, and is corrected another time
+                Log.w(TAG, "Failed to correct the version of ${record.packageName}", e)
+            }
+        }
+        SavedApkInfo(file.absolutePath, version, identity?.versionCode)
+    }
+
+    /** Corrects every record that names another version than its file, see [describe]. */
+    suspend fun correctVersions() = dao.getAll().first().forEach { describe(it) }
+
+    /** Package and version of [file], a split archive read through its base module. */
+    private suspend fun identityOf(file: File): ApkIdentity? = identityMutex.withLock {
+        val stamp = file.apkFileStampOrNull() ?: return null
+        identities[stamp]?.let { return it }
+        val identity = try {
+            // Unpacking does not stop halfway, so a caller that gives up leaves the result for the next
+            withContext(NonCancellable) {
+                SplitApkInspector.withRepresentativeApk(file, fs.uiTempDir) { apk -> pm.getApkIdentity(apk) }
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to read the version of ${file.name}", e)
+            null
+        }
+        identity?.also { identities[stamp] = it }
+    }
+
+    private fun ApkIdentity?.declaredVersion(): String? = this?.versionName?.takeUnless { it.isBlank() }
 
     /**
      * Whether the saved original of [packageName] already stands for [file] of [version]. A split
@@ -112,8 +180,9 @@ class OriginalApkRepository(
      * signed APK replaces one saved without its signing block.
      */
     suspend fun hasOriginal(packageName: String, version: String, file: File): Boolean = withContext(Dispatchers.IO) {
-        val existing = get(packageName)?.takeIf { it.version == version } ?: return@withContext false
-        val saved = File(existing.filePath).takeIf { it.exists() } ?: return@withContext false
+        val saved = saved(packageName)?.takeIf { it.version == version }
+            ?.let { File(it.filePath) }
+            ?: return@withContext false
         when {
             SplitArchive.isSplitArchive(saved) -> true
             SplitArchive.isSplitArchive(file) -> false
@@ -124,7 +193,7 @@ class OriginalApkRepository(
     /**
      * Keeps [sourceFile] as the original of [packageName] unless that version is kept already,
      * see [saveOriginalApk]. Recorded under the file's own version, which a patch may have
-     * renamed in the patched build, or [fallbackVersion] where it declares none, as an archive.
+     * renamed in the patched build, or [fallbackVersion] where it declares none.
      *
      * @return The kept file, null where nothing was saved.
      */
@@ -135,9 +204,7 @@ class OriginalApkRepository(
         moveSource: Boolean,
         forMount: Boolean
     ): File? {
-        val version = withContext(Dispatchers.IO) {
-            pm.getPackageInfo(sourceFile)?.versionName?.takeUnless { it.isBlank() }
-        } ?: fallbackVersion
+        val version = withContext(Dispatchers.IO) { identityOf(sourceFile) }.declaredVersion() ?: fallbackVersion
         if (hasOriginal(packageName, version, sourceFile)) return null
         return saveOriginalApk(packageName, version, sourceFile, moveSource, forMount)
     }

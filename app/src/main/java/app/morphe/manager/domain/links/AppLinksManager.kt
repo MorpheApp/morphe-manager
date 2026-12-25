@@ -17,9 +17,7 @@ import android.util.Log
 import app.morphe.manager.domain.installer.RootInstaller
 import app.morphe.manager.domain.installer.SessionInstaller
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.withContext
 import rikka.shizuku.ShizukuBinderWrapper
 import rikka.shizuku.SystemServiceHelper
@@ -99,11 +97,8 @@ class AppLinksManager(
     /** Opens the Shizuku app, where its server is started. Returns false when none can be opened. */
     fun openShizuku(): Boolean = sessionInstaller.launchShizukuApp()
 
-    /** Emits on every answer to a Shizuku prompt, see [SessionInstaller.observeShizukuPermission]. */
-    val shizukuPermissionAnswers: Flow<Unit> = callbackFlow {
-        val observer = sessionInstaller.observeShizukuPermission { trySend(Unit) }
-        awaitClose { observer.close() }
-    }
+    /** Emits whenever Shizuku may allow more or less than before, see [SessionInstaller.shizukuChanges]. */
+    val shizukuChanges: Flow<Unit> get() = sessionInstaller.shizukuChanges
 
     /** Returns the link selection of [packageName], or [AppLinksStatus.None] before Android 12. */
     suspend fun getStatus(packageName: String): AppLinksStatus {

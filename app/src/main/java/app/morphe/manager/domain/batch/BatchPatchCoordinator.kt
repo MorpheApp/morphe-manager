@@ -13,30 +13,30 @@ import app.morphe.manager.ManagerApplication
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.data.room.apps.installed.InstallType
+import app.morphe.manager.domain.apk.ApkExportData
+import app.morphe.manager.domain.apk.PM
+import app.morphe.manager.domain.apk.SelectedApp
+import app.morphe.manager.domain.apk.exportData
 import app.morphe.manager.domain.installer.ApkInstaller
 import app.morphe.manager.domain.installer.InstallResult
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.*
+import app.morphe.manager.domain.selection.PatchSelectionUtils.sanitizeForPatcher
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
+import app.morphe.manager.domain.selection.builtConfigurationKey
+import app.morphe.manager.domain.worker.PatcherWorker
 import app.morphe.manager.domain.worker.WorkerRepository
+import app.morphe.manager.notification.CompletionSound
 import app.morphe.manager.notification.OngoingContent
 import app.morphe.manager.notification.PatchingNotifications
+import app.morphe.manager.patcher.progress.PatchRunProgress
 import app.morphe.manager.patcher.split.SplitApkPreparer
-import app.morphe.manager.patcher.worker.PatcherWorker
 import app.morphe.manager.service.ForegroundWork
-import app.morphe.manager.ui.model.PatchRunProgress
-import app.morphe.manager.ui.model.SelectedApp
-import app.morphe.manager.ui.model.builtConfigurationKey
-import app.morphe.manager.util.ApkExportData
 import app.morphe.manager.util.AppCoroutineScope
-import app.morphe.manager.util.CompletionSound
 import app.morphe.manager.util.Options
-import app.morphe.manager.util.PM
 import app.morphe.manager.util.PatchSelection
-import app.morphe.manager.util.PatchSelectionUtils.sanitizeForPatcher
 import app.morphe.manager.util.UNSPECIFIED_VERSION
-import app.morphe.manager.util.exportData
 import app.morphe.patcher.apk.SplitArchive
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
@@ -611,7 +611,7 @@ class BatchPatchCoordinator(
 
         val selectedApp = withContext(Dispatchers.IO) { materialize(item) }
         if (selectedApp == null) {
-            runProgress.finish()
+            runProgress.stopStallWatch()
             updateItem(index) {
                 it.copy(
                     state = BatchItemState.FAILED,
@@ -636,12 +636,9 @@ class BatchPatchCoordinator(
             onPatchCompleted = { runProgress.onPatchCompleted() },
             onPatchFailed = runProgress::onPatchFailed,
             onPatchingRestarted = { runProgress.onRestart() },
-            // Called on the worker's thread, while the steps are only ever changed on the main one
             setInputFile = { file, needsSplit, merged ->
-                withContext(Dispatchers.Main) {
-                    if (merged) mergedApkKept = true
-                    runProgress.updateSplitRequirement(file, needsSplit, merged)
-                }
+                if (merged) mergedApkKept = true
+                runProgress.updateSplitRequirement(file, needsSplit, merged)
             },
             onProgress = runProgress::onProgress,
             onTaskProgress = runProgress::onTaskProgress,
@@ -688,7 +685,7 @@ class BatchPatchCoordinator(
                         ?.lineSequence()
                         ?.firstOrNull { it.isNotBlank() }
                     updateItem(index) {
-                        it.copy(state = BatchItemState.FAILED, message = failure, failedPatch = runProgress.failedPatch)
+                        it.copy(state = BatchItemState.FAILED, message = failure, failedPatch = runProgress.state.value.failedPatch)
                     }
                 }
             }
@@ -697,7 +694,7 @@ class BatchPatchCoordinator(
             // the application scope, so it would otherwise poll forever
             withContext(NonCancellable) {
                 activeWorkId = null
-                runProgress.finish()
+                runProgress.stopStallWatch()
                 // The log goes with the run, so what the summary has to say of it is taken now
                 val report = runProgress.report()
                 updateItem(index) { it.copy(report = report) }

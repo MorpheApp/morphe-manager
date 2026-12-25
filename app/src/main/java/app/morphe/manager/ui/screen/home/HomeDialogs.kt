@@ -47,6 +47,8 @@ import app.morphe.manager.ui.screen.settings.SettingsSubpage
 import app.morphe.manager.ui.screen.settings.system.PrePatchInstallerDialog
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.screen.sources.*
+import app.morphe.manager.ui.theme.AppCardColorDefaults
+import app.morphe.manager.ui.theme.downloadColor
 import app.morphe.manager.ui.viewmodel.*
 import app.morphe.manager.util.*
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -139,9 +141,7 @@ fun HomeDialogs(
         }
         AppPatchesDialog(
             item = item,
-            patchesByBundle = preview?.patchesByBundle.orEmpty(),
-            bundleNames = preview?.bundleNames.orEmpty(),
-            isLoading = preview == null,
+            sources = preview?.sources,
             onDismiss = { patchesItem.value = null },
             onOpenApp = preview?.launchPackage?.let { { homeViewModel.openApp(it) } }
         )

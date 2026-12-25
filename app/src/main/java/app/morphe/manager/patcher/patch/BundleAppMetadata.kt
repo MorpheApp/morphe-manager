@@ -5,8 +5,6 @@
 
 package app.morphe.manager.patcher.patch
 
-import androidx.compose.ui.graphics.Color
-import app.morphe.manager.util.AppCardColorDefaults
 import app.morphe.manager.util.KnownApps
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.FormFactor
@@ -16,13 +14,6 @@ import app.morphe.patcher.patch.FormFactor
  * alpha per the Compatibility spec, so full opacity is forced.
  */
 fun appIconArgbOf(rgb: Int): Int = rgb or (0xFF shl 24)
-
-/** Color of a bundle's `appIconColor`, see [appIconArgbOf]. */
-fun appIconColorOf(rgb: Int): Color = Color(appIconArgbOf(rgb))
-
-/** Color of [packageName] as the first of these patches to declare one gives it, if any does. */
-fun Sequence<PatchInfo>.appColorFor(packageName: String): Color? =
-    firstNotNullOfOrNull { it.appIconColorFor(packageName) }?.let(::appIconColorOf)
 
 /**
  * Aggregated metadata about an app as declared in one or more patch bundles.
@@ -44,14 +35,6 @@ data class BundleAppMetadata(
     val signatures: Set<String>?,
     val formFactors: Set<FormFactor> = emptySet(),
 ) {
-    /** Derived gradient color list for home screen buttons. Null means use fallback. */
-    val gradientColors: List<Color>? = appIconColor?.let { rgb ->
-        AppCardColorDefaults.brandGradient(appIconColorOf(rgb))
-    }
-
-    /** Derived download button color. Null means use fallback. */
-    val downloadColor: Color? = appIconColor?.let(::appIconColorOf)
-
     companion object {
         /**
          * What the sources call each app: the name an [enabled] source gives it, or else the one

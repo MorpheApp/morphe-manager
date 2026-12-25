@@ -28,7 +28,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
-import app.morphe.manager.util.readableOn
+import app.morphe.manager.ui.theme.readableOn
 
 /**
  * Frosted-glass button that pairs an optional [icon] with a [label].

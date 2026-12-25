@@ -8,8 +8,6 @@ package app.morphe.manager.util
 import android.content.Context
 import android.content.res.Resources
 import androidx.annotation.StringRes
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalResources
 import app.morphe.manager.R
 
 /**
@@ -21,7 +19,3 @@ fun Resources.settingsPath(@StringRes vararg steps: Int): String =
 
 /** [settingsPath] for a message put together away from the UI. */
 fun Context.settingsPath(@StringRes vararg steps: Int): String = resources.settingsPath(*steps)
-
-/** [settingsPath] in the language the UI is shown in. */
-@Composable
-fun settingsPath(@StringRes vararg steps: Int): String = LocalResources.current.settingsPath(*steps)

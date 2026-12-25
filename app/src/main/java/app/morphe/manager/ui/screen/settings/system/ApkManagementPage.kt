@@ -5,11 +5,9 @@
 
 package app.morphe.manager.ui.screen.settings.system
 
-import android.content.pm.PackageInfo
 import android.net.Uri
 import android.view.HapticFeedbackConstants
 import androidx.annotation.PluralsRes
-import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.items
@@ -31,9 +29,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.data.room.apps.installed.InstallType
+import app.morphe.manager.domain.apk.exportFileName
+import app.morphe.manager.domain.installer.shareApks
+import app.morphe.manager.domain.manager.ApkSortMode
 import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.ui.model.ApkItemData
+import app.morphe.manager.ui.model.selectionKey
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.ui.theme.ThemeTraitsDefaults
+import app.morphe.manager.ui.theme.AppCardColorDefaults
 import app.morphe.manager.ui.viewmodel.InstallViewModel
 import app.morphe.manager.ui.viewmodel.OriginalApksViewModel
 import app.morphe.manager.ui.viewmodel.PatchedApksViewModel
@@ -53,31 +56,6 @@ enum class ApkManagementType {
     ORIGINAL
 }
 
-/** Data class representing an APK item for display. */
-data class ApkItemData(
-    val packageName: String,
-    val displayName: String,
-    /** The name the APK is shared and exported under, rather than the one it is stored under. */
-    val exportFileName: String,
-    val version: String,
-    val fileSize: Long,
-    /** The APK itself, null where it was no longer on disk when the row was read. */
-    val file: File? = null,
-    val installType: InstallType? = null,
-    val isInstalledOnDevice: Boolean = false,
-    val abis: List<String> = emptyList(),
-    /** Info of the APK the row stands for, so its icon comes from that APK without another lookup. */
-    val packageInfo: PackageInfo? = null,
-    /**
-     * Package the sources know the app by, which a patched app renamed on the way no longer
-     * carries itself. Its color is looked up by this one, as the home screen does.
-     */
-    val originalPackageName: String = packageName
-)
-
-internal val ApkItemData.selectionKey: String
-    get() = file?.absolutePath ?: "$packageName:$version"
-
 /** The files of these rows still on disk, each with the name it is handed out under. */
 private fun List<ApkItemData>.exportedFiles(): Map<File, String> =
     mapNotNull { item -> item.file?.let { it to item.exportFileName } }.toMap()
@@ -85,23 +63,14 @@ private fun List<ApkItemData>.exportedFiles(): Map<File, String> =
 private val ApkItemData.isInstallableFromStorage: Boolean
     get() = file != null && installType != InstallType.MOUNT
 
-/** Order of the saved APK lists. Entries of the same size keep to the order of their names. */
-enum class ApkSortMode(@param:StringRes val labelRes: Int) {
-    NAME(R.string.list_sort_name_asc),
-    SIZE_DESC(R.string.file_picker_sort_size_desc),
-    SIZE_ASC(R.string.file_picker_sort_size_asc);
+private val byDisplayName = compareBy<ApkItemData> { it.displayName.lowercase(Locale.ROOT) }
 
-    val comparator: Comparator<ApkItemData>
-        get() = when (this) {
-            NAME -> byDisplayName
-            SIZE_DESC -> compareByDescending<ApkItemData> { it.fileSize }.then(byDisplayName)
-            SIZE_ASC -> compareBy<ApkItemData> { it.fileSize }.then(byDisplayName)
-        }
-
-    private companion object {
-        val byDisplayName = compareBy<ApkItemData> { it.displayName.lowercase(Locale.ROOT) }
+private val ApkSortMode.comparator: Comparator<ApkItemData>
+    get() = when (this) {
+        ApkSortMode.NAME -> byDisplayName
+        ApkSortMode.SIZE_DESC -> compareByDescending<ApkItemData> { it.fileSize }.then(byDisplayName)
+        ApkSortMode.SIZE_ASC -> compareBy<ApkItemData> { it.fileSize }.then(byDisplayName)
     }
-}
 
 private val ApkItemData.installLabelRes: Int
     get() = when (installType) {
@@ -773,9 +742,7 @@ private fun ApkConfirmSubject(data: ApkItemData) {
  */
 @Composable
 private fun ApkAppIcon(data: ApkItemData, modifier: Modifier = Modifier) {
-    val accentColor = ThemeTraitsDefaults.accentColor(
-        rememberAppColor(data.originalPackageName) ?: AppCardColorDefaults.defaultDownloadColor
-    )
+    val accentColor = rememberAppColor(data.originalPackageName) ?: AppCardColorDefaults.defaultDownloadColor
     AppIcon(
         packageInfo = data.packageInfo,
         packageName = data.packageName,

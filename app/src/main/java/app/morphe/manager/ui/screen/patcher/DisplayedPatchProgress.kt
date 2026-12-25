@@ -9,12 +9,21 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.runtime.*
-import app.morphe.manager.ui.model.PatchRunProgress
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.morphe.manager.patcher.progress.PatchProgressSource
 import app.morphe.manager.ui.screen.shared.rememberAccessibilityEnabled
 import app.morphe.manager.util.isSlowPatchingDevice
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlin.time.Duration.Companion.milliseconds
+
+/**
+ * A flow of a run as state that starts over with the run: a queue swaps in the next one while the
+ * screen stays, which would otherwise open on where the last one ended.
+ */
+@Composable
+internal fun <T> StateFlow<T>.collectAsRunState(): State<T> = key(this) { collectAsStateWithLifecycle() }
 
 /** How long a slow device shows the progress of a run before it takes over the next. */
 private val SHOWN_PROGRESS_INTERVAL = 500.milliseconds
@@ -43,11 +52,12 @@ class DisplayedPatchProgress internal constructor(
  */
 @Composable
 fun rememberDisplayedPatchProgress(
-    run: PatchRunProgress,
+    run: PatchProgressSource,
     succeeded: Boolean?
 ): DisplayedPatchProgress {
-    val target = remember(run, succeeded) {
-        derivedStateOf { if (succeeded == true) 1f else run.progress }
+    val state = run.state.collectAsRunState()
+    val target = remember(state, succeeded) {
+        derivedStateOf { if (succeeded == true) 1f else state.value.progress }
     }
 
     // A new run starts from its own progress instead of sliding back from where the last one ended

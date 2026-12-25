@@ -10,6 +10,8 @@ import androidx.room.withTransaction
 import app.morphe.manager.data.room.AppDatabase
 import app.morphe.manager.domain.repository.PatchOptionsRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
+import app.morphe.manager.domain.selection.PatchSelectionUtils.validatePatchOptions
+import app.morphe.manager.domain.selection.PatchSelectionUtils.validatePatchSelection
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.otherBuildPatchesByUid
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
@@ -17,8 +19,6 @@ import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.util.Options
 import app.morphe.manager.util.PatchSelection
-import app.morphe.manager.util.PatchSelectionUtils.validatePatchOptions
-import app.morphe.manager.util.PatchSelectionUtils.validatePatchSelection
 import app.morphe.patcher.patch.ApkArchitecture
 import app.morphe.patcher.patch.InstallerType
 import kotlinx.coroutines.Dispatchers

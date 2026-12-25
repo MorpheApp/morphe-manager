@@ -850,6 +850,7 @@
     <!-- Settings -->
     <string name="appearance">دەرکەوتن</string>
     <string name="system">سیستەم</string>
+    <string name="automatic">خۆکار</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">ئەنیمەیشتی پاشخان</string>
     <string name="settings_appearance_background_description">ئەو ئەنیمەیشنەی کە لە پشت شاشەکانی ئەپەکە لێدەدرێت</string>
@@ -898,6 +899,9 @@
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">زمانی ئەپ</string>
     <string name="settings_appearance_app_language_current">زمانی ئێستا</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">وەرگێڕانی ناوەڕۆک بۆ</string>
+    <string name="settings_appearance_translation_language_automatic_description">زمانی ئەپەکە، یان زمانی ئامێرەکە کاتێک ئەپەکە بە زمانی ئینگلیزییە</string>
     <string name="settings_appearance_translate">یارمەتی Morphe بدە لە وەرگێڕان</string>
     <string name="settings_appearance_translations_info_title">وەرگێڕانەکان بۆ هەندێک زمانەکان لەوانەیە وون یان ناتەواو بن</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1183,7 +1187,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">چالاککردنی سڕینەوەی خۆکار؟</string>
     <string name="settings_auto_uninstall_warning_message">ئەگەر Android لە کاتی دامەزراندنی خۆکاری Shizuku دا ململانێی واژۆ ڕاپۆرت بکات، Morphe بەرنامەی ئێستا دەسڕێتەوە پێش ئەوەی APKی پاتچکراو دامەزرێنێت</string>
     <string name="settings_auto_uninstall_warning_risk">ئەمە ڕەنگە داتای بەرنامەکە بسڕێتەوە. ئەگەر APKی پاتچکراو دوای سڕینەوە دامەزراندنی سەرکەوتوو نەبوو، ڕەنگە بەرنامەی پێشووەش سڕابێتەوە</string>
-    <string name="installer_shizuku_status_action">پشکنینی دۆخی Shizuku</string>
+    <string name="installer_shizuku_status_action">دۆخ</string>
     <string name="installer_shizuku_status_title">دۆخی Shizuku</string>
     <string name="installer_shizuku_status_ready">ئامادەیە</string>
     <string name="installer_shizuku_status_issue">پێویستی بە سەرنجدانی هەیە</string>

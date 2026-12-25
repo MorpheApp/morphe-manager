@@ -850,6 +850,7 @@
     <!-- Settings -->
     <string name="appearance">Внешний вид</string>
     <string name="system">Системная</string>
+    <string name="automatic">Автоматически</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Анимация фона</string>
     <string name="settings_appearance_background_description">Анимация, которая воспроизводится за экранами приложения</string>
@@ -898,6 +899,9 @@
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Язык приложения</string>
     <string name="settings_appearance_app_language_current">Текущий язык</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Переводить контент на</string>
+    <string name="settings_appearance_translation_language_automatic_description">Язык приложения или язык устройства, если приложение на английском</string>
     <string name="settings_appearance_translate">Помогите перевести Morphe</string>
     <string name="settings_appearance_translations_info_title">Переводы для некоторых языков могут отсутствовать или быть неполными</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1183,7 +1187,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">Включить автоматическое удаление?</string>
     <string name="settings_auto_uninstall_warning_message">Если Android сообщит о конфликте подписей во время автоматической установки через Shizuku, Morphe удалит существующее приложение перед установкой пропатченного APK</string>
     <string name="settings_auto_uninstall_warning_risk">Это может удалить данные приложения. Если пропатченный APK не удается установить после удаления, предыдущее приложение, возможно, уже было удалено</string>
-    <string name="installer_shizuku_status_action">Проверить статус Shizuku</string>
+    <string name="installer_shizuku_status_action">Статус</string>
     <string name="installer_shizuku_status_title">Статус Shizuku</string>
     <string name="installer_shizuku_status_ready">Готово</string>
     <string name="installer_shizuku_status_issue">Требуется внимание</string>

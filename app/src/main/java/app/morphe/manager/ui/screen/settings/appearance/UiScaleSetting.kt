@@ -16,9 +16,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
+import app.morphe.manager.domain.manager.UI_SCALE_DEFAULT
+import app.morphe.manager.domain.manager.UI_SCALE_MAX
+import app.morphe.manager.domain.manager.UI_SCALE_MIN
+import app.morphe.manager.domain.manager.coerceToUiScale
+import app.morphe.manager.domain.manager.toUiScalePercent
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.theme.*
-import app.morphe.manager.util.AppCardColorDefaults
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 

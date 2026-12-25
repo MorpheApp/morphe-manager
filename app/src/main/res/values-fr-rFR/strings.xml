@@ -850,6 +850,7 @@ La désinstallation effacera définitivement toutes les données de l'applicatio
     <!-- Settings -->
     <string name="appearance">Apparence</string>
     <string name="system">Système</string>
+    <string name="automatic">Automatique</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animation d\'arrière-plan</string>
     <string name="settings_appearance_background_description">L\'animation qui se joue en arrière-plan des écrans de l\'application</string>
@@ -898,6 +899,9 @@ La désinstallation effacera définitivement toutes les données de l'applicatio
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Langue de l\'application</string>
     <string name="settings_appearance_app_language_current">Langue actuelle</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Traduire le contenu en</string>
+    <string name="settings_appearance_translation_language_automatic_description">Langue de l\'application, ou langue de l\'appareil lorsque l\'application est en anglais</string>
     <string name="settings_appearance_translate">Aider à traduire Morphe</string>
     <string name="settings_appearance_translations_info_title">Certaines traductions peuvent être manquantes ou incomplètes</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1186,7 +1190,7 @@ Les dimensions des images doivent être les suivantes :
     <string name="settings_auto_uninstall_warning_title">Activer la désinstallation automatique ?</string>
     <string name="settings_auto_uninstall_warning_message">Si Android signale un conflit de signature lors de l\'installation automatique avec Shizuku, Morphe désinstallera l\'application existante avant d\'installer l\'APK patché</string>
     <string name="settings_auto_uninstall_warning_risk">Cela peut supprimer les données de l\'application. Si l\'APK patché ne parvient pas à s\'installer après la désinstallation, l\'application précédente peut déjà avoir disparu</string>
-    <string name="installer_shizuku_status_action">Vérifier le statut de Shizuku</string>
+    <string name="installer_shizuku_status_action">Statut</string>
     <string name="installer_shizuku_status_title">Statut de Shizuku</string>
     <string name="installer_shizuku_status_ready">Prêt</string>
     <string name="installer_shizuku_status_issue">Nécessite une attention</string>

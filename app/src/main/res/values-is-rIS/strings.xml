@@ -848,6 +848,7 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <!-- Settings -->
     <string name="appearance">Útlit</string>
     <string name="system">Kerfi</string>
+    <string name="automatic">Sjálfvirkt</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Bakgrunnshreyfing</string>
     <string name="settings_appearance_background_description">Hreyfimyndin sem spilar á bak við skjái appsins</string>
@@ -896,6 +897,9 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">App tungumál</string>
     <string name="settings_appearance_app_language_current">Núverandi tungumál</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Þýða efni yfir í</string>
+    <string name="settings_appearance_translation_language_automatic_description">Tungumál appsins, eða tungumál tækisins þegar appið er á ensku</string>
     <string name="settings_appearance_translate">Hjálpaðu við þýðingu Morphe</string>
     <string name="settings_appearance_translations_info_title">Þýðingar fyrir sum tungumál gætu vantað eða verið ófullkomnar</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1181,7 +1185,7 @@ Stærð myndanna verður að vera eftirfarandi:
     <string name="settings_auto_uninstall_warning_title">Viltu virkja sjálfvirka fjarlægingu?</string>
     <string name="settings_auto_uninstall_warning_message">Ef Android tilkynnir um undirritunarárekstur við sjálfvirka uppsetningu í gegnum Shizuku, mun Morphe fjarlægja núverandi app áður en breytta APK-skráin er sett upp</string>
     <string name="settings_auto_uninstall_warning_risk">Þetta getur eytt gögnum appsins. Ef breytta APK-skráin setur sig ekki upp eftir að appið hefur verið fjarlægt, gæti fyrra appið þegar verið horfið</string>
-    <string name="installer_shizuku_status_action">Athugaðu Shizuku stöðu</string>
+    <string name="installer_shizuku_status_action">Staða</string>
     <string name="installer_shizuku_status_title">Shizuku staða</string>
     <string name="installer_shizuku_status_ready">Tilbúinn</string>
     <string name="installer_shizuku_status_issue">Þarf athygli</string>

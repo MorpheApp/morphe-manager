@@ -9,10 +9,10 @@ import android.content.Context
 import app.morphe.manager.R
 import app.morphe.manager.patcher.PatchingListener
 import app.morphe.manager.patcher.logger.Logger
+import app.morphe.manager.patcher.progress.State
 import app.morphe.manager.patcher.split.SplitPreparationEvent
-import app.morphe.manager.patcher.worker.ProgressEventHandler
-import app.morphe.manager.patcher.worker.TaskProgressHandler
-import app.morphe.manager.ui.model.State
+import app.morphe.manager.patcher.progress.ProgressEventHandler
+import app.morphe.manager.patcher.progress.TaskProgressHandler
 import app.morphe.patcher.PatcherTask
 
 /**

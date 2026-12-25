@@ -19,8 +19,8 @@ import app.morphe.manager.ui.screen.shared.DialogHost
 import app.morphe.manager.ui.screen.shared.GlassPlaceholderIcon
 import app.morphe.manager.ui.screen.shared.SwipeAction
 import app.morphe.manager.ui.screen.shared.SwipeableCardContainer
-import app.morphe.manager.util.AppCardColorDefaults
-import app.morphe.manager.util.settingsPath
+import app.morphe.manager.ui.screen.shared.settingsPath
+import app.morphe.manager.ui.theme.AppCardColorDefaults
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 

@@ -850,6 +850,7 @@ APK를 가져올 위치를 선택하세요"</string>
     <!-- Settings -->
     <string name="appearance">디자인</string>
     <string name="system">시스템</string>
+    <string name="automatic">자동</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">배경 애니메이션</string>
     <string name="settings_appearance_background_description">앱 화면 뒤에서 재생되는 애니메이션</string>
@@ -898,6 +899,9 @@ APK를 가져올 위치를 선택하세요"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">앱 언어</string>
     <string name="settings_appearance_app_language_current">현재 언어</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">콘텐츠 번역 언어 선택</string>
+    <string name="settings_appearance_translation_language_automatic_description">앱 언어, 또는 앱이 영어로 설정된 경우 기기 언어</string>
     <string name="settings_appearance_translate">Morphe 번역 도움주기</string>
     <string name="settings_appearance_translations_info_title">일부 언어의 번역이 누락되거나 불완전할 수 있습니다</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1183,7 +1187,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">자동 제거 활성화</string>
     <string name="settings_auto_uninstall_warning_message">Shizuku를 사용하여 자동 설치하는 중에 Android에서 서명 충돌이 발생했다고 보고되면, Morphe는 패치된 APK를 설치하기 전에 기존 앱을 제거합니다</string>
     <string name="settings_auto_uninstall_warning_risk">이 과정에서 앱 데이터가 삭제될 수 있습니다. 기존 앱을 삭제한 후에 패치된 APK 설치에 실패하면 이전 앱을 복구하지 못할 수 있습니다</string>
-    <string name="installer_shizuku_status_action">Shizuku 상태 확인</string>
+    <string name="installer_shizuku_status_action">상태</string>
     <string name="installer_shizuku_status_title">Shizuku 상태</string>
     <string name="installer_shizuku_status_ready">준비 완료</string>
     <string name="installer_shizuku_status_issue">주의 필요</string>

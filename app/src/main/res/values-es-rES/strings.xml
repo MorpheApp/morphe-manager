@@ -850,6 +850,7 @@ Al desinstalarla se borrarán permanentemente todos los datos de la aplicación"
     <!-- Settings -->
     <string name="appearance">Apariencia</string>
     <string name="system">Sistema</string>
+    <string name="automatic">Automático</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animación de fondo</string>
     <string name="settings_appearance_background_description">La animación que se reproduce detrás de las pantallas de la aplicación</string>
@@ -898,6 +899,9 @@ Al desinstalarla se borrarán permanentemente todos los datos de la aplicación"
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Idioma de la aplicación</string>
     <string name="settings_appearance_app_language_current">Idioma actual</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Traducir contenido a</string>
+    <string name="settings_appearance_translation_language_automatic_description">Idioma de la aplicación, o el idioma del dispositivo mientras la aplicación esté en inglés</string>
     <string name="settings_appearance_translate">Ayudar a traducir Morphe</string>
     <string name="settings_appearance_translations_info_title">Las traducciones para algunos idiomas pueden faltar o estar incompletas</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -965,7 +969,7 @@ Al desinstalarla se borrarán permanentemente todos los datos de la aplicación"
     <!-- Shown before pre-release updates are turned on for the app itself. Patches have their own toggle in each patch source -->
     <string name="settings_advanced_updates_prerelease_warning_message">"Las versiones pre-lanzamiento de Morphe todavía están en desarrollo y pueden ser inestables.
 
-Los parches no se ven afectados: habilita los parches pre-lanzamiento para cada fuente en la lista de fuentes de parches"</string>
+Los parches no se ven afectados: activa los parches pre-lanzamiento para cada fuente en la lista de fuentes de parches"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Actualizaciones automáticas</string>
     <string name="settings_auto_updates_description">Lo que Morphe hace con las actualizaciones al abrirse. Deslizar para actualizar siempre realiza una comprobación</string>
@@ -1183,7 +1187,7 @@ Las dimensiones de la imagen deben ser las siguientes:
     <string name="settings_auto_uninstall_warning_title">¿Activar desinstalación automática?</string>
     <string name="settings_auto_uninstall_warning_message">Si Android informa de un conflicto de firma durante la instalación automática de Shizuku, Morphe desinstalará la aplicación existente antes de instalar el APK parcheado</string>
     <string name="settings_auto_uninstall_warning_risk">Esto puede eliminar los datos de la aplicación. Si el APK parcheado falla al instalarse después de la desinstalación, es posible que la aplicación anterior ya no esté disponible</string>
-    <string name="installer_shizuku_status_action">Verificar estado de Shizuku</string>
+    <string name="installer_shizuku_status_action">Estado</string>
     <string name="installer_shizuku_status_title">Estado de Shizuku</string>
     <string name="installer_shizuku_status_ready">Listo</string>
     <string name="installer_shizuku_status_issue">Requiere atención</string>

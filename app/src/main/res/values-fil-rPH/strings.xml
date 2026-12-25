@@ -850,6 +850,7 @@ Ang pag-uninstall ay permanenteng bubura sa lahat ng data ng app."</string>
     <!-- Settings -->
     <string name="appearance">Hitsura</string>
     <string name="system">Sistema</string>
+    <string name="automatic">Awtomatiko</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Likurang animation</string>
     <string name="settings_appearance_background_description">Ang animation na nagpe-play sa likod ng mga screen ng app</string>
@@ -898,6 +899,9 @@ Ang pag-uninstall ay permanenteng bubura sa lahat ng data ng app."</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Wika ng aplikasyon</string>
     <string name="settings_appearance_app_language_current">Kasalukuyang wika</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Isalin ang nilalaman sa</string>
+    <string name="settings_appearance_translation_language_automatic_description">Wika ng app, o wika ng device habang ang app ay nasa Ingles</string>
     <string name="settings_appearance_translate">Tulungan sa pagsasalin ng Morphe</string>
     <string name="settings_appearance_translations_info_title">Maaaring nawawala o hindi kumpleto ang pagsasalin-wika para sa ibang wika</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1183,7 +1187,7 @@ Ang mga dimensyon ng imahe ay dapat na gaya ng mga sumusunod:
     <string name="settings_auto_uninstall_warning_title">Paganahin ang auto-uninstall?</string>
     <string name="settings_auto_uninstall_warning_message">Kung mag-uulat ang Android ng salungatan sa lagda sa panahon ng Shizuku auto-install, ia-uninstall ng Morphe ang kasalukuyang app bago i-install ang na-patch na APK</string>
     <string name="settings_auto_uninstall_warning_risk">Maaari nitong alisin ang data ng app. Kung mabigo ang na-patch na APK na i-install pagkatapos ng pag-uninstall, maaaring wala na ang nakaraang app</string>
-    <string name="installer_shizuku_status_action">Suriin ang katayuan ng Shizuku</string>
+    <string name="installer_shizuku_status_action">Kapalaran</string>
     <string name="installer_shizuku_status_title">Katayuan ng Shizuku</string>
     <string name="installer_shizuku_status_ready">Handa</string>
     <string name="installer_shizuku_status_issue">Kailangan ng atensyon</string>

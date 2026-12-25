@@ -5,18 +5,10 @@
 
 package app.morphe.manager.ui.screen.shared
 
-import android.annotation.SuppressLint
 import android.app.WallpaperManager
-import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
-import android.graphics.Bitmap
-import android.graphics.Paint
-import android.graphics.PorterDuff
-import android.graphics.PorterDuffColorFilter
-import android.net.Uri
 import android.os.Build
-import android.util.Log
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -42,6 +34,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.toAndroidRectF
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
@@ -52,61 +45,28 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import androidx.core.content.ContextCompat
-import androidx.core.graphics.createBitmap
-import androidx.core.graphics.get
-import androidx.documentfile.provider.DocumentFile
 import app.morphe.manager.R
+import app.morphe.manager.domain.branding.AdaptiveIcon
+import app.morphe.manager.domain.branding.BrandingImageWriter
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.screen.shared.colorpicker.ColorPresetGrid
 import app.morphe.manager.ui.screen.shared.colorpicker.THEME_PRESET_COLORS
+import app.morphe.manager.ui.theme.contrastingContent
+import app.morphe.manager.ui.theme.darken
+import app.morphe.manager.ui.theme.toColorOrNull
+import app.morphe.manager.ui.theme.toHexString
 import app.morphe.manager.util.*
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.koin.compose.koinInject
 
 /**
- * Configuration constants for adaptive icon creation.
+ * Measures of the icon editor and its previews.
  */
 private object AdaptiveIconConfig {
-    // Folder structure
-    const val YOUTUBE_ICONS_FOLDER_NAME = "morphe_icons_youtube"
-    const val YTM_ICONS_FOLDER_NAME = "morphe_icons_music"
-
-    fun iconFolderName(packageName: String) = when (packageName) {
-        KnownApps.YOUTUBE_MUSIC -> YTM_ICONS_FOLDER_NAME
-        else -> YOUTUBE_ICONS_FOLDER_NAME
-    }
-
-    // File names
-    const val BACKGROUND_FILE_NAME = "morphe_adaptive_background_custom.png"
-    const val FOREGROUND_FILE_NAME = "morphe_adaptive_foreground_custom.png"
-    const val NOTIFICATION_FILE_NAME = "morphe_notification_icon_custom.png"
-    const val MONOCHROME_ADAPTIVE_FILE_NAME = "morphe_adaptive_monochrome_custom.xml"
-    const val DRAWABLE_FOLDER_NAME = "drawable"
-
-    // Density folders and sizes
-    val DENSITY_CONFIGS = listOf(
-        DensityConfig("mipmap-mdpi", 108),
-        DensityConfig("mipmap-hdpi", 162),
-        DensityConfig("mipmap-xhdpi", 216),
-        DensityConfig("mipmap-xxhdpi", 324),
-        DensityConfig("mipmap-xxxhdpi", 432)
-    )
-
-    // Notification icon density folders and sizes
-    val NOTIFICATION_DENSITY_CONFIGS = listOf(
-        DensityConfig("drawable-mdpi", 24),
-        DensityConfig("drawable-hdpi", 36),
-        DensityConfig("drawable-xhdpi", 48),
-        DensityConfig("drawable-xxhdpi", 72),
-        DensityConfig("drawable-xxxhdpi", 96)
-    )
-
-    data class DensityConfig(val folderName: String, val size: Int)
-
     // Transform constraints
     const val MIN_SCALE = 0.5f
     const val MAX_SCALE = 2.5f
@@ -133,9 +93,6 @@ private object AdaptiveIconConfig {
     val EDITOR_MAX_WIDTH = 260.dp
     val LAUNCHER_ICON_SIZE = 56.dp
     val SCRIM = Color.Black.copy(alpha = 0.55f)
-
-    // Viewport sizes for XML VectorDrawable output
-    const val MONOCHROME_ADAPTIVE_VIEWPORT = 108
 }
 
 /**
@@ -167,6 +124,18 @@ private fun notificationBounds(side: Float, picture: IntSize, content: Rect, sca
         fitted = content
     )
 
+/** The icon to write for this picture, placed as the previews show it. */
+private fun PickedImage.toIcon(background: Color, transform: ImageTransform, notificationScale: Float) = AdaptiveIcon(
+    picture = bitmap,
+    backgroundColor = background.toArgb(),
+    layerBounds = { side -> transform.placeOnLayer(side.toFloat(), size).toAndroidRectF() },
+    notificationBounds = if (isOpaque) {
+        null
+    } else {
+        { side -> notificationBounds(side.toFloat(), size, content, notificationScale).toAndroidRectF() }
+    }
+)
+
 /** An opaque picture starts covering the whole layer, so the background never shows around it. */
 private fun PickedImage.startingTransform(): ImageTransform = if (isOpaque) {
     val aspect = maxOf(size.width, size.height).toFloat() / minOf(size.width, size.height)
@@ -193,6 +162,7 @@ fun DialogHostScope.AdaptiveIconCreatorDialog(
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val messages = koinInject<UserMessages>()
+    val writer = koinInject<BrandingImageWriter>()
 
     val foreground = remember { mutableStateOf<PickedImage?>(null) }
     val initialBackground = MaterialTheme.colorScheme.primaryContainer
@@ -225,14 +195,10 @@ fun DialogHostScope.AdaptiveIconCreatorDialog(
         val picked = foreground.value ?: return@rememberFolderPickerWithPermission
         scope.launch {
             isCreating.value = true
-            val result = createAdaptiveIcons(
-                context = context,
-                baseUri = uri,
+            val result = writer.writeIcon(
+                folder = uri,
                 packageName = packageName,
-                picture = picked,
-                backgroundColor = background.value.toArgb(),
-                transform = transform.value,
-                notificationScale = notificationScale.floatValue
+                icon = picked.toIcon(background.value, transform.value, notificationScale.floatValue)
             )
             isCreating.value = false
             if (result != null) {
@@ -685,176 +651,5 @@ private fun StatusBarPreview(
                 tint = contentColor
             )
         }
-    }
-}
-
-/**
- * Create adaptive icon files for all densities in proper structure.
- * Writes through DocumentFile, which reaches a folder granted by the system picker and one named
- * by path alike.
- * Returns the real file-system path to the morphe_icons folder (for use as a patch option value),
- * or null if creation failed.
- */
-@SuppressLint("UseKtx")
-private suspend fun createAdaptiveIcons(
-    context: Context,
-    baseUri: Uri,
-    packageName: String,
-    picture: PickedImage,
-    backgroundColor: Int,
-    transform: ImageTransform,
-    notificationScale: Float
-): String? = withContext(Dispatchers.IO) {
-    try {
-        val baseDocDir = context.pickedFolder(baseUri) ?: return@withContext null
-
-        // Create directory structure: morphe_branding/YOUTUBE_ICONS_FOLDER_NAME or YTM_ICONS_FOLDER_NAME
-        val brandingDocDir = baseDocDir.brandingFolder() ?: return@withContext null
-        val iconsDocDir = brandingDocDir.getOrCreateDir(AdaptiveIconConfig.iconFolderName(packageName))
-            ?: return@withContext null
-
-        val bitmapPaint = smoothBitmapPaint()
-
-        // Generate adaptive icon PNGs (foreground + background) for all densities
-        AdaptiveIconConfig.DENSITY_CONFIGS.forEach { densityConfig ->
-            val mipmapDocDir = iconsDocDir.requireDir(densityConfig.folderName)
-            val size = densityConfig.size
-
-            val backgroundBitmap = createBitmap(size, size).apply { eraseColor(backgroundColor) }
-            val foregroundScaled = renderPicture(
-                source = picture.bitmap,
-                width = size,
-                height = size,
-                bounds = transform.placeOnLayer(size.toFloat(), picture.size),
-                paint = bitmapPaint
-            )
-            mipmapDocDir.writePng(context, AdaptiveIconConfig.BACKGROUND_FILE_NAME, backgroundBitmap)
-            mipmapDocDir.writePng(context, AdaptiveIconConfig.FOREGROUND_FILE_NAME, foregroundScaled)
-        }
-
-        if (!picture.isOpaque) {
-            // Notification icons are white wherever the foreground is not transparent, per Material Design
-            val whitePaint = Paint(bitmapPaint).apply {
-                colorFilter = PorterDuffColorFilter(android.graphics.Color.WHITE, PorterDuff.Mode.SRC_IN)
-            }
-            AdaptiveIconConfig.NOTIFICATION_DENSITY_CONFIGS.forEach { densityConfig ->
-                val drawableDocDir = iconsDocDir.requireDir(densityConfig.folderName)
-                val size = densityConfig.size
-                val bounds = notificationBounds(size.toFloat(), picture.size, picture.content, notificationScale)
-                val notificationBitmap = renderPicture(picture.bitmap, size, size, bounds, whitePaint)
-                drawableDocDir.writePng(context, AdaptiveIconConfig.NOTIFICATION_FILE_NAME, notificationBitmap)
-            }
-
-            // Generate XML VectorDrawable files in a 'drawable' folder
-            val drawableDocDir = iconsDocDir.getOrCreateDir(AdaptiveIconConfig.DRAWABLE_FOLDER_NAME)
-            if (drawableDocDir != null) {
-                // Monochrome adaptive layer: render at 16x oversample (1728x1728) so each scanline
-                // is 0.0625 viewport units tall, making stair-stepping sub-pixel on all densities.
-                val monoOversample = 16
-                val monoSize = AdaptiveIconConfig.MONOCHROME_ADAPTIVE_VIEWPORT * monoOversample
-                val adaptiveMonoBmp = renderPicture(
-                    source = picture.bitmap,
-                    width = monoSize,
-                    height = monoSize,
-                    bounds = transform.placeOnLayer(monoSize.toFloat(), picture.size),
-                    paint = bitmapPaint
-                )
-                val adaptiveMonoXml = createMonochromeVectorXml(
-                    bitmap = adaptiveMonoBmp,
-                    coordinateScale = 1f / monoOversample
-                )
-                adaptiveMonoBmp.recycle()
-                saveXmlToDocFile(context, drawableDocDir, adaptiveMonoXml)
-            }
-        } else {
-            // The patch keeps its own logo where these are missing, so ones left from an earlier
-            // picture must not stay behind
-            removeCutOutIcons(iconsDocDir)
-        }
-
-        // Convert back to a real path so the patcher can reference it as a patch option value
-        iconsDocDir.uri.toFilePath()
-    } catch (e: CancellationException) {
-        throw e
-    } catch (e: Exception) {
-        Log.e(LOG_TAG, "Failed to create adaptive icons", e)
-        null
-    }
-}
-
-/** Deletes the notification and monochrome icons from [iconsDocDir], wherever they were written. */
-private fun removeCutOutIcons(iconsDocDir: DocumentFile) {
-    AdaptiveIconConfig.NOTIFICATION_DENSITY_CONFIGS.forEach { densityConfig ->
-        iconsDocDir.findFile(densityConfig.folderName)
-            ?.findFile(AdaptiveIconConfig.NOTIFICATION_FILE_NAME)
-            ?.delete()
-    }
-    iconsDocDir.findFile(AdaptiveIconConfig.DRAWABLE_FOLDER_NAME)
-        ?.findFile(AdaptiveIconConfig.MONOCHROME_ADAPTIVE_FILE_NAME)
-        ?.delete()
-}
-
-/**
- * Convert a bitmap's alpha channel to SVG/VectorDrawable path data using scanline spans.
- * Each row of opaque pixels (alpha > 127) is encoded as one or more horizontal rect commands.
- * [coordinateScale] maps bitmap pixel coordinates to viewport units (use 1f/oversampleFactor for oversampled bitmaps).
- */
-private fun bitmapToVectorPathData(bitmap: Bitmap, coordinateScale: Float = 1f): String {
-    val width = bitmap.width
-    val height = bitmap.height
-    val sb = StringBuilder()
-    // Each row is scanned left-to-right; adjacent opaque pixels are merged into spans,
-    // so the number of path commands equals the number of horizontal spans, not pixels
-    for (y in 0 until height) {
-        var spanStart = -1
-        for (x in 0 until width) {
-            val opaque = android.graphics.Color.alpha(bitmap[x, y]) > 127
-            if (opaque && spanStart == -1) {
-                spanStart = x
-            } else if (!opaque && spanStart != -1) {
-                val sx = spanStart * coordinateScale
-                val sy = y * coordinateScale
-                val sw = (x - spanStart) * coordinateScale
-                sb.append("M$sx,${sy}h${sw}v${coordinateScale}h-${sw}z")
-                spanStart = -1
-            }
-        }
-        if (spanStart != -1) {
-            val sx = spanStart * coordinateScale
-            val sy = y * coordinateScale
-            val sw = (width - spanStart) * coordinateScale
-            sb.append("M$sx,${sy}h${sw}v${coordinateScale}h-${sw}z")
-        }
-    }
-    return sb.toString()
-}
-
-/**
- * Create an Android VectorDrawable XML string from a pre-rendered monochrome bitmap.
- * The bitmap's alpha channel defines the icon shape.
- * [coordinateScale] is forwarded to [bitmapToVectorPathData] for oversampled bitmaps.
- */
-private fun createMonochromeVectorXml(bitmap: Bitmap, coordinateScale: Float = 1f): String {
-    val viewportSize = AdaptiveIconConfig.MONOCHROME_ADAPTIVE_VIEWPORT
-    val pathData = bitmapToVectorPathData(bitmap, coordinateScale)
-    return """<?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="${viewportSize}dp"
-    android:height="${viewportSize}dp"
-    android:viewportWidth="$viewportSize"
-    android:viewportHeight="$viewportSize">
-    <path
-        android:fillColor="#FF000000"
-        android:pathData="$pathData" />
-</vector>"""
-}
-
-/**
- * Write an XML string to a DocumentFile, truncating any previous content.
- */
-private fun saveXmlToDocFile(context: Context, dir: DocumentFile, content: String) {
-    val file = dir.getOrCreateFile("text/xml", AdaptiveIconConfig.MONOCHROME_ADAPTIVE_FILE_NAME) ?: return
-    context.contentResolver.openOutputStream(file.uri, "wt")?.use { out ->
-        out.write(content.toByteArray(Charsets.UTF_8))
     }
 }

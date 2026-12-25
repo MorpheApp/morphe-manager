@@ -13,13 +13,13 @@ import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.morphe.manager.ui.theme.AppCardColorResolver
 import app.morphe.manager.ui.theme.LocalAppCardColorResolver
 import app.morphe.manager.ui.theme.LocalThemeTraits
 import app.morphe.manager.ui.theme.ThemeTraitsDefaults
+import app.morphe.manager.ui.theme.blend
 import app.morphe.manager.ui.theme.headerTitle
-import app.morphe.manager.util.AppCardColorResolver
-import app.morphe.manager.util.blend
-import app.morphe.manager.util.requiresLightContent
+import app.morphe.manager.ui.theme.requiresLightContent
 
 /**
  * Look of the glass cards the home screen lists apps on and the sources page lists sources on: a
@@ -64,9 +64,13 @@ internal data class GlassCardStyle(
 
     /**
      * [color] after the card colors chosen in the appearance settings, read as one color, for a
-     * card drawn without a gradient. Left as given while cards keep their own colors.
+     * card drawn without a gradient. Left as given while cards keep their own colors. A card without
+     * a [color] of its own still takes a chosen one, and null means there is neither.
      */
-    fun flatColor(color: Color): Color = colorResolver?.resolve(listOf(color))?.blend() ?: color
+    fun flatColor(color: Color?): Color? {
+        val resolver = colorResolver ?: return color
+        return resolver.resolve(listOfNotNull(color)).takeIf { it.isNotEmpty() }?.blend()
+    }
 
     /** Fill of a card in [color] alone, or the neutral one without it, see [FILL_ALPHA]. */
     fun flatFill(color: Color?): Color =

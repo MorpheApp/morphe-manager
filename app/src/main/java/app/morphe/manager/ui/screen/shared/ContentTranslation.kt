@@ -5,15 +5,17 @@
 
 package app.morphe.manager.ui.screen.shared
 
-import android.content.res.Resources
 import androidx.compose.runtime.*
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.NetworkInfo
 import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.domain.translation.AUTOMATIC_TRANSLATION
+import app.morphe.manager.domain.translation.ContentTranslator
+import app.morphe.manager.domain.translation.translationLanguage
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.util.AppLocale
 import app.morphe.manager.util.ChangelogSection
-import app.morphe.manager.util.ContentTranslator
 import app.morphe.manager.util.mapItemTexts
 import app.morphe.manager.util.simpleMessage
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -29,8 +31,8 @@ import org.koin.compose.koinInject
 private const val PREFETCH_BATCH = 50
 
 /**
- * Translation of changelogs and patch descriptions into the app language. One for the whole app,
- * so the choice holds in every dialog and across launches.
+ * Translation of changelogs and patch descriptions. One for the whole app, so the choice holds in
+ * every dialog and across launches.
  */
 @Stable
 class ContentTranslation(
@@ -42,15 +44,19 @@ class ContentTranslation(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     private var isChosen by mutableStateOf(false)
+    private var chosenLanguage by mutableStateOf(AUTOMATIC_TRANSLATION)
 
     init {
         scope.launch { prefs.translateContent.flow.collect { isChosen = it } }
+        scope.launch { prefs.translationLanguage.flow.collect { chosenLanguage = it } }
     }
 
-    /** The language to translate into, or null when the app is in English. */
+    /** The language to translate into, or null when that is English. */
     private val language: String?
-        get() = translator.languageFor(
-            AppLocale.toLocale(AppLocale.selected.value) ?: Resources.getSystem().configuration.locales[0]
+        get() = translationLanguage(
+            chosen = chosenLanguage,
+            appLocale = AppLocale.toLocale(AppLocale.selected.value),
+            deviceLocales = AppLocale.deviceLocales
         )
 
     /** Whether there is a language to translate into at all. */

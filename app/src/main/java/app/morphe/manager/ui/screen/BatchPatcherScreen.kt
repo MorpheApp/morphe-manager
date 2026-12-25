@@ -38,14 +38,16 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
 import app.morphe.manager.R
 import app.morphe.manager.data.room.apps.installed.trackingKey
+import app.morphe.manager.domain.apk.exportFileName
 import app.morphe.manager.domain.batch.*
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.usesPrerelease
+import app.morphe.manager.domain.installer.shareApks
 import app.morphe.manager.ui.model.AppChangelogRequest
+import app.morphe.manager.ui.model.PatcherErrorInfo
 import app.morphe.manager.ui.screen.home.*
 import app.morphe.manager.ui.screen.patcher.ExpertPatchingInProgress
-import app.morphe.manager.ui.screen.patcher.PatcherErrorDialog
-import app.morphe.manager.ui.screen.patcher.PatcherErrorInfo
 import app.morphe.manager.ui.screen.patcher.PatchRunReportDialog
+import app.morphe.manager.ui.screen.patcher.PatcherErrorDialog
 import app.morphe.manager.ui.screen.patcher.PatchingBackgroundSpeedEffect
 import app.morphe.manager.ui.screen.patcher.PostPatchPromptDialogs
 import app.morphe.manager.ui.screen.patcher.SimplePatchingInProgress
@@ -54,6 +56,8 @@ import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
 import app.morphe.manager.ui.screen.settings.system.PrePatchInstallerDialog
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.screen.sources.AppChangelogHost
+import app.morphe.manager.ui.theme.AppCardColorDefaults
+import app.morphe.manager.ui.theme.downloadColor
 import app.morphe.manager.ui.viewmodel.BatchPatcherViewModel
 import app.morphe.manager.ui.viewmodel.HomeApps
 import app.morphe.manager.ui.viewmodel.InstallQueueRequest
@@ -93,8 +97,6 @@ fun BatchPatcherScreen(
     LaunchedEffect(targets) {
         viewModel.ensurePlan(targets)
     }
-
-    KeepScreenOn(state?.isActive == true)
 
     val openApkPicker = rememberAdaptiveFilePicker(
         mimeTypes = APK_FILE_MIME_TYPES,
@@ -532,7 +534,6 @@ fun BatchPatcherScreen(
                         if (useExpertMode) {
                             ExpertPatchingInProgress(
                                 progress = { displayProgress.value },
-                                patchesProgress = shownRun.patchesProgress,
                                 patchProgress = shownRun,
                                 packageName = shownPackageName,
                                 queueHeader = { BatchRunHeader(state = current) },
@@ -544,7 +545,6 @@ fun BatchPatcherScreen(
                             val longStepWarning by shownRun.showLongStepWarning.collectAsStateWithLifecycle()
                             SimplePatchingInProgress(
                                 progress = { displayProgress.value },
-                                patchesProgress = shownRun.patchesProgress,
                                 patchProgress = shownRun,
                                 showLongStepWarning = longStepWarning,
                                 queueHeader = { BatchRunHeader(state = current) },

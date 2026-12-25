@@ -850,6 +850,7 @@
     <!-- Settings -->
     <string name="appearance">ظاهر</string>
     <string name="system">سیستم</string>
+    <string name="automatic">خودکار</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">انیمیشن پس‌زمینه</string>
     <string name="settings_appearance_background_description">انیمیشنی که پشت صفحه‌های برنامه پخش می‌شود</string>
@@ -898,6 +899,9 @@
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">زبان برنامه</string>
     <string name="settings_appearance_app_language_current">زبان فعلی</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">ترجمه محتوا به</string>
+    <string name="settings_appearance_translation_language_automatic_description">زبان برنامه، یا زبان دستگاه در حالی که برنامه روی انگلیسی است</string>
     <string name="settings_appearance_translate">کمک به ترجمه Morphe</string>
     <string name="settings_appearance_translations_info_title">ترجمهٔ بعضی زبان‌ها ممکن است ناقص یا موجود نباشد</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1183,7 +1187,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">حذف خودکار فعال شود؟</string>
     <string name="settings_auto_uninstall_warning_message">اگر Android هنگام نصب خودکار با Shizuku تداخل امضا گزارش کند، Morphe پیش از نصب APK پچ‌شده برنامهٔ موجود را حذف می‌کند</string>
     <string name="settings_auto_uninstall_warning_risk">این کار ممکن است داده‌های برنامه را پاک کند. اگر APK پچ‌شده پس از حذف نصب نشود، ممکن است برنامهٔ قبلی دیگر وجود نداشته باشد</string>
-    <string name="installer_shizuku_status_action">بررسی وضعیت Shizuku</string>
+    <string name="installer_shizuku_status_action">وضعیت</string>
     <string name="installer_shizuku_status_title">وضعیت Shizuku</string>
     <string name="installer_shizuku_status_ready">آماده</string>
     <string name="installer_shizuku_status_issue">نیازمند توجه</string>

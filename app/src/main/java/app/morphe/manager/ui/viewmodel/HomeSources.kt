@@ -10,7 +10,6 @@ import android.app.Application
 import android.content.ContentResolver
 import android.content.Intent
 import android.net.Uri
-import android.provider.OpenableColumns
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -23,9 +22,10 @@ import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.ui.model.NewSourceOptions
 import app.morphe.manager.ui.model.SourceScope
-import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
 import androidx.compose.ui.graphics.Color
+import app.morphe.manager.notification.UserMessages
+import app.morphe.manager.ui.theme.gradientColors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Dispatchers
@@ -403,24 +403,6 @@ class HomeSources(
     private suspend fun importLocalFile(patchBundle: Uri, replacingUid: Int?): Int? {
         val permissionFlags = Intent.FLAG_GRANT_READ_URI_PERMISSION
         var persistedPermission = false
-        // A cloud provider may fetch the whole file to answer this
-        val size = withContext(Dispatchers.IO) {
-            runCatching {
-                contentResolver.openFileDescriptor(patchBundle, "r")
-                    ?.use { it.statSize.takeIf { sz -> sz > 0 } }
-                    ?: contentResolver.query(
-                        patchBundle,
-                        arrayOf(OpenableColumns.SIZE),
-                        null,
-                        null,
-                        null
-                    )
-                        ?.use { cursor ->
-                            val index = cursor.getColumnIndex(OpenableColumns.SIZE)
-                            if (index != -1 && cursor.moveToFirst()) cursor.getLong(index) else null
-                        }
-            }.getOrNull()
-        }?.takeIf { it > 0L }
         try {
             contentResolver.takePersistableUriPermission(patchBundle, permissionFlags)
             persistedPermission = true
@@ -431,9 +413,9 @@ class HomeSources(
         val openStream: suspend () -> InputStream = { openLocalFile(patchBundle) }
         return try {
             if (replacingUid != null) {
-                patchBundleRepository.replaceLocal(replacingUid, size, openStream)
+                patchBundleRepository.replaceLocal(replacingUid, openStream)
             } else {
-                patchBundleRepository.createLocal(size, openStream)
+                patchBundleRepository.createLocal(openStream)
             }
         } finally {
             if (persistedPermission) {

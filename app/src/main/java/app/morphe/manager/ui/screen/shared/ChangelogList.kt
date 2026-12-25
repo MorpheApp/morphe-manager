@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.*
@@ -62,9 +63,10 @@ fun ChangelogList(
     older: OlderReleases? = null,
     badges: Map<String, ChangelogBadge> = emptyMap(),
     olderLabel: String? = null,
+    listState: LazyListState = rememberLazyListState(),
+    showIndicators: Boolean = true,
     header: (@Composable () -> Unit)? = null
 ) {
-    val listState = rememberLazyListState()
     val expansion = remember { ChangelogExpansion() }
     val olderEntries = older?.entries
     val currentOlder by rememberUpdatedState(older)
@@ -80,7 +82,8 @@ fun ChangelogList(
 
     DialogLazyList(
         modifier = Modifier.fillMaxWidth(),
-        state = listState
+        state = listState,
+        showIndicators = showIndicators
     ) {
         if (header != null) {
             item("changelog_header") {

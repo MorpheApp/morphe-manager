@@ -16,6 +16,7 @@ import app.morphe.manager.R
 import app.morphe.manager.data.platform.NetworkInfo
 import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.data.room.apps.installed.InstalledApp
+import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.batch.BatchPatchCoordinator
 import app.morphe.manager.domain.batch.BatchRunState
 import app.morphe.manager.domain.batch.BatchTarget
@@ -24,18 +25,17 @@ import app.morphe.manager.domain.bundles.*
 import app.morphe.manager.domain.installer.BatchUninstaller
 import app.morphe.manager.domain.manager.*
 import app.morphe.manager.domain.repository.*
+import app.morphe.manager.domain.selection.appliedPatches
 import app.morphe.manager.network.dto.AppUpdateCheck
+import app.morphe.manager.notification.UserMessages
+import app.morphe.manager.notification.reportingFailure
 import app.morphe.manager.patcher.patch.*
 import app.morphe.manager.ui.model.*
-import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.get
-import org.koin.core.parameter.parametersOf
 
 /** Bundle update status for snackbar display. */
 enum class BundleUpdateStatus {
@@ -45,10 +45,9 @@ enum class BundleUpdateStatus {
     Error     // Error occurred
 }
 
-/** What the patches dialog of an app lists: each source's patches for it, and the name the source goes by. */
+/** What the patches dialog of an app shows: its sources in the order of their tabs. */
 class AppPatchesPreview(
-    val patchesByBundle: Map<Int, List<PatchInfo>>,
-    val bundleNames: Map<Int, String>,
+    val sources: List<AppPatchSource>,
     /**
      * The package the app opens as on the device, patched or not, or null when it is not there or
      * has nothing to open. Lets the user see what the app already does before patching it.
@@ -59,8 +58,19 @@ class AppPatchesPreview(
 /**
  * The home screen: its app list, the sources and their updates, and the patch flow its apps are
  * patched through, see [PatchFlow].
+ *
+ * @param scope Scope the parts of the screen run in too, closed along with the view model.
  */
 class HomeViewModel(
+    scope: CoroutineScope,
+    /** The app list on the home screen. */
+    val apps: HomeApps,
+    /** The patch sources: adding, importing and changing them, and the dialogs that go with it. */
+    val sources: HomeSources,
+    /** The sources as their page lists them, with what their cards show. */
+    val sourceList: HomeSourceList,
+    /** Sets up a patching run for one app, and the dialogs it goes through. */
+    val patchFlow: PatchFlow,
     app: Application,
     private val messages: UserMessages,
     val patchBundleRepository: PatchBundleRepository,
@@ -72,23 +82,13 @@ class HomeViewModel(
     versionCatalog: AppVersionCatalog,
     private val batchUninstaller: BatchUninstaller,
     networkInfo: NetworkInfo
-) : ViewModel(), KoinComponent {
-
-    /** The app list on the home screen. */
-    val apps: HomeApps = get { parametersOf(viewModelScope) }
-
-    /** The patch sources: adding, importing and changing them, and the dialogs that go with it. */
-    val sources: HomeSources = get { parametersOf(viewModelScope, apps) }
-
-    /** The sources as their page lists them, with what their cards show. */
-    val sourceList: HomeSourceList = get { parametersOf(viewModelScope) }
-
+) : ViewModel(scope) {
     private val availablePatches = patchBundleRepository.availablePatchCount
     val bundleUpdateProgress = patchBundleRepository.bundleUpdateProgress
 
     /** Whether a source download is held up by the device being offline. */
     val bundleDownloadWaiting: StateFlow<Boolean> = networkInfo
-        .offlineWhile(bundleUpdateProgress.map { it?.phase == PatchBundleRepository.BundleUpdatePhase.Downloading })
+        .offlineWhile(bundleUpdateProgress.map { it?.phase == BundleUpdatePhase.Downloading })
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
     private val contentResolver: ContentResolver = app.contentResolver
 
@@ -135,12 +135,6 @@ class HomeViewModel(
     // Convenience accessor - reads the current value synchronously for non-reactive call sites
     val compatibleVersions: Map<String, List<BundledAppTarget>> get() = loadedVersions.value.orEmpty()
 
-    /**
-     * Sets up a patching run for one app, and the dialogs it goes through. Given the scope of this
-     * screen to run in and the version data the app list reads too, the rest comes from Koin.
-     */
-    val patchFlow: PatchFlow = get { parametersOf(viewModelScope, loadedVersions) }
-
     init {
         observeManagerUpdate()
         // As the sources are checked on launch, see PatchBundleRepository.updateCheck
@@ -163,7 +157,7 @@ class HomeViewModel(
                 availablePatches
             ) { progress, sources, installedApps, patchCount ->
                 val isBundleUpdateInProgress =
-                    progress?.result == PatchBundleRepository.BundleUpdateResult.None
+                    progress?.result == BundleUpdateResult.None
                 val hasEnabledSources = sources.any { it.enabled }
                 // Guard: sources list is empty on the very first emission before the DB is read.
                 // Treat that transient state as "still loading" so we never flash the empty-state
@@ -172,9 +166,9 @@ class HomeViewModel(
                 // An update that ended without patches, offline on a first launch for one, brings
                 // nothing more to wait for
                 val updateEnded = progress?.result in setOf(
-                    PatchBundleRepository.BundleUpdateResult.NoInternet,
-                    PatchBundleRepository.BundleUpdateResult.Error,
-                    PatchBundleRepository.BundleUpdateResult.UpdatesAvailable
+                    BundleUpdateResult.NoInternet,
+                    BundleUpdateResult.Error,
+                    BundleUpdateResult.UpdatesAvailable
                 )
                 // If no sources are enabled (and we know the DB has been read), there is nothing
                 // to load - this is a valid terminal state, not a loading state.
@@ -199,15 +193,15 @@ class HomeViewModel(
                 // and a quiet check shows nothing until something is downloading.
                 // Updates left to download stay on their own alert, which outlasts this one
                 val checkingQuietly = progress?.quiet == true &&
-                        progress.phase == PatchBundleRepository.BundleUpdatePhase.Checking
+                        progress.phase == BundleUpdatePhase.Checking
                 val status = when (progress?.result) {
-                    null, PatchBundleRepository.BundleUpdateResult.UpdatesAvailable -> null
-                    PatchBundleRepository.BundleUpdateResult.None ->
+                    null, BundleUpdateResult.UpdatesAvailable -> null
+                    BundleUpdateResult.None ->
                         BundleUpdateStatus.Updating.takeUnless { refreshing || checkingQuietly }
-                    PatchBundleRepository.BundleUpdateResult.Success,
-                    PatchBundleRepository.BundleUpdateResult.NoUpdates -> BundleUpdateStatus.Success
-                    PatchBundleRepository.BundleUpdateResult.NoInternet -> BundleUpdateStatus.Offline
-                    PatchBundleRepository.BundleUpdateResult.Error -> BundleUpdateStatus.Error
+                    BundleUpdateResult.Success,
+                    BundleUpdateResult.NoUpdates -> BundleUpdateStatus.Success
+                    BundleUpdateResult.NoInternet -> BundleUpdateStatus.Offline
+                    BundleUpdateResult.Error -> BundleUpdateStatus.Error
                 }
                 showBundleUpdateSnackbar = status != null
                 status?.let { snackbarStatus = it }
@@ -356,30 +350,16 @@ class HomeViewModel(
     suspend fun patchesPreview(item: HomeAppItem): AppPatchesPreview = withContext(Dispatchers.Default) {
         val packageName = item.packageName
         val bundleInfo = patchBundleRepository.allBundlesInfoFlow.first()
-        val universalOnly = item.installedApp != null && packageName !in bundleAppMetadataFlow.value
-        val patchesByBundle = if (universalOnly) {
-            val applied = installedAppRepository.get(packageName)?.appliedPatches.orEmpty()
-            applied.entries.mapNotNull { (uid, patchNames) ->
-                if (patchNames.isEmpty()) return@mapNotNull null
-                val patchInfos = bundleInfo[uid]?.forPackage(packageName, null)?.patches
-                    ?.filter { it.name in patchNames }
-                    ?.sortedBy { it.name }
-                    ?: return@mapNotNull null
-                if (patchInfos.isEmpty()) null else uid to patchInfos
-            }.toMap()
-        } else {
-            buildMap {
-                bundleInfo
-                    .filter { (_, info) -> info.enabled }
-                    .forEach { (uid, info) ->
-                        val patches = info.forPackage(packageName, null).patches
-                        if (patches.isNotEmpty()) put(uid, patches)
-                    }
-            }
+        val applied = item.installedApp?.appliedPatches.orEmpty()
+        val appliedOnly = item.installedApp != null && packageName !in bundleAppMetadataFlow.value
+        val sources = bundleInfo.mapNotNull { (uid, info) ->
+            if (!info.enabled && !appliedOnly) return@mapNotNull null
+            val patches = info.forPackage(packageName, null).patches
+                .filter { !appliedOnly || it.name in applied[uid].orEmpty() }
+            if (patches.isEmpty()) null else AppPatchSource(uid, info.name, patches)
         }
         AppPatchesPreview(
-            patchesByBundle = patchesByBundle,
-            bundleNames = patchesByBundle.keys.associateWith { uid -> bundleInfo[uid]?.name ?: uid.toString() },
+            sources = sources.inTabOrder(patchedFrom = applied.keys),
             launchPackage = (item.installedApp?.currentPackageName ?: packageName)
                 .takeIf { item.isInstalledOnDevice && pm.canLaunch(it) }
         )
@@ -490,7 +470,6 @@ class HomeViewModel(
     }
 
     override fun onCleared() {
-        apps.close()
         // The system can destroy the ViewModel while a temporary APK is still held for a run
         patchFlow.close()
     }

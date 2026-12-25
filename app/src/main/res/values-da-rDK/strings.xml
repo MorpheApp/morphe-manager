@@ -849,6 +849,7 @@ Afinstallation sletter permanent alle appdata."</string>
     <!-- Settings -->
     <string name="appearance">Udseende</string>
     <string name="system">System</string>
+    <string name="automatic">Automatisk</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Baggrundsanimation</string>
     <string name="settings_appearance_background_description">Animationen, der afspilles bag appens skærme</string>
@@ -897,6 +898,9 @@ Afinstallation sletter permanent alle appdata."</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">App-sprog</string>
     <string name="settings_appearance_app_language_current">Nuværende sprog</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Oversæt indhold til</string>
+    <string name="settings_appearance_translation_language_automatic_description">App-sprog, eller enhedens sprog, mens appen er på engelsk</string>
     <string name="settings_appearance_translate">Hjælp med at oversætte Morphe</string>
     <string name="settings_appearance_translations_info_title">Oversættelser for visse sprog kan mangle eller være ufærdige</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1186,7 @@ Billeddimensionerne skal være som følger:
     <string name="settings_auto_uninstall_warning_title">Aktiver automatisk afinstallation?</string>
     <string name="settings_auto_uninstall_warning_message">Hvis Android rapporterer en signaturkonflikt under Shizuku-autoinstallation, vil Morphe afinstallere den eksisterende app, før den patchede APK installeres</string>
     <string name="settings_auto_uninstall_warning_risk">Dette kan fjerne app-data. Hvis den patchede APK ikke kan installeres efter afinstallation, kan den tidligere app allerede være væk</string>
-    <string name="installer_shizuku_status_action">Kontroller Shizuku-status</string>
+    <string name="installer_shizuku_status_action">Status</string>
     <string name="installer_shizuku_status_title">Shizuku-status</string>
     <string name="installer_shizuku_status_ready">Klar</string>
     <string name="installer_shizuku_status_issue">Kræver opmærksomhed</string>

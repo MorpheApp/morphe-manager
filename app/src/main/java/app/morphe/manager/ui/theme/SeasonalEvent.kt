@@ -6,7 +6,7 @@
 package app.morphe.manager.ui.theme
 
 import app.morphe.manager.R
-import app.morphe.manager.ui.screen.shared.BackgroundType
+import app.morphe.manager.domain.manager.BackgroundType
 import app.morphe.manager.ui.screen.shared.WordmarkDecoration
 import java.time.LocalDate
 import java.time.MonthDay

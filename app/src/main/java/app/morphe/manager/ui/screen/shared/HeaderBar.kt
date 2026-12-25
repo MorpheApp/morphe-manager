@@ -39,8 +39,6 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import app.morphe.manager.R
-import app.morphe.manager.util.endEdgeX
-import app.morphe.manager.util.isRtl
 import kotlin.math.roundToInt
 
 /**

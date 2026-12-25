@@ -230,10 +230,14 @@
     <string name="mini_game_lives">உயிர்கள்</string>
     <string name="mini_game_flags">கொடிகள்</string>
     <!-- Settings -->
+    <string name="automatic">தானியங்கி</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <!-- %1$s is a holiday background name, such as Halloween. %2$s is a date, such as November 1 -->
     <!-- Settings - Appearance Tab - Theme -->
     <!-- Settings - Appearance Tab - Language Selector -->
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">உள்ளடக்கத்தை மொழிபெயர்க்கவும்</string>
+    <string name="settings_appearance_translation_language_automatic_description">செயலியின் மொழி, அல்லது செயலி ஆங்கிலத்தில் இருக்கும்போது சாதனத்தின் மொழி</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <!-- Settings - Appearance Tab - Screens Section -->
     <string name="settings_appearance_screens">திரைகள்</string>
@@ -322,6 +326,7 @@ morphe_header_custom_dark.png
     <string name="settings_after_patching_ask_description">ஒரு ஆப் நிறுவப்படும் போதெல்லாம் எந்த நிறுவியைப் பயன்படுத்த வேண்டும் என்று கேட்கும்</string>
     <string name="settings_after_patching_manual">கைமுறையாக நிறுவவும்</string>
     <string name="settings_after_patching_manual_description">நீங்கள் நிறுவி (Install) என்பதைத் தட்டியவுடன் இயல்புநிலை நிறுவியைக் கொண்டு நிறுவுகிறது</string>
+    <string name="installer_shizuku_status_action">நிலை</string>
     <!-- Settings - System Tab - Performance Section -->
     <!-- Settings - System Tab - Notifications Section -->
     <!-- Settings - System Tab - Import and Export Section -->

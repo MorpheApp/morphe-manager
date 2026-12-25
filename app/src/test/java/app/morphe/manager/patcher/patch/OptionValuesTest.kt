@@ -5,10 +5,10 @@
 
 package app.morphe.manager.patcher.patch
 
+import app.morphe.manager.domain.selection.PatchSelectionUtils.sanitizeForPatcher
 import app.morphe.manager.patcher.logger.LogLevel
 import app.morphe.manager.patcher.logger.Logger
 import app.morphe.manager.util.Options
-import app.morphe.manager.util.PatchSelectionUtils.sanitizeForPatcher
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.intOption
 import app.morphe.patcher.patch.longOption

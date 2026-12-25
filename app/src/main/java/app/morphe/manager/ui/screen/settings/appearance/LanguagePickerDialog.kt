@@ -12,7 +12,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
@@ -23,28 +22,29 @@ import com.composables.icons.materialsymbols.rounded.*
 
 /**
  * Language picker dialog with searchable list.
+ *
+ * @param current The language in effect, which the header names.
+ * @param offersTranslating Whether the list opens with a way to help translate Morphe.
  */
 @Composable
 fun DialogHostScope.LanguagePickerDialog(
-    currentLanguage: String,
+    title: String,
+    languages: List<LanguageOption>,
+    current: LanguageOption,
+    offersTranslating: Boolean,
     onLanguageSelected: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val context = LocalContext.current
     val openUrl = rememberOpenUrl()
     val search = rememberSearchFieldState()
 
-    val allLanguages = remember(context) {
-        LanguageRepository.getSupportedLanguages(context)
-    }
-
-    val filteredLanguages = remember(search.query, allLanguages) {
+    val filteredLanguages = remember(search.query, languages) {
         if (search.query.isBlank()) {
-            allLanguages
+            languages
         } else {
-            allLanguages.filter { language ->
+            languages.filter { language ->
                 language.displayName.contains(search.query, ignoreCase = true) ||
-                        language.nativeName.contains(search.query, ignoreCase = true) ||
+                        language.description.contains(search.query, ignoreCase = true) ||
                         language.code.contains(search.query, ignoreCase = true)
             }
         }
@@ -59,9 +59,9 @@ fun DialogHostScope.LanguagePickerDialog(
                 icon = { modifier ->
                     ListDialogHeaderIcon(icon = MaterialSymbols.Rounded.Language, color = accent, modifier = modifier)
                 },
-                title = stringResource(R.string.settings_appearance_app_language),
+                title = title,
                 // The language in effect, so the choice reads before the list is scrolled to it
-                subtitle = LanguageRepository.getLanguage(currentLanguage, context).displayName,
+                subtitle = current.displayName,
                 search = search,
                 accentColor = accent
             )
@@ -83,7 +83,7 @@ fun DialogHostScope.LanguagePickerDialog(
         ) {
             // Offered ahead of the languages rather than in a dialog of its own before them, and
             // left out of a search, which looks for a language rather than how to add one
-            if (search.query.isBlank()) {
+            if (offersTranslating && search.query.isBlank()) {
                 item(key = "translate") {
                     SettingsItem(
                         onClick = { openUrl("$MORPHE_WEBSITE_URL/translate") },
@@ -114,7 +114,7 @@ fun DialogHostScope.LanguagePickerDialog(
             itemsIndexed(items = filteredLanguages, key = { _, language -> language.code }) { index, language ->
                 LanguageItem(
                     language = language,
-                    isSelected = currentLanguage == language.code,
+                    isSelected = current.code == language.code,
                     onClick = { onLanguageSelected(language.code) },
                     segment = ListSegment.of(index, filteredLanguages.size),
                     modifier = Modifier.animatedListItem(this)
@@ -152,7 +152,7 @@ private fun LanguageItem(
             },
             title = language.displayName,
             // A language already shown in its own name has nothing more to say here
-            description = language.nativeName.takeIf { it != language.displayName }
+            description = language.description.takeIf { it != language.displayName }
         )
     }
 }

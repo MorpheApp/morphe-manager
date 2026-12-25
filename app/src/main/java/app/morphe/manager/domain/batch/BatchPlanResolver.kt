@@ -12,8 +12,13 @@ import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.data.room.apps.installed.reinstallsByMount
 import app.morphe.manager.data.room.apps.installed.trackingKey
+import app.morphe.manager.domain.apk.ApkArchitectureResolver
+import app.morphe.manager.domain.apk.ApkFormFactorResolver
 import app.morphe.manager.domain.apk.ApkSignatureCheck
+import app.morphe.manager.domain.apk.AppDataResolver
+import app.morphe.manager.domain.apk.AppDataSource
 import app.morphe.manager.domain.apk.LocalApkSources
+import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.apk.apkSignatureCheck
 import app.morphe.manager.domain.bundles.AppPatchUpdateChecker
 import app.morphe.manager.domain.bundles.AppVersionCatalog
@@ -27,26 +32,21 @@ import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
+import app.morphe.manager.domain.selection.PatchSelectionUtils.applyAvailability
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
-import app.morphe.manager.patcher.patch.ApkArchitectureResolver
-import app.morphe.manager.patcher.patch.ApkFormFactorResolver
+import app.morphe.manager.domain.selection.declaresPackageName
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.contributingAt
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.toPatchSelection
 import app.morphe.manager.patcher.patch.VersionSupport
 import app.morphe.manager.patcher.patch.installerTypeFor
+import app.morphe.manager.patcher.patch.validateOptionPaths
+import app.morphe.manager.patcher.patch.withoutFailingPaths
 import app.morphe.manager.patcher.split.SplitApkInspector
-import app.morphe.manager.ui.model.declaresPackageName
-import app.morphe.manager.util.AppDataResolver
-import app.morphe.manager.util.AppDataSource
 import app.morphe.manager.util.Options
-import app.morphe.manager.util.PM
 import app.morphe.manager.util.PatchSelection
-import app.morphe.manager.util.PatchSelectionUtils.applyAvailability
 import app.morphe.manager.util.UNSPECIFIED_VERSION
-import app.morphe.manager.util.validateOptionPaths
-import app.morphe.manager.util.withoutFailingPaths
 import app.morphe.patcher.patch.ApkArchitecture
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -586,16 +586,14 @@ class BatchPlanResolver(
         return installedSource(packageName)
     }
 
-    private suspend fun savedOriginalSource(packageName: String): BatchApkSource.SavedOriginal? {
-        val record = originalApkRepository.get(packageName) ?: return null
-        val file = File(record.filePath).takeIf { it.exists() } ?: return null
-        val identity = pm.getApkIdentity(file)
-        return BatchApkSource.SavedOriginal(
-            file = file,
-            version = identity?.versionName?.takeUnless { it.isBlank() } ?: record.version,
-            versionCode = identity?.versionCode
-        )
-    }
+    private suspend fun savedOriginalSource(packageName: String): BatchApkSource.SavedOriginal? =
+        originalApkRepository.saved(packageName)?.let { saved ->
+            BatchApkSource.SavedOriginal(
+                file = File(saved.filePath),
+                version = saved.version,
+                versionCode = saved.versionCode
+            )
+        }
 
     /**
      * Returns the installed APK only when it can be trusted to be the unpatched app, because

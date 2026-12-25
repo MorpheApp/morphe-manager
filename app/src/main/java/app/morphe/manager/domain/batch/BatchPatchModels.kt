@@ -9,19 +9,19 @@ import android.content.pm.PackageInfo
 import android.os.Parcelable
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.data.room.apps.installed.trackingKey
+import app.morphe.manager.domain.apk.ApkExportData
+import app.morphe.manager.domain.apk.ExportNameFormatter
 import app.morphe.manager.domain.bundles.BundledAppTarget
 import app.morphe.manager.domain.bundles.recommended
 import app.morphe.manager.domain.bundles.targetsFor
 import app.morphe.manager.domain.bundles.versionStatus
+import app.morphe.manager.domain.selection.producesClone
 import app.morphe.manager.patcher.patch.PatchSourceRef
-import app.morphe.manager.ui.model.PatchRunProgress
-import app.morphe.manager.ui.model.PatchRunReport
-import app.morphe.manager.ui.model.producesClone
-import app.morphe.manager.util.ApkExportData
-import app.morphe.manager.util.ExportNameFormatter
+import app.morphe.manager.patcher.patch.PathValidationResult
+import app.morphe.manager.patcher.progress.PatchRunProgress
+import app.morphe.manager.patcher.progress.PatchRunReport
 import app.morphe.manager.util.Options
 import app.morphe.manager.util.PatchSelection
-import app.morphe.manager.util.PathValidationResult
 import app.morphe.patcher.patch.FormFactor
 import kotlinx.parcelize.Parcelize
 import kotlinx.serialization.Serializable
@@ -131,7 +131,7 @@ enum class BatchItemState {
 
 /**
  * The patched APK a successful run kept, with what it is named by once it leaves the manager:
- * the same name the single-app flow gives a build, see [app.morphe.manager.util.exportData].
+ * the same name the single-app flow gives a build, see [app.morphe.manager.domain.apk.exportData].
  *
  * @param kept whether a copy outlives the run in the patched APK list, rather than only the
  * workspace file the next run drops.

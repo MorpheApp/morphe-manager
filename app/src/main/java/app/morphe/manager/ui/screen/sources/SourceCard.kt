@@ -39,6 +39,8 @@ import app.morphe.manager.domain.repository.BlocklistRepository
 import app.morphe.manager.patcher.patch.PatchBundleIncompleteException
 import app.morphe.manager.ui.screen.home.*
 import app.morphe.manager.ui.screen.shared.*
+import app.morphe.manager.ui.theme.compositeOpaqueOver
+import app.morphe.manager.ui.theme.darken
 import app.morphe.manager.ui.viewmodel.SourceAppCount
 import app.morphe.manager.ui.viewmodel.SourceSearchMatches
 import app.morphe.manager.util.*
@@ -154,8 +156,11 @@ internal fun BundleManagementCard(
     val accentColor = usableAppAccent(rememberBundleAccent(bundle).takeIf { isEnabled && problem == null })
     val baseStyle = glassCardStyle()
     val problemFill = problem?.tone?.container
-    val tint = problemFill
-        ?: accentColor?.let { baseStyle.flatColor(it.darken(SOURCE_CARD_COLOR_DEPTH)) }
+    val tint = when {
+        problemFill != null -> problemFill
+        isEnabled -> baseStyle.flatColor(accentColor?.darken(SOURCE_CARD_COLOR_DEPTH))
+        else -> null
+    }
     val cardStyle = baseStyle.onFill(tint)
     // A container is already the shade meant to lie under content, and see-through it washes out
     // on a light background, so a problem's is laid down whole rather than as glass

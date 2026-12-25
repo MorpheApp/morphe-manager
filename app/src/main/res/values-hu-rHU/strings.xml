@@ -850,6 +850,7 @@ Az eltávolítás véglegesen törli az alkalmazás összes adatát."</string>
     <!-- Settings -->
     <string name="appearance">Megjelenés</string>
     <string name="system">Rendszer</string>
+    <string name="automatic">Automatikus</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Háttér-animáció</string>
     <string name="settings_appearance_background_description">Az animáció, amely az alkalmazás képernyői mögött játszódik</string>
@@ -898,6 +899,9 @@ Az eltávolítás véglegesen törli az alkalmazás összes adatát."</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Alkalmazás nyelve</string>
     <string name="settings_appearance_app_language_current">Jelenlegi nyelv</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Tartalom fordítása a következő nyelvre</string>
+    <string name="settings_appearance_translation_language_automatic_description">Az alkalmazás nyelve, vagy az eszköz nyelve, amennyiben az alkalmazás angol nyelven fut</string>
     <string name="settings_appearance_translate">Segíts a Morphe fordításában</string>
     <string name="settings_appearance_translations_info_title">Egyes nyelvek fordításai hiányozhatnak vagy hiányosak lehetnek</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1183,7 +1187,7 @@ A képek méretei a következőknek kell lenniük:
     <string name="settings_auto_uninstall_warning_title">Engedélyezze az automatikus eltávolítást?</string>
     <string name="settings_auto_uninstall_warning_message">Ha az Android aláírási konfliktát jelent a Shizuku automatikus telepítése során, a Morphe eltávolítja a meglévő alkalmazást, mielőtt telepítené a javított APK-t.</string>
     <string name="settings_auto_uninstall_warning_risk">Ez eltávolíthatja az alkalmazás adatait. Ha a javított APK nem települ az eltávolítás után, a korábbi alkalmazás már eltűnhet.</string>
-    <string name="installer_shizuku_status_action">Ellenőrizze a Shizuku állapotát</string>
+    <string name="installer_shizuku_status_action">Állapot</string>
     <string name="installer_shizuku_status_title">Shizuku állapot</string>
     <string name="installer_shizuku_status_ready">Kész</string>
     <string name="installer_shizuku_status_issue">Figyelem szükséges</string>

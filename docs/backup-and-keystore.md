@@ -74,7 +74,7 @@ with a checkbox:
 | **Home screen** | App groups, hidden apps, sorting and the home screen toggles |
 | **Patching and installing** | Installer, patcher, file picker and saved APK settings, completion sounds |
 | **Updates** | Manager prereleases and background update checks |
-| **Sources** | Custom patch sources, their prerelease choices, and the GitHub token when allowed |
+| **Sources** | Custom patch sources, their categories and prerelease choices, and the GitHub token when allowed |
 | **Patch selections** | Chosen patches and their options for every app |
 
 Every section is ticked to begin with. **Export** writes only the ticked ones to a

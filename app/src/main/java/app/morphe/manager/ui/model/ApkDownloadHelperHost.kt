@@ -14,9 +14,9 @@ import androidx.annotation.StringRes
 import app.morphe.manager.R
 import app.morphe.manager.domain.bundles.BundledAppTarget
 import app.morphe.manager.domain.bundles.offered
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.patcher.patch.BundleAppMetadata
 import app.morphe.manager.patcher.patch.appIconArgbOf
-import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.ApkDownloadHelperContract
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.FormFactor

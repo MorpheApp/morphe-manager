@@ -5,9 +5,6 @@
 
 package app.morphe.manager.ui.screen.shared
 
-import android.content.Context
-import android.net.Uri
-import android.util.Log
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
@@ -30,19 +27,19 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.toAndroidRectF
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
+import app.morphe.manager.domain.branding.BrandingImageWriter
+import app.morphe.manager.domain.branding.HeaderImage
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.util.*
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.koin.compose.koinInject
 
 private const val MIN_SCALE = 0.3f
@@ -51,23 +48,23 @@ private const val MAX_SCALE = 3f
 /** A header starts at the left edge of the app's own logo, centered on it across. */
 private val HeaderAnchor = Offset(0f, 0.5f)
 
-/** One theme of a header: the file the patch reads it from, and how the app bar looks in it. */
+/** One theme of a header, and how the app bar looks in it. */
 private enum class HeaderTheme(
-    val fileName: String,
+    val image: HeaderImage.Theme,
     @param:StringRes val titleResId: Int,
     val bar: Color,
     val content: Color,
     val field: Color
 ) {
     Light(
-        fileName = "morphe_header_custom_light.png",
+        image = HeaderImage.Theme.LIGHT,
         titleResId = R.string.header_creator_light_theme,
         bar = Color.White,
         content = Color(0xFF0F0F0F),
         field = Color(0xFFF2F2F2)
     ),
     Dark(
-        fileName = "morphe_header_custom_dark.png",
+        image = HeaderImage.Theme.DARK,
         titleResId = R.string.header_creator_dark_theme,
         bar = Color(0xFF0F0F0F),
         content = Color.White,
@@ -75,22 +72,17 @@ private enum class HeaderTheme(
     )
 }
 
-/** Folder of one screen density, and the size of the header image in it. */
-private class HeaderDensity(val folderName: String, val width: Int, val height: Int)
-
 /**
  * How an app lays out its header logo, measured from its own: where the stock logo sits in the image
- * slot, and the gap the app bar leaves before it. Both apps take one slot, in the sizes of [densities].
+ * slot, and the gap the app bar leaves before it. Both apps take one slot.
  */
 private enum class HeaderLayout(
-    val folderName: String,
     /** The stock logo within [slot], in dp. */
     val logoArea: Rect,
     val startInset: Dp,
     val themes: List<HeaderTheme>
 ) {
     YouTube(
-        folderName = "morphe_header_youtube",
         logoArea = Rect(16f, 14f, 117f, 34f),
         startInset = 0.dp,
         themes = listOf(HeaderTheme.Light, HeaderTheme.Dark)
@@ -98,20 +90,12 @@ private enum class HeaderLayout(
 
     // YouTube Music has no light theme, and its logo starts at the slot, centered in its height
     Music(
-        folderName = "morphe_header_music",
         logoArea = Rect(0f, 11f, 77f, 37f),
         startInset = 16.dp,
         themes = listOf(HeaderTheme.Dark)
     );
 
     val slot = DpSize(129.dp, 48.dp)
-
-    val densities = listOf(
-        HeaderDensity("drawable-hdpi", 194, 72),
-        HeaderDensity("drawable-xhdpi", 258, 96),
-        HeaderDensity("drawable-xxhdpi", 387, 144),
-        HeaderDensity("drawable-xxxhdpi", 516, 192)
-    )
 
     val aspectRatio get() = slot.width / slot.height
 
@@ -136,6 +120,14 @@ private fun ImageTransform.placeInSlot(layout: HeaderLayout, frame: Size, pictur
 private class HeaderVariant(val theme: HeaderTheme) {
     var picture by mutableStateOf<PickedImage?>(null)
     var transform by mutableStateOf(ImageTransform())
+
+    /** The header to write, placed as the previews show it, or null while no picture is picked. */
+    fun toHeader(layout: HeaderLayout): HeaderImage? = picture?.let { picture ->
+        val placed = transform
+        HeaderImage(theme.image, picture.bitmap) { width, height ->
+            placed.placeInSlot(layout, Size(width.toFloat(), height.toFloat()), picture).toAndroidRectF()
+        }
+    }
 }
 
 /**
@@ -149,8 +141,8 @@ fun DialogHostScope.HeaderCreatorDialog(
     onHeaderCreated: (String) -> Unit
 ) {
     val scope = rememberCoroutineScope()
-    val context = LocalContext.current
     val messages = koinInject<UserMessages>()
+    val writer = koinInject<BrandingImageWriter>()
     val layout = remember(packageName) { HeaderLayout.of(packageName) }
     val variants = remember(layout) { layout.themes.map(::HeaderVariant) }
 
@@ -162,7 +154,7 @@ fun DialogHostScope.HeaderCreatorDialog(
     val openFolderPicker = rememberFolderPickerWithPermission { uri ->
         scope.launch {
             isCreating.value = true
-            val result = createHeaderFiles(context, uri, layout, variants)
+            val result = writer.writeHeaders(uri, packageName, variants.mapNotNull { it.toHeader(layout) })
             isCreating.value = false
             if (result != null) {
                 messages.show(successMessage)
@@ -401,42 +393,5 @@ private fun AppBarPreview(
                 )
             }
         }
-    }
-}
-
-/**
- * Writes each theme's header for every density the patch takes. Returns the real file-system path
- * to the header folder, for use as a patch option value, or null if creation failed.
- */
-private suspend fun createHeaderFiles(
-    context: Context,
-    baseUri: Uri,
-    layout: HeaderLayout,
-    variants: List<HeaderVariant>
-): String? = withContext(Dispatchers.IO) {
-    try {
-        val headerDocDir = context.pickedFolder(baseUri)
-            ?.brandingFolder()
-            ?.getOrCreateDir(layout.folderName)
-            ?: return@withContext null
-
-        layout.densities.forEach { density ->
-            val drawableDocDir = headerDocDir.requireDir(density.folderName)
-            val frame = Size(density.width.toFloat(), density.height.toFloat())
-            variants.forEach { variant ->
-                val picture = variant.picture ?: return@forEach
-                val bounds = variant.transform.placeInSlot(layout, frame, picture)
-                val header = renderPicture(picture.bitmap, density.width, density.height, bounds)
-                drawableDocDir.writePng(context, variant.theme.fileName, header)
-            }
-        }
-
-        // Convert back to a real path so the patcher can reference it as a patch option value
-        headerDocDir.uri.toFilePath()
-    } catch (e: CancellationException) {
-        throw e
-    } catch (e: Exception) {
-        Log.e(LOG_TAG, "Failed to create header images", e)
-        null
     }
 }

@@ -5,10 +5,10 @@
 
 package app.morphe.manager.ui.screen.home
 
-import android.content.res.Resources
 import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.vector.ImageVector
 import app.morphe.manager.R
+import app.morphe.manager.ui.model.labelRes
 import app.morphe.manager.ui.screen.shared.autoMirrored
 import app.morphe.patcher.patch.FormFactor
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -48,20 +48,9 @@ internal fun Set<FormFactor>.marks(installed: FormFactor? = null): List<FormFact
 }
 
 /** How a single device is named and drawn, the phone included. */
-/**
- * [other] naming this build, or [phone] for a phone build, which reads as "the phone build"
- * rather than with the capitalized label of its mark.
- */
-internal fun FormFactor.buildText(resources: Resources, @StringRes phone: Int, @StringRes other: Int): String =
-    if (this == FormFactor.MOBILE) {
-        resources.getString(phone)
-    } else {
-        resources.getString(other, resources.getString(mark().label))
-    }
-
 internal fun FormFactor.mark(): FormFactorMark = when (this) {
-    FormFactor.MOBILE -> FormFactorMark(R.string.form_factor_mobile, MaterialSymbols.Rounded.Phone_android)
-    FormFactor.TV -> FormFactorMark(R.string.form_factor_tv, MaterialSymbols.Rounded.Tv)
-    FormFactor.WEARABLE -> FormFactorMark(R.string.form_factor_wearable, MaterialSymbols.Rounded.Watch)
-    FormFactor.AUTOMOTIVE -> FormFactorMark(R.string.form_factor_automotive, MaterialSymbols.Rounded.Directions_car)
+    FormFactor.MOBILE -> FormFactorMark(labelRes, MaterialSymbols.Rounded.Phone_android)
+    FormFactor.TV -> FormFactorMark(labelRes, MaterialSymbols.Rounded.Tv)
+    FormFactor.WEARABLE -> FormFactorMark(labelRes, MaterialSymbols.Rounded.Watch)
+    FormFactor.AUTOMOTIVE -> FormFactorMark(labelRes, MaterialSymbols.Rounded.Directions_car)
 }

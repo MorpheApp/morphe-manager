@@ -850,6 +850,7 @@ Gỡ cài đặt sẽ xóa vĩnh viễn toàn bộ dữ liệu ứng dụng"</st
     <!-- Settings -->
     <string name="appearance">Giao diện</string>
     <string name="system">Hệ thống</string>
+    <string name="automatic">Tự động</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Hiệu ứng nền</string>
     <string name="settings_appearance_background_description">Hoạt ảnh phát phía sau màn hình của ứng dụng</string>
@@ -898,6 +899,9 @@ Gỡ cài đặt sẽ xóa vĩnh viễn toàn bộ dữ liệu ứng dụng"</st
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Ngôn ngữ</string>
     <string name="settings_appearance_app_language_current">Ngôn ngữ hiện tại</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Dịch nội dung sang</string>
+    <string name="settings_appearance_translation_language_automatic_description">Ngôn ngữ ứng dụng, hoặc ngôn ngữ thiết bị khi ứng dụng đang ở tiếng Anh</string>
     <string name="settings_appearance_translate">Giúp dịch Morphe</string>
     <string name="settings_appearance_translations_info_title">Một số ngôn ngữ có thể bị thiếu hoặc chưa hoàn thiện</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1186,7 +1190,7 @@ Kết quả thực tế có thể khác nhau tùy theo phiên bản Android, ROM
     <string name="settings_auto_uninstall_warning_title">Bật tính năng gỡ cài đặt tự động?</string>
     <string name="settings_auto_uninstall_warning_message">Nếu Android phát hiện xung đột chữ ký trong quá trình tự động cài đặt bằng Shizuku, Morphe sẽ gỡ ứng dụng đang có trước khi cài đặt APK đã vá</string>
     <string name="settings_auto_uninstall_warning_risk">Việc này có thể làm mất dữ liệu ứng dụng. Nếu APK đã vá không cài đặt được sau khi gỡ ứng dụng, ứng dụng trước đó có thể đã bị xóa và không thể khôi phục được</string>
-    <string name="installer_shizuku_status_action">Kiểm tra trạng thái Shizuku</string>
+    <string name="installer_shizuku_status_action">Trạng thái</string>
     <string name="installer_shizuku_status_title">Trạng thái Shizuku</string>
     <string name="installer_shizuku_status_ready">Sẵn sàng</string>
     <string name="installer_shizuku_status_issue">Cần xử lý</string>

@@ -40,8 +40,8 @@ import app.morphe.manager.ui.screen.shared.Defaults
 import app.morphe.manager.ui.screen.shared.animateCornersAsState
 import app.morphe.manager.ui.screen.shared.rememberPressShape
 import app.morphe.manager.ui.screen.shared.shapedIndication
-import app.morphe.manager.util.darken
-import app.morphe.manager.util.readableOn
+import app.morphe.manager.ui.theme.darken
+import app.morphe.manager.ui.theme.readableOn
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 

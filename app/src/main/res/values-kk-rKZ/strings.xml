@@ -849,6 +849,7 @@
     <!-- Settings -->
     <string name="appearance">Сыртқы түрі</string>
     <string name="system">Жүйе</string>
+    <string name="automatic">Автоматты</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Фондық анимация</string>
     <string name="settings_appearance_background_description">Қолданба экрандарының артында ойнайтын анимация</string>
@@ -897,6 +898,9 @@
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Қосымша тілі</string>
     <string name="settings_appearance_app_language_current">Ағымдағы тіл</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Мазмұнды аудару тілі</string>
+    <string name="settings_appearance_translation_language_automatic_description">Қолданба тілі немесе қолданба ағылшын тілінде болғандағы құрылғы тілі</string>
     <string name="settings_appearance_translate">Morphe аудармасына көмектесіңіз</string>
     <string name="settings_appearance_translations_info_title">Кейбір тілдер үшін аудармалар жоқ болуы мүмкін немесе толық емес</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1186,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">Автоматты жоюды қосу ма?</string>
     <string name="settings_auto_uninstall_warning_message">Егер Shizuku автоматты орнатуы кезінде Android қолтаңбасының конфликті туралы хабарлама берсе, Morphe патчтелген APK-ны орнатпас бұрын қолданыстағы қолданбаны жояды</string>
     <string name="settings_auto_uninstall_warning_risk">Бұл қолданба деректерін жоюы мүмкін. Егер жойылғаннан кейін патчтелген APK орнатылмаса, алдыңғы қолданба әлдеқашан жойылған болуы мүмкін</string>
-    <string name="installer_shizuku_status_action">Shizuku күйін тексеру</string>
+    <string name="installer_shizuku_status_action">Мәртебе</string>
     <string name="installer_shizuku_status_title">Shizuku күйі</string>
     <string name="installer_shizuku_status_ready">Дайын</string>
     <string name="installer_shizuku_status_issue">Көңіл бөлу қажет</string>

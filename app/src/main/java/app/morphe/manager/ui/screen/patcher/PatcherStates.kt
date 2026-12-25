@@ -46,21 +46,6 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import com.composables.icons.materialsymbols.roundedfilled.*
 
-/**
- * Snapshot of patched-app metadata shown in the error dialog.
- */
-data class PatcherErrorInfo(
-    val appName: String,
-    val packageName: String,
-    val appVersion: String,
-    val patchCount: Int,
-    /** The patch the run failed on, null when it failed outside of one. */
-    val failedPatch: String?,
-    val bundles: List<PatchSourceRef>,
-    /** Null where the setting the run used is no longer known, as in a batch run. */
-    val stripsNativeLibs: Boolean?
-)
-
 /** Enum for patcher states. */
 enum class PatcherState {
     IN_PROGRESS,

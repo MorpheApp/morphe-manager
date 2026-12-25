@@ -25,8 +25,13 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
+import app.morphe.manager.domain.manager.AppCardColorMode
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.util.*
+import app.morphe.manager.ui.theme.AppCardColorDefaults
+import app.morphe.manager.ui.theme.AppCardColorStop
+import app.morphe.manager.ui.theme.AppCardColorValues
+import app.morphe.manager.ui.theme.gradientColors
+import app.morphe.manager.ui.theme.toHexString
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 

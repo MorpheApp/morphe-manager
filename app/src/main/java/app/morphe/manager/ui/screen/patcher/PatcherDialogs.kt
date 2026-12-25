@@ -32,7 +32,9 @@ import androidx.compose.ui.unit.sp
 import app.morphe.manager.BuildConfig
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.Filesystem
-import app.morphe.manager.ui.model.RenameWarning
+import app.morphe.manager.domain.selection.RenameWarning
+import app.morphe.manager.patcher.patch.PathValidationResult
+import app.morphe.manager.ui.model.PatcherErrorInfo
 import app.morphe.manager.ui.screen.home.ManagerChangelogDialog
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.util.*

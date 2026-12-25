@@ -15,14 +15,13 @@ import android.content.res.Resources
 import android.os.Build
 import androidx.work.ForegroundInfo
 import app.morphe.manager.data.platform.Filesystem
-import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.patcher.DeviceConfig
 import app.morphe.manager.patcher.PatchRequest
 import app.morphe.manager.patcher.PatchingListener
 import app.morphe.manager.patcher.logger.Logger
 import app.morphe.manager.patcher.patch.optionValueToJson
-import app.morphe.manager.patcher.worker.ProgressEventHandler
-import app.morphe.manager.patcher.worker.TaskProgressHandler
+import app.morphe.manager.patcher.progress.ProgressEventHandler
+import app.morphe.manager.patcher.progress.TaskProgressHandler
 import app.morphe.manager.util.Options
 import app.morphe.manager.util.PatchSelection
 import kotlinx.coroutines.Dispatchers
@@ -42,7 +41,6 @@ import kotlin.time.measureTime
 class Runtime(
     private val context: Context,
     private val fs: Filesystem,
-    private val patchBundlesRepo: PatchBundleRepository,
     private val processes: PatcherProcesses,
     private val vm: PatcherVm,
     private val foreground: suspend () -> ForegroundInfo
@@ -55,6 +53,7 @@ class Runtime(
      * @param packageName      Package of the app being patched.
      * @param selectedPatches  Patches to apply, per bundle.
      * @param options          Patch option values, per bundle.
+     * @param patchFiles       Path of the patches of each bundle.
      * @param logger           Sink for everything the run reports.
      * @param onPatchCompleted Called with the name of each patch that finished.
      * @param onPatchFailed    Called with the name of the patch the run failed on.
@@ -72,6 +71,7 @@ class Runtime(
         packageName: String,
         selectedPatches: PatchSelection,
         options: Options,
+        patchFiles: Map<Int, String>,
         logger: Logger,
         onPatchCompleted: suspend (String) -> Unit,
         onPatchFailed: (String) -> Unit,
@@ -88,7 +88,7 @@ class Runtime(
             mergedApkFile = mergedApk.absolutePath,
             temporaryDir = fs.tempDir.absolutePath,
             workspaceDir = context.cacheDir.resolve("patch-workspace").absolutePath,
-            bundles = requestedBundles(selectedPatches, options),
+            bundles = requestedBundles(selectedPatches, options, patchFiles),
             stripUnusedNativeLibs = stripUnusedNativeLibs,
             device = deviceConfig()
         )
@@ -118,20 +118,16 @@ class Runtime(
         }
     }
 
-    private suspend fun requestedBundles(selectedPatches: PatchSelection, options: Options) =
-        patchBundlesRepo.awaitSnapshot().sources.associateBy { it.uid }.let { sources ->
-            selectedPatches.map { (uid, patches) ->
-                val bundle = sources[uid]?.patchBundle
-                    ?: throw IllegalArgumentException("Patch bundle $uid does not exist")
-                PatchRequest.Bundle(
-                    uid = uid,
-                    patchesFile = bundle.patchesJar,
-                    patches = patches,
-                    options = options[uid].orEmpty().mapValues { (_, patchOptions) ->
-                        patchOptions.mapValues { (_, value) -> optionValueToJson(value) }
-                    }
-                )
-            }
+    private fun requestedBundles(selectedPatches: PatchSelection, options: Options, patchFiles: Map<Int, String>) =
+        selectedPatches.map { (uid, patches) ->
+            PatchRequest.Bundle(
+                uid = uid,
+                patchesFile = requireNotNull(patchFiles[uid]) { "Patch bundle $uid does not exist" },
+                patches = patches,
+                options = options[uid].orEmpty().mapValues { (_, patchOptions) ->
+                    patchOptions.mapValues { (_, value) -> optionValueToJson(value) }
+                }
+            )
         }
 
     // The system's own configuration rather than the app's, which an in-app language overrides

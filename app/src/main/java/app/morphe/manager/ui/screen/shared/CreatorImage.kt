@@ -5,10 +5,7 @@
 
 package app.morphe.manager.ui.screen.shared
 
-import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.Paint
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -32,7 +29,6 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.toAndroidRectF
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.unit.Density
@@ -40,21 +36,12 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
-import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
-import androidx.documentfile.provider.DocumentFile
-import app.morphe.manager.util.BIN_MIMETYPE
-import app.morphe.manager.util.getOrCreateFile
-import app.morphe.manager.util.rememberImagePicker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.IOException
 import kotlin.math.abs
 import kotlin.math.roundToInt
-
-/** Folder the creators write into, inside the one the user picks. */
-private const val BRANDING_FOLDER_NAME = "morphe_branding"
 
 // Offsets are shares of the frame, so a picture can at most center on its edge
 private const val MAX_OFFSET = 0.5f
@@ -209,47 +196,6 @@ fun DrawScope.drawPicture(image: ImageBitmap, bounds: Rect, tint: Color? = null)
         colorFilter = tint?.let { ColorFilter.tint(it, BlendMode.SrcIn) }
     )
 }
-
-fun DocumentFile.getOrCreateDir(name: String): DocumentFile? =
-    findFile(name) ?: createDirectory(name)
-
-/** [getOrCreateDir] for a folder the set cannot do without, so a missing one fails it whole. */
-fun DocumentFile.requireDir(name: String): DocumentFile =
-    getOrCreateDir(name) ?: throw IOException("Could not create $name")
-
-/**
- * The branding folder, kept out of the gallery. A picked folder already named so is used as it is,
- * since storage roots such as Download cannot be picked to hold one.
- */
-fun DocumentFile.brandingFolder(): DocumentFile? {
-    val folder = if (name == BRANDING_FOLDER_NAME) this else getOrCreateDir(BRANDING_FOLDER_NAME)
-    folder?.getOrCreateFile(BIN_MIMETYPE, ".nomedia")
-    return folder
-}
-
-/** Writes [bitmap] into this folder as the PNG [name], replacing an earlier one, then frees it. */
-fun DocumentFile.writePng(context: Context, name: String, bitmap: Bitmap) {
-    try {
-        // Thrown rather than skipped, or the patch is pointed at a folder missing some of its images
-        val file = getOrCreateFile("image/png", name) ?: throw IOException("Could not create $name")
-        val written = context.contentResolver.openOutputStream(file.uri, "wt")
-            ?.use { out -> bitmap.compress(Bitmap.CompressFormat.PNG, 100, out) }
-        if (written != true) throw IOException("Could not write $name")
-    } finally {
-        bitmap.recycle()
-    }
-}
-
-/** Antialiased paint with bicubic filtering, for scaling pictures without jagged edges. */
-fun smoothBitmapPaint() = Paint().apply {
-    isAntiAlias = true
-    isFilterBitmap = true
-    isDither = true
-}
-
-/** A transparent [width] by [height] bitmap with [source] drawn into [bounds]. */
-fun renderPicture(source: Bitmap, width: Int, height: Int, bounds: Rect, paint: Paint = smoothBitmapPaint()): Bitmap =
-    createBitmap(width, height).also { Canvas(it).drawBitmap(source, null, bounds.toAndroidRectF(), paint) }
 
 /** Bounds of the pixels that are not close to transparent, or null when there are none. */
 private fun Bitmap.contentBounds(): Rect? {

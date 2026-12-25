@@ -25,7 +25,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
+import app.morphe.manager.domain.apk.AppDataSource
 import app.morphe.manager.domain.repository.SelectionSetSummary
+import app.morphe.manager.ui.model.CopyTarget
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.ImportExportViewModel
 import app.morphe.manager.ui.viewmodel.SelectionApp
@@ -977,10 +979,3 @@ private sealed interface PatchDetailsTarget {
         override val packageName get() = set.packageName
     }
 }
-
-/** Destination (package + bundle) for a copy-from-another-bundle operation. */
-data class CopyTarget(
-    val packageName: String,
-    val bundleUid: Int,
-    val appDisplayName: String
-)
