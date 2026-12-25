@@ -45,7 +45,6 @@ import app.morphe.manager.domain.apk.InstalledApkInfo
 import app.morphe.manager.domain.apk.SavedApkInfo
 import app.morphe.manager.domain.bundles.*
 import app.morphe.manager.ui.model.DownloadedApkLookup
-import app.morphe.manager.ui.model.buildText
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.theme.AppCardColorDefaults
 import app.morphe.manager.ui.theme.gradientColors
@@ -176,80 +175,47 @@ internal fun DialogHostScope.ApkAvailabilityDialog(
             }
         }
     ) {
-        val secondaryColor = dialogSecondaryTextColor()
-        val anyString = stringResource(R.string.any_version)
-
         Column(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            if (isExpertMode && offeredVersions.isNotEmpty()) {
-                // Expert mode: selectable version list, asked for in the singular when it holds one
-                Text(
-                    text = htmlAnnotatedString(stringResource(
-                        if (offeredVersions.size > 1) {
-                            R.string.home_apk_availability_dialog_expert
-                        } else {
-                            R.string.home_apk_availability_dialog_simple
-                        },
-                        appName
-                    )),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = secondaryColor,
-                    textAlign = TextAlign.Center
-                )
+            // A lone version leaves nothing to pick, so it is asked for in the singular and only read
+            val picksVersion = isExpertMode && offeredVersions.size > 1
+            Text(
+                text = htmlAnnotatedString(stringResource(
+                    if (picksVersion) {
+                        R.string.home_apk_availability_dialog_expert
+                    } else {
+                        R.string.home_apk_availability_dialog_simple
+                    },
+                    appName
+                )),
+                style = MaterialTheme.typography.bodyLarge,
+                color = dialogSecondaryTextColor(),
+                textAlign = TextAlign.Center
+            )
 
-                if (offeredVersions.size > 1) {
-                    SourceVersionListCard(
-                        versions = offeredVersions,
-                        selectedVersion = selectedDownloadVersion,
-                        onVersionSelect = onVersionSelect,
-                        anyString = anyString,
-                        incompatibleSdkVersions = incompatibleSdkVersions,
-                        savedVersion = savedApkInfo?.version,
-                        installedVersion = installedAppVersion,
-                    )
-                } else {
-                    VersionListCard(
-                        versions = offeredVersions.map { it.target.version },
-                        experimentalVersions = offeredVersions.experimentalVersions(),
-                        descriptions = offeredVersions
-                            .mapNotNull { b -> b.target.version?.let { v -> b.target.description?.let { d -> v to d } } }
-                            .toMap(),
-                        incompatibleSdkVersions = incompatibleSdkVersions,
-                        versionCodes = offeredVersions
-                            .mapNotNull { b ->
-                                val v = b.target.version ?: return@mapNotNull null
-                                val codes = b.buildCodes ?: return@mapNotNull null
-                                v to codes
-                            }
-                            .toMap(),
-                        savedVersion = savedApkInfo?.version,
-                        installedVersion = installedAppVersion,
-                    )
-                }
+            if (isExpertMode && offeredVersions.isNotEmpty()) {
+                SourceVersionListCard(
+                    versions = offeredVersions,
+                    selectedVersion = selectedDownloadVersion.takeIf { picksVersion },
+                    onVersionSelect = onVersionSelect.takeIf { picksVersion },
+                    incompatibleSdkVersions = incompatibleSdkVersions,
+                    savedVersion = savedApkInfo?.version,
+                    installedVersion = installedAppVersion,
+                )
             } else {
                 // Simple mode: single static version, no selection
-                Text(
-                    text = htmlAnnotatedString(stringResource(
-                        R.string.home_apk_availability_dialog_simple,
-                        appName
-                    )),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = secondaryColor,
-                    textAlign = TextAlign.Center
-                )
-
-                VersionListCard(
-                    versions = listOf(recommendedVersion?.version),
-                    showUnpatchedBadge = true,
-                    versionCodes = compatibleVersions
-                        .firstOrNull { it.target.version == recommendedVersion?.version }
-                        ?.let { b -> b.target.version?.let { v -> b.buildCodes?.let { mapOf(v to it) } } }
-                        ?: emptyMap(),
-                    savedVersion = savedApkInfo?.version,
-                    installedVersion = installedAppVersion
+                val version = recommendedVersion?.version
+                VersionCard(
+                    version = version,
+                    tags = versionTagsOf(
+                        isUnpatched = true,
+                        isSaved = version != null && version == savedApkInfo?.version,
+                        isInstalled = version != null && version == installedAppVersion
+                    ),
+                    buildCode = compatibleVersions.buildCodeOf(version)
                 )
             }
 
@@ -462,23 +428,20 @@ internal fun DialogHostScope.UnsupportedVersionWarningDialog(
                 // Expert mode: every compatible version, under the source naming it
                 SourceVersionListCard(
                     versions = compatibleVersions,
-                    anyString = stringResource(R.string.any_version),
                     title = stringResource(R.string.home_dialog_unsupported_version_compatible_versions),
                     icon = MaterialSymbols.Rounded.Checklist
                 )
             } else if (recommended != null) {
                 // Simple mode or single version: the recommended one alone
-                VersionListCard(
+                VersionCard(
                     title = stringResource(R.string.home_recommended_version),
                     icon = VersionTag.Recommended.icon,
-                    versions = listOf(recommended),
-                    recommendedIndex = 0,
-                    experimentalVersions = setOfNotNull(recommended.takeIf { recommendedVersion.isExperimental }),
-                    versionCodes = compatibleVersions
-                        .firstOrNull { it.target.version == recommended }
-                        ?.buildCodes
-                        ?.let { mapOf(recommended to it) }
-                        .orEmpty()
+                    version = recommended,
+                    tags = versionTagsOf(
+                        isRecommended = true,
+                        isExperimental = recommendedVersion.isExperimental
+                    ),
+                    buildCode = compatibleVersions.buildCodeOf(recommended)
                 )
             }
         }
@@ -713,13 +676,12 @@ internal fun DialogHostScope.NoCompatibleVersionsDialog(
  * Versions whose [AppTarget.minSdk] exceeds the current device SDK are shown greyed-out
  * and cannot be selected.
  *
- * @param title Heads the card of a lone source, which has no source of its own to be headed by.
+ * @param title Heads the card of a lone source in place of the source itself.
  */
 @Composable
 private fun SourceVersionListCard(
     modifier: Modifier = Modifier,
     versions: List<BundledAppTarget>,
-    anyString: String,
     selectedVersion: BundledAppTarget? = null,
     onVersionSelect: ((BundledAppTarget) -> Unit)? = null,
     title: String? = null,
@@ -732,6 +694,7 @@ private fun SourceVersionListCard(
 
     val sections = remember(versions) { versions.groupBy { it.bundleUid } }
     val hasMultipleBundles = sections.size > 1
+    val loneSourceTitle = title.takeUnless { hasMultipleBundles }
 
     // The version each source stands behind, experimental ones aside: a source does not
     // recommend a version it marks experimental, whatever the toggle promotes above it
@@ -741,11 +704,12 @@ private fun SourceVersionListCard(
         }
     }
     val sourcesByUid = rememberSourcesByUid()
+    val anyString = stringResource(R.string.any_version)
     val selectedLabel = stringResource(R.string.home_selected_version)
     val copyToClipboard = rememberCopyToClipboard(stringResource(R.string.home_version_copied))
 
     // A card of its own for each source, headed by it and edged in its color, as the patch list
-    // blocks out its sources. A lone source needs no heading, the dialog is about it already
+    // blocks out its sources. A lone source is named too, as nothing else in the dialog tells it
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -757,7 +721,7 @@ private fun SourceVersionListCard(
                 val source = sourcesByUid[bundleUid]
                 val sourceColor = source?.let { rememberBundleAccent(it) }
                 // Shared by the edge and the header band
-                val edgeColor = usableAppAccent(sourceColor).takeIf { hasMultipleBundles }
+                val edgeColor = usableAppAccent(sourceColor).takeIf { loneSourceTitle == null }
 
                 VersionPanel(
                     border = if (edgeColor != null) {
@@ -765,30 +729,26 @@ private fun SourceVersionListCard(
                     } else {
                         CardBorder.neutral
                     },
-                    header = when {
-                        hasMultipleBundles -> {
-                            {
-                                // A version picked here picks its source too, so the sources are told
-                                // apart by more than their names
-                                val first = section.first()
-                                CardHeader(
-                                    title = first.bundleName,
-                                    description = listOfNotNull(
-                                        pluralStringResource(R.plurals.patch_count, first.patchCount, first.patchCount.toString()),
-                                        source?.releasedAt?.let(::getRelativeTimeString)
-                                    ).joinToString(" • "),
-                                    accentColor = edgeColor,
-                                    leading = source?.let {
-                                        { BundleIcon(bundle = it, modifier = Modifier.size(24.dp)) }
-                                    }
-                                )
-                            }
+                    header = {
+                        if (loneSourceTitle != null) {
+                            // Neutral edge, so a neutral header band
+                            CardHeader(title = loneSourceTitle, accentColor = null, icon = icon)
+                        } else {
+                            // A version picked here picks its source too, so the sources are told
+                            // apart by more than their names
+                            val first = section.first()
+                            CardHeader(
+                                title = first.bundleName,
+                                description = listOfNotNull(
+                                    pluralStringResource(R.plurals.patch_count, first.patchCount, first.patchCount.toString()),
+                                    source?.releasedAt?.let(::getRelativeTimeString)
+                                ).joinToString(" • "),
+                                accentColor = edgeColor,
+                                leading = source?.let {
+                                    { BundleIcon(bundle = it, modifier = Modifier.size(24.dp)) }
+                                }
+                            )
                         }
-                        // Neutral edge, so a neutral header band
-                        title != null -> {
-                            { CardHeader(title = title, accentColor = null, icon = icon) }
-                        }
-                        else -> null
                     }
                 ) {
                     section.forEachIndexed { index, bundled ->
@@ -842,27 +802,18 @@ private fun SourceVersionListCard(
 }
 
 /**
- * Versions only read rather than picked from, in one [VersionPanel] with an optional [title].
- * A null version stands for any version, which has nothing to copy.
+ * A lone version only read rather than picked, in a [VersionPanel] with an optional [title].
+ * A null [version] stands for any version, which has nothing to copy.
  */
 @Composable
-private fun VersionListCard(
+private fun VersionCard(
+    version: String?,
+    tags: List<VersionTag>,
     modifier: Modifier = Modifier,
+    buildCode: Long? = null,
     title: String? = null,
-    icon: ImageVector? = null,
-    versions: List<String?>,
-    recommendedIndex: Int = 0,
-    showUnpatchedBadge: Boolean = false,
-    experimentalVersions: Set<String> = emptySet(),
-    descriptions: Map<String, String> = emptyMap(),
-    incompatibleSdkVersions: Set<String> = emptySet(),
-    versionCodes: Map<String, Set<Int>> = emptyMap(),
-    savedVersion: String? = null,
-    installedVersion: String? = null
+    icon: ImageVector? = null
 ) {
-    if (versions.isEmpty()) return
-
-    val anyString = stringResource(R.string.any_version)
     val copyToClipboard = rememberCopyToClipboard(stringResource(R.string.home_version_copied))
 
     VersionPanel(
@@ -870,31 +821,19 @@ private fun VersionListCard(
         // Neutral edge, so a neutral header band
         header = title?.let { { CardHeader(title = it, accentColor = null, icon = icon) } }
     ) {
-        versions.forEachIndexed { index, version ->
-            val isIncompatible = version != null && version in incompatibleSdkVersions
-            val tags = versionTagsOf(
-                isIncompatible = isIncompatible,
-                isExperimental = version != null && version in experimentalVersions,
-                isUnpatched = showUnpatchedBadge && versions.size == 1,
-                isRecommended = index == recommendedIndex && !showUnpatchedBadge,
-                isSaved = version != null && version == savedVersion,
-                isInstalled = version != null && version == installedVersion
-            )
-            VersionRow(
-                version = version ?: anyString,
-                tags = tags,
-                buildCode = version?.let { versionCodes[it] }?.firstOrNull()?.toLong(),
-                onCopy = copyToClipboard.takeIf { version != null },
-                description = version?.let { descriptions[it] },
-                enabled = !isIncompatible,
-                emphasized = index == recommendedIndex
-            )
-            if (index < versions.lastIndex) {
-                SettingsDivider()
-            }
-        }
+        VersionRow(
+            version = version ?: stringResource(R.string.any_version),
+            tags = tags,
+            buildCode = buildCode,
+            onCopy = copyToClipboard.takeIf { version != null },
+            emphasized = true
+        )
     }
 }
+
+/** Build code of [version] as the first source naming it declares it. Null when it declares none. */
+private fun List<BundledAppTarget>.buildCodeOf(version: String?): Long? =
+    version?.let { firstOrNull { entry -> entry.target.version == it }?.buildCodes?.firstOrNull()?.toLong() }
 
 /** Shape of a [VersionPanel], which its rows are pressed and focused on too, so either fits its corners. */
 private val VersionPanelShape = RoundedCornerShape(Defaults.CornerLarge)
