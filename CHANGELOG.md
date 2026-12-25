@@ -1,3 +1,14 @@
+## [2.13.0-dev.3](https://github.com/MorpheApp/morphe-manager/compare/v2.13.0-dev.2...v2.13.0-dev.3) (2026-12-25)
+
+### Features
+
+* Show the patch source in the APK dialog when there is only one ([d886bfa](https://github.com/MorpheApp/morphe-manager/commit/d886bfa7fcd48e4a9e0c1be5e6c38ecf481d0e53))
+* Switch between patch sources with tabs in the app patch list ([6a31fdc](https://github.com/MorpheApp/morphe-manager/commit/6a31fdc253b8c377f33447af820a2adfcf31cdaa))
+
+### Bug Fixes
+
+* Skip foreign procfs in root mount repair ([#1709](https://github.com/MorpheApp/morphe-manager/issues/1709)) ([4fc164e](https://github.com/MorpheApp/morphe-manager/commit/4fc164e03a4ed75eca8439ce55dbd58ca8f7ce80))
+
 ## [2.13.0-dev.2](https://github.com/MorpheApp/morphe-manager/compare/v2.13.0-dev.1...v2.13.0-dev.2) (2026-12-25)
 
 ### Features
