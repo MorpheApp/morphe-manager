@@ -103,7 +103,6 @@
     <string name="home_category_name">Ainm na catagóire</string>
     <string name="home_category_name_description">Grúpálann an scáileán baile a chuid aipeanna faoin ainm seo</string>
     <string name="home_category_move_to">Bog go catagóir</string>
-    <string name="home_category_move_selected_title">Bog na haipeanna roghnaithe</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Scrios %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">Brúigh suas le foinse le hathordú</string>
     <string name="sources_sort_last_updated">Nuashonraithe is déanaí</string>
     <string name="sources_sort_enabled_first">Cumasaithe ar dtús</string>
+    <string name="sources_group_categories_hint">Brúigh go fada ar fhoinse chun í a bhogadh go catagóir</string>
+    <string name="sources_category_name_description">Grúpálann leathanach na bhfoinsí a fhoinsí faoin ainm seo</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Bogtar a fhoinsí ar ais go &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Tá an fhoinse seo díchumasaithe. Tá na paistí a bhaineann léi liostaithe mar thagairt agus níl siad curtha i bhfeidhm.</string>
     <string name="sources_management_open_in_browser">Oscail sa bhrabhsálaí</string>
     <string name="sources_management_report_issue">Tuairiscigh fadhb</string>
@@ -384,6 +387,8 @@ Roghnaigh cá as a bhfaighfear an APK"</string>
     <string name="expert_mode_selected_only_on">Paistí roghnaithe amháin á thaispeáint</string>
     <string name="expert_mode_selected_only_off">Ag taispeáint na paistí go léir</string>
     <string name="expert_mode_universal_patches">Paistí uilíocha</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Leaganacha comhoiriúnacha</string>
     <string name="expert_mode_new_patches">Nua</string>
     <string name="expert_mode_options_customized">Saincheaptha</string>
     <string name="expert_mode_patch_required_by_installer">Riachtanach don sprioc suiteála roghnaithe</string>

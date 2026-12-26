@@ -68,6 +68,7 @@
     <string name="home_update_success">წყაროების განახლება დასრულდა</string>
     <string name="home_update_success_subtitle">თქვენი წყაროები განახლებულია</string>
     <string name="home_sources_are_loading">წყაროები იტვირთება, გთხოვთ დაელოდოთ…</string>
+    <string name="home_sources_no_patches">ჩართული წყაროებიდან არცერთს არ აქვს პატჩები</string>
     <string name="home_search_apps">აპლიკაციების ძებნა</string>
     <string name="list_options_title">სორტირება და ფილტრაცია</string>
     <string name="list_options_state_description">დასორტირებული %1$s-ით, გაფილტრებული %2$s-ით</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">კატეგორიის სახელი</string>
     <string name="home_category_name_description">მთავარი ეკრანი აპლიკაციებს ამ სახელის ქვეშ აჯგუფებს</string>
     <string name="home_category_move_to">კატეგორიაში გადატანა</string>
-    <string name="home_category_move_selected_title">მონიშნული აპლიკაციების გადატანა</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">წაშალოთ %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">თანმიმდევრობის შესაცვლელად, დააჭირეთ წყაროს ხანგრძლივად</string>
     <string name="sources_sort_last_updated">ბოლო განახლება</string>
     <string name="sources_sort_enabled_first">ჩართული პირველ რიგში</string>
+    <string name="sources_group_categories_hint">წყაროზე ხანგრძლივად დაჭერით მისი კატეგორიაში გადატანა შეგიძლიათ</string>
+    <string name="sources_category_name_description">წყაროების გვერდი მის წყაროებს ამ სახელით აჯგუფებს</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">მისი წყაროები უკან გადავა &lt;b&gt;%s&lt;/b&gt;-ში</string>
     <string name="sources_patches_source_disabled_hint">ეს წყარო გათიშულია. მისი პატჩები ჩამოთვლილია მხოლოდ საინფორმაციოდ და არ გამოიყენება</string>
     <string name="sources_management_open_in_browser">გახსენით ბრაუზერში</string>
     <string name="sources_management_report_issue">პრობლემის შეტყობინება</string>
@@ -383,6 +387,8 @@
     <string name="expert_mode_selected_only_on">ნაჩვენებია მხოლოდ არჩეული პატჩები</string>
     <string name="expert_mode_selected_only_off">ნაჩვენებია ყველა პატჩი</string>
     <string name="expert_mode_universal_patches">უნივერსალური პატჩები</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">თავსებადი ვერსიები</string>
     <string name="expert_mode_new_patches">ახალი</string>
     <string name="expert_mode_options_customized">მორგებული</string>
     <string name="expert_mode_patch_required_by_installer">აუცილებელია არჩეული ინსტალაციის მიზნისთვის</string>

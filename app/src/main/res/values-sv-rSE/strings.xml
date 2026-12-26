@@ -68,6 +68,7 @@
     <string name="home_update_success">Uppdatering av källor är klar</string>
     <string name="home_update_success_subtitle">Dina källor är uppdaterade</string>
     <string name="home_sources_are_loading">Källor läses in, vänta …</string>
+    <string name="home_sources_no_patches">Inga av de aktiverade källorna har patchar</string>
     <string name="home_search_apps">Sök efter appar</string>
     <string name="list_options_title">Sortera och filtrera</string>
     <string name="list_options_state_description">Sorterad efter %1$s, filtrerad efter %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Kategorinamn</string>
     <string name="home_category_name_description">Hemskärmen grupperar sina appar under detta namn</string>
     <string name="home_category_move_to">Flytta till kategori</string>
-    <string name="home_category_move_selected_title">Flytta markerade appar</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Radera %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Tryck länge på en källa för att ändra ordning</string>
     <string name="sources_sort_last_updated">Senast uppdaterade</string>
     <string name="sources_sort_enabled_first">Aktiverade först</string>
+    <string name="sources_group_categories_hint">Tryck länge på en källa för att flytta den till en kategori</string>
+    <string name="sources_category_name_description">Källsidan grupperar sina källor under detta namn</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Dess källor flyttas tillbaka till &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Den här källan är inaktiverad. Dess tillägg listas som referens och tillämpas inte</string>
     <string name="sources_management_open_in_browser">Öppna i webbläsare</string>
     <string name="sources_management_report_issue">Rapportera ett problem</string>
@@ -383,6 +387,8 @@ Välj var dess APK ska hämtas ifrån"</string>
     <string name="expert_mode_selected_only_on">Visar endast valda tillägg</string>
     <string name="expert_mode_selected_only_off">Visar alla tillägg</string>
     <string name="expert_mode_universal_patches">Universella tillägg</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Kompatibla versioner</string>
     <string name="expert_mode_new_patches">Nytt</string>
     <string name="expert_mode_options_customized">Anpassad</string>
     <string name="expert_mode_patch_required_by_installer">Krävs för det valda installationsmålet</string>

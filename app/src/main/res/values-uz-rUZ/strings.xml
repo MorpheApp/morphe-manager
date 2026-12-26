@@ -68,6 +68,7 @@
     <string name="home_update_success">Manbalar yangilanishi yakunlandi</string>
     <string name="home_update_success_subtitle">Sizning manbalaringiz yangilandi</string>
     <string name="home_sources_are_loading">Manbalar yuklanayapti, iltimos kuting…</string>
+    <string name="home_sources_no_patches">Yoqilgan manbalarning hech birida yamalar yo\'q</string>
     <string name="home_search_apps">Ilovalarni qidirish</string>
     <string name="list_options_title">Saralash va filtrlash</string>
     <string name="list_options_state_description">%1$s bo\'yicha saralangan, %2$s bo\'yicha filtrlangan</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Kategoriya nomi</string>
     <string name="home_category_name_description">Bosh ekran ilovalarni shu nom ostida guruhlaydi</string>
     <string name="home_category_move_to">Kategoriyaga ko\'chirish</string>
-    <string name="home_category_move_selected_title">Tanlangan ilovalarni ko\'chirish</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">%s o\'chirilsinmi?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Manbani tartibini o‘zgartirish uchun uni bosib turing</string>
     <string name="sources_sort_last_updated">Oxirgi yangilangan</string>
     <string name="sources_sort_enabled_first">Avval yoqilganlar</string>
+    <string name="sources_group_categories_hint">Manbani kategoriyaga ko\'chirish uchun uni uzoq bosing</string>
+    <string name="sources_category_name_description">Manbalar sahifasi manbalarni ushbu nom ostida guruhlaydi</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Uning manbalari &lt;b&gt;%s&lt;/b&gt; ga qaytariladi</string>
     <string name="sources_patches_source_disabled_hint">Bu manba o‘chirilgan. Uning yamoqlari ma’lumot uchun ro‘yxatda ko‘rsatilgan va qo‘llanilmaydi</string>
     <string name="sources_management_open_in_browser">Brauzerda ochish</string>
     <string name="sources_management_report_issue">Muammo haqida xabar berish</string>
@@ -383,6 +387,8 @@ Uning APK faylini qayerdan olishni tanlang"</string>
     <string name="expert_mode_selected_only_on">Faqat tanlangan yamoqlar ko‘rsatilmoqda</string>
     <string name="expert_mode_selected_only_off">Barcha yamoqlar ko‘rsatilmoqda</string>
     <string name="expert_mode_universal_patches">Universal patchlar</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Mos versiyalar</string>
     <string name="expert_mode_new_patches">Yangi</string>
     <string name="expert_mode_options_customized">Moslashtirilgan</string>
     <string name="expert_mode_patch_required_by_installer">Tanlangan oʻrnatish maqsadi uchun talab etiladi</string>

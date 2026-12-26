@@ -68,6 +68,7 @@
     <string name="home_update_success">የምንጮች ማዘመን ተጠናቋል</string>
     <string name="home_update_success_subtitle">ምንጮችዎ ወቅታዊ ናቸው</string>
     <string name="home_sources_are_loading">ምንጮች እየተጫኑ ነው፣ እባክዎን ይጠብቁ…</string>
+    <string name="home_sources_no_patches">ከነቃቁ ምንጮች መካከል አንዳቸውም ፓቼዎች የላቸውም</string>
     <string name="home_search_apps">መተግበሪያዎችን ፈልግ</string>
     <string name="list_options_title">ደራጅ እና አጥልት</string>
     <string name="list_options_state_description">በ %1$s ተደራጅቷል፣ በ %2$s ተጥልቷል</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">የምድብ ስም</string>
     <string name="home_category_name_description">የመጀመሪያው ስክሪን መተግበሪያዎቹን በዚህ ስም ስር ያከማቻቸዋል</string>
     <string name="home_category_move_to">ወደ ምድብ አዛውር</string>
-    <string name="home_category_move_selected_title">የተመረጡትን መተግበሪያዎች አዛውር</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">%sን ይሰርዙ?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">የምንጩን ቅደም ተከተል ለመቀየር ምንጩን ተጭነው ይያዙ</string>
     <string name="sources_sort_last_updated">ለመጨረሻ ጊዜ የተዘመነው</string>
     <string name="sources_sort_enabled_first">የነቁዎች መጀመሪያ</string>
+    <string name="sources_group_categories_hint">ምንጭን ወደ ምድብ ለማንቀሳቀስ ለረጅም ጊዜ ተጭነው ይያዙት</string>
+    <string name="sources_category_name_description">የምንጮች ገጽ ምንጮቹን በዚህ ስም ስር ያደራጃል</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">ምንጮቹ ወደ &lt;b&gt;%s&lt;/b&gt; ይመለሳሉ</string>
     <string name="sources_patches_source_disabled_hint">ይህ ምንጭ ተሰናክሏል። ፓቾቹ ለማጣቀሻ ተዘርዝረዋል ነገር ግን አልተተገበሩም</string>
     <string name="sources_management_open_in_browser">በብራውዘር ይክፈቱ</string>
     <string name="sources_management_report_issue">ችግርን ሪፖርት ያድርጉ</string>
@@ -383,6 +387,8 @@
     <string name="expert_mode_selected_only_on">የተመረጡ ፓቾች ብቻ እየታዩ ነው</string>
     <string name="expert_mode_selected_only_off">ሁሉም ፓቾች እየታዩ ነው</string>
     <string name="expert_mode_universal_patches">ዩኒቨርሳል ፓቾች</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">ተኳሃኝ ስሪቶች</string>
     <string name="expert_mode_new_patches">አዲስ</string>
     <string name="expert_mode_options_customized">የተበጀ</string>
     <string name="expert_mode_patch_required_by_installer">ለተመረጠው የጫኚ ኢላማ አስፈላጊ ነው</string>

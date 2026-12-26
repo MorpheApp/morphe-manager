@@ -103,7 +103,6 @@
     <string name="home_category_name">اسم الفئة</string>
     <string name="home_category_name_description">تجمع الشاشة الرئيسية تطبيقاتها تحت هذا الاسم</string>
     <string name="home_category_move_to">نقل إلى فئة</string>
-    <string name="home_category_move_selected_title">نقل التطبيقات المحددة</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">مسح %s؟</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">اضغط مطولًا على مصدر لإعادة الترتيب</string>
     <string name="sources_sort_last_updated">آخر تحديث</string>
     <string name="sources_sort_enabled_first">المفعّلة أولًا</string>
+    <string name="sources_group_categories_hint">الضغط مطولًا على المصدر لنقله إلى فئة</string>
+    <string name="sources_category_name_description">صفحة المصادر تجمع مصادرها تحت هذا الاسم</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">تعود مصادره إلى &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">هذا المصدر معطل. تُدرج تعديلاته كمرجع فقط ولا يتم تطبيقها</string>
     <string name="sources_management_open_in_browser">فتح في المتصفح</string>
     <string name="sources_management_report_issue">الإبلاغ عن مشكلة</string>
@@ -384,6 +387,8 @@
     <string name="expert_mode_selected_only_on">عرض التعديلات المحددة فقط</string>
     <string name="expert_mode_selected_only_off">عرض كل التعديلات</string>
     <string name="expert_mode_universal_patches">التعديلات الشاملة</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">الإصدارات المتوافقة</string>
     <string name="expert_mode_new_patches">جديد</string>
     <string name="expert_mode_options_customized">مخصص</string>
     <string name="expert_mode_patch_required_by_installer">مطلوب لوجهة التثبيت المحددة</string>

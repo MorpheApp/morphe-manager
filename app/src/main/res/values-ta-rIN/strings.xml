@@ -63,6 +63,7 @@
     <!-- Pun on the saying "Out with the old, in with the new" -->
     <!-- Home Screen - Sources Management -->
     <!-- Which sources the sources page lists, each with what it keeps -->
+    <!-- %s is the name of the category the sources fall back to -->
     <string name="sources_management_export_patches">பேட்ச் கோப்பை ஏற்றுமதி செய்க</string>
     <string name="sources_management_export_patches_success">பேட்ச் கோப்பு சேமிக்கப்பட்டது</string>
     <string name="sources_management_export_patches_failed">பேட்ச் கோப்பை ஏற்றுமதி செய்ய முடியவில்லை</string>
@@ -109,6 +110,7 @@
     <!-- The same for the phone build, named as a common noun rather than by its mark -->
     <string name="expert_mode_form_factor_mobile">போன் பில்டுக்காக</string>
     <string name="expert_mode_saved_selection">சேமிக்கப்பட்ட தேர்வு</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="expert_mode_patch_unavailable_for_architecture">%s-க்காக ஒரு APK உருவாக்கப்பட வேண்டும்</string>
     <!-- Home Screen - Home Sub-Dialogs -->
     <string name="home_invalid_signature_broken_message">&lt;b&gt;%s&lt;/b&gt; க்காக நீங்கள் தேர்ந்தெடுத்த APK அதன் கையொப்பச் சரிபார்ப்பில் தோல்வியுற்றது. இது சேதமடைந்திருக்கலாம் அல்லது இன்னும் முழுமையாகப் பதிவிறக்கம் செய்யப்படவில்லை, எனவே மீண்டும் பதிவிறக்கவும் அல்லது மற்றொரு கோப்பைத் தேர்ந்தெடுக்கவும்</string>

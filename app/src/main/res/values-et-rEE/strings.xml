@@ -68,6 +68,7 @@
     <string name="home_update_success">Allikate uuendamine lõpetatud</string>
     <string name="home_update_success_subtitle">Allikad on uuendatud</string>
     <string name="home_sources_are_loading">Allikad laadivad, palun oota…</string>
+    <string name="home_sources_no_patches">Ühelgi lubatud allikal pole paiku</string>
     <string name="home_search_apps">Otsi rakendusi</string>
     <string name="list_options_title">Järjesta ja filtreeri</string>
     <string name="list_options_state_description">Järjestatud %1$s järgi, filtreeritud %2$s järgi</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Kategooria nimi</string>
     <string name="home_category_name_description">Avakuva rühmitab rakendused selle nime alla</string>
     <string name="home_category_move_to">Teisalda kategooriasse</string>
-    <string name="home_category_move_selected_title">Teisalda valitud rakendusi</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Kas kustutada %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Ümberjärjestamiseks hoia allikat all</string>
     <string name="sources_sort_last_updated">Viimati uuendatud</string>
     <string name="sources_sort_enabled_first">Esmalt aktiveeritud</string>
+    <string name="sources_group_categories_hint">Allika pikalt vajutamine kategooriasse teisaldamiseks</string>
+    <string name="sources_category_name_description">Allikate leht koondab oma allikad selle nime alla</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Selle allikad liiguvad tagasi kausta &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">See allikas on keelatud. Selle paigad on loetletud viiteks ega rakendu</string>
     <string name="sources_management_open_in_browser">Ava brauseris</string>
     <string name="sources_management_report_issue">Teata probleemist</string>
@@ -383,6 +387,8 @@ Vali, kust selle APK võtta"</string>
     <string name="expert_mode_selected_only_on">Kuvatatakse ainult valitud paiku</string>
     <string name="expert_mode_selected_only_off">Kuvatatakse kõiki paiku</string>
     <string name="expert_mode_universal_patches">Universaalsed paigad</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Ühilduvad versioonid</string>
     <string name="expert_mode_new_patches">Uus</string>
     <string name="expert_mode_options_customized">Kohandatud</string>
     <string name="expert_mode_patch_required_by_installer">Nõutav valitud installimissihtkoha jaoks</string>

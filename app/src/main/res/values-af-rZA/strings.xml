@@ -68,6 +68,7 @@
     <string name="home_update_success">Opdatering van oorspronge voltooi</string>
     <string name="home_update_success_subtitle">Jou oorspronge is opgedateer</string>
     <string name="home_sources_are_loading">Oorsprong word gelaai, wag asseblief…</string>
+    <string name="home_sources_no_patches">Geen van die geaktiveerde bronne het patches nie</string>
     <string name="home_search_apps">Soek programme</string>
     <string name="list_options_title">Sorteer en filtreer</string>
     <string name="list_options_state_description">Gesorteer volgens %1$s, gefiltreer volgens %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Kategorienaam</string>
     <string name="home_category_name_description">Die tuisskerm groepeer sy toepassings onder hierdie naam</string>
     <string name="home_category_move_to">Verskuif na kategorie</string>
-    <string name="home_category_move_selected_title">Verskuif gekose toepassings</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Vee %s uit?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Druk lank op \'n bron om te herschik</string>
     <string name="sources_sort_last_updated">Laas opgedateer</string>
     <string name="sources_sort_enabled_first">Eerstens geaktiveer</string>
+    <string name="sources_group_categories_hint">Hou \'n bron lank ingedruk om dit na \'n kategorie te skuif</string>
+    <string name="sources_category_name_description">Die bronbladsy groepeer its bronne onder hierdie naam</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Die bronne skuif terug na &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Hierdie bron is gedeaktiveer. Sy pleisters word ter verwysing gelys en word nie toegepas nie</string>
     <string name="sources_management_open_in_browser">Maak oop in blaaier</string>
     <string name="sources_management_report_issue">Rapporteer \'n probleem</string>
@@ -383,6 +387,8 @@ Kies waar om die APK vandaan te kry"</string>
     <string name="expert_mode_selected_only_on">Wys slegs geselekteerde patches</string>
     <string name="expert_mode_selected_only_off">Wys alle patches</string>
     <string name="expert_mode_universal_patches">Universele pleisters</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Verenigbare weergawes</string>
     <string name="expert_mode_new_patches">Nuwe</string>
     <string name="expert_mode_options_customized">Aangepas</string>
     <string name="expert_mode_patch_required_by_installer">Vereis vir die gekose installasie-teiken</string>

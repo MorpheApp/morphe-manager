@@ -68,6 +68,7 @@
     <string name="home_update_success">Opdatering af kilder fuldført</string>
     <string name="home_update_success_subtitle">Dine kilder er opdaterede</string>
     <string name="home_sources_are_loading">Kilder hentes, vent venligst…</string>
+    <string name="home_sources_no_patches">Ingen af de aktiverede kilder har patches</string>
     <string name="home_search_apps">Søg apps</string>
     <string name="list_options_title">Sortér og filtrér</string>
     <string name="list_options_state_description">Sorteret efter %1$s, filtreret efter %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Kategorinavn</string>
     <string name="home_category_name_description">Startskærmen grupperer sine apps under dette navn</string>
     <string name="home_category_move_to">Flyt til kategori</string>
-    <string name="home_category_move_selected_title">Flyt valgte apps</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Slet %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Hold nede på en kilde for at omarrangere</string>
     <string name="sources_sort_last_updated">Sidst opdateret</string>
     <string name="sources_sort_enabled_first">Aktiveret først</string>
+    <string name="sources_group_categories_hint">Langtryk på en kilde for at flytte den til en kategori</string>
+    <string name="sources_category_name_description">Kildesiden grupperer sine kilder under dette navn</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Dens kilder flyttes tilbage til &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Denne kilde er deaktiveret. Dens patches er opført til reference og anvendes ikke.</string>
     <string name="sources_management_open_in_browser">Åbn i browser</string>
     <string name="sources_management_report_issue">Rapportér et problem</string>
@@ -383,6 +387,8 @@ Vælg, hvor dens APK skal hentes fra"</string>
     <string name="expert_mode_selected_only_on">Viser kun udvalgte patches</string>
     <string name="expert_mode_selected_only_off">Viser alle patches</string>
     <string name="expert_mode_universal_patches">Universelle patches</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Kompatible versioner</string>
     <string name="expert_mode_new_patches">Ny</string>
     <string name="expert_mode_options_customized">Tilpasset</string>
     <string name="expert_mode_patch_required_by_installer">Nødvendig for det valgte installationsmål</string>

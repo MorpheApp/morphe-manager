@@ -103,7 +103,6 @@
     <string name="home_category_name">Kategoriename</string>
     <string name="home_category_name_description">Der Startbildschirm gruppiert seine Apps unter diesem Namen</string>
     <string name="home_category_move_to">In Kategorie verschieben</string>
-    <string name="home_category_move_selected_title">Ausgewählte Apps verschieben</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">%s löschen?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">Halte eine Quelle gedrückt, um sie neu anzuordnen</string>
     <string name="sources_sort_last_updated">Zuletzt aktualisiert</string>
     <string name="sources_sort_enabled_first">Aktivierte zuerst</string>
+    <string name="sources_group_categories_hint">Halte eine Quelle lange gedrückt, um sie in eine Kategorie zu verschieben</string>
+    <string name="sources_category_name_description">Die Quellenseite gruppiert ihre Quellen unter diesem Namen</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Ihre Quellen werden zurück zu &lt;b&gt;%s&lt;/b&gt; verschoben</string>
     <string name="sources_patches_source_disabled_hint">Diese Quelle ist deaktiviert. Deren Patches werden als Referenz angeführt und nicht angewendet</string>
     <string name="sources_management_open_in_browser">Im Browser öffnen</string>
     <string name="sources_management_report_issue">Problem melden</string>
@@ -384,6 +387,8 @@ Wähle aus, woher die APK bezogen werden soll"</string>
     <string name="expert_mode_selected_only_on">Nur ausgewählte Patches anzeigen</string>
     <string name="expert_mode_selected_only_off">Alle Patches anzeigen</string>
     <string name="expert_mode_universal_patches">Universelle Patches</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Kompatible Versionen</string>
     <string name="expert_mode_new_patches">Neu</string>
     <string name="expert_mode_options_customized">Angepasst</string>
     <string name="expert_mode_patch_required_by_installer">Für das ausgewählte Installationsziel erforderlich</string>

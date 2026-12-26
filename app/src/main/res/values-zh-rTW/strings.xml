@@ -68,6 +68,7 @@
     <string name="home_update_success">來源更新完成</string>
     <string name="home_update_success_subtitle">來源已是最新狀態</string>
     <string name="home_sources_are_loading">正在載入來源，請稍候…</string>
+    <string name="home_sources_no_patches">已啟用的來源均沒有修補程式</string>
     <string name="home_search_apps">搜尋應用程式</string>
     <string name="list_options_title">排序和篩選</string>
     <string name="list_options_state_description">已依 %1$s 排序，已依 %2$s 篩選</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">類別名稱</string>
     <string name="home_category_name_description">主畫面會將應用程式歸類在此名稱下</string>
     <string name="home_category_move_to">移至類別</string>
-    <string name="home_category_move_selected_title">移動所選應用程式</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">確定要刪除 %s？</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">長按來源以重新排序</string>
     <string name="sources_sort_last_updated">上次更新</string>
     <string name="sources_sort_enabled_first">優先顯示已啟用</string>
+    <string name="sources_group_categories_hint">長按來源即可將其移至分類</string>
+    <string name="sources_category_name_description">來源頁面會將其來源歸類在此名稱之下</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">其來源會移回 &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">此來源已停用。來源中的修補程式僅供參考，不會套用</string>
     <string name="sources_management_open_in_browser">在瀏覽器中開啟</string>
     <string name="sources_management_report_issue">回報問題</string>
@@ -383,6 +387,8 @@
     <string name="expert_mode_selected_only_on">僅顯示已選取的修補程式</string>
     <string name="expert_mode_selected_only_off">顯示所有修補程式</string>
     <string name="expert_mode_universal_patches">通用型修補程式</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">相容版本</string>
     <string name="expert_mode_new_patches">新推出</string>
     <string name="expert_mode_options_customized">自訂</string>
     <string name="expert_mode_patch_required_by_installer">選定安裝目標需要</string>

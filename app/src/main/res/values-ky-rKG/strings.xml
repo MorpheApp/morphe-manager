@@ -68,6 +68,7 @@
     <string name="home_update_success">Булактарды жаңыртуу аяктады</string>
     <string name="home_update_success_subtitle">Сиздин булактарыңыз жаңыртылган</string>
     <string name="home_sources_are_loading">Булактар жүктөлүүдө, күтө туруңуз…</string>
+    <string name="home_sources_no_patches">Жандырылган булактардын бирөөсүндө да патчтар жок</string>
     <string name="home_search_apps">Тиркемелерди издөө</string>
     <string name="list_options_title">Сорттоо жана фильтрлөө</string>
     <string name="list_options_state_description">%1$s боюнча сорттолду, %2$s боюнча чыпкаланды</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Категориянын аталышы</string>
     <string name="home_category_name_description">Башкы экран колдонмолорун ушул ат менен топтойт</string>
     <string name="home_category_move_to">Категорияга көчүрүү</string>
-    <string name="home_category_move_selected_title">Тандалган тиркемелерди көчүрүү</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">%s өчүрүлсүнбү?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Тартибин өзгөртүү үчүн булакты узак басыңыз</string>
     <string name="sources_sort_last_updated">Акыркы жолу жаңыртылган</string>
     <string name="sources_sort_enabled_first">Иштетилгендери биринчи</string>
+    <string name="sources_group_categories_hint">Категорияга жылдыруу үчүн булакты узак басыңыз</string>
+    <string name="sources_category_name_description">Булактар барагы булактарын ушул ат астында топтойт</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Анын булактары &lt;b&gt;%s&lt;/b&gt; категориясына кайтат</string>
     <string name="sources_patches_source_disabled_hint">Бул булак өчүрүлгөн. Анын патчтары маалымат үчүн көрсөтүлгөн жана колдонулбайт</string>
     <string name="sources_management_open_in_browser">Браузерде ачуу</string>
     <string name="sources_management_report_issue">Көйгөйдү билдирүү</string>
@@ -383,6 +387,8 @@
     <string name="expert_mode_selected_only_on">Тандалган патчтар гана көрсөтүлүүдө</string>
     <string name="expert_mode_selected_only_off">Бардык патчтар көрсөтүлүүдө</string>
     <string name="expert_mode_universal_patches">Универсалдуу патчтар</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Шайкеш версиялар</string>
     <string name="expert_mode_new_patches">Жаңы</string>
     <string name="expert_mode_options_customized">Ылайыкташтырылган</string>
     <string name="expert_mode_patch_required_by_installer">Тандалган орнотуу максаты үчүн талап кылынат</string>

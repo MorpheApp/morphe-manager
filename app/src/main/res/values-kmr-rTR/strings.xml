@@ -68,6 +68,7 @@
     <string name="home_update_success">Nûkirina çavkaniyan qediya</string>
     <string name="home_update_success_subtitle">Çavkaniyên we nû ne</string>
     <string name="home_sources_are_loading">Çavkanî tên barkirin, ji kerema xwe li benda bimînin</string>
+    <string name="home_sources_no_patches">Yek ji çavkaniyên çalakkirî patch nîne</string>
     <string name="home_search_apps">Appan bigere</string>
     <string name="list_options_title">Rêzkirin û filtrekirin</string>
     <string name="list_options_state_description">Li gorî %1$s hatine rêzkirin, li gorî %2$s hatine filtrekirin</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Navê kategoriyê</string>
     <string name="home_category_name_description">Ekranê sereke appên xwe bi vê navî kom dike</string>
     <string name="home_category_move_to">Veguhezîne kategoriyê</string>
-    <string name="home_category_move_selected_title">Sepanên hilbijartî veguhezîne</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">%s jêbire?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Ji bo rêzkirinê li ser çavkaniyekê bi dirêjî bitikîne</string>
     <string name="sources_sort_last_updated">Nûvekirina dawî</string>
     <string name="sources_sort_enabled_first">Pêşîn çalak</string>
+    <string name="sources_group_categories_hint">Ji bo veguhestina çavkaniyekê berbi kategoriyekê, li ser wê bi dirêjî bitikîne</string>
+    <string name="sources_category_name_description">Rûpela çavkaniyan çavkaniyên xwe di bin vê navê de kom dike</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Çavkaniyên wê vedigerin &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Ev çavkanî neçalak e. Patchên wê ji bo referansê têne lîstekirin û nayên sepandin.</string>
     <string name="sources_management_open_in_browser">Di geroker de veke</string>
     <string name="sources_management_report_issue">Pirsgirêkek rapor bike</string>
@@ -383,6 +387,8 @@ Hilbijêre ku APK ya wê ji ku derê bê"</string>
     <string name="expert_mode_selected_only_on">Tenê patchên hilbijartî têne nîşandan</string>
     <string name="expert_mode_selected_only_off">Hemû patch têne nîşandan</string>
     <string name="expert_mode_universal_patches">Patchên giştî</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Guhertoyên lihevhatî</string>
     <string name="expert_mode_new_patches">Nû</string>
     <string name="expert_mode_options_customized">xweserkirî</string>
     <string name="expert_mode_patch_required_by_installer">Ji bo hedefa sazkirinê ya hilbijartî pêwist e</string>

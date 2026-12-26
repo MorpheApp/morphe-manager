@@ -68,6 +68,7 @@
     <string name="home_update_success">Աղբյուրների թարմացումն ավարտված է</string>
     <string name="home_update_success_subtitle">Ձեր աղբյուրները թարմացված են</string>
     <string name="home_sources_are_loading">Աղբյուրները բեռնվում են, խնդրում ենք սպասել…</string>
+    <string name="home_sources_no_patches">Միացված աղբյուրներից և ոչ մեկը patch-եր չունի</string>
     <string name="home_search_apps">Փնտրել հավելվածները</string>
     <string name="list_options_title">Տեսակավորում և զտում</string>
     <string name="list_options_state_description">Տեսակավորված է ըստ %1$s-ի, զտված է ըստ %2$s-ի</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Կատեգորիայի անվանումը</string>
     <string name="home_category_name_description">Գլխավոր էջը խմբավորում է իր հավելվածները այս անվան տակ</string>
     <string name="home_category_move_to">Տեղափոխել կատեգորիա</string>
-    <string name="home_category_move_selected_title">Տեղափոխել ընտրված հավելվածները</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Ջնջե՞լ %s-ը։</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Սեղմեք և պահեք աղբյուրի վրա՝ դասավորությունը փոխելու համար</string>
     <string name="sources_sort_last_updated">Վերջին թարմացումը</string>
     <string name="sources_sort_enabled_first">Միացվածները՝ առաջին հերթին</string>
+    <string name="sources_group_categories_hint">Երկար սեղմեք աղբյուրի վրա՝ այն կատեգորիա տեղափոխելու համար</string>
+    <string name="sources_category_name_description">Աղբյուրների էջը իր աղբյուրները խմբավորում է այս անվան տակ</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Դրա աղբյուրները վերադառնում են &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Այս աղբյուրն անջատված է: Դրա թարմացումները նշված են միայն տեղեկատվության համար և չեն կիրառվի</string>
     <string name="sources_management_open_in_browser">Բացել բրաուզերում</string>
     <string name="sources_management_report_issue">Հայտնել խնդրի մասին</string>
@@ -383,6 +387,8 @@
     <string name="expert_mode_selected_only_on">Ցուցադրվում են միայն ընտրված պատչերը</string>
     <string name="expert_mode_selected_only_off">Ցուցադրվում են բոլոր պատչերը</string>
     <string name="expert_mode_universal_patches">Ունիվերսալ փաթեթներ</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Համատեղելի տարբերակներ</string>
     <string name="expert_mode_new_patches">Նոր</string>
     <string name="expert_mode_options_customized">Անհատականացված</string>
     <string name="expert_mode_patch_required_by_installer">Պահանջվում է ընտրված տեղադրման թիրախի համար</string>

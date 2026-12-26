@@ -68,6 +68,7 @@
     <string name="home_update_success">Šaltinių atnaujinimas baigtas</string>
     <string name="home_update_success_subtitle">Jūsų šaltiniai yra atnaujinti</string>
     <string name="home_sources_are_loading">Šaltiniai kraunami, palaukite…</string>
+    <string name="home_sources_no_patches">Nė vienas įjungtas šaltinis neturi pataisų</string>
     <string name="home_search_apps">Ieškoti programų</string>
     <string name="list_options_title">Rūšiuoti ir filtruoti</string>
     <string name="list_options_state_description">Rūšiuojama pagal %1$s, filtruojama pagal %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Kategorijos pavadinimas</string>
     <string name="home_category_name_description">Pagrindiniame ekrane programėlės grupuojamos pagal šį pavadinimą</string>
     <string name="home_category_move_to">Perkelti į kategoriją</string>
-    <string name="home_category_move_selected_title">Perkelti pasirinktas programas</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Ištrinti %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Ilgu paspaudimu perkelkite šaltinį į norimą vietą</string>
     <string name="sources_sort_last_updated">Pagal atnaujinimo datą</string>
     <string name="sources_sort_enabled_first">Įjungti pirmiausia</string>
+    <string name="sources_group_categories_hint">Ilgai paspauskite šaltinį, kad perkeltumėte jį į kategoriją</string>
+    <string name="sources_category_name_description">Šaltinių puslapis sugrupuoja savo šaltinius pagal šį pavadinimą</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Jo šaltiniai grįžta į &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Šis šaltinis išjungtas. Jo pataisos pateikiamos tik kaip nuoroda ir nėra taikomos</string>
     <string name="sources_management_open_in_browser">Atidaryti naršyklėje</string>
     <string name="sources_management_report_issue">Pranešti apie problemą</string>
@@ -383,6 +387,8 @@ Pasirinkite, iš kur paimti jos APK"</string>
     <string name="expert_mode_selected_only_on">Rodomos tik pasirinktos pataisos</string>
     <string name="expert_mode_selected_only_off">Rodomos visos pataisos</string>
     <string name="expert_mode_universal_patches">Univeralus pataisymai</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Suderinamos versijos</string>
     <string name="expert_mode_new_patches">Nauja</string>
     <string name="expert_mode_options_customized">Pritaikyta</string>
     <string name="expert_mode_patch_required_by_installer">Būtina pasirinktam diegimo tikslui</string>

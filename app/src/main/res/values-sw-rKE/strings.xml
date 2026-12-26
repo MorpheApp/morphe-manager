@@ -68,6 +68,7 @@
     <string name="home_update_success">Sasisho la vyanzo limekamilika</string>
     <string name="home_update_success_subtitle">Vyanzo vyako viko vya kisasa</string>
     <string name="home_sources_are_loading">Vyanzo vinapakia, tafadhali subiri…</string>
+    <string name="home_sources_no_patches">Hakuna chanzo kilichowezeshwa kilicho na viraka</string>
     <string name="home_search_apps">Tafuta programu</string>
     <string name="list_options_title">Panga na chujia</string>
     <string name="list_options_state_description">Imepangwa kwa %1$s, imechujwa kwa %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Jina la kategoria</string>
     <string name="home_category_name_description">Kioo cha nyumbani huweka programu zake chini ya jina hili</string>
     <string name="home_category_move_to">Hamisha kwenda kwenye kategoria</string>
-    <string name="home_category_move_selected_title">Hamisha programu zilizochaguliwa</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Futa %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Bonyeza kwa muda mrefu chanzo ili kupanga upya</string>
     <string name="sources_sort_last_updated">Imesasishwa mara ya mwisho</string>
     <string name="sources_sort_enabled_first">Zilizowezeshwa kwanza</string>
+    <string name="sources_group_categories_hint">Bonyeza kwa muda mrefu chanzo ili kukihamishia kwenye kategoria</string>
+    <string name="sources_category_name_description">Ukurasa wa vyanzo huweka vyanzo vyake chini ya jina hili</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Vyanzo vyake vinarudi kwenye &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Chanzo hiki kimezimwa. Viraka vyake vimeorodheshwa kwa rejea na havijatumika</string>
     <string name="sources_management_open_in_browser">Fungua kwenye kivinjari</string>
     <string name="sources_management_report_issue">Ripoti tatizo</string>
@@ -383,6 +387,8 @@ Chagua mahali pa kuchukulia APK yake"</string>
     <string name="expert_mode_selected_only_on">Inaonyesha patch zilizochaguliwa tu</string>
     <string name="expert_mode_selected_only_off">Inaonyesha patch zote</string>
     <string name="expert_mode_universal_patches">Patch za ulimwengu</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Matoleo yanayooana</string>
     <string name="expert_mode_new_patches">Mpya</string>
     <string name="expert_mode_options_customized">Iliyoboreshwa</string>
     <string name="expert_mode_patch_required_by_installer">Inahitajika kwa lengo la usakinishaji lililochaguliwa</string>

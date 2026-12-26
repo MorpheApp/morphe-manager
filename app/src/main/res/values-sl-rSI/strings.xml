@@ -68,6 +68,7 @@
     <string name="home_update_success">Posodabljanje virov končano</string>
     <string name="home_update_success_subtitle">Viri so posodobljeni</string>
     <string name="home_sources_are_loading">Viri se nalagajo, počakajte…</string>
+    <string name="home_sources_no_patches">Noben od omogočenih virov nima popravkov</string>
     <string name="home_search_apps">Poišči aplikacije</string>
     <string name="list_options_title">Razvrsti in filtriraj</string>
     <string name="list_options_state_description">Razvrščeno po %1$s, filtrirano po %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Ime kategorije</string>
     <string name="home_category_name_description">Domači zaslon združi svoje aplikacije pod tem imenom</string>
     <string name="home_category_move_to">Premakni v kategorijo</string>
-    <string name="home_category_move_selected_title">Premakni izbrane aplikacije</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Izbriši %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Dolgo pritisnite vir, da ga ponovno uredite</string>
     <string name="sources_sort_last_updated">Nazadnje posodobljeno</string>
     <string name="sources_sort_enabled_first">Omogočeni najprej</string>
+    <string name="sources_group_categories_hint">Za premik vira v kategorijo ga dolgo pritisnite</string>
+    <string name="sources_category_name_description">Stran virov združuje vire pod tem imenom</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Njeni viri se premaknejo nazaj v &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Ta vir je onemogočen. Njegovi popravki so navedeni samo za referenco in se ne uporabijo</string>
     <string name="sources_management_open_in_browser">Odpri v brskalniku</string>
     <string name="sources_management_report_issue">Prijavi težavo</string>
@@ -383,6 +387,8 @@ Izberite,  iz kje izbrati APK"</string>
     <string name="expert_mode_selected_only_on">Prikaz samo izbranih popravkov</string>
     <string name="expert_mode_selected_only_off">Prikaz vseh popravkov</string>
     <string name="expert_mode_universal_patches">Univerzalni popravki</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Združljive različice</string>
     <string name="expert_mode_new_patches">Novo</string>
     <string name="expert_mode_options_customized">Prilagojeno</string>
     <string name="expert_mode_patch_required_by_installer">Obvezno za izbrano ciljno namestitev</string>

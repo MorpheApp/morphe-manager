@@ -68,6 +68,7 @@
     <string name="home_update_success">Дереккөздерді жаңарту аяқталды</string>
     <string name="home_update_success_subtitle">Дереккөздеріңіз жаңартылды</string>
     <string name="home_sources_are_loading">Дереккөздер жүктелуде, күтіңіз…</string>
+    <string name="home_sources_no_patches">Қосылған дереккөздердің ешқайсысында патчтар жоқ</string>
     <string name="home_search_apps">Қосымшаларды іздеу</string>
     <string name="list_options_title">Сұрыптау және сүзгілеу</string>
     <string name="list_options_state_description">%1$s бойынша сұрыпталды, %2$s бойынша сүзілді</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Категория атауы</string>
     <string name="home_category_name_description">Басты экран қолданбаларды осы атаумен топтайды</string>
     <string name="home_category_move_to">Категорияға ауыстыру</string>
-    <string name="home_category_move_selected_title">Таңдалған қолданбаларды ауыстыру</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">%s категориясын жою?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Реттеу үшін дереккөзге ұзақ басыңыз</string>
     <string name="sources_sort_last_updated">Соңғы жаңарту уақыты</string>
     <string name="sources_sort_enabled_first">Қосылғандар бірінші</string>
+    <string name="sources_group_categories_hint">Санатқа жылжыту үшін дереккөзді ұзақ басыңыз</string>
+    <string name="sources_category_name_description">Дереккөздер беті өз дереккөздерін осы атау астында топтайды</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Оның дереккөздері &lt;b&gt;%s&lt;/b&gt; санатына қайтарылады</string>
     <string name="sources_patches_source_disabled_hint">Бұл дереккөз өшірілген. Оның патчтары анықтама үшін көрсетілген және қолданылмайды</string>
     <string name="sources_management_open_in_browser">Браузерде ашу</string>
     <string name="sources_management_report_issue">Мәселені хабарлау</string>
@@ -383,6 +387,8 @@
     <string name="expert_mode_selected_only_on">Тек таңдалған патчтар көрсетілуде</string>
     <string name="expert_mode_selected_only_off">Барлық патчтар көрсетілуде</string>
     <string name="expert_mode_universal_patches">Универсал патчтар</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Үйлесімді нұсқалар</string>
     <string name="expert_mode_new_patches">Жаңа</string>
     <string name="expert_mode_options_customized">Жеке бапталды</string>
     <string name="expert_mode_patch_required_by_installer">Таңдалған орнату нысаны үшін қажетті</string>

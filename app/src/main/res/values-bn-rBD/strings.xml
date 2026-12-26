@@ -68,6 +68,7 @@
     <string name="home_update_success">সোর্স আপডেট সম্পূর্ণ হয়েছে</string>
     <string name="home_update_success_subtitle">আপনার সোর্সগুলি আপ-টু-ডেট আছে</string>
     <string name="home_sources_are_loading">সোর্স লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন…</string>
+    <string name="home_sources_no_patches">সক্রিয় কোনো উৎসে প্যাচ নেই</string>
     <string name="home_search_apps">অ্যাপস অনুসন্ধান করুন</string>
     <string name="list_options_title">সাজান ও ফিল্টার করুন</string>
     <string name="list_options_state_description">%1$s দ্বারা সাজানো, %2$s দ্বারা ফিল্টার করা</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">বিভাগের নাম</string>
     <string name="home_category_name_description">হোম স্ক্রিন এই নামের অধীনে তার অ্যাপগুলিকে গ্রুপ করে</string>
     <string name="home_category_move_to">বিভাগে সরান</string>
-    <string name="home_category_move_selected_title">নির্বাচিত অ্যাপগুলি সরান</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">%s মুছে ফেলবেন?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">পুনরায় সাজানোর জন্য একটি উৎসের উপর দীর্ঘক্ষণ চাপুন</string>
     <string name="sources_sort_last_updated">সর্বশেষ আপডেট করা হয়েছে</string>
     <string name="sources_sort_enabled_first">প্রথমে সক্ষম</string>
+    <string name="sources_group_categories_hint">কোনো উৎসকে ক্যাটেগরিতে সরাতে সেটিতে দীর্ঘ-চাপ দিন</string>
+    <string name="sources_category_name_description">উৎস পৃষ্ঠা এই নামের অধীনে তার উৎসগুলোকে গোষ্ঠীভুক্ত করে</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">এর উৎসগুলো &lt;b&gt;%s&lt;/b&gt;-এ ফিরিয়ে আনা হবে</string>
     <string name="sources_patches_source_disabled_hint">এই উৎসটি অক্ষম। এর প্যাচগুলি রেফারেন্সের জন্য তালিকাভুক্ত এবং প্রয়োগ করা হয় না।</string>
     <string name="sources_management_open_in_browser">ব্রাউজারে ওপেন করুন</string>
     <string name="sources_management_report_issue">একটি সমস্যা রিপোর্ট করুন</string>
@@ -383,6 +387,8 @@
     <string name="expert_mode_selected_only_on">শুধুমাত্র নির্বাচিত প্যাচ দেখানো হচ্ছে</string>
     <string name="expert_mode_selected_only_off">সব প্যাচ দেখানো হচ্ছে</string>
     <string name="expert_mode_universal_patches">সার্বজনীন প্যাচ</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">সামঞ্জস্যপূর্ণ সংস্করণ</string>
     <string name="expert_mode_new_patches">নতুন</string>
     <string name="expert_mode_options_customized">কাস্টমাইজড</string>
     <string name="expert_mode_patch_required_by_installer">নির্বাচিত ইনস্টল টার্গেটের জন্য এটি প্রয়োজনীয়</string>

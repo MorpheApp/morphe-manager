@@ -103,7 +103,6 @@
     <string name="home_category_name">Nazwa kategorii</string>
     <string name="home_category_name_description">Ekran główny grupuje swoje aplikacje pod tą nazwą</string>
     <string name="home_category_move_to">Przenieś do kategorii</string>
-    <string name="home_category_move_selected_title">Przenieś wybrane aplikacje</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Usunąć kategorię %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">Przytrzymaj źródło, aby zmienić kolejność</string>
     <string name="sources_sort_last_updated">Ostatnia aktualizacja</string>
     <string name="sources_sort_enabled_first">Najpierw włączone</string>
+    <string name="sources_group_categories_hint">Przytrzymaj źródło, aby przenieść je do kategorii</string>
+    <string name="sources_category_name_description">Strona źródeł grupuje swoje źródła pod tą nazwą</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Jej źródła wrócą do &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">To źródło jest wyłączone. Jego modyfikacje są wyświetlane w celach informacyjnych i nie są stosowane</string>
     <string name="sources_management_open_in_browser">Otwórz w przeglądarce</string>
     <string name="sources_management_report_issue">Zgłoś problem</string>
@@ -385,6 +388,8 @@
     <string name="expert_mode_selected_only_on">Wyświetlanie tylko wybranych modyfikacji</string>
     <string name="expert_mode_selected_only_off">Wyświetlanie wszystkich modyfikacji</string>
     <string name="expert_mode_universal_patches">Uniwersalne modyfikacje</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Obsługiwane wersje</string>
     <string name="expert_mode_new_patches">Nowe</string>
     <string name="expert_mode_options_customized">Dostosowane</string>
     <string name="expert_mode_patch_required_by_installer">Wymagane dla wybranego celu instalacji</string>
@@ -851,7 +856,7 @@ Odinstalowanie bezpowrotnie usunie wszystkie dane aplikacji"</string>
     <!-- Settings -->
     <string name="appearance">Wygląd</string>
     <string name="system">System</string>
-    <string name="automatic">Automatyczne</string>
+    <string name="automatic">Automatycznie</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animacja tła</string>
     <string name="settings_appearance_background_description">Animacja odtwarzana w tle ekranów aplikacji</string>

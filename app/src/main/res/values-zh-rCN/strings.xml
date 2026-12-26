@@ -103,7 +103,6 @@
     <string name="home_category_name">分类名称</string>
     <string name="home_category_name_description">主屏幕将应用分组在此名称下</string>
     <string name="home_category_move_to">移动到分类</string>
-    <string name="home_category_move_selected_title">移动选定的应用</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">删除 %s？</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">长按源以重新排序</string>
     <string name="sources_sort_last_updated">上次更新</string>
     <string name="sources_sort_enabled_first">已启用优先</string>
+    <string name="sources_group_categories_hint">长按来源可将其移至分类</string>
+    <string name="sources_category_name_description">来源页面会将其来源归入此名称下</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">其来源将移回 &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">此源已禁用。其补丁仅列出供参考，不会被应用。</string>
     <string name="sources_management_open_in_browser">在浏览器中打开</string>
     <string name="sources_management_report_issue">报告问题</string>
@@ -384,6 +387,8 @@
     <string name="expert_mode_selected_only_on">仅显示选中的补丁</string>
     <string name="expert_mode_selected_only_off">正在显示所有补丁</string>
     <string name="expert_mode_universal_patches">通用补丁</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">兼容版本</string>
     <string name="expert_mode_new_patches">新</string>
     <string name="expert_mode_options_customized">自定义</string>
     <string name="expert_mode_patch_required_by_installer">所选安装目标需要</string>

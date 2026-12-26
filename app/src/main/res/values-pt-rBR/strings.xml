@@ -3,18 +3,18 @@
     <!-- Home Screen -->
     <string name="home_other_apps">Outros aplicativos</string>
     <string name="home_other_apps_action">Selecionar outros aplicativos</string>
-    <string name="home_not_patched_yet">Sem patch ainda</string>
-    <string name="home_unpatched_version_installed">Versão não modificada instalada</string>
+    <string name="home_not_patched_yet">Nenhum patch aplicado</string>
+    <string name="home_unpatched_version_installed">Versão não patcheada instalada</string>
     <string name="home_app_status_newer_version">Atualizar para %s</string>
-    <string name="home_app_status_newer_patches">Novas modificações</string>
+    <string name="home_app_status_newer_patches">Novos patches</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
     <string name="form_factor_mobile">Telefone</string>
     <string name="form_factor_automotive">Automotivo</string>
     <string name="home_no_patches_available">Nenhuma modificação disponível</string>
-    <string name="home_no_patches_for_build">Não há modificações para a build %s deste aplicativo</string>
-    <string name="home_no_patches_for_phone_build">Não há modificações para a build de telefone deste aplicativo</string>
+    <string name="home_no_patches_for_build">Não há patches para a build %s deste aplicativo</string>
+    <string name="home_no_patches_for_phone_build">Não há patches para a build de telefone deste aplicativo</string>
     <string name="home_app_hide_title">Ocultar este aplicativo?</string>
     <string name="home_more_apps_title">Mais aplicativos</string>
     <string name="home_more_apps_hide_title">Quer ocultar este cartão?</string>
@@ -103,7 +103,6 @@
     <string name="home_category_name">Nome da categoria</string>
     <string name="home_category_name_description">A tela inicial agrupa seus aplicativos sob este nome</string>
     <string name="home_category_move_to">Mover para categoria</string>
-    <string name="home_category_move_selected_title">Mover aplicativos selecionados</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Excluir %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">Pressione e segure uma fonte para reordenar</string>
     <string name="sources_sort_last_updated">Última atualização</string>
     <string name="sources_sort_enabled_first">Habilitados primeiro</string>
+    <string name="sources_group_categories_hint">Pressione e segure uma fonte para movê-la para uma categoria</string>
+    <string name="sources_category_name_description">A página de fontes agrupa suas fontes sob este nome</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Suas fontes voltam para &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Esta fonte está desativada. Suas modificações são listadas para referência e não são aplicadas</string>
     <string name="sources_management_open_in_browser">Abrir no navegador</string>
     <string name="sources_management_report_issue">Relatar um problema</string>
@@ -384,6 +387,8 @@ Escolha de onde obter o APK"</string>
     <string name="expert_mode_selected_only_on">Exibindo apenas modificações selecionadas</string>
     <string name="expert_mode_selected_only_off">Exibindo todas as modificações</string>
     <string name="expert_mode_universal_patches">Modificações universais</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Versões compatíveis</string>
     <string name="expert_mode_new_patches">Novo</string>
     <string name="expert_mode_options_customized">Personalizado</string>
     <string name="expert_mode_patch_required_by_installer">Obrigatório para o destino de instalação selecionado</string>
