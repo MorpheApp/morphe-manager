@@ -329,9 +329,9 @@ class AppDataResolver(
         return try {
             val originalApk = records.original(packageName) ?: return null
             val file = File(originalApk.filePath).takeIf { it.exists() } ?: return null
-            val packageInfo = pm.getPackageInfo(file) ?: return null
+            val packageInfo = pm.getPackageInfoResolvingSplits(file) ?: return null
 
-            readApkArchive(packageName, packageInfo, originalApk.version, AppDataSource.ORIGINAL_APK)
+            readApkArchive(packageName, packageInfo, packageInfo.versionName, AppDataSource.ORIGINAL_APK)
         } catch (_: Exception) {
             null
         }

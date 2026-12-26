@@ -31,15 +31,18 @@ import app.morphe.manager.domain.apk.ApkIdentity
 import app.morphe.manager.domain.apk.ApkSignatureCache
 import app.morphe.patcher.apk.ApkManifest
 import app.morphe.patcher.apk.ApkUtils
+import app.morphe.patcher.apk.SplitArchive
 import app.morphe.patcher.patch.FormFactor
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
 import java.security.MessageDigest
+import java.util.zip.ZipFile
 
 @SuppressLint("QueryPermissionsNeeded")
 class PM(
@@ -175,6 +178,32 @@ class PM(
         }
 
         return pkgInfo
+    }
+
+    /**
+     * [getPackageInfo] of [file], resolving split archives (.apkm) to their base module.
+     * The platform cannot parse split archives, so the base module is extracted and read instead.
+     * Returns null when the archive cannot be read as an app.
+     */
+    fun getPackageInfoResolvingSplits(
+        file: File,
+        flags: Int = PackageManager.GET_META_DATA
+    ): PackageInfo? {
+        val direct = getPackageInfo(file, flags)
+        if (direct != null) return direct
+        if (!SplitArchive.isSplitArchive(file)) return null
+        val temp = File.createTempFile("split-base-", ".apk", file.parentFile)
+        return try {
+            ZipFile(file).use { zip ->
+                val entry = SplitArchive.baseModule(zip) ?: return null
+                zip.getInputStream(entry).use { input ->
+                    FileOutputStream(temp).use { output -> input.copyTo(output) }
+                }
+            }
+            getPackageInfo(temp, flags)
+        } finally {
+            temp.delete()
+        }
     }
 
     /**

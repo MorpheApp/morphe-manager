@@ -192,16 +192,14 @@ class LocalApkSources(
         if (file == null) {
             null
         } else {
-            // Resolved rather than taken from the record, because the file is the truth
-            val resolved = appDataResolver.resolveAppData(
-                packageName = packageName,
-                preferredSource = AppDataSource.ORIGINAL_APK
-            )
+            // Read the file itself rather than the installed app, because the platform cannot
+            // parse split archives (.apkm) and would fall through to the installed app's version.
+            val packageInfo = pm.getPackageInfoResolvingSplits(file)
             SavedApkInfo(
                 fileName = file.name,
                 filePath = file.absolutePath,
-                version = resolved.version ?: originalApk.version,
-                versionCode = resolved.packageInfo?.let { pm.getVersionCode(it) }
+                version = packageInfo?.versionName ?: originalApk.version,
+                versionCode = packageInfo?.let { pm.getVersionCode(it) }
             )
         }
     } catch (e: Exception) {

@@ -136,7 +136,7 @@ class OriginalApkRepository(
         forMount: Boolean
     ): File? {
         val version = withContext(Dispatchers.IO) {
-            pm.getPackageInfo(sourceFile)?.versionName?.takeUnless { it.isBlank() }
+            pm.getPackageInfoResolvingSplits(sourceFile)?.versionName?.takeUnless { it.isBlank() }
         } ?: fallbackVersion
         if (hasOriginal(packageName, version, sourceFile)) return null
         return saveOriginalApk(packageName, version, sourceFile, moveSource, forMount)
