@@ -15,6 +15,7 @@ import app.morphe.manager.patcher.util.NativeLibs
 import app.morphe.manager.util.FilenameUtils
 import app.morphe.manager.util.PM
 import app.morphe.manager.util.UNSPECIFIED_VERSION
+import app.morphe.patcher.apk.ApkManifest
 import app.morphe.patcher.apk.SplitArchive
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -137,6 +138,11 @@ class OriginalApkRepository(
     ): File? {
         val version = withContext(Dispatchers.IO) {
             pm.getPackageInfo(sourceFile)?.versionName?.takeUnless { it.isBlank() }
+                ?: if (SplitArchive.isSplitArchive(sourceFile)) {
+                    // The platform cannot parse a split archive, so read its true version from the
+                    // archive's own manifest rather than falling back to the run version.
+                    runCatching { ApkManifest.of(sourceFile).versionName }.getOrNull()
+                } else null
         } ?: fallbackVersion
         if (hasOriginal(packageName, version, sourceFile)) return null
         return saveOriginalApk(packageName, version, sourceFile, moveSource, forMount)
