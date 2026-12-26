@@ -18,6 +18,8 @@ import app.morphe.manager.data.room.apps.original.OriginalApk
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
+import app.morphe.patcher.apk.ApkManifest
+import app.morphe.patcher.apk.SplitArchive
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -329,9 +331,15 @@ class AppDataResolver(
         return try {
             val originalApk = records.original(packageName) ?: return null
             val file = File(originalApk.filePath).takeIf { it.exists() } ?: return null
-            val packageInfo = pm.getPackageInfo(file) ?: return null
+            val packageInfo = pm.getPackageInfo(file)
+            // The platform cannot parse a split archive, so read its true version from the archive's
+            // own manifest rather than falling through to the installed app.
+            val version = packageInfo?.versionName?.takeUnless { it.isBlank() }
+                ?: if (SplitArchive.isSplitArchive(file)) {
+                    ApkManifest.of(file).versionName
+                } else originalApk.version
 
-            readApkArchive(packageName, packageInfo, originalApk.version, AppDataSource.ORIGINAL_APK)
+            readApkArchive(packageName, packageInfo, version, AppDataSource.ORIGINAL_APK)
         } catch (_: Exception) {
             null
         }
@@ -352,11 +360,11 @@ class AppDataResolver(
     /** Describes an APK on disk, already parsed into [packageInfo], as an app data source. */
     private fun readApkArchive(
         packageName: String,
-        packageInfo: PackageInfo,
+        packageInfo: PackageInfo?,
         version: String?,
         source: AppDataSource
     ): ResolvedAppData {
-        val appInfo = packageInfo.applicationInfo
+        val appInfo = packageInfo?.applicationInfo
 
         return ResolvedAppData(
             packageName = packageName,
