@@ -16,6 +16,8 @@ import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.util.*
+import app.morphe.patcher.apk.ApkManifest
+import app.morphe.patcher.apk.SplitArchive
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -197,10 +199,17 @@ class LocalApkSources(
                 packageName = packageName,
                 preferredSource = AppDataSource.ORIGINAL_APK
             )
+            val version = if (SplitArchive.isSplitArchive(file)) {
+                // The platform cannot parse a split archive, so read its true version from the
+                // archive's own manifest rather than taking the resolver's installed-app fallback.
+                runCatching { ApkManifest.of(file).versionName }.getOrNull() ?: originalApk.version
+            } else {
+                resolved.version ?: originalApk.version
+            }
             SavedApkInfo(
                 fileName = file.name,
                 filePath = file.absolutePath,
-                version = resolved.version ?: originalApk.version,
+                version = version,
                 versionCode = resolved.packageInfo?.let { pm.getVersionCode(it) }
             )
         }
