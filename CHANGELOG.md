@@ -1,3 +1,44 @@
+## [2.13.0](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0...v2.13.0) (2026-12-27)
+
+### Features
+
+* Add a refresh button on Android TV ([6d138a4](https://github.com/MorpheApp/morphe-manager/commit/6d138a4d5d753e6d9913f0715d6f204bdacf2926))
+* Close the settings backup dialogs once a transfer is done ([1e13435](https://github.com/MorpheApp/morphe-manager/commit/1e13435a51a7048d8ce4eaaeca382a112b586bef))
+* Group patch sources into categories ([496e1e0](https://github.com/MorpheApp/morphe-manager/commit/496e1e0c1815954edeae0ccf73ca37f86112a113))
+* Lead with the saved APK when it is the picked version ([6ec6cfc](https://github.com/MorpheApp/morphe-manager/commit/6ec6cfc9d78a80e5d60b5955c35816603f0eb143))
+* Pick the language content is translated into ([92139f2](https://github.com/MorpheApp/morphe-manager/commit/92139f210a79dfb2867c2a2c109728df06c8ff92))
+* Show the patch source in the APK dialog when there is only one ([d886bfa](https://github.com/MorpheApp/morphe-manager/commit/d886bfa7fcd48e4a9e0c1be5e6c38ecf481d0e53))
+* Switch between patch sources with tabs in the app patch list ([6a31fdc](https://github.com/MorpheApp/morphe-manager/commit/6a31fdc253b8c377f33447af820a2adfcf31cdaa))
+
+### Performance Improvements
+
+* Follow installer and Shizuku changes instead of polling them ([961200b](https://github.com/MorpheApp/morphe-manager/commit/961200beb90b0de654ffc6ee9abeee5922b23c8c))
+
+### Bug Fixes
+
+* Apply the chosen card color to sources with a colorless icon ([046c6da](https://github.com/MorpheApp/morphe-manager/commit/046c6da536c3079faa12a26c160595b31e34bad2))
+* Download source updates once when another check is waiting ([674a514](https://github.com/MorpheApp/morphe-manager/commit/674a514984ff093399fb46ea99dd6227afb9784e))
+* Give sources and apps without a color the theme accent too ([755fc9c](https://github.com/MorpheApp/morphe-manager/commit/755fc9c446c335d9489db8abc1e5ca32413464c0))
+* Keep a refreshed picture from being replaced by the older one ([38d36fc](https://github.com/MorpheApp/morphe-manager/commit/38d36fc750349053000701bee28ebf2e3d4f1db6))
+* Keep a source update asked for as another one ends ([674d08e](https://github.com/MorpheApp/morphe-manager/commit/674d08e46b52394014bbc6f5c74654de5902daec))
+* Keep home groups open while the list is searched ([a9fb26b](https://github.com/MorpheApp/morphe-manager/commit/a9fb26b3d85df04bd005d1695ed96746b85ffac8))
+* Keep patches picked from a source with experimental support ([49895bc](https://github.com/MorpheApp/morphe-manager/commit/49895bcbb4b2abc183ffbe45503f12aea7463203))
+* Keep simple mode away from the saved patch selection ([13cd2f3](https://github.com/MorpheApp/morphe-manager/commit/13cd2f3cb7a139158c0b7ea0bd37e520ee6c4561))
+* Keep split archives under the version they hold ([#1702](https://github.com/MorpheApp/morphe-manager/issues/1702)) ([8457d53](https://github.com/MorpheApp/morphe-manager/commit/8457d5343e085c591fd68ae57b80edec26c46ce0))
+* Keep the screen on while apps are installing ([da35d54](https://github.com/MorpheApp/morphe-manager/commit/da35d54a6e0d6e40262c89f226f15eaf2a8a330c))
+* List every installer activity an app offers ([51ae9a8](https://github.com/MorpheApp/morphe-manager/commit/51ae9a851e0c03980607e8e4d0b1e48a79816f61))
+* Name exported APKs by the order of the sources ([beccf82](https://github.com/MorpheApp/morphe-manager/commit/beccf82d3b0cd27d983c9e008313ee89330c1852))
+* Offer to open Shizuku when it is not running or lacks access ([f093b0a](https://github.com/MorpheApp/morphe-manager/commit/f093b0a189c8e47ab762aadc863e870f4640eafb))
+* Replace files in one step so a crash cannot damage them ([b80c297](https://github.com/MorpheApp/morphe-manager/commit/b80c297127739ea6365dce3cc42bb3db53331dc3))
+* Return from a dismissed third-party installer right away ([2c30f38](https://github.com/MorpheApp/morphe-manager/commit/2c30f3817436685fe525f48e7b925a83c9feba9a))
+* Skip foreign procfs in root mount repair ([#1709](https://github.com/MorpheApp/morphe-manager/issues/1709)) ([4fc164e](https://github.com/MorpheApp/morphe-manager/commit/4fc164e03a4ed75eca8439ce55dbd58ca8f7ce80))
+* Skip the APK dialog only for a saved build the patches accept ([66ff319](https://github.com/MorpheApp/morphe-manager/commit/66ff3199c9c205a8ac1b464aa043ecd60fd5ee4a))
+* Start a patch queue only once the stopped one is over ([74e2a0e](https://github.com/MorpheApp/morphe-manager/commit/74e2a0ebc874610a46e78aabdacff2ad83f11ba6))
+* Stop the download of a source before its files are removed ([60408a2](https://github.com/MorpheApp/morphe-manager/commit/60408a28eb7b5008443122497160952fe952fc02))
+* Switch the patches along with the channel a backup restores ([e4aed06](https://github.com/MorpheApp/morphe-manager/commit/e4aed067da0743526b68e5f28fcf05b6077b12de))
+* Tell when an installed app could not be recorded ([24a60f1](https://github.com/MorpheApp/morphe-manager/commit/24a60f1be48b2547331a56e40624e17cf0d077b3))
+* Use the system installer when the selected one is gone ([e002bd5](https://github.com/MorpheApp/morphe-manager/commit/e002bd5004ecc8c51f9ba82454c52429ddbddf30))
+
 ## [2.13.0-dev.4](https://github.com/MorpheApp/morphe-manager/compare/v2.13.0-dev.3...v2.13.0-dev.4) (2026-12-27)
 
 ### Bug Fixes
