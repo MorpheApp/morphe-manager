@@ -65,11 +65,7 @@ class ApkInstaller(
                     }
                 }
 
-                is InstallPlan.External -> if (installerManager.installExternal(plan)) {
-                    InstallResult.Success
-                } else {
-                    InstallResult.Unconfirmed(plan.installerLabel)
-                }
+                is InstallPlan.External -> installerManager.installExternal(plan)
             }
         } catch (e: InstallCancelledException) {
             if (!isInstalled(apk, packageName)) throw e

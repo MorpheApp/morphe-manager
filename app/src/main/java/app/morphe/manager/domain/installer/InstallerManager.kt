@@ -294,16 +294,16 @@ class InstallerManager(
     }
 
     /**
-     * Hands [plan] to its installer app and waits for the package to show up installed. Other apps
-     * report nothing back, so the wait ends with the timeout of [awaitHandedOffInstall].
+     * Hands [plan] to its installer app and waits for how the install ends.
      *
-     * @return whether the package was installed before the timeout.
+     * @throws InstallCancelledException if the user dismissed the installer.
      */
-    suspend fun installExternal(plan: InstallPlan.External): Boolean {
+    suspend fun installExternal(plan: InstallPlan.External): InstallResult {
         val startedAt = System.currentTimeMillis()
         try {
-            app.startActivity(plan.intent)
-            return awaitHandedOffInstall { installedSince(plan.expectedPackage, startedAt) }
+            return sessionInstaller.installWithApp(plan.intent, plan.expectedPackage, plan.installerLabel) {
+                installedSince(plan.expectedPackage, startedAt)
+            }
         } finally {
             // Held until here, as the other app reads the APK for as long as it installs
             runCatching { app.revokeUriPermission(plan.uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
@@ -343,11 +343,11 @@ class InstallerManager(
                     addFlags(
                         Intent.FLAG_GRANT_READ_URI_PERMISSION or
                                 Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION or
-                                Intent.FLAG_GRANT_PREFIX_URI_PERMISSION or
-                                Intent.FLAG_ACTIVITY_NEW_TASK
+                                Intent.FLAG_GRANT_PREFIX_URI_PERMISSION
                     )
                     clipData = ClipData.newRawUri("APK", uri)
                     putExtra(Intent.EXTRA_NOT_UNKNOWN_SOURCE, true)
+                    putExtra(Intent.EXTRA_RETURN_RESULT, true)
                     putExtra(Intent.EXTRA_INSTALLER_PACKAGE_NAME, app.packageName)
                     component = token.componentName
                 }

@@ -68,9 +68,9 @@ class SessionInstaller(private val app: Application) {
 
     private val shizuku = ShizukuEnvironment(app)
     private val shizukuInstaller = ShizukuInstaller(app)
-    // Tells apart concurrent uninstalls and intent installs, each by its own action or map
+    // Tells apart concurrent uninstalls and install screens, each by its own action or map
     private val requestIds = AtomicInteger()
-    private val intentInstalls = ConcurrentHashMap<Int, CancellableContinuation<InstallResult>>()
+    private val installScreens = ConcurrentHashMap<Int, CancellableContinuation<InstallScreenAnswer>>()
 
     /** Set once the platform has refused a silent session, so the next install stops asking. */
     @Volatile
@@ -344,22 +344,67 @@ class SessionInstaller(private val app: Application) {
             putExtra(Intent.EXTRA_INSTALLER_PACKAGE_NAME, installerPackageName)
         }
 
+        val answer = showInstallScreen(install)
+        return (answer as? InstallScreenAnswer.Reported)?.result ?: throw InstallCancelledException()
+    }
+
+    /**
+     * Installs through [install], the install screen of another app. Suspends until the package is
+     * [installed], or until that app reports or shows that it will not be, see [awaitHandedOffInstall].
+     *
+     * @throws InstallCancelledException if the user dismissed the installer.
+     */
+    suspend fun installWithApp(
+        install: Intent,
+        packageName: String,
+        installerLabel: String,
+        installed: suspend () -> Boolean
+    ): InstallResult = coroutineScope {
+        val answer = MutableStateFlow<InstallScreenAnswer?>(null)
+        val screen = launch {
+            answer.value = showInstallScreen(install)
+            Log.d(TAG, "The screen of $installerLabel answered ${answer.value}")
+        }
+        try {
+            awaitHandedOffInstall(
+                installerLabel = installerLabel,
+                answer = answer::value,
+                installed = installed,
+                installing = { isInstalling(packageName, install.component?.packageName) }
+            )
+        } finally {
+            // The package can be there before the user closes the screen
+            screen.cancel()
+        }
+    }
+
+    /** Whether a session is at work on [packageName], or one that [installerPackageName] opened. */
+    private suspend fun isInstalling(packageName: String, installerPackageName: String?) = withContext(Dispatchers.IO) {
+        runCatching {
+            app.packageManager.packageInstaller.allSessions.any {
+                it.isActive && (it.appPackageName == packageName || it.installerPackageName == installerPackageName)
+            }
+        }.getOrDefault(false)
+    }
+
+    /** Opens the install screen [install] and suspends until it is left. */
+    private suspend fun showInstallScreen(install: Intent): InstallScreenAnswer {
         val requestId = requestIds.incrementAndGet()
         return suspendCancellableCoroutine { cont ->
-            intentInstalls[requestId] = cont
-            cont.invokeOnCancellation { intentInstalls.remove(requestId) }
+            installScreens[requestId] = cont
+            cont.invokeOnCancellation { installScreens.remove(requestId) }
             try {
                 app.startActivity(IntentInstallActivity.intent(app, requestId, install))
             } catch (e: Exception) {
-                intentInstalls.remove(requestId)
+                installScreens.remove(requestId)
                 cont.resumeWithException(e)
             }
         }
     }
 
-    /** Ends the [installWithIntent] waiting under [requestId], if it still does. */
-    internal fun completeIntentInstall(requestId: Int, outcome: Result<InstallResult>) {
-        intentInstalls.remove(requestId)?.resumeWith(outcome)
+    /** Ends the wait for the install screen under [requestId], if it still goes on. */
+    internal fun answerInstallScreen(requestId: Int, answer: InstallScreenAnswer) {
+        installScreens.remove(requestId)?.resume(answer)
     }
 
     /**
