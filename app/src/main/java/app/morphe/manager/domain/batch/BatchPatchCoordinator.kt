@@ -40,6 +40,8 @@ import app.morphe.manager.util.UNSPECIFIED_VERSION
 import app.morphe.patcher.apk.SplitArchive
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
 import java.io.File
 import java.util.UUID
@@ -79,6 +81,11 @@ class BatchPatchCoordinator(
     val state: StateFlow<BatchRunState?> = _state.asStateFlow()
 
     private var runJob: Job? = null
+
+    // Held by whatever plans or runs the queue until it is over, as a run stopped by the user still
+    // finishes the app it was on, and would write that into the queue after it
+    private val turn = Mutex()
+
     private var activeWorkId: UUID? = null
 
     // Keeps the queue in the foreground between the workers of its apps
@@ -134,10 +141,8 @@ class BatchPatchCoordinator(
      */
     fun enqueue(targets: List<BatchTarget>) {
         if (isRunning) return
-        val pending = runJob
-        runJob = scope.launch {
-            // Planning still under way finishes first, so its apps are there to add to
-            pending?.join()
+        // Planning still under way finishes first, so its apps are there to add to
+        runJob = launchInTurn {
             val current = _state.value
             when (current?.phase) {
                 BatchPhase.PREFLIGHT -> append(current, targets)
@@ -154,6 +159,8 @@ class BatchPatchCoordinator(
             }
         }
     }
+
+    private fun launchInTurn(block: suspend () -> Unit) = scope.launch { turn.withLock { block() } }
 
     private suspend fun planFresh(
         targets: List<BatchTarget>,
@@ -399,7 +406,7 @@ class BatchPatchCoordinator(
         val hold = foregroundWork.hold(
             OngoingContent(app.getText(R.string.batch_patch_title), app.getText(R.string.patcher_notification_text))
         ).also { foregroundHold = it }
-        runJob = scope.launch {
+        runJob = launchInTurn {
             _state.update { it.copy(phase = BatchPhase.RUNNING) }
             try {
                 runQueue()
@@ -462,7 +469,7 @@ class BatchPatchCoordinator(
         if (unfinished.isEmpty()) return
 
         runJob?.cancel()
-        runJob = scope.launch {
+        runJob = launchInTurn {
             _state.value = BatchRunState(
                 items = unfinished.map { placeholder(it.target) },
                 phase = BatchPhase.PLANNING,
