@@ -114,6 +114,10 @@ internal fun DialogHostScope.ApkAvailabilityDialog(
     val preferSavedOverInstalled = savedApkInfo != null &&
         savedApkInfo.version == installedApkInfo?.version
 
+    val savedIsPicked = savedApkInfo?.isCopyOf(selectedDownloadVersion) == true
+    // Settled as the dialog opens, so picking another version does not move the buttons
+    val savedLeads = remember { savedIsPicked }
+
     // The original app keeps itself up to date, so one past every version the patches target
     // shows how far behind they are
     val newerOriginalVersion = remember(installedAppVersion, compatibleVersions) {
@@ -131,48 +135,50 @@ internal fun DialogHostScope.ApkAvailabilityDialog(
         accentColor = rememberAppColor(packageName),
         title = stringResource(R.string.home_apk_availability_title),
         footer = {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
-            ) {
-                // Main action buttons
-                AppDialogButtonRow(
-                    primaryText = stringResource(R.string.home_apk_availability_find),
-                    onPrimaryClick = onNeedApk,
-                    primaryIcon = MaterialSymbols.Rounded.Download,
-                    secondaryText = stringResource(R.string.home_apk_availability_have),
-                    onSecondaryClick = onHaveApk,
-                    secondaryIcon = MaterialSymbols.Rounded.Check,
-                    layout = DialogButtonLayout.Vertical
+            val savedAction = savedApkInfo?.let {
+                DialogAction(
+                    text = stringResource(R.string.home_apk_use_saved_copy),
+                    textSuffix = buildVersionSuffix(
+                        it.version,
+                        it.versionCode.takeIf { savedApkBuildRefused }
+                    ),
+                    onClick = onUseSaved,
+                    icon = MaterialSymbols.Rounded.History,
+                    emphasis = if (savedIsPicked) DialogActionEmphasis.Filled
+                    else DialogActionEmphasis.Outlined
                 )
-
-                // Saved APK button - always shown when a saved APK exists
-                if (savedApkInfo != null) {
-                    AppDialogOutlinedButton(
-                        text = stringResource(R.string.home_apk_use_saved_copy),
-                        textSuffix = buildVersionSuffix(
-                            savedApkInfo.version,
-                            savedApkInfo.versionCode.takeIf { savedApkBuildRefused }
-                        ),
-                        onClick = onUseSaved,
-                        icon = MaterialSymbols.Rounded.History,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-
-                // Installed APK button - hidden when saved mono-APK covers the same split version
-                if (installedApkInfo != null && !preferSavedOverInstalled) {
-                    AppDialogOutlinedButton(
-                        text = stringResource(R.string.home_apk_use_installed_app),
-                        // Never the wrong build: an installed APK the patches do not target is
-                        // dropped before it reaches this dialog
-                        textSuffix = installedApkInfo.version.withVersionPrefix(),
-                        onClick = onUseInstalled,
-                        icon = MaterialSymbols.Rounded.Phone_android,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
             }
+            val findAction = DialogAction(
+                text = stringResource(R.string.home_apk_availability_find),
+                onClick = onNeedApk,
+                icon = MaterialSymbols.Rounded.Download,
+                emphasis = if (savedIsPicked) DialogActionEmphasis.Outlined
+                else DialogActionEmphasis.Filled
+            )
+            val haveAction = DialogAction(
+                text = stringResource(R.string.home_apk_availability_have),
+                onClick = onHaveApk,
+                icon = MaterialSymbols.Rounded.Check
+            )
+            // Installed APK button - hidden when saved mono-APK covers the same split version
+            val installedAction = installedApkInfo?.takeUnless { preferSavedOverInstalled }?.let {
+                DialogAction(
+                    text = stringResource(R.string.home_apk_use_installed_app),
+                    // Never the wrong build: an installed APK the patches do not target is
+                    // dropped before it reaches this dialog
+                    textSuffix = it.version.withVersionPrefix(),
+                    onClick = onUseInstalled,
+                    icon = MaterialSymbols.Rounded.Phone_android
+                )
+            }
+            AppDialogActions(
+                actions = if (savedLeads) {
+                    listOfNotNull(savedAction, findAction, haveAction, installedAction)
+                } else {
+                    listOfNotNull(findAction, haveAction, savedAction, installedAction)
+                },
+                layout = DialogButtonLayout.Vertical
+            )
         }
     ) {
         Column(

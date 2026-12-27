@@ -63,6 +63,8 @@ private fun resolveButtonColors(isDestructive: Boolean, filled: Boolean): Dialog
 
 /**
  * Semi-transparent primary button for dialogs.
+ *
+ * @param textSuffix Trailing value shown after [text], marqueed when it does not fit.
  */
 @Composable
 fun AppDialogButton(
@@ -71,7 +73,8 @@ fun AppDialogButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     icon: ImageVector? = null,
-    isDestructive: Boolean = false
+    isDestructive: Boolean = false,
+    textSuffix: String? = null
 ) = DialogButton(
     text = text,
     onClick = onClick,
@@ -79,7 +82,8 @@ fun AppDialogButton(
     modifier = modifier,
     enabled = enabled,
     icon = icon,
-    isDestructive = isDestructive
+    isDestructive = isDestructive,
+    textSuffix = textSuffix
 )
 
 /**
@@ -203,9 +207,9 @@ private fun RowScope.DialogButtonContent(
         text = text,
         style = MaterialTheme.typography.labelLarge,
         maxLines = 1,
-        // The outlined variant may carry a suffix, so its label holds one line and yields the
-        // remaining width rather than wrapping the suffix out of view
-        softWrap = filled,
+        // A label with a suffix holds one line and yields the remaining width rather than
+        // wrapping the suffix out of view
+        softWrap = filled && textSuffix == null,
         overflow = if (textSuffix == null) TextOverflow.Ellipsis else TextOverflow.Clip
     )
 
@@ -249,7 +253,7 @@ enum class DialogActionEmphasis {
 /**
  * One action of a dialog footer, rendered by [AppDialogActions].
  *
- * @param textSuffix Trailing detail marqueed after the label, for outlined actions only.
+ * @param textSuffix Trailing detail marqueed after the label.
  */
 @Immutable
 data class DialogAction(
@@ -388,6 +392,7 @@ private fun DialogActionButton(
             icon = action.icon,
             enabled = action.enabled,
             isDestructive = action.isDestructive,
+            textSuffix = action.textSuffix,
             modifier = modifier
         )
     } else {

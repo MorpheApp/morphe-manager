@@ -7,6 +7,7 @@ package app.morphe.manager.domain.bundles
 
 import android.os.Build
 import app.morphe.manager.domain.apk.InstalledApkInfo
+import app.morphe.manager.domain.apk.SavedApkInfo
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.SourceMuteRepository
@@ -86,6 +87,15 @@ fun List<BundledAppTarget>.patchableAt(version: String, versionCode: Long?): Boo
  */
 fun InstalledApkInfo?.patchableBy(targets: List<BundledAppTarget>): InstalledApkInfo? =
     this?.takeIf { targets.patchableAt(it.version, it.versionCode) }
+
+/**
+ * Whether the saved copy is the version [picked] names, in a build it takes. A target carrying no
+ * version is matched by nothing, since the user may be after a newer APK than the one kept.
+ */
+fun SavedApkInfo.isCopyOf(picked: BundledAppTarget?): Boolean {
+    val target = picked?.target ?: return false
+    return target.version == version && target.supports(version, versionCode)
+}
 
 /**
  * Whether [version] is newer than every version these targets name, which is how far behind the
