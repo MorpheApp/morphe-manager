@@ -103,7 +103,6 @@
     <string name="home_category_name">Назва категорії</string>
     <string name="home_category_name_description">Головний екран групує свої застосунки під цією назвою</string>
     <string name="home_category_move_to">Перемістити до категорії</string>
-    <string name="home_category_move_selected_title">Перемістити вибрані застосунки</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Видалити %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">Утримуйте джерело, щоб змінити порядок</string>
     <string name="sources_sort_last_updated">Останнє оновлення</string>
     <string name="sources_sort_enabled_first">Спочатку увімкнені</string>
+    <string name="sources_group_categories_hint">Довго натисніть на джерело, щоб перемістити його до категорії</string>
+    <string name="sources_category_name_description">Під цією назвою джерела групуються на сторінці \"Джерела\"</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Його джерела повернуться до &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Це джерело вимкнено. Його патчі показані для довідки та не застосовуються</string>
     <string name="sources_management_open_in_browser">Відкрити в браузері</string>
     <string name="sources_management_report_issue">Повідомити про проблему</string>
@@ -384,6 +387,8 @@
     <string name="expert_mode_selected_only_on">Показано лише вибрані патчі</string>
     <string name="expert_mode_selected_only_off">Показано всі патчі</string>
     <string name="expert_mode_universal_patches">Універсальні патчі</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Сумісні версії</string>
     <string name="expert_mode_new_patches">Новий</string>
     <string name="expert_mode_options_customized">Налаштовано</string>
     <string name="expert_mode_patch_required_by_installer">Обов\'язково для вибраного типу встановлення</string>

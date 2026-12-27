@@ -68,6 +68,7 @@
     <string name="home_update_success">Avotu atjaunināšana pabeigta</string>
     <string name="home_update_success_subtitle">Jūsu avoti ir aktualizēti</string>
     <string name="home_sources_are_loading">Avoti tiek ielādēti, lūdzu, uzgaidiet…</string>
+    <string name="home_sources_no_patches">Nevienam iespējotam avotam nav lāpojumu</string>
     <string name="home_search_apps">Meklēt lietotnes</string>
     <string name="list_options_title">Kārtot un filtrēt</string>
     <string name="list_options_state_description">Kārtots pēc %1$s, filtrēts pēc %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Kategorijas nosaukums</string>
     <string name="home_category_name_description">Sākuma ekrāna lietotnes ir sagrupētas zem šī nosaukuma</string>
     <string name="home_category_move_to">Pārcelt uz kategoriju</string>
-    <string name="home_category_move_selected_title">Pārcelt atlasītas lietotnes</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Dzēst %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Ilgāk nospiediet avotu, lai mainītu secību</string>
     <string name="sources_sort_last_updated">Pēdējā atjauninājuma datums</string>
     <string name="sources_sort_enabled_first">Vispirms iespējotie</string>
+    <string name="sources_group_categories_hint">Ilgi nospiediet avotu, lai pārvietotu to uz kategoriju</string>
+    <string name="sources_category_name_description">Avotu lapa grupē savus avotus zem šī nosaukuma</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Tā avoti tiek pārvietoti atpakaļ uz &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Šis avots ir atspējots. Tā labojumi ir uzskaitīti informatīvi un netiek piemēroti</string>
     <string name="sources_management_open_in_browser">Atvērt pārlūkprogrammā</string>
     <string name="sources_management_report_issue">Ziņot par problēmu</string>
@@ -383,6 +387,8 @@ Izvēlieties, no kurienes ņemt tās APK"</string>
     <string name="expert_mode_selected_only_on">Rāda tikai atlasītos labojumus</string>
     <string name="expert_mode_selected_only_off">Rāda visus labojumus</string>
     <string name="expert_mode_universal_patches">Universālie labojumi</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Saderīgas versijas</string>
     <string name="expert_mode_new_patches">Jauni</string>
     <string name="expert_mode_options_customized">Pielāgots</string>
     <string name="expert_mode_patch_required_by_installer">Nepieciešams izvēlētajam instalācijas mērķim</string>

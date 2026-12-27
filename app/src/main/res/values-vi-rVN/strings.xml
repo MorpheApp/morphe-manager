@@ -103,7 +103,6 @@
     <string name="home_category_name">Tên danh mục</string>
     <string name="home_category_name_description">Màn hình chính nhóm các ứng dụng của nó dưới tên này</string>
     <string name="home_category_move_to">Di chuyển đến danh mục</string>
-    <string name="home_category_move_selected_title">Di chuyển ứng dụng đã chọn</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Xóa %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">Bấm giữ một nguồn để sắp xếp lại</string>
     <string name="sources_sort_last_updated">Cập nhật lần cuối</string>
     <string name="sources_sort_enabled_first">Ưu tiên đã kích hoạt trước</string>
+    <string name="sources_group_categories_hint">Nhấn giữ một nguồn để chuyển nó vào một danh mục</string>
+    <string name="sources_category_name_description">Nhấn giữ một nguồn để chuyển nó vào một danh mục</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Các nguồn của nó chuyển về &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Nguồn này đã bị tắt. Các bản vá của nó được liệt kê để tham khảo và không được áp dụng</string>
     <string name="sources_management_open_in_browser">Mở trong trình duyệt</string>
     <string name="sources_management_report_issue">Báo cáo sự cố</string>
@@ -384,6 +387,8 @@ Chọn nơi lấy tệp APK của nó"</string>
     <string name="expert_mode_selected_only_on">Chỉ hiển thị các bản vá đã chọn</string>
     <string name="expert_mode_selected_only_off">Hiển thị tất cả các bản vá</string>
     <string name="expert_mode_universal_patches">Bản vá phổ quát</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Các phiên bản tương thích</string>
     <string name="expert_mode_new_patches">Mới</string>
     <string name="expert_mode_options_customized">Tùy chỉnh</string>
     <string name="expert_mode_patch_required_by_installer">Bắt buộc đối với đích cài đặt đã chọn</string>

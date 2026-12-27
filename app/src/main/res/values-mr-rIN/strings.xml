@@ -68,6 +68,7 @@
     <string name="home_update_success">स्रोतांमधील सुधारणा पूर्ण झाली</string>
     <string name="home_update_success_subtitle">तुमचे स्त्रोत अद्ययावत आहेत.</string>
     <string name="home_sources_are_loading">स्त्रोत लोड होत आहेत, कृपया वाट पहा</string>
+    <string name="home_sources_no_patches">सक्षम केलेल्या कोणत्याही स्रोतांमध्ये पॅच नाहीत</string>
     <string name="home_search_apps">ॲप्स शोधा</string>
     <string name="list_options_title">क्रमवारी लावा आणि फिल्टर करा</string>
     <string name="list_options_state_description">%1$s नुसार क्रमवारीबद्ध, %2$s नुसार फिल्टर केलेले</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">श्रेणीचे नाव</string>
     <string name="home_category_name_description">होम स्क्रीन तिच्या ॲप्सना या नावाखाली गटबद्ध करते</string>
     <string name="home_category_move_to">श्रेणीत हलवा</string>
-    <string name="home_category_move_selected_title">निवडलेले ॲप्स हलवा</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">%s हटवायचे का?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">पुन्हा क्रमवारी लावण्यासाठी स्रोतावर दाबून ठेवा</string>
     <string name="sources_sort_last_updated">शेवटची अपडेट</string>
     <string name="sources_sort_enabled_first">सक्षम केलेले प्रथम</string>
+    <string name="sources_group_categories_hint">स्रोत श्रेणीमध्ये हलवण्यासाठी स्रोतावर दीर्घ दाबा</string>
+    <string name="sources_category_name_description">स्रोत पृष्ठ आपले स्रोत या नावाखाली गटबद्ध करते</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">त्याचे स्रोत पुन्हा &lt;b&gt;%s&lt;/b&gt; वर हलवले जातात</string>
     <string name="sources_patches_source_disabled_hint">हा स्रोत अक्षम आहे. त्याचे पॅच संदर्भासाठी सूचीबद्ध आहेत आणि लागू केले जात नाहीत</string>
     <string name="sources_management_open_in_browser">लिंक बाहेर नेटवर उघडा</string>
     <string name="sources_management_report_issue">समस्या नोंदवा</string>
@@ -383,6 +387,8 @@
     <string name="expert_mode_selected_only_on">फक्त निवडलेले पॅच दाखवत आहे</string>
     <string name="expert_mode_selected_only_off">सर्व पॅच दाखवत आहे</string>
     <string name="expert_mode_universal_patches">युनिव्हर्सल पॅच</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">सुसंगत आवृत्त्या</string>
     <string name="expert_mode_new_patches">नवीन</string>
     <string name="expert_mode_options_customized">सानुकूलित</string>
     <string name="expert_mode_patch_required_by_installer">निवडलेल्या इन्स्टॉल टार्गेटसाठी आवश्यक</string>

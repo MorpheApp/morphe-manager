@@ -68,6 +68,7 @@
     <string name="home_update_success">อัปเดตแหล่งที่มาเสร็จสมบูรณ์</string>
     <string name="home_update_success_subtitle">แหล่งทีมาของคุณเป็นเวอร์ชันล่าสุดแล้ว</string>
     <string name="home_sources_are_loading">กำลังโหลดแหล่งที่มา กรุณารอสักครู่…</string>
+    <string name="home_sources_no_patches">ไม่มีแหล่งที่เปิดใช้งานแห่งใดมีแพตช์</string>
     <string name="home_search_apps">ค้นหาแอป</string>
     <string name="list_options_title">เรียงลำดับและกรอง</string>
     <string name="list_options_state_description">เรียงลำดับโดย %1$s, กรองโดย %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">ชื่อหมวดหมู่</string>
     <string name="home_category_name_description">หน้าจอหลักจะจัดกลุ่มแอปต่าง ๆ ไว้ภายใต้ชื่อนี้</string>
     <string name="home_category_move_to">ย้ายไปที่หมวดหมู่</string>
-    <string name="home_category_move_selected_title">ย้ายแอปที่เลือกไว้</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">ลบ %s หรือไม่?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">แตะค้างที่แหล่งข้อมูลเพื่อจัดเรียงใหม่</string>
     <string name="sources_sort_last_updated">อัปเดตล่าสุด</string>
     <string name="sources_sort_enabled_first">เปิดใช้งานก่อน</string>
+    <string name="sources_group_categories_hint">กดค้างที่แหล่งเพื่อย้ายไปยังหมวดหมู่</string>
+    <string name="sources_category_name_description">หน้าแหล่งจะจัดกลุ่มแหล่งภายใต้ชื่อนี้</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">แหล่งของหมวดหมู่นี้จะย้ายกลับไปยัง &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">แหล่งที่มานี้ถูกปิดใช้งาน แพตช์ของมันถูกแสดงเพื่อการอ้างอิงและจะไม่ถูกนำไปใช้</string>
     <string name="sources_management_open_in_browser">เปิดในเบราว์เซอร์</string>
     <string name="sources_management_report_issue">รายงานปัญหา</string>
@@ -383,6 +387,8 @@
     <string name="expert_mode_selected_only_on">แสดงเฉพาะแพตช์ที่เลือกเท่านั้น</string>
     <string name="expert_mode_selected_only_off">แสดงแพตช์ทั้งหมด</string>
     <string name="expert_mode_universal_patches">แพตช์สากล</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">เวอร์ชันที่รองรับ</string>
     <string name="expert_mode_new_patches">ใหม่</string>
     <string name="expert_mode_options_customized">กำหนดเอง</string>
     <string name="expert_mode_patch_required_by_installer">จำเป็นสำหรับเป้าหมายการติดตั้งที่เลือก</string>

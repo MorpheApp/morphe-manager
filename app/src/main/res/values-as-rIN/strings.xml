@@ -102,7 +102,6 @@
     <string name="home_category_name">বিভাগৰ নাম</string>
     <string name="home_category_name_description">হোম স্ক্ৰীন ইয়াৰ এপবোৰক এই নামৰ অধীনত গ্ৰুপ কৰে</string>
     <string name="home_category_move_to">বিভাগলৈ স্থানান্তৰ কৰক</string>
-    <string name="home_category_move_selected_title">নিৰ্বাচিত এপ্‌সসমূহ স্থানান্তৰ কৰক</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">%s মচি পেলাবনে?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +176,7 @@
     <string name="sources_sort_manual_hint">পুনৰ সজাবলৈ এটা উৎসত লং-প্ৰেছ কৰক</string>
     <string name="sources_sort_last_updated">শেষবাৰ আপডেট কৰা হৈছে</string>
     <string name="sources_sort_enabled_first">সক্ৰিয়বোৰ আগতে</string>
+    <!-- %s is the name of the category the sources fall back to -->
     <string name="sources_patches_source_disabled_hint">এই উৎসটো নিষ্ক্ৰিয় কৰা হৈছে। ইয়াৰ পেচবোৰ কেৱল সহায়ৰ বাবে তালিকাভুক্ত কৰা হৈছে আৰু প্ৰয়োগ কৰা হোৱা নাই</string>
     <string name="sources_management_open_in_browser">ব্ৰাউজাৰত খোলক</string>
     <string name="sources_management_report_issue">এটা সমস্যাৰ ৰিপৰ্ট কৰক</string>
@@ -383,6 +383,7 @@
     <string name="expert_mode_selected_only_on">নিৰ্বাচিত পেচসমূহহে দেখুওৱা হৈছে</string>
     <string name="expert_mode_selected_only_off">সকলো পেচ দেখুওৱা হৈছে</string>
     <string name="expert_mode_universal_patches">ইউনিভাৰ্চেল পেচ</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="expert_mode_new_patches">নতুন</string>
     <string name="expert_mode_options_customized">কাষ্টমাইজ কৰা</string>
     <string name="expert_mode_patch_required_by_installer">নিৰ্বাচিত ইনষ্টল টার্গেটৰ বাবে প্ৰয়োজনীয়</string>

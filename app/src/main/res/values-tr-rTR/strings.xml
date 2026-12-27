@@ -103,7 +103,6 @@
     <string name="home_category_name">Kategori adı</string>
     <string name="home_category_name_description">Ana ekran, uygulamaları bu isim altında gruplandırır</string>
     <string name="home_category_move_to">Kategoriye taşı</string>
-    <string name="home_category_move_selected_title">Seçili uygulamaları taşı</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">%s silinsin mi?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">Yeniden sıralamak için bir kaynağa uzun basın</string>
     <string name="sources_sort_last_updated">Son güncelleme</string>
     <string name="sources_sort_enabled_first">Önce etkin olanlar</string>
+    <string name="sources_group_categories_hint">Bir kaynağı kategoriye taşımak için uzun basın</string>
+    <string name="sources_category_name_description">Kaynaklar sayfası, kaynakları bu ad altında gruplandırır</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Kaynaklarını &lt;b&gt;%s&lt;/b&gt; kategorisine geri taşır</string>
     <string name="sources_patches_source_disabled_hint">Bu kaynak devre dışı. Yamalar referans için listelenmiştir ve uygulanmaz</string>
     <string name="sources_management_open_in_browser">Tarayıcıda aç</string>
     <string name="sources_management_report_issue">Sorun bildir</string>
@@ -384,6 +387,8 @@ APK'nin nereden alınacağını seçin"</string>
     <string name="expert_mode_selected_only_on">Yalnızca seçili yamalar gösteriliyor</string>
     <string name="expert_mode_selected_only_off">Tüm yamalar gösteriliyor</string>
     <string name="expert_mode_universal_patches">Evrensel yamalar</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Uyumlu sürümler</string>
     <string name="expert_mode_new_patches">Yeni</string>
     <string name="expert_mode_options_customized">Özelleştirilmiş</string>
     <string name="expert_mode_patch_required_by_installer">Seçilen yükleme hedefi için gerekli</string>
@@ -1032,7 +1037,7 @@ Yamalar etkilenmez: yamalama kaynakları listesindeki her kaynak için ön sür�
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_create">%s üzerinde bir anahtar oluşturun</string>
     <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
-    <string name="settings_advanced_access_token_create_description">%1$s\'u, %2$s kapsamı halihazırda seçilmiş olarak açar</string>
+    <string name="settings_advanced_access_token_create_description">%1$s\'ı, %2$s kapsamı halihazırda seçilmiş olarak açar</string>
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_checking">%s ile kontrol ediliyor…</string>
     <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
@@ -1040,7 +1045,7 @@ Yamalar etkilenmez: yamalama kaynakları listesindeki her kaynak için ön sür�
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_rejected">%s bu anahtarı reddetti. Süresi dolmuş veya iptal edilmiş olabilir</string>
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
-    <string name="settings_advanced_access_token_unreachable">Bu anahtarı kontrol etmek için %s\'e ulaşılamadı</string>
+    <string name="settings_advanced_access_token_unreachable">Bu anahtarı kontrol etmek için %s\'a ulaşılamadı</string>
     <string name="settings_advanced_github_pat_export_include_label">Ayarları dışa aktarırken dahil et</string>
     <string name="settings_advanced_access_token_export_include_supporting">Anahtarlarınızı dışa aktarılan Morphe ayarlarına ekler</string>
     <string name="settings_advanced_access_token_export_warning">Anahtarlarınızı paylaşmayın. Eğer onları bir ayar dışa aktarımına dahil ederseniz, o dosyayı gizli tutun çünkü anahtarlarınızı içerir</string>

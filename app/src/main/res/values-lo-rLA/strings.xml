@@ -68,6 +68,7 @@
     <string name="home_update_success">ອັບເດດແຫຼ່ງຂໍ້ມູນສຳເລັດ</string>
     <string name="home_update_success_subtitle">ແຫຼ່ງຂໍ້ມູນຂອງທ່ານອັບເດດແລ້ວ</string>
     <string name="home_sources_are_loading">ກຳລັງໂຫຼດແຫຼ່ງຂໍ້ມູນ, ກະລຸນາລໍຖ້າ…</string>
+    <string name="home_sources_no_patches">ບໍ່ມີແຫຼ່ງໃດທີ່ເປີດໃຊ້ງານມີແພັດ</string>
     <string name="home_search_apps">ຄົ້ນຫາແອັບ</string>
     <string name="list_options_title">ຈັດລຽງ ແລະ ກັ່ນຕອງ</string>
     <string name="list_options_state_description">ຈັດລຽງໂດຍ %1$s, ກັ່ນຕອງໂດຍ %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">ຊື່ໝວດໝູ່</string>
     <string name="home_category_name_description">ໜ້າຈໍຫຼັກຈັດກຸ່ມແອັບຂອງມັນພາຍໃຕ້ຊື່ນີ້</string>
     <string name="home_category_move_to">ຍ້າຍໄປໝວດໝູ່</string>
-    <string name="home_category_move_selected_title">ຍ້າຍແອັບທີ່ເລືອກ</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">ລຶບ %s ຫຼື ບໍ່?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">ກົດຄ້າງແຫຼ່ງຂໍ້ມູນເພື່ອຈັດລຳດັບ</string>
     <string name="sources_sort_last_updated">ອັບເດດຫຼ້າສຸດ</string>
     <string name="sources_sort_enabled_first">ອັນທີ່ເປີດໃຊ້ງານກ່ອນ</string>
+    <string name="sources_group_categories_hint">ກົດຄ້າງທີ່ແຫຼ່ງເພື່ອຍ້າຍໄປຍັງໝວດໝູ່</string>
+    <string name="sources_category_name_description">ໜ້າແຫຼ່ງຈັດກຸ່ມແຫຼ່ງຂອງຕົນພາຍໃຕ້ຊື່ນີ້</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">ແຫຼ່ງຂອງມັນຈະຍ້າຍກັບໄປຍັງ &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">ແຫຼ່ງທີ່ມານີ້ຖືກປິດໃຊ້ງານ. ແພັດຊ໌ຂອງມັນຖືກລາຍຊື່ໄວ້ເພື່ອອ້າງອີງ ແລະ ຈະບໍ່ຖືກນຳໃຊ້</string>
     <string name="sources_management_open_in_browser">ເປີດໃນບຣາວເຊີ</string>
     <string name="sources_management_report_issue">ລາຍງານບັນຫາ</string>
@@ -383,6 +387,8 @@
     <string name="expert_mode_selected_only_on">ສະແດງສະເພາະແພັດຊ໌ທີ່ເລືອກເທົ່ານັ້ນ</string>
     <string name="expert_mode_selected_only_off">ສະແດງທຸກແພັດຊ໌</string>
     <string name="expert_mode_universal_patches">ຊຸດແພດສາກົນ</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">ເວີຊັນທີ່ເຂົ້າກັນໄດ້</string>
     <string name="expert_mode_new_patches">ໃໝ່</string>
     <string name="expert_mode_options_customized">ປັບແຕ່ງແລ້ວ</string>
     <string name="expert_mode_patch_required_by_installer">ຈຳເປັນສຳລັບເປົ້າໝາຍການຕິດຕັ້ງທີ່ເລືອກ</string>

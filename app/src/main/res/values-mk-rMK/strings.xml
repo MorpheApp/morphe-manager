@@ -68,6 +68,7 @@
     <string name="home_update_success">Ажурирање на изворите завршено</string>
     <string name="home_update_success_subtitle">Вашите извори се ажурирани</string>
     <string name="home_sources_are_loading">Изворите се вчитуваат, ве молам почекајте…</string>
+    <string name="home_sources_no_patches">Никој од овозможените извори нема закрпи</string>
     <string name="home_search_apps">Пребарајте апликации</string>
     <string name="list_options_title">Сортирај и филтрирај</string>
     <string name="list_options_state_description">Сортирано според %1$s, филтрирано според %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Име на категорија</string>
     <string name="home_category_name_description">Почетниот екран ги групира своите апликации под ова име</string>
     <string name="home_category_move_to">Премести во категорија</string>
-    <string name="home_category_move_selected_title">Премести ги избраните апликации</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Избриши %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Долго притиснете извор за промена на редоследот</string>
     <string name="sources_sort_last_updated">Последно ажурирано</string>
     <string name="sources_sort_enabled_first">Прво овозможените</string>
+    <string name="sources_group_categories_hint">Задржете притиснато на извор за да го преместите во категорија</string>
+    <string name="sources_category_name_description">Страницата со извори ги групира своите извори под ова име</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Неговите извори се враќаат на &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Овој извор е оневозможен. Неговите закрпи се наведени за референца и не се применуваат</string>
     <string name="sources_management_open_in_browser">Отвори во прелистувач</string>
     <string name="sources_management_report_issue">Пријави проблем</string>
@@ -383,6 +387,8 @@
     <string name="expert_mode_selected_only_on">Прикажи ги само избраните закрпи</string>
     <string name="expert_mode_selected_only_off">Прикажи ги сите закрпи</string>
     <string name="expert_mode_universal_patches">Универзални закрпи</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Компатибилни верзии</string>
     <string name="expert_mode_new_patches">Ново</string>
     <string name="expert_mode_options_customized">По нарачка</string>
     <string name="expert_mode_patch_required_by_installer">Потребно за избраната цел за инсталација</string>

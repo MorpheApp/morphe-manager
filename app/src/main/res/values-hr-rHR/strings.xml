@@ -103,7 +103,6 @@
     <string name="home_category_name">Naziv kategorije</string>
     <string name="home_category_name_description">Početni zaslon grupirao je svoje aplikacije pod ovim nazivom</string>
     <string name="home_category_move_to">Premjesti u kategoriju</string>
-    <string name="home_category_move_selected_title">Premjesti odabrane aplikacije</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Izbrisati %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">Dugo pritisnite izvor za promjenu redoslijeda</string>
     <string name="sources_sort_last_updated">Zadnje ažurirano</string>
     <string name="sources_sort_enabled_first">Prvo omogućeno</string>
+    <string name="sources_group_categories_hint">Dugo pritisnite izvor da biste ga premjestili u kategoriju</string>
+    <string name="sources_category_name_description">Stranica izvora grupira svoje izvore pod ovim nazivom</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Njegovi izvori vraćaju se na &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Ovaj izvor je onemogućen. Njegovi patchevi su navedeni za referencu i ne primjenjuju se.</string>
     <string name="sources_management_open_in_browser">Otvori u pregledniku</string>
     <string name="sources_management_report_issue">Prijavite problem</string>
@@ -386,6 +389,8 @@ Odaberite odakle ćete preuzeti APK datoteku"</string>
     <string name="expert_mode_selected_only_on">Prikazuju se samo odabrani patchevi</string>
     <string name="expert_mode_selected_only_off">Prikaz svih patcheva</string>
     <string name="expert_mode_universal_patches">Univerzalni patchevi</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Kompatibilne verzije</string>
     <string name="expert_mode_new_patches">Novi</string>
     <string name="expert_mode_options_customized">Prilagođeno</string>
     <string name="expert_mode_patch_required_by_installer">Obavezno za odabrani cilj instalacije</string>

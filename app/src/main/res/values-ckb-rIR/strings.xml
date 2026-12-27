@@ -68,6 +68,7 @@
     <string name="home_update_success">نوێکردنەوەی سەرچاوە تەواوبوو</string>
     <string name="home_update_success_subtitle">سەرچاوەکانت نوێن</string>
     <string name="home_sources_are_loading">سەرچاوەکان باردەکرێن، تکایە چاوەڕوان بە...</string>
+    <string name="home_sources_no_patches">هیچ یەک لە سەرچاوە چالاککراوەکان پاتچی نییە</string>
     <string name="home_search_apps">گەڕانی ئەپەکان</string>
     <string name="list_options_title">ڕیز و فلتەر</string>
     <string name="list_options_state_description">ڕیزکراوە بە %1$s, فلتەرکراوە بە %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">ناوی پۆل</string>
     <string name="home_category_name_description">شاشەی سەرەکی ئەپەکانی خۆی لەژێر ئەم ناوەدا کۆ دەکاتەوە</string>
     <string name="home_category_move_to">گواستنەوە بۆ پۆل</string>
-    <string name="home_category_move_selected_title">گواستنەوەی ئەپڵیکەیشنە هەڵبژێردراوەکان</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">سڕینەوەی %s؟</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">بۆ گۆڕینی ڕیزبەندی، دەستێکی پێ بگرە بۆ ماوەیەکی درێژ</string>
     <string name="sources_sort_last_updated">دوایین نوێکردنەوە</string>
     <string name="sources_sort_enabled_first">سەرەتا چالاککراوەکان</string>
+    <string name="sources_group_categories_hint">بۆ گواستنەوەی سەرچاوەیەک بۆ پۆلێک، کرتەی درێژ لەسەر بکە</string>
+    <string name="sources_category_name_description">پەڕەی سەرچاوەکان سەرچاوەکانی لە ژێر ئەم ناوەدا کۆدەکاتەوە</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">سەرچاوەکانی دەگەڕێنەوە بۆ &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">ئەم سەرچاوەیە ناچالاکە. پاتچەکانی تەنها بۆ ئاماژە لیست کراون و جێبەجێ ناکرێن</string>
     <string name="sources_management_open_in_browser">کردنەوە لە وێبگەڕ</string>
     <string name="sources_management_report_issue">ڕاپۆرتی کێشەیەک بکە</string>
@@ -384,6 +388,8 @@
     <string name="expert_mode_selected_only_on">تەنها نیشاندانی پاتچە هەڵبژێردراوەکان</string>
     <string name="expert_mode_selected_only_off">نیشاندانی هەموو پاتچەکان</string>
     <string name="expert_mode_universal_patches">پینەی جیهانی</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">وەشانە گونجاوەکان</string>
     <string name="expert_mode_new_patches">نوێ</string>
     <string name="expert_mode_options_customized">تایبەتکراو</string>
     <string name="expert_mode_patch_required_by_installer">پێویستە بۆ ئامانجی دامەزراندنی هەڵبژێردراو</string>

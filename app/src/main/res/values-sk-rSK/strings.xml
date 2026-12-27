@@ -103,7 +103,6 @@
     <string name="home_category_name">Názov kategórie</string>
     <string name="home_category_name_description">Domovská obrazovka gruppuje svoje aplikácie pod týmto názvom</string>
     <string name="home_category_move_to">Presunúť do kategórie</string>
-    <string name="home_category_move_selected_title">Presunúť vybrané aplikácie</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Odstrániť %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">Dlhým stlačením položky zdroja ju môžete presunúť</string>
     <string name="sources_sort_last_updated">Posledná aktualizácia</string>
     <string name="sources_sort_enabled_first">Najprv povolené</string>
+    <string name="sources_group_categories_hint">Dlhým stlačením zdroja ho presuniete do kategórie</string>
+    <string name="sources_category_name_description">Stránka zdrojov zoskupuje svoje zdroje pod týmto názvom</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Jeho zdroje sa presunú späť do &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Tento zdroj je vypnutý. Jeho záplaty sú uvedené len pre informáciu a neaplikujú sa</string>
     <string name="sources_management_open_in_browser">Otvoriť v prehliadači</string>
     <string name="sources_management_report_issue">Nahlásiť problém</string>
@@ -384,6 +387,8 @@ Vyberte, odkiaľ má aplikácia stiahnuť APK"</string>
     <string name="expert_mode_selected_only_on">Zobrazujú sa iba vybrané záplaty</string>
     <string name="expert_mode_selected_only_off">Zobrazujú sa všetky záplaty</string>
     <string name="expert_mode_universal_patches">Univerzálne záplaty</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Kompatibilné verzie</string>
     <string name="expert_mode_new_patches">Nový</string>
     <string name="expert_mode_options_customized">Prispôsobené</string>
     <string name="expert_mode_patch_required_by_installer">Vyžadované pre vybraný cieľ inštalácie</string>

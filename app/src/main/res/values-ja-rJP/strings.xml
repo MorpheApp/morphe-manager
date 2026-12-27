@@ -20,9 +20,9 @@
     <string name="home_more_apps_hide_title">このカードを非表示にしますか？</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Appearance > Home screen", built from the names on those screens. -->
     <string name="home_more_apps_hide_message">%1$s でいつでも元に戻せます</string>
-    <string name="home_app_hide_message">このアプリはホーム画面から非表示になります。リスト下部のボタンから再表示できます</string>
+    <string name="home_app_hide_message">このアプリはホーム画面から非表示になります。一覧の下部にあるボタンから、非表示のアプリを開いていつでも元に戻せます</string>
     <string name="home_app_will_be_hidden">このアプリは非表示になります</string>
-    <string name="home_app_hidden_named">%s が非表示になります</string>
+    <string name="home_app_hidden_named">%s を非表示</string>
     <string name="home_app_shown_named">%s が表示されます</string>
     <string name="home_app_no_hidden">非表示のアプリはありません</string>
     <string name="home_app_hidden_apps_title">非表示のアプリ</string>
@@ -103,7 +103,6 @@
     <string name="home_category_name">カテゴリ名</string>
     <string name="home_category_name_description">ホーム画面では、アプリがこの名前でグループ化されます</string>
     <string name="home_category_move_to">カテゴリへ移動</string>
-    <string name="home_category_move_selected_title">選択したアプリを移動</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">%s を削除しますか？</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">ソースを長押しして並べ替え</string>
     <string name="sources_sort_last_updated">最終更新日</string>
     <string name="sources_sort_enabled_first">有効なものを優先</string>
+    <string name="sources_group_categories_hint">ソースを長押ししてカテゴリーに追加</string>
+    <string name="sources_category_name_description">ソース一覧ページでは、ソースはこの名前でグループ化されます</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">含まれているソースは&lt;b&gt;%s&lt;/b&gt;に戻ります</string>
     <string name="sources_patches_source_disabled_hint">このソースは無効になっています。パッチは参照のために表示されるだけで、適用されません</string>
     <string name="sources_management_open_in_browser">ブラウザで開く</string>
     <string name="sources_management_report_issue">問題を報告</string>
@@ -384,6 +387,8 @@ APK ファイルの取得元を選択してください"</string>
     <string name="expert_mode_selected_only_on">選択されたパッチのみを表示</string>
     <string name="expert_mode_selected_only_off">すべてのパッチを表示</string>
     <string name="expert_mode_universal_patches">ユニバーサル パッチ</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">互換性のあるバージョン</string>
     <string name="expert_mode_new_patches">新着</string>
     <string name="expert_mode_options_customized">カスタマイズ済み</string>
     <string name="expert_mode_patch_required_by_installer">選択したインストール対象に必要です</string>
@@ -1025,7 +1030,7 @@ APK ファイルの取得元を選択してください"</string>
     <string name="settings_advanced_strip_unused_libs">デバイスのアーキテクチャに最適化</string>
     <string name="settings_advanced_strip_unused_libs_description">パッチ適用済みアプリおよび保存済みオリジナル アプリから、未使用のネイティブ ライブラリと APK 分割ファイルを削除します</string>
     <!-- Settings - Advanced Tab - Access Token Settings -->
-    <string name="settings_advanced_access_tokens">アクセストークン</string>
+    <string name="settings_advanced_access_tokens">アクセス トークン</string>
     <string name="settings_advanced_github_pat_summary">プルリクエストのソースやプライベート リポジトリを利用できるようにします</string>
     <string name="settings_advanced_github_pat_description">プルリクエストのソースやプライベート リポジトリを利用し、GitHub の API 利用制限を緩和するために使用します</string>
     <string name="settings_advanced_gitlab_pat_description">プライベートな GitLab リポジトリのソース用</string>

@@ -68,6 +68,7 @@
     <string name="home_update_success">Actualización de fontes completa</string>
     <string name="home_update_success_subtitle">As súas fontes están ao día</string>
     <string name="home_sources_are_loading">As fontes están a cargar, por favor agarde...</string>
+    <string name="home_sources_no_patches">Ningunha das fontes activadas ten parches</string>
     <string name="home_search_apps">Buscar apps</string>
     <string name="list_options_title">Ordenar e filtrar</string>
     <string name="list_options_state_description">Ordenado por %1$s, filtrado por %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Nome da categoría</string>
     <string name="home_category_name_description">A pantalla de inicio agrupa as súas aplicacións baixo este nome</string>
     <string name="home_category_move_to">Mover á categoría</string>
-    <string name="home_category_move_selected_title">Mover aplicacións seleccionadas</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Eliminar %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Mantén premida unha fonte para reordenala</string>
     <string name="sources_sort_last_updated">Última actualización</string>
     <string name="sources_sort_enabled_first">Habilitadas primeiro</string>
+    <string name="sources_group_categories_hint">Manteña premido unha fonte para movela a unha categoría</string>
+    <string name="sources_category_name_description">A páxina de fontes agrupa as súas fontes baixo este nome</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">As súas fontes volven a &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Este orixe está desactivado. Os seus parches móstranse como referencia e non se aplican</string>
     <string name="sources_management_open_in_browser">Abrir no navegador</string>
     <string name="sources_management_report_issue">Informar dun problema</string>
@@ -383,6 +387,8 @@ Escolle de onde collegar o seu APK"</string>
     <string name="expert_mode_selected_only_on">Mostrando nuras os parches seleccionados</string>
     <string name="expert_mode_selected_only_off">Mostrando todos os parches</string>
     <string name="expert_mode_universal_patches">Parches universais</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Versións compatibles</string>
     <string name="expert_mode_new_patches">Novo</string>
     <string name="expert_mode_options_customized">Personalizado</string>
     <string name="expert_mode_patch_required_by_installer">Necesario para o obxectivo de instalación seleccionado</string>

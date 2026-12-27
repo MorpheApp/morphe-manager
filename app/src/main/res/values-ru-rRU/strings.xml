@@ -103,7 +103,6 @@
     <string name="home_category_name">Название категории</string>
     <string name="home_category_name_description">Под этим названием приложения группируются на главном экране</string>
     <string name="home_category_move_to">Переместить в категорию</string>
-    <string name="home_category_move_selected_title">Переместить выбранные приложения</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Delete %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">Нажмите и удерживайте источник, чтобы изменить порядок</string>
     <string name="sources_sort_last_updated">Последнее обновление</string>
     <string name="sources_sort_enabled_first">Сначала включенные</string>
+    <string name="sources_group_categories_hint">Долгое нажатие на источник, чтобы переместить его в категорию</string>
+    <string name="sources_category_name_description">На странице источников его источники группируются под этим названием</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Его источники вернутся в &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Этот источник отключен. Его патчи указаны для справки и не применяются.</string>
     <string name="sources_management_open_in_browser">Открыть в браузере</string>
     <string name="sources_management_report_issue">Сообщить о проблеме</string>
@@ -384,6 +387,8 @@
     <string name="expert_mode_selected_only_on">Показываются только выбранные патчи</string>
     <string name="expert_mode_selected_only_off">Показываются все патчи</string>
     <string name="expert_mode_universal_patches">Универсальные патчи</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Совместимые версии</string>
     <string name="expert_mode_new_patches">Новые</string>
     <string name="expert_mode_options_customized">Настроено</string>
     <string name="expert_mode_patch_required_by_installer">Требуется для выбранного способа установки</string>

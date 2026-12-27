@@ -68,6 +68,7 @@
     <string name="home_update_success">Heimildauppfærsla lokið</string>
     <string name="home_update_success_subtitle">Heimildir þínar eru uppfærðar</string>
     <string name="home_sources_are_loading">Heimildir eru að hlaða, vinsamlegast bíðu…</string>
+    <string name="home_sources_no_patches">Engin af virkjuðu heimildunum er með plástra</string>
     <string name="home_search_apps">Leita að forritum</string>
     <string name="list_options_title">Raða og sía</string>
     <string name="list_options_state_description">Raðað eftir %1$s, síað eftir %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Heiti flokks</string>
     <string name="home_category_name_description">Heimaskjáinn flokkar forrit sín undir þessu nafni</string>
     <string name="home_category_move_to">Færa í flokk</string>
-    <string name="home_category_move_selected_title">Færa valin öpp</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Eyða %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Haltu inni uppsprettu til að endurraða</string>
     <string name="sources_sort_last_updated">Síðast uppfært</string>
     <string name="sources_sort_enabled_first">Virkjaðar fyrst</string>
+    <string name="sources_group_categories_hint">Ýttu lengi á heimild til að færa hana í flokk</string>
+    <string name="sources_category_name_description">Heimildasíðan raðar heimildum sínum undir þessu nafni</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Heimildir hennar færast aftur í &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Þessi uppspretta er óvirk. Plástrar hennar eru skráðir til viðmiðunar og ekki notaðir</string>
     <string name="sources_management_open_in_browser">Opna í vafra</string>
     <string name="sources_management_report_issue">Tilkynna vandamál</string>
@@ -383,6 +387,8 @@ Veldu hvaðan á að sækja APK-skrána"</string>
     <string name="expert_mode_selected_only_on">Sýnir aðeins valda plástra</string>
     <string name="expert_mode_selected_only_off">Sýnir alla plástra</string>
     <string name="expert_mode_universal_patches">Almennar breytistillingar</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Samhæfar útgáfur</string>
     <string name="expert_mode_new_patches">Nýtt</string>
     <string name="expert_mode_options_customized">Sérsniðið</string>
     <string name="expert_mode_patch_required_by_installer">Krafist fyrir valið uppsetningarmarkmið</string>

@@ -68,6 +68,7 @@
     <string name="home_update_success">עדכון המקורות הושלם</string>
     <string name="home_update_success_subtitle">המקורות שלך מעודכנים</string>
     <string name="home_sources_are_loading">המקורות נטענים, נא להמתין…</string>
+    <string name="home_sources_no_patches">לאף אחד מהמקורות המופעלים אין תיקונים</string>
     <string name="home_search_apps">חיפוש אפליקציות</string>
     <string name="list_options_title">מיון וסינון</string>
     <string name="list_options_state_description">מיון לפי %1$s, סינון לפי %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">שם קטגוריה</string>
     <string name="home_category_name_description">מסך הבית מקבץ את האפליקציות שלו תחת שם זה</string>
     <string name="home_category_move_to">העבר לקטגוריה</string>
-    <string name="home_category_move_selected_title">העבר אפליקציות נבחרות</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">למחוק את %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">לחץ לחיצה ארוכה על מקור כדי לשנות את הסדר</string>
     <string name="sources_sort_last_updated">עודכן לאחרונה</string>
     <string name="sources_sort_enabled_first">מופעלים קודם</string>
+    <string name="sources_group_categories_hint">לחיצה ארוכה על מקור כדי להעביר אותו לקטגוריה</string>
+    <string name="sources_category_name_description">דף המקורות מקבץ את המקורות שלו תחת שם זה</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">המקורות שלה יועברו בחזרה ל-&lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">מקור זה מושבת. התיקונים שלו מופיעים לעיון ואינם מיושמים</string>
     <string name="sources_management_open_in_browser">פתח בדפדפן</string>
     <string name="sources_management_report_issue">דווח על בעיה</string>
@@ -383,6 +387,8 @@
     <string name="expert_mode_selected_only_on">מציג רק טלאים נבחרים</string>
     <string name="expert_mode_selected_only_off">מציג את כל הטלאים</string>
     <string name="expert_mode_universal_patches">טלאים אוניברסליים</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">גרסאות תואמות</string>
     <string name="expert_mode_new_patches">חדש</string>
     <string name="expert_mode_options_customized">מותאם אישית</string>
     <string name="expert_mode_patch_required_by_installer">נדרש עבור יעד ההתקנה הנבחר</string>

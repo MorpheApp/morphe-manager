@@ -68,6 +68,7 @@
     <string name="home_update_success">Източниците са актуализирани</string>
     <string name="home_update_success_subtitle">Вашите източници са актуални</string>
     <string name="home_sources_are_loading">Зареждане на източниците, моля изчакайте…</string>
+    <string name="home_sources_no_patches">Нито един от активираните източници няма кръпки</string>
     <string name="home_search_apps">Търсене на приложения</string>
     <string name="list_options_title">Сортиране и филтриране</string>
     <string name="list_options_state_description">Сортирано по %1$s, филтрирано по %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Име на категория</string>
     <string name="home_category_name_description">На началния екран приложенията са групирани под това име</string>
     <string name="home_category_move_to">Премести в категория</string>
-    <string name="home_category_move_selected_title">Премести избрани приложения</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Да се изтрие ли %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +178,10 @@
     <string name="sources_sort_manual_hint">Натиснете и задръжте източник, за да го пренаредите</string>
     <string name="sources_sort_last_updated">Последна актуализация</string>
     <string name="sources_sort_enabled_first">Първо включените</string>
+    <string name="sources_group_categories_hint">Натиснете и задръжте източник, за да го преместите в категория</string>
+    <string name="sources_category_name_description">Страницата с източници групира източниците под това име</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Източниците му се връщат към &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Този източник е деактивиран. Кръпките му са изброени за справка и не се прилагат.</string>
     <string name="sources_management_open_in_browser">Отваряне в браузър</string>
     <string name="sources_management_report_issue">Докладвай за проблем</string>
@@ -386,6 +390,8 @@
     <string name="expert_mode_selected_only_on">Показване само на избраните кръпки</string>
     <string name="expert_mode_selected_only_off">Показване на всички кръпки</string>
     <string name="expert_mode_universal_patches">Универсални кръпки</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Съвместими версии</string>
     <string name="expert_mode_new_patches">Нов</string>
     <string name="expert_mode_options_customized">Персонализиран</string>
     <string name="expert_mode_patch_required_by_installer">Изисква се за избраната инсталационна цел</string>

@@ -103,7 +103,6 @@
     <string name="home_category_name">Kateqoriya adı</string>
     <string name="home_category_name_description">Əsas ekran tətbiqlərini bu ad altında qruplaşdırır</string>
     <string name="home_category_move_to">Kateqoriyaya köçür</string>
-    <string name="home_category_move_selected_title">Seçilmiş tətbiqləri köçür</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">%s silinsin?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">Təkrar sıralamaq üçün mənbəyə uzun bas</string>
     <string name="sources_sort_last_updated">Axırıncı dəfə yeniləndi</string>
     <string name="sources_sort_enabled_first">Əvvəlcə aktivləşdirilmiş</string>
+    <string name="sources_group_categories_hint">Mənbəni kateqoriyaya köçürmək üçün onu uzun basın</string>
+    <string name="sources_category_name_description">Mənbələr səhifəsi öz mənbələrini bu ad altında qruplaşdırır</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Onun mənbələri &lt;b&gt;%s&lt;/b&gt; kateqoriyasına qayıdır</string>
     <string name="sources_patches_source_disabled_hint">Bu mənbə qapadılıb. Onun yamaqları məlumat üçün siyahıya alınıb və tətbiq olunmur</string>
     <string name="sources_management_open_in_browser">Brauzerdə aç</string>
     <string name="sources_management_report_issue">Problemi bildir</string>
@@ -384,6 +387,8 @@ APK-nı haradan götürəcəyinizi seçin"</string>
     <string name="expert_mode_selected_only_on">Yalnız seçilmiş yamaqları göstərir</string>
     <string name="expert_mode_selected_only_off">Bütün yamaqları göstərir</string>
     <string name="expert_mode_universal_patches">Ümumi yamaqlar</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Uyuşan versiyalar</string>
     <string name="expert_mode_new_patches">Yeni</string>
     <string name="expert_mode_options_customized">Fərdiləşdirilib</string>
     <string name="expert_mode_patch_required_by_installer">Seçilmiş quraşdırma hədəfi üçün tələb olunur</string>

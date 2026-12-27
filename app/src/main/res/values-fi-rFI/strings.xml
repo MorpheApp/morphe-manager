@@ -68,6 +68,7 @@
     <string name="home_update_success">Lähteiden päivitys valmis</string>
     <string name="home_update_success_subtitle">Lähteet ovat ajan tasalla</string>
     <string name="home_sources_are_loading">Lähteitä ladataan, odota…</string>
+    <string name="home_sources_no_patches">Mikään käytössä olevista lähteistä ei sisällä korjauksia</string>
     <string name="home_search_apps">Hae sovelluksia</string>
     <string name="list_options_title">Lajittele ja suodata</string>
     <string name="list_options_state_description">Järjestetty %1$s, suodatettu %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Luokan nimi</string>
     <string name="home_category_name_description">Aloitusnäyttö ryhmittelee sovelluksensa tämän nimen alle</string>
     <string name="home_category_move_to">Siirrä luokkaan</string>
-    <string name="home_category_move_selected_title">Siirrä valitut sovellukset</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Poistetaanko %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Paina ja pidä lähdettä uudelleenjärjestämistä varten</string>
     <string name="sources_sort_last_updated">Viimeksi päivitetty</string>
     <string name="sources_sort_enabled_first">Käytössä olevat ensin</string>
+    <string name="sources_group_categories_hint">Siirrä lähde kategoriaan painamalla sitä pitkään</string>
+    <string name="sources_category_name_description">Lähdesivu ryhmittelee lähteensä tämän nimen alle</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Sen lähteet siirtyvät takaisin kohteeseen &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Tämä lähde on poistettu käytöstä. Sen paikkaukset on lueteltu viitteeksi, eikä niitä sovelleta</string>
     <string name="sources_management_open_in_browser">Avaa selaimessa</string>
     <string name="sources_management_report_issue">Ilmoita ongelmasta</string>
@@ -383,6 +387,8 @@ Valitse, mistä sen APK haetaan"</string>
     <string name="expert_mode_selected_only_on">Näytetään vain valitut korjaukset</string>
     <string name="expert_mode_selected_only_off">Näytetään kaikki korjaukset</string>
     <string name="expert_mode_universal_patches">Yleispätevät lisäosat</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Yhteensopivat versiot</string>
     <string name="expert_mode_new_patches">Uusi</string>
     <string name="expert_mode_options_customized">Mukautettu</string>
     <string name="expert_mode_patch_required_by_installer">Vaaditaan valitulle asennuskohteelle</string>

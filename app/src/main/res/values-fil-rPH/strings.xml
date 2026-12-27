@@ -103,7 +103,6 @@
     <string name="home_category_name">Pangalan ng kategorya</string>
     <string name="home_category_name_description">Pinapangkat ng home screen ang mga app nito sa ilalim ng pangalang ito</string>
     <string name="home_category_move_to">Ilipat sa kategorya</string>
-    <string name="home_category_move_selected_title">Ilipat ang mga napiling app</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Burahin ang %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">Pindutin nang matagal ang isang pinagmulan upang muling ayusin</string>
     <string name="sources_sort_last_updated">Huling in-update</string>
     <string name="sources_sort_enabled_first">Naka-enable muna</string>
+    <string name="sources_group_categories_hint">Pindutin nang matagal ang isang source para ilipat ito sa isang kategorya</string>
+    <string name="sources_category_name_description">Ipinapangkat ng pahina ng mga source ang mga source nito sa ilalim ng pangalang ito</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Ang mga source nito ay babalik sa &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Ang source na ito ay hindi pinagana. Ang mga patch nito ay nakalista para sa sanggunian at hindi inilalapat.</string>
     <string name="sources_management_open_in_browser">Buksan sa browser</string>
     <string name="sources_management_report_issue">Mag-ulat ng isyu</string>
@@ -384,6 +387,8 @@ Pumili kung saan kukunin ang APK nito"</string>
     <string name="expert_mode_selected_only_on">Ipinapakita lamang ang mga napiling patch</string>
     <string name="expert_mode_selected_only_off">Ipinapakita ang lahat ng mga patch</string>
     <string name="expert_mode_universal_patches">Mga unibersal na patch</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Mga bersyong tutugma</string>
     <string name="expert_mode_new_patches">Bago</string>
     <string name="expert_mode_options_customized">Naka-customize</string>
     <string name="expert_mode_patch_required_by_installer">Kinakailangan para sa napiling target ng pag-install</string>

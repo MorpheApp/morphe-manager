@@ -68,6 +68,7 @@
     <string name="home_update_success">Η ενημέρωση πηγών ολοκληρώθηκε</string>
     <string name="home_update_success_subtitle">Οι πηγές σας είναι ενημερωμένες</string>
     <string name="home_sources_are_loading">Οι πηγές φορτώνονται, περιμένετε…</string>
+    <string name="home_sources_no_patches">Δεν υπάρχουν διαθέσιμες πηγές με διορθώσεις</string>
     <string name="home_search_apps">Αναζήτηση εφαρμογών</string>
     <string name="list_options_title">Ταξινόμηση και φιλτράρισμα</string>
     <string name="list_options_state_description">Ταξινόμηση κατά %1$s, φιλτράρισμα κατά %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Όνομα κατηγορίας</string>
     <string name="home_category_name_description">Η αρχική οθόνη ομαδοποιεί τις εφαρμογές της υπό αυτό το όνομα</string>
     <string name="home_category_move_to">Μετακίνηση στην κατηγορία</string>
-    <string name="home_category_move_selected_title">Μετακίνηση επιλεγμένων εφαρμογών</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Διαγραφή της κατηγορίας «%s»;</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Πατήστε παρατεταμένα μια πηγή για να την αναδιατάξετε</string>
     <string name="sources_sort_last_updated">Τελευταία ενημέρωση</string>
     <string name="sources_sort_enabled_first">Πρώτα οι ενεργοποιημένες</string>
+    <string name="sources_group_categories_hint">Πατήστε παρατεταμένα μια πηγή για να τη μετακινήσετε σε κατηγορία</string>
+    <string name="sources_category_name_description">Η σελίδα πηγών ομαδοποιεί τις πηγές της με αυτό το όνομα</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Οι πηγές της μεταφέρονται πίσω στο &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Αυτή η πηγή είναι απενεργοποιημένη. Οι τροποποιήσεις της παρατίθενται αποκλειστικά για αναφορά και δεν εφαρμόζονται</string>
     <string name="sources_management_open_in_browser">Άνοιγμα σε πρόγραμμα περιήγησης</string>
     <string name="sources_management_report_issue">Αναφορά προβλήματος</string>
@@ -383,6 +387,8 @@
     <string name="expert_mode_selected_only_on">Εμφάνιση μόνο επιλεγμένων επιδιορθώσεων</string>
     <string name="expert_mode_selected_only_off">Εμφάνιση όλων των επιδιορθώσεων</string>
     <string name="expert_mode_universal_patches">Γενικές τροποποιήσεις </string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Συμβατές εκδόσεις</string>
     <string name="expert_mode_new_patches">Νέο</string>
     <string name="expert_mode_options_customized">Προσαρμοσμένο</string>
     <string name="expert_mode_patch_required_by_installer">Απαιτείται για τον επιλεγμένο προορισμό εγκατάστασης</string>

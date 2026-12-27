@@ -68,6 +68,7 @@
     <string name="home_update_success">Iturrien eguneratzea amaieratu da</string>
     <string name="home_update_success_subtitle">Zure iturriak eguneratuta daude</string>
     <string name="home_sources_are_loading">Iturriak kargatzen ari dira, itxaron mesedez…</string>
+    <string name="home_sources_no_patches">Gaitutako iturrietako batek ere ez du patch-ik</string>
     <string name="home_search_apps">Bilatu aplikazioak</string>
     <string name="list_options_title">Ordenatu eta iragazi</string>
     <string name="list_options_state_description">%1$s arabera ordenatuta, %2$s arabera filtratuta</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Kategoriaren izena</string>
     <string name="home_category_name_description">Pantaila nagusiak bere aplikazioak izen honenpean taldeka gordetzen ditu</string>
     <string name="home_category_move_to">Kategoriara mugitu</string>
-    <string name="home_category_move_selected_title">Hautatutako aplikazioak mugitu</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">%s ezabatu?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Luze sakatu iturri bat berrordenatzeko</string>
     <string name="sources_sort_last_updated">Azken eguneratzea</string>
     <string name="sources_sort_enabled_first">Gaituak lehenik</string>
+    <string name="sources_group_categories_hint">Luze sakatu iturri bat kategoria batera mugitzeko</string>
+    <string name="sources_category_name_description">Iturrien orriak iturriak izen honen azpian taldekatzen ditu</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Bere iturriak &lt;b&gt;%s&lt;/b&gt;-ra itzultzen dira</string>
     <string name="sources_patches_source_disabled_hint">Iturri hau desaktibatuta dago. Bere patchak erreferentziatzat agertzen dira baina ez dira aplikatzen</string>
     <string name="sources_management_open_in_browser">Ireki nabigatzailean</string>
     <string name="sources_management_report_issue">Eman arazo baten berri</string>
@@ -383,6 +387,8 @@ Aukeratu non hartu APK-a"</string>
     <string name="expert_mode_selected_only_on">Hautatutako patch-ak soilik erakusten dira</string>
     <string name="expert_mode_selected_only_off">Patch guztiak erakusten dira</string>
     <string name="expert_mode_universal_patches">Patch universalak</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Bateragarri diren bertsioak</string>
     <string name="expert_mode_new_patches">Berria</string>
     <string name="expert_mode_options_customized">Pertsonalizatua</string>
     <string name="expert_mode_patch_required_by_installer">Hautatutako instalazio helburuetarako beharrezkoa</string>

@@ -68,6 +68,7 @@
     <string name="home_update_success">Actualizarea surselor finalizată</string>
     <string name="home_update_success_subtitle">Sursele tale sunt la zi</string>
     <string name="home_sources_are_loading">Sursele se încarcă, te rugăm să aștepți…</string>
+    <string name="home_sources_no_patches">Niciuna dintre sursele activate nu are patch-uri</string>
     <string name="home_search_apps">Caută aplicații</string>
     <string name="list_options_title">Sortează și filtrează</string>
     <string name="list_options_state_description">Sortate după %1$s, filtrate după %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Nume categorie</string>
     <string name="home_category_name_description">Ecranul principal își grupează aplicațiile sub acest nume</string>
     <string name="home_category_move_to">Mută în categorie</string>
-    <string name="home_category_move_selected_title">Mută aplicațiile selectate</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Șterge %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Țineți apăsat pe o sursă pentru a reordona</string>
     <string name="sources_sort_last_updated">Ultima actualizare</string>
     <string name="sources_sort_enabled_first">Activat mai întâi</string>
+    <string name="sources_group_categories_hint">Apasă lung pe o sursă pentru a o muta într-o categorie</string>
+    <string name="sources_category_name_description">Pagina surselor grupează sursele sub acest nume</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Sursele sale revin la &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Această sursă este dezactivată. Patch-urile sale sunt listate pentru referință și nu sunt aplicate</string>
     <string name="sources_management_open_in_browser">Deschide în browser</string>
     <string name="sources_management_report_issue">Raportează o problemă</string>
@@ -383,6 +387,8 @@ Selectați locul de unde să fie preluat fișierul APK"</string>
     <string name="expert_mode_selected_only_on">Se afișează doar patch-urile selectate</string>
     <string name="expert_mode_selected_only_off">Se afișează toate patch-urile</string>
     <string name="expert_mode_universal_patches">Patch-uri universale</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Versiuni compatibile</string>
     <string name="expert_mode_new_patches">Nou</string>
     <string name="expert_mode_options_customized">Personalizat</string>
     <string name="expert_mode_patch_required_by_installer">Necesar pentru ținta de instalare selectată</string>

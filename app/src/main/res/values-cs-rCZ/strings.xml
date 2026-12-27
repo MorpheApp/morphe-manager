@@ -68,6 +68,7 @@
     <string name="home_update_success">Aktualizace zdrojů dokončena</string>
     <string name="home_update_success_subtitle">Vaše zdroje jsou aktuální</string>
     <string name="home_sources_are_loading">Zdroje se načítají, počkejte prosím…</string>
+    <string name="home_sources_no_patches">Žádný z povolených zdrojů nemá patche</string>
     <string name="home_search_apps">Hledat aplikace</string>
     <string name="list_options_title">Seřadit a filtrovat</string>
     <string name="list_options_state_description">Seřazeno podle %1$s, filtrováno podle %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Název kategorie</string>
     <string name="home_category_name_description">Domovská obrazovka skupuje své aplikace pod tímto názvem</string>
     <string name="home_category_move_to">Přesunout do kategorie</string>
-    <string name="home_category_move_selected_title">Přesunout vybrané aplikace</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Smazat %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Dlouhým stisknutím zdroje jej můžete přeřadit</string>
     <string name="sources_sort_last_updated">Naposledy aktualizováno</string>
     <string name="sources_sort_enabled_first">Povoleno nejdříve</string>
+    <string name="sources_group_categories_hint">Dlouhým stisknutím zdroje jej přesunete do kategorie</string>
+    <string name="sources_category_name_description">Stránka zdrojů seskupuje své zdroje pod tímto názvem</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Jeho zdroje se vrátí do &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Tento zdroj je vypnutý. Jeho záplaty jsou uvedeny pouze pro informaci a nejsou aplikovány</string>
     <string name="sources_management_open_in_browser">Otevřít v prohlížeči</string>
     <string name="sources_management_report_issue">Nahlásit problém</string>
@@ -383,6 +387,8 @@ Vyberte, odkud vzít její APK"</string>
     <string name="expert_mode_selected_only_on">Zobrazují se pouze vybrané záplaty</string>
     <string name="expert_mode_selected_only_off">Zobrazují se všechny záplaty</string>
     <string name="expert_mode_universal_patches">Univerzální záplaty</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Kompatibilní verze</string>
     <string name="expert_mode_new_patches">Nový</string>
     <string name="expert_mode_options_customized">Přizpůsobené</string>
     <string name="expert_mode_patch_required_by_installer">Vyžadováno pro vybraný cíl instalace</string>
