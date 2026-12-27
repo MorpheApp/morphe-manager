@@ -1,5 +1,5 @@
 name: Run unit tests
-description: Runs the unit tests of every module. Java and the Gradle cache have to be set up before
+description: Runs the unit tests of every module. The build has to be set up before, see setup-build
 
 runs:
   using: composite

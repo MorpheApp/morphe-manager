@@ -44,22 +44,8 @@ jobs:
           echo "${{ secrets.KEYSTORE_B64 }}" | base64 -d > app/keystore.jks
           ls -la app/keystore.jks
 
-      - name: Setup Java
-        uses: actions/setup-java@v6
-        with:
-          distribution: 'temurin'
-          # 17 and 25 are the toolchains that build the embedded JVMs, 17 also shrinks their host.
-          # The last one listed, 21, stays the default that runs Gradle
-          java-version: |
-            17
-            25
-            21
-
-      - name: Cache Gradle
-        uses: burrunan/gradle-cache-action@v3
-        with:
-          # All that lands there is what Robolectric fetches, which the unit tests cache themselves
-          save-maven-dependencies-cache: false
+      - name: Set up the build
+        uses: ./.github/actions/setup-build
 
       - name: Run unit tests
         uses: ./.github/actions/unit-tests
