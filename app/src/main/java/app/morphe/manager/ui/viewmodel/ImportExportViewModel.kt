@@ -41,6 +41,7 @@ import app.morphe.manager.domain.manager.ScheduleInterval
 import app.morphe.manager.domain.manager.SettingsSection
 import app.morphe.manager.domain.manager.SigningKeyInfo
 import app.morphe.manager.domain.repository.PatchBundleRepository
+import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFAULT_SOURCE_UID
 import app.morphe.manager.domain.repository.PatchOptionsRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
 import app.morphe.manager.domain.repository.SelectionSetRepository
@@ -194,6 +195,12 @@ class ImportExportViewModel(
             // live outside PreferencesManager, so they're applied here rather than in importSettings
             settings.appLanguage?.let { AppLocale.select(app, it) }
             settings.homeAppButtons?.let(homeAppButtonPreferences::importState)
+
+            // Through the source itself, so its patches follow the channel the backup is on. That
+            // goes last, as leaving prerelease turns experimental versions off
+            val official = setOf(DEFAULT_SOURCE_UID)
+            settings.officialExperimentalVersions?.let { patchBundleRepository.setUseExperimentalVersions(official, it) }
+            settings.officialPrerelease?.let { patchBundleRepository.setUsePrerelease(official, it) }
 
             // Called whenever sources are taken, so Replace can clear existing custom sources even
             // when the backup has none, and never otherwise, so declining them leaves them alone

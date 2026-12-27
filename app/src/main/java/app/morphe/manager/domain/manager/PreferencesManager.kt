@@ -419,6 +419,14 @@ class PreferencesManager(
         val patcherErrorSoundUri: String? = null,
         val homeAppButtons: HomeAppButtonSnapshot? = null
     ) {
+        // Older exports only have the UID sets for the toggles of the official source, the one UID
+        // that is stable across devices
+        val officialPrerelease: Boolean?
+            get() = officialBundlePrerelease ?: bundlePrereleasesEnabled?.contains(DEFAULT_SOURCE_UID.toString())
+        val officialExperimentalVersions: Boolean?
+            get() = officialBundleExperimentalVersions
+                ?: bundleExperimentalVersionsEnabled?.contains(DEFAULT_SOURCE_UID.toString())
+
         /**
          * This snapshot with only the settings of [sections] left in it. Import skips whatever is
          * null, so the same cut serves an export that leaves a section out and an import that
@@ -561,6 +569,10 @@ class PreferencesManager(
         patcherErrorSoundUri = patcherErrorSoundUri.get()
     )
 
+    /**
+     * Takes [snapshot] over, except for what is kept outside the preferences and for the toggles of
+     * the sources, which [app.morphe.manager.domain.repository.PatchBundleRepository] switches.
+     */
     suspend fun importSettings(snapshot: SettingsSnapshot) = edit {
         snapshot.pureBlackTheme?.let { pureBlackTheme.value = it }
         snapshot.colorAccents?.let { colorAccents.value = it }
@@ -601,23 +613,6 @@ class PreferencesManager(
         snapshot.keystorePassword?.let { keystorePassword.value = it }
         snapshot.firstLaunch?.let { firstLaunch.value = it }
         snapshot.useManagerPrereleases?.let { useManagerPrereleases.value = it }
-        // Exports carry the official source's toggles as readable booleans; older ones only have
-        // the UID sets, where the official source is the one UID that is stable across devices
-        val officialUid = DEFAULT_SOURCE_UID.toString()
-        val officialPrerelease = snapshot.officialBundlePrerelease
-            ?: snapshot.bundlePrereleasesEnabled?.contains(officialUid)
-        val officialExperimental = snapshot.officialBundleExperimentalVersions
-            ?: snapshot.bundleExperimentalVersionsEnabled?.contains(officialUid)
-        officialPrerelease?.let { enabled ->
-            val current = bundlePrereleasesEnabled.value.toMutableSet()
-            if (enabled) current.add(officialUid) else current.remove(officialUid)
-            bundlePrereleasesEnabled.value = current
-        }
-        officialExperimental?.let { enabled ->
-            val current = bundleExperimentalVersionsEnabled.value.toMutableSet()
-            if (enabled) current.add(officialUid) else current.remove(officialUid)
-            bundleExperimentalVersionsEnabled.value = current
-        }
         snapshot.showGreetingPhrases?.let { showGreetingPhrases.value = it }
         snapshot.showRepatchNotice?.let { showRepatchNotice.value = it }
         snapshot.showGamesButton?.let { showGamesButton.value = it }

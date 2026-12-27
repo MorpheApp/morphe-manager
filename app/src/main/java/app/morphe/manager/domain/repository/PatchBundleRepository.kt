@@ -26,6 +26,7 @@ import app.morphe.manager.data.room.bundles.PatchBundleEntity
 import app.morphe.manager.data.room.bundles.PatchBundleProperties
 import app.morphe.manager.data.room.bundles.Source
 import app.morphe.manager.domain.bundles.*
+import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.usesPrerelease
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.patcher.patch.BundleAppMetadata
@@ -786,7 +787,8 @@ class PatchBundleRepository(
      * or [JsonPatchBundle] has one, any other uid is left alone in memory.
      *
      * The enabled sources are redownloaded in one pass, so the new channel takes effect at once;
-     * a disabled one picks it up once enabled again, see [disable].
+     * a disabled one picks it up once enabled again, see [disable]. One already on the channel
+     * asked for has nothing to download.
      */
     suspend fun setUsePrerelease(uids: Set<Int>, usePrerelease: Boolean) {
         if (uids.isEmpty()) return
@@ -804,7 +806,9 @@ class PatchBundleRepository(
             val switched = mutableSetOf<Int>()
             val sources = ready.sources.mutate { mut ->
                 uids.forEach { uid ->
-                    val updated = when (val src = mut[uid]) {
+                    val src = mut[uid]
+                    if (src?.usesPrerelease == usePrerelease) return@forEach
+                    val updated = when (src) {
                         is APIPatchBundle -> src.copy(usePrerelease = usePrerelease)
                         is JsonPatchBundle -> src.copy(usePrerelease = usePrerelease)
                         else -> return@forEach

@@ -260,6 +260,22 @@ class PatchBundleRepositoryTest {
     }
 
     @Test
+    fun `only a source that changes its channel is downloaded again`() = test {
+        val uid = addSource("one")
+        downloads = CountDownLatch(1)
+
+        repository.setUsePrerelease(setOf(uid), false)
+        repository.setUsePrerelease(setOf(uid), true)
+        repository.activeUpdateUidsFlow.first { uid in it }
+        downloads.countDown()
+        repository.activeUpdateUidsFlow.first { it.isEmpty() }
+        repository.isUpdatingBundles.first { !it }
+
+        assertTrue(uid.toString() in prefs.bundlePrereleasesEnabled.get())
+        assertEquals(2, requests["https://one.example.com/patches-bundle.json"]!!.get())
+    }
+
+    @Test
     fun `removing a source stops its download and leaves nothing behind`() = test {
         downloads = CountDownLatch(1)
         val uid = repository.createRemotes(listOf(publish("one"))).single()
@@ -284,6 +300,8 @@ class PatchBundleRepositoryTest {
         assertEquals("1.0.0", source(uid)!!.installedVersionSignature)
     }
 
+    // The getter of the property the IDE suggests is protected
+    @Suppress("UsePropertyAccessSyntax")
     @Test
     fun `an update without a connection says so`() = test {
         shadowOf(app.getSystemService(ConnectivityManager::class.java)).setDefaultNetworkActive(false)

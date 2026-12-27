@@ -8,6 +8,7 @@ package app.morphe.manager.ui.viewmodel
 import app.morphe.manager.domain.backup.BundleSnapshot
 import app.morphe.manager.domain.backup.PatchBundleDataExportFile
 import app.morphe.manager.domain.backup.SettingsExporter
+import app.morphe.manager.domain.manager.PreferencesManager
 import kotlin.test.*
 
 /**
@@ -69,6 +70,17 @@ class ImportExportSerializationTest {
         // Null is what keeps Merge from touching toggles the backup never spoke about
         assertNull(decoded.prerelease)
         assertNull(decoded.experimentalVersions)
+    }
+
+    @Test
+    fun `the channel of the official source is read from either backup format`() {
+        fun channel(settings: String) =
+            settingsJson.decodeFromString<PreferencesManager.SettingsSnapshot>(settings).officialPrerelease
+
+        assertEquals(false, channel("""{"officialBundlePrerelease": false}"""))
+        assertEquals(true, channel("""{"bundlePrereleasesEnabled": ["0", "123"]}"""))
+        assertEquals(false, channel("""{"bundlePrereleasesEnabled": ["123"]}"""))
+        assertNull(channel("{}"))
     }
 
     @Test
