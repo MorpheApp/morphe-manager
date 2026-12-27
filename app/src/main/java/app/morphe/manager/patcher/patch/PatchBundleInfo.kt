@@ -242,11 +242,17 @@ sealed class PatchBundleInfo {
 
         /**
          * The sources contributing to a run by default: those standing behind the APK's version,
-         * see [Scoped.offersVersion], and [chosenUid] whatever it says. When none does, the user
+         * see [Scoped.offersVersion], and whatever they say, [chosenUid] and the ones in
+         * [pickedUids], which the user picked patches from by hand. When none does, the user
          * went past the warning about the version, so every source contributes.
          */
-        fun List<Scoped>.contributingAt(experimentalEnabledUids: Set<String>, chosenUid: Int? = null) =
-            filter { it.uid == chosenUid || it.offersVersion(experimentalEnabledUids) }.ifEmpty { this }
+        fun List<Scoped>.contributingAt(
+            experimentalEnabledUids: Set<String>,
+            chosenUid: Int? = null,
+            pickedUids: Set<Int> = emptySet()
+        ) = filter {
+            it.uid == chosenUid || it.uid in pickedUids || it.offersVersion(experimentalEnabledUids)
+        }.ifEmpty { this }
     }
 }
 

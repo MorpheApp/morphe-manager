@@ -195,10 +195,12 @@ class RunPlanner(
         val configurationKey = patchSelectionRepository.configurationKeyFor(app.packageName, request.repatchPackageName)
 
         // A source not standing behind this version, one marking it experimental with those
-        // switched off, contributes nothing unless the user adds it back by hand
+        // switched off, contributes nothing unless the user adds it back by hand. Patches saved
+        // from it are that, and leaving them out would clear them with the next save
         val contributingBundles = allBundles.contributingAt(
             prefs.bundleExperimentalVersionsEnabled.get(),
-            chosenUid = bundleUid
+            chosenUid = bundleUid,
+            pickedUids = if (expertMode) savedConfiguration.pickedSources(configurationKey, allBundles) else emptySet()
         )
 
         // Opens the selection by hand, which the patches' own availability for the install

@@ -362,15 +362,23 @@ class BatchPlanResolver(
 
         if (!support.hasPatches) return blocked()
 
+        val configurationKey = configurationKeyFor(target)
+
         // Every source that has something to contribute is used, as expert mode merges them.
         // Simple mode asks for one instead, which a queue cannot stop to do, and picking one for
         // the user would silently drop patches they rely on
         val contributing = bundles
             .filter { it.patchSequence(allowIncompatible).any() }
-            .contributingAt(prefs.bundleExperimentalVersionsEnabled.get())
+            .contributingAt(
+                prefs.bundleExperimentalVersionsEnabled.get(),
+                pickedUids = if (prefs.useExpertMode.get()) {
+                    savedConfiguration.pickedSources(configurationKey, bundles)
+                } else {
+                    emptySet()
+                }
+            )
         if (contributing.isEmpty()) return blocked()
 
-        val configurationKey = configurationKeyFor(target)
         val selection = resolveSelection(
             configurationKey = configurationKey,
             bundles = contributing,

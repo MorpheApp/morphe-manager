@@ -183,6 +183,10 @@ class SavedPatchConfiguration(
         bundles: List<PatchBundleInfo.Scoped>
     ): PatchSelection = validatePatchSelection(saved(configurationKey, bundles), bundles.patchesByName())
 
+    /** The sources among [bundles] that [validSelection] holds patches of. */
+    suspend fun pickedSources(configurationKey: String, bundles: List<PatchBundleInfo.Scoped>): Set<Int> =
+        validSelection(configurationKey, bundles).filterValues { it.isNotEmpty() }.keys
+
     /**
      * [validSelection] brought up to date with the patches added to [bundles] since it was saved,
      * which follow their own default for the install target. Null when nothing was saved for them,
