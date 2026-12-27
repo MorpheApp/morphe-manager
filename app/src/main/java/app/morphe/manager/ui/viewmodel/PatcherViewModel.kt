@@ -891,24 +891,28 @@ class PatcherViewModel(
      * A configuration describes an install, and every install of an app keeps its own. A run that
      * produced a copy therefore leaves the one it started from untouched: what it writes is a
      * copy, taken at the moment the copy came into being.
+     *
+     * Only expert mode reads it back, so a run of simple mode leaves it as it is.
      */
     private suspend fun persistConfiguration(
         configurationPackageName: String,
         selection: PatchSelection,
         options: Options,
         bundles: Map<Int, PatchBundleInfo.Scoped>
-    ) = savedConfiguration.save(
-        configurationKey = configurationPackageName,
-        selection = selection,
-        scope = input.sourceScope,
-        // Options simple mode keeps in its settings stay there, rather than replacing the ones
-        // saved for the sources they name
-        options = options.takeIf { input.selectedByHand },
-        // Taken here as well as before patching, because a copy starts out with no snapshot of
-        // its own and would flag every patch it was just built with as new
-        seenPatches = bundles.values.patchNamesByUid(),
-        otherBuildPatches = bundles.values.otherBuildPatchesByUid()
-    )
+    ) {
+        if (!input.selectedByHand || !prefs.useExpertMode.get()) return
+
+        savedConfiguration.save(
+            configurationKey = configurationPackageName,
+            selection = selection,
+            scope = input.sourceScope,
+            options = options,
+            // Taken here as well as before patching, because a copy starts out with no snapshot of
+            // its own and would flag every patch it was just built with as new
+            seenPatches = bundles.values.patchNamesByUid(),
+            otherBuildPatches = bundles.values.otherBuildPatchesByUid()
+        )
+    }
 
     override var downloadProgress by savedStateHandle.saveable(
         key = "downloadProgress",

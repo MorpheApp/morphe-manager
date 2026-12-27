@@ -214,13 +214,6 @@ class SavedPatchConfiguration(
     }
 
     /**
-     * [validSelection] together with what [bundles] changed since it was saved, the patches added
-     * to them left as they are. Null when nothing was saved for them.
-     */
-    suspend fun savedSelection(configurationKey: String, bundles: List<PatchBundleInfo.Scoped>): Selection? =
-        read(configurationKey, bundles)?.let { Selection(it.validated, it.changes(bundles)) }
-
-    /**
      * What [bundles] changed since the selection under [configurationKey] was saved. Nothing when
      * nothing was saved for them, so a first run tells no patch apart as new.
      */
@@ -273,8 +266,6 @@ class SavedPatchConfiguration(
      * is kept, see [patchesToKeep]. Selection, options and snapshot are written in one transaction,
      * so a process killed midway cannot leave a selection behind without the snapshot it goes with.
      *
-     * @param options Saved with it where the patches were picked by hand. Null leaves the saved
-     *   ones alone, as simple mode keeps its options on the app's preference screen.
      * @param seenPatches Per source, every patch it carries now. Without this snapshot the next
      *   run cannot tell a patch the user deselected from one added since.
      * @param otherBuildPatches Per source, the patches of other builds of the app, whose saved
@@ -284,7 +275,7 @@ class SavedPatchConfiguration(
         configurationKey: String,
         selection: PatchSelection,
         scope: Set<Int>,
-        options: Options?,
+        options: Options,
         seenPatches: Map<Int, Set<String>>,
         otherBuildPatches: Map<Int, Set<String>>
     ) = db.withTransaction {
@@ -295,7 +286,7 @@ class SavedPatchConfiguration(
         }
         val kept = patchesToKeep(seenPatches, otherBuildPatches, saved)
         selectionRepository.updateSelection(configurationKey, keepingStored(selection, stored, kept), scope)
-        options?.let { optionsRepository.saveOptions(configurationKey, it, keeping = kept) }
+        optionsRepository.saveOptions(configurationKey, options, keeping = kept)
         seenPatches.forEach { (bundleUid, patchNames) ->
             val seenForOtherBuilds = otherBuildPatches[bundleUid].orEmpty().takeIf { it.isNotEmpty() }
                 ?.let { names -> selectionRepository.getSeenPatches(configurationKey, bundleUid)?.intersect(names) }

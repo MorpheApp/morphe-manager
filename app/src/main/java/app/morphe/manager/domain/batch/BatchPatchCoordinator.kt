@@ -64,7 +64,6 @@ class BatchPatchCoordinator(
     private val prefs: PreferencesManager,
     private val resolver: BatchPlanResolver,
     private val workerRepository: WorkerRepository,
-    private val patchBundleRepository: PatchBundleRepository,
     private val savedConfiguration: SavedPatchConfiguration,
     private val installedAppRepository: InstalledAppRepository,
     private val originalApkRepository: OriginalApkRepository,
@@ -799,24 +798,20 @@ class BatchPatchCoordinator(
         val configurationKey = builtConfigurationKey(item.packageName, currentPackageName, isClone)
 
         // What the user chose to patch with is recorded whether the APK is kept: the
-        // two are separate settings, and the summary can still install from the workspace
-        savedConfiguration.save(
-            configurationKey = configurationKey,
-            selection = item.selection,
-            // Scoped to every source the plan considered, so a source the user ended up taking
-            // nothing from has its stale selection cleared rather than left behind. A chosen
-            // source turned every other one down, which the next plan would otherwise merge back
-            scope = if (item.chosenBundleUid != null) {
-                patchBundleRepository.awaitSnapshot().enabledInfo.keys
-            } else {
-                item.bundles.mapTo(mutableSetOf()) { it.uid }.ifEmpty { item.selection.keys }
-            },
-            // Options simple mode keeps on its preference screen stay there, rather than replacing
-            // the ones saved for the sources they name
-            options = item.options.takeIf { item.selectedByHand },
-            seenPatches = item.bundles.associate { it.uid to it.patchNames },
-            otherBuildPatches = item.bundles.associate { it.uid to it.otherBuildPatchNames }
-        )
+        // two are separate settings, and the summary can still install from the workspace.
+        // Only expert mode reads it back, so a run of simple mode leaves it as it is
+        if (item.selectedByHand && prefs.useExpertMode.get()) {
+            savedConfiguration.save(
+                configurationKey = configurationKey,
+                selection = item.selection,
+                // Scoped to every source the plan considered, so a source the user ended up taking
+                // nothing from has its stale selection cleared rather than left behind
+                scope = item.bundles.mapTo(mutableSetOf()) { it.uid }.ifEmpty { item.selection.keys },
+                options = item.options,
+                seenPatches = item.bundles.associate { it.uid to it.patchNames },
+                otherBuildPatches = item.bundles.associate { it.uid to it.otherBuildPatchNames }
+            )
+        }
 
         // A build that is not kept only lives long enough for the summary to install it and is
         // dropped together with the workspace

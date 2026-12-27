@@ -450,9 +450,8 @@ class BatchPlanResolver(
 
     /**
      * Mirrors the single-app selection rules across every contributing bundle. Simple mode
-     * patches with the bundle defaults, while a selection set up by hand, as expert mode always
-     * has and simple mode has for sources that select nothing by default, is the validated
-     * saved one where there is any. Whichever selection is reached, the patches' own
+     * patches with the bundle defaults alone, while expert mode takes the validated saved
+     * selection where there is any. Whichever selection is reached, the patches' own
      * availability for the install target has the final say.
      */
     private suspend fun resolveSelection(
@@ -471,10 +470,7 @@ class BatchPlanResolver(
             .filterValues { it.isNotEmpty() }
             .applyAvailability(installerType, apkArchitecture, patchesByName)
 
-        // The single-app flow opens the selection by hand in simple mode too when the defaults
-        // leave nothing, and saves what is picked there
-        val selectedByHand = prefs.useExpertMode.get() || defaults.isEmpty()
-        if (!selectedByHand) return ResolvedSelection(defaults, selectedByHand = false)
+        if (!prefs.useExpertMode.get()) return ResolvedSelection(defaults, selectedByHand = false)
 
         // Patches added to a bundle since the last run follow their own default, the same rule
         // the expert dialog applies when it merges new patches in

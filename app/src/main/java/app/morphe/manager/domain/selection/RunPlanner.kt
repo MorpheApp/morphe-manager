@@ -228,10 +228,10 @@ class RunPlanner(
             // A hidden source keeps what was saved for it, so offering it back brings that along.
             // Set apart, since the run does not reach it: what it holds decides nothing about the
             // patches of the sources the run starts with
-            val heldBackSelections = savedConfiguration.validSelection(
+            val heldBackSelections = if (expertMode) savedConfiguration.validSelection(
                 configurationKey,
                 availableBundles.filter { it.uid in heldBackSources }
-            )
+            ) else emptyMap()
 
             // Nothing saved can stand in for it: a run building a copy saves only once it is over
             if (picked != null) return expert(heldBackSelections + picked.patches, picked.options)
@@ -260,17 +260,8 @@ class RunPlanner(
         }
 
         return when (val choice = simpleModeChoice(contributingBundles, allBundles, bundleUid, target, request.allowIncompatible)) {
-            // Hidden sources are read here too, for the same reason the expert branch reads
-            // them: the dialog can offer one back, and it has to have something to offer.
-            // Validated as the expert branch does, so patches the sources dropped are not offered
-            SimpleChoice.NothingByDefault -> {
-                val saved = savedConfiguration.savedSelection(configurationKey, availableBundles)
-                expert(
-                    saved?.patches.orEmpty(),
-                    savedConfiguration.options(configurationKey, availableBundles),
-                    saved?.changes ?: PatchChanges()
-                )
-            }
+            // What is saved belongs to expert mode, so the selection opens with nothing picked
+            SimpleChoice.NothingByDefault -> expert(emptyMap(), emptyMap())
 
             is SimpleChoice.Choose -> RunPlan.ChooseSource(choice.candidates)
 

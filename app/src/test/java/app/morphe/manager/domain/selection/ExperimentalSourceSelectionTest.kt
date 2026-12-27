@@ -78,7 +78,7 @@ class ExperimentalSourceSelectionTest {
             configurationKey = PACKAGE,
             selection = selection,
             scope = setOf(STABLE, EXPERIMENTAL),
-            options = null,
+            options = emptyMap(),
             seenPatches = bundles.patchNamesByUid(),
             otherBuildPatches = emptyMap()
         )
