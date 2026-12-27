@@ -12,6 +12,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.rules.TemporaryFolder
 import java.io.File
+import java.io.IOException
 import kotlin.test.*
 
 class FileUtilsTest {
@@ -88,5 +89,37 @@ class FileUtilsTest {
         job.join()
 
         assertFalse(staleTrash.exists(), "Stale trash directories should be swept during purge")
+    }
+
+    @Test
+    fun `a file moved over another takes its place`() {
+        val target = tempFolder.newFile("target").apply { writeText("old") }
+        val source = tempFolder.newFile("source").apply { writeText("new") }
+
+        source.moveOver(target)
+
+        assertEquals("new", target.readText())
+        assertFalse(source.exists())
+    }
+
+    @Test
+    fun `a move that fails keeps the file there and says why`() {
+        val target = tempFolder.newFile("target").apply { writeText("old") }
+
+        assertFailsWith<IOException> { File(tempFolder.root, "missing").moveOver(target) }
+
+        assertEquals("old", target.readText())
+    }
+
+    @Test
+    fun `an atomic write replaces the file only once it is complete`() {
+        val file = tempFolder.newFile("file").apply { writeText("old") }
+
+        assertFailsWith<IOException> { file.writeAtomically { it.write(1); throw IOException() } }
+        assertEquals("old", file.readText())
+
+        file.writeTextAtomically("new")
+        assertEquals("new", file.readText())
+        assertEquals(listOf("file"), tempFolder.root.list()?.toList())
     }
 }

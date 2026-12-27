@@ -7,6 +7,8 @@ import org.gradle.api.GradleException
 import org.gradle.api.logging.Logger
 import java.io.File
 import java.net.URI
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 
 /**
@@ -29,7 +31,7 @@ internal fun downloadPinned(url: String, sha256: String, cache: File, logger: Lo
         partial.delete()
         throw GradleException("$url has SHA-256 $actual instead of $expected")
     }
-    if (!partial.renameTo(cached)) throw GradleException("Could not move the download into $cached")
+    Files.move(partial.toPath(), cached.toPath(), StandardCopyOption.ATOMIC_MOVE)
     return cached
 }
 

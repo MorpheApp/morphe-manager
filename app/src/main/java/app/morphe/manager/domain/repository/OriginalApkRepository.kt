@@ -20,6 +20,7 @@ import app.morphe.manager.patcher.split.SplitApkInspector
 import app.morphe.manager.patcher.util.NativeLibs
 import app.morphe.manager.util.FilenameUtils
 import app.morphe.manager.util.UNSPECIFIED_VERSION
+import app.morphe.manager.util.moveOver
 import app.morphe.patcher.apk.SplitArchive
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -31,8 +32,6 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.nio.file.AtomicMoveNotSupportedException
-import java.nio.file.Files
-import java.nio.file.StandardCopyOption
 
 private const val TAG = "Morphe OriginalApkRepository"
 
@@ -48,9 +47,7 @@ private inline fun writeThroughStaging(target: File, write: (staging: File) -> B
     val staging = File(target.path + STAGING_SUFFIX)
     try {
         if (!write(staging)) return false
-        // Files.move replaces the archive in one step and reports why it could not, which
-        // File.renameTo neither guarantees nor tells
-        Files.move(staging.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING)
+        staging.moveOver(target)
         return true
     } catch (e: Exception) {
         staging.delete()
@@ -78,12 +75,7 @@ internal fun stripThroughStaging(source: File, target: File, supportedAbis: List
  */
 internal fun moveIntoPlace(source: File, target: File) {
     try {
-        Files.move(
-            source.toPath(),
-            target.toPath(),
-            StandardCopyOption.ATOMIC_MOVE,
-            StandardCopyOption.REPLACE_EXISTING
-        )
+        source.moveOver(target)
     } catch (_: AtomicMoveNotSupportedException) {
         copyThroughStaging(source, target)
     }
@@ -114,7 +106,7 @@ class OriginalApkRepository(
     // A split archive is unpacked to be read, so each revision of a file is read only once
     private val identities = HashMap<ApkFileStamp, ApkIdentity>()
 
-    // One archive at a time, as each takes the space of its base module while it is read
+    // One archive at a time, as each take the space of its base module while it is read
     private val identityMutex = Mutex()
 
     fun getAll() = dao.getAll().distinctUntilChanged()

@@ -22,6 +22,7 @@ import app.morphe.manager.domain.bundles.PatchBundleSource
 import app.morphe.manager.domain.bundles.RemotePatchBundle
 import app.morphe.manager.domain.bundles.RemoteSourceRejection
 import app.morphe.manager.domain.bundles.RemoteUrlCheck
+import app.morphe.manager.domain.bundles.makeReplaceable
 import app.morphe.manager.domain.manager.AutoUpdates
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.PatchBundleRepository.BundleState
@@ -228,9 +229,12 @@ class PatchBundleRepositoryTest {
 
     @Test
     fun `an update that waited for another one does not download its bundles again`() = test {
-        addSource("one")
+        val uid = addSource("one")
+        source(uid)!!.makeReplaceable()
+        publish("one", "2.0.0")
         downloads = CountDownLatch(1)
-        val uid = repository.createRemotes(listOf(publish("two"))).single()
+
+        repository.updateCheck(allowUnsafeNetwork = true)
         repository.activeUpdateUidsFlow.first { uid in it }
         // Undispatched, so it is waiting on the running update before the download goes on
         val following = launch(start = CoroutineStart.UNDISPATCHED) {
@@ -238,12 +242,12 @@ class PatchBundleRepositoryTest {
         }
         downloads.countDown()
         following.join()
-        awaitInstalled(uid, "1.0.0")
+        awaitInstalled(uid, "2.0.0")
 
-        // The source added alone tells how many requests a single download takes
+        // One download takes several requests, as many for either version
         assertEquals(
             requests["https://one.example.com/1.0.0.mpp"]!!.get(),
-            requests["https://two.example.com/1.0.0.mpp"]!!.get()
+            requests["https://one.example.com/2.0.0.mpp"]!!.get()
         )
     }
 

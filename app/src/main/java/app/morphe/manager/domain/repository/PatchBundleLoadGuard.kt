@@ -10,6 +10,7 @@ import android.os.Build
 import android.util.Log
 import app.morphe.manager.BuildConfig
 import app.morphe.manager.util.LOG_TAG
+import app.morphe.manager.util.writeTextAtomically
 import java.io.File
 
 /**
@@ -160,7 +161,7 @@ class PatchBundleLoadGuard(
                 return@runCatching
             }
 
-            ledgerFile.writeText(
+            ledgerFile.writeTextAtomically(
                 strikes.entries.joinToString("\n") { (uid, strike) ->
                     "$uid|${strike.count}|${strike.stamp}"
                 }

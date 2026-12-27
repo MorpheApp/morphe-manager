@@ -690,7 +690,7 @@ class PatchBundleRepository(
             // After store is updated, trigger update for bundles that were just enabled
             if (beingEnabledUids.isNotEmpty()) {
                 Log.d(LOG_TAG, "Triggering update for re-enabled bundles: $beingEnabledUids")
-                updater.start(
+                queueUpdate(
                     BundleUpdateRequest(
                         target = BundleUpdateTarget(custom = { bundle ->
                             val matches = bundle.uid in beingEnabledUids && bundle.enabled
@@ -820,7 +820,7 @@ class PatchBundleRepository(
                 }
             }
             if (switched.isNotEmpty()) {
-                updater.start(BundleUpdateRequest(target = BundleUpdateTarget(uids = switched), force = true))
+                queueUpdate(BundleUpdateRequest(target = BundleUpdateTarget(uids = switched), force = true))
             }
             ready.copy(sources = sources)
         }
@@ -1153,14 +1153,12 @@ class PatchBundleRepository(
         allowUnsafeNetwork: Boolean = false,
     ) {
         val uids = sources.map { it.uid }.toSet()
-        store.dispatch(
-            Update(
-                BundleUpdateRequest(
-                    target = BundleUpdateTarget(uids = uids),
-                    force = force,
-                    showMessage = showMessage,
-                    allowUnsafeNetwork = allowUnsafeNetwork,
-                )
+        queueUpdate(
+            BundleUpdateRequest(
+                target = BundleUpdateTarget(uids = uids),
+                force = force,
+                showMessage = showMessage,
+                allowUnsafeNetwork = allowUnsafeNetwork,
             )
         )
     }
@@ -1272,6 +1270,12 @@ class PatchBundleRepository(
 
             doReload()
         }
+
+    /**
+     * Starts [request] through the store queue. Asked for from within an action, the update then
+     * reads the sources as that action leaves them.
+     */
+    private suspend fun queueUpdate(request: BundleUpdateRequest) = store.dispatch(Update(request))
 
     private inner class Update(private val request: BundleUpdateRequest) : Action<BundleState> {
         override fun toString() = if (request.force) "Redownload remote bundles" else "Update check"
@@ -1517,7 +1521,7 @@ class PatchBundleRepository(
 
             val newState = doReload()
 
-            updater.start(
+            queueUpdate(
                 BundleUpdateRequest(
                     target = BundleUpdateTarget(custom = { bundle ->
                         bundle.uid != DEFAULT_SOURCE_UID &&

@@ -5,6 +5,7 @@
 
 package app.morphe.manager.patcher.runtime.jvm
 
+import app.morphe.manager.util.moveOver
 import java.io.ByteArrayOutputStream
 import java.io.DataOutputStream
 import java.io.File
@@ -49,7 +50,7 @@ object JvmTrustStore {
     fun write(certificates: Map<String, Certificate>, target: File, staging: File) {
         if (certificates.isEmpty()) throw IOException("No certificates to trust")
         staging.writeBytes(encode(certificates))
-        if (!staging.renameTo(target)) throw IOException("Could not move the trust store into $target")
+        staging.moveOver(target)
     }
 
     internal fun encode(certificates: Map<String, Certificate>): ByteArray {

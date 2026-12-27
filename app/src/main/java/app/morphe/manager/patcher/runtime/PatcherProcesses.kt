@@ -35,6 +35,7 @@ import app.morphe.manager.util.AppCoroutineScope
 import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.util.bytesToMebibytes
 import app.morphe.manager.util.describe
+import app.morphe.manager.util.moveOver
 import app.morphe.manager.util.processAbi
 import app.morphe.manager.util.processExits
 import kotlinx.coroutines.CancellableContinuation
@@ -382,7 +383,7 @@ class PatcherProcesses(
             }
 
             if (!staging.isFile) throw IOException("The JVM made no AOT cache")
-            if (!staging.renameTo(installed.aotCache)) throw IOException("Could not move the AOT cache into place")
+            staging.moveOver(installed.aotCache)
             Log.i(LOG_TAG, "Made the AOT cache of the patcher JVM, ${bytesToMebibytes(installed.aotCache.length())}MB")
         } catch (e: CancellationException) {
             throw e

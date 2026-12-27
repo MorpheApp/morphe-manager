@@ -18,6 +18,8 @@ import kotlinx.coroutines.launch
 import java.io.File
 import java.io.IOException
 import java.io.OutputStream
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.util.UUID
 
 /**
@@ -99,6 +101,17 @@ fun File.deleteFilesUnusedFor(unusedMillis: Long) {
 }
 
 /**
+ * Moves this file to [target] in one step, over the file there may be, so a reader or a process
+ * killed midway finds either file whole. Both have to be on the same filesystem.
+ *
+ * @throws IOException Saying why it could not be moved, which [File.renameTo] keeps to itself.
+ */
+fun File.moveOver(target: File) {
+    // Replacing without an atomic move deletes the old file first
+    Files.move(toPath(), target.toPath(), StandardCopyOption.ATOMIC_MOVE)
+}
+
+/**
  * Writes this file through a sibling that is moved over it once complete, so a process killed
  * midway leaves the previous file whole rather than a half written one.
  */
@@ -107,7 +120,7 @@ fun File.writeAtomically(write: (OutputStream) -> Unit) {
     val partial = resolveSibling("$name.partial")
     try {
         partial.outputStream().use(write)
-        if (!partial.renameTo(this)) throw IOException("Could not replace $this")
+        partial.moveOver(this)
     } catch (e: Exception) {
         partial.delete()
         throw e
