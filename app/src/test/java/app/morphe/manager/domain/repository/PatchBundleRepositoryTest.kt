@@ -63,6 +63,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 /** The repository on its real dependencies, with only the network answered from [pages]. */
@@ -305,7 +306,7 @@ class PatchBundleRepositoryTest {
         val links = listOf(publish("one"), publish("two"))
         val (removed, kept) = repository.createRemotes(links)
         repository.activeUpdateUidsFlow.first { removed in it }
-        while (requests[links.first()] == null) delay(10)
+        while (requests[links.first()] == null) delay(10.milliseconds)
         val directory = source(removed)!!.patchesJarFile.parentFile!!
         repository.remove(source(removed)!!)
         repository.bundleState.first { (it as? BundleState.Ready)?.sources?.containsKey(removed) == false }
