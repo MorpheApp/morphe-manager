@@ -1,0 +1,52 @@
+name: Unit tests
+
+# Pull requests run the same tests in build_pull_request.yml, so this covers what is pushed to dev
+# directly. It runs beside a release rather than holding it up
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - dev
+    paths:
+      - 'app/**'
+      - 'patcher-core/**'
+      - 'buildSrc/**'
+      - 'gradle/**'
+      - 'gradle.properties'
+      - 'gradlew'
+      - '*.gradle.kts'
+      - '.github/actions/unit-tests/**'
+      - '.github/workflows/unit_tests.yml'
+
+concurrency:
+  group: unit-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          # 17 and 25 are the toolchains that build the embedded JVMs, 17 also shrinks their host.
+          # The last one listed, 21, stays the default that runs Gradle
+          java-version: |
+            17
+            25
+            21
+
+      - name: Cache Gradle
+        uses: burrunan/gradle-cache-action@v3
+
+      - name: Run unit tests
+        uses: ./.github/actions/unit-tests

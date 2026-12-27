@@ -1,0 +1,29 @@
+name: Run unit tests
+description: Runs the unit tests of every module. Java and the Gradle cache have to be set up before
+
+runs:
+  using: composite
+  steps:
+    # Robolectric fetches the Android platform its tests run on into the Maven repository rather
+    # than Gradle's, so the Gradle cache leaves it out. It changes with Robolectric and the SDK
+    - name: Read Robolectric version
+      id: robolectric
+      shell: bash
+      run: echo "version=$(sed -n 's/^robolectric = "\(.*\)"/\1/p' gradle/libs.versions.toml)" >> "$GITHUB_OUTPUT"
+
+    - name: Cache Robolectric platform
+      uses: actions/cache@v6
+      with:
+        path: ~/.m2/repository/org/robolectric
+        key: robolectric-${{ steps.robolectric.outputs.version }}-${{ hashFiles('app/src/test/resources/robolectric.properties') }}
+
+    - name: Run unit tests
+      shell: bash
+      env:
+        # Needed to resolve morphe-patcher from GitHub Packages, which rejects
+        # anonymous reads even for public packages
+        GITHUB_TOKEN: ${{ github.token }}
+        _JAVA_OPTIONS: "-Djava.awt.headless=true"
+      run: |
+        chmod +x ./gradlew
+        ./gradlew :app:testDebugUnitTest :patcher-core:test --stacktrace
