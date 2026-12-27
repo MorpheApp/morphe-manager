@@ -50,6 +50,14 @@ class RootInstaller(
     @Volatile
     private var lastNoMountCheck = 0L
 
+    /**
+     * The NoMount CLI Morphe ships, for drivers built into a kernel or a root manager, which bring
+     * none. Null on an ABI it is not built for.
+     */
+    private val bundledNoMountCli by lazy {
+        File(app.applicationInfo.nativeLibraryDir, NO_MOUNT_LIBRARY).takeIf { it.isFile }
+    }
+
     private val _mountChanges = MutableSharedFlow<String>(extraBufferCapacity = 8)
 
     /** Package names whose mount or redirect was put in place or lifted, which no package broadcast reports. */
@@ -141,9 +149,10 @@ class RootInstaller(
 
         // The CLI prints the driver's protocol and build count, such as "22 (605)", and fails
         // without the driver
+        val bins = NO_MOUNT_BINS + listOfNotNull(bundledNoMountCli?.path)
         val probe = execute(
             $$"""
-                for nm in $${NO_MOUNT_BINS.joinToString(" ")}; do
+                for nm in $${bins.joinToString(" ") { it.shellQuote() }}; do
                     if [ -x "$nm" ] && version=$("$nm" version 2>/dev/null); then echo "$nm $version"; break; fi;
                 done
             """.trimIndent()
@@ -460,6 +469,10 @@ class RootInstaller(
         }
         val noMountFile = NO_MOUNT_MARKER to noMountMarker(prefs.noMountOnly.get())
         val textFiles = (moduleFiles + stockPathsFile + noMountFile).mapKeys { [name, _] -> "$modulePath/$name" }
+        // Without it the scripts leave NoMount alone on Magisk too, as Morphe itself does
+        val noMountCli = bundledNoMountCli.takeUnless { isMagisk() }
+        val moduleNoMountCli = "$modulePath/$NO_MOUNT_MODULE_CLI"
+        val executables = listOfNotNull(noMountCli?.let { moduleNoMountCli })
         val patchedModuleApk = "$modulePath/$packageName.apk"
         val apkPaths = listOfNotNull(patchedModuleApk, stockModuleApk.takeIf { stockModuleApkWritten }) +
                 stockSplitApks.values
@@ -469,9 +482,11 @@ class RootInstaller(
             stockCopy?.let { stageCopy(it.absolutePath, stockModuleApk, "Stock APK doesn't exist") }
             stockSplitApks.forEach { [source, target] -> stageCopy(source, target, "Stock split APK doesn't exist") }
             stageCopy(patchedAPK.absolutePath, patchedModuleApk, "File doesn't exist")
+            // The scripts cannot run the one in the app, whose path changes with every update
+            noMountCli?.let { stageCopy(it.path, moduleNoMountCli, "NoMount CLI doesn't exist") }
             setStagedFilePermissions(
                 apkPaths = apkPaths,
-                scriptPaths = MODULE_SCRIPTS.map { "$modulePath/$it" }
+                executablePaths = MODULE_SCRIPTS.map { "$modulePath/$it" } + executables
             )
 
             onStaged()
@@ -480,7 +495,7 @@ class RootInstaller(
             withContext(NonCancellable) { execute("rm -f ${modulePath.shellQuote()}/*.tmp") }
             throw e
         }
-        commitStaged(textFiles.keys + apkPaths)
+        commitStaged(textFiles.keys + apkPaths + executables)
 
         // Splits of the version staged before would not install beside this one
         val staleSplits = moduleStockSplits(packageName) - stockSplitApks.values.toSet()
@@ -598,7 +613,7 @@ class RootInstaller(
         if (!execute("test -f $source").isSuccess) throw Exception(missingMessage)
 
         execute("cp $source $staging || { rm -f $staging; false; }")
-            .assertSuccess("Failed to copy the APK to $targetPath")
+            .assertSuccess("Failed to copy $sourcePath to $targetPath")
     }
 
     /** Moves the staged files of [targetPaths] over them in a single call, so the switch is near instant. */
@@ -782,14 +797,14 @@ class RootInstaller(
     }
 
     // A move keeps the owner, mode and SELinux context, so the staged files get them up front
-    private suspend fun setStagedFilePermissions(apkPaths: List<String>, scriptPaths: List<String>) {
+    private suspend fun setStagedFilePermissions(apkPaths: List<String>, executablePaths: List<String>) {
         val commands = apkPaths.map { staged(it).shellQuote() }.flatMap { path ->
             listOf(
                 "chmod 644 $path",
                 "chown system:system $path",
                 "chcon u:object_r:apk_data_file:s0 $path"
             )
-        } + scriptPaths.map { "chmod +x ${staged(it).shellQuote()}" }
+        } + executablePaths.map { "chmod +x ${staged(it).shellQuote()}" }
         execute(commands.joinToString(" && ")).assertSuccess("Failed to set file permissions")
     }
 
@@ -996,6 +1011,10 @@ class RootInstaller(
             "/data/adb/ksu/bin/nm",
             "/data/adb/ap/bin/nm"
         )
+
+        /** The bundled NoMount CLI, see `nomount.c`, and the name a module keeps its copy under. */
+        private const val NO_MOUNT_LIBRARY = "libnomount.so"
+        private const val NO_MOUNT_MODULE_CLI = "nm"
 
         /** The driver protocol that brought UID scoped rules. */
         private const val NO_MOUNT_MIN_PROTOCOL = 22
