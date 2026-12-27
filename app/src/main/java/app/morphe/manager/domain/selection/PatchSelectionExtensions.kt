@@ -63,6 +63,20 @@ object PatchSelectionUtils {
         )
 
     /**
+     * The patches of one bundle that are applied, although they are not selected, each with the
+     * selected patches that depend on it.
+     */
+    fun List<Pair<PatchInfo, Boolean>>.requiredUnselected(): Map<String, List<String>> {
+        val [selected, unselected] = partition { [_, enabled] -> enabled }
+        val dependents = selected
+            .flatMap { [patch, _] -> patch.dependencies.map { it to patch.displayName } }
+            .groupBy({ it.first }, { it.second })
+        return unselected.mapNotNull { [patch, _] ->
+            dependents[patch.displayName]?.let { patch.name to it }
+        }.toMap()
+    }
+
+    /**
      * Puts [patches] under [bundleUid], dropping the entry when nothing is left selected.
      *
      * A bundle absent from the map and a bundle mapped to an empty set would otherwise both mean

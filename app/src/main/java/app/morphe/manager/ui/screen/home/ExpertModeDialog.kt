@@ -34,6 +34,7 @@ import app.morphe.manager.util.Options
 import app.morphe.manager.domain.selection.PatchSelectionUtils.hasCustomizedOptions
 import app.morphe.manager.domain.selection.PatchSelectionUtils.hasMissingRequiredOptions
 import app.morphe.manager.domain.selection.PatchSelectionUtils.hasUniversalToEnable
+import app.morphe.manager.domain.selection.PatchSelectionUtils.requiredUnselected
 import app.morphe.manager.domain.selection.renamesByDefault
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.buildText
@@ -185,6 +186,11 @@ fun DialogHostScope.ExpertModeDialog(
         }
     }
 
+    // Read from every patch rather than the filtered ones, as a search does not change what is applied
+    val requiredUnselected = remember(allPatchesInfo) {
+        allPatchesInfo.associate { [bundle, patches] -> bundle.uid to patches.requiredUnselected() }
+    }
+
     val patchSections = rememberPatchSectionState()
 
     // The unstable warning is worth a glance, not a permanent strip on top of the list. It retires
@@ -242,6 +248,7 @@ fun DialogHostScope.ExpertModeDialog(
         changes,
         patchesWithMissingRequired,
         patchesWithCustomOptions,
+        requiredUnselected,
         unstableBundleUids,
         retiredNotices.value
     ) {
@@ -249,6 +256,7 @@ fun DialogHostScope.ExpertModeDialog(
             changes = changes,
             missingRequiredOptions = patchesWithMissingRequired,
             customOptions = patchesWithCustomOptions,
+            requiredUnselected = requiredUnselected,
             unstableNotices = unstableBundleUids - retiredNotices.value
         )
     }
@@ -538,6 +546,7 @@ private data class PatchMarkers(
     val changes: PatchChanges,
     val missingRequiredOptions: Map<Int, Set<String>>,
     val customOptions: Map<Int, Set<String>>,
+    val requiredUnselected: Map<Int, Map<String, List<String>>>,
     val unstableNotices: Set<Int>
 )
 
@@ -682,6 +691,7 @@ private fun BundlePatchList(
     val newPatchNames = markers.changes.added[bundle.uid].orEmpty()
     val missingRequiredOptions = markers.missingRequiredOptions[bundle.uid].orEmpty()
     val customOptions = markers.customOptions[bundle.uid].orEmpty()
+    val requiredUnselected = markers.requiredUnselected[bundle.uid].orEmpty()
     val removedTitle = stringResource(R.string.patcher_missing_patches_label)
     val removedGroup = remember(markers.changes, bundle.uid, removedTitle) {
         markers.changes.removed[bundle.uid]?.let { names ->
@@ -750,6 +760,7 @@ private fun BundlePatchList(
                 hasRequiredOptionsMissing = patch.name in missingRequiredOptions,
                 hasCustomOptions = patch.name in customOptions,
                 lockState = lockStateOf(patch),
+                requiredBy = requiredUnselected[patch.name].orEmpty(),
                 onToggle = { patchActions.onPatchToggle(bundle.uid, patch.name) },
                 onConfigureOptions = { onConfigureOptions(patch) },
                 hasOptions = !patch.options.isNullOrEmpty(),

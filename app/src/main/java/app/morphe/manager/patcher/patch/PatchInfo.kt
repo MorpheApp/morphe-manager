@@ -43,7 +43,9 @@ data class PatchInfo(
     /** The name as declared by the bundle, for anything the user reads. */
     val displayName: String = name,
     /** Group declared by the bundle, or null when the bundle does not categorize its patches. */
-    val category: String? = null
+    val category: String? = null,
+    /** Declared names of the patches that are applied together with this one, selected or not. */
+    val dependencies: ImmutableSet<String> = persistentSetOf()
 ) {
     constructor(patch: Patch) : this(
         name = patch.name.orEmpty(),
@@ -108,7 +110,8 @@ data class PatchInfo(
             ?.toImmutableList(),
         options = patch.options.map { [_, option] -> Option(option) }.ifEmpty { null }?.toImmutableList(),
         availabilityResolver = patch.availability,
-        category = patch.category?.takeIf { it.isNotBlank() }
+        category = patch.category?.takeIf { it.isNotBlank() },
+        dependencies = patch.namedDependencies().mapNotNull { it.name }.toImmutableSet()
     )
 
     /**

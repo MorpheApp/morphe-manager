@@ -401,6 +401,8 @@ Choose where to take its APK from"</string>
     <string name="expert_mode_new_patches">New</string>
     <string name="expert_mode_options_customized">Customized</string>
     <string name="expert_mode_patch_required_by_installer">Required for the selected install target</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Applied anyway, required by %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Not available for the selected install target</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Needs an APK built for %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Multiple patch sources selected</string>

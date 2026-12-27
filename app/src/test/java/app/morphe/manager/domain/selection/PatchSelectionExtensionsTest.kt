@@ -11,6 +11,7 @@ import app.morphe.manager.domain.selection.PatchSelectionUtils.hasCustomizedOpti
 import app.morphe.manager.domain.selection.PatchSelectionUtils.hasMissingRequiredOptions
 import app.morphe.manager.domain.selection.PatchSelectionUtils.inSourceOrder
 import app.morphe.manager.domain.selection.PatchSelectionUtils.listedWith
+import app.morphe.manager.domain.selection.PatchSelectionUtils.requiredUnselected
 import app.morphe.manager.domain.selection.PatchSelectionUtils.resetOptionsForPatch
 import app.morphe.manager.domain.selection.PatchSelectionUtils.sanitizeForPatcher
 import app.morphe.manager.domain.selection.PatchSelectionUtils.togglePatch
@@ -28,6 +29,7 @@ import app.morphe.patcher.patch.AvailabilityResolver
 import app.morphe.patcher.patch.InstallerType
 import app.morphe.patcher.patch.PatchAvailability
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableSet
 import kotlin.reflect.typeOf
@@ -87,6 +89,25 @@ class PatchSelectionExtensionsTest {
         ).toPatchSelection()
 
         assertEquals(mapOf(0 to setOf("Patch A", "Patch B")), selection)
+    }
+
+    @Test
+    fun `an unselected patch is listed with the selected patches that depend on it`() {
+        val menu = patch("Menu").copy(dependencies = persistentSetOf("Bar", "Buttons"))
+        val glass = patch("Glass (2)").copy(displayName = "Glass", dependencies = persistentSetOf("Bar"))
+        val unselected = patch("Unselected").copy(dependencies = persistentSetOf("Other"))
+
+        assertEquals(
+            mapOf("Bar" to listOf("Menu", "Glass")),
+            listOf(
+                menu to true,
+                glass to true,
+                unselected to false,
+                patch("Bar") to false,
+                patch("Buttons") to true,
+                patch("Other") to false
+            ).requiredUnselected()
+        )
     }
 
     @Test
