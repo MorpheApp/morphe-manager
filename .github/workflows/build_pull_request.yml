@@ -57,6 +57,9 @@ jobs:
 
       - name: Cache Gradle
         uses: burrunan/gradle-cache-action@v3
+        with:
+          # All that lands there is what Robolectric fetches, which the unit tests cache themselves
+          save-maven-dependencies-cache: false
 
       - name: Run unit tests
         uses: ./.github/actions/unit-tests
