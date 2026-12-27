@@ -56,6 +56,7 @@ import java.util.concurrent.ConcurrentHashMap
 import app.morphe.manager.data.room.bundles.Source as SourceInfo
 import app.morphe.manager.domain.backup.BundleSnapshot
 import app.morphe.manager.domain.repository.BlocklistRepository.Companion.entryFor
+import app.morphe.manager.domain.selection.PatchSelectionUtils.inSourceOrder
 import app.morphe.manager.notification.UserMessages
 
 class PatchBundleRepository(
@@ -283,7 +284,7 @@ class PatchBundleRepository(
     fun snapshotSelection(selection: PatchSelection): SelectionPayload {
         val sourcesByUid = sources.value.associateBy { it.uid }
         return SelectionPayload(
-            bundles = selection.map { (bundleUid, patches) ->
+            bundles = selection.inSourceOrder(sourcesByUid.keys.toList()).map { (bundleUid, patches) ->
                 val source = sourcesByUid[bundleUid]
                 SelectionPayload.BundleSelection(
                     bundleUid = bundleUid,

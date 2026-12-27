@@ -353,6 +353,18 @@ class PatchBundleRepositoryTest {
     }
 
     @Test
+    fun `a build records its sources in the order the user arranged them`() = test {
+        val first = addSource("first")
+        val second = addSource("second")
+        val selection = mapOf(first to setOf("a"), second to setOf("b"))
+
+        repository.reorderBundles(listOf(second, first))
+        repository.sources.first { sources -> sources.map { it.uid }.indexOf(second) < sources.map { it.uid }.indexOf(first) }
+
+        assertEquals(listOf(second, first), repository.snapshotSelection(selection).bundles.map { it.bundleUid })
+    }
+
+    @Test
     fun `a local file is a source of its own once`() = test {
         val file = bundle(1)
         assertIs<LocalFileCheck.New>(repository.checkLocal(null) { file.inputStream() })

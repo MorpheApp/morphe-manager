@@ -328,6 +328,16 @@ object PatchSelectionUtils {
         }.toMap()
     }
 
+    /**
+     * This selection with its bundles in the order of [sourceUids], the one the user arranged them
+     * in. On its own it keeps the order the bundles were ticked in or the database returned them.
+     * Bundles without a source anymore go last.
+     */
+    fun PatchSelection.inSourceOrder(sourceUids: List<Int>): PatchSelection {
+        val positions = sourceUids.withIndex().associate { (index, uid) -> uid to index }
+        return entries.sortedBy { (uid, _) -> positions[uid] ?: Int.MAX_VALUE }.associate { it.toPair() }
+    }
+
     /** True when the run draws patches from more than one bundle. */
     fun PatchSelection.spansMultipleBundles() = count { (_, patches) -> patches.isNotEmpty() } > 1
 

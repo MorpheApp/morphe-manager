@@ -47,6 +47,7 @@ import app.morphe.manager.domain.links.AppLinksStatus
 import app.morphe.manager.domain.manager.PatchOptionsPreferencesManager
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.*
+import app.morphe.manager.domain.selection.PatchSelectionUtils.inSourceOrder
 import app.morphe.manager.domain.selection.PatchSelectionUtils.restrictTo
 import app.morphe.manager.domain.selection.PatchSelectionUtils.validatePatchOptions
 import app.morphe.manager.domain.selection.RenameWarning
@@ -413,7 +414,7 @@ class PatcherViewModel(
         val sanitizedSelection = sanitizeSelection(appliedSelection, scopedBundles)
         val displayNames = patchBundleRepository.sources.first().associate { it.uid to it.displayTitle }
 
-        return sanitizedSelection.keys.mapNotNull { uid ->
+        return sanitizedSelection.inSourceOrder(displayNames.keys.toList()).keys.mapNotNull { uid ->
             val name = (displayNames[uid] ?: scopedBundles[uid]?.name ?: globalBundles[uid]?.name)
                 ?.takeIf { it.isNotBlank() }
                 ?: return@mapNotNull null
