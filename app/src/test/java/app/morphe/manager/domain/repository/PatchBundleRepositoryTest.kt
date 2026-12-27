@@ -30,6 +30,7 @@ import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFA
 import app.morphe.manager.domain.repository.PatchBundleRepository.LocalFileCheck
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -77,10 +78,14 @@ class PatchBundleRepositoryTest {
     @Volatile
     private var downloads = CountDownLatch(0)
 
+    // Holds back the manifest of every source until opened
+    @Volatile
+    private var manifests = CountDownLatch(0)
+
     private val client = OkHttpClient.Builder().addInterceptor { chain ->
         val url = chain.request().url.toString()
         requests.getOrPut(url, ::AtomicInteger).incrementAndGet()
-        if (url.endsWith(".mpp")) downloads.await(10, TimeUnit.SECONDS)
+        (if (url.endsWith(".mpp")) downloads else manifests).await(10, TimeUnit.SECONDS)
         val body = pages[url]
         Response.Builder()
             .request(chain.request())
@@ -153,6 +158,7 @@ class PatchBundleRepositoryTest {
     @AfterTest
     fun cleanUp() {
         downloads.countDown()
+        manifests.countDown()
         koin.close()
     }
 
@@ -288,8 +294,39 @@ class PatchBundleRepositoryTest {
         repository.remove(source(uid)!!)
         repository.bundleState.first { (it as? BundleState.Ready)?.sources?.containsKey(uid) == false }
 
-        assertNull(repository.bundleUpdateProgress.first { it == null })
+        // Neither running nor shown as failed
+        assertNull(repository.bundleUpdateProgress.value)
         assertTrue(!directory.exists())
+    }
+
+    @Test
+    fun `removing one of the sources updating leaves nothing of it behind`() = test {
+        manifests = CountDownLatch(1)
+        val links = listOf(publish("one"), publish("two"))
+        val (removed, kept) = repository.createRemotes(links)
+        repository.activeUpdateUidsFlow.first { removed in it }
+        while (requests[links.first()] == null) delay(10)
+        val directory = source(removed)!!.patchesJarFile.parentFile!!
+        repository.remove(source(removed)!!)
+        repository.bundleState.first { (it as? BundleState.Ready)?.sources?.containsKey(removed) == false }
+        manifests.countDown()
+        awaitInstalled(kept, "1.0.0")
+        repository.isUpdatingBundles.first { !it }
+
+        assertTrue(!directory.exists())
+    }
+
+    @Test
+    fun `a link changed during an update is the one downloaded from`() = test {
+        manifests = CountDownLatch(1)
+        val (changed, other) = repository.createRemotes(listOf(publish("one"), publish("two")))
+        repository.activeUpdateUidsFlow.first { changed in it }
+        repository.changeRemoteLink(source(changed)!!, publish("three", "3.0.0"))
+        repository.bundleState.first { source(changed)?.endpoint?.contains("three") == true }
+        manifests.countDown()
+
+        awaitInstalled(changed, "3.0.0")
+        awaitInstalled(other, "1.0.0")
     }
 
     @Test

@@ -76,13 +76,19 @@ class PatchBundleUpdater(
     @Volatile
     private var canceledUids: Set<Int> = emptySet()
 
+    /** The download of each source that has one running. */
+    private val downloads = ConcurrentHashMap<Int, Job>()
+
     /** Takes down the result of the last update, see [showFinished]. */
     private var autoClearJob: Job? = null
 
     /** Forgets why the updates of [uids] failed. */
     fun forgetErrors(uids: Set<Int>) = _fetchErrors.update { it - uids }
 
-    /** Drops the sources [uids] from the running update, as they are removed. */
+    /**
+     * Drops the sources [uids] from the running update, as they are removed. Returns once their
+     * downloads have stopped, so nothing is written to their directories anymore.
+     */
     suspend fun cancel(uids: Set<Int>) {
         val remaining = stateMutex.withLock {
             val affected = _activeUids.value intersect uids
@@ -92,10 +98,29 @@ class PatchBundleUpdater(
         }
         if (remaining == 0) {
             _progress.value = null
-            jobMutex.withLock { job?.cancel() }
-            return
+            val running = jobMutex.withLock { job }
+            running?.cancelAndJoin()
+        } else {
+            _progress.update { it?.copy(total = remaining, completed = it.completed.coerceAtMost(remaining)) }
         }
-        _progress.update { it?.copy(total = remaining, completed = it.completed.coerceAtMost(remaining)) }
+        uids.mapNotNull(downloads::get).onEach { it.cancel() }.joinAll()
+    }
+
+    /** Runs [download] of the source [uid] so that [cancel] can stop it without the rest of the update. */
+    private suspend fun <T> stoppable(uid: Int, download: suspend () -> T): T = supervisorScope {
+        val running = async(start = CoroutineStart.LAZY) { download() }
+        downloads[uid] = running
+        try {
+            // Looked at after the download is listed, so a cancellation is seen on either side of it
+            if (uid in canceledUids) throw BundleUpdateCanceled()
+            running.await()
+        } catch (e: CancellationException) {
+            if (uid in canceledUids) throw BundleUpdateCanceled()
+            throw e
+        } finally {
+            running.cancel()
+            downloads.remove(uid, running)
+        }
     }
 
     /** Runs [request] once no other update does, and returns when it is over. */
@@ -117,7 +142,8 @@ class PatchBundleUpdater(
                 // from HomeScreen when it was launched from an update notification. Both ask for
                 // the same bundles, so running the second one would download them twice and raise
                 // a duplicate progress snackbar
-                if (activeRequest?.covers(request) == true) {
+                // A source dropped from the running one, as its link changed, is not covered by it
+                if (activeRequest?.covers(request) == true && request.target.uids.none { it in canceledUids }) {
                     Log.d(LOG_TAG, "Skipping update request already covered by the running one")
                     return
                 }
@@ -245,7 +271,9 @@ class PatchBundleUpdater(
                                         )
                                     }
                                 }
-                                val r = if (force) bundle.downloadLatest(onProgress) else bundle.update(onProgress)
+                                val r = stoppable(bundle.uid) {
+                                    if (force) bundle.downloadLatest(onProgress) else bundle.update(onProgress)
+                                }
                                 // Clear any previous metadata error on success
                                 _fetchErrors.update { it - bundle.uid }
                                 r
@@ -279,6 +307,9 @@ class PatchBundleUpdater(
                         }
                     }.awaitAll().filterNotNull().toMap()
                 }
+            } catch (e: CancellationException) {
+                // Every source was removed, which is no failed update
+                throw e
             } catch (e: Exception) {
                 Log.e(LOG_TAG, "Failed to update patches", e)
                 showFinished(BundleUpdateResult.Error, phase = BundleUpdatePhase.Finalizing)

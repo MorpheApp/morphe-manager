@@ -710,20 +710,25 @@ class PatchBundleRepository(
             val ready = state as? BundleState.Ready ?: return@dispatchAction state
             val sources = ready.sources.toMutableMap()
             val info = ready.info.toMutableMap()
-            bundles.forEach {
-                dao.remove(it.uid)
-                directoryOf(it.uid).deleteRecursively()
-                forgetBundle(it.uid)
-                sources.remove(it.uid)
-                info.remove(it.uid)
-            }
-
             val removedUids = bundles.map { it.uid }.toSet()
-            updater.forgetErrors(removedUids)
-            updater.cancel(removedUids)
+            takeOffDisk(removedUids)
+            sources -= removedUids
+            info -= removedUids
 
             ready.copy(sources = sources.toPersistentMap(), info = info.toPersistentMap())
         }
+
+    /** Removes the sources [uids] with everything kept for them. The state is left to the caller. */
+    private suspend fun takeOffDisk(uids: Set<Int>) {
+        // A download still running would bring the directory back
+        updater.cancel(uids)
+        uids.forEach { uid ->
+            dao.remove(uid)
+            directoryOf(uid).deleteRecursively()
+            forgetBundle(uid)
+        }
+        updater.forgetErrors(uids)
+    }
 
     enum class DisplayNameUpdateResult {
         SUCCESS,
@@ -1033,7 +1038,9 @@ class PatchBundleRepository(
                 is RemoteUrlCheck.Accepted -> check.endpoint
             }
 
-            // Whatever the old link left behind, such as a refused release, is of no use to the new one
+            // Whatever the old link left behind, such as a refused release or a download still
+            // running, is of no use to the new one
+            updater.cancel(setOf(current.uid))
             directoryOf(current.uid).deleteRecursively()
             forgetBundle(current.uid)
             updater.forgetErrors(setOf(current.uid))
@@ -1434,18 +1441,12 @@ class PatchBundleRepository(
                 val toRemove = customRemotes
                     .filter { it.endpoint.lowercase(Locale.US) !in incomingEndpoints }
                 if (toRemove.isNotEmpty()) {
-                    toRemove.forEach { bundle ->
-                        dao.remove(bundle.uid)
-                        directoryOf(bundle.uid).deleteRecursively()
-                        forgetBundle(bundle.uid)
-                    }
                     val removedUids = toRemove.map { it.uid }.toSet()
+                    takeOffDisk(removedUids)
                     removedUids.forEach { uid ->
                         togglesChanged = prereleaseUids.toggleUid(uid, false) || togglesChanged
                         togglesChanged = experimentalUids.toggleUid(uid, false) || togglesChanged
                     }
-                    updater.forgetErrors(removedUids)
-                    updater.cancel(removedUids)
                     changedAny = true
                 }
             }
