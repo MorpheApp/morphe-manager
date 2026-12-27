@@ -28,7 +28,9 @@ import app.morphe.manager.domain.repository.PatchBundleRepository.BundleState
 import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFAULT_SOURCE_UID
 import app.morphe.manager.domain.repository.PatchBundleRepository.LocalFileCheck
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import okhttp3.MediaType.Companion.toMediaType
@@ -222,6 +224,27 @@ class PatchBundleRepositoryTest {
         repository.isUpdatingBundles.first { !it }
 
         assertEquals(2, requests["https://one.example.com/patches-bundle.json"]!!.get())
+    }
+
+    @Test
+    fun `an update that waited for another one does not download its bundles again`() = test {
+        addSource("one")
+        downloads = CountDownLatch(1)
+        val uid = repository.createRemotes(listOf(publish("two"))).single()
+        repository.activeUpdateUidsFlow.first { uid in it }
+        // Undispatched, so it is waiting on the running update before the download goes on
+        val following = launch(start = CoroutineStart.UNDISPATCHED) {
+            repository.updateCheckAndAwait(allowUnsafeNetwork = true)
+        }
+        downloads.countDown()
+        following.join()
+        awaitInstalled(uid, "1.0.0")
+
+        // The source added alone tells how many requests a single download takes
+        assertEquals(
+            requests["https://one.example.com/1.0.0.mpp"]!!.get(),
+            requests["https://two.example.com/1.0.0.mpp"]!!.get()
+        )
     }
 
     @Test

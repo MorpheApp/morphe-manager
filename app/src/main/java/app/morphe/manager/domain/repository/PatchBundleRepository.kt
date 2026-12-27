@@ -1246,7 +1246,8 @@ class PatchBundleRepository(
     }
 
     private suspend fun installUpdates(updated: Map<RemotePatchBundle, PatchBundleDownloadResult>) =
-        dispatchAction("Apply updated bundles") {
+        // Awaited, as an update that follows compares the releases with the versions this one sets
+        dispatchAction("Apply updated bundles", await = true) {
             updated.forEach { (src, downloadResult) ->
                 if (dao.getProps(src.uid) == null) return@forEach
                 val rawName = runCatching {
