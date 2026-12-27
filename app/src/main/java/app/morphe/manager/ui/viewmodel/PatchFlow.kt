@@ -410,9 +410,7 @@ class PatchFlow(
 
         val current = session ?: return
         val shouldAutoUseSaved = !expertMode &&
-                current.savedApk != null &&
-                current.recommendedVersion != null &&
-                current.savedApk.version == current.recommendedVersion.version
+                current.savedApk?.isCopyOf(current.selectedVersion) == true
 
         if (shouldAutoUseSaved) {
             // Skip dialog and use saved APK directly
