@@ -91,7 +91,6 @@ class PatchBundleRepository(
     private val store = Store<BundleState>(scope, BundleState.Loading)
 
     val bundleState: StateFlow<BundleState> = store.state
-        .stateIn(scope, SharingStarted.Eagerly, BundleState.Loading)
 
     // Hot so collectors see the loaded sources on their first frame instead of an empty list
     val sources = store.state
