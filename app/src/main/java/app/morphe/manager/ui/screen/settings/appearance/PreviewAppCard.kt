@@ -17,12 +17,13 @@ import app.morphe.manager.ui.screen.home.AppCardLine
 import app.morphe.manager.ui.screen.home.AppCardUpdateButton
 import app.morphe.manager.ui.screen.home.AppStateIcons
 import app.morphe.manager.ui.screen.shared.rememberAppMetadata
+import app.morphe.manager.ui.theme.gradientColors
 import app.morphe.manager.util.KnownApps
 
 /**
  * App the preview card stands for: YouTube where a source colors it, otherwise the first app a
  * source does. The home screen opens each card on its app's color, so a preview without one would
- * not show what [app.morphe.manager.util.AppCardColorMode.DEFAULT] looks like.
+ * not show what [app.morphe.manager.domain.manager.AppCardColorMode.DEFAULT] looks like.
  */
 @Composable
 internal fun rememberPreviewApp(): BundleAppMetadata? {

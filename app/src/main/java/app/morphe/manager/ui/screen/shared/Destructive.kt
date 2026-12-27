@@ -7,8 +7,8 @@ package app.morphe.manager.ui.screen.shared
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import app.morphe.manager.ui.theme.isDarkBackground
 import app.morphe.manager.ui.theme.isDarkTheme
-import app.morphe.manager.util.isDarkBackground
 
 /*
  * A destructive action sits on [neutralVeil] with red only on its content and edge, so it never

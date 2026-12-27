@@ -10,6 +10,8 @@ import androidx.room.withTransaction
 import app.morphe.manager.data.room.AppDatabase
 import app.morphe.manager.domain.repository.PatchOptionsRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
+import app.morphe.manager.domain.selection.PatchSelectionUtils.validatePatchOptions
+import app.morphe.manager.domain.selection.PatchSelectionUtils.validatePatchSelection
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.otherBuildPatchesByUid
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
@@ -17,8 +19,6 @@ import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.util.Options
 import app.morphe.manager.util.PatchSelection
-import app.morphe.manager.util.PatchSelectionUtils.validatePatchOptions
-import app.morphe.manager.util.PatchSelectionUtils.validatePatchSelection
 import app.morphe.patcher.patch.ApkArchitecture
 import app.morphe.patcher.patch.InstallerType
 import kotlinx.coroutines.Dispatchers
@@ -108,7 +108,7 @@ internal fun patchChangesSince(
         val new = bundle.patches.mapTo(mutableSetOf()) { it.name } - seen
         new.takeIf { it.isNotEmpty() }?.let { bundle.uid to it }
     }.toMap(),
-    removed = saved.mapValues { (bundleUid, names) ->
+    removed = saved.mapValues { [bundleUid, names] ->
         val missing = names - validated[bundleUid].orEmpty()
         known(bundleUid)?.let(missing::intersect) ?: missing
     }.filterValues { it.isNotEmpty() }
@@ -141,7 +141,7 @@ internal fun keepingStored(
 ): PatchSelection = buildMap {
     putAll(selection)
 
-    kept.forEach { (bundleUid, names) ->
+    kept.forEach { [bundleUid, names] ->
         val restored = stored[bundleUid].orEmpty() intersect names
         if (restored.isNotEmpty()) put(bundleUid, getOrDefault(bundleUid, emptySet()) + restored)
     }
@@ -183,6 +183,10 @@ class SavedPatchConfiguration(
         bundles: List<PatchBundleInfo.Scoped>
     ): PatchSelection = validatePatchSelection(saved(configurationKey, bundles), bundles.patchesByName())
 
+    /** The sources among [bundles] that [validSelection] holds patches of. */
+    suspend fun pickedSources(configurationKey: String, bundles: List<PatchBundleInfo.Scoped>): Set<Int> =
+        validSelection(configurationKey, bundles).filterValues { it.isNotEmpty() }.keys
+
     /**
      * [validSelection] brought up to date with the patches added to [bundles] since it was saved,
      * which follow their own default for the install target. Null when nothing was saved for them,
@@ -210,13 +214,6 @@ class SavedPatchConfiguration(
     }
 
     /**
-     * [validSelection] together with what [bundles] changed since it was saved, the patches added
-     * to them left as they are. Null when nothing was saved for them.
-     */
-    suspend fun savedSelection(configurationKey: String, bundles: List<PatchBundleInfo.Scoped>): Selection? =
-        read(configurationKey, bundles)?.let { Selection(it.validated, it.changes(bundles)) }
-
-    /**
      * What [bundles] changed since the selection under [configurationKey] was saved. Nothing when
      * nothing was saved for them, so a first run tells no patch apart as new.
      */
@@ -237,7 +234,7 @@ class SavedPatchConfiguration(
         val saved = saved(configurationKey, bundles).takeIf { it.isNotEmpty() } ?: return null
         val validated = validatePatchSelection(saved, bundles.patchesByName())
         if (validated != saved) {
-            val missing = saved.mapValues { (bundleUid, names) -> names - validated[bundleUid].orEmpty() }
+            val missing = saved.mapValues { [bundleUid, names] -> names - validated[bundleUid].orEmpty() }
                 .filterValues { it.isNotEmpty() }
             Log.i(LOG_TAG, "Saved selection of $configurationKey names patches its sources lack: $missing")
         }
@@ -259,7 +256,7 @@ class SavedPatchConfiguration(
             optionsRepository.getAllOptionsForPackage(configurationKey, patchesByName)
         }
             .filterKeys { it in uids }
-            .mapValues { (bundleUid, patchOptions) -> patchOptions - otherBuildPatches[bundleUid].orEmpty() }
+            .mapValues { [bundleUid, patchOptions] -> patchOptions - otherBuildPatches[bundleUid].orEmpty() }
         return validatePatchOptions(saved, patchesByName)
     }
 
@@ -269,8 +266,6 @@ class SavedPatchConfiguration(
      * is kept, see [patchesToKeep]. Selection, options and snapshot are written in one transaction,
      * so a process killed midway cannot leave a selection behind without the snapshot it goes with.
      *
-     * @param options Saved with it where the patches were picked by hand. Null leaves the saved
-     *   ones alone, as simple mode keeps its options on the app's preference screen.
      * @param seenPatches Per source, every patch it carries now. Without this snapshot the next
      *   run cannot tell a patch the user deselected from one added since.
      * @param otherBuildPatches Per source, the patches of other builds of the app, whose saved
@@ -280,7 +275,7 @@ class SavedPatchConfiguration(
         configurationKey: String,
         selection: PatchSelection,
         scope: Set<Int>,
-        options: Options?,
+        options: Options,
         seenPatches: Map<Int, Set<String>>,
         otherBuildPatches: Map<Int, Set<String>>
     ) = db.withTransaction {
@@ -291,8 +286,8 @@ class SavedPatchConfiguration(
         }
         val kept = patchesToKeep(seenPatches, otherBuildPatches, saved)
         selectionRepository.updateSelection(configurationKey, keepingStored(selection, stored, kept), scope)
-        options?.let { optionsRepository.saveOptions(configurationKey, it, keeping = kept) }
-        seenPatches.forEach { (bundleUid, patchNames) ->
+        optionsRepository.saveOptions(configurationKey, options, keeping = kept)
+        seenPatches.forEach { [bundleUid, patchNames] ->
             val seenForOtherBuilds = otherBuildPatches[bundleUid].orEmpty().takeIf { it.isNotEmpty() }
                 ?.let { names -> selectionRepository.getSeenPatches(configurationKey, bundleUid)?.intersect(names) }
                 .orEmpty()
@@ -306,7 +301,7 @@ class SavedPatchConfiguration(
             selectionRepository.getAllSelectionsForPackage(configurationKey)
         }
             .filterKeys { it in byUid }
-            .mapValues { (bundleUid, names) -> names - byUid.getValue(bundleUid).otherBuildPatches }
+            .mapValues { [bundleUid, names] -> names - byUid.getValue(bundleUid).otherBuildPatches }
             .filterValues { it.isNotEmpty() }
     }
 }

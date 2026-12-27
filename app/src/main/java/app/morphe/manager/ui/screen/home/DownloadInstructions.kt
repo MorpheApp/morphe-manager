@@ -38,7 +38,10 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.ApkDownloadSource
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.screen.shared.*
+import app.morphe.manager.ui.theme.contrastingContent
+import app.morphe.manager.ui.theme.ensureContrast
 import app.morphe.manager.ui.theme.isDarkTheme
 import app.morphe.manager.util.*
 import app.morphe.patcher.patch.ApkFileType
@@ -183,7 +186,7 @@ private fun ApkDownloadSource.instructionSteps(
         )
     }
 
-    val (waitStep, returnStep) = if (mountInstallRequired) {
+    val [waitStep, returnStep] = if (mountInstallRequired) {
         R.string.home_download_instructions_step3_mount to R.string.home_download_instructions_step4_mount
     } else {
         R.string.home_download_instructions_step3 to R.string.home_download_instructions_step4

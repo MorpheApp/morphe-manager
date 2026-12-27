@@ -16,15 +16,22 @@ import androidx.lifecycle.viewModelScope
 import app.morphe.manager.R
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.data.room.apps.original.OriginalApk
+import app.morphe.manager.domain.apk.ApkExportData
+import app.morphe.manager.domain.apk.AppDataResolver
+import app.morphe.manager.domain.apk.AppDataSource
+import app.morphe.manager.domain.apk.ExportNameFormatter
 import app.morphe.manager.domain.apk.InstalledPatchState
 import app.morphe.manager.domain.apk.LocalApkSources
+import app.morphe.manager.domain.apk.PM
+import app.morphe.manager.domain.apk.ResolverRecords
+import app.morphe.manager.domain.apk.exportFileName
 import app.morphe.manager.domain.installer.BatchUninstaller
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.OriginalApkRepository
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.patcher.util.NativeLibs
-import app.morphe.manager.ui.screen.settings.system.ApkItemData
-import app.morphe.manager.ui.screen.settings.system.selectionKey
-import app.morphe.manager.ui.screen.shared.UserMessages
+import app.morphe.manager.ui.model.ApkItemData
+import app.morphe.manager.ui.model.selectionKey
 import app.morphe.manager.util.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -257,10 +264,12 @@ class OriginalApksViewModel(
     override val deletedOneMessage = R.string.settings_system_original_apks_deleted
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    override fun loadRows() = flow {
+    override fun loadRows() = channelFlow {
         // Records left behind by a file that is already gone would show a stale size and count
         originalApkRepository.pruneMissingApks()
-        emitAll(originalApkRepository.getAll())
+        // Archives are slow to read, so the rows show as recorded and follow a corrected record
+        launch { originalApkRepository.correctVersions() }
+        originalApkRepository.getAll().collect(::send)
     }.mapLatest { apks ->
         withContext(Dispatchers.IO) {
             // Records read once for all rows

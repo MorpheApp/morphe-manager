@@ -60,7 +60,7 @@ class SnakeGameState(
     fun tick() {
         if (!isStarted || isGameOver || isPaused) return
         direction = pendingDir
-        val (hx, hy) = snake.first()
+        val [hx, hy] = snake.first()
         val newHead = when (direction) {
             SnakeDir.UP    -> hx to hy - 1
             SnakeDir.DOWN  -> hx to hy + 1
@@ -147,10 +147,10 @@ private fun SnakeCanvas(state: SnakeGameState, modifier: Modifier) {
                 drawLine(SnakeGrid, Offset(0f, i * cellH), Offset(size.width, i * cellH), 0.5f)
             }
 
-            val (fx, fy) = state.food
+            val [fx, fy] = state.food
             drawCircle(SnakeFood, cellW / 2 - pad, Offset(fx * cellW + cellW / 2, fy * cellH + cellH / 2))
 
-            state.snake.forEachIndexed { i, (x, y) ->
+            state.snake.forEachIndexed { i, [x, y] ->
                 drawRoundRect(
                     color = if (i == 0) SnakeHead else SnakeBody,
                     topLeft = Offset(x * cellW + pad, y * cellH + pad),

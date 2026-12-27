@@ -23,8 +23,6 @@ import android.util.Log
 import androidx.work.ForegroundInfo
 import app.morphe.manager.BuildConfig
 import app.morphe.manager.data.platform.Filesystem
-import app.morphe.manager.domain.manager.PreferencesManager
-import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.patcher.PatchingListener
 import app.morphe.manager.patcher.host.HostCommand
 import app.morphe.manager.patcher.host.HostEvent
@@ -37,6 +35,7 @@ import app.morphe.manager.util.AppCoroutineScope
 import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.util.bytesToMebibytes
 import app.morphe.manager.util.describe
+import app.morphe.manager.util.moveOver
 import app.morphe.manager.util.processAbi
 import app.morphe.manager.util.processExits
 import kotlinx.coroutines.CancellableContinuation
@@ -83,14 +82,17 @@ enum class PatcherVm {
  * A large run can take more memory than the device has to spare, and the system then ends the
  * process that holds it, or the heap of the run fills up wherever it happens to allocate. Kept
  * apart from the app, either ends the run alone, and the app lives on to say so.
+ *
+ * @param jvmEnabled Whether the user left the JVM on.
+ * @param enabledPatchFiles The patches of the enabled sources, which a run is likely to take.
  */
 class PatcherProcesses(
     private val app: Application,
     private val fs: Filesystem,
     private val installation: JvmInstallation,
-    private val patchBundleRepository: PatchBundleRepository,
-    private val prefs: PreferencesManager,
-    private val scope: AppCoroutineScope
+    private val scope: AppCoroutineScope,
+    private val jvmEnabled: suspend () -> Boolean,
+    private val enabledPatchFiles: suspend () -> List<String>
 ) {
     private val lock = Mutex()
     private var ahead: PatcherProcess? = null
@@ -149,7 +151,7 @@ class PatcherProcesses(
 
     /** The JVM where the user left it on and the device can run it, ART otherwise. */
     suspend fun preferredVm() =
-        if (installation.isAvailable && prefs.useJvmRuntime.get()) PatcherVm.JVM else PatcherVm.ART
+        if (installation.isAvailable && jvmEnabled()) PatcherVm.JVM else PatcherVm.ART
 
     /**
      * Starts a process for the run the user is setting up, which loads the enabled patch bundles
@@ -166,7 +168,7 @@ class PatcherProcesses(
             ahead = null
 
             ahead = try {
-                start(enabledBundleFiles(), vm)
+                start(enabledPatchFiles(), vm)
             } catch (e: Exception) {
                 Log.w(LOG_TAG, "Could not start the patcher ahead of a run", e)
                 return@withLock
@@ -212,9 +214,6 @@ class PatcherProcesses(
         started?.closeAndAwaitGone()
         start(bundles, vm)
     }
-
-    private suspend fun enabledBundleFiles(): List<String> =
-        patchBundleRepository.awaitSnapshot().enabledSources.mapNotNull { it.patchBundle?.patchesJar }
 
     private suspend fun start(bundles: List<String>, vm: PatcherVm): PatcherProcess = try {
         try {
@@ -295,8 +294,8 @@ class PatcherProcesses(
 
     /** Starts the host in the process of [connection], in the JVM of [launch], or on ART if null. */
     private suspend fun startIn(connection: PatcherConnection, launch: JvmLaunch?): StartedHost {
-        val (commands, commandsSink) = ParcelFileDescriptor.createPipe()
-        val (events, eventsSink) = ParcelFileDescriptor.createPipe()
+        val [commands, commandsSink] = ParcelFileDescriptor.createPipe()
+        val [events, eventsSink] = ParcelFileDescriptor.createPipe()
         val started = try {
             // Ends the process gets copies of, closed here so that its end closes the pipes
             commands.use {
@@ -384,7 +383,7 @@ class PatcherProcesses(
             }
 
             if (!staging.isFile) throw IOException("The JVM made no AOT cache")
-            if (!staging.renameTo(installed.aotCache)) throw IOException("Could not move the AOT cache into place")
+            staging.moveOver(installed.aotCache)
             Log.i(LOG_TAG, "Made the AOT cache of the patcher JVM, ${bytesToMebibytes(installed.aotCache.length())}MB")
         } catch (e: CancellationException) {
             throw e

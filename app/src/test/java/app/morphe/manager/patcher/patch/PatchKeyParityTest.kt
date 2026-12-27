@@ -52,7 +52,7 @@ class PatchKeyParityTest {
     }
 
     private fun patcherKeys(patches: List<Patch>, formFactor: FormFactor? = null): Map<String, String?> =
-        patches.keyedFor(app, formFactor).mapValues { (_, patch) -> patch.description }
+        patches.keyedFor(app, formFactor).mapValues { [_, patch] -> patch.description }
 
     @Test
     fun `the app and the patcher key the same patches alike`() {
@@ -93,7 +93,7 @@ class PatchKeyParityTest {
             namingNone to false
         )
 
-        cases.forEach { (patch, universal) ->
+        cases.forEach { [patch, universal] ->
             assertEquals(universal, PatchInfo(patch).isUniversal, patch.description)
         }
     }

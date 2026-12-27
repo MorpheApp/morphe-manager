@@ -27,10 +27,12 @@ import app.morphe.manager.util.PLAY_STORE_INSTALLER_PACKAGE
 import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -66,9 +68,9 @@ class SessionInstaller(private val app: Application) {
 
     private val shizuku = ShizukuEnvironment(app)
     private val shizukuInstaller = ShizukuInstaller(app)
-    // Tells apart concurrent uninstalls and intent installs, each by its own action or map
+    // Tells apart concurrent uninstalls and install screens, each by its own action or map
     private val requestIds = AtomicInteger()
-    private val intentInstalls = ConcurrentHashMap<Int, CancellableContinuation<InstallResult>>()
+    private val installScreens = ConcurrentHashMap<Int, CancellableContinuation<InstallScreenAnswer>>()
 
     /** Set once the platform has refused a silent session, so the next install stops asking. */
     @Volatile
@@ -206,7 +208,7 @@ class SessionInstaller(private val app: Application) {
                                 override fun onReceive(context: Context, intent: Intent) {
                                     if (intent.getIntExtra(EXTRA_SESSION_ID, -1) != sessionId) return
 
-                                    val (status, message) = InstallerStatus.from(intent)
+                                    val [status, message] = InstallerStatus.from(intent)
                                     Log.d(TAG, "Session $sessionId status=$status message=$message")
 
                                     when (status) {
@@ -342,22 +344,67 @@ class SessionInstaller(private val app: Application) {
             putExtra(Intent.EXTRA_INSTALLER_PACKAGE_NAME, installerPackageName)
         }
 
+        val answer = showInstallScreen(install)
+        return (answer as? InstallScreenAnswer.Reported)?.result ?: throw InstallCancelledException()
+    }
+
+    /**
+     * Installs through [install], the install screen of another app. Suspends until the package is
+     * [installed], or until that app reports or shows that it will not be, see [awaitHandedOffInstall].
+     *
+     * @throws InstallCancelledException if the user dismissed the installer.
+     */
+    suspend fun installWithApp(
+        install: Intent,
+        packageName: String,
+        installerLabel: String,
+        installed: suspend () -> Boolean
+    ): InstallResult = coroutineScope {
+        val answer = MutableStateFlow<InstallScreenAnswer?>(null)
+        val screen = launch {
+            answer.value = showInstallScreen(install)
+            Log.d(TAG, "The screen of $installerLabel answered ${answer.value}")
+        }
+        try {
+            awaitHandedOffInstall(
+                installerLabel = installerLabel,
+                answer = answer::value,
+                installed = installed,
+                installing = { isInstalling(packageName, install.component?.packageName) }
+            )
+        } finally {
+            // The package can be there before the user closes the screen
+            screen.cancel()
+        }
+    }
+
+    /** Whether a session is at work on [packageName], or one that [installerPackageName] opened. */
+    private suspend fun isInstalling(packageName: String, installerPackageName: String?) = withContext(Dispatchers.IO) {
+        runCatching {
+            app.packageManager.packageInstaller.allSessions.any {
+                it.isActive && (it.appPackageName == packageName || it.installerPackageName == installerPackageName)
+            }
+        }.getOrDefault(false)
+    }
+
+    /** Opens the install screen [install] and suspends until it is left. */
+    private suspend fun showInstallScreen(install: Intent): InstallScreenAnswer {
         val requestId = requestIds.incrementAndGet()
         return suspendCancellableCoroutine { cont ->
-            intentInstalls[requestId] = cont
-            cont.invokeOnCancellation { intentInstalls.remove(requestId) }
+            installScreens[requestId] = cont
+            cont.invokeOnCancellation { installScreens.remove(requestId) }
             try {
                 app.startActivity(IntentInstallActivity.intent(app, requestId, install))
             } catch (e: Exception) {
-                intentInstalls.remove(requestId)
+                installScreens.remove(requestId)
                 cont.resumeWithException(e)
             }
         }
     }
 
-    /** Ends the [installWithIntent] waiting under [requestId], if it still does. */
-    internal fun completeIntentInstall(requestId: Int, outcome: Result<InstallResult>) {
-        intentInstalls.remove(requestId)?.resumeWith(outcome)
+    /** Ends the wait for the install screen under [requestId], if it still goes on. */
+    internal fun answerInstallScreen(requestId: Int, answer: InstallScreenAnswer) {
+        installScreens.remove(requestId)?.resume(answer)
     }
 
     /**
@@ -442,7 +489,7 @@ class SessionInstaller(private val app: Application) {
             override fun onReceive(context: Context, intent: Intent) {
                 if (intent.getIntExtra(EXTRA_UNINSTALL_REQUEST_ID, -1) != requestId) return
 
-                val (status, message) = InstallerStatus.from(intent)
+                val [status, message] = InstallerStatus.from(intent)
                 Log.d(TAG, "Uninstall $packageName status=$status message=$message")
 
                 when (status) {
@@ -531,8 +578,7 @@ class SessionInstaller(private val app: Application) {
      * Dispatches Shizuku's permission prompt for this app. Returns false when Shizuku is
      * missing, unsupported, not running, permission is already granted, or the IPC call failed.
      *
-     * The prompt result is observed by callers via [shizukuStatus] or [observeShizukuPermission],
-     * so no [Shizuku.OnRequestPermissionResultListener] is registered here.
+     * The answer to the prompt is among the [shizukuChanges].
      */
     fun requestShizukuPermission(): Boolean {
         val status = shizukuStatus()
@@ -546,13 +592,21 @@ class SessionInstaller(private val app: Application) {
     }
 
     /**
-     * Calls [onAnswer] whenever a Shizuku permission prompt is answered, until the returned handle
-     * is closed. Some prompts never take the screen from Morphe, so a return to it can't tell.
+     * Emits whenever the Shizuku server starts or stops and on every answer to its permission
+     * prompt. Some prompts never take the screen from Morphe, so a return to it can't tell.
      */
-    fun observeShizukuPermission(onAnswer: () -> Unit): AutoCloseable {
-        val listener = Shizuku.OnRequestPermissionResultListener { _, _ -> onAnswer() }
-        Shizuku.addRequestPermissionResultListener(listener)
-        return AutoCloseable { Shizuku.removeRequestPermissionResultListener(listener) }
+    val shizukuChanges: Flow<Unit> = callbackFlow {
+        val onReceived = Shizuku.OnBinderReceivedListener { trySend(Unit) }
+        val onDead = Shizuku.OnBinderDeadListener { trySend(Unit) }
+        val onAnswer = Shizuku.OnRequestPermissionResultListener { _, _ -> trySend(Unit) }
+        Shizuku.addBinderReceivedListener(onReceived)
+        Shizuku.addBinderDeadListener(onDead)
+        Shizuku.addRequestPermissionResultListener(onAnswer)
+        awaitClose {
+            Shizuku.removeBinderReceivedListener(onReceived)
+            Shizuku.removeBinderDeadListener(onDead)
+            Shizuku.removeRequestPermissionResultListener(onAnswer)
+        }
     }
 
     /** Launches the Shizuku app. Returns false if it is not installed. */

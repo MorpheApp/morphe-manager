@@ -45,19 +45,8 @@ class PatchBundleSigningTest {
     }
 
     private fun install(bundle: File) = runBlocking {
-        // Windows cannot rename over an existing file the way Android does, so the installed one is
-        // set aside first and put back if the install fails
-        val installed = source().patchesJarFile
-        val kept = installed.resolveSibling("kept.jar")
-        if (installed.exists()) installed.renameTo(kept)
-        try {
-            bundle.inputStream().use { source().replace(it) }
-        } catch (e: Exception) {
-            kept.renameTo(installed)
-            throw e
-        }
-        kept.setWritable(true)
-        kept.delete()
+        source().makeReplaceable()
+        source().replace(bundle)
     }
 
     @Test
@@ -146,7 +135,7 @@ class PatchBundleSigningTest {
     fun `imported file without dex is refused`() {
         val file = bundle(1, entry = "app/Patch.class")
 
-        assertFailsWith<PatchBundleIncompleteException> { runBlocking { source().replaceFromTempFile(file) } }
+        assertFailsWith<PatchBundleIncompleteException> { runBlocking { source().replace(file) } }
 
         assertFalse(source().patchesJarFile.exists())
         assertTrue(file.exists())

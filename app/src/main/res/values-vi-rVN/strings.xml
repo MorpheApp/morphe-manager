@@ -103,7 +103,6 @@
     <string name="home_category_name">Tên danh mục</string>
     <string name="home_category_name_description">Màn hình chính nhóm các ứng dụng của nó dưới tên này</string>
     <string name="home_category_move_to">Di chuyển đến danh mục</string>
-    <string name="home_category_move_selected_title">Di chuyển ứng dụng đã chọn</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Xóa %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">Bấm giữ một nguồn để sắp xếp lại</string>
     <string name="sources_sort_last_updated">Cập nhật lần cuối</string>
     <string name="sources_sort_enabled_first">Ưu tiên đã kích hoạt trước</string>
+    <string name="sources_group_categories_hint">Nhấn giữ một nguồn để chuyển nó vào một danh mục</string>
+    <string name="sources_category_name_description">Nhấn giữ một nguồn để chuyển nó vào một danh mục</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Các nguồn của nó chuyển về &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Nguồn này đã bị tắt. Các bản vá của nó được liệt kê để tham khảo và không được áp dụng</string>
     <string name="sources_management_open_in_browser">Mở trong trình duyệt</string>
     <string name="sources_management_report_issue">Báo cáo sự cố</string>
@@ -384,6 +387,8 @@ Chọn nơi lấy tệp APK của nó"</string>
     <string name="expert_mode_selected_only_on">Chỉ hiển thị các bản vá đã chọn</string>
     <string name="expert_mode_selected_only_off">Hiển thị tất cả các bản vá</string>
     <string name="expert_mode_universal_patches">Bản vá phổ quát</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Các phiên bản tương thích</string>
     <string name="expert_mode_new_patches">Mới</string>
     <string name="expert_mode_options_customized">Tùy chỉnh</string>
     <string name="expert_mode_patch_required_by_installer">Bắt buộc đối với đích cài đặt đã chọn</string>
@@ -850,6 +855,7 @@ Gỡ cài đặt sẽ xóa vĩnh viễn toàn bộ dữ liệu ứng dụng"</st
     <!-- Settings -->
     <string name="appearance">Giao diện</string>
     <string name="system">Hệ thống</string>
+    <string name="automatic">Tự động</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Hiệu ứng nền</string>
     <string name="settings_appearance_background_description">Hoạt ảnh phát phía sau màn hình của ứng dụng</string>
@@ -898,6 +904,9 @@ Gỡ cài đặt sẽ xóa vĩnh viễn toàn bộ dữ liệu ứng dụng"</st
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Ngôn ngữ</string>
     <string name="settings_appearance_app_language_current">Ngôn ngữ hiện tại</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Dịch nội dung sang</string>
+    <string name="settings_appearance_translation_language_automatic_description">Ngôn ngữ ứng dụng, hoặc ngôn ngữ thiết bị khi ứng dụng đang ở tiếng Anh</string>
     <string name="settings_appearance_translate">Giúp dịch Morphe</string>
     <string name="settings_appearance_translations_info_title">Một số ngôn ngữ có thể bị thiếu hoặc chưa hoàn thiện</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1186,7 +1195,7 @@ Kết quả thực tế có thể khác nhau tùy theo phiên bản Android, ROM
     <string name="settings_auto_uninstall_warning_title">Bật tính năng gỡ cài đặt tự động?</string>
     <string name="settings_auto_uninstall_warning_message">Nếu Android phát hiện xung đột chữ ký trong quá trình tự động cài đặt bằng Shizuku, Morphe sẽ gỡ ứng dụng đang có trước khi cài đặt APK đã vá</string>
     <string name="settings_auto_uninstall_warning_risk">Việc này có thể làm mất dữ liệu ứng dụng. Nếu APK đã vá không cài đặt được sau khi gỡ ứng dụng, ứng dụng trước đó có thể đã bị xóa và không thể khôi phục được</string>
-    <string name="installer_shizuku_status_action">Kiểm tra trạng thái Shizuku</string>
+    <string name="installer_shizuku_status_action">Trạng thái</string>
     <string name="installer_shizuku_status_title">Trạng thái Shizuku</string>
     <string name="installer_shizuku_status_ready">Sẵn sàng</string>
     <string name="installer_shizuku_status_issue">Cần xử lý</string>

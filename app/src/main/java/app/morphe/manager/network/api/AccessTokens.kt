@@ -123,14 +123,14 @@ class AccessTokens(
 
     /** The hosts that have turned down their saved token, which leaves requests going out without it. */
     val rejectedHosts: Flow<Set<TokenHost>> = combine(savedTokens, rejected) { saved, rejected ->
-        saved.filter { (host, token) -> token.isNotBlank() && token == rejected[host] }.keys
+        saved.filter { [host, token] -> token.isNotBlank() && token == rejected[host] }.keys
     }
 
     /** The saved token of [host], unless there is none or the host has turned it down. */
     suspend fun usable(host: TokenHost): String? =
         saved(host).get().takeIf { it.isNotBlank() && it != rejected.value[host] }
 
-    suspend fun save(tokens: Map<TokenHost, String>) = tokens.forEach { (host, token) -> saved(host).update(token) }
+    suspend fun save(tokens: Map<TokenHost, String>) = tokens.forEach { [host, token] -> saved(host).update(token) }
 
     suspend fun clear() = save(TokenHost.entries.associateWith { "" })
 

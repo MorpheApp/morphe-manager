@@ -47,9 +47,10 @@ import androidx.compose.ui.util.lerp
 import app.morphe.manager.R
 import app.morphe.manager.domain.batch.BatchRunState
 import app.morphe.manager.domain.batch.SavedBatchQueue
+import app.morphe.manager.domain.bundles.BundleUpdatePhase
+import app.morphe.manager.domain.bundles.BundleUpdateProgress
 import app.morphe.manager.domain.bundles.PatchBundleSource
 import app.morphe.manager.domain.manager.base.Preference
-import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.BundleUpdateStatus
 import app.morphe.manager.util.formatMegabytes
@@ -103,7 +104,7 @@ data class BundleUpdateState(
     val visible: Boolean,
     val status: BundleUpdateStatus,
     // Read by the card alone, as it changes with every chunk downloaded
-    val progress: () -> PatchBundleRepository.BundleUpdateProgress?,
+    val progress: () -> BundleUpdateProgress?,
     /** Whether a download is held up by the device being offline. */
     val waitingForNetwork: Boolean
 )
@@ -189,11 +190,11 @@ fun rememberHomeAlerts(notifications: HomeNotificationsUi, savedSnoozes: Prefere
     LaunchedEffect(savedSnoozes) {
         // What an earlier launch swiped aside, unless this session already had its say
         savedSnoozes.get().forEach { saved ->
-            val (key, revision) = saved.split(SNOOZE_SEPARATOR, limit = 2)
+            val [key, revision] = saved.split(SNOOZE_SEPARATOR, limit = 2)
             snoozed.putIfAbsent(key, revision)
         }
         snapshotFlow {
-            snoozed.filterKeys(rememberedKeys::contains).mapTo(HashSet()) { (key, revision) ->
+            snoozed.filterKeys(rememberedKeys::contains).mapTo(HashSet()) { [key, revision] ->
                 key + SNOOZE_SEPARATOR + revision
             }
         }.collect(savedSnoozes::update)
@@ -310,7 +311,7 @@ fun NotificationsOverlay(
             .onSizeChanged { size ->
                 onHeightChange(with(density) { (size.height - AlertSpacing.roundToPx()).coerceAtLeast(0).toDp() })
             }
-    ) { (cardMeasurables, peekMeasurables, controlMeasurables), constraints ->
+    ) { [cardMeasurables, peekMeasurables, controlMeasurables], constraints ->
         val loose = constraints.copy(minHeight = 0)
         val gap = AlertSpacing.roundToPx()
         val cardPlaceables = cardMeasurables.map { it.measure(loose) }
@@ -478,7 +479,7 @@ private fun homeAlerts(notifications: HomeNotificationsUi): List<HomeAlert> {
     val queued = notifications.batchQueue.saved?.queued.orEmpty()
     val repatch = notifications.repatchAvailable
     // Beside a waiting queue the update alert only counts the apps a tap would add to it
-    val (repatchTitle, repatchSubtitle) = if (queued.isEmpty()) {
+    val [repatchTitle, repatchSubtitle] = if (queued.isEmpty()) {
         R.plurals.repatch_available_count to R.string.home_repatch_available_subtitle
     } else {
         R.plurals.repatch_available_more_count to R.string.home_repatch_available_add_subtitle
@@ -770,10 +771,10 @@ private fun Modifier.clipAbove() = drawWithContent {
 }
 
 private val SnoozeSaver = listSaver<SnapshotStateMap<String, String>, String>(
-    save = { map -> map.flatMap { (key, revision) -> listOf(key, revision) } },
+    save = { map -> map.flatMap { [key, revision] -> listOf(key, revision) } },
     restore = { saved ->
         mutableStateMapOf<String, String>().apply {
-            saved.chunked(2).forEach { (key, revision) -> put(key, revision) }
+            saved.chunked(2).forEach { [key, revision] -> put(key, revision) }
         }
     }
 )
@@ -789,7 +790,7 @@ private val BundleUpdateStatus.tone: SemanticTone
 @Composable
 private fun BundleUpdateCard(
     status: BundleUpdateStatus,
-    progress: () -> PatchBundleRepository.BundleUpdateProgress?,
+    progress: () -> BundleUpdateProgress?,
     waitingForNetwork: Boolean
 ) {
     val progress = progress()
@@ -798,7 +799,7 @@ private fun BundleUpdateCard(
     val downloadFraction = progress?.bytesTotal
         ?.takeIf { it > 0L }
         ?.let { progress.bytesRead.toFloat() / it }
-    val isDownloading = progress?.phase == PatchBundleRepository.BundleUpdatePhase.Downloading &&
+    val isDownloading = progress?.phase == BundleUpdatePhase.Downloading &&
             downloadFraction != null && downloadFraction > 0f
     val countFraction = progress
         ?.takeIf { it.total > 1 && it.completed > 0 }
@@ -816,7 +817,7 @@ private fun BundleUpdateCard(
 
     // One line names the source at work and how much of it has arrived, while the badge carries
     // how far along the whole update is: its share, or how many sources are done when several run
-    val activeName = progress?.activeNames?.firstOrNull() ?: progress?.currentBundleName
+    val activeName = progress?.activeNames?.firstOrNull()
     // A download held up by the device being offline says so instead of a stalled size
     val arrived = if (waitingForNetwork) {
         stringResource(R.string.download_waiting_for_network)

@@ -46,7 +46,7 @@ fun main(args: Array<String>) {
     // Patches tell Android from a desktop host by java.vendor, which ART sets to this and the
     // embedded JVM, a build for Linux, to its own vendor
     System.setProperty("java.vendor", "The Android Project")
-    val (commandsFile, eventsFile) = args
+    val [commandsFile, eventsFile] = args
     val collectors = ManagementFactory.getGarbageCollectorMXBeans().toTypedArray()
     val gcClock = GcClock {
         var total = 0L
@@ -371,7 +371,7 @@ private class HostEvents(private val stream: OutputStream) : AutoCloseable {
 private fun threadDump(): String {
     return buildString {
         append("Threads, heap=${heapUsedMebibytes()}MB/${heapLimitMebibytes()}MB:")
-        Thread.getAllStackTraces().entries.sortedBy { it.key.name }.forEach { (thread, frames) ->
+        Thread.getAllStackTraces().entries.sortedBy { it.key.name }.forEach { [thread, frames] ->
             append("\n\"${thread.name}\" ${thread.state}")
             if (thread.isDaemon) append(" daemon")
             frames.take(DUMP_FRAMES).forEach { append("\n    at ").append(it) }

@@ -97,7 +97,7 @@ fun PatchingProgressBar(
             .progressSemantics(progress)
             .height(BarHeight)
     ) {
-        val (shown, height, phase) = wave.value
+        val [shown, height, phase] = wave.value
         // Drawn from left to right, and mirrored as a whole where text runs the other way
         scale(scaleX = if (layoutDirection == LayoutDirection.Rtl) -1f else 1f, scaleY = 1f) {
             drawBar(path, shown, height, phase, color, trackColor)
@@ -120,7 +120,7 @@ fun PatchingProgressRing(
     val path = remember { Path() }
 
     Canvas(modifier = modifier.progressSemantics(progress)) {
-        val (shown, height, phase) = wave.value
+        val [shown, height, phase] = wave.value
         // Starts at the top
         rotate(-90f) {
             drawRing(path, shown, height, phase, color, trackColor)

@@ -5,12 +5,12 @@
 
 package app.morphe.manager.domain.selection
 
+import app.morphe.manager.domain.selection.PatchSelectionUtils.applyAvailability
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.patcher.patch.PatchLockState
 import app.morphe.manager.util.PatchSelection
-import app.morphe.manager.util.PatchSelectionUtils.applyAvailability
 import app.morphe.patcher.patch.ApkArchitecture
 import app.morphe.patcher.patch.InstallerType
 

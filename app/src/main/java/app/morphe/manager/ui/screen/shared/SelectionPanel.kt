@@ -24,27 +24,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import app.morphe.manager.domain.repository.SelectionSetSummary
+import app.morphe.manager.domain.selection.CopySelectionCandidate
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
-
-/**
- * A (bundle + package) pair the user can copy from: its saved selection, or set [setUid] when one
- * is given. [applicableCount] is the count of source patches that survive intersection with the
- * target bundle's patch names.
- */
-@Immutable
-data class CopySelectionCandidate(
-    val bundleUid: Int,
-    val bundleName: String,
-    val packageName: String,
-    val packageDisplayName: String,
-    val sourceCount: Int,
-    val applicableCount: Int,
-    val isSameSource: Boolean,
-    val isSamePackage: Boolean,
-    val setUid: Int? = null,
-    val setName: String? = null
-)
 
 /**
  * The sets kept for the app a selection is being made for, the selection it opened with and the

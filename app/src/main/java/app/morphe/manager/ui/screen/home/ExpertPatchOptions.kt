@@ -29,6 +29,7 @@ import app.morphe.patcher.patch.coerceOptionValue
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.screen.shared.colorpicker.ColorPresetGrid
 import app.morphe.manager.ui.screen.shared.colorpicker.ColorPresetSwatch
+import app.morphe.manager.ui.theme.toColorOrNull
 import app.morphe.manager.util.*
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
@@ -323,7 +324,7 @@ internal fun DialogHostScope.PatchOptionsDialog(
                     icon = MaterialSymbols.Rounded.Search_off
                 )
             }
-            shownOptions.runsBy { resolveOptionKind(it, valueOf(it)) == OptionKind.BooleanToggle }.forEach { (toggles, run) ->
+            shownOptions.runsBy { resolveOptionKind(it, valueOf(it)) == OptionKind.BooleanToggle }.forEach { [toggles, run] ->
                 if (toggles && run.size > 1) {
                     SettingsGroup { run.forEach { editor(it) } }
                 } else {
@@ -334,7 +335,7 @@ internal fun DialogHostScope.PatchOptionsDialog(
     }
 
     // Color picker dialog
-    DialogHost(target = showColorPicker.value) { (key, currentColor) ->
+    DialogHost(target = showColorPicker.value) { [key, currentColor] ->
         ColorPickerDialog(
             title = options.find { it.key == key }?.title ?: key,
             currentColor = currentColor,
@@ -588,22 +589,22 @@ private fun ColorOptionWithPresets(
     onCustomColorClick: () -> Unit
 ) {
     val entries = remember(presets) {
-        presets.orEmpty().mapNotNull { (label, presetValue) -> presetValue?.toString()?.let { label to it } }
+        presets.orEmpty().mapNotNull { [label, presetValue] -> presetValue?.toString()?.let { label to it } }
     }
     val swatches = remember(entries) {
-        entries.mapNotNull { (label, preset) ->
+        entries.mapNotNull { [label, preset] ->
             optionSwatchColor(preset)?.let { ColorPresetSwatch(key = preset, color = it, label = label) }
         }
     }
-    val named = remember(entries, swatches) { entries.filter { (_, preset) -> swatches.none { it.key == preset } } }
+    val named = remember(entries, swatches) { entries.filter { [_, preset] -> swatches.none { it.key == preset } } }
     val selectedSwatch = swatches.find { it.key == value }
-    val isCustom = entries.none { (_, preset) -> preset == value }
+    val isCustom = entries.none { [_, preset] -> preset == value }
 
     OptionCard(heading) {
         // The choices the app gives everywhere, one row to a named preset, named in the type of
         // the option cards they sit in
         SettingsGroup {
-            named.forEach { (label, preset) ->
+            named.forEach { [label, preset] ->
                 RadioSelectionCard(
                     selected = preset == value,
                     onSelect = { onPresetSelect(preset) }

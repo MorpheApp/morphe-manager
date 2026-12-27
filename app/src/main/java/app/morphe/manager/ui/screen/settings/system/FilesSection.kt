@@ -15,13 +15,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.SigningKeyInfo
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.screen.home.OnboardingState
 import app.morphe.manager.ui.screen.home.TourTarget
 import app.morphe.manager.ui.screen.home.tourTarget
@@ -34,9 +34,6 @@ import app.morphe.manager.ui.viewmodel.SettingsViewModel
 import app.morphe.manager.util.KEYSTORE_MIMETYPE
 import app.morphe.manager.util.KEYSTORE_MIME_TYPES
 import app.morphe.manager.util.WILDCARD_MIMETYPE
-import app.morphe.manager.util.isAndroidTv
-import app.morphe.manager.util.rememberAdaptiveFilePicker
-import app.morphe.manager.util.rememberDocumentSaver
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import java.text.DateFormat
@@ -299,8 +296,7 @@ private fun OriginalApkItems(
     tour: OnboardingState?,
     onOpenSubpage: (SettingsSubpage) -> Unit
 ) {
-    val context = LocalContext.current
-    val isTV = remember { context.isAndroidTv() }
+    val isTV = rememberIsAndroidTv()
     val useCustomFilePicker by settingsViewModel.prefs.useCustomFilePicker.getAsState()
     val trustedApkDownloadHelpers by settingsViewModel.prefs.trustedApkDownloadHelpers.getAsState()
     // Keeps the entry hidden until a helper is installed, so it never advertises a third-party app

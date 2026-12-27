@@ -25,9 +25,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import app.morphe.manager.ui.screen.shared.colorpicker.*
-import app.morphe.manager.util.toColorOrNull
-import app.morphe.manager.util.toHexString
-import app.morphe.manager.util.toHsv
+import app.morphe.manager.ui.theme.toColorOrNull
+import app.morphe.manager.ui.theme.toHexString
+import app.morphe.manager.ui.theme.toHsv
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
@@ -143,7 +143,7 @@ fun DialogHostScope.ColorPickerDialog(
                     colors = presets,
                     selected = hsv.color,
                     onSelect = { preset ->
-                        val (hue, saturation, value) = preset.toHsv()
+                        val [hue, saturation, value] = preset.toHsv()
                         moveTo(HsvColor(hue, saturation, value))
                     },
                     columns = PICKER_PRESET_COLUMNS
@@ -160,7 +160,7 @@ fun DialogHostScope.ColorPickerDialog(
                     if (parsed != null) {
                         // A gray types as hue 0, which would swing the panel back to red, so a
                         // color that carries no hue of its own keeps the one already on screen
-                        val (hue, saturation, value) = parsed.toHsv()
+                        val [hue, saturation, value] = parsed.toHsv()
                         hsv = HsvColor(if (saturation == 0f) hsv.hue else hue, saturation, value)
                         isHexError = false
                     } else {

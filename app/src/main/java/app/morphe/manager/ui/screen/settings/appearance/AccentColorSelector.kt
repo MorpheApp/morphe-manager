@@ -24,8 +24,8 @@ import app.morphe.manager.ui.screen.shared.Defaults
 import app.morphe.manager.ui.screen.shared.DialogHost
 import app.morphe.manager.ui.screen.shared.colorpicker.ColorPresetGrid
 import app.morphe.manager.ui.screen.shared.colorpicker.THEME_PRESET_COLORS
-import app.morphe.manager.util.toColorOrNull
-import app.morphe.manager.util.toHexString
+import app.morphe.manager.ui.theme.toColorOrNull
+import app.morphe.manager.ui.theme.toHexString
 
 /**
  * Accent color grid, drawn without a card of its own so it can open the group it sits in.

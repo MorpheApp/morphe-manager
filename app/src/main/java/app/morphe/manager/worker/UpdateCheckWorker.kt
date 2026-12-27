@@ -10,6 +10,7 @@ import android.util.Log
 import androidx.work.*
 import app.morphe.manager.BuildConfig
 import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.domain.manager.ScheduleInterval
 import app.morphe.manager.domain.repository.ManagerUpdateRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.notification.UpdateNotifications

@@ -103,7 +103,6 @@
     <string name="home_category_name">اسم الفئة</string>
     <string name="home_category_name_description">تجمع الشاشة الرئيسية تطبيقاتها تحت هذا الاسم</string>
     <string name="home_category_move_to">نقل إلى فئة</string>
-    <string name="home_category_move_selected_title">نقل التطبيقات المحددة</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">مسح %s؟</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">اضغط مطولًا على مصدر لإعادة الترتيب</string>
     <string name="sources_sort_last_updated">آخر تحديث</string>
     <string name="sources_sort_enabled_first">المفعّلة أولًا</string>
+    <string name="sources_group_categories_hint">الضغط مطولًا على المصدر لنقله إلى فئة</string>
+    <string name="sources_category_name_description">صفحة المصادر تجمع مصادرها تحت هذا الاسم</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">تعود مصادره إلى &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">هذا المصدر معطل. تُدرج تعديلاته كمرجع فقط ولا يتم تطبيقها</string>
     <string name="sources_management_open_in_browser">فتح في المتصفح</string>
     <string name="sources_management_report_issue">الإبلاغ عن مشكلة</string>
@@ -384,6 +387,8 @@
     <string name="expert_mode_selected_only_on">عرض التعديلات المحددة فقط</string>
     <string name="expert_mode_selected_only_off">عرض كل التعديلات</string>
     <string name="expert_mode_universal_patches">التعديلات الشاملة</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">الإصدارات المتوافقة</string>
     <string name="expert_mode_new_patches">جديد</string>
     <string name="expert_mode_options_customized">مخصص</string>
     <string name="expert_mode_patch_required_by_installer">مطلوب لوجهة التثبيت المحددة</string>
@@ -853,6 +858,7 @@
     <!-- Settings -->
     <string name="appearance">المظهر</string>
     <string name="system">النظام</string>
+    <string name="automatic">تلقائي</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">خلفيّات مُتحرِّكة</string>
     <string name="settings_appearance_background_description">تأثيرات الحركة التي تُعرض خلف شاشات التطبيق</string>
@@ -901,6 +907,9 @@
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">لغة التطبيق</string>
     <string name="settings_appearance_app_language_current">اللغة الحالية</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">ترجمة المحتوى إلى</string>
+    <string name="settings_appearance_translation_language_automatic_description">لغة التطبيق، أو لغة الجهاز عندما يكون التطبيق باللغة الإنجليزية</string>
     <string name="settings_appearance_translate">ساعد في ترجمة Morphe</string>
     <string name="settings_appearance_translations_info_title">قد تكون ترجمات بعض اللغات مفقودة أو غير مكتملة</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1187,7 +1196,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">تفعيل إلغاء التثبيت التلقائي؟</string>
     <string name="settings_auto_uninstall_warning_message">إذا أبلغ Android عن تعارض في التوقيع أثناء التثبيت التلقائي لـ Shizuku ، فسيقوم Morphe بإلغاء تثبيت التطبيق الحالي قبل تثبيت ملف APK الذي تم تعديله</string>
     <string name="settings_auto_uninstall_warning_risk">يمكن أن يؤدي ذلك إلى إزالة بيانات التطبيق. إذا فشل ملف APK الذي تم تعديله في التثبيت بعد إلغاء التثبيت، فمن المحتمل أن يكون التطبيق السابق قد اختفى بالفعل</string>
-    <string name="installer_shizuku_status_action">تحقق من حالة Shizuku</string>
+    <string name="installer_shizuku_status_action">الحالة</string>
     <string name="installer_shizuku_status_title">حالة Shizuku</string>
     <string name="installer_shizuku_status_ready">جاهز</string>
     <string name="installer_shizuku_status_issue">يتطلّب إجراءًا</string>

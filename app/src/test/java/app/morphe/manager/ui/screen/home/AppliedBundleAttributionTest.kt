@@ -6,6 +6,7 @@
 package app.morphe.manager.ui.screen.home
 
 import app.morphe.manager.data.room.apps.installed.SelectionPayload
+import app.morphe.manager.ui.model.resolveAppliedBundleAttribution
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

@@ -10,7 +10,6 @@ import android.app.Application
 import android.content.ContentResolver
 import android.content.Intent
 import android.net.Uri
-import android.provider.OpenableColumns
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -23,9 +22,10 @@ import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.ui.model.NewSourceOptions
 import app.morphe.manager.ui.model.SourceScope
-import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
 import androidx.compose.ui.graphics.Color
+import app.morphe.manager.notification.UserMessages
+import app.morphe.manager.ui.theme.gradientColors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Dispatchers
@@ -141,7 +141,7 @@ class HomeSources(
         val pending = PendingMpp(uri, uri.displayName(contentResolver), manifest = null, check = null)
         pendingMpp = pending
         coroutineScope.launch {
-            val (manifest, check) = inspectLocalFile(uri)
+            val [manifest, check] = inspectLocalFile(uri)
             // A file opened in the meantime, or a dismissed prompt, is not described by this one
             if (pendingMpp == pending) pendingMpp = pending.copy(manifest = manifest, check = check)
         }
@@ -198,7 +198,7 @@ class HomeSources(
         pickedBundles = pickedBundles + fresh
         fresh.filter { it.check == null }.forEach { picked ->
             coroutineScope.launch {
-                val (manifest, check) = inspectLocalFile(picked.uri)
+                val [manifest, check] = inspectLocalFile(picked.uri)
                 pickedBundles = pickedBundles.map {
                     if (it.uri == picked.uri) it.copy(bundleName = manifest?.name, check = check) else it
                 }
@@ -282,14 +282,14 @@ class HomeSources(
         if (imports.isEmpty()) return emptyList()
         val importing = messages.showUntilDismissed(R.string.importing_ellipsis)
         val imported = try {
-            imports.map { (uri, replacingUid) -> replacingUid to importLocalFile(uri, replacingUid) }
+            imports.map { [uri, replacingUid] -> replacingUid to importLocalFile(uri, replacingUid) }
         } finally {
             importing.dismiss()
         }
         // A file that failed has already said why
-        if (imported.any { (_, uid) -> uid != null }) messages.show(R.string.imported_successfully)
+        if (imported.any { [_, uid] -> uid != null }) messages.show(R.string.imported_successfully)
         // Two files carrying the same bundle land on the same source
-        return imported.mapNotNull { (replacingUid, uid) -> uid.takeIf { replacingUid == null } }.distinct()
+        return imported.mapNotNull { [replacingUid, uid] -> uid.takeIf { replacingUid == null } }.distinct()
     }
 
     /**
@@ -337,7 +337,7 @@ class HomeSources(
             }
         }
         if (scope != SourceScope.Whole) withContext(NonCancellable) {
-            loaded.forEach { (uid, bundle) ->
+            loaded.forEach { [uid, bundle] ->
                 if (scope.isMetBy(bundle)) sourceMuteRepository.markNewAppsSeen(uid)
                 else sourceMuteRepository.resetForBundle(uid)
             }
@@ -403,24 +403,6 @@ class HomeSources(
     private suspend fun importLocalFile(patchBundle: Uri, replacingUid: Int?): Int? {
         val permissionFlags = Intent.FLAG_GRANT_READ_URI_PERMISSION
         var persistedPermission = false
-        // A cloud provider may fetch the whole file to answer this
-        val size = withContext(Dispatchers.IO) {
-            runCatching {
-                contentResolver.openFileDescriptor(patchBundle, "r")
-                    ?.use { it.statSize.takeIf { sz -> sz > 0 } }
-                    ?: contentResolver.query(
-                        patchBundle,
-                        arrayOf(OpenableColumns.SIZE),
-                        null,
-                        null,
-                        null
-                    )
-                        ?.use { cursor ->
-                            val index = cursor.getColumnIndex(OpenableColumns.SIZE)
-                            if (index != -1 && cursor.moveToFirst()) cursor.getLong(index) else null
-                        }
-            }.getOrNull()
-        }?.takeIf { it > 0L }
         try {
             contentResolver.takePersistableUriPermission(patchBundle, permissionFlags)
             persistedPermission = true
@@ -431,9 +413,9 @@ class HomeSources(
         val openStream: suspend () -> InputStream = { openLocalFile(patchBundle) }
         return try {
             if (replacingUid != null) {
-                patchBundleRepository.replaceLocal(replacingUid, size, openStream)
+                patchBundleRepository.replaceLocal(replacingUid, openStream)
             } else {
-                patchBundleRepository.createLocal(size, openStream)
+                patchBundleRepository.createLocal(openStream)
             }
         } finally {
             if (persistedPermission) {

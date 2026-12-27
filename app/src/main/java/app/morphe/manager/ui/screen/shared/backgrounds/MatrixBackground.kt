@@ -54,7 +54,7 @@ private val ATLAS_CHARS: List<Char> =
     (RANDOM_GLYPHS + PHRASES.flatMap { it.toList() }).filter { it != ' ' }.distinct()
 
 private val ATLAS_INDEX: Map<Char, Int> =
-    ATLAS_CHARS.withIndex().associate { (index, char) -> char to index }
+    ATLAS_CHARS.withIndex().associate { [index, char] -> char to index }
 
 private val RANDOM_GLYPH_INDICES: IntArray =
     RANDOM_GLYPHS.map { ATLAS_INDEX.getValue(it) }.toIntArray()

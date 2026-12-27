@@ -10,16 +10,20 @@
 
 package app.morphe.manager.domain.bundles
 
+import android.util.Log
 import androidx.compose.runtime.Stable
 import app.morphe.manager.domain.repository.PatchBundleHeldBackException
 import app.morphe.manager.patcher.patch.PatchBundle
 import app.morphe.manager.util.CodeHost
 import app.morphe.manager.util.FilenameUtils
 import app.morphe.manager.util.JSON_EXTENSION
+import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.util.MORPHE_GITHUB_ORG
 import app.morphe.manager.util.MPP_EXTENSION
 import app.morphe.manager.util.SourceUrl
+import app.morphe.manager.util.moveOver
 import app.morphe.manager.util.requireCompleteZip
+import app.morphe.manager.util.writeTextAtomically
 import app.morphe.patcher.patch.PatchBundleSignature
 import java.io.File
 import java.io.IOException
@@ -173,7 +177,10 @@ sealed class PatchBundleSource(
         file.setReadOnly()
         // Replaces the installed bundle in a single step, so readers see either the old file or
         // the new one
-        if (!file.renameTo(patchesFile)) {
+        try {
+            file.moveOver(patchesFile)
+        } catch (e: IOException) {
+            Log.w(LOG_TAG, "$context could not be moved into place", e)
             runCatching { file.setWritable(true, true) }
             return false
         }
@@ -202,8 +209,11 @@ sealed class PatchBundleSource(
 
     /** Pins [signer] as [signingKey], so later bundles must be signed by it too. */
     private fun pinSigningKey(signer: String?) {
-        if (signer != null && signer != readSigningKey()) signingKeyFile.writeText(signer)
+        if (signer != null && signer != readSigningKey()) writeSigningKey(signer)
     }
+
+    // A file left empty by a write cut short would read as no key, and any bundle would be taken
+    private fun writeSigningKey(signer: String) = signingKeyFile.writeTextAtomically(signer)
 
     /** [signingKey] as it is now, which a key trusted since this source was loaded changes. */
     protected fun readSigningKey() =
@@ -214,7 +224,7 @@ sealed class PatchBundleSource(
      * A null [signer] lets the source take unsigned bundles again.
      */
     fun trustSigningKey(signer: String?) {
-        if (signer == null) signingKeyFile.delete() else signingKeyFile.writeText(signer)
+        if (signer == null) signingKeyFile.delete() else writeSigningKey(signer)
     }
 
     sealed interface State {

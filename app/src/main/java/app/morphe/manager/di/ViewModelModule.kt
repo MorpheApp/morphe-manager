@@ -10,14 +10,44 @@
 
 package app.morphe.manager.di
 
+import app.morphe.manager.domain.bundles.AppVersionCatalog
 import app.morphe.manager.ui.viewmodel.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import org.koin.android.ext.koin.androidApplication
 import org.koin.core.module.dsl.factoryOf
+import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
+import org.koin.core.parameter.parametersOf
 import org.koin.dsl.module
 
 val viewModelModule = module {
     viewModelOf(::MainViewModel)
-    viewModelOf(::HomeViewModel)
+    viewModel {
+        // The parts of the home screen live as long as its view model, which closes their scope
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+        val apps = get<HomeApps> { parametersOf(scope) }
+        val versionCatalog = get<AppVersionCatalog>()
+        HomeViewModel(
+            scope = scope,
+            apps = apps,
+            sources = get { parametersOf(scope, apps) },
+            sourceList = get { parametersOf(scope) },
+            patchFlow = get { parametersOf(scope, versionCatalog.loadedVersions) },
+            app = androidApplication(),
+            messages = get(),
+            patchBundleRepository = get(),
+            installedAppRepository = get(),
+            managerUpdateRepository = get(),
+            prefs = get(),
+            pm = get(),
+            batchPatchCoordinator = get(),
+            versionCatalog = versionCatalog,
+            batchUninstaller = get(),
+            networkInfo = get()
+        )
+    }
     viewModelOf(::ThemeSettingsViewModel)
     viewModelOf(::SettingsViewModel)
     viewModelOf(::PatcherViewModel)
@@ -35,8 +65,7 @@ val viewModelModule = module {
     viewModelOf(::OriginalApksViewModel)
     // One of its own for each screen that edits a selection, as it holds that screen's panel
     factoryOf(::SelectionPanelController)
-    // Owned by the home screen, which hands them its scope, the sources its app list, and the patch
-    // flow its version data
+    // Owned by the home view model, see its definition for what each is handed
     factoryOf(::HomeApps)
     factoryOf(::HomeSources)
     factoryOf(::HomeSourceList)

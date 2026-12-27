@@ -279,7 +279,7 @@ class PatchChangesTest {
         saved: PatchSelection,
         known: Map<Int, Set<String>?>
     ): PatchChanges {
-        val validated = saved.mapValues { (uid, names) ->
+        val validated = saved.mapValues { [uid, names] ->
             names intersect bundles.first { it.uid == uid }.patches.mapTo(mutableSetOf()) { it.name }
         }
         return patchChangesSince(bundles, saved, validated) { known[it] }

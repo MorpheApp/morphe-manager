@@ -17,8 +17,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import app.morphe.manager.R
-import app.morphe.manager.ui.screen.shared.MessageAction
-import app.morphe.manager.ui.screen.shared.UserMessages
+import app.morphe.manager.notification.MessageAction
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.util.LocalNetwork
 import app.morphe.manager.util.openAppDetailsSettings
 import kotlinx.coroutines.Dispatchers

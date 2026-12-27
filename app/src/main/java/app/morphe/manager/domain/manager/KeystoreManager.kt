@@ -15,6 +15,7 @@ import android.util.Log
 import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.domain.apk.apkFileStampOrNull
 import app.morphe.manager.util.JksKeyStoreParser
+import app.morphe.manager.util.moveOver
 import app.morphe.manager.util.sha256Fingerprint
 import app.morphe.patcher.apk.ApkSigner
 import app.morphe.patcher.apk.ApkUtils
@@ -28,8 +29,6 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
 import java.io.OutputStream
-import java.nio.file.Files
-import java.nio.file.StandardCopyOption
 import java.security.GeneralSecurityException
 import java.security.KeyStore
 import java.security.cert.Certificate
@@ -128,7 +127,7 @@ class KeystoreManager(fs: Filesystem, private val prefs: PreferencesManager) {
                 else keyStore.aliases().asSequence().firstOrNull { it.equals(alias, ignoreCase = true) } ?: alias
 
                 ApkSigner.readPrivateKeyCertificatePair(keyStore, resolved, pass)
-                Files.move(stagingPath.toPath(), keystorePath.toPath(), StandardCopyOption.REPLACE_EXISTING)
+                stagingPath.moveOver(keystorePath)
                 resolved
             } catch (_: IllegalArgumentException) {
                 null

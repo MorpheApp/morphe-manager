@@ -15,22 +15,13 @@ import android.util.Log
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import app.morphe.manager.BuildConfig
+import app.morphe.manager.domain.backup.BundleSnapshot
 import app.morphe.manager.domain.batch.BatchInstallPolicy
 import app.morphe.manager.domain.manager.base.BasePreferencesManager
 import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFAULT_SOURCE_UID
-import app.morphe.manager.ui.screen.settings.system.ApkSortMode
-import app.morphe.manager.ui.screen.shared.BackgroundType
-import app.morphe.manager.ui.theme.SeasonalEvent
-import app.morphe.manager.ui.theme.Theme
-import app.morphe.manager.ui.theme.ThemeStyle
-import app.morphe.manager.ui.theme.UI_SCALE_DEFAULT
-import app.morphe.manager.ui.theme.coerceToUiScale
-import app.morphe.manager.ui.viewmodel.BundleSnapshot
-import app.morphe.manager.ui.viewmodel.RandomInterval
+import app.morphe.manager.domain.translation.AUTOMATIC_TRANSLATION
 import app.morphe.manager.util.ApkDownloadHelperContract
-import app.morphe.manager.util.AppCardColorMode
 import app.morphe.manager.util.LOG_TAG
-import app.morphe.manager.worker.ScheduleInterval
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.Serializable
@@ -65,7 +56,7 @@ class PreferencesManager(
     /** Whether the hidden Matrix background has been found and taken. */
     val matrixBackgroundUnlocked = booleanPreference("matrix_background_unlocked", false)
 
-    /** Whether a running [SeasonalEvent] dresses up the background, the home greetings and the wordmark. */
+    /** Whether a seasonal event dresses up the background, the home greetings and the wordmark. */
     val seasonalThemes = booleanPreference("seasonal_themes", true)
 
     val pureBlackTheme = booleanPreference("pure_black_theme", false)
@@ -159,10 +150,13 @@ class PreferencesManager(
     val useJvmRuntime = booleanPreference("patcher_jvm", true)
 
     /**
-     * Whether changelogs and patch descriptions show in the app language. Needs the translation
+     * Whether changelogs and patch descriptions show translated. Needs the translation
      * model on this device, so never exported.
      */
     val translateContent = booleanPreference("translate_content", false)
+
+    /** The language they are translated into, a BCP 47 tag or [AUTOMATIC_TRANSLATION]. */
+    val translationLanguage = stringPreference("translation_language", AUTOMATIC_TRANSLATION)
 
     val keystoreAlias = stringPreference("keystore_alias", KeystoreManager.DEFAULT)
     val keystorePass = stringPreference("keystore_pass", KeystoreManager.DEFAULT)
@@ -244,6 +238,9 @@ class PreferencesManager(
 
     /** Patch source list ordering mode */
     val sourceBundleSortMode = stringPreference("source_bundle_sort_mode", SourceBundleSortMode.MANUAL.name)
+
+    /** What the sources page groups the sources by */
+    val sourceGrouping = enumPreference("source_grouping", SourceGrouping.NONE)
 
     /** On-disk cache of the remote source blocklist (JSON), so offline launches still enforce it. */
     val blocklistCache = stringPreference("blocklist_cache", "")
@@ -366,6 +363,7 @@ class PreferencesManager(
         val themeStyle: ThemeStyle? = null,
         val uiScale: Float? = null,
         val appLanguage: String? = null,
+        val translationLanguage: String? = null,
         val gitHubPat: String? = null,
         val gitLabPat: String? = null,
         val includeGitHubPatInExports: Boolean? = null,
@@ -411,6 +409,9 @@ class PreferencesManager(
         val autoDownloadApkHelpersInBatch: Boolean? = null,
         val autoDownloadUnverifiableApkHelpers: Boolean? = null,
         val sourceBundleSortMode: String? = null,
+        val sourceGrouping: SourceGrouping? = null,
+        /** The categories of the sources page, with the sources under their endpoints instead of uids. */
+        val sourceCategories: CategoryState? = null,
         val saveOriginalApks: Boolean? = null,
         val savePatchedApks: Boolean? = null,
         val patcherCompletionSound: Boolean? = null,
@@ -418,6 +419,14 @@ class PreferencesManager(
         val patcherErrorSoundUri: String? = null,
         val homeAppButtons: HomeAppButtonSnapshot? = null
     ) {
+        // Older exports only have the UID sets for the toggles of the official source, the one UID
+        // that is stable across devices
+        val officialPrerelease: Boolean?
+            get() = officialBundlePrerelease ?: bundlePrereleasesEnabled?.contains(DEFAULT_SOURCE_UID.toString())
+        val officialExperimentalVersions: Boolean?
+            get() = officialBundleExperimentalVersions
+                ?: bundleExperimentalVersionsEnabled?.contains(DEFAULT_SOURCE_UID.toString())
+
         /**
          * This snapshot with only the settings of [sections] left in it. Import skips whatever is
          * null, so the same cut serves an export that leaves a section out and an import that
@@ -444,6 +453,7 @@ class PreferencesManager(
                 themeStyle = themeStyle.takeIf { appearance },
                 uiScale = uiScale.takeIf { appearance },
                 appLanguage = appLanguage.takeIf { appearance },
+                translationLanguage = translationLanguage.takeIf { appearance },
                 gitHubPat = gitHubPat.takeIf { sources },
                 gitLabPat = gitLabPat.takeIf { sources },
                 includeGitHubPatInExports = includeGitHubPatInExports.takeIf { sources },
@@ -486,6 +496,8 @@ class PreferencesManager(
                 autoDownloadApkHelpersInBatch = autoDownloadApkHelpersInBatch.takeIf { patching },
                 autoDownloadUnverifiableApkHelpers = autoDownloadUnverifiableApkHelpers.takeIf { patching },
                 sourceBundleSortMode = sourceBundleSortMode.takeIf { sources },
+                sourceGrouping = sourceGrouping.takeIf { sources },
+                sourceCategories = sourceCategories.takeIf { sources },
                 saveOriginalApks = saveOriginalApks.takeIf { patching },
                 savePatchedApks = savePatchedApks.takeIf { patching },
                 patcherCompletionSound = patcherCompletionSound.takeIf { patching },
@@ -510,6 +522,7 @@ class PreferencesManager(
         theme = theme.get(),
         themeStyle = themeStyle.get(),
         uiScale = uiScale.get(),
+        translationLanguage = translationLanguage.get(),
         gitHubPat = gitHubPat.get().takeIf { includeGitHubPatInExports.get() },
         gitLabPat = gitLabPat.get().takeIf { includeGitHubPatInExports.get() },
         includeGitHubPatInExports = includeGitHubPatInExports.get(),
@@ -548,6 +561,7 @@ class PreferencesManager(
         autoDownloadApkHelpersInBatch = autoDownloadApkHelpersInBatch.get(),
         autoDownloadUnverifiableApkHelpers = autoDownloadUnverifiableApkHelpers.get(),
         sourceBundleSortMode = sourceBundleSortMode.get(),
+        sourceGrouping = sourceGrouping.get(),
         saveOriginalApks = saveOriginalApks.get(),
         savePatchedApks = savePatchedApks.get(),
         patcherCompletionSound = patcherCompletionSound.get(),
@@ -555,6 +569,10 @@ class PreferencesManager(
         patcherErrorSoundUri = patcherErrorSoundUri.get()
     )
 
+    /**
+     * Takes [snapshot] over, except for what is kept outside the preferences and for the toggles of
+     * the sources, which [app.morphe.manager.domain.repository.PatchBundleRepository] switches.
+     */
     suspend fun importSettings(snapshot: SettingsSnapshot) = edit {
         snapshot.pureBlackTheme?.let { pureBlackTheme.value = it }
         snapshot.colorAccents?.let { colorAccents.value = it }
@@ -573,6 +591,7 @@ class PreferencesManager(
             }
         // Snapped rather than taken as-is, so a scale from a build with a different range still fits
         snapshot.uiScale?.let { uiScale.value = it.coerceToUiScale() }
+        snapshot.translationLanguage?.let { translationLanguage.value = it }
         snapshot.gitHubPat?.let { gitHubPat.value = it }
         snapshot.gitLabPat?.let { gitLabPat.value = it }
         snapshot.includeGitHubPatInExports?.let { includeGitHubPatInExports.value = it }
@@ -594,23 +613,6 @@ class PreferencesManager(
         snapshot.keystorePassword?.let { keystorePassword.value = it }
         snapshot.firstLaunch?.let { firstLaunch.value = it }
         snapshot.useManagerPrereleases?.let { useManagerPrereleases.value = it }
-        // Exports carry the official source's toggles as readable booleans; older ones only have
-        // the UID sets, where the official source is the one UID that is stable across devices
-        val officialUid = DEFAULT_SOURCE_UID.toString()
-        val officialPrerelease = snapshot.officialBundlePrerelease
-            ?: snapshot.bundlePrereleasesEnabled?.contains(officialUid)
-        val officialExperimental = snapshot.officialBundleExperimentalVersions
-            ?: snapshot.bundleExperimentalVersionsEnabled?.contains(officialUid)
-        officialPrerelease?.let { enabled ->
-            val current = bundlePrereleasesEnabled.value.toMutableSet()
-            if (enabled) current.add(officialUid) else current.remove(officialUid)
-            bundlePrereleasesEnabled.value = current
-        }
-        officialExperimental?.let { enabled ->
-            val current = bundleExperimentalVersionsEnabled.value.toMutableSet()
-            if (enabled) current.add(officialUid) else current.remove(officialUid)
-            bundleExperimentalVersionsEnabled.value = current
-        }
         snapshot.showGreetingPhrases?.let { showGreetingPhrases.value = it }
         snapshot.showRepatchNotice?.let { showRepatchNotice.value = it }
         snapshot.showGamesButton?.let { showGamesButton.value = it }
@@ -636,6 +638,7 @@ class PreferencesManager(
         snapshot.autoDownloadApkHelpersInBatch?.let { autoDownloadApkHelpersInBatch.value = it }
         snapshot.autoDownloadUnverifiableApkHelpers?.let { autoDownloadUnverifiableApkHelpers.value = it }
         snapshot.sourceBundleSortMode?.let { sourceBundleSortMode.value = it }
+        snapshot.sourceGrouping?.let { sourceGrouping.value = it }
         snapshot.saveOriginalApks?.let { saveOriginalApks.value = it }
         snapshot.savePatchedApks?.let { savePatchedApks.value = it }
         snapshot.patcherCompletionSound?.let { patcherCompletionSound.value = it }

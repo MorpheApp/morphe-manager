@@ -16,7 +16,7 @@ import app.morphe.manager.R
 import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.data.room.apps.installed.reinstallsByMount
-import app.morphe.manager.ui.screen.shared.UserMessages
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.util.batchActionSummary
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -31,7 +31,8 @@ import java.io.File
  * @param builtForMount whether [file] was patched for a root mount, which only works mounted
  *        over [originalPackageName] whatever the record or the preferred installer say.
  * @param onPersistApp forwarded to [InstallViewModel.install] or [InstallViewModel.installSavedMount];
- *        runs after a successful install to persist app metadata in the caller's repository.
+ *        runs after a successful install to persist app metadata in the caller's repository, and
+ *        returns whether it did.
  * @param onInstalled invoked with the installed package name after a successful install,
  *        before the next queue item starts.
  * @param onFailed invoked with the failure reason when an item is skipped or rejected, for

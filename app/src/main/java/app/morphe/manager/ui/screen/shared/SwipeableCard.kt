@@ -31,8 +31,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
-import app.morphe.manager.util.isRtl
-import app.morphe.manager.util.startToEndGradient
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.launch
@@ -179,7 +177,7 @@ internal fun SwipeableCardContainer(
                         val limit = actionThresholdPx * 1.5f
                         detectHorizontalDragGestures(
                             onDragEnd = {
-                                val (action, haptic) = when {
+                                val [action, haptic] = when {
                                     offsetX.value < -actionThresholdPx ->
                                         currentStart to HapticFeedbackConstants.LONG_PRESS
                                     offsetX.value > actionThresholdPx ->

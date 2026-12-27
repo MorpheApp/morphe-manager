@@ -7,16 +7,20 @@ package app.morphe.manager.ui.screen.shared
 
 import android.content.Context
 import app.morphe.manager.R
+import app.morphe.manager.domain.translation.AUTOMATIC_TRANSLATION
 import app.morphe.manager.util.AppLocale
 import java.util.Locale
 
 /**
- * Data class for language options.
+ * A language to pick.
+ *
+ * @param description What the option says under its name: the language in its own words, or what
+ *   an option that names no language stands for.
  */
 data class LanguageOption(
     val code: String,
     val displayName: String,
-    val nativeName: String,
+    val description: String,
     val flag: String
 )
 
@@ -76,10 +80,21 @@ object LanguageRepository {
         return result
     }
 
+    /** The languages content can be translated into: automatic, then English and every translation. */
+    fun getTranslationLanguages(context: Context): List<LanguageOption> =
+        listOf(automaticOption(context)) + getSupportedLanguages(context).filterNot { it.code == AppLocale.SYSTEM }
+
+    private fun automaticOption(context: Context) = LanguageOption(
+        code = AUTOMATIC_TRANSLATION,
+        displayName = context.getString(R.string.automatic),
+        description = context.getString(R.string.settings_appearance_translation_language_automatic_description),
+        flag = GLOBE_FLAG
+    )
+
     private fun systemOption(context: Context) = LanguageOption(
         code = AppLocale.SYSTEM,
         displayName = context.getString(R.string.system),
-        nativeName = context.getString(R.string.system),
+        description = context.getString(R.string.system),
         flag = GLOBE_FLAG
     )
 
@@ -88,7 +103,7 @@ object LanguageRepository {
         return LanguageOption(
             code = code,
             displayName = getDisplayNameSmart(locale, displayLocale),
-            nativeName = getDisplayNameSmart(locale, locale),
+            description = getDisplayNameSmart(locale, locale),
             flag = if (code == AppLocale.ENGLISH) ENGLISH_FLAG else getFlagEmoji(locale)
         )
     }

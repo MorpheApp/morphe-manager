@@ -93,7 +93,7 @@ abstract class SourceMuteDao {
      */
     @Transaction
     open suspend fun leaveOutNewApps(listedApps: Map<Int, Set<String>>) {
-        listedApps.forEach { (bundleUid, listed) ->
+        listedApps.forEach { [bundleUid, listed] ->
             val list = getAppList(bundleUid) ?: return@forEach
             val arrived = listed - list.knownApps
             if (arrived.isEmpty()) return@forEach

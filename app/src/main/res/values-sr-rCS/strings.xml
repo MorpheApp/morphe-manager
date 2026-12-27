@@ -68,6 +68,7 @@
     <string name="home_update_success">Ažuriranje izvora završeno</string>
     <string name="home_update_success_subtitle">Vaši izvori su ažurirani</string>
     <string name="home_sources_are_loading">Izvori se učitavaju, molimo sačekajte…</string>
+    <string name="home_sources_no_patches">Nijedan od omogućenih izvora nema zakrpe</string>
     <string name="home_search_apps">Pretraživanje aplikacija</string>
     <string name="list_options_title">Poredaj i filtriraj</string>
     <string name="list_options_state_description">Sortirano po %1$s, filtrirano po %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Naziv kategorije</string>
     <string name="home_category_name_description">Početni ekran grupiše svoje aplikacije pod ovim imenom</string>
     <string name="home_category_move_to">Premesti u kategoriju</string>
-    <string name="home_category_move_selected_title">Premesti izabrane aplikacije</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Izbriši %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Pritisnite i zadržite izvor da biste ga preuredili</string>
     <string name="sources_sort_last_updated">Zadnje ažuriranje</string>
     <string name="sources_sort_enabled_first">Omogućeni prvo</string>
+    <string name="sources_group_categories_hint">Dugo pritisnite izvor da biste ga premestili u kategoriju</string>
+    <string name="sources_category_name_description">Stranica izvora grupiše svoje izvore pod ovim nazivom</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Njegovi izvori se vraćaju na &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Ovaj izvor je onemogućen. Njegove zakrpe su navedene radi uvida i ne primenjuju se.</string>
     <string name="sources_management_open_in_browser">Otvori u pregledaču</string>
     <string name="sources_management_report_issue">Prijavi problem</string>
@@ -383,6 +387,8 @@ Izaberite odakle da se preuzme njen APK"</string>
     <string name="expert_mode_selected_only_on">Prikazuju se samo odabrane zakrpe</string>
     <string name="expert_mode_selected_only_off">Prikazuju se sve zakrpe</string>
     <string name="expert_mode_universal_patches">Univerzalne zakrpe </string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Kompatibilne verzije</string>
     <string name="expert_mode_new_patches">Novo</string>
     <string name="expert_mode_options_customized">Prilagođen</string>
     <string name="expert_mode_patch_required_by_installer">Potrebno za izabrani cilj instalacije</string>
@@ -849,6 +855,7 @@ Deinstalacija će trajno obrisati sve podatke aplikacije"</string>
     <!-- Settings -->
     <string name="appearance">Izgled</string>
     <string name="system">Sistem</string>
+    <string name="automatic">Automatski</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animacija pozadine</string>
     <string name="settings_appearance_background_description">Animacija koja se prikazuje iza ekrana aplikacije</string>
@@ -897,6 +904,9 @@ Deinstalacija će trajno obrisati sve podatke aplikacije"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Jezik aplikacije</string>
     <string name="settings_appearance_app_language_current">Trenutni jezik</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Prevedi sadržaj na</string>
+    <string name="settings_appearance_translation_language_automatic_description">Jezik aplikacije, ili jezik uređaja dok je aplikacija na engleskom</string>
     <string name="settings_appearance_translate">Pomozite da se prevede Morphe</string>
     <string name="settings_appearance_translations_info_title">Prevodi za neke jezike mogu biti nepotpuni ili nedostajati</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1192,7 @@ Dimenzije slika moraju biti sledeće:
     <string name="settings_auto_uninstall_warning_title">Omogući automatsku deinstalaciju?</string>
     <string name="settings_auto_uninstall_warning_message">Ako Android prijavljuje konflikt potpisa tokom Shizuku auto-instalacije, Morphe će deinstalirati postojeću aplikaciju pre instaliranja popravljenog APK-a</string>
     <string name="settings_auto_uninstall_warning_risk">Ovo može ukloniti podatke aplikacije. Ako popravljeni APK ne uspe da se instalira nakon deinstalacije, prethodna aplikacija je možda već uklonjena</string>
-    <string name="installer_shizuku_status_action">Proveri status Shizuku-a</string>
+    <string name="installer_shizuku_status_action">Status</string>
     <string name="installer_shizuku_status_title">Status Shizuku-a</string>
     <string name="installer_shizuku_status_ready">Spreman</string>
     <string name="installer_shizuku_status_issue">Potrebna je pažnja</string>

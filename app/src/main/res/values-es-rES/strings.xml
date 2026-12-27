@@ -103,7 +103,6 @@
     <string name="home_category_name">Nombre de la categoría</string>
     <string name="home_category_name_description">La pantalla de inicio agrupa sus aplicaciones bajo este nombre</string>
     <string name="home_category_move_to">Mover a la categoría</string>
-    <string name="home_category_move_selected_title">Mover aplicaciones seleccionadas</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">¿Eliminar %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">Mantén pulsada una fuente para reordenarla</string>
     <string name="sources_sort_last_updated">Última actualización</string>
     <string name="sources_sort_enabled_first">Activadas primero</string>
+    <string name="sources_group_categories_hint">Mantén pulsada una fuente para moverla a una categoría</string>
+    <string name="sources_category_name_description">La página de fuentes agrupa sus fuentes bajo este nombre</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Sus fuentes vuelven a &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Esta fuente está desactivada. Sus parches se muestran a modo de referencia y no se aplican</string>
     <string name="sources_management_open_in_browser">Abrir en el navegador</string>
     <string name="sources_management_report_issue">Informar de un problema</string>
@@ -384,6 +387,8 @@ Elige de dónde tomar su APK"</string>
     <string name="expert_mode_selected_only_on">Mostrando solo los parches seleccionados</string>
     <string name="expert_mode_selected_only_off">Mostrando todos los parches</string>
     <string name="expert_mode_universal_patches">Parches universales</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Versiones compatibles</string>
     <string name="expert_mode_new_patches">Nuevo</string>
     <string name="expert_mode_options_customized">Personalizado</string>
     <string name="expert_mode_patch_required_by_installer">Necesario para el destino de instalación seleccionado</string>
@@ -850,6 +855,7 @@ Al desinstalarla se borrarán permanentemente todos los datos de la aplicación"
     <!-- Settings -->
     <string name="appearance">Apariencia</string>
     <string name="system">Sistema</string>
+    <string name="automatic">Automático</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animación de fondo</string>
     <string name="settings_appearance_background_description">La animación que se reproduce detrás de las pantallas de la aplicación</string>
@@ -898,6 +904,9 @@ Al desinstalarla se borrarán permanentemente todos los datos de la aplicación"
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Idioma de la aplicación</string>
     <string name="settings_appearance_app_language_current">Idioma actual</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Traducir contenido a</string>
+    <string name="settings_appearance_translation_language_automatic_description">Idioma de la aplicación, o el idioma del dispositivo mientras la aplicación esté en inglés</string>
     <string name="settings_appearance_translate">Ayudar a traducir Morphe</string>
     <string name="settings_appearance_translations_info_title">Las traducciones para algunos idiomas pueden faltar o estar incompletas</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -965,7 +974,7 @@ Al desinstalarla se borrarán permanentemente todos los datos de la aplicación"
     <!-- Shown before pre-release updates are turned on for the app itself. Patches have their own toggle in each patch source -->
     <string name="settings_advanced_updates_prerelease_warning_message">"Las versiones pre-lanzamiento de Morphe todavía están en desarrollo y pueden ser inestables.
 
-Los parches no se ven afectados: habilita los parches pre-lanzamiento para cada fuente en la lista de fuentes de parches"</string>
+Los parches no se ven afectados: activa los parches pre-lanzamiento para cada fuente en la lista de fuentes de parches"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Actualizaciones automáticas</string>
     <string name="settings_auto_updates_description">Lo que Morphe hace con las actualizaciones al abrirse. Deslizar para actualizar siempre realiza una comprobación</string>
@@ -1183,7 +1192,7 @@ Las dimensiones de la imagen deben ser las siguientes:
     <string name="settings_auto_uninstall_warning_title">¿Activar desinstalación automática?</string>
     <string name="settings_auto_uninstall_warning_message">Si Android informa de un conflicto de firma durante la instalación automática de Shizuku, Morphe desinstalará la aplicación existente antes de instalar el APK parcheado</string>
     <string name="settings_auto_uninstall_warning_risk">Esto puede eliminar los datos de la aplicación. Si el APK parcheado falla al instalarse después de la desinstalación, es posible que la aplicación anterior ya no esté disponible</string>
-    <string name="installer_shizuku_status_action">Verificar estado de Shizuku</string>
+    <string name="installer_shizuku_status_action">Estado</string>
     <string name="installer_shizuku_status_title">Estado de Shizuku</string>
     <string name="installer_shizuku_status_ready">Listo</string>
     <string name="installer_shizuku_status_issue">Requiere atención</string>

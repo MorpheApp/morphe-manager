@@ -57,7 +57,6 @@ import app.morphe.manager.domain.manager.IconBackground
 import app.morphe.manager.domain.manager.IconMark
 import app.morphe.manager.domain.manager.of
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.util.htmlAnnotatedString
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 

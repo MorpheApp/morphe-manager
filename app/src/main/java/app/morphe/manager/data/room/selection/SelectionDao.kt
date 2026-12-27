@@ -45,7 +45,7 @@ abstract class SelectionDao {
     fun getSelectionsSummaryFlow(): Flow<Map<String, Map<Int, Int>>> {
         return getSelectionsSummaryRawFlow().map { raw ->
             raw.groupBy { it.packageName }
-                .mapValues { (_, items) ->
+                .mapValues { [_, items] ->
                     items.associate { it.patchBundle to it.patchCount }
                 }
         }
@@ -82,7 +82,7 @@ abstract class SelectionDao {
     /** Replaces what [packageName] takes from each bundle in [selections]. One given no patches is cleared. */
     @Transaction
     open suspend fun replaceSelections(packageName: String, selections: Map<Int, Set<String>>) {
-        selections.forEach { (bundleUid, patches) ->
+        selections.forEach { [bundleUid, patches] ->
             resetForPackageAndBundle(packageName, bundleUid)
             insertSelected(patches.map { SelectedPatch(bundleUid, packageName, it) })
         }
@@ -92,7 +92,7 @@ abstract class SelectionDao {
     @Transaction
     open suspend fun replaceForBundle(bundleUid: Int, selections: Map<String, Collection<String>>) {
         resetForPatchBundle(bundleUid)
-        insertSelected(selections.flatMap { (packageName, patches) ->
+        insertSelected(selections.flatMap { [packageName, patches] ->
             patches.distinct().map { SelectedPatch(bundleUid, packageName, it) }
         })
     }

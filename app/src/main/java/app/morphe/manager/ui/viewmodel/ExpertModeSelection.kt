@@ -8,17 +8,17 @@ package app.morphe.manager.ui.viewmodel
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import app.morphe.manager.domain.apk.SelectedApp
 import app.morphe.manager.domain.repository.SelectionSetSummary
 import app.morphe.manager.domain.repository.withoutMutedSources
+import app.morphe.manager.domain.selection.CopySelectionCandidate
 import app.morphe.manager.domain.selection.PatchChanges
+import app.morphe.manager.domain.selection.PatchSelectionUtils.listedWith
+import app.morphe.manager.domain.selection.PatchSelectionUtils.mergeBundleOptions
+import app.morphe.manager.domain.selection.PatchSelectionUtils.spansMultipleBundles
 import app.morphe.manager.domain.selection.PatchTarget
 import app.morphe.manager.patcher.patch.*
-import app.morphe.manager.ui.model.SelectedApp
-import app.morphe.manager.ui.screen.shared.CopySelectionCandidate
 import app.morphe.manager.util.*
-import app.morphe.manager.util.PatchSelectionUtils.listedWith
-import app.morphe.manager.util.PatchSelectionUtils.mergeBundleOptions
-import app.morphe.manager.util.PatchSelectionUtils.spansMultipleBundles
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -130,7 +130,7 @@ class ExpertModeSelection(
 
     /**
      * All patches per bundle with their enabled state, in the order the dialog lists them, see
-     * [PatchSelectionUtils.listedWith]. The final per-section ordering (new patches first) is
+     * [listedWith]. The final per-section ordering (new patches first) is
      * applied in the UI layer.
      */
     val allPatchesInfo: List<Pair<PatchBundleInfo.Scoped, List<Pair<PatchInfo, Boolean>>>>

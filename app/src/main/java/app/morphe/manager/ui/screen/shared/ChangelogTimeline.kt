@@ -48,8 +48,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import app.morphe.manager.R
 import app.morphe.manager.util.*
-import app.morphe.manager.util.isRtl
-import app.morphe.manager.util.startEdgeX
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import java.time.LocalDate
@@ -748,7 +746,7 @@ private val CountedKinds = listOf(
 )
 
 private fun changeCounts(sections: List<ChangelogSection>): List<ChangeCount> =
-    CountedKinds.mapNotNull { (kind, plural) ->
+    CountedKinds.mapNotNull { [kind, plural] ->
         sections.countOf(kind).takeIf { it > 0 }?.let { ChangeCount(kind, plural, it) }
     }
 
@@ -784,7 +782,7 @@ private fun FormattedText(text: String, color: Color) {
             val result = layout ?: return@drawBehind
             val radius = CornerRadius(CodeChipRadius.toPx())
             val inset = CodeChipInset.toPx()
-            for ((_, codeStart, codeEnd) in codeRanges) {
+            for ([_, codeStart, codeEnd] in codeRanges) {
                 val firstLine = result.getLineForOffset(codeStart)
                 val lastLine = result.getLineForOffset(codeEnd - 1)
                 // Code broken across lines gets a chip on each line it covers
@@ -818,7 +816,7 @@ private fun rememberInlineFormatting(text: String): AnnotatedString {
             var position = 0
             for (match in INLINE_FORMATTING.findAll(text)) {
                 append(text, position, match.range.first)
-                val (code, bold, label, url) = match.destructured
+                val [code, bold, label, url] = match.destructured
                 when {
                     // Narrow spaces pad the chip and keep it on the same line as the code
                     code.isNotEmpty() -> withAnnotation(CODE_TAG, code) {

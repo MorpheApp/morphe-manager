@@ -4,19 +4,19 @@
     <plurals name="contributor_count">
         <item quantity="one">%s uporabnik</item>
         <item quantity="two">%s uporabnika</item>
-        <item quantity="few">%s uporabnikov</item>
+        <item quantity="few">%s uporabniki</item>
         <item quantity="other">%s uporabnikov</item>
     </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
-        <item quantity="one">+%s zaveza</item>
-        <item quantity="two">+%s zavezi</item>
-        <item quantity="few">+%s zaveze</item>
-        <item quantity="other">+%s zavez</item>
+        <item quantity="one">+%s dodatek</item>
+        <item quantity="two">+%s dodatka</item>
+        <item quantity="few">+%s dodatki</item>
+        <item quantity="other">+%s dodatko</item>
     </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s popravek</item>
-        <item quantity="two">%s Popravka</item>
+        <item quantity="two">%s popravka </item>
         <item quantity="few">%s popravki</item>
         <item quantity="other">%s popravkov </item>
     </plurals>
@@ -67,7 +67,7 @@
         <item quantity="other">Viri popravkov za %s aplikacij</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">%s vire so skriti za to aplikacijo. Izberite aplikacijo na zavihku Aplikacije in odprite Viri popravkov, da jih ponovno prikazate</item>
+        <item quantity="one">%s vir je skrit za to aplikacijo. Izberite aplikacijo na zavihku Aplikacije in odprite Viri popravkov, da ga ponovno prikažete</item>
         <item quantity="two">%s vira sta skrita za to aplikacijo. Izberite aplikacijo na zavihku Aplikacije in odprite Viri popravkov, da ju ponovno prikažete</item>
         <item quantity="few">%s viri so skriti za to aplikacijo. Izberite aplikacijo na zavihku Aplikacije in odprite Viri popravkov, da jih ponovno prikažete</item>
         <item quantity="other">%s virov je skritih za to aplikacijo. Izberite aplikacijo na zavihku Aplikacije in odprite Viri popravkov, da jih ponovno prikažete</item>
@@ -86,9 +86,9 @@
     </plurals>
     <plurals name="selection_set_count">
         <item quantity="one">%s nabor</item>
-        <item quantity="two">%s naborja</item>
-        <item quantity="few">%s naborjev</item>
-        <item quantity="other">%s naborjev</item>
+        <item quantity="two">%s nabora</item>
+        <item quantity="few">%s nabori</item>
+        <item quantity="other">%s naborov</item>
     </plurals>
     <plurals name="package_count">
         <item quantity="one">%s paket</item>
@@ -147,47 +147,47 @@
     <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
         <item quantity="one">%s opozorilo</item>
-        <item quantity="two">%s opozorila</item>
-        <item quantity="few">%s opozoril</item>
+        <item quantity="two">%s opozorili</item>
+        <item quantity="few">%s opozorila</item>
         <item quantity="other">%s opozoril</item>
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">
         <item quantity="one">%s aplikacija je bila popravljena z opozorili</item>
-        <item quantity="two">%s aplikaciji je bilo popravljeno z opozorili</item>
-        <item quantity="few">%s aplikacij je bilo popravljenih z opozorili</item>
+        <item quantity="two">%s aplikaciji sta bili popravljeni z opozorili</item>
+        <item quantity="few">%s aplikacije so bile popravljene z opozorili</item>
         <item quantity="other">%s aplikacij je bilo popravljenih z opozorili</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
-        <item quantity="one">%s aplikacije bo izpuščena, dokler nima APK datoteke, iz katere bi bilo mogoče opraviti popravek</item>
-        <item quantity="two">%s aplikaciji bo izpuščeno, dokler nimata APK datoteke, iz katere bi bilo mogoče opraviti popravek</item>
-        <item quantity="few">%s aplikacij bo izpuščenih, dokler nimajo APK datoteke, iz katere bi bilo mogoče opraviti popravek</item>
-        <item quantity="other">%s aplikacij bo izpuščenih, dokler nimajo APK datoteke, iz katere bi bilo mogoče opraviti popravek</item>
+        <item quantity="one">%s aplikacija bo izpuščena, dokler nima APK datoteke, ki bi jo bilo mogoče popraviti</item>
+        <item quantity="two">%s aplikaciji bosta izpuščeni, dokler nimata APK datoteke, ki bi jo bilo mogoče popraviti</item>
+        <item quantity="few">%s aplikacije bodo izpuščene, dokler nimajo APK datoteke, ki bi jo bilo mogoče popraviti</item>
+        <item quantity="other">%s aplikacij bo izpuščenih, dokler nimajo APK datoteke, ki bi jo bilo mogoče popraviti</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s aplikacija v vrstici</item>
         <item quantity="two">%s aplikacij v vrstici</item>
-        <item quantity="few">%s aplikacij v vrstici</item>
+        <item quantity="few">%s aplikacije v vrstici</item>
         <item quantity="other">%s aplikacij v vrstici</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s skrito obvestilo, tapnite za prikaz</item>
-        <item quantity="two">%s skrita obvestili, tapnite za prikaz</item>
+        <item quantity="two">%s skriti obvestili, tapnite za prikaz</item>
         <item quantity="few">%s skrita obvestila, tapnite za prikaz</item>
         <item quantity="other">%s skritih obvestil, kliknite za prikaz</item>
     </plurals>
     <plurals name="repatch_available_count">
         <item quantity="one">%s aplikacija se lahko posodobi</item>
-        <item quantity="two">%s aplikacij se lahko posodobi</item>
-        <item quantity="few">%s aplikacij se lahko posodobi</item>
+        <item quantity="two">%s aplikaciji se lahko posodobita</item>
+        <item quantity="few">%s aplikacije se lahko posodobijo</item>
         <item quantity="other">%s aplikacij se lahko posodobi</item>
     </plurals>
     <!-- Shown beside a waiting queue, counting the apps not in it yet -->
     <plurals name="repatch_available_more_count">
-        <item quantity="one">še %s aplikacija se lahko posodobi</item>
-        <item quantity="two">še %s aplikaciji se lahko posodobi</item>
-        <item quantity="few">še %s aplikacije se lahko posodobi</item>
-        <item quantity="other">še %s aplikacij se lahko posodobi</item>
+        <item quantity="one">Še %s aplikacija se lahko posodobi</item>
+        <item quantity="two">Še %s aplikaciji se lahko posodobita</item>
+        <item quantity="few">Še %s aplikacije se lahko posodobijo</item>
+        <item quantity="other">Še %s aplikacij se lahko posodobi</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Preskočena %s aplikacija</item>
@@ -214,16 +214,16 @@
         <item quantity="other">Skritih je %s aplikacij</item>
     </plurals>
     <plurals name="home_apps_shown_count">
-        <item quantity="one">Prikazanih je %s aplikacija</item>
+        <item quantity="one">Prikazana je %s aplikacija</item>
         <item quantity="two">Prikazani sta %s aplikaciji</item>
         <item quantity="few">Prikazane so %s aplikacije</item>
         <item quantity="other">Prikazanih je %s aplikacij</item>
     </plurals>
     <plurals name="home_apps_unhide_title">
-        <item quantity="one">Želite razkriti aplikacijo %s?</item>
-        <item quantity="two">Želite razkriti aplikaciji %s?</item>
-        <item quantity="few">Želite razkriti aplikacije %s?</item>
-        <item quantity="other">Želite razkriti aplikacij %s?</item>
+        <item quantity="one">Želite razkriti %s aplikacijo?</item>
+        <item quantity="two">Želite razkriti %s aplikaciji?</item>
+        <item quantity="few">Želite razkriti %s aplikacije?</item>
+        <item quantity="other">Želite razkriti %s aplikacij?</item>
     </plurals>
     <plurals name="home_app_show_hidden_count">
         <item quantity="one">%s skrita aplikacija</item>
@@ -282,8 +282,8 @@
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d nov</item>
-        <item quantity="two">%1$s · %2$d novi</item>
-        <item quantity="few">%1$s · %2$d nova</item>
+        <item quantity="two">%1$s · %2$d nova</item>
+        <item quantity="few">%1$s · %2$d novi</item>
         <item quantity="other">%1$s · %2$d novih</item>
     </plurals>
     <plurals name="changelog_new_releases">

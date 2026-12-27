@@ -100,14 +100,14 @@ fun List<HomeAppItem>.withNameSuffixes(): List<HomeAppItem> {
     // One map of first packages finds the shared names, so a list with none builds nothing more
     val firstPackages = HashMap<String, String>(size * 2)
     val sharedNames = HashSet<String>()
-    for ((_, packageName, displayName) in this) {
+    for ([_, packageName, displayName] in this) {
         val first = firstPackages.putIfAbsent(displayName, packageName)
         if (first != null && first != packageName) sharedNames += displayName
     }
     if (sharedNames.isEmpty()) return this
 
     val packagesByName = HashMap<String, MutableSet<String>>()
-    for ((_, packageName, displayName) in this) {
+    for ([_, packageName, displayName] in this) {
         if (displayName in sharedNames) {
             packagesByName.getOrPut(displayName) { HashSet() } += packageName
         }

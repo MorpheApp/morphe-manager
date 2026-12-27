@@ -166,11 +166,11 @@ internal class SegmentRegistry {
     // has given up its place already
     private fun reorder() {
         val group = group?.takeIf { it.isAttached } ?: return
-        val sorted = rows.mapNotNull { (row, coordinates) ->
+        val sorted = rows.mapNotNull { [row, coordinates] ->
             if (row in leaving || !coordinates.isAttached) return@mapNotNull null
             val shown = group.localBoundingBoxOf(coordinates, clipBounds = true)
             if (shown.height > 0f) row to shown.top else null
-        }.sortedBy { (_, top) -> top }.map { (row, _) -> row }
+        }.sortedBy { [_, top] -> top }.map { [row, _] -> row }
         if (sorted != order) order = sorted
     }
 }

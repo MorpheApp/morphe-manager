@@ -108,7 +108,7 @@ class ShizukuEnvironment(private val app: Application) {
      * the better answer even when it is the package declaring the permission.
      */
     private fun orderedFor(flavor: Flavor, candidates: List<String>): List<String> {
-        val (plus, rest) = candidates
+        val [plus, rest] = candidates
             .sortedByDescending { app.packageManager.getLaunchIntentForPackage(it) != null }
             .partition { it == SHIZUKU_PLUS_PACKAGE }
         return if (flavor == Flavor.ShizukuPlus) plus + rest else rest + plus

@@ -68,6 +68,7 @@
     <string name="home_update_success">Bronnen zijn bijgewerkt</string>
     <string name="home_update_success_subtitle">Uw bronnen zijn up-to-date</string>
     <string name="home_sources_are_loading">Bronnen worden ingeladen, even geduld…</string>
+    <string name="home_sources_no_patches">Geen van de ingeschakelde bronnen heeft patches</string>
     <string name="home_search_apps">Apps zoeken</string>
     <string name="list_options_title">Sorteren en filteren</string>
     <string name="list_options_state_description">Gesorteerd op %1$s, gefilterd op %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Categorienaam</string>
     <string name="home_category_name_description">Het startscherm groepeert apps onder deze naam</string>
     <string name="home_category_move_to">Verplaatsen naar categorie</string>
-    <string name="home_category_move_selected_title">Verplaats geselecteerde apps</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">%s verwijderen?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Houd een bron ingedrukt om de volgorde te wijzigen</string>
     <string name="sources_sort_last_updated">Laatst bijgewerkt</string>
     <string name="sources_sort_enabled_first">Eerst ingeschakeld</string>
+    <string name="sources_group_categories_hint">Houd een bron ingedrukt om deze naar een categorie te verplaatsen</string>
+    <string name="sources_category_name_description">De bronnenpagina groepeert de bronnen onder deze naam</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">De bronnen worden teruggezet naar &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Deze bron is uitgeschakeld. De patches ervan worden ter referentie weergegeven en worden niet toegepast.</string>
     <string name="sources_management_open_in_browser">Openen in browser</string>
     <string name="sources_management_report_issue">Een probleem melden</string>
@@ -383,6 +387,8 @@ Kies waar de APK vandaan moet worden gehaald"</string>
     <string name="expert_mode_selected_only_on">Alleen geselecteerde patches weergeven</string>
     <string name="expert_mode_selected_only_off">Alle patches weergeven</string>
     <string name="expert_mode_universal_patches">Universele patches</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Compatibele versies</string>
     <string name="expert_mode_new_patches">Nieuw</string>
     <string name="expert_mode_options_customized">Aangepast</string>
     <string name="expert_mode_patch_required_by_installer">Vereist voor het geselecteerde installatiedoel</string>
@@ -849,6 +855,7 @@ Deïnstalleren wist alle app-gegevens permanent."</string>
     <!-- Settings -->
     <string name="appearance">Uiterlijk</string>
     <string name="system">Systeem</string>
+    <string name="automatic">Automatisch</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Achtergrondanimatie</string>
     <string name="settings_appearance_background_description">De animatie die achter de schermen van de app wordt afgespeeld</string>
@@ -897,6 +904,9 @@ Deïnstalleren wist alle app-gegevens permanent."</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">App-taal</string>
     <string name="settings_appearance_app_language_current">Huidige taal</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Vertaal inhoud naar</string>
+    <string name="settings_appearance_translation_language_automatic_description">App-taal, of de apparaattaal wanneer de app in het Engels staat</string>
     <string name="settings_appearance_translate">Help mee met het vertalen van Morphe</string>
     <string name="settings_appearance_translations_info_title">Vertalingen voor sommige talen kunnen ontbreken of onvolledig zijn</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1192,7 @@ De afmetingen van de afbeelding moeten als volgt zijn:
     <string name="settings_auto_uninstall_warning_title">Automatisch verwijderen inschakelen?</string>
     <string name="settings_auto_uninstall_warning_message">Als Android een handtekeningconflict meldt tijdens de automatische installatie via Shizuku, verwijdert Morphe de bestaande app voordat de gepatchte APK wordt geïnstalleerd.</string>
     <string name="settings_auto_uninstall_warning_risk">Dit kan app-gegevens verwijderen. Als de gepatchte APK na het verwijderen niet kan worden geïnstalleerd, is de vorige app mogelijk al verwijderd.</string>
-    <string name="installer_shizuku_status_action">Controleer de Shizuku-status</string>
+    <string name="installer_shizuku_status_action">Status</string>
     <string name="installer_shizuku_status_title">Shizuku-status</string>
     <string name="installer_shizuku_status_ready">Klaar</string>
     <string name="installer_shizuku_status_issue">Aandacht nodig</string>

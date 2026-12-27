@@ -596,7 +596,7 @@ class ReleaseAPI(
             throw Exception("No GitHub Actions run found for PR #$pullRequestNumber (SHA: $targetSha)")
         }
 
-        val (run, artifact) = runs.firstNotNullOfOrNull { run ->
+        val [run, artifact] = runs.firstNotNullOfOrNull { run ->
             getRunArtifact(config, run.id, pullRequestNumber)?.let { run to it }
         } ?: throw Exception("No artifacts found for PR #$pullRequestNumber, did the GitHub Action run successfully?")
         return ReleaseAsset(

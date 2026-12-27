@@ -24,7 +24,7 @@ internal class IoUsageSampler {
     /** Throughput since the previous call, or null until two readings exist to subtract. */
     fun sample(): IoUsage? {
         val counters = readCounters() ?: return null
-        val (read, write) = counters
+        val [read, write] = counters
 
         val uptimeMs = monotonicMillis()
         val elapsed = uptimeMs - previousUptimeMs

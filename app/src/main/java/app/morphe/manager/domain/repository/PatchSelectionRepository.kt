@@ -11,7 +11,7 @@
 package app.morphe.manager.domain.repository
 
 import app.morphe.manager.data.room.AppDatabase
-import app.morphe.manager.ui.model.configurationKey
+import app.morphe.manager.domain.selection.configurationKey
 import kotlinx.coroutines.flow.Flow
 
 class PatchSelectionRepository(db: AppDatabase) {

@@ -10,7 +10,7 @@
 
 package app.morphe.manager.di
 
-import app.morphe.manager.patcher.worker.PatcherWorker
+import app.morphe.manager.domain.worker.PatcherWorker
 import app.morphe.manager.worker.AutoBackupWorker
 import app.morphe.manager.worker.UpdateCheckWorker
 import org.koin.androidx.workmanager.dsl.workerOf

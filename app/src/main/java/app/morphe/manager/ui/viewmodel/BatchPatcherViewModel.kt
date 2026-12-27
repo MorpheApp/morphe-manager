@@ -24,6 +24,7 @@ import app.morphe.manager.domain.apk.DownloadedApk
 import app.morphe.manager.domain.apk.DownloadedApkFinder
 import app.morphe.manager.domain.apk.InstalledApkInfo
 import app.morphe.manager.domain.apk.LocalApkSources
+import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.apk.SavedApkInfo
 import app.morphe.manager.domain.batch.*
 import app.morphe.manager.domain.bundles.AppVersionCatalog
@@ -38,9 +39,15 @@ import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.SelectionSetSummary
 import app.morphe.manager.domain.repository.SourceMuteRepository
+import app.morphe.manager.domain.selection.CopySelectionCandidate
 import app.morphe.manager.domain.selection.PatchChanges
+import app.morphe.manager.domain.selection.PatchSelectionUtils.applyAvailability
+import app.morphe.manager.domain.selection.PatchSelectionUtils.listedWith
+import app.morphe.manager.domain.selection.PatchSelectionUtils.mergeBundleOptions
+import app.morphe.manager.domain.selection.PatchSelectionUtils.spansMultipleBundles
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
 import app.morphe.manager.notification.UpdateNotificationDelivery
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.patcher.patch.*
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
 import app.morphe.manager.ui.model.ApkDownloadHelperHost
@@ -48,13 +55,7 @@ import app.morphe.manager.ui.model.DownloadedApkLookup
 import app.morphe.manager.ui.model.PostPatchPrompts
 import app.morphe.manager.ui.model.createApkDownloadHelperRequest
 import app.morphe.manager.ui.model.helperSignatureCheckAvailable
-import app.morphe.manager.ui.screen.shared.CopySelectionCandidate
-import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
-import app.morphe.manager.util.PatchSelectionUtils.applyAvailability
-import app.morphe.manager.util.PatchSelectionUtils.listedWith
-import app.morphe.manager.util.PatchSelectionUtils.mergeBundleOptions
-import app.morphe.manager.util.PatchSelectionUtils.spansMultipleBundles
 import app.morphe.patcher.patch.ApkArchitecture
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.InstallerType
@@ -704,7 +705,8 @@ class BatchPatcherViewModel(
             appName = item.appName,
             bundles = bundles,
             savedSelection = item.selection,
-            changes = savedConfiguration.changes(item.configurationKey, bundles),
+            changes = if (prefs.useExpertMode.get()) savedConfiguration.changes(item.configurationKey, bundles)
+            else PatchChanges(),
             initialOptions = item.options,
             // The plan was resolved against this app's install target, so the editor has to
             // lock patches by the same rules the run will be executed with
@@ -750,7 +752,7 @@ class BatchPatcherViewModel(
         coordinator.chooseSource(pick.item.id, bundleUid)
         viewModelScope.launch {
             if (rememberChoice) {
-                val offered = pick.choices.mapTo(mutableSetOf()) { (bundle, _) -> bundle.uid }
+                val offered = pick.choices.mapTo(mutableSetOf()) { [bundle, _] -> bundle.uid }
                 sourceMuteRepository.keepOnly(pick.item.packageName, bundleUid, offered)
             }
             showApkChoice(pick.item, bundleUid)
@@ -962,7 +964,7 @@ class BatchPatcherViewModel(
                     }
                 }
                 candidates to skips
-            }.collect { (candidates, skips) ->
+            }.collect { [candidates, skips] ->
                 autoDownloadCandidates = candidates
                 autoDownloadSkips = skips
             }

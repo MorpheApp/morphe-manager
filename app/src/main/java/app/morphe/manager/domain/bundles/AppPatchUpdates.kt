@@ -6,16 +6,16 @@
 package app.morphe.manager.domain.bundles
 
 import app.morphe.manager.data.room.apps.installed.InstalledApp
+import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.asRemoteOrNull
 import app.morphe.manager.domain.manager.HomeAppButtonPreferences
 import app.morphe.manager.domain.repository.PatchBundleRepository
+import app.morphe.manager.domain.selection.bundleVersions
 import app.morphe.manager.patcher.patch.BundleAppMetadata
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.util.ChangelogParser
 import app.morphe.manager.util.ChangelogSubject
 import app.morphe.manager.util.KnownApps
-import app.morphe.manager.util.PM
-import app.morphe.manager.util.bundleVersions
 import app.morphe.manager.util.isNewerVersion
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -55,9 +55,9 @@ internal fun splitPatchUpdates(
 ): PatchUpdates {
     val offered = mutableMapOf<String, List<AppPatchUpdate>>()
     val ignored = mutableMapOf<String, List<AppPatchUpdate>>()
-    updates.forEach { (packageName, appUpdates) ->
+    updates.forEach { [packageName, appUpdates] ->
         val turnedDown = ignoredReleases[packageName].orEmpty()
-        val (held, open) = appUpdates.partition { it.release in turnedDown }
+        val [held, open] = appUpdates.partition { it.release in turnedDown }
         if (open.isNotEmpty()) offered[packageName] = open
         if (held.isNotEmpty()) ignored[packageName] = held
     }
@@ -118,7 +118,7 @@ class AppPatchUpdateChecker(
                 val appNames = changelogNames(app.originalPackageName, snapshot.appMetadata)
 
                 // Every bundle used for this app that has been updated
-                val appUpdates = storedVersions.mapNotNull { (bundleUid, storedVersion) ->
+                val appUpdates = storedVersions.mapNotNull { [bundleUid, storedVersion] ->
                     val currentVersion = currentVersionByUid[bundleUid] ?: return@mapNotNull null
                     patchUpdateOrNull(
                         bundleUid = bundleUid,
@@ -251,7 +251,7 @@ internal fun outdatedBundleUids(
     storedVersions: Collection<Map<Int, String?>>,
     currentVersionByUid: Map<Int, String?>
 ): Set<Int> = storedVersions.flatMapTo(mutableSetOf()) { versions ->
-    versions.filter { (uid, storedVersion) ->
+    versions.filter { [uid, storedVersion] ->
         val currentVersion = currentVersionByUid[uid] ?: return@filter false
         isNewerVersion(storedVersion, currentVersion)
     }.keys
@@ -259,4 +259,4 @@ internal fun outdatedBundleUids(
 
 /** The app each single-app bundle lists, by bundle uid. */
 internal fun soleAppByUid(bundles: Map<Int, PatchBundleInfo>): Map<Int, String> =
-    bundles.mapNotNull { (uid, info) -> info.listedApps.singleOrNull()?.let { uid to it } }.toMap()
+    bundles.mapNotNull { [uid, info] -> info.listedApps.singleOrNull()?.let { uid to it } }.toMap()

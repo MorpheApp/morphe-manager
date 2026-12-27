@@ -9,12 +9,8 @@ import android.graphics.drawable.Drawable
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.listSaver
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
@@ -32,18 +28,19 @@ import app.morphe.manager.domain.selection.PatchChanges
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.patcher.patch.PatchLockState
-import app.morphe.manager.patcher.patch.appColorFor
-import app.morphe.manager.ui.model.renamesByDefault
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.SelectionPanelHost
 import app.morphe.manager.util.Options
-import app.morphe.manager.util.PatchSelectionUtils.hasCustomizedOptions
-import app.morphe.manager.util.PatchSelectionUtils.hasMissingRequiredOptions
-import app.morphe.manager.util.PatchSelectionUtils.hasUniversalToEnable
+import app.morphe.manager.domain.selection.PatchSelectionUtils.hasCustomizedOptions
+import app.morphe.manager.domain.selection.PatchSelectionUtils.hasMissingRequiredOptions
+import app.morphe.manager.domain.selection.PatchSelectionUtils.hasUniversalToEnable
+import app.morphe.manager.domain.selection.renamesByDefault
+import app.morphe.manager.notification.UserMessages
+import app.morphe.manager.ui.model.buildText
+import app.morphe.manager.ui.theme.appColorFor
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.seconds
 import org.koin.compose.koinInject
 
@@ -159,14 +156,14 @@ fun DialogHostScope.ExpertModeDialog(
     onDismiss: () -> Unit,
     onProceed: () -> Unit
 ) {
-    val (allPatchesInfo, options, totalSelectedCount, changes, lockStateOf, holdsUniversalPatches) =
+    val [allPatchesInfo, options, totalSelectedCount, changes, lockStateOf, holdsUniversalPatches] =
         selection
-    val totalPatchesCount = allPatchesInfo.sumOf { (_, patches) -> patches.size }
-    val narrowedTo = allPatchesInfo.firstNotNullOfOrNull { (bundle, _) -> bundle.formFactor }
+    val totalPatchesCount = allPatchesInfo.sumOf { [_, patches] -> patches.size }
+    val narrowedTo = allPatchesInfo.firstNotNullOfOrNull { [bundle, _] -> bundle.formFactor }
     // Sources on pre-release patches or marking the APK's version experimental. A run leaves out
     // the ones whose experimental versions are off, so one added back by hand still says what its
     // patches are applied to
-    val unstableBundleUids = allPatchesInfo.mapNotNullTo(mutableSetOf()) { (bundle, _) ->
+    val unstableBundleUids = allPatchesInfo.mapNotNullTo(mutableSetOf()) { [bundle, _] ->
         bundle.uid.takeIf { usesPrerelease(it) || bundle.isVersionExperimental }
     }
     val selectedPatchForOptions = remember { mutableStateOf<Pair<Int, PatchInfo>?>(null) }
@@ -207,7 +204,7 @@ fun DialogHostScope.ExpertModeDialog(
         }
     }
 
-    val allPatches = remember(allPatchesInfo) { allPatchesInfo.flatMap { (_, patches) -> patches.map { it.first } } }
+    val allPatches = remember(allPatchesInfo) { allPatchesInfo.flatMap { [_, patches] -> patches.map { it.first } } }
     val matchesPatch = rememberPatchMatcher(search.query, allPatches)
     val appColor = remember(allPatches, packageName) { allPatches.asSequence().appColorFor(packageName) }
     val sourcesByUid = rememberSourcesByUid()
@@ -219,12 +216,12 @@ fun DialogHostScope.ExpertModeDialog(
             val query = search.query.takeIf { it.isNotBlank() }
             val onlySelected = selectedOnly.value
             if (query == null && onlySelected == null) {
-                return@remember allPatchesInfo.associate { (bundle, patches) -> bundle.uid to patches }
+                return@remember allPatchesInfo.associate { [bundle, patches] -> bundle.uid to patches }
             }
 
-            allPatchesInfo.mapNotNull { (bundle, patches) ->
+            allPatchesInfo.mapNotNull { [bundle, patches] ->
                 val kept = onlySelected?.get(bundle.uid).orEmpty()
-                val filtered = patches.filter { (patch, _) ->
+                val filtered = patches.filter { [patch, _] ->
                     val matchesQuery = query == null || matchesPatch(patch)
                     matchesQuery && (onlySelected == null || patch.name in kept)
                 }
@@ -238,7 +235,7 @@ fun DialogHostScope.ExpertModeDialog(
     // A source the filter left without rows is only an empty page to swipe past. Order is kept,
     // since a tab that moved mid-keystroke carries off the one thing the user navigates by
     val displayedBundles = remember(filteredPatchesByUid) {
-        allPatchesInfo.filter { (bundle, _) -> bundle.uid in filteredPatchesByUid }
+        allPatchesInfo.filter { [bundle, _] -> bundle.uid in filteredPatchesByUid }
     }
 
     val markers = remember(
@@ -259,67 +256,10 @@ fun DialogHostScope.ExpertModeDialog(
     // Tabs wherever the app has more sources than the one in view, the ones held back included,
     // as their row is where those are offered back
     val hasMultipleBundleLayout = allPatchesInfo.size > 1 || hiddenSourceCount > 0
-    val pagerState = rememberPagerState { displayedBundles.size }
-    val coroutineScope = rememberCoroutineScope()
-
-    // Held to a source rather than to a page index, which a dropped source reassigns.
-    // Only the settled page counts, so pages a swipe passes over are not a choice
-    val currentBundles = rememberUpdatedState(displayedBundles)
-    val openBundleUid = remember { mutableStateOf<Int?>(null) }
-    // One collector outlives every change: an effect keyed on the filter would be torn
-    // down by the next keystroke, leaving the pager halfway between two bundles
-    LaunchedEffect(pagerState) {
-        launch {
-            snapshotFlow { pagerState.settledPage }.collect { page ->
-                currentBundles.value.getOrNull(page)?.let { (bundle, _) ->
-                    openBundleUid.value = bundle.uid
-                }
-            }
-        }
-        snapshotFlow { currentBundles.value }.collect { bundles ->
-            val openUid = openBundleUid.value ?: return@collect
-            val target = bundles.indexOfFirst { (bundle, _) -> bundle.uid == openUid }
-            if (target == pagerState.currentPage) return@collect
-            if (target >= 0) {
-                // The same source at a new index, so it must not appear to move
-                pagerState.scrollToPage(target)
-            } else if (bundles.isNotEmpty()) {
-                // The open source lost every row: follow to one that kept some
-                pagerState.animateScrollToPage(0)
-            }
-        }
-    }
-
-    // Created up front, outside the pager, so the scrollbar overlay below can track
-    // whichever page is current. HorizontalPager clips each page to its own bounds, so
-    // a scrollbar drawn inside a page can never bleed out to the true dialog edge.
-    // Keyed by source, not by the page index a filter reassigns, so no page inherits
-    // the position of whichever sibling held that slot
-    val bundleUids = remember(allPatchesInfo) { allPatchesInfo.map { (bundle, _) -> bundle.uid } }
-    val pageListStates = rememberSaveable(
-        bundleUids,
-        saver = listSaver(
-            save = { states ->
-                states.entries.flatMap { (uid, state) ->
-                    listOf(uid, state.firstVisibleItemIndex, state.firstVisibleItemScrollOffset)
-                }
-            },
-            restore = { saved ->
-                saved.chunked(3).associate { (uid, index, offset) ->
-                    uid to LazyListState(index, offset)
-                }
-            }
-        )
-    ) {
-        bundleUids.associateWith { LazyListState() }
-    }
-
-    // The pager settles its own page as the count changes, so a frame can arrive
-    // holding an index past the list the filter just narrowed
-    val currentIndex = pagerState.currentPage.coerceAtMost(displayedBundles.lastIndex)
+    val pagerState = rememberSourcePagerState(displayedBundles.map { [bundle, _] -> bundle.uid })
     // The source whose controls head the list: the lone one, or the one whose tab is open
     val headBundle = if (hasMultipleBundleLayout) {
-        displayedBundles.getOrNull(currentIndex)?.first
+        displayedBundles.getOrNull(pagerState.openIndex)?.first
     } else {
         allPatchesInfo.firstOrNull()?.first
     }
@@ -356,18 +296,17 @@ fun DialogHostScope.ExpertModeDialog(
                             modifier = Modifier.padding(top = Defaults.SpaceSmall),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            SourceTabRow(selectedTabIndex = currentIndex, modifier = Modifier.weight(1f)) {
-                                displayedBundles.forEachIndexed { index, (bundle, patches) ->
-                                    SourceTab(
-                                        source = sourcesByUid[bundle.uid],
-                                        name = bundle.name,
-                                        // How much of the source is picked
-                                        detail = "${patches.count { it.second }}/${patches.size}",
-                                        selected = currentIndex == index,
-                                        onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
-                                        universalOnly = patches.all { (patch, _) -> patch.isUniversal }
-                                    )
-                                }
+                            SourceTabRow(pagerState, modifier = Modifier.weight(1f)) { index, selected, onClick ->
+                                val [bundle, patches] = displayedBundles.getOrNull(index) ?: return@SourceTabRow
+                                SourceTab(
+                                    source = sourcesByUid[bundle.uid],
+                                    name = bundle.name,
+                                    // How much of the source is picked
+                                    detail = "${patches.count { it.second }}/${patches.size}",
+                                    selected = selected,
+                                    onClick = onClick,
+                                    universalOnly = patches.all { [patch, _] -> patch.isUniversal }
+                                )
                             }
                             // Outside the scrolling tabs, so it stays in reach however many there are
                             if (hiddenSourceCount > 0) {
@@ -438,7 +377,7 @@ fun DialogHostScope.ExpertModeDialog(
                     val patches = filteredPatchesByUid[bundle.uid].orEmpty()
                     OpenSource(
                         bundle = bundle,
-                        summary = "${bundle.name} · ${patches.count { (_, isEnabled) -> isEnabled }}/${patches.size}",
+                        summary = "${bundle.name} · ${patches.count { [_, isEnabled] -> isEnabled }}/${patches.size}",
                         actions = {
                             BundleControls(
                                 bundle = bundle,
@@ -496,34 +435,21 @@ fun DialogHostScope.ExpertModeDialog(
                 // outlives this, so clearing the filter hands the open source back
                 PatchesListEmptyState(modifier = Modifier.padding(barInsets))
             } else {
-                // A remote stays on its source's page, the tabs being the way to the others
-                val pageFocus = rememberPagerPageFocus()
-                HorizontalPager(
-                    state = pagerState,
-                    modifier = Modifier.fillMaxSize()
-                ) { pageIndex ->
-                    val (bundle, _) = displayedBundles.getOrNull(pageIndex) ?: return@HorizontalPager
-                    val patches = filteredPatchesByUid[bundle.uid]
-                    val listState = pageListStates[bundle.uid] ?: return@HorizontalPager
-
+                SourcePager(state = pagerState, modifier = Modifier.fillMaxSize()) { index, listState, modifier ->
+                    val [bundle, _] = displayedBundles.getOrNull(index) ?: return@SourcePager
                     BundlePatchList(
                         bundle = bundle,
-                        patches = patches.orEmpty(),
+                        patches = filteredPatchesByUid[bundle.uid].orEmpty(),
                         listState = listState,
                         markers = markers,
                         isFiltering = isFiltering,
                         sectionState = patchSections,
                         lockStateOf = lockStateOf,
                         patchActions = patchActions,
-                        modifier = pageFocus,
+                        modifier = modifier,
                         onConfigureOptions = { selectedPatchForOptions.value = bundle.uid to it }
                     )
                 }
-
-                // Single overlay for the whole pager, tracking whichever page is current,
-                // instead of one per page - a page-local scrollbar would be clipped by the
-                // pager before it could reach the true dialog edge
-                headBundle?.let { pageListStates[it.uid] }?.let { DialogScrollIndicators(listState = it) }
             }
         }
     }
@@ -544,7 +470,7 @@ fun DialogHostScope.ExpertModeDialog(
     }
 
     // Options dialog
-    DialogHost(target = selectedPatchForOptions.value) { (bundleUid, patch) ->
+    DialogHost(target = selectedPatchForOptions.value) { [bundleUid, patch] ->
         val missingOptionsMessage = stringResource(R.string.patch_option_required_missing, patch.displayName)
         PatchOptionsDialog(
             patch = patch,
@@ -688,8 +614,8 @@ private fun LazyListScope.removedPatches(
  */
 private inline fun List<Pair<PatchBundleInfo.Scoped, List<Pair<PatchInfo, Boolean>>>>.patchNamesWhere(
     predicate: (bundle: PatchBundleInfo.Scoped, patch: PatchInfo, isEnabled: Boolean) -> Boolean
-): Map<Int, Set<String>> = mapNotNull { (bundle, patches) ->
-    val names = patches.mapNotNullTo(mutableSetOf()) { (patch, isEnabled) ->
+): Map<Int, Set<String>> = mapNotNull { [bundle, patches] ->
+    val names = patches.mapNotNullTo(mutableSetOf()) { [patch, isEnabled] ->
         patch.name.takeIf { predicate(bundle, patch, isEnabled) }
     }
     if (names.isEmpty()) null else bundle.uid to names
@@ -710,10 +636,10 @@ private fun BundleControls(
 ) {
     val holdsUniversal = holdsUniversalPatches(bundle.uid, patches)
     // Locked patches stay as they are either way, so they decide neither
-    val canEnableMore = patches.any { (patch, isEnabled) ->
+    val canEnableMore = patches.any { [patch, isEnabled] ->
         !isEnabled && lockStateOf(patch) !is PatchLockState.LockedOff
     }
-    val canDisable = patches.any { (patch, isEnabled) ->
+    val canDisable = patches.any { [patch, isEnabled] ->
         isEnabled && lockStateOf(patch) != PatchLockState.LockedOn
     }
 
@@ -770,28 +696,25 @@ private fun BundlePatchList(
     }
     // New patches float to the top of each block; within a block the order is alphabetical
     val ordered = remember(patches, newPatchNames) {
-        val displayOrder = compareByDescending<Pair<PatchInfo, Boolean>> { (patch, _) ->
+        val displayOrder = compareByDescending<Pair<PatchInfo, Boolean>> { [patch, _] ->
             patch.name in newPatchNames
-        }.thenBy { (patch, _) -> patch.name }
+        }.thenBy { [patch, _] -> patch.name }
         patches.sortedWith(displayOrder)
     }
     val groups = rememberPatchGroups(
         patches = ordered,
-        infoOf = { (patch, _) -> patch },
-        isEnabled = { (_, isEnabled) -> isEnabled }
+        infoOf = { [patch, _] -> patch },
+        isEnabled = { [_, isEnabled] -> isEnabled }
     )
     val folds = sectionState.folds
     // Read here, as the rows are laid out by a builder that cannot read it
     val accentColor = LocalAccent.current
 
-    LazyColumn(
+    DialogLazyList(
+        modifier = modifier.fillMaxSize(),
         state = listState,
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScrollFade(listState),
-        // Runs on under the head and footer floating over the list, and comes out from under them
-        contentPadding = LocalDialogBarInsets.current,
-        verticalArrangement = Arrangement.spacedBy(SegmentGap)
+        verticalArrangement = Arrangement.spacedBy(SegmentGap),
+        showIndicators = false
     ) {
         if (bundle.uid in markers.unstableNotices) unstableNotice()
 
@@ -813,12 +736,12 @@ private fun BundlePatchList(
         patchGroupRows(
             sectionKey = bundle.uid,
             groups = groups,
-            key = { (patch, _): Pair<PatchInfo, Boolean> -> "${bundle.uid}:${patch.name}" },
+            key = { [patch, _]: Pair<PatchInfo, Boolean> -> "${bundle.uid}:${patch.name}" },
             isFiltering = isFiltering,
             folds = folds,
             onToggle = { group -> sectionState.toggle(bundle.uid, group) },
             accentColor = accentColor
-        ) { (patch, isEnabled), segment ->
+        ) { [patch, isEnabled], segment ->
             PatchCard(
                 patch = patch,
                 isEnabled = isEnabled,

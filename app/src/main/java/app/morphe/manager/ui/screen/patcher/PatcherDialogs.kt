@@ -32,7 +32,9 @@ import androidx.compose.ui.unit.sp
 import app.morphe.manager.BuildConfig
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.Filesystem
-import app.morphe.manager.ui.model.RenameWarning
+import app.morphe.manager.domain.selection.RenameWarning
+import app.morphe.manager.patcher.patch.PathValidationResult
+import app.morphe.manager.ui.model.PatcherErrorInfo
 import app.morphe.manager.ui.screen.home.ManagerChangelogDialog
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.util.*
@@ -321,7 +323,7 @@ fun DialogHostScope.UnusableOptionPathsDialog(
             ) {
                 val colors = MaterialTheme.colorScheme
                 failures.forEach { failure ->
-                    val (icon, reasonRes) = when (failure.reason) {
+                    val [icon, reasonRes] = when (failure.reason) {
                         PathValidationResult.Reason.NotReadable ->
                             MaterialSymbols.Rounded.Lock to R.string.patcher_storage_badge_denied
                         PathValidationResult.Reason.Missing ->
@@ -399,7 +401,7 @@ fun DialogHostScope.PatcherErrorDialog(
     // The log alone rarely identifies a failure, so the clipboard carries the diagnostics too
     val report = remember(diagnostics, errorMessage) {
         buildString {
-            diagnostics.flatten().forEach { (label, value) -> appendLine("$label: $value") }
+            diagnostics.flatten().forEach { [label, value] -> appendLine("$label: $value") }
             appendLine()
             append(errorMessage)
         }
@@ -501,7 +503,7 @@ private fun DiagnosticsContent(sections: List<List<Pair<String, String>>>) {
             sections.forEachIndexed { index, section ->
                 if (index > 0) SettingsDivider()
 
-                section.forEach { (label, value) ->
+                section.forEach { [label, value] ->
                     ErrorInfoRow(
                         label = label,
                         value = value,

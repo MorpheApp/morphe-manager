@@ -11,8 +11,8 @@
 package app.morphe.manager.ui.model.navigation
 
 import android.os.Parcelable
+import app.morphe.manager.domain.apk.SelectedApp
 import app.morphe.manager.domain.batch.BatchTarget
-import app.morphe.manager.ui.model.SelectedApp
 import app.morphe.manager.util.Options
 import app.morphe.manager.util.PatchSelection
 import kotlinx.parcelize.Parcelize
@@ -57,8 +57,8 @@ data object Patcher : ComplexParameter<Patcher.ViewModelParams> {
      * @param selectedPatches The patches to apply, per source.
      * @param options The values configured for those patches, per source.
      * @param selectedByHand Whether the patches were picked by hand rather than taken from the
-     *   source defaults. Only then do [options] belong to the configuration the run leaves
-     *   behind, simple mode keeps its own in its settings.
+     *   source defaults. Only then does expert mode save them with [options], simple mode keeps
+     *   its own options in its settings.
      * @param sourceScope The sources the run was offered. What is saved for the app afterward
      *   is replaced for these alone, so a source held back keeps what it had.
      * @param targetPackageName The install this run is aimed at when that is a clone rather than

@@ -14,6 +14,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import app.morphe.manager.util.LOG_TAG
+import app.morphe.manager.util.moveOver
 import app.morphe.manager.util.processAbi
 import org.tukaani.xz.XZInputStream
 import java.io.File
@@ -135,7 +136,7 @@ class JvmInstallation(private val app: Application) {
 
         unpackImage(abi, staging.resolve(IMAGE_PATH))
 
-        if (!staging.renameTo(home)) throw IOException("Could not move the runtime into $home")
+        staging.moveOver(home)
         Log.i(LOG_TAG, "Unpacked the patcher JVM for $abi")
     }
 
@@ -186,7 +187,7 @@ class JvmInstallation(private val app: Application) {
                 frameworks.forEach { entry -> jar.writeStored(entry.name, apk.getInputStream(entry).use { it.readBytes() }) }
             }
         }
-        if (!staging.renameTo(hostJar)) throw IOException("Could not move the patcher host into $hostJar")
+        staging.moveOver(hostJar)
     }
 
     // Stored like the host ships, so the JVM reads its classes without inflating them

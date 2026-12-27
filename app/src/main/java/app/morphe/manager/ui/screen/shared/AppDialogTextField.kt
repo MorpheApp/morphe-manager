@@ -355,7 +355,7 @@ fun AppDialogDropdownTextField(
             expanded = expanded,
             onDismissRequest = { expanded = false }
         ) {
-            dropdownItems.forEach { (displayName, itemValue) ->
+            dropdownItems.forEach { [displayName, itemValue] ->
                 AppDropdownMenuItem(
                     text = displayName,
                     selected = itemValue == value,

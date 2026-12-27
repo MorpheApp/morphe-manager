@@ -8,7 +8,9 @@ package app.morphe.manager.domain.repository
 import android.util.Log
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.util.BLOCKED_SOURCES_URL
+import app.morphe.manager.util.CodeHost
 import app.morphe.manager.util.LOG_TAG
+import app.morphe.manager.util.SourceUrl
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
@@ -51,8 +53,8 @@ class BlocklistRepository(
         prefs.blocklistCache.update(json.encodeToString(fresh.values.toList()))
     }
 
-    fun isBlocked(key: String): Boolean =
-        _entries.value.containsKey(key.lowercase(Locale.US))
+    /** Whether the source at [url] is blocked. */
+    fun isBlocked(url: String): Boolean = _entries.value.entryFor(url) != null
 
     private fun decode(cached: String): Map<String, BlockedEntry> {
         if (cached.isBlank()) return emptyMap()
@@ -81,4 +83,12 @@ class BlocklistRepository(
         val repo: String,
         val reason: String? = null,
     )
+
+    companion object {
+        /** The key the source at [url] is listed under, or null for hosts other than a [CodeHost]. */
+        fun keyOf(url: String): String? = SourceUrl.parse(url)?.repositoryKey?.lowercase(Locale.US)
+
+        /** What the blocklist holds of the source at [url], null when it is not on it. */
+        fun Map<String, BlockedEntry>.entryFor(url: String): BlockedEntry? = keyOf(url)?.let(::get)
+    }
 }

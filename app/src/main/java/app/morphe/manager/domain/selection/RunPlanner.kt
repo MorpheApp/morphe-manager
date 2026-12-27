@@ -5,6 +5,10 @@
 
 package app.morphe.manager.domain.selection
 
+import app.morphe.manager.domain.apk.ApkArchitectureResolver
+import app.morphe.manager.domain.apk.ApkFormFactorResolver
+import app.morphe.manager.domain.apk.PM
+import app.morphe.manager.domain.apk.SelectedApp
 import app.morphe.manager.domain.installer.RootInstaller
 import app.morphe.manager.domain.manager.PatchOptionsPreferencesManager
 import app.morphe.manager.domain.manager.PreferencesManager
@@ -12,15 +16,11 @@ import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
 import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.domain.repository.withoutMutedSources
-import app.morphe.manager.patcher.patch.ApkArchitectureResolver
-import app.morphe.manager.patcher.patch.ApkFormFactorResolver
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.contributingAt
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.toPatchSelection
 import app.morphe.manager.patcher.patch.installerTypeFor
-import app.morphe.manager.ui.model.SelectedApp
 import app.morphe.manager.util.Options
-import app.morphe.manager.util.PM
 import app.morphe.manager.util.PatchSelection
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -120,7 +120,7 @@ internal fun simpleModeChoice(
                 .filter(target::defaultSelected)
                 .mapTo(mutableSetOf()) { it.name }
         }
-        .filter { (_, patches) -> patches.isNotEmpty() }
+        .filter { [_, patches] -> patches.isNotEmpty() }
 
     // Third-party sources may ship every patch with use=false, which leaves them to be set up by hand
     if (withPatches.isEmpty()) return SimpleChoice.NothingByDefault
@@ -135,7 +135,7 @@ internal fun simpleModeChoice(
     }
 
     if (withPatches.size > 1) return SimpleChoice.Choose(withPatches)
-    return SimpleChoice.Patches(withPatches.associate { (bundle, patches) -> bundle.uid to patches }, allowIncompatible)
+    return SimpleChoice.Patches(withPatches.associate { [bundle, patches] -> bundle.uid to patches }, allowIncompatible)
 }
 
 /**
@@ -195,10 +195,12 @@ class RunPlanner(
         val configurationKey = patchSelectionRepository.configurationKeyFor(app.packageName, request.repatchPackageName)
 
         // A source not standing behind this version, one marking it experimental with those
-        // switched off, contributes nothing unless the user adds it back by hand
+        // switched off, contributes nothing unless the user adds it back by hand. Patches saved
+        // from it are that, and leaving them out would clear them with the next save
         val contributingBundles = allBundles.contributingAt(
             prefs.bundleExperimentalVersionsEnabled.get(),
-            chosenUid = bundleUid
+            chosenUid = bundleUid,
+            pickedUids = if (expertMode) savedConfiguration.pickedSources(configurationKey, allBundles) else emptySet()
         )
 
         // Opens the selection by hand, which the patches' own availability for the install
@@ -226,10 +228,10 @@ class RunPlanner(
             // A hidden source keeps what was saved for it, so offering it back brings that along.
             // Set apart, since the run does not reach it: what it holds decides nothing about the
             // patches of the sources the run starts with
-            val heldBackSelections = savedConfiguration.validSelection(
+            val heldBackSelections = if (expertMode) savedConfiguration.validSelection(
                 configurationKey,
                 availableBundles.filter { it.uid in heldBackSources }
-            )
+            ) else emptyMap()
 
             // Nothing saved can stand in for it: a run building a copy saves only once it is over
             if (picked != null) return expert(heldBackSelections + picked.patches, picked.options)
@@ -258,17 +260,8 @@ class RunPlanner(
         }
 
         return when (val choice = simpleModeChoice(contributingBundles, allBundles, bundleUid, target, request.allowIncompatible)) {
-            // Hidden sources are read here too, for the same reason the expert branch reads
-            // them: the dialog can offer one back, and it has to have something to offer.
-            // Validated as the expert branch does, so patches the sources dropped are not offered
-            SimpleChoice.NothingByDefault -> {
-                val saved = savedConfiguration.savedSelection(configurationKey, availableBundles)
-                expert(
-                    saved?.patches.orEmpty(),
-                    savedConfiguration.options(configurationKey, availableBundles),
-                    saved?.changes ?: PatchChanges()
-                )
-            }
+            // What is saved belongs to expert mode, so the selection opens with nothing picked
+            SimpleChoice.NothingByDefault -> expert(emptyMap(), emptyMap())
 
             is SimpleChoice.Choose -> RunPlan.ChooseSource(choice.candidates)
 

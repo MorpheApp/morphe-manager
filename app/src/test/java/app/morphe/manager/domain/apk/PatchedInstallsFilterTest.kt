@@ -18,6 +18,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.milliseconds
 
 class PatchedInstallsFilterTest {
 
@@ -157,7 +158,7 @@ class PatchedInstallsFilterTest {
             resolvePatchState = { _, _, _, _ ->
                 val active = currentConcurrent.incrementAndGet()
                 maxConcurrent.updateAndGet { current -> maxOf(current, active) }
-                delay(20)
+                delay(20.milliseconds)
                 currentConcurrent.decrementAndGet()
                 InstalledPatchState.Patched
             },
@@ -182,14 +183,14 @@ class PatchedInstallsFilterTest {
                 hasSourceApkSignatureMismatch = { false },
                 resolvePatchState = { _, _, _, _ ->
                     started.incrementAndGet()
-                    delay(500)
+                    delay(500.milliseconds)
                     InstalledPatchState.Patched
                 },
                 semaphore = Semaphore(4)
             )
         }
 
-        delay(50)
+        delay(50.milliseconds)
         job.cancel(CancellationException("Dialog closed"))
         job.join()
         assertTrue(job.isCancelled)

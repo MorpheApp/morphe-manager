@@ -120,7 +120,7 @@ object SplitApkPreparer {
             if (merged.obbFiles.isNotEmpty()) {
                 logger.info(
                     "Extracted ${merged.obbFiles.size} OBB files: " +
-                            merged.obbFiles.entries.joinToString { (path, file) -> "$path=${file.length()} bytes" }
+                            merged.obbFiles.entries.joinToString { [path, file] -> "$path=${file.length()} bytes" }
                 )
             }
 

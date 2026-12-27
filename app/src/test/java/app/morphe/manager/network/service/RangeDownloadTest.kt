@@ -66,7 +66,7 @@ class RangeDownloadTest {
                 exchange.close()
                 return@createContext
             }
-            val (start, end) = exchange.requestHeaders.getFirst("Range")!!
+            val [start, end] = exchange.requestHeaders.getFirst("Range")!!
                 .removePrefix("bytes=").split('-').map(String::toLong)
             val part = served(start, end)
             val length = part.last - part.first + 1
@@ -130,7 +130,7 @@ class RangeDownloadTest {
                 exchange.close()
                 return@createContext
             }
-            val (start, end) = exchange.requestHeaders.getFirst("Range")!!
+            val [start, end] = exchange.requestHeaders.getFirst("Range")!!
                 .removePrefix("bytes=").split('-').map(String::toInt)
             exchange.responseHeaders.add("Content-Range", "bytes $start-$end/${payload.size}")
             exchange.sendResponseHeaders(206, (end - start + 1).toLong())
@@ -206,7 +206,7 @@ class RangeDownloadTest {
                 exchange.close()
                 return@createContext
             }
-            val (start, end) = range.removePrefix("bytes=").split('-').map(String::toInt)
+            val [start, end] = range.removePrefix("bytes=").split('-').map(String::toInt)
             exchange.responseHeaders.add("Content-Range", "bytes $start-$end/${payload.size}")
             exchange.sendResponseHeaders(206, (end - start + 1).toLong())
             exchange.responseBody.use { it.write(payload, start, end - start + 1) }
@@ -257,7 +257,7 @@ class RangeDownloadTest {
                 return@createContext
             }
             mostInFlight.accumulateAndGet(inFlight.incrementAndGet(), ::maxOf)
-            val (start, end) = range.removePrefix("bytes=").split('-').map(String::toInt)
+            val [start, end] = range.removePrefix("bytes=").split('-').map(String::toInt)
             exchange.responseHeaders.add("Content-Range", "bytes $start-$end/${payload.size}")
             exchange.sendResponseHeaders(206, (end - start + 1).toLong())
             // The body takes its time, long enough for the downloads to overlap

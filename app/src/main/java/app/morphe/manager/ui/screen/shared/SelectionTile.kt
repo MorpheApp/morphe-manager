@@ -17,7 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
-import app.morphe.manager.util.readableOn
+import app.morphe.manager.ui.theme.readableOn
 
 /** Resting shape of a [SelectionTile] standing on its own rather than in a connected group. */
 val SelectionTileShape = RoundedCornerShape(Defaults.CornerLarge)

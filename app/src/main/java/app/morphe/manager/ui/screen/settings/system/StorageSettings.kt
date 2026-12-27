@@ -20,6 +20,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.repository.StorageStats
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.screen.settings.SettingsSubpage
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.StorageManagementViewModel
@@ -95,7 +96,7 @@ private fun StorageOverview(
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) { viewModel.refresh() }
     }
 
-    DialogHost(target = guardedClear) { (title, clear) ->
+    DialogHost(target = guardedClear) { [title, clear] ->
         ConfirmDialog(
             title = title,
             message = patchRunningWarning,
@@ -125,7 +126,7 @@ private fun StorageOverview(
                 Triple(MaterialSymbols.Rounded.Share, R.string.settings_system_storage_installer_cache_title, stats.installerShareBytes),
                 Triple(MaterialSymbols.Rounded.Build, R.string.settings_system_storage_patcher_workspace_title, stats.patcherWorkspaceBytes),
                 Triple(MaterialSymbols.Rounded.Hourglass_empty, R.string.settings_system_storage_temporary_title, stats.temporaryBytes)
-            ).filter { (_, _, bytes) -> bytes > 0 }.map { (icon, title, bytes) ->
+            ).filter { [_, _, bytes] -> bytes > 0 }.map { [icon, title, bytes] ->
                 ConfirmItem(icon, stringResource(title), context.formatBytes(bytes))
             }
         )

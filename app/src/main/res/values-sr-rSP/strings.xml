@@ -68,6 +68,7 @@
     <string name="home_update_success">Ажурирање извора завршено</string>
     <string name="home_update_success_subtitle">Ваши извори су ажурни</string>
     <string name="home_sources_are_loading">Извори се учитавају, молимо сачекајте…</string>
+    <string name="home_sources_no_patches">Ниједан од омогућених извора нема закрпе</string>
     <string name="home_search_apps">Претрага апликација</string>
     <string name="list_options_title">Сортирај и филтрирај</string>
     <string name="list_options_state_description">Сортирано по %1$s, филтрирано по %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Назив категорије</string>
     <string name="home_category_name_description">Почетни екран групише своје апликације под овим именом</string>
     <string name="home_category_move_to">Премести у категорију</string>
-    <string name="home_category_move_selected_title">Премести изабране апликације</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Обрисати %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Притисните и задржите извор да бисте променили редослед</string>
     <string name="sources_sort_last_updated">Последње ажурирање</string>
     <string name="sources_sort_enabled_first">Омогућени први</string>
+    <string name="sources_group_categories_hint">Задржите додир на извору да га преместите у категорију</string>
+    <string name="sources_category_name_description">Страница извора групише своје изворе под овим називом</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Његови извори се враћају у &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Овај извор је онемогућен. Његове закрпе су наведене ради увида и не примењују се.</string>
     <string name="sources_management_open_in_browser">Отвори у прегледачу</string>
     <string name="sources_management_report_issue">Пријави проблем</string>
@@ -383,6 +387,8 @@
     <string name="expert_mode_selected_only_on">Приказ само изабраних закрпа</string>
     <string name="expert_mode_selected_only_off">Приказ свих закрпа</string>
     <string name="expert_mode_universal_patches">Универзалне закрпе</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Компатибилне верзије</string>
     <string name="expert_mode_new_patches">Ново</string>
     <string name="expert_mode_options_customized">Прилагођено</string>
     <string name="expert_mode_patch_required_by_installer">Захтевно за изабрану циљну инсталацију</string>
@@ -849,6 +855,7 @@
     <!-- Settings -->
     <string name="appearance">Изглед</string>
     <string name="system">Систем</string>
+    <string name="automatic">Аутоматски</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Анимација позадине</string>
     <string name="settings_appearance_background_description">Анимација која се приказује иза екрана апликације</string>
@@ -897,6 +904,9 @@
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Језик апликације</string>
     <string name="settings_appearance_app_language_current">Тренутни језик</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Преведи садржај на</string>
+    <string name="settings_appearance_translation_language_automatic_description">Језик апликације или језик уређаја док је апликација на енглеском</string>
     <string name="settings_appearance_translate">Помозите у превођењу Морфеа</string>
     <string name="settings_appearance_translations_info_title">Недостаје превода за неке језике</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1192,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">Омогућите аутоматско деинсталирање?</string>
     <string name="settings_auto_uninstall_warning_message">Ако Android извештава о конфликту потписа током аутоматске инсталације преко Shizuku-а, Morphe ће деинсталирати постојећу апликацију пре инсталирања поправљеног APK-а.</string>
     <string name="settings_auto_uninstall_warning_risk">Ово може уклонити податке апликације. Ако поправљени APK не успе да се инсталира након деинсталирања, претходна апликација је можда већ нестала.</string>
-    <string name="installer_shizuku_status_action">Провери статус Shizuku-а</string>
+    <string name="installer_shizuku_status_action">Статус</string>
     <string name="installer_shizuku_status_title">Статус Shizuku-а</string>
     <string name="installer_shizuku_status_ready">Спремно</string>
     <string name="installer_shizuku_status_issue">Захтева пажњу</string>

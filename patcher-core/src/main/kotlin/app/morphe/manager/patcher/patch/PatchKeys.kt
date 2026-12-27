@@ -40,9 +40,9 @@ fun <T> uniqueKeys(items: List<T>, name: (T) -> String, packageNames: (T) -> Lis
     fun specificity(item: T) = packageNames(item)?.filterNotNull()?.toSortedSet()?.joinToString().orEmpty()
 
     val taken = keys.toMutableSet()
-    duplicates.forEach { (duplicateName, group) ->
+    duplicates.forEach { [duplicateName, group] ->
         // The most specific patch keeps the plain name, so already stored keys stay valid
-        group.sortedByDescending { specificity(it.value) }.drop(1).forEach { (index, _) ->
+        group.sortedByDescending { specificity(it.value) }.drop(1).forEach { [index, _] ->
             var occurrence = 1
             var key = duplicateName
             while (!taken.add(key)) key = "$duplicateName (${++occurrence})"

@@ -1,0 +1,41 @@
+name: Unit tests
+
+# Pull requests run the same tests in build_pull_request.yml, so this covers what is pushed to dev
+# directly. It runs beside a release rather than holding it up
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - dev
+    paths:
+      - 'app/**'
+      - 'patcher-core/**'
+      - 'buildSrc/**'
+      - 'gradle/**'
+      - 'gradle.properties'
+      - 'gradlew'
+      - '*.gradle.kts'
+      - '.github/actions/**'
+      - '.github/workflows/unit_tests.yml'
+
+concurrency:
+  group: unit-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up the build
+        uses: ./.github/actions/setup-build
+
+      - name: Run unit tests
+        uses: ./.github/actions/unit-tests

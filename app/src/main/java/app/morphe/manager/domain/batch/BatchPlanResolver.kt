@@ -12,8 +12,13 @@ import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.data.room.apps.installed.reinstallsByMount
 import app.morphe.manager.data.room.apps.installed.trackingKey
+import app.morphe.manager.domain.apk.ApkArchitectureResolver
+import app.morphe.manager.domain.apk.ApkFormFactorResolver
 import app.morphe.manager.domain.apk.ApkSignatureCheck
+import app.morphe.manager.domain.apk.AppDataResolver
+import app.morphe.manager.domain.apk.AppDataSource
 import app.morphe.manager.domain.apk.LocalApkSources
+import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.apk.apkSignatureCheck
 import app.morphe.manager.domain.bundles.AppPatchUpdateChecker
 import app.morphe.manager.domain.bundles.AppVersionCatalog
@@ -27,26 +32,21 @@ import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
+import app.morphe.manager.domain.selection.PatchSelectionUtils.applyAvailability
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
-import app.morphe.manager.patcher.patch.ApkArchitectureResolver
-import app.morphe.manager.patcher.patch.ApkFormFactorResolver
+import app.morphe.manager.domain.selection.declaresPackageName
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.contributingAt
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.toPatchSelection
 import app.morphe.manager.patcher.patch.VersionSupport
 import app.morphe.manager.patcher.patch.installerTypeFor
+import app.morphe.manager.patcher.patch.validateOptionPaths
+import app.morphe.manager.patcher.patch.withoutFailingPaths
 import app.morphe.manager.patcher.split.SplitApkInspector
-import app.morphe.manager.ui.model.declaresPackageName
-import app.morphe.manager.util.AppDataResolver
-import app.morphe.manager.util.AppDataSource
 import app.morphe.manager.util.Options
-import app.morphe.manager.util.PM
 import app.morphe.manager.util.PatchSelection
-import app.morphe.manager.util.PatchSelectionUtils.applyAvailability
 import app.morphe.manager.util.UNSPECIFIED_VERSION
-import app.morphe.manager.util.validateOptionPaths
-import app.morphe.manager.util.withoutFailingPaths
 import app.morphe.patcher.patch.ApkArchitecture
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -362,15 +362,23 @@ class BatchPlanResolver(
 
         if (!support.hasPatches) return blocked()
 
+        val configurationKey = configurationKeyFor(target)
+
         // Every source that has something to contribute is used, as expert mode merges them.
         // Simple mode asks for one instead, which a queue cannot stop to do, and picking one for
         // the user would silently drop patches they rely on
         val contributing = bundles
             .filter { it.patchSequence(allowIncompatible).any() }
-            .contributingAt(prefs.bundleExperimentalVersionsEnabled.get())
+            .contributingAt(
+                prefs.bundleExperimentalVersionsEnabled.get(),
+                pickedUids = if (prefs.useExpertMode.get()) {
+                    savedConfiguration.pickedSources(configurationKey, bundles)
+                } else {
+                    emptySet()
+                }
+            )
         if (contributing.isEmpty()) return blocked()
 
-        val configurationKey = configurationKeyFor(target)
         val selection = resolveSelection(
             configurationKey = configurationKey,
             bundles = contributing,
@@ -442,9 +450,8 @@ class BatchPlanResolver(
 
     /**
      * Mirrors the single-app selection rules across every contributing bundle. Simple mode
-     * patches with the bundle defaults, while a selection set up by hand, as expert mode always
-     * has and simple mode has for sources that select nothing by default, is the validated
-     * saved one where there is any. Whichever selection is reached, the patches' own
+     * patches with the bundle defaults alone, while expert mode takes the validated saved
+     * selection where there is any. Whichever selection is reached, the patches' own
      * availability for the install target has the final say.
      */
     private suspend fun resolveSelection(
@@ -463,10 +470,7 @@ class BatchPlanResolver(
             .filterValues { it.isNotEmpty() }
             .applyAvailability(installerType, apkArchitecture, patchesByName)
 
-        // The single-app flow opens the selection by hand in simple mode too when the defaults
-        // leave nothing, and saves what is picked there
-        val selectedByHand = prefs.useExpertMode.get() || defaults.isEmpty()
-        if (!selectedByHand) return ResolvedSelection(defaults, selectedByHand = false)
+        if (!prefs.useExpertMode.get()) return ResolvedSelection(defaults, selectedByHand = false)
 
         // Patches added to a bundle since the last run follow their own default, the same rule
         // the expert dialog applies when it merges new patches in
@@ -586,16 +590,14 @@ class BatchPlanResolver(
         return installedSource(packageName)
     }
 
-    private suspend fun savedOriginalSource(packageName: String): BatchApkSource.SavedOriginal? {
-        val record = originalApkRepository.get(packageName) ?: return null
-        val file = File(record.filePath).takeIf { it.exists() } ?: return null
-        val identity = pm.getApkIdentity(file)
-        return BatchApkSource.SavedOriginal(
-            file = file,
-            version = identity?.versionName?.takeUnless { it.isBlank() } ?: record.version,
-            versionCode = identity?.versionCode
-        )
-    }
+    private suspend fun savedOriginalSource(packageName: String): BatchApkSource.SavedOriginal? =
+        originalApkRepository.saved(packageName)?.let { saved ->
+            BatchApkSource.SavedOriginal(
+                file = File(saved.filePath),
+                version = saved.version,
+                versionCode = saved.versionCode
+            )
+        }
 
     /**
      * Returns the installed APK only when it can be trusted to be the unpatched app, because

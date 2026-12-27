@@ -102,7 +102,6 @@
     <string name="home_category_name">বিভাগৰ নাম</string>
     <string name="home_category_name_description">হোম স্ক্ৰীন ইয়াৰ এপবোৰক এই নামৰ অধীনত গ্ৰুপ কৰে</string>
     <string name="home_category_move_to">বিভাগলৈ স্থানান্তৰ কৰক</string>
-    <string name="home_category_move_selected_title">নিৰ্বাচিত এপ্‌সসমূহ স্থানান্তৰ কৰক</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">%s মচি পেলাবনে?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +176,7 @@
     <string name="sources_sort_manual_hint">পুনৰ সজাবলৈ এটা উৎসত লং-প্ৰেছ কৰক</string>
     <string name="sources_sort_last_updated">শেষবাৰ আপডেট কৰা হৈছে</string>
     <string name="sources_sort_enabled_first">সক্ৰিয়বোৰ আগতে</string>
+    <!-- %s is the name of the category the sources fall back to -->
     <string name="sources_patches_source_disabled_hint">এই উৎসটো নিষ্ক্ৰিয় কৰা হৈছে। ইয়াৰ পেচবোৰ কেৱল সহায়ৰ বাবে তালিকাভুক্ত কৰা হৈছে আৰু প্ৰয়োগ কৰা হোৱা নাই</string>
     <string name="sources_management_open_in_browser">ব্ৰাউজাৰত খোলক</string>
     <string name="sources_management_report_issue">এটা সমস্যাৰ ৰিপৰ্ট কৰক</string>
@@ -383,6 +383,7 @@
     <string name="expert_mode_selected_only_on">নিৰ্বাচিত পেচসমূহহে দেখুওৱা হৈছে</string>
     <string name="expert_mode_selected_only_off">সকলো পেচ দেখুওৱা হৈছে</string>
     <string name="expert_mode_universal_patches">ইউনিভাৰ্চেল পেচ</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="expert_mode_new_patches">নতুন</string>
     <string name="expert_mode_options_customized">কাষ্টমাইজ কৰা</string>
     <string name="expert_mode_patch_required_by_installer">নিৰ্বাচিত ইনষ্টল টার্গেটৰ বাবে প্ৰয়োজনীয়</string>
@@ -849,6 +850,7 @@
     <!-- Settings -->
     <string name="appearance">ৰূপ</string>
     <string name="system">চিষ্টেম</string>
+    <string name="automatic">স্বয়ংক্রিয়</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">বেকগ্ৰাউণ্ড এনিমেশ্যন</string>
     <string name="settings_appearance_background_description">এপৰ স্ক্ৰীনবোৰৰ পিছফালে চলি থকা এনিমেশ্যনটো</string>
@@ -897,6 +899,9 @@
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">এপৰ ভাষা</string>
     <string name="settings_appearance_app_language_current">বৰ্তমানৰ ভাষা</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">বিষয়বস্তু অনুবাদ কৰক</string>
+    <string name="settings_appearance_translation_language_automatic_description">এপৰ ভাষা, বা এপটো ইংৰাজীত থাকিলৈ ডিভাইচৰ ভাষা</string>
     <string name="settings_appearance_translate">Morphe অনুবাদ কৰাত সহায় কৰক</string>
     <string name="settings_appearance_translations_info_title">কিছু ভাষাৰ অনুবাদ অনুপস্থিত বা অসম্পূৰ্ণ হ\'ব পাৰে</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1187,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">অটো-আনইনষ্টল সক্ৰিয় কৰিবনে?</string>
     <string name="settings_auto_uninstall_warning_message">যদি Shizuku অটো-ইনষ্টলৰ সময়ত Android-এ স্বাক্ষৰ সংঘাতৰ কথা প্ৰতিবেদন কৰে, তেন্তে Morphe-এ পেচড APK ইনষ্টল কৰাৰ আগতে বিদ্যমান এপটো আনইনষ্টল কৰি দিব</string>
     <string name="settings_auto_uninstall_warning_risk">ইয়াৰ ফলত এপৰ ডাটা আঁতৰ হ\'ব পাৰে। আনইনষ্টল কৰাৰ পিছত যদি পেচড APK ইনষ্টল কৰাত বিফল হয়, তেন্তে পূৰ্বৰ এপটো ইতিমধ্যে নাইকিয়া হ\'ব পাৰে</string>
-    <string name="installer_shizuku_status_action">Shizuku স্থিতি পৰীক্ষা কৰক</string>
+    <string name="installer_shizuku_status_action">স্থিতি</string>
     <string name="installer_shizuku_status_title">Shizuku স্থিতি</string>
     <string name="installer_shizuku_status_ready">তৈয়াৰ</string>
     <string name="installer_shizuku_status_issue">দৃষ্টি আকৰ্ষণৰ প্ৰয়োজন</string>

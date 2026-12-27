@@ -75,7 +75,8 @@ The pre-installed source cannot be renamed or deleted.
 
 Long-press a card to select it, then tap other cards to add them. The bar that appears updates,
 disables, enables, or deletes every selected source at once, and **Reorder list** lets you drag
-them into place.
+them into place. While the page is grouped, **Move to category** is there too, see
+[Sorting, filtering and grouping](#sorting-filtering-and-grouping).
 
 ## Adding a source
 
@@ -229,11 +230,18 @@ in **Settings → Notifications**. How far Morphe goes on its own when it opens 
 **Automatic updates**: where it only checks, it shows the updates it found on the home screen
 and warns you before patching with a source that has one waiting.
 
+## Sorting, filtering and grouping
+
 With two or more sources the header gets a sort button. **Sort** offers **Manual order**
 (long-press a card to reorder), **Last updated**, **Name (A-Z)** and **(Z-A)**, and **Enabled
 first**. **Filter** narrows the page to enabled or disabled sources, the ones with an update
 waiting, or the ones that **Need attention** because they are blocked, failed to load, or need
 a newer Morphe.
+
+**Group** set to **Categories** splits the page into categories of your own. Long-press a source,
+tap **Move to category**, and pick one or make a new one with **Add category**. Tap a category to
+fold it, or long-press it to rename, reorder, or delete it. Deleting one moves its sources back to
+**Uncategorized**. Setting **Group** back to **None** keeps your categories for later.
 
 ## Troubleshooting
 

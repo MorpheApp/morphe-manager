@@ -8,7 +8,7 @@ package app.morphe.manager.ui.screen.shared
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
-import app.morphe.manager.util.ensureContrast
+import app.morphe.manager.ui.theme.ensureContrast
 
 /**
  * What the card in this subtree is filled with.

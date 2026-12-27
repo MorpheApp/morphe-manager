@@ -7,8 +7,8 @@ package app.morphe.manager.domain.installer
 
 import android.app.Application
 import android.util.Log
+import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.installer.InstallerManager.InstallPlan
-import app.morphe.manager.util.PM
 import app.morphe.manager.util.sha256OrNull
 import app.morphe.manager.util.simpleMessage
 import kotlinx.coroutines.CancellationException
@@ -65,11 +65,7 @@ class ApkInstaller(
                     }
                 }
 
-                is InstallPlan.External -> if (installerManager.installExternal(plan)) {
-                    InstallResult.Success
-                } else {
-                    InstallResult.Unconfirmed(plan.installerLabel)
-                }
+                is InstallPlan.External -> installerManager.installExternal(plan)
             }
         } catch (e: InstallCancelledException) {
             if (!isInstalled(apk, packageName)) throw e

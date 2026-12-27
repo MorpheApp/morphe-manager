@@ -44,41 +44,11 @@ jobs:
           echo "${{ secrets.KEYSTORE_B64 }}" | base64 -d > app/keystore.jks
           ls -la app/keystore.jks
 
-      - name: Setup Java
-        uses: actions/setup-java@v6
-        with:
-          distribution: 'temurin'
-          # 17 and 25 are the toolchains that build the embedded JVMs, 17 also shrinks their host.
-          # The last one listed, 21, stays the default that runs Gradle
-          java-version: |
-            17
-            25
-            21
-
-      - name: Cache Gradle
-        uses: burrunan/gradle-cache-action@v3
-
-      # Robolectric fetches the Android platform its tests run on into the Maven repository rather
-      # than Gradle's, so the Gradle cache leaves it out. It changes with Robolectric and the SDK
-      - name: Read Robolectric version
-        id: robolectric
-        run: echo "version=$(sed -n 's/^robolectric = "\(.*\)"/\1/p' gradle/libs.versions.toml)" >> "$GITHUB_OUTPUT"
-
-      - name: Cache Robolectric platform
-        uses: actions/cache@v6
-        with:
-          path: ~/.m2/repository/org/robolectric
-          key: robolectric-${{ steps.robolectric.outputs.version }}-${{ hashFiles('app/src/test/resources/robolectric.properties') }}
+      - name: Set up the build
+        uses: ./.github/actions/setup-build
 
       - name: Run unit tests
-        env:
-          # Needed to resolve morphe-patcher from GitHub Packages, which rejects
-          # anonymous reads even for public packages
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          _JAVA_OPTIONS: "-Djava.awt.headless=true"
-        run: |
-          chmod +x ./gradlew
-          ./gradlew :app:testDebugUnitTest --stacktrace
+        uses: ./.github/actions/unit-tests
 
       # lintVital is disabled in the app build script, so release builds run no
       # checks of their own; this step is the only place lint gates a change

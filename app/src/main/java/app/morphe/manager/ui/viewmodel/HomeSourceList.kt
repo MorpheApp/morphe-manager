@@ -8,15 +8,20 @@ package app.morphe.manager.ui.viewmodel
 import app.morphe.manager.domain.bundles.PatchBundleSource
 import app.morphe.manager.domain.bundles.RemotePatchBundle
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.isHeldBack
+import app.morphe.manager.domain.manager.CategoryState
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.manager.SourceBundleSortMode
+import app.morphe.manager.domain.manager.SourceCategoryStore
+import app.morphe.manager.domain.manager.SourceGrouping
 import app.morphe.manager.domain.repository.BlocklistRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.domain.repository.appsBrought
 import app.morphe.manager.patcher.patch.BundleAppMetadata
 import app.morphe.manager.patcher.patch.PatchBundleInfo
-import app.morphe.manager.ui.screen.sources.SourceFilterMode
+import app.morphe.manager.ui.model.CategoryGroup
+import app.morphe.manager.ui.model.SourceFilterMode
+import app.morphe.manager.ui.model.groupedByCategory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
@@ -55,7 +60,7 @@ class SourceSearch internal constructor(
     // The texts PatchInfo.matchesQuery and appMatchesQuery read, lowercased once here, so a
     // keystroke runs a plain contains instead of a case-blind one, which costs several times more.
     // Blocked sources stay out, since nothing they hold is reachable anyway
-    private val sources: List<SearchedSource> = bundleInfo.mapNotNull { (uid, info) ->
+    private val sources: List<SearchedSource> = bundleInfo.mapNotNull { [uid, info] ->
         if (uid in blocked) return@mapNotNull null
         SearchedSource(
             uid = uid,
@@ -99,6 +104,8 @@ class SourceListState internal constructor(
     val sources: List<PatchBundleSource> = emptyList(),
     val isLoading: Boolean = true,
     val sortMode: SourceBundleSortMode = SourceBundleSortMode.MANUAL,
+    val grouping: SourceGrouping = SourceGrouping.NONE,
+    val categoryState: CategoryState = CategoryState(),
     val patchCounts: Map<Int, Int> = emptyMap(),
     val appCounts: Map<Int, SourceAppCount> = emptyMap(),
     val activeUpdateUids: Set<Int> = emptySet(),
@@ -122,6 +129,18 @@ class SourceListState internal constructor(
         blocked = source.uid in blocked,
         unreachable = source.uid in metadataFetchErrors
     )
+
+    /** [arranged] sorted into the user's categories, see [groupedByCategory] for [expandAll]. */
+    fun grouped(arranged: List<PatchBundleSource>, expandAll: Boolean): List<CategoryGroup<PatchBundleSource>> =
+        arranged.groupedByCategory(categoryState, expandAll) { it.uid.toString() }
+
+    /** The category that has all of [uids] in it, with every source it holds, or null when none has. */
+    fun categoryHolding(uids: Set<Int>): CategoryGroup<PatchBundleSource>? {
+        if (uids.isEmpty()) return null
+        return grouped(sources, expandAll = true).firstOrNull { group ->
+            group.items.mapTo(mutableSetOf()) { it.uid }.containsAll(uids)
+        }
+    }
 
     /**
      * The sources [filter] and [query] leave, in [sortMode], with [manualOrder] standing for the
@@ -171,7 +190,7 @@ private class SourceCatalog(
     val isLoading = ready == null
     val sources: List<PatchBundleSource> = ready?.sources?.values?.toList().orEmpty()
     val bundleInfo: Map<Int, PatchBundleInfo> = ready?.info.orEmpty()
-    val patchCounts = bundleInfo.mapValues { (_, info) -> info.patches.size }
+    val patchCounts = bundleInfo.mapValues { [_, info] -> info.patches.size }
     val withExperimentalVersions = bundleInfo.filterValues { it.hasExperimentalVersions() }.keys
     // Reading what a source requires opens its patches.jar, so it is answered here, off the screen
     val outdatedManager = uidsWhere { it.requiresManagerUpdate }
@@ -188,6 +207,8 @@ private data class SourceHealth(
 
 private data class SourceListPrefs(
     val sortMode: SourceBundleSortMode,
+    val grouping: SourceGrouping,
+    val categoryState: CategoryState,
     val experimentalVersionsEnabled: Set<String>
 )
 
@@ -201,8 +222,12 @@ class HomeSourceList(
     private val scope: CoroutineScope,
     patchBundleRepository: PatchBundleRepository,
     sourceMuteRepository: SourceMuteRepository,
-    private val prefs: PreferencesManager
+    private val prefs: PreferencesManager,
+    categoryStore: SourceCategoryStore
 ) {
+    /** Changes the user's own categories, whose items are the uids of the sources. */
+    val categories = CategoryActions(categoryStore, Int::toString)
+
     // Sources, their state and their bundles all from the one state, as the repository's flows
     // derived from it would each rebuild the catalog, and some of those mixed old and new
     private val catalog = combine(
@@ -228,7 +253,7 @@ class HomeSourceList(
         sourceMuteRepository.mutedSources,
         sourceMuteRepository.unseenNewApps
     ) { catalog, keptFrom, unseenNewApps ->
-        catalog.bundleInfo.mapValues { (uid, info) ->
+        catalog.bundleInfo.mapValues { [uid, info] ->
             val listed = info.listedApps
             SourceAppCount(
                 brought = info.appsBrought(keptFrom).size,
@@ -241,9 +266,11 @@ class HomeSourceList(
 
     private val listPrefs = combine(
         prefs.sourceBundleSortMode.flow,
+        prefs.sourceGrouping.flow,
+        categoryStore.state,
         prefs.bundleExperimentalVersionsEnabled.flow
-    ) { sortMode, experimental ->
-        SourceListPrefs(SourceBundleSortMode.fromPreference(sortMode), experimental)
+    ) { sortMode, grouping, categoryState, experimental ->
+        SourceListPrefs(SourceBundleSortMode.fromPreference(sortMode), grouping, categoryState, experimental)
     }
 
     val state: StateFlow<SourceListState> = combine(
@@ -253,6 +280,8 @@ class HomeSourceList(
             sources = catalog.sources,
             isLoading = catalog.isLoading,
             sortMode = listPrefs.sortMode,
+            grouping = listPrefs.grouping,
+            categoryState = listPrefs.categoryState,
             patchCounts = catalog.patchCounts,
             appCounts = appCounts,
             activeUpdateUids = health.activeUpdateUids,
@@ -282,6 +311,10 @@ class HomeSourceList(
 
     fun setSortMode(mode: SourceBundleSortMode) {
         scope.launch { prefs.sourceBundleSortMode.update(mode.name) }
+    }
+
+    fun setGrouping(grouping: SourceGrouping) {
+        scope.launch { prefs.sourceGrouping.update(grouping) }
     }
 }
 

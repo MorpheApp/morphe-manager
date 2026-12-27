@@ -68,6 +68,7 @@
     <string name="home_update_success">Эх сурвалжуудыг шинэчлэлт дууслаа</string>
     <string name="home_update_success_subtitle">Таны эх сурвалжууд шинэчлэгдсэн байна</string>
     <string name="home_sources_are_loading">Эх сурвалжууд ачаалж байна, түр хүлээнэ үү…</string>
+    <string name="home_sources_no_patches">Идэвхжүүлсэн эх сурвалжуудын аль нь ч патчгүй байна</string>
     <string name="home_search_apps">Аппликейшн хайх</string>
     <string name="list_options_title">Эрэмбэлэх ба шүүх</string>
     <string name="list_options_state_description">%1$s-ээр эрэмбэлэв, %2$s-ээр шүүв</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Ангиллын нэр</string>
     <string name="home_category_name_description">Нүүр дэлгэц нь аппликейшнуудаа энэ нэрээр бүлэглэнэ</string>
     <string name="home_category_move_to">Ангилалд шилжүүлэх</string>
-    <string name="home_category_move_selected_title">Сонгосон апп-уудыг шилжүүлэх</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">%s-г устгах уу?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Эрэмбэ өөрчлөхийн тулд эх сурвалж дээр удаан дарна уу</string>
     <string name="sources_sort_last_updated">Хамгийн сүүлд шинэчилсэн</string>
     <string name="sources_sort_enabled_first">Идэвхжүүлсэнийг эхлээд харуулах</string>
+    <string name="sources_group_categories_hint">Эх сурвалжийг ангилалд зөөхийн тулд удаан дарна уу</string>
+    <string name="sources_category_name_description">Эх сурвалжуудын хуудас тэдгээрийг энэ нэр дор бүлэглэдэг</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Түүний эх сурвалжууд &lt;b&gt;%s&lt;/b&gt; руу буцаж шилжинэ</string>
     <string name="sources_patches_source_disabled_hint">Энэ эх сурвалж идэвхгүй байна. Түүний патчууд зөвхөн лавлах зорилгоор жагсаасан бөгөөд хэрэглэгдээгүй</string>
     <string name="sources_management_open_in_browser">Хөтөч дээр нээх</string>
     <string name="sources_management_report_issue">Асуудлыг мэдээлэх</string>
@@ -383,6 +387,8 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="expert_mode_selected_only_on">Зөвхөн сонгосон патчуудыг харуулах</string>
     <string name="expert_mode_selected_only_off">Бүх патчуудыг харуулах</string>
     <string name="expert_mode_universal_patches">Түгээмэл патчууд</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Тохирох хувилбарууд</string>
     <string name="expert_mode_new_patches">Шинэ</string>
     <string name="expert_mode_options_customized">Тохируулсан</string>
     <string name="expert_mode_patch_required_by_installer">Сонгосон суулгах зорилгод шаардлагатай</string>
@@ -849,6 +855,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <!-- Settings -->
     <string name="appearance">Гадаад төрх</string>
     <string name="system">Систем</string>
+    <string name="automatic">Автомат</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Арын дэвсгэр хөдөлгөөнт дүрс</string>
     <string name="settings_appearance_background_description">Апп-ын дэлгэцүүдийн ард тоглогдох хөдөлгөөнт дүрс</string>
@@ -897,6 +904,9 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Аппликейшны хэл</string>
     <string name="settings_appearance_app_language_current">Одоогийн хэл</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Агуулгыг орчуулах хэл</string>
+    <string name="settings_appearance_translation_language_automatic_description">Апп-ны хэл, эсвэл апп Англи хэл дээр байх үед төхөөрөмжийн хэл</string>
     <string name="settings_appearance_translate">Morphe-ийг орчуулахад туслах</string>
     <string name="settings_appearance_translations_info_title">Зарим хэлний орчуулга дутуу эсвэл бүрэн бус байж болно</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1192,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">Автоматаар устгахыг идэвхжүүлэх үү?</string>
     <string name="settings_auto_uninstall_warning_message">Shizuku-ийн автоматаар суулгах явцад Android гарын үсгийн зөрчил илрүүлвэл, Morphe патч хийсэн APK-г суулгахаас өмнө одоо байгаа аппликейшнийг устгана</string>
     <string name="settings_auto_uninstall_warning_risk">Энэ нь аппликейшний өгөгдлийг устгаж болзошгүй. Устгасны дараа патч хийсэн APK суулгаж чадахгүй бол өмнөх аппликейшн аль хэдийн устсан байж болзошгүй</string>
-    <string name="installer_shizuku_status_action">Shizuku-ийн төлөв байдлыг шалгах</string>
+    <string name="installer_shizuku_status_action">Төлөв</string>
     <string name="installer_shizuku_status_title">Shizuku-ийн төлөв</string>
     <string name="installer_shizuku_status_ready">Бэлэн</string>
     <string name="installer_shizuku_status_issue">Анхаарал шаардлагатай</string>

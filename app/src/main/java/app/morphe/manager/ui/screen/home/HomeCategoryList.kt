@@ -7,29 +7,20 @@ package app.morphe.manager.ui.screen.home
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.CornerBasedShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
-import app.morphe.manager.domain.manager.HomeAppCategoryState
+import app.morphe.manager.domain.manager.CategoryState
 import app.morphe.manager.ui.model.HomeAppItem
+import app.morphe.manager.ui.model.groupedByCategory
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.HomeAppSourceGroup
-import app.morphe.manager.util.RemoteAvatar
-import app.morphe.manager.util.rememberSourceAccent
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
@@ -39,7 +30,7 @@ internal const val SOURCE_CATEGORY_ID_PREFIX = "source_"
  * UI-side group backing one collapsible section in the home list. Represents either a
  * user-defined category (has [id], [editable] true, no source fields), a source group
  * (has [sourceUid] and avatar fields, [editable] false), or the uncategorized bucket
- * ([id] null, [collapsible] false).
+ * ([id] null). None is [collapsible] while a search or a filter keeps them all open.
  */
 internal data class HomeCategoryGroup(
     val id: String?,
@@ -54,47 +45,23 @@ internal data class HomeCategoryGroup(
     val editable: Boolean
 )
 
-/**
- * Bucket [items] into the user's custom categories plus an uncategorized tail.
- * [ignoreCollapsed] is used by the search and filter flows to force every group open so matches
- * are visible; when true, empty categories are also dropped from the result.
- */
+/** The user's custom categories of [items], see [groupedByCategory] for [ignoreCollapsed]. */
 internal fun buildHomeCategoryGroups(
     items: List<HomeAppItem>,
-    categoryState: HomeAppCategoryState,
+    categoryState: CategoryState,
     uncategorizedTitle: String,
     ignoreCollapsed: Boolean
 ): List<HomeCategoryGroup> {
-    val assigned = items.groupBy { item -> categoryState.assignments[item.id] }
-    val groups = categoryState.categories.mapNotNull { category ->
-        val categoryItems = assigned[category.id].orEmpty()
-        if (categoryItems.isEmpty() && ignoreCollapsed) return@mapNotNull null
+    return items.groupedByCategory(categoryState, expandAll = ignoreCollapsed) { it.id }.map { group ->
         HomeCategoryGroup(
-            id = category.id,
-            title = category.name,
-            items = categoryItems,
-            collapsed = !ignoreCollapsed && category.collapsed,
-            collapsible = true,
-            editable = true
+            id = group.category?.id,
+            title = group.category?.name ?: uncategorizedTitle,
+            items = group.items,
+            collapsed = group.collapsed,
+            collapsible = !ignoreCollapsed,
+            editable = group.category != null
         )
     }
-
-    val knownCategoryIds = categoryState.categories.mapTo(mutableSetOf()) { it.id }
-    val uncategorizedItems = items.filter { item ->
-        categoryState.assignments[item.id] !in knownCategoryIds
-    }
-    val uncategorizedGroup = uncategorizedItems.takeIf { it.isNotEmpty() }?.let {
-        HomeCategoryGroup(
-            id = null,
-            title = uncategorizedTitle,
-            items = it,
-            collapsed = !ignoreCollapsed && categoryState.uncategorizedCollapsed,
-            collapsible = true,
-            editable = false
-        )
-    }
-
-    return groups + listOfNotNull(uncategorizedGroup)
 }
 
 /**
@@ -141,7 +108,7 @@ internal fun buildHomeSourceGroups(
                 title = sourceGroup.name,
                 items = sourceItems,
                 collapsed = !ignoreCollapsed && sourceGroup.collapsed,
-                collapsible = sourceGroup.collapsible,
+                collapsible = !ignoreCollapsed && sourceGroup.collapsible,
                 editable = false
             )
         }
@@ -154,7 +121,7 @@ internal fun buildHomeSourceGroups(
             title = uncategorizedTitle,
             items = it,
             collapsed = !ignoreCollapsed && uncategorizedCollapsed,
-            collapsible = true,
+            collapsible = !ignoreCollapsed,
             editable = false
         )
     }
@@ -169,107 +136,7 @@ private fun List<HomeAppItem>.orderedByPackageOrder(packageOrder: List<String>):
     return sortedBy { orderIndex[it.id] ?: Int.MAX_VALUE }
 }
 
-/**
- * Frosted-glass row primitive shared by [HomeCategoryHeader] and the hidden-apps button.
- *
- * When both [onClick] and [onLongClick] are non-null a `combinedClickable` is wired; when
- * only [onLongClick] is present, [onClick] falls back to a no-op so long-press can still fire
- * on a non-tappable row.
- *
- * A non-null [color] replaces the frosted fill, for rows that belong to something already
- * carrying a color of its own. [below] goes under the title, in its column, as a list item's
- * supporting line does. A [shape] given outright, as a segment of a block takes from its place,
- * is taken over [cornerRadius] and eased into as it changes.
- */
-@Composable
-internal fun HomeGlassCategoryRow(
-    title: String,
-    modifier: Modifier = Modifier,
-    onClick: (() -> Unit)? = null,
-    onLongClick: (() -> Unit)? = null,
-    leading: (@Composable () -> Unit)? = null,
-    count: String? = null,
-    cornerRadius: Dp = Defaults.CornerLargeIncreased,
-    shape: CornerBasedShape? = null,
-    color: Color? = null,
-    borderColor: Color? = null,
-    below: (@Composable () -> Unit)? = null,
-    trailing: @Composable RowScope.() -> Unit = {}
-) {
-    val shape = shape?.let { animateCornersAsState(it) } ?: RoundedCornerShape(cornerRadius)
-    val containerColor = color ?: GlassButtonDefaults.containerColor()
-    val borderColor = borderColor ?: GlassButtonDefaults.borderColor()
-    val contentColor = MaterialTheme.colorScheme.onSurface
-    val mutedContentColor = MaterialTheme.colorScheme.onSurfaceVariant
-
-    val interactionModifier = when {
-        onLongClick != null -> Modifier.shapedCombinedClickable(
-            shape = shape,
-            onLongClick = onLongClick,
-            onClick = onClick ?: {}
-        )
-        onClick != null -> Modifier.shapedClickable(shape, onClick = onClick)
-        else -> Modifier
-    }
-
-    Surface(
-        modifier = modifier
-            .fillMaxWidth()
-            .then(interactionModifier),
-        color = containerColor,
-        contentColor = contentColor,
-        shape = shape,
-        border = CardBorder.of(borderColor)
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 48.dp)
-                // A supporting line makes it a two-line item, which keeps more room around it
-                .padding(
-                    // Inset as the cards it heads, so a block keeps one edge
-                    horizontal = Defaults.SpaceLarge,
-                    vertical = if (below != null) Defaults.SpaceMedium else Defaults.SpaceSmall
-                ),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
-        ) {
-            leading?.invoke()
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
-                ) {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Medium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false)
-                    )
-                    if (count != null) {
-                        Text(
-                            text = count,
-                            style = MaterialTheme.typography.labelMedium,
-                            color = mutedContentColor,
-                            maxLines = 1
-                        )
-                    }
-                }
-                below?.invoke()
-            }
-            trailing()
-        }
-    }
-}
-
-/**
- * Row that titles one collapsible section in the home list.
- */
+/** Row that titles one collapsible section in the home list. */
 @Composable
 internal fun HomeCategoryHeader(
     group: HomeCategoryGroup,
@@ -278,53 +145,25 @@ internal fun HomeCategoryHeader(
     onLongPress: (() -> Unit)? = null,
     dragHandle: (@Composable () -> Unit)? = null
 ) {
-    val countText = pluralStringResource(
-        R.plurals.home_category_app_count,
-        group.items.size,
-        group.items.size.toString()
-    )
-    val mutedContentColor = MaterialTheme.colorScheme.onSurfaceVariant
-    val isSourceGroup = group.sourceUid != null
-    val leadingIcon = if (group.collapsed) MaterialSymbols.Rounded.Folder else MaterialSymbols.Rounded.Folder_open
     // Surface pending updates on the header so collapsed groups still hint at work to do
     val hasPendingUpdate = group.items.any { it.status.offersRebuild }
-    val folderTint = if (hasPendingUpdate) MaterialTheme.colorScheme.primary else mutedContentColor
-    // A source's group takes on the color of its icon, as the source's own dialogs do
-    val sourceAccent = rememberSourceAccent(group.sourceIsDefault, group.sourceAvatarUrl, group.sourceFallbackAvatarUrl)
+    val isSourceGroup = group.sourceUid != null
 
-    HomeGlassCategoryRow(
+    CategoryHeader(
         title = group.title,
-        count = countText,
-        onClick = if (group.collapsible) onToggle else null,
-        onLongClick = onLongPress,
-        leading = {
-            if (isSourceGroup) {
-                SourceCategoryIcon(group = group, modifier = Modifier.size(24.dp))
-            } else {
-                Icon(
-                    imageVector = leadingIcon,
-                    contentDescription = null,
-                    modifier = Modifier.size(24.dp),
-                    tint = folderTint
-                )
-            }
-        },
-        trailing = {
-            dragHandle?.invoke()
-            if (group.collapsible) {
-                Icon(
-                    imageVector = if (group.collapsed) MaterialSymbols.Rounded.Expand_more else MaterialSymbols.Rounded.Expand_less,
-                    contentDescription = if (group.collapsed)
-                        stringResource(R.string.expand)
-                    else
-                        stringResource(R.string.collapse),
-                    modifier = Modifier.size(24.dp),
-                    tint = mutedContentColor
-                )
-            }
-        },
-        color = appAccentCardFill(sourceAccent),
-        borderColor = sourceAccent?.let { appAccentBorder(it) },
+        count = pluralStringResource(R.plurals.home_category_app_count, group.items.size, group.items.size.toString()),
+        collapsed = group.collapsed,
+        onToggle = onToggle.takeIf { group.collapsible },
+        onLongPress = onLongPress,
+        folderTint = if (hasPendingUpdate) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+        leading = if (isSourceGroup) {
+            { SourceCategoryIcon(group = group, modifier = Modifier.size(24.dp)) }
+        } else null,
+        // A source's group takes on the color of its icon, as the source's own dialogs do
+        accent = if (isSourceGroup) {
+            rememberSourceAccent(group.sourceIsDefault, group.sourceAvatarUrl, group.sourceFallbackAvatarUrl)
+        } else null,
+        dragHandle = dragHandle,
         modifier = modifier
     )
 }

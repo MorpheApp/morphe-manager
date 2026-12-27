@@ -103,7 +103,6 @@
     <string name="home_category_name">نام دسته</string>
     <string name="home_category_name_description">صفحه اصلی، برنامه‌های خود را تحت این نام گروه‌بندی می‌کند</string>
     <string name="home_category_move_to">انتقال به دسته</string>
-    <string name="home_category_move_selected_title">انتقال برنامه‌های انتخاب‌شده</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">حذف %s؟</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">روی یک منبع لمس طولانی کنید تا ترتیبش را تغییر دهید</string>
     <string name="sources_sort_last_updated">آخرین به‌روزرسانی</string>
     <string name="sources_sort_enabled_first">ابتدا فعال‌شده‌ها</string>
+    <string name="sources_group_categories_hint">برای انتقال یک منبع به دسته‌بندی، آن را لمس طولانی کنید</string>
+    <string name="sources_category_name_description">صفحه منابع، منابع خود را زیر این نام گروه‌بندی می‌کند</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">منابع آن به &lt;b&gt;%s&lt;/b&gt; بازمی‌گردند</string>
     <string name="sources_patches_source_disabled_hint">این منبع غیرفعال است. پچ‌های آن فقط برای مرجع فهرست شده‌اند و اعمال نمی‌شوند</string>
     <string name="sources_management_open_in_browser">باز کردن در مرورگر</string>
     <string name="sources_management_report_issue">گزارش مشکل</string>
@@ -384,6 +387,8 @@
     <string name="expert_mode_selected_only_on">فقط پچ‌های انتخاب‌شده نمایش داده می‌شوند</string>
     <string name="expert_mode_selected_only_off">همهٔ پچ‌ها نمایش داده می‌شوند</string>
     <string name="expert_mode_universal_patches">پچ‌های جهانی</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">نسخه‌های سازگار</string>
     <string name="expert_mode_new_patches">جدید</string>
     <string name="expert_mode_options_customized">سفارشی‌شده</string>
     <string name="expert_mode_patch_required_by_installer">برای هدف نصب انتخاب‌شده لازم است</string>
@@ -850,6 +855,7 @@
     <!-- Settings -->
     <string name="appearance">ظاهر</string>
     <string name="system">سیستم</string>
+    <string name="automatic">خودکار</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">انیمیشن پس‌زمینه</string>
     <string name="settings_appearance_background_description">انیمیشنی که پشت صفحه‌های برنامه پخش می‌شود</string>
@@ -898,6 +904,9 @@
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">زبان برنامه</string>
     <string name="settings_appearance_app_language_current">زبان فعلی</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">ترجمه محتوا به</string>
+    <string name="settings_appearance_translation_language_automatic_description">زبان برنامه، یا زبان دستگاه در حالی که برنامه روی انگلیسی است</string>
     <string name="settings_appearance_translate">کمک به ترجمه Morphe</string>
     <string name="settings_appearance_translations_info_title">ترجمهٔ بعضی زبان‌ها ممکن است ناقص یا موجود نباشد</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1183,7 +1192,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">حذف خودکار فعال شود؟</string>
     <string name="settings_auto_uninstall_warning_message">اگر Android هنگام نصب خودکار با Shizuku تداخل امضا گزارش کند، Morphe پیش از نصب APK پچ‌شده برنامهٔ موجود را حذف می‌کند</string>
     <string name="settings_auto_uninstall_warning_risk">این کار ممکن است داده‌های برنامه را پاک کند. اگر APK پچ‌شده پس از حذف نصب نشود، ممکن است برنامهٔ قبلی دیگر وجود نداشته باشد</string>
-    <string name="installer_shizuku_status_action">بررسی وضعیت Shizuku</string>
+    <string name="installer_shizuku_status_action">وضعیت</string>
     <string name="installer_shizuku_status_title">وضعیت Shizuku</string>
     <string name="installer_shizuku_status_ready">آماده</string>
     <string name="installer_shizuku_status_issue">نیازمند توجه</string>

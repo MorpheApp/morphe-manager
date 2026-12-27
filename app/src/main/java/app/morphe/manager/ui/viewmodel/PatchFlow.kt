@@ -26,22 +26,26 @@ import app.morphe.manager.domain.bundles.*
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.manager.*
 import app.morphe.manager.domain.repository.*
+import app.morphe.manager.domain.selection.PatchSelectionUtils.restrictTo
+import app.morphe.manager.domain.selection.PatchSelectionUtils.sanitizeForPatcher
 import app.morphe.manager.domain.selection.PickedConfiguration
 import app.morphe.manager.domain.selection.RunPlan
 import app.morphe.manager.domain.selection.RunPlanner
 import app.morphe.manager.domain.selection.RunRequest
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
+import app.morphe.manager.domain.selection.appliedPatches
+import app.morphe.manager.domain.selection.configurationKey
+import app.morphe.manager.domain.selection.patchDeclaresPackageName
+import app.morphe.manager.domain.selection.pendingConfigurationKey
+import app.morphe.manager.domain.selection.selectsRename
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.patcher.patch.*
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.otherBuildPatchesByUid
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchNamesByUid
 import app.morphe.manager.patcher.runtime.PatcherProcesses
 import app.morphe.manager.ui.model.*
 import app.morphe.manager.ui.model.navigation.Patcher
-import app.morphe.manager.ui.screen.home.buildText
-import app.morphe.manager.ui.screen.shared.UserMessages
 import app.morphe.manager.util.*
-import app.morphe.manager.util.PatchSelectionUtils.restrictTo
-import app.morphe.manager.util.PatchSelectionUtils.sanitizeForPatcher
 import app.morphe.patcher.apk.SplitArchive
 import app.morphe.patcher.patch.AppTarget
 import kotlinx.coroutines.*
@@ -248,6 +252,8 @@ class PatchFlow(
         repatchedPackageName: String? = null,
         patchedFrom: Set<Int> = emptySet()
     ) {
+        // A run still on its way to a dialog gives way, or it would go on in the session of this one
+        stepJob?.cancel()
         session = sessionFor(packageName, repatchedPackageName, patchedFrom)
         // Started while the user picks the APK and patches, so patching does not wait for it
         patcherProcesses.startAhead()
@@ -352,7 +358,7 @@ class PatchFlow(
         // stop being offered for this app, so the dialog has nothing left to ask next time.
         // Written before moving on, so the APK dialog already counts them as hidden
         if (rememberChoice) {
-            val offeredUids = dialog.candidates.mapTo(mutableSetOf()) { (bundle, _) -> bundle.uid }
+            val offeredUids = dialog.candidates.mapTo(mutableSetOf()) { [bundle, _] -> bundle.uid }
             withContext(Dispatchers.IO) {
                 sourceMuteRepository.keepOnly(packageName, bundleUid, offeredUids)
             }
@@ -404,9 +410,7 @@ class PatchFlow(
 
         val current = session ?: return
         val shouldAutoUseSaved = !expertMode &&
-                current.savedApk != null &&
-                current.recommendedVersion != null &&
-                current.savedApk.version == current.recommendedVersion.version
+                current.savedApk?.isCopyOf(current.selectedVersion) == true
 
         if (shouldAutoUseSaved) {
             // Skip dialog and use saved APK directly
@@ -1111,8 +1115,9 @@ class PatchFlow(
         // the run will save it to anyway. A copy yet to be built has none, and writing it to the
         // app instead would hand the app the copy's patches. Only the bundles offered by the
         // dialog are covered by this selection, so bundles that were disabled or held back at
-        // patch time keep whatever the user saved for them earlier
-        pendingConfigurationKey(
+        // patch time keep whatever the user saved for them earlier. Simple mode opens the dialog
+        // without what is saved, and would replace it with the few patches picked there
+        if (isExpertMode()) pendingConfigurationKey(
             originalPackageName = selectedApp.packageName,
             repatchedPackageName = session?.repatchPackageName,
             selectsRename = finalPatches.selectsRename(bundles::patchDeclaresPackageName)
@@ -1323,7 +1328,7 @@ class PatchFlow(
 
     /** Starts the flow for [appName], an app no source names, at picking its APK. */
     fun startOtherAppsFlow(appName: String) {
-        endRun()
+        dismiss()
         session = PatchFlowSession(packageName = null, appName = appName)
         patcherProcesses.startAhead()
         dialogs.open(HomeDialog.FilePickerPrompt)

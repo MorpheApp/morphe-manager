@@ -68,6 +68,7 @@
     <string name="home_update_success">የምንጮች ማዘመን ተጠናቋል</string>
     <string name="home_update_success_subtitle">ምንጮችዎ ወቅታዊ ናቸው</string>
     <string name="home_sources_are_loading">ምንጮች እየተጫኑ ነው፣ እባክዎን ይጠብቁ…</string>
+    <string name="home_sources_no_patches">ከነቃቁ ምንጮች መካከል አንዳቸውም ፓቼዎች የላቸውም</string>
     <string name="home_search_apps">መተግበሪያዎችን ፈልግ</string>
     <string name="list_options_title">ደራጅ እና አጥልት</string>
     <string name="list_options_state_description">በ %1$s ተደራጅቷል፣ በ %2$s ተጥልቷል</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">የምድብ ስም</string>
     <string name="home_category_name_description">የመጀመሪያው ስክሪን መተግበሪያዎቹን በዚህ ስም ስር ያከማቻቸዋል</string>
     <string name="home_category_move_to">ወደ ምድብ አዛውር</string>
-    <string name="home_category_move_selected_title">የተመረጡትን መተግበሪያዎች አዛውር</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">%sን ይሰርዙ?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">የምንጩን ቅደም ተከተል ለመቀየር ምንጩን ተጭነው ይያዙ</string>
     <string name="sources_sort_last_updated">ለመጨረሻ ጊዜ የተዘመነው</string>
     <string name="sources_sort_enabled_first">የነቁዎች መጀመሪያ</string>
+    <string name="sources_group_categories_hint">ምንጭን ወደ ምድብ ለማንቀሳቀስ ለረጅም ጊዜ ተጭነው ይያዙት</string>
+    <string name="sources_category_name_description">የምንጮች ገጽ ምንጮቹን በዚህ ስም ስር ያደራጃል</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">ምንጮቹ ወደ &lt;b&gt;%s&lt;/b&gt; ይመለሳሉ</string>
     <string name="sources_patches_source_disabled_hint">ይህ ምንጭ ተሰናክሏል። ፓቾቹ ለማጣቀሻ ተዘርዝረዋል ነገር ግን አልተተገበሩም</string>
     <string name="sources_management_open_in_browser">በብራውዘር ይክፈቱ</string>
     <string name="sources_management_report_issue">ችግርን ሪፖርት ያድርጉ</string>
@@ -383,6 +387,8 @@
     <string name="expert_mode_selected_only_on">የተመረጡ ፓቾች ብቻ እየታዩ ነው</string>
     <string name="expert_mode_selected_only_off">ሁሉም ፓቾች እየታዩ ነው</string>
     <string name="expert_mode_universal_patches">ዩኒቨርሳል ፓቾች</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">ተኳሃኝ ስሪቶች</string>
     <string name="expert_mode_new_patches">አዲስ</string>
     <string name="expert_mode_options_customized">የተበጀ</string>
     <string name="expert_mode_patch_required_by_installer">ለተመረጠው የጫኚ ኢላማ አስፈላጊ ነው</string>
@@ -849,6 +855,7 @@
     <!-- Settings -->
     <string name="appearance">ገጽታ</string>
     <string name="system">ስርዓት</string>
+    <string name="automatic">ራስ-ሰር</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">የጀርባ አኒሜሽን</string>
     <string name="settings_appearance_background_description">በመተግበሪያው ስክሪኖች ጀርባ የሚጫወተው አኒሜሽን</string>
@@ -897,6 +904,9 @@
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">የመተግበሪያ ቋንቋ</string>
     <string name="settings_appearance_app_language_current">የአሁኑ ቋንቋ</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">ይዘቱን ወደዚህ ተርጉም</string>
+    <string name="settings_appearance_translation_language_automatic_description">የመተግበሪያው ቋንቋ፣ ወይም መተግበሪያው በእንግሊዝኛ በሆነበት ወቅት የመሳሪያው ቋንቋ</string>
     <string name="settings_appearance_translate">Morpheን ለመተርጎም ይርዱ</string>
     <string name="settings_appearance_translations_info_title">የአንዳንድ ቋንቋዎች ትርጉሞች ሊጠፉ ወይም ያልተሟሉ ሊሆኑ ይችላሉ</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1192,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">በራስ-ሰር ማራገፍን ያብሩ?</string>
     <string name="settings_auto_uninstall_warning_message">Android በ Shizuku አውቶ-ጭነት ወቅት የፊርማ ግጭት ካሳወቀ፣ Morphe የተስተካከለውን APK ከመጫኑ በፊት ያለውን መተግበሪያ ያራግፈዋል</string>
     <string name="settings_auto_uninstall_warning_risk">ይህ የመተግበሪያ ዳታን ሊያጠፋ ይችላል። ከተራገፈ በኋላ የተስተካከለው APK ለመጫን ካልተቻለ፣ የቀድሞው መተግበሪያ ቀድሞውኑ ጠፍቶ ሊሆን ይችላል</string>
-    <string name="installer_shizuku_status_action">የ Shizuku ሁኔታን ያረጋግጡ</string>
+    <string name="installer_shizuku_status_action">ሁኔታ</string>
     <string name="installer_shizuku_status_title">የ Shizuku ሁኔታ</string>
     <string name="installer_shizuku_status_ready">ዝግጁ ነው</string>
     <string name="installer_shizuku_status_issue">ትኩረት ይፈልጋል</string>

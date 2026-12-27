@@ -103,7 +103,6 @@
     <string name="home_category_name">카테고리 이름</string>
     <string name="home_category_name_description">홈 화면에서 이 이름으로 앱을 그룹화합니다</string>
     <string name="home_category_move_to">카테고리로 이동</string>
-    <string name="home_category_move_selected_title">선택된 앱 이동</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">\'%s\'를 삭제하시겠습니까?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -178,6 +177,10 @@
     <string name="sources_sort_manual_hint">소스를 길게 탭하여 순서를 변경하세요</string>
     <string name="sources_sort_last_updated">최근 업데이트 우선</string>
     <string name="sources_sort_enabled_first">활성화된 소스 우선</string>
+    <string name="sources_group_categories_hint">소스를 길게 탭하여 카테고리로 이동하세요</string>
+    <string name="sources_category_name_description">소스 페이지는 이 이름으로 소스를 그룹화합니다</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">소스가 &lt;b&gt;%s&lt;/b&gt;로 돌아갑니다</string>
     <string name="sources_patches_source_disabled_hint">이 소스는 비활성화되었습니다. 패치는 참조용으로 나열되며 적용되지 않습니다</string>
     <string name="sources_management_open_in_browser">브라우저에서 열기</string>
     <string name="sources_management_report_issue">문제 보고</string>
@@ -384,6 +387,8 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="expert_mode_selected_only_on">선택된 패치만 표시</string>
     <string name="expert_mode_selected_only_off">모든 패치 표시</string>
     <string name="expert_mode_universal_patches">유니버설 패치</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">호환 가능한 버전</string>
     <string name="expert_mode_new_patches">신규</string>
     <string name="expert_mode_options_customized">사용자 정의</string>
     <string name="expert_mode_patch_required_by_installer">선택한 설치 대상에 필요합니다</string>
@@ -850,6 +855,7 @@ APK를 가져올 위치를 선택하세요"</string>
     <!-- Settings -->
     <string name="appearance">디자인</string>
     <string name="system">시스템</string>
+    <string name="automatic">자동</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">배경 애니메이션</string>
     <string name="settings_appearance_background_description">앱 화면 뒤에서 재생되는 애니메이션</string>
@@ -898,6 +904,9 @@ APK를 가져올 위치를 선택하세요"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">앱 언어</string>
     <string name="settings_appearance_app_language_current">현재 언어</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">콘텐츠 번역 언어 선택</string>
+    <string name="settings_appearance_translation_language_automatic_description">앱 언어, 또는 앱이 영어로 설정된 경우 기기 언어</string>
     <string name="settings_appearance_translate">Morphe 번역 도움주기</string>
     <string name="settings_appearance_translations_info_title">일부 언어의 번역이 누락되거나 불완전할 수 있습니다</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1183,7 +1192,7 @@ morphe_header_custom_dark.png
     <string name="settings_auto_uninstall_warning_title">자동 제거 활성화</string>
     <string name="settings_auto_uninstall_warning_message">Shizuku를 사용하여 자동 설치하는 중에 Android에서 서명 충돌이 발생했다고 보고되면, Morphe는 패치된 APK를 설치하기 전에 기존 앱을 제거합니다</string>
     <string name="settings_auto_uninstall_warning_risk">이 과정에서 앱 데이터가 삭제될 수 있습니다. 기존 앱을 삭제한 후에 패치된 APK 설치에 실패하면 이전 앱을 복구하지 못할 수 있습니다</string>
-    <string name="installer_shizuku_status_action">Shizuku 상태 확인</string>
+    <string name="installer_shizuku_status_action">상태</string>
     <string name="installer_shizuku_status_title">Shizuku 상태</string>
     <string name="installer_shizuku_status_ready">준비 완료</string>
     <string name="installer_shizuku_status_issue">주의 필요</string>

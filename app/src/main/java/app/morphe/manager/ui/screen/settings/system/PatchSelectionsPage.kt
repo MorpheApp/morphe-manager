@@ -25,7 +25,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
+import app.morphe.manager.domain.apk.AppDataSource
 import app.morphe.manager.domain.repository.SelectionSetSummary
+import app.morphe.manager.ui.model.CopyTarget
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.ImportExportViewModel
 import app.morphe.manager.ui.viewmodel.SelectionApp
@@ -488,7 +490,7 @@ private fun SelectionList(
             }
 
             if (expanded) {
-                bundleMap.entries.forEachIndexed { index, (bundleUid, patchCount) ->
+                bundleMap.entries.forEachIndexed { index, [bundleUid, patchCount] ->
                     item(key = "$packageName:$bundleUid") {
                         BundleSelectionItem(
                             packageName = packageName,
@@ -906,7 +908,7 @@ private fun DialogHostScope.PatchDetailsDialog(
                 icon = MaterialSymbols.Rounded.Content_copy,
                 enabled = sections.isNotEmpty(),
                 onClick = {
-                    val lists = sections.map { (title, part) ->
+                    val lists = sections.map { [title, part] ->
                         (if (target is PatchDetailsTarget.Set) title else subtitle) to part.entries
                     }
                     copyToClipboard(patchListText(title = target.appDisplayName, lists = lists))
@@ -930,7 +932,7 @@ private fun DialogHostScope.PatchDetailsDialog(
                 isCentered = true
             )
         } else {
-            sections.forEach { (title, part) ->
+            sections.forEach { [title, part] ->
                 LabeledSection(
                     title = title,
                     count = part.patchCount,
@@ -977,10 +979,3 @@ private sealed interface PatchDetailsTarget {
         override val packageName get() = set.packageName
     }
 }
-
-/** Destination (package + bundle) for a copy-from-another-bundle operation. */
-data class CopyTarget(
-    val packageName: String,
-    val bundleUid: Int,
-    val appDisplayName: String
-)

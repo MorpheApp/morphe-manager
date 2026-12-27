@@ -45,9 +45,9 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.morphe.manager.R
+import app.morphe.manager.patcher.progress.IoSample
+import app.morphe.manager.patcher.progress.PatchProgressSource
 import app.morphe.manager.patcher.runtime.heapLimitMebibytes
-import app.morphe.manager.ui.model.IoSample
-import app.morphe.manager.ui.model.PatchProgressSource
 import app.morphe.manager.ui.screen.shared.Animations
 import app.morphe.manager.ui.screen.shared.CardBorder
 import app.morphe.manager.ui.screen.shared.Defaults
@@ -138,16 +138,17 @@ fun PatchingUsageGraphs(
 ) {
     // Every queued app starts with an empty history, so the previous one stays drawn until the
     // new one has its own and the panels never collapse in between
-    var drawnSource by remember { mutableStateOf(patchProgress) }
-    val source = if (patchProgress.heapSamples.size > 1) patchProgress else drawnSource
-    SideEffect { drawnSource = source }
+    val current by patchProgress.usage.collectAsRunState()
+    var drawn by remember { mutableStateOf(current) }
+    val usage = if (current.heapSamples.size > 1) current else drawn
+    SideEffect { drawn = usage }
 
-    val heapSamples = source.heapSamples
-    val coreLoads = source.cpuCoreLoads
-    val ioSamples = source.ioSamples
+    val heapSamples = usage.heapSamples
+    val coreLoads = usage.cpuCoreLoads
+    val ioSamples = usage.ioSamples
 
     // The runtime reports its limit over the log, which the app's own heap stands in for until then
-    val heapLimitMb = source.heapLimitMb.takeIf { it > 0 }
+    val heapLimitMb = usage.heapLimitMb.takeIf { it > 0 }
         ?: heapLimitMebibytes()
 
     val metrics = usageMetrics(compact)
@@ -226,8 +227,6 @@ private fun HeapUsagePanel(
     val accentColor = MaterialTheme.colorScheme.primary
     val warnColor = MaterialTheme.colorScheme.error
 
-    // Recomputed on every sample: once the history is full its size stops changing while its
-    // contents keep moving, which nothing can be keyed on
     val fractions = samples.map {
         if (limitMb > 0) (it / limitMb.toFloat()).coerceIn(0f, 1f) else 0f
     }

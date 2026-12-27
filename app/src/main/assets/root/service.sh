@@ -100,12 +100,15 @@ unmount_from_zygote_namespaces() {
 # A previous patched APK counts too, it shows up marked deleted once a new one replaced it.
 # Hundreds of processes share a few namespaces, and forking for each of them takes seconds.
 # The candidates are found in single passes instead, and one per namespace is entered.
+# In a container with its own /proc, Android tools fail to find themselves there and crash in a
+# loop, so it is skipped.
 replace_other_mounts() {
   mount_source="${base_path#/data}"
   for pid in $(grep -F " $stock_path " /proc/[0-9]*/mountinfo 2>/dev/null |
     grep -vF " $mount_source $stock_path " |
     sed 's|/mountinfo:.*|/ns/mnt|' | sort -u | xargs -r stat -Lc '%i %n' 2>/dev/null |
     sort -u -k1,1 | cut -d/ -f3); do
+    [ -e "/proc/$pid/root/proc/self/exe" ] || continue
     mountinfo="/proc/$pid/mountinfo"
     sources="$(grep -F " $stock_path " "$mountinfo" | cut -d' ' -f4 | grep -vxF "$mount_source")" ||
       continue

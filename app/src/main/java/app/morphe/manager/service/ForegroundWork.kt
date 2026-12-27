@@ -6,6 +6,9 @@
 package app.morphe.manager.service
 
 import app.morphe.manager.notification.OngoingContent
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * Work that must not die with the app once it leaves the screen, and the one ongoing notification
@@ -25,10 +28,16 @@ class ForegroundWork internal constructor(private val host: ForegroundHost) {
     // Oldest first, so the last one is what the notification shows
     private val holds = mutableListOf<Hold>()
 
+    private val _underWay = MutableStateFlow(false)
+
+    /** Whether any work is under way, for what has to last as long as the foreground does. */
+    val underWay: StateFlow<Boolean> = _underWay.asStateFlow()
+
     /** Holds the foreground for work shown as [content], until the [Hold] is closed. */
     fun hold(content: OngoingContent): Hold = synchronized(this) {
         Hold(content).also {
             holds += it
+            _underWay.value = true
             host.show(content)
         }
     }
@@ -48,6 +57,7 @@ class ForegroundWork internal constructor(private val host: ForegroundHost) {
             synchronized(this@ForegroundWork) {
                 val newest = holds.lastOrNull() === this
                 if (!holds.remove(this)) return
+                _underWay.value = holds.isNotEmpty()
                 when {
                     holds.isEmpty() -> host.release()
                     newest -> host.show(holds.last().content)

@@ -328,7 +328,7 @@ fun rememberParallaxState(
             val listener = object : SensorEventListener {
                 override fun onSensorChanged(event: SensorEvent) {
                     val rotation = display.rotation
-                    val (screenX, screenY) = event.toScreenAxes(rotation)
+                    val [screenX, screenY] = event.toScreenAxes(rotation)
 
                     // The activity handles rotation itself, so the listener survives it. A pose
                     // calibrated for the old orientation would read as a steep tilt in the new one

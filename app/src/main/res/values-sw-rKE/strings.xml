@@ -68,6 +68,7 @@
     <string name="home_update_success">Sasisho la vyanzo limekamilika</string>
     <string name="home_update_success_subtitle">Vyanzo vyako viko vya kisasa</string>
     <string name="home_sources_are_loading">Vyanzo vinapakia, tafadhali subiri…</string>
+    <string name="home_sources_no_patches">Hakuna chanzo kilichowezeshwa kilicho na viraka</string>
     <string name="home_search_apps">Tafuta programu</string>
     <string name="list_options_title">Panga na chujia</string>
     <string name="list_options_state_description">Imepangwa kwa %1$s, imechujwa kwa %2$s</string>
@@ -102,7 +103,6 @@
     <string name="home_category_name">Jina la kategoria</string>
     <string name="home_category_name_description">Kioo cha nyumbani huweka programu zake chini ya jina hili</string>
     <string name="home_category_move_to">Hamisha kwenda kwenye kategoria</string>
-    <string name="home_category_move_selected_title">Hamisha programu zilizochaguliwa</string>
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">Futa %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
@@ -177,6 +177,10 @@
     <string name="sources_sort_manual_hint">Bonyeza kwa muda mrefu chanzo ili kupanga upya</string>
     <string name="sources_sort_last_updated">Imesasishwa mara ya mwisho</string>
     <string name="sources_sort_enabled_first">Zilizowezeshwa kwanza</string>
+    <string name="sources_group_categories_hint">Bonyeza kwa muda mrefu chanzo ili kukihamishia kwenye kategoria</string>
+    <string name="sources_category_name_description">Ukurasa wa vyanzo huweka vyanzo vyake chini ya jina hili</string>
+    <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">Vyanzo vyake vinarudi kwenye &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="sources_patches_source_disabled_hint">Chanzo hiki kimezimwa. Viraka vyake vimeorodheshwa kwa rejea na havijatumika</string>
     <string name="sources_management_open_in_browser">Fungua kwenye kivinjari</string>
     <string name="sources_management_report_issue">Ripoti tatizo</string>
@@ -383,6 +387,8 @@ Chagua mahali pa kuchukulia APK yake"</string>
     <string name="expert_mode_selected_only_on">Inaonyesha patch zilizochaguliwa tu</string>
     <string name="expert_mode_selected_only_off">Inaonyesha patch zote</string>
     <string name="expert_mode_universal_patches">Patch za ulimwengu</string>
+    <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">Matoleo yanayooana</string>
     <string name="expert_mode_new_patches">Mpya</string>
     <string name="expert_mode_options_customized">Iliyoboreshwa</string>
     <string name="expert_mode_patch_required_by_installer">Inahitajika kwa lengo la usakinishaji lililochaguliwa</string>
@@ -849,6 +855,7 @@ Kuondoa programu kutaondoa data zote za programu kabisa"</string>
     <!-- Settings -->
     <string name="appearance">Mwonekano</string>
     <string name="system">Mfumo</string>
+    <string name="automatic">Kiotomatiki</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Uhuishaji wa mandhari</string>
     <string name="settings_appearance_background_description">Animation inayocheza nyuma ya skrini za programu</string>
@@ -897,6 +904,9 @@ Kuondoa programu kutaondoa data zote za programu kabisa"</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Lugha ya programu</string>
     <string name="settings_appearance_app_language_current">Lugha ya sasa</string>
+    <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
+    <string name="settings_appearance_translation_language">Tafsiri maudhui kwenda</string>
+    <string name="settings_appearance_translation_language_automatic_description">Lugha ya programu, au lugha ya kifaa wakati programu ikiwa katika Kiingereza</string>
     <string name="settings_appearance_translate">Saidia kutafsiri Morphe</string>
     <string name="settings_appearance_translations_info_title">Tafsiri za baadhi ya lugha zinaweza kukosekana au kutokamilika</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
@@ -1182,7 +1192,7 @@ Vipimo vya picha lazima viwe kama ifuatavyo:
     <string name="settings_auto_uninstall_warning_title">Washa uondoaji wa kiotomatiki?</string>
     <string name="settings_auto_uninstall_warning_message">Ikiwa Android itaripoti mgongano wa saini wakati wa usakinishaji wa kiotomatiki wa Shizuku, Morphe itaondoa programu iliyopo kabla ya kusakinisha APK iliyorekebishwa</string>
     <string name="settings_auto_uninstall_warning_risk">Hii inaweza kufuta data ya programu. Ikiwa APK iliyorekebishwa itashindwa kusakinishwa baada ya kuondoa, programu ya awali inaweza kuwa imeshaondolewa</string>
-    <string name="installer_shizuku_status_action">Angalia hali ya Shizuku</string>
+    <string name="installer_shizuku_status_action">Hali</string>
     <string name="installer_shizuku_status_title">Hali ya Shizuku</string>
     <string name="installer_shizuku_status_ready">Tayari</string>
     <string name="installer_shizuku_status_issue">Inahitaji uangalizi</string>

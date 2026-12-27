@@ -45,7 +45,7 @@ class PatchOptionsRepository(db: AppDatabase) {
         packageName: String,
         bundlePatches: Map<Int, Map<String, PatchInfo>>
     ): Map<Int, Map<String, Map<String, Any?>>> =
-        dao.getOptions(packageName).mapValues { (sourceUid, bundlePatchOptionsList) ->
+        dao.getOptions(packageName).mapValues { [sourceUid, bundlePatchOptionsList] ->
             bundlePatchOptionsList.readAgainst(
                 bundlePatches[sourceUid].orEmpty(),
                 Option::patchName,
@@ -56,7 +56,7 @@ class PatchOptionsRepository(db: AppDatabase) {
 
     /** Per bundle, the patches with options stored for [packageName], whether loaded or not. */
     suspend fun getStoredPatchNames(packageName: String): Map<Int, Set<String>> =
-        dao.getOptions(packageName).mapValues { (_, options) -> options.mapTo(mutableSetOf(), Option::patchName) }
+        dao.getOptions(packageName).mapValues { [_, options] -> options.mapTo(mutableSetOf(), Option::patchName) }
 
     /**
      * Save options for multiple bundles for a package, replacing what each of them had.
@@ -66,7 +66,7 @@ class PatchOptionsRepository(db: AppDatabase) {
      */
     suspend fun saveOptions(packageName: String, options: Options, keeping: Map<Int, Set<String>> = emptyMap()) {
         val stored = if (keeping.isEmpty()) emptyMap() else dao.getOptions(packageName)
-        dao.replaceOptions(packageName, options.entries.associate { (sourceUid, bundlePatchOptions) ->
+        dao.replaceOptions(packageName, options.entries.associate { [sourceUid, bundlePatchOptions] ->
             val kept = keeping[sourceUid].orEmpty() - bundlePatchOptions.keys
 
             sourceUid to bundlePatchOptions.serializedOptions { patchName, key, serialized ->
@@ -155,7 +155,7 @@ class PatchOptionsRepository(db: AppDatabase) {
 
 /** Raw option values, as [PatchOptionsRepository.exportOptionsForBundle] gives them, read for display. */
 internal fun Map<String, Map<String, String>>.displayedOptionValues(): Map<String, Map<String, Any?>> =
-    mapValues { (_, patchOptions) -> patchOptions.mapValues { (_, json) -> displayedOptionValue(json) } }
+    mapValues { [_, patchOptions] -> patchOptions.mapValues { [_, json] -> displayedOptionValue(json) } }
 
 // Read without the option's declaration, which a value outlives, so by what the JSON itself says
 private fun displayedOptionValue(jsonString: String): Any? = try {
@@ -180,8 +180,8 @@ private fun JsonPrimitive.displayedValue(): Any = when {
  */
 internal inline fun <T> Map<String, Map<String, Any?>>.serializedOptions(
     row: (patchName: String, key: String, value: Option.SerializedValue) -> T
-): List<T> = flatMap { (patchName, patchOptions) ->
-    patchOptions.mapNotNull { (key, value) ->
+): List<T> = flatMap { [patchName, patchOptions] ->
+    patchOptions.mapNotNull { [key, value] ->
         val serialized = try {
             Option.SerializedValue.fromValue(value)
         } catch (e: Option.SerializationException) {

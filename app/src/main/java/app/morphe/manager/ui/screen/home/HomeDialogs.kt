@@ -47,6 +47,8 @@ import app.morphe.manager.ui.screen.settings.SettingsSubpage
 import app.morphe.manager.ui.screen.settings.system.PrePatchInstallerDialog
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.screen.sources.*
+import app.morphe.manager.ui.theme.AppCardColorDefaults
+import app.morphe.manager.ui.theme.downloadColor
 import app.morphe.manager.ui.viewmodel.*
 import app.morphe.manager.util.*
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -139,9 +141,7 @@ fun HomeDialogs(
         }
         AppPatchesDialog(
             item = item,
-            patchesByBundle = preview?.patchesByBundle.orEmpty(),
-            bundleNames = preview?.bundleNames.orEmpty(),
-            isLoading = preview == null,
+            sources = preview?.sources,
             onDismiss = { patchesItem.value = null },
             onOpenApp = preview?.launchPackage?.let { { homeViewModel.openApp(it) } }
         )
@@ -478,7 +478,7 @@ fun DialogHostScope.OutdatedPatchesDialog(
             verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
         ) {
             InfoPanel {
-                updates.forEach { (uid, latest) ->
+                updates.forEach { [uid, latest] ->
                     // Drawn the way the source list draws it, so a source is recognized at a glance
                     val source = sourcesByUid[uid] ?: return@forEach
                     IconTextRow(
@@ -903,7 +903,7 @@ fun DialogHostScope.SimpleBundleSelectDialog(
     // Keyed by app: a dialog reopened for another one starts over rather than offer a source it lacks
     val selected = remember(packageName) {
         mutableStateOf(
-            initiallySelected?.takeIf { uid -> choices.any { (bundle, _) -> bundle.uid == uid } }
+            initiallySelected?.takeIf { uid -> choices.any { [bundle, _] -> bundle.uid == uid } }
                 ?: choices.firstOrNull()?.first?.uid
         )
     }
@@ -931,7 +931,7 @@ fun DialogHostScope.SimpleBundleSelectDialog(
             val localLabel = stringResource(R.string.sources_dialog_local)
             val patchLabel = stringResource(R.string.patches)
             val recommendedVersionLabel = stringResource(R.string.home_recommended_version)
-            choices.forEach { (bundle, patches) ->
+            choices.forEach { [bundle, patches] ->
                 val isSelected = selected.value == bundle.uid
                 // Drawn and colored the way the source list draws it, so the source is recognized
                 // at a glance

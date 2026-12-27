@@ -39,8 +39,6 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import app.morphe.manager.R
-import app.morphe.manager.util.endEdgeX
-import app.morphe.manager.util.isRtl
 import kotlin.math.roundToInt
 
 /**
@@ -134,7 +132,7 @@ fun HeaderBar(
             }
         ),
         modifier = modifier
-    ) { (navigationM, titleM, actionsM, fieldM, toggleM), constraints ->
+    ) { [navigationM, titleM, actionsM, fieldM, toggleM], constraints ->
         val width = constraints.maxWidth
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
         val groupGap = GroupGap.roundToPx()

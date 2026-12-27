@@ -17,32 +17,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import app.morphe.manager.R
+import app.morphe.manager.domain.manager.AppCardColorMode
 import app.morphe.manager.domain.manager.AppIcon
 import app.morphe.manager.domain.manager.AppIconManager
+import app.morphe.manager.domain.manager.BackgroundType
 import app.morphe.manager.domain.manager.PreferencesManager
-import app.morphe.manager.ui.screen.shared.BackgroundType
-import app.morphe.manager.ui.theme.Theme
-import app.morphe.manager.ui.theme.ThemeStyle
-import app.morphe.manager.ui.theme.coerceToUiScale
-import app.morphe.manager.util.AppCardColorDefaults
-import app.morphe.manager.util.AppCardColorMode
-import app.morphe.manager.util.AppCardColorStop
+import app.morphe.manager.domain.manager.RandomInterval
+import app.morphe.manager.domain.manager.Theme
+import app.morphe.manager.domain.manager.ThemeStyle
+import app.morphe.manager.domain.manager.coerceToUiScale
+import app.morphe.manager.ui.theme.AppCardColorDefaults
+import app.morphe.manager.ui.theme.AppCardColorStop
+import app.morphe.manager.ui.theme.toHexString
 import app.morphe.manager.util.AppLocale
-import app.morphe.manager.util.toHexString
 import kotlinx.coroutines.launch
-
-/**
- * How often the random background rotates.
- * [ON_LAUNCH] picks a new background every time the app is opened.
- * [DAILY] keeps the same background for the local calendar day.
- * [EVERY_3_DAYS] keeps it for three local calendar days.
- */
-enum class RandomInterval(val labelResId: Int) {
-    ON_LAUNCH(R.string.settings_appearance_background_random_interval_launch),
-    DAILY(R.string.settings_appearance_background_random_interval_daily),
-    EVERY_3_DAYS(R.string.settings_appearance_background_random_interval_3days)
-}
 
 class ThemeSettingsViewModel(
     private val app: Application,
@@ -87,6 +75,10 @@ class ThemeSettingsViewModel(
      * Change the app language.
      */
     fun setAppLanguage(languageCode: String) = AppLocale.select(app, languageCode)
+
+    fun setTranslationLanguage(languageCode: String) = viewModelScope.launch {
+        prefs.translationLanguage.update(languageCode)
+    }
 
     fun toggleShowGreetingPhrases(current: Boolean) = viewModelScope.launch {
         prefs.showGreetingPhrases.update(!current)

@@ -8,37 +8,9 @@ package app.morphe.manager.ui.screen.shared
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-
-/**
- * A patch of a [PatchEntryList] with its options. [dimmed] marks one not in effect: no longer
- * described by its source, or with only its options kept.
- */
-@Immutable
-data class PatchEntry(
-    val name: String,
-    val options: Map<String, Any?> = emptyMap(),
-    val dimmed: Boolean = false
-)
-
-/**
- * Entries for stored [keys] with their [options]. Keys are suffixed on duplicate patch names, so each
- * is shown under [displayName] where the source still knows it.
- */
-fun patchEntries(
-    keys: List<String>,
-    options: Map<String, Map<String, Any?>>,
-    displayName: (String) -> String? = { null },
-    dimmed: (String) -> Boolean = { false }
-): List<PatchEntry> = keys.map { key ->
-    PatchEntry(
-        name = displayName(key) ?: key,
-        options = options[key].orEmpty(),
-        dimmed = dimmed(key)
-    )
-}
+import app.morphe.manager.ui.model.PatchEntry
 
 /**
  * [entries] in a [LabeledSection], parted by dividers. A patch's options hang under its name in a
@@ -84,7 +56,7 @@ private fun PatchEntryRow(entry: PatchEntry) {
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall)
                     ) {
-                        entry.options.forEach { (key, value) ->
+                        entry.options.forEach { [key, value] ->
                             // Side by side on one baseline as the info panels set theirs, the value
                             // smaller so the patch name stays the lead
                             Row(horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
@@ -114,10 +86,10 @@ private fun PatchEntryRow(entry: PatchEntry) {
 
 /** Patch lists as plain text under [title] for the clipboard, options indented under their patch as shown. */
 fun patchListText(title: String, lists: List<Pair<String?, List<PatchEntry>>>): String =
-    (listOf(title) + lists.map { (heading, entries) ->
+    (listOf(title) + lists.map { [heading, entries] ->
         listOfNotNull(heading).plus(
             entries.flatMap { entry ->
-                listOf("- ${entry.name}") + entry.options.map { (key, value) ->
+                listOf("- ${entry.name}") + entry.options.map { [key, value] ->
                     "    $key: ${formatOptionValue(value)}"
                 }
             }
@@ -132,7 +104,6 @@ fun LabeledSection(
     version: String? = null,
     count: Int? = null,
     icon: ImageVector? = null,
-    leading: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val effectiveVersion = version?.takeIf { it.isNotBlank() }
@@ -143,7 +114,6 @@ fun LabeledSection(
                 CardHeader(
                     title = title,
                     icon = icon,
-                    leading = leading,
                     trailing = {
                         effectiveVersion?.let { StatusBadge(text = it) }
                         if (count != null) {

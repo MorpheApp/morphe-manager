@@ -13,7 +13,6 @@ package app.morphe.manager.domain.bundles
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.io.InputStream
 
 class LocalPatchBundle(
     name: String,
@@ -27,35 +26,10 @@ class LocalPatchBundle(
 ) : PatchBundleSource(name, uid, displayName, createdAt, updatedAt, error, directory, enabled) {
     override val patchSourceEntry: String get() = localPatchSourceEntry(name)
 
-    suspend fun replace(
-        patches: InputStream,
-        totalBytes: Long? = null,
-        onProgress: ((bytesRead: Long, totalBytes: Long?) -> Unit)? = null
-    ) {
-        withContext(Dispatchers.IO) {
-            installPatchBundle(IMPORT_CONTEXT) { staging ->
-                staging.outputStream().use { outputStream ->
-                    val buffer = ByteArray(256 * 1024)
-                    var readTotal = 0L
-                    while (true) {
-                        val read = patches.read(buffer)
-                        if (read == -1) break
-                        outputStream.write(buffer, 0, read)
-                        readTotal += read
-                        onProgress?.invoke(readTotal, totalBytes)
-                    }
-                }
-            }
-        }
-    }
-
-    suspend fun replaceFromTempFile(
-        tempFile: File,
-        totalBytes: Long? = null,
-        onProgress: ((bytesRead: Long, totalBytes: Long?) -> Unit)? = null
-    ): Boolean = withContext(Dispatchers.IO) {
-        moveIntoPlace(tempFile, IMPORT_CONTEXT).also { moved ->
-            if (moved) onProgress?.invoke(0L, totalBytes)
+    /** Installs the bundle in [file], which is moved away where it can be and copied where it cannot. */
+    suspend fun replace(file: File) = withContext(Dispatchers.IO) {
+        if (!moveIntoPlace(file, IMPORT_CONTEXT)) {
+            installPatchBundle(IMPORT_CONTEXT) { staging -> file.copyTo(staging, overwrite = true) }
         }
     }
 
