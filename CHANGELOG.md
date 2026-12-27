@@ -1,3 +1,13 @@
+## [2.14.0-dev.1](https://github.com/MorpheApp/morphe-manager/compare/v2.13.0...v2.14.0-dev.1) (2026-12-27)
+
+### Features
+
+* Show when an unselected patch is still applied by others ([43296dc](https://github.com/MorpheApp/morphe-manager/commit/43296dc48ebda66e38f230d0969a47a2df566a73))
+
+### Bug Fixes
+
+* Download a source the user adds on mobile data in Wi-Fi only mode ([99dc7ba](https://github.com/MorpheApp/morphe-manager/commit/99dc7ba02d1a638a46d2f5a909f0c88c3cbef787))
+
 ## [2.13.0](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0...v2.13.0) (2026-12-27)
 
 ### Features
