@@ -334,6 +334,13 @@ sealed class PatchBundleSource(
                 ?.owner.equals(MORPHE_GITHUB_ORG, ignoreCase = true)
 
         /**
+         * Whether the source only waits for its first download, as one added offline or imported on
+         * mobile data the updates spare. With a [fetchError] the download was tried and failed.
+         */
+        fun PatchBundleSource.awaitsDownload(fetchError: Throwable?): Boolean =
+            this is RemotePatchBundle && state is State.Missing && fetchError == null
+
+        /**
          * The PNG named after the bundle JSON at [endpoint], next to it.
          * Returns null if the endpoint does not point to a JSON file.
          */

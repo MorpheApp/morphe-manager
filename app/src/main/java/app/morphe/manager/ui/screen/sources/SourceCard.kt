@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import app.morphe.manager.BuildConfig
 import app.morphe.manager.R
 import app.morphe.manager.domain.bundles.*
+import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.awaitsDownload
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.isDefault
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.isHeldBack
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.sourceType
@@ -143,11 +144,12 @@ internal fun BundleManagementCard(
     val isBlocked = info.blockedInfo != null
     val isEnabled = bundle.enabled && !isBlocked
     val isMissing = bundle.state is PatchBundleSource.State.Missing
-    val isUnavailable = info.metadataFetchError != null || isMissing
+    val awaitsDownload = bundle.awaitsDownload(info.metadataFetchError)
+    val isUnavailable = info.metadataFetchError != null || isMissing && !awaitsDownload
     val signingKeyChanged = info.metadataFetchError is PatchBundleSignerChangedException
     val releaseIncomplete = info.metadataFetchError is PatchBundleIncompleteException
 
-    val problem = sourceProblem(bundle, isBlocked, signingKeyChanged, releaseIncomplete, isUnavailable)
+    val problem = sourceProblem(bundle, isBlocked, signingKeyChanged, releaseIncomplete, awaitsDownload, isUnavailable)
 
     // A glass card like an app's on the home screen, in one color rather than a gradient: the
     // source's own while it works, after the card colors the appearance settings pick, the
@@ -319,6 +321,15 @@ internal fun BundleManagementCard(
                                     ),
                                     icon = if (isMissing) SourceProblem.Missing.icon else SourceProblem.Unavailable.icon,
                                     onClick = actions.onChangeLink
+                                )
+
+                                // Not downloaded hint (shown while nothing has been tried or gone wrong yet)
+                                CardNotice(
+                                    visible = awaitsDownload && !isBlocked && !info.isUpdating,
+                                    text = stringResource(R.string.sources_management_awaits_download_hint),
+                                    icon = SourceProblem.AwaitsDownload.icon,
+                                    tone = SourceProblem.AwaitsDownload.tone,
+                                    onClick = actions.onUpdate
                                 )
 
                                 // Signing key hint (shown when an update was refused for its signer)
@@ -772,6 +783,11 @@ private enum class SourceProblem(@StringRes val label: Int, val tone: SemanticTo
         SemanticTone.Warning,
         MaterialSymbols.Rounded.Deployed_code_alert
     ),
+    AwaitsDownload(
+        R.string.sources_management_bundle_missing_badge,
+        SemanticTone.Warning,
+        MaterialSymbols.Rounded.Download
+    ),
     Missing(
         R.string.sources_management_bundle_missing_badge,
         SemanticTone.Warning,
@@ -795,12 +811,14 @@ private fun sourceProblem(
     blocked: Boolean,
     signingKeyChanged: Boolean,
     releaseIncomplete: Boolean,
+    awaitsDownload: Boolean,
     unavailable: Boolean
 ): SourceProblem? = when {
     blocked -> SourceProblem.Blocked
     bundle.isHeldBack -> SourceProblem.HeldBack
     signingKeyChanged -> SourceProblem.SigningKeyChanged
     releaseIncomplete -> SourceProblem.ReleaseIncomplete
+    awaitsDownload -> SourceProblem.AwaitsDownload
     bundle.state is PatchBundleSource.State.Missing -> SourceProblem.Missing
     unavailable -> SourceProblem.Unavailable
     bundle.requiresManagerUpdate -> SourceProblem.OutdatedManager
@@ -814,6 +832,7 @@ private fun CardNotice(
     text: String,
     icon: ImageVector,
     modifier: Modifier = Modifier,
+    tone: SemanticTone = SemanticTone.Error,
     onClick: (() -> Unit)? = null
 ) {
     ListRowFold(visible = visible) {
@@ -821,7 +840,7 @@ private fun CardNotice(
             modifier = modifier.padding(bottom = Defaults.SpaceSmall),
             text = text,
             icon = icon,
-            tone = SemanticTone.Error,
+            tone = tone,
             density = NoticeDensity.Compact,
             onClick = onClick
         )

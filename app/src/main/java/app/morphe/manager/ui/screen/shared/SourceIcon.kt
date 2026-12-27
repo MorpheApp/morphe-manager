@@ -30,6 +30,7 @@ import app.morphe.manager.R
 import app.morphe.manager.domain.bundles.BundleSourceType
 import app.morphe.manager.domain.bundles.PatchBundleSource
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.avatarUrls
+import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.awaitsDownload
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.isMorpheSource
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
@@ -83,7 +84,7 @@ fun BundleIcon(
     val isMorpheSource = bundle.isMorpheSource
     val hasMetadataError = metadataFetchError != null
     val hasBundleError = bundle.state is PatchBundleSource.State.Failed
-    val isMissing = bundle.state is PatchBundleSource.State.Missing
+    val isMissing = bundle.state is PatchBundleSource.State.Missing && !bundle.awaitsDownload(metadataFetchError)
 
     // Kept apart from the card under it, which a source's problem fills with the same container
     val animatedColor by animateColorAsState(

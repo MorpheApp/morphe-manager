@@ -224,6 +224,7 @@
     <string name="sources_management_metadata_unavailable_hint">The latest release could not be checked. Patching with the installed bundle still works, and the next update check tries again</string>
     <string name="sources_management_metadata_unavailable_hint_missing">The patch bundle could not be downloaded. The source URL may be incorrect or the file does not exist</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">The patch bundle could not be downloaded. The source URL may be incorrect or the file does not exist. Tap to change it</string>
+    <string name="sources_management_awaits_download_hint">The patch bundle has not been downloaded yet. Tap to download it</string>
     <string name="sources_management_outdated_manager_badge">Update Morphe</string>
     <string name="sources_management_outdated_manager_hint">This source is built for patcher %1$s, but Morphe %2$s includes patcher %3$s. Update Morphe to use it</string>
     <string name="sources_management_held_back_badge">Crashed</string>

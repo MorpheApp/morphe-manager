@@ -8,6 +8,7 @@ package app.morphe.manager.domain.repository
 import android.app.Application
 import android.content.Context
 import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import androidx.room.Room
 import app.morphe.manager.data.room.AppDatabase
 import app.morphe.manager.di.databaseModule
@@ -48,6 +49,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowNetworkCapabilities
 import java.io.ByteArrayOutputStream
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CountDownLatch
@@ -148,6 +150,15 @@ class PatchBundleRepositoryTest {
         awaitInstalled(uid, "1.0.0")
         repository.isUpdatingBundles.first { !it }
         return uid
+    }
+
+    /** Puts the device on mobile data with the updates held to Wi-Fi. */
+    private suspend fun spareMobileData() {
+        val connectivityManager = app.getSystemService(ConnectivityManager::class.java)
+        val mobileData = ShadowNetworkCapabilities.newInstance()
+        shadowOf(mobileData).removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+        shadowOf(connectivityManager).setNetworkCapabilities(connectivityManager.activeNetwork, mobileData)
+        prefs.autoUpdates.update(AutoUpdates.WIFI_ONLY)
     }
 
     @BeforeTest
@@ -340,6 +351,40 @@ class PatchBundleRepositoryTest {
 
         assertEquals("2.0.0", repository.pendingUpdates.first { uid in it }[uid])
         assertEquals("1.0.0", source(uid)!!.installedVersionSignature)
+    }
+
+    @Test
+    fun `only what the user asks of a source is downloaded on spared mobile data`() = test {
+        spareMobileData()
+        val uid = addSource("one")
+        source(uid)!!.makeReplaceable()
+        publish("one", "2.0.0")
+        source(uid)!!.clearChangelogCache()
+
+        repository.updateCheckAndAwait()
+        assertEquals("2.0.0", repository.pendingUpdates.value[uid])
+        assertEquals("1.0.0", source(uid)!!.installedVersionSignature)
+
+        repository.updateOrRepair(listOf(source(uid)!!))
+        awaitInstalled(uid, "2.0.0")
+    }
+
+    @Test
+    fun `a source added during an update is downloaded beside a check held to less`() = test {
+        val switchedOff = addSource("off")
+        repository.disable(source(switchedOff)!!)
+        repository.bundleState.first { source(switchedOff)?.enabled == false }
+        spareMobileData()
+        downloads = CountDownLatch(1)
+
+        val first = repository.createRemotes(listOf(publish("one"))).single()
+        repository.activeUpdateUidsFlow.first { first in it }
+        repository.disable(source(switchedOff)!!)
+        val second = repository.createRemotes(listOf(publish("two"))).single()
+        downloads.countDown()
+
+        awaitInstalled(first, "1.0.0")
+        awaitInstalled(second, "1.0.0")
     }
 
     // The getter of the property the IDE suggests is protected

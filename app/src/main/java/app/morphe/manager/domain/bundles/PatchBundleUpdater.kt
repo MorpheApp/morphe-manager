@@ -364,10 +364,17 @@ class PatchBundleUpdater(
 
     private class BundleUpdateCanceled : Exception()
 
-    /** The requests that came in during an update as one, or null when none did. Call it with [jobMutex] held. */
-    private fun takePending(): BundleUpdateRequest? =
-        pendingRequests.takeIf { it.isNotEmpty() }?.let(BundleUpdateRequest::merged)
-            .also { pendingRequests.clear() }
+    /**
+     * The requests that came in during an update as one, or null when none did. Merged, they stay on
+     * the safer network, so those that differ in it are left for the next pass. Call it with
+     * [jobMutex] held.
+     */
+    private fun takePending(): BundleUpdateRequest? {
+        val first = pendingRequests.firstOrNull() ?: return null
+        val next = pendingRequests.filter { it.allowUnsafeNetwork == first.allowUnsafeNetwork }
+        pendingRequests.removeAll(next)
+        return BundleUpdateRequest.merged(next)
+    }
 
     private fun RemotePatchBundle.isIn(target: BundleUpdateTarget): Boolean =
         uid in target.uids ||
