@@ -16,9 +16,7 @@ haze = "2.3.0"
 hidden-api-stub = "4.4.0"
 hiddenapibypass = "6.2"
 koin = "4.2.2"
-# Held at 2.4 until ProGuard reads Kotlin 2.5 metadata, as patcher-core shrinks its host with it
-# and 7.10 knows 2.4 at most
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 kotlinx-coroutines = "1.11.0"
 ktor = "3.6.3"
 ktx = "1.20.0"

@@ -436,7 +436,9 @@ kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.JVM_17
         freeCompilerArgs.addAll(
-            "-opt-in=kotlin.time.ExperimentalTime"
+            "-opt-in=kotlin.time.ExperimentalTime",
+            // It mostly reports runCatching around cleanup, whose failure is ignored on purpose
+            "-Xreturn-value-checker=disable"
         )
     }
 }
