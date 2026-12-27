@@ -1,3 +1,18 @@
+## [2.13.0-dev.4](https://github.com/MorpheApp/morphe-manager/compare/v2.13.0-dev.3...v2.13.0-dev.4) (2026-12-27)
+
+### Bug Fixes
+
+* Download source updates once when another check is waiting ([674a514](https://github.com/MorpheApp/morphe-manager/commit/674a514984ff093399fb46ea99dd6227afb9784e))
+* Keep patches picked from a source with experimental support ([49895bc](https://github.com/MorpheApp/morphe-manager/commit/49895bcbb4b2abc183ffbe45503f12aea7463203))
+* Keep simple mode away from the saved patch selection ([13cd2f3](https://github.com/MorpheApp/morphe-manager/commit/13cd2f3cb7a139158c0b7ea0bd37e520ee6c4561))
+* Name exported APKs by the order of the sources ([beccf82](https://github.com/MorpheApp/morphe-manager/commit/beccf82d3b0cd27d983c9e008313ee89330c1852))
+* Replace files in one step so a crash cannot damage them ([b80c297](https://github.com/MorpheApp/morphe-manager/commit/b80c297127739ea6365dce3cc42bb3db53331dc3))
+* Return from a dismissed third-party installer right away ([2c30f38](https://github.com/MorpheApp/morphe-manager/commit/2c30f3817436685fe525f48e7b925a83c9feba9a))
+* Start a patch queue only once the stopped one is over ([74e2a0e](https://github.com/MorpheApp/morphe-manager/commit/74e2a0ebc874610a46e78aabdacff2ad83f11ba6))
+* Stop the download of a source before its files are removed ([60408a2](https://github.com/MorpheApp/morphe-manager/commit/60408a28eb7b5008443122497160952fe952fc02))
+* Switch the patches along with the channel a backup restores ([e4aed06](https://github.com/MorpheApp/morphe-manager/commit/e4aed067da0743526b68e5f28fcf05b6077b12de))
+* Tell when an installed app could not be recorded ([24a60f1](https://github.com/MorpheApp/morphe-manager/commit/24a60f1be48b2547331a56e40624e17cf0d077b3))
+
 ## [2.13.0-dev.3](https://github.com/MorpheApp/morphe-manager/compare/v2.13.0-dev.2...v2.13.0-dev.3) (2026-12-25)
 
 ### Features
