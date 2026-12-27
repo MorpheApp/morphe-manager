@@ -143,7 +143,7 @@ fun DialogHostScope.ColorPickerDialog(
                     colors = presets,
                     selected = hsv.color,
                     onSelect = { preset ->
-                        val (hue, saturation, value) = preset.toHsv()
+                        val [hue, saturation, value] = preset.toHsv()
                         moveTo(HsvColor(hue, saturation, value))
                     },
                     columns = PICKER_PRESET_COLUMNS
@@ -160,7 +160,7 @@ fun DialogHostScope.ColorPickerDialog(
                     if (parsed != null) {
                         // A gray types as hue 0, which would swing the panel back to red, so a
                         // color that carries no hue of its own keeps the one already on screen
-                        val (hue, saturation, value) = parsed.toHsv()
+                        val [hue, saturation, value] = parsed.toHsv()
                         hsv = HsvColor(if (saturation == 0f) hsv.hue else hue, saturation, value)
                         isHexError = false
                     } else {

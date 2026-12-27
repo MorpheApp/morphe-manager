@@ -41,7 +41,7 @@ abstract class OptionDao {
     suspend fun exportOptionsForBundle(packageName: String, bundleUid: Int): Map<String, Map<String, String>> =
         getOptionsForBundle(packageName, bundleUid)
             .groupBy(Option::patchName)
-            .mapValues { (_, options) -> options.associate { it.key to it.value.toJsonString() } }
+            .mapValues { [_, options] -> options.associate { it.key to it.value.toJsonString() } }
 
     /**
      * Import raw option values for a specific package and bundle, replacing what it had.
@@ -54,8 +54,8 @@ abstract class OptionDao {
         options: Map<String, Map<String, String>>
     ) {
         resetOptionsForPackageAndBundle(packageName, bundleUid)
-        insertOptions(options.flatMap { (patchName, patchOptions) ->
-            patchOptions.map { (key, jsonString) ->
+        insertOptions(options.flatMap { [patchName, patchOptions] ->
+            patchOptions.map { [key, jsonString] ->
                 Option(bundleUid, packageName, patchName, key, Option.SerializedValue.fromJsonString(jsonString))
             }
         })
@@ -85,7 +85,7 @@ abstract class OptionDao {
     /** Replaces the options [packageName] has from each bundle in [options], keyed by bundle. */
     @Transaction
     open suspend fun replaceOptions(packageName: String, options: Map<Int, List<Option>>) =
-        options.forEach { (bundleUid, rows) ->
+        options.forEach { [bundleUid, rows] ->
             resetOptionsForPackageAndBundle(packageName, bundleUid)
             insertOptions(rows)
         }

@@ -123,7 +123,7 @@ private fun storageRoots(context: Context, hasRoot: Boolean): List<Pair<String, 
     val volumes = context.externalStorageVolumes()
     val sdCardCount = volumes.count { !it.first }
     var sdCardIndex = 1
-    volumes.forEach { (isPrimary, root) ->
+    volumes.forEach { [isPrimary, root] ->
         if (!root.exists()) return@forEach
         val label = when {
             isPrimary -> context.getString(R.string.file_picker_internal_storage)
@@ -198,7 +198,7 @@ private fun listDir(dir: File, allowedExtensions: Set<String>?): List<File>? =
         ?.filter { it.isDirectory || allowedExtensions == null || it.extension.lowercase() in allowedExtensions }
 
 private fun applySort(files: List<File>, mode: SortMode): List<File> {
-    val (dirs, nonDirs) = files.partition { it.isDirectory }
+    val [dirs, nonDirs] = files.partition { it.isDirectory }
     val sortedFiles = when (mode) {
         SortMode.NAME_ASC  -> nonDirs.sortedBy { it.name.lowercase() }
         SortMode.NAME_DESC -> nonDirs.sortedByDescending { it.name.lowercase() }
@@ -267,7 +267,7 @@ fun DialogHostScope.FilePicker(
         val segments = mutableListOf<Pair<String, File>>()
         var node: File? = dir
         while (node != null) {
-            val root = roots.find { (_, r) -> r == node }
+            val root = roots.find { [_, r] -> r == node }
             if (root != null) { segments.add(0, root.first to node); break }
             segments.add(0, node.name to node)
             node = node.parentFile
@@ -299,7 +299,7 @@ fun DialogHostScope.FilePicker(
     }
 
     val navigateBack = {
-        val atStorageRoot = roots.any { (_, root) -> root == currentDir }
+        val atStorageRoot = roots.any { [_, root] -> root == currentDir }
         currentDir = if (atStorageRoot) null else currentDir?.parentFile
     }
 
@@ -621,7 +621,7 @@ private fun FolderTrail(
                 contentDescription = stringResource(R.string.file_picker_storages)
             )
         }
-        breadcrumbs.forEachIndexed { index, (label, dir) ->
+        breadcrumbs.forEachIndexed { index, [label, dir] ->
             if (index > 0 || showStorages) {
                 ForwardChevronIcon(size = 16.dp, tint = dialogSecondaryTextColor())
             }
@@ -711,7 +711,7 @@ private fun FolderListing(
     ) {
         val contents = dirContents
         when {
-            dir == null -> items(roots, key = { it.second.absolutePath }) { (label, root) ->
+            dir == null -> items(roots, key = { it.second.absolutePath }) { [label, root] ->
                 FilePickerRow(
                     icon = storageRootIcon(root),
                     name = label,

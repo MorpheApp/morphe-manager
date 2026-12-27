@@ -120,8 +120,8 @@ abstract class PatchSelectionEditor(protected val scope: CoroutineScope) : Selec
     /** Deselects every patch in [patches] but the locked on ones. */
     fun deselectAll(bundleUid: Int, patches: List<Pair<PatchInfo, Boolean>>) {
         val removed = patches
-            .filterNot { (patch, _) -> lockState(patch) == PatchLockState.LockedOn }
-            .mapTo(mutableSetOf()) { (patch, _) -> patch.name }
+            .filterNot { [patch, _] -> lockState(patch) == PatchLockState.LockedOn }
+            .mapTo(mutableSetOf()) { [patch, _] -> patch.name }
         replaceBundle(bundleUid, selection[bundleUid].orEmpty() - removed)
     }
 

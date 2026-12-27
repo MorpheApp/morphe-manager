@@ -86,12 +86,12 @@ fun rememberSourcePagerState(uids: List<Int>): SourcePagerState {
 
 private val ListStatesSaver = listSaver<MutableMap<Int, LazyListState>, Int>(
     save = { states ->
-        states.flatMap { (uid, state) ->
+        states.flatMap { [uid, state] ->
             listOf(uid, state.firstVisibleItemIndex, state.firstVisibleItemScrollOffset)
         }
     },
     restore = { saved ->
-        saved.chunked(3).associateTo(mutableMapOf()) { (uid, index, offset) -> uid to LazyListState(index, offset) }
+        saved.chunked(3).associateTo(mutableMapOf()) { [uid, index, offset] -> uid to LazyListState(index, offset) }
     }
 )
 

@@ -135,7 +135,7 @@ internal fun InstallerChoice(
     }.collectAsStateWithLifecycle(initialValue = null).value
 
     SettingsGroup {
-        optionsByApp.forEach { (app, appOptions) ->
+        optionsByApp.forEach { [app, appOptions] ->
             if (appOptions.size > 1) {
                 key(app) {
                     InstallerActivitiesItem(options = appOptions, selected = selectedToken, onSelect = select)

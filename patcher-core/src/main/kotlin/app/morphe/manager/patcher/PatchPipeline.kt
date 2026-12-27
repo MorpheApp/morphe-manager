@@ -57,7 +57,7 @@ class PatchPipeline(
             formFactor?.let { logger.info("Source ${bundle.uid}: patches of the ${it.name.lowercase()} build") }
             val patches = loaded.keyedFor(request.packageName, formFactor)
             patches.applyPatchOptions(
-                bundle.options.mapValues { (_, options) -> options.mapValues { (_, value) -> optionValueFromJson(value) } },
+                bundle.options.mapValues { [_, options] -> options.mapValues { [_, value] -> optionValueFromJson(value) } },
                 logger
             )
             patches.filterKeys { it in bundle.patches }.values

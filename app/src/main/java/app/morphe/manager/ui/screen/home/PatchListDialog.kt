@@ -97,7 +97,7 @@ internal fun DialogHostScope.PatchListDialog(
         sections
             .filter { selected == null || it.key == selected }
             .mapNotNull { section ->
-                val kept = section.patches.withIndex().filter { (_, patch) -> matchesPatch(patch) }
+                val kept = section.patches.withIndex().filter { [_, patch] -> matchesPatch(patch) }
                 when {
                     kept.isEmpty() -> null
                     // A block of universal patches already is the universal tail, which grouping would
@@ -182,7 +182,7 @@ internal fun DialogHostScope.PatchListDialog(
                     }
                 }
 
-                shownSections.forEach { (section, groups) ->
+                shownSections.forEach { [section, groups] ->
                     // A filter narrows the list far enough that a fold would only hide results
                     val isFolded = !isFiltering && section.key in foldedKeys
 
@@ -274,13 +274,13 @@ internal fun LazyListScope.patchInfoRows(
 ) = patchGroupRows(
     sectionKey = sectionKey,
     groups = groups,
-    key = { (index, _) -> "$sectionKey:$index" },
+    key = { [index, _] -> "$sectionKey:$index" },
     isFiltering = isFiltering,
     folds = folds,
     onToggle = onToggle,
     accentColor = accentColor,
     head = head
-) { (_, patch), segment ->
+) { [_, patch], segment ->
     PatchItemCard(
         patch = patch,
         saveStateKey = "$saveStateKey:$sectionKey",
@@ -573,7 +573,7 @@ internal fun commonTargetOf(patches: List<PatchInfo>, packageName: String?): Com
         .mapNotNull { patch -> patch.targetFor(packageName) }
         .filter { !it.versions.isNullOrEmpty() }
         .groupBy { it.versions }
-        .maxByOrNull { (_, entries) -> entries.size }
+        .maxByOrNull { [_, entries] -> entries.size }
         ?.value
         ?.first()
 }

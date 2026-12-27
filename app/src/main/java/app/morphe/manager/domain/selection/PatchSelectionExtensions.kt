@@ -52,14 +52,14 @@ object PatchSelectionUtils {
             val selected = selection[bundle.uid].orEmpty()
             val patches = bundle.patchSequence(true)
                 .map { patch -> patch to (patch.name in selected) }
-                .sortedBy { (patch, _) -> patch.name }
+                .sortedBy { [patch, _] -> patch.name }
                 .toList()
             patches.takeIf { it.isNotEmpty() }?.let { bundle to it }
         }.sortedWith(
-            compareByDescending<Pair<PatchBundleInfo.Scoped, *>> { (bundle, _) -> bundle.uid == leadingBundleUid }
-                .thenByDescending { (bundle, _) -> openedWith[bundle.uid].orEmpty().isNotEmpty() }
-                .thenByDescending { (bundle, _) -> bundle.targetsVersion }
-                .thenByDescending { (bundle, _) -> bundle.compatible.size }
+            compareByDescending<Pair<PatchBundleInfo.Scoped, *>> { [bundle, _] -> bundle.uid == leadingBundleUid }
+                .thenByDescending { [bundle, _] -> openedWith[bundle.uid].orEmpty().isNotEmpty() }
+                .thenByDescending { [bundle, _] -> bundle.targetsVersion }
+                .thenByDescending { [bundle, _] -> bundle.compatible.size }
         )
 
     /**
@@ -106,9 +106,9 @@ object PatchSelectionUtils {
         val staged = if (universalArmed && selectable.allRegularSelected()) {
             selectable
         } else {
-            selectable.filterNot { (patch, _) -> patch.isUniversal }
+            selectable.filterNot { [patch, _] -> patch.isUniversal }
         }
-        return selected + staged.map { (patch, _) -> patch.name }
+        return selected + staged.map { [patch, _] -> patch.name }
     }
 
     /** True when [bulkEnablePatches] leaves universal patches of [patches] for another tap. */
@@ -118,7 +118,7 @@ object PatchSelectionUtils {
         lockStateOf: (PatchInfo) -> PatchLockState
     ): Boolean {
         val selectable = patches.selectable(lockStateOf)
-        val hasUnselectedUniversal = selectable.any { (patch, enabled) -> patch.isUniversal && !enabled }
+        val hasUnselectedUniversal = selectable.any { [patch, enabled] -> patch.isUniversal && !enabled }
         return hasUnselectedUniversal && !(universalArmed && selectable.allRegularSelected())
     }
 
@@ -128,14 +128,14 @@ object PatchSelectionUtils {
      */
     fun List<Pair<PatchInfo, Boolean>>.hasUniversalToEnable(
         lockStateOf: (PatchInfo) -> PatchLockState
-    ) = selectable(lockStateOf).any { (patch, enabled) -> patch.isUniversal && !enabled }
+    ) = selectable(lockStateOf).any { [patch, enabled] -> patch.isUniversal && !enabled }
 
     /** Patches the user is allowed to turn on, i.e. everything except the locked off ones. */
     private fun List<Pair<PatchInfo, Boolean>>.selectable(lockStateOf: (PatchInfo) -> PatchLockState) =
-        filterNot { (patch, _) -> lockStateOf(patch) is PatchLockState.LockedOff }
+        filterNot { [patch, _] -> lockStateOf(patch) is PatchLockState.LockedOff }
 
     private fun List<Pair<PatchInfo, Boolean>>.allRegularSelected() =
-        none { (patch, enabled) -> !patch.isUniversal && !enabled }
+        none { [patch, enabled] -> !patch.isUniversal && !enabled }
 
     /**
      * Update a single option value in an options map.
@@ -192,8 +192,8 @@ object PatchSelectionUtils {
      * so it falls back to its own default instead of receiving a literal empty string.
      */
     fun Options.sanitizeForPatcher(): Options =
-        mapNotNull { (bundleUid, bundlePatchOptions) ->
-            val cleanedBundle = bundlePatchOptions.mapNotNull { (patchName, patchOptions) ->
+        mapNotNull { [bundleUid, bundlePatchOptions] ->
+            val cleanedBundle = bundlePatchOptions.mapNotNull { [patchName, patchOptions] ->
                 val cleanedPatch = patchOptions.filterValues { v ->
                     // Drop blank strings - they are UI placeholders, not real values
                     !(v is String && v.isBlank())
@@ -211,7 +211,7 @@ object PatchSelectionUtils {
      * it were selected, so it is left with the defaults its dependents expect.
      */
     fun Options.restrictTo(selection: PatchSelection): Options =
-        mapNotNull { (bundleUid, bundlePatchOptions) ->
+        mapNotNull { [bundleUid, bundlePatchOptions] ->
             val selected = selection[bundleUid].orEmpty()
             val kept = bundlePatchOptions.filterKeys { it in selected }
             if (kept.isEmpty()) null else bundleUid to kept
@@ -286,7 +286,7 @@ object PatchSelectionUtils {
         savedSelection: PatchSelection,
         allBundlePatches: Map<Int, Map<String, PatchInfo>>
     ): PatchSelection {
-        return savedSelection.mapNotNull { (bundleUid, patchNames) ->
+        return savedSelection.mapNotNull { [bundleUid, patchNames] ->
             val currentBundlePatches = allBundlePatches[bundleUid] ?: return@mapNotNull null
 
             // Keep saved patches that still exist in the current bundle
@@ -311,10 +311,10 @@ object PatchSelectionUtils {
         savedOptions: Options,
         allBundlePatches: Map<Int, Map<String, PatchInfo>>
     ): Options {
-        return savedOptions.mapNotNull { (bundleUid, bundlePatchOptions) ->
+        return savedOptions.mapNotNull { [bundleUid, bundlePatchOptions] ->
             val currentBundlePatches = allBundlePatches[bundleUid] ?: return@mapNotNull null
 
-            val validOptions = bundlePatchOptions.mapNotNull { (patchName, patchOptions) ->
+            val validOptions = bundlePatchOptions.mapNotNull { [patchName, patchOptions] ->
                 val patchInfo = currentBundlePatches[patchName] ?: return@mapNotNull null
 
                 val validPatchOptions = patchOptions.filterKeys { optionKey ->
@@ -334,12 +334,12 @@ object PatchSelectionUtils {
      * Bundles without a source anymore go last.
      */
     fun PatchSelection.inSourceOrder(sourceUids: List<Int>): PatchSelection {
-        val positions = sourceUids.withIndex().associate { (index, uid) -> uid to index }
-        return entries.sortedBy { (uid, _) -> positions[uid] ?: Int.MAX_VALUE }.associate { it.toPair() }
+        val positions = sourceUids.withIndex().associate { [index, uid] -> uid to index }
+        return entries.sortedBy { [uid, _] -> positions[uid] ?: Int.MAX_VALUE }.associate { it.toPair() }
     }
 
     /** True when the run draws patches from more than one bundle. */
-    fun PatchSelection.spansMultipleBundles() = count { (_, patches) -> patches.isNotEmpty() } > 1
+    fun PatchSelection.spansMultipleBundles() = count { [_, patches] -> patches.isNotEmpty() } > 1
 
     /**
      * Apply per-patch availability rules to a selection.
@@ -366,7 +366,7 @@ object PatchSelectionUtils {
     ): PatchSelection {
         val enforceRequired = !spansMultipleBundles()
 
-        return mapNotNull { (bundleUid, selected) ->
+        return mapNotNull { [bundleUid, selected] ->
             if (selected.isEmpty()) return@mapNotNull null
             val patchesInBundle = allBundlePatches[bundleUid] ?: return@mapNotNull bundleUid to selected
 

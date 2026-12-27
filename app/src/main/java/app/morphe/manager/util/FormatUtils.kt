@@ -48,7 +48,7 @@ private val numberFormats = ConcurrentHashMap<Pair<Locale, Int>, NumberFormat>()
  * easier to compare with them kept. Memory does not follow any of this: see [formatMebibytes].
  */
 fun Context.formatBytes(bytes: Long): String {
-    val (value, unit) = scaleBytes(bytes)
+    val [value, unit] = scaleBytes(bytes)
 
     return sizeFormat(locale, if (unit == 0) 0 else SIZE_DECIMALS)
         .format(Measure(value, SIZE_MEASURE_UNITS[unit]))
@@ -59,7 +59,7 @@ fun Context.formatBytes(bytes: Long): String {
  * reader's locale so every report that reaches the tracker reads alike.
  */
 fun formatBytesForReport(bytes: Long): String {
-    val (value, unit) = scaleBytes(bytes)
+    val [value, unit] = scaleBytes(bytes)
 
     return if (unit == 0) {
         "$bytes ${SIZE_UNITS[unit]}"

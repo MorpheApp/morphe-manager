@@ -333,7 +333,7 @@ val MIGRATION_19_20 = object : Migration(19, 20) {
             }
         }
         val converters = Converters()
-        legacy.forEach { (packageName, bundles) ->
+        legacy.forEach { [packageName, bundles] ->
             db.execSQL(
                 "UPDATE installed_app SET selection_payload = ? WHERE current_package_name = ?",
                 arrayOf(converters.selectionPayloadToString(SelectionPayload(bundles.values.toList())), packageName)

@@ -312,7 +312,7 @@ private fun ActionRow(actions: List<DialogAction>, modifier: Modifier = Modifier
         // Reversed so the primary action sits on the right, but emphasis still follows
         // the priority order the caller listed. Keyed by that order, so an action added beside
         // the primary leaves it the same button, focus included
-        actions.withIndex().reversed().forEach { (index, action) ->
+        actions.withIndex().reversed().forEach { [index, action] ->
             key(index) {
                 DialogActionButton(
                     action = action,

@@ -73,7 +73,7 @@ internal data class CachedHome(
         val records = installedApps.associateBy { it.currentPackageName }
         // Split as the user has it now, as hiding or showing an app while the bundles load must
         // not wait for them
-        val (hiddenCards, visibleCards) = (visible + hidden)
+        val [hiddenCards, visibleCards] = (visible + hidden)
             // Cards are keyed by id on screen, and a file kept by an older build can repeat one
             .distinctBy { it.id }
             .partition { it.id in prefs.hiddenPackages }

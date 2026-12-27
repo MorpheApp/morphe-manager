@@ -75,10 +75,10 @@ class SelectionSetRepository(db: AppDatabase) {
         val uid = generateUid()
         dao.save(
             set = SelectionSet(uid, packageName, name, System.currentTimeMillis()),
-            patches = selection.flatMap { (bundleUid, patchNames) ->
+            patches = selection.flatMap { [bundleUid, patchNames] ->
                 patchNames.map { SelectionSetPatch(uid, bundleUid, it) }
             },
-            options = options.filterKeys { it in selection }.flatMap { (bundleUid, bundleOptions) ->
+            options = options.filterKeys { it in selection }.flatMap { [bundleUid, bundleOptions] ->
                 bundleOptions.serializedOptions { patchName, key, value ->
                     SelectionSetOption(uid, bundleUid, patchName, key, value)
                 }
@@ -95,10 +95,10 @@ class SelectionSetRepository(db: AppDatabase) {
         val patches = dao.getPatches(setUid)
             .filter { bundlePatches[it.patchBundle]?.containsKey(it.patchName) == true }
             .groupBy({ it.patchBundle }, { it.patchName })
-            .mapValues { (_, names) -> names.toSet() }
+            .mapValues { [_, names] -> names.toSet() }
         val options = dao.getOptions(setUid)
             .groupBy { it.patchBundle }
-            .mapNotNull { (bundleUid, rows) ->
+            .mapNotNull { [bundleUid, rows] ->
                 val offered = bundlePatches[bundleUid] ?: return@mapNotNull null
                 val read = rows.readAgainst(
                     offered,
@@ -135,8 +135,8 @@ class SelectionSetRepository(db: AppDatabase) {
         patches = patchNames(set.uid),
         options = dao.getOptions(set.uid)
             .groupBy { it.patchBundle }
-            .mapValues { (_, rows) ->
-                rows.groupBy { it.patchName }.mapValues { (_, patchRows) ->
+            .mapValues { [_, rows] ->
+                rows.groupBy { it.patchName }.mapValues { [_, patchRows] ->
                     patchRows.associate { it.key to it.value.toJsonString() }
                 }
             }
@@ -150,12 +150,12 @@ class SelectionSetRepository(db: AppDatabase) {
         val uid = generateUid()
         dao.save(
             set = SelectionSet(uid, set.packageName, set.name, System.currentTimeMillis()),
-            patches = set.patches.flatMap { (bundleUid, patchNames) ->
+            patches = set.patches.flatMap { [bundleUid, patchNames] ->
                 patchNames.distinct().map { SelectionSetPatch(uid, bundleUid, it) }
             },
-            options = set.options.flatMap { (bundleUid, bundleOptions) ->
-                bundleOptions.flatMap { (patchName, patchOptions) ->
-                    patchOptions.map { (key, json) ->
+            options = set.options.flatMap { [bundleUid, bundleOptions] ->
+                bundleOptions.flatMap { [patchName, patchOptions] ->
+                    patchOptions.map { [key, json] ->
                         SelectionSetOption(uid, bundleUid, patchName, key, Option.SerializedValue.fromJsonString(json))
                     }
                 }

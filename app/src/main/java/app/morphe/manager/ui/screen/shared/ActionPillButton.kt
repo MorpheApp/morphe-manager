@@ -424,7 +424,7 @@ private class PillBodyMeasurePolicy(
         measurables: List<List<Measurable>>,
         constraints: Constraints
     ): MeasureResult {
-        val (contentSlot, confirmationSlot) = measurables
+        val [contentSlot, confirmationSlot] = measurables
         val width = targetWidth(contentSlot, confirmationSlot, constraints.maxHeight)
             .coerceIn(constraints.minWidth, constraints.maxWidth)
 

@@ -539,7 +539,7 @@ class PatcherViewModel(
     val failureDetails: String
         get() = failureMessage.ifBlank {
             patchRun.report().log
-                .filterNot { (_, message) -> SummarisedLogPrefixes.any { message.startsWith(it) } }
+                .filterNot { [_, message] -> SummarisedLogPrefixes.any { message.startsWith(it) } }
                 .toLogText()
         }
 
@@ -668,7 +668,7 @@ class PatcherViewModel(
         // Checked by name alone: a source that is gone, or one that dropped every patch picked
         // from it, is exactly the case a fallback to the picked names would hide
         val scopedBundles = scopedBundles()
-        val missing = input.selectedPatches.mapValues { (uid, patches) ->
+        val missing = input.selectedPatches.mapValues { [uid, patches] ->
             patches - scopedBundles[uid]?.patches?.mapTo(mutableSetOf()) { it.name }.orEmpty()
         }.filterValues { it.isNotEmpty() }
         if (missing.isNotEmpty()) {
@@ -679,7 +679,7 @@ class PatcherViewModel(
                 return false
             }
             runSelection = input.selectedPatches
-                .mapValues { (uid, patches) -> patches - missing[uid].orEmpty() }
+                .mapValues { [uid, patches] -> patches - missing[uid].orEmpty() }
                 .filterValues { it.isNotEmpty() }
             patchRun.setTotalPatches(patchCount)
         }
@@ -1200,7 +1200,7 @@ class PatcherViewModel(
         selection: PatchSelection,
         bundles: Map<Int, PatchBundleInfo.Scoped>
     ): PatchSelection = buildMap {
-        selection.forEach { (uid, patches) ->
+        selection.forEach { [uid, patches] ->
             val bundle = bundles[uid]
             if (bundle == null) {
                 // Keep unknown bundles so applied patches stay visible even if the source is missing.

@@ -699,7 +699,7 @@ private fun SourceVersionListCard(
     // The version each source stands behind, experimental ones aside: a source does not
     // recommend a version it marks experimental, whatever the toggle promotes above it
     val recommendedByBundle = remember(sections) {
-        sections.mapValues { (_, section) ->
+        sections.mapValues { [_, section] ->
             section.installable().firstOrNull { !it.target.isExperimental }?.target?.version
         }
     }
@@ -716,7 +716,7 @@ private fun SourceVersionListCard(
             .then(if (onVersionSelect != null) Modifier.selectableGroup() else Modifier),
         verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
     ) {
-        sections.forEach { (bundleUid, section) ->
+        sections.forEach { [bundleUid, section] ->
             key(bundleUid) {
                 val source = sourcesByUid[bundleUid]
                 val sourceColor = source?.let { rememberBundleAccent(it) }
@@ -893,7 +893,7 @@ private fun VersionRow(
     onClick: (() -> Unit)? = null,
     contentDescription: String? = null
 ) {
-    val (onHandTags, badgeTags) = tags.partition { it.isOnHand }
+    val [onHandTags, badgeTags] = tags.partition { it.isOnHand }
     val copyLabel = stringResource(R.string.home_version_copy)
 
     Row(

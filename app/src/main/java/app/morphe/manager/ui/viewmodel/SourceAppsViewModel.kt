@@ -171,7 +171,7 @@ class SourceAppsViewModel(
         .mapNotNull { it[uid]?.patches }
         .distinctUntilChanged()
         .map { patches ->
-            val (universal, specific) = patches.sortedBy { it.displayName }.partition { it.isUniversal }
+            val [universal, specific] = patches.sortedBy { it.displayName }.partition { it.isUniversal }
             val apps = specific
                 .flatMap { it.compatiblePackages.orEmpty() }
                 .filter { it.packageName != null }
@@ -195,14 +195,14 @@ class SourceAppsViewModel(
     ) { bundleInfo, sources, keptFrom ->
         // A universal patch names no app, so the source carrying it reaches every one of them
         val coveredBy = apps.associateWith { packageName ->
-            bundleInfo.entries.mapNotNullTo(mutableSetOf()) { (uid, info) ->
+            bundleInfo.entries.mapNotNullTo(mutableSetOf()) { [uid, info] ->
                 uid.takeIf { info.patches.any { it.compatibleWith(packageName) } }
             }
         }
         val sourcesByUid = sources.associateBy { it.uid }
         // Read the other way round for the list, and named the way the source list names them
         val rows = bundleInfo.entries
-            .mapNotNull { (uid, info) ->
+            .mapNotNull { [uid, info] ->
                 val patches = info.patches.filter { patch -> apps.any(patch::compatibleWith) }
                 if (patches.isEmpty()) return@mapNotNull null
                 val reached = apps.filter { uid in coveredBy[it].orEmpty() }

@@ -341,7 +341,7 @@ class AppDataResolver(
     private fun tryGetFromPatchedApk(packageName: String, records: ResolverRecords): ResolvedAppData? {
         return try {
             val installedApp = records.installed(packageName) ?: return null
-            val (_, packageInfo) = installedAppRepository.savedPatchedApk(installedApp) ?: return null
+            val [_, packageInfo] = installedAppRepository.savedPatchedApk(installedApp) ?: return null
 
             readApkArchive(packageName, packageInfo, AppDataSource.PATCHED_APK)
         } catch (_: Exception) {

@@ -358,7 +358,7 @@ class PatchFlow(
         // stop being offered for this app, so the dialog has nothing left to ask next time.
         // Written before moving on, so the APK dialog already counts them as hidden
         if (rememberChoice) {
-            val offeredUids = dialog.candidates.mapTo(mutableSetOf()) { (bundle, _) -> bundle.uid }
+            val offeredUids = dialog.candidates.mapTo(mutableSetOf()) { [bundle, _] -> bundle.uid }
             withContext(Dispatchers.IO) {
                 sourceMuteRepository.keepOnly(packageName, bundleUid, offeredUids)
             }

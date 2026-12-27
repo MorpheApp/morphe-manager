@@ -106,7 +106,7 @@ data class PatchInfo(
                 )
             }
             ?.toImmutableList(),
-        options = patch.options.map { (_, option) -> Option(option) }.ifEmpty { null }?.toImmutableList(),
+        options = patch.options.map { [_, option] -> Option(option) }.ifEmpty { null }?.toImmutableList(),
         availabilityResolver = patch.availability,
         category = patch.category?.takeIf { it.isNotBlank() }
     )

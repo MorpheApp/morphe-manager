@@ -72,7 +72,7 @@ suspend fun loadCopySelectionCandidates(
         )
     }
 
-    val selections = summary.flatMap { (packageName, bundleMap) ->
+    val selections = summary.flatMap { [packageName, bundleMap] ->
         bundleMap.keys.mapNotNull { bundleUid ->
             if (bundleUid == targetBundleUid && packageName == targetPackageName) return@mapNotNull null
             candidate(
@@ -83,7 +83,7 @@ suspend fun loadCopySelectionCandidates(
         }
     }
     val setCandidates = sets.flatMap { set ->
-        setRepository.patchNames(set.uid).mapNotNull { (bundleUid, patchNames) ->
+        setRepository.patchNames(set.uid).mapNotNull { [bundleUid, patchNames] ->
             candidate(set.packageName, bundleUid, patchNames, set)
         }
     }

@@ -64,21 +64,21 @@ class Game2048State(
 
         when (direction) {
             Direction.LEFT  -> for (r in 0 until BOARD_SIZE) {
-                val (row, pts) = slide(next[r])
+                val [row, pts] = slide(next[r])
                 next[r] = row; gained += pts
             }
             Direction.RIGHT -> for (r in 0 until BOARD_SIZE) {
-                val (row, pts) = slide(next[r].reversedArray())
+                val [row, pts] = slide(next[r].reversedArray())
                 next[r] = row.reversedArray(); gained += pts
             }
             Direction.UP    -> for (c in 0 until BOARD_SIZE) {
-                val (col, pts) = slide(IntArray(BOARD_SIZE) { next[it][c] })
+                val [col, pts] = slide(IntArray(BOARD_SIZE) { next[it][c] })
                 for (r in 0 until BOARD_SIZE) next[r][c] = col[r]; gained += pts
             }
             // DOWN: read column bottom-to-top so slide() always works left-to-right,
             // then reverse the result back into place
             Direction.DOWN  -> for (c in 0 until BOARD_SIZE) {
-                val (col, pts) = slide(IntArray(BOARD_SIZE) { next[BOARD_SIZE - 1 - it][c] })
+                val [col, pts] = slide(IntArray(BOARD_SIZE) { next[BOARD_SIZE - 1 - it][c] })
                 val rev = col.reversedArray()
                 for (r in 0 until BOARD_SIZE) next[r][c] = rev[r]; gained += pts
             }
@@ -140,7 +140,7 @@ class Game2048State(
             if (_board[r][c] == 0) empties += r to c
         }
         if (empties.isEmpty()) return
-        val (r, c) = empties[Random.nextInt(empties.size)]
+        val [r, c] = empties[Random.nextInt(empties.size)]
         val next = _board.map { it.copyOf() }.toTypedArray()
         next[r][c] = if (Random.nextFloat() < 0.9f) 2 else 4
         _board = next

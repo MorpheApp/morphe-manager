@@ -186,7 +186,7 @@ private fun ApkDownloadSource.instructionSteps(
         )
     }
 
-    val (waitStep, returnStep) = if (mountInstallRequired) {
+    val [waitStep, returnStep] = if (mountInstallRequired) {
         R.string.home_download_instructions_step3_mount to R.string.home_download_instructions_step4_mount
     } else {
         R.string.home_download_instructions_step3 to R.string.home_download_instructions_step4

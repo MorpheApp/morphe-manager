@@ -642,7 +642,7 @@ class GitHubPullRequestBundle(
 ) : RemotePatchBundle(name, uid, displayName, createdAt, updatedAt, installedVersionSignature, error, directory, endpoint, enabled, services) {
 
     override suspend fun getLatestInfo() = withContext(Dispatchers.IO) {
-        val (owner, repo, prNumber) = endpoint.split("/").let { parts ->
+        val [owner, repo, prNumber] = endpoint.split("/").let { parts ->
             Triple(parts[3], parts[4], parts[6])
         }
 

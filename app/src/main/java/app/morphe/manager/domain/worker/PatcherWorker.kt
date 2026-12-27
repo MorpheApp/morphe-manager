@@ -206,7 +206,7 @@ class PatcherWorker(
         val hold = foregroundWork.hold(progress).also { ongoing = it }
         val result = try {
             args = workerRepository.claimInput(this)
-            queueLabel = args.queuePosition?.let { (position, total) ->
+            queueLabel = args.queuePosition?.let { [position, total] ->
                 applicationContext.getString(
                     R.string.batch_patch_progress_counter,
                     position.toString(),

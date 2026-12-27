@@ -68,7 +68,7 @@ class PatcherService : Service() {
         @Synchronized
         override fun startArt(commands: ParcelFileDescriptor, events: ParcelFileDescriptor): HostStarted {
             claim()
-            val (commandsFile, eventsFile) = hostArgs(commands, events)
+            val [commandsFile, eventsFile] = hostArgs(commands, events)
             thread(name = "PatcherHost") {
                 // ART reports no time spent collecting, and throws once its heap is spent anyway
                 serveRun(commandsFile, eventsFile, null) { PatchBundle.Loader.patches(PatchBundle(it.path)) }
@@ -102,7 +102,7 @@ class PatcherService : Service() {
     ): Int {
         // Kept to write the end to, as the app only learns of it once every copy of the pipe is closed
         val endReport = events.dup()
-        val (output, outputSink) = ParcelFileDescriptor.createPipe()
+        val [output, outputSink] = ParcelFileDescriptor.createPipe()
         val fds = intArrayOf(commands.fd, events.fd)
         val args = command + fds.map { "/proc/self/fd/$it" }
         val pid = CompletableFuture<Int>()

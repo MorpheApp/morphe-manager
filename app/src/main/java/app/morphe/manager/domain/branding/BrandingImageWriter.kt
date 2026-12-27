@@ -67,7 +67,7 @@ class BrandingImageWriter(private val app: Application) {
     suspend fun writeIcon(folder: Uri, packageName: String, icon: AdaptiveIcon): String? =
         writeSet(folder, if (packageName == KnownApps.YOUTUBE_MUSIC) MUSIC_ICONS_FOLDER else YOUTUBE_ICONS_FOLDER) {
             val paint = smoothBitmapPaint()
-            LAYER_DENSITIES.forEach { (folderName, side) ->
+            LAYER_DENSITIES.forEach { [folderName, side] ->
                 val densityFolder = requireDir(folderName)
                 densityFolder.writePng(BACKGROUND_FILE, createBitmap(side, side).apply { eraseColor(icon.backgroundColor) })
                 densityFolder.writePng(FOREGROUND_FILE, render(icon.picture, side, side, icon.layerBounds(side), paint))
@@ -84,7 +84,7 @@ class BrandingImageWriter(private val app: Application) {
             val whitePaint = Paint(paint).apply {
                 colorFilter = PorterDuffColorFilter(Color.WHITE, PorterDuff.Mode.SRC_IN)
             }
-            NOTIFICATION_DENSITIES.forEach { (folderName, side) ->
+            NOTIFICATION_DENSITIES.forEach { [folderName, side] ->
                 requireDir(folderName).writePng(
                     NOTIFICATION_FILE,
                     render(icon.picture, side, side, icon.notificationBounds(side), whitePaint)
@@ -103,7 +103,7 @@ class BrandingImageWriter(private val app: Application) {
     /** @return Path of the folder to give the patch as its option, or null when writing failed. */
     suspend fun writeHeaders(folder: Uri, packageName: String, headers: List<HeaderImage>): String? =
         writeSet(folder, if (packageName == KnownApps.YOUTUBE_MUSIC) MUSIC_HEADER_FOLDER else YOUTUBE_HEADER_FOLDER) {
-            HEADER_DENSITIES.forEach { (folderName, width, height) ->
+            HEADER_DENSITIES.forEach { [folderName, width, height] ->
                 val densityFolder = requireDir(folderName)
                 headers.forEach { header ->
                     densityFolder.writePng(
@@ -131,7 +131,7 @@ class BrandingImageWriter(private val app: Application) {
 
     /** Deletes the notification and monochrome icons, wherever they were written. */
     private fun DocumentFile.removeCutOutIcons() {
-        NOTIFICATION_DENSITIES.forEach { (folderName) -> findFile(folderName)?.findFile(NOTIFICATION_FILE)?.delete() }
+        NOTIFICATION_DENSITIES.forEach { [folderName] -> findFile(folderName)?.findFile(NOTIFICATION_FILE)?.delete() }
         findFile(DRAWABLE_FOLDER)?.findFile(MONOCHROME_FILE)?.delete()
     }
 

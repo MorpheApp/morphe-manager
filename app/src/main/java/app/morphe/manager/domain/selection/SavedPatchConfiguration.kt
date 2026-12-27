@@ -108,7 +108,7 @@ internal fun patchChangesSince(
         val new = bundle.patches.mapTo(mutableSetOf()) { it.name } - seen
         new.takeIf { it.isNotEmpty() }?.let { bundle.uid to it }
     }.toMap(),
-    removed = saved.mapValues { (bundleUid, names) ->
+    removed = saved.mapValues { [bundleUid, names] ->
         val missing = names - validated[bundleUid].orEmpty()
         known(bundleUid)?.let(missing::intersect) ?: missing
     }.filterValues { it.isNotEmpty() }
@@ -141,7 +141,7 @@ internal fun keepingStored(
 ): PatchSelection = buildMap {
     putAll(selection)
 
-    kept.forEach { (bundleUid, names) ->
+    kept.forEach { [bundleUid, names] ->
         val restored = stored[bundleUid].orEmpty() intersect names
         if (restored.isNotEmpty()) put(bundleUid, getOrDefault(bundleUid, emptySet()) + restored)
     }
@@ -234,7 +234,7 @@ class SavedPatchConfiguration(
         val saved = saved(configurationKey, bundles).takeIf { it.isNotEmpty() } ?: return null
         val validated = validatePatchSelection(saved, bundles.patchesByName())
         if (validated != saved) {
-            val missing = saved.mapValues { (bundleUid, names) -> names - validated[bundleUid].orEmpty() }
+            val missing = saved.mapValues { [bundleUid, names] -> names - validated[bundleUid].orEmpty() }
                 .filterValues { it.isNotEmpty() }
             Log.i(LOG_TAG, "Saved selection of $configurationKey names patches its sources lack: $missing")
         }
@@ -256,7 +256,7 @@ class SavedPatchConfiguration(
             optionsRepository.getAllOptionsForPackage(configurationKey, patchesByName)
         }
             .filterKeys { it in uids }
-            .mapValues { (bundleUid, patchOptions) -> patchOptions - otherBuildPatches[bundleUid].orEmpty() }
+            .mapValues { [bundleUid, patchOptions] -> patchOptions - otherBuildPatches[bundleUid].orEmpty() }
         return validatePatchOptions(saved, patchesByName)
     }
 
@@ -287,7 +287,7 @@ class SavedPatchConfiguration(
         val kept = patchesToKeep(seenPatches, otherBuildPatches, saved)
         selectionRepository.updateSelection(configurationKey, keepingStored(selection, stored, kept), scope)
         optionsRepository.saveOptions(configurationKey, options, keeping = kept)
-        seenPatches.forEach { (bundleUid, patchNames) ->
+        seenPatches.forEach { [bundleUid, patchNames] ->
             val seenForOtherBuilds = otherBuildPatches[bundleUid].orEmpty().takeIf { it.isNotEmpty() }
                 ?.let { names -> selectionRepository.getSeenPatches(configurationKey, bundleUid)?.intersect(names) }
                 .orEmpty()
@@ -301,7 +301,7 @@ class SavedPatchConfiguration(
             selectionRepository.getAllSelectionsForPackage(configurationKey)
         }
             .filterKeys { it in byUid }
-            .mapValues { (bundleUid, names) -> names - byUid.getValue(bundleUid).otherBuildPatches }
+            .mapValues { [bundleUid, names] -> names - byUid.getValue(bundleUid).otherBuildPatches }
             .filterValues { it.isNotEmpty() }
     }
 }

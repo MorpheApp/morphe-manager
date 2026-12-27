@@ -118,7 +118,7 @@ private fun DialogHostScope.CreatorGuideDialog(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
         ) {
-            sections.forEach { (sectionTitle, body) ->
+            sections.forEach { [sectionTitle, body] ->
                 Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall)) {
                     Text(
                         text = sectionTitle,

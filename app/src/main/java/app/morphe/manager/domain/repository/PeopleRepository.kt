@@ -204,9 +204,9 @@ class PeopleRepository(
          * the English ones they translate. Someone with no translation keeps the English summary.
          */
         fun withSummaries(translations: Map<String, Map<String, List<String>>>): People = copy(
-            contributorDetails = contributorDetails.mapValues { (period, byName) ->
+            contributorDetails = contributorDetails.mapValues { [period, byName] ->
                 val translated = translations[period].orEmpty()
-                byName.mapValues { (name, contribution) ->
+                byName.mapValues { [name, contribution] ->
                     val summary = translated[name]?.let(::summaryLines)?.takeIf { it.isNotEmpty() }
                         ?: summaryLines(contribution.summary)
                     contribution.copy(summary = summary)

@@ -49,7 +49,7 @@ class ColorContrastTest {
         val selected = Color(0xFF004884).copy(alpha = 0.55f) to Color(0xFFD4E3FF)
         val recommended = Color(0xFF543F5E).copy(alpha = 0.6f) to Color(0xFFF6D9FF)
 
-        listOf(selected, recommended).forEach { (fill, label) ->
+        listOf(selected, recommended).forEach { [fill, label] ->
             assertEquals(label, label.readableOn(fill, PureBlack))
         }
     }

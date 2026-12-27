@@ -158,7 +158,7 @@ class PM(
         if (held.isEmpty()) return emptyList()
 
         val signer = getArchiveSignature(apk) ?: return emptyList()
-        val contested = held.filter { (_, holder) -> getSignature(holder) != signer }.mapTo(HashSet()) { it.first }
+        val contested = held.filter { [_, holder] -> getSignature(holder) != signer }.mapTo(HashSet()) { it.first }
         if (contested.isEmpty()) return emptyList()
 
         return getKnownPackagesWithPermissions().filter { info ->

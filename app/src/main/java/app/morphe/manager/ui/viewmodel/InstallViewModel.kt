@@ -264,7 +264,7 @@ class InstallViewModel(
 
             try {
                 // APK metadata reads parse the archive on disk; keep them off the main thread
-                val (packageInfo, existingInfo) = withContext(Dispatchers.IO) {
+                val [packageInfo, existingInfo] = withContext(Dispatchers.IO) {
                     val pi = pm.requirePackageInfo(outputFile, PackageManager.GET_META_DATA or PackageManager.GET_PERMISSIONS)
                     pi to pm.getPackageInfo(pi.packageName)
                 }
@@ -1066,8 +1066,8 @@ class InstallViewModel(
         val owned = withContext(Dispatchers.IO) {
             holders.map { it to (pm.packageOwner(it.packageName) ?: PackageOwner.USER) }
         }
-        val (next, owner) = owned.firstOrNull { (_, owner) -> owner == PackageOwner.USER } ?: owned.first()
-        val labels = withContext(Dispatchers.IO) { owned.map { (info, _) -> with(pm) { info.label() } } }
+        val [next, owner] = owned.firstOrNull { [_, owner] -> owner == PackageOwner.USER } ?: owned.first()
+        val labels = withContext(Dispatchers.IO) { owned.map { [info, _] -> with(pm) { info.label() } } }
         return InstallState.Conflict(next.packageName, owner = owner, permissionHolders = labels)
     }
 

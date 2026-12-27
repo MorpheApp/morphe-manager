@@ -194,7 +194,7 @@ class ContentTranslator(
         @Synchronized
         fun complete(results: Map<String, String>) {
             translations.putAll(results)
-            results.forEach { (text, translation) -> inFlight.remove(text)?.complete(translation) }
+            results.forEach { [text, translation] -> inFlight.remove(text)?.complete(translation) }
             scheduleSave()
         }
 

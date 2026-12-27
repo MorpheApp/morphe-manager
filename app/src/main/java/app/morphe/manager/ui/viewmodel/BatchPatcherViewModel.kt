@@ -752,7 +752,7 @@ class BatchPatcherViewModel(
         coordinator.chooseSource(pick.item.id, bundleUid)
         viewModelScope.launch {
             if (rememberChoice) {
-                val offered = pick.choices.mapTo(mutableSetOf()) { (bundle, _) -> bundle.uid }
+                val offered = pick.choices.mapTo(mutableSetOf()) { [bundle, _] -> bundle.uid }
                 sourceMuteRepository.keepOnly(pick.item.packageName, bundleUid, offered)
             }
             showApkChoice(pick.item, bundleUid)
@@ -964,7 +964,7 @@ class BatchPatcherViewModel(
                     }
                 }
                 candidates to skips
-            }.collect { (candidates, skips) ->
+            }.collect { [candidates, skips] ->
                 autoDownloadCandidates = candidates
                 autoDownloadSkips = skips
             }

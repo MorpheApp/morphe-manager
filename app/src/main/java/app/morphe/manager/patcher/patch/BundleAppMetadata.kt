@@ -44,8 +44,8 @@ data class BundleAppMetadata(
             enabled: Map<String, BundleAppMetadata>,
             all: Map<String, BundleAppMetadata>
         ): Map<String, String> = buildMap {
-            all.forEach { (packageName, metadata) -> metadata.displayName?.let { put(packageName, it) } }
-            enabled.forEach { (packageName, metadata) -> metadata.displayName?.let { put(packageName, it) } }
+            all.forEach { [packageName, metadata] -> metadata.displayName?.let { put(packageName, it) } }
+            enabled.forEach { [packageName, metadata] -> metadata.displayName?.let { put(packageName, it) } }
         }
 
         /**

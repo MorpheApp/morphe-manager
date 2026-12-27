@@ -841,7 +841,7 @@ private fun BatchRunHeader(state: BatchRunState) {
             targetState = state.position to state.total,
             transitionSpec = Animations.counterTransitionSpec,
             label = "batch_run_counter"
-        ) { (position, total) ->
+        ) { [position, total] ->
             Text(
                 text = stringResource(
                     R.string.batch_patch_progress_counter,
@@ -892,7 +892,7 @@ private fun BatchPolicyCard(
     runnableCount: Int,
     onPolicyChange: (BatchInstallPolicy) -> Unit
 ) {
-    val (title, subtitle) = when (mountCount) {
+    val [title, subtitle] = when (mountCount) {
         0 -> R.string.batch_patch_policy_install to R.string.batch_patch_policy_install_description
         runnableCount -> R.string.batch_patch_policy_mount to R.string.batch_patch_policy_mount_description
         else -> R.string.batch_patch_policy_install_mount to R.string.batch_patch_policy_install_mount_description
@@ -1300,7 +1300,7 @@ private fun itemDetails(item: BatchPatchItem): String = when (item.state) {
 /** Compact status pill, sized to its text so the app name keeps the rest of the row. */
 @Composable
 private fun BatchStateBadge(state: BatchItemState) {
-    val (labelRes, tone) = when (state) {
+    val [labelRes, tone] = when (state) {
         BatchItemState.READY -> R.string.ready to SemanticTone.Primary
         BatchItemState.RUNNING -> R.string.patching to SemanticTone.Primary
         BatchItemState.SUCCEEDED -> R.string.done to SemanticTone.Success

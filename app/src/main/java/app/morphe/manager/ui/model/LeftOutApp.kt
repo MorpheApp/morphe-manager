@@ -42,7 +42,7 @@ internal fun leftOutApps(
 ): List<LeftOutApp> {
     val brought = enabledInfo.values.flatMapTo(HashSet()) { it.appsBrought(keptFrom) }
     val listedBy = LinkedHashMap<String, MutableList<Int>>()
-    enabledInfo.forEach { (uid, info) ->
+    enabledInfo.forEach { [uid, info] ->
         info.listedApps.forEach { packageName ->
             if (packageName !in brought && packageName !in onHome) {
                 listedBy.getOrPut(packageName) { mutableListOf() } += uid
@@ -50,6 +50,6 @@ internal fun leftOutApps(
         }
     }
     return listedBy
-        .map { (packageName, sourceUids) -> describe(packageName, sourceUids) }
+        .map { [packageName, sourceUids] -> describe(packageName, sourceUids) }
         .sortedBy { it.displayName.lowercase(Locale.ROOT) }
 }

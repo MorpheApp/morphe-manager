@@ -241,7 +241,7 @@ fun DialogHostScope.PeopleDialog(
     // laying the list out anew
     val periodChange = if (list == PeopleList.CONTRIBUTORS) {
         val shownPlaces = remember { ShownPlaces() }
-        SideEffect { shownPlaces.places = persons.orEmpty().withIndex().associate { (place, person) -> person.url to place } }
+        SideEffect { shownPlaces.places = persons.orEmpty().withIndex().associate { [place, person] -> person.url to place } }
         remember(period) { PeriodChange(shownPlaces.places) }
     } else null
     // Every backer for the supporters, of whom only the named ones are listed

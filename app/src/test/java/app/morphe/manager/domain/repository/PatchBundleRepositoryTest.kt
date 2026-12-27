@@ -175,7 +175,7 @@ class PatchBundleRepositoryTest {
 
     @Test
     fun `a source that cannot be reached is reported beside the ones that can`() = test {
-        val (broken, working) = repository.createRemotes(
+        val [broken, working] = repository.createRemotes(
             listOf("https://gone.example.com/patches-bundle.json", publish("one"))
         )
         awaitInstalled(working, "1.0.0")
@@ -304,7 +304,7 @@ class PatchBundleRepositoryTest {
     fun `removing one of the sources updating leaves nothing of it behind`() = test {
         manifests = CountDownLatch(1)
         val links = listOf(publish("one"), publish("two"))
-        val (removed, kept) = repository.createRemotes(links)
+        val [removed, kept] = repository.createRemotes(links)
         repository.activeUpdateUidsFlow.first { removed in it }
         while (requests[links.first()] == null) delay(10.milliseconds)
         val directory = source(removed)!!.patchesJarFile.parentFile!!
@@ -320,7 +320,7 @@ class PatchBundleRepositoryTest {
     @Test
     fun `a link changed during an update is the one downloaded from`() = test {
         manifests = CountDownLatch(1)
-        val (changed, other) = repository.createRemotes(listOf(publish("one"), publish("two")))
+        val [changed, other] = repository.createRemotes(listOf(publish("one"), publish("two")))
         repository.activeUpdateUidsFlow.first { changed in it }
         repository.changeRemoteLink(source(changed)!!, publish("three", "3.0.0"))
         repository.bundleState.first { source(changed)?.endpoint?.contains("three") == true }

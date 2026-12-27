@@ -41,7 +41,7 @@ class LogItemAccumulatorTest {
         val batchResult = LogItemAccumulator().appendAll(stream).toList()
 
         val accumulator = LogItemAccumulator()
-        for ((level, message) in stream) {
+        for ([level, message] in stream) {
             accumulator.append(level, message)
         }
 

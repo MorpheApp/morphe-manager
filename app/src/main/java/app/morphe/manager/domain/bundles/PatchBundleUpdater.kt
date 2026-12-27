@@ -126,7 +126,7 @@ class PatchBundleUpdater(
     /** Runs [request] once no other update does, and returns when it is over. */
     suspend fun runAndAwait(request: BundleUpdateRequest) {
         while (true) {
-            val (running, ours) = jobMutex.withLock {
+            val [running, ours] = jobMutex.withLock {
                 job?.takeIf { it.isActive }?.let { it to false } ?: (launch(request) to true)
             }
             running.join()

@@ -86,7 +86,7 @@ internal fun <T> buildPatchGroups(
     isEnabled: (T) -> Boolean = { false }
 ): List<PatchGroup<T>> {
     val byCategory = patches.groupBy { infoOf(it).category }
-    val (universal, ungrouped) = byCategory[null].orEmpty().partition { infoOf(it).isUniversal }
+    val [universal, ungrouped] = byCategory[null].orEmpty().partition { infoOf(it).isUniversal }
 
     return buildList {
         if (ungrouped.isNotEmpty()) {
@@ -316,7 +316,7 @@ internal fun <T> LazyListScope.patchGroupRows(
         head == null -> groups.map(groupRows)
         head.folded -> listOf(listOf(PatchBlockRow.Head))
         else -> {
-            val (universal, headed) = groups.partition { it.key == UNIVERSAL_GROUP_KEY }
+            val [universal, headed] = groups.partition { it.key == UNIVERSAL_GROUP_KEY }
             listOf(listOf(PatchBlockRow.Head) + headed.flatMap(groupRows)) + universal.map(groupRows)
         }
     }

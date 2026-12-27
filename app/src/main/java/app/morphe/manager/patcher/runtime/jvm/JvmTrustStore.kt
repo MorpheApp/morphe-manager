@@ -59,7 +59,7 @@ object JvmTrustStore {
         output.writeInt(MAGIC)
         output.writeInt(VERSION)
         output.writeInt(certificates.size)
-        certificates.forEach { (alias, certificate) ->
+        certificates.forEach { [alias, certificate] ->
             val encoded = certificate.encoded
             output.writeInt(TRUSTED_CERTIFICATE_TAG)
             output.writeUTF(alias)

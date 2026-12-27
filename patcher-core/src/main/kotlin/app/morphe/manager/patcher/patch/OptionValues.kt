@@ -49,10 +49,10 @@ fun optionValueFromJson(element: JsonElement): Any? = when (element) {
 fun Map<String, Patch>.applyPatchOptions(
     options: Map<String, Map<String, Any?>>,
     logger: Logger
-) = options.forEach { (patchName, patchOptions) ->
+) = options.forEach { [patchName, patchOptions] ->
     val patch = this[patchName] ?: return@forEach
 
-    patchOptions.forEach setOption@{ (key, value) ->
+    patchOptions.forEach setOption@{ [key, value] ->
         // Writing null would erase the default the patch falls back to
         if (value == null) return@setOption
 

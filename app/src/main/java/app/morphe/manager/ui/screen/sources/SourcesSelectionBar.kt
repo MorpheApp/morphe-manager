@@ -90,7 +90,7 @@ internal fun SourcesSelectionBar(
         exitsOnEnable: Boolean = true,
         onSet: (List<PatchBundleSource>, Boolean) -> Unit
     ) {
-        val (on, off) = applicable.partition(isOn)
+        val [on, off] = applicable.partition(isOn)
         // Held while nothing picked takes the setting, so the panel keeps its rows
         if (off.isNotEmpty() || on.isEmpty()) {
             val enable = { onSet(off, true) }

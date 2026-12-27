@@ -86,7 +86,7 @@ class AccessTokensEditor(
      * not saved, while one it could not be asked about is, as it may well be fine.
      */
     fun save() = scope.launch {
-        val turnedDown = forms.entries.firstOrNull { (host, form) ->
+        val turnedDown = forms.entries.firstOrNull { [host, form] ->
             form.verdict { tokens.check(host, it) } == TokenCheck.Rejected
         }
         // Opened rather than left out of the save, so it is plain which token holds it back
@@ -96,7 +96,7 @@ class AccessTokensEditor(
 
     /** Takes away the saved token of the host shown, leaving the others as they were saved. */
     fun removeShown() = scope.launch {
-        store(forms.mapValues { (host, form) -> if (host == shownHost) "" else form.saved })
+        store(forms.mapValues { [host, form] -> if (host == shownHost) "" else form.saved })
     }
 
     private suspend fun store(saved: Map<TokenHost, String>) {

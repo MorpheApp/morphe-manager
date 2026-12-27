@@ -490,7 +490,7 @@ private fun SelectionList(
             }
 
             if (expanded) {
-                bundleMap.entries.forEachIndexed { index, (bundleUid, patchCount) ->
+                bundleMap.entries.forEachIndexed { index, [bundleUid, patchCount] ->
                     item(key = "$packageName:$bundleUid") {
                         BundleSelectionItem(
                             packageName = packageName,
@@ -908,7 +908,7 @@ private fun DialogHostScope.PatchDetailsDialog(
                 icon = MaterialSymbols.Rounded.Content_copy,
                 enabled = sections.isNotEmpty(),
                 onClick = {
-                    val lists = sections.map { (title, part) ->
+                    val lists = sections.map { [title, part] ->
                         (if (target is PatchDetailsTarget.Set) title else subtitle) to part.entries
                     }
                     copyToClipboard(patchListText(title = target.appDisplayName, lists = lists))
@@ -932,7 +932,7 @@ private fun DialogHostScope.PatchDetailsDialog(
                 isCentered = true
             )
         } else {
-            sections.forEach { (title, part) ->
+            sections.forEach { [title, part] ->
                 LabeledSection(
                     title = title,
                     count = part.patchCount,

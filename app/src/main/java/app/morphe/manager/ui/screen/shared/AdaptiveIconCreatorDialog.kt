@@ -500,7 +500,7 @@ private fun HomeScreenPreview(
 ) {
     val backdrop = rememberBackdrop()
     val labelColor = remember(backdrop) { backdrop.base.contrastingContent() }
-    val (themedBackground, themedForeground) = themedIconColors()
+    val [themedBackground, themedForeground] = themedIconColors()
 
     Box(
         modifier = Modifier

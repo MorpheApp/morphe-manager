@@ -116,7 +116,7 @@ class HomeAppButtonPreferences(context: Context) {
      */
     private val ignoredPatchReleaseStore = IgnoredPerPackage(KEY_IGNORED_PATCH_RELEASES)
     val ignoredPatchReleases: Flow<Map<String, Set<String>>> = ignoredPatchReleaseStore.values.map { values ->
-        values.mapValues { (_, releases) -> releases.split(PATCH_RELEASE_SEPARATOR).toSet() }
+        values.mapValues { [_, releases] -> releases.split(PATCH_RELEASE_SEPARATOR).toSet() }
     }
 
     private fun loadHiddenPackages(): Set<String> {
@@ -205,7 +205,7 @@ class HomeAppButtonPreferences(context: Context) {
             prefs.edit {
                 putString(
                     key,
-                    values.entries.joinToString("\n") { (packageName, value) ->
+                    values.entries.joinToString("\n") { [packageName, value] ->
                         persistedLine(packageName, value)
                     }
                 )
@@ -346,7 +346,7 @@ class HomeAppButtonPreferences(context: Context) {
 
     private fun saveSourceOrders(sourceOrders: Map<Int, List<String>>) {
         val cleanSourceOrders = sourceOrders
-            .mapValues { (_, packageNames) -> packageNames.filter { it.isNotBlank() }.distinct() }
+            .mapValues { [_, packageNames] -> packageNames.filter { it.isNotBlank() }.distinct() }
             .filterValues { it.isNotEmpty() }
         prefs.edit {
             if (cleanSourceOrders.isEmpty()) {
@@ -354,7 +354,7 @@ class HomeAppButtonPreferences(context: Context) {
             } else {
                 putString(
                     KEY_SOURCE_ORDERS,
-                    cleanSourceOrders.entries.joinToString("\n") { (uid, packageNames) ->
+                    cleanSourceOrders.entries.joinToString("\n") { [uid, packageNames] ->
                         persistedLine(uid.toString(), *packageNames.map { it.sanitizePersistedField() }.toTypedArray())
                     }
                 )

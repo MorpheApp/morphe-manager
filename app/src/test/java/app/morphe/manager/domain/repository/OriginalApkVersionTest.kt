@@ -186,7 +186,7 @@ class OriginalApkVersionTest {
 
     private fun zip(vararg entries: Pair<String, ByteArray>): ByteArray = ByteArrayOutputStream().also { out ->
         ZipOutputStream(out).use { zip ->
-            entries.forEach { (name, content) ->
+            entries.forEach { [name, content] ->
                 zip.putNextEntry(ZipEntry(name))
                 zip.write(content)
                 zip.closeEntry()

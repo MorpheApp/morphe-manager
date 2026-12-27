@@ -119,13 +119,13 @@ class Runtime(
     }
 
     private fun requestedBundles(selectedPatches: PatchSelection, options: Options, patchFiles: Map<Int, String>) =
-        selectedPatches.map { (uid, patches) ->
+        selectedPatches.map { [uid, patches] ->
             PatchRequest.Bundle(
                 uid = uid,
                 patchesFile = requireNotNull(patchFiles[uid]) { "Patch bundle $uid does not exist" },
                 patches = patches,
-                options = options[uid].orEmpty().mapValues { (_, patchOptions) ->
-                    patchOptions.mapValues { (_, value) -> optionValueToJson(value) }
+                options = options[uid].orEmpty().mapValues { [_, patchOptions] ->
+                    patchOptions.mapValues { [_, value] -> optionValueToJson(value) }
                 }
             )
         }

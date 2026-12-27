@@ -472,8 +472,8 @@ internal fun MainAppsSection(
         derivedStateOf {
             val selected = selectedPackages.keys
             if (selected.isEmpty()) return@derivedStateOf null
-            val holding = groupPackages.filter { (_, packages) -> packages.containsAll(selected) }
-            val picked = holding.firstOrNull { (group, _) -> group.selectionKey() == state.pickedGroupKey }
+            val holding = groupPackages.filter { [_, packages] -> packages.containsAll(selected) }
+            val picked = holding.firstOrNull { [group, _] -> group.selectionKey() == state.pickedGroupKey }
             (picked ?: holding.firstOrNull())?.first
         }
     }

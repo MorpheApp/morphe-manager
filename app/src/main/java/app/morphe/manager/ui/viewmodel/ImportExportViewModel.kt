@@ -280,7 +280,7 @@ class ImportExportViewModel(
         target: Uri
     ) = viewModelScope.launch {
         messages.reportingFailure(R.string.settings_system_export_source_data_fail, "Failed to export source data") {
-            val (selections, optionsData) = withContext(Dispatchers.IO) {
+            val [selections, optionsData] = withContext(Dispatchers.IO) {
                 val patchList = patchSelectionRepository.exportForPackageAndBundle(
                     packageName,
                     bundleUid
@@ -373,7 +373,7 @@ class ImportExportViewModel(
             }
 
             // A file of one source's selections carries no sets
-            val (bundleFiles, sets) = withContext(Dispatchers.IO) {
+            val [bundleFiles, sets] = withContext(Dispatchers.IO) {
                 if (isAllSelections) {
                     json.decodeFromString<AllSelectionsExportFile>(bytes.decodeToString()).let { it.bundles to it.sets }
                 } else {
@@ -421,9 +421,9 @@ class ImportExportViewModel(
             // per device so the raw exported value only matches on the origin device
             val remapped = bundleFiles.map { file -> file to localUid(file.bundleUid, file.bundleSource) }
             // Only sources this device has can take rows, as the selection tables refer to them
-            val (present, missing) = remapped.partition { (_, uid) -> patchBundleRepository.isUidLoaded(uid) }
-            val incomingUids = present.mapTo(mutableSetOf()) { (_, uid) -> uid }
-            missing.forEach { (file) ->
+            val [present, missing] = remapped.partition { [_, uid] -> patchBundleRepository.isUidLoaded(uid) }
+            val incomingUids = present.mapTo(mutableSetOf()) { [_, uid] -> uid }
+            missing.forEach { [file] ->
                 Log.w(LOG_TAG, "Selections of a missing source not imported: ${file.bundleName} (${file.bundleSource})")
             }
 
@@ -441,13 +441,13 @@ class ImportExportViewModel(
                 }
             }
 
-            present.forEach { (exportFile, bundleUid) ->
+            present.forEach { [exportFile, bundleUid] ->
                 when (mode) {
                     PatchBundleRepository.ImportMode.Replace -> {
                         // Full per-bundle replace: reset first, then load from backup
                         patchSelectionRepository.import(bundleUid, exportFile.selections)
                         patchOptionsRepository.resetOptionsForPatchBundle(bundleUid)
-                        exportFile.options?.forEach { (packageName, packageOptions) ->
+                        exportFile.options?.forEach { [packageName, packageOptions] ->
                             patchOptionsRepository.importOptionsForBundle(
                                 packageName = packageName,
                                 bundleUid = bundleUid,
@@ -461,14 +461,14 @@ class ImportExportViewModel(
                         )
                     }
                     PatchBundleRepository.ImportMode.Merge -> {
-                        exportFile.selections.forEach { (packageName, patchList) ->
+                        exportFile.selections.forEach { [packageName, patchList] ->
                             patchSelectionRepository.importForPackageAndBundle(
                                 packageName = packageName,
                                 bundleUid = bundleUid,
                                 patches = patchList
                             )
                         }
-                        exportFile.options?.forEach { (packageName, packageOptions) ->
+                        exportFile.options?.forEach { [packageName, packageOptions] ->
                             patchOptionsRepository.importOptionsForBundle(
                                 packageName = packageName,
                                 bundleUid = bundleUid,
@@ -508,8 +508,8 @@ class ImportExportViewModel(
                 StoredSelectionSet(
                     packageName = set.packageName,
                     name = set.name,
-                    patches = sources.associate { (uid, source) -> uid to source.patches },
-                    options = sources.mapNotNull { (uid, source) -> source.options?.let { uid to it } }.toMap()
+                    patches = sources.associate { [uid, source] -> uid to source.patches },
+                    options = sources.mapNotNull { [uid, source] -> source.options?.let { uid to it } }.toMap()
                 )
             )
         }
@@ -565,7 +565,7 @@ class ImportExportViewModel(
             writer.write("Internal   : ${formatBytesForReport(stats.storageAvailable)} free / ${formatBytesForReport(stats.storageTotal)} total\n")
         }
         var sdCardIndex = 1
-        app.externalStorageVolumes().forEach { (isPrimary, root) ->
+        app.externalStorageVolumes().forEach { [isPrimary, root] ->
             if (isPrimary) {
                 writer.write("External   : ${formatBytesForReport(root.freeSpace)} free / ${formatBytesForReport(root.totalSpace)} total\n")
             } else {

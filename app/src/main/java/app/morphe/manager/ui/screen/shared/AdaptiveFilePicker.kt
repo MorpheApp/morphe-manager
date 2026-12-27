@@ -222,7 +222,7 @@ private fun <I> rememberPicker(
 
     // Every path reports back, including the ones that pick nothing. Callers track which
     // request is pending, and a silent exit would leave that state stuck on the last one
-    val (permissionContract, permissionName) = remember { fs.permissionContract() }
+    val [permissionContract, permissionName] = remember { fs.permissionContract() }
     val permissionLauncher = rememberLauncherForActivityResult(permissionContract) { granted ->
         if (granted) openPicker() else onResult(emptyList())
     }

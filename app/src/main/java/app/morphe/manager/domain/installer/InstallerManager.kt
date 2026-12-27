@@ -384,7 +384,7 @@ class InstallerManager(
      * entries are read again on every change while an installer choice is on screen.
      */
     private fun entryFor(token: Token): Entry {
-        val (label, description) = when (token) {
+        val [label, description] = when (token) {
             Token.Internal ->
                 R.string.home_app_info_install_type_system_installer to R.string.installer_internal_description
             Token.None -> R.string.installer_option_none to R.string.installer_none_description
@@ -397,7 +397,7 @@ class InstallerManager(
             Token.ShizukuPlayStore ->
                 R.string.home_app_info_install_type_shizuku_play_store to R.string.installer_shizuku_play_store_description
             is Token.Component -> {
-                val (appLabel, activityLabel) = resolveLabels(token.componentName)
+                val [appLabel, activityLabel] = resolveLabels(token.componentName)
                 return Entry(
                     token = token,
                     label = appLabel,

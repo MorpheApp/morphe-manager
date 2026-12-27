@@ -120,7 +120,7 @@ internal fun simpleModeChoice(
                 .filter(target::defaultSelected)
                 .mapTo(mutableSetOf()) { it.name }
         }
-        .filter { (_, patches) -> patches.isNotEmpty() }
+        .filter { [_, patches] -> patches.isNotEmpty() }
 
     // Third-party sources may ship every patch with use=false, which leaves them to be set up by hand
     if (withPatches.isEmpty()) return SimpleChoice.NothingByDefault
@@ -135,7 +135,7 @@ internal fun simpleModeChoice(
     }
 
     if (withPatches.size > 1) return SimpleChoice.Choose(withPatches)
-    return SimpleChoice.Patches(withPatches.associate { (bundle, patches) -> bundle.uid to patches }, allowIncompatible)
+    return SimpleChoice.Patches(withPatches.associate { [bundle, patches] -> bundle.uid to patches }, allowIncompatible)
 }
 
 /**

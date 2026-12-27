@@ -50,7 +50,7 @@ internal fun producesClone(
  * half of [producesClone] that is already known before the run.
  */
 internal fun PatchSelection.selectsRename(declaresPackageName: (bundleUid: Int, patchName: String) -> Boolean) =
-    any { (bundleUid, patchNames) -> patchNames.any { declaresPackageName(bundleUid, it) } }
+    any { [bundleUid, patchNames] -> patchNames.any { declaresPackageName(bundleUid, it) } }
 
 /** Whether the patch [patchName] of source [bundleUid] is one of [PatchInfo.declaresPackageName]. */
 internal fun Iterable<PatchBundleInfo.Scoped>.patchDeclaresPackageName(bundleUid: Int, patchName: String) =

@@ -220,7 +220,7 @@ internal class LogItemAccumulator(private val maxItems: Int = Int.MAX_VALUE) {
     }
 
     fun appendAll(entries: List<Pair<LogLevel, String>>): List<LogItem> {
-        for ((level, message) in entries) {
+        for ([level, message] in entries) {
             append(level, message)
         }
         return items

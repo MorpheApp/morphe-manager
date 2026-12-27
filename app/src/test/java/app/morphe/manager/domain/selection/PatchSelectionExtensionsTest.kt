@@ -74,7 +74,7 @@ class PatchSelectionExtensionsTest {
     )
 
     private fun payload(vararg bundles: Pair<Int, List<String>>) = SelectionPayload(
-        bundles = bundles.map { (uid, patches) ->
+        bundles = bundles.map { [uid, patches] ->
             SelectionPayload.BundleSelection(bundleUid = uid, patches = patches)
         }
     )
@@ -420,7 +420,7 @@ class PatchSelectionExtensionsTest {
 
         val listed = listOf(otherVersion, anyVersion, pinned).listedWith(emptyMap())
 
-        assertEquals(listOf(2, 1, 3), listed.map { (bundle, _) -> bundle.uid })
+        assertEquals(listOf(2, 1, 3), listed.map { [bundle, _] -> bundle.uid })
     }
 
     @Test
@@ -435,7 +435,7 @@ class PatchSelectionExtensionsTest {
             leadingBundleUid = 3
         )
 
-        assertEquals(listOf(3, 2, 1), listed.map { (bundle, _) -> bundle.uid })
+        assertEquals(listOf(3, 2, 1), listed.map { [bundle, _] -> bundle.uid })
     }
 
     @Test
@@ -447,7 +447,7 @@ class PatchSelectionExtensionsTest {
 
         assertEquals(
             listOf(1 to listOf("A" to false, "B" to true)),
-            listed.map { (bundle, patches) -> bundle.uid to patches.map { (patch, on) -> patch.name to on } }
+            listed.map { [bundle, patches] -> bundle.uid to patches.map { [patch, on] -> patch.name to on } }
         )
     }
 

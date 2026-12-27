@@ -52,7 +52,7 @@ fun SimplePatchingInProgress(
     val run = patchProgress.state.collectAsRunState()
     // Only the counts, so the patcher getting on with a task leaves the screen as it is
     val patchCounts by remember(run) { derivedStateOf { run.value.run { completedPatches to totalPatches } } }
-    val (completed, total) = patchCounts
+    val [completed, total] = patchCounts
     val context = LocalContext.current
 
     val currentMessage = remember {

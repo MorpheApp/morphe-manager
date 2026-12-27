@@ -77,7 +77,7 @@ data class PatchRunState(
     /** How far through its parts the step is, 0 for a step not made of any. */
     private fun stepFraction(step: StepId): Double {
         val parts = STEP_PARTS[step] ?: return 0.0
-        return parts.entries.sumOf { (part, share) ->
+        return parts.entries.sumOf { [part, share] ->
             share * when (part) {
                 StepPart.Patches -> completedPatches / totalPatches.coerceAtLeast(1).toDouble()
                 is StepPart.Task -> taskFractions[part.task]?.toDouble() ?: 0.0

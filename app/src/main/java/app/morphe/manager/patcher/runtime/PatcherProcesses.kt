@@ -294,8 +294,8 @@ class PatcherProcesses(
 
     /** Starts the host in the process of [connection], in the JVM of [launch], or on ART if null. */
     private suspend fun startIn(connection: PatcherConnection, launch: JvmLaunch?): StartedHost {
-        val (commands, commandsSink) = ParcelFileDescriptor.createPipe()
-        val (events, eventsSink) = ParcelFileDescriptor.createPipe()
+        val [commands, commandsSink] = ParcelFileDescriptor.createPipe()
+        val [events, eventsSink] = ParcelFileDescriptor.createPipe()
         val started = try {
             // Ends the process gets copies of, closed here so that its end closes the pipes
             commands.use {

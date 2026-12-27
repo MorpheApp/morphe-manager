@@ -91,7 +91,7 @@ fun AppCardColorSelector(
             PreviewAppCard(app = previewApp, appColors = previewAppColors)
         }
 
-        OptionGroup(items = MODE_OPTIONS) { (optionMode, icon), shape, source, itemModifier ->
+        OptionGroup(items = MODE_OPTIONS) { [optionMode, icon], shape, source, itemModifier ->
             ModernIconOptionCard(
                 selected = optionMode == mode,
                 onClick = { onModeSelected(optionMode) },

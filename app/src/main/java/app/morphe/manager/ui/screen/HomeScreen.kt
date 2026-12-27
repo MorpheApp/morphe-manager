@@ -276,7 +276,7 @@ fun HomeScreen(
         blockedSources = AlertState.about(sourceSummary.blocked, onShow = openSourceIssues),
         metadataErrors = AlertState.about(sourceSummary.unreachable, onShow = openSourceIssues),
         // By the versions waiting, so a newer release brings a swiped one back
-        sourceUpdates = AlertState.about(pendingSourceUpdates.map { (uid, version) -> "$uid:$version" }) {
+        sourceUpdates = AlertState.about(pendingSourceUpdates.map { [uid, version] -> "$uid:$version" }) {
             homeViewModel.sources.downloadPendingUpdates()
         },
         // By what each app would be rebuilt for, so a newer version or another app brings a

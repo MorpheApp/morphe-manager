@@ -227,7 +227,7 @@ fun DialogHostScope.BundlePatchesDialog(
 /** [patches] as the list's blocks, the universal ones last under [universalTitle]. */
 private fun patchSections(patches: SourcePatches, universalTitle: String): List<PatchListSection> =
     buildList {
-        patches.byApp.forEach { (app, appPatches) ->
+        patches.byApp.forEach { [app, appPatches] ->
             val packageName = app.packageName ?: return@forEach
             add(
                 PatchListSection(
@@ -277,7 +277,7 @@ fun BundleChangelogHost(
     val shown = request?.let {
         sources.filterIsInstance<RemotePatchBundle>().find { it.uid == request.bundleUid }?.let { request to it }
     }
-    DialogHost(target = shown) { (request, bundle) ->
+    DialogHost(target = shown) { [request, bundle] ->
         // The notes are read against the version installed when the dialog opened, so only another
         // request starts the fetch over: an update landing underneath must not reset it
         key(request) {
@@ -309,12 +309,12 @@ fun AppChangelogHost(
             .takeIf { it.isNotEmpty() }
             ?.let { request to it }
     }
-    DialogHost(target = shown) { (request, pages) ->
+    DialogHost(target = shown) { [request, pages] ->
         // See BundleChangelogHost: only another request starts the fetch over
         key(request) {
             val single = pages.singleOrNull()
             if (single != null) {
-                val (page, bundle) = single
+                val [page, bundle] = single
                 BundleChangelogDialog(
                     src = bundle,
                     onDismissRequest = onDismissRequest,
@@ -385,11 +385,11 @@ private fun DialogHostScope.AppChangelogDialog(
     onDismissRequest: () -> Unit
 ) {
     // Kept by source, so one deleted under the dialog takes only its own notes with it
-    val changelogs = pages.map { (page, src) ->
+    val changelogs = pages.map { [page, src] ->
         key(src.uid) { rememberBundleChangelogLoader(src, page.sinceVersion, page.subject) }
     }
 
-    val pagerState = rememberSourcePagerState(pages.map { (_, src) -> src.uid })
+    val pagerState = rememberSourcePagerState(pages.map { [_, src] -> src.uid })
 
     // Not before the dialog has come in, so the shimmer is always seen first, see BundleChangelogDialog
     var entered by remember { mutableStateOf(false) }
@@ -416,7 +416,7 @@ private fun DialogHostScope.AppChangelogDialog(
                 // The tabs between the sources stay put while the notes scroll
                 content = {
                     SourceTabRow(pagerState, modifier = Modifier.padding(top = Defaults.SpaceSmall)) { index, selected, onClick ->
-                        val (_, src) = pages.getOrNull(index) ?: return@SourceTabRow
+                        val [_, src] = pages.getOrNull(index) ?: return@SourceTabRow
                         SourceTab(
                             source = src,
                             name = src.displayTitle,
@@ -438,7 +438,7 @@ private fun DialogHostScope.AppChangelogDialog(
                 .weight(1f)
                 .fillMaxWidth()
         ) { index, listState, modifier ->
-            val (page, src) = pages.getOrNull(index) ?: return@SourcePager
+            val [page, src] = pages.getOrNull(index) ?: return@SourcePager
             val changelog = changelogs[index]
             BundleChangelogContent(
                 state = changelog.state,

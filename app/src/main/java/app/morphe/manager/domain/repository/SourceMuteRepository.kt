@@ -37,7 +37,7 @@ class SourceMuteRepository(db: AppDatabase) {
     val mutedSources: Flow<Map<String, Set<Int>>> = dao.getAll()
         .map { mutes ->
             mutes.groupBy({ it.packageName }, { it.patchBundle })
-                .mapValues { (_, uids) -> uids.toSet() }
+                .mapValues { [_, uids] -> uids.toSet() }
         }
         .distinctUntilChanged()
 
@@ -95,7 +95,7 @@ class SourceMuteRepository(db: AppDatabase) {
         val tracked = dao.getAppListBundleUids().toSet()
         if (tracked.isEmpty()) return
         dao.leaveOutNewApps(
-            bundles.filterKeys { it in tracked }.mapValues { (_, info) -> info.listedApps }
+            bundles.filterKeys { it in tracked }.mapValues { [_, info] -> info.listedApps }
         )
     }
 

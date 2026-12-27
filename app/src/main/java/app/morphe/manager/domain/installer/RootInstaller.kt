@@ -451,7 +451,7 @@ class RootInstaller(
             app.assets.open("root/$file").use { String(it.readBytes()) }
                 .replace("\r\n", "\n")
                 .replace("\r", "\n")
-                .let { text -> placeholders.entries.fold(text) { acc, (key, value) -> acc.replace(key, escape(value)) } }
+                .let { text -> placeholders.entries.fold(text) { acc, [key, value] -> acc.replace(key, escape(value)) } }
         }
         val stockPathsFile = if (stockModuleApkWritten) {
             mapOf(STOCK_PATHS_FILE to stockMountPaths.joinToString("\n", postfix = "\n"))
@@ -459,7 +459,7 @@ class RootInstaller(
             emptyMap()
         }
         val noMountFile = NO_MOUNT_MARKER to noMountMarker(prefs.noMountOnly.get())
-        val textFiles = (moduleFiles + stockPathsFile + noMountFile).mapKeys { (name, _) -> "$modulePath/$name" }
+        val textFiles = (moduleFiles + stockPathsFile + noMountFile).mapKeys { [name, _] -> "$modulePath/$name" }
         val patchedModuleApk = "$modulePath/$packageName.apk"
         val apkPaths = listOfNotNull(patchedModuleApk, stockModuleApk.takeIf { stockModuleApkWritten }) +
                 stockSplitApks.values
@@ -467,7 +467,7 @@ class RootInstaller(
         try {
             stageModuleFiles(modulePath, textFiles)
             stockCopy?.let { stageCopy(it.absolutePath, stockModuleApk, "Stock APK doesn't exist") }
-            stockSplitApks.forEach { (source, target) -> stageCopy(source, target, "Stock split APK doesn't exist") }
+            stockSplitApks.forEach { [source, target] -> stageCopy(source, target, "Stock split APK doesn't exist") }
             stageCopy(patchedAPK.absolutePath, patchedModuleApk, "File doesn't exist")
             setStagedFilePermissions(
                 apkPaths = apkPaths,
@@ -684,7 +684,7 @@ class RootInstaller(
      * @param files The name each file gets in the session, with its quoted path.
      */
     private fun sessionInstallCommand(options: String, files: List<Pair<String, String>>): String {
-        val writes = files.joinToString(" && ") { (name, path) ->
+        val writes = files.joinToString(" && ") { [name, path] ->
             $$"""pm install-write -S "$(stat -c %s $$path)" "$session" $${name.shellQuote()} $$path"""
         }
         return $$"""session="$(pm install-create $$options | sed -n 's/.*\[\([0-9]*\)\].*/\1/p')" && [ -n "$session" ] && { $$writes && pm install-commit "$session" || { pm install-abandon "$session"; false; }; }"""
@@ -775,7 +775,7 @@ class RootInstaller(
 
     /** Stages each of [files], keyed by the path it ends up at, in [modulePath], which is created first. */
     private suspend fun stageModuleFiles(modulePath: String, files: Map<String, String>) {
-        val commands = listOf("mkdir -p ${modulePath.shellQuote()}") + files.map { (path, content) ->
+        val commands = listOf("mkdir -p ${modulePath.shellQuote()}") + files.map { [path, content] ->
             "printf '%s' ${content.shellQuote()} > ${staged(path).shellQuote()}"
         }
         execute(commands.joinToString(" && ")).assertSuccess("Failed to write the module files")

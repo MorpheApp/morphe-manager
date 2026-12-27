@@ -141,7 +141,7 @@ class HomeSources(
         val pending = PendingMpp(uri, uri.displayName(contentResolver), manifest = null, check = null)
         pendingMpp = pending
         coroutineScope.launch {
-            val (manifest, check) = inspectLocalFile(uri)
+            val [manifest, check] = inspectLocalFile(uri)
             // A file opened in the meantime, or a dismissed prompt, is not described by this one
             if (pendingMpp == pending) pendingMpp = pending.copy(manifest = manifest, check = check)
         }
@@ -198,7 +198,7 @@ class HomeSources(
         pickedBundles = pickedBundles + fresh
         fresh.filter { it.check == null }.forEach { picked ->
             coroutineScope.launch {
-                val (manifest, check) = inspectLocalFile(picked.uri)
+                val [manifest, check] = inspectLocalFile(picked.uri)
                 pickedBundles = pickedBundles.map {
                     if (it.uri == picked.uri) it.copy(bundleName = manifest?.name, check = check) else it
                 }
@@ -282,14 +282,14 @@ class HomeSources(
         if (imports.isEmpty()) return emptyList()
         val importing = messages.showUntilDismissed(R.string.importing_ellipsis)
         val imported = try {
-            imports.map { (uri, replacingUid) -> replacingUid to importLocalFile(uri, replacingUid) }
+            imports.map { [uri, replacingUid] -> replacingUid to importLocalFile(uri, replacingUid) }
         } finally {
             importing.dismiss()
         }
         // A file that failed has already said why
-        if (imported.any { (_, uid) -> uid != null }) messages.show(R.string.imported_successfully)
+        if (imported.any { [_, uid] -> uid != null }) messages.show(R.string.imported_successfully)
         // Two files carrying the same bundle land on the same source
-        return imported.mapNotNull { (replacingUid, uid) -> uid.takeIf { replacingUid == null } }.distinct()
+        return imported.mapNotNull { [replacingUid, uid] -> uid.takeIf { replacingUid == null } }.distinct()
     }
 
     /**
@@ -337,7 +337,7 @@ class HomeSources(
             }
         }
         if (scope != SourceScope.Whole) withContext(NonCancellable) {
-            loaded.forEach { (uid, bundle) ->
+            loaded.forEach { [uid, bundle] ->
                 if (scope.isMetBy(bundle)) sourceMuteRepository.markNewAppsSeen(uid)
                 else sourceMuteRepository.resetForBundle(uid)
             }

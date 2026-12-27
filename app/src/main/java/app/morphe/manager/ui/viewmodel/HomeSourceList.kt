@@ -60,7 +60,7 @@ class SourceSearch internal constructor(
     // The texts PatchInfo.matchesQuery and appMatchesQuery read, lowercased once here, so a
     // keystroke runs a plain contains instead of a case-blind one, which costs several times more.
     // Blocked sources stay out, since nothing they hold is reachable anyway
-    private val sources: List<SearchedSource> = bundleInfo.mapNotNull { (uid, info) ->
+    private val sources: List<SearchedSource> = bundleInfo.mapNotNull { [uid, info] ->
         if (uid in blocked) return@mapNotNull null
         SearchedSource(
             uid = uid,
@@ -190,7 +190,7 @@ private class SourceCatalog(
     val isLoading = ready == null
     val sources: List<PatchBundleSource> = ready?.sources?.values?.toList().orEmpty()
     val bundleInfo: Map<Int, PatchBundleInfo> = ready?.info.orEmpty()
-    val patchCounts = bundleInfo.mapValues { (_, info) -> info.patches.size }
+    val patchCounts = bundleInfo.mapValues { [_, info] -> info.patches.size }
     val withExperimentalVersions = bundleInfo.filterValues { it.hasExperimentalVersions() }.keys
     // Reading what a source requires opens its patches.jar, so it is answered here, off the screen
     val outdatedManager = uidsWhere { it.requiresManagerUpdate }
@@ -253,7 +253,7 @@ class HomeSourceList(
         sourceMuteRepository.mutedSources,
         sourceMuteRepository.unseenNewApps
     ) { catalog, keptFrom, unseenNewApps ->
-        catalog.bundleInfo.mapValues { (uid, info) ->
+        catalog.bundleInfo.mapValues { [uid, info] ->
             val listed = info.listedApps
             SourceAppCount(
                 brought = info.appsBrought(keptFrom).size,

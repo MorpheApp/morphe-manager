@@ -338,7 +338,7 @@ class HomeApps(
             .distinctUntilChanged()
         val bundleSignatures = patchBundleRepository.appMetadata
             .map { metadata ->
-                metadata.mapValues { (_, appMetadata) -> appMetadata.signatures.orEmpty().toSet() }
+                metadata.mapValues { [_, appMetadata] -> appMetadata.signatures.orEmpty().toSet() }
             }
             .distinctUntilChanged()
 
@@ -372,7 +372,7 @@ class HomeApps(
             // A changed or removed database record is pending until its matching result arrives;
             // never keep presenting a snapshot produced for the previous record.
             _trackedSnapshots.update { snapshots ->
-                snapshots.filter { (packageName, entry) ->
+                snapshots.filter { [packageName, entry] ->
                     appsByPackage[packageName] == entry.app
                 }
             }
@@ -509,7 +509,7 @@ class HomeApps(
         },
         appUpdatesAvailable,
         appStateSignal,
-    ) { bundle, prefs, installedApps, updates, (_, trackedSnapshots) ->
+    ) { bundle, prefs, installedApps, updates, [_, trackedSnapshots] ->
         HomeInputs(bundle, prefs, installedApps, updates, trackedSnapshots)
     }
         // Inputs arriving mid-build are coalesced, only the newest one is built
@@ -571,14 +571,14 @@ class HomeApps(
 
     /** The home cards for [inputs], or the cached ones while the bundles load. */
     private suspend fun buildHomeCards(inputs: HomeInputs): HomeCards? {
-        val (homeBundle, homePrefs, installedApps, updatesMap, trackedSnapshots) = inputs
-        val (bundleState, compatibleVersions, ignoredVersions, keptFrom, patchedFrom) = homeBundle
+        val [homeBundle, homePrefs, installedApps, updatesMap, trackedSnapshots] = inputs
+        val [bundleState, compatibleVersions, ignoredVersions, keptFrom, patchedFrom] = homeBundle
         val ready = bundleState as? PatchBundleRepository.BundleState.Ready
             ?: return cachedHomeCards?.toCards(installedApps, homePrefs)
 
-        val enabledInfo = ready.info.filter { (_, info) -> info.enabled }
-        val (metadata, bundleNames) = homeMetadataFor(ready.info, enabledInfo)
-        val appsBySource = enabledInfo.mapValues { (_, info) -> info.appsBrought(keptFrom) }
+        val enabledInfo = ready.info.filter { [_, info] -> info.enabled }
+        val [metadata, bundleNames] = homeMetadataFor(ready.info, enabledInfo)
+        val appsBySource = enabledInfo.mapValues { [_, info] -> info.appsBrought(keptFrom) }
         val packages = appsBySource.values.flatMapTo(mutableSetOf()) { it }
         val sourceGroups = buildHomeAppSourceGroups(
             enabledInfo = enabledInfo,
@@ -960,11 +960,11 @@ class HomeApps(
                         progress.result == BundleUpdateResult.NoUpdates
                 Triple(installedApps, sources, updateCompleted)
             }
-                .filter { (installedApps, sources, updateCompleted) ->
+                .filter { [installedApps, sources, updateCompleted] ->
                     installedApps.isNotEmpty() && sources.isNotEmpty() && updateCompleted
                 }
                 .conflate() // drop intermediate emissions, process only the latest
-                .collect { (installedApps, _, _) ->
+                .collect { [installedApps, _, _] ->
                     _appUpdatesAvailable.value = appPatchUpdates.check(installedApps)
                 }
         }

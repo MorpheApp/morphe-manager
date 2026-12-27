@@ -117,7 +117,7 @@ class BlocksGameState(
 
     /** Cells the falling piece occupies, in board coordinates. */
     val pieceCells: List<Pair<Int, Int>>
-        get() = rotatedCells(pieceType, pieceRotation).map { (x, y) -> pieceX + x to pieceY + y }
+        get() = rotatedCells(pieceType, pieceRotation).map { [x, y] -> pieceX + x to pieceY + y }
 
     /** Row the falling piece would reach if dropped now, which is where a hard drop puts it. */
     private val landingY: Int
@@ -193,7 +193,7 @@ class BlocksGameState(
     // long enough to be seen, and [finishClear] is what takes them out and brings the next piece
     private fun lock() {
         val next = board.map { it.copyOf() }.toTypedArray()
-        for ((x, y) in pieceCells) {
+        for ([x, y] in pieceCells) {
             if (y in 0 until BLOCKS_ROWS && x in 0 until BLOCKS_COLS) next[y][x] = pieceType + 1
         }
         board = next
@@ -233,7 +233,7 @@ class BlocksGameState(
     }
 
     private fun collides(type: Int, rotation: Int, ox: Int, oy: Int) =
-        rotatedCells(type, rotation).any { (cx, cy) ->
+        rotatedCells(type, rotation).any { [cx, cy] ->
             val x = ox + cx
             val y = oy + cy
             x !in 0 until BLOCKS_COLS || y >= BLOCKS_ROWS || (y >= 0 && board[y][x] != 0)
@@ -248,7 +248,7 @@ private fun rotatedCells(type: Int, rotation: Int): List<Pair<Int, Int>> {
     val piece = TETROMINOES[type]
     var cells = piece.cells
     repeat(rotation % 4) {
-        cells = cells.map { (x, y) -> (piece.box - 1 - y) to x }
+        cells = cells.map { [x, y] -> (piece.box - 1 - y) to x }
     }
     return cells
 }
@@ -368,7 +368,7 @@ private fun BlocksCanvas(state: BlocksGameState, modifier: Modifier) {
             }
 
             if (!state.isClearing) {
-                for ((x, y) in state.pieceCells) {
+                for ([x, y] in state.pieceCells) {
                     if (y >= 0) {
                         drawBlock(TETROMINOES[state.pieceType].color, left + x * cell, top + y * cell, cell)
                     }

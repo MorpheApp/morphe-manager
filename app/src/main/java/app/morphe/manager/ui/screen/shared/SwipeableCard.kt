@@ -177,7 +177,7 @@ internal fun SwipeableCardContainer(
                         val limit = actionThresholdPx * 1.5f
                         detectHorizontalDragGestures(
                             onDragEnd = {
-                                val (action, haptic) = when {
+                                val [action, haptic] = when {
                                     offsetX.value < -actionThresholdPx ->
                                         currentStart to HapticFeedbackConstants.LONG_PRESS
                                     offsetX.value > actionThresholdPx ->

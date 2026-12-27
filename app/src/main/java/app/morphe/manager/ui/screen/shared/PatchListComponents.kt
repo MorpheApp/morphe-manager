@@ -56,7 +56,7 @@ private fun PatchEntryRow(entry: PatchEntry) {
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall)
                     ) {
-                        entry.options.forEach { (key, value) ->
+                        entry.options.forEach { [key, value] ->
                             // Side by side on one baseline as the info panels set theirs, the value
                             // smaller so the patch name stays the lead
                             Row(horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
@@ -86,10 +86,10 @@ private fun PatchEntryRow(entry: PatchEntry) {
 
 /** Patch lists as plain text under [title] for the clipboard, options indented under their patch as shown. */
 fun patchListText(title: String, lists: List<Pair<String?, List<PatchEntry>>>): String =
-    (listOf(title) + lists.map { (heading, entries) ->
+    (listOf(title) + lists.map { [heading, entries] ->
         listOfNotNull(heading).plus(
             entries.flatMap { entry ->
-                listOf("- ${entry.name}") + entry.options.map { (key, value) ->
+                listOf("- ${entry.name}") + entry.options.map { [key, value] ->
                     "    $key: ${formatOptionValue(value)}"
                 }
             }

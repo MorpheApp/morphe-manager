@@ -45,10 +45,10 @@ fun validateOptionPaths(
         bundle.uid to bundle.patches.filter { it.compatibleWith(packageName) }.associateBy(PatchInfo::name)
     }
     val failures = mutableListOf<PathValidationResult>()
-    for ((bundleUid, patchOptions) in options) {
-        for ((patchName, keyValues) in patchOptions) {
+    for ([bundleUid, patchOptions] in options) {
+        for ([patchName, keyValues] in patchOptions) {
             val declared = patchesByBundle[bundleUid]?.get(patchName)?.options.orEmpty()
-            for ((optionKey, value) in keyValues) {
+            for ([optionKey, value] in keyValues) {
                 // Only validate String values that look like absolute paths.
                 val raw = value as? String ?: continue
                 if (!raw.startsWith("/")) continue
@@ -81,8 +81,8 @@ fun Options.withoutFailingPaths(failures: List<PathValidationResult>): Options {
 
     val dropped = failures.mapTo(mutableSetOf()) { it.patchName to it.optionKey }
 
-    return mapValues { (_, patches) ->
-        patches.mapValues { (patchName, optionValues) ->
+    return mapValues { [_, patches] ->
+        patches.mapValues { [patchName, optionValues] ->
             optionValues.filterKeys { optionKey -> (patchName to optionKey) !in dropped }
         }
     }

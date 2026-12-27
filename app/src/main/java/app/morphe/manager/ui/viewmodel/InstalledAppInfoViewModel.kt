@@ -99,7 +99,7 @@ class InstalledAppInfoViewModel(
     val appLabel: StateFlow<String> = combine(
         snapshotFlow { installedApp to deviceLabel },
         patchBundleRepository.appDisplayNames
-    ) { (app, label), sourceNames -> resolveAppLabel(app, label, sourceNames) }.stateIn(
+    ) { [app, label], sourceNames -> resolveAppLabel(app, label, sourceNames) }.stateIn(
         viewModelScope,
         SharingStarted.Eagerly,
         resolveAppLabel(null, null, patchBundleRepository.appDisplayNames.value)
@@ -463,7 +463,7 @@ class InstalledAppInfoViewModel(
         ) { app, bundleInfo, sources, patches ->
             if (patches.isNullOrEmpty()) return@combine emptyList()
 
-            patches.entries.mapNotNull { (bundleUid, bundlePatches) ->
+            patches.entries.mapNotNull { [bundleUid, bundlePatches] ->
                 if (bundlePatches.isEmpty()) return@mapNotNull null
                 val info = bundleInfo[bundleUid]
                 val source = sources.firstOrNull { it.uid == bundleUid }

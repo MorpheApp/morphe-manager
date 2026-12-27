@@ -190,11 +190,11 @@ fun rememberHomeAlerts(notifications: HomeNotificationsUi, savedSnoozes: Prefere
     LaunchedEffect(savedSnoozes) {
         // What an earlier launch swiped aside, unless this session already had its say
         savedSnoozes.get().forEach { saved ->
-            val (key, revision) = saved.split(SNOOZE_SEPARATOR, limit = 2)
+            val [key, revision] = saved.split(SNOOZE_SEPARATOR, limit = 2)
             snoozed.putIfAbsent(key, revision)
         }
         snapshotFlow {
-            snoozed.filterKeys(rememberedKeys::contains).mapTo(HashSet()) { (key, revision) ->
+            snoozed.filterKeys(rememberedKeys::contains).mapTo(HashSet()) { [key, revision] ->
                 key + SNOOZE_SEPARATOR + revision
             }
         }.collect(savedSnoozes::update)
@@ -311,7 +311,7 @@ fun NotificationsOverlay(
             .onSizeChanged { size ->
                 onHeightChange(with(density) { (size.height - AlertSpacing.roundToPx()).coerceAtLeast(0).toDp() })
             }
-    ) { (cardMeasurables, peekMeasurables, controlMeasurables), constraints ->
+    ) { [cardMeasurables, peekMeasurables, controlMeasurables], constraints ->
         val loose = constraints.copy(minHeight = 0)
         val gap = AlertSpacing.roundToPx()
         val cardPlaceables = cardMeasurables.map { it.measure(loose) }
@@ -479,7 +479,7 @@ private fun homeAlerts(notifications: HomeNotificationsUi): List<HomeAlert> {
     val queued = notifications.batchQueue.saved?.queued.orEmpty()
     val repatch = notifications.repatchAvailable
     // Beside a waiting queue the update alert only counts the apps a tap would add to it
-    val (repatchTitle, repatchSubtitle) = if (queued.isEmpty()) {
+    val [repatchTitle, repatchSubtitle] = if (queued.isEmpty()) {
         R.plurals.repatch_available_count to R.string.home_repatch_available_subtitle
     } else {
         R.plurals.repatch_available_more_count to R.string.home_repatch_available_add_subtitle
@@ -771,10 +771,10 @@ private fun Modifier.clipAbove() = drawWithContent {
 }
 
 private val SnoozeSaver = listSaver<SnapshotStateMap<String, String>, String>(
-    save = { map -> map.flatMap { (key, revision) -> listOf(key, revision) } },
+    save = { map -> map.flatMap { [key, revision] -> listOf(key, revision) } },
     restore = { saved ->
         mutableStateMapOf<String, String>().apply {
-            saved.chunked(2).forEach { (key, revision) -> put(key, revision) }
+            saved.chunked(2).forEach { [key, revision] -> put(key, revision) }
         }
     }
 )

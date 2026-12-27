@@ -221,7 +221,7 @@ object ChangelogParser {
         fun flush() {
             val v = currentVersion ?: return
             val raw = currentContent.toString()
-            val (scoped, unscoped) = resolveBullets(raw)
+            val [scoped, unscoped] = resolveBullets(raw)
             entries += ChangelogEntry(
                 version = v,
                 date = currentDate,
@@ -412,7 +412,7 @@ object ChangelogParser {
     private fun String.isSubstantive() = !EXPERIMENTAL_VERSION_ADDITION_RE.containsMatchIn(this)
 
     private fun ChangelogEntry.hasChangesFor(matcher: SubjectMatcher) =
-        scopedBullets.any { (scope, bullets) ->
+        scopedBullets.any { [scope, bullets] ->
             matcher.matchesScope(scope) && bullets.any { it.isSubstantive() }
         } || unscopedBullets.any { it.isSubstantive() && matcher.mentions(it) }
 

@@ -24,7 +24,7 @@ internal object EmbeddedJvm {
     fun spawn(command: List<String>, environment: Map<String, String>, keepFds: IntArray, outputFd: Int) =
         spawnProcess(
             command.toTypedArray(),
-            environment.map { (name, value) -> "$name=$value" }.toTypedArray(),
+            environment.map { [name, value] -> "$name=$value" }.toTypedArray(),
             keepFds,
             outputFd
         )

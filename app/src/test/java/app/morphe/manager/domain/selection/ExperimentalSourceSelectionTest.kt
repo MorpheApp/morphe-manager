@@ -52,7 +52,7 @@ class ExperimentalSourceSelectionTest {
     fun cleanUp() = db.close()
 
     private fun bundle(uid: Int, experimental: Boolean): PatchBundleInfo.Scoped {
-        val patches = listOf("Default" to true, "Opt-in" to false).map { (name, include) ->
+        val patches = listOf("Default" to true, "Opt-in" to false).map { [name, include] ->
             PatchInfo(name = name, description = null, include = include, compatiblePackages = null, options = null)
         }
         return PatchBundleInfo.Scoped(

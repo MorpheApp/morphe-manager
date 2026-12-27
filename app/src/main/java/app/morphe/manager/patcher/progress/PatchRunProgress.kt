@@ -54,7 +54,7 @@ data class PatchRunReport(
 
 /** Log entries as plain text, for the clipboard. */
 fun List<Pair<LogLevel, String>>.toLogText(): String =
-    joinToString(separator = "\n") { (level, message) -> "[${level.name}] $message" }
+    joinToString(separator = "\n") { [level, message] -> "[${level.name}] $message" }
 
 /**
  * Live state of one patcher run, as consumed by the patching screens. Usage and log are apart from
@@ -180,12 +180,12 @@ class PatchRunProgress(
             synchronized(pendingTaskProgress) {
                 taskProgressScheduled = false
                 val last = lastTaskProgress ?: return@launch
-                val fractions = pendingTaskProgress.mapValues { (_, status) ->
+                val fractions = pendingTaskProgress.mapValues { [_, status] ->
                     if (status.total > 0) status.done.toFloat() / status.total else 0f
                 }
                 _state.update { run ->
                     run.copy(
-                        taskFractions = run.taskFractions + fractions.mapValues { (task, fraction) ->
+                        taskFractions = run.taskFractions + fractions.mapValues { [task, fraction] ->
                             max(run.taskFractions[task] ?: 0f, fraction)
                         },
                         runningTask = last.takeIf { it.done < it.total }

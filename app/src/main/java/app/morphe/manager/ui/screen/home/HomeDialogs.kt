@@ -478,7 +478,7 @@ fun DialogHostScope.OutdatedPatchesDialog(
             verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
         ) {
             InfoPanel {
-                updates.forEach { (uid, latest) ->
+                updates.forEach { [uid, latest] ->
                     // Drawn the way the source list draws it, so a source is recognized at a glance
                     val source = sourcesByUid[uid] ?: return@forEach
                     IconTextRow(
@@ -903,7 +903,7 @@ fun DialogHostScope.SimpleBundleSelectDialog(
     // Keyed by app: a dialog reopened for another one starts over rather than offer a source it lacks
     val selected = remember(packageName) {
         mutableStateOf(
-            initiallySelected?.takeIf { uid -> choices.any { (bundle, _) -> bundle.uid == uid } }
+            initiallySelected?.takeIf { uid -> choices.any { [bundle, _] -> bundle.uid == uid } }
                 ?: choices.firstOrNull()?.first?.uid
         )
     }
@@ -931,7 +931,7 @@ fun DialogHostScope.SimpleBundleSelectDialog(
             val localLabel = stringResource(R.string.sources_dialog_local)
             val patchLabel = stringResource(R.string.patches)
             val recommendedVersionLabel = stringResource(R.string.home_recommended_version)
-            choices.forEach { (bundle, patches) ->
+            choices.forEach { [bundle, patches] ->
                 val isSelected = selected.value == bundle.uid
                 // Drawn and colored the way the source list draws it, so the source is recognized
                 // at a glance

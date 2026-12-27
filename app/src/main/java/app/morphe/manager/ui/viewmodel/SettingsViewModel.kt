@@ -359,7 +359,7 @@ class SettingsViewModel(
     @OptIn(ExperimentalCoroutinesApi::class)
     fun selectionApps(): Flow<List<SelectionApp>> =
         combine(selectionRepository.getSelectionsSummaryFlow(), setRepository.summaries, ::Pair)
-            .mapLatest { (summary, sets) ->
+            .mapLatest { [summary, sets] ->
                 val setsByPackage = sets.groupBy { it.packageName }
                 coroutineScope {
                     (summary.keys + setsByPackage.keys).map { packageName ->

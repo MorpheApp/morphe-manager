@@ -162,7 +162,7 @@ class PatchBundleLoadGuard(
             }
 
             ledgerFile.writeTextAtomically(
-                strikes.entries.joinToString("\n") { (uid, strike) ->
+                strikes.entries.joinToString("\n") { [uid, strike] ->
                     "$uid|${strike.count}|${strike.stamp}"
                 }
             )

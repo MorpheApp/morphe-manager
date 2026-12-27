@@ -575,10 +575,10 @@ fun DialogHostScope.InstalledAppInfoDialog(
             // An install left waiting on a system dialog takes it on any page
             AnimatedContent(
                 targetState = subpage to awaitingConfirmation,
-                contentKey = { (shown, awaiting) -> shown?.page to awaiting },
+                contentKey = { [shown, awaiting] -> shown?.page to awaiting },
                 transitionSpec = Animations.fadeCrossfade(),
                 label = "installedAppInfoFooter"
-            ) { (shown, awaiting) ->
+            ) { [shown, awaiting] ->
                 when {
                     awaiting -> InstallConfirmationActions(
                         onReopen = installViewModel::reopenInstaller,
@@ -669,7 +669,7 @@ private fun InstalledAppHeader(
     // What the install is, then when it was made. The clone and device chips sit between them:
     // they qualify the install the same way its type does, rather than dating it
     val installBadges = buildList {
-        add(installedApp.installType.badge.let { (icon, label) -> icon to stringResource(label) })
+        add(installedApp.installType.badge.let { [icon, label] -> icon to stringResource(label) })
         if (installedApp.isClone) {
             add(AppStateIcons.Clone to stringResource(R.string.clone))
         }
@@ -677,7 +677,7 @@ private fun InstalledAppHeader(
         relativeTime?.let { add(MaterialSymbols.Rounded.Schedule to it) }
     }
     val badges = @Composable {
-        installBadges.forEach { (icon, label) ->
+        installBadges.forEach { [icon, label] ->
             AppAccentBadge(text = label, icon = icon)
         }
     }
@@ -915,7 +915,7 @@ private fun VersionTransition(
     @StringRes readOutRes: Int,
     modifier: Modifier = Modifier
 ) {
-    val (from, to) = versions
+    val [from, to] = versions
     val rtl = isRtl()
     // Points the way the language runs, so the move reads forwards in Arabic and Hebrew too
     val arrow = if (rtl) "←" else "→"

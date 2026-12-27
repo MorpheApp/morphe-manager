@@ -35,7 +35,7 @@ class RemoteImageStoreTest {
 
     private val client = OkHttpClient.Builder().addInterceptor { chain ->
         requests.incrementAndGet()
-        val (code, body) = answer ?: throw IOException("offline")
+        val [code, body] = answer ?: throw IOException("offline")
         Response.Builder()
             .request(chain.request())
             .protocol(Protocol.HTTP_1_1)

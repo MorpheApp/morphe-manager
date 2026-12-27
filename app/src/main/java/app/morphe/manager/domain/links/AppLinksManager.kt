@@ -174,7 +174,7 @@ class AppLinksManager(
                 exitCode.complete(resultCode)
             }
         }
-        val (errorRead, errorWrite) = ParcelFileDescriptor.createPipe()
+        val [errorRead, errorWrite] = ParcelFileDescriptor.createPipe()
         val nullInput = ParcelFileDescriptor.open(File("/dev/null"), ParcelFileDescriptor.MODE_READ_ONLY)
         val nullOutput = ParcelFileDescriptor.open(File("/dev/null"), ParcelFileDescriptor.MODE_WRITE_ONLY)
         val data = Parcel.obtain()

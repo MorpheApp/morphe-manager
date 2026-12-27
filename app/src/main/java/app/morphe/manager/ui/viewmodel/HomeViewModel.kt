@@ -188,7 +188,7 @@ class HomeViewModel(
      */
     private fun observeSnackbarState() {
         viewModelScope.launch {
-            combine(patchBundleRepository.bundleUpdateProgress, _isRefreshing, ::Pair).collect { (progress, refreshing) ->
+            combine(patchBundleRepository.bundleUpdateProgress, _isRefreshing, ::Pair).collect { [progress, refreshing] ->
                 // A pull spins its own indicator while the check runs, so the alert only tells how it ended,
                 // and a quiet check shows nothing until something is downloading.
                 // Updates left to download stay on their own alert, which outlasts this one
@@ -352,7 +352,7 @@ class HomeViewModel(
         val bundleInfo = patchBundleRepository.allBundlesInfoFlow.first()
         val applied = item.installedApp?.appliedPatches.orEmpty()
         val appliedOnly = item.installedApp != null && packageName !in bundleAppMetadataFlow.value
-        val sources = bundleInfo.mapNotNull { (uid, info) ->
+        val sources = bundleInfo.mapNotNull { [uid, info] ->
             if (!info.enabled && !appliedOnly) return@mapNotNull null
             val patches = info.forPackage(packageName, null).patches
                 .filter { !appliedOnly || it.name in applied[uid].orEmpty() }

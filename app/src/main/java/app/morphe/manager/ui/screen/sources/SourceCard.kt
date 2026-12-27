@@ -407,7 +407,7 @@ internal fun BundleManagementCard(
                                     // Apps, for any source naming some. It is also the one way back from an
                                     // app kept from the source that does not depend on which mode the user
                                     // patches in
-                                    val (broughtApps, listedApps, unseenApps) = info.appCount
+                                    val [broughtApps, listedApps, unseenApps] = info.appCount
                                     if (listedApps > 0) {
                                         SettingsDivider()
 
@@ -714,7 +714,7 @@ private fun BundleCardHeader(
                 // swaps in without an animation of its own, since the list behind it is already
                 // re-ordering on every keystroke
                 if (searchMatches != null) {
-                    val (count, plural) = if (searchMatches.apps > 0) {
+                    val [count, plural] = if (searchMatches.apps > 0) {
                         searchMatches.apps to R.plurals.home_category_app_count
                     } else {
                         searchMatches.patches to R.plurals.patch_count

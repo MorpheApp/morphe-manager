@@ -218,9 +218,9 @@ class AppVersionCatalog(
             bundleInfo = snapshot.enabledInfo,
             bundleNames = snapshot.enabledSources.associate { it.uid to it.displayTitle },
             // The order the user arranged the sources in, which the source list keeps
-            sourceOrder = snapshot.enabledSources.withIndex().associate { (index, source) -> source.uid to index },
+            sourceOrder = snapshot.enabledSources.withIndex().associate { [index, source] -> source.uid to index },
             experimentalEnabledUids = experimentalEnabledUids
-        ).mapValues { (packageName, targets) ->
+        ).mapValues { [packageName, targets] ->
             // Or the picker suggests a download none of the sources left standing can patch
             val muted = mutedSources[packageName].orEmpty()
             targets.filterNot { it.bundleUid in muted }
@@ -256,7 +256,7 @@ class AppVersionCatalog(
         // bundleUid → packageName → patches
         val patchCounts = mutableMapOf<Int, Map<String, Int>>()
 
-        bundleInfo.forEach { (bundleUid, info) ->
+        bundleInfo.forEach { [bundleUid, info] ->
             if (bundleUid !in sourceOrder) return@forEach
             patchCounts[bundleUid] = info.patchCountsByApp()
 
@@ -291,10 +291,10 @@ class AppVersionCatalog(
 
         // Flatten: bundles in the user's source order, versions newest→oldest within each bundle
         return targetsByPackage
-            .mapValues { (packageName, byBundle) ->
+            .mapValues { [packageName, byBundle] ->
                 byBundle.entries
                     .sortedBy { sourceOrder[it.key] }
-                    .flatMap { (uid, versionMap) ->
+                    .flatMap { [uid, versionMap] ->
                         val builds = versionBuilds[packageName]?.get(uid).orEmpty()
                         val splitsBuilds = bundleInfo[uid]?.patches?.splitsBuildsOf(packageName) == true
                         val patchCount = patchCounts[uid]?.get(packageName) ?: 0

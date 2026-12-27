@@ -132,7 +132,7 @@ fun HeaderBar(
             }
         ),
         modifier = modifier
-    ) { (navigationM, titleM, actionsM, fieldM, toggleM), constraints ->
+    ) { [navigationM, titleM, actionsM, fieldM, toggleM], constraints ->
         val width = constraints.maxWidth
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
         val groupGap = GroupGap.roundToPx()

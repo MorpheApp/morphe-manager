@@ -55,11 +55,11 @@ internal fun DialogHostScope.AppPatchesDialog(
     val matchesPatch = rememberPatchMatcher(search.query, allPatches)
     val shownSources = remember(sources, matchesPatch) {
         sources.orEmpty().mapNotNull { source ->
-            val matches = source.patches.withIndex().filter { (_, patch) -> matchesPatch(patch) }
+            val matches = source.patches.withIndex().filter { [_, patch] -> matchesPatch(patch) }
             if (matches.isEmpty()) null else source to matches
         }
     }
-    val pagerState = rememberSourcePagerState(shownSources.map { (source, _) -> source.uid })
+    val pagerState = rememberSourcePagerState(shownSources.map { [source, _] -> source.uid })
 
     ListDialog(
         onDismissRequest = onDismiss,
@@ -83,7 +83,7 @@ internal fun DialogHostScope.AppPatchesDialog(
                 content = if (shownSources.isNotEmpty() && sources.orEmpty().size > 1) {
                     {
                         SourceTabRow(pagerState, modifier = Modifier.padding(top = Defaults.SpaceSmall)) { index, selected, onClick ->
-                            val (source, matches) = shownSources.getOrNull(index) ?: return@SourceTabRow
+                            val [source, matches] = shownSources.getOrNull(index) ?: return@SourceTabRow
                             SourceTab(
                                 source = sourcesByUid[source.uid],
                                 name = source.name,
@@ -118,7 +118,7 @@ internal fun DialogHostScope.AppPatchesDialog(
             }
 
             SourcePager(state = pagerState, modifier = Modifier.fillMaxSize()) { index, listState, modifier ->
-                val (source, matches) = shownSources.getOrNull(index) ?: return@SourcePager
+                val [source, matches] = shownSources.getOrNull(index) ?: return@SourcePager
                 val groups = rememberPatchGroups(matches, infoOf = { it.value })
                 val folds = patchSections.folds
                 val target = commonTargets[source.uid]

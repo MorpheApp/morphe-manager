@@ -55,7 +55,7 @@ object PatchingNotifications {
         .setContentTitle(content.title)
         .setContentText(content.text)
         .apply {
-            content.patchProgress?.let { (completed, total) ->
+            content.patchProgress?.let { [completed, total] ->
                 setSubText("$completed / $total")
                 setProgress(total, completed, false)
             }
@@ -85,7 +85,7 @@ object PatchingNotifications {
     private fun Notification.Builder.applyLiveUpdate(patchProgress: Pair<Int, Int>?) {
         val style = Notification.ProgressStyle()
         if (patchProgress != null) {
-            val (completed, total) = patchProgress
+            val [completed, total] = patchProgress
             // The bar length is the sum of its segments, a single one spans every patch
             style.progressSegments = listOf(Notification.ProgressStyle.Segment(total.coerceAtLeast(1)))
             style.progress = completed

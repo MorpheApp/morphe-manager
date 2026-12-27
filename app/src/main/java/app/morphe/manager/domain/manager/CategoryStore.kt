@@ -51,7 +51,7 @@ data class CategoryState(
 
     /** This with each item under the key [key] gives for the one it has. */
     fun withItemKeys(key: (String) -> String): CategoryState =
-        copy(assignments = assignments.mapKeys { (item) -> key(item) })
+        copy(assignments = assignments.mapKeys { [item] -> key(item) })
 }
 
 /** Keeps the [CategoryState] of one list in [prefs], and makes every change to it. */
@@ -139,7 +139,7 @@ open class CategoryStore(private val prefs: SharedPreferences) {
             )
             putString(
                 KEY_ASSIGNMENTS,
-                clean.assignments.entries.joinToString("\n") { (item, categoryId) ->
+                clean.assignments.entries.joinToString("\n") { [item, categoryId] ->
                     persistedLine(item.sanitizePersistedField(), categoryId)
                 }
             )
