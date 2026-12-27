@@ -833,6 +833,8 @@ Uninstalling will permanently erase all app data"</string>
     <string name="patcher_out_of_memory_message">The patcher ran out of memory with a %1$s MB heap. This app is too large for the selected patches. Try patching with fewer patch sources, or select fewer patches</string>
 
     <string name="install_app_success">Installed successfully</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">The app is installed, but Morphe could not add it to your patched apps</string>
     <string name="install_app_fail">Failed to install app: %s</string>
     <string name="install_ignore_signature">Install anyway</string>
     <string name="install_ignore_signature_description">Keeps the app data, but only works if a root module disables the signature verification of Android</string>

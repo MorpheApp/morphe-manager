@@ -395,8 +395,8 @@ class InstallViewModel(
 
         when (result) {
             InstallResult.Success -> {
-                onPersistApp(targetPackageName, plan.installType)
-                handleInstallSuccess(targetPackageName)
+                val recorded = onPersistApp(targetPackageName, plan.installType)
+                handleInstallSuccess(targetPackageName, recorded)
                 external?.let { messages.show(R.string.installer_external_success, it.installerLabel) }
             }
             is InstallResult.Conflict -> handleConflict(targetPackageName, result.message)
@@ -437,6 +437,7 @@ class InstallViewModel(
         launchInstall(R.string.mounting_ellipsis) {
             currentInstallType = InstallType.MOUNT
             installState = InstallState.Installing()
+            var recorded = false
             var recordCreated = false
             // Until the new module is staged, a failure leaves the one already there untouched
             val hadModule = runCatching { rootInstaller.hasModuleCopies(packageName) }.getOrDefault(false)
@@ -533,8 +534,8 @@ class InstallViewModel(
                     onStage = { installState = InstallState.Installing(it) },
                     onStaged = {
                         val hadRecord = installedAppRepository.get(packageName) != null
-                        onPersistApp(packageInfo.packageName, InstallType.MOUNT)
-                        recordCreated = !hadRecord
+                        recorded = onPersistApp(packageInfo.packageName, InstallType.MOUNT)
+                        recordCreated = recorded && !hadRecord
                         moduleStaged = true
                     }
                 )
@@ -548,7 +549,7 @@ class InstallViewModel(
                 if (inputIsTemporary) inputFile?.delete()
 
                 // Success
-                handleInstallSuccess(packageName)
+                handleInstallSuccess(packageName, recorded)
 
             } catch (e: Exception) {
                 Log.e(TAG, "Mount install failed", e)
@@ -981,11 +982,13 @@ class InstallViewModel(
         return matchingInfo
     }
 
-    private fun handleInstallSuccess(packageName: String) {
+    /** Reports [packageName] as installed, and tells the user when no record of it was [recorded]. */
+    private fun handleInstallSuccess(packageName: String, recorded: Boolean = true) {
         selectedInstallerToken = null
         installedPackageName = packageName
         appDataResolver.invalidate(packageName)
         installState = InstallState.Installed(packageName)
+        if (!recorded) messages.show(R.string.install_app_not_recorded, long = true)
     }
 
     private fun handleInstallError(message: String) {
