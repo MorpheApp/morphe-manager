@@ -1,3 +1,16 @@
+## [2.14.0-dev.2](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.1...v2.14.0-dev.2) (2026-12-28)
+
+### Features
+
+* Delete several patched apps at once from the home screen ([7a5fc32](https://github.com/MorpheApp/morphe-manager/commit/7a5fc321ef000f9b94bcd4ca6c485e40d90198c5))
+* Make the patching log panel black in Pure Black ([c62d0ad](https://github.com/MorpheApp/morphe-manager/commit/c62d0ad68302100f9778bff060c1671b8f0fb238))
+* Redirect with NoMount drivers that bring no CLI ([#1732](https://github.com/MorpheApp/morphe-manager/issues/1732)) ([ebaebdf](https://github.com/MorpheApp/morphe-manager/commit/ebaebdf9c20f449e07d506c03f73eafe9e512d92))
+
+### Bug Fixes
+
+* Fill the screen width when the interface is scaled down ([a5e91b0](https://github.com/MorpheApp/morphe-manager/commit/a5e91b087ea00fe06a53c43432ef4e41d924f94e))
+* Keep the file picker's last folder while an SD card is unavailable ([5257f6a](https://github.com/MorpheApp/morphe-manager/commit/5257f6ab045debf397e2c521f2bef8ef60858c92))
+
 ## [2.14.0-dev.1](https://github.com/MorpheApp/morphe-manager/compare/v2.13.0...v2.14.0-dev.1) (2026-12-27)
 
 ### Features
