@@ -102,6 +102,9 @@ class MainActivity : ComponentActivity() {
     /** Language the activity was attached in, to tell when it has to be recreated. */
     private var attachedLanguage = AppLocale.SYSTEM
 
+    /** Interface scale the activity was attached at. Another one takes a new activity. */
+    private var attachedScale = UI_SCALE_DEFAULT
+
     private val foregroundWork: ForegroundWork by inject()
 
     /**
@@ -120,6 +123,7 @@ class MainActivity : ComponentActivity() {
         }.getOrDefault(UI_SCALE_DEFAULT)
 
         attachedLanguage = AppLocale.selected.value
+        attachedScale = scale
         val overrides = Configuration().apply {
             AppLocale.applyTo(this)
             AppLocale.restoreLayoutDirection(newBase.resources.configuration, this)
@@ -211,10 +215,12 @@ class MainActivity : ComponentActivity() {
                 appCardColorMode = appCardColorMode,
                 appCardColorValues = appCardColorValues
             ) {
-                MessageHost(modifier = Modifier.fillMaxSize()) {
-                    // Dialogs raised over whichever screen is open, such as an update's changelog
-                    ModalLayer {
-                        MorpheManager(vm)
+                CompositionLocalProvider(LocalUiScale provides attachedScale) {
+                    MessageHost(modifier = Modifier.fillMaxSize()) {
+                        // Dialogs raised over whichever screen is open, such as an update's changelog
+                        ModalLayer {
+                            MorpheManager(vm)
+                        }
                     }
                 }
             }

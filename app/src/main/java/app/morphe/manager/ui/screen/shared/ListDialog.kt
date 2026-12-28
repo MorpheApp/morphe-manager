@@ -14,6 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.filter
 
@@ -31,9 +32,9 @@ val LocalDialogScrollbarInsets = compositionLocalOf { PaddingValues(0.dp) }
 
 /**
  * Width the column of the [ListDialog] this is drawn in stops at, which its header keeps to: a
- * pane's, or both panes' while the dialog sets a side pane beside its list.
+ * pane's, or both panes' while a second pane stands beside its list. Null outside of one.
  */
-val LocalDialogColumnWidth = compositionLocalOf { Defaults.ContentMaxWidth }
+val LocalDialogColumnWidth = compositionLocalOf<Dp?> { null }
 
 /**
  * Fullscreen dialog built around a list. The content runs to the screen's edges under the floating
@@ -57,7 +58,6 @@ val LocalDialogColumnWidth = compositionLocalOf { Defaults.ContentMaxWidth }
  *   for a window with the room, see [hasRoomForPanes]; anywhere else the dialog holds what it
  *   would show in its [content] instead.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DialogHostScope.ListDialog(
     onDismissRequest: () -> Unit,

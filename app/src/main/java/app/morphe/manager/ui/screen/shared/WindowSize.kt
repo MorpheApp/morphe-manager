@@ -11,6 +11,7 @@ import android.content.res.Resources
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
@@ -108,6 +109,7 @@ fun rememberWindowSize(): WindowSize {
  * Keeps this within a centered content column of [maxWidth], filling a screen narrower than that,
  * so a page's or dialog's header, content and bars all line up.
  */
+@Composable
 fun Modifier.contentColumn(maxWidth: Dp = Defaults.ContentMaxWidth): Modifier =
     widthIn(max = maxWidth).fillMaxWidth()
 
@@ -116,6 +118,8 @@ fun Modifier.contentColumn(maxWidth: Dp = Defaults.ContentMaxWidth): Modifier =
  * column in it with its own [gutter] inside. The list itself stays as wide as the screen, so it
  * scrolls from anywhere on it and keeps its scrollbar at the edge.
  */
+@Composable
+@ReadOnlyComposable
 fun centeredGutter(width: Dp, gutter: Dp): Dp =
     maxOf(gutter, (width - Defaults.ContentMaxWidth) / 2 + gutter)
 

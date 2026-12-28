@@ -6,11 +6,22 @@
 package app.morphe.manager.ui.theme
 
 import android.content.res.Configuration
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
+import app.morphe.manager.domain.manager.UI_SCALE_DEFAULT
 import app.morphe.manager.domain.manager.coerceToUiScale
 import kotlin.math.roundToInt
+
+/** Interface scale the activity draws at, see [applyUiScale]. */
+val LocalUiScale = staticCompositionLocalOf { UI_SCALE_DEFAULT }
+
+/**
+ * This width limit held at its full size on an interface scaled down to [scale]. Shrinking along
+ * with the rest, it would leave gaps beside content that fills a phone unscaled.
+ */
+fun Dp.unshrunkAt(scale: Float): Dp = this / minOf(scale, UI_SCALE_DEFAULT)
 
 /**
  * Scales [baseDensityDpi] into these context overrides the way the system screen zoom does, so

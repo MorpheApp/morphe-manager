@@ -139,6 +139,7 @@ private fun DialogFooter(footer: @Composable () -> Unit, split: Boolean) {
  * Holds a dialog's bar to its column, or to the second pane of a [split] one, which is where its
  * buttons act.
  */
+@Composable
 private fun Modifier.dialogBarColumn(split: Boolean): Modifier =
     if (split) {
         contentColumn(Defaults.SplitContentMaxWidth)

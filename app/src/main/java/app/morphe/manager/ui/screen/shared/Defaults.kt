@@ -6,7 +6,12 @@
 package app.morphe.manager.ui.screen.shared
 
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.morphe.manager.ui.theme.LocalUiScale
+import app.morphe.manager.ui.theme.unshrunkAt
 
 /** Metrics shared by every screen, so all of them step along the same scales. */
 object Defaults {
@@ -49,12 +54,14 @@ object Defaults {
     val DialogButtonHeight = TallTouchTarget
 
     /** Width a centered content column stops at, so a bar under one lines up with its cards. */
-    val ContentMaxWidth = 560.dp
+    val ContentMaxWidth: Dp
+        @Composable @ReadOnlyComposable get() = 560.dp.unshrunkAt(LocalUiScale.current)
 
     /** Width a column of two panes side by side stops at, each as wide as a [ContentMaxWidth] column. */
-    val SplitContentMaxWidth = ContentMaxWidth * 2
+    val SplitContentMaxWidth: Dp
+        @Composable @ReadOnlyComposable get() = ContentMaxWidth * 2
 
-    // Spacing on Material's 4dp grid, named as a scale like the corners, since one step serves as
+    // Spacing on Material's 4dp grid, named as a scale like the corners, since each value serves as
     // the inset of a surface in one place and the gap between items in another
     val SpaceExtraSmall = 4.dp
     val SpaceSmall = 8.dp

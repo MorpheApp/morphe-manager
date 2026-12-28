@@ -194,7 +194,7 @@ fun ListDialogHeader(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
-                .contentColumn(LocalDialogColumnWidth.current)
+                .contentColumn(LocalDialogColumnWidth.current ?: Defaults.ContentMaxWidth)
                 .padding(horizontal = LocalDialogHorizontalInset.current)
         )
     }
