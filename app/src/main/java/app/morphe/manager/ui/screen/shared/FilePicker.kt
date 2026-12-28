@@ -244,15 +244,18 @@ fun DialogHostScope.FilePicker(
     val mppIcon = rememberMorpheLogoBitmap()
     val modDateFormat = remember { modDateFormat(context) }
     val hasRoot = remember { Shell.isAppGrantedRoot() == true }
-    val roots = remember(hasRoot) { storageRoots(context, hasRoot) }
-
-    val downloadsDir = remember {
-        Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
-            .takeIf { it.isDirectory }
-    }
-
-    var currentDir by remember { mutableStateOf(downloadsDir) }
     var refreshKey by remember { mutableIntStateOf(0) }
+    // Read again on a refresh, as a card can come and go while the picker is open
+    val roots = remember(hasRoot, refreshKey) { storageRoots(context, hasRoot) }
+
+    val location = remember {
+        FilePickerLocation(
+            saved = prefs.lastFilePickerPath.getBlocking().takeIf { it.isNotEmpty() }?.let(::File),
+            fallback = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+                .takeIf { it.isDirectory }
+        )
+    }
+    val currentDir = location.current
     var sortMode by remember {
         mutableStateOf(enumByNameOrNull<SortMode>(prefs.filePickerSortMode.getBlocking()) ?: SortMode.DATE_DESC)
     }
@@ -278,15 +281,6 @@ fun DialogHostScope.FilePicker(
     // A new folder starts unfiltered
     LaunchedEffect(currentDir) { search.collapse() }
 
-    // Restore the last visited directory on open; Downloads stays as fallback until then
-    LaunchedEffect(Unit) {
-        val savedPath = prefs.lastFilePickerPath.get()
-        if (savedPath.isNotEmpty()) {
-            val savedDir = File(savedPath)
-            if (savedDir.isDirectory) currentDir = savedDir
-        }
-    }
-
     // Picks up what changed on disk while the picker was open, such as a file just downloaded or
     // access just granted. Counts, icons and APK details are read once per path, so they go too,
     // for a file replaced at the same path to show its new one
@@ -298,9 +292,13 @@ fun DialogHostScope.FilePicker(
         refreshKey++
     }
 
+    LaunchedEffect(location) {
+        if (location.awaitSaved()) refresh()
+    }
+
     val navigateBack = {
         val atStorageRoot = roots.any { [_, root] -> root == currentDir }
-        currentDir = if (atStorageRoot) null else currentDir?.parentFile
+        location.open(if (atStorageRoot) null else currentDir?.parentFile)
     }
 
     DialogHost(target = currentDir.takeIf { showNewFolder }) { parent ->
@@ -312,7 +310,7 @@ fun DialogHostScope.FilePicker(
             onCreated = { folder ->
                 showNewFolder = false
                 refresh()
-                currentDir = folder
+                location.open(folder)
             }
         )
     }
@@ -386,7 +384,7 @@ fun DialogHostScope.FilePicker(
                         FolderTrail(
                             breadcrumbs = breadcrumbs,
                             showStorages = showStorages,
-                            onOpen = { currentDir = it },
+                            onOpen = location::open,
                             modifier = Modifier.padding(top = Defaults.SpaceMedium)
                         )
                     }
@@ -459,8 +457,6 @@ fun DialogHostScope.FilePicker(
             // The listing shows its placeholders while it reads the folder again
             isRefreshing = false,
             onRefresh = refresh,
-            // The list of storages has nothing to read again
-            enabled = currentDir != null,
             // Out from under the header, which floats over the list
             indicatorTop = { barInsets.calculateTopPadding() },
             modifier = Modifier
@@ -497,7 +493,7 @@ fun DialogHostScope.FilePicker(
                     mppIcon = mppIcon,
                     modDateFormat = modDateFormat,
                     checkedFiles = if (multiple) checkedFiles else null,
-                    onOpen = { currentDir = it },
+                    onOpen = location::open,
                     onFilePicked = { file ->
                         when {
                             allowFolderSelection -> Unit
@@ -505,7 +501,10 @@ fun DialogHostScope.FilePicker(
                             else -> onPicked(listOf(file))
                         }
                     },
-                    onRetry = refresh
+                    onRetry = refresh,
+                    onListed = { listed ->
+                        if (location.isChosen(listed)) prefs.lastFilePickerPath.update(listed.absolutePath)
+                    }
                 )
             }
         }
@@ -669,10 +668,10 @@ private fun FolderListing(
     checkedFiles: List<File>?,
     onOpen: (File) -> Unit,
     onFilePicked: (File) -> Unit,
-    onRetry: () -> Unit
+    onRetry: () -> Unit,
+    /** Told of [dir] once it was read, so one that cannot be is never the folder to come back to. */
+    onListed: suspend (File) -> Unit
 ) {
-    val prefs: PreferencesManager = koinInject()
-
     // Result.success = read OK; Result.failure = listFiles() returned null (permission denied / I/O error)
     val dirContents by produceState<Result<List<File>>?>(initialValue = null, dir, refreshKey) {
         // Loading again, so a refresh shows the placeholders rather than the stale listing
@@ -691,7 +690,7 @@ private fun FolderListing(
             files = withContext(Dispatchers.IO) { listDir(dir, allowedExtensions) }
         }
         value = if (files != null) Result.success(files) else Result.failure(SecurityException())
-        if (files != null) prefs.lastFilePickerPath.update(dir.absolutePath)
+        if (files != null) onListed(dir)
     }
 
     val sortedContents = remember(dirContents, sortMode, showHiddenFiles) {
