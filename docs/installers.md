@@ -167,10 +167,13 @@ with a **Mount** chip and offers **Remount** and **Unmount**, an unmounted one o
   version to install.
 - **KernelSU and APatch users**: disable module unmounting or hiding for apps installed with
   root mount. Otherwise the stock app may keep running even though Morphe reports it as
-  mounted. With [NoMount](https://github.com/maxsteeel/nomount) 2.2.0 or newer installed,
-  Morphe redirects the app to the patched APK in the kernel instead of mounting it, which
-  module unmounting does not affect and the mount table does not show. Keep the app off
-  NoMount's own exclusion list, or it sees the stock APK.
+  mounted. With [NoMount](https://github.com/maxsteeel/nomount) 2.2.0 or newer, installed as a
+  module or built into the kernel or the root manager, Morphe redirects the app to the patched
+  APK in the kernel instead of mounting it, which module unmounting does not affect and the
+  mount table does not show. Keep the app off NoMount's own exclusion list, or it sees the
+  stock APK.
+  A module an older Morphe wrote does not find a built-in NoMount at boot until the app is
+  installed or updated with root mount again.
   To keep the mount table clean, turn on **NoMount only** in **Settings → Installation**. A
   preinstalled app's system copy is then redirected to the stock APK with NoMount as well, and
   when NoMount is missing or its redirect fails the app stays unmounted instead of being bind
@@ -204,7 +207,7 @@ with a **Mount** chip and offers **Remount** and **Unmount**, an unmounted one o
 | "Your preferred installer is unavailable" | Fix the underlying issue and retry, or let Morphe fall back to the standard installer |
 | Play Store replaced the patched app with the original | Turn off updates for that app on its Play Store page. Tap the notification or open the app in Morphe and use **Restore** to reinstall the matching stock version and remount |
 | Mount fails with a version mismatch | Install the stock version that matches the patched APK, then mount again |
-| "NoMount driver protocol ... is outdated" | Update NoMount to 2.2.0 or newer and reboot the device |
+| "NoMount driver protocol ... is outdated" | Update NoMount to 2.2.0 or newer, or the kernel or root manager it is built into, and reboot the device |
 | Morphe says the app is mounted but the stock app still runs | On KernelSU or APatch, disable module unmounting or hiding for that app, or install NoMount 2.2.0 or newer. With NoMount, take the app off its exclusion list |
 
 ## Next steps
