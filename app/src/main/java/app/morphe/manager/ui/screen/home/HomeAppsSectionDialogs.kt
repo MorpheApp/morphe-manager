@@ -12,7 +12,11 @@ import app.morphe.manager.R
 import app.morphe.manager.ui.screen.shared.CategoryDialogs
 import app.morphe.manager.ui.screen.shared.CommunityPatchesNoticeDialog
 import app.morphe.manager.ui.screen.shared.ConfirmDialog
+import app.morphe.manager.ui.screen.shared.ConfirmItem
 import app.morphe.manager.ui.screen.shared.DialogHost
+import app.morphe.manager.util.withVersionPrefix
+import com.composables.icons.materialsymbols.MaterialSymbols
+import com.composables.icons.materialsymbols.rounded.Android
 
 /**
  * Dialogs the apps section can raise. Split out so the section itself reads as list and bar
@@ -64,23 +68,30 @@ internal fun HomeAppsSectionDialogs(
         )
     }
 
-    DialogHost(visible = state.showBatchUninstallConfirm) {
-        val pendingItems = state.pendingUninstallItems
+    DialogHost(target = state.pendingDeleteItems) { pendingItems ->
         ConfirmDialog(
             title = pluralStringResource(
-                R.plurals.batch_uninstall_confirm_title,
+                R.plurals.batch_delete_confirm_title,
                 pendingItems.size,
                 pendingItems.size.toString()
             ),
-            message = stringResource(R.string.batch_uninstall_confirm_body),
-            primaryText = stringResource(R.string.uninstall),
+            message = stringResource(R.string.batch_delete_confirm_body),
+            primaryText = stringResource(R.string.delete),
             onConfirm = {
-                appActions.onUninstallMultiple(pendingItems)
+                appActions.onDeleteMultiple(pendingItems)
                 state.exitMultiSelect()
-                state.pendingUninstallItems = emptyList()
-                state.showBatchUninstallConfirm = false
+                state.pendingDeleteItems = null
             },
-            onDismiss = { state.showBatchUninstallConfirm = false }
+            onDismiss = { state.pendingDeleteItems = null },
+            items = pendingItems.map { item ->
+                ConfirmItem(
+                    icon = MaterialSymbols.Rounded.Android,
+                    text = listOfNotNull(item.displayName, item.nameSuffix).joinToString(" "),
+                    detail = item.version.takeIf { it.isNotBlank() }?.withVersionPrefix()
+                )
+            },
+            itemsTitle = stringResource(R.string.home_app_info_remove_app_warning),
+            notice = stringResource(R.string.home_app_info_delete_preservation_note)
         )
     }
 }

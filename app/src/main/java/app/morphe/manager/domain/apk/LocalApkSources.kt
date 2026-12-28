@@ -169,6 +169,28 @@ internal fun canRemoveTrackedRecord(
             installType == InstallType.SAVED ||
             patchState != InstalledPatchState.Patched
 
+/** What deleting an app takes, besides its record and the APKs kept for it. */
+internal enum class AppRemoval {
+    /** The patched build is on the device and has to leave it first. */
+    Uninstall,
+
+    /** Nothing of the record is on the device, so only what Morphe keeps goes. */
+    Forget,
+
+    /** The device holds a build that may not be the patched one, so the app is left alone. */
+    Keep
+}
+
+/** How to delete an app tracked as [installType], whose package is in [patchState], null when absent. */
+internal fun appRemoval(installType: InstallType, patchState: InstalledPatchState?): AppRemoval = when {
+    // Lifting a mount never touches the package, and its module may outlast the app under it
+    installType == InstallType.MOUNT -> AppRemoval.Uninstall
+    patchState == InstalledPatchState.Patched -> AppRemoval.Uninstall
+    // A saved-only record claims nothing on the device, whatever is installed under its name
+    patchState == null || installType == InstallType.SAVED -> AppRemoval.Forget
+    else -> AppRemoval.Keep
+}
+
 /**
  * The APKs already on the device that an app could be patched from: the original Morphe kept
  * from a previous run, and the app as the system has it installed.
@@ -315,6 +337,17 @@ class LocalApkSources(
             Log.e(LOG_TAG, "Failed to read the mount table", e)
             null
         }
+    }
+
+    /**
+     * Drops the record of [app] with its patched APK, and the original APK once no other record can
+     * repatch from it. The patch selection and options stay for the next time the app is patched.
+     */
+    suspend fun forget(app: InstalledApp) {
+        // The archive is kept under the app's own package name and answers for every record of it
+        val keepsOriginalApk = installedAppRepository.hasSiblingRecords(app)
+        installedAppRepository.delete(app)
+        if (!keepsOriginalApk) originalApkRepository.delete(app.originalPackageName)
     }
 
     /** Drops the remembered snapshot of [packageName] so the next read inspects the disk again. */

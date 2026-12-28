@@ -169,11 +169,11 @@ private fun HomeAppsFooterBars(
         val selected = selectedPackages.keys.toSet()
         homeAppItems.filter { it.id in selected }
     }
-    // Reinstall and uninstall each reach only the picked apps they apply to, so a selection
-    // mixing them offers both. Apps that are on the device but were never patched here have
-    // nothing Morphe can uninstall, so they sit that one out
-    val selectedInstalledItems = remember(selectedAppItems) {
-        selectedAppItems.filter { it.isInstalledOnDevice && it.installedApp != null }
+    // Reinstall and delete each reach only the picked apps they apply to, so a selection
+    // mixing them offers both. Apps that were never patched here have nothing Morphe can
+    // delete, so they sit that one out
+    val selectedPatchedItems = remember(selectedAppItems) {
+        selectedAppItems.filter { it.installedApp != null }
     }
     val selectedReinstallItems = remember(selectedAppItems) {
         selectedAppItems.filter {
@@ -182,7 +182,7 @@ private fun HomeAppsFooterBars(
     }
     val messages = koinInject<UserMessages>()
     val reinstallLabel = stringResource(R.string.reinstall)
-    val uninstallLabel = stringResource(R.string.uninstall)
+    val deleteLabel = stringResource(R.string.delete)
     val patchSelectedLabel = stringResource(
         if (apps.batchQueuePending) R.string.batch_queue_add_action else R.string.batch_patch_action
     )
@@ -266,15 +266,12 @@ private fun HomeAppsFooterBars(
                 )
             )
         }
-        if (selectedInstalledItems.isNotEmpty()) {
+        if (selectedPatchedItems.isNotEmpty()) {
             add(
                 SelectionAction(
-                    icon = MaterialSymbols.Rounded.Delete_forever,
-                    label = uninstallLabel,
-                    onClick = {
-                        state.pendingUninstallItems = selectedInstalledItems.toList()
-                        state.showBatchUninstallConfirm = true
-                    },
+                    icon = MaterialSymbols.Rounded.Delete,
+                    label = deleteLabel,
+                    onClick = { state.pendingDeleteItems = selectedPatchedItems },
                     tone = ActionTone.Destructive
                 )
             )

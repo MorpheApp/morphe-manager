@@ -284,21 +284,12 @@ class InstalledAppInfoViewModel(
     fun removeAppCompletely() = applicationScope.launch {
         // Detached from viewModelScope: dialog dismissal must not abort the cleanup
         val app = installedApp ?: return@launch
-        // The archive is kept under the app's own package name and answers for every record of
-        // it, so it only leaves along with the last record that could repatch from it
-        val keepsOriginalApk = installedAppRepository.hasSiblingRecords(app)
-        deleteRecordAndApk(app)
-
-        withContext(Dispatchers.IO) {
-            if (!keepsOriginalApk) {
-                originalApkRepository.get(app.originalPackageName)?.let { originalApk ->
-                    originalApkRepository.delete(originalApk)
-                }
-            }
-        }
+        localApkSources.forget(app)
 
         withContext(Dispatchers.Main) {
             installedApp = null
+            usableSavedApk = null
+            hasSavedCopy = false
             appInfo = null
             deviceLabel = null
             appliedPatches = null

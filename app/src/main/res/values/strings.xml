@@ -591,6 +591,7 @@ The patched app will not install here. Pick an APK built for this device instead
     <string name="home_app_info_uninstall_title">Uninstall this app?</string>
     <string name="home_app_info_uninstall_removes_data">The app and its data are removed from this device</string>
     <string name="batch_uninstall_confirm_body">The selected apps will be permanently removed from your device</string>
+    <string name="batch_delete_confirm_body">Apps still on this device are uninstalled along with their data. Saved patched and original APKs are deleted too</string>
     <string name="home_app_info_remove_app_warning">This will permanently delete:</string>
     <string name="home_app_info_delete_item_database">Database entry</string>
     <string name="home_app_info_delete_item_patched_apk">Patched APK file</string>

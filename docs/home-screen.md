@@ -81,7 +81,10 @@ how many are selected, with **Select all** and **Cancel** next to the count, and
   [Choosing sources per app](patch-sources.md#choosing-sources-per-app).
 - **Move to category** - while custom grouping is on.
 - **Reorder list** - drag the selected apps into place.
-- **Reinstall** and **Uninstall** - shown only when they apply to every selected app.
+- **Reinstall** - for selected apps that are uninstalled but still have a saved patched APK.
+- **Delete** - uninstalls the selected patched apps along with their data and deletes their saved
+  patched and original APKs. Your patch selection and options are kept. To uninstall apps but
+  keep their APKs, use the [saved APKs list](storage-and-saved-data.md#saved-apks).
 - **Hide** - takes the selected cards off the home screen.
 
 ## Other apps

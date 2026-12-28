@@ -86,7 +86,7 @@ class HomeAppActions(
     val onUpdateApp: (HomeAppItem) -> Unit,
     val onHideApp: (String) -> Unit,
     val onHideMultiple: (Set<String>) -> Unit,
-    val onUninstallMultiple: (List<HomeAppItem>) -> Unit,
+    val onDeleteMultiple: (List<HomeAppItem>) -> Unit,
     val onReinstallMultiple: (List<HomeAppItem>) -> Unit,
     val onPatchMultiple: (List<HomeAppItem>) -> Unit,
     val onUnhideApp: (String) -> Unit,

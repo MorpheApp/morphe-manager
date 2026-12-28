@@ -863,10 +863,10 @@ class HomeApps(
     }
 
     /**
-     * Invalidates AppDataResolver cache for [packageName] and forces homeAppState recomputation.
+     * Invalidates AppDataResolver cache for [packageNames] and forces homeAppState recomputation.
      * Call this after any install/uninstall operation that doesn't change the DB record.
      */
-    fun notifyAppStateChanged(packageName: String) = refreshPackages(setOf(packageName))
+    fun notifyAppStateChanged(vararg packageNames: String) = refreshPackages(packageNames.toSet())
 
     /** Triggers the swipe gesture hint whenever a custom bundle is added. */
     val showSwipeGestureHint = MutableStateFlow(false)

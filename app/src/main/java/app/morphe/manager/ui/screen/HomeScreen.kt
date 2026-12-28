@@ -396,7 +396,7 @@ fun HomeScreen(
                         onUpdateApp = { item -> item.installedApp?.let(homeViewModel::repatch) },
                         onHideApp = { packageName -> homeViewModel.apps.hideApp(packageName) },
                         onHideMultiple = { packageNames -> packageNames.forEach { homeViewModel.apps.hideApp(it) } },
-                        onUninstallMultiple = { items -> homeViewModel.uninstallApps(items) },
+                        onDeleteMultiple = { items -> homeViewModel.deleteApps(items) },
                         onReinstallMultiple = { items -> startBatchReinstall(items) },
                         onPatchMultiple = { items -> startBatchPatch(items) },
                         onUnhideApp = { packageName -> homeViewModel.apps.unhideApp(packageName) },

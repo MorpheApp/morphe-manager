@@ -389,19 +389,16 @@ class HomeViewModel(
         installType: InstallType
     ): Boolean = withContext(Dispatchers.IO) {
         installedAppRepository.recordReinstall(app, packageName, installType)
-        apps.notifyAppStateChanged(packageName)
-        if (packageName != app.currentPackageName) apps.notifyAppStateChanged(app.currentPackageName)
+        apps.notifyAppStateChanged(packageName, app.currentPackageName)
         true
     }
 
-    fun uninstallApps(items: Collection<HomeAppItem>) {
-        val installs = items.mapNotNull { it.installedApp }.distinctBy { it.currentPackageName }
-        if (installs.isEmpty()) return
-
+    /** Deletes the patched apps among [items], from the device and from Morphe. */
+    fun deleteApps(items: Collection<HomeAppItem>) {
         viewModelScope.launch {
-            batchUninstaller.uninstall(
-                installs.map { BatchUninstaller.Target(it.currentPackageName, it.installType, tracked = it) }
-            ) { target -> apps.notifyAppStateChanged(target.packageName) }
+            batchUninstaller.delete(items.mapNotNull { it.installedApp }) { record ->
+                apps.notifyAppStateChanged(record.currentPackageName, record.originalPackageName)
+            }
         }
     }
 

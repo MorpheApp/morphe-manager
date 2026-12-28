@@ -36,9 +36,6 @@ interface OriginalApkDao {
     @Delete
     suspend fun delete(originalApk: OriginalApk)
 
-    @Query("DELETE FROM original_apks WHERE package_name = :packageName")
-    suspend fun deleteByPackage(packageName: String)
-
     @Query("UPDATE original_apks SET last_used = :timestamp WHERE package_name = :packageName")
     suspend fun updateLastUsed(packageName: String, timestamp: Long = System.currentTimeMillis())
 }
