@@ -219,17 +219,17 @@ class PatchBundleUpdater(
             }
 
             stateMutex.withLock {
+                // Shown before the sources can be canceled, or it would stay up after they are
+                _progress.value = BundleUpdateProgress(
+                    total = targets.size,
+                    completed = 0,
+                    phase = BundleUpdatePhase.Checking,
+                    result = BundleUpdateResult.None,
+                    quiet = !request.reportUpToDate,
+                )
                 _activeUids.value = targets.uids()
                 canceledUids = emptySet()
             }
-
-            _progress.value = BundleUpdateProgress(
-                total = targets.size,
-                completed = 0,
-                phase = BundleUpdatePhase.Checking,
-                result = BundleUpdateResult.None,
-                quiet = !request.reportUpToDate,
-            )
 
             val bundleBytes = ConcurrentHashMap<Int, Pair<Long, Long?>>()
             val completedCount = AtomicInteger(0)
@@ -319,6 +319,9 @@ class PatchBundleUpdater(
 
             // Updated, or found to have nothing newer, so nothing waits on the user anymore
             _pendingUpdates.update { it - targets.uids() }
+
+            // With every source removed meanwhile there is no result to show
+            if (canceledUids.containsAll(targets.uids())) return@coroutineScope
 
             if (updated.isEmpty()) {
                 if (showMessage) messages.showIfInForeground(R.string.sources_update_unavailable)
