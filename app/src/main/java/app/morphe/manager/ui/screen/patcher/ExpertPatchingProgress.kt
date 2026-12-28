@@ -45,6 +45,7 @@ import app.morphe.manager.patcher.progress.PatchRunLog.RUNTIME_JVM
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.screen.shared.Animations
 import app.morphe.manager.ui.theme.MorpheBrandTeal
+import app.morphe.manager.ui.theme.ThemeTraitsDefaults
 import app.morphe.manager.util.formatCount
 import app.morphe.manager.util.formatKibibytesPerSecond
 import app.morphe.manager.util.isSlowPatchingDevice
@@ -396,7 +397,7 @@ private fun ExpertLogPanel(
         modifier = modifier,
         shape = RoundedCornerShape(Defaults.CornerLarge),
         color = MaterialTheme.colorScheme.surface,
-        tonalElevation = 2.dp,
+        tonalElevation = ThemeTraitsDefaults.panelElevation(2.dp),
         border = CardBorder.of(appAccentBorder(appAccent))
     ) {
         LazyColumn(

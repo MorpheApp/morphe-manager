@@ -100,6 +100,13 @@ object ThemeTraitsDefaults {
     @Composable
     fun cardElevation(base: Dp): Dp = if (traits.monochrome) 0.dp else base
 
+    /**
+     * Elevation of a panel that takes up most of the screen, whose tint would leave little of a
+     * pure black theme black.
+     */
+    @Composable
+    fun panelElevation(base: Dp): Dp = if (MaterialTheme.colorScheme.surface == Color.Black) 0.dp else base
+
     /** Divider between the rows of a card, tinted after the theme unless monochrome keeps it neutral. */
     @Composable
     fun dividerColor(): Color {
