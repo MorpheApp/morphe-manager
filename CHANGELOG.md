@@ -1,3 +1,18 @@
+## [2.14.0-dev.3](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.2...v2.14.0-dev.3) (2026-12-28)
+
+### Features
+
+* Blur menus, alerts and messages, and drop the Haze library ([37df8ae](https://github.com/MorpheApp/morphe-manager/commit/37df8ae77c06c491b53c8cf6714e553e016ca84b))
+
+### Performance Improvements
+
+* Keep hidden alert cards ready between page switches ([ef4a959](https://github.com/MorpheApp/morphe-manager/commit/ef4a959dddd96a20fe94346b900dd01a946b3f81))
+* Record the baseline profile again ([947c51f](https://github.com/MorpheApp/morphe-manager/commit/947c51fcf30b9ca37693ad8d90f610f6ee8b3c37))
+
+### Bug Fixes
+
+* Clear the update progress when its last source is removed ([4d840d6](https://github.com/MorpheApp/morphe-manager/commit/4d840d6970e7a2134ffde249a0faf791f6c1e0c9))
+
 ## [2.14.0-dev.2](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.1...v2.14.0-dev.2) (2026-12-28)
 
 ### Features
