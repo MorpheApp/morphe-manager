@@ -392,6 +392,7 @@ Khetha ukuthi uthathe i-APK yayo kuphi"</string>
     <string name="expert_mode_new_patches">Okusha</string>
     <string name="expert_mode_options_customized">Okuhlelwe ngokukhethekile</string>
     <string name="expert_mode_patch_required_by_installer">Kudingeka ekuhlanganiseni okukhethiwe</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Alitholakali ekuhlanganiseni okukhethiwe</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Kudingeka kube ne-APK eyakhelwe u-%s</string>
     <string name="expert_mode_multiple_sources_warning_title">Kukhethwe izimithombo yezipathi eziningi</string>
@@ -572,6 +573,7 @@ I-app eyilungisiwe ngeke ifakwe lapha. Khetha i-APK eyakhelwe le divayisi esikhu
     <string name="home_app_info_uninstall_title">Susa le app?</string>
     <string name="home_app_info_uninstall_removes_data">I-app kanye nedatha yayo zisuswa kuleli device</string>
     <string name="batch_uninstall_confirm_body">Izinhlelo ezikhethiwe zizisuswa ngokuphelele kudivayisi yakho</string>
+    <string name="batch_delete_confirm_body">Izinhlelo ezisasebenza kuleli device zisuswa kanye nedatha yazo. Ama-APK ayonsulwe kanye nawashintshiwe asususwa nayo</string>
     <string name="home_app_info_remove_app_warning">Lokhu kuzosusa unomphela:</string>
     <string name="home_app_info_delete_item_database">Ukwethulwa kwedatha</string>
     <string name="home_app_info_delete_item_patched_apk">Ifayela le-APK elilungisiwe</string>
@@ -804,6 +806,7 @@ Ukususa kuzosula uphakade yonke idatha yohlelo"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">I-patcher ipheliselwe inkumbulo nge-heap engu-%1$s MB. Le app inkulu kakhulu kuma-patches akhethiwe. Zama uku-patch usebenzisa imithombo embalwa yama-patch, noma ukhethe ama-patches ambalwa</string>
     <string name="install_app_success">Kufakwe ngempumelelo</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Kuhleleke ukufaka i-app: %s</string>
     <string name="install_ignore_signature">Faka noma kunjani</string>
     <string name="install_ignore_signature_description">Yigcina idatha ye-app, kodwa isebenza kuphelaUma i-root module ikhwelisa ukuqinisekisa isigingisigi se-Android</string>

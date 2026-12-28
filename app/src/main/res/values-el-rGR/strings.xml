@@ -392,6 +392,7 @@
     <string name="expert_mode_new_patches">Νέο</string>
     <string name="expert_mode_options_customized">Προσαρμοσμένο</string>
     <string name="expert_mode_patch_required_by_installer">Απαιτείται για τον επιλεγμένο προορισμό εγκατάστασης</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Δεν διατίθεται για τον επιλεγμένο προορισμό εγκατάστασης</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Απαιτείται η δημιουργία APK για %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Επιλέχθηκαν πολλαπλές πηγές τροποποιήσεων</string>
@@ -572,6 +573,7 @@
     <string name="home_app_info_uninstall_title">Καταργήστε την εγκατάσταση αυτής της εφαρμογής;</string>
     <string name="home_app_info_uninstall_removes_data">Η εφαρμογή και τα δεδομένα της αφαιρούνται από αυτή τη συσκευή</string>
     <string name="batch_uninstall_confirm_body">Οι επιλεγμένες εφαρμογές θα διαγραφούν οριστικά από τη συσκευή σας</string>
+    <string name="batch_delete_confirm_body">Οι εφαρμογές που βρίσκονται ακόμα σε αυτή τη συσκευή απεγκατασταίvät μαζί με τα δεδομένα τους. Τα αποθηκευμένα τροποποιημένα και τα πρωτότυπα APK διαγράφονται επίσης</string>
     <string name="home_app_info_remove_app_warning">Αυτό θα διαγράψει οριστικά:</string>
     <string name="home_app_info_delete_item_database">Την καταχώριση της βάσης δεδομένων</string>
     <string name="home_app_info_delete_item_patched_apk">Το τροποποιημένο αρχείο APK</string>
@@ -804,6 +806,7 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Το πρόγραμμα τροποποίησης εξάντλησε τη μνήμη με έναν σωρό μνήμης %1$s MB. Αυτή η εφαρμογή είναι πολύ μεγάλη για τις επιλεγμένες τροποποιήσεις. Δοκιμάστε να τροποποιήσετε με λιγότερες πηγές ή επιλέξτε λιγότερες τροποποιήσεις</string>
     <string name="install_app_success">Επιτυχής εγκατάσταση</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Αποτυχία εγκατάστασης εφαρμογής: %s</string>
     <string name="install_ignore_signature">Εγκατάσταση ούτως ή άλλως</string>
     <string name="install_ignore_signature_description">Διατηρεί τα δεδομένα της εφαρμογής, αλλά λειτουργεί μόνο αν μια μονάδα root απενεργοποιήσει την επαλήθευση υπογραφής του Android</string>

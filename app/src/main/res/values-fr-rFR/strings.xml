@@ -220,6 +220,7 @@
     <string name="sources_management_metadata_unavailable_hint">La dernière version n\'a pas pu être vérifiée. Le patching avec le bundle installé fonctionne toujours, et la prochaine vérification des mises à jour réessaiera</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Le bundle de patchs n\'a pas pu être téléchargé. L\'URL de la source est peut-être incorrecte ou le fichier n\'existe pas</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Le bundle de patchs n\'a pas pu être téléchargé. L\'URL de la source est peut-être incorrecte ou le fichier n\'existe pas. Appuyez pour la modifier</string>
+    <string name="sources_management_awaits_download_hint">Le Bundle de patchs n\'a pas encore été téléchargé. Appuyez pour le télécharger</string>
     <string name="sources_management_outdated_manager_badge">Mettre à jour Morphe</string>
     <string name="sources_management_outdated_manager_hint">Cette source est conçue pour le patcheur %1$s, mais Morphe %2$s inclut le patcheur %3$s. Mettez Morphe à jour pour l\'utiliser</string>
     <string name="sources_management_held_back_badge">A plantée</string>
@@ -392,6 +393,8 @@ Choisissez d'où provient son APK"</string>
     <string name="expert_mode_new_patches">Nouveau</string>
     <string name="expert_mode_options_customized">Personnalisées</string>
     <string name="expert_mode_patch_required_by_installer">Nécessaire pour la cible d\'installation sélectionnée</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Appliqué quand même, requis par %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Indisponible pour la cible d\'installation sélectionnée</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Nécessite un APK compilé pour %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Plusieurs sources de patchs sont sélectionnées</string>
@@ -571,6 +574,7 @@ L'application patchée ne s'installera pas ici. Choisissez plutôt un APK compil
     <string name="home_app_info_uninstall_title">Désinstaller cette application ?</string>
     <string name="home_app_info_uninstall_removes_data">L\'application et ses données seront supprimées de cet appareil</string>
     <string name="batch_uninstall_confirm_body">Les applications sélectionnées seront définitivement supprimées de votre appareil</string>
+    <string name="batch_delete_confirm_body">Les applications encore présentes sur cet appareil sont désinstallées avec leurs données. Les APK originaux et patchés sauvegardés sont également supprimés</string>
     <string name="home_app_info_remove_app_warning">Cela supprimera définitivement :</string>
     <string name="home_app_info_delete_item_database">Entrée de base de données</string>
     <string name="home_app_info_delete_item_patched_apk">Fichier APK patché</string>
@@ -804,6 +808,8 @@ La désinstallation effacera définitivement toutes les données de l'applicatio
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Le patcheur a manqué de mémoire avec un tas de %1$s Mo. Cette application est trop volumineuse pour les patchs sélectionnés. Essayez de patcher avec moins de sources de patchs, ou sélectionnez moins de patchs</string>
     <string name="install_app_success">Installé avec succès</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">L\'application est installée, mais Morphe n\'a pas pu l\'ajouter à vos applications patchées</string>
     <string name="install_app_fail">Impossible d\'installer l\'application : %s</string>
     <string name="install_ignore_signature">Installer quand même</string>
     <string name="install_ignore_signature_description">Conserve les données de l\'application, mais ne fonctionne que si un module root désactive la vérification de signature d\'Android</string>

@@ -392,6 +392,7 @@ Izvēlieties, no kurienes ņemt tās APK"</string>
     <string name="expert_mode_new_patches">Jauni</string>
     <string name="expert_mode_options_customized">Pielāgots</string>
     <string name="expert_mode_patch_required_by_installer">Nepieciešams izvēlētajam instalācijas mērķim</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Nav pieejams izvēlētajam instalācijas mērķim</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Nepieciešams izveidot APK failu %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Atlasīti vairāki labojumu avoti</string>
@@ -572,6 +573,7 @@ Pārveidotā lietotne šeit netiks instalēta. Tā vietā izvēlieties APK failu
     <string name="home_app_info_uninstall_title">Atinstalēt šo lietotni?</string>
     <string name="home_app_info_uninstall_removes_data">Lietotne un tās dati tiek dzēsti no šīs ierīces</string>
     <string name="batch_uninstall_confirm_body">Izvēlētās lietotnes tiks neatgriezeniski izdzēstas no jūsu ierīces</string>
+    <string name="batch_delete_confirm_body">Lietotnes, kas vēl neatrodas šajā ierīcē, tiek atinstalētas kopā ar to datiem. Saglabātie patched un oriģinālie APK faili arī tiek dzēsti</string>
     <string name="home_app_info_remove_app_warning">Tas neatgriezeniski izdzēs:</string>
     <string name="home_app_info_delete_item_database">Datubāzes ieraksts</string>
     <string name="home_app_info_delete_item_patched_apk">Lāpīts APK fails</string>
@@ -804,6 +806,7 @@ Atinstalējot tiks neatgriezeniski dzēsti visi lietotnes dati"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Patcheram izbeidzās atmiņa ar %1$s MB kaudzi. Šī lietotne ir pārāk liela izvēlētajiem patchiem. Mēģiniet veikt patchēšanu ar mazāku patchu avotu skaitu vai izvēlieties mazāk patchu</string>
     <string name="install_app_success">Veiksmīgi instalēts</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Lietotnes instalēšana neizdevās: %s</string>
     <string name="install_ignore_signature">Installēt jebkurā gadījumā</string>
     <string name="install_ignore_signature_description">Saglabā lietotnes datus, taču tas darbojas tikai tad, ja root modulis deaktivē Android paraksta pārbaudi</string>

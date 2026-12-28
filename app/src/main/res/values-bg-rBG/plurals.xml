@@ -94,6 +94,14 @@
         <item quantity="one">Деинсталиране на %s приложение?</item>
         <item quantity="other">Деинсталиране на %s приложения?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Изтриено %s приложение</item>
+        <item quantity="other">Изтринати %s приложения</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Да се изтрие ли %s приложение?</item>
+        <item quantity="other">Да се изтрият ли %s приложения?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s приложение е готово за поправяне</item>
         <item quantity="other">%s приложения са готови за поправяне</item>

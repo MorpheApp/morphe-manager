@@ -138,6 +138,18 @@
         <item quantity="many">Odinstalować %s aplikacji?</item>
         <item quantity="other">Odinstalować %s aplikacji?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Usunięto %s aplikację</item>
+        <item quantity="few">Usunięto %s aplikacje</item>
+        <item quantity="many">Usunięto %s aplikacji</item>
+        <item quantity="other">Usunięto %s aplikacji</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Usunąć %s aplikację?</item>
+        <item quantity="few">Usunąć %s aplikacje?</item>
+        <item quantity="many">Usunąć %s aplikacji?</item>
+        <item quantity="other">Usunąć %s aplikacji?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s aplikacja gotowa do modyfikacji</item>
         <item quantity="few">%s aplikacje gotowe do modyfikacji</item>

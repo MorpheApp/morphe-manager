@@ -94,6 +94,14 @@
         <item quantity="one">%s қолданбасын жою?</item>
         <item quantity="other">%s қолданбаны жою?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s қолданба жойылды</item>
+        <item quantity="other">%s қолданба жойылды</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s қолданбаны жою?</item>
+        <item quantity="other">%s қолданбаны жою?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s қолданба патчтауға дайын</item>
         <item quantity="other">%s қолданба патчтауға дайын</item>

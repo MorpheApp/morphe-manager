@@ -392,6 +392,7 @@
     <string name="expert_mode_new_patches">নতুন</string>
     <string name="expert_mode_options_customized">কাস্টমাইজড</string>
     <string name="expert_mode_patch_required_by_installer">নির্বাচিত ইনস্টল টার্গেটের জন্য এটি প্রয়োজনীয়</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">নির্বাচিত ইনস্টল টার্গেটের জন্য এটি পাওয়া যাচ্ছে না</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s এর জন্য একটি APK বিল্ড করা প্রয়োজন</string>
     <string name="expert_mode_multiple_sources_warning_title">বহু প্যাচ সোর্স নির্বাচিত</string>
@@ -572,6 +573,7 @@
     <string name="home_app_info_uninstall_title">এই অ্যাপটি আনইনস্টল করবেন?</string>
     <string name="home_app_info_uninstall_removes_data">অ্যাপ এবং এর ডেটা এই ডিভাইস থেকে সরিয়ে ফেলা হবে</string>
     <string name="batch_uninstall_confirm_body">আপনার ডিভাইস থেকে নির্বাচিত অ্যাপগুলি স্থায়ীভাবে মুছে ফেলা হবে।</string>
+    <string name="batch_delete_confirm_body">এই ডিভাইসে থাকা অ্যাপগুলো তাদের ডেটা সহ আনইনস্টল করা হবে। সংরক্ষিত প্যাচ করা এবং অরিজিনাল APK-গুলোও মুছে ফেলা হবে</string>
     <string name="home_app_info_remove_app_warning">এটি স্থায়ীভাবে মুছে ফেলবে:</string>
     <string name="home_app_info_delete_item_database">ডাটাবেস এন্ট্রি</string>
     <string name="home_app_info_delete_item_patched_apk">প্যাচড APK ফাইল</string>
@@ -804,6 +806,7 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">%1$s MB হিপ মেমোরি ব্যবহার করে প্যাচার রান শেষ হয়ে গেছে। এই অ্যাপটি নির্বাচিত প্যাচগুলির জন্য খুব বড়। কম প্যাচ সোর্স সহ প্যাচিং করার চেষ্টা করুন, অথবা কম প্যাচ নির্বাচন করুন</string>
     <string name="install_app_success">সফলভাবে ইনস্টল করা হয়েছে</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">অ্যাপ ইনস্টল করতে ব্যর্থ: %s</string>
     <string name="install_ignore_signature">তবুও ইনস্টল করুন</string>
     <string name="install_ignore_signature_description">অ্যাপ ডেটা সংরক্ষণ করে, তবে এটি কেবল তখনই কাজ করে যদি একটি রুট মডিউল অ্যান্ড্রয়েডের স্বাক্ষর যাচাইকরণ নিষ্ক্রিয় করে</string>

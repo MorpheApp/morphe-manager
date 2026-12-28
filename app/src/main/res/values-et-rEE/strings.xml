@@ -392,6 +392,7 @@ Vali, kust selle APK võtta"</string>
     <string name="expert_mode_new_patches">Uus</string>
     <string name="expert_mode_options_customized">Kohandatud</string>
     <string name="expert_mode_patch_required_by_installer">Nõutav valitud installimissihtkoha jaoks</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Valitud installamise sihtkohaga ei ole saadaval</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Vajalik %s jaoks ehitatud APK</string>
     <string name="expert_mode_multiple_sources_warning_title">Valitud on mitu paigaallikat</string>
@@ -572,6 +573,7 @@ Parandatud rakendust ei installita siia. Vali selle asemel selle seadme jaoks eh
     <string name="home_app_info_uninstall_title">Kas eemaldada see rakendus?</string>
     <string name="home_app_info_uninstall_removes_data">Rakendus ja selle andmed eemaldatakse sellest seadmest</string>
     <string name="batch_uninstall_confirm_body">Valitud rakendused eemaldatakse sinu seadmest jäädavalt</string>
+    <string name="batch_delete_confirm_body">Selle seadme rakendused kustutatakse koos nende andmetega. Kustutatakse ka salvestatud paigutatud ja originaal APK-d</string>
     <string name="home_app_info_remove_app_warning">See kustutab jäädavalt:</string>
     <string name="home_app_info_delete_item_database">Andmebaasi kirje</string>
     <string name="home_app_info_delete_item_patched_apk">Paigatud APK-fail</string>
@@ -804,6 +806,8 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Paikajal sai %1$s MB mälumahuga mälu otsa. See rakendus on valitud paikade jaoks liiga suur. Proovi paigata vähemate paigaallikatega või vali vähem paiku</string>
     <string name="install_app_success">Installimine õnnestus</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Rakendus on installitud, kuid Morphe ei saanud seda teie parandatud rakenduste hulka lisada</string>
     <string name="install_app_fail">Rakenduse installimine ebaõnnestus: %s</string>
     <string name="install_ignore_signature">Installi ikkagi</string>
     <string name="install_ignore_signature_description">Säilitab rakenduse andmed, kuid töötab ainult juhul, kui root-moodul keelab Androidi allkirja kontrollimise</string>

@@ -392,6 +392,7 @@ Velg hvor APK-filen skal hentes fra"</string>
     <string name="expert_mode_new_patches">Ny</string>
     <string name="expert_mode_options_customized">Tilpasset</string>
     <string name="expert_mode_patch_required_by_installer">Kreves for det valgte installasjonsmålet</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Ikke tilgjengelig for det valgte installasjonsmålet</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Trenger en APK bygget for %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Flere patch-kilder valgt</string>
@@ -572,6 +573,7 @@ Den patchede appen vil ikke installeres her. Velg i stedet en APK bygget for den
     <string name="home_app_info_uninstall_title">Avinstaller denne appen?</string>
     <string name="home_app_info_uninstall_removes_data">Appen og dataene fjernes fra denne enheten</string>
     <string name="batch_uninstall_confirm_body">De valgte appene vil bli permanent fjernet fra enheten din</string>
+    <string name="batch_delete_confirm_body">Apper som fortsatt er på denne enheten, avinstalleres sammen med dataene sine. Lagrede patchede og originale APK-er slettes også</string>
     <string name="home_app_info_remove_app_warning">Dette vil permanent slette:</string>
     <string name="home_app_info_delete_item_database">Databaseoppføring</string>
     <string name="home_app_info_delete_item_patched_apk">Patchet APK-fil</string>
@@ -804,6 +806,7 @@ Avinstallering vil permanent slette alle appdata"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Patcheren løp tom for minne med en %1$s MB heap. Denne appen er for stor for de valgte patchene. Prøv å patche med færre patch-kilder, eller velg færre patcher</string>
     <string name="install_app_success">Installert vellykket</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Kunne ikke installere app: %s</string>
     <string name="install_ignore_signature">Installer likevel</string>
     <string name="install_ignore_signature_description">Beholder appdata, men fungerer bare hvis en rotmodul deaktiverer Androids signaturverifisering.</string>

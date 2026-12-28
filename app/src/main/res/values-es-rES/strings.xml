@@ -11,7 +11,7 @@
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
     <string name="form_factor_mobile">Teléfono</string>
-    <string name="form_factor_automotive">Automóvil</string>
+    <string name="form_factor_automotive">Automotriz</string>
     <string name="home_no_patches_available">No hay parches disponibles</string>
     <string name="home_no_patches_for_build">No hay parches para la versión %s de esta aplicación</string>
     <string name="home_no_patches_for_phone_build">No hay parches para la versión de teléfono de esta aplicación</string>
@@ -220,6 +220,7 @@
     <string name="sources_management_metadata_unavailable_hint">No se pudo comprobar la última versión. El parcheo con el paquete instalado sigue funcionando y el próximo control de actualizaciones lo intentará de nuevo</string>
     <string name="sources_management_metadata_unavailable_hint_missing">No se ha podido descargar el paquete de parches. Es posible que la URL de la fuente sea incorrecta o que el archivo no exista</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">No se ha podido descargar el paquete de parches. Es posible que la URL de la fuente sea incorrecta o que el archivo no exista. Pulsa para cambiarla</string>
+    <string name="sources_management_awaits_download_hint">Este paquete de parches no se ha descargado todavía. Toca para descargarlo</string>
     <string name="sources_management_outdated_manager_badge">Actualizar Morphe</string>
     <string name="sources_management_outdated_manager_hint">Esta fuente está creada para el parcheador %1$s, pero Morphe %2$s incluye el parcheador %3$s. Actualiza Morphe para usarlo</string>
     <string name="sources_management_held_back_badge">Falló</string>
@@ -392,6 +393,8 @@ Elige de dónde tomar su APK"</string>
     <string name="expert_mode_new_patches">Nuevo</string>
     <string name="expert_mode_options_customized">Personalizado</string>
     <string name="expert_mode_patch_required_by_installer">Necesario para el destino de instalación seleccionado</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Se aplicó de todos modos, requerido por %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">No disponible para el destino de instalación seleccionado</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Requiere un APK compilado para %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Se han seleccionado varias fuentes de parches</string>
@@ -572,6 +575,7 @@ La aplicación parcheada no se instalará aquí. En su lugar, elija un APK compi
     <string name="home_app_info_uninstall_title">¿Desinstalar esta app?</string>
     <string name="home_app_info_uninstall_removes_data">La app y sus datos se eliminan de este dispositivo</string>
     <string name="batch_uninstall_confirm_body">Las aplicaciones seleccionadas se eliminarán permanentemente de tu dispositivo</string>
+    <string name="batch_delete_confirm_body">Las aplicaciones que aún están en este dispositivo se desinstalan junto con sus datos. Los APK originales y parcheados guardados también se eliminan</string>
     <string name="home_app_info_remove_app_warning">Esto eliminará permanentemente:</string>
     <string name="home_app_info_delete_item_database">Entrada de base de datos</string>
     <string name="home_app_info_delete_item_patched_apk">Archivo APK parcheado</string>
@@ -804,6 +808,8 @@ Al desinstalarla se borrarán permanentemente todos los datos de la aplicación"
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">El parcheador se quedó sin memoria con %1$s MB de memoria asignada. Esta aplicación es demasiado grande para los parches seleccionados. Intenta parchear con menos fuentes de parches o selecciona menos parches</string>
     <string name="install_app_success">Instalado correctamente</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Esta aplicación está instalada, pero Morphe no la pudo añadir a tus aplicaciones parcheadas</string>
     <string name="install_app_fail">Error al instalar la aplicación: %s</string>
     <string name="install_ignore_signature">Instalar de todos modos</string>
     <string name="install_ignore_signature_description">Conserva los datos de la aplicación, pero solo funciona si un módulo root desactiva la verificación de firmas de Android</string>

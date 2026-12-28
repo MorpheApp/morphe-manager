@@ -94,6 +94,14 @@
         <item quantity="one">Afhent %s app?</item>
         <item quantity="other">Afhent %s app?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Hlaðið %s forritinu af</item>
+        <item quantity="other">Hlaðið %s forritum af</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Eyða %s forriti?</item>
+        <item quantity="other">Eyða %s forritum?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s app tilbúið til að flikka</item>
         <item quantity="other">%s app tilbúið til að flikka</item>

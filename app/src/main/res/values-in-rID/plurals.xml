@@ -72,6 +72,12 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="other">Copot %s aplikasi?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="other">%s aplikasi dihapus</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="other">Hapus %s aplikasi?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s aplikasi siap ditambal</item>
     </plurals>

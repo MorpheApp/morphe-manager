@@ -392,6 +392,7 @@
     <string name="expert_mode_new_patches">Жаңа</string>
     <string name="expert_mode_options_customized">Жеке бапталды</string>
     <string name="expert_mode_patch_required_by_installer">Таңдалған орнату нысаны үшін қажетті</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Таңдалған орнату нысаны үшін қолжетімді емес</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s үшін құрастырылған APK қажет</string>
     <string name="expert_mode_multiple_sources_warning_title">Бірнеше патч дереккөзі таңдалды</string>
@@ -572,6 +573,7 @@
     <string name="home_app_info_uninstall_title">Бұл қолданбаны жою керек пе?</string>
     <string name="home_app_info_uninstall_removes_data">Қолданба және оның деректері осы құрылғыдан жойылады</string>
     <string name="batch_uninstall_confirm_body">Таңдалған қолданбалар құрылғыңыздан біржола жойылады</string>
+    <string name="batch_delete_confirm_body">Осы құрылғыдағы қолданбалар деректерімен бірге жойылады. Сақталған патчтелген және түпнұсқа APK файлдары да өшіріледі</string>
     <string name="home_app_info_remove_app_warning">Бұл келесілерді біржола жояды:</string>
     <string name="home_app_info_delete_item_database">Деректер базасының жазбасы</string>
     <string name="home_app_info_delete_item_patched_apk">Патчтелген APK файлы</string>
@@ -804,6 +806,7 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Патчердің %1$s МБ үйінді жады таусылды. Бұл қолданба таңдалған патчтар үшін тым үлкен. Патч дереккөздерінің санын азайтып немесе аз патчтарды таңдап қайта көріңіз</string>
     <string name="install_app_success">Сәтті орнатылды</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Қосымшаны орнату мүмкін болмады: %s</string>
     <string name="install_ignore_signature">Бәрібір орнату</string>
     <string name="install_ignore_signature_description">Қолданба деректерін сақтайды, бірақ бұл тек root модулі Android қолқолтаңбасын тексеруді өшірген жағдайда ғана жұмыс істейді</string>

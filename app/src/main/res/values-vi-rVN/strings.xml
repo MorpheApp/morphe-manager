@@ -392,6 +392,7 @@ Chọn nơi lấy tệp APK của nó"</string>
     <string name="expert_mode_new_patches">Mới</string>
     <string name="expert_mode_options_customized">Tùy chỉnh</string>
     <string name="expert_mode_patch_required_by_installer">Bắt buộc đối với đích cài đặt đã chọn</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Không khả dụng với đích cài đặt đã chọn</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Cần một APK được xây dựng cho %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Đã chọn nhiều nguồn vá</string>
@@ -572,6 +573,7 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="home_app_info_uninstall_title">Gỡ cài đặt ứng dụng này?</string>
     <string name="home_app_info_uninstall_removes_data">Ứng dụng và dữ liệu của nó sẽ bị xóa khỏi thiết bị này</string>
     <string name="batch_uninstall_confirm_body">Các ứng dụng đã chọn sẽ bị xóa vĩnh viễn khỏi thiết bị của bạn</string>
+    <string name="batch_delete_confirm_body">Các ứng dụng vẫn còn trên thiết bị này sẽ bị gỡ cài đặt cùng với dữ liệu của chúng. Các tệp APK gốc và đã vá được lưu cũng sẽ bị xóa</string>
     <string name="home_app_info_remove_app_warning">Thao tác này sẽ xóa vĩnh viễn:</string>
     <string name="home_app_info_delete_item_database">Nhật ký cơ sở dữ liệu</string>
     <string name="home_app_info_delete_item_patched_apk">Tệp APK đã vá</string>
@@ -804,6 +806,7 @@ Gỡ cài đặt sẽ xóa vĩnh viễn toàn bộ dữ liệu ứng dụng"</st
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Trình vá đã hết bộ nhớ với heap %1$s MB. Ứng dụng này quá lớn so với các bản vá đã chọn. Hãy thử vá với ít nguồn vá hơn hoặc chọn ít bản vá hơn</string>
     <string name="install_app_success">Đã cài đặt thành công</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Không thể cài đặt ứng dụng: %s</string>
     <string name="install_ignore_signature">Vẫn cài đặt</string>
     <string name="install_ignore_signature_description">Giữ dữ liệu ứng dụng, nhưng chỉ hoạt động nếu có mô-đun root vô hiệu hóa xác minh chữ ký của Android</string>

@@ -392,6 +392,7 @@ Selectați locul de unde să fie preluat fișierul APK"</string>
     <string name="expert_mode_new_patches">Nou</string>
     <string name="expert_mode_options_customized">Personalizat</string>
     <string name="expert_mode_patch_required_by_installer">Necesar pentru ținta de instalare selectată</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Nu este disponibil pentru ținta de instalare selectată</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Necesită un APK creat pentru %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Mai multe surse de patch-uri selectate</string>
@@ -572,6 +573,7 @@ Aplicația patch-uită nu se va instala aici. Alege în schimb un APK creat pent
     <string name="home_app_info_uninstall_title">Dezinstalezi această aplicație?</string>
     <string name="home_app_info_uninstall_removes_data">Aplicația și datele sale sunt eliminate de pe acest dispozitiv</string>
     <string name="batch_uninstall_confirm_body">Aplicațiile selectate vor fi eliminate permanent de pe dispozitivul dumneavoastră</string>
+    <string name="batch_delete_confirm_body">Aplicațiile care se mai află pe acest dispozitiv sunt dezinstalate împreună cu datele acestora. APK-urile originale și cele patch-uite salvate sunt șterse, de asemenea</string>
     <string name="home_app_info_remove_app_warning">Aceasta va șterge permanent:</string>
     <string name="home_app_info_delete_item_database">Intrare în bază de date</string>
     <string name="home_app_info_delete_item_patched_apk">Fișierul APK modificat</string>
@@ -804,6 +806,7 @@ Dezinstalarea va șterge definitiv toate datele aplicației."</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Programul de aplicare a modificărilor nu a avut memorie suficientă, cu un heap de %1$s MB. Această aplicație este prea mare pentru patch-urile selectate. Încercați aplicarea modificărilor cu mai puține surse sau selectați mai puține patch-uri</string>
     <string name="install_app_success">Instalat cu succes</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Nu s-a putut instala aplicația: %s</string>
     <string name="install_ignore_signature">Instalează oricum</string>
     <string name="install_ignore_signature_description">Păstrează datele aplicației, dar funcționează doar dacă un modul root dezactivează verificarea semnăturii Android</string>

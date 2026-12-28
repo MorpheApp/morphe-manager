@@ -94,6 +94,14 @@
         <item quantity="one">Désinstaller %s application ?</item>
         <item quantity="other">Désinstaller %s applications ?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s application supprimée</item>
+        <item quantity="other">%s applications supprimées</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Supprimer %s application ?</item>
+        <item quantity="other">Supprimer %s applications ?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s application prête à être patcher</item>
         <item quantity="other">%s applications prêtes à être patcher</item>

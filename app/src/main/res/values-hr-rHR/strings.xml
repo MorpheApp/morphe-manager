@@ -394,6 +394,7 @@ Odaberite odakle ćete preuzeti APK datoteku"</string>
     <string name="expert_mode_new_patches">Novi</string>
     <string name="expert_mode_options_customized">Prilagođeno</string>
     <string name="expert_mode_patch_required_by_installer">Obavezno za odabrani cilj instalacije</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Nije dostupno za odabranu ciljnu instalaciju</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Potreban je APK izgrađen za %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Odabrano više izvora patcheva</string>
@@ -574,6 +575,7 @@ Zakrpljena aplikacija se ovdje neće instalirati. Umjesto toga odaberite APK izg
     <string name="home_app_info_uninstall_title">Želite li deinstalirati ovu aplikaciju?</string>
     <string name="home_app_info_uninstall_removes_data">Aplikacija i njezini podaci uklonjeni su s ovog uređaja</string>
     <string name="batch_uninstall_confirm_body">Odabrane aplikacije trajno će biti uklonjene s vašeg uređaja</string>
+    <string name="batch_delete_confirm_body">Aplikacije koje su još uvijek na ovom uređaju bit će deinstalirane zajedno sa svojim podacima. Spremljeni zakrpljeni i originalni APK-ovi također će biti izbrisani</string>
     <string name="home_app_info_remove_app_warning">Ovo će trajno izbrisati:</string>
     <string name="home_app_info_delete_item_database">Unos baze podataka</string>
     <string name="home_app_info_delete_item_patched_apk">Patchana aplikacija </string>
@@ -806,6 +808,8 @@ Deinstaliranje će trajno izbrisati sve podatke aplikacije"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Programu za patchanje je ponestalo memorije s hrpom od %1$s MB. Ova je aplikacija prevelika za odabrane patcheve. Pokušajte patchanje s manje izvora patcheva ili odaberite manje patcheva</string>
     <string name="install_app_success">Uspješno instalirano</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Aplikacija je instalirana, ali je Morphe nije mogao dodati na popis vaših modificiranih aplikacija</string>
     <string name="install_app_fail">Nije moguće instalirati aplikaciju: %s</string>
     <string name="install_ignore_signature">Svejedno instaliraj</string>
     <string name="install_ignore_signature_description">Čuva podatke aplikacije, ali radi samo ako root modul onemogući provjeru potpisa Androida</string>
@@ -999,7 +1003,7 @@ Patchevi nisu pogođeni: omogućite predizdanja patcheva za svaki izvor na popis
     <string name="settings_advanced_update_interval_weekly">Sedmično</string>
     <string name="settings_advanced_update_interval_monthly">Mjesečno</string>
     <string name="settings_advanced_update_interval_battery_warning">Provjere u pozadini možda neće raditi pouzdano na uređajima koji ograničavaju aplikacije u pozadini, kao što su Xiaomi, Huawei, Samsung i OnePlus</string>
-    <string name="settings_advanced_external_batch_patch">Dopusti vanjske okidače</string>
+    <string name="settings_advanced_external_batch_patch">Dopusti vanjske prekidače</string>
     <string name="settings_advanced_external_batch_patch_description">Dozvoljava aplikacijama za automatizaciju pokretanje grupnog patchanja</string>
     <string name="external_batch_patch_title">Pokrenuti grupno patchanje?</string>
     <string name="external_batch_patch_description">%s želi da Morphe patcha i instalira aplikacije</string>

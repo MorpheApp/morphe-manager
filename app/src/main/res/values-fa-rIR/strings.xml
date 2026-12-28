@@ -392,6 +392,7 @@
     <string name="expert_mode_new_patches">جدید</string>
     <string name="expert_mode_options_customized">سفارشی‌شده</string>
     <string name="expert_mode_patch_required_by_installer">برای هدف نصب انتخاب‌شده لازم است</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">برای هدف نصب انتخاب‌شده در دسترس نیست</string>
     <string name="expert_mode_patch_unavailable_for_architecture">به یک APK ساخته شده برای %s نیاز است</string>
     <string name="expert_mode_multiple_sources_warning_title">چند منبع پچ انتخاب شده‌اند</string>
@@ -572,6 +573,7 @@
     <string name="home_app_info_uninstall_title">این برنامه حذف شود؟</string>
     <string name="home_app_info_uninstall_removes_data">برنامه و داده‌های آن از این دستگاه پاک می‌شوند</string>
     <string name="batch_uninstall_confirm_body">برنامه‌های انتخاب‌شده برای همیشه از دستگاه شما حذف می‌شوند</string>
+    <string name="batch_delete_confirm_body">برنامه‌هایی که هنوز روی این دستگاه هستند به همراه داده‌هایشان پاک می‌شوند. APKهای اصلی و پچ‌شده‌ی ذخیره‌شده نیز حذف خواهند شد</string>
     <string name="home_app_info_remove_app_warning">این موارد برای همیشه حذف می‌شوند:</string>
     <string name="home_app_info_delete_item_database">رکورد پایگاه داده</string>
     <string name="home_app_info_delete_item_patched_apk">فایل APK پچ‌شده</string>
@@ -804,6 +806,7 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">پچر با هیپ %1$s مگابایتی حافظه‌اش را تمام کرد. این برنامه برای پچ‌های انتخاب‌شده بیش از حد بزرگ است. با منابع پچ کمتر یا پچ‌های کمتری دوباره تلاش کنید</string>
     <string name="install_app_success">با موفقیت نصب شد</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">نصب برنامه ناموفق بود: %s</string>
     <string name="install_ignore_signature">به‌هرحال نصب کن</string>
     <string name="install_ignore_signature_description">داده‌های برنامه را نگه می‌دارد، اما فقط وقتی کار می‌کند که یک ماژول روت تأیید امضای Android را غیرفعال کند</string>

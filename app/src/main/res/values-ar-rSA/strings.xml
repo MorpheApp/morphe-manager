@@ -220,6 +220,7 @@
     <string name="sources_management_metadata_unavailable_hint">تعذر التحقق من الإصدار الأخير. لا يزال التعديل باستخدام الحزمة المثبتة يعمل، وسيحاول التحقق من التحديث التالي مرة أخرى</string>
     <string name="sources_management_metadata_unavailable_hint_missing">تعذر تنزيل حزمة التعديل. قد يكون عنوان URL المصدر غير صحيح أو أن الملف غير موجود.</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">تعذر تنزيل حزمة التعديل. قد يكون عنوان URL المصدر غير صحيح أو أن الملف غير موجود. انقر لتغييره</string>
+    <string name="sources_management_awaits_download_hint">لم يتم تنزيل حزمة التعديل بعد. انقر للتنزيل</string>
     <string name="sources_management_outdated_manager_badge">تحديث Morphe</string>
     <string name="sources_management_outdated_manager_hint">تم إنشاء هذا المصدر لأداة التعديل %1$s، لكن Morphe %2$s يتضمن أداة التعديل %3$s. قم بتحديث Morphe لاستخدامها</string>
     <string name="sources_management_held_back_badge">تعطّل</string>
@@ -392,6 +393,8 @@
     <string name="expert_mode_new_patches">جديد</string>
     <string name="expert_mode_options_customized">مخصص</string>
     <string name="expert_mode_patch_required_by_installer">مطلوب لوجهة التثبيت المحددة</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">تم التطبيق على أي حال، مطلوب من قبل %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">غير متاح لوجهة التثبيت المحددة</string>
     <string name="expert_mode_patch_unavailable_for_architecture">يتطلب ملف APK مبني لـ %s</string>
     <string name="expert_mode_multiple_sources_warning_title">تم تحديد مصادر تعديل متعددة</string>
@@ -572,6 +575,7 @@
     <string name="home_app_info_uninstall_title">إلغاء تثبيت هذا التطبيق؟</string>
     <string name="home_app_info_uninstall_removes_data">سيتم إزالة التطبيق وبياناته من هذا الجهاز</string>
     <string name="batch_uninstall_confirm_body">سيتم حذف التطبيقات المحددة نهائيًا من جهازك</string>
+    <string name="batch_delete_confirm_body">سيتم إلغاء تثبيت التطبيقات الموجودة على هذا الجهاز مع بياناتها. كما سيتم حذف ملفات APK الأصلية والمعدلة المحفوظة أيضاً</string>
     <string name="home_app_info_remove_app_warning">هذا سيحذف بشكل دائم:</string>
     <string name="home_app_info_delete_item_database">إدخال قاعدة البيانات</string>
     <string name="home_app_info_delete_item_patched_apk">ملف APK معدّل</string>
@@ -807,6 +811,8 @@
 
 </string>
     <string name="install_app_success">تم التثبيت بنجاح</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">تم تثبيت التطبيق، لكن Morphe لم يتمكن من إضافته إلى تطبيقاتك المعدلة</string>
     <string name="install_app_fail">فشل تثبيت التطبيق: %s</string>
     <string name="install_ignore_signature">التثبيت على أي حال</string>
     <string name="install_ignore_signature_description">يحتفظ ببيانات التطبيق، ولكنه يعمل فقط إذا قامت وحدة Root بتعطيل التحقق من التوقيع في نظام Android</string>

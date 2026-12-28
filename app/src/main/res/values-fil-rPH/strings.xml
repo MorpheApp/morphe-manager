@@ -392,6 +392,7 @@ Pumili kung saan kukunin ang APK nito"</string>
     <string name="expert_mode_new_patches">Bago</string>
     <string name="expert_mode_options_customized">Naka-customize</string>
     <string name="expert_mode_patch_required_by_installer">Kinakailangan para sa napiling target ng pag-install</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Hindi magagamit para sa napiling target ng pag-install</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Kailangan ng APK na ginawa para sa %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Maramihang mga mapagkukunang patch ang napili</string>
@@ -572,6 +573,7 @@ Hindi mai-i-install dito ang patched app. Pumili na lang ng APK na ginawa para s
     <string name="home_app_info_uninstall_title">I-uninstall ang app na ito?</string>
     <string name="home_app_info_uninstall_removes_data">Ang app at ang mga data nito ay tatanggalin mula sa device na ito</string>
     <string name="batch_uninstall_confirm_body">Ang mga piling app ay permanenteng tatanggalin sa iyong device</string>
+    <string name="batch_delete_confirm_body">Ang mga app na nasa device pa rin ay i-u-uninstall kasama ang kanilang data. Buburahin din ang mga naka-save na patched at original na APK</string>
     <string name="home_app_info_remove_app_warning">Permanenteng buburahin ang:</string>
     <string name="home_app_info_delete_item_database">Database entry</string>
     <string name="home_app_info_delete_item_patched_apk">Naka-patch na APK file</string>
@@ -804,6 +806,7 @@ Ang pag-uninstall ay permanenteng bubura sa lahat ng data ng app."</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Ang patcher ay wala nang memorya sa %1$s MB heap. Ang app na ito ay masyadong malaki para sa mga piniling patches. Subukang mag-patch gamit ang mas kaunting patch sources, o piliin ang mas kaunting patches</string>
     <string name="install_app_success">Matagumpay na na-install</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Nabigong ma-install ang aplikasyon: %s</string>
     <string name="install_ignore_signature">I-install pa rin</string>
     <string name="install_ignore_signature_description">Pinapanatili ang data ng app, ngunit gagana lamang kung ang isang root module ay nag-disable sa pag-verify ng signature ng Android</string>

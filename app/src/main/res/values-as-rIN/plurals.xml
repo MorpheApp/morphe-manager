@@ -94,6 +94,14 @@
         <item quantity="one">%s টা এপ আন-ইনষ্টল কৰিব নেকি?</item>
         <item quantity="other">%s টা এপ আন-ইনষ্টল কৰিব নেকি?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s খন এপ ডিলিট কৰা হৈছে</item>
+        <item quantity="other">%s খন এপ ডিলিট কৰা হৈছে</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s খন এপ ডিলিট কৰিবনে?</item>
+        <item quantity="other">%s খন এপ ডিলিট কৰিবনে?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s টা এপ পেচ কৰিবলৈ সাজু</item>
         <item quantity="other">%s টা এপ্‌স পেচ কৰিবলৈ সাজু</item>

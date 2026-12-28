@@ -94,6 +94,14 @@
         <item quantity="one">წავშალოთ %s აპლიკაცია?</item>
         <item quantity="other">წავშალოთ %s აპლიკაცია?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">წაშლილია %s აპლიკაცია</item>
+        <item quantity="other">წაშლილია %s აპლიკაცია</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">წაიშალოს %s აპლიკაცია?</item>
+        <item quantity="other">წაიშალოს %s აპლიკაცია?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s აპლიკაცია მზად არის დასაპაჩად</item>
         <item quantity="other">%s აპლიკაცია მზად არის დასაპაჩად</item>

@@ -392,6 +392,7 @@ Izaberite odakle da se preuzme njen APK"</string>
     <string name="expert_mode_new_patches">Novo</string>
     <string name="expert_mode_options_customized">Prilagođen</string>
     <string name="expert_mode_patch_required_by_installer">Potrebno za izabrani cilj instalacije</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Nije dostupno za izabrani cilj instalacije</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Potreban je APK napravljen za %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Izabrali ste zakrpe iz više izvora</string>
@@ -572,6 +573,7 @@ Zakrpljena aplikacija neće biti instalirana ovde. Umesto toga, izaberite APK na
     <string name="home_app_info_uninstall_title">Deinstalirati ovu aplikaciju?</string>
     <string name="home_app_info_uninstall_removes_data">Aplikacija i njeni podaci biće uklonjeni sa ovog uređaja</string>
     <string name="batch_uninstall_confirm_body">Izabrane aplikacije biće trajno uklonjene sa tvog uređaja</string>
+    <string name="batch_delete_confirm_body">Aplikacije koje su još uvek na ovom uređaju biće deinstalirane zajedno sa svojim podacima. Sačuvani modifikovani i originalni APK-ovi će takođe biti obrisani</string>
     <string name="home_app_info_remove_app_warning">Ovo će trajno obrisati:</string>
     <string name="home_app_info_delete_item_database">Unos u bazu podataka</string>
     <string name="home_app_info_delete_item_patched_apk">Patchiran fajl APK</string>
@@ -804,6 +806,7 @@ Deinstalacija će trajno obrisati sve podatke aplikacije"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Zakrpljivaču je ponestalo memorije sa heap-om od %1$s MB. Ova aplikacija je prevelika za odabrane zakrpe. Pokušajte da zakrpite sa manje izvora zakrpa ili odaberite manje zakrpa</string>
     <string name="install_app_success">Uspešno instalirano</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Nije uspelo instaliranje aplikacije: %s</string>
     <string name="install_ignore_signature">Ipak instaliraj</string>
     <string name="install_ignore_signature_description">Čuva podatke aplikacije, ali funkcioniše samo ako root modul onemogući verifikaciju potpisa Androida</string>

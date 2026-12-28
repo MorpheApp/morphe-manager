@@ -392,6 +392,7 @@
     <string name="expert_mode_new_patches">חדש</string>
     <string name="expert_mode_options_customized">מותאם אישית</string>
     <string name="expert_mode_patch_required_by_installer">נדרש עבור יעד ההתקנה הנבחר</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">לא זמין עבור יעד ההתקנה הנבחר</string>
     <string name="expert_mode_patch_unavailable_for_architecture">נדרש APK שנבנה עבור %s</string>
     <string name="expert_mode_multiple_sources_warning_title">נבחרו מקורות טלאים מרובים</string>
@@ -572,6 +573,7 @@
     <string name="home_app_info_uninstall_title">להסיר את האפליקציה הזו?</string>
     <string name="home_app_info_uninstall_removes_data">האפליקציה והנתונים שלה מוסרים ממכשיר זה</string>
     <string name="batch_uninstall_confirm_body">האפליקציות שנבחרו יוסרו מהמכשיר שלך לצמיתות</string>
+    <string name="batch_delete_confirm_body">אפליקציות שעדיין נמצאות במכשיר זה יוסרו יחד עם הנתונים שלהן. קבצי APK מקוריים ומתוקנים שנשמרו יימחקו גם הם</string>
     <string name="home_app_info_remove_app_warning">פעולה זו תמחק לצמיתות:</string>
     <string name="home_app_info_delete_item_database">רשומת מסד נתונים</string>
     <string name="home_app_info_delete_item_patched_apk">קובץ APK מתוקן</string>
@@ -804,6 +806,7 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">המתקן אזל לו הזיכרון עם ערימת זיכרון של %1$s MB. האפליקציה גדולה מדי עבור התיקונים שנבחרו. נסה לתקן עם פחות מקורות תיקונים, או בחר פחות תיקונים</string>
     <string name="install_app_success">הותקן בהצלחה</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">נכשל להתקין את האפליקציה: %s</string>
     <string name="install_ignore_signature">התקן בכל זאת</string>
     <string name="install_ignore_signature_description">שומר על נתוני האפליקציה, אך עובד רק אם מודול root מבטל את אימות החתימה של Android</string>

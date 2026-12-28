@@ -94,6 +94,14 @@
         <item quantity="one">%s መተግበሪያን ይሰርዙ?</item>
         <item quantity="other">%s መተግበሪያዎችን ይሰርዙ?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s መተግበሪያ ተሰርዟል</item>
+        <item quantity="other">%s መተግበሪያዎች ተሰርዘዋል</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s መተግበሪያን ይሰርዙ?</item>
+        <item quantity="other">%s መተግበሪያዎችን ይሰርዙ?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s መተግበሪያ ለመጠገን ዝግጁ ነው</item>
         <item quantity="other">%s መተግበሪያዎች ለመጠገን ዝግጁ ናቸው</item>

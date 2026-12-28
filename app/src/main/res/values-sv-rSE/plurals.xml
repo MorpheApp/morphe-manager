@@ -94,6 +94,14 @@
         <item quantity="one">Avinstallera %s app?</item>
         <item quantity="other">Avinstallera %s appar?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Raderade %s app</item>
+        <item quantity="other">Raderade %s appar</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Radera %s app?</item>
+        <item quantity="other">Radera %s appar?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s app är redo att modifieras</item>
         <item quantity="other">%s appar är redo att modifieras</item>

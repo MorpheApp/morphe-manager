@@ -94,6 +94,14 @@
         <item quantity="one">%s uygulama kaldırılsın mı?</item>
         <item quantity="other">%s uygulama kaldırılsın mı?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s uygulama silindi</item>
+        <item quantity="other">%s uygulama silindi</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s uygulama silinsin mi appetite?</item>
+        <item quantity="other">%s uygulama silinsin mi?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s uygulama yamalanmaya hazır</item>
         <item quantity="other">%s uygulama yamalanmaya hazır</item>

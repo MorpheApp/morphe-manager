@@ -160,6 +160,20 @@
         <item quantity="many">Díshuiteáil %s aipanna?</item>
         <item quantity="other">Díshuiteáil %s aipanna?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Scrios %s app</item>
+        <item quantity="two">Scrios %s aip</item>
+        <item quantity="few">Scrios %s aip</item>
+        <item quantity="many">Scrios %s aip</item>
+        <item quantity="other">Scrios %s aip</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Scrios %s app?</item>
+        <item quantity="two">Glan %s app?</item>
+        <item quantity="few">Glan %s app?</item>
+        <item quantity="many">Glan %s app?</item>
+        <item quantity="other">Glan %s app?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s aip réidh le paisteáil</item>
         <item quantity="two">%s aipeanna réidh le paisteáil</item>

@@ -392,6 +392,7 @@
     <string name="expert_mode_new_patches">ใหม่</string>
     <string name="expert_mode_options_customized">กำหนดเอง</string>
     <string name="expert_mode_patch_required_by_installer">จำเป็นสำหรับเป้าหมายการติดตั้งที่เลือก</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">ใช้ไม่ได้กับเป้าหมายการติดตั้งที่เลือก</string>
     <string name="expert_mode_patch_unavailable_for_architecture">ต้องการ APK ที่สร้างขึ้นสำหรับ %s</string>
     <string name="expert_mode_multiple_sources_warning_title">หลายแหล่งที่มาแพตช์ถูกเลือก</string>
@@ -572,6 +573,7 @@
     <string name="home_app_info_uninstall_title">ถอนการติดตั้งแอปนี้หรือไม่?</string>
     <string name="home_app_info_uninstall_removes_data">แอปและข้อมูลจะถูกลบออกจากอุปกรณ์นี้</string>
     <string name="batch_uninstall_confirm_body">แอปที่เลือกจะถูกลบออกจากอุปกรณ์ของคุณอย่างถาวร</string>
+    <string name="batch_delete_confirm_body">แอปที่ยังคงอยู่ในอุปกรณ์นี้จะถูกถอนการติดตั้งพร้อมกับข้อมูลของแอป และ APK ต้นฉบับและ APK ที่แพตช์แล้วซึ่งบันทึกไว้จะถูกลบออกด้วยเช่นกัน</string>
     <string name="home_app_info_remove_app_warning">การดำเนินการนี้จะลบถาวร:</string>
     <string name="home_app_info_delete_item_database">บันทึกฐานข้อมูล</string>
     <string name="home_app_info_delete_item_patched_apk">ไฟล์ APK ที่แพตช์แล้ว</string>
@@ -804,6 +806,7 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">ตัวแพตช์ทำงานล้มเหลวเนื่องจากหน่วยความจำหมดโดยมีฮีปขนาด %1$s MB แอปนี้มีขนาดใหญ่เกินไปสำหรับแพตช์ที่เลือก ลองแพตช์โดยใช้แหล่งแพตช์น้อยลง หรือเลือกแพตช์ให้น้อยลง</string>
     <string name="install_app_success">ติดตั้งสำเร็จแล้ว</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">ไม่สามารถติดตั้งแอปได้: %s</string>
     <string name="install_ignore_signature">ติดตั้งต่อไป</string>
     <string name="install_ignore_signature_description">เก็บข้อมูลแอป แต่จะใช้งานได้ก็ต่อเมื่อโมดูลรูทปิดใช้งานการตรวจสอบลายเซ็นของ Android</string>

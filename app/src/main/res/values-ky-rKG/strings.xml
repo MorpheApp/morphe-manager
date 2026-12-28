@@ -392,6 +392,7 @@
     <string name="expert_mode_new_patches">Жаңы</string>
     <string name="expert_mode_options_customized">Ылайыкташтырылган</string>
     <string name="expert_mode_patch_required_by_installer">Тандалган орнотуу максаты үчүн талап кылынат</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Тандалган орнотуу максаты үчүн жеткиликтүү эмес</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s үчүн APK түзүү керек</string>
     <string name="expert_mode_multiple_sources_warning_title">Бир нече патч булактары тандалды</string>
@@ -572,6 +573,7 @@
     <string name="home_app_info_uninstall_title">Бул тиркемени өчүрөсүзбү?</string>
     <string name="home_app_info_uninstall_removes_data">Тиркеме жана анын маалыматтары бул түзүлүштөн өчүрүлөт</string>
     <string name="batch_uninstall_confirm_body">Тандалган колдонмолор түзмөгүңүздөн биротоло өчүрүлөт</string>
+    <string name="batch_delete_confirm_body">Бул түзүлүштөгү тиркемелер алардын маалыматтары менен бирге өчүрүлөт. Сакталган патчилген жана түп нуска APK файлылары да өчүрүлөт</string>
     <string name="home_app_info_remove_app_warning">Бул төмөнкүлөрдү биротоло өчүрөт:</string>
     <string name="home_app_info_delete_item_database">Маалымат базасынын жазуусу</string>
     <string name="home_app_info_delete_item_patched_apk">Патчталган APK файлы</string>
@@ -804,6 +806,7 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Патчердин %1$s MB үймөк эс тутуму түгөндү. Бул колдонмо тандалган патчтар үчүн өтө чоң. Азыраак патч булактарын колдонуп көрүңүз же патчтардын санын азайтыңыз</string>
     <string name="install_app_success">Ийгиликтүү орнотулду</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Тиркемени орнотуу мүмкүн болгон жок: %s</string>
     <string name="install_ignore_signature">Баары бир орнотуу</string>
     <string name="install_ignore_signature_description">Тиркеменин маалыматтарын сактайт, бирок бул root модулу Android\'дин кол тамгасын текшерүүнү өчүрүндө гана иштейт</string>

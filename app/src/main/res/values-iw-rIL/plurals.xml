@@ -116,6 +116,16 @@
         <item quantity="two">להסיר %s אפליקציות?</item>
         <item quantity="other">להסיר %s אפליקציות?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">נמחקה אפליקציה אחת %s</item>
+        <item quantity="two">נמחקו %s אפליקציות</item>
+        <item quantity="other">נמחקו %s אפליקציות</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">למחוק אפליקציה אחת %s?</item>
+        <item quantity="two">למחוק %s אפליקציות?</item>
+        <item quantity="other">למחוק %s אפליקציות?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s אפליקציה מוכנה לתיקון</item>
         <item quantity="two">%s אפליקציות מוכנות לתיקון</item>

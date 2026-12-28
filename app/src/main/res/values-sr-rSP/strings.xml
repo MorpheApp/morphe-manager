@@ -392,6 +392,7 @@
     <string name="expert_mode_new_patches">Ново</string>
     <string name="expert_mode_options_customized">Прилагођено</string>
     <string name="expert_mode_patch_required_by_installer">Захтевно за изабрану циљну инсталацију</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Није доступно за изабрану циљну инсталацију</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Потребан је APK изграђен за %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Одабрана су више извора за патч</string>
@@ -572,6 +573,7 @@
     <string name="home_app_info_uninstall_title">Деинсталирати ову апликацију?</string>
     <string name="home_app_info_uninstall_removes_data">Апликација и њени подаци биће уклоњени са овог уређаја</string>
     <string name="batch_uninstall_confirm_body">Селектоване апликације ће бити трајно уклоњене са вашег уређаја</string>
+    <string name="batch_delete_confirm_body">Апликације које су и даље на овом уређају биће деинсталиране заједно са својим подацима. Сачувани модификовани и оригинални APK фајлови ће такође бити обрисани</string>
     <string name="home_app_info_remove_app_warning">Ово ће трајно обрисати:</string>
     <string name="home_app_info_delete_item_database">Унос у базу података</string>
     <string name="home_app_info_delete_item_patched_apk">Патчиран APK фајл</string>
@@ -804,6 +806,7 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Закрпљивач је исцрпео меморију са хипом од %1$s МБ. Ова апликација је превелика за одабране закрпе. Пробајте да закрпите са мање извора закрпа или одаберите мање закрпа</string>
     <string name="install_app_success">Успешно инсталирано</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Није успело инсталирање апликације: %s</string>
     <string name="install_ignore_signature">Ипак инсталирај</string>
     <string name="install_ignore_signature_description">Чува податке апликације, али ради само ако root модул онемогући проверу потписа Андроида</string>

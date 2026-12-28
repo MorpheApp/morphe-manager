@@ -138,6 +138,18 @@
         <item quantity="many">Pašalinti %s programų?</item>
         <item quantity="other">Pašalinti %s programų?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Ištrinta %s programėlė</item>
+        <item quantity="few">Ištrinta %s programėlės</item>
+        <item quantity="many">Ištrinta %s programėlių</item>
+        <item quantity="other">Ištrinta %s programėlių</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Ištrinti %s programėlę?</item>
+        <item quantity="few">Ištrinti %s programėles?</item>
+        <item quantity="many">Ištrinti %s programėles?</item>
+        <item quantity="other">Ištrinti %s programėles?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s programa paruošta pataisymui</item>
         <item quantity="few">%s programos paruoštos pataisymui</item>

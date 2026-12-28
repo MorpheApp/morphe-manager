@@ -94,6 +94,14 @@
         <item quantity="one">Ondoa programu %s?</item>
         <item quantity="other">Ondoa programu %s?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Umeondoa programu %s</item>
+        <item quantity="other">Umeondoa programu %s</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Ondoa programu %s?</item>
+        <item quantity="other">Ondoa programu %s?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">Programu %s iko tayari kurekebishwa</item>
         <item quantity="other">Programu %s ziko tayari kurekebishwa</item>

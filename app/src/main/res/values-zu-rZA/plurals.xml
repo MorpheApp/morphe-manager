@@ -94,6 +94,14 @@
         <item quantity="one">Susa uhlelo lwe-app olu-%s?</item>
         <item quantity="other">Susa izinhlelo ze-app ezi-%s?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Kusulwa kohlelo lwama-%s</item>
+        <item quantity="other">Kusulwa kohlelo lwama-%s</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Usule uhlelo lwama-%s?</item>
+        <item quantity="other">Usule uhlelo lwama-%s?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">Uhlelo lwe-app olu-%s selulungele uku-patch-wa</item>
         <item quantity="other">Izinhlelo ze-app ezi-%s sezilungile uku-patch-wa</item>

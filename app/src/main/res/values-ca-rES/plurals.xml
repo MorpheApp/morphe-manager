@@ -94,6 +94,14 @@
         <item quantity="one">Desinstal·lar %s aplicació?</item>
         <item quantity="other">Desinstal·lar %s aplicacions?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">S\'ha esborrat %s aplicació</item>
+        <item quantity="other">S\'han esborrat %s aplicacions</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Esborrar %s aplicació?</item>
+        <item quantity="other">Esborrar %s aplicacions?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s aplicació lista per a l\'aplicació del patx</item>
         <item quantity="other">%s aplicacions listes per a l\'aplicació del patx</item>

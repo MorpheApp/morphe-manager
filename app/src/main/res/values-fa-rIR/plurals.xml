@@ -94,6 +94,14 @@
         <item quantity="one">%s برنامه حذف شود؟</item>
         <item quantity="other">%s برنامه حذف شود؟</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s برنامه حذف شد</item>
+        <item quantity="other">%s برنامه حذف شدند</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s برنامه حذف شود؟</item>
+        <item quantity="other">%s برنامه حذف شوند؟</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s برنامه آمادهٔ پچ است</item>
         <item quantity="other">%s برنامه آمادهٔ پچ است</item>

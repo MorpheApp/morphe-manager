@@ -94,6 +94,14 @@
         <item quantity="one">Poista %s sovellus?</item>
         <item quantity="other">Poista %s sovellusta?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Poistettu %s sovellus</item>
+        <item quantity="other">Poistettu %s sovellusta</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Poistetaanko %s sovellus?</item>
+        <item quantity="other">Poistetaanko %s sovellusta?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s sovellus valmis päivitykseen</item>
         <item quantity="other">%s sovellusta valmis päivitykseen</item>

@@ -138,6 +138,18 @@
         <item quantity="many">Удалить %s приложений?</item>
         <item quantity="other">Удалить %s приложения?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Удалено %s приложение</item>
+        <item quantity="few">Удалено %s приложения</item>
+        <item quantity="many">Удалено %s приложений</item>
+        <item quantity="other">Удалено %s приложения</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Удалить %s приложение?</item>
+        <item quantity="few">Удалить %s приложения?</item>
+        <item quantity="many">Удалить %s приложений?</item>
+        <item quantity="other">Удалить %s приложений?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s приложение готово к патчингу</item>
         <item quantity="few">%s приложения готовы к патчингу</item>

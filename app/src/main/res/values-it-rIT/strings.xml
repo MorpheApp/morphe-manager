@@ -392,6 +392,7 @@ Scegli da dove scaricare l'APK."</string>
     <string name="expert_mode_new_patches">Nuovo</string>
     <string name="expert_mode_options_customized">Personalizzato</string>
     <string name="expert_mode_patch_required_by_installer">Necessario per la destinazione di installazione selezionata</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Non disponibile per la destinazione di installazione selezionata</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Richiede un APK compilato per %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Molteplici fonti delle patch selezionate</string>
@@ -572,6 +573,7 @@ L'app patchata non verrà installata qui. Scegli invece un APK compilato per que
     <string name="home_app_info_uninstall_title">Disinstallare quest\'app?</string>
     <string name="home_app_info_uninstall_removes_data">L\'app e i relativi dati vengono rimossi da questo dispositivo</string>
     <string name="batch_uninstall_confirm_body">Le app selezionate saranno rimosse permanentemente dal tuo dispositivo</string>
+    <string name="batch_delete_confirm_body">Le app ancora presenti su questo dispositivo verranno disinstallate insieme ai loro dati. Verranno eliminati anche gli APK originali e quelli patchati salvati</string>
     <string name="home_app_info_remove_app_warning">Questo eliminerà in modo permanente:</string>
     <string name="home_app_info_delete_item_database">Voce del database</string>
     <string name="home_app_info_delete_item_patched_apk">File APK patchato</string>
@@ -804,6 +806,7 @@ La disinstallazione cancellerà definitivamente tutti i dati dell'app."</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Il patcher ha esaurito la memoria con un heap di %1$s MB. Questa app è troppo grande per le patch selezionate. Prova a eseguire la patch con meno origini di patch o seleziona meno patch</string>
     <string name="install_app_success">Installato correttamente</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Impossibile installare l\'app: %s</string>
     <string name="install_ignore_signature">Installa comunque</string>
     <string name="install_ignore_signature_description">Mantiene i dati dell\'app, ma funziona solo se un modulo root disabilita la verifica della firma di Android.</string>

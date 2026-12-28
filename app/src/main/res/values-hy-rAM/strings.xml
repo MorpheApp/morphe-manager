@@ -392,6 +392,7 @@
     <string name="expert_mode_new_patches">Նոր</string>
     <string name="expert_mode_options_customized">Անհատականացված</string>
     <string name="expert_mode_patch_required_by_installer">Պահանջվում է ընտրված տեղադրման թիրախի համար</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Հասանելի չէ ընտրված տեղակայման թիրախի համար</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Անհրաժեշտ է %s-ի համար ստեղծված APK</string>
     <string name="expert_mode_multiple_sources_warning_title">Ընտրված են փեթչի մի քանի աղբյուրներ</string>
@@ -572,6 +573,7 @@
     <string name="home_app_info_uninstall_title">Հեռացնե՞լ այս հավելվածը։</string>
     <string name="home_app_info_uninstall_removes_data">Հավելվածը և դրա տվյալները հեռացվում են այս սարքից</string>
     <string name="batch_uninstall_confirm_body">Ընտրված հավելվածները մնայուն կհեռացվեն ձեր սարքից</string>
+    <string name="batch_delete_confirm_body">Այս սարքի վրա առկա հավելվածները հեռացվում են իրենց տվյալների հետ միասին: Պահպանված փոփոխված և օրիգինալ APK-ները նույնպես ջնջվում են</string>
     <string name="home_app_info_remove_app_warning">Սա կջնջի հետևյալը ընդմիշտ։</string>
     <string name="home_app_info_delete_item_database">Տվյալների բազայի գրառում</string>
     <string name="home_app_info_delete_item_patched_apk">Փոփոխված APK ֆայլ</string>
@@ -804,6 +806,7 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Փաթեթավորողի հիշողությունը սպառվեց %1$s ՄԲ heap-ի դեպքում: Այս հավելվածը չափազանց մեծ է ընտրված փաթեթների համար: Փորձեք փաթեթավորել ավելի քիչ աղբյուրներով կամ ընտրեք ավելի քիչ փաթեթներ</string>
     <string name="install_app_success">Հաջողությամբ տեղադրվեց</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Չհաջողվեց տեղադրել հավելվածը. %s</string>
     <string name="install_ignore_signature">Այնուամենայնիվ տեղադրել</string>
     <string name="install_ignore_signature_description">Պահպանում է հավելվածի տվյալները, բայց աշխատում է միայն, եթե root մոդուլը անջատում է Android-ի ստորագրության ստուգումը</string>

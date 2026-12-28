@@ -392,6 +392,7 @@
     <string name="expert_mode_new_patches">ახალი</string>
     <string name="expert_mode_options_customized">მორგებული</string>
     <string name="expert_mode_patch_required_by_installer">აუცილებელია არჩეული ინსტალაციის მიზნისთვის</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">ხელმისაწვდომი არ არის არჩეული ინსტალაციის მიზნისთვის</string>
     <string name="expert_mode_patch_unavailable_for_architecture">საჭიროა %s-ისთვის შექმნილი APK</string>
     <string name="expert_mode_multiple_sources_warning_title">შერჩეულია პატჩების რამდენიმე წყარო</string>
@@ -572,6 +573,7 @@
     <string name="home_app_info_uninstall_title">წაშალოთ ეს აპლიკაცია?</string>
     <string name="home_app_info_uninstall_removes_data">აპლიკაცია და მისი მონაცემები წაიშლება ამ მოწყობილობიდან</string>
     <string name="batch_uninstall_confirm_body">შერჩეული აპლიკაციები სამუდამოდ წაიშლება თქვენი მოწყობილობიდან</string>
+    <string name="batch_delete_confirm_body">ამ მოწყობილობაზე არსებული აპლიკაციები მათი მონაცემებითაა წაშლილი. შენახული პატჩირებული და ორიგინალი APK-ები ასევე წაიშლება</string>
     <string name="home_app_info_remove_app_warning">ეს სამუდამოდ წაშლის:</string>
     <string name="home_app_info_delete_item_database">მონაცემთა ბაზის ჩანაწერი</string>
     <string name="home_app_info_delete_item_patched_apk">პატჩირებული APK ფაილი</string>
@@ -804,6 +806,7 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">პატჩერს მეხსიერება გაუთავდა %1$s მბ-იანი heap-ით. ეს აპლიკაცია ძალიან დიდია არჩეული პატჩებისთვის. სცადეთ პატჩირება ნაკლები პატჩის წყაროთი ან შეირჩიეთ ნაკლები პატჩი</string>
     <string name="install_app_success">წარმატებით დაინსტალირდა</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">აპლიკაციის ინსტალაცია ვერ მოხერხდა: %s</string>
     <string name="install_ignore_signature">ინსტალაცია მაინც</string>
     <string name="install_ignore_signature_description">ინახავს აპლიკაციის მონაცემებს, მაგრამ მუშაობს მხოლოდ იმ შემთხვევაში, თუ root მოდული თიშავს Android-ის ხელმოწერის ვერიფიკაციას</string>

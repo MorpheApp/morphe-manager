@@ -392,6 +392,7 @@ Roghnaigh cá as a bhfaighfear an APK"</string>
     <string name="expert_mode_new_patches">Nua</string>
     <string name="expert_mode_options_customized">Saincheaptha</string>
     <string name="expert_mode_patch_required_by_installer">Riachtanach don sprioc suiteála roghnaithe</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Níl ar fáil don sprioc suiteála a roghnaíodh</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Teastaíonn APK tógtha do %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Ilfhoinsí paiste roghnaithe</string>
@@ -572,6 +573,7 @@ Ní shuiteálfar an aip phaisteáilte anseo. Roghnaigh APK a tógadh don gléas 
     <string name="home_app_info_uninstall_title">Díshuiteáil an aip seo?</string>
     <string name="home_app_info_uninstall_removes_data">Baintear an aip agus a sonraí den fheiste seo</string>
     <string name="batch_uninstall_confirm_body">Bainfear na haipeanna roghnaithe go buan de do ghléas</string>
+    <string name="batch_delete_confirm_body">Baintear apps atá fós ar an ggléas seo chomh maith lena n-sonraí. Scriosfar APKanna patchtha agus APKanna orianta sábháilte freis</string>
     <string name="home_app_info_remove_app_warning">Scriosfaidh sé seo go buan:</string>
     <string name="home_app_info_delete_item_database">Iontráil bunachar sonraí</string>
     <string name="home_app_info_delete_item_patched_apk">Comhad APK paisteáilte</string>
@@ -804,6 +806,7 @@ Scriosfaidh díshuiteáil gach sonraí aip go buan."</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Bhí an paisteálaí as cuimhne le carn %1$s MB. Tá an aip seo ró-mhór do na paistí roghnaithe. Bain triail as paisteáil le níos lú foinsí paiste, nó roghnaigh níos lú paistí</string>
     <string name="install_app_success">Suiteáilte go rathúil</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Theip ar aip a shuiteáil: %s</string>
     <string name="install_ignore_signature">Suiteáil ar aon nós</string>
     <string name="install_ignore_signature_description">Coinníonn sé sonraí an aip, ach ní oibríonn sé ach amháin má dhíchumasaíonn modúl fréimhe fíorú sínithe Android</string>

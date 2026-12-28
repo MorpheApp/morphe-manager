@@ -392,6 +392,7 @@ Hilbijêre ku APK ya wê ji ku derê bê"</string>
     <string name="expert_mode_new_patches">Nû</string>
     <string name="expert_mode_options_customized">xweserkirî</string>
     <string name="expert_mode_patch_required_by_installer">Ji bo hedefa sazkirinê ya hilbijartî pêwist e</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Ji bo hedefa sazkirinê ya hilbijartî peyda nabe</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Pêdiviya bi APKyeke ku ji bo %s hatiye çêkirin heye</string>
     <string name="expert_mode_multiple_sources_warning_title">Çend çavkaniyên patchê hatin hilbijartin</string>
@@ -572,6 +573,7 @@ Bernameya patchkirî li vir nayê sazkirin. Li şûma wê, APKyeke ku ji bo vê 
     <string name="home_app_info_uninstall_title">Vê appê jê bibe?</string>
     <string name="home_app_info_uninstall_removes_data">App û daneyên wê ji vê amûrê tên jêbirin</string>
     <string name="batch_uninstall_confirm_body">Appên hilbijartî ji cîhazê bi domdarî tên jêbirin</string>
+    <string name="batch_delete_confirm_body">Appên ku hîşta li ser vê amûrê ne, ligel daneyên wan tên jêbirin. APKyên orjînal û yên patched ên hatine paranormal kirin jî tên jêbirin</string>
     <string name="home_app_info_remove_app_warning">Ev ê bi domdarî jê bibe:</string>
     <string name="home_app_info_delete_item_database">Tomara databasê</string>
     <string name="home_app_info_delete_item_patched_apk">Pela APK ya patchkirî</string>
@@ -804,6 +806,7 @@ Jêbirin dê hemû daneyên appê bi domdarî jê bibe"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Patcher bi heap\'a %1$s MB bîra xwe qedand. Ev app ji bo patchên hilbijartî pir mezin e. Bi çavkaniyên patchê yên kêmtir biceribîne, an patchên kêmtir hilbijêre</string>
     <string name="install_app_success">Bi serkeftî hate sazkirin</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Sazkirina sepanê têk çû: %s</string>
     <string name="install_ignore_signature">Dîsa jî saz bike</string>
     <string name="install_ignore_signature_description">Daneyên sepanê diparêze, lê tenê dixebite heke modulek root verastkirina îmzeya Android-ê neçalak bike.</string>

@@ -94,6 +94,14 @@
         <item quantity="one">Eemaldada %s rakendus?</item>
         <item quantity="other">Eemaldada %s rakendust?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Kustutatud %s rakendus</item>
+        <item quantity="other">Kustutatud %s rakendust</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Kas kustutada %s rakendust?</item>
+        <item quantity="other">Kas kustutada %s rakendust?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s rakendus on paikamiseks valmis</item>
         <item quantity="other">%s rakendust on paikamiseks valmis</item>

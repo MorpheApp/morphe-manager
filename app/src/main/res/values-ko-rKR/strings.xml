@@ -392,6 +392,7 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="expert_mode_new_patches">신규</string>
     <string name="expert_mode_options_customized">사용자 정의</string>
     <string name="expert_mode_patch_required_by_installer">선택한 설치 대상에 필요합니다</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">선택한 설치 대상에 사용할 수 없습니다</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s용으로 빌드된 APK가 필요합니다</string>
     <string name="expert_mode_multiple_sources_warning_title">여러 패치 소스가 선택됨</string>
@@ -572,6 +573,7 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="home_app_info_uninstall_title">이 앱을 제거하시겠습니까?</string>
     <string name="home_app_info_uninstall_removes_data">앱과 해당 데이터가 이 기기에서 제거됩니다</string>
     <string name="batch_uninstall_confirm_body">선택된 앱을 기기에서 영구적으로 제거합니다</string>
+    <string name="batch_delete_confirm_body">이 기기에 설치되어 있는 앱은 데이터와 함께 삭제됩니다. 저장된 패치된 APK 및 원본 APK도 삭제됩니다</string>
     <string name="home_app_info_remove_app_warning">다음 항목들을 영구적으로 삭제합니다:</string>
     <string name="home_app_info_delete_item_database">데이터베이스 엔트리</string>
     <string name="home_app_info_delete_item_patched_apk">패치된 APK 파일</string>
@@ -804,6 +806,7 @@ APK를 가져올 위치를 선택하세요"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">패처가 %1$s MB 힙 메모리를 사용하는 동안 메모리가 부족해졌습니다. 이 앱은 선택한 패치를 적용하기에는 너무 큽니다. 패치 소스를 더 적게 사용하거나 패치를 더 적게 선택한 후 다시 패치해 보세요</string>
     <string name="install_app_success">성공적으로 설치하였습니다</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">앱을 설치할 수 없습니다: %s</string>
     <string name="install_ignore_signature">무시하고 설치</string>
     <string name="install_ignore_signature_description">앱 데이터를 유지하지만, 루트 모듈이 Android의 서명 검증을 비활성화한 경우에만 작동합니다</string>

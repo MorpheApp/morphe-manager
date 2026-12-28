@@ -94,6 +94,14 @@
         <item quantity="one">%s aplikazioa ezabatu?</item>
         <item quantity="other">%s aplikazioak ezabatu?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s aplikazioaezabatu da</item>
+        <item quantity="other">%s aplikazioezabatu dira</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s aplikazioa ezabatu?</item>
+        <item quantity="other">%s aplikazio ezabatu?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s aplikazioa patching egiteko prest</item>
         <item quantity="other">%s aplikazioak patching egiteko prest</item>

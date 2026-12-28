@@ -116,6 +116,16 @@
         <item quantity="one">Dzēst %s lietotni?</item>
         <item quantity="other">Dzēst %s lietotnes?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="zero">Dzēstas %s lietotnes</item>
+        <item quantity="one">Dzēsta %s lietotne</item>
+        <item quantity="other">Dzēstas %s lietotnes</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="zero">Dzēst %s lietotnes?</item>
+        <item quantity="one">Dzēst %s lietotni?</item>
+        <item quantity="other">Dzēst %s lietotnes?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="zero">%s lietotnes gatavas patchošanai</item>
         <item quantity="one">%s lietotne gatava patchošanai</item>

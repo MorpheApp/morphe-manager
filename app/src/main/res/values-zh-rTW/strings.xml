@@ -392,6 +392,7 @@
     <string name="expert_mode_new_patches">新推出</string>
     <string name="expert_mode_options_customized">自訂</string>
     <string name="expert_mode_patch_required_by_installer">選定安裝目標需要</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">未針對選定的安裝目標提供</string>
     <string name="expert_mode_patch_unavailable_for_architecture">需要為 %s 建置 APK</string>
     <string name="expert_mode_multiple_sources_warning_title">已選取多個修補來源</string>
@@ -572,6 +573,7 @@
     <string name="home_app_info_uninstall_title">確定要解除安裝此應用程式？</string>
     <string name="home_app_info_uninstall_removes_data">應用程式和相關資料會從此裝置中移除</string>
     <string name="batch_uninstall_confirm_body">Morphe 會從裝置中永久移除所選的應用程式</string>
+    <string name="batch_delete_confirm_body">仍在此設備上的應用程式將連同其數據一起卸載。已儲存的修補版和原始 APK 也將被刪除</string>
     <string name="home_app_info_remove_app_warning">此操作會永久刪除：</string>
     <string name="home_app_info_delete_item_database">資料庫項目</string>
     <string name="home_app_info_delete_item_patched_apk">已修補的 APK 檔案</string>
@@ -804,6 +806,7 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">修補工具的記憶體不足（堆積大小：%1$s MB）。此應用程式的檔案較大，目前的記憶體無法套用所有選取的修補程式。請改用較少的修補來源，或減少選取的修補程式</string>
     <string name="install_app_success">安裝成功</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">無法安裝應用程式：%s</string>
     <string name="install_ignore_signature">仍要安裝</string>
     <string name="install_ignore_signature_description">保留應用程式資料，但僅在 root 模組停用 Android 的簽章驗證時有效</string>

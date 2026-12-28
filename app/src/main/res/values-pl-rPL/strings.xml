@@ -220,6 +220,7 @@
     <string name="sources_management_metadata_unavailable_hint">Nie udało się sprawdzić najnowszego wydania. Modyfikowanie przy użyciu zainstalowanego pakietu nadal działa, a kolejne sprawdzenie aktualizacji spróbuje ponownie</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Nie udało się pobrać pakietu modyfikacji. Adres źródła może być nieprawidłowy lub plik nie istnieje</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Nie udało się pobrać pakietu modyfikacji. Adres źródła może być nieprawidłowy lub plik nie istnieje. Dotknij, aby go zmienić</string>
+    <string name="sources_management_awaits_download_hint">Pakiet modyfikacji nie został jeszcze pobrany. Dotknij, aby go pobrać</string>
     <string name="sources_management_outdated_manager_badge">Zaktualizuj Morphe</string>
     <string name="sources_management_outdated_manager_hint">To źródło zostało przygotowane dla modyfikatora %1$s, ale Morphe %2$s zawiera modyfikator %3$s. Zaktualizuj Morphe, aby go użyć
 </string>
@@ -393,6 +394,8 @@
     <string name="expert_mode_new_patches">Nowe</string>
     <string name="expert_mode_options_customized">Dostosowane</string>
     <string name="expert_mode_patch_required_by_installer">Wymagane dla wybranego celu instalacji</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Zastosowano mimo to, wymagane przez %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Niedostępne dla wybranego celu instalacji</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Wymaga pliku APK zbudowanego dla architektury %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Wybrano wiele źródeł modyfikacji</string>
@@ -573,6 +576,7 @@ Zmodyfikowana aplikacja nie zainstaluje się tutaj. Wybierz zamiast tego plik AP
     <string name="home_app_info_uninstall_title">Odinstalować tę aplikację?</string>
     <string name="home_app_info_uninstall_removes_data">Aplikacja i jej dane zostaną usunięte z tego urządzenia</string>
     <string name="batch_uninstall_confirm_body">Wybrane aplikacje zostaną trwale usunięte z twojego urządzenia</string>
+    <string name="batch_delete_confirm_body">Aplikacje wciąż znajdujące się na tym urządzeniu zostaną odinstalowane wraz z ich danymi. Zapisane zmodyfikowane i oryginalne pliki APK również zostaną usunięte</string>
     <string name="home_app_info_remove_app_warning">Spowoduje to trwałe usunięcie:</string>
     <string name="home_app_info_delete_item_database">Wpis w bazie danych</string>
     <string name="home_app_info_delete_item_patched_apk">Zmodyfikowany plik APK</string>
@@ -805,6 +809,8 @@ Odinstalowanie bezpowrotnie usunie wszystkie dane aplikacji"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Modyfikatorowi zabrakło pamięci przy rozmiarze sterty %1$s MB. Ta aplikacja jest zbyt duża dla wybranych modyfikacji. Spróbuj zmodyfikować z mniejszą liczbą źródeł modyfikacji lub wybierz mniej modyfikacji</string>
     <string name="install_app_success">Zainstalowano pomyślnie</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Aplikacja jest zainstalowana, ale Morphe nie mógł dodać jej do Twoich zmodyfikowanych aplikacji</string>
     <string name="install_app_fail">Nie udało się zainstalować aplikacji: %s</string>
     <string name="install_ignore_signature">Zainstaluj mimo to</string>
     <string name="install_ignore_signature_description">Zachowuje dane aplikacji, ale działa tylko, jeśli moduł root wyłącza weryfikację podpisów Androida</string>

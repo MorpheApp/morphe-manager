@@ -392,6 +392,7 @@ Valitse, mistä sen APK haetaan"</string>
     <string name="expert_mode_new_patches">Uusi</string>
     <string name="expert_mode_options_customized">Mukautettu</string>
     <string name="expert_mode_patch_required_by_installer">Vaaditaan valitulle asennuskohteelle</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Ei saatavilla valitulle asennuskohteelle</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Vaatii APK-tiedoston, joka on rakennettu arvolle %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Useita lisäosalähteitä on valittu</string>
@@ -572,6 +573,7 @@ Muokattua sovellusta ei voida asentaa tähän. Valitse sen sijaan tälle laittee
     <string name="home_app_info_uninstall_title">Poistetaanko tämä sovellus?</string>
     <string name="home_app_info_uninstall_removes_data">Sovellus ja sen tiedot poistetaan tästä laitteesta</string>
     <string name="batch_uninstall_confirm_body">Valitut sovellukset poistetaan pysyvästi laitteestasi</string>
+    <string name="batch_delete_confirm_body">Tällä laitteella olevat sovellukset poistetaan tiedostoineen. Myös tallennetut muokatut ja alkuperäiset APK-tiedostot poistetaan</string>
     <string name="home_app_info_remove_app_warning">Tämä poistaa pysyvästi:</string>
     <string name="home_app_info_delete_item_database">Tietokantamerkinnän</string>
     <string name="home_app_info_delete_item_patched_apk">Muokatun APK-tiedoston</string>
@@ -804,6 +806,7 @@ Poistaminen poistaa pysyvästi kaikki sovelluksen tiedot."</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Paikkaaja loppui muistista %1$s MB:n keossa. Tämä sovellus on liian suuri valituille korjauksille. Kokeile paikkaamista vähemmillä korjauslähteillä tai valitse vähemmän korjauksia</string>
     <string name="install_app_success">Asennus onnistui</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Sovelluksen asentaminen epäonnistui: %s</string>
     <string name="install_ignore_signature">Asenna silti</string>
     <string name="install_ignore_signature_description">Säilyttää sovellustiedot, mutta toimii vain, jos root-moduuli poistaa Androidin allekirjoituksen vahvistuksen käytöstä.</string>

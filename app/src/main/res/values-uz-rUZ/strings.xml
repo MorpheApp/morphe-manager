@@ -392,6 +392,7 @@ Uning APK faylini qayerdan olishni tanlang"</string>
     <string name="expert_mode_new_patches">Yangi</string>
     <string name="expert_mode_options_customized">Moslashtirilgan</string>
     <string name="expert_mode_patch_required_by_installer">Tanlangan oʻrnatish maqsadi uchun talab etiladi</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Tanlangan oʻrnatish maqsadi uchun mavjud emas</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s uchun APK yaratilishi kerak</string>
     <string name="expert_mode_multiple_sources_warning_title">Bir nechta patch manbalari tanlandi</string>
@@ -572,6 +573,7 @@ Patch qilingan ilova bu yerga o'rnatilmaydi. Buning o'rniga ushbu qurilma uchun 
     <string name="home_app_info_uninstall_title">Ushbu ilovani o‘chirishmi?</string>
     <string name="home_app_info_uninstall_removes_data">Ilova va uning ma\'lumotlari ushbu qurilmadan o‘chiriladi</string>
     <string name="batch_uninstall_confirm_body">Tanlangan ilovalar sizning qurilmangizdan doimiy ravishda o\'chiriladi</string>
+    <string name="batch_delete_confirm_body">Ushbu qurilmadagi ilovalar ularning ma\'lumotlari bilan birga o\'chiriladi. Saqlangan patch qilingan va original APKlar ham o\'chiriladi</string>
     <string name="home_app_info_remove_app_warning">Bu quyidagilarni butunlay o‘chirib tashlaydi:</string>
     <string name="home_app_info_delete_item_database">Ma\'lumotlar bazasidagi yozuv</string>
     <string name="home_app_info_delete_item_patched_apk">Tuzatilgan APK fayli</string>
@@ -804,6 +806,7 @@ O‘chirish barcha ilova ma'lumotlarini butunlay o‘chirib tashlaydi"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Patcher %1$s MB xotira maydoni bilan xotirasi tugadi. Bu ilova tanlangan patchlar uchun juda katta. Kamroq patch manbalari bilan patchlashga urinib ko\'ring yoki kamroq patchlarni tanlang.</string>
     <string name="install_app_success">O‘rnatish muvaffaqiyatli yakunlandi</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Ilovni o‘rnatishda xatolik: %s</string>
     <string name="install_ignore_signature">Bari bir o\'rnatish</string>
     <string name="install_ignore_signature_description">Ilova maʼlumotlarini saqlaydi, lekin faqat root modul Androidʼning imzo tekshiruvini oʻchirib qoʻyganida ishlaydi.</string>

@@ -72,6 +72,12 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="other">ຖອນການຕິດຕັ້ງ %s ແອັບ ຫຼື ບໍ່?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="other">ລຶບແອັບ %s ອອກແລ້ວ</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="other">ລຶບ %s ແອັບ ຫຼື ບໍ່?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s ແອັບ ພ້ອມທີ່ຈະແພັດຊ໌</item>
     </plurals>

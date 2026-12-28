@@ -94,6 +94,14 @@
         <item quantity="one">Burahin ang %s app?</item>
         <item quantity="other">Burahin ang %s apps?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Binura ang %s app</item>
+        <item quantity="other">Binura ang %s apps</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Burahin ang %s app?</item>
+        <item quantity="other">Burahin ang %s apps?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">Ang %s app ay handa nang i-patch</item>
         <item quantity="other">Ang %s apps ay handa nang i-patch</item>

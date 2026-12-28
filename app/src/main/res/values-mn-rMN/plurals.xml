@@ -94,6 +94,14 @@
         <item quantity="one">%s апп-ыг устгах уу?</item>
         <item quantity="other">%s апп-ыг устгах уу?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s аппликейшныг устгалаа</item>
+        <item quantity="other">%s аппликейшныг устгалаа</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s аппликейшныг устгах уу?</item>
+        <item quantity="other">%s аппликейшныг устгах уу?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s апп патлах бэлэн боллоо</item>
         <item quantity="other">%s апп патлах бэлэн боллоо</item>

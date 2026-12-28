@@ -138,6 +138,18 @@
         <item quantity="many">Видалити %s застосунків?</item>
         <item quantity="other">Видалити %s застосунку?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Видалено %s застосунок</item>
+        <item quantity="few">Видалено %s застосунки</item>
+        <item quantity="many">Видалено %s застосунків</item>
+        <item quantity="other">Видалено %s застосунку</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Видалити %s застосунок?</item>
+        <item quantity="few">Видалити %s застосунки?</item>
+        <item quantity="many">Видалити %s застосунків?</item>
+        <item quantity="other">Видалити %s застосунку?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s застосунок готовий до патчингу</item>
         <item quantity="few">%s застосунки готові до патчингу</item>

@@ -392,6 +392,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="expert_mode_new_patches">Шинэ</string>
     <string name="expert_mode_options_customized">Тохируулсан</string>
     <string name="expert_mode_patch_required_by_installer">Сонгосон суулгах зорилгод шаардлагатай</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Сонгосон суулгах зорилгод боломжгүй</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s архитектурт зориулсан APK файл шаардлагатай</string>
     <string name="expert_mode_multiple_sources_warning_title">Олон патчийн эх сурвалж сонгогдсон байна</string>
@@ -572,6 +573,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="home_app_info_uninstall_title">Энэ аппликейшнийг устгах уу?</string>
     <string name="home_app_info_uninstall_removes_data">Аппликейшн болон түүний өгөгдлүүд энэ төхөөрөмжөөс устгагдана</string>
     <string name="batch_uninstall_confirm_body">Сонгосон аппликейшнүүдийг таны төхөөрөмжөөс бүрмөсөн устгах болно</string>
+    <string name="batch_delete_confirm_body">Энэ төхөөрөмж дээрх апп-уудыг тэдгээрийн өгөгдлийн хамт устгах болно. Хадгалсан патчлагдсан болон эх APK-нууд мөн устгагдана</string>
     <string name="home_app_info_remove_app_warning">Энэ нь дараах зүйлсийг бүрмөсөн устгана:</string>
     <string name="home_app_info_delete_item_database">Өгөгдлийн сангийн бүртгэл</string>
     <string name="home_app_info_delete_item_patched_apk">Патчлагдсан APK файл</string>
@@ -804,6 +806,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Патчер %1$s MB heap-тэй санах ойгоос дууссан. Энэхүү апп нь сонгосон патчуудад хэтэрхий том байна. Цөөн патчийн эх сурвалж ашиглан патлах эсвэл цөөн патч сонгоно уу</string>
     <string name="install_app_success">Амжилттай суулгалаа</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Аппликейшн суулгахад алдаа гарлаа: %s</string>
     <string name="install_ignore_signature">Сайжруулж суулгах</string>
     <string name="install_ignore_signature_description">Апп-ын өгөгдлийг хадгална, гэвч root модуль Android-ын гарын үсгийн шалгалтыг идэвхгүй болгосон тохиолдолд л ажиллана</string>

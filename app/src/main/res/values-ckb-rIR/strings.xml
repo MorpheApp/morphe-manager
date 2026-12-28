@@ -393,6 +393,7 @@
     <string name="expert_mode_new_patches">نوێ</string>
     <string name="expert_mode_options_customized">تایبەتکراو</string>
     <string name="expert_mode_patch_required_by_installer">پێویستە بۆ ئامانجی دامەزراندنی هەڵبژێردراو</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">بەردەست نییە بۆ ئامانجی دامەزراندنی هەڵبژێردراو</string>
     <string name="expert_mode_patch_unavailable_for_architecture">پێویستی بە APKـێکە کە بۆ %s دروستکراوە</string>
     <string name="expert_mode_multiple_sources_warning_title">سەرچاوە هەمەجۆرەکانی پینە دەسنیشان کراوە</string>
@@ -573,6 +574,7 @@
     <string name="home_app_info_uninstall_title">ئەم بەرنامەیە لابدە؟</string>
     <string name="home_app_info_uninstall_removes_data">بەرنامەکە و داتاکانی لەم ئامێرە لادەبرێن</string>
     <string name="batch_uninstall_confirm_body">ئەپە هەڵبژاردراوەکان بە شێوەیەکی هەمیشەیی لە ئامێرەکەت لادەبرێن</string>
+    <string name="batch_delete_confirm_body">ئەپڵیکەیشنەکانی سەر ئەم ئامێرە لەگەڵ داتاکانیان سڕ دەکرێنەوە. هەروەها APK-کانی پاتچکراو و ئەسڵییە پاشکەوتکراوەکانیش دەسڕێنەوە</string>
     <string name="home_app_info_remove_app_warning">ئایا تۆ پشتڕاستیت کە دەتەوێت ئەم کاربەرنامەیە لابدەیت؟</string>
     <string name="home_app_info_delete_item_database">داخڵکردنی بنکەدراوە</string>
     <string name="home_app_info_delete_item_patched_apk">فایلی APK پینە کراو</string>
@@ -805,6 +807,7 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">میمۆری پاتچەرەکە تەواو بوو لەگەڵ %1$s MB heap. ئەم ئەپە زۆر گەورەیە بۆ ئەو پاتچانەی هەڵبژێردراون. هەوڵ بدە پاتچ بکەیت بە سەرچاوەی پاتچی کەمتر، یان پاتچی کەمتر هەڵبژێرە</string>
     <string name="install_app_success">بە سەرکەوتوویی دامەزرا</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">دامەزراندنی ئەپەکە سەرکەوتوو نەبوو: %s</string>
     <string name="install_ignore_signature">بە هەر حاڵ دامەزرێنە</string>
     <string name="install_ignore_signature_description">داتاکانی ئەپڵیکەیشنەکە دەپارێزێت، بەڵام تەنها ئەگەر مۆدیولێکی root ڕێگری لە پشتڕاستکردنەوەی واژۆی Android بکات ئەوا کاردەکات</string>

@@ -392,6 +392,7 @@ Vyberte, odkud vzít její APK"</string>
     <string name="expert_mode_new_patches">Nový</string>
     <string name="expert_mode_options_customized">Přizpůsobené</string>
     <string name="expert_mode_patch_required_by_installer">Vyžadováno pro vybraný cíl instalace</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Není k dispozici pro vybraný cíl instalace</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Vyžaduje APK sestavenou pro %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Vybráno více zdrojů záplat</string>
@@ -572,6 +573,7 @@ Upravená aplikace se sem nenainstaluje. Vyberte místo toho APK sestavenou pro 
     <string name="home_app_info_uninstall_title">Odinstalovat tuto aplikaci?</string>
     <string name="home_app_info_uninstall_removes_data">Aplikace a její data budou z tohoto zařízení odstraněny</string>
     <string name="batch_uninstall_confirm_body">Vybrané aplikace budou trvale odstraněny z vašeho zařízení</string>
+    <string name="batch_delete_confirm_body">Aplikace, které jsou stále v tomto zařízení, budou odinstalovány společně s jejich daty. Budou smazány také uložené upravené i původní soubory APK</string>
     <string name="home_app_info_remove_app_warning">Tím trvale smažete:</string>
     <string name="home_app_info_delete_item_database">Záznam v databázi</string>
     <string name="home_app_info_delete_item_patched_apk">Záplatovaný soubor APK</string>
@@ -804,6 +806,7 @@ Odinstalace trvale smaže všechna data aplikace"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Patcher vyčerpal paměť při haldě %1$s MB. Tato aplikace je příliš velká pro vybrané záplaty. Zkuste záplatovat s menším počtem zdrojů záplat nebo vyberte méně záplat</string>
     <string name="install_app_success">Úspěšně nainstalováno</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Selhání instalace aplikace: %s</string>
     <string name="install_ignore_signature">Přesto instalovat</string>
     <string name="install_ignore_signature_description">Zachovává data aplikace, ale funguje pouze v případě, že root modul zakáže ověřování podpisu systému Android.</string>

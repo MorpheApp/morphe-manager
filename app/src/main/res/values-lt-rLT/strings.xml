@@ -392,6 +392,7 @@ Pasirinkite, iš kur paimti jos APK"</string>
     <string name="expert_mode_new_patches">Nauja</string>
     <string name="expert_mode_options_customized">Pritaikyta</string>
     <string name="expert_mode_patch_required_by_installer">Būtina pasirinktam diegimo tikslui</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Neprieinama pasirinktam diegimo tikslui</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Reikia APK, sukurto %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Pasirinkta keli šaltiniai</string>
@@ -572,6 +573,7 @@ Patikslinta programėlė čia nebus įdiegta. Vietoje to pasirinkite šiam įren
     <string name="home_app_info_uninstall_title">Ištrinti šią programėlę?</string>
     <string name="home_app_info_uninstall_removes_data">Programėlė ir jos duomenys bus pašalinti iš šio įrenginio</string>
     <string name="batch_uninstall_confirm_body">Pasirinktos programos bus visam laikui pašalintos iš jūsų įrenginio</string>
+    <string name="batch_delete_confirm_body">Šioje įrenginyje vis dar esančios programėlės yra pašalinamos kartu su jų duomenimis. Ištrinkami ir išsaugoti pataisyti bei originalūs APK</string>
     <string name="home_app_info_remove_app_warning">Tai visam laikui ištryns:</string>
     <string name="home_app_info_delete_item_database">Duomenų bazės įrašas</string>
     <string name="home_app_info_delete_item_patched_apk">Patobulintas APK failas</string>
@@ -804,6 +806,7 @@ Pašalinus bus visam laikui ištrinti visi programos duomenys."</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Pataisymo įrankiui baigėsi atmintis su %1$s MB krūva. Ši programėlė per didelė pasirinktoms pataisoms. Bandykite pataisyti naudojant mažiau pataisų šaltinių arba pasirinkite mažiau pataisų</string>
     <string name="install_app_success">Sėkmingai įdiegta</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Nepavyko įdiegti programos: %s</string>
     <string name="install_ignore_signature">Vis tiek įdiegti</string>
     <string name="install_ignore_signature_description">Išsaugo programos duomenis, bet veikia tik tuo atveju, jei root modulis išjungia „Android“ parašo tikrinimą</string>

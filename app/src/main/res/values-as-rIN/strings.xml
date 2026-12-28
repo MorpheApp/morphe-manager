@@ -387,6 +387,7 @@
     <string name="expert_mode_new_patches">নতুন</string>
     <string name="expert_mode_options_customized">কাষ্টমাইজ কৰা</string>
     <string name="expert_mode_patch_required_by_installer">নিৰ্বাচিত ইনষ্টল টার্গেটৰ বাবে প্ৰয়োজনীয়</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">নিৰ্বাচিত ইনষ্টল টার্গেটৰ বাবে উপলব্ধ নহয়</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s এর বাবে এটা এটা APK বিল্ড কৰাৰ প্ৰয়োজন</string>
     <string name="expert_mode_multiple_sources_warning_title">একাধিক পেচ উৎস নিৰ্বাচিত কৰা হৈছে</string>
@@ -567,6 +568,7 @@
     <string name="home_app_info_uninstall_title">এই এপটো আনইনষ্টল কৰিবনে?</string>
     <string name="home_app_info_uninstall_removes_data">এপটো আৰু ইয়াৰ ডাটা এই ডিভাইচৰ পৰা আঁতৰ কৰি দিয়া হ\'ব</string>
     <string name="batch_uninstall_confirm_body">নিৰ্বাচিত এপসমূহ আপোনাৰ ডিভাইচৰ পৰা স্থায়ীভাৱে আঁতৰাই দিয়া হ\'ব</string>
+    <string name="batch_delete_confirm_body">এই ডিভাইচত থকা এপবো সেইবোৰৰ ডেটাৰ সৈতে আন-ইনষ্টল কৰা হ\'ব। সংৰক্ষিত পেচড আৰু অৰিজিনেল APK বোৰো মচি পেলোৱা হ\'ব</string>
     <string name="home_app_info_remove_app_warning">ইয়াৰ দ্বাৰা স্থায়ীভাৱে মচি পেলাব:</string>
     <string name="home_app_info_delete_item_database">ডেটাবেচ এন্ট্ৰী</string>
     <string name="home_app_info_delete_item_patched_apk">Patched APK ফাইল</string>
@@ -799,6 +801,7 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">প্যাচৰটো %1$s MB হীপেৰে মেমৰীৰ অভাৱত পৰিছে। এই এপটো নিৰ্বাচিত প্যাচবোৰৰ বাবে খুব ডাঙৰ। কম সংখ্যক প্যাচ উৎসৰ সৈতে প্যাচ কৰিবলৈ চেষ্টা কৰক, অথবা কম সংখ্যক প্যাচ নিৰ্বাচন কৰক</string>
     <string name="install_app_success">সফলভাৱে ইনষ্টল কৰা হৈছে</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">এপ ইনষ্টল কৰাত ব্যৰ্থ হৈছে: %s</string>
     <string name="install_ignore_signature">যিকোনো ধৰণেই ইনষ্টল কৰক</string>
     <string name="install_ignore_signature_description">এপ ডেটা সংৰক্ষিত থাকে, কিন্তু ই কেৱল তেতিয়াহে কাম কৰে যদি এটা ৰুট মডিউলে Android ৰ স্বাক্ষৰ ভেৰিফিকেচন বন্ধ কৰে</string>

@@ -94,6 +94,14 @@
         <item quantity="one">Տեղահանե՞լ %s հավելվածը</item>
         <item quantity="other">Տեղահանե՞լ %s հավելվածները</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Ջնջված է %s հավելված</item>
+        <item quantity="other">Ջնջված է %s հավելված</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Ջնջե՞լ %s հավելվածը։</item>
+        <item quantity="other">Ջնջե՞լ %s հավելվածները։</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s հավելված պատրաստ է կարկատման</item>
         <item quantity="other">%s հավելվածներ պատրաստ են կարկատման</item>

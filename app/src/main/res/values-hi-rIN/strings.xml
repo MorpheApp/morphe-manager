@@ -392,6 +392,7 @@
     <string name="expert_mode_new_patches">नया</string>
     <string name="expert_mode_options_customized">अनुकूलित</string>
     <string name="expert_mode_patch_required_by_installer">चयनित इंस्टॉलेशन लक्ष्य के लिए आवश्यक</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">चयनित इंस्टॉलेशन लक्ष्य के लिए उपलब्ध नहीं है</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s के लिए एक APK बिल्ट करने की आवश्यकता है</string>
     <string name="expert_mode_multiple_sources_warning_title">कई पैच स्रोत चुने गए हैं</string>
@@ -572,6 +573,7 @@
     <string name="home_app_info_uninstall_title">इस ऐप को अनइंस्टॉल करें?</string>
     <string name="home_app_info_uninstall_removes_data">ऐप और उसका डेटा इस डिवाइस से हटा दिया जाएगा</string>
     <string name="batch_uninstall_confirm_body">चुने गए ऐप आपके डिवाइस से स्थायी रूप से हटा दिए जाएंगे</string>
+    <string name="batch_delete_confirm_body">इस डिवाइस पर अभी भी मौजूद ऐप्स उनके डेटा के साथ अनइंस्टॉल हो जाएंगे। सहेजे गए पैच किए गए और मूल APK भी हटा दिए जाएंगे</string>
     <string name="home_app_info_remove_app_warning">यह स्थायी रूप से मिटाएगा:</string>
     <string name="home_app_info_delete_item_database">डेटाबेस एंट्री</string>
     <string name="home_app_info_delete_item_patched_apk">पथचित APK फ़ाइल</string>
@@ -804,6 +806,7 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">पैचर की %1$s MB हीप के साथ मेमोरी समाप्त हो गई। यह ऐप चयनित पैचों के लिए बहुत बड़ा है। कम पैच स्रोतों के साथ पैच करने का प्रयास करें, या कम पैच चुनें</string>
     <string name="install_app_success">सफलतापूर्वक इंस्टॉल हो गया</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">अप्लिकेशन को तैयार करना असफल रहा: %s</string>
     <string name="install_ignore_signature">फिर भी स्थापित करें</string>
     <string name="install_ignore_signature_description">ऐप डेटा रखता है, लेकिन केवल तभी काम करता है जब कोई रूट मॉड्यूल Android की हस्ताक्षर सत्यापन अक्षम करता है।</string>

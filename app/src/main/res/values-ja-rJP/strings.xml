@@ -220,6 +220,7 @@
     <string name="sources_management_metadata_unavailable_hint">最新リリースの確認ができませんでした。インストール済みのバンドルを使用したパッチ適用は引き続き可能で、次回の更新確認時に再試行します</string>
     <string name="sources_management_metadata_unavailable_hint_missing">パッチバンドルをダウンロードできませんでした。ソース URL が正しくないか、ファイルが存在しない可能性があります</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">パッチバンドルをダウンロードできませんでした。ソース URL が正しくないか、ファイルが存在しない可能性があります。タップして変更してください</string>
+    <string name="sources_management_awaits_download_hint">このパッチバンドルはまだダウンロードされています。タップしてダウンロードします</string>
     <string name="sources_management_outdated_manager_badge">Morphe を更新</string>
     <string name="sources_management_outdated_manager_hint">このソースはパッチャー %1$s 用に作成されていますが、Morphe %2$s にはパッチャー %3$s が含まれています。Morphe を更新して使用してください</string>
     <string name="sources_management_held_back_badge">クラッシュしました</string>
@@ -392,6 +393,8 @@ APK ファイルの取得元を選択してください"</string>
     <string name="expert_mode_new_patches">新着</string>
     <string name="expert_mode_options_customized">カスタマイズ済み</string>
     <string name="expert_mode_patch_required_by_installer">選択したインストール対象に必要です</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">%s に必要なため、そのまま適用されました</string>
     <string name="expert_mode_patch_unavailable_for_installer">選択したインストール対象では利用できません</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s 向けにビルドされた APK が必要です</string>
     <string name="expert_mode_multiple_sources_warning_title">複数のパッチソースが選択されました</string>
@@ -572,6 +575,7 @@ APK ファイルの取得元を選択してください"</string>
     <string name="home_app_info_uninstall_title">このアプリをアンインストールしますか？</string>
     <string name="home_app_info_uninstall_removes_data">このデバイスからアプリとアプリデータが削除されます</string>
     <string name="batch_uninstall_confirm_body">選択したアプリは端末から完全に削除されます</string>
+    <string name="batch_delete_confirm_body">このデバイスにインストールされているアプリは、データと共にアンインストールされます。保存済みのパッチ済みAPKおよびオリジナルAPKも削除されます</string>
     <string name="home_app_info_remove_app_warning">以下を完全に削除します</string>
     <string name="home_app_info_delete_item_database">データベースエントリ</string>
     <string name="home_app_info_delete_item_patched_apk">パッチ適用済み APK ファイル</string>
@@ -804,6 +808,8 @@ APK ファイルの取得元を選択してください"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">ヒープメモリが %1$s MBの状態でメモリ不足が発生しました。選択したパッチが多すぎます。パッチソースまたは適用するパッチを減らしてください</string>
     <string name="install_app_success">正常にインストールされました</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">アプリはインストールされましたが、Morphe はパッチ済みアプリの一覧に追加できませんでした</string>
     <string name="install_app_fail">アプリのインストールに失敗しました: %s</string>
     <string name="install_ignore_signature">そのままインストール</string>
     <string name="install_ignore_signature_description">アプリのデータを保持しますが、 Android の署名検証を無効化する root モジュールが必要です</string>

@@ -72,6 +72,12 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="other">Gỡ cài đặt %s ứng dụng?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="other">Đã xoá %s ứng dụng</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="other">Xoá %s ứng dụng?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s ứng dụng sẵn sàng để vá</item>
     </plurals>

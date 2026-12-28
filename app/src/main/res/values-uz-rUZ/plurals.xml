@@ -94,6 +94,14 @@
         <item quantity="one">%s ilovani o‘chirmoqchimisiz?</item>
         <item quantity="other">%s ta ilovani o‘chirmoqchimisiz?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s ta ilova o\'chirildi</item>
+        <item quantity="other">%s ta ilova o\'chirildi</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s ta ilovani o\'chirish?</item>
+        <item quantity="other">%s ta ilovani o\'chirish?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s ilova yangilanishga tayyor</item>
         <item quantity="other">%s ta ilova yangilanishga tayyor</item>

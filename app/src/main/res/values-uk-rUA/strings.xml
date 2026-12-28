@@ -220,6 +220,7 @@
     <string name="sources_management_metadata_unavailable_hint">Не вдалося перевірити останній реліз. Патчинг з установленим пакетом усе одно працює, а наступна перевірка оновлень спробує ще раз</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Не вдалося завантажити пакет патчів. Можливо, URL-адреса джерела неправильна або файл не існує</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Не вдалося завантажити пакет патчів. Імовірно, URL джерела неправильний або файл не існує. Натисніть, щоб змінити його</string>
+    <string name="sources_management_awaits_download_hint">Пакет патчів ще не завантажено. Натисніть, щоб завантажити його</string>
     <string name="sources_management_outdated_manager_badge">Оновити Morphe</string>
     <string name="sources_management_outdated_manager_hint">Це джерело створено для патчера %1$s, але Morphe %2$s містить патчер %3$s. Оновіть Morphe, щоб використовувати його</string>
     <string name="sources_management_held_back_badge">Збій</string>
@@ -392,6 +393,8 @@
     <string name="expert_mode_new_patches">Новий</string>
     <string name="expert_mode_options_customized">Налаштовано</string>
     <string name="expert_mode_patch_required_by_installer">Обов\'язково для вибраного типу встановлення</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Все одно застосовано, цього вимагає %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Недоступно для вибраного типу встановлення</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Потрібен APK, зібраний для %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Вибрано декілька джерел патчів</string>
@@ -572,6 +575,7 @@
     <string name="home_app_info_uninstall_title">Видалити цей застосунок?</string>
     <string name="home_app_info_uninstall_removes_data">Застосунок і його дані буде видалено з цього пристрою</string>
     <string name="batch_uninstall_confirm_body">Вибрані застосунки будуть остаточно видалені з пристрою</string>
+    <string name="batch_delete_confirm_body">Застосунки, які досі є на цьому пристрої, буде видалено разом з їхніми даними. Збережені пропатчені та оригінальні файли APK також буде видалено</string>
     <string name="home_app_info_remove_app_warning">Це назавжди видалить:</string>
     <string name="home_app_info_delete_item_database">Запис бази даних</string>
     <string name="home_app_info_delete_item_patched_apk">Пропатчений файл APK</string>
@@ -804,6 +808,8 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Патчеру не вистачило пам\'яті з купою %1$s МБ. Цей застосунок завеликий для вибраних патчів. Спробуйте пропатчити з меншою кількістю джерел патчів або виберіть менше патчів</string>
     <string name="install_app_success">Встановлено успішно</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Застосунок встановлено, але Morphe не вдалося додати його до ваших пропатчених застосунків</string>
     <string name="install_app_fail">Не вдалося встановити застосунок: %s</string>
     <string name="install_ignore_signature">Все одно встановити</string>
     <string name="install_ignore_signature_description">Зберігає дані застосунку, але працює лише якщо модуль root вимикає перевірку підпису Android</string>

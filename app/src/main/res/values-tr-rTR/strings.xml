@@ -392,6 +392,7 @@ APK'nin nereden alınacağını seçin"</string>
     <string name="expert_mode_new_patches">Yeni</string>
     <string name="expert_mode_options_customized">Özelleştirilmiş</string>
     <string name="expert_mode_patch_required_by_installer">Seçilen yükleme hedefi için gerekli</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Seçilen yükleme hedefi için kullanılamıyor</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s için bir APK oluşturulması gerekiyor</string>
     <string name="expert_mode_multiple_sources_warning_title">Birden fazla yama kaynağı seçildi</string>
@@ -572,6 +573,7 @@ Yamalanmış uygulama buraya yüklenmeyecektir. Bunun yerine bu cihaz için olu�
     <string name="home_app_info_uninstall_title">Bu uygulama kaldırılsın mı?</string>
     <string name="home_app_info_uninstall_removes_data">Uygulama ve verileri bu cihazdan kaldırılır</string>
     <string name="batch_uninstall_confirm_body">Seçili uygulamalar cihazınızdan kalıcı olarak silinecektir</string>
+    <string name="batch_delete_confirm_body">Bu cihazda hâlâ bulunan uygulamalar, verileriyle birlikte kaldırılır. Kaydedilen yamalı ve orijinal APK\'lar da silinir</string>
     <string name="home_app_info_remove_app_warning">Bu, aşağıdakileri kalıcı olarak silecektir:</string>
     <string name="home_app_info_delete_item_database">Veri tabanı girişi</string>
     <string name="home_app_info_delete_item_patched_apk">Yamalanmış APK dosyası</string>
@@ -804,6 +806,8 @@ Kaldırma işlemi tüm uygulama verilerini kalıcı olarak silecektir"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Yamalayıcı belleği %1$s MB yığın ile tükendi. Bu uygulama seçilen yamalar için çok büyük. Daha az yama kaynağıyla yamalamayı deneyin veya daha az yama seçin</string>
     <string name="install_app_success">Başarıyla yüklendi</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Uygulama yüklendi, ancak Morphe onu yamalı uygulamalarınıza ekleyemedi</string>
     <string name="install_app_fail">Uygulama yüklenemedi: %s</string>
     <string name="install_ignore_signature">Yine de yükle</string>
     <string name="install_ignore_signature_description">Uygulama verilerini korur, ancak yalnızca bir root modülü Android\'in imza doğrulamasını devre dışı bıraktığında çalışır</string>

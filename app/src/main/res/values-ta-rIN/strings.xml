@@ -111,6 +111,7 @@
     <string name="expert_mode_form_factor_mobile">போன் பில்டுக்காக</string>
     <string name="expert_mode_saved_selection">சேமிக்கப்பட்ட தேர்வு</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_architecture">%s-க்காக ஒரு APK உருவாக்கப்பட வேண்டும்</string>
     <!-- Home Screen - Home Sub-Dialogs -->
     <string name="home_invalid_signature_broken_message">&lt;b&gt;%s&lt;/b&gt; க்காக நீங்கள் தேர்ந்தெடுத்த APK அதன் கையொப்பச் சரிபார்ப்பில் தோல்வியுற்றது. இது சேதமடைந்திருக்கலாம் அல்லது இன்னும் முழுமையாகப் பதிவிறக்கம் செய்யப்படவில்லை, எனவே மீண்டும் பதிவிறக்கவும் அல்லது மற்றொரு கோப்பைத் தேர்ந்தெடுக்கவும்</string>
@@ -159,6 +160,7 @@
     <string name="batch_queue_keep_description">நீங்கள் தொடங்கும் வரை வரிசை ஹோம் ஸ்கிரீனில் காத்திருக்கும்</string>
     <string name="batch_queue_keep">தக்கவை</string>
     <!-- Home Screen - App Info Screen -->
+    <string name="batch_delete_confirm_body">இந்த சாதனத்தில் இன்னும் இருக்கும் செயலிகள் அவற்றின் தரவுகளுடன் நீக்கப்படும். சேமிக்கப்பட்ட பேட்ச் செய்யப்பட்ட மற்றும் அசல் APK-களும் நீக்கப்படும்</string>
     <string name="home_app_info_install_type_root">ரூட் நிறுவல்</string>
     <string name="home_app_info_patch_update_available_description">இந்த பதிப்பிற்கு புதிய பேட்ச்கள் வந்துள்ளன. சமீபத்திய திருத்தங்களைப் பெற மீண்டும் பேட்ச் செய்யவும்</string>
     <string name="home_app_info_app_update_available_description">பேட்ச் ஆதாரங்கள் இந்த செயலியின் புதிய பதிப்பை ஆதரிக்கின்றன. அதற்கு மாற மீண்டும் பேட்ச் செய்யவும்</string>
@@ -218,6 +220,7 @@
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">பேட்சர் முடிவடைவதற்கு முன்பே செயலிழந்தது. இது மீண்டும் நடந்தால், %1$s-ஐ ஆஃப் செய்து லாக் உடன் பிரச்சனையைப் புகாரளிக்கவும்</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <!-- Mini-games -->
     <string name="mini_games">மினி-கேம்கள்</string>
     <string name="mini_games_description">உறக்க நேரத்தை கழிக்க விரைவான விளையாட்டுகள்</string>

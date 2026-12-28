@@ -392,6 +392,7 @@ Kies waar de APK vandaan moet worden gehaald"</string>
     <string name="expert_mode_new_patches">Nieuw</string>
     <string name="expert_mode_options_customized">Aangepast</string>
     <string name="expert_mode_patch_required_by_installer">Vereist voor het geselecteerde installatiedoel</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Niet beschikbaar voor het geselecteerde installatiedoel</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Heeft een APK nodig die is gebouwd voor %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Meerdere patch-bronnen geselecteerd</string>
@@ -572,6 +573,7 @@ De gepatchte app kan hier niet worden geïnstalleerd. Kies in plaats daarvan een
     <string name="home_app_info_uninstall_title">Deze app uninstallen?</string>
     <string name="home_app_info_uninstall_removes_data">De app en de bijbehorende gegevens worden van dit apparaat verwijderd</string>
     <string name="batch_uninstall_confirm_body">De geselecteerde apps worden permanent van je apparaat verwijderd</string>
+    <string name="batch_delete_confirm_body">Apps die nog op dit apparaat staan, worden samen met hun gegevens verwijderd. Opgeslagen gepatchte en originele APK\'s worden ook verwijderd</string>
     <string name="home_app_info_remove_app_warning">Dit verwijdert permanent:</string>
     <string name="home_app_info_delete_item_database">Database-invoer</string>
     <string name="home_app_info_delete_item_patched_apk">Gepatcht APK-bestand</string>
@@ -804,6 +806,7 @@ Deïnstalleren wist alle app-gegevens permanent."</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">De patcher is buiten geheugen geraakt met een heap van %1$s MB. Deze app is te groot voor de geselecteerde patches. Probeer te patchen met minder patchbronnen, of selecteer minder patches</string>
     <string name="install_app_success">Succesvol geïnstalleerd</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Kon app niet installeren: %s</string>
     <string name="install_ignore_signature">Toch installeren</string>
     <string name="install_ignore_signature_description">Behoudt de app-gegevens, maar werkt alleen als een root-module de handtekeningverificatie van Android uitschakelt.</string>

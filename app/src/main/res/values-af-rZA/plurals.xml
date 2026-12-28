@@ -94,6 +94,14 @@
         <item quantity="one">%s app verwyder?</item>
         <item quantity="other">%s toepassings verwyder?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s-toepassing geskrap</item>
+        <item quantity="other">%s toepassings geskrap</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Skrap %s-toepassing?</item>
+        <item quantity="other">Skrap %s toepassings?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s app gereed om te patsj</item>
         <item quantity="other">%s toepassings gereed om te patsj</item>

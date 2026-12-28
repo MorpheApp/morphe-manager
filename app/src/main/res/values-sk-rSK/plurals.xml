@@ -138,6 +138,18 @@
         <item quantity="many">Odinštaliť %s aplikácie?</item>
         <item quantity="other">Odinštaliť %s aplikácie?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Odstránená %s aplikácia</item>
+        <item quantity="few">Odstránených %s aplikácií</item>
+        <item quantity="many">Odstránených %s aplikácií</item>
+        <item quantity="other">Odstránených %s aplikácií</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Odstrániť %s aplikáciu?</item>
+        <item quantity="few">Odstrániť %s aplikácie?</item>
+        <item quantity="many">Odstrániť %s aplikácií?</item>
+        <item quantity="other">Odstrániť %s aplikácií?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s aplikácia pripravená na záplatu</item>
         <item quantity="few">%s aplikácie pripravené na záplatu</item>

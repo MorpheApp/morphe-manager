@@ -94,6 +94,14 @@
         <item quantity="one">سڕینەوەی بەرنامەی %s؟</item>
         <item quantity="other">سڕینەوەی %s بەرنامە؟</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s ئەپ سڕایەوە</item>
+        <item quantity="other">%s ئەپ سڕایەوە</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s ئەپ بسڕیتەوە؟</item>
+        <item quantity="other">%s ئەپ بسڕیتەوە؟</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s بەرنامە ئامادەیە بۆ پاتچ کردن</item>
         <item quantity="other">%s بەرنامە ئامادەن بۆ پاتچ کردن</item>

@@ -94,6 +94,14 @@
         <item quantity="one">%s app bêdeng bike?</item>
         <item quantity="other">%s appan bêdeng bike?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s sepan jê kir</item>
+        <item quantity="other">%s sepan jê kirin</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s sepan jê bike?</item>
+        <item quantity="other">%s sepan jê bike?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s app pêşniyar kirin bo paqijkirinê</item>
         <item quantity="other">%s appan pêşniyar kirin bo paqijkirinê</item>

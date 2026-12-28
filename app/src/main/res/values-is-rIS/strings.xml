@@ -392,6 +392,7 @@ Veldu hvaðan á að sækja APK-skrána"</string>
     <string name="expert_mode_new_patches">Nýtt</string>
     <string name="expert_mode_options_customized">Sérsniðið</string>
     <string name="expert_mode_patch_required_by_installer">Krafist fyrir valið uppsetningarmarkmið</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Ekki í boði fyrir valið uppsetningarmarkmið</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Þarf að byggja APK fyrir %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Margar heimildir breytistillinga valdar</string>
@@ -571,6 +572,7 @@ Uppfæraða forritinu mun ekki hæga að uppsetja hér. Veldu frekar APK sem er 
     <string name="home_app_info_uninstall_title">Fjarlægja þetta app?</string>
     <string name="home_app_info_uninstall_removes_data">Appið og gögn þess verða fjarlægð af þessu tæki</string>
     <string name="batch_uninstall_confirm_body">Völdum öppum verður varanlega eytt af tækinu þínu</string>
+    <string name="batch_delete_confirm_body">Forrit sem eru enn á þessu tæki eru afstalld saman með gögnum þeirra. Vistaðar lagaðar og upprunalegar APK skrár eru einnig eyttar</string>
     <string name="home_app_info_remove_app_warning">Þetta mun varanlega eyða:</string>
     <string name="home_app_info_delete_item_database">Gagnagrunnsfærslu</string>
     <string name="home_app_info_delete_item_patched_apk">Breytt APK skrá</string>
@@ -803,6 +805,7 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Plástrarinn kláraði minnið með %1$s MB haug. Þetta app er of stórt fyrir valda plástra. Reyndu að plástra með færri uppsprettum eða veldu færri plástra</string>
     <string name="install_app_success">Uppsett með góðum árangri</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Ekki tókst að setja upp app: %s</string>
     <string name="install_ignore_signature">Setja upp samt</string>
     <string name="install_ignore_signature_description">Geymir gögn forritsins, en virkar aðeins ef root-eining slekkur á staðfestingu undirritana í Android</string>

@@ -72,6 +72,12 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="other">確定要解除安裝 %s 個應用程式？</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="other">已刪除 %s 個應用程式</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="other">確定要刪除 %s 個應用程式？</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s 個應用程式可供修補</item>
     </plurals>

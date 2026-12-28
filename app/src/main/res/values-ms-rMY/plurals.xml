@@ -72,6 +72,12 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="other">Nyahpasang %s aplikasi?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="other">%s aplikasi telah dipadamkan</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="other">Padam %s aplikasi?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s aplikasi sedia untuk ditampal</item>
     </plurals>

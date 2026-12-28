@@ -94,6 +94,14 @@
         <item quantity="one">%s app verwijderen?</item>
         <item quantity="other">%s apps verwijderen?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s app verwijderd</item>
+        <item quantity="other">%s apps verwijderd</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s app verwijderen?</item>
+        <item quantity="other">%s apps verwijderen?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s app klaar om te patchen</item>
         <item quantity="other">%s apps klaar om te patchen</item>

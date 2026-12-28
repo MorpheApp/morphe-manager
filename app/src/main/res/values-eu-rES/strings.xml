@@ -392,6 +392,7 @@ Aukeratu non hartu APK-a"</string>
     <string name="expert_mode_new_patches">Berria</string>
     <string name="expert_mode_options_customized">Pertsonalizatua</string>
     <string name="expert_mode_patch_required_by_installer">Hautatutako instalazio helburuetarako beharrezkoa</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Ez dago eskuragarri hautatutako instalazio helburuetarako</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s rakuin buildatutako APK bat behar du</string>
     <string name="expert_mode_multiple_sources_warning_title">Iturri anitz hautatuta</string>
@@ -572,6 +573,7 @@ Patchatutako aplikazioa ez da hemen instalatuko. Gailu honentzat buildatutako AP
     <string name="home_app_info_uninstall_title">Desinstalatu aplikazio hau?</string>
     <string name="home_app_info_uninstall_removes_data">Aplikazioa eta haren datuak gailu honetatik kenduko dira</string>
     <string name="batch_uninstall_confirm_body">Hautatutako aplikazioak betiko kenduko dira zure gailutik</string>
+    <string name="batch_delete_confirm_body">Gailu honetan oraindik dauden aplikazioak hauen datuekin birlikte desinstalatu egiten dira. Gorde diten APK patched eta originalak ere ezabatzen dira</string>
     <string name="home_app_info_remove_app_warning">Honek betiko ezabatuko du:</string>
     <string name="home_app_info_delete_item_database">Databasen sarrera</string>
     <string name="home_app_info_delete_item_patched_apk">Patchatutako APK fitxategia</string>
@@ -804,6 +806,7 @@ Desinstalatzeak aplikazioaren datu guztiak betiko ezabatuko ditu"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Patcher-ak memoria agortu du %1$s MB heap-arekin. Aplikazio hau handiegia da hautatutako patch-entzat. Saiatu patch-iturri gutxiagorekin, edo hautatu patch gutxiago</string>
     <string name="install_app_success">Ongi instalatu da</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Aplikazioa instalatzeak huts egin du: %s</string>
     <string name="install_ignore_signature">Instalatu hala ere</string>
     <string name="install_ignore_signature_description">Aplikazioaren datuak gordetzen ditu, baina root modulu batek Androiden sinadura egiaztapena desaktibatzen badu bakarrik funtzionatzen du</string>

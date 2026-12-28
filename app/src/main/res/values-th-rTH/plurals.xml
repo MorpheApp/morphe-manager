@@ -72,6 +72,12 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="other">ถอนการติดตั้ง %s แอป?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="other">ลบ %s แอปแล้ว</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="other">ลบ %s แอปหรือไม่?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s แอปพร้อมสำหรับการแพตช์</item>
     </plurals>

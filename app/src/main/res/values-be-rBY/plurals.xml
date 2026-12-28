@@ -138,6 +138,18 @@
         <item quantity="many">Выдаліць %s праграм?</item>
         <item quantity="other">Выдаліць %s праграм?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Выдалена %s праграма</item>
+        <item quantity="few">Выдалена %s праграмы</item>
+        <item quantity="many">Выдалена %s праграм</item>
+        <item quantity="other">Выдалена %s праграмы</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Выдаліць %s праграму?</item>
+        <item quantity="few">Выдаліць %s праграмы?</item>
+        <item quantity="many">Выдаліць %s праграм?</item>
+        <item quantity="other">Выдаліць %s праграм?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s праграма, гатовая да патчынгу</item>
         <item quantity="few">%s праграмы, гатовыя да патчынгу</item>

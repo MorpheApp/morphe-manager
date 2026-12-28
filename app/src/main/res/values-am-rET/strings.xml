@@ -392,6 +392,7 @@
     <string name="expert_mode_new_patches">አዲስ</string>
     <string name="expert_mode_options_customized">የተበጀ</string>
     <string name="expert_mode_patch_required_by_installer">ለተመረጠው የጫኚ ኢላማ አስፈላጊ ነው</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">ለተመረጠው የጫኚ ኢላማ አይገኝም</string>
     <string name="expert_mode_patch_unavailable_for_architecture">ለ %s የተገነባ APK ያስፈልጋል</string>
     <string name="expert_mode_multiple_sources_warning_title">በርካታ የፓች ምንጮች ተመርጠዋል</string>
@@ -572,6 +573,7 @@
     <string name="home_app_info_uninstall_title">ይህን መተግበሪያ ያራግፉ?</string>
     <string name="home_app_info_uninstall_removes_data">መተግበሪያው እና መረጃዎቹ ከዚህ መሳሪያ ላይ ይወገዳሉ</string>
     <string name="batch_uninstall_confirm_body">የተመረጡት አፖች ከመሣሪያዎ ላይ በቋሚነት ይወገዳሉ</string>
+    <string name="batch_delete_confirm_body">በዚህ መሳሪያ ላይ ያሉ መተግበሪያዎች ከዳታቸው ጋር ይሰረዛሉ። የተቀመጡ የተስተካከሉ እና ዋና የAPK ፋይሎችም ይጠፋሉ</string>
     <string name="home_app_info_remove_app_warning">ይህ የሚከተሉትን በቋሚነት ያጠፋል፦</string>
     <string name="home_app_info_delete_item_database">የዳታቤዝ መዝገብ</string>
     <string name="home_app_info_delete_item_patched_apk">የተስተካከለ APK ፋይል</string>
@@ -804,6 +806,7 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">ፓቸሩ በ %1$s MB ሂፕ ሜሞሪ አቅም አልቋል። ይህ አፕሊኬሽን ለተመረጡት ፓቾች በጣም ትልቅ ነው። በጥቂት የፓች ምንጮች በመጠቀም ይሞክሩ፣ ወይም ጥቂት ፓቾችን ይምረጡ</string>
     <string name="install_app_success">በስኬት ተጭኗል</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">መተግበሪያውን ለመጫን አልተቻለም: %s</string>
     <string name="install_ignore_signature">ያም ሆኖ ይጫኑ</string>
     <string name="install_ignore_signature_description">የመተግበሪያውን መረጃ ይይዛል፣ ነገር ግን የሚሠራው የሩት ሞጁል የአንድሮይድን የፊርማ ማረጋገጫ ካገደ ብቻ ነው</string>

@@ -94,6 +94,14 @@
         <item quantity="one">Eltávolítja az %s alkalmazást?</item>
         <item quantity="other">Eltávolítja az %s alkalmazásokat?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s alkalmazás törölve</item>
+        <item quantity="other">%s alkalmazás törölve</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Töröld a(z) %s alkalmazást?</item>
+        <item quantity="other">Töröld a(z) %s alkalmazást?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s alkalmazás javításra kész</item>
         <item quantity="other">%s alkalmazás javításra kész</item>

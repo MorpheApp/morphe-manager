@@ -94,6 +94,14 @@
         <item quantity="one">%s অ্যাপ আনইনস্টল করবেন?</item>
         <item quantity="other">%s অ্যাপ আনইনস্টল করবেন?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s টি অ্যাপ ডিলিট করা হয়েছে</item>
+        <item quantity="other">%s টি অ্যাপ ডিলিট করা হয়েছে</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s টি অ্যাপ ডিলিট করবেন?</item>
+        <item quantity="other">%s টি অ্যাপ ডিলিট করবেন?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s অ্যাপ প্যাচ করার জন্য প্রস্তুত</item>
         <item quantity="other">%s অ্যাপ প্যাচ করার জন্য প্রস্তুত</item>

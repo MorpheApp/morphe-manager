@@ -392,6 +392,7 @@
     <string name="expert_mode_new_patches">新</string>
     <string name="expert_mode_options_customized">自定义</string>
     <string name="expert_mode_patch_required_by_installer">所选安装目标需要</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">不适用于所选安装目标</string>
     <string name="expert_mode_patch_unavailable_for_architecture">需要为 %s 构建 APK</string>
     <string name="expert_mode_multiple_sources_warning_title">已选择多个补丁源</string>
@@ -572,6 +573,7 @@
     <string name="home_app_info_uninstall_title">卸载此应用？</string>
     <string name="home_app_info_uninstall_removes_data">该应用及其数据将从本设备中删除</string>
     <string name="batch_uninstall_confirm_body">选定的应用将永久从您的设备中移除</string>
+    <string name="batch_delete_confirm_body">仍在此设备上的应用程序及其数据将被卸载。保存的已修补和原始 APK 也将被删除</string>
     <string name="home_app_info_remove_app_warning">这将永久删除：</string>
     <string name="home_app_info_delete_item_database">数据库条目</string>
     <string name="home_app_info_delete_item_patched_apk">修补后的 APK 文件</string>
@@ -804,6 +806,7 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">修补器在使用 %1$s MB 堆时内存耗尽。此应用对于所选修补程序来说太大了。尝试使用较少的修补源进行修补，或选择较少的修补程序</string>
     <string name="install_app_success">安装成功</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">应用安装失败：%s</string>
     <string name="install_ignore_signature">仍然安装</string>
     <string name="install_ignore_signature_description">保留应用数据，但仅在根模块禁用 Android 的签名验证时才有效。</string>

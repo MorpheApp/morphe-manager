@@ -392,6 +392,7 @@ Izberite,  iz kje izbrati APK"</string>
     <string name="expert_mode_new_patches">Novo</string>
     <string name="expert_mode_options_customized">Prilagojeno</string>
     <string name="expert_mode_patch_required_by_installer">Obvezno za izbrano ciljno namestitev</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Ni na voljo za izbrano ciljno namestitev</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Za %s je potreben zgrajen APK</string>
     <string name="expert_mode_multiple_sources_warning_title">Izbranih je več virov popravkov</string>
@@ -572,6 +573,7 @@ Popravljena aplikacija se tukaj ne bo namestila. Namesto tega izberite APK, zgra
     <string name="home_app_info_uninstall_title">Odnamestiti to aplikacijo?</string>
     <string name="home_app_info_uninstall_removes_data">Aplikacija in njeni podatki bodo odstranjeni s te naprave</string>
     <string name="batch_uninstall_confirm_body">Izbrane aplikacije bodo trajno izbrisane iz vaše naprave</string>
+    <string name="batch_delete_confirm_body">Aplikacije, ki so še na tej napravi, bodo odstranjene skupaj z njihovimi podatki. Shranjeni popravljeni in originalni APK datoteke bodo prav tako izbrisane</string>
     <string name="home_app_info_remove_app_warning">To bo trajno izbrisalo:</string>
     <string name="home_app_info_delete_item_database">Vnos v bazi podatkov</string>
     <string name="home_app_info_delete_item_patched_apk">Popravljena datoteka APK</string>
@@ -804,6 +806,7 @@ Odstranitev bo trajno izbrisala vse podatke aplikacije."</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Popravljalnik je porabil ves razpoložljiv pomnilnik z <b>%1$s</b> MB delovnim pomnilnikom. Ta aplikacija je prevelika za izbrane popravke. Poskusite popravljati z manj viri popravkov ali izberite manj popravkov</string>
     <string name="install_app_success">Namestitev je uspela</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Ni uspelo namestiti aplikacije: %s</string>
     <string name="install_ignore_signature">Vseeno namesti</string>
     <string name="install_ignore_signature_description">Ohrani podatke aplikacije, vendar deluje samo, če modul root onemogoči preverjanje podpisa Androida</string>

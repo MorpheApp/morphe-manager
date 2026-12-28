@@ -116,6 +116,16 @@
         <item quantity="few">Deinstalirati %s aplikacije?</item>
         <item quantity="other">Deinstalirati %s aplikacija?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Izbrisana %s aplikacija</item>
+        <item quantity="few">Izbrisano %s aplikacije</item>
+        <item quantity="other">Izbrisano %s aplikacija</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Izbrisati %s aplikaciju?</item>
+        <item quantity="few">Izbrisati %s aplikacije?</item>
+        <item quantity="other">Izbrisati %s aplikacija?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s aplikacija je spremna za zakrpu</item>
         <item quantity="few">%s aplikacije su spremne za zakrpu</item>

@@ -392,6 +392,7 @@ Välj var dess APK ska hämtas ifrån"</string>
     <string name="expert_mode_new_patches">Nytt</string>
     <string name="expert_mode_options_customized">Anpassad</string>
     <string name="expert_mode_patch_required_by_installer">Krävs för det valda installationsmålet</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Inte tillgängligt för det valda installationsmålet</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Behöver en APK byggd för %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Flera tilläggskällor har valts</string>
@@ -572,6 +573,7 @@ Den patchade appen kommer inte att installeras här. Välj istället en APK bygg
     <string name="home_app_info_uninstall_title">Avinstallera den här appen?</string>
     <string name="home_app_info_uninstall_removes_data">Appen och dess data tas bort från den här enheten</string>
     <string name="batch_uninstall_confirm_body">De markerade apparna tas bort från enheten permanent</string>
+    <string name="batch_delete_confirm_body">Appar som fortfarande finns på den här enheten avinstalleras tillsammans med deras data. Sparade patchade och original-APK:er tas också bort</string>
     <string name="home_app_info_remove_app_warning">Detta raderar följande permanent:</string>
     <string name="home_app_info_delete_item_database">Databaspost</string>
     <string name="home_app_info_delete_item_patched_apk">Modifierad APK-fil</string>
@@ -804,6 +806,7 @@ Om du avinstallerar raderas alla appdata permanent"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Modifieringsverktygets minne tog slut med en heap på %1$s MB. Den här appen är för stor för de valda tilläggen. Försök att modifiera med färre tilläggskällor eller välj färre tillägg</string>
     <string name="install_app_success">Installationen lyckades</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Det gick inte att installera appen: %s</string>
     <string name="install_ignore_signature">Installera ändå</string>
     <string name="install_ignore_signature_description">Behåller appens data, men fungerar bara om en rotmodul inaktiverar Androids signaturverifiering</string>

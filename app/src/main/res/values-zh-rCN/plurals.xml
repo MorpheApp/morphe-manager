@@ -72,6 +72,12 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="other">卸载 %s 个应用？</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="other">已删除 %s 个应用</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="other">删除 %s 个应用？</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="other">有 %s 个应用可供补丁</item>
     </plurals>

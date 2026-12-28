@@ -392,6 +392,7 @@
     <string name="expert_mode_new_patches">Новые</string>
     <string name="expert_mode_options_customized">Настроено</string>
     <string name="expert_mode_patch_required_by_installer">Требуется для выбранного способа установки</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Недоступно для выбранного способа установки</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Требуется APK, созданный для %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Выбрано несколько источников патчей</string>
@@ -572,6 +573,7 @@
     <string name="home_app_info_uninstall_title">Удалить это приложение?</string>
     <string name="home_app_info_uninstall_removes_data">Приложение и его данные будут удалены с этого устройства</string>
     <string name="batch_uninstall_confirm_body">Выбранные приложения будут безвозвратно удалены с вашего устройства</string>
+    <string name="batch_delete_confirm_body">Приложения, которые всё ещё установлены на этом устройстве, будут удалены вместе с их данными. Сохраненные пропатченные и оригинальные APK также будут удалены</string>
     <string name="home_app_info_remove_app_warning">Это навсегда удалит:</string>
     <string name="home_app_info_delete_item_database">Запись в базе данных</string>
     <string name="home_app_info_delete_item_patched_apk">Пропатченный APK-файл</string>
@@ -804,6 +806,7 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Патчеру не хватило памяти при размере кучи %1$s МБ. Это приложение слишком большое для выбранных патчей. Попробуйте использовать меньше источников патчей или выберите меньше патчей</string>
     <string name="install_app_success">Успешно установлено</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Не удалось установить приложение: %s</string>
     <string name="install_ignore_signature">Установить в любом случае</string>
     <string name="install_ignore_signature_description">Сохраняет данные приложения, но работает только в том случае, если root-модуль отключает проверку подписи Android</string>

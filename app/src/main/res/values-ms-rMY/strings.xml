@@ -392,6 +392,7 @@ Pilih dari mana untuk mengambil APK tersebut"</string>
     <string name="expert_mode_new_patches">Baharu</string>
     <string name="expert_mode_options_customized">Disesuaikan</string>
     <string name="expert_mode_patch_required_by_installer">Diperlukan untuk sasaran pemasangan yang dipilih</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Tidak tersedia untuk sasaran pemasangan yang dipilih</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Memerlukan APK yang dibina untuk %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Pelbagai sumber tampalan dipilih</string>
@@ -573,6 +574,7 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="home_app_info_uninstall_title">Nyahpasang apl ini?</string>
     <string name="home_app_info_uninstall_removes_data">Apl dan datanya akan dialih keluar daripada peranti ini</string>
     <string name="batch_uninstall_confirm_body">Aplikasi yang dipilih akan dialih keluar secara kekal daripada peranti anda</string>
+    <string name="batch_delete_confirm_body">Aplikasi yang masih ada pada peranti ini akan dinyahpasang bersama datanya. APK yang telah ditampal dan APK asal yang disimpan juga akan dipadamkan</string>
     <string name="home_app_info_remove_app_warning">Ini akan dipadam secara kekal:</string>
     <string name="home_app_info_delete_item_database">Pendaftaran pangkalan data</string>
     <string name="home_app_info_delete_item_patched_apk">Fail APK yang ditampal</string>
@@ -805,6 +807,7 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Patcher kehabisan memori dengan heap %1$s MB. Aplikasi ini terlalu besar untuk patch yang dipilih. Cuba patch dengan lebih sedikit sumber patch, atau pilih lebih sedikit patch</string>
     <string name="install_app_success">Pemasangan berjaya</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Gagal untuk dipasang: %s</string>
     <string name="install_ignore_signature">Pasang juga</string>
     <string name="install_ignore_signature_description">Mengekalkan data aplikasi, tetapi hanya berfungsi jika modul root melumpuhkan pengesahan tandatangan Android</string>

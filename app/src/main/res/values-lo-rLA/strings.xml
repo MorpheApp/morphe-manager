@@ -392,6 +392,7 @@
     <string name="expert_mode_new_patches">ໃໝ່</string>
     <string name="expert_mode_options_customized">ປັບແຕ່ງແລ້ວ</string>
     <string name="expert_mode_patch_required_by_installer">ຈຳເປັນສຳລັບເປົ້າໝາຍການຕິດຕັ້ງທີ່ເລືອກ</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">ບໍ່ມີໃຫ້ໃຊ້ສຳລັບເປົ້າໝາຍການຕິດຕັ້ງທີ່ເລືອກ</string>
     <string name="expert_mode_patch_unavailable_for_architecture">ຕ້ອງມີ APK ທີ່ສ້າງຂຶ້ນສຳລັບ %s</string>
     <string name="expert_mode_multiple_sources_warning_title">ເລືອກຫຼາຍແຫຼ່ງຊຸດແພດ</string>
@@ -572,6 +573,7 @@
     <string name="home_app_info_uninstall_title">ຖອນການຕິດຕັ້ງແອັບນີ້ບໍ່?</string>
     <string name="home_app_info_uninstall_removes_data">ແອັບ ແລະ ຂໍ້ມູນຂອງມັນຈະຖືກລຶບອອກຈາກອຸປະກອນນີ້</string>
     <string name="batch_uninstall_confirm_body">ແອັບທີ່ຖືກເລືອກຈະຖືກລຶບອອກຈາກອຸປະກອນຂອງທ່ານຢ່າງຖາວອນ</string>
+    <string name="batch_delete_confirm_body">ແອັບທີ່ຍັງຢູ່ໃນອຸປະກອນນີ້ຈະຖືກຖອນການຕິດຕັ້ງພ້ອມກັບຂໍ້ມູນຂອງພວກມັນ. ໄຟລ໌ APK ຕົ້ນສະບັບ ແລະ ໄຟລ໌ທີ່ຖືກ patch ທີ່ບັນທຶກໄວ້ກໍ່ຈະຖືກລຶບອອກເຊັ່ນກັນ</string>
     <string name="home_app_info_remove_app_warning">ອັນນີ້ຈະລຶບຖາວອນ:</string>
     <string name="home_app_info_delete_item_database">ລາຍການໃນຖານຂໍ້ມູນ</string>
     <string name="home_app_info_delete_item_patched_apk">ໄຟລ໌ APK ທີ່ແພດແລ້ວ</string>
@@ -804,6 +806,7 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Patcher ໝົດໜ່ວຍຄວາມຈຳດ້ວຍ heap %1$s MB. ແອັບນີ້ມີຂະໜາດໃຫຍ່ເກີນໄປສຳລັບ patch ທີ່ເລືອກ. ລອງ patch ດ້ວຍແຫຼ່ງ patch ທີ່ໜ້ອຍລົງ, ຫຼື ເລືອກ patch ໃຫ້ໜ້ອຍລົງ</string>
     <string name="install_app_success">ຕິດຕັ້ງສຳເລັດ</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">ຕິດຕັ້ງແອັບລົ້ມເຫຼວ: %s</string>
     <string name="install_ignore_signature">ຕິດຕັ້ງຕໍ່ໄປ</string>
     <string name="install_ignore_signature_description">ຮັກສາຂໍ້ມູນແອັບໄວ້, ແຕ່ຈະເຮັດວຽກໄດ້ກໍ່ຕໍ່ເມື່ອ root module ປິດການກວດສອບລາຍເຊັນຂອງ Android</string>

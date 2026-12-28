@@ -392,6 +392,7 @@ Kies waar om die APK vandaan te kry"</string>
     <string name="expert_mode_new_patches">Nuwe</string>
     <string name="expert_mode_options_customized">Aangepas</string>
     <string name="expert_mode_patch_required_by_installer">Vereis vir die gekose installasie-teiken</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Nie beskikbaar vir die gekose installasie-teiken nie</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Benodig \'n APK wat gebou is vir %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Meerdere patch-bronne gekies</string>
@@ -572,6 +573,7 @@ Die gepatchte toepassing sal nie hier geïnstalleer word nie. Kies eerder 'n APK
     <string name="home_app_info_uninstall_title">Deïnstalleer hierdie toepassing?</string>
     <string name="home_app_info_uninstall_removes_data">Die toepassing en sy data word van hierdie toestel verwyder</string>
     <string name="batch_uninstall_confirm_body">Die geselekteerde toepassings sal permanent van jou toestel verwyder word</string>
+    <string name="batch_delete_confirm_body">Toepassings wat steeds op hierdie toestel is, word saam met hul data gedeïnstalleer. Gestoor gepatchte en oorspronklike APK\'s word ook geskrap</string>
     <string name="home_app_info_remove_app_warning">Dit sal permanent uitvee:</string>
     <string name="home_app_info_delete_item_database">Database inskrywing</string>
     <string name="home_app_info_delete_item_patched_apk">Gepleisterde APK-lêer</string>
@@ -804,6 +806,7 @@ Deïnstallering sal alle toepassingsdata permanent uitwis."</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Die patcher se geheue het opgeraak met \'n %1$s MB-hoop. Hierdie app is te groot vir die gekose patches. Probeer met minder patchbronne patch, of kies minder patches</string>
     <string name="install_app_success">Suksesvol geïnstalleer</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Kon nie app installeer nie: %s</string>
     <string name="install_ignore_signature">Installeer nietemin</string>
     <string name="install_ignore_signature_description">Bewaar die app-data, maar werk slegs as \'n wortelmodule die Android-handtekeningverifikasie deaktiveer</string>

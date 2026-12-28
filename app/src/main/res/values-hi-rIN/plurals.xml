@@ -94,6 +94,14 @@
         <item quantity="one">%s ऐप अनइंस्टॉल करें?</item>
         <item quantity="other">%s ऐप्स अनइंस्टॉल करें?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s ऐप डिलीट किया गया</item>
+        <item quantity="other">%s ऐप्स डिलीट किए गए</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s ऐप डिलीट करें?</item>
+        <item quantity="other">%s ऐप्स डिलीट करें?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s ऐप पैच करने के लिए तैयार है</item>
         <item quantity="other">%s ऐप्स पैच करने के लिए तैयार हैं</item>

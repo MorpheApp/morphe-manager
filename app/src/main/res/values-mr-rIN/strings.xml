@@ -392,6 +392,7 @@
     <string name="expert_mode_new_patches">नवीन</string>
     <string name="expert_mode_options_customized">सानुकूलित</string>
     <string name="expert_mode_patch_required_by_installer">निवडलेल्या इन्स्टॉल टार्गेटसाठी आवश्यक</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">निवडलेल्या इन्स्टॉल टार्गेटसाठी उपलब्ध नाही</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s साठी APK बिल्ड करणे आवश्यक आहे</string>
     <string name="expert_mode_multiple_sources_warning_title">एकापेक्षा जास्त पॅच स्रोत निवडले आहेत</string>
@@ -571,6 +572,7 @@
     <string name="home_app_info_uninstall_title">हे ॲप अनइन्स्टॉल करायचे आहे का?</string>
     <string name="home_app_info_uninstall_removes_data">ॲप आणि त्याचा डेटा या डिव्हाइसमधून काढून टाकला जातो</string>
     <string name="batch_uninstall_confirm_body">निवडलेले ॲप्स तुमच्या डिव्हाइसमधून कायमचे काढले जातील.</string>
+    <string name="batch_delete_confirm_body">या डिव्हाइसवरील अ‍ॅप्स त्यांच्या डेटासह अनइन्स्टॉल केले जातात. सेव्ह केलेले पॅच्ड आणि मूळ APK देखील हटवले जातात</string>
     <string name="home_app_info_remove_app_warning">हे कायमचे हटवेल:</string>
     <string name="home_app_info_delete_item_database">डेटाबेस एंट्री</string>
     <string name="home_app_info_delete_item_patched_apk">पॅच केलेला APK फाइल</string>
@@ -803,6 +805,7 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">%1$s MB हीपसह पॅचरची मेमरी संपली आहे. हे ॲप निवडलेल्या पॅचेससाठी खूप मोठे आहे. कमी पॅच स्रोतांसह पॅच करण्याचा प्रयत्न करा किंवा कमी पॅचेस निवडा</string>
     <string name="install_app_success">इंस्टॉल यशस्वी झाले</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">ॲप इंस्टॉल करण्यात अयशस्वी: %s</string>
     <string name="install_ignore_signature">तरीही स्थापित करा</string>
     <string name="install_ignore_signature_description">अॅप डेटा ठेवते, परंतु केवळ तेव्हाच कार्य करते जेव्हा रूट मॉड्यूल Android ची सही पडताळणी अक्षम करते.</string>

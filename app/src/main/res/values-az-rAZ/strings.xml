@@ -220,6 +220,7 @@
     <string name="sources_management_metadata_unavailable_hint">Son buraxılış yoxlanıla bilmədi. Quraşdırılmış paketlə yamalama hələ də işləyir və növbəti yeniləmə yoxlaması yenidən cəhd edəcək</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Yamaq paketin yükləmək olmadı. Mənbə URL-si səhv ola bilər və ya fayl mövcud deyil</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Yamaq paketin yükləmək olmadı. Mənbə URL-si səhv ola bilər və ya fayl mövcud deyil. Dəyişdirmək üçün toxun</string>
+    <string name="sources_management_awaits_download_hint">Yamaq paketi hələ yüklənməyib. Yükləmək üçün toxun</string>
     <string name="sources_management_outdated_manager_badge">Morphe-ni Yenilə</string>
     <string name="sources_management_outdated_manager_hint">Bu mənbə %1$s yamaqlayıcısı üçün qurulmuşdur, lakin Morphe %2$s versiyası %3$s yamaqlayıcısını ehtiva edir. İstifadə etmək üçün Morphe-ni yenilə</string>
     <string name="sources_management_held_back_badge">Çökdü</string>
@@ -392,6 +393,8 @@ APK-nı haradan götürəcəyinizi seçin"</string>
     <string name="expert_mode_new_patches">Yeni</string>
     <string name="expert_mode_options_customized">Fərdiləşdirilib</string>
     <string name="expert_mode_patch_required_by_installer">Seçilmiş quraşdırma hədəfi üçün tələb olunur</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Yenə də tətbiq edildi, %s tərəfindən tələb olunur</string>
     <string name="expert_mode_patch_unavailable_for_installer">Seçilmiş quraşdırma hədəfi üçün əlçatan deyil</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s üçün APK qurulmalıdır</string>
     <string name="expert_mode_multiple_sources_warning_title">Çoxlu yamaq mənbəyi seçilib</string>
@@ -572,6 +575,7 @@ Yamalanmış tətbiq burada quraşdırılmayacaq. Bunun əvəzinə bu cihaz üç
     <string name="home_app_info_uninstall_title">Bu tətbiqi silsin?</string>
     <string name="home_app_info_uninstall_removes_data">Tətbiq və onun məlumatları bu cihazdan silinib</string>
     <string name="batch_uninstall_confirm_body">Seçilmiş tətbiqlər cihazınızdan həmişəlik silinəcək</string>
+    <string name="batch_delete_confirm_body">Bu cihazda hələ də mövcud olan tətbiqlər məlumatları ilə birlikdə silinir. Yadda saxlanılan yamalanmış və orijinal APK-lar da silinir</string>
     <string name="home_app_info_remove_app_warning">Bu, həmişəlik silinəcək:</string>
     <string name="home_app_info_delete_item_database">Məlumat saxlanma girişi</string>
     <string name="home_app_info_delete_item_patched_apk">Yamaqlanan APK faylı</string>
@@ -804,6 +808,8 @@ Quraşdırma ləğvi bütün tətbiq məlumatını qalıcı siləcək"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Yamaqlayıcının %1$s MB-lıq yaddaş yığını tükəndi. Bu tətbiq seçilmiş yamaqlar üçün çox böyükdür. Daha az yamaq mənbəyi ilə yamaqlamağa çalış və ya daha az yamaq seç</string>
     <string name="install_app_success">Uğurla quraşdırıldı</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Tətbiq quraşdırılıb, lakin Morphe onu yamaqlanmış tətbiqlərinizə əlavə edə bilmədi</string>
     <string name="install_app_fail">Tətbiqi quraşdırmaq olmadı: %s</string>
     <string name="install_ignore_signature">Yenə də quraşdır</string>
     <string name="install_ignore_signature_description">Tətbiq məlumatlarını saxlayır, lakin yalnız root modulu Android-in imza təsdiqləməsini qapatdıqda işləyir</string>

@@ -94,6 +94,14 @@
         <item quantity="one">Απεγκατάσταση %s εφαρμογής;</item>
         <item quantity="other">Απεγκατάσταση %s εφαρμογών;</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Διαγράφηκε %s εφαρμογή</item>
+        <item quantity="other">Διαγράφηκαν %s εφαρμογές</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Διαγραφή %s εφαρμογής;</item>
+        <item quantity="other">Διαγραφή %s εφαρμογών;</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s εφαρμογή είναι έτοιμη προς ενημέρωση</item>
         <item quantity="other">%s εφαρμογές είναι έτοιμες προς ενημέρωση</item>

@@ -392,6 +392,7 @@ Tria d'on vols obtenir l'APK"</string>
     <string name="expert_mode_new_patches">Nou</string>
     <string name="expert_mode_options_customized">Personalitzat</string>
     <string name="expert_mode_patch_required_by_installer">Requisit per al destí d\'instal·lació seleccionat</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">No disponible per al destí d\'instal·lació seleccionat</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Necessita un APK construit per a %s</string>
     <string name="expert_mode_multiple_sources_warning_title">S\'han seleccionat diverses fonts de pegats</string>
@@ -572,6 +573,7 @@ L'aplicació amb el petxe no s'instal·larà aquí. Tria un APK construit per a 
     <string name="home_app_info_uninstall_title">Desinstal·lar aquesta aplicació?</string>
     <string name="home_app_info_uninstall_removes_data">L\'aplicació i les seves dades s\'eliminen d\'aquest dispositiu</string>
     <string name="batch_uninstall_confirm_body">Les aplicacions seleccionades s\'eliminaran permanentment del vostre dispositiu</string>
+    <string name="batch_delete_confirm_body">Les aplicacions que encara siguin en aquest dispositiu s\'desinstal·laran juntament amb les seves dades. També s\'eliminaran els APK originals i els patxats desats</string>
     <string name="home_app_info_remove_app_warning">Això eliminarà permanentment:</string>
     <string name="home_app_info_delete_item_database">Entrada de la base de dades</string>
     <string name="home_app_info_delete_item_patched_apk">Arxiu APK patxat</string>
@@ -804,6 +806,7 @@ Desinstal·lar-la esborrarà permanentment totes les dades de l'aplicació"</str
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">El patxador s\'ha quedat sense memòria amb un heap de %1$s MB. Aquesta aplicació és massa gran per als patxes seleccionats. Prova de patxar amb menys fonts de patxes o selecciona\'n menys</string>
     <string name="install_app_success">Instal·lat correctament</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Error en instal·lar l\'aplicació: %s</string>
     <string name="install_ignore_signature">Instal·lar de totes maneres</string>
     <string name="install_ignore_signature_description">Conserva les dades de l\'aplicació, però només funciona si un mòdul root desactiva la verificació de signatura d\'Android</string>

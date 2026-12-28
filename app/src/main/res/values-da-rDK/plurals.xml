@@ -94,6 +94,14 @@
         <item quantity="one">Afinstaller %s app?</item>
         <item quantity="other">Afinstaller %s apps?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Slettede %s app</item>
+        <item quantity="other">Slettede %s apps</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Slet %s app?</item>
+        <item quantity="other">Slet %s apps?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s app klar til patching</item>
         <item quantity="other">%s apps klar til patching</item>

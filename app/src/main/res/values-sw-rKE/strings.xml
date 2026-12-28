@@ -392,6 +392,7 @@ Chagua mahali pa kuchukulia APK yake"</string>
     <string name="expert_mode_new_patches">Mpya</string>
     <string name="expert_mode_options_customized">Iliyoboreshwa</string>
     <string name="expert_mode_patch_required_by_installer">Inahitajika kwa lengo la usakinishaji lililochaguliwa</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_installer">Haikupatikana kwa lengo la usakinishaji lililochaguliwa</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Inahitaji APK iliyojengwa kwa ajili ya %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Vyanzo vingi vya patch vimechaguliwa</string>
@@ -572,6 +573,7 @@ Programu iliyorekebishwa haitaidhinishwa hapa. Badala yake chagua APK iliyojengw
     <string name="home_app_info_uninstall_title">Ondoa programu hii?</string>
     <string name="home_app_info_uninstall_removes_data">Programu na data zake huondolewa kwenye kifaa hiki</string>
     <string name="batch_uninstall_confirm_body">Programu zilizochaguliwa zitaondolewa kabisa kwenye kifaa chako</string>
+    <string name="batch_delete_confirm_body">Programu ambazo bado zipo kwenye kifaa hiki zinaondolewa pamoja na data zake. APK zilizorekebishwa na za asili zilizohifadhiwa pia zinafutwa</string>
     <string name="home_app_info_remove_app_warning">Hii itafuta moja kwa moja:</string>
     <string name="home_app_info_delete_item_database">Ingizo la hifadhidata</string>
     <string name="home_app_info_delete_item_patched_apk">Faili ya APK iliyofanyiwa patch</string>
@@ -804,6 +806,7 @@ Kuondoa programu kutaondoa data zote za programu kabisa"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Patcher imeishiwa na kumbukumbu ikiwa na heap ya %1$s MB. Programu hii ni kubwa mno kwa patch zilizochaguliwa. Jaribu kufanya patch kwa vyanzo vichache vya patch, au chagua patch chache</string>
     <string name="install_app_success">Imesakinishwa kwa mafanikio</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_fail">Imeshindwa kusakinisha programu: %s</string>
     <string name="install_ignore_signature">Sakinisha hata hivyo</string>
     <string name="install_ignore_signature_description">Inahifadhi data ya programu, lakini inafanya kazi tu ikiwa moduli ya root itazima uhakiki wa saini ya Android</string>
