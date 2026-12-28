@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
-import dev.chrisbanes.haze.HazeState
 
 /**
  * The list a [ListDialog]'s header floats over, which the dialog's own lists hand over as they show,
@@ -68,7 +67,7 @@ internal fun TrackHeaderBackdrop(state: ScrollableState) {
 private val HeaderBandFadeDistance = Defaults.SpaceMedium
 
 /**
- * A header's band of [glass] in [shape], blurring [haze], laid down as the content runs on under the
+ * A header's band of [glass] in [shape], blurring [backdrop], laid down as the content runs on under the
  * header and gone at rest. Laid behind the header's content, filling it.
  *
  * The band follows the scroll rather than easing in on a timer, so it is down by the time the content
@@ -82,12 +81,12 @@ fun BoxScope.HeaderBand(
     glass: Color,
     shape: Shape,
     scrolledPast: () -> Float,
-    haze: HazeState? = LocalBackdropHaze.current
+    backdrop: GlassBackdrop? = LocalGlassBackdrop.current
 ) {
     Box(
         modifier = Modifier
             .matchParentSize()
             .graphicsLayer { alpha = (scrolledPast() / HeaderBandFadeDistance.toPx()).coerceIn(0f, 1f) }
-            .glassFill(glass, shape, haze)
+            .glassFill(glass, shape, backdrop)
     )
 }

@@ -720,12 +720,15 @@ private fun AlertChip(
         onClick = onClick,
         modifier = modifier,
         shape = CircleShape,
-        color = MaterialTheme.colorScheme.surfaceColorAtElevation(3.dp),
+        color = Color.Transparent,
         border = CardBorder.of(MaterialTheme.colorScheme.outlineVariant),
         shadowElevation = 2.dp
     ) {
         Row(
-            modifier = Modifier.padding(start = Defaults.SpaceSmall, end = Defaults.SpaceMedium, top = Defaults.SpaceSmall, bottom = Defaults.SpaceSmall),
+            // Filled in here, as the surface's own modifier spans its larger touch target
+            modifier = Modifier
+                .glassFill(MaterialTheme.colorScheme.surfaceColorAtElevation(3.dp), CircleShape, tintAlpha = DenseGlassTintAlpha)
+                .padding(start = Defaults.SpaceSmall, end = Defaults.SpaceMedium, top = Defaults.SpaceSmall, bottom = Defaults.SpaceSmall),
             horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -955,18 +958,20 @@ private fun StatusCard(
         animationSpec = tween(Defaults.ANIMATION_DURATION),
         label = "statusCardBorder"
     )
+    val shape = RoundedCornerShape(Defaults.CornerLarge)
 
     Surface(
         onClick = onClick ?: {},
         enabled = onClick != null,
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(Defaults.CornerLarge),
-        color = containerColor,
+        shape = shape,
+        color = Color.Transparent,
         border = CardBorder.of(borderColor),
         shadowElevation = 2.dp
     ) {
         Row(
             modifier = Modifier
+                .glassFill(containerColor, shape, tintAlpha = DenseGlassTintAlpha)
                 .animateContentSize()
                 .padding(Defaults.SpaceLarge),
             horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium),

@@ -12,8 +12,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
-import dev.chrisbanes.haze.hazeSource
-import dev.chrisbanes.haze.rememberHazeState
 
 /**
  * What every fullscreen dialog lays out under the [DialogShell]: its [header] floating over the top
@@ -44,7 +42,7 @@ internal fun DialogLayout(
     contentModifier: Modifier = Modifier,
     content: @Composable BoxScope.(headerHeight: Dp, bottomHeight: Dp) -> Unit
 ) {
-    val haze = rememberHazeState()
+    val backdrop = rememberGlassBackdrop()
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -58,7 +56,7 @@ internal fun DialogLayout(
             wrapContentHeight = wrapContentHeight,
             topBar = {
                 if (header != null) {
-                    CompositionLocalProvider(LocalBackdropHaze provides haze, content = header)
+                    CompositionLocalProvider(LocalGlassBackdrop provides backdrop, content = header)
                 } else {
                     // Nothing floats over the content, which still starts clear of the status bar
                     Spacer(Modifier.fillMaxWidth().windowInsetsTopHeight(WindowInsets.systemBars))
@@ -66,7 +64,7 @@ internal fun DialogLayout(
             },
             bottomBar = {
                 // Blurs the content as the header does, the footer's buttons included
-                CompositionLocalProvider(LocalBackdropHaze provides haze) {
+                CompositionLocalProvider(LocalGlassBackdrop provides backdrop) {
                     // A bar is handed in only while it is up, so it slides in and out here, the last
                     // one kept on screen until it has slid away
                     val shownBar = rememberLatest(bottomBar)
@@ -100,7 +98,7 @@ internal fun DialogLayout(
                 modifier = Modifier
                     .then(if (wrapContentHeight) Modifier.fillMaxWidth() else Modifier.fillMaxSize())
                     // What the bars blur, laid from the screen's edges
-                    .hazeSource(haze)
+                    .backdropSource(backdrop)
                     .then(contentModifier)
                     .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Horizontal)),
                 contentAlignment = Alignment.TopCenter

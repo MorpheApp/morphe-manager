@@ -32,6 +32,8 @@ import app.morphe.manager.ui.theme.readableOn
 
 /**
  * Frosted-glass button that pairs an optional [icon] with a [label].
+ *
+ * @param backdrop Content the button floats over and blurs, null for one standing on its own.
  */
 @Composable
 fun GlassButton(
@@ -55,7 +57,8 @@ fun GlassButton(
     role: Role = Role.Tab,
     hapticFeedback: Boolean = false,
     showLabel: Boolean = selected,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    backdrop: GlassBackdrop? = null
 ) {
     // Force the label on when there's no icon to render, otherwise the pill would collapse
     // to an empty click target
@@ -99,12 +102,13 @@ fun GlassButton(
             // Mirror the surface shape on the outer modifier so the ripple stays inside
             // the rounded bounds instead of drawing a square
             .clip(pressShape)
+            .then(if (backdrop != null) Modifier.glassFill(containerColor, pressShape, backdrop) else Modifier)
             .semantics {
                 this.role = role
                 if (isSelectable) this.selected = selected
                 accessibleLabel?.let { this.contentDescription = it }
             },
-        color = containerColor,
+        color = if (backdrop != null) Color.Transparent else containerColor,
         contentColor = contentColor,
         shape = pressShape,
         border = CardBorder.of(borderColor),
@@ -184,7 +188,8 @@ fun ActionGlassButton(
     stateDescription: String? = null,
     shape: Shape = Defaults.PillShape,
     height: Dp = Defaults.GlassButtonHeight,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    backdrop: GlassBackdrop? = null
 ) {
     val colors = tone.colors()
     val loadingLabel = stringResource(R.string.loading)
@@ -224,7 +229,8 @@ fun ActionGlassButton(
             role = Role.Button,
             hapticFeedback = true,
             showLabel = showLabel,
-            interactionSource = interactionSource
+            interactionSource = interactionSource,
+            backdrop = backdrop
         )
     }
 }

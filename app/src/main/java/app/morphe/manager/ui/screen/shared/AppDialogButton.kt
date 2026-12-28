@@ -132,13 +132,13 @@ private fun DialogButton(
     val fill = colors.containerColor.let { if (enabled) it else it.copy(alpha = it.alpha * 0.5f) }
     // Over content scrolling on beneath it, such as a list dialog's footer, the fill blurs what
     // passes under it, so nothing shows through and an outlined button is frosted rather than empty
-    val haze = LocalBackdropHaze.current
-    val container = if (haze != null) Color.Transparent else fill
+    val backdrop = LocalGlassBackdrop.current
+    val container = if (backdrop != null) Color.Transparent else fill
 
     // A floor rather than a fixed height, so a large font grows the button instead of clipping its label
     val buttonModifier = modifier
         .heightIn(min = Defaults.DialogButtonHeight)
-        .then(if (haze != null) Modifier.glassFill(fill, shape, haze) else Modifier)
+        .then(if (backdrop != null) Modifier.glassFill(fill, shape, backdrop) else Modifier)
     // An outlined button is drawn by its edge alone, so it keeps one whatever the outlines setting says
     val border = if (filled) CardBorder.of(colors.borderColor) else BorderStroke(1.dp, colors.borderColor)
     val contentPadding = PaddingValues(

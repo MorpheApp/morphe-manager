@@ -373,8 +373,8 @@ private fun EffectsSection(
                 onToggle = onOutlinesToggle
             )
 
-            // Blurring needs Android 12, before which what floats over the content is solid anyway
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            // Where the platform cannot blur, what floats over the content is solid anyway
+            if (canBlur) {
                 SettingsSwitchItem(
                     title = stringResource(R.string.settings_appearance_blur),
                     subtitle = stringResource(R.string.settings_appearance_blur_description),

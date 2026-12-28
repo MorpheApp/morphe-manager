@@ -70,12 +70,14 @@ import app.morphe.manager.ui.screen.settings.system.PatchSelectionsPage
 import app.morphe.manager.ui.screen.shared.AnimatedBackground
 import app.morphe.manager.ui.screen.shared.Animations
 import app.morphe.manager.ui.screen.shared.DialogHost
-import app.morphe.manager.ui.screen.shared.LocalBackdropHaze
+import app.morphe.manager.ui.screen.shared.LocalGlassBackdrop
 import app.morphe.manager.ui.screen.shared.MainPage
 import app.morphe.manager.ui.screen.shared.MessageHost
 import app.morphe.manager.ui.screen.shared.ModalLayer
 import app.morphe.manager.ui.screen.shared.RandomBackground
+import app.morphe.manager.ui.screen.shared.backdropSource
 import app.morphe.manager.ui.screen.shared.getAsState
+import app.morphe.manager.ui.screen.shared.rememberGlassBackdrop
 import app.morphe.manager.ui.screen.shared.rememberRandomBackground
 import app.morphe.manager.ui.screen.shared.sharedAxisZEnter
 import app.morphe.manager.ui.screen.shared.sharedAxisZExit
@@ -86,8 +88,6 @@ import app.morphe.manager.ui.viewmodel.InstallViewModel
 import app.morphe.manager.ui.viewmodel.MainViewModel
 import app.morphe.manager.ui.viewmodel.PatcherViewModel
 import app.morphe.manager.util.*
-import dev.chrisbanes.haze.hazeSource
-import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
@@ -611,14 +611,14 @@ private fun MorpheManager(vm: MainViewModel) {
             patchingCompleted = { patchingCompleted.value }
         )
 
-        // What the tour's card blurs, recorded only while the tour runs
-        val tourHaze = rememberHazeState()
+        // What the tour's card blurs
+        val tourBackdrop = rememberGlassBackdrop()
 
         // All content on top of background
         NavHost(
             navController = navController,
             startDestination = HomeScreen,
-            modifier = if (showOnboarding) Modifier.hazeSource(tourHaze) else Modifier,
+            modifier = Modifier.backdropSource(tourBackdrop),
             // Every screen opens deeper than the main one along Material's shared Z axis, rather than
             // sideways, which the main screen's own pages already move. Back runs it in reverse, and
             // under the predictive gesture the screen leaving shrinks away instead
@@ -740,7 +740,7 @@ private fun MorpheManager(vm: MainViewModel) {
         }
 
         if (showOnboarding) {
-            CompositionLocalProvider(LocalBackdropHaze provides tourHaze) {
+            CompositionLocalProvider(LocalGlassBackdrop provides tourBackdrop) {
                 OnboardingShowcase(steps = onboardingSteps, onComplete = finishOnboardingTour)
             }
         }

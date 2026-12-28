@@ -12,7 +12,6 @@ dev-tools-gradle-plugin = "2.3.12"
 documentfile = "1.1.0"
 firebase-bom = "35.3.0"
 google-services = "4.6.0"
-haze = "2.3.0"
 hidden-api-stub = "4.4.0"
 hiddenapibypass = "6.2"
 koin = "4.2.2"
@@ -56,10 +55,6 @@ compose-ui-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview
 compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
 compose-material3 = { group = "androidx.compose.material3", name = "material3" }
 navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigation" }
-
-# Haze (blur of what scrolls under floating dialog chrome)
-haze = { group = "dev.chrisbanes.haze", name = "haze", version.ref = "haze" }
-haze-blur = { group = "dev.chrisbanes.haze", name = "haze-blur", version.ref = "haze" }
 
 # Coil
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }

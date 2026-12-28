@@ -62,12 +62,14 @@ fun SettingsPage(
         modifier = modifier,
         onHeaderHeightChange = onHeaderHeightChange
     ) { insets ->
+        val scrollBackdrop = rememberGlassBackdrop()
         CompositionLocalProvider(LocalSettingsSearch provides settingsSearch) {
             // A row the tour turns to comes out from under the header and the navigation
             ProvideBringIntoViewInsets(top = insets.top, bottom = bottomBarHeight) {
                 SettingsColumn(
                     modifier = Modifier
                         .fillMaxSize()
+                        .backdropSource(scrollBackdrop)
                         .verticalScrollFade(scrollState)
                         .verticalScroll(scrollState)
                         .padding(
@@ -101,7 +103,7 @@ fun SettingsPage(
             scrollState = scrollState,
             modifier = Modifier.padding(insets.scrollbarPadding(bottom = bottomBarHeight))
         )
-        ScrollToTopButton(scrollState = scrollState, extraBottomPadding = bottomBarHeight)
+        ScrollToTopButton(scrollState = scrollState, backdrop = scrollBackdrop, extraBottomPadding = bottomBarHeight)
     }
 }
 

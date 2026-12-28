@@ -48,12 +48,14 @@ private val RestingHideDelay = 3.seconds
  * Floating "scroll to top" button for a LazyColumn, shown while the user scrolls back up from
  * further down. Place inside a Box that overlays the list.
  *
+ * @param backdrop The list, which the button blurs.
  * @param enabled False while the rows' trailing edge holds drag handles, which the button would
  *   cover, turning a grab of the last handle into a jump to the top.
  */
 @Composable
 fun BoxScope.ScrollToTopButton(
     listState: LazyListState,
+    backdrop: GlassBackdrop,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     firstVisibleItemThreshold: Int = 3,
@@ -67,6 +69,7 @@ fun BoxScope.ScrollToTopButton(
         scrollDeltas = remember(listState) { listState.scrollDeltas() },
         awayFromTop = enabled && awayFromTop,
         scrollToTop = { listState.animateScrollToTop() },
+        backdrop = backdrop,
         modifier = modifier.align(Alignment.BottomEnd),
         extraBottomPadding = extraBottomPadding
     )
@@ -75,10 +78,13 @@ fun BoxScope.ScrollToTopButton(
 /**
  * Floating "scroll to top" button for a Column with verticalScroll, shown while the user scrolls
  * back up from further down. Place inside a Box that overlays the content.
+ *
+ * @param backdrop The content, which the button blurs.
  */
 @Composable
 fun BoxScope.ScrollToTopButton(
     scrollState: ScrollState,
+    backdrop: GlassBackdrop,
     modifier: Modifier = Modifier,
     scrollThreshold: Dp = DefaultScrollThresholdDp,
     extraBottomPadding: Dp = 0.dp
@@ -92,6 +98,7 @@ fun BoxScope.ScrollToTopButton(
         scrollDeltas = remember(scrollState) { scrollState.scrollDeltas() },
         awayFromTop = awayFromTop,
         scrollToTop = { scrollState.animateScrollTo(0) },
+        backdrop = backdrop,
         modifier = modifier.align(Alignment.BottomEnd),
         extraBottomPadding = extraBottomPadding
     )
@@ -173,6 +180,7 @@ private fun ScrollToTopButtonImpl(
     scrollDeltas: Flow<Float>,
     awayFromTop: Boolean,
     scrollToTop: suspend () -> Unit,
+    backdrop: GlassBackdrop,
     modifier: Modifier = Modifier,
     extraBottomPadding: Dp = 0.dp
 ) {
@@ -230,6 +238,7 @@ private fun ScrollToTopButtonImpl(
             onClick = onClick,
             icon = MaterialSymbols.Rounded.Keyboard_arrow_up,
             contentDescription = label,
+            backdrop = backdrop,
             modifier = Modifier.size(Defaults.GlassButtonHeight)
         )
     }

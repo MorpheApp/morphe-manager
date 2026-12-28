@@ -745,12 +745,14 @@ internal fun MainAppsSection(
                                 extraTop = alertsHeight
                             )
                         }
+                        val listBackdrop = rememberGlassBackdrop()
                         // A focused row comes out from under the header, the alerts and the footer bar
                         ProvideBringIntoViewInsets(top = topPadding, bottom = footerClearance, extraTop = alertsHeight) {
                             LazyColumn(
                                 state = listState,
                                 modifier = Modifier
                                     .fillMaxSize()
+                                    .backdropSource(listBackdrop)
                                     .nestedScroll(pullToRefreshGuard),
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(itemSpacing),
@@ -886,6 +888,7 @@ internal fun MainAppsSection(
                         // Lifted clear of whichever bar covers the bottom of the list
                         ScrollToTopButton(
                             listState = listState,
+                            backdrop = listBackdrop,
                             enabled = !state.isReordering,
                             extraBottomPadding = footerBarOverlap
                         )

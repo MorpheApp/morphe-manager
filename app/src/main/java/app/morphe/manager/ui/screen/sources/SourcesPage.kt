@@ -213,6 +213,7 @@ private fun SourcesPageContent(
 
     // Drag-and-drop state
     val listState = rememberLazyListState()
+    val listBackdrop = rememberGlassBackdrop()
     // The rows the tour points at are on the first card, which has to be in the list for them to
     // bring themselves into view
     val tourTarget = onboardingState?.target
@@ -500,6 +501,7 @@ private fun SourcesPageContent(
                         state = listState,
                         modifier = Modifier
                             .fillMaxSize()
+                            .backdropSource(listBackdrop)
                             .verticalScrollFade(listState),
                         verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium),
                         contentPadding = remember(insets, listBottom, alertsHeight) {
@@ -676,6 +678,7 @@ private fun SourcesPageContent(
 
         ScrollToTopButton(
             listState = listState,
+            backdrop = listBackdrop,
             enabled = !state.isReordering,
             extraBottomPadding = listBottom
         )

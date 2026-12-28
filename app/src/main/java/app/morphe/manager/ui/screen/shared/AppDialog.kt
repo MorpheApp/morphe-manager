@@ -219,7 +219,7 @@ private fun DialogSurface(
             CompositionLocalProvider(
                 // Over the page rather than part of it, so it neither blurs what the page does nor
                 // joins the page's search and groups
-                LocalBackdropHaze provides null,
+                LocalGlassBackdrop provides null,
                 LocalSettingsSearch provides null,
                 LocalSegmentRegistry provides null,
                 LocalInDialog provides true,
@@ -473,10 +473,12 @@ private fun CompactDialogContent(
                 end = DialogInset,
                 bottom = bottomInset
             )
+            val scrollBackdrop = rememberGlassBackdrop()
             Box(modifier = Modifier.contentColumn()) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .backdropSource(scrollBackdrop)
                         .then(
                             if (scrollState != null) {
                                 // Ahead of the padding, so the fade spans the dialog's full
@@ -496,7 +498,7 @@ private fun CompactDialogContent(
 
                 if (scrollState != null) {
                     ListScrollbar(scrollState = scrollState, modifier = Modifier.padding(top = titleHeight, bottom = bottomInset))
-                    ScrollToTopButton(scrollState = scrollState, extraBottomPadding = bottomInset)
+                    ScrollToTopButton(scrollState = scrollState, backdrop = scrollBackdrop, extraBottomPadding = bottomInset)
                 }
             }
         }

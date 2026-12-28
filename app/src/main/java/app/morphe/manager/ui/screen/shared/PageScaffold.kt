@@ -29,8 +29,6 @@ import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
-import dev.chrisbanes.haze.hazeSource
-import dev.chrisbanes.haze.rememberHazeState
 
 /**
  * Title a full page opens on, after a back action where the page was opened from another and
@@ -154,13 +152,13 @@ fun PinnedHeaderPage(
     underHeader: FloatingBarsRegion? = null,
     content: @Composable BoxScope.(insets: PageInsets) -> Unit
 ) {
-    val haze = rememberHazeState()
+    val backdrop = rememberGlassBackdrop()
     val gutter = rememberWindowSize().contentPadding
     FloatingBarsLayout(
         modifier = modifier.fillMaxSize(),
         underTopBar = underHeader,
         bottomBar = {
-            CompositionLocalProvider(LocalBackdropHaze provides haze) {
+            CompositionLocalProvider(LocalGlassBackdrop provides backdrop) {
                 // Held to the bottom edge, so a panel coming in as a taller one leaves rises from
                 // there rather than from the top of the room the other still takes
                 Box(modifier = Modifier.contentColumn(), contentAlignment = Alignment.BottomCenter) { bottomBar() }
@@ -169,7 +167,7 @@ fun PinnedHeaderPage(
         topBar = {
             Box(modifier = Modifier.fillMaxWidth()) {
                 // Bare at rest, the band laid down once the page scrolls on under the header
-                HeaderBand(appAccentFill(null), HeaderBandShape, scrolledPast = { scrollState.hiddenAtStart() }, haze = haze)
+                HeaderBand(appAccentFill(null), HeaderBandShape, scrolledPast = { scrollState.hiddenAtStart() }, backdrop = backdrop)
                 Column(
                     modifier = Modifier
                         .align(Alignment.TopCenter)
@@ -182,7 +180,7 @@ fun PinnedHeaderPage(
         }
     ) { headerHeight, bottomBarHeight ->
         SideEffect { onHeaderHeightChange(headerHeight) }
-        BoxWithConstraints(modifier = Modifier.fillMaxSize().hazeSource(haze)) {
+        BoxWithConstraints(modifier = Modifier.fillMaxSize().backdropSource(backdrop)) {
             val horizontal = centeredGutter(maxWidth, gutter)
             val insets = remember(headerHeight, bottomBarHeight, horizontal) {
                 PageInsets(top = headerHeight, bottom = bottomBarHeight, horizontal = horizontal)
@@ -211,9 +209,11 @@ fun SubpageScaffold(
         scrollState = scrollState,
         modifier = modifier
     ) { insets ->
+        val scrollBackdrop = rememberGlassBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .backdropSource(scrollBackdrop)
                 .verticalScrollFade(scrollState)
                 .verticalScroll(scrollState)
                 .padding(
@@ -230,6 +230,6 @@ fun SubpageScaffold(
             scrollState = scrollState,
             modifier = Modifier.padding(insets.scrollbarPadding(bottom = navigationBar))
         )
-        ScrollToTopButton(scrollState = scrollState, extraBottomPadding = navigationBar)
+        ScrollToTopButton(scrollState = scrollState, backdrop = scrollBackdrop, extraBottomPadding = navigationBar)
     }
 }

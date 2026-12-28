@@ -422,6 +422,7 @@ fun DialogHostScope.ExpertModeDialog(
                 val bundle = headBundle ?: return@Box
                 val filteredPatches = filteredPatchesByUid[bundle.uid]
                 val singleBundleList = rememberLazyListState()
+                val listBackdrop = rememberGlassBackdrop()
 
                 // The list keeps its place while empty, so its rows fade out under the
                 // empty state rather than the two swapping in a single frame
@@ -434,10 +435,13 @@ fun DialogHostScope.ExpertModeDialog(
                     sectionState = patchSections,
                     lockStateOf = lockStateOf,
                     patchActions = patchActions,
-                    onConfigureOptions = { selectedPatchForOptions.value = bundle.uid to it }
+                    onConfigureOptions = { selectedPatchForOptions.value = bundle.uid to it },
+                    modifier = Modifier.backdropSource(listBackdrop)
                 )
 
-                if (filteredPatches != null) DialogScrollIndicators(listState = singleBundleList)
+                if (filteredPatches != null) {
+                    DialogScrollIndicators(listState = singleBundleList, backdrop = listBackdrop)
+                }
             } else if (displayedBundles.isEmpty()) {
                 // Nothing matched anywhere, so there is no tab to draw. The pager state
                 // outlives this, so clearing the filter hands the open source back

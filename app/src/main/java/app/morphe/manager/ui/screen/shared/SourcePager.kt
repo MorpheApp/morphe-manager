@@ -108,11 +108,14 @@ fun SourcePager(
 ) {
     // A remote stays on its source's page, the tabs being the way to the others
     val pageFocus = rememberPagerPageFocus()
+    val backdrop = rememberGlassBackdrop()
     Box(modifier = modifier) {
-        HorizontalPager(state = state.pager, modifier = Modifier.fillMaxSize()) { index ->
+        HorizontalPager(state = state.pager, modifier = Modifier.fillMaxSize().backdropSource(backdrop)) { index ->
             val uid = state.uids.getOrNull(index) ?: return@HorizontalPager
             page(index, state.listStateOf(uid), pageFocus.fillMaxSize())
         }
-        state.uids.getOrNull(state.openIndex)?.let { DialogScrollIndicators(listState = state.listStateOf(it)) }
+        state.uids.getOrNull(state.openIndex)?.let {
+            DialogScrollIndicators(listState = state.listStateOf(it), backdrop = backdrop)
+        }
     }
 }

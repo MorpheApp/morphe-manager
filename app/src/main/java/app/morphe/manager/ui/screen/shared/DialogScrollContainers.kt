@@ -41,6 +41,7 @@ fun DialogLazyList(
 ) {
     val barInsets = LocalDialogBarInsets.current
     val rowResizing = remember { ListRowResizing() }
+    val backdrop = rememberGlassBackdrop()
 
     Box(modifier = modifier) {
         CompositionLocalProvider(LocalListRowResizing provides rowResizing) {
@@ -48,6 +49,7 @@ fun DialogLazyList(
                 state = state,
                 modifier = Modifier
                     .fillMaxWidth()
+                    .backdropSource(backdrop)
                     .verticalScrollFade(state),
                 contentPadding = contentPadding + barInsets,
                 verticalArrangement = verticalArrangement,
@@ -56,7 +58,7 @@ fun DialogLazyList(
             )
         }
 
-        if (showIndicators) DialogScrollIndicators(listState = state)
+        if (showIndicators) DialogScrollIndicators(listState = state, backdrop = backdrop)
     }
 }
 
@@ -73,11 +75,13 @@ fun DialogScrollColumn(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val barInsets = LocalDialogBarInsets.current
+    val backdrop = rememberGlassBackdrop()
 
     Box(modifier = modifier) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .backdropSource(backdrop)
                 .verticalScrollFade(state)
                 .verticalScroll(state)
                 .padding(contentPadding + barInsets),
@@ -85,21 +89,24 @@ fun DialogScrollColumn(
             content = content
         )
 
-        DialogScrollIndicators(scrollState = state)
+        DialogScrollIndicators(scrollState = state, backdrop = backdrop)
     }
 }
 
 /**
  * A dialog list's [ListScrollbar] and [ScrollToTopButton], set out at the dialog's true edge rather
  * than its content inset and clear of the bars floating over a [ListDialog].
+ *
+ * @param backdrop The list, which the button blurs.
  */
 @Composable
-fun BoxScope.DialogScrollIndicators(listState: LazyListState) {
+fun BoxScope.DialogScrollIndicators(listState: LazyListState, backdrop: GlassBackdrop) {
     TrackHeaderBackdrop(listState)
     val edgeOffset = Modifier.offset(x = LocalDialogHorizontalInset.current)
     ListScrollbar(listState = listState, modifier = edgeOffset.padding(LocalDialogScrollbarInsets.current))
     ScrollToTopButton(
         listState = listState,
+        backdrop = backdrop,
         modifier = edgeOffset,
         extraBottomPadding = LocalDialogBarInsets.current.calculateBottomPadding()
     )
@@ -107,12 +114,13 @@ fun BoxScope.DialogScrollIndicators(listState: LazyListState) {
 
 /** [DialogScrollIndicators] for content laid out in full, see [DialogScrollColumn]. */
 @Composable
-fun BoxScope.DialogScrollIndicators(scrollState: ScrollState) {
+fun BoxScope.DialogScrollIndicators(scrollState: ScrollState, backdrop: GlassBackdrop) {
     TrackHeaderBackdrop(scrollState)
     val edgeOffset = Modifier.offset(x = LocalDialogHorizontalInset.current)
     ListScrollbar(scrollState = scrollState, modifier = edgeOffset.padding(LocalDialogScrollbarInsets.current))
     ScrollToTopButton(
         scrollState = scrollState,
+        backdrop = backdrop,
         modifier = edgeOffset,
         extraBottomPadding = LocalDialogBarInsets.current.calculateBottomPadding()
     )

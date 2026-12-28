@@ -27,8 +27,6 @@ import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
-import dev.chrisbanes.haze.hazeSource
-import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.sign
@@ -99,19 +97,21 @@ fun MainPagerScaffold(
             } ?: Modifier
         )
     }
+    // What the pill and the overlay blur as a page scrolls on under them
+    val backdrop = rememberGlassBackdrop()
     val pager: @Composable (Modifier, FocusRequester?, Dp) -> Unit = { pagerModifier, startFocus, bottomBarHeight ->
         // A remote steps off a page onto the navigation beside it, if any, never into the next page
         val pageFocus = rememberPagerPageFocus(startFocus)
         Box(modifier = pagerModifier) {
             HorizontalPager(
                 state = pagerState,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().backdropSource(backdrop),
                 userScrollEnabled = swipeEnabled && !navigationCovered(),
                 key = { index -> MainPage.entries[index] }
             ) { index ->
                 Box(modifier = Modifier.fillMaxSize().then(pageFocus)) { page(MainPage.entries[index], bottomBarHeight) }
             }
-            overlay()
+            CompositionLocalProvider(LocalGlassBackdrop provides backdrop) { overlay() }
         }
     }
 
@@ -130,7 +130,6 @@ fun MainPagerScaffold(
                 pager(Modifier.weight(1f).fillMaxHeight(), sidebarFocus, 0.dp)
             }
         } else {
-            val barHaze = rememberHazeState()
             FloatingBarsLayout(
                 modifier = Modifier.fillMaxSize(),
                 bottomBar = {
@@ -141,7 +140,7 @@ fun MainPagerScaffold(
                         exit = Animations.fadeOut
                     ) {
                         val currentPage = current()
-                        CompositionLocalProvider(LocalBackdropHaze provides barHaze) {
+                        CompositionLocalProvider(LocalGlassBackdrop provides backdrop) {
                             FloatingPillBar(
                                 items = items.map { item ->
                                     FloatingPillItem(
@@ -158,8 +157,7 @@ fun MainPagerScaffold(
                     }
                 }
             ) { _, bottomBarHeight ->
-                // What the pill blurs as a page scrolls on under it
-                pager(Modifier.fillMaxSize().hazeSource(barHaze), null, bottomBarHeight)
+                pager(Modifier.fillMaxSize(), null, bottomBarHeight)
             }
         }
     }

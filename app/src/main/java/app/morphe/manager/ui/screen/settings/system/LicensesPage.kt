@@ -129,10 +129,12 @@ fun LicensesPage(onBack: () -> Unit) {
         scrollState = lazyListState
     ) { insets ->
         val loaded = licenses ?: return@PinnedHeaderPage
+        val listBackdrop = rememberGlassBackdrop()
         LazyColumn(
             state = lazyListState,
             modifier = Modifier
                 .fillMaxSize()
+                .backdropSource(listBackdrop)
                 .verticalScrollFade(lazyListState),
             verticalArrangement = Arrangement.spacedBy(SegmentGap),
             contentPadding = PaddingValues(
@@ -165,7 +167,7 @@ fun LicensesPage(onBack: () -> Unit) {
             listState = lazyListState,
             modifier = Modifier.padding(insets.scrollbarPadding(bottom = navigationBar))
         )
-        ScrollToTopButton(listState = lazyListState, extraBottomPadding = navigationBar)
+        ScrollToTopButton(listState = lazyListState, backdrop = listBackdrop, extraBottomPadding = navigationBar)
     }
 
     DialogHost(target = openLibrary.value) { library ->

@@ -368,6 +368,7 @@ private fun PatchSelectionsContent(
         }
     ) { insets ->
         val apps = data.apps
+        val listBackdrop = rememberGlassBackdrop()
         if (selections.isEmpty() && !data.hasSets) {
             EmptyState(
                 message = stringResource(R.string.settings_system_no_patches_or_options),
@@ -396,7 +397,8 @@ private fun PatchSelectionsContent(
                 onOpenCopyFromBundle = onOpenCopyFromBundle,
                 onDeleteSet = onDeleteSet,
                 onRenameSet = onRenameSet,
-                onImport = openImportAllSelectionsPicker
+                onImport = openImportAllSelectionsPicker,
+                modifier = Modifier.backdropSource(listBackdrop)
             )
         }
 
@@ -404,7 +406,7 @@ private fun PatchSelectionsContent(
             listState = listState,
             modifier = Modifier.padding(insets.scrollbarPadding())
         )
-        ScrollToTopButton(listState = listState, extraBottomPadding = insets.bottom)
+        ScrollToTopButton(listState = listState, backdrop = listBackdrop, extraBottomPadding = insets.bottom)
     }
 }
 
@@ -426,7 +428,8 @@ private fun SelectionList(
     onOpenCopyFromBundle: (CopyTarget) -> Unit,
     onDeleteSet: (SelectionSetSummary) -> Unit,
     onRenameSet: (SelectionSetSummary) -> Unit,
-    onImport: () -> Unit
+    onImport: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val expandedPackages = remember { mutableStateOf<Set<String>>(emptySet()) }
     // Named and in order already, so the search only narrows them down
@@ -448,7 +451,7 @@ private fun SelectionList(
 
     LazyColumn(
         state = listState,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .verticalScrollFade(listState),
         verticalArrangement = Arrangement.spacedBy(SegmentGap),
