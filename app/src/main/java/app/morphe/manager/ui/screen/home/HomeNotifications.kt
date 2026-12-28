@@ -245,7 +245,9 @@ fun NotificationsOverlay(
         scope.launch { fold.animateTo(value, Animations.defaultTween()) }
     }
 
-    val active = with(alerts) { all.filter { it.visible && !it.isSnoozed() && (showAlerts || it.passing) } }
+    val standing = with(alerts) { all.filter { it.visible && !it.isSnoozed() } }
+    val active = standing.filter { showAlerts || it.passing }
+    val standingKeys = standing.mapTo(HashSet()) { it.key }
     val activeKeys = active.mapTo(HashSet()) { it.key }
     val stacked = active.size - 1
 
@@ -259,7 +261,7 @@ fun NotificationsOverlay(
     )
 
     val stackCards = remember { StackCards() }
-    val cards = stackCards.update(alerts.all, activeKeys)
+    val cards = stackCards.update(alerts.all, activeKeys, standingKeys)
     val density = LocalDensity.current
     // The lists' own gutter, so the cards line up with the rows they hang over
     val gutter = rememberWindowSize().contentPadding
@@ -438,29 +440,33 @@ private class StackCard(alert: HomeAlert, presence: Float) {
     /** Width it was last laid out at, which a swipe is measured against. */
     var width by mutableIntStateOf(0)
 
-    /** Whether it has eased all the way out, after which the stack lets it go. */
+    /** Whether it has eased all the way out, after which the stack lets it go unless its alert stands. */
     var gone by mutableStateOf(false)
 
     /** Share of its width it is swiped aside by. */
     val swiped: Float get() = if (width > 0) (abs(offset) / width).coerceAtMost(1f) else 0f
 }
 
-/** The cards of the stack by alert, each kept on until it has eased out after its alert is gone. */
+/**
+ * The cards of the stack by alert, each kept on until it has eased out after its alert is gone. One
+ * only hidden by the page on screen stays composed, as building it again would stall the page turn.
+ */
 private class StackCards {
     private val pool = HashMap<String, StackCard>()
     private var started = false
 
     /**
-     * The cards to draw for [alerts], in their order, with [raised] the keys of the ones raised.
-     * Those up when the strip first comes up are already in place rather than easing in.
+     * The cards to draw for [alerts], in their order, with [raised] the keys of the ones raised and
+     * [standing] those of the ones a page may only be hiding. Those up when the strip first comes up
+     * are already in place rather than easing in.
      */
-    fun update(alerts: List<HomeAlert>, raised: Set<String>): List<StackCard> {
+    fun update(alerts: List<HomeAlert>, raised: Set<String>, standing: Set<String>): List<StackCard> {
         val cards = alerts.mapNotNull { alert ->
-            val card = pool[alert.key]?.takeUnless { it.gone }
+            val card = pool[alert.key]?.takeUnless { it.gone && alert.key !in standing }
             when {
                 alert.key in raised -> (card ?: StackCard(alert, if (started) 0f else 1f))
                     .also { it.alert = alert; pool[alert.key] = it }
-                card != null -> card
+                card != null -> card.also { if (alert.key in standing) it.alert = alert }
                 else -> null.also { pool.remove(alert.key) }
             }
         }
@@ -889,12 +895,13 @@ private fun BundleUpdateCard(
 @Composable
 private fun StackCardSlot(card: StackCard, raised: Boolean, gutter: Dp, onSwiped: () -> Unit) {
     LaunchedEffect(raised) {
+        card.gone = false
         // One brought back while still on its way out returns from wherever it got to
         if (raised) launch { card.swipe.animateTo(SwipeAnchor.Rest, Animations.defaultTween()) }
         // Eased out of its start as well as into its end, since the room the card takes moves the
         // list under the strip along with it, and a start at full speed jolts the whole list
         card.presence.animateTo(if (raised) 1f else 0f, Animations.defaultTween(easing = FastOutSlowInEasing))
-        if (!raised) card.gone = true
+        card.gone = !raised
     }
 
     // Reported once the card has settled off a side, not when the finger lets go of it
