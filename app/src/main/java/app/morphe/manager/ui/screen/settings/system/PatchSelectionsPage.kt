@@ -268,7 +268,6 @@ fun PatchSelectionsPage(
  * the import and export of the selections or, while apps are being selected, what can be done
  * with them.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PatchSelectionsContent(
     data: PatchSelectionData,
