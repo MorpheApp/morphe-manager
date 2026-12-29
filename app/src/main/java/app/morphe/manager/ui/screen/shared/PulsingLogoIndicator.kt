@@ -31,6 +31,9 @@ import kotlin.time.Duration.Companion.milliseconds
 /** How long a [PulsingLogoIndicator] asked to wait holds back, longer than a load read from disk. */
 private val APPEAR_DELAY = 300.milliseconds
 
+/** Size of a [PulsingLogoIndicator] in a panel or a section, where a page's own would push the rest away. */
+val CompactLogoSize = 96.dp
+
 /**
  * Branded loading animation that pulses the Morphe logo icon.
  * Use instead of [androidx.compose.material3.CircularProgressIndicator] for in-app loading states.

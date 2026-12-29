@@ -866,7 +866,6 @@ private fun DialogHostScope.ConfirmResetPackageBundleDialog(
  * The patches and options saved for one app, over the selections page: what a source's selection
  * holds, or a set's, source by source.
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun DialogHostScope.PatchDetailsDialog(
     target: PatchDetailsTarget,
@@ -925,7 +924,7 @@ private fun DialogHostScope.PatchDetailsDialog(
                     .padding(Defaults.SpaceExtraExtraLarge),
                 contentAlignment = Alignment.Center
             ) {
-                LoadingIndicator()
+                PulsingLogoIndicator(delayed = true)
             }
         } else if (sections.isEmpty()) {
             Notice(

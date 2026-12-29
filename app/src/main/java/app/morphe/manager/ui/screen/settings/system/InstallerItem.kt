@@ -304,7 +304,6 @@ private fun ModuleUnmountNotice() {
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun DialogHostScope.ShizukuStatusDialog(
     /** Null until first read. */
@@ -425,10 +424,12 @@ private fun DialogHostScope.ShizukuStatusDialog(
                     }
                 }
             } else {
-                LoadingIndicator(
+                PulsingLogoIndicator(
                     modifier = Modifier
                         .align(Alignment.CenterHorizontally)
-                        .padding(Defaults.SpaceLarge)
+                        .padding(Defaults.SpaceLarge),
+                    size = CompactLogoSize,
+                    delayed = true
                 )
             }
         }
@@ -585,8 +586,8 @@ private fun InstallerOptionItem(
             leadingContent = null,
             title = option.label,
             description = description,
-            titleColor = if (enabled) colors.onSurface else colors.onSurface.copy(alpha = 0.38f),
-            descriptionColor = if (enabled) colors.onSurfaceVariant else colors.onSurfaceVariant.copy(alpha = 0.38f),
+            titleColor = if (enabled) colors.onSurface else colors.onSurface.copy(alpha = Defaults.DISABLED_ALPHA),
+            descriptionColor = if (enabled) colors.onSurfaceVariant else colors.onSurfaceVariant.copy(alpha = Defaults.DISABLED_ALPHA),
             trailingContent = null
         )
     }

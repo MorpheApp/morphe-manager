@@ -937,11 +937,7 @@ private fun ResultActionButton(
         contentPadding = PaddingValues(horizontal = Defaults.SpaceExtraLarge, vertical = Defaults.SpaceMedium)
     ) {
         if (busy) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(24.dp),
-                color = LocalContentColor.current,
-                strokeWidth = 2.dp
-            )
+            InlineSpinner(color = LocalContentColor.current)
         } else {
             ThemedIcon(icon = icon, tint = LocalContentColor.current)
         }

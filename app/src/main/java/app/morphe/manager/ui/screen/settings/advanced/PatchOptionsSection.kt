@@ -6,12 +6,9 @@
 package app.morphe.manager.ui.screen.settings.advanced
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -37,7 +34,6 @@ import com.composables.icons.materialsymbols.rounded.*
  * Advanced patch options section.
  * Options are dynamically loaded from the patch bundle repository.
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun PatchOptionsSection(
     patchOptionsPrefs: PatchOptionsPreferencesManager,
@@ -107,21 +103,12 @@ fun PatchOptionsSection(
                 patchOptionsViewModel
             )
 
-            isBundleUpdating -> {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = Defaults.SpaceLarge),
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    LoadingIndicator(modifier = Modifier.size(Defaults.SpaceExtraExtraLarge))
-                    Spacer(modifier = Modifier.width(Defaults.SpaceMedium))
-                    Text(
-                        text = stringResource(R.string.settings_advanced_patch_options_loading),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
+            isBundleUpdating -> PulsingLogoWithCaption(
+                caption = stringResource(R.string.settings_advanced_patch_options_loading),
+                modifier = Modifier.padding(vertical = Defaults.SpaceLarge),
+                size = CompactLogoSize,
+                spacing = Defaults.SpaceSmall
+            )
 
             noPatchesAvailable -> EmptyState(
                 message = stringResource(R.string.settings_advanced_patch_options_waiting_for_source),

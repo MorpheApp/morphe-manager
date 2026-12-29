@@ -305,7 +305,6 @@ private fun SaveSetField(sets: List<SelectionSetSummary>, onSave: (String) -> Un
 }
 
 /** The selections [targetName] can copy from, those it has a patch in common with. */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun CopySection(
     targetName: String,
@@ -326,7 +325,7 @@ private fun CopySection(
                     .padding(Defaults.SpaceMedium),
                 contentAlignment = Alignment.Center
             ) {
-                LoadingIndicator(modifier = Modifier.size(Defaults.SpaceExtraExtraLarge))
+                PulsingLogoIndicator(size = CompactLogoSize, delayed = true)
             }
 
             candidates.isEmpty() -> Text(

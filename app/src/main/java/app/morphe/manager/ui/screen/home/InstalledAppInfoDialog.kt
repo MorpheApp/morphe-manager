@@ -1541,11 +1541,7 @@ private data class ActionItem(
 @Composable
 private fun LoadingOrIcon(isLoading: Boolean, action: ActionItem, tint: Color) {
     if (isLoading) {
-        CircularProgressIndicator(
-            modifier = Modifier.size(ActionIconSize),
-            strokeWidth = 2.dp,
-            color = tint
-        )
+        InlineSpinner(size = ActionIconSize, color = tint)
     } else {
         Icon(action.icon, null, modifier = Modifier.size(ActionIconSize))
     }
@@ -1588,7 +1584,7 @@ private fun ActionButton(
     // A button still loading is busy rather than unavailable, so only a disabled one is muted
     val colors = MaterialTheme.colorScheme
     val container = if (action.enabled) containerColor else colors.surfaceVariant.copy(alpha = 0.4f)
-    val content = if (action.enabled) contentColor else colors.onSurface.copy(alpha = 0.35f)
+    val content = if (action.enabled) contentColor else colors.onSurface.copy(alpha = Defaults.DISABLED_ALPHA)
     val border = if (action.enabled) borderColor else colors.outlineVariant.copy(alpha = 0.2f)
 
     Surface(

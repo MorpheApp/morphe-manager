@@ -10,7 +10,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -275,7 +274,7 @@ private fun VersionCard(
             // Nothing stands here before a check or after one that failed: neither says the
             // manager is up to date
             if (updateCheck is AppUpdateCheck.UpToDate) {
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                SettingsDivider(fullWidth = true)
                 Text(
                     text = stringResource(R.string.about_up_to_date),
                     style = MaterialTheme.typography.bodyMedium,
@@ -284,7 +283,7 @@ private fun VersionCard(
             }
             if (updateCheck is AppUpdateCheck.Available) {
                 val updateVersion = updateCheck.asset.version
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                SettingsDivider(fullWidth = true)
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)

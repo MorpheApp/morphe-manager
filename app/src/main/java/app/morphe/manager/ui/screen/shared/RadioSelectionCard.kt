@@ -170,8 +170,8 @@ fun RadioSelectionCard(
             leadingContent = null,
             title = title,
             description = description,
-            titleColor = if (enabled) colors.onSurface else colors.onSurface.copy(alpha = 0.38f),
-            descriptionColor = if (enabled) colors.onSurfaceVariant else colors.onSurfaceVariant.copy(alpha = 0.38f),
+            titleColor = if (enabled) colors.onSurface else colors.onSurface.copy(alpha = Defaults.DISABLED_ALPHA),
+            descriptionColor = if (enabled) colors.onSurfaceVariant else colors.onSurfaceVariant.copy(alpha = Defaults.DISABLED_ALPHA),
             trailingContent = null
         )
     }

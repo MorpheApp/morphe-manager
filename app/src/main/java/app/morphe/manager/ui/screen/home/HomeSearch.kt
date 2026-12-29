@@ -13,7 +13,6 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -27,6 +26,7 @@ import app.morphe.manager.ui.screen.shared.CardAction
 import app.morphe.manager.ui.screen.shared.Defaults
 import app.morphe.manager.ui.screen.shared.EmptyState
 import app.morphe.manager.ui.screen.shared.GlassCategoryRow
+import app.morphe.manager.ui.screen.shared.SectionTitle
 import app.morphe.manager.ui.screen.shared.autoMirrored
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
@@ -68,14 +68,9 @@ private fun ShowHiddenAppsButton(
 /** Heads a run of search results that are not on the home screen as it is. */
 @Composable
 private fun SearchSectionHeader(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(top = Defaults.SpaceSmall, bottom = Defaults.SpaceExtraSmall)
-    )
+    Box(modifier = modifier) {
+        SectionTitle(text = text, icon = null, parent = null, onClick = null)
+    }
 }
 
 /**

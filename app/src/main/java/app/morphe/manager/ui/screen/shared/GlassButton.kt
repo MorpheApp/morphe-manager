@@ -26,7 +26,6 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import app.morphe.manager.ui.theme.readableOn
 
@@ -131,11 +130,7 @@ fun GlassButton(
                     label = "glass_button_icon"
                 ) { shownIcon ->
                     if (shownIcon == null) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(iconSize),
-                            color = contentColor,
-                            strokeWidth = 2.dp
-                        )
+                        InlineSpinner(size = iconSize, color = contentColor)
                     } else {
                         Icon(
                             imageVector = shownIcon,

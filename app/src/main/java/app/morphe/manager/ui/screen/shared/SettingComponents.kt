@@ -138,7 +138,7 @@ fun SettingsDivider(
  * Toggle row used as a supplementary switch under a list of options.
  *
  * @param rowModifier  Applied to the inner [Row], use for positioning callbacks.
- * @param isLoading    When true, replaces the switch with a [CircularProgressIndicator].
+ * @param isLoading    When true, replaces the switch with an [InlineSpinner].
  * @param accentColor  Color of the card the row sits on, see [ToggleSwitch].
  */
 @Composable
@@ -208,10 +208,8 @@ fun ToggleRow(
                     contentAlignment = Alignment.Center
                 ) {
                     if (loading) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(24.dp),
-                            color = usableAppAccent(accentColor) ?: ProgressIndicatorDefaults.circularColor,
-                            strokeWidth = 2.dp
+                        InlineSpinner(
+                            color = usableAppAccent(accentColor) ?: ProgressIndicatorDefaults.circularColor
                         )
                     } else {
                         ToggleSwitch(checked = checked, onCheckedChange = null, accentColor = accentColor)

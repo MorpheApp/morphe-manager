@@ -10,7 +10,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -343,12 +342,7 @@ internal fun DialogHostScope.FilePickerPromptDialog(
                 enabled = !isLoadingInstalledApps,
                 // The list is read before the picker opens, which takes a moment on a full device
                 statusContent = if (isLoadingInstalledApps) {
-                    {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(24.dp),
-                            strokeWidth = 2.dp
-                        )
-                    }
+                    { InlineSpinner() }
                 } else null
             )
             SettingsItem(

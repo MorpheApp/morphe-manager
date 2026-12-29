@@ -98,7 +98,7 @@ private fun JvmRuntimeUnavailable() {
                     leadingContent = {
                         ThemedIcon(
                             icon = MaterialSymbols.Rounded.Call_split,
-                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = Defaults.DISABLED_ALPHA)
                         )
                     },
                     title = title,
