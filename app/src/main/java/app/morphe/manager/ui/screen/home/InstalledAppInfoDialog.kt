@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -231,19 +232,22 @@ fun DialogHostScope.InstalledAppInfoDialog(
         }
     }
 
+    @Composable
+    fun DialogAppIcon(modifier: Modifier) {
+        AppIcon(
+            packageInfo = viewModel.appInfo,
+            packageName = packageName,
+            storePackageName = catalogPackageName,
+            contentDescription = null,
+            placeholderGradientColors = listOf(infoAccentColor),
+            modifier = modifier
+        )
+    }
+
     // Head of the delete and uninstall confirmations
     @Composable
     fun AppConfirmSubject() {
-        ConfirmSubject(name = appLabel) { modifier ->
-            AppIcon(
-                packageInfo = viewModel.appInfo,
-                packageName = packageName,
-                storePackageName = catalogPackageName,
-                contentDescription = null,
-                placeholderGradientColors = listOf(infoAccentColor),
-                modifier = modifier
-            )
-        }
+        ConfirmSubject(name = appLabel) { modifier -> DialogAppIcon(modifier) }
     }
 
     // Everything this dialog opens wears the app's color, as the dialog itself does
@@ -293,7 +297,10 @@ fun DialogHostScope.InstalledAppInfoDialog(
         DialogHost(target = signatureConflict.value) { conflict ->
             SignatureConflictDialog(
                 title = stringResource(R.string.patcher_conflict_title),
-                message = conflict.hint(R.string.patcher_conflict_subtitle).let { stringResource(it.res, *it.args.toTypedArray()) },
+                name = appLabel,
+                message = conflict.hint.text(LocalResources.current),
+                icon = { DialogAppIcon(Modifier.fillMaxSize()) },
+                keys = conflict.keys,
                 onUninstall = if (conflict.canUninstall) {
                     {
                         signatureConflict.value = null

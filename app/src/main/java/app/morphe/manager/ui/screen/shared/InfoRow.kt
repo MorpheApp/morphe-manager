@@ -32,6 +32,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
@@ -79,11 +80,12 @@ fun ValueLabel(
 fun ValueText(
     text: String,
     modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colorScheme.onSurface
+    color: Color = MaterialTheme.colorScheme.onSurface,
+    style: TextStyle = MaterialTheme.typography.bodyMedium
 ) {
     Text(
         text = text,
-        style = MaterialTheme.typography.bodyMedium,
+        style = style,
         color = color,
         modifier = modifier
     )
@@ -109,6 +111,8 @@ fun InfoRow(
     enabled: Boolean = true,
     contentPadding: PaddingValues = InfoRowPadding,
     copyText: String? = null,
+    valueColor: Color = MaterialTheme.colorScheme.onSurface,
+    valueStyle: TextStyle = MaterialTheme.typography.bodyMedium,
     trailing: (@Composable () -> Unit)? = null
 ) {
     val onSurface = MaterialTheme.colorScheme.onSurface
@@ -157,7 +161,7 @@ fun InfoRow(
             verticalArrangement = Arrangement.spacedBy(1.dp)
         ) {
             ValueLabel(text = label)
-            ValueText(text = value)
+            ValueText(text = value, color = valueColor, style = valueStyle)
         }
         when {
             trailing != null -> trailing()

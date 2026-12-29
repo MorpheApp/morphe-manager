@@ -52,7 +52,6 @@ import app.morphe.manager.ui.viewmodel.InvalidSignatureDialogState
 import app.morphe.manager.util.androidVersionName
 import app.morphe.manager.util.copyableVersion
 import app.morphe.manager.util.getRelativeTimeString
-import app.morphe.manager.util.shortFingerprint
 import app.morphe.manager.util.withVersionPrefix
 import app.morphe.patcher.patch.AppTarget
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -514,25 +513,12 @@ fun DialogHostScope.InvalidSignatureDialog(
                 )
             }
 
-            // The two are read against each other, so the tone carries which is which
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
-            ) {
-                MonospaceValuePanel(
-                    value = state.expectedCertificates.joinToString("\n", transform = ::shortFingerprint),
-                    label = stringResource(R.string.home_invalid_signature_expected),
-                    tone = SemanticTone.Success,
-                    textAlign = TextAlign.Center
-                )
-                MonospaceValuePanel(
-                    value = state.apkCertificates.joinToString("\n", transform = ::shortFingerprint)
-                        .ifEmpty { stringResource(R.string.home_invalid_signature_none) },
-                    label = stringResource(R.string.home_invalid_signature_actual),
-                    tone = SemanticTone.Error,
-                    textAlign = TextAlign.Center
-                )
-            }
+            KeyComparison(
+                expectedLabel = stringResource(R.string.home_invalid_signature_expected),
+                expected = state.expectedCertificates,
+                actualLabel = stringResource(R.string.home_invalid_signature_actual),
+                actual = state.apkCertificates
+            )
         }
     }
 }
@@ -620,23 +606,13 @@ fun DialogHostScope.WrongPackageDialog(
             verticalArrangement = Arrangement.spacedBy(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
-            ) {
-                // The two are read against each other, so the tone carries which is which
-                MonospaceValuePanel(
-                    value = expectedPackage,
-                    label = stringResource(R.string.home_dialog_expected_package),
-                    tone = SemanticTone.Success
-                )
-
-                MonospaceValuePanel(
-                    value = actualPackage,
-                    label = stringResource(R.string.home_dialog_selected_package),
-                    tone = SemanticTone.Error
-                )
-            }
+            ValueComparison(
+                icon = MaterialSymbols.Rounded.Inventory_2,
+                expectedLabel = stringResource(R.string.home_dialog_expected_package),
+                expected = expectedPackage,
+                actualLabel = stringResource(R.string.home_dialog_selected_package),
+                actual = actualPackage
+            )
         }
     }
 }

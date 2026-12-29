@@ -84,28 +84,13 @@ fun DialogHostScope.SigningKeyTrustDialog(
                 BundleIcon(bundle = bundle, modifier = modifier)
             }
 
-            // The two are read against each other, so the tone carries which is which
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
-            ) {
-                trustedKey?.let {
-                    MonospaceValuePanel(
-                        value = it,
-                        label = stringResource(R.string.sources_signing_key_trusted),
-                        tone = SemanticTone.Success,
-                        textAlign = TextAlign.Center
-                    )
-                }
-                newKey?.let {
-                    MonospaceValuePanel(
-                        value = it,
-                        label = stringResource(R.string.sources_signing_key_new),
-                        tone = SemanticTone.Error,
-                        textAlign = TextAlign.Center
-                    )
-                }
-            }
+            ValueComparison(
+                icon = MaterialSymbols.Rounded.Key,
+                expectedLabel = stringResource(R.string.sources_signing_key_trusted),
+                expected = trustedKey,
+                actualLabel = stringResource(R.string.sources_signing_key_new),
+                actual = newKey
+            )
         }
     }
 }

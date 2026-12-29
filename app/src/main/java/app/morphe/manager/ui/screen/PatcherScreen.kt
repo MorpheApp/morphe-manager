@@ -26,6 +26,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.installer.shareApks
 import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.ui.model.InstallConflictReason
 import app.morphe.manager.ui.model.PatcherErrorInfo
 import app.morphe.manager.ui.screen.home.AppLinksDialog
 import app.morphe.manager.ui.screen.patcher.*
@@ -168,7 +169,9 @@ private fun PatcherScreenContent(
     // Only one with the installed app itself that an uninstall here clears, as the dialog speaks of it
     val autoHandleConflict = patcherViewModel.patchedFromInstalledDevice && !usingMountInstall &&
             (installState as? InstallViewModel.InstallState.Conflict)
-                ?.let { it.canUninstall && it.permissionHolders.isEmpty() } != false
+                ?.let {
+                    it.canUninstall && it.permissionHolders.isEmpty() && it.reason == InstallConflictReason.DIFFERENT_KEY
+                } != false
     // The installer reports the app it installed even after the state has moved on
     val installedPackageName by remember { derivedStateOf { installViewModel.installedPackageName } }
     val targetInstalledPackage = installedPackageName ?: patcherViewModel.packageName
@@ -213,7 +216,17 @@ private fun PatcherScreenContent(
 
         SignatureConflictDialog(
             title = stringResource(R.string.patcher_installed_conflict_title),
+            name = patcherViewModel.exportMetadata?.appName ?: targetInstalledPackage,
             message = stringResource(R.string.patcher_installed_conflict_body),
+            icon = {
+                AppIcon(
+                    packageInfo = patcherViewModel.patchedPackageInfo,
+                    packageName = targetInstalledPackage,
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize()
+                )
+            },
+            tone = SemanticTone.Warning,
             onUninstall = {
                 showInstalledSourceConflictDialog.value = false
                 conflict?.let {

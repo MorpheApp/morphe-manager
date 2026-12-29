@@ -725,10 +725,11 @@ The patched app will not install here. Pick an APK built for this device instead
     <string name="patcher_split_step_writing">Writing merged APK</string>
     <string name="patcher_split_step_finalizing">Finalizing merged APK</string>
     <string name="patcher_conflict_title">Package conflict</string>
-    <string name="patcher_conflict_subtitle">You need to uninstall the existing version</string>
-    <string name="patcher_conflict_unremovable_subtitle">The existing version can\'t be uninstalled from here</string>
-    <string name="patcher_conflict_permissions_subtitle">Other apps hold the permissions it declares</string>
-    <string name="patcher_conflict_hint">The patched app uses a different certificate than the installed version. Uninstalling will erase all app data</string>
+    <string name="patcher_conflict_hint">The installed app is signed with a different key, so Android can\'t update it. Uninstall it first. This erases its data</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">The installed app looks patched already, but with a different signing key. To keep its data, import that key in %1$s and patch again. Without the key, uninstall the app first. This erases its data</string>
+    <string name="patcher_conflict_newer_hint">Android can\'t replace the installed app with an older version. Patch the same or a newer version to keep its data, or uninstall it first</string>
+    <string name="patcher_conflict_key_installed">Installed key</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Built for %s, so it may not start here. Save it to install on that device</string>
     <string name="patcher_installed_conflict_title">Uninstall required</string>
@@ -1239,7 +1240,7 @@ The image dimensions must be as follows:
     <string name="installer_hint_generic">The installation failed. Try again or switch to a different installer</string>
     <string name="installer_hint_conflict">Another app with this package name is already installed. Uninstall it before continuing</string>
     <string name="installer_hint_conflict_system">A system app with this package name is installed, and system apps can\'t be uninstalled. Patch it under a package name of its own, or mount it with root</string>
-    <string name="installer_hint_conflict_elsewhere">A differently signed copy of this app is installed in another profile, such as a work profile or private space. It can also be one uninstalled with its data kept. Remove that copy to continue</string>
+    <string name="installer_hint_conflict_elsewhere">A differently signed copy of this app is installed for another user of this device or in another profile, such as a work profile or private space. It can also be one uninstalled with its data kept. Remove that copy to continue</string>
     <string name="installer_hint_conflict_permissions">These apps share permissions with this app and are signed differently: %s. Uninstall them, or patch this app under a package name of its own</string>
     <string name="installer_hint_conflict_permissions_unremovable">These apps share permissions with this app and are signed differently: %s. Some can\'t be uninstalled from here, so patch this app under a package name of its own</string>
     <string name="installer_confirm_notification_title">Confirm the installation</string>

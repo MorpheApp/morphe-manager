@@ -8,6 +8,7 @@ package app.morphe.manager.ui.viewmodel
 import android.app.Application
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
+import android.content.res.Resources
 import android.os.SystemClock
 import android.util.Log
 import androidx.annotation.StringRes
@@ -19,6 +20,8 @@ import androidx.lifecycle.viewModelScope
 import app.morphe.manager.R
 import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.domain.apk.AppDataResolver
+import app.morphe.manager.domain.apk.KeyConflict
+import app.morphe.manager.domain.apk.LocalApkSources
 import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.apk.PackageOwner
 import app.morphe.manager.domain.installer.*
@@ -29,6 +32,8 @@ import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.notification.OngoingContent
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.service.ForegroundWork
+import app.morphe.manager.ui.model.InstallConflictReason
+import app.morphe.manager.ui.model.installConflictReason
 import app.morphe.manager.util.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.Flow
@@ -63,6 +68,7 @@ class InstallViewModel(
     private val apkInstaller: ApkInstaller,
     private val prefs: PreferencesManager,
     private val appDataResolver: AppDataResolver,
+    private val localApkSources: LocalApkSources,
     private val originalApkRepository: OriginalApkRepository,
     private val installedAppRepository: InstalledAppRepository,
     private val applicationScope: AppCoroutineScope,
@@ -89,7 +95,7 @@ class InstallViewModel(
         data class Installed(val packageName: String) : InstallState()
 
         /**
-         * Signature conflict detected - shows Uninstall button.
+         * The installed app is in the way for [reason] - shows Uninstall button.
          * [canIgnoreSignatureMismatch] is set on rooted devices, where a module patching the
          * platform signature verification can still install the update over the existing app.
          * [owner] says where [packageName] is held, which decides whether uninstalling it here
@@ -102,13 +108,15 @@ class InstallViewModel(
             val packageName: String,
             val canIgnoreSignatureMismatch: Boolean = false,
             val owner: PackageOwner = PackageOwner.USER,
-            val permissionHolders: List<String> = emptyList()
+            val permissionHolders: List<String> = emptyList(),
+            val reason: InstallConflictReason = InstallConflictReason.DIFFERENT_KEY,
+            val keys: KeyConflict? = null
         ) : InstallState() {
             /** Whether uninstalling [packageName] here makes way. */
             val canUninstall: Boolean get() = owner == PackageOwner.USER
 
-            /** What the user needs to know about the conflict, [removable] for a plain one. */
-            fun hint(@StringRes removable: Int): ConflictHint = when {
+            /** What the user needs to know about the conflict. */
+            val hint: ConflictHint get() = when {
                 permissionHolders.isNotEmpty() -> ConflictHint(
                     if (canUninstall) {
                         R.string.installer_hint_conflict_permissions
@@ -119,7 +127,14 @@ class InstallViewModel(
                 )
                 owner == PackageOwner.SYSTEM -> ConflictHint(R.string.installer_hint_conflict_system)
                 owner == PackageOwner.ELSEWHERE -> ConflictHint(R.string.installer_hint_conflict_elsewhere)
-                else -> ConflictHint(removable)
+                else -> when (reason) {
+                    InstallConflictReason.DIFFERENT_KEY -> ConflictHint(R.string.patcher_conflict_hint)
+                    InstallConflictReason.PATCHED_WITH_OTHER_KEY -> ConflictHint(
+                        R.string.patcher_conflict_other_key_hint,
+                        settingPath = listOf(R.string.settings_system_signing_key)
+                    )
+                    InstallConflictReason.NEWER_INSTALLED -> ConflictHint(R.string.patcher_conflict_newer_hint)
+                }
             }
         }
 
@@ -127,8 +142,17 @@ class InstallViewModel(
         data class Error(val message: String) : InstallState()
     }
 
-    /** A string resource and the arguments it is formatted with. */
-    data class ConflictHint(@StringRes val res: Int, val args: List<String> = emptyList())
+    /** A string resource and what it is formatted with, [args] or the [settingsPath] of [settingPath]. */
+    data class ConflictHint(
+        @StringRes val res: Int,
+        val args: List<String> = emptyList(),
+        val settingPath: List<Int> = emptyList()
+    ) {
+        fun text(resources: Resources): String {
+            val path = settingPath.takeIf { it.isNotEmpty() }?.let { resources.settingsPath(*it.toIntArray()) }
+            return resources.getString(res, *(args + listOfNotNull(path)).toTypedArray())
+        }
+    }
 
     /**
      * State for installer unavailability dialog.
@@ -1035,6 +1059,9 @@ class InstallViewModel(
             installState = permissionConflict
         } else if (withContext(Dispatchers.IO) { pm.packageOwner(targetPackageName) } != null) {
             installState = signatureConflictState(targetPackageName)
+        } else if (conflictMessage.isCertificateRejection()) {
+            // The system compared it with a copy it doesn't show here, which another user or profile holds
+            installState = InstallState.Conflict(targetPackageName, owner = PackageOwner.ELSEWHERE)
         } else {
             // A package the system does not know at all - not a real signature conflict (e.g. renamed package)
             handleInstallError(app.getString(R.string.install_app_fail, conflictMessage ?: app.getString(R.string.patcher_unknown_error)))
@@ -1087,19 +1114,39 @@ class InstallViewModel(
     }
 
     private suspend fun conflictState(packageName: String, canIgnoreSignatureMismatch: Boolean = false) =
-        InstallState.Conflict(
-            packageName,
-            canIgnoreSignatureMismatch,
-            owner = withContext(Dispatchers.IO) { pm.packageOwner(packageName) } ?: PackageOwner.USER
+        withContext(Dispatchers.IO) {
+            val apk = pendingInstallFile
+            val keys = apk?.let { pm.keyConflict(packageName, it) }
+            InstallState.Conflict(
+                packageName,
+                canIgnoreSignatureMismatch,
+                owner = pm.packageOwner(packageName) ?: PackageOwner.USER,
+                reason = apk?.let { conflictReason(packageName, it, keysDiffer = keys != null) }
+                    ?: InstallConflictReason.DIFFERENT_KEY,
+                keys = keys
+            )
+        }
+
+    private suspend fun conflictReason(packageName: String, apk: File, keysDiffer: Boolean): InstallConflictReason {
+        val installedInfo = pm.getPackageInfo(packageName)
+        val apkInfo = pm.getPackageInfo(apk)
+        return installConflictReason(
+            keysDiffer = keysDiffer,
+            olderThanInstalled = installedInfo != null && apkInfo != null &&
+                    pm.getVersionCode(apkInfo) < pm.getVersionCode(installedInfo),
+            installedIsPatched = keysDiffer && localApkSources.isPatchedInstall(packageName)
         )
+    }
 
     /**
      * True for package manager output meaning the install was rejected over differing certificates, of
      * the installed app or of an app holding permissions the patched app declares.
      */
-    private fun String?.isSignatureRejection(): Boolean {
+    private fun String?.isSignatureRejection() = isCertificateRejection() || isPermissionRejection()
+
+    private fun String?.isCertificateRejection(): Boolean {
         val text = this?.lowercase() ?: return false
-        return "update_incompatible" in text || "signatures do not match" in text || isPermissionRejection()
+        return "update_incompatible" in text || "signatures do not match" in text
     }
 
     private fun String?.isPermissionRejection() = this?.contains("DUPLICATE_PERMISSION", ignoreCase = true) == true

@@ -285,6 +285,13 @@ class LocalApkSources(
         pm.getApkFileSignatureHashes(apk).any { it in signingHashes }
     }
 
+    /** Whether the app installed as [packageName] is itself a patched build, not one with a mount over it. */
+    suspend fun isPatchedInstall(packageName: String): Boolean = withContext(Dispatchers.IO) {
+        val installed = pm.getPackageInfo(packageName) ?: return@withContext false
+        !pm.hasSourceApkSignatureMismatch(packageName) &&
+                patchState(packageName, installed.versionName, mounted = false) == InstalledPatchState.Patched
+    }
+
     /**
      * Identifies whether the package currently occupying a tracked app's package name is still
      * the patched build Morphe recorded.

@@ -208,10 +208,7 @@ class InstallQueue internal constructor(
                 finishActive()
             }
             is InstallViewModel.InstallState.Error -> fail(current, state.message)
-            is InstallViewModel.InstallState.Conflict -> fail(
-                current,
-                state.hint(R.string.installer_hint_conflict).let { app.getString(it.res, *it.args.toTypedArray()) }
-            )
+            is InstallViewModel.InstallState.Conflict -> fail(current, state.hint.text(app.resources))
             else -> Unit
         }
     }

@@ -15,10 +15,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import app.morphe.manager.R
+import app.morphe.manager.domain.apk.KeyConflict
 
 /**
- * Conflict dialog shown when the patched APK carries a different certificate than the installed app.
+ * Conflict dialog shown when the installed app keeps the patched APK from being installed over it.
  *
+ * @param name The app, shown under its [icon].
+ * @param keys The certificates of the two, shown for the user to tell them apart, or null to leave them out.
+ * @param tone [SemanticTone.Warning] for a conflict that is an expected step rather than a failure.
  * @param onUninstall Uninstalls the installed app to make way, or null where that cannot, as for a
  * system app, leaving the dialog to explain the conflict.
  * @param onIgnore Retries the install without uninstalling first, keeping the app data. Pass null
@@ -28,15 +32,18 @@ import app.morphe.manager.R
 @Composable
 fun DialogHostScope.SignatureConflictDialog(
     title: String,
+    name: String,
     message: String,
+    icon: @Composable () -> Unit,
     onUninstall: (() -> Unit)?,
     onDismiss: () -> Unit,
-    onIgnore: (() -> Unit)? = null
+    onIgnore: (() -> Unit)? = null,
+    keys: KeyConflict? = null,
+    tone: SemanticTone = SemanticTone.Error
 ) {
-    AppDialog(
+    ListDialog(
         onDismissRequest = onDismiss,
-        title = title,
-        description = message,
+        header = null,
         footer = {
             when {
                 // The note is kept close to the button it describes and apart from the uninstall one,
@@ -86,12 +93,19 @@ fun DialogHostScope.SignatureConflictDialog(
                     }
                 }
 
-                onUninstall != null -> AppDialogButtonRow(
-                    primaryText = stringResource(R.string.uninstall),
-                    onPrimaryClick = onUninstall,
-                    isPrimaryDestructive = true,
-                    secondaryText = stringResource(android.R.string.cancel),
-                    onSecondaryClick = onDismiss
+                onUninstall != null -> AppDialogActions(
+                    actions = listOf(
+                        DialogAction(
+                            text = stringResource(R.string.uninstall),
+                            onClick = onUninstall,
+                            isDestructive = true
+                        ),
+                        DialogAction(
+                            text = stringResource(android.R.string.cancel),
+                            onClick = onDismiss
+                        )
+                    ),
+                    layout = DialogButtonLayout.Vertical
                 )
 
                 else -> AppDialogButtonRow(
@@ -100,5 +114,15 @@ fun DialogHostScope.SignatureConflictDialog(
                 )
             }
         }
-    )
+    ) {
+        FailureDetails(
+            status = title,
+            name = name,
+            message = message,
+            icon = icon,
+            tone = tone,
+            iconFraction = AppIconContentFraction,
+            details = keys?.let { { KeyComparison(it) } }
+        )
+    }
 }
