@@ -35,6 +35,7 @@ import app.morphe.manager.domain.selection.PatchSelectionUtils.hasCustomizedOpti
 import app.morphe.manager.domain.selection.PatchSelectionUtils.hasMissingRequiredOptions
 import app.morphe.manager.domain.selection.PatchSelectionUtils.hasUniversalToEnable
 import app.morphe.manager.domain.selection.PatchSelectionUtils.requiredUnselected
+import app.morphe.manager.domain.selection.PatchSelectionUtils.selectedForOtherVersions
 import app.morphe.manager.domain.selection.renamesByDefault
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.buildText
@@ -191,6 +192,12 @@ fun DialogHostScope.ExpertModeDialog(
         allPatchesInfo.associate { [bundle, patches] -> bundle.uid to patches.requiredUnselected() }
     }
 
+    val otherVersionPatches = remember(allPatchesInfo) {
+        allPatchesInfo.associate { [bundle, patches] ->
+            bundle.uid to bundle.selectedForOtherVersions(patches, lockStateOf)
+        }
+    }
+
     val patchSections = rememberPatchSectionState()
 
     // The unstable warning is worth a glance, not a permanent strip on top of the list. It retires
@@ -249,6 +256,7 @@ fun DialogHostScope.ExpertModeDialog(
         patchesWithMissingRequired,
         patchesWithCustomOptions,
         requiredUnselected,
+        otherVersionPatches,
         unstableBundleUids,
         retiredNotices.value
     ) {
@@ -257,6 +265,7 @@ fun DialogHostScope.ExpertModeDialog(
             missingRequiredOptions = patchesWithMissingRequired,
             customOptions = patchesWithCustomOptions,
             requiredUnselected = requiredUnselected,
+            otherVersionPatches = otherVersionPatches,
             unstableNotices = unstableBundleUids - retiredNotices.value
         )
     }
@@ -551,6 +560,7 @@ private data class PatchMarkers(
     val missingRequiredOptions: Map<Int, Set<String>>,
     val customOptions: Map<Int, Set<String>>,
     val requiredUnselected: Map<Int, Map<String, List<String>>>,
+    val otherVersionPatches: Map<Int, List<Pair<PatchInfo, Boolean>>>,
     val unstableNotices: Set<Int>
 )
 
@@ -580,16 +590,30 @@ private fun RetireUnstableNotice(bundleUid: Int?, onRetire: (Int) -> Unit) {
  * warning retires instead of snapping shut.
  */
 private fun LazyListScope.unstableNotice() = item(key = "unstable-notice") {
-    Notice(
-        text = stringResource(R.string.expert_mode_unstable_notice),
-        modifier = Modifier
-            .animatedListItem(this)
-            .endsBlock(),
-        icon = MaterialSymbols.Rounded.Warning,
-        tone = SemanticTone.Warning,
-        density = NoticeDensity.Compact
-    )
+    WarningNotice(stringResource(R.string.expert_mode_unstable_notice))
 }
+
+/** Says how many selected patches are made for other app versions, and offers to deselect them. */
+private fun LazyListScope.otherVersionsNotice(count: Int, onDeselect: () -> Unit) =
+    item(key = "other-versions-notice") {
+        WarningNotice(
+            text = pluralStringResource(R.plurals.expert_mode_other_versions_notice, count, count.toString()),
+            action = NoticeAction(stringResource(R.string.expert_mode_other_versions_deselect), onDeselect)
+        )
+    }
+
+/** A warning heading the list as a row of its own. */
+@Composable
+private fun LazyItemScope.WarningNotice(text: String, action: NoticeAction? = null) = Notice(
+    text = text,
+    modifier = Modifier
+        .animatedListItem(this)
+        .endsBlock(),
+    icon = MaterialSymbols.Rounded.Warning,
+    tone = SemanticTone.Warning,
+    density = NoticeDensity.Compact,
+    action = action
+)
 
 /** Fold key of the block of patches a source no longer offers. */
 private const val REMOVED_GROUP_KEY = "removed"
@@ -672,7 +696,7 @@ private fun BundleControls(
 }
 
 /**
- * One bundle's scrolling list: its unstable warning, the patches it no longer offers, then the
+ * One bundle's scrolling list: its warnings, the patches it no longer offers, then the
  * ones it does block by block, each behind a collapsible header of its own. Every row animates its own placement, so search results and the
  * fold settle instead of jumping.
  *
@@ -696,6 +720,7 @@ private fun BundlePatchList(
     val missingRequiredOptions = markers.missingRequiredOptions[bundle.uid].orEmpty()
     val customOptions = markers.customOptions[bundle.uid].orEmpty()
     val requiredUnselected = markers.requiredUnselected[bundle.uid].orEmpty()
+    val otherVersionPatches = markers.otherVersionPatches[bundle.uid].orEmpty()
     val removedTitle = stringResource(R.string.patcher_missing_patches_label)
     val removedGroup = remember(markers.changes, bundle.uid, removedTitle) {
         markers.changes.removed[bundle.uid]?.let { names ->
@@ -730,6 +755,14 @@ private fun BundlePatchList(
         verticalArrangement = Arrangement.spacedBy(SegmentGap),
         showIndicators = false
     ) {
+        // Counts the whole source, which a filtered list would not show. Ahead of the unstable
+        // warning, which retires and would move the button from under a tap
+        if (otherVersionPatches.isNotEmpty() && !isFiltering) {
+            otherVersionsNotice(otherVersionPatches.size) {
+                patchActions.onDeselectAll(bundle.uid, otherVersionPatches)
+            }
+        }
+
         if (bundle.uid in markers.unstableNotices) unstableNotice()
 
         // About what the source did rather than a result of the search, which leaves it out

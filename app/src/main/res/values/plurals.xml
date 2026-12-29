@@ -50,6 +50,10 @@
         <item quantity="one">%s source is hidden for this app. Select the app on the Apps tab and open Patch sources to bring it back</item>
         <item quantity="other">%s sources are hidden for this app. Select the app on the Apps tab and open Patch sources to bring them back</item>
     </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s selected patch is made for other app versions and may fail</item>
+        <item quantity="other">%s selected patches are made for other app versions and may fail</item>
+    </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s source hidden. Tap to show</item>
         <item quantity="other">%s sources hidden. Tap to show</item>

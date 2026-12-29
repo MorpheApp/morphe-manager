@@ -399,6 +399,8 @@ Choose where to take its APK from"</string>
     <string name="expert_mode_universal_patches">Universal patches</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Compatible versions</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Deselect them</string>
     <string name="expert_mode_new_patches">New</string>
     <string name="expert_mode_options_customized">Customized</string>
     <string name="expert_mode_patch_required_by_installer">Required for the selected install target</string>

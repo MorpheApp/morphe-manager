@@ -14,6 +14,7 @@ import app.morphe.manager.domain.selection.PatchSelectionUtils.listedWith
 import app.morphe.manager.domain.selection.PatchSelectionUtils.requiredUnselected
 import app.morphe.manager.domain.selection.PatchSelectionUtils.resetOptionsForPatch
 import app.morphe.manager.domain.selection.PatchSelectionUtils.sanitizeForPatcher
+import app.morphe.manager.domain.selection.PatchSelectionUtils.selectedForOtherVersions
 import app.morphe.manager.domain.selection.PatchSelectionUtils.togglePatch
 import app.morphe.manager.domain.selection.PatchSelectionUtils.updateOption
 import app.morphe.manager.domain.selection.PatchSelectionUtils.validatePatchOptions
@@ -23,6 +24,7 @@ import app.morphe.manager.patcher.patch.CompatiblePackage
 import app.morphe.manager.patcher.patch.Option
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchInfo
+import app.morphe.manager.patcher.patch.PatchLockState
 import app.morphe.manager.util.Options
 import app.morphe.patcher.patch.ApkArchitecture
 import app.morphe.patcher.patch.AvailabilityResolver
@@ -469,6 +471,34 @@ class PatchSelectionExtensionsTest {
         assertEquals(
             listOf(1 to listOf("A" to false, "B" to true)),
             listed.map { [bundle, patches] -> bundle.uid to patches.map { [patch, on] -> patch.name to on } }
+        )
+    }
+
+    @Test
+    fun `only selected patches for other versions are told apart`() {
+        val picked = patchFor("Other picked", setOf("0.9"))
+        val locked = patchFor("Other locked", setOf("0.9"))
+        val bundle = bundleFor(
+            1, patchFor("Current", setOf(LISTED_VERSION)), patchFor("Any", null),
+            picked, locked, patchFor("Other unpicked", setOf("0.9"))
+        )
+        val patches = bundle.patches.map { it to (it.name != "Other unpicked") }
+
+        assertEquals(
+            listOf("Other picked"),
+            bundle.selectedForOtherVersions(patches) {
+                if (it.name == locked.name) PatchLockState.LockedOn else PatchLockState.None
+            }.map { [patch, _] -> patch.name }
+        )
+    }
+
+    @Test
+    fun `a source with nothing for the version tells no patches apart`() {
+        val bundle = bundleFor(1, patchFor("Other", setOf("0.9")))
+
+        assertEquals(
+            emptyList(),
+            bundle.selectedForOtherVersions(bundle.patches.map { it to true }) { PatchLockState.None }
         )
     }
 
