@@ -124,9 +124,12 @@ class PatchBundleRepositoryTest {
         }
     }.toByteArray()
 
-    /** Publishes [version] of the source [name] and returns the link it is added by. */
-    private fun publish(name: String, version: String = "1.0.0"): String {
-        val link = "https://$name.example.com/patches-bundle.json"
+    /** Publishes [version] of the source [name] at [link], which it is added by, and returns that. */
+    private fun publish(
+        name: String,
+        version: String = "1.0.0",
+        link: String = "https://$name.example.com/patches-bundle.json"
+    ): String {
         val download = "https://$name.example.com/$version.mpp"
         pages[link] = """{"download_url":"$download","created_at":"2026-01-01T00:00:00","description":"","version":"$version"}"""
             .toByteArray()
@@ -350,6 +353,26 @@ class PatchBundleRepositoryTest {
 
         assertEquals("2.0.0", repository.pendingUpdates.first { uid in it }[uid])
         assertEquals("1.0.0", source(uid)!!.installedVersionSignature)
+    }
+
+    @Test
+    fun `a changelog read before a release lists it once the release is found`() = test {
+        val repo = "https://raw.githubusercontent.com/one/patches/main"
+        val link = "$repo/patches-bundle.json"
+        val changelog = "$repo/CHANGELOG.md"
+        val before = "# 1.0.0 (2026-01-01)\n\n### Features\n\n* First\n"
+        pages[changelog] = before.toByteArray()
+        val uid = repository.createRemotes(listOf(publish("one", link = link))).single()
+        awaitInstalled(uid, "1.0.0")
+        assertEquals(listOf("1.0.0"), source(uid)!!.fetchChangelogEntries().map { it.version })
+
+        publish("one", "2.0.0", link)
+        pages[changelog] = "# 2.0.0 (2026-01-02)\n\n### Features\n\n* Second\n\n$before".toByteArray()
+        // Kept while nothing tells of the release
+        assertEquals(listOf("1.0.0"), source(uid)!!.fetchChangelogEntries().map { it.version })
+
+        source(uid)!!.checkLatestReleaseInfo()
+        assertEquals(listOf("2.0.0", "1.0.0"), source(uid)!!.fetchChangelogEntries().map { it.version })
     }
 
     @Test

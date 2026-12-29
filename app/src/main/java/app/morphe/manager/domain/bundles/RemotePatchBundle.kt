@@ -114,10 +114,15 @@ sealed class RemotePatchBundle(
         }
 
     /**
-     * [getLatestInfo] with the manifest page URL remembered, so [browsePageUrl] can use it without
-     * a network request of its own.
+     * The latest release there is right now, as an update has to know it. It is remembered for
+     * [fetchLatestReleaseInfo], and its page URL for [browsePageUrl], so neither asks again.
      */
-    private suspend fun latestInfo(): ReleaseAsset = getLatestInfo().also { asset ->
+    suspend fun checkLatestReleaseInfo(): ReleaseAsset = getLatestInfo().also { asset ->
+        val key = "$uid|$endpoint"
+        // A changelog read before a release came out does not list it
+        val known = releaseInfoCache[key]?.version ?: installedVersionSignatureInternal
+        if (asset.version != known) forgetChangelogs()
+        releaseInfoCache[key] = asset
         asset.pageUrl?.let { pageUrls[uid] = it }
     }
 
@@ -125,11 +130,11 @@ sealed class RemotePatchBundle(
      * Downloads the latest version regardless if there is a new update available.
      */
     suspend fun downloadLatest(onProgress: PatchBundleDownloadProgress? = null): PatchBundleDownloadResult =
-        download(latestInfo(), onProgress)
+        download(checkLatestReleaseInfo(), onProgress)
 
     suspend fun update(onProgress: PatchBundleDownloadProgress? = null): PatchBundleDownloadResult? =
         withContext(Dispatchers.IO) {
-            val info = latestInfo()
+            val info = checkLatestReleaseInfo()
 
             if (hasInstalled()
                 && info.version == installedVersionSignatureInternal
@@ -179,10 +184,6 @@ sealed class RemotePatchBundle(
     /** The latest release as a changelog names it, up to [CHANGELOG_CACHE_TTL] old. */
     private suspend fun fetchLatestReleaseInfo(): ReleaseAsset =
         releaseInfoCache["$uid|$endpoint"] ?: checkLatestReleaseInfo()
-
-    /** The latest release there is right now, as a check for updates has to know it. */
-    suspend fun checkLatestReleaseInfo(): ReleaseAsset =
-        latestInfo().also { releaseInfoCache["$uid|$endpoint"] = it }
 
     /**
      * Page URL declared by the manifest of the most recently fetched release, if any.
@@ -367,8 +368,10 @@ sealed class RemotePatchBundle(
     fun clearChangelogCache() {
         pageUrls.remove(uid)
         releaseInfoCache.remove("$uid|$endpoint")
-        entriesCache.removeKeys { it.startsWith("$uid|") }
+        forgetChangelogs()
     }
+
+    private fun forgetChangelogs() = entriesCache.removeKeys { it.startsWith("$uid|") }
 
     companion object {
         private const val REFUSED_FOR_SIGNER = "signer"

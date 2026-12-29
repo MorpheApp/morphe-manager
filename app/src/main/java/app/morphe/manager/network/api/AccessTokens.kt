@@ -16,6 +16,7 @@ import app.morphe.manager.util.GITHUB_HOST
 import app.morphe.manager.util.GITLAB_HOST
 import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.util.SourceUrl
+import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.url
 import io.ktor.http.HttpStatusCode
@@ -156,22 +157,31 @@ class AccessTokens(
      * Requests [url] with the token of [host], and [anonymousUrl] without one when there is none
      * or the host turns it down: most endpoints answer without credentials, and a token that has
      * expired or been revoked should cost the lower rate limit rather than the endpoint itself.
+     * Each request is sent as [configure] sets it up.
      */
     suspend inline fun <reified T> request(
         host: TokenHost,
         url: String,
-        anonymousUrl: String = url
+        anonymousUrl: String = url,
+        noinline configure: HttpRequestBuilder.() -> Unit = {}
     ): APIResponse<T> {
-        val token = usable(host) ?: return client.request { url(anonymousUrl) }
+        val token = usable(host) ?: return client.request {
+            configure()
+            url(anonymousUrl)
+        }
 
         val response: APIResponse<T> = client.request {
+            configure()
             bearerAuth(token)
             url(url)
         }
         if (!response.hasStatus(HttpStatusCode.Unauthorized)) return response
 
         reject(host, token)
-        return client.request { url(anonymousUrl) }
+        return client.request {
+            configure()
+            url(anonymousUrl)
+        }
     }
 
     /**
