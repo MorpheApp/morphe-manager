@@ -42,6 +42,11 @@
         <item quantity="one">Add %s source</item>
         <item quantity="other">Add %s sources</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s source could not be updated</item>
+        <item quantity="other">%s sources could not be updated</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Patch sources for %s app</item>
         <item quantity="other">Patch sources for %s apps</item>

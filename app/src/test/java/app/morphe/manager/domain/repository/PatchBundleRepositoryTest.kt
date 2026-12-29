@@ -387,6 +387,52 @@ class PatchBundleRepositoryTest {
         awaitInstalled(second, "1.0.0")
     }
 
+    @Test
+    fun `an update that reaches no source does not call them up to date`() = test {
+        addSource("one")
+        pages.clear()
+
+        repository.updateCheckAndAwait(reportUpToDate = false)
+
+        val ended = repository.bundleUpdateProgress.value
+        assertEquals(BundleUpdateResult.Error, ended?.result)
+        assertEquals(ended?.total, ended?.failed)
+    }
+
+    @Test
+    fun `an update with nothing new counts the sources it could not reach`() = test {
+        addSource("one")
+        val broken = addSource("two")
+        pages.remove("https://two.example.com/patches-bundle.json")
+
+        repository.updateCheckAndAwait()
+
+        val ended = repository.bundleUpdateProgress.value
+        // Nothing is published for the default source either
+        assertEquals(setOf(DEFAULT_SOURCE_UID, broken), repository.metadataFetchErrors.value.keys)
+        assertEquals(BundleUpdateResult.NoUpdates, ended?.result)
+        assertEquals(3, ended?.total)
+        assertEquals(2, ended?.failed)
+    }
+
+    @Test
+    fun `an update found earlier keeps waiting while its source cannot be reached`() = test {
+        val uid = addSource("one")
+        spareMobileData()
+        val link = publish("one", "2.0.0")
+        source(uid)!!.clearChangelogCache()
+        repository.updateCheckAndAwait()
+        assertEquals("2.0.0", repository.pendingUpdates.value[uid])
+
+        pages.remove(link)
+        source(uid)!!.clearChangelogCache()
+        repository.updateCheckAndAwait()
+        assertEquals("2.0.0", repository.pendingUpdates.value[uid])
+
+        repository.updateCheckAndAwait(allowUnsafeNetwork = true)
+        assertEquals("2.0.0", repository.pendingUpdates.value[uid])
+    }
+
     // The getter of the property the IDE suggests is protected
     @Suppress("UsePropertyAccessSyntax")
     @Test

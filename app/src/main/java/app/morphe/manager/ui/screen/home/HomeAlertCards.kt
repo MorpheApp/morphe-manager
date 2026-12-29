@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -246,6 +247,7 @@ private val BundleUpdateStatus.tone: SemanticTone
     get() = when (this) {
         BundleUpdateStatus.Updating -> SemanticTone.Neutral
         BundleUpdateStatus.Success -> SemanticTone.Success
+        BundleUpdateStatus.Incomplete -> SemanticTone.Warning
         BundleUpdateStatus.Offline, BundleUpdateStatus.Error -> SemanticTone.Error
     }
 
@@ -274,6 +276,7 @@ internal fun BundleUpdateCard(
         when (status) {
             BundleUpdateStatus.Updating -> R.string.home_updating_sources
             BundleUpdateStatus.Success -> R.string.home_update_success
+            BundleUpdateStatus.Incomplete -> R.string.home_update_incomplete
             BundleUpdateStatus.Offline, BundleUpdateStatus.Error -> R.string.home_update_error
         }
     )
@@ -291,11 +294,14 @@ internal fun BundleUpdateCard(
             formatMegabytes(it.bytesTotal ?: 0L)
         )
     }
+    val failed = progress?.failed?.takeIf { it > 0 }
     val subtitle = when (status) {
         BundleUpdateStatus.Updating -> listOfNotNull(activeName, arrived).joinToString(DETAIL_SEPARATOR)
         BundleUpdateStatus.Success -> stringResource(R.string.home_update_success_subtitle)
         BundleUpdateStatus.Offline -> stringResource(R.string.no_network_toast)
-        BundleUpdateStatus.Error -> stringResource(R.string.home_update_error_subtitle)
+        BundleUpdateStatus.Incomplete, BundleUpdateStatus.Error -> failed?.let {
+            pluralStringResource(R.plurals.home_update_failed_sources, it, it.toString())
+        } ?: stringResource(R.string.home_update_error_subtitle)
     }
     val badge = when {
         status != BundleUpdateStatus.Updating || progress == null -> null
@@ -332,6 +338,7 @@ internal fun BundleUpdateCard(
                         }
                     }
                     BundleUpdateStatus.Success -> StatusDisc(MaterialSymbols.Rounded.Check, SemanticTone.Success)
+                    BundleUpdateStatus.Incomplete -> StatusDisc(MaterialSymbols.Rounded.Warning, SemanticTone.Warning)
                     BundleUpdateStatus.Offline -> StatusDisc(MaterialSymbols.Rounded.Cloud_off, SemanticTone.Error)
                     BundleUpdateStatus.Error -> StatusDisc(MaterialSymbols.Rounded.Warning, SemanticTone.Error)
                 }

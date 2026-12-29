@@ -66,6 +66,7 @@
     <string name="home_source_updates_subtitle">Tap to download them</string>
     <string name="home_repatch_available_subtitle">New patches or app versions</string>
     <string name="home_repatch_available_add_subtitle">Tap to add to the queue</string>
+    <string name="home_update_incomplete">Update incomplete</string>
     <string name="home_update_error">Update failed</string>
     <string name="home_update_error_subtitle">Something went wrong while updating sources</string>
     <string name="home_updating_sources">Updating sources…</string>

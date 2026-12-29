@@ -211,10 +211,14 @@ class PatchBundleUpdater(
             }
             if (!downloads) {
                 // The versions alone cost a few kilobytes, so what is waiting is still known
-                val available = availableUpdates(targets).associate { it.bundleUid to it.version }
-                _pendingUpdates.update { it - targets.uids() + available }
-                if (available.isNotEmpty()) showFinished(BundleUpdateResult.UpdatesAvailable, targets.size)
-                else showUpToDate(request, targets.size)
+                val check = availableUpdates(targets)
+                val available = check.available.associate { it.bundleUid to it.version }
+                _pendingUpdates.update { it - (targets.uids() - check.failedUids) + available }
+                if (available.isNotEmpty()) {
+                    showFinished(BundleUpdateResult.UpdatesAvailable, targets.size, check.failedUids.size)
+                } else {
+                    showNothingNew(request, targets.size, check.failedUids.size)
+                }
                 return@coroutineScope
             }
 
@@ -233,6 +237,7 @@ class PatchBundleUpdater(
 
             val bundleBytes = ConcurrentHashMap<Int, Pair<Long, Long?>>()
             val completedCount = AtomicInteger(0)
+            val failedUids = ConcurrentHashMap.newKeySet<Int>()
             val downloadDispatcher = Dispatchers.IO.limitedParallelism(4)
 
             // Read snapshots below use toMutableList() rather than toList(): the latter's
@@ -286,6 +291,7 @@ class PatchBundleUpdater(
                                 throw e
                             } catch (e: Exception) {
                                 bundleBytes.remove(bundle.uid)
+                                failedUids += bundle.uid
                                 _fetchErrors.update { it + (bundle.uid to e) }
                                 handleBundleDownloadError(e, bundle, announce = !request.onLaunch)
                                 null
@@ -318,21 +324,24 @@ class PatchBundleUpdater(
             }
 
             // Updated, or found to have nothing newer, so nothing waits on the user anymore
-            _pendingUpdates.update { it - targets.uids() }
+            _pendingUpdates.update { it - (targets.uids() - failedUids) }
 
             // With every source removed meanwhile there is no result to show
-            if (canceledUids.containsAll(targets.uids())) return@coroutineScope
+            val remaining = targets.uids() - canceledUids
+            if (remaining.isEmpty()) return@coroutineScope
+            val failed = remaining.count { it in failedUids }
 
             if (updated.isEmpty()) {
-                if (showMessage) messages.showIfInForeground(R.string.sources_update_unavailable)
-                showUpToDate(request, targets.size)
+                // Each failure had its own message
+                if (showMessage && failed == 0) messages.showIfInForeground(R.string.sources_update_unavailable)
+                showNothingNew(request, remaining.size, failed)
                 return@coroutineScope
             }
 
             install(updated)
 
             if (showMessage) messages.showIfInForeground(R.string.sources_update_success)
-            showFinished(BundleUpdateResult.Success, targets.size, BundleUpdatePhase.Finalizing)
+            showFinished(BundleUpdateResult.Success, remaining.size, failed, BundleUpdatePhase.Finalizing)
         } finally {
             stateMutex.withLock {
                 _activeUids.value = emptySet()
@@ -341,19 +350,36 @@ class PatchBundleUpdater(
         }
     }
 
-    /** Ends a check of [count] sources that found nothing new, said only by a check that reports it. */
-    private fun showUpToDate(request: BundleUpdateRequest, count: Int) {
-        if (request.reportUpToDate) showFinished(BundleUpdateResult.NoUpdates, count)
-        else _progress.value = null
+    /**
+     * Ends a check of [count] sources that found nothing new, said only by a check that reports it.
+     * The [failed] ones are always told of, except on launch, where the home screen alert does.
+     */
+    private fun showNothingNew(request: BundleUpdateRequest, count: Int, failed: Int) {
+        val silent = if (failed > 0) request.onLaunch else !request.reportUpToDate
+        when {
+            silent -> _progress.value = null
+            failed >= count -> showFinished(BundleUpdateResult.Error, count, failed)
+            else -> showFinished(BundleUpdateResult.NoUpdates, count, failed)
+        }
     }
 
-    /** Shows how an update of [count] sources ended, until the next one starts or for a few seconds. */
+    /**
+     * Shows how an update of [count] sources ended, [failed] of them without being reached, until
+     * the next one starts or for a few seconds.
+     */
     private fun showFinished(
         result: BundleUpdateResult,
         count: Int = 1,
+        failed: Int = 0,
         phase: BundleUpdatePhase = BundleUpdatePhase.Checking
     ) {
-        val finished = BundleUpdateProgress(total = count, completed = count, phase = phase, result = result)
+        val finished = BundleUpdateProgress(
+            total = count,
+            completed = count,
+            phase = phase,
+            result = result,
+            failed = failed
+        )
         _progress.value = finished
         // A result equal to the one before would otherwise be taken down on the earlier clock
         autoClearJob?.cancel()
@@ -386,13 +412,11 @@ class PatchBundleUpdater(
 
     /**
      * The [bundles] with a newer release than the one installed, read from the versions alone,
-     * which costs a few kilobytes rather than the bundles themselves. A source that cannot be
-     * reached is left out.
+     * which costs a few kilobytes rather than the bundles themselves.
      */
-    suspend fun availableUpdates(bundles: List<RemotePatchBundle>): List<AvailableBundleUpdate> {
-        if (bundles.isEmpty()) return emptyList()
-
-        return try {
+    suspend fun availableUpdates(bundles: List<RemotePatchBundle>): BundleUpdateCheck {
+        val failedUids = ConcurrentHashMap.newKeySet<Int>()
+        val available = try {
             // Checked in parallel, as each one waits on the network
             coroutineScope {
                 bundles
@@ -408,6 +432,7 @@ class PatchBundleUpdater(
                                     null
                             } catch (e: Exception) {
                                 Log.w(LOG_TAG, "Failed to check update for bundle ${bundle.name}", e)
+                                failedUids += bundle.uid
                                 null
                             }
                         }
@@ -417,8 +442,10 @@ class PatchBundleUpdater(
             }
         } catch (e: Exception) {
             Log.e(LOG_TAG, "Failed to quietly check for bundle updates", e)
+            failedUids += bundles.uids()
             emptyList()
         }
+        return BundleUpdateCheck(available, failedUids)
     }
 
     private fun progressLabelFor(bundle: RemotePatchBundle): String {
@@ -496,6 +523,9 @@ class PatchBundleUpdater(
         messages.showIfInForeground(message, bundle.displayTitle)
     }
 }
+
+/** What a check of the versions alone found: the updates [available], and the sources it could not reach. */
+class BundleUpdateCheck(val available: List<AvailableBundleUpdate>, val failedUids: Set<Int>)
 
 /** A remote source that has an update waiting, and the version waiting for it. */
 data class AvailableBundleUpdate(val bundleUid: Int, val version: String)

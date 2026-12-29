@@ -16,6 +16,8 @@ data class BundleUpdateProgress(
     val bytesRead: Long = 0L,
     val bytesTotal: Long? = null,
     val result: BundleUpdateResult = BundleUpdateResult.None,
+    /** Sources of a finished update that could not be checked or downloaded. */
+    val failed: Int = 0,
     /** Whether the update says nothing while it only checks, as nothing new may turn up. */
     val quiet: Boolean = false,
 )
@@ -29,7 +31,7 @@ enum class BundleUpdatePhase {
 enum class BundleUpdateResult {
     None,           // Update in progress
     Success,        // Successfully updated
-    NoUpdates,      // Already up to date
+    NoUpdates,      // Nothing new in the sources that could be checked
     NoInternet,     // No internet connection
     Error,          // Error occurred
     UpdatesAvailable, // Checked only, the updates found wait in pendingUpdates

@@ -39,10 +39,11 @@ import kotlin.time.Duration.Companion.seconds
 
 /** Bundle update status for snackbar display. */
 enum class BundleUpdateStatus {
-    Updating, // Update in progress
-    Success,  // Update completed successfully
-    Offline,  // Could not run without internet
-    Error     // Error occurred
+    Updating,   // Update in progress
+    Success,    // Update completed successfully
+    Incomplete, // Some of the sources could not be updated
+    Offline,    // Could not run without internet
+    Error       // Error occurred
 }
 
 /** What the patches dialog of an app shows: its sources in the order of their tabs. */
@@ -195,11 +196,14 @@ class HomeViewModel(
                 val checkingQuietly = progress?.quiet == true &&
                         progress.phase == BundleUpdatePhase.Checking
                 val status = when (progress?.result) {
-                    null, BundleUpdateResult.UpdatesAvailable -> null
+                    null -> null
+                    BundleUpdateResult.UpdatesAvailable ->
+                        BundleUpdateStatus.Incomplete.takeIf { progress.failed > 0 }
                     BundleUpdateResult.None ->
                         BundleUpdateStatus.Updating.takeUnless { refreshing || checkingQuietly }
                     BundleUpdateResult.Success,
-                    BundleUpdateResult.NoUpdates -> BundleUpdateStatus.Success
+                    BundleUpdateResult.NoUpdates ->
+                        if (progress.failed > 0) BundleUpdateStatus.Incomplete else BundleUpdateStatus.Success
                     BundleUpdateResult.NoInternet -> BundleUpdateStatus.Offline
                     BundleUpdateResult.Error -> BundleUpdateStatus.Error
                 }

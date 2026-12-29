@@ -1253,7 +1253,7 @@ class PatchBundleRepository(
         // The background check can run before the app has read them, so it waits for that
         val remoteBundles = awaitSnapshot().enabledSources.filterIsInstance<RemotePatchBundle>()
 
-        return updater.availableUpdates(remoteBundles).firstOrNull()
+        return updater.availableUpdates(remoteBundles).available.firstOrNull()
     }
 
     private suspend fun installUpdates(updated: Map<RemotePatchBundle, PatchBundleDownloadResult>) =
