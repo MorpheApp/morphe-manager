@@ -66,6 +66,7 @@ import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.otherBuildPatchesByUid
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchNamesByUid
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
+import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesLeftOutByUid
 import app.morphe.manager.patcher.patch.PatchLockState
 import app.morphe.manager.patcher.patch.PatchSourceRef
 import app.morphe.manager.patcher.patch.PathValidationResult
@@ -911,6 +912,7 @@ class PatcherViewModel(
             // Taken here as well as before patching, because a copy starts out with no snapshot of
             // its own and would flag every patch it was just built with as new
             seenPatches = bundles.values.patchNamesByUid(),
+            leftOutPatches = bundles.values.patchesLeftOutByUid(input.allowIncompatible),
             otherBuildPatches = bundles.values.otherBuildPatchesByUid()
         )
     }

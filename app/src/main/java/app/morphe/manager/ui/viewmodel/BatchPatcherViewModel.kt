@@ -705,8 +705,11 @@ class BatchPatcherViewModel(
             appName = item.appName,
             bundles = bundles,
             savedSelection = item.selection,
-            changes = if (prefs.useExpertMode.get()) savedConfiguration.changes(item.configurationKey, bundles)
-            else PatchChanges(),
+            changes = if (prefs.useExpertMode.get()) {
+                savedConfiguration.changes(item.configurationKey, bundles, item.forceVersionMismatch)
+            } else {
+                PatchChanges()
+            },
             initialOptions = item.options,
             // The plan was resolved against this app's install target, so the editor has to
             // lock patches by the same rules the run will be executed with

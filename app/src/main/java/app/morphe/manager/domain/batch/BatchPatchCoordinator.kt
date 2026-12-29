@@ -809,6 +809,7 @@ class BatchPatchCoordinator(
                 scope = item.bundles.mapTo(mutableSetOf()) { it.uid }.ifEmpty { item.selection.keys },
                 options = item.options,
                 seenPatches = item.bundles.associate { it.uid to it.patchNames },
+                leftOutPatches = item.bundles.associate { it.uid to it.leftOutPatchNames },
                 otherBuildPatches = item.bundles.associate { it.uid to it.otherBuildPatchNames }
             )
         }

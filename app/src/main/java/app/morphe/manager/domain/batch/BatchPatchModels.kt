@@ -158,6 +158,8 @@ enum class BatchInstallOutcome { INSTALLED, FAILED }
  *   the user deselected.
  * @param renamingPatchNames Those of [patchNames] that build the app under a package name of
  *   their own, which is what a run needs to know to tell a copy of the app from the app itself.
+ * @param leftOutPatchNames Those of [patchNames] the plan does not select on its own, see
+ *   [app.morphe.manager.patcher.patch.PatchBundleInfo.Scoped.patchesLeftOut].
  * @param otherBuildPatchNames Patches the source has for other builds of the app, see
  *   [app.morphe.manager.patcher.patch.PatchBundleInfo.Scoped.otherBuildPatches].
  */
@@ -167,6 +169,7 @@ data class BatchBundleRef(
     val version: String?,
     val patchNames: Set<String>,
     val renamingPatchNames: Set<String>,
+    val leftOutPatchNames: Set<String> = emptySet(),
     val otherBuildPatchNames: Set<String> = emptySet()
 )
 

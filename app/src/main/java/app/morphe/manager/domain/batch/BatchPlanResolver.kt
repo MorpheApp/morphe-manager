@@ -350,7 +350,7 @@ class BatchPlanResolver(
             options = emptyMap(),
             // Nothing is selected only where the defaults leave nothing, which is set up by hand
             selectedByHand = nothingSelected,
-            bundles = contributing.map { it.toRef() },
+            bundles = contributing.map { it.toRef(allowIncompatible) },
             experimentalVersion = support.isExperimental,
             state = when {
                 versionMismatch -> BatchItemState.VERSION_MISMATCH
@@ -403,7 +403,7 @@ class BatchPlanResolver(
             selection = selection.patches,
             options = options,
             selectedByHand = selection.selectedByHand,
-            bundles = contributing.map { it.toRef() },
+            bundles = contributing.map { it.toRef(allowIncompatible) },
             experimentalVersion = support.isExperimental,
             versionTargets = compatibleVersions.takeUnless { versionMismatch || source.version == UNSPECIFIED_VERSION }
                 .orEmpty(),
@@ -415,7 +415,7 @@ class BatchPlanResolver(
         )
     }
 
-    private fun PatchBundleInfo.Scoped.toRef() = BatchBundleRef(
+    private fun PatchBundleInfo.Scoped.toRef(allowIncompatible: Boolean) = BatchBundleRef(
         uid = uid,
         name = name,
         version = version,
@@ -423,6 +423,7 @@ class BatchPlanResolver(
         renamingPatchNames = patches
             .filter { it.declaresPackageName }
             .mapTo(mutableSetOf()) { it.name },
+        leftOutPatchNames = patchesLeftOut(allowIncompatible),
         otherBuildPatchNames = otherBuildPatches
     )
 
@@ -474,7 +475,9 @@ class BatchPlanResolver(
 
         // Patches added to a bundle since the last run follow their own default, the same rule
         // the expert dialog applies when it merges new patches in
-        val saved = savedConfiguration.selection(configurationKey, bundles, installerType, apkArchitecture)
+        val saved = savedConfiguration.selection(
+            configurationKey, bundles, installerType, apkArchitecture, allowIncompatible
+        )
         if (saved != null && saved.patches.isNotEmpty()) {
             return ResolvedSelection(
                 saved.patches.applyAvailability(installerType, apkArchitecture, patchesByName),

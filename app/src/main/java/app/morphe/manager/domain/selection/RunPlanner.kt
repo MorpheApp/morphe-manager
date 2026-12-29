@@ -126,12 +126,13 @@ internal fun simpleModeChoice(
     if (withPatches.isEmpty()) return SimpleChoice.NothingByDefault
 
     // The user picked both this source and the version, so both are respected even where the
-    // source does not list the version. One with no patches at all falls through
+    // source has nothing for the version. One with no patches at all falls through
     allBundles.find { it.uid == chosenUid }?.let { chosen ->
-        val patches = chosen.patchSequence(allowIncompatible = true)
+        val reachesIncompatible = allowIncompatible || chosen.compatible.isEmpty()
+        val patches = chosen.patchSequence(reachesIncompatible)
             .filter(target::defaultSelected)
             .mapTo(mutableSetOf()) { it.name }
-        if (patches.isNotEmpty()) return SimpleChoice.Patches(mapOf(chosen.uid to patches), allowIncompatible = true)
+        if (patches.isNotEmpty()) return SimpleChoice.Patches(mapOf(chosen.uid to patches), reachesIncompatible)
     }
 
     if (withPatches.size > 1) return SimpleChoice.Choose(withPatches)
@@ -240,7 +241,8 @@ class RunPlanner(
                 configurationKey,
                 contributingBundles,
                 target.installerType,
-                target.apkArchitecture
+                target.apkArchitecture,
+                request.allowIncompatible
             )
 
             // No saved selections - use default for the contributing bundles

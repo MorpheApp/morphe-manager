@@ -42,6 +42,7 @@ import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.patcher.patch.*
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.otherBuildPatchesByUid
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchNamesByUid
+import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesLeftOutByUid
 import app.morphe.manager.patcher.runtime.PatcherProcesses
 import app.morphe.manager.ui.model.*
 import app.morphe.manager.ui.model.navigation.Patcher
@@ -1128,6 +1129,7 @@ class PatchFlow(
                 scope = scope,
                 options = finalOptions,
                 seenPatches = bundles.patchNamesByUid(),
+                leftOutPatches = bundles.patchesLeftOutByUid(allowIncompatible),
                 otherBuildPatches = bundles.otherBuildPatchesByUid()
             )
         }

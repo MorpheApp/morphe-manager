@@ -207,6 +207,10 @@ sealed class PatchBundleInfo {
                 yieldAll(universal)
             }
         }
+
+        /** The patches [patchSequence] leaves out, by name. */
+        fun patchesLeftOut(allowIncompatible: Boolean): Set<String> =
+            if (allowIncompatible) emptySet() else incompatible.mapTo(mutableSetOf()) { it.name }
     }
 
     companion object Extensions {
@@ -231,6 +235,10 @@ sealed class PatchBundleInfo {
         /** Per source, every patch it offers, the snapshot a run records as seen. */
         fun Iterable<Scoped>.patchNamesByUid(): Map<Int, Set<String>> =
             associate { bundle -> bundle.uid to bundle.patches.mapTo(mutableSetOf()) { it.name } }
+
+        /** Per source, the [Scoped.patchesLeftOut] of a run. */
+        fun Iterable<Scoped>.patchesLeftOutByUid(allowIncompatible: Boolean): Map<Int, Set<String>> =
+            associate { it.uid to it.patchesLeftOut(allowIncompatible) }
 
         /** Per source, every patch it carries now by name. */
         fun Iterable<Scoped>.patchesByName(): Map<Int, Map<String, PatchInfo>> =
