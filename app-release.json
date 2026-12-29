@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-28T18:42:35",
-  "description": "## [2.14.0-dev.3](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.2...v2.14.0-dev.3) (2026-12-28)\n\n### Features\n\n* Blur menus, alerts and messages, and drop the Haze library ([37df8ae](https://github.com/MorpheApp/morphe-manager/commit/37df8ae77c06c491b53c8cf6714e553e016ca84b))\n\n### Performance Improvements\n\n* Keep hidden alert cards ready between page switches ([ef4a959](https://github.com/MorpheApp/morphe-manager/commit/ef4a959dddd96a20fe94346b900dd01a946b3f81))\n* Record the baseline profile again ([947c51f](https://github.com/MorpheApp/morphe-manager/commit/947c51fcf30b9ca37693ad8d90f610f6ee8b3c37))\n\n### Bug Fixes\n\n* Clear the update progress when its last source is removed ([4d840d6](https://github.com/MorpheApp/morphe-manager/commit/4d840d6970e7a2134ffde249a0faf791f6c1e0c9))",
-  "download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.14.0-dev.3/morphe-manager-2.14.0-dev.3.apk",
-  "signature_download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.14.0-dev.3/morphe-manager-2.14.0-dev.3.apk.asc",
-  "version": "2.14.0-dev.3"
+  "created_at": "2026-12-29T09:03:04",
+  "description": "## [2.14.0-dev.4](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.3...v2.14.0-dev.4) (2026-12-29)\n\n### Features\n\n* Show problems in the queue as notices with their actions ([dad4886](https://github.com/MorpheApp/morphe-manager/commit/dad4886ab82cd9f7f7ce18307345b31c96ae88ea))\n* Warn about selected patches made for other app versions ([5601e31](https://github.com/MorpheApp/morphe-manager/commit/5601e31e90b7078c7696981a92759c52f30119d2))\n* Warn in the queue about patches made for other app versions ([2ad50c5](https://github.com/MorpheApp/morphe-manager/commit/2ad50c58814f09f6bf65210f740100b3af5c7189))\n\n### Bug Fixes\n\n* Do not force in required patches made for other app versions ([bc40b71](https://github.com/MorpheApp/morphe-manager/commit/bc40b713852089c1a5a2f399af1772bd86c0ae97))\n* Keep patches for other app versions out of the selection ([592b258](https://github.com/MorpheApp/morphe-manager/commit/592b258775ffd768bceb7abd00f3515d0d8b1c52))",
+  "download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.14.0-dev.4/morphe-manager-2.14.0-dev.4.apk",
+  "signature_download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.14.0-dev.4/morphe-manager-2.14.0-dev.4.apk.asc",
+  "version": "2.14.0-dev.4"
 }
