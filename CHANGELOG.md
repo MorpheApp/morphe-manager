@@ -1,3 +1,20 @@
+## [2.14.0-dev.6](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.5...v2.14.0-dev.6) (2026-12-29)
+
+### Features
+
+* Explain why a patched app can't be installed and how to fix it ([427ce0c](https://github.com/MorpheApp/morphe-manager/commit/427ce0c163464ad3862ab478a0197564f06c18f4))
+* Offer the download page when a picked APK doesn't fit ([776d7d4](https://github.com/MorpheApp/morphe-manager/commit/776d7d4ddb302b19baee5f33a049d797b4d82a68))
+* Show every problem with a picked APK in one clear style ([1fa1ed9](https://github.com/MorpheApp/morphe-manager/commit/1fa1ed95e6abc8e733a0133adcfc2e9047d9ea2b))
+* Show installer and source problems in the same clear style ([1d8cd8c](https://github.com/MorpheApp/morphe-manager/commit/1d8cd8c0abf2070a177ee19ce7e5e975ed61acf0))
+* Show loading and headings the same way across the app ([adac610](https://github.com/MorpheApp/morphe-manager/commit/adac6102e72bb6acad1a563437e7ed6c605c5579))
+* Show manager update progress and errors on one screen ([1074d7d](https://github.com/MorpheApp/morphe-manager/commit/1074d7dc8e88792f7b14cfed97c80eb870e1a03d))
+
+### Bug Fixes
+
+* Find new patch releases right away when only checking for updates ([dd67ccd](https://github.com/MorpheApp/morphe-manager/commit/dd67ccd22ebca3ecfe04d64d135af51d9ed65912))
+* Show the changelog of a new patch release right away ([65f5746](https://github.com/MorpheApp/morphe-manager/commit/65f57463c3d773f35f9ceed78d9ea13a4416d2a3))
+* Stop calling sources up to date when they couldn't be checked ([fc4bd0f](https://github.com/MorpheApp/morphe-manager/commit/fc4bd0fe5805967bd8c16da96a03edc4f87e5e4d))
+
 ## [2.14.0-dev.5](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.4...v2.14.0-dev.5) (2026-12-29)
 
 ### Features
