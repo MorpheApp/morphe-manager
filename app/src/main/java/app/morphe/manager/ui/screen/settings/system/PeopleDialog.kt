@@ -345,6 +345,11 @@ fun DialogHostScope.PeopleDialog(
                         EmptyState(
                             message = stringResource(R.string.people_unavailable),
                             icon = MaterialSymbols.Rounded.Cloud_off,
+                            action = CardAction(
+                                icon = MaterialSymbols.Rounded.Refresh,
+                                label = stringResource(R.string.retry),
+                                onClick = { viewModel.loadPeople(locale) }
+                            ),
                             modifier = Modifier
                                 .animatedListItem(this)
                                 .endsBlock()

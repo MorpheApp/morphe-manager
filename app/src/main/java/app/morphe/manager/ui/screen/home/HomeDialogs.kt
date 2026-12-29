@@ -258,6 +258,7 @@ private fun DialogHostScope.PatchFlowDialog(
         is HomeDialog.UnsupportedVersion -> {
             val dialogState = dialog.state
             UnsupportedVersionWarningDialog(
+                appName = appName(dialogState.packageName),
                 packageName = dialogState.packageName,
                 version = dialogState.version,
                 versionCode = dialogState.versionCode,
@@ -266,6 +267,7 @@ private fun DialogHostScope.PatchFlowDialog(
                 isExperimental = dialogState.isExperimental,
                 isExpertMode = homeViewModel.prefs.useExpertMode.getBlocking(),
                 onDismiss = dismiss,
+                onPickAnother = storagePickerLauncher,
                 onProceed = { flow.proceedDespiteVersion(dialog) }
             )
         }
@@ -274,12 +276,15 @@ private fun DialogHostScope.PatchFlowDialog(
             appName = appName(dialog.state.packageName),
             packageName = dialog.state.packageName,
             onDismiss = dismiss,
+            onPickAnother = storagePickerLauncher,
             onProceed = { flow.proceedDespiteVersion(dialog) }
         )
 
         is HomeDialog.WrongPackage -> WrongPackageDialog(
+            appName = appName(dialog.state.expectedPackage),
             expectedPackage = dialog.state.expectedPackage,
             actualPackage = dialog.state.actualPackage,
+            onPickAnother = storagePickerLauncher,
             onDismiss = dismiss
         )
 
@@ -292,6 +297,7 @@ private fun DialogHostScope.PatchFlowDialog(
 
         // Shown when user picks a split APK for an app that prefers full APK
         is HomeDialog.SplitApkWarning -> ApkFileWarningDialog(
+            appName = appName(dialog.packageName),
             packageName = dialog.packageName,
             title = stringResource(R.string.home_split_apk_warning_title),
             message = stringResource(R.string.home_split_apk_warning_message),
@@ -302,6 +308,7 @@ private fun DialogHostScope.PatchFlowDialog(
 
         // Shown when the APK carries native code only for ABIs the device cannot run
         is HomeDialog.ForeignAbiWarning -> ApkFileWarningDialog(
+            appName = appName(dialog.packageName),
             packageName = dialog.packageName,
             title = stringResource(R.string.home_foreign_abi_warning_title),
             message = stringResource(

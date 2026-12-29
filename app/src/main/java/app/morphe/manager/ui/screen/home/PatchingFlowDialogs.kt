@@ -23,7 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -363,10 +362,81 @@ internal fun DialogHostScope.FilePickerPromptDialog(
 }
 
 /**
+ * What is wrong with an APK, or with patching the app on this device, set out as every failure is.
+ * It warns while [onProceed] leaves a way on, and is an error without one.
+ *
+ * @param status The problem in a word or two, over the app's name.
+ * @param onPickAnother Opens the file picker, or null where no other file helps.
+ * @param details What the problem comes down to, such as the versions or keys it is about.
+ */
+@Composable
+private fun DialogHostScope.ApkProblemDialog(
+    packageName: String?,
+    appName: String,
+    status: String,
+    message: CharSequence,
+    onDismiss: () -> Unit,
+    onPickAnother: (() -> Unit)? = null,
+    onProceed: (() -> Unit)? = null,
+    details: (@Composable () -> Unit)? = null
+) {
+    ListDialog(
+        onDismissRequest = onDismiss,
+        accentColor = rememberAppColor(packageName),
+        header = null,
+        footer = {
+            AppDialogActions(
+                actions = listOfNotNull(
+                    onPickAnother?.let {
+                        DialogAction(
+                            text = stringResource(R.string.home_split_apk_warning_pick_another),
+                            onClick = it,
+                            icon = MaterialSymbols.Rounded.Folder_open
+                        )
+                    },
+                    onProceed?.let {
+                        DialogAction(
+                            text = stringResource(R.string.home_dialog_unsupported_version_dialog_proceed),
+                            onClick = it,
+                            emphasis = DialogActionEmphasis.Outlined
+                        )
+                    },
+                    DialogAction(
+                        text = stringResource(if (onPickAnother != null) android.R.string.cancel else R.string.close),
+                        onClick = onDismiss,
+                        emphasis = DialogActionEmphasis.Outlined
+                    )
+                ),
+                layout = DialogButtonLayout.Vertical
+            )
+        }
+    ) {
+        val gradientColors = rememberAppMetadata()[packageName]?.gradientColors
+        FailureDetails(
+            status = status,
+            name = appName,
+            message = message,
+            icon = {
+                AppIcon(
+                    packageName = packageName,
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize(),
+                    placeholderGradientColors = gradientColors ?: AppCardColorDefaults.defaultGradientColors
+                )
+            },
+            tone = if (onProceed != null) SemanticTone.Warning else SemanticTone.Error,
+            iconFraction = AppIconContentFraction,
+            details = details
+        )
+    }
+}
+
+/**
  * Unsupported version warning dialog.
  */
 @Composable
 internal fun DialogHostScope.UnsupportedVersionWarningDialog(
+    appName: String,
     packageName: String?,
     version: String,
     versionCode: Long? = null,
@@ -375,65 +445,49 @@ internal fun DialogHostScope.UnsupportedVersionWarningDialog(
     isExperimental: Boolean = false,
     isExpertMode: Boolean,
     onDismiss: () -> Unit,
+    onPickAnother: () -> Unit,
     onProceed: () -> Unit
 ) {
     // The sources name this version and refuse only this build of it
     val versionCodeMismatch = !isExperimental && versionCode != null &&
             compatibleVersions.any { it.target.version == version }
-    val tags = versionTagsOf(isExperimental = isExperimental, isUnsupported = !isExperimental)
-    // The card is tinted by the same tag it is badged with, so it cannot read as two verdicts
-    val tone = tags.firstOrNull()?.tone ?: SemanticTone.Error
-    AppDialog(
-        onDismissRequest = onDismiss,
-        accentColor = rememberAppColor(packageName),
-        title = stringResource(R.string.home_dialog_unsupported_version_dialog_title),
-        description = stringResource(
+
+    ApkProblemDialog(
+        packageName = packageName,
+        appName = appName,
+        status = stringResource(
+            if (isExperimental) R.string.home_dialog_unsupported_version_experimental_label
+            else R.string.home_dialog_unsupported_version_dialog_title
+        ),
+        message = stringResource(
             when {
                 isExperimental -> R.string.home_dialog_unsupported_version_experimental_description
                 versionCodeMismatch -> R.string.home_dialog_unsupported_version_build_mismatch_description
                 else -> R.string.home_dialog_unsupported_version_dialog_description
             }
         ),
-        footer = {
-            AppDialogButtonRow(
-                primaryText = stringResource(R.string.home_dialog_unsupported_version_dialog_proceed),
-                onPrimaryClick = onProceed,
-                isPrimaryDestructive = true,
-                secondaryText = stringResource(android.R.string.cancel),
-                onSecondaryClick = onDismiss
-            )
-        }
+        onDismiss = onDismiss,
+        onPickAnother = onPickAnother,
+        onProceed = onProceed
     ) {
         Column(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
         ) {
-            VersionPanel(
-                color = tone.container.copy(alpha = 0.3f),
-                border = CardBorder.tinted(tone.accent),
-                header = {
-                    CardHeader(
-                        title = stringResource(R.string.home_selected_version),
-                        accentColor = tone.accent,
-                        icon = MaterialSymbols.Rounded.Check_circle
-                    )
-                }
-            ) {
-                VersionRow(
-                    version = version,
-                    tags = tags,
-                    buildCode = versionCode,
-                    emphasized = true,
-                    versionColor = tone.accent
-                )
-            }
+            VersionCard(
+                title = stringResource(R.string.home_selected_version),
+                icon = MaterialSymbols.Rounded.Check_circle,
+                version = version,
+                tags = versionTagsOf(isExperimental = isExperimental, isUnsupported = !isExperimental),
+                buildCode = versionCode
+            )
 
             val recommended = recommendedVersion?.version
             if (isExpertMode && compatibleVersions.isNotEmpty()) {
                 // Expert mode: every compatible version, under the source naming it
                 SourceVersionListCard(
                     versions = compatibleVersions,
-                    title = stringResource(R.string.home_dialog_unsupported_version_compatible_versions),
+                    title = stringResource(R.string.app_patches_compatible_versions),
                     icon = MaterialSymbols.Rounded.Checklist
                 )
             } else if (recommended != null) {
@@ -465,61 +519,27 @@ fun DialogHostScope.InvalidSignatureDialog(
     onProceed: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    AppDialog(
-        onDismissRequest = onDismiss,
-        accentColor = rememberAppColor(state.packageName),
-        title = stringResource(R.string.home_invalid_signature_title),
-        description = htmlAnnotatedString(
+    ApkProblemDialog(
+        packageName = state.packageName,
+        appName = state.appName,
+        status = stringResource(R.string.home_invalid_signature_title),
+        message = htmlAnnotatedString(
             stringResource(
                 if (state.broken) R.string.home_invalid_signature_broken_message
                 else R.string.home_invalid_signature_message,
                 state.appName
             )
         ),
-        footer = {
-            AppDialogActions(
-                actions = listOf(
-                    DialogAction(
-                        text = stringResource(R.string.home_split_apk_warning_pick_another),
-                        onClick = onPickAnother,
-                        icon = MaterialSymbols.Rounded.Folder_open
-                    ),
-                    DialogAction(
-                        text = stringResource(R.string.home_dialog_unsupported_version_dialog_proceed),
-                        onClick = onProceed,
-                        isDestructive = true
-                    ),
-                    DialogAction(
-                        text = stringResource(android.R.string.cancel),
-                        onClick = onDismiss
-                    )
-                ),
-                layout = DialogButtonLayout.Vertical
-            )
-        }
+        onDismiss = onDismiss,
+        onPickAnother = onPickAnother,
+        onProceed = onProceed
     ) {
-        val gradientColors = rememberAppMetadata()[state.packageName]?.gradientColors
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            ConfirmSubject(name = state.appName) { modifier ->
-                AppIcon(
-                    packageName = state.packageName,
-                    contentDescription = null,
-                    modifier = modifier,
-                    placeholderGradientColors = gradientColors ?: AppCardColorDefaults.defaultGradientColors
-                )
-            }
-
-            KeyComparison(
-                expectedLabel = stringResource(R.string.home_invalid_signature_expected),
-                expected = state.expectedCertificates,
-                actualLabel = stringResource(R.string.home_invalid_signature_actual),
-                actual = state.apkCertificates
-            )
-        }
+        KeyComparison(
+            expectedLabel = stringResource(R.string.home_invalid_signature_expected),
+            expected = state.expectedCertificates,
+            actualLabel = stringResource(R.string.home_invalid_signature_actual),
+            actual = state.apkCertificates
+        )
     }
 }
 
@@ -531,29 +551,22 @@ fun DialogHostScope.InvalidSignatureDialog(
  */
 @Composable
 fun DialogHostScope.ApkFileWarningDialog(
+    appName: String,
     packageName: String,
     title: String,
     message: String,
     onProceed: () -> Unit,
     onPickAnother: () -> Unit,
     onDismiss: () -> Unit
-) {
-    AppDialog(
-        onDismissRequest = onDismiss,
-        accentColor = rememberAppColor(packageName),
-        title = title,
-        description = htmlAnnotatedString(message),
-        footer = {
-            AppDialogButtonRow(
-                primaryText = stringResource(R.string.home_dialog_unsupported_version_dialog_proceed),
-                onPrimaryClick = onProceed,
-                secondaryText = stringResource(R.string.home_split_apk_warning_pick_another),
-                onSecondaryClick = onPickAnother,
-                secondaryIcon = MaterialSymbols.Rounded.Folder_open
-            )
-        }
-    )
-}
+) = ApkProblemDialog(
+    packageName = packageName,
+    appName = appName,
+    status = title,
+    message = htmlAnnotatedString(message),
+    onDismiss = onDismiss,
+    onPickAnother = onPickAnother,
+    onProceed = onProceed
+)
 
 /**
  * Warning dialog shown when the user selects an APK version that is marked experimental
@@ -564,56 +577,46 @@ fun DialogHostScope.ExperimentalVersionWarningDialog(
     appName: String,
     packageName: String?,
     onDismiss: () -> Unit,
+    onPickAnother: () -> Unit,
     onProceed: () -> Unit
-) {
-    ConfirmDialog(
-        title = stringResource(R.string.morphe_experimental_app_version_dialog_title),
-        message = htmlAnnotatedString(
-            stringResource(R.string.morphe_experimental_app_version_dialog_message, appName)
-        ),
-        primaryText = stringResource(R.string.home_dialog_unsupported_version_dialog_proceed),
-        onConfirm = onProceed,
-        onDismiss = onDismiss,
-        isPrimaryDestructive = false,
-        accentColor = rememberAppColor(packageName)
-    )
-}
+) = ApkProblemDialog(
+    packageName = packageName,
+    appName = appName,
+    status = stringResource(R.string.home_dialog_unsupported_version_experimental_label),
+    message = htmlAnnotatedString(
+        stringResource(R.string.morphe_experimental_app_version_dialog_message, appName)
+    ),
+    onDismiss = onDismiss,
+    onPickAnother = onPickAnother,
+    onProceed = onProceed
+)
 
 /**
  * Wrong package dialog.
  */
 @Composable
 fun DialogHostScope.WrongPackageDialog(
+    appName: String,
     expectedPackage: String,
     actualPackage: String,
+    onPickAnother: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    AppDialog(
-        onDismissRequest = onDismiss,
-        accentColor = rememberAppColor(expectedPackage),
-        title = stringResource(R.string.home_dialog_wrong_package_title),
-        description = stringResource(R.string.home_dialog_wrong_package_description),
-        footer = {
-            AppDialogOutlinedButton(
-                text = stringResource(R.string.close),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
+    ApkProblemDialog(
+        packageName = expectedPackage,
+        appName = appName,
+        status = stringResource(R.string.home_dialog_wrong_package_title),
+        message = stringResource(R.string.home_dialog_wrong_package_description),
+        onDismiss = onDismiss,
+        onPickAnother = onPickAnother
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            ValueComparison(
-                icon = MaterialSymbols.Rounded.Inventory_2,
-                expectedLabel = stringResource(R.string.home_dialog_expected_package),
-                expected = expectedPackage,
-                actualLabel = stringResource(R.string.home_dialog_selected_package),
-                actual = actualPackage
-            )
-        }
+        ValueComparison(
+            icon = MaterialSymbols.Rounded.Inventory_2,
+            expectedLabel = stringResource(R.string.home_dialog_expected_package),
+            expected = expectedPackage,
+            actualLabel = stringResource(R.string.home_dialog_selected_package),
+            actual = actualPackage
+        )
     }
 }
 
@@ -629,11 +632,11 @@ internal fun DialogHostScope.NoCompatibleVersionsDialog(
 ) {
     val deviceSdk = Build.VERSION.SDK_INT
 
-    AppDialog(
-        onDismissRequest = onDismiss,
-        accentColor = rememberAppColor(packageName),
-        title = stringResource(R.string.home_apk_no_compatible_versions_title),
-        description = htmlAnnotatedString(
+    ApkProblemDialog(
+        packageName = packageName,
+        appName = appName,
+        status = stringResource(R.string.home_apk_no_compatible_versions_title),
+        message = htmlAnnotatedString(
             stringResource(
                 R.string.home_apk_no_compatible_versions_message,
                 appName,
@@ -641,13 +644,7 @@ internal fun DialogHostScope.NoCompatibleVersionsDialog(
                 deviceSdk
             )
         ),
-        footer = {
-            AppDialogOutlinedButton(
-                text = stringResource(R.string.close),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
+        onDismiss = onDismiss
     )
 }
 
@@ -821,14 +818,12 @@ private fun List<BundledAppTarget>.buildCodeOf(version: String?): Long? =
 private val VersionPanelShape = RoundedCornerShape(Defaults.CornerLarge)
 
 /**
- * A card holding versions, one [VersionRow] after another: a source's own, in the neutral card or
- * edged in its color, or [color] and [border] for a card that stands for a verdict, such as a warning.
+ * A card holding versions, one [VersionRow] after another, neutral or edged in its source's color.
  * [header] is usually a [CardHeader].
  */
 @Composable
 private fun VersionPanel(
     modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp),
     border: BorderStroke? = CardBorder.neutral,
     header: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
@@ -836,7 +831,7 @@ private fun VersionPanel(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = VersionPanelShape,
-        color = color,
+        color = MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp),
         tonalElevation = 1.dp,
         border = border
     ) {
@@ -871,7 +866,6 @@ private fun VersionRow(
     onCopy: ((String) -> Unit)? = null,
     enabled: Boolean = true,
     emphasized: Boolean = selected == true,
-    versionColor: Color = dialogTextColor(),
     onClick: (() -> Unit)? = null,
     contentDescription: String? = null
 ) {
@@ -920,7 +914,7 @@ private fun VersionRow(
                     style = MaterialTheme.typography.bodyLarge,
                     fontFamily = FontFamily.Monospace,
                     fontWeight = if (emphasized) FontWeight.Bold else FontWeight.Normal,
-                    color = versionColor,
+                    color = dialogTextColor(),
                     maxLines = 1,
                     modifier = Modifier
                         .weight(1f)

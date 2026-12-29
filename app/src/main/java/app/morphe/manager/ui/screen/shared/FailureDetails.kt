@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -25,7 +26,8 @@ private val FailureIconSize = 112.dp
 /**
  * Content of a [ListDialog] about something that went wrong with one app, set the way the result
  * of a patching run is: its [icon] marked in [tone] over the [status], its [name] and what to do
- * about it, then the [details]. Centered between the dialog's bars, and scrolled once it outgrows them.
+ * about it, plain or an [AnnotatedString], then the [details]. Centered between the dialog's bars,
+ * and scrolled once it outgrows them.
  *
  * @param iconFraction Share of its slot the [icon] covers, as [AppIconContentFraction] for an app's.
  */
@@ -33,7 +35,7 @@ private val FailureIconSize = 112.dp
 fun FailureDetails(
     status: String,
     name: String,
-    message: String,
+    message: CharSequence,
     icon: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     tone: SemanticTone = SemanticTone.Error,
@@ -65,7 +67,7 @@ fun FailureDetails(
                     modifier = Modifier.semantics { heading() }
                 )
                 Text(
-                    text = message,
+                    text = message as? AnnotatedString ?: AnnotatedString(message.toString()),
                     style = MaterialTheme.typography.bodyLarge,
                     color = dialogSecondaryTextColor(),
                     textAlign = TextAlign.Center

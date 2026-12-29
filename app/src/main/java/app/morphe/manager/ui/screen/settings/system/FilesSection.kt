@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -246,13 +247,30 @@ private fun SigningKeyPreview(key: SigningKeyInfo) {
                 )
             }
 
-            MonospaceValuePanel(
-                value = fingerprintBytes
-                    .chunked(FINGERPRINT_BYTES_PER_LINE)
-                    .joinToString("\n") { it.joinToString(":") },
-                label = stringResource(R.string.settings_system_signing_key_fingerprint),
-                textStyle = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Center
+            FingerprintPanel(fingerprintBytes)
+        }
+    }
+}
+
+/** The full fingerprint in even lines, monospace so that it can be compared character by character. */
+@Composable
+private fun FingerprintPanel(bytes: List<String>) {
+    Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
+        Text(
+            text = stringResource(R.string.settings_system_signing_key_fingerprint),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        InfoPanel {
+            Text(
+                text = bytes.chunked(FINGERPRINT_BYTES_PER_LINE).joinToString("\n") { it.joinToString(":") },
+                style = MaterialTheme.typography.bodyMedium,
+                fontFamily = FontFamily.Monospace,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(Defaults.SpaceLarge)
             )
         }
     }

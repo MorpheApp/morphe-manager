@@ -130,10 +130,13 @@ fun DialogHostScope.RenameWarningDialog(
             verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            MonospaceValuePanel(
-                value = warning.resultPackageName,
-                label = stringResource(R.string.patcher_rename_result_package)
-            )
+            InfoPanel {
+                InfoRow(
+                    icon = MaterialSymbols.Rounded.Inventory_2,
+                    label = stringResource(R.string.patcher_rename_result_package),
+                    value = warning.resultPackageName
+                )
+            }
 
             if (warning.replacesExisting) {
                 Footnote(
@@ -171,15 +174,11 @@ fun DialogHostScope.MissingPatchesDialog(
             )
         }
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            MonospaceValuePanel(
-                value = patchNames.joinToString("\n"),
+        InfoPanel {
+            InfoRow(
+                icon = MaterialSymbols.Rounded.Extension_off,
                 label = stringResource(R.string.patcher_missing_patches_label),
-                tone = SemanticTone.Warning
+                value = patchNames.joinToString("\n")
             )
         }
     }

@@ -703,8 +703,8 @@ class PatchFlow(
         val expectedPackage = session?.packageName
         if (expectedPackage != null && selectedApp.packageName != expectedPackage) {
             selectedApp.discard()
-            endRun()
-            dialogs.open(
+            // The run goes on with another file, so it is kept until the dialog is turned down
+            dialogs.advanceTo(
                 HomeDialog.WrongPackage(
                     WrongPackageDialogState(
                         expectedPackage = expectedPackage,

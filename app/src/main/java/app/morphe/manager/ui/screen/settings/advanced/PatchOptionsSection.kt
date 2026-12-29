@@ -124,7 +124,12 @@ fun PatchOptionsSection(
             loadError != null -> EmptyState(
                 message = stringResource(R.string.settings_advanced_patch_options_load_error),
                 icon = MaterialSymbols.Rounded.Error,
-                subtitle = loadError
+                subtitle = loadError,
+                action = CardAction(
+                    icon = MaterialSymbols.Rounded.Refresh,
+                    label = stringResource(R.string.retry),
+                    onClick = patchOptionsViewModel::refresh
+                )
             )
 
             else -> {

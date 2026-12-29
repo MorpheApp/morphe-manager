@@ -58,6 +58,7 @@ class AboutViewModel(
 
     /** @param locale Language of the app, which the summaries of the contributors are shown in. */
     fun loadPeople(locale: Locale) {
+        peopleUnavailable = false
         viewModelScope.launch {
             peopleUnavailable = !peopleRepository.refresh(locale)
         }
