@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Mise à jour de Morphe disponible</string>
     <string name="home_update_available_subtitle">Nouvelle version prête à installer</string>
+    <string name="home_whats_new_subtitle">Appuyez pour voir les nouveautés</string>
+    <string name="home_manager_update_failed_subtitle">Appuyez pour voir ce qui n\'a pas fonctionné</string>
     <string name="home_blocked_source_title">Source de patchs bloquée détectée</string>
     <string name="home_blocked_source_subtitle">Appuyez pour consulter et supprimer</string>
     <string name="home_metadata_errors_title">Certaines sources de patchs sont indisponibles</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">Appuyez pour les télécharger</string>
     <string name="home_repatch_available_subtitle">Nouveaux patchs ou nouvelles versions d\'application</string>
     <string name="home_repatch_available_add_subtitle">Appuyez pour ajouter à la file d\'attente</string>
+    <string name="home_update_incomplete">Mise à jour incomplète</string>
     <string name="home_update_error">Mise à jour échouée</string>
     <string name="home_update_error_subtitle">Une erreur s\'est produite lors de la mise à jour des sources</string>
     <string name="home_updating_sources">Mise à jour des sources…</string>
@@ -271,7 +274,8 @@
     <string name="sources_signing_key_changed_local">Le fichier n\'est pas signé avec la clé utilisée précédemment par cette source. Pour lui faire confiance, supprimez la source puis ajoutez à nouveau le fichier</string>
     <string name="sources_release_incomplete_named">\'%s\' n\'a pas été mis à jour car sa dernière version ne contient aucun patch que Morphe puisse charger</string>
     <string name="sources_release_incomplete_local">Le fichier ne contient aucun patch que Morphe puisse charger. Il a probablement été compilé sans prise en charge d\'Android</string>
-    <string name="sources_signing_key_trust_title">Faire confiance à la nouvelle clé ?</string>
+    <string name="sources_signing_key_changed">La clé de signature a changé</string>
+    <string name="sources_signing_key_missing">Version non signée</string>
     <string name="sources_signing_key_trust_message">La dernière version est signée avec une clé différente. Soit le développeur a remplacé sa clé, soit quelqu\'un d\'autre a publié cette version. Ne lui faites confiance que si le développeur a annoncé une nouvelle clé</string>
     <string name="sources_signing_key_trust_message_unsigned">La dernière version n\'est pas signée. Soit le développeur a cessé de signer ses versions, soit quelqu\'un d\'autre a publié cette version. Ne lui faites confiance que si le développeur l\'a annoncé</string>
     <string name="sources_signing_key_trusted">Clé de confiance</string>
@@ -390,6 +394,8 @@ Choisissez d'où provient son APK"</string>
     <string name="expert_mode_universal_patches">Patchs universels</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Versions compatibles</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Les désélectionner</string>
     <string name="expert_mode_new_patches">Nouveau</string>
     <string name="expert_mode_options_customized">Personnalisées</string>
     <string name="expert_mode_patch_required_by_installer">Nécessaire pour la cible d\'installation sélectionnée</string>
@@ -413,13 +419,14 @@ Choisissez d'où provient son APK"</string>
 
 Pour de meilleurs résultats, cette application recommande d'effectuer le patching d'un &lt;b&gt;APK complet&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Sélectionner un autre APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Télécharger un autre APK</string>
     <string name="home_foreign_abi_warning_title">APK pour un autre appareil</string>
     <string name="home_foreign_abi_warning_message">"Cet APK ne contient du code natif que pour &lt;b&gt;%1$s&lt;/b&gt;, que cet appareil (&lt;b&gt;%2$s&lt;/b&gt;) ne peut pas exécuter.
 
 L'application patchée ne s'installera pas ici. Choisissez plutôt un APK compilé pour cet appareil"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Expérimentale</string>
     <string name="home_dialog_unsupported_version_experimental_description">Cette version bénéficie d\'un support expérimental et peut être instable ou incomplète</string>
-    <string name="morphe_experimental_app_version_dialog_title">Voulez-vous expérimenter ? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Cette version de &lt;b&gt;%s&lt;/b&gt; bénéficie d'un support expérimental.
 
 🔧 Attendez-vous à des comportements inhabituels de l'application ou à des bugs non identifiés pendant que les patchs sont affinés pour cette version de l'application"</string>
@@ -427,7 +434,6 @@ L'application patchée ne s'installera pas ici. Choisissez plutôt un APK compil
     <string name="home_dialog_unsupported_version_dialog_description">Cette version de l\'APK n\'est pas recommandée. Continuer peut rendre l\'application dysfonctionnelle</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Continuer quand même</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Versions compatibles :</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Non pris en charge</string>
     <string name="home_version_copy">Copier la version</string>
     <string name="home_version_copied">Version copiée</string>
@@ -436,8 +442,8 @@ L'application patchée ne s'installera pas ici. Choisissez plutôt un APK compil
     <string name="home_dialog_unsupported_version_build_mismatch_description">Il s\'agit d\'un build différent de la même version. Les patchs nécessitent un build spécifique</string>
     <string name="home_dialog_wrong_package_title">Mauvais paquet sélectionné</string>
     <string name="home_dialog_wrong_package_description">L\'APK sélectionné ne correspond pas à l\'application que vous aviez l\'intention de patcher</string>
-    <string name="home_dialog_expected_package">Paquet attendu :</string>
-    <string name="home_dialog_selected_package">Paquet sélectionné :</string>
+    <string name="home_dialog_expected_package">Package attendu</string>
+    <string name="home_dialog_selected_package">Package sélectionné</string>
     <string name="home_outdated_patches_dialog_title">Les patchs peuvent être obsolètes</string>
     <string name="home_outdated_patches_dialog_message">De nouveaux patchs sont disponibles mais pas encore téléchargés</string>
     <string name="home_outdated_patches_dialog_warning">Le patching avec des patchs obsolètes peut rendre l\'application inutilisable</string>
@@ -702,10 +708,11 @@ Restaurer remet la version patchée. Désactive les mises à jour automatiques p
     <string name="patcher_split_step_writing">Écriture de l\'APK fusionné</string>
     <string name="patcher_split_step_finalizing">Finalisation de la fusion de l\'APK</string>
     <string name="patcher_conflict_title">Paquet en conflit</string>
-    <string name="patcher_conflict_subtitle">Vous devez désinstaller la version existante</string>
-    <string name="patcher_conflict_unremovable_subtitle">La version existante ne peut pas être désinstallée depuis ici</string>
-    <string name="patcher_conflict_permissions_subtitle">D\'autres applications détiennent les autorisations qu\'elle déclare</string>
-    <string name="patcher_conflict_hint">L\'application patchée utilise un certificat différent de celui de la version installée. La désinstallation effacera toutes les données de l\'application</string>
+    <string name="patcher_conflict_hint">L\'application installée est signée avec une clé différente, Android ne peut donc pas la mettre à jour. Désinstallez-la d\'abord. Cela effacera ses données</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">L\'application installée semble déjà patchée, mais avec une clé de signature différente. Pour conserver ses données, importez cette clé dans %1$s et patchez à nouveau. Sans la clé, désinstallez d\'abord l\'application. Cela efface ses données</string>
+    <string name="patcher_conflict_newer_hint">Android ne peut pas remplacer l\'application installée par une version plus ancienne. Patchez la même version ou une version plus récente pour conserver ses données, ou désinstallez-la d\'abord</string>
+    <string name="patcher_conflict_key_installed">Clé installée</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Conçu pour %s, il pourrait donc ne pas démarrer ici. Enregistrez-le pour l\'installer sur cet appareil</string>
     <string name="patcher_installed_conflict_title">Désinstallation nécessaire</string>
@@ -905,7 +912,15 @@ La désinstallation effacera définitivement toutes les données de l'applicatio
     <string name="settings_appearance_color_accents_description">Utilise la couleur de chaque application et source au lieu de la couleur l\'accentuation</string>
     <string name="settings_appearance_outlines">Contours</string>
     <string name="settings_appearance_outlines_description">Affiche un fin contour autour des cartes, des panneaux et des boutons</string>
+    <string name="settings_appearance_glass">Style de verre</string>
     <string name="settings_appearance_blur">Flou</string>
+    <string name="settings_appearance_glass_solid">Unie</string>
+    <string name="settings_appearance_glass_solid_description">Masque ce qui défile sous les en-têtes, barres et panneaux</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Dépoli</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Liquide</string>
+    <string name="settings_appearance_glass_liquid_description">Déforme ce qui défile sous les en-têtes, barres et panneaux comme une lentille</string>
     <string name="settings_appearance_blur_description">Floute ce qui défile derrière les en-têtes, les barres et les panneaux</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Langue de l\'application</string>
@@ -1161,9 +1176,8 @@ Les dimensions des images doivent être les suivantes :
     <string name="installer_status_shizuku_unsupported">La version de Shizuku installée n\'est pas prise en charge</string>
     <string name="installer_action_open_shizuku">Ouvrir Shizuku</string>
     <string name="installer_hint_generic">L\'installation a échoué. Réessayez ou choisissez un installateur différent</string>
-    <string name="installer_hint_conflict">Une autre application portant ce nom de paquet est déjà installée. Désinstallez-la avant de continuer</string>
     <string name="installer_hint_conflict_system">Une application système portant ce nom de paquet est installée, et les applications système ne peuvent pas être désinstallées. Patchez-la avec son propre nom de paquet ou montez-la avec root</string>
-    <string name="installer_hint_conflict_elsewhere">Une copie de cette application signée différemment est installée dans un autre profil, tel qu\'un profil professionnel ou un espace privé. Il peut également s\'agir d\'une copie désinstallée dont les données ont été conservées. Supprimez cette copie pour continuer</string>
+    <string name="installer_hint_conflict_elsewhere">Une copie de cette application signée différemment est installée pour un autre utilisateur de cet appareil ou dans un autre profil, tel qu\'un profil professionnel ou un espace privé. Il peut également s\'agir d\'une copie désinstallée dont les données ont été conservées. Supprimez cette copie pour continuer</string>
     <string name="installer_hint_conflict_permissions">Ces applications partagent des autorisations avec cette application et sont signées différemment : %s. Désinstallez-les, ou patchez cette application avec son propre nom de paquet</string>
     <string name="installer_hint_conflict_permissions_unremovable">Ces applications partagent des autorisations avec cette application et sont signées différemment : %s. Certaines ne peuvent pas être désinstallées depuis ici, patchez donc cette application avec son propre nom de paquet</string>
     <string name="installer_confirm_notification_title">Confirmez l\'installation</string>
@@ -1172,9 +1186,10 @@ Les dimensions des images doivent être les suivantes :
     <string name="installer_external_launched">Ouverture de %s…</string>
     <string name="installer_external_timeout">%s n\'a pas confirmé l\'installation. Vérifiez l\'autre application et réessayez</string>
     <string name="installer_external_success">%s a signalé une installation réussie</string>
-    <string name="installer_unavailable_title">%s indisponible</string>
+    <string name="installer_unavailable_badge">Installateur indisponible</string>
     <string name="installer_unavailable_message">Votre installateur préféré (%s) est actuellement indisponible. Vous pouvez résoudre le problème et réessayer, ou utiliser l\'installateur standard à la place</string>
-    <string name="installer_unavailable_shizuku_hint">Assurez-vous que Shizuku est en cours d\'exécution et que l\'autorisation a été accordée à cette application</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Vous pouvez réessayer l\'installation</string>
     <string name="installer_choose_another">Choisir un autre installateur</string>
     <string name="installer_play_store_warning_title">Installer en tant qu\'application du Play Store ?</string>
     <string name="installer_play_store_warning_message">L\'application patchée sera enregistrée comme étant installée depuis Google Play Store. Cela peut aider des services comme Android Auto à la reconnaître comme une application du Play Store, mais ce n\'est pas garanti pour chaque application ou appareil. Le comportement peut varier selon la version d\'Android, la ROM, la marque de l\'appareil et les vérifications spécifiques à l\'application</string>
@@ -1509,7 +1524,6 @@ Détails : %2$s"</string>
     <string name="apply">Appliquer</string>
     <string name="confirm">Confirmer</string>
     <string name="warning">Avertissement</string>
-    <string name="error_">Erreur</string>
     <string name="failed">Échoué</string>
     <string name="canceled">Annulé</string>
     <string name="ready">Prêt</string>
@@ -1657,6 +1671,8 @@ Détails : %2$s"</string>
     <string name="ready_to_install_update">Prêt à installer la mise à jour</string>
     <string name="update_completed">Mise à jour installée</string>
     <string name="install_update_manager_failed">Échec de l\'installation de la mise à jour</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">La version de Morphe installée est signée avec une clé différente. Android ne peut donc pas la mettre à jour. Sauvegardez vos données dans %1$s, désinstallez-la, puis installez la nouvelle version depuis %2$s</string>
     <string name="installing_manager_update">Installation de la mise à jour…</string>
     <string name="installing_manager_update_hint">Morphe va se fermer pour terminer la mise à jour</string>
     <string name="downloading_manager_update">Téléchargement de la mise à jour…</string>

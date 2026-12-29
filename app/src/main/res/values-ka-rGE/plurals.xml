@@ -42,6 +42,7 @@
         <item quantity="one">დაამატეთ %s წყარო</item>
         <item quantity="other">დაამატეთ %s წყარო</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">პაჩის წყაროები %s აპლიკაციისთვის</item>
         <item quantity="other">პაჩის წყაროები %s აპლიკაციისთვის</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s წყარო დამალულია ამ აპლიკაციისთვის. აირჩიეთ აპლიკაცია აპების ჩანართზე და გახსენით პაჩის წყაროები, რომ დააბრუნოთ ის.</item>
         <item quantity="other">%s წყარო დამალულია ამ აპლიკაციისთვის. აირჩიეთ აპლიკაცია აპების ჩანართზე და გახსენით პაჩის წყაროები, რომ დააბრუნოთ ისინი.</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">შერჩეული %s პატჩია, რომელიც შექმნილია აპლიკაციის სხვა ვერსიებისთვის და შესაძლოა არ იმუშაოს</item>
+        <item quantity="other">შერჩეული %s პატჩია, რომლებიც შექმნილია აპლიკაციის სხვა ვერსიებისთვის და შესაძლოა არ იმუშაოს</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s წყარო დამალულია. შეეხეთ საჩვენებლად</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d ახალი</item>
         <item quantity="other">%1$s · %2$d ახალი</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s ახალი გამოშვება</item>
-        <item quantity="other">%s ახალი გამოშვება</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d ბმული ჩართულია</item>
         <item quantity="other">%d ბმული ჩართულია</item>

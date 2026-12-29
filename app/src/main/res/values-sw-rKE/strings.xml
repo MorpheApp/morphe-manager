@@ -220,6 +220,7 @@
     <string name="sources_management_metadata_unavailable_hint">Toleo la hivi karibuni halikuweza kukaguliwa. Kupakia kwa kifurushi kilichosakinishwa bado inafanya kazi, na ukaguzi wa sasisho ujao utajaribu tena</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Bundle ya patch haikuweza kupakuliwa. URL ya chanzo inaweza kuwa si sahihi au faili haipo</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Kifurushi cha patch hakikuweza kupakuliwa. URL ya chanzo inaweza kuwa si sahihi au faili haipo. Gusa ili kuibadilisha</string>
+    <string name="sources_management_awaits_download_hint">Kifurushi cha viraka bado hakijapakuliwa. Gusa ili kukipakua</string>
     <string name="sources_management_outdated_manager_badge">Sasisha Morphe</string>
     <string name="sources_management_outdated_manager_hint">Chanzo hiki kimeundwa kwa ajili ya patcher %1$s, lakini Morphe %2$s inajumuisha patcher %3$s. Sasisha Morphe ili kuitumia</string>
     <string name="sources_management_held_back_badge">Kimefeli</string>
@@ -270,7 +271,6 @@
     <string name="sources_signing_key_changed_local">Faili halijasainiwa na ufunguo ambao chanzo hiki kilitumia hapo awali. Ili kuliamini, futa chanzo na uongeze faili hili tena</string>
     <string name="sources_release_incomplete_named">\'%s\' haikusasishwa kwa sababu toleo lake la hivi karibuni halina viraka ambavyo Morphe inaweza kupakia</string>
     <string name="sources_release_incomplete_local">Faili hili halina viraka ambavyo Morphe inaweza kupakia. Inawezekana lilijengwa bila msaada wa Android</string>
-    <string name="sources_signing_key_trust_title">Uamini ufunguo mpya?</string>
     <string name="sources_signing_key_trust_message">Toleo la hivi karibuni limesainiwa na ufunguo tofauti. Ama msanidi programu alibadilisha ufunguo wake, au mtu mwingine alichapisha toleo hili. Liamini tu ikiwa msanidi programu alitangaza ufunguo mpya</string>
     <string name="sources_signing_key_trust_message_unsigned">Toleo la hivi karibuni halijasainiwa. Ama msanidi programu aliaacha kusaini matoleo, au mtu mwingine alichapisha toleo hili. Liamini tu ikiwa msanidi programu alitangaza hivyo</string>
     <string name="sources_signing_key_trusted">Ufunguo ulioaminika</string>
@@ -389,10 +389,13 @@ Chagua mahali pa kuchukulia APK yake"</string>
     <string name="expert_mode_universal_patches">Patch za ulimwengu</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Matoleo yanayooana</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Yachague tena</string>
     <string name="expert_mode_new_patches">Mpya</string>
     <string name="expert_mode_options_customized">Iliyoboreshwa</string>
     <string name="expert_mode_patch_required_by_installer">Inahitajika kwa lengo la usakinishaji lililochaguliwa</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Imetumika hata hivyo, inahitajika na %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Haikupatikana kwa lengo la usakinishaji lililochaguliwa</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Inahitaji APK iliyojengwa kwa ajili ya %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Vyanzo vingi vya patch vimechaguliwa</string>
@@ -412,21 +415,19 @@ Chagua mahali pa kuchukulia APK yake"</string>
 
 Kwa matokeo bora, programu hii inapendekeza kutumia &lt;b&gt;full APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Chagua APK nyingine</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
     <string name="home_foreign_abi_warning_title">APK ya kifaa kingine</string>
     <string name="home_foreign_abi_warning_message">"APK hii ina msimbo asilia wa &lt;b&gt;%1$s&lt;/b&gt; pekee, ambao kifaa hiki (&lt;b&gt;%2$s&lt;/b&gt;) hakiwezi kuendesha.
 
 Programu iliyorekebishwa haitaidhinishwa hapa. Badala yake chagua APK iliyojengwa kwa ajili ya kifaa hiki"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Ya majaribio</string>
     <string name="home_dialog_unsupported_version_experimental_description">Toleo hili lina msaada wa majaribio na linaweza kuwa lisilo thabiti au lisilo kamili</string>
-    <string name="morphe_experimental_app_version_dialog_title">Je, unataka kufanya majaribio? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Toleo hili la &lt;b&gt;%s&lt;/b&gt; lina msaada wa awali wa majaribio.
 
 🔧 Tarajia tabia isiyo ya kawaida ya programu au hitilafu zisizojulikana wakati viraka vinaboreshwa kwa toleo hili la programu"</string>
-    <string name="home_dialog_unsupported_version_dialog_title">Toleo Lisiloungwa Mkono</string>
     <string name="home_dialog_unsupported_version_dialog_description">Hii APK si toleo la programu linalopendekezwa. Kuendelea kunaweza kusababisha programu isifanye kazi</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Endelea tu</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Matoleo yanayooana:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Haishikiliwi</string>
     <string name="home_version_copy">Nakili toleo</string>
     <string name="home_version_copied">Toleo limenakiliwa</string>
@@ -435,8 +436,6 @@ Programu iliyorekebishwa haitaidhinishwa hapa. Badala yake chagua APK iliyojengw
     <string name="home_dialog_unsupported_version_build_mismatch_description">Huu ni build tofauti ya toleo lile lile. Patches zinahitaji build maalum</string>
     <string name="home_dialog_wrong_package_title">Kifurushi kisichosahihi kimechaguliwa</string>
     <string name="home_dialog_wrong_package_description">Hii APK iliyochaguliwa si ya programu uliyokusudia kuifanyia patch</string>
-    <string name="home_dialog_expected_package">Kifurushi kinachotarajiwa:</string>
-    <string name="home_dialog_selected_package">Kifurushi kilichochaguliwa:</string>
     <string name="home_outdated_patches_dialog_title">Patch zinaweza kuwa za zamani</string>
     <string name="home_outdated_patches_dialog_message">Patch mpya zaidi zinapatikana lakini hazijapakuliwa bado</string>
     <string name="home_outdated_patches_dialog_warning">Kupatch kwa kutumia patch za zamani kunaweza kusababisha programu kuharibika</string>
@@ -700,10 +699,7 @@ Programu iliyorekebishwa haitaidhinishwa hapa. Badala yake chagua APK iliyojengw
     <string name="patcher_split_step_writing">Inaandika APK iliyounganishwa</string>
     <string name="patcher_split_step_finalizing">Inakamilisha APK iliyounganishwa</string>
     <string name="patcher_conflict_title">Mgongano wa kifurushi</string>
-    <string name="patcher_conflict_subtitle">Unapaswa kuondoa toleo lililopo</string>
-    <string name="patcher_conflict_unremovable_subtitle">Toleo lililopo haliwezi kufutwa hapa</string>
-    <string name="patcher_conflict_permissions_subtitle">Programu nyingine zina ruhusa ambazo imetangaza</string>
-    <string name="patcher_conflict_hint">Programu iliyorekebishwa inatumia cheti tofauti na toleo lililosakinishwa. Kufuta kutaondoa data zote za programu</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Imeundwa kwa ajili ya %s, hivyo inaweza isianze hapa. Ihifadhi iliuisakinishe kwenye kifaa hicho</string>
     <string name="patcher_installed_conflict_title">Kufuta kunahitajika</string>
@@ -807,6 +803,7 @@ Kuondoa programu kutaondoa data zote za programu kabisa"</string>
     <string name="patcher_out_of_memory_message">Patcher imeishiwa na kumbukumbu ikiwa na heap ya %1$s MB. Programu hii ni kubwa mno kwa patch zilizochaguliwa. Jaribu kufanya patch kwa vyanzo vichache vya patch, au chagua patch chache</string>
     <string name="install_app_success">Imesakinishwa kwa mafanikio</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Programu imesakinishwa, lakini Morphe haikuweza kuiongeza kwenye programu zako zilizobadilishwa</string>
     <string name="install_app_fail">Imeshindwa kusakinisha programu: %s</string>
     <string name="install_ignore_signature">Sakinisha hata hivyo</string>
     <string name="install_ignore_signature_description">Inahifadhi data ya programu, lakini inafanya kazi tu ikiwa moduli ya root itazima uhakiki wa saini ya Android</string>
@@ -902,7 +899,15 @@ Kuondoa programu kutaondoa data zote za programu kabisa"</string>
     <string name="settings_appearance_color_accents_description">Inatumia rangi ya kila programu na chanzo badala ya rangi ya msisitizo</string>
     <string name="settings_appearance_outlines">Mistari ya nje</string>
     <string name="settings_appearance_outlines_description">Huchora ukingo mwembamba kuzunguka kadi, paneli na vitufe</string>
+    <string name="settings_appearance_glass">Mtindo wa kioo</string>
     <string name="settings_appearance_blur">Ufifishaji</string>
+    <string name="settings_appearance_glass_solid">Imara</string>
+    <string name="settings_appearance_glass_solid_description">Huficha kinachoviringishwa chini ya vichwa vya habari, mipasi na paneli</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Kioo cha ukungu</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Kimiminika</string>
+    <string name="settings_appearance_glass_liquid_description">Hupinda kinachoviringishwa chini ya vichwa vya habari, mipasi na paneli kama lenzi</string>
     <string name="settings_appearance_blur_description">Hufifisha kinachoviringishwa chini ya vichwa, vishindo na paneli</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Lugha ya programu</string>
@@ -1155,9 +1160,7 @@ Vipimo vya picha lazima viwe kama ifuatavyo:
     <string name="installer_status_shizuku_unsupported">Toleo la Shizuku lililosakinishwa halitungwi</string>
     <string name="installer_action_open_shizuku">Fungua Shizuku</string>
     <string name="installer_hint_generic">Usakinishaji umefeli. Jaribu tena au badilisha kwenda kwa kisakinishi kingine</string>
-    <string name="installer_hint_conflict">Programu nyingine yenye jina hili la kifurushi tayari imesakinishwa. Iondoe kabla ya kuendelea</string>
     <string name="installer_hint_conflict_system">Programu ya mfumo yenye jina hili la kifurushi imesakinishwa, na programu za mfumo haziwezi kufutwa. Ipatche chini ya jina lake binafsi la kifurushi, au iunganishe kwa root</string>
-    <string name="installer_hint_conflict_elsewhere">Nakala ya programu hii iliyosainiwa tofauti imesakinishwa katika wasifu mwingine, kama vile wasifu wa kazi au nafasi ya siri. Inaweza pia kuwa ni moja iliyofutwa huku data yake ikihifadhiwa. Ondoa nakala hiyo ili kuendelea</string>
     <string name="installer_hint_conflict_permissions">Programu hizi zinashiriki ruhusa na programu hii na zimesainiwa tofauti: %s. Zifute, au ipatche programu hii chini ya jina lake binafsi la kifurushi</string>
     <string name="installer_hint_conflict_permissions_unremovable">Programu hizi zinashiriki ruhusa na programu hii na zimesainiwa tofauti: %s. Baadhi haziwezi kuondolewa hapa, hivyo fanyia programu hii patch chini ya jina lake la kifurushi</string>
     <string name="installer_confirm_notification_title">Thibitisha usakinishaji</string>
@@ -1166,9 +1169,8 @@ Vipimo vya picha lazima viwe kama ifuatavyo:
     <string name="installer_external_launched">Inafungua %s…</string>
     <string name="installer_external_timeout">%s haikuthibitisha usakinishaji. Angalia programu nyingine na ujaribu tena</string>
     <string name="installer_external_success">%s imeripoti usakinishaji wa mafanikio</string>
-    <string name="installer_unavailable_title">%s haipatikani</string>
     <string name="installer_unavailable_message">Kisakinishi chako unachokipendelea (%s) hakipatikaniki kwa sasa. Unaweza kurekebisha tatizo hili na ujaribu tena, au tumia kisakinishi cha kawaida badala yake</string>
-    <string name="installer_unavailable_shizuku_hint">Hakikisha Shizuku inafanya kazi na ruhusa imetolewa kwa programu hii</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
     <string name="installer_choose_another">Chagua kisakinishi kingine</string>
     <string name="installer_play_store_warning_title">Sakinisha kama Play Store?</string>
     <string name="installer_play_store_warning_message">Programu iliyopatchwa itarekodiwa kama imesakinishwa kutoka Google Play Store. Hii inaweza kusaidia huduma kama Android Auto kuitambua kama programu ya Play Store, lakini haijahakikishwa kwa kila programu au kifaa. Tabia inaweza kutofautiana kulingana na toleo la Android, ROM, chapa ya kifaa, na uhakiki mahususi wa programu</string>
@@ -1498,11 +1500,9 @@ Maelezo: %2$s"</string>
     <string name="filter">Chuja</string>
     <string name="group">Kundi</string>
     <string name="reset">Weka upya</string>
-    <string name="reset_all">Weka Upya Vyote</string>
     <string name="apply">Tumia</string>
     <string name="confirm">Thibitisha</string>
     <string name="warning">Onyo</string>
-    <string name="error_">Hitilafu</string>
     <string name="failed">Imeshindwa</string>
     <string name="canceled">Imefutwa</string>
     <string name="ready">Tayari</string>
@@ -1650,6 +1650,7 @@ Maelezo: %2$s"</string>
     <string name="ready_to_install_update">Tayari kusakinisha sasisho</string>
     <string name="update_completed">Sasisho limesakinishwa</string>
     <string name="install_update_manager_failed">Imeshindwa kusakinisha sasisho</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
     <string name="installing_manager_update">Inasakinisha sasisho…</string>
     <string name="installing_manager_update_hint">Morphe itafungwa ili kukamilisha sasisho</string>
     <string name="downloading_manager_update">Inapakua sasisho…</string>

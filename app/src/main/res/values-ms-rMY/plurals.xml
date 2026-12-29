@@ -33,11 +33,15 @@
     <plurals name="sources_dialog_add_count">
         <item quantity="other">Tambah %s sumber</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="other">Sumber tampalan untuk %s aplikasi</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="other">%s sumber tersembunyi untuk aplikasi ini. Pilih aplikasi pada tab Aplikasi dan buka Sumber Tampalan untuk mengembalikannya</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="other">%s tampalan yang dipilih dibuat untuk versi aplikasi lain dan mungkin gagal</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="other">%s sumber tersembunyi. Ketik untuk tunjukkan</item>
@@ -154,9 +158,7 @@
     <plurals name="sources_apps_count_with_new">
         <item quantity="other">%1$s · %2$d baharu</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="other">%s keluaran baharu</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="other">%d pautan didayakan</item>
     </plurals>

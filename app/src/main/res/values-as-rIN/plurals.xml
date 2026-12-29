@@ -42,6 +42,7 @@
         <item quantity="one">%s টা উত্‍স যোগ কৰক</item>
         <item quantity="other">%s টা উত্‍স যোগ কৰক</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">%s এপৰ বাবে প্যাচ উত্‍স</item>
         <item quantity="other">%s এপৰ বাবে পেচৰ উৎসসমূহ</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">এই এপটোৰ বাবে %s উৎস লুকাই থোৱা হৈছে। ইয়াক ঘূৰাই আনিবলৈ Apps টেবত এপটো বাছনি কৰক আৰু Patch sources খোলক</item>
         <item quantity="other">এই এপটোৰ বাবে %s উৎস লুকাই থোৱা হৈছে। ইয়াক ঘূৰাই আনিবলৈ Apps টেবত এপটো বাছনি কৰক আৰু Patch sources খোলক</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">নিৰ্বাচিত %s টা পেচ অন্য এপ সংস্কৰণৰ বাবে তৈয়াৰ কৰা হৈছে আৰু ই বিফল হ\'ব পাৰে</item>
+        <item quantity="other">নিৰ্বাচিত %s টা পেচ অন্য এপ সংস্কৰণৰ বাবে তৈয়াৰ কৰা হৈছে আৰু ই বিফল হ\'ব পাৰে</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s উৎস লুকাই আছে। দেখিবলৈ টেপ কৰক</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d নতুন</item>
         <item quantity="other">%1$s · %2$d নতুন</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s নতুন মুক্তি</item>
-        <item quantity="other">%s টা নতুন মুক্তি</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d টা লিংক সক্ৰিয় কৰা হৈছে</item>
         <item quantity="other">%d টা লিংক সক্ৰিয় কৰা হৈছে</item>

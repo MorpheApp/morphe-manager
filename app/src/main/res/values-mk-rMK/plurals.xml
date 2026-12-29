@@ -42,6 +42,7 @@
         <item quantity="one">Додај %s извор</item>
         <item quantity="other">Додај %s извори</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Извори на поправки за %s апликација</item>
         <item quantity="other">Извори на поправки за %s апликации</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">Изворот %s е скриен за оваа апликација. Изберете ја апликацијата во табот Апликации и отворете Извори за закрпи за да го вратите</item>
         <item quantity="other">Изворите %s се скриени за оваа апликација. Изберете ја апликацијата во табот Апликации и отворете Извори за закрпи за да ги вратите</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s избраниот закрпа е направена за други верзии на апликацијата и може да не успее</item>
+        <item quantity="other">%s избраните закрпи се направени за други верзии на апликацијата и може да не успеат</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s извор е skjкриен. Допрете за да прикажете</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d нови</item>
         <item quantity="other">%1$s · %2$d нови</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s ново издание</item>
-        <item quantity="other">%s нови изданија</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d линка е овозможен</item>
         <item quantity="other">%d овозможени врски</item>

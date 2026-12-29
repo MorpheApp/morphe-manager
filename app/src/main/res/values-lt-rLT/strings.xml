@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe atnaujinimas prieinamas</string>
     <string name="home_update_available_subtitle">Nauja versija paruošta įdiegti</string>
+    <string name="home_whats_new_subtitle">Bakstelėkite, kad pamatytumėte, kas nauja</string>
+    <string name="home_manager_update_failed_subtitle">Bakstelėkite, kad pamatytumėte, kas nepavyko</string>
     <string name="home_blocked_source_title">Aptiktas užblokuotas pataisų šaltinis</string>
     <string name="home_blocked_source_subtitle">Palieskite, kad peržiūrėtumėte ir pašalintumėte</string>
     <string name="home_metadata_errors_title">Kai kurie pataisų šaltiniai neprieinami</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">Bakstelėkite, kad juos atsisiųstytumėte</string>
     <string name="home_repatch_available_subtitle">Nauji pataisai arba programėlės versijos</string>
     <string name="home_repatch_available_add_subtitle">Bakstelėkite, kad pridėtumėte į eilę</string>
+    <string name="home_update_incomplete">Atnaujinimas nebaigtas</string>
     <string name="home_update_error">Nepavyko atnaujinti</string>
     <string name="home_update_error_subtitle">Atnaujinant šaltinius kažkas nepavyko</string>
     <string name="home_updating_sources">Atnaujinami šaltiniai…</string>
@@ -220,6 +223,7 @@
     <string name="sources_management_metadata_unavailable_hint">Nepavyko patikrinti naujausio versijos išleidimo. Patikslinimas su įdiegtu paketu vis dar veikia, o kitos atnaujinimo patikros metu bus pabandytumėte dar kartą</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Šaltinio paketo rinkinys nepavyko atsisiųsti. Galbūt neteisingas šaltinio URL arba failas neegzistuoja.</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Pataisų rinkinio nepavyko atsisiųsti. Šaltinio URL gali būti neteisingas arba failo nėra. Bakstelėkite, kad jį pakeistumėte</string>
+    <string name="sources_management_awaits_download_hint">Pleistro paketas dar neatsisiųstas. Palieskite, kad jį atsisiųstumėte</string>
     <string name="sources_management_outdated_manager_badge">Atnaujinti „Morphe“</string>
     <string name="sources_management_outdated_manager_hint">Šis šaltinis sukurtas pataisymo įrankiui %1$s, o „Morphe“ %2$s apima pataisymo įrankį %3$s. Atnaujinkite „Morphe“, kad galėtumėte jį naudoti</string>
     <string name="sources_management_held_back_badge">Sugriuvo</string>
@@ -270,7 +274,8 @@
     <string name="sources_signing_key_changed_local">Failas nėra pasirašytas raktu, kurio šis šaltinis naudojo anksčiau. Norėdami jį patikėti, ištrinkite šaltinį ir pridėkite failą iš naujo</string>
     <string name="sources_release_incomplete_named">\"%s\" nebuvo atnaujinta, nes naujausiame išleidime nėra patch\'ų, kuriuos Morphe galėtų įkrauti</string>
     <string name="sources_release_incomplete_local">Faile nėra patch\'ų, kuriuos Morphe galėtų įkrauti. Tikriausiai jis buvo sukurtas be \"Android\" palaikymo</string>
-    <string name="sources_signing_key_trust_title">Pasitikėti nauju raktu?</string>
+    <string name="sources_signing_key_changed">Pasikeitė pasirašymo raktas</string>
+    <string name="sources_signing_key_missing">Relizas nepasirašytas</string>
     <string name="sources_signing_key_trust_message">Naujausia versija pasirašyta kitu raktu. Galbūt kūrėjas pakeitė savo raktą arba šią versiją paskelbė kažkas kitas. Pasitikėkite ja tik tada, jei kūrėjas pranešė apie naują raktą</string>
     <string name="sources_signing_key_trust_message_unsigned">Naujausia versija nėra pasirašyta. Galbūt kūrėjas nustojo pasirašyti versijas arba šią versiją paskelbė kažkas kitas. Pasitikėkite ja tik tada, jei kūrėjas tai pranešė</string>
     <string name="sources_signing_key_trusted">Pasitikėtas raktas</string>
@@ -389,10 +394,13 @@ Pasirinkite, iš kur paimti jos APK"</string>
     <string name="expert_mode_universal_patches">Univeralus pataisymai</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Suderinamos versijos</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Atšvinkite juos</string>
     <string name="expert_mode_new_patches">Nauja</string>
     <string name="expert_mode_options_customized">Pritaikyta</string>
     <string name="expert_mode_patch_required_by_installer">Būtina pasirinktam diegimo tikslui</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Taikoma vis tiek, reikalauja %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Neprieinama pasirinktam diegimo tikslui</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Reikia APK, sukurto %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Pasirinkta keli šaltiniai</string>
@@ -412,13 +420,14 @@ Pasirinkite, iš kur paimti jos APK"</string>
 
 Norint gauti geriausią rezultatą, ši programa rekomenduoja pataisyti &lt;b&gt;visą APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Pasirinkite kitą APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Atsisiųskite kitą APK</string>
     <string name="home_foreign_abi_warning_title">APK kitam įrenginiui</string>
     <string name="home_foreign_abi_warning_message">"Šis APK turi tik natyvų kodą &lt;b&gt;%1$s&lt;/b&gt;, kurio šis įrenginys (&lt;b&gt;%2$s&lt;/b&gt;) paleidžti negali.
 
 Patikslinta programėlė čia nebus įdiegta. Vietoje to pasirinkite šiam įrenginiui skirtą APK"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperimentinis</string>
     <string name="home_dialog_unsupported_version_experimental_description">Ši versija turi eksperimentinę palaikymą ir gali būti nestabili arba nebaigta</string>
-    <string name="morphe_experimental_app_version_dialog_title">Ar norite eksperimentuoti? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Ši versija &lt;b&gt;%s&lt;/b&gt; turi ankstyvą eksperimentinį palaikymą.
 
 🔧 Tikėkitės keisto programėlės elgesio arba neatpažintų klaidų, kol pataisos šiai programėlės versijai yra tobulinamos"</string>
@@ -426,7 +435,6 @@ Patikslinta programėlė čia nebus įdiegta. Vietoje to pasirinkite šiam įren
     <string name="home_dialog_unsupported_version_dialog_description">Šis APK yra nerekomenduota programos versija. Toliau veikti gali lemti neveikiancią programą</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Vis tiek tęsti</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Suderinamos versijos:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Nepalaikomas</string>
     <string name="home_version_copy">Kopijuoti versiją</string>
     <string name="home_version_copied">Versija nukopijuota</string>
@@ -435,8 +443,8 @@ Patikslinta programėlė čia nebus įdiegta. Vietoje to pasirinkite šiam įren
     <string name="home_dialog_unsupported_version_build_mismatch_description">Tai kita tos pačios versijos kompiliacija. Pataisoms reikia konkrečios kompiliacijos</string>
     <string name="home_dialog_wrong_package_title">Pasirinktas netinkamas failas</string>
     <string name="home_dialog_wrong_package_description">Pasirinktas APK failas nėra skirtas jums reikiamo programavimo apipavidalinimui</string>
-    <string name="home_dialog_expected_package">Lauktas paketas:</string>
-    <string name="home_dialog_selected_package">Pasirinktas failas:</string>
+    <string name="home_dialog_expected_package">Lauktas paketas</string>
+    <string name="home_dialog_selected_package">Pasirinktas failas</string>
     <string name="home_outdated_patches_dialog_title">Patobėjimai gali būti pasenę</string>
     <string name="home_outdated_patches_dialog_message">Prieinami naujesni pataisai, tačiau jie dar nėra atsisiųsti</string>
     <string name="home_outdated_patches_dialog_warning">Pataisius pasenusiomis pataisomis, programa gali sugesti</string>
@@ -700,10 +708,11 @@ Patikslinta programėlė čia nebus įdiegta. Vietoje to pasirinkite šiam įren
     <string name="patcher_split_step_writing">Rašomas sulietas APK failas</string>
     <string name="patcher_split_step_finalizing">Baigiamas sulietas APK failas</string>
     <string name="patcher_conflict_title">Paketų konfliktas</string>
-    <string name="patcher_conflict_subtitle">Jums reikia išdiegti egzistuoja versija</string>
-    <string name="patcher_conflict_unremovable_subtitle">Esamos versijos galima pašalinti iš čia</string>
-    <string name="patcher_conflict_permissions_subtitle">Kitos programėlės turi deklaruotų leidimų</string>
-    <string name="patcher_conflict_hint">Pataisyta programa naudoja kitą sertifikatą nei įdiegta versija. Pašalinus bus ištrinti visi programos duomenys</string>
+    <string name="patcher_conflict_hint">Įdiegta programėlė pasirašyta kitu raktu, todėl „Android“ jos negali atnaujinti. Pirmiausia ją pašalinkite. Tai ištrins jos duomenis</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Atrodos, kad įdiegta programėlė jau yra pataisyta, tačiau naudojamas kitas pasirašymo raktas. Norėdami išsaugoti duomenis, importuokite tą raktą į %1$s ir pataisykite vėl. Be rakto pirmiausia ištrinkite programėlę. Tai ištrins jos duomenis</string>
+    <string name="patcher_conflict_newer_hint">\"Android\" negali pakeisti įdiegtos programėlės senesne versija. Norėdami išsaugoti duomenis, pataisykite tą pačią arba naujesnę versiją, arba pirmiausia ištrinkite programėlę</string>
+    <string name="patcher_conflict_key_installed">Įdiegtas raktas</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Sukurta %s, todėl čia gali neprisileisti. Išsaugokite, kad įdiegtumėte tame įrenginyje</string>
     <string name="patcher_installed_conflict_title">Išdiegimas būtinas</string>
@@ -807,6 +816,7 @@ Pašalinus bus visam laikui ištrinti visi programos duomenys."</string>
     <string name="patcher_out_of_memory_message">Pataisymo įrankiui baigėsi atmintis su %1$s MB krūva. Ši programėlė per didelė pasirinktoms pataisoms. Bandykite pataisyti naudojant mažiau pataisų šaltinių arba pasirinkite mažiau pataisų</string>
     <string name="install_app_success">Sėkmingai įdiegta</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Programa įdiegta, tačiau Morphe nepavyko pridėti jos prie jūsų pritaikytų programų</string>
     <string name="install_app_fail">Nepavyko įdiegti programos: %s</string>
     <string name="install_ignore_signature">Vis tiek įdiegti</string>
     <string name="install_ignore_signature_description">Išsaugo programos duomenis, bet veikia tik tuo atveju, jei root modulis išjungia „Android“ parašo tikrinimą</string>
@@ -902,7 +912,15 @@ Pašalinus bus visam laikui ištrinti visi programos duomenys."</string>
     <string name="settings_appearance_color_accents_description">Naudojamas kiekvienos programėlės ir šaltinio spalva, o ne akcentinė</string>
     <string name="settings_appearance_outlines">Kontūrai</string>
     <string name="settings_appearance_outlines_description">Nubrėžia ploną kraštą aplink korteles, skydelius ir mygtukus</string>
+    <string name="settings_appearance_glass">Stiklo stilius</string>
     <string name="settings_appearance_blur">Blukinimas</string>
+    <string name="settings_appearance_glass_solid">Vienlydis</string>
+    <string name="settings_appearance_glass_solid_description">Paslepia tai, kas slyja po antraščių, juostų ir panelių</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Matuminis</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Skystas</string>
+    <string name="settings_appearance_glass_liquid_description">Lygiai per lėšį išlenkia tai, kas slyja po antraščių, juostų ir panelių</string>
     <string name="settings_appearance_blur_description">Neryškiuoja tai, kas slenka po antraštėmis, juostomis ir skyriais</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Programėlės kalba</string>
@@ -1155,9 +1173,8 @@ Vaizdų matmenys turi būti tokie:
     <string name="installer_status_shizuku_unsupported">Įdiegta „Shizuku“ versija nepalaikoma</string>
     <string name="installer_action_open_shizuku">Atidaryti „Shizuku“</string>
     <string name="installer_hint_generic">Diegimas nepavyko. Bandykite dar kartą arba pasirinkite kitą diegimo įrankį</string>
-    <string name="installer_hint_conflict">Jau įdiegta kita programa tokiu paketo pavadinimu. Prieš tęsdami pašalinkite ją</string>
     <string name="installer_hint_conflict_system">Įdengta sisteminė programėlė su šiuo paketo pavadimu, o sisteminių programėlių pašalinti negalima. Patikslinkite ją naudojant unikalią paketo pavadinimą arba įmontuokite ją naudojant root teisėmis</string>
-    <string name="installer_hint_conflict_elsewhere">Kito profilio, pavyzdžiui, darbo profilio ar privačios erdvės, įdengta šios programėlės kopija su kitu parašu. Tai taip pat gali būti programėlė, kuri buvo pašalinta, bet jos duomenys išsaugoti. Norėdami tęsti, pašalinkite tą kopiją</string>
+    <string name="installer_hint_conflict_elsewhere">Kito pasirašymo kopija šios programėlės yra įdiegta kitam šio įrenginio vartotojui arba kitame profilyje, pavyzdžiui, darbo profilyje ar privačioje erdvėje. Tai taip pat gali būti programėlė, kuri buvo ištrinta, bet jos duomenys buvo išsaugoti. Norėdami tęsti, pašalinkite tą kopiją</string>
     <string name="installer_hint_conflict_permissions">Šios programėlės dalijasi leidimais su šia programėle ir turi skirtingus parašus: %s. Pašalinkite jas arba patikslinkite šią programėlę naudojant unikalią paketo pavadinimą</string>
     <string name="installer_hint_conflict_permissions_unremovable">Šios programėlės dalijasi leidimais su šia programėle ir yra pasirašytos kitaip: %s. Kai kurių čia pašalinti neįmanoma, todėl modifikuokite šią programėlę naudodami jai skirtą paketo pavadinimą</string>
     <string name="installer_confirm_notification_title">Patvirtinkite diegimą</string>
@@ -1166,9 +1183,10 @@ Vaizdų matmenys turi būti tokie:
     <string name="installer_external_launched">Atidaroma %s…</string>
     <string name="installer_external_timeout">%s nepatvirtino diegimo. Patikrinkite kitą programą ir bandykite dar kartą</string>
     <string name="installer_external_success">%s pranešė apie sėkmingą diegimą</string>
-    <string name="installer_unavailable_title">%s neprieinama</string>
+    <string name="installer_unavailable_badge">Įdiegiklis neprieinamas</string>
     <string name="installer_unavailable_message">Jūsų pageidaujamas diegimo įrankis (%s) šiuo metu neprieinamas. Galite išspręsti problemą ir bandyti dar kartą arba naudoti standartinį diegimo įrankį</string>
-    <string name="installer_unavailable_shizuku_hint">Įsitikinkite, kad „Shizuku“ veikia ir šiai programai suteiktas leidimas</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Galite pabandyti įdiegti dar kartą</string>
     <string name="installer_choose_another">Pasirinkti kitą diegimo įrankį</string>
     <string name="installer_play_store_warning_title">Diegti kaip Play Store?</string>
     <string name="installer_play_store_warning_message">Pataisyta programa bus užregistruota kaip įdiegta iš „Google Play“ parduotuvės. Tai gali padėti tokioms paslaugoms kaip „Android Auto“ atpažinti ją kaip „Play“ parduotuvės programą, tačiau tai negarantuojama kiekvienai programai ar įrenginiui. Veikimas gali skirtis priklausomai nuo „Android“ versijos, ROM, įrenginio gamintojo ir programai būdingų patikrų</string>
@@ -1502,7 +1520,6 @@ Išsami informacija: %2$s"</string>
     <string name="apply">Taikyti</string>
     <string name="confirm">Patvirtinti</string>
     <string name="warning">Įspėjimas</string>
-    <string name="error_">Klaida</string>
     <string name="failed">Nepavyko</string>
     <string name="canceled">Atšaukta</string>
     <string name="ready">Paruošta</string>
@@ -1650,6 +1667,8 @@ Išsami informacija: %2$s"</string>
     <string name="ready_to_install_update">Naujinimas paruoštas diegimui</string>
     <string name="update_completed">Naujinimas įdiegtas</string>
     <string name="install_update_manager_failed">Nepavyko įdiegti naujinimo</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Įdiegta \"Morphe\" programėlė pasirašyta kitu raktu, todėl „Android“ jos neatnaujina. Pasirūpinkite atsarginiu kopijavimu %1$s, ištrinkite ją ir tada įdiekite naują versiją iš %2$s</string>
     <string name="installing_manager_update">Diegiamas naujinimas…</string>
     <string name="installing_manager_update_hint">„Morphe“ užsidarys, kad užbaigtų naujinimą</string>
     <string name="downloading_manager_update">Atsisiunčiamas naujinimas…</string>

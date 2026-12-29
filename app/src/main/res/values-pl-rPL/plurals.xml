@@ -60,6 +60,7 @@
         <item quantity="many">Dodaj %s źródeł</item>
         <item quantity="other">Dodaj %s źródeł</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Źródła modyfikacji dla %s aplikacji</item>
         <item quantity="few">Źródła modyfikacji dla %s aplikacji</item>
@@ -71,6 +72,12 @@
         <item quantity="few">%s źródła są ukryte dla tej aplikacji. Wybierz aplikację w zakładce Aplikacje i otwórz Źródła modyfikacji, aby je przywrócić</item>
         <item quantity="many">%s źródeł jest ukrytych dla tej aplikacji. Wybierz aplikację w zakładce Aplikacje i otwórz Źródła modyfikacji, aby je przywrócić</item>
         <item quantity="other">%s źródeł jest ukrytych dla tej aplikacji. Wybierz aplikację w zakładce Aplikacje i otwórz Źródła modyfikacji, aby je przywrócić</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s wybrana modyfikacja została stworzona dla innych wersji aplikacji i może nie zadziałać</item>
+        <item quantity="few">%s wybrane modyfikacje zostały stworzone dla innych wersji aplikacji i mogą nie zadziałać</item>
+        <item quantity="many">%s wybranych modyfikacji zostało stworzonych dla innych wersji aplikacji i może nie zadziałać</item>
+        <item quantity="other">%s wybranych modyfikacji zostało stworzonych dla innych wersji aplikacji i może nie zadziałać</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">Ukryto %s źródło. Dotknij, aby pokazać</item>
@@ -298,12 +305,7 @@
         <item quantity="many">%1$s · %2$d nowych</item>
         <item quantity="other">%1$s · %2$d nowych</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s nowe wydanie</item>
-        <item quantity="few">%s nowe wydania</item>
-        <item quantity="many">%s nowych wydań</item>
-        <item quantity="other">%s nowych wydań</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d włączony link</item>
         <item quantity="few">%d włączone linki</item>

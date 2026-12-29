@@ -60,6 +60,13 @@
         <item quantity="many">Додати %s джерел</item>
         <item quantity="other">Додати %s джерела</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Не вдалося оновити %s джерело</item>
+        <item quantity="few">Не вдалося оновити %s джерела</item>
+        <item quantity="many">Не вдалося оновити %s джерел</item>
+        <item quantity="other">Не вдалося оновити %s джерела</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Джерела патчів для %s застосунку</item>
         <item quantity="few">Джерела патчів для %s застосунків</item>
@@ -71,6 +78,12 @@
         <item quantity="few">%s джерела приховано для цього застосунку. Виберіть застосунок на вкладці \"Застосунки\" та відкрийте \"Джерела патчів\", щоб повернути їх</item>
         <item quantity="many">%s джерел приховано для цього застосунку. Виберіть застосунок на вкладці \"Застосунки\" та відкрийте \"Джерела патчів\", щоб повернути їх</item>
         <item quantity="other">%s джерела приховано для цього застосунку. Виберіть застосунок на вкладці \"Застосунки\" та відкрийте \"Джерела патчів\", щоб повернути їх</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s вибраний патч створено для інших версій застосунку, він може не спрацювати</item>
+        <item quantity="few">%s вибрані патчі створено для інших версій застосунку, вони можуть не спрацювати</item>
+        <item quantity="many">%s вибраних патчів створено для інших версій застосунку, вони можуть не спрацювати</item>
+        <item quantity="other">%s вибраного патча створено для інших версій застосунку, він може не спрацювати</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s джерело приховано. Натисніть, щоб показати</item>
@@ -298,11 +311,12 @@
         <item quantity="many">%1$s · %2$d нових</item>
         <item quantity="other">%1$s · %2$d нового</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s новий реліз</item>
-        <item quantity="few">%s нові релізи</item>
-        <item quantity="many">%s нових релізів</item>
-        <item quantity="other">%s нового релізу</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s новий реліз після %2$s</item>
+        <item quantity="few">%1$s нові релізи після %2$s</item>
+        <item quantity="many">%1$s нових релізів після %2$s</item>
+        <item quantity="other">%1$s нового релізу після %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d посилання увімкнено</item>

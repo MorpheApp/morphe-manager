@@ -51,6 +51,7 @@
         <item quantity="few">Dodaj %s izvora</item>
         <item quantity="other">Dodaj %s izvora</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Izvori zakrpa za %s aplikaciju</item>
         <item quantity="few">Izvori zakrpa za %s aplikacije</item>
@@ -60,6 +61,11 @@
         <item quantity="one">%s izvor je skriven za ovu aplikaciju. Odaberite aplikaciju na kartici Aplikacije i otvorite Izvore zakrpa da biste ga vratili</item>
         <item quantity="few">%s izvora su skrivena za ovu aplikaciju. Odaberite aplikaciju na kartici Aplikacije i otvorite Izvore zakrpa da biste ih vratili</item>
         <item quantity="other">%s izvora je skriveno za ovu aplikaciju. Odaberite aplikaciju na kartici Aplikacije i otvorite Izvore zakrpa da biste ih vratili</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s odabrani zakrpa je napravljena za druge verzije aplikacije i može zakazati</item>
+        <item quantity="few">%s odabrane zakrpe su napravljene za druge verzije aplikacije i mogu zakazati</item>
+        <item quantity="other">%s odabranih zakrpa su napravljene za druge verzije aplikacije i mogu zakazati</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s izvor skriven. Dodirnite za prikaz</item>
@@ -250,11 +256,7 @@
         <item quantity="few">%1$s · %2$d nove</item>
         <item quantity="other">%1$s · %2$d novih</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s novo izdanje</item>
-        <item quantity="few">%s nova izdanja</item>
-        <item quantity="other">%s novih izdanja</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d link omogućen</item>
         <item quantity="few">%d linka omogućena</item>

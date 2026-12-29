@@ -69,6 +69,7 @@
         <item quantity="many">Cuir %s bhfoinse leis</item>
         <item quantity="other">Cuir %s foinse leis</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Foinsí paiste le haghaidh %s aip</item>
         <item quantity="two">Foinsí paiste le haghaidh %s aip</item>
@@ -82,6 +83,13 @@
         <item quantity="few">Tá foinsí %s i bhfolach don aip seo. Roghnaigh an aip ar an gcluaisín Aipeanna agus oscail Foinsí paiste chun iad a thabhairt ar ais.</item>
         <item quantity="many">Tá foinsí %s i bhfolach don aip seo. Roghnaigh an aip ar an gcluaisín Aipeanna agus oscail Foinsí paiste chun iad a thabhairt ar ais.</item>
         <item quantity="other">Tá foinsí %s i bhfolach don aip seo. Roghnaigh an aip ar an gcluaisín Aipeanna agus oscail Foinsí paiste chun iad a thabhairt ar ais.</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">Tá an pátraí %s roghnaithe déanta do leaganacha eile den app agus seans go Nfailfeadh sé</item>
+        <item quantity="two">Tá na pátraí %s roghnaithe déanta do leaganacha eile den app agus seans go Nfailfidís</item>
+        <item quantity="few">Tá na pátraí %s roghnaithe déanta do leaganacha eile den app agus seans go Nfailfidís</item>
+        <item quantity="many">Tá na pátraí %s roghnaithe déanta do leaganacha eile den app agus seans go Nfailfidís</item>
+        <item quantity="other">Tá na pátraí %s roghnaithe déanta do leaganacha eile den app agus seans go Nfailfidís</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s fhoinse i bhfolach. Tapáil chun taispeáint.</item>
@@ -346,13 +354,7 @@
         <item quantity="many">%1$s · %2$d nua</item>
         <item quantity="other">%1$s · %2$d nua</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s leagan nua</item>
-        <item quantity="two">%s leagan nua</item>
-        <item quantity="few">%s leagan nua</item>
-        <item quantity="many">%s leagan nua</item>
-        <item quantity="other">%s leagan nua</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d nasc cumasaithe</item>
         <item quantity="two">%d naisc chumasaithe</item>

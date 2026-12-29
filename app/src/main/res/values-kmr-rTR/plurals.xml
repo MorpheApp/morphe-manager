@@ -42,6 +42,7 @@
         <item quantity="one">%s çavkaniyê zêde bike</item>
         <item quantity="other">%s çavkaniyan zêde bike</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Çavkaniyên Pêçanê ji bo %s sepanê</item>
         <item quantity="other">Çavkaniyên Pêçanê ji bo %s sepanan</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s çavkanî ji bo vê sepanê veşartî ye. Di taba Sepan de sepanê hilbijêre û Çavkaniyên Pêçanê veke da ku ew vegere.</item>
         <item quantity="other">%s çavkanî ji bo vê sepanê veşartî ne. Di taba Sepan de sepanê hilbijêre û Çavkaniyên Pêçanê veke da ku ew dîsa werin.</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">patchê %s ê hat hilbijartî ji bo versiyonên din ên sepanê hatiye çêkirin û dibe ku bisekinê</item>
+        <item quantity="other">patchên %s yên hatin hilbijartin ji bo versiyonên din ên sepanê hatine çêkirin û dibe ku bisekinên</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s çavkanî veşartî ye. Ji bo nîşandanê bikirtîne</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d nû</item>
         <item quantity="other">%1$s · %2$d nû</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s guhertoya nû</item>
-        <item quantity="other">%s guhertoyên nû</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d girêdan çalak e</item>
         <item quantity="other">%d girêdan çalak in</item>

@@ -42,6 +42,7 @@
         <item quantity="one">स्त्रोत %s जोडा</item>
         <item quantity="other">स्त्रोत %s जोडा</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">%s ॲपसाठी पॅच स्त्रोत</item>
         <item quantity="other">%s ॲप्ससाठी पॅच स्त्रोत</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">या ॲपसाठी %s स्रोत लपवलेला आहे. तो पुन्हा मिळवण्यासाठी Apps टॅबवर ॲप निवडा आणि Patch sources उघडा</item>
         <item quantity="other">या ॲपसाठी %s स्रोत लपवलेले आहेत. ते पुन्हा मिळवण्यासाठी Apps टॅबवर ॲप निवडा आणि Patch sources उघडा</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">निवडलेला %s पॅच इतर ॲप आवृत्तींसाठी बनवला आहे आणि तो अयशस्वी होऊ शकतो</item>
+        <item quantity="other">निवडलेले %s पॅचेस इतर ॲप आवृत्तींसाठी बनवले आहेत आणि ते अयशस्वी होऊ शकतात</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s सोर्स लपवला आहे. पाहण्यासाठी टॅप करा</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d नवीन</item>
         <item quantity="other">%1$s · %2$d नवीन</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s नवीन रिलीज</item>
-        <item quantity="other">%s नवीन रिलीज</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d लिंक सक्षम</item>
         <item quantity="other">%d लिंक्स सक्षम</item>

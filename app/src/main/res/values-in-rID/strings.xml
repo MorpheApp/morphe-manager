@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Pembaruan Morphe tersedia</string>
     <string name="home_update_available_subtitle">Versi baru siap dipasang</string>
+    <string name="home_whats_new_subtitle">Ketuk untuk melihat apa yang baru</string>
+    <string name="home_manager_update_failed_subtitle">Ketuk untuk melihat apa yang salah</string>
     <string name="home_blocked_source_title">Sumber tambalan yang diblokir terdeteksi</string>
     <string name="home_blocked_source_subtitle">Ketuk untuk meninjau dan menghapus</string>
     <string name="home_metadata_errors_title">Beberapa sumber tambalan tidak tersedia</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">Ketuk untuk mengunduhnya</string>
     <string name="home_repatch_available_subtitle">Patch baru atau versi aplikasi baru</string>
     <string name="home_repatch_available_add_subtitle">Ketuk untuk menambahkan ke antrean</string>
+    <string name="home_update_incomplete">Pembaruan tidak lengkap</string>
     <string name="home_update_error">Pembaruan gagal</string>
     <string name="home_update_error_subtitle">Terjadi kesalahan saat memperbarui sumber</string>
     <string name="home_updating_sources">Memperbarui sumber…</string>
@@ -220,6 +223,7 @@
     <string name="sources_management_metadata_unavailable_hint">Rilis terbaru tidak dapat diperiksa. Penambalan dengan bundel yang terinstal masih berfungsi, dan pemeriksaan pembaruan berikutnya akan mencoba lagi</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Paket tambalan tidak dapat diunduh. Sumber URL mungkin salah atau berkas tidak ada</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Paket tambalan tidak dapat diunduh. Sumber URL mungkin salah atau berkas tidak ada. Ketuk untuk mengubahnya</string>
+    <string name="sources_management_awaits_download_hint">Bundel patch belum diunduh. Ketuk untuk mengunduhnya</string>
     <string name="sources_management_outdated_manager_badge">Perbarui Morphe</string>
     <string name="sources_management_outdated_manager_hint">Sumber ini dibuat untuk penambal %1$s, tetapi Morphe %2$s menyertakan penambal %3$s. Perbarui Morphe untuk menggunakannya</string>
     <string name="sources_management_held_back_badge">Crash</string>
@@ -270,7 +274,8 @@
     <string name="sources_signing_key_changed_local">Berkas tidak ditandatangani oleh kunci yang digunakan sumber ini sebelumnya. Untuk mempercayainya, hapus sumber dan tambahkan berkas kembali</string>
     <string name="sources_release_incomplete_named">\'%s\' tidak diperbarui karena rilis terbarunya tidak memiliki patch yang dapat dimuat Morphe</string>
     <string name="sources_release_incomplete_local">File tidak memiliki patch yang dapat dimuat Morphe. Kemungkinan besar dibuat tanpa dukungan Android</string>
-    <string name="sources_signing_key_trust_title">Percayai kunci baru?</string>
+    <string name="sources_signing_key_changed">Kunci penandatanganan berubah</string>
+    <string name="sources_signing_key_missing">Rilis tidak ditandatangani</string>
     <string name="sources_signing_key_trust_message">Rilis terbaru ditandatangani oleh kunci yang berbeda. Pengembang mungkin telah mengganti kunci mereka, atau orang lain yang menerbitkan rilis ini. Hanya percayai jika pengembang telah mengumumkan kunci baru</string>
     <string name="sources_signing_key_trust_message_unsigned">Rilis terbaru tidak ditandatangani. Pengembang mungkin telah berhenti menandatangani rilis, atau orang lain yang menerbitkan rilis ini. Hanya percayai jika pengembang telah mengumumkannya</string>
     <string name="sources_signing_key_trusted">Kunci terpercaya</string>
@@ -389,10 +394,13 @@ Pilih dari mana Anda ingin mengambil APK-nya"</string>
     <string name="expert_mode_universal_patches">Tambalan universal</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Versi yang cocok</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Batal pilih</string>
     <string name="expert_mode_new_patches">Baru</string>
     <string name="expert_mode_options_customized">Kustom</string>
     <string name="expert_mode_patch_required_by_installer">Diperlukan untuk target pemasangan yang dipilih</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Tetap diterapkan, diperlukan oleh %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Tidak tersedia untuk target pemasangan yang dipilih</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Membutuhkan APK yang dibuat untuk %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Beberapa sumber tambalan telah dipilih</string>
@@ -412,13 +420,14 @@ Pilih dari mana Anda ingin mengambil APK-nya"</string>
 
 Untuk hasil terbaik, aplikasi ini merekomendasikan untuk menambal &lt;b&gt;APK lengkap&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Pilih APK lain</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Unduh APK lain</string>
     <string name="home_foreign_abi_warning_title">APK untuk perangkat lain</string>
     <string name="home_foreign_abi_warning_message">"APK ini hanya memiliki kode native untuk &lt;b&gt;%1$s&lt;/b&gt;, yang tidak dapat dijalankan oleh perangkat ini (&lt;b&gt;%2$s&lt;/b&gt;).
 
 Aplikasi yang telah dipatch tidak akan terinstal di sini. Pilih APK yang dibuat untuk perangkat ini sebagai gantinya"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperimental</string>
     <string name="home_dialog_unsupported_version_experimental_description">Versi ini memiliki dukungan eksperimental dan mungkin tidak stabil atau tidak lengkap</string>
-    <string name="morphe_experimental_app_version_dialog_title">Apakah Anda ingin bereksperimen? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Versi &lt;b&gt;%s&lt;/b&gt; ini memiliki dukungan eksperimental dini.
 
 🔧 Bersiap untuk perilaku aplikasi yang tidak biasa atau bug yang belum teridentifikasi karena tambalan untuk versi aplikasi ini masih dalam tahap penyempurnaan"</string>
@@ -426,7 +435,6 @@ Aplikasi yang telah dipatch tidak akan terinstal di sini. Pilih APK yang dibuat 
     <string name="home_dialog_unsupported_version_dialog_description">APK ini bukan versi aplikasi yang direkomendasikan. Jika dilanjutkan mungkin akan membuat aplikasi menjadi tidak berfungsi</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Tetap lanjutkan</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Versi yang cocok:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Tidak didukung</string>
     <string name="home_version_copy">Salin versi</string>
     <string name="home_version_copied">Versi tersalin</string>
@@ -435,8 +443,8 @@ Aplikasi yang telah dipatch tidak akan terinstal di sini. Pilih APK yang dibuat 
     <string name="home_dialog_unsupported_version_build_mismatch_description">Ini adalah build yang berbeda dari versi yang sama. Tambalan memerlukan build tertentu</string>
     <string name="home_dialog_wrong_package_title">Paket yang dipilih salah</string>
     <string name="home_dialog_wrong_package_description">APK yang dipilih bukan untuk aplikasi yang Anda harapkan untuk ditambal</string>
-    <string name="home_dialog_expected_package">Paket yang diharapkan:</string>
-    <string name="home_dialog_selected_package">Paket terpilih:</string>
+    <string name="home_dialog_expected_package">Paket yang diharapkan</string>
+    <string name="home_dialog_selected_package">Paket terpilih</string>
     <string name="home_outdated_patches_dialog_title">Tambalan mungkin sudah usang</string>
     <string name="home_outdated_patches_dialog_message">Tambalan yang lebih baru tersedia tetapi belum diunduh</string>
     <string name="home_outdated_patches_dialog_warning">Menambal dengan tambalan yang sudah usang mungkin menghasilkan aplikasi yang rusak</string>
@@ -700,10 +708,11 @@ Aplikasi yang telah dipatch tidak akan terinstal di sini. Pilih APK yang dibuat 
     <string name="patcher_split_step_writing">Menulis APK yang telah digabungkan</string>
     <string name="patcher_split_step_finalizing">Menyelesaikan APK hasil penggabungan</string>
     <string name="patcher_conflict_title">Paket konflik</string>
-    <string name="patcher_conflict_subtitle">Anda perlu mencopot versi yang terpasang saat ini</string>
-    <string name="patcher_conflict_unremovable_subtitle">Versi yang ada tidak dapat dicopot pemasangannya dari sini</string>
-    <string name="patcher_conflict_permissions_subtitle">Aplikasi lain memegang izin yang dideklarasikannya</string>
-    <string name="patcher_conflict_hint">Aplikasi ditambal menggunakan sertifikat yang berbeda dari versi yang terpasang. Mencopot akan menghapus semua data aplikasi</string>
+    <string name="patcher_conflict_hint">Aplikasi yang terpasang ditandatangani dengan kunci yang berbeda, sehingga Android tidak dapat memperbaruinya. Copot pemasangannya terlebih dahulu. Ini akan menghapus datanya</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Aplikasi yang terpasang tampaknya sudah dipatch, tetapi dengan kunci penandatanganan yang berbeda. Untuk menjaga datanya, impor kunci tersebut di %1$s dan patch kembali. Tanpa kunci tersebut, copot pemasangan aplikasi terlebih dahulu. Ini akan menghapus datanya</string>
+    <string name="patcher_conflict_newer_hint">Android tidak dapat mengganti aplikasi yang terpasang dengan versi yang lebih lama. Patch versi yang sama atau yang lebih baru untuk menyimpan datanya, atau hapus instalasinya terlebih dahulu</string>
+    <string name="patcher_conflict_key_installed">Kunci terpasang</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Dibuat untuk %s, jadi mungkin tidak dapat dimulai di sini. Simpan untuk menginstal di perangkat tersebut</string>
     <string name="patcher_installed_conflict_title">Copot diperlukan</string>
@@ -807,6 +816,7 @@ Mencopot akan menghapus semua data aplikasi secara permanen"</string>
     <string name="patcher_out_of_memory_message">Penambal kehabisan memori dengan heap %1$s MB. Aplikasi ini terlalu besar untuk tambalan yang dipilih. Coba menambal dengan lebih sedikit sumber tambalan, atau pilih lebih sedikit tambalan</string>
     <string name="install_app_success">Berhasil dipasang</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Aplikasi telah terpasang, tetapi Morphe tidak dapat menambahkannya ke aplikasi yang telah di-patch Anda</string>
     <string name="install_app_fail">Gagal memasang aplikasi: %s</string>
     <string name="install_ignore_signature">Tetap pasang</string>
     <string name="install_ignore_signature_description">Menyimpan data aplikasi, tetapi hanya berfungsi jika modul root menonaktifkan verifikasi tanda tangan Android</string>
@@ -902,7 +912,15 @@ Mencopot akan menghapus semua data aplikasi secara permanen"</string>
     <string name="settings_appearance_color_accents_description">Menggunakan warna masing-masing aplikasi dan sumber bukan warna aksen</string>
     <string name="settings_appearance_outlines">Garis tepi</string>
     <string name="settings_appearance_outlines_description">Menggambar tepian tipis di sekeliling kartu, panel, dan tombol</string>
+    <string name="settings_appearance_glass">Gaya kaca</string>
     <string name="settings_appearance_blur">Buram</string>
+    <string name="settings_appearance_glass_solid">Solid</string>
+    <string name="settings_appearance_glass_solid_description">Menyembunyikan apa yang digulir di bawah header, bar, dan panel</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Buram</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Cair</string>
+    <string name="settings_appearance_glass_liquid_description">Membengkokkan apa yang digulir di bawah header, bar, dan panel seperti lensa</string>
     <string name="settings_appearance_blur_description">Mengaburkan yang bergulir di bawah header, bilah, dan panel</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Bahasa aplikasi</string>
@@ -1155,9 +1173,8 @@ Dimensi gambar harus sebagai berikut:
     <string name="installer_status_shizuku_unsupported">Versi Shizuku yang terpasang tidak didukung</string>
     <string name="installer_action_open_shizuku">Buka Shizuku</string>
     <string name="installer_hint_generic">Pemasangan gagal. Coba lagi atau ganti pemasang</string>
-    <string name="installer_hint_conflict">Aplikasi lain dengan nama paket ini sudah terpasang. Copot terlebih dahulu sebelum melanjutkan</string>
     <string name="installer_hint_conflict_system">Aplikasi sistem dengan nama paket ini terinstal, dan aplikasi sistem tidak dapat dicopot pemasangannya. Patch dengan nama paketnya sendiri, atau mount dengan root</string>
-    <string name="installer_hint_conflict_elsewhere">Salinan aplikasi ini dengan tanda tangan berbeda terinstal di profil lain, seperti profil kerja atau ruang pribadi. Ini juga bisa jadi aplikasi yang dicopot pemasangannya namun datanya tetap disimpan. Hapus salinan tersebut untuk melanjutkan</string>
+    <string name="installer_hint_conflict_elsewhere">Salinan aplikasi ini dengan tanda tangan yang berbeda terpasang untuk pengguna lain di perangkat ini atau di profil lain, seperti profil kerja atau ruang pribadi. Ini juga bisa berupa aplikasi yang dihapus instalasinya namun datanya tetap disimpan. Hapus salinan tersebut untuk melanjutkan</string>
     <string name="installer_hint_conflict_permissions">Aplikasi ini berbagi izin dengan aplikasi ini dan ditandatangani secara berbeda: %s. Copot pemasangannya, atau patch aplikasi ini dengan nama paketnya sendiri</string>
     <string name="installer_hint_conflict_permissions_unremovable">Aplikasi ini berbagi izin dengan aplikasi ini dan ditandatangani secara berbeda: %s. Beberapa tidak dapat dihapus dari sini, jadi patch aplikasi ini di bawah nama paketnya sendiri</string>
     <string name="installer_confirm_notification_title">Konfirmasi pemasangan</string>
@@ -1166,9 +1183,10 @@ Dimensi gambar harus sebagai berikut:
     <string name="installer_external_launched">Membuka %s…</string>
     <string name="installer_external_timeout">%s tidak mengonfirmasi pemasangan. Periksa aplikasi lain dan coba lagi</string>
     <string name="installer_external_success">%s melaporkan pemasangan berhasil</string>
-    <string name="installer_unavailable_title">%s tidak tersedia</string>
+    <string name="installer_unavailable_badge">Penginstal tidak tersedia</string>
     <string name="installer_unavailable_message">Pemasang yang Anda pilih (%s) saat ini tidak tersedia. Anda dapat memperbaiki masalah ini dan mencobanya lagi, atau menggunakan pemasang standar untuk menggantikannya</string>
-    <string name="installer_unavailable_shizuku_hint">Pastikan Shizuku berjalan dan izin diberikan ke aplikasi ini</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Anda dapat mencoba instalasi lagi</string>
     <string name="installer_choose_another">Pilih penginstal lain</string>
     <string name="installer_play_store_warning_title">Pasang sebagai Play Store?</string>
     <string name="installer_play_store_warning_message">Aplikasi yang ditambal akan dicatat sebagai terpasang dari Google Play Store. Ini dapat membantu layanan seperti Android Auto mengenalinya sebagai aplikasi Play Store, tetapi tidak dijamin untuk setiap aplikasi atau perangkat. Perilaku dapat bervariasi tergantung pada versi Android, ROM, merek perangkat, dan pemeriksaan khusus aplikasi</string>
@@ -1498,11 +1516,10 @@ Rincian: %2$s"</string>
     <string name="filter">Penyaring</string>
     <string name="group">Kelompok</string>
     <string name="reset">Setel ulang</string>
-    <string name="reset_all">Atur ulang Semua</string>
+    <string name="reset_all">Atur ulang semua</string>
     <string name="apply">Terapkan</string>
     <string name="confirm">Konfirmasi</string>
     <string name="warning">Peringatan</string>
-    <string name="error_">Kesalahan</string>
     <string name="failed">Gagal</string>
     <string name="canceled">Dibatalkan</string>
     <string name="ready">Siap</string>
@@ -1650,6 +1667,8 @@ Rincian: %2$s"</string>
     <string name="ready_to_install_update">Siap memasang pembaruan</string>
     <string name="update_completed">Pembaruan terpasang</string>
     <string name="install_update_manager_failed">Gagal memasang pembaruan</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Morphe yang terpasang ditandatangani dengan kunci yang berbeda, sehingga Android tidak dapat memperbaruinya. Cadangkan di %1$s, hapus instalasinya, lalu instal versi baru dari %2$s</string>
     <string name="installing_manager_update">Memasang pembaruan…</string>
     <string name="installing_manager_update_hint">Morphe akan ditutup untuk menyelesaikan pembaruan</string>
     <string name="downloading_manager_update">Mengunduh pembaruan…</string>

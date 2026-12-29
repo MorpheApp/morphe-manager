@@ -272,7 +272,6 @@
     <string name="sources_signing_key_changed_local">Plik nie jest podpisany kluczem używanym wcześniej przez to źródło. Aby mu zaufać, usuń to źródło i dodaj plik ponownie</string>
     <string name="sources_release_incomplete_named">Nie zaktualizowano \"%s\", ponieważ jego najnowsze wydanie nie zawiera modyfikacji, które Morphe może wczytać</string>
     <string name="sources_release_incomplete_local">Plik nie zawiera modyfikacji, które Morphe może wczytać. Prawdopodobnie został skompilowany bez obsługi systemu Android</string>
-    <string name="sources_signing_key_trust_title">Zaufać nowemu kluczowi?</string>
     <string name="sources_signing_key_trust_message">Najnowsze wydanie jest podpisane innym kluczem. Programista zmienił swój klucz lub wydanie opublikował ktoś inny. Zaufaj mu tylko wtedy, gdy programista poinformował o nowym kluczu</string>
     <string name="sources_signing_key_trust_message_unsigned">Najnowsze wydanie nie jest podpisane. Programista przestał podpisywać wydania lub opublikował je ktoś inny. Zaufaj mu tylko wtedy, gdy programista o tym poinformował</string>
     <string name="sources_signing_key_trusted">Zaufany klucz</string>
@@ -391,6 +390,8 @@
     <string name="expert_mode_universal_patches">Uniwersalne modyfikacje</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Obsługiwane wersje</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Odznacz je</string>
     <string name="expert_mode_new_patches">Nowe</string>
     <string name="expert_mode_options_customized">Dostosowane</string>
     <string name="expert_mode_patch_required_by_installer">Wymagane dla wybranego celu instalacji</string>
@@ -415,13 +416,13 @@
 
 Aby uzyskać najlepszy efekt, zalecamy zmodyfikowanie &lt;b&gt;pełnego pliku APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Wybierz inny plik APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
     <string name="home_foreign_abi_warning_title">Plik APK dla innego urządzenia</string>
     <string name="home_foreign_abi_warning_message">"Ten plik APK zawiera kod natywny tylko dla &lt;b&gt;%1$s&lt;/b&gt;, którego to urządzenie (&lt;b&gt;%2$s&lt;/b&gt;) nie może uruchomić.
 
 Zmodyfikowana aplikacja nie zainstaluje się tutaj. Wybierz zamiast tego plik APK zbudowany dla tego urządzenia"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperymentalna</string>
     <string name="home_dialog_unsupported_version_experimental_description">Ta wersja ma wsparcie eksperymentalne i może działać niestabilnie lub być niekompletna</string>
-    <string name="morphe_experimental_app_version_dialog_title">Chcesz poeksperymentować? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Ta wersja &lt;b&gt;%s&lt;/b&gt; ma wczesne wsparcie eksperymentalne.
 
 🔧 Spodziewaj się niestabilnego działania aplikacji lub nieznanych błędów do czasu dopracowania modyfikacji dla tej wersji"</string>
@@ -429,7 +430,6 @@ Zmodyfikowana aplikacja nie zainstaluje się tutaj. Wybierz zamiast tego plik AP
     <string name="home_dialog_unsupported_version_dialog_description">Ten plik APK nie jest zalecaną wersją. Kontynuowanie może sprawić, że aplikacja przestanie działać</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Kontynuuj mimo to</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Obsługiwane wersje:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Nieobsługiwana</string>
     <string name="home_version_copy">Skopiuj wersję</string>
     <string name="home_version_copied">Skopiowano wersję</string>
@@ -438,8 +438,8 @@ Zmodyfikowana aplikacja nie zainstaluje się tutaj. Wybierz zamiast tego plik AP
     <string name="home_dialog_unsupported_version_build_mismatch_description">To inna kompilacja tej samej wersji. Te modyfikacje wymagają konkretnej kompilacji</string>
     <string name="home_dialog_wrong_package_title">Wybrano nieprawidłowy pakiet</string>
     <string name="home_dialog_wrong_package_description">Wybrany plik APK nie jest przeznaczony dla modyfikowanej aplikacji</string>
-    <string name="home_dialog_expected_package">Oczekiwany pakiet:</string>
-    <string name="home_dialog_selected_package">Wybrany pakiet:</string>
+    <string name="home_dialog_expected_package">Oczekiwany pakiet</string>
+    <string name="home_dialog_selected_package">Wybrany pakiet</string>
     <string name="home_outdated_patches_dialog_title">Modyfikacje mogą być przestarzałe</string>
     <string name="home_outdated_patches_dialog_message">Dostępne są nowsze modyfikacje, ale nie zostały jeszcze pobrane</string>
     <string name="home_outdated_patches_dialog_warning">Modyfikowanie za pomocą przestarzałych modyfikacji może zepsuć aplikację</string>
@@ -576,7 +576,7 @@ Zmodyfikowana aplikacja nie zainstaluje się tutaj. Wybierz zamiast tego plik AP
     <string name="home_app_info_uninstall_title">Odinstalować tę aplikację?</string>
     <string name="home_app_info_uninstall_removes_data">Aplikacja i jej dane zostaną usunięte z tego urządzenia</string>
     <string name="batch_uninstall_confirm_body">Wybrane aplikacje zostaną trwale usunięte z twojego urządzenia</string>
-    <string name="batch_delete_confirm_body">Aplikacje wciąż znajdujące się na tym urządzeniu zostaną odinstalowane wraz z ich danymi. Zapisane zmodyfikowane i oryginalne pliki APK również zostaną usunięte</string>
+    <string name="batch_delete_confirm_body">Aplikacje nadal obecne na tym urządzeniu zostaną odinstalowane wraz z ich danymi. Zapisane zmodyfikowane i oryginalne pliki APK również zostaną usunięte</string>
     <string name="home_app_info_remove_app_warning">Spowoduje to trwałe usunięcie:</string>
     <string name="home_app_info_delete_item_database">Wpis w bazie danych</string>
     <string name="home_app_info_delete_item_patched_apk">Zmodyfikowany plik APK</string>
@@ -703,10 +703,7 @@ Zmodyfikowana aplikacja nie zainstaluje się tutaj. Wybierz zamiast tego plik AP
     <string name="patcher_split_step_writing">Zapisywanie scalonego pliku APK</string>
     <string name="patcher_split_step_finalizing">Finalizowanie scalonego pliku APK</string>
     <string name="patcher_conflict_title">Konflikt pakietów</string>
-    <string name="patcher_conflict_subtitle">Musisz odinstalować obecną wersję</string>
-    <string name="patcher_conflict_unremovable_subtitle">Istniejącej wersji nie można odinstalować z tego miejsca</string>
-    <string name="patcher_conflict_permissions_subtitle">Inne aplikacje korzystają z deklarowanych przez nią uprawnień</string>
-    <string name="patcher_conflict_hint">Zmodyfikowana aplikacja używa innego certyfikatu niż zainstalowana wersja. Odinstalowanie wyczyści wszystkie dane aplikacji</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Zbudowano dla %s, więc aplikacja może się tu nie uruchomić. Zapisz ją, aby zainstalować na tamtym urządzeniu</string>
     <string name="patcher_installed_conflict_title">Wymagane odinstalowanie</string>
@@ -906,7 +903,15 @@ Odinstalowanie bezpowrotnie usunie wszystkie dane aplikacji"</string>
     <string name="settings_appearance_color_accents_description">Używa koloru poszczególnych aplikacji i źródeł zamiast koloru akcentu</string>
     <string name="settings_appearance_outlines">Obramowania</string>
     <string name="settings_appearance_outlines_description">Dodaje cienką obwódkę wokół kart, paneli i przycisków</string>
+    <string name="settings_appearance_glass">Styl szkła</string>
     <string name="settings_appearance_blur">Rozmycie</string>
+    <string name="settings_appearance_glass_solid">Jednolite</string>
+    <string name="settings_appearance_glass_solid_description">Ukrywa treści przewijane pod nagłówkami, paskami i panelami</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Matowe</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Płynne</string>
+    <string name="settings_appearance_glass_liquid_description">Załamuje treści przewijane pod nagłówkami, paskami i panelami jak soczewka</string>
     <string name="settings_appearance_blur_description">Rozmywa zawartość przewijaną pod nagłówkami, paskami i panelami</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Język aplikacji</string>
@@ -1159,9 +1164,7 @@ Wymagane są następujące wymiary obrazów:
     <string name="installer_status_shizuku_unsupported">Zainstalowana wersja Shizuku nie jest obsługiwana</string>
     <string name="installer_action_open_shizuku">Otwórz Shizuku</string>
     <string name="installer_hint_generic">Instalacja nie powiodła się. Spróbuj ponownie lub wybierz inny instalator</string>
-    <string name="installer_hint_conflict">Inna aplikacja o tej samej nazwie pakietu jest już zainstalowana. Odinstaluj ją, aby kontynuować</string>
     <string name="installer_hint_conflict_system">Zainstalowana jest aplikacja systemowa o tej nazwie pakietu, a aplikacji systemowych nie można odinstalować. Zmodyfikuj ją pod własną nazwą pakietu lub zamontuj z uprawnieniami root</string>
-    <string name="installer_hint_conflict_elsewhere">Kopia tej aplikacji z innym podpisem jest zainstalowana na innym profilu, np. służbowym lub w przestrzeni prywatnej. Może to być też wersja odinstalowana z zachowaniem danych. Usuń tę kopię, aby kontynuować</string>
     <string name="installer_hint_conflict_permissions">Te aplikacje współdzielą uprawnienia z tą aplikacją i mają inny podpis: %s. Odinstaluj je lub zmodyfikuj tę aplikację pod własną nazwą pakietu</string>
     <string name="installer_hint_conflict_permissions_unremovable">Te aplikacje współdzielą uprawnienia z tą aplikacją i mają inny podpis: %s. Części z nich nie można odinstalować z tego miejsca, więc zmodyfikuj tę aplikację pod własną nazwą pakietu</string>
     <string name="installer_confirm_notification_title">Potwierdź instalację</string>
@@ -1170,9 +1173,8 @@ Wymagane są następujące wymiary obrazów:
     <string name="installer_external_launched">Otwieranie %s…</string>
     <string name="installer_external_timeout">Brak potwierdzenia instalacji ze strony %s. Sprawdź drugą aplikację i spróbuj ponownie</string>
     <string name="installer_external_success">Instalacja przez %s zakończona pomyślnie</string>
-    <string name="installer_unavailable_title">%s niedostępny</string>
     <string name="installer_unavailable_message">Twój preferowany instalator (%s) jest obecnie niedostępny. Możesz naprawić problem i ponowić lub po prostu użyć standardowego instalatora</string>
-    <string name="installer_unavailable_shizuku_hint">Upewnij się, że Shizuku jest uruchomione, a tej aplikacji przyznano odpowiednie uprawnienia</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
     <string name="installer_choose_another">Wybierz inny instalator</string>
     <string name="installer_play_store_warning_title">Oznaczyć jako instalację ze Sklepu Play?</string>
     <string name="installer_play_store_warning_message">Zmodyfikowana aplikacja zostanie zapisana jako zainstalowana ze Sklepu Play. Może to pomóc usługom takim jak Android Auto rozpoznać ją jako aplikację ze Sklepu Play, ale nie ma gwarancji, że zadziała to dla każdej aplikacji czy urządzenia. Działanie może się różnić w zależności od wersji Androida, ROM-u, marki urządzenia oraz weryfikacji wbudowanych w samą aplikację</string>
@@ -1502,11 +1504,9 @@ Wymagane są następujące wymiary obrazów:
     <string name="filter">Filtr</string>
     <string name="group">Grupuj</string>
     <string name="reset">Zresetuj</string>
-    <string name="reset_all">Zresetuj wszystko</string>
     <string name="apply">Zastosuj</string>
     <string name="confirm">Potwierdź</string>
     <string name="warning">Ostrzeżenie</string>
-    <string name="error_">Błąd</string>
     <string name="failed">Nie powiodło się</string>
     <string name="canceled">Anulowano</string>
     <string name="ready">Gotowe</string>
@@ -1654,6 +1654,7 @@ Wymagane są następujące wymiary obrazów:
     <string name="ready_to_install_update">Gotowy do zainstalowania aktualizacji</string>
     <string name="update_completed">Zainstalowano aktualizację</string>
     <string name="install_update_manager_failed">Nie udało się zainstalować aktualizacji</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
     <string name="installing_manager_update">Instalowanie aktualizacji…</string>
     <string name="installing_manager_update_hint">Morphe zostanie zamknięte, aby ukończyć aktualizację</string>
     <string name="downloading_manager_update">Pobieranie aktualizacji…</string>

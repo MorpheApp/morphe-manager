@@ -42,6 +42,7 @@
         <item quantity="one">%s iturri gehitu</item>
         <item quantity="other">%s iturri gehitu</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Patch iturriak %s aplikaziorako</item>
         <item quantity="other">Patch iturriak %s aplikaziorako</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s iturria ezkututa dago aplikazio honentzat. Hautatu aplikazioa Aplikazioak fitxan eta ireki Patch iturriak berreskuratzeko</item>
         <item quantity="other">%s iturriak ezkututa daude aplikazio honentzat. Hautatu aplikazioa Aplikazioak fitxan eta ireki Patch iturriak berreskuratzeko</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s hautatutako patch-a beste aplikazio-bertsioentzat egin da eta huts egin dezake</item>
+        <item quantity="other">%s hautatutako patch-ak beste aplikazio-bertsioentzat egin dira eta huts egin dezakete</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s iturri ezkutatuta. Sakatu erakusteko</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d berria</item>
         <item quantity="other">%1$s · %2$d berriak</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s bertsio berri</item>
-        <item quantity="other">%s bertsio berri</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d esteka aktibatuta</item>
         <item quantity="other">%d esteka aktibatuta</item>

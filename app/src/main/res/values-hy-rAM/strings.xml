@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Հասանելի է Morphe-ի թարմացում</string>
     <string name="home_update_available_subtitle">Նոր տարբերակը պատրաստ է տեղադրման համար</string>
+    <string name="home_whats_new_subtitle">Հպրեք՝ տեսնելու, թե ինչն է նոր</string>
+    <string name="home_manager_update_failed_subtitle">Հպրեք՝ տեսնելու, թե ինչն է սխալ գնացել</string>
     <string name="home_blocked_source_title">Հայտնաբերվել է արգելափակված փոփոխման աղբյուր</string>
     <string name="home_blocked_source_subtitle">Հպեք՝ վերանայելու և հեռացնելու համար</string>
     <string name="home_metadata_errors_title">Փոփոխման որոշ աղբյուրներ անհասանելի են</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">Հպեք՝ դրանք ներբեռնելու համար</string>
     <string name="home_repatch_available_subtitle">Նոր փաթեթներ կամ հավելվածի տարբերակներ</string>
     <string name="home_repatch_available_add_subtitle">Հպրեք՝ հերթին ավելացնելու համար</string>
+    <string name="home_update_incomplete">Թարմացումն անավարտ է</string>
     <string name="home_update_error">Թարմացումը ձախողվեց</string>
     <string name="home_update_error_subtitle">Աղբյուրների թարմացման ժամանակ սխալ տեղի ունեցավ</string>
     <string name="home_updating_sources">Թարմացվում են աղբյուրները…</string>
@@ -220,6 +223,7 @@
     <string name="sources_management_metadata_unavailable_hint">Չհաջողվեց ստուգել վերջին թողարկումը: Տեղադրված փաթեթի միջոցով թարմացումը դեռևս աշխատում է, իսկ հաջորդ ստուգման ժամանակ փորձը կկրկնվի</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Փոփոխությունների փաթեթը հնարավոր չեղավ ներբեռնել: Աղբյուրի URL-ը կարող է լինել սխալ, կամ ֆայլը գոյություն չունի</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Թարմացման փաթեթը հնարավոր չեղավ ներբեռնել: Աղբյուրի URL-ը կարող է լինել սխալ, կամ ֆայլը գոյություն չունի: Պատկերեք փոփոխելու համար</string>
+    <string name="sources_management_awaits_download_hint">Պատչերի փաթեթը դեռ ներբեռնված չէ: Հպեք՝ այն ներբեռնելու համար</string>
     <string name="sources_management_outdated_manager_badge">Թարմացնել Morphe-ը</string>
     <string name="sources_management_outdated_manager_hint">Այս աղբյուրը ստեղծված է %1$s փաթեթավորիչի համար, սակայն Morphe %2$s-ը ներառում է %3$s փաթեթավորիչը: Թարմացրեք Morphe-ը դրա համար</string>
     <string name="sources_management_held_back_badge">Բռնվել է</string>
@@ -270,7 +274,8 @@
     <string name="sources_signing_key_changed_local">Ֆայլը ստորագրված չէ այն բանալիով, որն այս աղբյուրն օգտագործում էր նախկինում: Վստահելու համար ջնջեք աղբյուրը և կրկին ավելացրեք ֆայլը</string>
     <string name="sources_release_incomplete_named">\'%s\'-ը չի թարմացվել, քանի որ դրա վերջին թողարկումը չունի Morphe-ի կողմից բեռնվող թարմացումներ</string>
     <string name="sources_release_incomplete_local">Ֆայլը չունի Morphe-ի կողմից բեռնվող թարմացումներ: Հավանաբար այն ստեղծվել է առանց Android-ի աջակցության</string>
-    <string name="sources_signing_key_trust_title">Վստահե՞լ նոր բանալին։</string>
+    <string name="sources_signing_key_changed">Ստորագրման բանալին փոխվել է</string>
+    <string name="sources_signing_key_missing">Թողարկումը ստորագրված չէ</string>
     <string name="sources_signing_key_trust_message">Վերջին թողարկումը ստորագրված է այլ բանալիով: Կամ մշակողը փոխել է իր բանալին, կամ ինչ-որ մեկն է հրապարակել այս թողարկումը: Վստահեք միայն, եթե մշակողը հայտարարել է նոր բանալիի մասին</string>
     <string name="sources_signing_key_trust_message_unsigned">Վերջին թողարկումը ստորագրված չէ: Կամ մշակողը դադարել է ստորագրել թողարկումները, կամ ինչ-որ մեկն է հրապարակել այս թողարկումը: Վստահեք միայն, եթե մշակողը հայտարարել է այդ մասին</string>
     <string name="sources_signing_key_trusted">Վստահելի բանալի</string>
@@ -389,10 +394,13 @@
     <string name="expert_mode_universal_patches">Ունիվերսալ փաթեթներ</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Համատեղելի տարբերակներ</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Հանել ընտրությունը</string>
     <string name="expert_mode_new_patches">Նոր</string>
     <string name="expert_mode_options_customized">Անհատականացված</string>
     <string name="expert_mode_patch_required_by_installer">Պահանջվում է ընտրված տեղադրման թիրախի համար</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Կիրառված է, այնուամենայնիվ, պահանջվում է %s-ի կողմից</string>
     <string name="expert_mode_patch_unavailable_for_installer">Հասանելի չէ ընտրված տեղակայման թիրախի համար</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Անհրաժեշտ է %s-ի համար ստեղծված APK</string>
     <string name="expert_mode_multiple_sources_warning_title">Ընտրված են փեթչի մի քանի աղբյուրներ</string>
@@ -412,13 +420,14 @@
 
 Լավագույն արդյունքների համար այս հավելվածը խորհուրդ է տալիս փոփոխել &lt;b&gt;լիարժեք APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Ընտրեք մեկ այլ APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Ներբեռնել մեկ այլ APK</string>
     <string name="home_foreign_abi_warning_title">APK այլ սարքի համար</string>
     <string name="home_foreign_abi_warning_message">"Այս APK-ն ունի native կոդ միայն &lt;b&gt;%1$s&lt;/b&gt;-ի համար, որը այս սարքը (&lt;b&gt;%2$s&lt;/b&gt;) չի կարող աշխատեցնել
 
 Փոփոխված հավելվածը չի տեղադրվի այստեղ: Փոխարենը ընտրեք այս սարքի համար ստեղծված APK"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Փորձարարական</string>
     <string name="home_dialog_unsupported_version_experimental_description">Այս տարբերակն ունի փորձարարական աջակցություն և կարող է լինել անկայուն կամ թերի</string>
-    <string name="morphe_experimental_app_version_dialog_title">Ցանկանո՞ւմ եք փորձարկել: 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"&lt;b&gt;%s&lt;/b&gt;-ի այս տարբերակն ունի վաղ փորձնական աջակցություն
 
 🔧 Սպասեք հավելվածի տարօրինակ վարքի կամ անհայտ սխալների, քանի դեռ թարմացումները կատարելագործվում են հավելվածի այս տարբերակի համար"</string>
@@ -426,7 +435,6 @@
     <string name="home_dialog_unsupported_version_dialog_description">Այս APK-ն հավելվածի խորհուրդ տրվող տարբերակը չէ: Շարունակելը կարող է հանգեցնել հավելվածի անգործունակության</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Շարունակել ամեն դեպքում</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Համատեղելի տարբերակներ՝</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Չաջակցվող</string>
     <string name="home_version_copy">Պատճենել տարբերակը</string>
     <string name="home_version_copied">Տարբերակը պատճենվեց</string>
@@ -435,8 +443,8 @@
     <string name="home_dialog_unsupported_version_build_mismatch_description">Սա նույն տարբերակի այլ կառուցվածքն է: Թարմացումները պահանջում են կոնկրետ կառուցվածք</string>
     <string name="home_dialog_wrong_package_title">Ընտրված է սխալ փաթեթ</string>
     <string name="home_dialog_wrong_package_description">Ընտրված APK-ն նախատեսված չէ այն հավելվածի համար, որը ցանկանում էիք փոփոխել</string>
-    <string name="home_dialog_expected_package">Սպասվող փաթեթ՝</string>
-    <string name="home_dialog_selected_package">Ընտրված փաթեթ՝</string>
+    <string name="home_dialog_expected_package">Սպասվող փաթեթ</string>
+    <string name="home_dialog_selected_package">Ընտրված փաթեթ</string>
     <string name="home_outdated_patches_dialog_title">Փոփոխությունները կարող են հնացած լինել</string>
     <string name="home_outdated_patches_dialog_message">Հասանելի են ավելի նոր պատչեր, սակայն դրանք դեռ ներբեռնված չեն</string>
     <string name="home_outdated_patches_dialog_warning">Հնացած փոփոխությունների կիրառումը կարող է հանգեցնել հավելվածի խափանման</string>
@@ -700,10 +708,11 @@
     <string name="patcher_split_step_writing">Գրում ենք միավորված APK-ն</string>
     <string name="patcher_split_step_finalizing">Ավարտում ենք միավորված APK-ն</string>
     <string name="patcher_conflict_title">Փաթեթի կոնֆլիկտ</string>
-    <string name="patcher_conflict_subtitle">Դուք պետք է հեռացնեք գոյություն ունեցող տարբերակը</string>
-    <string name="patcher_conflict_unremovable_subtitle">Գոյություն ունեցող տարբերակը հնարավոր չէ հեռացնել այստեղից</string>
-    <string name="patcher_conflict_permissions_subtitle">Այլ հավելվածներ ունեն դրա հայտարարած թույլտվությունները</string>
-    <string name="patcher_conflict_hint">Թարմացված հավելվածն օգտագործում է այլ սերտիֆիկատ, քան տեղադրված տարբերակը: Հեռացումը կջնջի հավելվածի բոլոր տվյալները</string>
+    <string name="patcher_conflict_hint">Տեղադրված հավելվածը ստորագրված է այլ բանալիով, ուստի Android-ը չի կարող թարմացնել այն: Նախ հեռացրեք այն: Սա կջնջի նրա տվյալները</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Տեղադրված հավելվածն արդեն թվում է փոփոխված, բայց այլ ստորագրման բանալիով: Տվյալները պահպանելու համար ներմուծեք այդ բանալին %1$s բաժնում և կրկին փոփոխեք: Առանց բանալիի՝ նախ հեռացրեք հավելվածը: Սա կջնջի դրա տվյալները</string>
+    <string name="patcher_conflict_newer_hint">Android-ը չի կարող փոխարինել տեղադրված հավելվածը ավելի հին տարբերակով: Տվյալները պահպանելու համար փոփոխեք նույն կամ ավելի նոր տարբերակը, կամ նախ հեռացրեք այն</string>
+    <string name="patcher_conflict_key_installed">Տեղադրված բանալին</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Ստեղծված է %s-ի համար, ուստի այն կարող է չաշխատել այստեղ: Պահպանեք այն տվյալ սարքի վրա տեղադրելու համար</string>
     <string name="patcher_installed_conflict_title">Պահանջվում է հեռացում</string>
@@ -807,6 +816,7 @@
     <string name="patcher_out_of_memory_message">Փաթեթավորողի հիշողությունը սպառվեց %1$s ՄԲ heap-ի դեպքում: Այս հավելվածը չափազանց մեծ է ընտրված փաթեթների համար: Փորձեք փաթեթավորել ավելի քիչ աղբյուրներով կամ ընտրեք ավելի քիչ փաթեթներ</string>
     <string name="install_app_success">Հաջողությամբ տեղադրվեց</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Հավելվածը տեղադրված է, բայց Morphe-ը չկարողացավ այն ավելացնել ձեր պատչված հավելվածների ցանկում</string>
     <string name="install_app_fail">Չհաջողվեց տեղադրել հավելվածը. %s</string>
     <string name="install_ignore_signature">Այնուամենայնիվ տեղադրել</string>
     <string name="install_ignore_signature_description">Պահպանում է հավելվածի տվյալները, բայց աշխատում է միայն, եթե root մոդուլը անջատում է Android-ի ստորագրության ստուգումը</string>
@@ -902,7 +912,15 @@
     <string name="settings_appearance_color_accents_description">Օգտագործում է յուրաքանչյուր հավելվածի և աղբյուրի գույնը՝ շեշտադրի գույնի փոխարեն</string>
     <string name="settings_appearance_outlines">Կոնտուրներ</string>
     <string name="settings_appearance_outlines_description">Գծում է բարակ եզրագիծ քարտերի, վահանակների և կոճակների շուրջ</string>
+    <string name="settings_appearance_glass">Ապակե ոճ</string>
     <string name="settings_appearance_blur">Մշուշում</string>
+    <string name="settings_appearance_glass_solid">Համասեռ</string>
+    <string name="settings_appearance_glass_solid_description">Թաքցնում է այն ամենը, ինչը սահում է վերնագրերի, գործիքագոտիների և վահանակների տակ</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Մշուշոտ</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Հեղուկ</string>
+    <string name="settings_appearance_glass_liquid_description">Ծռնկում է այն ամենը, ինչը սահում է վերնագրերի, գործիքագոտիների և վահանակների տակ՝ ինչպես ոսպը</string>
     <string name="settings_appearance_blur_description">Մշուշում է այն ամենը, ինչը սահում է վերնագրերի, գործիքագոտիների և վահանակների տակ</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Հավելվածի լեզուն</string>
@@ -1155,9 +1173,8 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">Տեղադրված Shizuku-ի տարբերակը չի աջակցվի</string>
     <string name="installer_action_open_shizuku">Բացել Shizuku-ն</string>
     <string name="installer_hint_generic">Տեղադրումը ձախողվեց: Փորձեք նորից կամ անցեք այլ տեղադրողի</string>
-    <string name="installer_hint_conflict">Այս փաթեթի անվան այլ հավելված արդեն տեղադրված է: Հեռացրեք այն նախքան շարունակելը</string>
     <string name="installer_hint_conflict_system">Տեղադրված է այս փաթեթի անվան ունեցող համակարգային հավելված, իսկ համակարգային հավելվածները հնարավոր չէ հեռացնել: Փաթեթավորեք այն սեփական փաթեթի անվան տակ կամ տեղադրեք root-ով</string>
-    <string name="installer_hint_conflict_elsewhere">Այս հավելվածի այլ կերպ ստորագրված պատճենը տեղադրված է մեկ այլ պրոֆիլում, օրինակ՝ աշխատանքային պրոֆիլում կամ մասնավոր տարածքում: Այն կարող է լինել նաև հեռացված հավելված, որի տվյալները պահվել են: Շարունակելու համար հեռացրեք այդ պատճենը</string>
+    <string name="installer_hint_conflict_elsewhere">Այս հավելվածի այլ կերպ ստորագրված պատճենը տեղադրված է սարքի մեկ այլ օգտատիրոջ համար կամ մեկ այլ պրոֆիլում, օրինակ՝ աշխատանքային պրոֆիլում կամ մասնավոր տարածքում: Այն կարող է լինել նաև հեռացված հավելված, որի տվյալները պահպանվել են: Շարունակելու համար հեռացրեք այդ պատճենը</string>
     <string name="installer_hint_conflict_permissions">Այս հավելվածները կիսում են թույլտվությունները այս հավելվածի հետ և ստորագրված են այլ կերպ. %s: Հեռացրեք դրանք կամ փաթեթավորեք այս հավելվածը սեփական փաթեթի անվան տակ</string>
     <string name="installer_hint_conflict_permissions_unremovable">Այս հավելվածները կիսում են թույլտվությունները այս հավելվածի հետ և ստորագրված են տարբեր կերպ. %s: Որոշները հնարավոր չէ հեռացնել այստեղից, ուստի փոփոխեք այս հավելվածը սեփական փաթեթի անվան տակ</string>
     <string name="installer_confirm_notification_title">Հաստատեք տեղադրումը</string>
@@ -1166,9 +1183,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">Բացվում է %s…</string>
     <string name="installer_external_timeout">%s-ը չի հաստատել տեղադրումը: Ստուգեք մյուս հավելվածը և փորձեք նորից</string>
     <string name="installer_external_success">%s-ը հայտնեց տեղադրման հաջողության մասին</string>
-    <string name="installer_unavailable_title">%s-ը հասանելի չէ</string>
+    <string name="installer_unavailable_badge">Տեղադրողը հասանելի չէ</string>
     <string name="installer_unavailable_message">Ձեր նախընտրած տեղադրողը (%s) ներկայումս հասանելի չէ: Դուք կարող եք ուղղել խնդիրը և փորձել նորից, կամ օգտագործել ստանդարտ տեղադրողը</string>
-    <string name="installer_unavailable_shizuku_hint">Համոզվեք, որ Shizuku-ն աշխատում է, և թույլտվությունը տրված է այս հավելվածին</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Դուք կարող եք կրկնել տեղադրումը</string>
     <string name="installer_choose_another">Ընտրել մեկ այլ տեղադրող</string>
     <string name="installer_play_store_warning_title">Տեղադրե՞լ որպես Play Store։</string>
     <string name="installer_play_store_warning_message">Փոփոխված հավելվածը կգրանցվի որպես Google Play Store-ից տեղադրված: Սա կարող է օգնել այնպիսի ծառայություններին, ինչպիսին է Android Auto-ն, ճանաչել այն որպես Play Store հավելված, սակայն դա երաշխավորված չէ յուրաքանչյուր հավելվածի կամ սարքի համար: Գործողությունը կարող է տարբերվել ըստ Android-ի տարբերակի, ROM-ի, սարքի բրենդի և հավելվածին բնորոշ ստուգումների</string>
@@ -1502,7 +1520,6 @@ morphe_header_custom_dark.png
     <string name="apply">Կիրառել</string>
     <string name="confirm">Հաստատել</string>
     <string name="warning">Զգուշացում</string>
-    <string name="error_">Սխալ</string>
     <string name="failed">Ձախողվեց</string>
     <string name="canceled">Չեղարկված է</string>
     <string name="ready">Պատրաստ է</string>
@@ -1650,6 +1667,8 @@ morphe_header_custom_dark.png
     <string name="ready_to_install_update">Պատրաստ է թարմացման տեղադրմանը</string>
     <string name="update_completed">Թարմացումը տեղադրված է</string>
     <string name="install_update_manager_failed">Չհաջողվեց տեղադրել թարմացումը</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Տեղադրված Morphe-ն ստորագրված է այլ բանալիով, ուստի Android-ը չի կարող թարմացնել այն: Պահպանեք այն %1$s-ում, հեռացրեք, ապա տեղադրեք նոր տարբերակը %2$s-ից</string>
     <string name="installing_manager_update">Տեղադրվում է թարմացումը…</string>
     <string name="installing_manager_update_hint">Morphe-ը կփակվի թարմացումն ավարտելու համար</string>
     <string name="downloading_manager_update">Ներբեռնվում է թարմացումը…</string>

@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Actualización de Morphe dispoñible</string>
     <string name="home_update_available_subtitle">Nova versión lista para instalar</string>
+    <string name="home_whats_new_subtitle">Toca para ver que hai de novo</string>
+    <string name="home_manager_update_failed_subtitle">Toca para ver que saíu mal</string>
     <string name="home_blocked_source_title">Detectada unha fonte de parche bloqueada</string>
     <string name="home_blocked_source_subtitle">Toca para revisar e eliminar</string>
     <string name="home_metadata_errors_title">Algunhas fontes de parches non están dispoñibles</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">Toca para descargalas</string>
     <string name="home_repatch_available_subtitle">Novos parches ou versións da aplicación</string>
     <string name="home_repatch_available_add_subtitle">Toca para engadir á cola</string>
+    <string name="home_update_incomplete">Actualización incompleta</string>
     <string name="home_update_error">Erro ao actualizar</string>
     <string name="home_update_error_subtitle">Algo saíu mal ao actualizar as fontes</string>
     <string name="home_updating_sources">Actualizando fontes…</string>
@@ -220,6 +223,7 @@
     <string name="sources_management_metadata_unavailable_hint">Non se puido comprobar a última versión. O parcheo co paquete instalado segue funcionando, e a próxima comprobación de actualización volverá intentalo</string>
     <string name="sources_management_metadata_unavailable_hint_missing">O paquete de parches non se puido descargar. A URL de orixe pode ser incorrecta ou o ficheiro non existe</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">O paquete de parches non se puido descargar. A URL de orixe pode ser incorrecta ou o ficheiro non existe. Toca para cambiala</string>
+    <string name="sources_management_awaits_download_hint">O paquete de parches aínda non se descargou. Toca para descargalo</string>
     <string name="sources_management_outdated_manager_badge">Actualizar Morphe</string>
     <string name="sources_management_outdated_manager_hint">Esta fonte está construída para o patcher %1$s, pero Morphe %2$s inclúe o patcher %3$s. Actualiza Morphe para usala</string>
     <string name="sources_management_held_back_badge">Fallou</string>
@@ -270,7 +274,8 @@
     <string name="sources_signing_key_changed_local">O ficheiro non está asinado coa clave que esta fonte utilizaba anteriormente. Para confiar nel, elimine a fonte e engada o ficheiro de novo</string>
     <string name="sources_release_incomplete_named">\'%s\' non se actualizou porque a súa última versión non ten parches que Morphe poida cargar</string>
     <string name="sources_release_incomplete_local">O ficheiro non ten parches que Morphe poida cargar. Probablemente foi construído sen soporte para Android</string>
-    <string name="sources_signing_key_trust_title">Confiar na nova clave?</string>
+    <string name="sources_signing_key_changed">A clave de asinatura cambiou</string>
+    <string name="sources_signing_key_missing">Lanzamento non asinado</string>
     <string name="sources_signing_key_trust_message">A última versión está asinada cunha clave diferente. Ou ben o desenvolvedor substituíu a súa clave, ou ben alguén máis publicou esta versión. Confíe nela só se o desenvolvedor anunciou unha nova clave</string>
     <string name="sources_signing_key_trust_message_unsigned">A última versión non está asinada. Ou ben o desenvolvedor deixou de asinar as versións, ou ben alguén máis publicou esta versión. Confíe nela só se o desenvolvedor o anunciou</string>
     <string name="sources_signing_key_trusted">Clave de confianza</string>
@@ -389,10 +394,13 @@ Escolle de onde collegar o seu APK"</string>
     <string name="expert_mode_universal_patches">Parches universais</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Versións compatibles</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Deselecciónalos</string>
     <string name="expert_mode_new_patches">Novo</string>
     <string name="expert_mode_options_customized">Personalizado</string>
     <string name="expert_mode_patch_required_by_installer">Necesario para o obxectivo de instalación seleccionado</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Aplicado igualmente, requirido por %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Non dispoñible para o obxectivo de instalación seleccionado</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Necesita un APK construído para %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Múltiples fontes de parche seleccionadas</string>
@@ -413,13 +421,14 @@ Escolle de onde collegar o seu APK"</string>
 Para obter os mellores resultados, esta aplicación recomenda parchear &lt;b&gt;APK completo&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">
 Elixe outro APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Descargar outro APK</string>
     <string name="home_foreign_abi_warning_title">APK para outro dispositivo</string>
     <string name="home_foreign_abi_warning_message">"Este APK só ten código nativo para &lt;b&gt;%1$s&lt;/b&gt;, que este dispositivo (&lt;b&gt;%2$s&lt;/b&gt;) non pode executar.
 
 A aplicación parcheada non se instalará aquí. Escolla en seu lugar un APK construído para este dispositivo"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Experimental</string>
     <string name="home_dialog_unsupported_version_experimental_description">Esta versión ten soporte experimental e pode ser inestable ou incompleta</string>
-    <string name="morphe_experimental_app_version_dialog_title">Queres experimentar? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Esta versión de &lt;b&gt;%s&lt;/b&gt; ten soporte experimental inicial.
 
 🔧 Espera comportamentos estraños da aplicación ou erros non identificados mentres se refinan os parches para esta versión da aplicación"</string>
@@ -427,7 +436,6 @@ A aplicación parcheada non se instalará aquí. Escolla en seu lugar un APK con
     <string name="home_dialog_unsupported_version_dialog_description">Este APK non é unha versión recomendada da aplicación. Continuar pode dar lugar a unha aplicación non funcional</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Proceder de todas maneiras</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Versións compatibles:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Non compatible</string>
     <string name="home_version_copy">Copiar versión</string>
     <string name="home_version_copied">Versión copiada</string>
@@ -436,8 +444,8 @@ A aplicación parcheada non se instalará aquí. Escolla en seu lugar un APK con
     <string name="home_dialog_unsupported_version_build_mismatch_description">Esta é unha compilación diferente da mesma versión. Os parches requiren unha compilación específica</string>
     <string name="home_dialog_wrong_package_title">Paquete incorrecto seleccionado</string>
     <string name="home_dialog_wrong_package_description">O arquivo APK seleccionado non é para a aplicación que pretende parchear</string>
-    <string name="home_dialog_expected_package">Paquete esperado:</string>
-    <string name="home_dialog_selected_package">Paquete seleccionado:</string>
+    <string name="home_dialog_expected_package">Paquete esperado</string>
+    <string name="home_dialog_selected_package">Paquete seleccionado</string>
     <string name="home_outdated_patches_dialog_title">Os parches poderían estar desactualizados</string>
     <string name="home_outdated_patches_dialog_message">Hai parches máis recentes dispoñibles pero aínda non foron descargados</string>
     <string name="home_outdated_patches_dialog_warning">Parchear con parches desactualizados pode provocar que a aplicación deixe de funcionar correctamente</string>
@@ -701,10 +709,11 @@ A aplicación parcheada non se instalará aquí. Escolla en seu lugar un APK con
     <string name="patcher_split_step_writing">Escribindo o APK combinado</string>
     <string name="patcher_split_step_finalizing">Finalizando o APK combinado</string>
     <string name="patcher_conflict_title">Conflicto de paquete</string>
-    <string name="patcher_conflict_subtitle">Ten que desinstalar a versión existente</string>
-    <string name="patcher_conflict_unremovable_subtitle">A versión existente non se pode desinstalar dende aquí</string>
-    <string name="patcher_conflict_permissions_subtitle">Outras aplicacións manteñen os permisos que declara</string>
-    <string name="patcher_conflict_hint">A aplicación parcheada utiliza un certificado diferente ao da versión instalada. A desinstalación borrará todos os datos da aplicación</string>
+    <string name="patcher_conflict_hint">A aplicación instalada está asinada cunha clave diferente, polo que Android non pode actualizala. Desinstálaa primeiro. Isto borrará os seus datos</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">A aplicación instalada parece que xa está parcheada, pero cunha clave de sinaxe diferente. Para manter os seus datos, importa esa clave en %1$s e parchea de novo. Sen a clave, desinstala primeiro a aplicación. Isto borrará os seus datos</string>
+    <string name="patcher_conflict_newer_hint">Android non pode substituír a aplicación instalada por unha versión máis antiga. Parchea a mesma versión ou unha máis nova para manter os seus datos, ou desinstala primeiro</string>
+    <string name="patcher_conflict_key_installed">Clave instalada</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Compilado para %s, polo que pode que non se inicie aquí. Gardao para instalalo nese dispositivo</string>
     <string name="patcher_installed_conflict_title">Desinstalación necesaria</string>
@@ -808,6 +817,7 @@ A desinstalación borrará permanentemente todos os datos da aplicación"</strin
     <string name="patcher_out_of_memory_message">O patcher quedou sen memoria cun heap de %1$s MB. Esta aplicación é demasiado grande para os patches seleccionados. Tenta facer o patch con menos orixes de patches, ou selecciona menos patches</string>
     <string name="install_app_success">Instalado con éxito</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">A aplicación está instalada, pero Morphe non puido engadila ás túas aplicacións parcheadas</string>
     <string name="install_app_fail">Erro ao instalar a aplicación: %s</string>
     <string name="install_ignore_signature">Instalar de todos modos</string>
     <string name="install_ignore_signature_description">Mantén os datos da aplicación, pero só funciona se un módulo root desactiva a verificación da asinatura de Android</string>
@@ -903,7 +913,15 @@ A desinstalación borrará permanentemente todos os datos da aplicación"</strin
     <string name="settings_appearance_color_accents_description">Usa a cor de cada aplicación e fonte en lugar da cor de acento</string>
     <string name="settings_appearance_outlines">Contornos</string>
     <string name="settings_appearance_outlines_description">Debuxa un bordo fino arredor das tarxetas, paneles e botóns</string>
+    <string name="settings_appearance_glass">Estilo de vidro</string>
     <string name="settings_appearance_blur">Desenfoque</string>
+    <string name="settings_appearance_glass_solid">Sólido</string>
+    <string name="settings_appearance_glass_solid_description">Oculta o que se desliza baixo os cabeceiras, barras e paneles</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Esmerilado</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Líquido</string>
+    <string name="settings_appearance_glass_liquid_description">Deforma o que se desliza baixo os cabeceiras, barras e paneles como unha lente</string>
     <string name="settings_appearance_blur_description">Desenfoca o que se desliza baixo os encabezados, barras e paneles</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Lingua da aplicación</string>
@@ -1156,9 +1174,8 @@ As dimensións da imaxe deben ser as seguintes:
     <string name="installer_status_shizuku_unsupported">A versión de Shizuku instalada non é compatible</string>
     <string name="installer_action_open_shizuku">Abrir Shizuku</string>
     <string name="installer_hint_generic">A instalación fallou. Tenta de novo ou cambia a un instalador diferente</string>
-    <string name="installer_hint_conflict">Xa hai instalada outra aplicación co mesmo nome de paquete. Desinstalaa antes de continuar</string>
     <string name="installer_hint_conflict_system">Hai instalada unha aplicación de sistema con este nome de paquete, e as aplicacións de sistema non se poden desinstalar. Patchéaa baixo un nome de paquete propio ou móntaa con root</string>
-    <string name="installer_hint_conflict_elsewhere">Hai instalada unha copia desta aplicación con thơ asignada en outro perfil, como un perfil de traballo ou un espazo privado. Tamén pode ser unha que foi desinstalada pero manteve os seus datos. Elimine esa copia para continuar</string>
+    <string name="installer_hint_conflict_elsewhere">Hai instalada unha copia desta aplicación sinada diferentemente para outro usuario deste dispositivo ou nun perfil diferente, como un perfil de traballo ou un espazo privado. Tamén pode ser unha desinstalada mantendo os seus datos. Elimina esa copia para continuar</string>
     <string name="installer_hint_conflict_permissions">Estas aplicacións comparten permisos con esta aplicación e teñen thơs diferentes: %s. Desinstáleas ou patchée esta aplicación baixo un nome de paquete propio</string>
     <string name="installer_hint_conflict_permissions_unremovable">Estas aplicacións comparten permisos con esta aplicación e están asinadas de xeito diferente: %s. Algunhas non poden desinstalarse dende aquí, así que aplica o parche a esta aplicación baixo un nome de paquete propio</string>
     <string name="installer_confirm_notification_title">Confirma a instalación</string>
@@ -1167,9 +1184,10 @@ As dimensións da imaxe deben ser as seguintes:
     <string name="installer_external_launched">Abrindo %s…</string>
     <string name="installer_external_timeout">%s non confirmou a instalación. Comprobe a outra aplicación e tente de novo</string>
     <string name="installer_external_success">%s informou dunha instalación con éxito</string>
-    <string name="installer_unavailable_title">%s non está dispoñible</string>
+    <string name="installer_unavailable_badge">Instalador non dispoñible</string>
     <string name="installer_unavailable_message">O teu instalador preferido (%s) non está dispoñible actualmente. Podes solucionar o problema e reintentalo, ou usar o instalador estándar no seu lugar</string>
-    <string name="installer_unavailable_shizuku_hint">Asegúrate de que Shizuku estea en execución e que se lle concedeu permiso a esta aplicación</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Podes reintentar a instalación</string>
     <string name="installer_choose_another">Escoller outro instalador</string>
     <string name="installer_play_store_warning_title">Instalar como Play Store?</string>
     <string name="installer_play_store_warning_message">A aplicación parcheada rexístrase como instalada desde Google Play Store. Isto pode axudar a que servizos como Android Auto a recoñecan como unha aplicación da Play Store, pero non está garantido para todas as aplicacións ou dispositivos. O comportamento pode variar segundo a versión de Android, a ROM, a marca do dispositivo e as comprobacións específicas de cada aplicación</string>
@@ -1503,7 +1521,6 @@ Detalles: %2$s"</string>
     <string name="apply">Aplicar</string>
     <string name="confirm">Confirmar</string>
     <string name="warning">Aviso</string>
-    <string name="error_">Erro</string>
     <string name="failed">Fallou</string>
     <string name="canceled">Cancelado</string>
     <string name="ready">Listo</string>
@@ -1651,6 +1668,8 @@ Detalles: %2$s"</string>
     <string name="ready_to_install_update">Listo para instalar a actualización</string>
     <string name="update_completed">Actualización instalada</string>
     <string name="install_update_manager_failed">Erro ao instalar a actualización</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">O Morphe instalado está asinado cunha clave diferente, polo que Android non pode actualizalo. Fai unha copia de seguridade en %1$s, desinstálao e logo instala a nova versión desde %2$s</string>
     <string name="installing_manager_update">Instalando actualización…</string>
     <string name="installing_manager_update_hint">Morphe pecharase para finalizar a actualización</string>
     <string name="downloading_manager_update">Descargando actualización…</string>

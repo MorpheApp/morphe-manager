@@ -220,6 +220,7 @@
     <string name="sources_management_metadata_unavailable_hint">Den senaste versionen kunde inte kontrolleras. Patchning med det installerade paketet fungerar fortfarande, och nästa uppdateringskontroll försöker igen</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Det gick inte att ladda ned tilläggsarkivet. Källadressen kan vara felaktig eller så finns inte filen</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Det gick inte att ladda ned tilläggsarkivet. Källadressen kan vara felaktig eller så finns inte filen. Tryck för att ändra den</string>
+    <string name="sources_management_awaits_download_hint">Patchpaketet har inte laddats ner än. Tryck för att ladda ner det</string>
     <string name="sources_management_outdated_manager_badge">Uppdatera Morphe</string>
     <string name="sources_management_outdated_manager_hint">Den här källan är avsedd för modifieringsverktyg %1$s, men i Morphe %2$s ingår modifieringsverktyg %3$s. Uppdatera Morphe om du vill använda den</string>
     <string name="sources_management_held_back_badge">Kraschade</string>
@@ -270,7 +271,6 @@
     <string name="sources_signing_key_changed_local">Filen är inte signerad med den nyckel som den här källan använde tidigare. För att lita på den, ta bort källan och lägg till filen igen</string>
     <string name="sources_release_incomplete_named">\'%s\' uppdaterades inte eftersom dess senaste version inte har några patchar som Morphe kan ladda</string>
     <string name="sources_release_incomplete_local">Filen har inga patchar som Morphe kan ladda. Den byggdes sannolikt utan Android-stöd</string>
-    <string name="sources_signing_key_trust_title">Lita på den nya nyckeln?</string>
     <string name="sources_signing_key_trust_message">Den senaste versionen är signerad med en annan nyckel. Antingen har utvecklaren bytt ut sin nyckel, eller så har någon annan publicerat den här versionen. Lita bara på den om utvecklaren har meddelat en ny nyckel</string>
     <string name="sources_signing_key_trust_message_unsigned">Den senaste versionen är inte signerad. Antingen har utvecklaren slutat signera versioner, eller så har någon annan publicerat den här versionen. Lita bara på den om utvecklaren har meddelat det</string>
     <string name="sources_signing_key_trusted">Betrodd nyckel</string>
@@ -389,10 +389,13 @@ Välj var dess APK ska hämtas ifrån"</string>
     <string name="expert_mode_universal_patches">Universella tillägg</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Kompatibla versioner</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Avmarkera dem</string>
     <string name="expert_mode_new_patches">Nytt</string>
     <string name="expert_mode_options_customized">Anpassad</string>
     <string name="expert_mode_patch_required_by_installer">Krävs för det valda installationsmålet</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Tillämpad ändå, krävs av %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Inte tillgängligt för det valda installationsmålet</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Behöver en APK byggd för %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Flera tilläggskällor har valts</string>
@@ -412,21 +415,19 @@ Välj var dess APK ska hämtas ifrån"</string>
 
 För bästa resultat rekommenderar den här appen att du modifierar en &lt;b&gt;fullständig APK-fil&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Välj en annan APK-fil</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
     <string name="home_foreign_abi_warning_title">APK för en annan enhet</string>
     <string name="home_foreign_abi_warning_message">"Denna APK har endast nativ kod för &lt;b&gt;%1$s&lt;/b&gt;, vilket denna enhet (&lt;b&gt;%2$s&lt;/b&gt;) inte kan köra.
 
 Den patchade appen kommer inte att installeras här. Välj istället en APK byggd för denna enhet"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Experimentell</string>
     <string name="home_dialog_unsupported_version_experimental_description">Den här versionen har experimentellt stöd och kan vara instabil eller ofullständig</string>
-    <string name="morphe_experimental_app_version_dialog_title">Vill du experimentera? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Den här versionen av &lt;b&gt;%s&lt;/b&gt; har tidigt experimentellt stöd.
 
 🔧 Räkna med underligt appbeteende eller okända fel medan patcharna finjusteras för den här appversionen"</string>
-    <string name="home_dialog_unsupported_version_dialog_title">Version som inte stöds</string>
     <string name="home_dialog_unsupported_version_dialog_description">Den här APK-filen är inte en rekommenderad appversion. Om du fortsätter kan det leda till att appen inte fungerar</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Fortsätt ändå</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Kompatibla versioner:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Stöds inte</string>
     <string name="home_version_copy">Kopiera version</string>
     <string name="home_version_copied">Versionen kopierad</string>
@@ -435,8 +436,8 @@ Den patchade appen kommer inte att installeras här. Välj istället en APK bygg
     <string name="home_dialog_unsupported_version_build_mismatch_description">Det här är ett annat bygge av samma version. Tilläggen kräver ett specifikt bygge. </string>
     <string name="home_dialog_wrong_package_title">Fel paket har valts</string>
     <string name="home_dialog_wrong_package_description">Den valda APK-filen är inte för den app du avsåg att modifiera</string>
-    <string name="home_dialog_expected_package">Förväntat paket:</string>
-    <string name="home_dialog_selected_package">Valt paket:</string>
+    <string name="home_dialog_expected_package">Förväntat paket</string>
+    <string name="home_dialog_selected_package">Valt paket</string>
     <string name="home_outdated_patches_dialog_title">Tillägg kan vara inaktuella</string>
     <string name="home_outdated_patches_dialog_message">Nyare tillägg är tillgängliga men har inte laddats ned ännu</string>
     <string name="home_outdated_patches_dialog_warning">Om du modifierar med inaktuella tillägg kan det leda till en trasig app</string>
@@ -700,10 +701,7 @@ Den patchade appen kommer inte att installeras här. Välj istället en APK bygg
     <string name="patcher_split_step_writing">Skriver sammanslagen APK-fil</string>
     <string name="patcher_split_step_finalizing">Slutför sammanslagen APK-fil</string>
     <string name="patcher_conflict_title">Paketkonflikt</string>
-    <string name="patcher_conflict_subtitle">Du måste avinstallera den befintliga versionen</string>
-    <string name="patcher_conflict_unremovable_subtitle">Den befintliga versionen kan inte avinstalleras härifrån</string>
-    <string name="patcher_conflict_permissions_subtitle">Andra appar innehar behörigheterna som den deklarerar</string>
-    <string name="patcher_conflict_hint">Den modifierade appen använder ett annat certifikat än den installerade versionen. Om du avinstallerar raderas alla appdata</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Byggd för %s, så den startar kanske inte här. Spara den för att installera på den enheten</string>
     <string name="patcher_installed_conflict_title">Avinstallation krävs</string>
@@ -807,6 +805,7 @@ Om du avinstallerar raderas alla appdata permanent"</string>
     <string name="patcher_out_of_memory_message">Modifieringsverktygets minne tog slut med en heap på %1$s MB. Den här appen är för stor för de valda tilläggen. Försök att modifiera med färre tilläggskällor eller välj färre tillägg</string>
     <string name="install_app_success">Installationen lyckades</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Appen är installerad, men Morphe kunde inte lägga till den i dina patchade appar</string>
     <string name="install_app_fail">Det gick inte att installera appen: %s</string>
     <string name="install_ignore_signature">Installera ändå</string>
     <string name="install_ignore_signature_description">Behåller appens data, men fungerar bara om en rotmodul inaktiverar Androids signaturverifiering</string>
@@ -902,7 +901,15 @@ Om du avinstallerar raderas alla appdata permanent"</string>
     <string name="settings_appearance_color_accents_description">Använder varje apps och källas egen färg istället för accentfärgen</string>
     <string name="settings_appearance_outlines">Konturer</string>
     <string name="settings_appearance_outlines_description">Ritar en tunn kant runt kort, paneler och knappar</string>
+    <string name="settings_appearance_glass">Glasstil</string>
     <string name="settings_appearance_blur">Oskärpa</string>
+    <string name="settings_appearance_glass_solid">En färg</string>
+    <string name="settings_appearance_glass_solid_description">Döljer det som skrollas under rubriker, fält och paneler</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Frostat</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Flytande</string>
+    <string name="settings_appearance_glass_liquid_description">Böjer det som skrollas under rubriker, fält och paneler som en lins</string>
     <string name="settings_appearance_blur_description">Gör det som skrollas under rubriker, fält och paneler oskarpt</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Appspråk</string>
@@ -1155,9 +1162,7 @@ Bilddimensionerna måste vara följande:
     <string name="installer_status_shizuku_unsupported">Den installerade Shizuku-versionen stöds inte</string>
     <string name="installer_action_open_shizuku">Öppna Shizuku</string>
     <string name="installer_hint_generic">Installationen misslyckades. Försök igen eller byt till en annan installerare</string>
-    <string name="installer_hint_conflict">En annan app med det här paketnamnet är redan installerad. Avinstallera den innan du fortsätter</string>
     <string name="installer_hint_conflict_system">En systemapp med detta paketnamn är installerad, och systemappar kan inte avinstalleras. Patcha den under ett eget paketnamn, eller montera den med root</string>
-    <string name="installer_hint_conflict_elsewhere">En kopia av den här appen med en annan signatur är installerad i en annan profil, till exempel en arbetsprofil eller ett privat utrymme. Det kan också vara en som avinstallerats men där data har behållits. Ta bort den kopian för att fortsätta</string>
     <string name="installer_hint_conflict_permissions">Dessa appar delar behörigheter med den här appen och är signerade på olika sätt: %s. Avinstallera dem, eller patcha den här appen under ett eget paketnamn</string>
     <string name="installer_hint_conflict_permissions_unremovable">Dessa appar delar behörigheter med den här appen och är signerade på olika sätt: %s. Vissa kan inte avinstalleras härifrån, så patcha den här appen under ett eget paketnamn</string>
     <string name="installer_confirm_notification_title">Bekräfta installationen</string>
@@ -1166,9 +1171,8 @@ Bilddimensionerna måste vara följande:
     <string name="installer_external_launched">Öppnar %s …</string>
     <string name="installer_external_timeout">%s bekräftade inte installationen. Kontrollera den andra appen och försök igen</string>
     <string name="installer_external_success">%s meddelade om en lyckad installation</string>
-    <string name="installer_unavailable_title">%s är inte tillgänglig</string>
     <string name="installer_unavailable_message">Din föredragna installerare (%s) är för närvarande inte tillgänglig. Du kan åtgärda problemet och försöka igen eller använda standardinstalleraren istället</string>
-    <string name="installer_unavailable_shizuku_hint">Se till att Shizuku körs och att appen har tilldelats behörighet</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
     <string name="installer_choose_another">Välj en annan installerare</string>
     <string name="installer_play_store_warning_title">Installera som Play Butik?</string>
     <string name="installer_play_store_warning_message">Den modifierade appen registreras som installerad från Google Play Butik. Det här kan hjälpa tjänster som Android Auto att känna igen den som en Play Butik-app, men det kan inte garanteras för alla appar och enheter. Beteendet kan variera beroende på Android-version, ROM, enhetsmärke och appspecifika kontroller</string>
@@ -1498,11 +1502,9 @@ Information: %2$s"</string>
     <string name="filter">Filtrera</string>
     <string name="group">Gruppera</string>
     <string name="reset">Återställ</string>
-    <string name="reset_all">Återställ alla</string>
     <string name="apply">Verkställ</string>
     <string name="confirm">Bekräfta</string>
     <string name="warning">Varning</string>
-    <string name="error_">Fel</string>
     <string name="failed">Misslyckades</string>
     <string name="canceled">Avbruten</string>
     <string name="ready">Redo</string>
@@ -1650,6 +1652,7 @@ Information: %2$s"</string>
     <string name="ready_to_install_update">Redo att installera uppdateringen</string>
     <string name="update_completed">Uppdatering installerades</string>
     <string name="install_update_manager_failed">Det gick inte att installera uppdateringen</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
     <string name="installing_manager_update">Installerar uppdatering …</string>
     <string name="installing_manager_update_hint">Morphe stängs för att slutföra uppdateringen</string>
     <string name="downloading_manager_update">Laddar ned uppdatering …</string>

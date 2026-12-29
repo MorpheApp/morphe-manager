@@ -51,6 +51,7 @@
         <item quantity="one">Pievienot %s avotu</item>
         <item quantity="other">Pievienot %s avotu</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="zero">Lāpīšanas avoti %s lietotnēm</item>
         <item quantity="one">Lāpīšanas avoti %s lietotnei</item>
@@ -60,6 +61,11 @@
         <item quantity="zero">Šai lietotnei ir slēpti %s avoti. Atlasiet lietotni cilnē \"Lietotnes\" un atveriet \"Patch sources\", lai tos atgūtu</item>
         <item quantity="one">%s avots šai lietotnei ir slēpts. Atlasiet lietotni cilnē \"Lietotnes\" un atveriet \"Patch sources\", lai to atgūtu</item>
         <item quantity="other">%s avoti šai lietotnei ir slēpti. Atlasiet lietotni cilnē \"Lietotnes\" un atveriet \"Patch sources\", lai tos atgūtu</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="zero">%s atlasītie patchi ir izveidoti citām lietotnes versijām un var nestrādāt</item>
+        <item quantity="one">%s atlasītais patchis ir izveidots citām lietotnes versijām un var nestrādāt</item>
+        <item quantity="other">%s atlasītie patchi ir izveidoti citām lietotnes versijām un var nestrādāt</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="zero">%s avoti slēpti. Pieskarieties, lai rādītu</item>
@@ -250,11 +256,7 @@
         <item quantity="one">%1$s · %2$d jauna</item>
         <item quantity="other">%1$s · %2$d jaunas</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="zero">%s jauni izlaidumi</item>
-        <item quantity="one">%s jauns izlaidums</item>
-        <item quantity="other">%s jauni izlaidumi</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="zero">%d saites iespējotas</item>
         <item quantity="one">%d saite iespējota</item>

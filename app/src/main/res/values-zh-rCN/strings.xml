@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe更新可用</string>
     <string name="home_update_available_subtitle">新版本已准备好安装</string>
+    <string name="home_whats_new_subtitle">点击查看更新内容</string>
+    <string name="home_manager_update_failed_subtitle">点击查看出错原因</string>
     <string name="home_blocked_source_title">检测到已阻止的补丁源</string>
     <string name="home_blocked_source_subtitle">点击查看并移除</string>
     <string name="home_metadata_errors_title">部分补丁源不可用</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">点击下载</string>
     <string name="home_repatch_available_subtitle">新的补丁或应用版本</string>
     <string name="home_repatch_available_add_subtitle">点击以添加到队列</string>
+    <string name="home_update_incomplete">更新未完成</string>
     <string name="home_update_error">更新失败</string>
     <string name="home_update_error_subtitle">更新源时发生错误</string>
     <string name="home_updating_sources">正在更新源…</string>
@@ -220,6 +223,7 @@
     <string name="sources_management_metadata_unavailable_hint">无法检查最新版本。使用已安装的包进行补丁修复仍然有效，下次更新检查时将重试</string>
     <string name="sources_management_metadata_unavailable_hint_missing">无法下载补丁包。源URL可能不正确或文件不存在</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">无法下载补丁包。源 URL 可能不正确或文件不存在。点击以更改</string>
+    <string name="sources_management_awaits_download_hint">补丁包尚未下载。点击即可下载</string>
     <string name="sources_management_outdated_manager_badge">更新 Morphe</string>
     <string name="sources_management_outdated_manager_hint">此补丁源需要修补器版本 %1$s，而 Morphe %2$s 内置修补器版本为 %3$s 。需要更新 Morphe 才能应用该补丁</string>
     <string name="sources_management_held_back_badge">已崩溃</string>
@@ -270,7 +274,8 @@
     <string name="sources_signing_key_changed_local">该文件未由该源之前使用的密钥签名。要信任它，请删除该源并重新添加文件</string>
     <string name="sources_release_incomplete_named">\'%s\' 未更新，因为其最新版本没有 Morphe 可以加载的补丁</string>
     <string name="sources_release_incomplete_local">该文件没有 Morphe 可以加载的补丁。它可能在构建时未启用 Android 支持</string>
-    <string name="sources_signing_key_trust_title">信任新密钥？</string>
+    <string name="sources_signing_key_changed">签名密钥已更改</string>
+    <string name="sources_signing_key_missing">发行版未签名</string>
     <string name="sources_signing_key_trust_message">最新版本由不同的密钥签名。可能是开发人员更换了密钥，或者由他人发布了此版本。仅在开发人员宣布新密钥的情况下才信任它</string>
     <string name="sources_signing_key_trust_message_unsigned">最新版本未签名。可能是开发人员停止了版本签名，或者由他人发布了此版本。仅在开发人员宣布的情况下才信任它</string>
     <string name="sources_signing_key_trusted">受信任的密钥</string>
@@ -389,10 +394,13 @@
     <string name="expert_mode_universal_patches">通用补丁</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">兼容版本</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">取消选择</string>
     <string name="expert_mode_new_patches">新</string>
     <string name="expert_mode_options_customized">自定义</string>
     <string name="expert_mode_patch_required_by_installer">所选安装目标需要</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">仍已应用，依赖于 %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">不适用于所选安装目标</string>
     <string name="expert_mode_patch_unavailable_for_architecture">需要为 %s 构建 APK</string>
     <string name="expert_mode_multiple_sources_warning_title">已选择多个补丁源</string>
@@ -412,13 +420,14 @@
 
 为获得最佳结果，此应用建议在 &lt;b&gt;完整 APK&lt;/b&gt; 上进行修补"</string>
     <string name="home_split_apk_warning_pick_another">选择另一个 APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">下载另一个 APK</string>
     <string name="home_foreign_abi_warning_title">适用于其他设备的 APK</string>
     <string name="home_foreign_abi_warning_message">"此 APK 仅包含 &lt;b&gt;%1$s&lt;/b&gt; 的原生代码，此设备 (&lt;b&gt;%2$s&lt;/b&gt;) 无法运行。
 
 补丁后的应用将无法在此安装。请选择一个为该设备构建的 APK"</string>
     <string name="home_dialog_unsupported_version_experimental_label">实验性</string>
     <string name="home_dialog_unsupported_version_experimental_description">此版本具有实验性支持，可能不稳定或不完整</string>
-    <string name="morphe_experimental_app_version_dialog_title">您想进行实验吗？ 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"这个版本的 &lt;b&gt;%s&lt;/b&gt; 具有早期实验性支持。
 
 🔧 在补丁针对此应用版本进行优化期间，可能会出现异常的应用行为或未识别的错误"</string>
@@ -426,7 +435,6 @@
     <string name="home_dialog_unsupported_version_dialog_description">此 APK 不是推荐的应用版本。继续可能会导致应用无法使用</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">仍然继续</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">兼容版本：</string>
     <string name="home_dialog_unsupported_version_unsupported_label">不支持</string>
     <string name="home_version_copy">复制版本</string>
     <string name="home_version_copied">版本已复制</string>
@@ -435,8 +443,8 @@
     <string name="home_dialog_unsupported_version_build_mismatch_description">这是同一版本的不同构建。补丁需要特定的构建</string>
     <string name="home_dialog_wrong_package_title">选择了错误的应用包</string>
     <string name="home_dialog_wrong_package_description">您选择的 APK 不是您打算修补的应用</string>
-    <string name="home_dialog_expected_package">预期包：</string>
-    <string name="home_dialog_selected_package">已选择包：</string>
+    <string name="home_dialog_expected_package">预期包</string>
+    <string name="home_dialog_selected_package">所选包</string>
     <string name="home_outdated_patches_dialog_title">补丁可能已过期</string>
     <string name="home_outdated_patches_dialog_message">有更新的补丁可用，但尚未下载</string>
     <string name="home_outdated_patches_dialog_warning">使用过期补丁可能会导致应用程序无法使用</string>
@@ -700,10 +708,11 @@
     <string name="patcher_split_step_writing">正在写入合并后的 APK</string>
     <string name="patcher_split_step_finalizing">正在完成合并后的 APK</string>
     <string name="patcher_conflict_title">包冲突</string>
-    <string name="patcher_conflict_subtitle">您需要卸载现有版本</string>
-    <string name="patcher_conflict_unremovable_subtitle">无法在此卸载现有版本</string>
-    <string name="patcher_conflict_permissions_subtitle">其他应用持有其声明的权限</string>
-    <string name="patcher_conflict_hint">修补后的应用使用的证书与已安装版本不同。卸载将清除所有应用数据</string>
+    <string name="patcher_conflict_hint">已安装的应用程序使用了不同的密钥签名，因此 Android 无法对其进行更新。请先将其卸载。这将删除其数据</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">已安装的应用似乎已经过补丁处理，但使用了不同的签名密钥。若要保留其数据，请在 %1$s 中导入该密钥并再次运行补丁。如果没有该密钥，请先卸载该应用，这将删除其数据</string>
+    <string name="patcher_conflict_newer_hint">Android 无法用较低版本替换已安装的应用。请对相同或更高版本运行补丁以保留其数据，或者先将其卸载</string>
+    <string name="patcher_conflict_key_installed">已安装的密钥</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">该版本为 %s 构建，因此可能无法在此处启动。请将其保存并在该设备上安装</string>
     <string name="patcher_installed_conflict_title">需要卸载</string>
@@ -807,6 +816,7 @@
     <string name="patcher_out_of_memory_message">修补器在使用 %1$s MB 堆时内存耗尽。此应用对于所选修补程序来说太大了。尝试使用较少的修补源进行修补，或选择较少的修补程序</string>
     <string name="install_app_success">安装成功</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">应用已安装，但 Morphe 无法将其添加到您已修补的应用中</string>
     <string name="install_app_fail">应用安装失败：%s</string>
     <string name="install_ignore_signature">仍然安装</string>
     <string name="install_ignore_signature_description">保留应用数据，但仅在根模块禁用 Android 的签名验证时才有效。</string>
@@ -902,7 +912,15 @@
     <string name="settings_appearance_color_accents_description">使用每个应用和来源的颜色，而不是强调色</string>
     <string name="settings_appearance_outlines">轮廓</string>
     <string name="settings_appearance_outlines_description">在卡片、面板和按钮周围绘制细边</string>
+    <string name="settings_appearance_glass">玻璃风格</string>
     <string name="settings_appearance_blur">模糊</string>
+    <string name="settings_appearance_glass_solid">实色</string>
+    <string name="settings_appearance_glass_solid_description">隐藏滚动到标题、工具栏和面板下方的内容</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">磨砂</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">液体</string>
+    <string name="settings_appearance_glass_liquid_description">像透镜一样弯曲滚动到标题、工具栏和面板下方的内容</string>
     <string name="settings_appearance_blur_description">模糊标题、栏和面板下方的滚动内容</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">应用语言</string>
@@ -1155,9 +1173,8 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">已安装的 Shizuku 版本不受支持</string>
     <string name="installer_action_open_shizuku">打开 Shizuku</string>
     <string name="installer_hint_generic">安装失败。请重试或切换到其他安装程序</string>
-    <string name="installer_hint_conflict">已安装具有相同包名的其他应用。请在继续之前卸载它</string>
     <string name="installer_hint_conflict_system">已安装具有此包名的系统应用，且系统应用无法卸载。请在自定义包名下对其进行修补，或使用 root 权限挂载</string>
-    <string name="installer_hint_conflict_elsewhere">在另一个配置文件（如工作配置文件或私密空间）中安装了签名不同的此应用副本。也可能是卸载后保留了数据的副本。请删除该副本以继续</string>
+    <string name="installer_hint_conflict_elsewhere">该设备的另一个用户或另一个配置文件（如工作配置文件或私人空间）中安装了签名不同的此应用副本。也可能是该应用已被卸载但保留了数据。请移除该副本以继续</string>
     <string name="installer_hint_conflict_permissions">这些应用与此应用共享权限且签名不同：%s。请卸载它们，或在自定义包名下修补此应用</string>
     <string name="installer_hint_conflict_permissions_unremovable">这些应用与本应用共享权限但签名不同：%s。其中部分应用无法在此卸载，请尝试使用独立的包名对本应用进行补丁</string>
     <string name="installer_confirm_notification_title">确认安装</string>
@@ -1166,9 +1183,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">正在打开 %s…</string>
     <string name="installer_external_timeout">%s 未确认安装。请检查其他应用并重试。</string>
     <string name="installer_external_success">%s 报告安装成功。</string>
-    <string name="installer_unavailable_title">%s (不可用)</string>
+    <string name="installer_unavailable_badge">安装程序不可用</string>
     <string name="installer_unavailable_message">您的首选安装程序（%s）当前不可用。您可以修复问题并重试，或使用标准安装程序</string>
-    <string name="installer_unavailable_shizuku_hint">确保 Shizuku 正在运行并已授予此应用权限</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">您可以重试安装</string>
     <string name="installer_choose_another">选择另一个安装器</string>
     <string name="installer_play_store_warning_title">作为 Play Store 安装？</string>
     <string name="installer_play_store_warning_message">修补后的应用将被记录为从 Google Play 商店安装。这可以帮助像 Android Auto 这样的服务将其识别为 Play 商店应用，但并非对于每个应用或设备都有保证。行为可能因 Android 版本、ROM、设备品牌和应用特定的检查而异。</string>
@@ -1498,11 +1516,10 @@ morphe_header_custom_dark.png
     <string name="filter">筛选</string>
     <string name="group">分组</string>
     <string name="reset">重置</string>
-    <string name="reset_all">重置所有</string>
+    <string name="reset_all">全部重置</string>
     <string name="apply">应用</string>
     <string name="confirm">确认</string>
     <string name="warning">警告</string>
-    <string name="error_">错误</string>
     <string name="failed">失败</string>
     <string name="canceled">已取消</string>
     <string name="ready">准备就绪</string>
@@ -1650,6 +1667,8 @@ morphe_header_custom_dark.png
     <string name="ready_to_install_update">准备安装更新</string>
     <string name="update_completed">更新已安装</string>
     <string name="install_update_manager_failed">安装更新失败</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">已安装的 Morphe 使用不同的密钥签名，因此 Android 无法对其进行更新。请将其备份到 %1$s，卸载它，然后从 %2$s 安装新版本</string>
     <string name="installing_manager_update">正在安装更新…</string>
     <string name="installing_manager_update_hint">Morphe 将关闭以完成更新</string>
     <string name="downloading_manager_update">正在下载更新…</string>

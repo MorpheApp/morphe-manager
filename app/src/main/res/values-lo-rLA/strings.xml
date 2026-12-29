@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">ມີອັບເດດ Morphe</string>
     <string name="home_update_available_subtitle">ມີເວີຊັນໃໝ່ພ້ອມຕິດຕັ້ງ</string>
+    <string name="home_whats_new_subtitle">ແຕະເພື່ອເບິ່ງສິ່ງໃໝ່ໆ</string>
+    <string name="home_manager_update_failed_subtitle">ແຕະເພື່ອເບິ່ງວ່າເກີດຂໍ້ຜິດພາດຫຍັງ</string>
     <string name="home_blocked_source_title">ພົບແຫຼ່ງຊຸດແພດທີ່ຖືກບລັອກ</string>
     <string name="home_blocked_source_subtitle">ແຕະເພື່ອກວດສອບ ແລະລຶບອອກ</string>
     <string name="home_metadata_errors_title">ບາງແຫຼ່ງຊຸດແພດບໍ່ສາມາດໃຊ້ໄດ້</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">ແຕະເພື່ອດາວໂຫລດ</string>
     <string name="home_repatch_available_subtitle">ແພັດໃໝ່ ຫຼື ເວີຊັນຂອງແອັບໃໝ່</string>
     <string name="home_repatch_available_add_subtitle">ແຕະເພື່ອເພີ່ມເຂົ້າໃນຄິວ</string>
+    <string name="home_update_incomplete">ການອັບເດດບໍ່ສຳເລັດ</string>
     <string name="home_update_error">ອັບເດດລົ້ມເຫຼວ</string>
     <string name="home_update_error_subtitle">ມີບາງຢ່າງຜິດພາດໃນຂະນະອັບເດດແຫຼ່ງຂໍ້ມູນ</string>
     <string name="home_updating_sources">ກຳລັງອັບເດດແຫຼ່ງຂໍ້ມູນ…</string>
@@ -220,6 +223,7 @@
     <string name="sources_management_metadata_unavailable_hint">ບໍ່ສາມາດກວດສອບເວີຊັນຫຼ້າສຸດໄດ້. ການປັບປຸງດ້ວຍຊຸດທີ່ຕິດຕັ້ງໄວ້ຍັງຄົງໃຊ້ງານໄດ້, ແລະ ການກວດສອບການອັບເດດຄັ້ງຕໍ່ໄປຈະພະຍາຍາມອີກຄັ້ງ</string>
     <string name="sources_management_metadata_unavailable_hint_missing">ບໍ່ສາມາດດາວໂຫຼດຊຸດແພດໄດ້. URL ແຫຼ່ງຂໍ້ມູນອາດບໍ່ຖືກຕ້ອງ ຫຼືໄຟລ໌ບໍ່ມີຢູ່</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">ບໍ່ສາມາດດາວໂຫຼດຊຸດແພັດໄດ້. URL ຕົ້ນທາງອາດຈະບໍ່ຖືກຕ້ອງ ຫຼື ໄຟລ໌ບໍ່ມີຢູ່. ແຕະເພື່ອປ່ຽນມັນ</string>
+    <string name="sources_management_awaits_download_hint">ຊຸດ patch ຍັງບໍ່ໄດ້ຖືກດາວໂຫຼດ. ແຕະເພື່ອດາວໂຫຼດ</string>
     <string name="sources_management_outdated_manager_badge">ອັບເດດ Morphe</string>
     <string name="sources_management_outdated_manager_hint">ແຫຼ່ງນີ້ຖືກສ້າງມາສຳລັບ patcher %1$s, ແຕ່ Morphe %2$s ປະກອບມີ patcher %3$s. ກະລຸນາອັບເດດ Morphe ເພື່ອໃຊ້ງານ</string>
     <string name="sources_management_held_back_badge">ຢຸດເຮັດວຽກ</string>
@@ -270,7 +274,8 @@
     <string name="sources_signing_key_changed_local">ໄຟລ໌ບໍ່ໄດ້ຖືກລົງນາມດ້ວຍຄີທີ່ແຫຼ່ງນີ້ເຄີຍໃຊ້ມາກ່ອນ. ເພື່ອໃຫ້ຄວາມໄວ້ວາງໃຈມັນ, ໃຫ້ລຶບແຫຼ່ງອອກ ແລະ ເພີ່ມໄຟລ໌ອີກຄັ້ງ</string>
     <string name="sources_release_incomplete_named">\'%s\' ບໍ່ໄດ້ຖືກອັບເດດ ເພາະວ່າເວີຊັນຫຼ້າສຸດຂອງມັນບໍ່ມີ patch ທີ່ Morphe ສາມາດໂຫຼດໄດ້</string>
     <string name="sources_release_incomplete_local">ໄຟລ໌ນີ້ບໍ່ມີ patch ທີ່ Morphe ສາມາດໂຫຼດໄດ້. ມັນອາດຈະຖືກສ້າງຂຶ້ນໂດຍບໍ່ມີການຮອງຮັບ Android</string>
-    <string name="sources_signing_key_trust_title">ເຊື່ອໝັ້ນຄີໃໝ່ຫຼືບໍ່?</string>
+    <string name="sources_signing_key_changed">ຄີລົງລາຍມືໄດ້ປ່ຽນແປງ</string>
+    <string name="sources_signing_key_missing">ເວີຊັນປ່ອຍບໍ່ໄດ້ລົງລາຍມື</string>
     <string name="sources_signing_key_trust_message">ເວີຊັນຫຼ້າສຸດຖືກລົງນາມດ້ວຍຄີທີ່ແຕກຕ່າງ. ບໍ່ວ່າຈະເປັນເພາະຜູ້ພັດທະນາໄດ້ປ່ຽນຄີຂອງພວກເຂົາ ຫຼື ມີບາງຄົນເຜີຍແຜ່ເວີຊັນນີ້. ໃຫ້ເຊື່ອໝັ້ນມັນສະເພາະໃນກໍລະນີທີ່ຜູ້ພັດທະນາໄດ້ແຈ້ງຄີໃໝ່ເທົ່ານັ້ນ</string>
     <string name="sources_signing_key_trust_message_unsigned">ເວີຊັນຫຼ້າສຸດບໍ່ໄດ້ຖືກລົງນາມ. ບໍ່ວ່າຈະເປັນເພາະຜູ້ພັດທະນາຢຸດການລົງນາມໃນເວີຊັນຕ່າງໆ ຫຼື ມີບາງຄົນເຜີຍແຜ່ເວີຊັນນີ້. ໃຫ້ເຊື່ອໝັ້ນມັນສະເພາະໃນກໍລະນີທີ່ຜູ້ພັດທະນາໄດ້ແຈ້ງໃຫ້ຊາບເທົ່ານັ້ນ</string>
     <string name="sources_signing_key_trusted">ຄີທີ່ເຊື່ອໝັ້ນໄດ້</string>
@@ -389,10 +394,13 @@
     <string name="expert_mode_universal_patches">ຊຸດແພດສາກົນ</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">ເວີຊັນທີ່ເຂົ້າກັນໄດ້</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">ຍົກເລີກການເລືອກພວກມັນ</string>
     <string name="expert_mode_new_patches">ໃໝ່</string>
     <string name="expert_mode_options_customized">ປັບແຕ່ງແລ້ວ</string>
     <string name="expert_mode_patch_required_by_installer">ຈຳເປັນສຳລັບເປົ້າໝາຍການຕິດຕັ້ງທີ່ເລືອກ</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">ນຳໃຊ້ຢ່າງໃດກໍຕາມ, ຕ້ອງການໂດຍ %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">ບໍ່ມີໃຫ້ໃຊ້ສຳລັບເປົ້າໝາຍການຕິດຕັ້ງທີ່ເລືອກ</string>
     <string name="expert_mode_patch_unavailable_for_architecture">ຕ້ອງມີ APK ທີ່ສ້າງຂຶ້ນສຳລັບ %s</string>
     <string name="expert_mode_multiple_sources_warning_title">ເລືອກຫຼາຍແຫຼ່ງຊຸດແພດ</string>
@@ -412,21 +420,21 @@
 
 ສຳລັບຜົນລັບທີ່ດີທີ່ສຸດ, ແອັບນີ້ແນະນຳໃຫ້ແພດ &lt;b&gt;APK ເຕັມ&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">ເລືອກ APK ອື່ນ</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">ດາວໂຫຼດ APK ອື່ນ</string>
     <string name="home_foreign_abi_warning_title">APK ສຳລັບອຸປະກອນອື່ນ</string>
     <string name="home_foreign_abi_warning_message">"APK ນີ້ມີພຽງແຕ່ native code ສຳລັບ &lt;b&gt;%1$s&lt;/b&gt;, ເຊິ່ງອຸປະກອນນີ້ (&lt;b&gt;%2$s&lt;/b&gt;) ບໍ່ສາມາດໃຊ້ງານໄດ້.
 
 ແອັບທີ່ຖືກ patch ຈະບໍ່ສາມາດຕິດຕັ້ງໄດ້ທີ່ນີ້. ກະລຸນາເລືອກ APK ທີ່ສ້າງຂຶ້ນສຳລັບອຸປະກອນນີ້ແທນ"</string>
     <string name="home_dialog_unsupported_version_experimental_label">ທົດລອງ</string>
     <string name="home_dialog_unsupported_version_experimental_description">ເວີຊັນນີ້ມີການຮອງຮັບແບບທົດລອງ ແລະອາດບໍ່ຄົງທີ່ ຫຼືບໍ່ສົມບູນ</string>
-    <string name="morphe_experimental_app_version_dialog_title">ທ່ານຕ້ອງການທົດລອງບໍ? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"ເວີຊັນນີ້ຂອງ &lt;b&gt;%s&lt;/b&gt; ມີການຮອງຮັບແບບທົດລອງໃນໄລຍະເລີ່ມຕົ້ນ.
 
 🔧 ອາດຈະມີການເຮັດວຽກຂອງແອັບທີ່ຜິດປົກກະຕິ ຫຼື ບັກທີ່ຍັງບໍ່ທັນຮູ້ສາເຫດ ໃນຂະນະທີ່ກຳລັງປັບປຸງ patch ໃຫ້ເໝາະສົມກັບເວີຊັນຂອງແອັບນີ້"</string>
-    <string name="home_dialog_unsupported_version_dialog_title">ເວີຊັນບໍ່ຮອງຮັບ</string>
+    <string name="home_dialog_unsupported_version_dialog_title">ເວີຊັນທີ່ບໍ່ຮອງຮັບ</string>
     <string name="home_dialog_unsupported_version_dialog_description">APK ນີ້ບໍ່ແມ່ນເວີຊັນແອັບທີ່ແນະນຳ. ການດຳເນີນການຕໍ່ໄປອາດເຮັດໃຫ້ແອັບໃຊ້ບໍ່ໄດ້</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">ດຳເນີນການຕໍ່ໄປ</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">ເວີຊັນທີ່ເຂົ້າກັນໄດ້:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">ບໍ່ຮອງຮັບ</string>
     <string name="home_version_copy">ຄັດລອກເວີຊັນ</string>
     <string name="home_version_copied">ຄັດລອກເວີຊັນແລ້ວ</string>
@@ -435,8 +443,8 @@
     <string name="home_dialog_unsupported_version_build_mismatch_description">ນີ້ແມ່ນບິວດ໌ທີ່ແຕກຕ່າງຂອງເວີຊັນດຽວກັນ. ຊຸດແພດຕ້ອງການບິວດ໌ສະເພາະ</string>
     <string name="home_dialog_wrong_package_title">ເລືອກແພັກເກັດຜິດ</string>
     <string name="home_dialog_wrong_package_description">APK ທີ່ເລືອກບໍ່ແມ່ນສຳລັບແອັບພລິເຄຊັນທີ່ທ່ານຕັ້ງໃຈຈະແພດ</string>
-    <string name="home_dialog_expected_package">ແພັກເກັດທີ່ຄາດຫວັງ:</string>
-    <string name="home_dialog_selected_package">ແພັກເກັດທີ່ເລືອກ:</string>
+    <string name="home_dialog_expected_package">ແພັກເກດທີ່ຄາດໄວ້</string>
+    <string name="home_dialog_selected_package">ແພັກເກດທີ່ເລືອກ</string>
     <string name="home_outdated_patches_dialog_title">ຊຸດແພດອາດລ້າສະໄໝ</string>
     <string name="home_outdated_patches_dialog_message">ມີ Patch ທີ່ໃໝ່ກວ່າ ແຕ່ຍັງບໍ່ທັນໄດ້ດາວໂຫລດ</string>
     <string name="home_outdated_patches_dialog_warning">ການແພດດ້ວຍຊຸດແພດທີ່ລ້າສະໄໝອາດເຮັດໃຫ້ແອັບເສຍຫາຍ</string>
@@ -700,10 +708,11 @@
     <string name="patcher_split_step_writing">ກຳລັງຂຽນ APK ທີ່ຮວມແລ້ວ</string>
     <string name="patcher_split_step_finalizing">ກຳລັງສຳເລັດ APK ທີ່ຮວມແລ້ວ</string>
     <string name="patcher_conflict_title">ຊຸດແພັກເກັດຂັດກັນ</string>
-    <string name="patcher_conflict_subtitle">ທ່ານຕ້ອງຖອນການຕິດຕັ້ງເວີຊັນທີ່ມີຢູ່ກ່ອນ</string>
-    <string name="patcher_conflict_unremovable_subtitle">ເວີຊັນທີ່ມີຢູ່ບໍ່ສາມາດຖອນການຕິດຕັ້ງຈາກທີ່ນີ້ໄດ້</string>
-    <string name="patcher_conflict_permissions_subtitle">ແອັບອື່ນໆຖືຄອງການອະນຸຍາດທີ່ມັນປະກາດໄວ້</string>
-    <string name="patcher_conflict_hint">ແອັບທີ່ແພດແລ້ວໃຊ້ໃບຮັບຮອງທີ່ແຕກຕ່າງຈາກເວີຊັນທີ່ຕິດຕັ້ງໄວ້. ການຖອນການຕິດຕັ້ງຈະລຶບຂໍ້ມູນແອັບທັງໝົດ</string>
+    <string name="patcher_conflict_hint">ແອັບທີ່ຕິດຕັ້ງຖືກລົງລາຍມືດ້ວຍຄີທີ່ແຕກຕ່າງ, ດັ່ງນັ້ນ Android ຈຶ່ງບໍ່ສາມາດອັບເດດໄດ້. ກະລຸນາຖອນການຕິດຕັ້ງກ່ອນ. ການເຮັດແບບນີ້ຈະລຶບຂໍ້ມູນຂອງແອັບ</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">ແອັບທີ່ຕິດຕັ້ງແລ້ວເບິ່ງຄືວ່າມີການ patch ແລ້ວ, ແຕ່ດ້ວຍຄີການເຊັນທີ່ແຕກຕ່າງກັນ. ເພື່ອຮັກສາຂໍ້ມູນຂອງມັນ, ໃຫ້ນຳເຂົ້າຄີນັ້ນໃນ %1$s ແລະ patch ອີກຄັ້ງ. ຫາກບໍ່ມີຄີ, ໃຫ້ຖອນການຕິດຕັ້ງແອັບກ່ອນ. ການເຮັດແບບນີ້ຈະລຶບຂໍ້ມູນຂອງມັນອອກ</string>
+    <string name="patcher_conflict_newer_hint">Android ບໍ່ສາມາດປ່ຽນແທນແອັບທີ່ຕິດຕັ້ງແລ້ວດ້ວຍເວີຊັນທີ່ເກົ່າກວ່າໄດ້. ໃຫ້ patch ເວີຊັນດຽວກັນ ຫຼື ເວີຊັນທີ່ໃໝ່ກວ່າເພື່ອຮັກສາຂໍ້ມູນຂອງມັນ, ຫຼື ຖອນການຕິດຕັ້ງມັນກ່ອນ</string>
+    <string name="patcher_conflict_key_installed">ຄີທີ່ຕິດຕັ້ງແລ້ວ</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">ຖືກສ້າງຂຶ້ນສຳລັບ %s, ດັ່ງນັ້ນມັນອາດຈະບໍ່ສາມາດເລີ່ມເຮັດວຽກໄດ້ທີ່ນີ້. ບັນທຶກມັນໄວ້ເພື່ອຕິດຕັ້ງໃນອຸປະກອນນັ້ນ</string>
     <string name="patcher_installed_conflict_title">ຕ້ອງຖອນການຕິດຕັ້ງ</string>
@@ -807,6 +816,7 @@
     <string name="patcher_out_of_memory_message">Patcher ໝົດໜ່ວຍຄວາມຈຳດ້ວຍ heap %1$s MB. ແອັບນີ້ມີຂະໜາດໃຫຍ່ເກີນໄປສຳລັບ patch ທີ່ເລືອກ. ລອງ patch ດ້ວຍແຫຼ່ງ patch ທີ່ໜ້ອຍລົງ, ຫຼື ເລືອກ patch ໃຫ້ໜ້ອຍລົງ</string>
     <string name="install_app_success">ຕິດຕັ້ງສຳເລັດ</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">ແອັບຖືກຕິດຕັ້ງແລ້ວ ແຕ່ Morphe ບໍ່ສາມາດເພີ່ມມັນເຂົ້າໃນແອັບທີ່ຖືກ patch ຂອງທ່ານໄດ້</string>
     <string name="install_app_fail">ຕິດຕັ້ງແອັບລົ້ມເຫຼວ: %s</string>
     <string name="install_ignore_signature">ຕິດຕັ້ງຕໍ່ໄປ</string>
     <string name="install_ignore_signature_description">ຮັກສາຂໍ້ມູນແອັບໄວ້, ແຕ່ຈະເຮັດວຽກໄດ້ກໍ່ຕໍ່ເມື່ອ root module ປິດການກວດສອບລາຍເຊັນຂອງ Android</string>
@@ -902,7 +912,15 @@
     <string name="settings_appearance_color_accents_description">ໃຊ້ສີຂອງແຕ່ລະແອັບ ແລະ ແຫຼ່ງທີ່ມາ ແທນທີ່ສີເນັ້ນ</string>
     <string name="settings_appearance_outlines">ເສັ້ນຂອບ</string>
     <string name="settings_appearance_outlines_description">ແຕ້ມເສັ້ນຂອບບາງໆ ອ້ອມຮອບບັດ, ແຜງຄວບຄຸມ ແລະ ປຸ່ມ</string>
+    <string name="settings_appearance_glass">ຮູບແບບແກ້ວ</string>
     <string name="settings_appearance_blur">ເບລີ</string>
+    <string name="settings_appearance_glass_solid">ທຶບ</string>
+    <string name="settings_appearance_glass_solid_description">ປິດບັງສິ່ງທີ່ເລື່ອນຢູ່ພາຍໃຕ້ຫົວຂໍ້, ແຖບ ແລະ ແຜງຄວບຄຸມ</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">ຝ້າ</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">ຂອງແຫຼວ</string>
+    <string name="settings_appearance_glass_liquid_description">ດັດສິ່ງທີ່ເລື່ອນຢູ່ພາຍໃຕ້ຫົວຂໍ້, ແຖບ ແລະ ແຜງຄວບຄຸມ ຄືກັບເລນ</string>
     <string name="settings_appearance_blur_description">ເຮັດໃຫ້ສ່ວນທີ່ເລື່ອນລົງລຸ່ມຫົວຂໍ້, ແຖບ ແລະ ແຜງຄວບຄຸມ ມີຄວາມເບລີ</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">ພາສາຂອງແອັບ</string>
@@ -1155,9 +1173,8 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">ເວີຊັນ Shizuku ທີ່ຕິດຕັ້ງໄວ້ບໍ່ຮອງຮັບ</string>
     <string name="installer_action_open_shizuku">ເປີດ Shizuku</string>
     <string name="installer_hint_generic">ການຕິດຕັ້ງລົ້ມເຫຼວ. ລອງໃໝ່ ຫຼືປ່ຽນໄປໃຊ້ຕົວຕິດຕັ້ງອື່ນ</string>
-    <string name="installer_hint_conflict">ມີແອັບອື່ນທີ່ມີຊື່ແພັກເກັດນີ້ຕິດຕັ້ງຢູ່ແລ້ວ. ຖອນການຕິດຕັ້ງມັນກ່ອນສືບຕໍ່</string>
     <string name="installer_hint_conflict_system">ແອັບລະບົບທີ່ມີຊື່ແພັກເກດນີ້ຖືກຕິດຕັ້ງຢູ່, ແລະ ແອັບລະບົບບໍ່ສາມາດຖອນການຕິດຕັ້ງໄດ້. ໃຫ້ Patch ມັນພາຍໃຕ້ຊື່ແພັກເກດຂອງມັນເອງ, ຫຼື mount ມັນດ້ວຍ root</string>
-    <string name="installer_hint_conflict_elsewhere">ສຳເນົາຂອງແອັບນີ້ທີ່ຖືກເຊັນແຕກຕ່າງກັນຖືກຕິດຕັ້ງຢູ່ໃນໂປຣໄຟລ໌ອື່ນ, ເຊັ່ນ ໂປຣໄຟລ໌ວຽກ ຫຼື ພື້ນທີ່ສ່ວນຕົວ. ມັນອາດຈະເປັນອັນທີ່ຖືກຖອນການຕິດຕັ້ງໂດຍທີ່ຍັງເກັບຂໍ້ມູນໄວ້. ໃຫ້ລຶບສຳເນົານັ້ນເພື່ອດຳເນີນການຕໍ່</string>
+    <string name="installer_hint_conflict_elsewhere">ສຳເນົາຂອງແອັບນີ້ທີ່ເຊັນແຕກຕ່າງກັນຖືກຕິດຕັ້ງໄວ້ສຳລັບຜູ້ໃຊ້ອື່ນຂອງອຸປະກອນນີ້ ຫຼື ໃນໂປຣໄຟລ໌ອື່ນ, ເຊັ່ນ ໂປຣໄຟລ໌ວຽກ ຫຼື ພື້ນທີ່ສ່ວນຕົວ. ມັນອາດຈະເປັນອັນທີ່ຖືກຖອນການຕິດຕັ້ງໂດຍທີ່ຍັງຮັກສາຂໍ້ມູນໄວ້. ໃຫ້ລຶບສຳເນົານັ້ນອອກເພື່ອດຳເນີນການຕໍ່</string>
     <string name="installer_hint_conflict_permissions">ແອັບເຫຼົ່ານີ້ໃຊ້ການອະນຸຍາດຮ່ວມກັບແອັບນີ້ ແລະ ຖືກເຊັນແຕກຕ່າງກັນ: %s. ໃຫ້ຖອນການຕິດຕັ້ງພວກມັນ, ຫຼື patch ແອັບນີ້ພາຍໃຕ້ຊື່ແພັກເກດຂອງມັນເອງ</string>
     <string name="installer_hint_conflict_permissions_unremovable">ແອັບເຫຼົ່ານີ້ໃຊ້ການອະນຸຍາດຮ່ວມກັບແອັບນີ້ ແລະ ຖືກເຊັນດ້ວຍວິທີທີ່ແຕກຕ່າງກັນ: %s. ບາງແອັບບໍ່ສາມາດຖອນການຕິດຕັ້ງຈາກທີ່ນີ້ໄດ້, ດັ່ງນັ້ນຈົ່ງ patch ແອັບນີ້ພາຍໃຕ້ຊື່ package ຂອງມັນເອງ</string>
     <string name="installer_confirm_notification_title">ຢືນຢັນການຕິດຕັ້ງ</string>
@@ -1166,9 +1183,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">ກຳລັງເປີດ %s…</string>
     <string name="installer_external_timeout">%s ບໍ່ໄດ້ຢືນຢັນການຕິດຕັ້ງ. ກວດເບິ່ງແອັບອື່ນແລ້ວລອງໃໝ່</string>
     <string name="installer_external_success">%s ລາຍງານວ່າຕິດຕັ້ງສຳເລັດ</string>
-    <string name="installer_unavailable_title">%s ບໍ່ສາມາດໃຊ້ໄດ້</string>
+    <string name="installer_unavailable_badge">ຕົວຕິດຕັ້ງບໍ່ພ້ອມໃຊ້ງານ</string>
     <string name="installer_unavailable_message">ຕົວຕິດຕັ້ງທີ່ທ່ານຕ້ອງການ (%s) ບໍ່ສາມາດໃຊ້ໄດ້ໃນຕອນນີ້. ທ່ານສາມາດແກ້ໄຂບັນຫາແລ້ວລອງໃໝ່, ຫຼືໃຊ້ຕົວຕິດຕັ້ງມາດຕະຖານແທນ</string>
-    <string name="installer_unavailable_shizuku_hint">ໃຫ້ແນ່ໃຈວ່າ Shizuku ກຳລັງເຮັດວຽກ ແລະໄດ້ອະນຸຍາດສິດໃຫ້ແອັບນີ້</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">ທ່ານສາມາດລອງຕິດຕັ້ງຄືນໃໝ່ໄດ້</string>
     <string name="installer_choose_another">ເລືອກຕົວຕິດຕັ້ງອື່ນ</string>
     <string name="installer_play_store_warning_title">ຕິດຕັ້ງເປັນ Play Store ບໍ?</string>
     <string name="installer_play_store_warning_message">ແອັບທີ່ແພດແລ້ວຈະຖືກບັນທຶກວ່າຕິດຕັ້ງຈາກ Google Play Store. ອັນນີ້ອາດຊ່ວຍໃຫ້ບໍລິການຢ່າງ Android Auto ຮັບຮູ້ວ່າມັນເປັນແອັບ Play Store, ແຕ່ບໍ່ຮັບປະກັນສຳລັບທຸກແອັບ ຫຼືທຸກອຸປະກອນ. ພຶດຕິກຳອາດແຕກຕ່າງກັນໄປຕາມເວີຊັນ Android, ROM, ຍີ່ຫໍ້ອຸປະກອນ, ແລະການກວດສອບສະເພາະຂອງແອັບ</string>
@@ -1502,7 +1520,6 @@ morphe_header_custom_dark.png
     <string name="apply">ນຳໃຊ້</string>
     <string name="confirm">ຢືນຢັນ</string>
     <string name="warning">ຄຳເຕືອນ</string>
-    <string name="error_">ຂໍ້ຜິດພາດ</string>
     <string name="failed">ລົ້ມເຫຼວ</string>
     <string name="canceled">ຍົກເລີກແລ້ວ</string>
     <string name="ready">ພ້ອມແລ້ວ</string>
@@ -1650,6 +1667,8 @@ morphe_header_custom_dark.png
     <string name="ready_to_install_update">ພ້ອມຕິດຕັ້ງອັບເດດ</string>
     <string name="update_completed">ຕິດຕັ້ງອັບເດດແລ້ວ</string>
     <string name="install_update_manager_failed">ຕິດຕັ້ງອັບເດດລົ້ມເຫຼວ</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Morphe ທີ່ຕິດຕັ້ງໄວ້ຖືກເຊັນດ້ວຍຄີທີ່ແຕກຕ່າງກັນ, ດັ່ງນັ້ນ Android ຈຶ່ງບໍ່ສາມາດອັບເດດໄດ້. ໃຫ້ສຳຮອງຂໍ້ມູນໄວ້ໃນ %1$s, ຖອນການຕິດຕັ້ງ, ຈາກນັ້ນຕິດຕັ້ງເວີຊັນໃໝ່ຈາກ %2$s</string>
     <string name="installing_manager_update">ກຳລັງຕິດຕັ້ງອັບເດດ…</string>
     <string name="installing_manager_update_hint">Morphe ຈະປິດລົງເພື່ອໃຫ້ການອັບເດດສຳເລັດ</string>
     <string name="downloading_manager_update">ກຳລັງດາວໂຫຼດອັບເດດ…</string>

@@ -42,6 +42,7 @@
         <item quantity="one">افزودن %s منبع</item>
         <item quantity="other">افزودن %s منبع</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">منابع پچ برای %s برنامه</item>
         <item quantity="other">منابع پچ برای %s برنامه</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">منبع %s برای این برنامه مخفی شده است. برنامه را در تب برنامه‌ها انتخاب و Patch sources را باز کنید تا برگردد</item>
         <item quantity="other">منابع %s برای این برنامه مخفی شده است. برنامه را در تب برنامه‌ها انتخاب و Patch sources را باز کنید تا برگردند</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s پچ انتخاب‌شده برای نسخه‌های دیگر برنامه ساخته شده است و ممکن است با خطا مواجه شود</item>
+        <item quantity="other">%s پچ انتخاب‌شده برای نسخه‌های دیگر برنامه ساخته شده‌اند و ممکن است با خطا مواجه شوند</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s منبع مخفی است. برای نمایش ضربه بزنید</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d جدید</item>
         <item quantity="other">%1$s · %2$d جدید</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s نسخه جدید</item>
-        <item quantity="other">%s نسخه جدید</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d پیوند فعال</item>
         <item quantity="other">%d پیوند فعال</item>

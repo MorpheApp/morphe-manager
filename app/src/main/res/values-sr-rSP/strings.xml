@@ -220,6 +220,7 @@
     <string name="sources_management_metadata_unavailable_hint">Најнови издање није могло бити проверено. Крпљење помоћу инсталираног пакета и даље ради, а следећа провера ажурирања ће покушати поново</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Пакет закрпа није могао да се преузме. УРЛ адреса извора може бити неисправна или датотека не постоји</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Пакет за закрпљивање није могао да се преузме. URL извора може бити нетачан или датотека не постоји. Додирните да га промените</string>
+    <string name="sources_management_awaits_download_hint">Скуп закрпки још није преузет. Додирните да га преузмете</string>
     <string name="sources_management_outdated_manager_badge">Ажурирај Морфе</string>
     <string name="sources_management_outdated_manager_hint">Овај извор је направљен за закрпљивач %1$s, али Морфе %2$s укључује закрпљивач %3$s. Ажурирај Морфе да би га користио</string>
     <string name="sources_management_held_back_badge">Пао</string>
@@ -270,7 +271,6 @@
     <string name="sources_signing_key_changed_local">Датотека није потписана кључем који је овај извор претходно користио. Да бисте јој присудили, обришите извор и поново додајте датотеку</string>
     <string name="sources_release_incomplete_named">\'%s\' није ажуриран јер његово најновије издање нема крпове које Morphe може да учита</string>
     <string name="sources_release_incomplete_local">Датотека нема крпове које Morphe може да учита. Вероватно је изграђена без подршке за Android</string>
-    <string name="sources_signing_key_trust_title">Присудити новом кључу?</string>
     <string name="sources_signing_key_trust_message">Најновије издање је потписано другим кључем. Или је програмер заменио свој кључ, или је неко други објавио ово издање. Присудите му само ако је програмер најавио нови кључ</string>
     <string name="sources_signing_key_trust_message_unsigned">Најновије издање није потписано. Или је програмер престао да потписује издања, или је неко други објавио ово издање. Присудите му само ако је програмер то најавио</string>
     <string name="sources_signing_key_trusted">Поверељиви кључ</string>
@@ -389,10 +389,13 @@
     <string name="expert_mode_universal_patches">Универзалне закрпе</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Компатибилне верзије</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Поништи их одабир</string>
     <string name="expert_mode_new_patches">Ново</string>
     <string name="expert_mode_options_customized">Прилагођено</string>
     <string name="expert_mode_patch_required_by_installer">Захтевно за изабрану циљну инсталацију</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Ипак примењено, захтева %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Није доступно за изабрану циљну инсталацију</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Потребан је APK изграђен за %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Одабрана су више извора за патч</string>
@@ -412,21 +415,19 @@
 
 За најбоље резултате, ова апликација препоручује поправку &lt;b&gt;целог APK-а&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Изаберите другу APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
     <string name="home_foreign_abi_warning_title">APK за други уређај</string>
     <string name="home_foreign_abi_warning_message">"Овај APK има само нативни код за &lt;b&gt;%1$s&lt;/b&gt;, који овај уређај (&lt;b&gt;%2$s&lt;/b&gt;) не може да покрене.
 
 Пачирана апликација неће бити инсталирана овде. Уместо тога, изаберите APK изграђен за овај уређај"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Експериментално</string>
     <string name="home_dialog_unsupported_version_experimental_description">Ова верзија има експерименталну подршку и може бити нестабилна или непотпуна</string>
-    <string name="morphe_experimental_app_version_dialog_title">Желите ли да експериментишете? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Ова верзија &lt;b&gt;%s&lt;/b&gt; има рану експерименталну подршку.
 
 🔧 Очекујте необично понашање апликације или неидентификоване грешке док се закрпе усаврше за ову верзију апликације"</string>
-    <string name="home_dialog_unsupported_version_dialog_title">Неподржана верзија</string>
     <string name="home_dialog_unsupported_version_dialog_description">Овај APK није препоручена верзија апликације. Настављање може резултирати нефункционалном апликацијом</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Ипак настави</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Дозвољене верзије:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Недозвољен</string>
     <string name="home_version_copy">Копирај верзију</string>
     <string name="home_version_copied">Верзија је копирана</string>
@@ -435,8 +436,8 @@
     <string name="home_dialog_unsupported_version_build_mismatch_description">Ово је другачија изградња исте верзије. Закрпе захтевају одређену изградњу</string>
     <string name="home_dialog_wrong_package_title">Изабран је погрешан пакет</string>
     <string name="home_dialog_wrong_package_description">Изабрани APK није за апликацију коју сте намеравали да закрпите</string>
-    <string name="home_dialog_expected_package">Очекивани пакет:</string>
-    <string name="home_dialog_selected_package">Изабрани пакет:</string>
+    <string name="home_dialog_expected_package">Очекивани пакет</string>
+    <string name="home_dialog_selected_package">Изабрани пакет</string>
     <string name="home_outdated_patches_dialog_title">Ispravke mogu biti zastarele</string>
     <string name="home_outdated_patches_dialog_message">Доступне су новије закрпе, али још нису преузмете</string>
     <string name="home_outdated_patches_dialog_warning">Patching sa zastarelima ispravkama može rezultirati slomljenim aplikacijama</string>
@@ -700,10 +701,7 @@
     <string name="patcher_split_step_writing">Уписивање спајеног APK-а</string>
     <string name="patcher_split_step_finalizing">Завршавање спајања APK-а</string>
     <string name="patcher_conflict_title">Конфликт пакета</string>
-    <string name="patcher_conflict_subtitle">Морате деинсталирати постојећу верзију</string>
-    <string name="patcher_conflict_unremovable_subtitle">Постојећа верзија се не може деинсталирати одавде</string>
-    <string name="patcher_conflict_permissions_subtitle">Друге апликације поседују дозволе које она декларише</string>
-    <string name="patcher_conflict_hint">Modifikovana aplikacija koristi drugačiji sertifikat od instalirane verzije. Deinstalacija će obrisati sve podatke aplikacije.</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Направљено за %s, тако да можда неће радити овде. Сачувајте га како бисте га инсталирали на том уређају</string>
     <string name="patcher_installed_conflict_title">Потребно је деинсталирати</string>
@@ -807,6 +805,7 @@
     <string name="patcher_out_of_memory_message">Закрпљивач је исцрпео меморију са хипом од %1$s МБ. Ова апликација је превелика за одабране закрпе. Пробајте да закрпите са мање извора закрпа или одаберите мање закрпа</string>
     <string name="install_app_success">Успешно инсталирано</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Апликација је инсталирана, али Morphe није могао да је дода у ваше закрпљене апликације</string>
     <string name="install_app_fail">Није успело инсталирање апликације: %s</string>
     <string name="install_ignore_signature">Ипак инсталирај</string>
     <string name="install_ignore_signature_description">Чува податке апликације, али ради само ако root модул онемогући проверу потписа Андроида</string>
@@ -902,7 +901,15 @@
     <string name="settings_appearance_color_accents_description">Користи боју сваке апликације и извора уместо акцентну</string>
     <string name="settings_appearance_outlines">Контуре</string>
     <string name="settings_appearance_outlines_description">Црта танку ивицу око картица, панела и дугмади.</string>
+    <string name="settings_appearance_glass">Стакло стил</string>
     <string name="settings_appearance_blur">Замагљивање</string>
+    <string name="settings_appearance_glass_solid">Чврсто</string>
+    <string name="settings_appearance_glass_solid_description">Скрива оно što се скролује испод заглавља, трака и панела</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Матирано</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Течно</string>
+    <string name="settings_appearance_glass_liquid_description">Савија оно што се скролује испод заглавља, трака и панела као сочиво</string>
     <string name="settings_appearance_blur_description">Замуљује садржај који скролује испод заглавља, траке и панела</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Језик апликације</string>
@@ -1155,9 +1162,7 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">Верзија Шизуку која је инсталирана није подржана.</string>
     <string name="installer_action_open_shizuku">Отвори Схизуку</string>
     <string name="installer_hint_generic">Инсталација је неуспела. Покушајте поново или пребаците на други инсталатор.</string>
-    <string name="installer_hint_conflict">Друга апликација са истим именом пакета је већ инсталирана. Деинсталирајте је пре наставка.</string>
     <string name="installer_hint_conflict_system">Инсталирана је системска апликација са овим именом пакета, а системске апликације се не могу деинсталирати. Патчирајте је под сопственим именом пакета или је монтирајте помоћу root-а</string>
-    <string name="installer_hint_conflict_elsewhere">У другом профилу, као што је профил за посао или приватни простор, инсталирана је копија ове апликације са другим потписом. То такође може бити апликација која је деинсталирана, али су њене податоци задржани. Уклоните ту копију да бисте наставили</string>
     <string name="installer_hint_conflict_permissions">Ове апликације деле дозволе са овом апликацијом и имају другачији потпис: %s. Деинсталирајте их или патчирајте ову апликацију под сопственим именом пакета</string>
     <string name="installer_hint_conflict_permissions_unremovable">Ове апликације деле дозволе са овом апликацијом и потписане су другачије: %s. Неке се не могу деинсталирати одавде, па за patched-ујте ову апликацију под њеним сопственим имем пакета</string>
     <string name="installer_confirm_notification_title">Потврдите инсталацију</string>
@@ -1166,9 +1171,8 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">Отварање %s…</string>
     <string name="installer_external_timeout">%s није потврдио инсталацију. Проверите другу апликацију и покушајте поново</string>
     <string name="installer_external_success">%s је пријавио успешну инсталацију</string>
-    <string name="installer_unavailable_title">%s није доступно</string>
     <string name="installer_unavailable_message">Ваш главни инсталатор (%s) тренутно није доступан. Можете решити проблем и покушати поново или користити стандардни инсталатор уместо тога.</string>
-    <string name="installer_unavailable_shizuku_hint">Уверите се да је Шизуку покренут и дозвола је дата овој апликацији.</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
     <string name="installer_choose_another">Изаберите други инсталатор</string>
     <string name="installer_play_store_warning_title">Инсталирати као Плаи Сторе?</string>
     <string name="installer_play_store_warning_message">Поправљена апликација ће бити забележена као инсталирана из Google Play Store-а. Ово може помоћи сервисима као што је Android Auto да је препозна као апликацију из Play Store-а, али то није загарантовано за сваку апликацију или уређај. Понашање може да варира у зависности од верзије Android-а, ROM-а, бренда уређаја и специфичних провера апликације.</string>
@@ -1498,11 +1502,9 @@ morphe_header_custom_dark.png
     <string name="filter">Филтер</string>
     <string name="group">Групирај</string>
     <string name="reset">Ресетуј</string>
-    <string name="reset_all">Ресетуј све</string>
     <string name="apply">Примени</string>
     <string name="confirm">Потврди</string>
     <string name="warning">Упозорење</string>
-    <string name="error_">Грешка</string>
     <string name="failed">Неуспешно</string>
     <string name="canceled">Отказано</string>
     <string name="ready">Спремно</string>
@@ -1650,6 +1652,7 @@ morphe_header_custom_dark.png
     <string name="ready_to_install_update">Спреман за инсталирање ажурирања</string>
     <string name="update_completed">Ажурирање инсталирано</string>
     <string name="install_update_manager_failed">Неуспешно инсталирање ажурирања</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
     <string name="installing_manager_update">Инсталирање ажурирања…</string>
     <string name="installing_manager_update_hint">Morphe ће се затворити да би завршио ажурирање.</string>
     <string name="downloading_manager_update">Преузимање ажурирања…</string>

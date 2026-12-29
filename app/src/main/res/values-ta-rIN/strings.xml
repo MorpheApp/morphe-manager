@@ -111,6 +111,8 @@
     <string name="expert_mode_form_factor_mobile">போன் பில்டுக்காக</string>
     <string name="expert_mode_saved_selection">சேமிக்கப்பட்ட தேர்வு</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">அவற்றை தேர்வு நீக்கவும்</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <string name="expert_mode_patch_unavailable_for_architecture">%s-க்காக ஒரு APK உருவாக்கப்பட வேண்டும்</string>
     <!-- Home Screen - Home Sub-Dialogs -->
@@ -119,6 +121,7 @@
     <string name="home_invalid_signature_expected">எதிர்பார்க்கப்படும் சான்றிதழ்</string>
     <string name="home_invalid_signature_actual">APK-இன் சான்றிதழ்</string>
     <string name="home_invalid_signature_none">செல்லுபடியாகும் கையொப்பம் இல்லை</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
     <string name="home_foreign_abi_warning_title">மற்றொரு சாதனத்திற்கான APK</string>
     <string name="home_foreign_abi_warning_message">"இந்த APK-வில் &lt;b&gt;%1$s&lt;/b&gt;க்கான நேட்டிவ் கோட் மட்டுமே உள்ளது, அதை இந்த சாதனத்தால் (&lt;b&gt;%2$s&lt;/b&gt;) இயக்க முடியாது.
 
@@ -191,8 +194,7 @@
     <string name="patcher_report_title">பேட்ச் அறிக்கை</string>
     <string name="patcher_report_warnings">எச்சரிக்கைகள்</string>
     <string name="patcher_report_no_warnings">எச்சரிக்கைகள் இல்லை</string>
-    <string name="patcher_conflict_unremovable_subtitle">தற்போதைய பதிப்பை இங்கிருந்து அகற்ற முடியாது</string>
-    <string name="patcher_conflict_permissions_subtitle">மற்ற செயலிகள் அது அறிவித்த அனுமதிகளைக் கொண்டுள்ளன</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">இது %s காக உருவாக்கப்பட்டது, எனவே இங்கே தொடங்காமல் இருக்கலாம். அந்த சாதனத்தில் நிறுவுவதற்கு இதைச் சேமிக்கவும்</string>
     <!-- Patcher Screen - Patcher Steps -->
@@ -239,6 +241,14 @@
     <!-- Settings - Appearance Tab - Background animation -->
     <!-- %1$s is a holiday background name, such as Halloween. %2$s is a date, such as November 1 -->
     <!-- Settings - Appearance Tab - Theme -->
+    <string name="settings_appearance_glass">கண்ணாடி நடை</string>
+    <string name="settings_appearance_glass_solid">திடமான</string>
+    <string name="settings_appearance_glass_solid_description">தலைப்புகள், பட்டைகள் மற்றும் பேனல்களுக்கு கீழ் உருளும் பகுதிகளை மறைக்கிறது</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">மங்கலான</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">திரவ</string>
+    <string name="settings_appearance_glass_liquid_description">ஒரு லென்ஸ் போல தலைப்புகள், பட்டைகள் மற்றும் பேனல்களுக்கு கீழ் உருளும் பகுதிகளை வளைக்கிறது</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">உள்ளடக்கத்தை மொழிபெயர்க்கவும்</string>
@@ -318,10 +328,10 @@ morphe_header_custom_dark.png
     <string name="mount_downgrade_message">%1$s %2$s நிறுவப்பட்டுள்ளது. இந்த பேட்ச்-ஐ மவுண்ட் செய்வது, பழைய பதிப்பான %3$s-ஐ அதன் மேல் நிறுவி, ஆப் தரவை அப்படியே வைத்திருக்கும்</string>
     <string name="mount_downgrade_notice">புதிய பதிப்பால் சேமிக்கப்பட்ட தரவு பழைய பதிப்பில் திறக்கப்படாமல் இருக்கலாம், மேலும் தரவை அழிக்கும் வரை ஆப் தொடங்கும் போது கிராஷ் ஆகலாம்</string>
     <string name="installer_hint_conflict_system">இந்த தொகுப்பு பெயருடன் ஒரு கணினி செயலி நிறுவப்பட்டுள்ளது, மேலும் கணினி செயலிகளை அகற்ற முடியாது. அதன் சொந்த தொகுப்பு பெயரின் கீழ் அதை பேட்ச் செய்யவும், அல்லது ரூட் மூலம் மவுண்ட் செய்யவும்</string>
-    <string name="installer_hint_conflict_elsewhere">இந்த செயலியின் வேறு கையொப்பம் கொண்ட நகல், வேலை சுயவிவரம் அல்லது தனிப்பட்ட இடம் போன்ற மற்றொரு சுயவிவரத்தில் நிறுவப்பட்டுள்ளது. தரவுகள் தக்கவைக்கப்பட்டு அகற்றப்பட்ட ஒன்றாகவும் இருக்கலாம். தொடர அந்த நகலை நீக்கவும்</string>
     <string name="installer_hint_conflict_permissions">இந்த செயலிகளுடன் அனுமதிகளைப் பகிர்ந்து கொள்கின்றன மற்றும் அவை வேறுவிதமாக கையொப்பமிடப்பட்டுள்ளன: %s. அவற்றை அகற்றவும், அல்லது இந்த செயலியை அதன் சொந்த தொகுப்பு பெயரின் கீழ் பேட்ச் செய்யவும்</string>
     <string name="installer_hint_conflict_permissions_unremovable">இந்த செயலிகள் இந்த செயலியுடன் அனுமதிகளைப் பகிர்ந்து கொள்கின்றன மற்றும் அவை வேறுவிதமாக கையொப்பமிடப்பட்டுள்ளன: %s. சிலவற்றை இங்கிருந்து அகற்ற முடியாது, எனவே இந்த செயலியை அதன் சொந்த தொகுப்பு பெயரின் கீழ் பேட்ச் செய்யவும்</string>
     <string name="installer_reopen">இன்ஸ்டாலரைத் திறக்கவும்</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
     <string name="settings_section_patch_mode">பேட்ச் பயன்முறை</string>
     <string name="settings_patch_mode_ask">ஒவ்வொரு முறையும் கேட்கவும்</string>
     <string name="settings_patch_mode_ask_description">ஒவ்வொரு ஆப்பையும் பேட்ச் செய்வதற்கு முன்னால், அதை ரூட் மவுண்ட் அல்லது நிலையான நிறுவலுக்கு பேட்ச் செய்ய வேண்டுமா என்று கேட்கும்</string>
@@ -425,6 +435,7 @@ morphe_header_custom_dark.png
     <!-- Marks the version of a patch source downloaded to the manager, which patches with it rather than the one an installed app was patched with -->
     <!-- "%s" is the number of changes in the section -->
     <string name="download_waiting_for_network">பிணையத்திற்காக காத்திருக்கிறது</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
     <!-- Shown while downloading when the server does not report the total size. "%1$s" is the megabytes so far. -->
     <!-- Shown under the download percentage. "%1$s" is the megabytes so far, "%2$s" the total. -->
     <string name="download_confirmation_metered">நீங்கள் தற்போது அளவிடப்பட்ட இணைப்பில் இருக்கிறீர்கள், உங்கள் சேவை வழங்குநரிடமிருந்து தரவு கட்டணங்கள் வசூலிக்கப்படலாம்</string>

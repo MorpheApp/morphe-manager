@@ -220,6 +220,7 @@
     <string name="sources_management_metadata_unavailable_hint">En son sürüm kontrol edilemedi. Yüklenen paketle yamalama hala çalışıyor ve bir sonraki güncelleme kontrolü tekrar deneyecek</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Yama paketi indirilemedi. Kaynak URL\'si yanlış olabilir veya dosya mevcut olmayabilir</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Yama paketi indirilemedi. Kaynak URL\'si yanlış olabilir veya dosya mevcut değildir. URL\'yi değiştirmek için dokunun</string>
+    <string name="sources_management_awaits_download_hint">Yama paketi henüz indirilmedi. İndirmek için dokunun</string>
     <string name="sources_management_outdated_manager_badge">Morphe\'yi güncelleyin</string>
     <string name="sources_management_outdated_manager_hint">Bu kaynak, %1$s yama programı için oluşturulmuş, ancak Morphe %2$s, %3$s yama programını içeriyor. Bunu kullanmak için Morphe\'yi güncelleyin</string>
     <string name="sources_management_held_back_badge">Çöktü</string>
@@ -270,7 +271,6 @@
     <string name="sources_signing_key_changed_local">Bu dosya, bu kaynağın önceden kullandığı anahtar ile imzalanmamış. Güvenmek için, kaynağı silin ve dosyayı yeniden ekleyin</string>
     <string name="sources_release_incomplete_named">\'%s\' güncellenmedi çünkü en son sürümünde Morphe\'nin yükleyebileceği herhangi bir yama yok</string>
     <string name="sources_release_incomplete_local">Dosyada Morphe\'nin yükleyebileceği herhangi bir yama yok. Muhtemelen Android desteği olmadan oluşturulmuştur</string>
-    <string name="sources_signing_key_trust_title">Yeni anahtara güvenilsin mi?</string>
     <string name="sources_signing_key_trust_message">Son sürüm farklı bir anahtar ile imzalı. Ya geliştirici anahtarını değiştirdi ya da bu sürümü başka birisi yayınladı. Yalnızca geliştirici yeni bir anahtar duyurduysa güvenin</string>
     <string name="sources_signing_key_trust_message_unsigned">Son sürüm imzalı değil. Ya geliştirici sürümleri imzalamayı bıraktı ya da bu sürümü başka birisi yayınladı. Yalnızca geliştirici bunu duyurduysa güvenin</string>
     <string name="sources_signing_key_trusted">Güvenilen anahtar</string>
@@ -389,10 +389,13 @@ APK'nin nereden alınacağını seçin"</string>
     <string name="expert_mode_universal_patches">Evrensel yamalar</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Uyumlu sürümler</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Seçimi kaldır</string>
     <string name="expert_mode_new_patches">Yeni</string>
     <string name="expert_mode_options_customized">Özelleştirilmiş</string>
     <string name="expert_mode_patch_required_by_installer">Seçilen yükleme hedefi için gerekli</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Yine de uygulandı, %s için gerekli</string>
     <string name="expert_mode_patch_unavailable_for_installer">Seçilen yükleme hedefi için kullanılamıyor</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s için bir APK oluşturulması gerekiyor</string>
     <string name="expert_mode_multiple_sources_warning_title">Birden fazla yama kaynağı seçildi</string>
@@ -412,21 +415,20 @@ APK'nin nereden alınacağını seçin"</string>
 
 En iyi sonuçlar için bu uygulama, &lt;b&gt;tam APK&lt;/b&gt; dosyasını yamalamanızı önerir"</string>
     <string name="home_split_apk_warning_pick_another">Başka bir APK seç</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
     <string name="home_foreign_abi_warning_title">Başka bir cihaz için APK</string>
     <string name="home_foreign_abi_warning_message">"Bu APK yalnızca bu cihazın (&lt;b&gt;%2$s&lt;/b&gt;) çalıştıramayacağı &lt;b&gt;%1$s&lt;/b&gt; için yerel koda sahiptir.
 
 Yamalanmış uygulama buraya yüklenmeyecektir. Bunun yerine bu cihaz için oluşturulmuş bir APK seçin"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Deneysel</string>
     <string name="home_dialog_unsupported_version_experimental_description">Bu sürüm deneysel destek içerir ve kararsız veya eksik olabilir</string>
-    <string name="morphe_experimental_app_version_dialog_title">Deney yapmak ister misiniz? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"&lt;b&gt;%s&lt;/b&gt;'nin bu sürümü erken deneysel desteğe sahiptir.
 
 🔧 Yamalar bu uygulama sürümü için iyileştirilirken tuhaf uygulama davranışlarıyla veya tanımlanmamış hatalarla karşılaşabilirsiniz"</string>
-    <string name="home_dialog_unsupported_version_dialog_title">Desteklenmeyen Sürüm</string>
+    <string name="home_dialog_unsupported_version_dialog_title">Desteklenmeyen sürüm</string>
     <string name="home_dialog_unsupported_version_dialog_description">Bu APK, önerilen uygulama sürümü değil. Devam edilmesi çalışmayan bir uygulamaya neden olabilir</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Yine de devam et</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Uyumlu sürümler:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Uyumlu değil</string>
     <string name="home_version_copy">Sürümü kopyala</string>
     <string name="home_version_copied">Sürüm kopyalandı</string>
@@ -435,8 +437,6 @@ Yamalanmış uygulama buraya yüklenmeyecektir. Bunun yerine bu cihaz için olu�
     <string name="home_dialog_unsupported_version_build_mismatch_description">Bu, aynı sürüme ait farklı bir yapıdır. Yamalar belirli bir yapı gerektirir</string>
     <string name="home_dialog_wrong_package_title">Yanlış paket seçildi</string>
     <string name="home_dialog_wrong_package_description">Seçilen APK, yamalamak istediğiniz uygulama için değil</string>
-    <string name="home_dialog_expected_package">Beklenen paket:</string>
-    <string name="home_dialog_selected_package">Seçilen paket:</string>
     <string name="home_outdated_patches_dialog_title">Yamalar eskimiş olabilir</string>
     <string name="home_outdated_patches_dialog_message">Daha yeni yamalar mevcut ancak henüz indirilmedi</string>
     <string name="home_outdated_patches_dialog_warning">Eskimiş yamaları kullanmak uygulamanın bozulmasına neden olabilir</string>
@@ -700,10 +700,7 @@ Yamalanmış uygulama buraya yüklenmeyecektir. Bunun yerine bu cihaz için olu�
     <string name="patcher_split_step_writing">Birleştirilmiş APK\'ye yazılıyor</string>
     <string name="patcher_split_step_finalizing">Birleştirilmiş APK son haline getiriliyor</string>
     <string name="patcher_conflict_title">Paket çakışması</string>
-    <string name="patcher_conflict_subtitle">Mevcut sürümü kaldırmanız gerekiyor</string>
-    <string name="patcher_conflict_unremovable_subtitle">Mevcut sürüm buradan kaldırılamaz</string>
-    <string name="patcher_conflict_permissions_subtitle">Diğer uygulamalar, uygulamanın beyan ettiği izinlere sahip</string>
-    <string name="patcher_conflict_hint">Yamalanmış uygulama, yüklü sürümden farklı bir sertifika kullanıyor. Kaldırma işlemi, tüm uygulama verilerini silecektir</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s için oluşturuldu, bu nedenle burada başlamayabilir. O cihaza yüklemek için kaydedin</string>
     <string name="patcher_installed_conflict_title">Kaldırma gerekli</string>
@@ -903,7 +900,15 @@ Kaldırma işlemi tüm uygulama verilerini kalıcı olarak silecektir"</string>
     <string name="settings_appearance_color_accents_description">Vurgu rengi yerine her bir uygulamanın ve kaynağın kendi rengini kullanır</string>
     <string name="settings_appearance_outlines">Anahatlar</string>
     <string name="settings_appearance_outlines_description">Kartlar, paneller ve düğmelerin çevresine ince bir kenar çizer</string>
+    <string name="settings_appearance_glass">Cam stili</string>
     <string name="settings_appearance_blur">Bulanıklık</string>
+    <string name="settings_appearance_glass_solid">Düz</string>
+    <string name="settings_appearance_glass_solid_description">Başlıklar, çubuklar ve paneller altında kaydırılanları gizler</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Buzlu</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Sıvı</string>
+    <string name="settings_appearance_glass_liquid_description">Başlıklar, çubuklar ve paneller altında kaydırılanları bir mercek gibi büker</string>
     <string name="settings_appearance_blur_description">Başlıklar, çubuklar ve paneller altında kaydırılanları bulanıklaştırır</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Uygulama dili</string>
@@ -1156,9 +1161,7 @@ Resim boyutları şu şekilde olmalıdır:
     <string name="installer_status_shizuku_unsupported">Yüklü Shizuku sürümü desteklenmiyor</string>
     <string name="installer_action_open_shizuku">Shizuku\'yu Aç</string>
     <string name="installer_hint_generic">Yükleme başarısız oldu. Tekrar deneyin veya farklı bir yükleyiciye geçin</string>
-    <string name="installer_hint_conflict">Bu paket adıyla başka bir uygulama zaten yüklü. Devam etmeden önce onu kaldırın</string>
     <string name="installer_hint_conflict_system">Bu paket adına sahip bir sistem uygulaması yüklü ve sistem uygulamaları kaldırılamaz. Uygulamayı kendi paket adı altında yamalayın veya root ile bağlayın</string>
-    <string name="installer_hint_conflict_elsewhere">Bu uygulamanın farklı imzalanmış bir kopyası iş profili veya gizli alan gibi başka bir profilde yüklü. Ayrıca verileri saklanarak kaldırılmış bir kopya da olabilir. Devam etmek için o kopyayı kaldırın</string>
     <string name="installer_hint_conflict_permissions">Bu uygulamalar, bu uygulama ile izinleri paylaşıyor ve farklı imzalanmışlar: %s. Bunları kaldırın veya bu uygulamayı kendi paket adı altında yamalayın</string>
     <string name="installer_hint_conflict_permissions_unremovable">Bu uygulamalar bu uygulama ile izinleri paylaşıyor ve farklı şekilde imzalanmışlar: %s. Bazıları buradan kaldırılamaz, bu nedenle bu uygulamayı kendine ait bir paket adı altında yamalayın</string>
     <string name="installer_confirm_notification_title">Yüklemeyi onaylayın</string>
@@ -1167,9 +1170,8 @@ Resim boyutları şu şekilde olmalıdır:
     <string name="installer_external_launched">%s açılıyor…</string>
     <string name="installer_external_timeout">%s yüklemeyi onaylamadı. Diğer uygulamayı kontrol edin ve tekrar deneyin</string>
     <string name="installer_external_success">%s yüklemenin başarılı olduğunu bildirdi</string>
-    <string name="installer_unavailable_title">%s kullanılamıyor</string>
     <string name="installer_unavailable_message">Tercih ettiğiniz yükleyici (%s) şu anda kullanılamıyor. Sorunu çözüp tekrar deneyebilir veya standart yükleyiciyi kullanabilirsiniz</string>
-    <string name="installer_unavailable_shizuku_hint">Shizuku\'nun çalıştığından ve bu uygulama için izin verildiğinden emin olun</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
     <string name="installer_choose_another">Başka bir yükleyici seç</string>
     <string name="installer_play_store_warning_title">Play Store olarak mı yüklensin?</string>
     <string name="installer_play_store_warning_message">Yamalanan uygulama, Google Play Store\'dan yüklenmiş olarak kaydedilecektir. Bu, Android Auto gibi hizmetlerin uygulamayı bir Play Store uygulaması olarak tanımasına yardımcı olabilir, ancak her uygulama veya cihaz için garanti edilmez. Davranış, Android sürümüne, ROM\'a, cihaz markasına ve uygulamaya özel kontrollere göre değişiklik gösterebilir.</string>
@@ -1499,11 +1501,9 @@ Ayrıntılar: %2$s"</string>
     <string name="filter">Filtre</string>
     <string name="group">Grup</string>
     <string name="reset">Sıfırla</string>
-    <string name="reset_all">Tümünü Sıfırla</string>
     <string name="apply">Uygula</string>
     <string name="confirm">Onayla</string>
     <string name="warning">Uyarı</string>
-    <string name="error_">Hata</string>
     <string name="failed">Başarısız</string>
     <string name="canceled">İptal edildi</string>
     <string name="ready">Hazır</string>
@@ -1651,6 +1651,7 @@ Ayrıntılar: %2$s"</string>
     <string name="ready_to_install_update">Güncelleme yüklenmeye hazır</string>
     <string name="update_completed">Güncelleme yüklendi</string>
     <string name="install_update_manager_failed">Güncelleme yüklenemedi</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
     <string name="installing_manager_update">Güncelleme yükleniyor…</string>
     <string name="installing_manager_update_hint">Morphe, güncellemeyi tamamlamak için kapanacak</string>
     <string name="downloading_manager_update">Güncelleme indiriliyor…</string>

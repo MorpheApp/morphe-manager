@@ -220,6 +220,7 @@
     <string name="sources_management_metadata_unavailable_hint">Không thể kiểm tra bản phát hành mới nhất. Việc vá lỗi bằng gói đã cài đặt vẫn hoạt động và lần kiểm tra cập nhật tiếp theo sẽ thử lại</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Không thể tải gói vá. URL nguồn có thể không đúng hoặc file không tồn tại</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Không thể tải gói vá. URL nguồn có thể không đúng hoặc file không tồn tại. Nhấn để thay đổi</string>
+    <string name="sources_management_awaits_download_hint">Gói bản vá chưa được tải xuống. Nhấn để tải xuống</string>
     <string name="sources_management_outdated_manager_badge">Cập nhật Morphe</string>
     <string name="sources_management_outdated_manager_hint">Nguồn vá này được xây dựng cho trình vá %1$s, nhưng Morphe %2$s chỉ có trình vá %3$s. Hãy cập nhật Morphe để sử dụng nguồn vá này</string>
     <string name="sources_management_held_back_badge">Đã sập</string>
@@ -270,7 +271,6 @@
     <string name="sources_signing_key_changed_local">Tệp không được ký bằng khóa mà nguồn này đã sử dụng trước đó. Để tin cậy tệp này, hãy xóa nguồn và thêm tệp một lần nữa</string>
     <string name="sources_release_incomplete_named">\'%s\' không được cập nhật vì bản phát hành mới nhất của nó không có bản vá nào mà Morphe có thể tải</string>
     <string name="sources_release_incomplete_local">Tệp không có bản vá nào mà Morphe có thể tải. Có khả năng tệp này được xây dựng mà không có hỗ trợ Android</string>
-    <string name="sources_signing_key_trust_title">Tin cậy khóa mới?</string>
     <string name="sources_signing_key_trust_message">Bản phát hành mới nhất được ký bởi một khóa khác. Có thể nhà phát triển đã thay thế khóa của họ, hoặc ai đó khác đã xuất bản bản phát hành này. Chỉ tin cậy nếu nhà phát triển đã thông báo về khóa mới</string>
     <string name="sources_signing_key_trust_message_unsigned">Bản phát hành mới nhất không được ký. Có thể nhà phát triển đã ngừng ký các bản phát hành, hoặc ai đó khác đã xuất bản bản phát hành này. Chỉ tin cậy nếu nhà phát triển đã thông báo về điều này</string>
     <string name="sources_signing_key_trusted">Khóa đáng tin cậy</string>
@@ -389,10 +389,13 @@ Chọn nơi lấy tệp APK của nó"</string>
     <string name="expert_mode_universal_patches">Bản vá phổ quát</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Các phiên bản tương thích</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Bỏ chọn chúng</string>
     <string name="expert_mode_new_patches">Mới</string>
     <string name="expert_mode_options_customized">Tùy chỉnh</string>
     <string name="expert_mode_patch_required_by_installer">Bắt buộc đối với đích cài đặt đã chọn</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Vẫn được áp dụng, được yêu cầu bởi %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Không khả dụng với đích cài đặt đã chọn</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Cần một APK được xây dựng cho %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Đã chọn nhiều nguồn vá</string>
@@ -412,21 +415,19 @@ Chọn nơi lấy tệp APK của nó"</string>
 
 Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để vá tốt nhất"</string>
     <string name="home_split_apk_warning_pick_another">Chọn APK khác</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
     <string name="home_foreign_abi_warning_title">APK cho thiết bị khác</string>
     <string name="home_foreign_abi_warning_message">"APK này chỉ có mã native cho &lt;b&gt;%1$s&lt;/b&gt;, thiết bị này (&lt;b&gt;%2$s&lt;/b&gt;) không thể chạy được.
 
 Ứng dụng đã vá sẽ không cài đặt được ở đây. Thay vào đó, hãy chọn một APK được xây dựng cho thiết bị này"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Thử nghiệm</string>
     <string name="home_dialog_unsupported_version_experimental_description">Phiên bản này vẫn đang thử nghiệm và có thể không ổn định hoặc chưa hoàn thiện</string>
-    <string name="morphe_experimental_app_version_dialog_title">Muốn thử không? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Phiên bản &lt;b&gt;%s&lt;/b&gt; hiện mới được hỗ trợ thử nghiệm.
 
 🔧 Ứng dụng có thể hoạt động chưa ổn định hoặc còn lỗi trong quá trình hoàn thiện bản vá cho phiên bản ứng dụng này"</string>
-    <string name="home_dialog_unsupported_version_dialog_title">Phiên bản không hỗ trợ</string>
     <string name="home_dialog_unsupported_version_dialog_description">Phiên bản APK này không được đề xuất. Tiếp tục có thể dẫn đến ứng dụng không hoạt động</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Vẫn tiếp tục</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Phiên bản tương thích:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Không tương thích</string>
     <string name="home_version_copy">Sao chép phiên bản</string>
     <string name="home_version_copied">Đã sao chép phiên bản</string>
@@ -435,8 +436,8 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="home_dialog_unsupported_version_build_mismatch_description">Mặc dù cùng phiên bản, nhưng đây là bản dựng khác. Các bản vá yêu cầu đúng bản dựng mới hỗ trợ</string>
     <string name="home_dialog_wrong_package_title">Chọn sai gói rồi</string>
     <string name="home_dialog_wrong_package_description">APK đã chọn không dành cho ứng dụng mà bạn định vá</string>
-    <string name="home_dialog_expected_package">Cần gói:</string>
-    <string name="home_dialog_selected_package">Nhưng bạn lại chọn gói:</string>
+    <string name="home_dialog_expected_package">Gói yêu cầu</string>
+    <string name="home_dialog_selected_package">Gói đã chọn</string>
     <string name="home_outdated_patches_dialog_title">Một số bản vá có thể đã cũ</string>
     <string name="home_outdated_patches_dialog_message">Có các bản vá mới hơn nhưng chưa được tải xuống</string>
     <string name="home_outdated_patches_dialog_warning">Sử dụng các bản vá cũ có thể khiến ứng dụng bị hỏng</string>
@@ -700,10 +701,7 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="patcher_split_step_writing">Đang viết APK đã gộp</string>
     <string name="patcher_split_step_finalizing">Đang hoàn thiện APK đã gộp</string>
     <string name="patcher_conflict_title">Phát hiện xung đột</string>
-    <string name="patcher_conflict_subtitle">Bạn cần gỡ cài đặt phiên bản hiện có</string>
-    <string name="patcher_conflict_unremovable_subtitle">Phiên bản hiện tại không thể gỡ cài đặt từ đây</string>
-    <string name="patcher_conflict_permissions_subtitle">Các ứng dụng khác đang nắm giữ các quyền mà nó khai báo</string>
-    <string name="patcher_conflict_hint">Ứng dụng đã vá dùng chứng chỉ khác với phiên bản đã cài đặt. Gỡ cài đặt sẽ xóa tất cả dữ liệu ứng dụng</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Được build cho %s, nên có thể không khởi chạy được ở đây. Hãy lưu lại để cài đặt trên thiết bị đó</string>
     <string name="patcher_installed_conflict_title">Cần phải gỡ cài đặt</string>
@@ -807,6 +805,7 @@ Gỡ cài đặt sẽ xóa vĩnh viễn toàn bộ dữ liệu ứng dụng"</st
     <string name="patcher_out_of_memory_message">Trình vá đã hết bộ nhớ với heap %1$s MB. Ứng dụng này quá lớn so với các bản vá đã chọn. Hãy thử vá với ít nguồn vá hơn hoặc chọn ít bản vá hơn</string>
     <string name="install_app_success">Đã cài đặt thành công</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Ứng dụng đã được cài đặt, nhưng Morphe không thể thêm nó vào danh sách ứng dụng đã vá của bạn</string>
     <string name="install_app_fail">Không thể cài đặt ứng dụng: %s</string>
     <string name="install_ignore_signature">Vẫn cài đặt</string>
     <string name="install_ignore_signature_description">Giữ dữ liệu ứng dụng, nhưng chỉ hoạt động nếu có mô-đun root vô hiệu hóa xác minh chữ ký của Android</string>
@@ -902,7 +901,15 @@ Gỡ cài đặt sẽ xóa vĩnh viễn toàn bộ dữ liệu ứng dụng"</st
     <string name="settings_appearance_color_accents_description">Sử dụng màu của từng ứng dụng và nguồn thay vì màu nhấn</string>
     <string name="settings_appearance_outlines">Đường viền</string>
     <string name="settings_appearance_outlines_description">Vẽ một đường viền mỏng xung quanh các thẻ, bảng và nút bấm</string>
+    <string name="settings_appearance_glass">Kiểu kính</string>
     <string name="settings_appearance_blur">Làm mờ</string>
+    <string name="settings_appearance_glass_solid">Đồng màu</string>
+    <string name="settings_appearance_glass_solid_description">Ẩn những nội dung cuộn dưới tiêu đề, thanh công cụ và bảng điều khiển</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Mờ</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Lỏng</string>
+    <string name="settings_appearance_glass_liquid_description">Uốn cong những nội dung cuộn dưới tiêu đề, thanh công cụ và bảng điều khiển như một thấu kính</string>
     <string name="settings_appearance_blur_description">Làm mờ nội dung cuộn dưới tiêu đề, thanh và bảng điều khiển</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Ngôn ngữ</string>
@@ -1156,9 +1163,7 @@ Kích thước hình ảnh phải như sau:
     <string name="installer_status_shizuku_unsupported">Phiên bản Shizuku đã cài không được hỗ trợ</string>
     <string name="installer_action_open_shizuku">Mở Shizuku</string>
     <string name="installer_hint_generic">Không thể cài đặt. Thử lại hoặc đổi sang trình cài đặt khác</string>
-    <string name="installer_hint_conflict">Đã cài đặt ứng dụng khác với cùng tên gói. Hãy gỡ cài ứng dụng đó trước khi tiếp tục</string>
     <string name="installer_hint_conflict_system">Một ứng dụng hệ thống với tên gói này đã được cài đặt, và ứng dụng hệ thống không thể gỡ cài đặt. Hãy patch nó dưới một tên gói riêng, hoặc mount nó bằng quyền root</string>
-    <string name="installer_hint_conflict_elsewhere">Một bản sao của ứng dụng này với chữ ký khác đã được cài đặt trong một hồ sơ khác, chẳng hạn như hồ sơ công việc hoặc không gian riêng tư. Đó cũng có thể là một bản đã gỡ cài đặt nhưng vẫn giữ lại dữ liệu. Hãy xóa bản sao đó để tiếp tục</string>
     <string name="installer_hint_conflict_permissions">Các ứng dụng này chia sẻ quyền với ứng dụng này và có chữ ký khác: %s. Hãy gỡ cài đặt chúng, hoặc patch ứng dụng này dưới một tên gói riêng</string>
     <string name="installer_hint_conflict_permissions_unremovable">Các ứng dụng này chia sẻ quyền với ứng dụng này và được ký khác nhau: %s. Một số ứng dụng không thể gỡ cài đặt từ đây, vì vậy hãy vá ứng dụng này bằng một tên gói riêng biệt</string>
     <string name="installer_confirm_notification_title">Xác nhận cài đặt</string>
@@ -1167,9 +1172,8 @@ Kích thước hình ảnh phải như sau:
     <string name="installer_external_launched">Đang mở %s…</string>
     <string name="installer_external_timeout">%s không xác nhận cài đặt. Kiểm tra ứng dụng khác và thử lại</string>
     <string name="installer_external_success">%s báo đã cài đặt thành công</string>
-    <string name="installer_unavailable_title">%s không khả dụng</string>
     <string name="installer_unavailable_message">Trình cài đặt mà bạn ưu tiên (%s) hiện đang không khả dụng. Hãy thử lại sau khi sửa lỗi hoặc chuyển sang dùng trình cài đặt tiêu chuẩn</string>
-    <string name="installer_unavailable_shizuku_hint">Hãy đảm bảo rằng Shizuku đang chạy và bạn đã cấp quyền cho ứng dụng này</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
     <string name="installer_choose_another">Chọn trình cài đặt khác</string>
     <string name="installer_play_store_warning_title">Cài đặt như được tải từ Cửa hàng Play?</string>
     <string name="installer_play_store_warning_message">Ứng dụng đã vá sẽ được ghi nhận là cài đặt từ Cửa hàng Play. Điều này có thể giúp các dịch vụ như Android Auto nhận diện chúng là một ứng dụng từ Cửa hàng Play, nhưng không đảm bảo sẽ hoạt động cho tất cả ứng dụng hoặc thiết bị.
@@ -1501,11 +1505,9 @@ Chi tiết: %2$s"</string>
     <string name="filter">Bộ lọc</string>
     <string name="group">Nhóm</string>
     <string name="reset">Đặt lại</string>
-    <string name="reset_all">Đặt lại tất cả</string>
     <string name="apply">Áp dụng</string>
     <string name="confirm">OK</string>
     <string name="warning">Cảnh báo</string>
-    <string name="error_">Lỗi</string>
     <string name="failed">Thất bại</string>
     <string name="canceled">Đã hủy</string>
     <string name="ready">Sẵn sàng</string>
@@ -1653,6 +1655,7 @@ Chi tiết: %2$s"</string>
     <string name="ready_to_install_update">Sẵn sàng cài đặt bản cập nhật</string>
     <string name="update_completed">Đã cài đặt bản cập nhật</string>
     <string name="install_update_manager_failed">Không thể cài đặt bản cập nhật</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
     <string name="installing_manager_update">Đang cài đặt bản cập nhật…</string>
     <string name="installing_manager_update_hint">Morphe sẽ đóng lại để hoàn tất cập nhật</string>
     <string name="downloading_manager_update">Đang tải bản cập nhật…</string>

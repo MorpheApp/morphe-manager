@@ -42,6 +42,7 @@
         <item quantity="one">زیادکردنی %s سەرچاوە</item>
         <item quantity="other">زیادکردنی %s سەرچاوە</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">سەرچاوەکانی پین بۆ %s ئەپ</item>
         <item quantity="other">سەرچاوەکانی پین بۆ %s ئەپ</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">سورسەکانی %s بۆ ئەم ئەپە شاردراونەتەوە. ئەپەکە لە بەشی Apps هەڵبژێرە و Patch sources بکەرەوە بۆ ئەوەی بیگەڕێنیتەوە</item>
         <item quantity="other">سورسەکانی %s بۆ ئەم ئەپە شاردراونەتەوە. ئەپەکە لە بەشی Apps هەڵبژێرە و Patch sources بکەرەوە بۆ ئەوەی بیگەڕێنیتەوە</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">پاتچی هەڵبژێردراوی %s بۆ وەشانەکانی تری ئەپەکە دروستکراوە و ڕەنگە سەرکەوتوو نەبێت</item>
+        <item quantity="other">پاتچە هەڵبژێردراوەکانی %s بۆ وەشانەکانی تری ئەپەکە دروستکراون و ڕەنگە سەرکەوتوو نەبن</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">سەرچاوەی %s شاردراوەتەوە. کلیک بکە بۆ پیشاندانی</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d نوێ</item>
         <item quantity="other">%1$s · %2$d نوێ</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s بڵاوکراوەی نوێ</item>
-        <item quantity="other">%s بڵاوکراوەی نوێ</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d لینک چاڵاککراوە</item>
         <item quantity="other">%d لینک چالاککراوە</item>

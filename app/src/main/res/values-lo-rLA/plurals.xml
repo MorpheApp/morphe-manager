@@ -33,11 +33,15 @@
     <plurals name="sources_dialog_add_count">
         <item quantity="other">ເພີ່ມແຫຼ່ງທີ່ມາ %s</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="other">ແຫຼ່ງແພັດຊ໌ສຳລັບ %s ແອັບ</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="other">ແຫຼ່ງທີ່ມາ %s ຖືກເຊື່ອງໄວ້ສຳລັບແອັບນີ້. ເລືອກແອັບໃນແທັບ ແອັບ ແລະ ເປີດ Patch sources ເພື່ອເອົາພວກມັນກັບຄືນມາ</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="other">patch ທີ່ຖືກເລືອກ %s ແມ່ນຖືກສ້າງຂຶ້ນສຳລັບເວີຊັນອື່ນຂອງແອັບ ແລະ ອາດຈະລົ້ມເຫຼວ</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="other">ເຊື່ອງແຫຼ່ງຂໍ້ມູນ %s ແຫຼ່ງ. ແຕະເພື່ອສະແດງ</item>
@@ -154,9 +158,7 @@
     <plurals name="sources_apps_count_with_new">
         <item quantity="other">%1$s · ໃໝ່ %2$d</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="other">ເວີຊັນໃໝ່ %s ລາຍການ</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="other">ເປີດໃຊ້ລິງກ໌ %d</item>
     </plurals>

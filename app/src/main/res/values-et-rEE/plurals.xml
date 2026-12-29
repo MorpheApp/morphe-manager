@@ -42,6 +42,7 @@
         <item quantity="one">Lisa %s allikas</item>
         <item quantity="other">Lisa %s allikat</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Paiga allikad %s rakenduse jaoks</item>
         <item quantity="other">Paiga allikad %s rakenduse jaoks</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">Selle rakenduse jaoks on %s allikas peidetud. Vali rakendus vahekaardilt \"Rakendused\" ja ava \"Paiga allikad\", et need nähtavale tuua</item>
         <item quantity="other">Selle rakenduse jaoks on %s allikat peidetud. Vali rakendus vahekaardilt \"Rakendused\" ja ava \"Paiga allikad\", et need nähtavale tuua</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s valitud lapp on mõeldud teiste rakenduse versioonide jaoks ja võib mitte töötada</item>
+        <item quantity="other">%s valitud lapid on mõeldud teiste rakenduse versioonide jaoks ja võivad mitte töötada</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s allikas on peidetud. Puuduta, et näidata</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d uus</item>
         <item quantity="other">%1$s · %2$d uut</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s uus väljalase</item>
-        <item quantity="other">%s uut väljalaset</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d link on aktiveeritud</item>
         <item quantity="other">%d linki on aktiveeritud</item>

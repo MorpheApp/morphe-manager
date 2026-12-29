@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Даступна абнаўленне Morphe</string>
     <string name="home_update_available_subtitle">Новая версія гатовая да ўстаноўкі</string>
+    <string name="home_whats_new_subtitle">Націсніце, каб паглядзець, што новага</string>
+    <string name="home_manager_update_failed_subtitle">Націсніце, каб даведацца, што пайшло не так</string>
     <string name="home_blocked_source_title">Выяўлена заблакаваная крыніца патча</string>
     <string name="home_blocked_source_subtitle">Націсніце, каб прагледзець і выдаліць</string>
     <string name="home_metadata_errors_title">Некаторыя крыніцы патчаў недаступныя</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">Націсніце, каб спампаваць іх</string>
     <string name="home_repatch_available_subtitle">Новыя патчы або версіі праграмы</string>
     <string name="home_repatch_available_add_subtitle">Націсніце, каб дадаць у чаргу</string>
+    <string name="home_update_incomplete">Абнаўленне не завершана</string>
     <string name="home_update_error">Абнаўленне не ўдалося</string>
     <string name="home_update_error_subtitle">Нешта пайшло не так падчас абнаўлення крыніц.</string>
     <string name="home_updating_sources">Абнаўленне крыніц…</string>
@@ -220,6 +223,7 @@
     <string name="sources_management_metadata_unavailable_hint">Не ўдалося праверыць апошні рэліз. Патчынг з усталяваным пакетам усё яшчэ працуе, а пры наступнай праверы абнаўлення спроба будзе паўторна</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Не ўдалося спампаваць пакет патчаў. Магчыма, URL-адрас крыніцы няправільны або файл не існуе</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Не ўдалося спампаваць пакет патчаў. Магчыма, URL крыніцы няправільны або файл не існуе. Націсніце, каб змяніць яго</string>
+    <string name="sources_management_awaits_download_hint">Патч-пакет яшчэ не загружаны. Націсніце, каб загрузіць яго</string>
     <string name="sources_management_outdated_manager_badge">Абнавіць Morphe</string>
     <string name="sources_management_outdated_manager_hint">Гэтая крыніца створана для патчара %1$s, але Morphe %2$s уключае патчар %3$s. Абнавіце Morphe, каб выкарыстоўваць яе</string>
     <string name="sources_management_held_back_badge">Збой</string>
@@ -270,7 +274,8 @@
     <string name="sources_signing_key_changed_local">Файл не падпісаны ключом, які гэтая крыніца выкарыстоўвала раней. Каб давяраць яму, выдаліце крыніцу і дадайце файл зноў</string>
     <string name="sources_release_incomplete_named">\'%s\' не быў абноўлены, бо яго апошні рэліз не мае патчаў, якія Morphe можа загрузіць</string>
     <string name="sources_release_incomplete_local">Файл не мае патчаў, якія Morphe можа загрузіць. Верагодна, ён быў створаны без падтрымкі Android</string>
-    <string name="sources_signing_key_trust_title">Давяраць новаму ключу?</string>
+    <string name="sources_signing_key_changed">Ключ подпісу змяніўся</string>
+    <string name="sources_signing_key_missing">Рэліз не падпісаны</string>
     <string name="sources_signing_key_trust_message">Апошні выпуск падпісаны іншым ключом. Або распрацоўшчык замяніў свой ключ, або гэты выпуск апублікаваў хтосьці іншы. Давярайце яму толькі ў выпадку, калі распрацоўшчык абявіў пра новы ключ</string>
     <string name="sources_signing_key_trust_message_unsigned">Апошні рэліз не падпісаны. Або распрацоўшчык перастаў падпісваць рэлізы, або гэты рэліз быў апублікаваны кімсьці іншым. Давярайце яму толькі ў выпадку, калі распрацоўшчык паведаміў пра гэта</string>
     <string name="sources_signing_key_trusted">Давераны ключ</string>
@@ -390,10 +395,13 @@
     <string name="expert_mode_universal_patches">Універсальныя патчы</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Сумяшчальныя версіі</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Адзначыць іх</string>
     <string name="expert_mode_new_patches">Новыя</string>
     <string name="expert_mode_options_customized">Карыстальніцкае</string>
     <string name="expert_mode_patch_required_by_installer">Патрабуецца для выбранай мэты ўсталёўкі</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Ўсё роўна прымянёна, патрабуецца %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Не даступна для выбранай мэты ўсталёўкі</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Патрабуецца APK, створаны для %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Выбрана некалькі крыніц патчаў</string>
@@ -413,13 +421,14 @@
 
 Для лепшых вынікаў гэтая праграма рэкамендуе патчыць &lt;b&gt;поўны APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Выберыце іншы APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Спампаваць іншы APK</string>
     <string name="home_foreign_abi_warning_title">APK для іншай прылады</string>
     <string name="home_foreign_abi_warning_message">"Гэты APK змяшчае толькі ўродны код для &lt;b&gt;%1$s&lt;/b&gt;, які гэтая прылада (&lt;b&gt;%2$s&lt;/b&gt;) не можа запусціць.
 
 Патэчаная праграма не будзе ўсталявана тут. Замест гэтага выберыце APK, створаны для гэтай прылады"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Эксперыментальны</string>
     <string name="home_dialog_unsupported_version_experimental_description">Гэтая версія мае эксперыментальную падтрымку і можа быць нестабільнай або няпоўнай</string>
-    <string name="morphe_experimental_app_version_dialog_title">Хочаце папрабуваць? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Гэтая версія &lt;b&gt;%s&lt;/b&gt; мае раннюю эксперыментальную падтрымку.
 
 🔧 Чакайце дзіўнай паводзіны праграмы або невядомых памылак, пакуль патчы ўдасканальваюцца для гэтай версіі праграмы"</string>
@@ -427,7 +436,6 @@
     <string name="home_dialog_unsupported_version_dialog_description">Гэты APK не з\'яўляецца рэкамендаванай версіяй праграмы. Працяг можа прывесці да таго, што праграма не будзе працаваць</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Усё роўна працягнуць</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Сумяшчальныя версіі:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Не падтрымліваецца</string>
     <string name="home_version_copy">Капіяваць версію</string>
     <string name="home_version_copied">Версія скапіявана</string>
@@ -436,8 +444,8 @@
     <string name="home_dialog_unsupported_version_build_mismatch_description">Гэта іншая зборка той жа версіі. Патчы патрабуюць канкрэтнай зборкі</string>
     <string name="home_dialog_wrong_package_title">Выбраны няправільны пакет</string>
     <string name="home_dialog_wrong_package_description">Выбраны APK не прызначаны для праграмы, якую вы жадаеце патчыць</string>
-    <string name="home_dialog_expected_package">Чаканы пакет:</string>
-    <string name="home_dialog_selected_package">Выбраны пакет:</string>
+    <string name="home_dialog_expected_package">Чаканы пакет</string>
+    <string name="home_dialog_selected_package">Выбраны пакет</string>
     <string name="home_outdated_patches_dialog_title">Патчы могуць быць састарэлымі</string>
     <string name="home_outdated_patches_dialog_message">Даступныя новыяшыя патчы, але яны яшчэ не спампочаны</string>
     <string name="home_outdated_patches_dialog_warning">Патчынг са састарэлымі патчамі можа прывесці да паломкі праграмы</string>
@@ -701,10 +709,11 @@
     <string name="patcher_split_step_writing">Запіс злітага APK</string>
     <string name="patcher_split_step_finalizing">Завяршэнне аб\'яднання APK</string>
     <string name="patcher_conflict_title">Канфлікт пакетаў</string>
-    <string name="patcher_conflict_subtitle">Вам трэба выдаліць існуючую версію</string>
-    <string name="patcher_conflict_unremovable_subtitle">Існуючу версію немагчыма выдаліць адсюль</string>
-    <string name="patcher_conflict_permissions_subtitle">Іншыя праграмы валодаюць дазволамі, якія яна заяўляе</string>
-    <string name="patcher_conflict_hint">Прапатчаная праграма выкарыстоўвае іншы сертыфікат, чым усталяваная версія. Выдаленне прывядзе да сцірання ўсіх даных праграмы</string>
+    <string name="patcher_conflict_hint">Усталяваная праграма падпісана іншым ключом, таму Android не можа яе абнавіць. Спачатку выдаліце яе. Гэта выдаліць яе даныя</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Здаецца, што усталяваная праграма ўжо патчаная, але іншым ключом подпісу. Каб захаваць яе даныя, імпартуйце гэты ключ у %1$s і патчыце зноў. Без ключа спачатку выдаліце праграму. Гэта выдаліць яе даныя</string>
+    <string name="patcher_conflict_newer_hint">Android не можа замяніць усталяваную праграму больш старой версіяй. Прапатчыце гэтую ж або больш новую версію, каб захаваць яе даныя, альбо спачатку выдаліце яе</string>
+    <string name="patcher_conflict_key_installed">Усталяваны ключ</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Збірана для %s, таму можа не запусціцца тут. Захавайце яго, каб усталяваць на гэтай прыладзе</string>
     <string name="patcher_installed_conflict_title">Патрабуецца выдаленне</string>
@@ -808,6 +817,7 @@
     <string name="patcher_out_of_memory_message">У патчара скончылася памяць з кучай %1$s МБ. Гэтая праграма занадта вялікая для выбраных патчаў. Паспрабуйце правесці патчынг з меншай колькасцю крыніц патчаў або выберыце менш патчаў</string>
     <string name="install_app_success">Паспяхова усталявана</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Праграма ўсталявана, але Morphe не змагла дадаць яе ў вашы прапатчаныя праграмы</string>
     <string name="install_app_fail">Не ўдалося ўсталяваць праграму: %s</string>
     <string name="install_ignore_signature">Усё роўна ўсталяваць</string>
     <string name="install_ignore_signature_description">Захоўвае даныя праграмы, але працуе толькі ў выпадку, калі root-модуль адключае праверку подпісу Android</string>
@@ -903,7 +913,15 @@
     <string name="settings_appearance_color_accents_description">Выкарыстоўвае колер кожнай праграмы і крыніцы замест акцэнту</string>
     <string name="settings_appearance_outlines">Контуры</string>
     <string name="settings_appearance_outlines_description">Малюе тонкую абводку вакол карт, панэляў і кнопак</string>
+    <string name="settings_appearance_glass">Шкляны стыль</string>
     <string name="settings_appearance_blur">Размыццё</string>
+    <string name="settings_appearance_glass_solid">Аднастайны</string>
+    <string name="settings_appearance_glass_solid_description">Хавае тое, што пракручваецца пад загалоўкамі, панэлямі і паскамі</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Матавае</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Рвадкое</string>
+    <string name="settings_appearance_glass_liquid_description">Выгінае тое, што пракручваецца пад загалоўкамі, панэлямі і паскамі, падобна да лінзы</string>
     <string name="settings_appearance_blur_description">Размывае тое, што пракручваецца пад загалоўкамі, панэлямі і плашкамі</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Мова праграмы</string>
@@ -1156,9 +1174,8 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">Усталяваная версія Shizuku не падтрымліваецца</string>
     <string name="installer_action_open_shizuku">Адкрыць Shizuku</string>
     <string name="installer_hint_generic">Усталёўка скончылася няўдачай. Паспрабуйце зноў або пераключыцеся на іншы інсталятар</string>
-    <string name="installer_hint_conflict">Іншая праграма з гэтым імем пакета ўжо ўсталявана. Выдаліце яе, перш чым працягнуць</string>
     <string name="installer_hint_conflict_system">Усталявана сістэмная праграма з гэтым імем пакета, а сістэмныя праграмы выдаліць немагчыма. Патчыце яе пад уласным імем пакета або змантаваце з root-правам</string>
-    <string name="installer_hint_conflict_elsewhere">Копія гэтай праграмы з іншым подпісам усталявана ў іншым профілі, напрыклад, у рабочым профілі або прыватнай прасторы. Гэта таксама можа быць праграма, выдаленая з захаваннем яе даных. Выдаліце гэтую копію, каб працягнуць</string>
+    <string name="installer_hint_conflict_elsewhere">Копія гэтай праграмы з іншым подпісам усталявана для іншага карыстальніка гэтага прылады або ў іншым профілі, напрыклад, у рабочым профілі або прыватнай прасторы. Яна таксама можа быць выдаленай з захаваннем даных. Выдаліце гэтую копію, каб працягнуць</string>
     <string name="installer_hint_conflict_permissions">Гэтыя праграмы выкарыстоўваюць тыя ж дазволы, што і гэтая праграма, і маюць іншы подпіс: %s. Выдаліце іх або патчыце гэтую праграму пад уласным імем пакета</string>
     <string name="installer_hint_conflict_permissions_unremovable">Гэтыя праграмы выкарыстоўваюць тыя ж дазволы, што і гэтая праграма, але маюць іншы подпіс: %s. Некаторыя з іх нельга выдаліць адсюль, таму патчыце гэтую праграму пад яе ўласным імем пакета</string>
     <string name="installer_confirm_notification_title">Падтвердзіце ўсталёўку</string>
@@ -1167,9 +1184,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">Адкрыццё %s…</string>
     <string name="installer_external_timeout">%s не пацвердзіў усталёўку. Праверце іншую праграму і паспрабуйце зноў</string>
     <string name="installer_external_success">%s паведаміў пра паспяховую усталёўку</string>
-    <string name="installer_unavailable_title">%s недаступны</string>
+    <string name="installer_unavailable_badge">Усталяўчы недаступны</string>
     <string name="installer_unavailable_message">Ваш пераважны інсталятар (%s) цяпер недаступны. Вы можаце выправіць праблему і паўтарыць спробу або выкарыстаць стандартны інсталятар</string>
-    <string name="installer_unavailable_shizuku_hint">Пераканайцеся, што Shizuku запушчаны і гэтай праграме нададзены дазвол</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Вы можаце паўтарыць спробу ўсталёўкі</string>
     <string name="installer_choose_another">Выбраць іншага ўсталёўшчыка</string>
     <string name="installer_play_store_warning_title">Усталяваць як Play Store?</string>
     <string name="installer_play_store_warning_message">Патчаная праграма будзе запісана як усталяваная з Google Play Store. Гэта можа дапамагчы такім сэрвісам, як Android Auto, распазнаць яе як праграму Play Store, але гэта не гарантавана для кожнай праграмы або прылады. Паводзіны могуць адрознівацца ў залежнасці ад версіі Android, ROM, брэнда прылады і спецыфічных праверак праграмы</string>
@@ -1503,7 +1521,6 @@ morphe_header_custom_dark.png
     <string name="apply">Застосаваць</string>
     <string name="confirm">Пацвердзіць</string>
     <string name="warning">Папярэджанне</string>
-    <string name="error_">Памылка</string>
     <string name="failed">Памылка</string>
     <string name="canceled">Скасавана</string>
     <string name="ready">Гатова</string>
@@ -1651,6 +1668,8 @@ morphe_header_custom_dark.png
     <string name="ready_to_install_update">Гатова да ўсталёўкі абнаўлення</string>
     <string name="update_completed">Абнаўленне ўсталявана</string>
     <string name="install_update_manager_failed">Не ўдалося ўсталяваць абнаўленне</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Усталяваны Morphe падкапісаны іншым ключом, таму Android не можа яго абнавіць. Зрабіце рэзервовую копію ў %1$s, выдаліце яго, а затым усталюйце новую версію з %2$s</string>
     <string name="installing_manager_update">Усталёўка абнаўлення…</string>
     <string name="installing_manager_update_hint">Morphe закроецца для завяршэння абнаўлення</string>
     <string name="downloading_manager_update">Спампоўка абнаўлення…</string>

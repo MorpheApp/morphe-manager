@@ -42,6 +42,7 @@
         <item quantity="one">Ավելացնել %s աղբյուր</item>
         <item quantity="other">Ավելացնել %s աղբյուրներ</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Կարկատման աղբյուրներ %s հավելվածի համար</item>
         <item quantity="other">Կարկատման աղբյուրներ %s հավելվածների համար</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s աղբյուր թաքցված է այս հավելվածի համար։ Ընտրեք հավելվածը «Հավելվածներ» ներդիրում և բացեք «Կարկատման աղբյուրներ»՝ այն հետ բերելու համար</item>
         <item quantity="other">%s աղբյուրներ թաքցված են այս հավելվածի համար։ Ընտրեք հավելվածը «Հավելվածներ» ներդիրում և բացեք «Կարկատման աղբյուրներ»՝ դրանք հետ բերելու համար</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s ընտրված փաթեթը ստեղծված է հավելվածի այլ տարբերակների համար և կարող է չաշխատել</item>
+        <item quantity="other">%s ընտրված փաթեթները ստեղծված են հավելվածի այլ տարբերակների համար և կարող են չաշխատել</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s աղբյուր թաքցված է։ Հպեք՝ ցույց տալու համար</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d նոր</item>
         <item quantity="other">%1$s · %2$d նոր</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s նոր թողարկում</item>
-        <item quantity="other">%s նոր թողարկումներ</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d հղում միացված է</item>
         <item quantity="other">%d հղումներ միացված են</item>

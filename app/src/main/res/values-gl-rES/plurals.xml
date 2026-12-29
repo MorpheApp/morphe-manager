@@ -42,6 +42,7 @@
         <item quantity="one">Engadir %s fonte</item>
         <item quantity="other">Engadir %s fontes</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Fontes de parche para %s aplicación</item>
         <item quantity="other">Fontes de parche para %s aplicacións</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">A fonte %s está oculta para esta aplicación. Selecciona a aplicación na pestana de Aplicacións e abre Fontes de parche para recuperala</item>
         <item quantity="other">As fontes %s están ocultas para esta aplicación. Selecciona a aplicación na pestana de Aplicacións e abre Fontes de parche para recuperalas</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">O parche seleccionado %s está feito para outras versións da aplicación e pode fallar</item>
+        <item quantity="other">Os %s parches seleccionados están feitos para outras versións da aplicación e poden fallar</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s fonte oculta. Toca para mostrar</item>
@@ -203,10 +208,7 @@
         <item quantity="one">%1$s · %2$d novo</item>
         <item quantity="other">%1$s · %2$d novos</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s nova versión</item>
-        <item quantity="other">%s novos lanzamentos</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d enlace activado</item>
         <item quantity="other">%d enlaces activados</item>

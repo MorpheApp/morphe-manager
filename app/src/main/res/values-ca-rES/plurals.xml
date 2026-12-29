@@ -42,6 +42,7 @@
         <item quantity="one">Afegeix %s font</item>
         <item quantity="other">Afegeix %s fonts</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Fonts de patch per a %s aplicació</item>
         <item quantity="other">Fonts de patch per a %s aplicacions</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">La font %s està oculta per a aquesta aplicació. Seleccioneu l\'aplicació a la pestanya d\'Aplicacions i obriu Fonts de patch per recuperar-la</item>
         <item quantity="other">Les fonts %s estan ocultes per a aquesta aplicació. Seleccioneu l\'aplicació a la pestanya d\'Aplicacions i obriu Fonts de patch per recuperar-les</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">el patch seleccionat %s està fet per a altres versions de l\'app i podria fallar</item>
+        <item quantity="other">els %s patches seleccionats estan fets per a altres versions de l\'app i podrien fallar</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s font oculta. Toca per mostrar</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d nous</item>
         <item quantity="other">%1$s · %2$d noves</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s nova versió</item>
-        <item quantity="other">%s noves versions</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d enllaç habilitat</item>
         <item quantity="other">%d enllaços habilitats</item>

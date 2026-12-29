@@ -6,8 +6,10 @@
     <!-- How many files and folders a folder holds, under its name in the file picker -->
     <!-- Button that confirms the files checked in the file picker -->
     <!-- Button that adds every source waiting in the add source dialog -->
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <!-- Shown beside a waiting queue, counting the apps not in it yet -->
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
 </resources>

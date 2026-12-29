@@ -51,6 +51,7 @@
         <item quantity="few">Додај %s извора</item>
         <item quantity="other">Додај %s извора</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Извори закрпа за %s апликацијy</item>
         <item quantity="few">Извори закрпа за %s апликацијe</item>
@@ -60,6 +61,11 @@
         <item quantity="one">%s извор је скривен за ову апликацију. Изаберите апликацију на картици Апликације и отворите Исправка извора да га вратите назад</item>
         <item quantity="few">%s извора су скривена за ову апликацију. Изаберите апликацију на картици Апликације и отворите Исправка извора да их вратите назад</item>
         <item quantity="other">%s извора је скривено за ову апликацију. Изаберите апликацију на картици Апликације и отворите Исправка извора да их вратите назад</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s изабрани патч је направљен за друге верзије апликације и може изазвати грешку</item>
+        <item quantity="few">%s изабрана патча су направљена за друге верзије апликације и могу изазвати грешку</item>
+        <item quantity="other">%s изабраних патчева су направљени за друге верзије апликације и могу изазвати грешку</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s извор сакривен. Додирните да бисте приказали</item>
@@ -250,11 +256,7 @@
         <item quantity="few">%1$s · %2$d нова</item>
         <item quantity="other">%1$s · %2$d нових</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s ново издање</item>
-        <item quantity="few">%s нова издања</item>
-        <item quantity="other">%s нових издања</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d линк омогућен</item>
         <item quantity="few">%d линка омогућена</item>

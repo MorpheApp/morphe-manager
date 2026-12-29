@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe の更新が利用可能です</string>
     <string name="home_update_available_subtitle">新しいバージョンがインストール可能です</string>
+    <string name="home_whats_new_subtitle">タップして新機能を確認</string>
+    <string name="home_manager_update_failed_subtitle">をタップしてエラー内容を確認</string>
     <string name="home_blocked_source_title">ブロックされたパッチソースが検出されました</string>
     <string name="home_blocked_source_subtitle">タップして確認・削除</string>
     <string name="home_metadata_errors_title">一部のパッチソースは利用できません</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">タップしてダウンロードしてください</string>
     <string name="home_repatch_available_subtitle">新しいパッチまたはアプリのバージョンがあります</string>
     <string name="home_repatch_available_add_subtitle">タップしてキューに追加</string>
+    <string name="home_update_incomplete">更新が不完全です</string>
     <string name="home_update_error">更新に失敗しました</string>
     <string name="home_update_error_subtitle">ソースの更新中にエラーが発生しました</string>
     <string name="home_updating_sources">ソースを更新中…</string>
@@ -271,7 +274,8 @@
     <string name="sources_signing_key_changed_local">このファイルは、このソースで以前使用されていた署名キーで署名されていません。信頼するには、ソースを削除してからファイルを再度追加してください</string>
     <string name="sources_release_incomplete_named">「%s」の最新リリースに Morphe が読み込めるパッチが含まれていないため、更新されませんでした</string>
     <string name="sources_release_incomplete_local">このファイルには、Morphe が読み込めるパッチが含まれていません。Android に対応していない状態でビルドされた可能性があります</string>
-    <string name="sources_signing_key_trust_title">新しい署名キーを信頼しますか？</string>
+    <string name="sources_signing_key_changed">署名キーが変更されました</string>
+    <string name="sources_signing_key_missing">リリースに署名されていません</string>
     <string name="sources_signing_key_trust_message">最新のリリースは以前とは異なる署名キーで署名されています。開発者が署名キーを変更したか、第三者がこのリリースを公開した可能性があります。開発者が新しい署名キーへの変更を告知している場合に限り、信頼してください</string>
     <string name="sources_signing_key_trust_message_unsigned">最新のリリースには署名がありません。開発者がリリースへの署名をやめたか、第三者がこのリリースを公開した可能性があります。開発者が公開を告知している場合に限り、信頼してください</string>
     <string name="sources_signing_key_trusted">信頼済みの署名キー</string>
@@ -390,6 +394,8 @@ APK ファイルの取得元を選択してください"</string>
     <string name="expert_mode_universal_patches">ユニバーサル パッチ</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">互換性のあるバージョン</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">選択を解除</string>
     <string name="expert_mode_new_patches">新着</string>
     <string name="expert_mode_options_customized">カスタマイズ済み</string>
     <string name="expert_mode_patch_required_by_installer">選択したインストール対象に必要です</string>
@@ -414,21 +420,21 @@ APK ファイルの取得元を選択してください"</string>
 
 このアプリのパッチには、&lt;b&gt;フル APK&lt;/b&gt; を使用することをお勧めします"</string>
     <string name="home_split_apk_warning_pick_another">別の APK を選択してください</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">別の APK をダウンロード</string>
     <string name="home_foreign_abi_warning_title">別のデバイス用APK</string>
     <string name="home_foreign_abi_warning_message">"このAPKには&lt;b&gt;%1$s&lt;/b&gt;用のネイティブコードしか含まれていないため、このデバイス(&lt;b&gt;%2$s&lt;/b&gt;)では実行できません。
 
 パッチ適用後のアプリはここにインストールできません。代わりに、このデバイス用にビルドされたAPKを選択してください"</string>
     <string name="home_dialog_unsupported_version_experimental_label">実験的</string>
     <string name="home_dialog_unsupported_version_experimental_description">このバージョンは実験的な機能を含んでおり、不安定または不完全である可能性があります</string>
-    <string name="morphe_experimental_app_version_dialog_title">試してみますか？ 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"このバージョンの &lt;b&gt;%s&lt;/b&gt; は、初期段階の実験的なサポートのみとなっています。
 
 🔧 パッチはまだ最適化中のため、アプリの動作が不安定になったり、予期しない不具合が発生する可能性があります"</string>
-    <string name="home_dialog_unsupported_version_dialog_title">非対応のバージョン</string>
+    <string name="home_dialog_unsupported_version_dialog_title">サポートされていないバージョン</string>
     <string name="home_dialog_unsupported_version_dialog_description">この APK は推奨バージョンではありません。続行すると、アプリが正常に動作しなくなる可能性があります</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">このまま続行する</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">互換性のあるバージョン:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">非対応</string>
     <string name="home_version_copy">バージョンをコピー</string>
     <string name="home_version_copied">バージョンをコピーしました</string>
@@ -437,8 +443,8 @@ APK ファイルの取得元を選択してください"</string>
     <string name="home_dialog_unsupported_version_build_mismatch_description">同バージョンですが、ビルドが異なります。パッチを適用するには指定されたビルドが必要です</string>
     <string name="home_dialog_wrong_package_title">無効なパッケージが選択されました</string>
     <string name="home_dialog_wrong_package_description">選択された APK は、パッチを適用しようとしているアプリのものではありません</string>
-    <string name="home_dialog_expected_package">想定されるパッケージ:</string>
-    <string name="home_dialog_selected_package">選択されたパッケージ:</string>
+    <string name="home_dialog_expected_package">想定されているパッケージ</string>
+    <string name="home_dialog_selected_package">選択されたパッケージ</string>
     <string name="home_outdated_patches_dialog_title">パッチが古い可能性があります</string>
     <string name="home_outdated_patches_dialog_message">新しいパッチが利用可能ですが、まだダウンロードされていません</string>
     <string name="home_outdated_patches_dialog_warning">古いパッチを適用すると、アプリが壊れる可能性があります</string>
@@ -575,7 +581,7 @@ APK ファイルの取得元を選択してください"</string>
     <string name="home_app_info_uninstall_title">このアプリをアンインストールしますか？</string>
     <string name="home_app_info_uninstall_removes_data">このデバイスからアプリとアプリデータが削除されます</string>
     <string name="batch_uninstall_confirm_body">選択したアプリは端末から完全に削除されます</string>
-    <string name="batch_delete_confirm_body">このデバイスにインストールされているアプリは、データと共にアンインストールされます。保存済みのパッチ済みAPKおよびオリジナルAPKも削除されます</string>
+    <string name="batch_delete_confirm_body">このデバイスに残っているアプリは、データとともにアンインストールされます。保存済みのパッチ適用済み APK およびオリジナルの APK も削除されます</string>
     <string name="home_app_info_remove_app_warning">以下を完全に削除します</string>
     <string name="home_app_info_delete_item_database">データベースエントリ</string>
     <string name="home_app_info_delete_item_patched_apk">パッチ適用済み APK ファイル</string>
@@ -702,10 +708,11 @@ APK ファイルの取得元を選択してください"</string>
     <string name="patcher_split_step_writing">マージした APK の書き込み</string>
     <string name="patcher_split_step_finalizing">マージした APK を仕上げています</string>
     <string name="patcher_conflict_title">パッケージの競合</string>
-    <string name="patcher_conflict_subtitle">既存のバージョンをアンインストールする必要があります</string>
-    <string name="patcher_conflict_unremovable_subtitle">既存のバージョンをここからアンインストールすることはできません</string>
-    <string name="patcher_conflict_permissions_subtitle">他のアプリが宣言されている権限を保持しています</string>
-    <string name="patcher_conflict_hint">パッチを適用したアプリは、インストールされているバージョンとは異なる証明書を使用しています。アンインストールすると、すべてのアプリデータが消去されます</string>
+    <string name="patcher_conflict_hint">インストールされているアプリが異なるキーで署名されているため、Android で更新できません。先にアンインストールしてください。これによりデータが消去されます</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">インストール済みのアプリは既にパッチが適用されているようですが、署名キーが異なります。データを保持するには、%1$sでそのキーをインポートして再度パッチを適用してください。キーがない場合は、先にアプリをアンインストールしてください。これによりデータは消去されます</string>
+    <string name="patcher_conflict_newer_hint">Androidでは、インストール済みのアプリを古いバージョンで置き換えることはできません。データを保持するには、同じバージョンまたはより新しいバージョンにパッチを適用するか、先にアンインストールしてください</string>
+    <string name="patcher_conflict_key_installed">インストール済みのキー</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s向けにビルドされているため、ここでは起動しない可能性があります。そのデバイスにインストールするために保存してください</string>
     <string name="patcher_installed_conflict_title">アンインストールが必要です</string>
@@ -906,7 +913,15 @@ APK ファイルの取得元を選択してください"</string>
     <string name="settings_appearance_color_accents_description">アクセントカラーの代わりに、各アプリやソースの色を使用します</string>
     <string name="settings_appearance_outlines">アウトライン</string>
     <string name="settings_appearance_outlines_description">カードやパネル、ボタンに細い枠線を表示します</string>
+    <string name="settings_appearance_glass">ガラススタイル</string>
     <string name="settings_appearance_blur">ぼかし</string>
+    <string name="settings_appearance_glass_solid">単色</string>
+    <string name="settings_appearance_glass_solid_description">ヘッダーやバー、パネルの下をスクロールする内容を隠します</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">フロスト</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">リキッド</string>
+    <string name="settings_appearance_glass_liquid_description">ヘッダーやバー、パネルの下をスクロールする内容をレンズのように屈折させます</string>
     <string name="settings_appearance_blur_description">ヘッダーやバー、パネルの下をスクロールする内容にぼかしをかけます</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">アプリの言語</string>
@@ -1159,9 +1174,8 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">インストールされている Shizuku のバージョンはサポートされていません</string>
     <string name="installer_action_open_shizuku">Shizuku を開く</string>
     <string name="installer_hint_generic">インストールに失敗しました。もう一度試すか、別のインストーラーを使用してください</string>
-    <string name="installer_hint_conflict">同じパッケージ名を持つ別のアプリが既にインストールされています。続行するには、アプリをアンインストールしてください</string>
     <string name="installer_hint_conflict_system">このパッケージ名を持つシステムアプリがインストールされており、システムアプリはアンインストールできません。独自のパッケージ名でパッチを適用するか、rootでマウントしてください</string>
-    <string name="installer_hint_conflict_elsewhere">仕事用プロファイルやプライベートスペースなど、別のプロファイルに異なる署名のこのアプリのコピーがインストールされています。また、データを保持したままアンインストールされたものである可能性もあります。続行するにはそのコピーを削除してください</string>
+    <string name="installer_hint_conflict_elsewhere">このデバイスの別のユーザー、または仕事用プロファイルやプライベートスペースなどの別のプロファイルに、異なる署名がなされたこのアプリのコピーがインストールされています。また、データを保持したままアンインストールされたものである可能性もあります。続行するには、そのコピーを削除してください</string>
     <string name="installer_hint_conflict_permissions">これらのアプリはこのアプリと権限を共有しており、署名が異なります：%s。これらをアンインストールするか、独自のパッケージ名でこのアプリにパッチを適用してください</string>
     <string name="installer_hint_conflict_permissions_unremovable">これらのアプリはこのアプリと権限を共有していますが、署名が異なります: %s。一部はここからアンインストールできないため、このアプリを独自のパッケージ名でパッチしてください</string>
     <string name="installer_confirm_notification_title">インストールを確認</string>
@@ -1170,9 +1184,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">%s を開いています…</string>
     <string name="installer_external_timeout">%s がインストールを確認できませんでした。別のアプリを確認して、もう一度お試しください</string>
     <string name="installer_external_success">%s でインストールが正常に完了しました</string>
-    <string name="installer_unavailable_title">%s が利用できません</string>
+    <string name="installer_unavailable_badge">インストーラーを利用できません</string>
     <string name="installer_unavailable_message">選択中のインストーラー (%s) は現在使用できません。問題を修正して再試行するか、標準のインストーラーを使用してください</string>
-    <string name="installer_unavailable_shizuku_hint">Shizuku が起動中であること、およびこのアプリに権限が付与されていることを確認してください</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">インストールの再試行が可能です</string>
     <string name="installer_choose_another">別のインストーラーを選択</string>
     <string name="installer_play_store_warning_title">Play ストア経由としてインストールしますか？</string>
     <string name="installer_play_store_warning_message">パッチ適用済みアプリは Google Play ストアからインストールしたものとして記録されます。Android Auto などのサービスで Play ストアのアプリとして認識されやすくなりますが、すべてのアプリやデバイスで保証されるわけではありません。Android のバージョン、ROM、デバイスのメーカー、アプリ固有のチェックによって動作が異なる場合があります</string>
@@ -1506,7 +1521,6 @@ morphe_header_custom_dark.png
     <string name="apply">適用</string>
     <string name="confirm">確認</string>
     <string name="warning">警告</string>
-    <string name="error_">エラー</string>
     <string name="failed">失敗</string>
     <string name="canceled">キャンセル済み</string>
     <string name="ready">準備完了</string>
@@ -1654,6 +1668,8 @@ morphe_header_custom_dark.png
     <string name="ready_to_install_update">アップデートをインストールする準備ができました</string>
     <string name="update_completed">アップデートがインストールされました</string>
     <string name="install_update_manager_failed">アップデートのインストールに失敗しました</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">インストールされているMorpheは異なるキーで署名されているため、Androidで更新できません。%1$sでバックアップを取り、アンインストールしてから、%2$sから新バージョンをインストールしてください</string>
     <string name="installing_manager_update">アップデートをインストールしています…</string>
     <string name="installing_manager_update_hint">更新を完了するため、Morphe を終了します</string>
     <string name="downloading_manager_update">アップデートをダウンロードしています…</string>

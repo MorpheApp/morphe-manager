@@ -42,6 +42,7 @@
         <item quantity="one">Προσθήκη %s πηγής</item>
         <item quantity="other">Προσθήκη %s πηγών</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Πηγές τροποποιήσεων για %s εφαρμογή</item>
         <item quantity="other">Πηγές τροποποιήσεων για %s εφαρμογές</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">Αποκρύπτεται %s πηγή για αυτήν την εφαρμογή. Επιλέξτε την εφαρμογή στην καρτέλα «Εφαρμογές» και ανοίξτε τις πηγές τροποποιήσεων για να την επαναφέρετε</item>
         <item quantity="other">Αποκρύπτονται %s πηγές για αυτήν την εφαρμογή. Επιλέξτε την εφαρμογή στην καρτέλα «Εφαρμογές» και ανοίξτε τις πηγές τροποποιήσεων για να τις επαναφέρετε</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">Το επιλεγμένο πακέτο διορθώσεων %s είναι κατασκευασμένο για άλλες εκδόσεις της εφαρμογής και ενδέχεται να αποτύχει</item>
+        <item quantity="other">Τα επιλεγμένα πακέτα διορθώσεων %s είναι κατασκευασμένα για άλλες εκδόσεις της εφαρμογής και ενδέχεται να αποτύχουν</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s κρυμμένη πηγή. Πατήστε για εμφάνιση</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d νέο</item>
         <item quantity="other">%1$s · %2$d νέα</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s νέα έκδοση</item>
-        <item quantity="other">%s νέες εκδόσεις</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d ενεργοποιημένος σύνδεσμος</item>
         <item quantity="other">%d ενεργοποιημένοι σύνδεσμοι</item>

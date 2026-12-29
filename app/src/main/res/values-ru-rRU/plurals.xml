@@ -60,6 +60,7 @@
         <item quantity="many">Добавить %s источников</item>
         <item quantity="other">Добавить %s источника</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Источники патчей для %s приложения</item>
         <item quantity="few">Источники патчей для %s приложений</item>
@@ -71,6 +72,12 @@
         <item quantity="few">%s источника скрыто для этого приложения. Выберите это приложение на вкладке \"Приложения\" и откройте \"Источники патчей\", чтобы вернуть их</item>
         <item quantity="many">%s источников скрыто для этого приложения. Выберите это приложение на вкладке \"Приложения\" и откройте \"Источники патчей\", чтобы вернуть их</item>
         <item quantity="other">%s источника скрыто для этого приложения. Выберите это приложение на вкладке \"Приложения\" и откройте \"Источники патчей\", чтобы вернуть их</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s выбранный патч создан для других версий приложения и может не сработать</item>
+        <item quantity="few">%s выбранных патча созданы для других версий приложения и могут не сработать</item>
+        <item quantity="many">%s выбранных патчей созданы для других версий приложения и могут не сработать</item>
+        <item quantity="other">%s выбранных патчей созданы для других версий приложения и могут не сработать</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s источник скрыт. Нажмите, чтобы показать</item>
@@ -298,12 +305,7 @@
         <item quantity="many">%1$s · %2$d новых</item>
         <item quantity="other">%1$s · %2$d новых</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s новый релиз</item>
-        <item quantity="few">%s новых релиза</item>
-        <item quantity="many">%s новых релизов</item>
-        <item quantity="other">%s новых релиза</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d ссылка включена</item>
         <item quantity="few">%d ссылки включены</item>

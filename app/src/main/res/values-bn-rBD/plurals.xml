@@ -42,6 +42,7 @@
         <item quantity="one">%sটি উৎস যোগ করুন</item>
         <item quantity="other">%sটি উৎস যোগ করুন</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">%sটি অ্যাপের জন্য প্যাচ সোর্স</item>
         <item quantity="other">%sটি অ্যাপের জন্য প্যাচ সোর্স</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s সোর্স এই অ্যাপের জন্য গোপন করা হয়েছে। এটি ফিরিয়ে আনতে Apps ট্যাবে অ্যাপটি নির্বাচন করুন এবং Patch sources ওপেন করুন</item>
         <item quantity="other">%s সোর্সগুলো এই অ্যাপের জন্য গোপন করা হয়েছে। এগুলো ফিরিয়ে আনতে Apps ট্যাবে অ্যাপটি নির্বাচন করুন এবং Patch sources ওপেন করুন</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s নির্বাচিত প্যাচটি অ্যাপের অন্যান্য ভার্সনের জন্য তৈরি করা হয়েছে এবং এটি ব্যর্থ হতে পারে</item>
+        <item quantity="other">%s নির্বাচিত প্যাচগুলো অ্যাপের অন্যান্য ভার্সনের জন্য তৈরি করা হয়েছে এবং এগুলো ব্যর্থ হতে পারে</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%sটি সোর্স লুকানো। দেখানোর জন্য আলতো চাপুন</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d নতুন</item>
         <item quantity="other">%1$s · %2$d নতুন</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%sটি নতুন রিলিজ</item>
-        <item quantity="other">%sটি নতুন রিলিজ</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%dটি লিংক সক্রিয়</item>
         <item quantity="other">%dটি লিংক সক্রিয়</item>

@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Nûvekirina Morphe heye</string>
     <string name="home_update_available_subtitle">Nûvekirin amade ye ku were sazkirin</string>
+    <string name="home_whats_new_subtitle">Bitike da ku bibînî çi nû ye</string>
+    <string name="home_manager_update_failed_subtitle">Bitike da ku bibînî çi şaş çûye</string>
     <string name="home_blocked_source_title">Çavkaniya patchê ya astengkirî hat dîtin</string>
     <string name="home_blocked_source_subtitle">Ji bo vekolîn û rakirinê bitikîne</string>
     <string name="home_metadata_errors_title">Hinek çavkaniyên patchê ne berdest in</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">Ji bo daxirkirina wan bitapîne</string>
     <string name="home_repatch_available_subtitle">Patchên nû an versiyonên appê</string>
     <string name="home_repatch_available_add_subtitle">Ji bo zêdekirina li lîsteyê bitikîne</string>
+    <string name="home_update_incomplete">Nûkirin netemam e</string>
     <string name="home_update_error">Nûvekirin têk çû</string>
     <string name="home_update_error_subtitle">Di nûkirina çavkaniyan de tiştek çewt kir</string>
     <string name="home_updating_sources">Çavkaniyan tên nûvekirin…</string>
@@ -220,6 +223,7 @@
     <string name="sources_management_metadata_unavailable_hint">Nefuwan herî dawî nehat kontrolkirin. Patchkirin bi bundleya hatî sazkirin hîna dixebite, û kontrolkirina nûvekirina dêduhê dê dîsa hewl bide</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Pakêta patchê nehat daxistin. URL-ya çavkaniyê dibe ku ne rast be an pel tune be</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Paketa patchê nehat daxistin. URL-ya çavkaniyê dibe ku ne rast be an pel tune be. Ji bo guherandinê bitikîne</string>
+    <string name="sources_management_awaits_download_hint">Pakêta patchê hîn nehatiye daxistin. Ji bo daxistinê bitikîne</string>
     <string name="sources_management_outdated_manager_badge">Morphe nûve bike</string>
     <string name="sources_management_outdated_manager_hint">Ev çavkanî ji bo patcher %1$s hatiye çêkirin, lê Morphe %2$s patcher %3$s dihewîne. Ji bo bikaranîna wê Morphe nûve bike</string>
     <string name="sources_management_held_back_badge">Rûxî</string>
@@ -270,7 +274,8 @@
     <string name="sources_signing_key_changed_local">Pel bi kîlîya ku vê çavkaniyê berê bikar anî nehatî îmzekirin. Ji bo baweriyê pê bînî, çavkaniyê jêbide û pelê dîsa zêde bike</string>
     <string name="sources_release_incomplete_named">\'%s\' nehat nûkirin ji ber ku releaseyê herî dawî tu patchên ku Morphe bikar bîne tune ne</string>
     <string name="sources_release_incomplete_local">Fayla tu patchên ku Morphe bikar bîne tune ne. Dibe ku bêyî piştgiriya Android hatibe çêkirin</string>
-    <string name="sources_signing_key_trust_title">Bawerî bi kîlîya nû bike?</string>
+    <string name="sources_signing_key_changed">Kêya îmzayê hat guhertin</string>
+    <string name="sources_signing_key_missing">Berhem nehat îmzekirin</string>
     <string name="sources_signing_key_trust_message">Îsdara herî dawî bi kîlîyekî din hatî îmzekirin. An pêşdevekereyî kîlîya xwe guhertiye, an kesekî din vê îsdarê weşarkiriye. Tenê heger pêşdevekereyî kîlîyek nû ragihandibe, bawerî pê bike</string>
     <string name="sources_signing_key_trust_message_unsigned">Îsdara herî dawî nehatî îmzekirin. An pêşdevekereyî îmzekirina îsdaran rawestandiye, an kesekî din vê îsdarê weşarkiriye. Tenê heger pêşdevekereyî ragihandibe, bawerî pê bike</string>
     <string name="sources_signing_key_trusted">Kîlîya bawerkirî</string>
@@ -389,10 +394,13 @@ Hilbijêre ku APK ya wê ji ku derê bê"</string>
     <string name="expert_mode_universal_patches">Patchên giştî</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Guhertoyên lihevhatî</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Wan neçalak bike</string>
     <string name="expert_mode_new_patches">Nû</string>
     <string name="expert_mode_options_customized">xweserkirî</string>
     <string name="expert_mode_patch_required_by_installer">Ji bo hedefa sazkirinê ya hilbijartî pêwist e</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Bi her awayî hate sepandin, ji aliyê %s ve tê xwestin</string>
     <string name="expert_mode_patch_unavailable_for_installer">Ji bo hedefa sazkirinê ya hilbijartî peyda nabe</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Pêdiviya bi APKyeke ku ji bo %s hatiye çêkirin heye</string>
     <string name="expert_mode_multiple_sources_warning_title">Çend çavkaniyên patchê hatin hilbijartin</string>
@@ -412,21 +420,21 @@ Hilbijêre ku APK ya wê ji ku derê bê"</string>
 
 Ji bo encamên çêtir, ev app pêşniyar dike ku APKya &lt;b&gt;tam&lt;/b&gt; were patchkirin"</string>
     <string name="home_split_apk_warning_pick_another">APK-ya din hilbijêre</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">APKyeke din daxîne</string>
     <string name="home_foreign_abi_warning_title">APK ji bo amûreke din</string>
     <string name="home_foreign_abi_warning_message">"Ev APK tenê koda native ya ji bo &lt;b&gt;%1$s&lt;/b&gt; heye, ku ev amûr (&lt;b&gt;%2$s&lt;/b&gt;) nikare bixebitîne.
 
 Bernameya patchkirî li vir nayê sazkirin. Li şûma wê, APKyeke ku ji bo vê amûrê hatiye çêkirin hilbijêre"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Ceribandinî</string>
     <string name="home_dialog_unsupported_version_experimental_description">Ev versiyon piştgiriya ceribandinê heye û dibe ku nebaş an neqedandî be</string>
-    <string name="morphe_experimental_app_version_dialog_title">Ma tu dixwazî ceribandinê bikî? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Ev versiyona &lt;b&gt;%s&lt;/b&gt; piştgiriyeke destpêkê ya ceribandinê heye.
 
 🔧 Li benda tevgera appê ya xerîb an bugên nenas bin, ji ber ku patch ji bo vê versiyona appê hîn tên safîkirin"</string>
-    <string name="home_dialog_unsupported_version_dialog_title">Versiyona nedastî</string>
+    <string name="home_dialog_unsupported_version_dialog_title">Versiyona nepesendkirî</string>
     <string name="home_dialog_unsupported_version_dialog_description">Ev APK ne guhertoya pêşniyarkirî ye. Berdewamkirin dibe ku app nekarî bixebite</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Bi her halî berdewam bike</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Versiyonên hevrek:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Nepiştgirîkirî</string>
     <string name="home_version_copy">Versiyonê kopî bike</string>
     <string name="home_version_copied">Versiyon hat kopîkirin</string>
@@ -435,8 +443,8 @@ Bernameya patchkirî li vir nayê sazkirin. Li şûma wê, APKyeke ku ji bo vê 
     <string name="home_dialog_unsupported_version_build_mismatch_description">Ev buildeke cuda ya heman versiyonê ye. Patch buildeke taybet hewce dike</string>
     <string name="home_dialog_wrong_package_title">Pakêta nederbasdar hate hilbijartin</string>
     <string name="home_dialog_wrong_package_description">APKya hilbijartî ji bo appa we ya armanckirî nîne</string>
-    <string name="home_dialog_expected_package">Pakêta hêvîkirî:</string>
-    <string name="home_dialog_selected_package">Pakêta hilbijartî:</string>
+    <string name="home_dialog_expected_package">Pakêta hêvîkirî</string>
+    <string name="home_dialog_selected_package">Pakêta hilbijartî</string>
     <string name="home_outdated_patches_dialog_title">Patch dibin kevn</string>
     <string name="home_outdated_patches_dialog_message">Patchên nûwetir heye lê hîn nehatine daxirkirin</string>
     <string name="home_outdated_patches_dialog_warning">Patchkirina bi patchên kevn dibe sedem ku app xera bibe</string>
@@ -700,10 +708,11 @@ Bernameya patchkirî li vir nayê sazkirin. Li şûma wê, APKyeke ku ji bo vê 
     <string name="patcher_split_step_writing">Nivîsîna APKya têkelkirî</string>
     <string name="patcher_split_step_finalizing">Temamkirina APKya têkelkirî</string>
     <string name="patcher_conflict_title">Pevçûna pakêtê</string>
-    <string name="patcher_conflict_subtitle">Divê hûn guhertoya heyî jê bibin</string>
-    <string name="patcher_conflict_unremovable_subtitle">Versiyona yaî nayê jêbarkirin ji vir</string>
-    <string name="patcher_conflict_permissions_subtitle">Appên din destûrên ku ew declare dike digirin</string>
-    <string name="patcher_conflict_hint">Appa patchkirî sertîfîkayeke cuda ji ya sazkirî bikar tîne. Rakirin dê hemû daneyên appê jê bibe</string>
+    <string name="patcher_conflict_hint">Appa hatî sazkirin bi kêyekî din hat îmzekirin, lewma Android nikare wê nû bike. Berî her tiştî wê jê bibe. Ev yek daneyên wê jê dibe</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Wusa xuya dike ku appa hatî sazkirin jixwe hatî patchkirin, lê bi kêya îmzayê ya cuda. Ji bo ku daneyên wê bimînin, wê kêyê di %1$s de împort bike û careke din patch bike. Bêyî kêyê, berî her tiştî appê jê bibe. Ev yek daneyên wê jê dibe</string>
+    <string name="patcher_conflict_newer_hint">Android nikare appa ya sazkirî bi guhertoyeke kevin hơn biguhore. Ji bo ku daneyên wê bimînin, guhertoya heman an jî ya nûtır patch bike, an jî berê wê jê bibe</string>
+    <string name="patcher_conflict_key_installed">Kîleta sazkirî</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Ji bo %s hatiye avakirin, lewma dibe ku li vir dest pê neke. Ji bo ku li ser wê ampirê instalação bike, wêyî biparêze</string>
     <string name="patcher_installed_conflict_title">Jêbirin pêwist e</string>
@@ -807,6 +816,7 @@ Jêbirin dê hemû daneyên appê bi domdarî jê bibe"</string>
     <string name="patcher_out_of_memory_message">Patcher bi heap\'a %1$s MB bîra xwe qedand. Ev app ji bo patchên hilbijartî pir mezin e. Bi çavkaniyên patchê yên kêmtir biceribîne, an patchên kêmtir hilbijêre</string>
     <string name="install_app_success">Bi serkeftî hate sazkirin</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Sepan hatiye saz kirin, lê Morphe nikarî wê li sepanên te yên patchkirî zêde bike</string>
     <string name="install_app_fail">Sazkirina sepanê têk çû: %s</string>
     <string name="install_ignore_signature">Dîsa jî saz bike</string>
     <string name="install_ignore_signature_description">Daneyên sepanê diparêze, lê tenê dixebite heke modulek root verastkirina îmzeya Android-ê neçalak bike.</string>
@@ -902,7 +912,15 @@ Jêbirin dê hemû daneyên appê bi domdarî jê bibe"</string>
     <string name="settings_appearance_color_accents_description">Li şûna rengê bingehîn, rengê her applîkasyon û çavkaniyê bi kar tîne</string>
     <string name="settings_appearance_outlines">Xêzên derveyî</string>
     <string name="settings_appearance_outlines_description">Li dora kart, panel û bişkojan keviyek zirav dikişîne.</string>
+    <string name="settings_appearance_glass">Şêwaza camê</string>
     <string name="settings_appearance_blur">Blur</string>
+    <string name="settings_appearance_glass_solid">Yekreng</string>
+    <string name="settings_appearance_glass_solid_description">Tiştên ku di bin sername, şirît û panelan de diherikin veşirîne</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Şişeya xureş</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Şivî</string>
+    <string name="settings_appearance_glass_liquid_description">Tiştên ku di bin sername, şirît û panelan de diherikin mîna lensê çemîne</string>
     <string name="settings_appearance_blur_description">Tiştên ku di bin sernavên, şirîtan û panelan de diherikin tîr dike</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Zimanê sepanê</string>
@@ -1155,9 +1173,8 @@ Mezinahiya wêneyan divê wiha be:
     <string name="installer_status_shizuku_unsupported">Versiyona sazkirî ya Şizuku piştgirî nadê</string>
     <string name="installer_action_open_shizuku">Shizuku veke</string>
     <string name="installer_hint_generic">Sazkirin bi ser neket. Dîsa biceribîne an sazkerek din hilbijêre</string>
-    <string name="installer_hint_conflict">Appek din bi vê navê pakêtê jixwe hatiye sazkirin. Berî berdewamkirinê jê bibe</string>
     <string name="installer_hint_conflict_system">Appeke sîstemê bi vê navê pakêtê hatiye sazkirin, û appên sîstemê nayên jêbarkirin. Wê bi navê pakêtekî taybet patch bike, yan bi root mount bike</string>
-    <string name="installer_hint_conflict_elsewhere">Kopyeyekî vê appê ku bi awayekî din hatiye îmzekirin di profileke din de hatiye sazkirin, wekî profileya kar an qada taybet. Dibêje ku ew yek e ku hatiye jêbarkirin lê daneyên wê hatine parastin. Ji bo berdewamiyê wê kopyeyê jêbarke</string>
+    <string name="installer_hint_conflict_elsewhere">Kopiyeke vê appê ku bi şêweyekî cuda hatî îmzekirin ji bo bikarhênerekî din ê vê ampirê an jî di profileke din de, wekî profileya kar an jî qada taybet, hatiye sazkirin. Dibêje ku ew kopiyeke hatine jêbirin e lê daneyên wê mane. Ji bo berdewamkirinê wê kopiyeyê rake</string>
     <string name="installer_hint_conflict_permissions">Ev app destûrên bi vê appê re parve dikin û bi awayekî cuda hatine îmzekirin: %s. Wan jêbarke, an vê appê bi navê pakêtekî taybet patch bike</string>
     <string name="installer_hint_conflict_permissions_unremovable">Ev sepan destûrên bi vê sepan re parve dikin û bi awayekî cuda hatine îmzekirin: %s. Hin ji wan nikarin ji vir were jêbirin, lewma vê sepanê di bin navekî pakêta xwe de patch bike</string>
     <string name="installer_confirm_notification_title">Sazkirinê piştrast bike</string>
@@ -1166,9 +1183,10 @@ Mezinahiya wêneyan divê wiha be:
     <string name="installer_external_launched">Vekirina %s…</string>
     <string name="installer_external_timeout">%s sazkirinê qebûl nekir. Aplîkasyonê din kontrol bikin û dîsa biceribin.</string>
     <string name="installer_external_success">%s ragihand ku sazkirin bi serfirazî hat.</string>
-    <string name="installer_unavailable_title">%s ne berdest e</string>
+    <string name="installer_unavailable_badge">Sazker berdest nîn e</string>
     <string name="installer_unavailable_message">Sazkera we ya tercîhkirî (%s) niha nayê bikaranîn. Dikarî pirsgirêkê çareser bikî û dîsa biceribînî, an jî sazkera standard bikar bînî</string>
-    <string name="installer_unavailable_shizuku_hint">Bisekine ku Shizuku dixebite û destûr daye vê appê</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Tu dikarî sazkirinê dubare ceribînî</string>
     <string name="installer_choose_another">Sazkerek din hilbijêre</string>
     <string name="installer_play_store_warning_title">Wekî Play Store saz bike?</string>
     <string name="installer_play_store_warning_message">Aplikasyona hatî guhartin wekî ku ji Google Play Store hatî saz kirin, wê were tomarkirin. Ew dikare alîkariya xizmetên wekî Android Auto bike ku wê wekî aplikasyonek Play Store nas bike, lê ne ji bo her aplikasyon an cîhazê garantî ye. Çalakbûna dikare li gorî guhertoya Android, ROM, marqeya cîhazê û kontrolên taybet ên aplikasyonê cûda be.</string>
@@ -1502,7 +1520,6 @@ Detay: %2$s"</string>
     <string name="apply">Bisepîne</string>
     <string name="confirm">Bipejirîne</string>
     <string name="warning">Îşar</string>
-    <string name="error_">Xeletî</string>
     <string name="failed">Têk çû</string>
     <string name="canceled">Hat betalkirin</string>
     <string name="ready">Amade</string>
@@ -1650,6 +1667,8 @@ Detay: %2$s"</string>
     <string name="ready_to_install_update">Amade ye ku nûvekirin saz bike</string>
     <string name="update_completed">Nûvekirin hate sazkirin</string>
     <string name="install_update_manager_failed">Sazkirina nûvekirinê têk çû</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Morphe yê hatî sazkirin bi kileteke cuda hatiye îmzekirin, lewma Android nikare wê nû bike. Di %1$s de kopya wê bigire, wê jê bibe, paşê versiyona nû ji %2$s sazkirin</string>
     <string name="installing_manager_update">Sazkirina nûvekirinê…</string>
     <string name="installing_manager_update_hint">Morphe dê were girtin da ku nûvekirinê biqedîne.</string>
     <string name="downloading_manager_update">Bar kirina nûvekirinê…</string>

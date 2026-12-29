@@ -51,6 +51,7 @@
         <item quantity="few">Adaugă %s surse</item>
         <item quantity="other">Adaugă %s de surse</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Surse de patch pentru %s aplicație</item>
         <item quantity="few">Surse de patch pentru %s aplicații</item>
@@ -60,6 +61,11 @@
         <item quantity="one">%s sursa este ascunsă pentru această aplicație. Selectați aplicația din fila Aplicații și deschideți Sursa patch-ului pentru a o aduce înapoi</item>
         <item quantity="few">%sursele sunt ascunse pentru această aplicație. Selectați aplicația din fila Aplicații și deschideți Surse patch-ului pentru a le aduce înapoi</item>
         <item quantity="other">%s surse sunt ascunse pentru această aplicație. Selectați aplicația din fila Aplicații și deschideți Surse patch-ului pentru a le aduce înapoi</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">Patch-ul selectat %s este creat pentru alte versiuni ale aplicației și ar putea eșua</item>
+        <item quantity="few">Cele %s patch-uri selectate sunt create pentru alte versiuni ale aplicației și ar putea eșua</item>
+        <item quantity="other">Cele %s patch-uri selectate sunt create pentru alte versiuni ale aplicației și ar putea eșua</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s sursă ascunsă. Atingeți pentru a afișa</item>
@@ -250,11 +256,7 @@
         <item quantity="few">%1$s · %2$d noi</item>
         <item quantity="other">%1$s · %2$d de noi</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s versiune nouă</item>
-        <item quantity="few">%s versiuni noi</item>
-        <item quantity="other">%s de versiuni noi</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d link activat</item>
         <item quantity="few">%d linkuri activate</item>

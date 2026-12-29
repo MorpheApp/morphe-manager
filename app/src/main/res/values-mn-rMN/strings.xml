@@ -220,6 +220,7 @@
     <string name="sources_management_metadata_unavailable_hint">Хамгийн сүүлийн хувилбарыг шалгаж чадсангүй. Суурилуулсан багцаар нөхөх үйлдлийг гүйцэтгэх боломжтой бөгөөд дараагийн шинэчлэлтийн шалгалт дахин хийгдэнэ</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Патчийн багцыг татаж авж чадсангүй. Эх сурвалжийн URL буруу эсвэл файл байхгүй байж болзошгүй</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Патчийн багцыг татаж авч чадсангүй. Эх сурвалжийн URL буруу байх эсвэл файл байхгүй байж болзошгүй. Өөрчлөхийн тулд товшино уу</string>
+    <string name="sources_management_awaits_download_hint">Патчийн багц хараахан татагдаагүй байна. Татахын тулд дарна уу</string>
     <string name="sources_management_outdated_manager_badge">Morphe-ийг шинэчлэх</string>
     <string name="sources_management_outdated_manager_hint">Энэ эх сурвалж нь %1$s патчерт зориулагдсан боловч Morphe %2$s хувилбар нь %3$s патчерыг агуулж байна. Үүнийг ашиглахын тулд Morphe-ийг шинэчлээрэй</string>
     <string name="sources_management_held_back_badge">Гацсан</string>
@@ -270,7 +271,6 @@
     <string name="sources_signing_key_changed_local">Файл нь энэ эх сурвалжийн өмнө нь ашиглаж байсан түлхүүрээр гарын үсэг зураагүй байна. Үүнийг итгэх бол эх сурвалжийг устгаад файлыг дахин нэмнэ үү</string>
     <string name="sources_release_incomplete_named">\'%s\'-ийн хамгийн сүүлийн хувилбарт Morphe-ийн ачаалж чадах нөхцөл байхгүй тул шинэчлэгдээгүй байна</string>
     <string name="sources_release_incomplete_local">Энэ файлд Morphe-ийн ачаалж чадах нөхцөл байхгүй байна. Энэ нь Android-ийн дэмжлэггүйгээр бүтээгдсэн байх магадлалтай</string>
-    <string name="sources_signing_key_trust_title">Шинэ түлхүүрийг итгэх үү?</string>
     <string name="sources_signing_key_trust_message">Хамгийн сүүлийн хувилбарыг өөр түлхүүрээр гарын үсэг зурсан байна. Хөгжүүлэгч түлхүүрээ сольсон эсвэл өөр хэн нэгэн энэ хувилбарыг нийтлэгдүүлсэн байж болзошгүй. Хөгжүүлэгч шинэ түлхүүрийн талаар зарласан тохиолдолд л итгээрэй</string>
     <string name="sources_signing_key_trust_message_unsigned">Хамгийн сүүлийн хувилбар нь гарын үсэггүй байна. Хөгжүүлэгч хувилбаруудад гарын үсэг зурахаа зогсоосон, эсвэл өөр хүн энэ хувилбарыг нийтлэгдүүлсэн байж болзошгүй. Зөвхөн хөгжүүлэгч үүнийг зарласан тохиолдолд л итгээрэй</string>
     <string name="sources_signing_key_trusted">Итгэмжлэгдсэн түлхүүр</string>
@@ -389,10 +389,13 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="expert_mode_universal_patches">Түгээмэл патчууд</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Тохирох хувилбарууд</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Тэдгээрийг цуцлах</string>
     <string name="expert_mode_new_patches">Шинэ</string>
     <string name="expert_mode_options_customized">Тохируулсан</string>
     <string name="expert_mode_patch_required_by_installer">Сонгосон суулгах зорилгод шаардлагатай</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Ямар ч байсан хэрэглэгдсэн, шаардсан: %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Сонгосон суулгах зорилгод боломжгүй</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s архитектурт зориулсан APK файл шаардлагатай</string>
     <string name="expert_mode_multiple_sources_warning_title">Олон патчийн эх сурвалж сонгогдсон байна</string>
@@ -412,21 +415,19 @@ APK-г хаанаас авахыг сонгоно уу"</string>
 
 Хамгийн сайн үр дүнд хүрэхийн тулд энэ аппликейшн &lt;b&gt;бүрэн APK&lt;/b&gt; файлыг патчлахыг зөвлөж байна"</string>
     <string name="home_split_apk_warning_pick_another">Өөр APK сонгох</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
     <string name="home_foreign_abi_warning_title">Өөр төхөөрөмжийн APK</string>
     <string name="home_foreign_abi_warning_message">"Энэхүү APK нь зөвхөн &lt;b&gt;%1$s&lt;/b&gt; архитектурт зориулсан кодтой бөгөөд энэ төхөөрөмж (&lt;b&gt;%2$s&lt;/b&gt;) дээр ажиллах боломжгүй.
 
 Засварласан аппликейшн энд суугдахгүй. Үүний оронд энэ төхөөрөмжид зориулж бүтээсэн APK-г сонгоно уу"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Туршилт</string>
     <string name="home_dialog_unsupported_version_experimental_description">Энэхүү хувилбар нь туршилтын дэмжлэгтэй тул тогтворгүй эсвэл дутуу байж болзошгүй</string>
-    <string name="morphe_experimental_app_version_dialog_title">Та туршиж үзэх үү? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"&lt;b&gt;%s&lt;/b&gt;-ийн энэ хувилбар нь туршилтын түвшний дэмжлэгтэй байна.
 
 🔧 Энэхүү аппликейшны хувилбарт зориулсан нөхөж засваруудыг сайжруулах явцад аппликейшн тогтворгүй ажиллах эсвэл тодорхойгүй алдаа гарч болзошгүйг анхаарна уу"</string>
-    <string name="home_dialog_unsupported_version_dialog_title">Дэмжигдээгүй хувилбар</string>
     <string name="home_dialog_unsupported_version_dialog_description">Энэхүү APK нь зөвлөсөн аппликейшны хувилбар биш байна. Үргэлжлүүлсэн тохиолдолд аппликейшн ажиллахгүй байх магадлалтай</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Үргэлжлүүлэх</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Тохирох хувилбарууд:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Дэмжигдэхгүй</string>
     <string name="home_version_copy">Хувилбарыг хуулах</string>
     <string name="home_version_copied">Хувилбарыг хууллаа</string>
@@ -435,8 +436,6 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="home_dialog_unsupported_version_build_mismatch_description">Энэ нь нэг хувилбарын өөр бүтээн байгуулалт юм. Патчууд нь тодорхой бүтээн байгуулалтыг шаарддаг</string>
     <string name="home_dialog_wrong_package_title">Буруу багц сонгосон байна</string>
     <string name="home_dialog_wrong_package_description">Сонгосон APK нь таны патчлахыг хүссэн аппликейшнд зориулаагүй байна</string>
-    <string name="home_dialog_expected_package">Хүлээгдэж буй багц:</string>
-    <string name="home_dialog_selected_package">Сонгосон багц:</string>
     <string name="home_outdated_patches_dialog_title">Патчууд хуучирсан байж болзошгүй</string>
     <string name="home_outdated_patches_dialog_message">Шинэ патчууд боломжтой байгаа боловч хараахан татаж аваагүй байна</string>
     <string name="home_outdated_patches_dialog_warning">Хуучирсан патч ашиглан патчлах нь аппликейшнийг алдаатай болгох эрсдэлтэй</string>
@@ -700,10 +699,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="patcher_split_step_writing">Нэгтгэсэн APK-г бичиж байна</string>
     <string name="patcher_split_step_finalizing">Нэгтгэсэн APK-г эцэслэж байна</string>
     <string name="patcher_conflict_title">Багцын зөрчил</string>
-    <string name="patcher_conflict_subtitle">Та одоо байгаа хувилбарыг устгах шаардлагатай</string>
-    <string name="patcher_conflict_unremovable_subtitle">Одоо байгаа хувилбарыг эндээс устгах боломжгүй</string>
-    <string name="patcher_conflict_permissions_subtitle">Бусад аппликейшнууд түүний зарласан эрхүүдийг эзэмшиж байна</string>
-    <string name="patcher_conflict_hint">Патч хийсэн апп нь суулгасан хувилбараас өөр сертификат ашиглаж байна. Устгаснаар апп-ын бүх өгөгдөл устах болно</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s-д зориулж бүтээгдсэн тул энд ажиллахгүй байж магадгүй. Тухайн төхөөрөмж дээр суулгахын тулд хадгална уу</string>
     <string name="patcher_installed_conflict_title">Устгах шаардлагатай</string>
@@ -807,6 +803,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="patcher_out_of_memory_message">Патчер %1$s MB heap-тэй санах ойгоос дууссан. Энэхүү апп нь сонгосон патчуудад хэтэрхий том байна. Цөөн патчийн эх сурвалж ашиглан патлах эсвэл цөөн патч сонгоно уу</string>
     <string name="install_app_success">Амжилттай суулгалаа</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Апп суулгагдсан боловч Morphe түүнийг таны патчлагдсан аппуудад нэмж чадсангүй</string>
     <string name="install_app_fail">Аппликейшн суулгахад алдаа гарлаа: %s</string>
     <string name="install_ignore_signature">Сайжруулж суулгах</string>
     <string name="install_ignore_signature_description">Апп-ын өгөгдлийг хадгална, гэвч root модуль Android-ын гарын үсгийн шалгалтыг идэвхгүй болгосон тохиолдолд л ажиллана</string>
@@ -902,7 +899,15 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="settings_appearance_color_accents_description">Гол өнгөний оронд аппликейшн болон эх сурвалж бүрийн өнгийг ашиглах</string>
     <string name="settings_appearance_outlines">Гадуур хүрээ</string>
     <string name="settings_appearance_outlines_description">Картууд, панель болон товчнуудын эргэн тойронд нарийн хүрээ зурна</string>
+    <string name="settings_appearance_glass">Шилэн загвар</string>
     <string name="settings_appearance_blur">Бүдгэрүүлэг</string>
+    <string name="settings_appearance_glass_solid">Хатуу</string>
+    <string name="settings_appearance_glass_solid_description">Гарчиг, хэрхэм, панел доор гүйлгэж буй зүйлсийг нуух болно</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Бүрсгэр</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Шингэн</string>
+    <string name="settings_appearance_glass_liquid_description">Гарчиг, хэрхэм, панел доор гүйлгэж буй зүйлсийг линз шиг хуناسبгаална</string>
     <string name="settings_appearance_blur_description">Толгой хэсэг, хэвтээ зурвас болон панел доор гүйлгэгдэх хэсгийг бүдгэрүүлнэ</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Аппликейшны хэл</string>
@@ -1155,9 +1160,7 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">Суулгасан Shizuku хувилбар дэмжигдэхгүй байна</string>
     <string name="installer_action_open_shizuku">Shizuku-г нээх</string>
     <string name="installer_hint_generic">Суурилуулалт амжилтгүй боллоо. Дахин оролдох эсвэл өөр суурилуулагч сонгоно уу</string>
-    <string name="installer_hint_conflict">Энэхүү багцын нэртэй өөр аппликейшн аль хэдийн суурилуулсан байна. Үргэлжлүүлэхийн өмнө түүнийг устгана уу</string>
     <string name="installer_hint_conflict_system">Энэхүү багцын нэртэй систем апп суурилуулагдсан бөгөөд систем апп-ыг устгах боломжгүй. Үүнийг өөрийн гэсэн багцын нэрээр пачлах эсвэл root-оор mount хийнэ үү</string>
-    <string name="installer_hint_conflict_elsewhere">Энэхүү апп-ын өөр гарын үсэгтэй хувилбар ажлын профиль эсвэл хувийн орон зай зэрэг өөр профильд суурилуулагдсан байна. Мөн өгөгдлийг нь үлдээж устгасан байж болно. Үргэлжлүүлэхийн тулд тухайн хувилбарыг устгана уу</string>
     <string name="installer_hint_conflict_permissions">Эдгээр апп-ууд нь энэ апп-тай эрхээ хуваалцдаг бөгөөд өөр гарын үсэгтэй байна: %s. Тэдгээрийг устгах, эсвэл энэ апп-ыг өөрийн гэсэн багцын нэрээр пачлана уу</string>
     <string name="installer_hint_conflict_permissions_unremovable">Эдгээр аппликейшнүүд нь энэхүү апп-тай зөвшөөрлүүдийг хуваалцсан боловч өөрөөр гарын үсэг зурсан байна: %s. Заримыг эндээс устгах боломжгүй тул энэ апп-ыг өөрийн гэсэн багцын нэрээр патч хийнэ үү</string>
     <string name="installer_confirm_notification_title">Суурилуулалтыг баталгаажуулах</string>
@@ -1166,9 +1169,8 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">%s-ийг нээж байна…</string>
     <string name="installer_external_timeout">%s суулгахыг баталгаажсангүй. Нөгөө аппликейшнээ шалгаад дахин оролдоно уу</string>
     <string name="installer_external_success">%s амжилттай суулгасан гэж мэдээллээ</string>
-    <string name="installer_unavailable_title">%s боломжгүй байна</string>
     <string name="installer_unavailable_message">Таны сонгосон суурилуулагч (%s) одоогоор боломжгүй байна. Та асуудлыг засаад дахин оролдох эсвэл стандарт суурилуулагчийг ашиглах боломжтой</string>
-    <string name="installer_unavailable_shizuku_hint">Shizuku ажиллаж байгаа эсэхийг болон энэ аппликейшнд зөвшөөрөл өгсөн эсэхийг шалгана уу</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
     <string name="installer_choose_another">Өөр суулгагч сонгох</string>
     <string name="installer_play_store_warning_title">Play Store-оор суулгах уу?</string>
     <string name="installer_play_store_warning_message">Патч хийсэн апп нь Google Play Store-оос суулгагдсан гэж бүртгэгдэх болно. Энэ нь Android Auto зэрэг үйлчилгээнүүдэд тухайн аппыг Play Store-ийн апп гэж танихад тусална, гэхдээ бүх апп эсвэл төхөөрөмжид баталгаа болохгүй. Ажиллах байдал нь Android хувилбар, ROM, төхөөрөмжийн брэнд болон апп-ын өөрийн шалгалтаас хамаарч өөр өөр байж болно</string>
@@ -1498,11 +1500,9 @@ morphe_header_custom_dark.png
     <string name="filter">Шүүлтүүр</string>
     <string name="group">Бүлэг</string>
     <string name="reset">Дахин тохируулах</string>
-    <string name="reset_all">Бүгдийг дахин тохируулах</string>
     <string name="apply">Хэрэглэх</string>
     <string name="confirm">Баталгаажуулах</string>
     <string name="warning">Анхааруулга</string>
-    <string name="error_">Алдаа</string>
     <string name="failed">Амжилтгүй боллоо</string>
     <string name="canceled">Цуцаллаа</string>
     <string name="ready">Бэлэн</string>
@@ -1650,6 +1650,7 @@ morphe_header_custom_dark.png
     <string name="ready_to_install_update">Шинэчлэлийг суулгахад бэлэн</string>
     <string name="update_completed">Шинэчлэл суулгагдлаа</string>
     <string name="install_update_manager_failed">Шинэчлэл суулгаж чадсангүй</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
     <string name="installing_manager_update">Шинэчлэл суулгаж байна…</string>
     <string name="installing_manager_update_hint">Шинэчлэлтийг дуусгахын тулд Morphe хаагдах болно</string>
     <string name="downloading_manager_update">Шинэчлэлийг татаж авч байна…</string>

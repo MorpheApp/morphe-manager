@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Налично е ново обновление за Morphe</string>
     <string name="home_update_available_subtitle">Нова версия, готова за инсталиране</string>
+    <string name="home_whats_new_subtitle">Докоснете, за да видите какво е ново</string>
+    <string name="home_manager_update_failed_subtitle">Докоснете, за да видите какво е грешно</string>
     <string name="home_blocked_source_title">Открит е блокиран източник на пачове</string>
     <string name="home_blocked_source_subtitle">Докоснете, за да прегледате и премахнете</string>
     <string name="home_metadata_errors_title">Някои източници на пачове не са достъпни</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">Докоснете, за да ги изтеглите</string>
     <string name="home_repatch_available_subtitle">Нови пачове или версии на приложението</string>
     <string name="home_repatch_available_add_subtitle">Докоснете, за да добавите в опашката</string>
+    <string name="home_update_incomplete">Актуализацията е непълна</string>
     <string name="home_update_error">Неуспешно актуализиране</string>
     <string name="home_update_error_subtitle">Възникна грешка при обновяването на източниците</string>
     <string name="home_updating_sources">Обновяне на източници…</string>
@@ -221,6 +224,7 @@
     <string name="sources_management_metadata_unavailable_hint">Последната версия не можа да бъде проверена. Пачването с инсталирания пакет все още работи, а следващата проверка за актуализации ще опита отново</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Пакетът с пачове не може да бъде изтеглен. URL адресът на източника може да е неверен или файлът не съществува</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Пакетът с пачове не можа да бъде изтеглен. URL адресът на източника може да е неправилен или файлът не съществува. Докоснете, за да го промените</string>
+    <string name="sources_management_awaits_download_hint">Пакетът с пачове още не е изтеглен. Докоснете, за да го изтеглите</string>
     <string name="sources_management_outdated_manager_badge">Актуализиране на Morphe</string>
     <string name="sources_management_outdated_manager_hint">Този източник е създаден за пачер %1$s, но Morphe %2$s включва пачер %3$s. Актуализирайте Morphe, за да го използвате.</string>
     <string name="sources_management_held_back_badge">Срив</string>
@@ -271,7 +275,8 @@
     <string name="sources_signing_key_changed_local">Файлът не е подписан с ключа, който този източник е използвал преди. За да му се доверите, изтрийте източника и добавете файла отново</string>
     <string name="sources_release_incomplete_named">\"%s\" не беше актуализиран, защото последната му версия няма пачове, които Morphe да може да зареди</string>
     <string name="sources_release_incomplete_local">Файлът няма пачове, които Morphe да може да зареди. Вероятно е създаден без поддръжка за Android</string>
-    <string name="sources_signing_key_trust_title">Да се доверите ли на новия ключ?</string>
+    <string name="sources_signing_key_changed">Ключът за подписване е променен</string>
+    <string name="sources_signing_key_missing">Версията не е подписана</string>
     <string name="sources_signing_key_trust_message">Последната версия е подписана с различен ключ. Или разработчикът е заменил ключа си, или някой друг е публикувал тази версия. Доверете се на нея само ако разработчикът е обявил нов ключ</string>
     <string name="sources_signing_key_trust_message_unsigned">Последната версия не е подписана. Или разработчикът е спрял да подписва версиите, или някой друг е публикувал тази версия. Доверете се на нея само ако разработчикът е обявил това</string>
     <string name="sources_signing_key_trusted">Доверен ключ</string>
@@ -392,10 +397,13 @@
     <string name="expert_mode_universal_patches">Универсални кръпки</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Съвместими версии</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Отмени избора им</string>
     <string name="expert_mode_new_patches">Нов</string>
     <string name="expert_mode_options_customized">Персонализиран</string>
     <string name="expert_mode_patch_required_by_installer">Изисква се за избраната инсталационна цел</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Приложено въпреки това, изисква се от %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Не е налично за избраната инсталационна цел</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Изисква APK, създаден за %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Избрани са пачове от различни източници</string>
@@ -415,13 +423,14 @@
 
 За най-добри резултати, това приложение препоръчва да се приложи &lt;b&gt;пълен APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Изберете друг APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Изтеглете друг APK</string>
     <string name="home_foreign_abi_warning_title">APK за друго устройство</string>
     <string name="home_foreign_abi_warning_message">"Този APK съдържа само нативен код за &lt;b&gt;%1$s&lt;/b&gt;, който това устройство (&lt;b&gt;%2$s&lt;/b&gt;) не може да изпълни.
 
 Патчното приложение няма да бъде инсталирано тук. Вместо това изберете APK, създаден за това устройство"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Експериментално</string>
     <string name="home_dialog_unsupported_version_experimental_description">Тази версия има експериментална поддръжка и може да е нестабилна или непълна</string>
-    <string name="morphe_experimental_app_version_dialog_title">Искате ли да експериментирате? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Тази версия на &lt;b&gt;%s&lt;/b&gt; има ранна експериментална поддръжка.
 
 🔧 Очаквайте странно поведение на приложението или неидентифицирани бъгове, докато пачовете се оптимизират за тази версия на приложението"</string>
@@ -429,7 +438,6 @@
     <string name="home_dialog_unsupported_version_dialog_description">Този APK не е препоръчана версия на приложението. Продължаването може да доведе до неработещо приложение</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Продължаване въпреки това</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Съвместими версии:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Неподдържан</string>
     <string name="home_version_copy">Копиране на версията</string>
     <string name="home_version_copied">Версията е копирана</string>
@@ -438,8 +446,8 @@
     <string name="home_dialog_unsupported_version_build_mismatch_description">Това е различен build на същата версия. Пачовете изискват определен build</string>
     <string name="home_dialog_wrong_package_title">Избран е грешен пакет</string>
     <string name="home_dialog_wrong_package_description">Избраното APK не е за приложението, което искате да пачнете</string>
-    <string name="home_dialog_expected_package">Очакван пакет:</string>
-    <string name="home_dialog_selected_package">Избран пакет:</string>
+    <string name="home_dialog_expected_package">Очакван пакет</string>
+    <string name="home_dialog_selected_package">Избран пакет</string>
     <string name="home_outdated_patches_dialog_title">Кръпките може да са остарели</string>
     <string name="home_outdated_patches_dialog_message">Налични са по-нови пачове, но те все още не са изтеглени</string>
     <string name="home_outdated_patches_dialog_warning">Пачването с остарели кръпки може да доведе до неработещо приложение</string>
@@ -703,10 +711,11 @@
     <string name="patcher_split_step_writing">Запис на обединен APK</string>
     <string name="patcher_split_step_finalizing">Завършване на обединен APK</string>
     <string name="patcher_conflict_title">Конфликт на пакети</string>
-    <string name="patcher_conflict_subtitle">Трябва да деинсталирате текущата версия</string>
-    <string name="patcher_conflict_unremovable_subtitle">Съществуващата версия не може да бъде деинсталирана оттук</string>
-    <string name="patcher_conflict_permissions_subtitle">Други приложения притежават разрешенията, които то декларира</string>
-    <string name="patcher_conflict_hint">Пачнатото приложение използва различен сертификат от инсталираната версия. Деинсталирането ще изтрие всички данни на приложението.</string>
+    <string name="patcher_conflict_hint">Инсталираното приложение е подписано с различен ключ, така че Android не може да го актуализира. Първо го деинсталирайте. Това ще изтрие данните му</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Инсталираното приложение изглежда вече е пачнато, но с различен ключ за подписване. За да запазите данните му, импортирайте този ключ в %1$s и пачнете отново. Без ключа, първо деинсталирайте приложението. Това ще изтрие данните му</string>
+    <string name="patcher_conflict_newer_hint">Android не може да замени инсталираното приложение с по-стара версия. Пачнете същата или по-нова версия, за да запазите данните му, или първо го деинсталирайте</string>
+    <string name="patcher_conflict_key_installed">Инсталиран ключ</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Създадено за %s, така че може да не стартира тук. Запазете го, за да го инсталирате на това устройство</string>
     <string name="patcher_installed_conflict_title">Необходимо деинсталиране</string>
@@ -810,6 +819,7 @@
     <string name="patcher_out_of_memory_message">Патчерът остана без памет при heap от %1$s МБ. Това приложение е твърде голямо за избраните пачове. Опитайте да пачнете с по-малко източници на пачове или изберете по-малко пачове</string>
     <string name="install_app_success">Инсталирано успешно</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Приложението е инсталирано, но Morphe не можа да го добави към вашите пачнати приложения</string>
     <string name="install_app_fail">Неуспешно инсталиране на приложението: %s</string>
     <string name="install_ignore_signature">Инсталирай все пак</string>
     <string name="install_ignore_signature_description">Запазва данните на приложението, но работи само ако root модул деактивира проверката на подпис в Android</string>
@@ -905,7 +915,15 @@
     <string name="settings_appearance_color_accents_description">Използва цветовете на всяко приложение и източник вместо акцентния</string>
     <string name="settings_appearance_outlines">Контури</string>
     <string name="settings_appearance_outlines_description">Изчертава тънък контур около карти, панели и бутони.</string>
+    <string name="settings_appearance_glass">Стъклен стил</string>
     <string name="settings_appearance_blur">Размазване</string>
+    <string name="settings_appearance_glass_solid">Непрозрачно</string>
+    <string name="settings_appearance_glass_solid_description">Скрива елементите, които се превъртат под заглавките, лентите и панелите</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Мътно</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Течно</string>
+    <string name="settings_appearance_glass_liquid_description">Изкривява елементите, които се превъртат под заглавките, лентите и панелите, подобно на леща</string>
     <string name="settings_appearance_blur_description">Размива елементите, които се превъртат под заглавките, лентите и панелите</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Език на приложението</string>
@@ -1158,9 +1176,8 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">Версията на инсталирания Shizuku не е поддържана.</string>
     <string name="installer_action_open_shizuku">Отваряне на Shizuku</string>
     <string name="installer_hint_generic">Инсталирането се провали. Опитайте отново или превключете на различен инсталатор.</string>
-    <string name="installer_hint_conflict">Друго приложение с това име вече е инсталирано. Деинсталирайте го преди да продължите.</string>
     <string name="installer_hint_conflict_system">Инсталирано е системно приложение с това име на пакет, а системните приложения не могат да бъдат деинсталирани. Пачвайте го под собствено име на пакет или го монтирайте с root</string>
-    <string name="installer_hint_conflict_elsewhere">В друг профил, като например работен профил или лично пространство, е инсталирано копие на това приложение с различен подпис. Може също да бъде деинсталирано приложение, чиито данни са запазени. Премахнете това копие, за да продължите</string>
+    <string name="installer_hint_conflict_elsewhere">Копие от това приложение с различен подпис е инсталирано за друг потребител на това устройство или в друг профил, например работен профил или лично пространство. Може също да бъде деинсталирано приложение, чиито данни са запазени. Премахнете това копие, за да продължите</string>
     <string name="installer_hint_conflict_permissions">Тези приложения споделят разрешения с това приложение и са подписани различно: %s. Деинсталирайте ги или пачвайте това приложение под собствено име на пакет</string>
     <string name="installer_hint_conflict_permissions_unremovable">Тези приложения споделят разрешения с това приложение и са подписани по различен начин: %s. Някои не могат да бъдат деинсталирани оттук, така че пачвайте това приложение под собствено име на пакет</string>
     <string name="installer_confirm_notification_title">Потвърдете инсталацията</string>
@@ -1169,9 +1186,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">Отваряне на %s…</string>
     <string name="installer_external_timeout">%s не потвърди инсталацията. Проверете другото приложение и опитайте отново</string>
     <string name="installer_external_success">%s докладва за успешно инсталиране</string>
-    <string name="installer_unavailable_title">%s (недостъпен)</string>
+    <string name="installer_unavailable_badge">Инсталаторът е недостъпен</string>
     <string name="installer_unavailable_message">Предпочитаният от вас инсталатор (%s) е временно недостъпен. Можете да отстраните проблема и да опитате отново, или да използвате стандартния инсталатор вместо него.</string>
-    <string name="installer_unavailable_shizuku_hint">Уверете се, че Shizuku е стартиран и разрешението е предоставено на това приложение.</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Можете да опитате инсталацията отново</string>
     <string name="installer_choose_another">Избор на друг инсталатор</string>
     <string name="installer_play_store_warning_title">Инсталиране като Play Store?</string>
     <string name="installer_play_store_warning_message">Пачнатото приложение ще бъде регистрирано като инсталирано от Google Play Store. Това може да помогне на услуги като Android Auto да го разпознае като приложение от Play Store, но това не е гарантирано за всяко приложение или устройство. Поведението може да варира в зависимост от версията на Android, ROM, марката на устройството и специфичните проверки на приложението.</string>
@@ -1505,7 +1523,6 @@ morphe_header_custom_dark.png
     <string name="apply">Приложи</string>
     <string name="confirm">Потвърдете</string>
     <string name="warning">Предупреждение</string>
-    <string name="error_">Грешка</string>
     <string name="failed">Неуспешно</string>
     <string name="canceled">Отменено</string>
     <string name="ready">Готово</string>
@@ -1653,6 +1670,8 @@ morphe_header_custom_dark.png
     <string name="ready_to_install_update">Готово за инсталиране на актуализацията</string>
     <string name="update_completed">Актуализацията е инсталирана</string>
     <string name="install_update_manager_failed">Неуспешно инсталиране на актуализацията</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Инсталираният Morphe е подписан с различен ключ, така че Android не може да го актуализира. Направете архив в %1$s, деинсталирайте го, след което инсталирайте новата версия от %2$s</string>
     <string name="installing_manager_update">Инсталиране на актуализацията…</string>
     <string name="installing_manager_update_hint">Morphe ще се затвори, за да завърши актуализацията</string>
     <string name="downloading_manager_update">Изтегляне на актуализацията…</string>

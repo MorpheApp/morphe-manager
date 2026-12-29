@@ -42,6 +42,7 @@
         <item quantity="one">%s ምንጭ አክል</item>
         <item quantity="other">%s ምንጮችን አክል</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">ለ%s መተግበሪያ የፓች ምንጮች</item>
         <item quantity="other">ለ%s መተግበሪያዎች የፓች ምንጮች</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">ለዚህ መተግበሪያ %s ምንጭ ተደብቋል። ለመመለስ በመተግበሪያዎች ታብ ላይ መተግበሪያውን ይምረጡ እና የፓች ምንጮችን ይክፈቱ</item>
         <item quantity="other">ለዚህ መተግበሪያ %s ምንጮች ተደብቀዋል። ለመመለስ በመተግበሪያዎች ታብ ላይ መተግበሪያውን ይምረጡ እና የፓች ምንጮችን ይክፈቱ</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s የተመረጠው ፓች ለሌሎች የአፕሊኬሽን ስሪቶች የተሰራ ነው እና ላይሰራ ይችላል</item>
+        <item quantity="other">%s የተመረጡት ፓቾች ለሌሎች የአፕሊኬሽን ስሪቶች የተሰሩ ናቸው እና ላይሰሩ ይችላሉ</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s ምንጭ ተደብቋል። ለማሳየት ይጫኑ</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d አዲስ</item>
         <item quantity="other">%1$s · %2$d አዲስ</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s አዲስ ስሪት</item>
-        <item quantity="other">%s አዳዲስ ስሪቶች</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d ሊንክ ተفعيل ሆኗል</item>
         <item quantity="other">%d ሊንኮች ተفعيل ሆነዋል</item>

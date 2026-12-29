@@ -51,6 +51,7 @@
         <item quantity="two">הוסף %s מקורות</item>
         <item quantity="other">הוסף %s מקורות</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">מקורות תיקון עבור %s אפליקציה</item>
         <item quantity="two">מקורות תיקון עבור %s אפליקציות</item>
@@ -60,6 +61,11 @@
         <item quantity="one">%s המקור מוסתר עבור יישום זה. בחר את היישום בכרטיסייה \'יישומונים\' ופתח \'תיקון מקורות\' כדי להחזיר אותו</item>
         <item quantity="two">%s מקורות מוסתרים עבור יישום זה. בחר את היישום בכרטיסייה \'יישומונים\' ופתח \'תיקון מקורות\' כדי להחזיר אותם</item>
         <item quantity="other">%s מקורות מוסתרים עבור יישום זה. בחר את היישום בכרטיסייה \'יישומונים\' ופתח \'תיקון מקורות\' כדי להחזיר אותם</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s תיקון שנבחר נועד לגרסאות אפליקציה אחרות ועלול להיכשל</item>
+        <item quantity="two">%s תיקונים שנבחרו נועדו לגרסאות אפליקציה אחרות ועלולים להיכשל</item>
+        <item quantity="other">%s תיקונים שנבחרו נועדו לגרסאות אפליקציה אחרות ועלולים להיכשל</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s מקור מוסתר. הקש כדי להציג</item>
@@ -250,11 +256,7 @@
         <item quantity="two">%1$s · %2$d שתיים חדשות</item>
         <item quantity="other">%1$s · %2$d חדשים</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s גרסה חדשה</item>
-        <item quantity="two">%s גרסאות חדשות</item>
-        <item quantity="other">%s גרסאות חדשות</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d קישור מופעל</item>
         <item quantity="two">%d קישורים מופעלים</item>

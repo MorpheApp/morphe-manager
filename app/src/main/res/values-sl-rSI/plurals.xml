@@ -60,6 +60,7 @@
         <item quantity="few">Dodaj %s vire</item>
         <item quantity="other">Dodaj %s virov</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Viri popravkov za %s aplikacijo</item>
         <item quantity="two">Viri popravkov za %s aplikaciji</item>
@@ -71,6 +72,12 @@
         <item quantity="two">%s vira sta skrita za to aplikacijo. Izberite aplikacijo na zavihku Aplikacije in odprite Viri popravkov, da ju ponovno prikažete</item>
         <item quantity="few">%s viri so skriti za to aplikacijo. Izberite aplikacijo na zavihku Aplikacije in odprite Viri popravkov, da jih ponovno prikažete</item>
         <item quantity="other">%s virov je skritih za to aplikacijo. Izberite aplikacijo na zavihku Aplikacije in odprite Viri popravkov, da jih ponovno prikažete</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s izbrani popravek je namenjen drugim različicam aplikacije in morda ne bo deloval</item>
+        <item quantity="two">%s izbrana popravka sta namenjena drugim različicam aplikacije in morda ne bosta delovala</item>
+        <item quantity="few">%s izbranih popravkov je namenjenih drugim različicam aplikacije in morda ne bodo delovali</item>
+        <item quantity="other">%s izbranih popravkov je namenjenih drugim različicam aplikacije in morda ne bodo delovali</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s vir je skrit. Tapnite za prikaz</item>
@@ -298,12 +305,7 @@
         <item quantity="few">%1$s · %2$d novi</item>
         <item quantity="other">%1$s · %2$d novih</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s nova izdaja</item>
-        <item quantity="two">%s novi izdaji</item>
-        <item quantity="few">%s nove izdaje</item>
-        <item quantity="other">%s novih izdaj</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d omogočena povezava</item>
         <item quantity="two">%d omogočeni povezavi</item>

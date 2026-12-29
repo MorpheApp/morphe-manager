@@ -220,6 +220,7 @@
     <string name="sources_management_metadata_unavailable_hint">Nije bilo mogoče preveriti najnovejše izdaje. Popravljanje z nameščenim paketom še vedno deluje, naslednje preverjanje posodobitve pa bo poskusilo znova</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Paketa s popravki ni bilo mogoče prenesti. Izvorni URL naslov je lahko napačen ali pa datoteka ne obstaja.</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Paketa s popravki ni bilo mogoče prenesti. Izvorni URL naslov je lahko napačen ali pa datoteka ne obstaja. Dotaknite se za spremembo</string>
+    <string name="sources_management_awaits_download_hint">Paket virov še ni bil prenesen. Tapnite za prenos</string>
     <string name="sources_management_outdated_manager_badge">Posodobite Morphe</string>
     <string name="sources_management_outdated_manager_hint">Ta vir je izdelan za popravek %1$s, vendar Morphe %2$s vključuje popravek %3$s. Posodobite Morphe za uporabo</string>
     <string name="sources_management_held_back_badge">Zrušen</string>
@@ -270,7 +271,6 @@
     <string name="sources_signing_key_changed_local">Datoteka ni podpisana s ključem, ki ga je ta vir uporabljal prej. Če ji želite zaupati, izbrišite vir in datoteko dodajte ponovno</string>
     <string name="sources_release_incomplete_named">\'%s\' ni bilo posodobljeno, saj najnovejša izdaja nima popravkov, ki jih lahko Morphe naloži</string>
     <string name="sources_release_incomplete_local">Datoteka nima popravkov, ki jih lahko Morphe naloži. Verjetno je bila ustvarjena brez podpore za Android</string>
-    <string name="sources_signing_key_trust_title">Zaupate novemu ključu?</string>
     <string name="sources_signing_key_trust_message">Najnovejša različica je podpisana z drugim ključem. Razvijalec je zamenjal svoj ključ ali pa je to različico objavil nekdo drug. Zaupajte ji le, če je razvijalec napovedal nov ključ</string>
     <string name="sources_signing_key_trust_message_unsigned">Najnovejša različica ni podpisana. Razvijalec je prenehal podpisovati različice ali pa je to različico objavil nekdo drug. Zaupajte ji le, če je to razvijalec napovedal</string>
     <string name="sources_signing_key_trusted">Zaupan ključ</string>
@@ -389,10 +389,13 @@ Izberite,  iz kje izbrati APK"</string>
     <string name="expert_mode_universal_patches">Univerzalni popravki</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Združljive različice</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Odizberi jih</string>
     <string name="expert_mode_new_patches">Novo</string>
     <string name="expert_mode_options_customized">Prilagojeno</string>
     <string name="expert_mode_patch_required_by_installer">Obvezno za izbrano ciljno namestitev</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Kljub temu uporabljeno, zahtevano s strani %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Ni na voljo za izbrano ciljno namestitev</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Za %s je potreben zgrajen APK</string>
     <string name="expert_mode_multiple_sources_warning_title">Izbranih je več virov popravkov</string>
@@ -412,21 +415,19 @@ Izberite,  iz kje izbrati APK"</string>
 
 Za najboljše rezultate ta aplikacija priporoča popravljanje &lt;b&gt;polnega APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Izberite drug APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
     <string name="home_foreign_abi_warning_title">APK za drugo napravo</string>
     <string name="home_foreign_abi_warning_message">"Ta APK vsebuje native kodo samo za &lt;b&gt;%1$s&lt;/b&gt;, ki je ta naprava (&lt;b&gt;%2$s&lt;/b&gt;) ne more pogoniti.
 
 Popravljena aplikacija se tukaj ne bo namestila. Namesto tega izberite APK, zgrajen za to napravo"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperimentalna</string>
     <string name="home_dialog_unsupported_version_experimental_description">Ta različica ima eksperimentalno podporo in je morda nestabilna ali nepopolna</string>
-    <string name="morphe_experimental_app_version_dialog_title">Želite eksperimentirati? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Ta različica &lt;b&gt;%s&lt;/b&gt; ima zgodnjo eksperimentalno podporo.
 
 🔧 Pričakujte nenavadno obnašanje aplikacije ali nepoznane napake, saj se popravki prilagajajo za to različico aplikacije"</string>
-    <string name="home_dialog_unsupported_version_dialog_title">Nepodprta različica</string>
     <string name="home_dialog_unsupported_version_dialog_description">Ta APK ne vsebuje priporočene različice aplikacije. Nadaljevanje lahko povzroči, da aplikacija ne bo delovala.</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Vseeno nadaljuj</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Združljive različice:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Nepodprto</string>
     <string name="home_version_copy">Kopiraj različico</string>
     <string name="home_version_copied">Različica kopirana</string>
@@ -435,8 +436,6 @@ Popravljena aplikacija se tukaj ne bo namestila. Namesto tega izberite APK, zgra
     <string name="home_dialog_unsupported_version_build_mismatch_description">To je druga različica iste različice. Popravki zahtevajo določeno različico</string>
     <string name="home_dialog_wrong_package_title">Izbrana napačna datoteka</string>
     <string name="home_dialog_wrong_package_description">Izbrana datoteka APK ni za aplikacijo, ki jo želite popraviti.</string>
-    <string name="home_dialog_expected_package">Pričakovan paket:</string>
-    <string name="home_dialog_selected_package">Izbrani paket:</string>
     <string name="home_outdated_patches_dialog_title">Popravki so lahko zastareli</string>
     <string name="home_outdated_patches_dialog_message">Na voljo so novejši popravki, vendar še niso preneseni</string>
     <string name="home_outdated_patches_dialog_warning">Popravljanje z zastarelimi popravki lahko povzroči okvarjeno aplikacijo</string>
@@ -700,10 +699,7 @@ Popravljena aplikacija se tukaj ne bo namestila. Namesto tega izberite APK, zgra
     <string name="patcher_split_step_writing">Zapisovanje združene datoteke APK</string>
     <string name="patcher_split_step_finalizing">Zaključevanje združene datoteke APK</string>
     <string name="patcher_conflict_title">Konflikt paketov</string>
-    <string name="patcher_conflict_subtitle">Obstoječo različico morate odstraniti</string>
-    <string name="patcher_conflict_unremovable_subtitle">Obstoječe različice ni mogoče odstraniti od Tukaj</string>
-    <string name="patcher_conflict_permissions_subtitle">Druge aplikacije imajo dovoljenja, ki jih ta aplikacija deklarira</string>
-    <string name="patcher_conflict_hint">Popravljena aplikacija uporablja drug certifikat kot nameščena različica. Odstranitev bo izbrisala vse podatke aplikacije.</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Zgrajeno za %s, zato morda ne bo delovalo tukaj. Shranite datoteko, da jo namestite na tisto napravo</string>
     <string name="patcher_installed_conflict_title">Zahtevana je odstranitev</string>
@@ -807,6 +803,7 @@ Odstranitev bo trajno izbrisala vse podatke aplikacije."</string>
     <string name="patcher_out_of_memory_message">Popravljalnik je porabil ves razpoložljiv pomnilnik z <b>%1$s</b> MB delovnim pomnilnikom. Ta aplikacija je prevelika za izbrane popravke. Poskusite popravljati z manj viri popravkov ali izberite manj popravkov</string>
     <string name="install_app_success">Namestitev je uspela</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Aplikacija je nameščena, vendar je Morphe ni mogel dodati med vaše popravljene aplikacije</string>
     <string name="install_app_fail">Ni uspelo namestiti aplikacije: %s</string>
     <string name="install_ignore_signature">Vseeno namesti</string>
     <string name="install_ignore_signature_description">Ohrani podatke aplikacije, vendar deluje samo, če modul root onemogoči preverjanje podpisa Androida</string>
@@ -902,7 +899,15 @@ Odstranitev bo trajno izbrisala vse podatke aplikacije."</string>
     <string name="settings_appearance_color_accents_description">Namesto barve poudarka uporabi barvo vsake aplikacije in vira</string>
     <string name="settings_appearance_outlines">Obrobe</string>
     <string name="settings_appearance_outlines_description">Okoli kartic, plošč in gumbov nariše tanek rob</string>
+    <string name="settings_appearance_glass">Stekleni slog</string>
     <string name="settings_appearance_blur">Zameglitev</string>
+    <string name="settings_appearance_glass_solid">Trdno</string>
+    <string name="settings_appearance_glass_solid_description">Skrije vsebino, ki se pomika pod zaglavje, vrstice in plošče</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Matirano</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Tekoč</string>
+    <string name="settings_appearance_glass_liquid_description">Upogne vsebino, ki se pomika pod zaglavje, vrstice in plošče, kot leča</string>
     <string name="settings_appearance_blur_description">Zamegli vsebino pod glavnimi vrsticami, traki in ploščami</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Jezik aplikacije</string>
@@ -1155,9 +1160,7 @@ Dimenzije slik morajo biti naslednje:
     <string name="installer_status_shizuku_unsupported">Nameščena različica Shizuku ni podprta.</string>
     <string name="installer_action_open_shizuku">Odprite Shizuku</string>
     <string name="installer_hint_generic">Namestitev je zatajila. Poskusite znova ali preklopite na drug namestitveni program.</string>
-    <string name="installer_hint_conflict">Aplikacija z istim imenom paketa je že nameščena. Preden nadaljujete, jo odstranite.</string>
     <string name="installer_hint_conflict_system">Kopija sistemske aplikacije s tem imenom paketa je nameščena, sistemskih aplikacij pa ni mogoče odstraniti. Popravite jo pod lastnim imenom paketa ali jo namestite s pravicami root</string>
-    <string name="installer_hint_conflict_elsewhere">V drugem profilu, npr. delovnem profilu ali zasebnem prostoru, je nameščena druga različica te aplikacije z drugim digitalnim podpisom. Lahko gre tudi za aplikacijo, ki je bila odstranjena, vendar so bili njeni podatki shranjeni. Za nadaljevanje odstranite to kopijo</string>
     <string name="installer_hint_conflict_permissions">Te aplikacije si z to aplikacijo delijo dovoljenja in imajo drugačen podpis: %s. Odstranite jih ali popravite to aplikacijo pod lastnim imenom paketa</string>
     <string name="installer_hint_conflict_permissions_unremovable">Te aplikacije si delijo dovoljenja s to aplikacijo in so podpisane drugače: %s. Nekaterihtih ni mogoče odstraniti od Tukaj, zato to aplikacijo zakrpajte pod lastnim imenom paketa</string>
     <string name="installer_confirm_notification_title">Potrdi namestitev</string>
@@ -1166,9 +1169,8 @@ Dimenzije slik morajo biti naslednje:
     <string name="installer_external_launched">Odpiranje %s…</string>
     <string name="installer_external_timeout">%s ni potrdil namestitve. Preverite drugo aplikacijo in poskusite znova</string>
     <string name="installer_external_success">%s je sporočil o uspešni namestitvi</string>
-    <string name="installer_unavailable_title">%s nedostopna</string>
     <string name="installer_unavailable_message">Vaš preferirani namestitveni program (%s) je trenutno nedostopen. Popravite težavo in poskusite znova ali uporabite standardni namestitveni program.</string>
-    <string name="installer_unavailable_shizuku_hint">Prepričajte se, da Shizuku deluje in da je tej aplikaciji dodeljeno dovoljenje.</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
     <string name="installer_choose_another">Izberite drug namestitveni program</string>
     <string name="installer_play_store_warning_title">Namestitev kot Play Store?</string>
     <string name="installer_play_store_warning_message">Popravljena aplikacija bo zabeležena kot nameščena iz trgovine Google Play. To lahko pomaga storitvam, kot je Android Auto, da jo prepoznajo kot aplikacijo iz trgovine Play, vendar to ni zagotovljeno za vsako aplikacijo ali napravo. Obnašanje se lahko razlikuje glede na različico sistema Android, ROM, znamko naprave in preverjanja, specifična za aplikacijo.</string>
@@ -1498,11 +1500,9 @@ Podrobnosti: %2$s"</string>
     <string name="filter">Filtriraj</string>
     <string name="group">Skupina</string>
     <string name="reset">Ponastavi</string>
-    <string name="reset_all">Ponastavi vse</string>
     <string name="apply">Uporabi</string>
     <string name="confirm">Potrdi</string>
     <string name="warning">Opozorilo</string>
-    <string name="error_">Napaka</string>
     <string name="failed">Neuspelo</string>
     <string name="canceled">Preklicano</string>
     <string name="ready">Pripravljeno</string>
@@ -1650,6 +1650,7 @@ Podrobnosti: %2$s"</string>
     <string name="ready_to_install_update">Pripravljen na namestitev posodobitve</string>
     <string name="update_completed">Posodobitev je bila uspešno nameščena</string>
     <string name="install_update_manager_failed">Posodobitev ni uspela</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
     <string name="installing_manager_update">Nameščanje posodobitve…</string>
     <string name="installing_manager_update_hint">Morphe se bo zaprl, da dokonča posodobitev</string>
     <string name="downloading_manager_update">Prenašanje posodobitve…</string>

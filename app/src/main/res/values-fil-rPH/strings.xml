@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">May available na update para sa Morphe</string>
     <string name="home_update_available_subtitle">Handa na mag-install ang bagong bersyon</string>
+    <string name="home_whats_new_subtitle">I-tap para makita ang mga bago</string>
+    <string name="home_manager_update_failed_subtitle">I-tap para makita kung ano ang naging problema</string>
     <string name="home_blocked_source_title">Natukoy ang naharang na pinagmulan ng patch</string>
     <string name="home_blocked_source_subtitle">Pindutin ang button upang suriin at alisin</string>
     <string name="home_metadata_errors_title">Mayroong ilang mga pinagmumulan ng patch na hindi magagamit</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">I-tap upang i-download ang mga ito</string>
     <string name="home_repatch_available_subtitle">Mga bagong patch o bersyon ng app</string>
     <string name="home_repatch_available_add_subtitle">I-tap para idagdag sa queue</string>
+    <string name="home_update_incomplete">Hindi kumpleto ang update</string>
     <string name="home_update_error">Nabigo ang pag-update</string>
     <string name="home_update_error_subtitle">Mayroong kamalian habang ina-update ang mga source</string>
     <string name="home_updating_sources">Ina-update ang mga mapagkukunan…</string>
@@ -220,6 +223,7 @@
     <string name="sources_management_metadata_unavailable_hint">Hindi masuri ang pinakabagong release. Gumagana pa rin ang pag-patch gamit ang nakainstall na bundle, at susubukan muli ang susunod na update check</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Hindi ma-download ang patch bundle. Maaaring mali ang source URL o hindi umiiral ang file.</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Hindi ma-download ang patch bundle. Maaaring mali ang source URL o hindi umiiral ang file. I-tap para baguhin ito</string>
+    <string name="sources_management_awaits_download_hint">Hindi pa na-download ang patch bundle. I-tap upang i-download ito</string>
     <string name="sources_management_outdated_manager_badge">I-update ang Morphe</string>
     <string name="sources_management_outdated_manager_hint">Ang mapagkukunang ito ay binuo para sa patcher %1$s, ngunit ang Morphe %2$s ay may kasamang patcher %3$s. I-update ang Morphe para gamitin ito</string>
     <string name="sources_management_held_back_badge">Nag-crash</string>
@@ -270,7 +274,8 @@
     <string name="sources_signing_key_changed_local">Ang file ay hindi nilagdaan ng key na ginamit ng source na ito noon. Para pagkatiwalaan ito, burahin ang source at idagdag muli ang file</string>
     <string name="sources_release_incomplete_named">Hindi na-update ang \'%s\' dahil ang pinakabagong release nito ay walang mga patch na maaaring i-load ang Morphe</string>
     <string name="sources_release_incomplete_local">Ang file ay walang mga patch na maaaring i-load ang Morphe. Malamang na binuo ito nang walang suporta para sa Android</string>
-    <string name="sources_signing_key_trust_title">Pagkakatiwalaan ang bagong key?</string>
+    <string name="sources_signing_key_changed">Nagbago ang signing key</string>
+    <string name="sources_signing_key_missing">Hindi pirmado ang release</string>
     <string name="sources_signing_key_trust_message">Ang pinakabagong release ay nilagdaan ng ibang key. Maaaring pinalitan ng developer ang kanilang key, o may ibang nag-publish ng release na ito. Pagkatiwalaan lamang ito kung nag-anunsyo ang developer ng bagong key</string>
     <string name="sources_signing_key_trust_message_unsigned">Ang pinakabagong release ay hindi nilagdaan. Maaaring itinigil ng developer ang paglagda sa mga release, o may ibang nag-publish ng release na ito. Pagkatiwalaan lamang ito kung inanunsyo ito ng developer</string>
     <string name="sources_signing_key_trusted">Pinagkatiwalaang key</string>
@@ -389,10 +394,13 @@ Pumili kung saan kukunin ang APK nito"</string>
     <string name="expert_mode_universal_patches">Mga unibersal na patch</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Mga bersyong tutugma</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">I-deselect sila</string>
     <string name="expert_mode_new_patches">Bago</string>
     <string name="expert_mode_options_customized">Naka-customize</string>
     <string name="expert_mode_patch_required_by_installer">Kinakailangan para sa napiling target ng pag-install</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Inilapat pa rin, kailangan ng %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Hindi magagamit para sa napiling target ng pag-install</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Kailangan ng APK na ginawa para sa %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Maramihang mga mapagkukunang patch ang napili</string>
@@ -412,13 +420,14 @@ Pumili kung saan kukunin ang APK nito"</string>
 
 Para sa pinakamahusay na resulta, nirerekomenda ng app na ito na i-patch ang isang &lt;b&gt;buong APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Pumili ng ibang APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Mag-download ng ibang APK</string>
     <string name="home_foreign_abi_warning_title">APK para sa ibang device</string>
     <string name="home_foreign_abi_warning_message">"Ang APK na ito ay may native code lamang para sa &lt;b&gt;%1$s&lt;/b&gt;, na hindi kayang patakbuhin ng device na ito (&lt;b&gt;%2$s&lt;/b&gt;).
 
 Hindi mai-i-install dito ang patched app. Pumili na lang ng APK na ginawa para sa device na ito"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Pang-eksperimentong</string>
     <string name="home_dialog_unsupported_version_experimental_description">Ang bersyong ito ay may pang-eksperimentong suporta at maaaring hindi matatag o hindi kumpleto</string>
-    <string name="morphe_experimental_app_version_dialog_title">Gusto mo bang mag-eksperimento? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Ang bersyong ito ng &lt;b&gt;%s&lt;/b&gt; ay may maagang experimental support.
 
 🔧 Asahan ang kakaibang behavior ng app o mga hindi natukoy na bug habang pinapahusay ang mga patch para sa bersyong ito ng app"</string>
@@ -426,7 +435,6 @@ Hindi mai-i-install dito ang patched app. Pumili na lang ng APK na ginawa para s
     <string name="home_dialog_unsupported_version_dialog_description">Hindi inirerekomenda ang bersyon ng APK na ito. Maaaring maging resulta sa hindi gumaganang aplikasyon kung magpatuloy.</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Magpatuloy pa rin</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Mga bersyong tutugma:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Hindi suportado</string>
     <string name="home_version_copy">Kopyahin ang bersyon</string>
     <string name="home_version_copied">Nakopyahan na ang bersyon</string>
@@ -435,8 +443,8 @@ Hindi mai-i-install dito ang patched app. Pumili na lang ng APK na ginawa para s
     <string name="home_dialog_unsupported_version_build_mismatch_description">Ito ay ibang build ng parehong bersyon. Ang mga patch ay nangangailangan ng isang partikular na build</string>
     <string name="home_dialog_wrong_package_title">Maling pakete ang napili</string>
     <string name="home_dialog_wrong_package_description">Ang pinili mong APK ay hindi para sa aplikasyon na sinubukan mong i-patch</string>
-    <string name="home_dialog_expected_package">Inaasahang pakete:</string>
-    <string name="home_dialog_selected_package">Piniling pakete:</string>
+    <string name="home_dialog_expected_package">Inaasahang pakete</string>
+    <string name="home_dialog_selected_package">Piniling pakete</string>
     <string name="home_outdated_patches_dialog_title">Mga patch ay maaaring luma</string>
     <string name="home_outdated_patches_dialog_message">May mga mas bagong patch na magagamit ngunit hindi pa nai-download</string>
     <string name="home_outdated_patches_dialog_warning">Ang pag-patch gamit ang mga luma na patch ay maaaring magresulta sa isang nasirang app</string>
@@ -700,10 +708,11 @@ Hindi mai-i-install dito ang patched app. Pumili na lang ng APK na ginawa para s
     <string name="patcher_split_step_writing">Isinusulat ang pinagsamang APK</string>
     <string name="patcher_split_step_finalizing">Tinapos ang pinagsamang APK</string>
     <string name="patcher_conflict_title">Salungatan sa pakete</string>
-    <string name="patcher_conflict_subtitle">Kailangan mong burahin ang umiiral na bersyon</string>
-    <string name="patcher_conflict_unremovable_subtitle">Hindi ma-uninstall ang kasalukuyang bersyon mula rito</string>
-    <string name="patcher_conflict_permissions_subtitle">May ibang mga app na humahawak sa mga permission na dineklara nito</string>
-    <string name="patcher_conflict_hint">Gumagamit ang patched app ng ibang certificate kaysa sa naka-install na bersyon. Ang pag-uninstall ay magbubura ng lahat ng data ng app.</string>
+    <string name="patcher_conflict_hint">Ang nakainstall na app ay pirmado ng ibang key, kaya hindi ito ma-update ng Android. I-uninstall muna ito. Buburahin nito ang data nito</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Mukhang patched na ang nakainstall na app, ngunit gamit ang ibang signing key. Para mapanatili ang data nito, i-import ang key na iyon sa %1$s at i-patch muli. Kung wala ang key, i-uninstall muna ang app. Buburahin nito ang data nito</string>
+    <string name="patcher_conflict_newer_hint">Hindi mapapalitan ng Android ang na-install na app ng mas lumang bersyon. I-patch ang parehong bersyon o ang mas bago upang mapanatili ang data nito, o i-uninstall muna ito</string>
+    <string name="patcher_conflict_key_installed">Na-install na key</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Binuo para sa %s, kaya maaaring hindi ito mag-start dito. I-save ito para i-install sa device na iyon</string>
     <string name="patcher_installed_conflict_title">Kinakailangan ang pag-uninstall</string>
@@ -807,6 +816,7 @@ Ang pag-uninstall ay permanenteng bubura sa lahat ng data ng app."</string>
     <string name="patcher_out_of_memory_message">Ang patcher ay wala nang memorya sa %1$s MB heap. Ang app na ito ay masyadong malaki para sa mga piniling patches. Subukang mag-patch gamit ang mas kaunting patch sources, o piliin ang mas kaunting patches</string>
     <string name="install_app_success">Matagumpay na na-install</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Naka-install na ang app, ngunit hindi maidagdag ng Morphe ang app sa iyong mga na-patch na app</string>
     <string name="install_app_fail">Nabigong ma-install ang aplikasyon: %s</string>
     <string name="install_ignore_signature">I-install pa rin</string>
     <string name="install_ignore_signature_description">Pinapanatili ang data ng app, ngunit gagana lamang kung ang isang root module ay nag-disable sa pag-verify ng signature ng Android</string>
@@ -902,7 +912,15 @@ Ang pag-uninstall ay permanenteng bubura sa lahat ng data ng app."</string>
     <string name="settings_appearance_color_accents_description">Gumagamit ng kulay ng bawat app at pinagmulan sa halip na ang accent</string>
     <string name="settings_appearance_outlines">Mga balangkas</string>
     <string name="settings_appearance_outlines_description">Gumuguhit ito ng manipis na gilid sa paligid ng mga card, panel, at button.</string>
+    <string name="settings_appearance_glass">Estilong glass</string>
     <string name="settings_appearance_blur">Blur</string>
+    <string name="settings_appearance_glass_solid">Solid</string>
+    <string name="settings_appearance_glass_solid_description">Itinatago ang mga naka-scroll sa ilalim ng mga header, bar at panel</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Frosted</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Liquid</string>
+    <string name="settings_appearance_glass_liquid_description">Binabaluktot ang mga naka-scroll sa ilalim ng mga header, bar at panel na parang lens</string>
     <string name="settings_appearance_blur_description">Nalilipit ang nag-s-scroll sa ilalim ng mga header, bar at panel</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Wika ng aplikasyon</string>
@@ -1155,9 +1173,8 @@ Ang mga dimensyon ng imahe ay dapat na gaya ng mga sumusunod:
     <string name="installer_status_shizuku_unsupported">Hindi suportado ang naka-install na bersyon ng Shizuku</string>
     <string name="installer_action_open_shizuku">Buksan ang Shizuku</string>
     <string name="installer_hint_generic">Nabigo ang pag-install. Subukan muli o lumipat sa ibang installer</string>
-    <string name="installer_hint_conflict">Naka-install na ang isa pang aplikasyon na may ganitong pangalan ng pakete. Burahin muna bago magpatuloy</string>
     <string name="installer_hint_conflict_system">May nakainstall na system app na may ganitong package name, at ang mga system app ay hindi maaaring i-uninstall. I-patch ito sa ilalim ng sarili nitong package name, o i-mount ito gamit ang root</string>
-    <string name="installer_hint_conflict_elsewhere">May nakainstall na kopyang may ibang signature ng app na ito sa ibang profile, gaya ng work profile o private space. Maaari rin itong isang na-uninstall na app ngunit nanatili ang data nito. Alisin ang kopyang iyon upang magpatuloy</string>
+    <string name="installer_hint_conflict_elsewhere">May naka-install na kopya ng app na ito na may ibang lagda para sa ibang user ng device na ito o sa ibang profile, gaya ng work profile o private space. Maaari rin itong isang na-uninstall na app na pinanatili ang data. Alisin ang kopyang iyon upang magpatuloy</string>
     <string name="installer_hint_conflict_permissions">Ang mga app na ito ay may shared permissions sa app na ito at may ibang signature: %s. I-uninstall ang mga ito, o i-patch ang app na ito sa ilalim ng sarili nitong package name</string>
     <string name="installer_hint_conflict_permissions_unremovable">Ang mga app na ito ay may shared permissions sa app na ito at magkaiba ang signature: %s. Ang ilan ay hindi maaaring i-uninstall mula rito, kaya i-patch ang app na ito gamit ang sarili nitong package name</string>
     <string name="installer_confirm_notification_title">Kumpirmahin ang pag-install</string>
@@ -1166,9 +1183,10 @@ Ang mga dimensyon ng imahe ay dapat na gaya ng mga sumusunod:
     <string name="installer_external_launched">Binubuksan ang %s…</string>
     <string name="installer_external_timeout">Hindi nakumpirma ng %s ang pag-install. Tingnan ang ibang aplikasyon at subukan muli</string>
     <string name="installer_external_success">Iniulat ng %s ang matagumpay na pag-install</string>
-    <string name="installer_unavailable_title">Hindi magagamit ang %s </string>
+    <string name="installer_unavailable_badge">Hindi magagamit ang Installer</string>
     <string name="installer_unavailable_message">Kasalukuyang hindi magagamit ang iyong piniling installer (%s). Maaari mong ayusin ang isyu at subukan muli, o gamitin ang standard installer sa halip</string>
-    <string name="installer_unavailable_shizuku_hint">Tiyaking tumatakbo ang Shizuku at binibigyan ng pahintulot ang aplikasyong ito</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Maaari mong subukan muli ang installation</string>
     <string name="installer_choose_another">Pumili ng ibang installer</string>
     <string name="installer_play_store_warning_title">I-install bilang Play Store?</string>
     <string name="installer_play_store_warning_message">Ang na-patch na app ay itatala bilang naka-install mula sa Google Play Store. Makakatulong ito sa mga serbisyo tulad ng Android Auto na kilalanin ito bilang isang Play Store app, ngunit hindi ito garantisado para sa bawat app o device. Maaaring mag-iba ang pag-uugali depende sa bersyon ng Android, ROM, tatak ng device, at mga partikular na pagsusuri ng app</string>
@@ -1502,7 +1520,6 @@ Mga Detalye: %2$s"</string>
     <string name="apply">Ilapat</string>
     <string name="confirm">Kumpirmahin</string>
     <string name="warning">Babala</string>
-    <string name="error_">Pagkakamali</string>
     <string name="failed">Nabigo</string>
     <string name="canceled">Kinansela</string>
     <string name="ready">Handa</string>
@@ -1650,6 +1667,8 @@ Mga Detalye: %2$s"</string>
     <string name="ready_to_install_update">Handa nang mag-install ang update</string>
     <string name="update_completed">Na-install ang update</string>
     <string name="install_update_manager_failed">Nabigong ma-install ang update</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Ang nakainstall na Morphe ay nilagdaan gamit ang ibang key, kaya hindi ito ma-update ng Android. I-back up ito sa %1$s, i-uninstall ito, pagkatapos ay i-install ang bagong bersyon mula sa %2$s</string>
     <string name="installing_manager_update">Ini-install ang update…</string>
     <string name="installing_manager_update_hint">Magsasara ang Morphe upang matapos ang update</string>
     <string name="downloading_manager_update">Dina-download ang update…</string>

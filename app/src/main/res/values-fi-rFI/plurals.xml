@@ -42,6 +42,7 @@
         <item quantity="one">Lisää %s lähde</item>
         <item quantity="other">Lisää %s lähdettä</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Paikkauslähteet %s sovellukselle</item>
         <item quantity="other">Paikkauslähteet %s sovellukselle</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s-lähdekoodi on piilotettu tälle sovellukselle. Valitse sovellus Sovellukset-välilehdeltä ja avaa Korjaa lähteet palauttaaksesi sen</item>
         <item quantity="other">%s-lähteet on piilotettu tälle sovellukselle. Valitse sovellus Sovellukset-välilehdeltä ja avaa Korjaa lähteet palauttaaksesi ne</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s valittu paikkaus on tehty muille sovellusversioille ja saattaa epäonnistua</item>
+        <item quantity="other">%s valitut paikkaukset on tehty muille sovellusversioille ja saattavat epäonnistua</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s lähde piilotettu. Napauta näyttääksesi</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d uusi</item>
         <item quantity="other">%1$s · %2$d uutta</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s uusi julkaisu</item>
-        <item quantity="other">%s uutta julkaisua</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d linkki käytössä</item>
         <item quantity="other">%d linkkiä käytössä</item>

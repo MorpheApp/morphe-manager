@@ -60,6 +60,7 @@
         <item quantity="many">Přidat %s zdrojů</item>
         <item quantity="other">Přidat %s zdroje</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Zdroje záplat pro %s aplikaci</item>
         <item quantity="few">Zdroje záplat pro %s aplikace</item>
@@ -71,6 +72,12 @@
         <item quantity="few">Zdroje %s jsou pro tuto aplikaci skryté. Vyberte aplikaci na kartě Aplikace a otevřete Opravit zdroje, abyste je znovu viděli</item>
         <item quantity="many">Zdroje %s jsou pro tuto aplikaci skryté. Vyberte aplikaci na kartě Aplikace a otevřete Opravit zdroje, abyste je znovu viděli</item>
         <item quantity="other">Zdroje %s jsou pro tuto aplikaci skryté. Vyberte aplikaci na kartě Aplikace a otevřete Opravit zdroje, abyste je znovu viděli</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s vybraný patch je určen pro jiné verze aplikace a nemusí fungovat</item>
+        <item quantity="few">%s vybrané patche jsou určeny pro jiné verze aplikace a nemusí fungovat</item>
+        <item quantity="many">%s vybraných patchů jsou určeny pro jiné verze aplikace a nemusí fungovat</item>
+        <item quantity="other">%s vybraných patchů jsou určeny pro jiné verze aplikace a nemusí fungovat</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s skrytý zdroj. Klepnutím zobrazíte</item>
@@ -298,12 +305,7 @@
         <item quantity="many">%1$s · %2$d nových</item>
         <item quantity="other">%1$s · %2$d nových</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s nová verze</item>
-        <item quantity="few">%s nové verze</item>
-        <item quantity="many">%s nových verzí</item>
-        <item quantity="other">%s nových verzí</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d povolený odkaz</item>
         <item quantity="few">%d povolené odkazy</item>

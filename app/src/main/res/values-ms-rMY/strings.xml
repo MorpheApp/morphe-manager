@@ -220,6 +220,7 @@
     <string name="sources_management_metadata_unavailable_hint">Keluaran terbaru tidak dapat disemak. Menampal dengan bundle yang dipasang masih boleh berfungsi, dan semakan kemas kini seterusnya akan cuba lagi</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Berkas tampalan tidak dapat dimuat turun. URL sumber mungkin salah atau fail itu tidak ada</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Fail tampalan tidak dapat dimuat turun. URL sumber mungkin salah atau fail itu tidak wujud. Ketik untuk mengubahnya</string>
+    <string name="sources_management_awaits_download_hint">Pakej tampalan belum dimuat turun. Ketik untuk memuat turunnya</string>
     <string name="sources_management_outdated_manager_badge">Kemas kini Morphe</string>
     <string name="sources_management_outdated_manager_hint">Sumber ini dibina untuk patcher %1$s, tetapi Morphe %2$s termasuk patcher %3$s. Kemas kini Morphe untuk menggunakannya</string>
     <string name="sources_management_held_back_badge">Ranap</string>
@@ -270,7 +271,6 @@
     <string name="sources_signing_key_changed_local">Fail ini tidak ditandatangani oleh kunci yang digunakan oleh sumber ini sebelum ini. Untuk mempercayainya, padam sumber tersebut dan tambah fail itu sekali lagi</string>
     <string name="sources_release_incomplete_named">\'%s\' tidak dikemas kini kerana keluaran terbarunya tidak mempunyai tampalan yang boleh dimuatkan oleh Morphe</string>
     <string name="sources_release_incomplete_local">Fail ini tidak mempunyai tampalan yang boleh dimuatkan oleh Morphe. Ia berkemungkinan dibina tanpa sokongan Android</string>
-    <string name="sources_signing_key_trust_title">Percayai kunci baharu?</string>
     <string name="sources_signing_key_trust_message">Keluaran terbaru ditandatangani oleh kunci yang berbeza. Sama ada pembangun telah menggantikan kunci mereka, atau orang lain telah menerbitkan keluaran ini. Hanya percayainya jika pembangun telah mengumumkan kunci baharu</string>
     <string name="sources_signing_key_trust_message_unsigned">Keluaran terbaru tidak ditandatangani. Sama ada pembangun telah berhenti menandatangani keluaran, atau orang lain telah menerbitkan keluaran ini. Hanya percayainya jika pembangun telah mengumumkannya</string>
     <string name="sources_signing_key_trusted">Kunci dipercayai</string>
@@ -389,10 +389,13 @@ Pilih dari mana untuk mengambil APK tersebut"</string>
     <string name="expert_mode_universal_patches">Tampalan universal</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Versi-versi bersesuaian</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Nyahpilih semua</string>
     <string name="expert_mode_new_patches">Baharu</string>
     <string name="expert_mode_options_customized">Disesuaikan</string>
     <string name="expert_mode_patch_required_by_installer">Diperlukan untuk sasaran pemasangan yang dipilih</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Tetap digunakan, diperlukan oleh %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Tidak tersedia untuk sasaran pemasangan yang dipilih</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Memerlukan APK yang dibina untuk %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Pelbagai sumber tampalan dipilih</string>
@@ -412,22 +415,20 @@ Pilih dari mana untuk mengambil APK tersebut"</string>
 
 Untuk hasil yang terbaik, aplikasi ini merekomenkan tampalan &lt;b&gt; APK penuh &lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Pilih APK lain</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
     <string name="home_foreign_abi_warning_title">APK untuk peranti lain</string>
     <string name="home_foreign_abi_warning_message">"APK ini hanya mempunyai kod asli untuk &lt;b&gt;%1$s&lt;/b&gt;, yang tidak boleh dijalankan oleh peranti ini (&lt;b&gt;%2$s&lt;/b&gt;).
 
 Aplikasi yang telah ditampal tidak akan dipasang di sini. Pilih APK yang dibina untuk peranti ini sebagai ganti"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Uji kaji</string>
     <string name="home_dialog_unsupported_version_experimental_description">Versi ini ada sokongan uji kaji dan berkemungkinan tidak stabil atau selesai</string>
-    <string name="morphe_experimental_app_version_dialog_title">Anda mahu bereksperimen?  🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Versi &lt;b&gt;%s&lt;/b&gt; ini mempunyai sokongan eksperimen awal.
 
 🔧 Jangkakan tingkah laku aplikasi yang pelik atau pepijat yang tidak dikenal pasti sementara tampalan diperhalusi untuk versi aplikasi ini"</string>
-    <string name="home_dialog_unsupported_version_dialog_title">Versi tidak disokong</string>
     <string name="home_dialog_unsupported_version_dialog_description">APK ini bukan versi aplikasi yang disyorkan.
 Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Teruskan juga</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Versi-versi bersesuaian:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Tidak disokong</string>
     <string name="home_version_copy">Salin versi</string>
     <string name="home_version_copied">Versi disalin</string>
@@ -436,8 +437,8 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="home_dialog_unsupported_version_build_mismatch_description">Ini ialah binaan yang berbeza bagi versi yang sama. Tampalan memerlukan binaan tertentu</string>
     <string name="home_dialog_wrong_package_title">Pakej yang dipilih salah</string>
     <string name="home_dialog_wrong_package_description">APK yang dipilih bukan untuk aplikasi yang anda ingin tampal</string>
-    <string name="home_dialog_expected_package">Pakej yang dijangkakan:</string>
-    <string name="home_dialog_selected_package">Pakej terpilih:</string>
+    <string name="home_dialog_expected_package">Pakej yang dijangkakan</string>
+    <string name="home_dialog_selected_package">Pakej terpilih</string>
     <string name="home_outdated_patches_dialog_title">Tampalan mungkin telah ketinggalan zaman</string>
     <string name="home_outdated_patches_dialog_message">Tampalan yang lebih baharu tersedia tetapi belum dimuat turun</string>
     <string name="home_outdated_patches_dialog_warning">Menampal dengan tampalan ketinggalan zaman mungkin boleh menyebabkan aplikasi rosak</string>
@@ -701,10 +702,7 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="patcher_split_step_writing">Menulis APK gabungan</string>
     <string name="patcher_split_step_finalizing">Menyiapkan APK gabungan</string>
     <string name="patcher_conflict_title">Konflik pakej</string>
-    <string name="patcher_conflict_subtitle">Anda perlu menyahpasang versi sedia ada</string>
-    <string name="patcher_conflict_unremovable_subtitle">Versi sedia ada tidak boleh dinyahpasang dari sini</string>
-    <string name="patcher_conflict_permissions_subtitle">Aplikasi lain memegang kebenaran yang diisytiharkannya</string>
-    <string name="patcher_conflict_hint">Aplikasi bertampal menggunakan sijil yang berbeza daripada versi dipasang. Nyahpasang akan memadam semua data aplikasi</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Dibina untuk %s, jadi ia mungkin tidak dapat dimulakan di sini. Simpan untuk dipasang pada peranti tersebut</string>
     <string name="patcher_installed_conflict_title">Nyahpasang diperlukan</string>
@@ -808,6 +806,7 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <string name="patcher_out_of_memory_message">Patcher kehabisan memori dengan heap %1$s MB. Aplikasi ini terlalu besar untuk patch yang dipilih. Cuba patch dengan lebih sedikit sumber patch, atau pilih lebih sedikit patch</string>
     <string name="install_app_success">Pemasangan berjaya</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Aplikasi telah dipasang, tetapi Morphe tidak dapat menambahkannya ke senarai aplikasi yang telah ditampal anda</string>
     <string name="install_app_fail">Gagal untuk dipasang: %s</string>
     <string name="install_ignore_signature">Pasang juga</string>
     <string name="install_ignore_signature_description">Mengekalkan data aplikasi, tetapi hanya berfungsi jika modul root melumpuhkan pengesahan tandatangan Android</string>
@@ -903,7 +902,15 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <string name="settings_appearance_color_accents_description">Menggunakan warna setiap aplikasi dan sumber dan bukannya warna aksen</string>
     <string name="settings_appearance_outlines">Garis luar</string>
     <string name="settings_appearance_outlines_description">Melukis tepi nipis di sekeliling kad, panel dan butang</string>
+    <string name="settings_appearance_glass">Gaya kaca</string>
     <string name="settings_appearance_blur">Kabur</string>
+    <string name="settings_appearance_glass_solid">Pepejal</string>
+    <string name="settings_appearance_glass_solid_description">Menyembunyikan apa yang tatal di bawah pengepala, bar dan panel</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Kaca Kabur</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Cecair</string>
+    <string name="settings_appearance_glass_liquid_description">Membengkokkan apa yang tatal di bawah pengepala, bar dan panel seperti kanta</string>
     <string name="settings_appearance_blur_description">Mengaburkan apa yang tatal di bawah pengepala, bar dan panel</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Bahasa aplikasi</string>
@@ -1156,9 +1163,7 @@ Dimensi imej mestilah seperti berikut:
     <string name="installer_status_shizuku_unsupported">Versi Shizuku yang dipasang tidak disokong</string>
     <string name="installer_action_open_shizuku">Buka Shizuku</string>
     <string name="installer_hint_generic">Pemasangan gagal. Cuba lagi atau tukar kepada pemasang yang berbeza</string>
-    <string name="installer_hint_conflict">Satu lagi aplikasi dengan nama pakej ini sudah dipasang. Nyahpasangnya sebelum meneruskan</string>
     <string name="installer_hint_conflict_system">Aplikasi sistem dengan nama pakej ini telah dipasang, dan aplikasi sistem tidak boleh dinyahpasang. Tampalnya di bawah nama pakej tersendiri, atau pasangkannya dengan root</string>
-    <string name="installer_hint_conflict_elsewhere">Salinan aplikasi ini yang ditandatangani secara berbeza dipasang dalam profil lain, seperti profil kerja atau ruang peribadi. Ia juga mungkin satu yang dinyahpasang dengan datanya disimpan. Buang salinan tersebut untuk meneruskan</string>
     <string name="installer_hint_conflict_permissions">Aplikasi ini berkongsi kebenaran dengan aplikasi ini dan ditandatangani secara berbeza: %s. Nyahpasang aplikasi tersebut, atau tampal aplikasi ini di bawah nama pakej tersendiri</string>
     <string name="installer_hint_conflict_permissions_unremovable">Aplikasi ini berkongsi kebenaran dengan aplikasi ini dan ditandatangani secara berbeza: %s. Sesetengah tidak boleh dinyahpasang dari sini, jadi tampal aplikasi ini di bawah nama pakejnya sendiri</string>
     <string name="installer_confirm_notification_title">Sahkan pemasangan</string>
@@ -1167,9 +1172,8 @@ Dimensi imej mestilah seperti berikut:
     <string name="installer_external_launched">Membuka %s…</string>
     <string name="installer_external_timeout">%s tidak mengesahkan pemasangan. Semak aplikasi lain dan cuba lagi</string>
     <string name="installer_external_success">%s melaporkan pemasangan berjaya</string>
-    <string name="installer_unavailable_title">%s tidak tersedia</string>
     <string name="installer_unavailable_message">Pemasang pilihan anda (%s) tidak tersedia pada masa ini. Anda boleh memperbaiki isu itu dan cuba lagi, atau gunakan pemasang standard sebagai gantinya</string>
-    <string name="installer_unavailable_shizuku_hint">Pastikan Shizuku berjalan dan izin telah diberikan kepada aplikasi ini</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
     <string name="installer_choose_another">Pilih pemasang lain</string>
     <string name="installer_play_store_warning_title">Pasang sebagai Play Store?</string>
     <string name="installer_play_store_warning_message">Aplikasi bertampal akan direkodkan sebagai dipasang daripada Google Play Store. Ini boleh membantu perkhidmatan seperti Android Auto mengenalinya sebagai aplikasi Play Store, tetapi ia tidak dijamin untuk setiap aplikasi atau peranti. Tingkah laku mungkin berbeza mengikut versi Android, ROM, jenama peranti dan semakan khusus aplikasi</string>
@@ -1499,11 +1503,9 @@ Butiran: %2$s"</string>
     <string name="filter">Penapis</string>
     <string name="group">Kumpulan</string>
     <string name="reset">Reset</string>
-    <string name="reset_all">Set Semula Semua</string>
     <string name="apply">Guna</string>
     <string name="confirm">Sahkan</string>
     <string name="warning">Amaran</string>
-    <string name="error_">Ralat</string>
     <string name="failed">Gagal</string>
     <string name="canceled">Dibatalkan</string>
     <string name="ready">Sedia</string>
@@ -1651,6 +1653,7 @@ Butiran: %2$s"</string>
     <string name="ready_to_install_update">Sedia untuk memasang kemas kini</string>
     <string name="update_completed">Kemas kini dipasang</string>
     <string name="install_update_manager_failed">Gagal memasang kemas kini</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
     <string name="installing_manager_update">Memasang kemas kini…</string>
     <string name="installing_manager_update_hint">Morphe akan ditutup untuk menyelesaikan kemas kini</string>
     <string name="downloading_manager_update">Memuat turun kemas kini…</string>

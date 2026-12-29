@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe үчүн жаңыртуу бар</string>
     <string name="home_update_available_subtitle">Орнотуу үчүн жаңы версия даяр</string>
+    <string name="home_whats_new_subtitle">Жаңылыктарды көрүү үчүн басыңыз</string>
+    <string name="home_manager_update_failed_subtitle">Эмне ката болгонун көрүү үчүн басыңыз</string>
     <string name="home_blocked_source_title">Блоктолгон патч булагы табылды</string>
     <string name="home_blocked_source_subtitle">Кароо жана өчүрүү үчүн басыңыз</string>
     <string name="home_metadata_errors_title">Кээ бир патч булактары жеткиликсиз</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">Аларды жүктөө үчүн басыңыз</string>
     <string name="home_repatch_available_subtitle">Жаңы патчтар же тиркеменин версиялары</string>
     <string name="home_repatch_available_add_subtitle">Кезекке кошуу үчүн басыңыз</string>
+    <string name="home_update_incomplete">Жаңыртуу толук аяктаган жок</string>
     <string name="home_update_error">Жаңыртуу ишке ашпай калды</string>
     <string name="home_update_error_subtitle">Булактарды жаңыртуу учурунда ката кетти</string>
     <string name="home_updating_sources">Булактар жаңыртылууда…</string>
@@ -220,6 +223,7 @@
     <string name="sources_management_metadata_unavailable_hint">Акыркы чыгарылышын текшерүү мүмкүн болгон жок. Орнотулган пакет менен жамалоо дагы деле иштейт, ал эми кийинки жаңыртуу текшерүүсү кайрадан аракет кылат</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Патч пакетин жүктөө мүмкүн болгон жок. Булактын URL дареги ката болушу мүмкүн же файл жок</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Патч топтомун жүктөө мүмкүн болгон жок. Булак URL-дарегі туура эмес болушу мүмкүн же файл жок. Өзгөртүү үчүн басыңыз</string>
+    <string name="sources_management_awaits_download_hint">Патч топтому азырынча жүктөлгөн эмес. Жүктөө үчүн басыңыз</string>
     <string name="sources_management_outdated_manager_badge">Morphe колдонмосун жаңыртоо</string>
     <string name="sources_management_outdated_manager_hint">Бул булак %1$s патчери үчүн түзүлгөн, бирок Morphe %2$s патчер %3$s камтыйт. Аны колдонуу үчүн Morphe\'ни жаңылаңыз</string>
     <string name="sources_management_held_back_badge">Бузулду</string>
@@ -270,7 +274,8 @@
     <string name="sources_signing_key_changed_local">Файл бул булак мурда колдонгон ачкыч менен кол коюлган эмес. Ага ишенүү үчүн, булакты өчүрүп, файлды кайра кошуңуз</string>
     <string name="sources_release_incomplete_named">\'%s\' жаңыртылган жок, себеби анын акыркы чыгарылышында Morphe жүктөй ала турган жамалоолор жок</string>
     <string name="sources_release_incomplete_local">Файлде Morphe жүктөй ала турган жамалоолор жок. Ал, кыязы, Android колдоосусуз түзүлгөн</string>
-    <string name="sources_signing_key_trust_title">Жаңы ачкычка ишенсеңизби?</string>
+    <string name="sources_signing_key_changed">Кол коюу ачкычы өзгөрдү</string>
+    <string name="sources_signing_key_missing">Релизге кол коюлган эмес</string>
     <string name="sources_signing_key_trust_message">Акыркы версия башка ачкыч менен кол коюлган. Же иштеп чыгуучу өзүнүн ачкычын алмаштырган, же бул версияны башка бирөө жарыялаган. Эгерде иштеп чыгуучу жаңы ачкыч жөнүндө жарыялаган болсо гана ишениңиз</string>
     <string name="sources_signing_key_trust_message_unsigned">Акыркы версия кол коюлган эмес. Же иштеп чыгуучу версияларга кол коюуну токтоткон, же бул версияны башка бирөө жарыялаган. Эгерде иштеп чыгуучу аны жарыялаган болсо гана ишениңиз</string>
     <string name="sources_signing_key_trusted">Ишенимдүү ачкыч</string>
@@ -389,10 +394,13 @@
     <string name="expert_mode_universal_patches">Универсалдуу патчтар</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Шайкеш версиялар</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Аларды тандабаңыз</string>
     <string name="expert_mode_new_patches">Жаңы</string>
     <string name="expert_mode_options_customized">Ылайыкташтырылган</string>
     <string name="expert_mode_patch_required_by_installer">Тандалган орнотуу максаты үчүн талап кылынат</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Барыбир колдонулду, аны талап кылган: %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Тандалган орнотуу максаты үчүн жеткиликтүү эмес</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s үчүн APK түзүү керек</string>
     <string name="expert_mode_multiple_sources_warning_title">Бир нече патч булактары тандалды</string>
@@ -412,13 +420,14 @@
 
 Эң жакшы жыйынтык үчүн, бул колдонмо &lt;b&gt;толук APK&lt;/b&gt; файлын патчтоону сунуштайт"</string>
     <string name="home_split_apk_warning_pick_another">Башка APK тандаңыз</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Башка APK жүктөп алыңыз</string>
     <string name="home_foreign_abi_warning_title">Башка түзүлүш үчүн APK</string>
     <string name="home_foreign_abi_warning_message">"Бул APK-да &lt;b&gt;%1$s&lt;/b&gt; үчүн гана жергиликтүү код бар, аны бул түзүлүш (&lt;b&gt;%2$s&lt;/b&gt;) иштете албайт.
 
 Патчтелген колдонмо бул жерге орнотулбайт. Анын ордуна ушул түзүлүш үчүн түзүлгөн APK-ны тандаңыз"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Эксперименталык</string>
     <string name="home_dialog_unsupported_version_experimental_description">Бул версия эксперименттик колдоого ээ жана туруксуз же толук эмес болушу мүмкүн</string>
-    <string name="morphe_experimental_app_version_dialog_title">Эксперимент жасап көргүңүз келеби? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"&lt;b&gt;%s&lt;/b&gt; бул версиясында алгачкы эксперименталдык колдоо бар.
 
 🔧 Патчтар бул колдонмо версиясы үчүн такталганга чейин, колдонмонун жүрүм-турумунда өзгөчөлүктөр же аныкталбаган каталар болушу мүмкүн"</string>
@@ -426,7 +435,6 @@
     <string name="home_dialog_unsupported_version_dialog_description">Бул APK сунушталган тиркеме версиясы эмес. Улантуу тиркеменин иштебей калышына алып келиши мүмкүн</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Баары бир улантуу</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Шайкеш келген версиялар:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Колдоого алынбайт</string>
     <string name="home_version_copy">Версияны көчүрүү</string>
     <string name="home_version_copied">Версия көчүрүлдү</string>
@@ -435,8 +443,8 @@
     <string name="home_dialog_unsupported_version_build_mismatch_description">Бул бир эле версиянын башка версиясы. Патчтар үчүн белгилүү бир версия талап кылынат</string>
     <string name="home_dialog_wrong_package_title">Туура эмес пакет тандалды</string>
     <string name="home_dialog_wrong_package_description">Тандалган APK сиз патчтоочу тиркеме үчүн эмес</string>
-    <string name="home_dialog_expected_package">Күтүлгөн пакет:</string>
-    <string name="home_dialog_selected_package">Тандалган пакет:</string>
+    <string name="home_dialog_expected_package">Күтүлгөн пакет</string>
+    <string name="home_dialog_selected_package">Тандалган пакет</string>
     <string name="home_outdated_patches_dialog_title">Патчтар эскириши мүмкүн</string>
     <string name="home_outdated_patches_dialog_message">Жаңыраак патчтар бар, бирок алар али жүктөлгөн жок</string>
     <string name="home_outdated_patches_dialog_warning">Эскириген патчтар менен патчтоо тиркеменин бузулушуна алып келиши мүмкүн</string>
@@ -700,10 +708,11 @@
     <string name="patcher_split_step_writing">Бириктирилген APK жазылууда</string>
     <string name="patcher_split_step_finalizing">Бириктирилген APK аякталууда</string>
     <string name="patcher_conflict_title">Пакеттердин карама-каршылыгы</string>
-    <string name="patcher_conflict_subtitle">Сиз учурдагы версияны өчүрүшүңүз керек</string>
-    <string name="patcher_conflict_unremovable_subtitle">Учурдагы версияны бул жерден өчүрүү мүмкүн эмес</string>
-    <string name="patcher_conflict_permissions_subtitle">Башка колдонмолор ал жарыялаган уруксаттарды ээлеп турат</string>
-    <string name="patcher_conflict_hint">Патчтелген тиркеме орнотулган версияга караганда башка сертификатты колдонот. Орнотууну алып салуу бардык тиркеме маалыматтарын өчүрөт</string>
+    <string name="patcher_conflict_hint">Орнотулган тиркеме башка ачкыч менен кол коюлган, ошондуктан Android аны жаңыртый албайт. Алгач аны өчүрүңүз. Бул анын маалыматтарын өчүрөт</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Орнотулган тиркеме мурун эле патчтелген сыяктуу, бирок башка кол коюу ачкычы менен. Анын маалыматтарын сактоо үчүн, ал ачкычты %1$s бөлүмүнө импорттоп, кайра патчтеңиз. Ачкычсыз, алгач тиркемени өчүрүңүз. Бул анын маалыматтарын өчүрөт</string>
+    <string name="patcher_conflict_newer_hint">Android орнотулган тиркемени эскираак версиясы менен алмаштыра албайт. Маалыматтарды сактоо үчүн ошол эле же жаңыраак версиясын патчтеңиз, же алгач аны өчүрүңүз</string>
+    <string name="patcher_conflict_key_installed">Орнотулган ачкыч</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s үчүн жасалган, ошондуктан бул жерде иштебеши мүмкүн. Ал түзүлүшкө орнотуу үчүн сактаңыз</string>
     <string name="patcher_installed_conflict_title">Орнотууну алып салуу талап кылынат</string>
@@ -807,6 +816,7 @@
     <string name="patcher_out_of_memory_message">Патчердин %1$s MB үймөк эс тутуму түгөндү. Бул колдонмо тандалган патчтар үчүн өтө чоң. Азыраак патч булактарын колдонуп көрүңүз же патчтардын санын азайтыңыз</string>
     <string name="install_app_success">Ийгиликтүү орнотулду</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Колдонмо орнотулду, бирок Morphe аны патчталган колдонмолоруңузга кошо алган жок</string>
     <string name="install_app_fail">Тиркемени орнотуу мүмкүн болгон жок: %s</string>
     <string name="install_ignore_signature">Баары бир орнотуу</string>
     <string name="install_ignore_signature_description">Тиркеменин маалыматтарын сактайт, бирок бул root модулу Android\'дин кол тамгасын текшерүүнү өчүрүндө гана иштейт</string>
@@ -902,7 +912,15 @@
     <string name="settings_appearance_color_accents_description">Акцент түсүнүн ордуна ар бир тиркеменин жана булактын түсүн колдонот</string>
     <string name="settings_appearance_outlines">Контурлар</string>
     <string name="settings_appearance_outlines_description">Карточкалардын, панелдердин жана баскычтардын тегерегине ичке чекти сызат</string>
+    <string name="settings_appearance_glass">Айнек стили</string>
     <string name="settings_appearance_blur">Булуңдуруу</string>
+    <string name="settings_appearance_glass_solid">Катуу</string>
+    <string name="settings_appearance_glass_solid_description">Заголовоктордун, панелдердин жана тилкелердин астында калган мазмунду жашырат</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Дымдуу</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Суюк</string>
+    <string name="settings_appearance_glass_liquid_description">Заголовоктордун, панелдердин жана тилкелердин астында калган мазмунду линза сыяктуу ийрилеттүү</string>
     <string name="settings_appearance_blur_description">Билдирүүдөрдүн, панелдердин жана тилкелердин астында сыргалган бөлүктөрдү булуңдурат</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Тиркеменин тили</string>
@@ -1155,9 +1173,8 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">Орнотулган Shizuku версиясы колдоого алынбайт</string>
     <string name="installer_action_open_shizuku">Shizuku\'ну ачуу</string>
     <string name="installer_hint_generic">Орнотуу бузулду. Кайра аракет кылыңыз же башка орнотуучуну тандаңыз</string>
-    <string name="installer_hint_conflict">Ушул пакеттин атына ээ болгон башка колдонмо орнотулган. Улантуудан мурун аны өчүрүңүз</string>
     <string name="installer_hint_conflict_system">Бул пакеттик аттуу системалык колдонмо орнотулган, ал эми системалык колдонмолорду өчүрүү мүмкүн эмес. Аны өзүнүн пакеттик аты менен патчтеңиз же root аркылуу монтилеп орнотуңуз</string>
-    <string name="installer_hint_conflict_elsewhere">Бул колдонмонун башкача кол коюлган көчүрмөсү башка профилде, мисалы, жумуш профилинде же жеке мейкиндикте орнотулган. Ошондой эле, ал маалыматтары сакталып калган өчүрүлгөн колдонмо болушу мүмкүн. Улантуу үчүн ошол көчүрмөнү өчүрүңүз</string>
+    <string name="installer_hint_conflict_elsewhere">Бул тиркеменин башкача кол коюлган көчүрмөсү бул түзүлүштүн башка колдонуучусу үчүн же башка профилде, мисалы, жумуш профили же жеке мейкиндикте орнотулган. Ошондой эле, бул маалыматтары сакталып, өчүрүлгөн тиркеме болушу мүмкүн. Улантуу үчүн ал көчүрмөнү өчүрүңүз</string>
     <string name="installer_hint_conflict_permissions">Бул колдонмолор ушул колдонмо менен уруксаттарды бөлүшөт жана алардын кол коюулары ар башка: %s. Аларды өчүрүңүз же бул колдонмону өзүнүн пакеттик аты менен патчтеңиз</string>
     <string name="installer_hint_conflict_permissions_unremovable">Бул тиркемелер бул тиркеме менен уруксаттарды бөлүшөт жана башкача кол койгон: %s. Айрымдарын бул жерден өчүрүү мүмкүн эмес, ошондуктан бул тиркемени өзүнүн пакеттик аты менен патчтеңиз</string>
     <string name="installer_confirm_notification_title">Орнотууну ырастаңыз</string>
@@ -1166,9 +1183,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">%s ачылууда…</string>
     <string name="installer_external_timeout">%s орнотууну ырастаган жок. Башка тиркемени текшерип, кайра аракет кылып көрүңүз</string>
     <string name="installer_external_success">%s ийгиликтүү орнотулганын билдирди</string>
-    <string name="installer_unavailable_title">%s жеткиликтүү эмес</string>
+    <string name="installer_unavailable_badge">Орноткуч жеткиликсиз</string>
     <string name="installer_unavailable_message">Сиз тандаган орнотуучу (%s) учурда жеткиликсиз. Көйгөйдү чечип кайра аракет кылыңыз же стандарттуу орнотуучуну колдонуңуз</string>
-    <string name="installer_unavailable_shizuku_hint">Shizuku иштеп жатканын жана бул колдонмого уруксат берилгенин текшериңиз</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Сиз орнотууну кайра аракет кылып көрсөңүз болот</string>
     <string name="installer_choose_another">Башка орноткучту тандаңыз</string>
     <string name="installer_play_store_warning_title">Play Store катары орнотуу?</string>
     <string name="installer_play_store_warning_message">Патчталган тиркеме Google Play Store\'дон орнотулган катары жазылат. Бул Android Auto сыяктуу кызматтарга аны Play Store тиркемеси катары таанууга жардам берет, бирок бул ар бир тиркеме же түзүлүш үчүн кепилдик берилбейт. Жүрүм-туруму Android версиясына, ROM\'го, түзүлүштүн брендине жана тиркеменин өзгөчө текшерүүлөрүнө жараша айырмаланышы мүмкүн</string>
@@ -1498,11 +1516,10 @@ morphe_header_custom_dark.png
     <string name="filter">Фильтр</string>
     <string name="group">Топ</string>
     <string name="reset">Калыбына келтирүү</string>
-    <string name="reset_all">Баарын кайтаруу</string>
+    <string name="reset_all">Баарын кайталоо</string>
     <string name="apply">Колдонуу</string>
     <string name="confirm">Ырастатуу</string>
     <string name="warning">Эскертүү</string>
-    <string name="error_">Ката</string>
     <string name="failed">Ишке ашкан жок</string>
     <string name="canceled">Жокко чыгарылды</string>
     <string name="ready">Даяр</string>
@@ -1650,6 +1667,8 @@ morphe_header_custom_dark.png
     <string name="ready_to_install_update">Жаңыртууну орнотууга даяр</string>
     <string name="update_completed">Жаңыртуу орнотулду</string>
     <string name="install_update_manager_failed">Жаңыртууну орнотуу мүмкүн болгон жок</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Орнатылган Morphe башка ачкыч менен кол коюлган, ошондуктан Android аны жаңырта албайт. Аны %1$s бөлүмүнө сактап, өчүрүп, андан соң жаңы версияны %2$s сайтынан орнотуңуз</string>
     <string name="installing_manager_update">Жаңыртуу орнотулууда…</string>
     <string name="installing_manager_update_hint">Жаңыртууну аяктоо үчүн Morphe жабылат</string>
     <string name="downloading_manager_update">Жаңыртуу жүктөлүүдө…</string>

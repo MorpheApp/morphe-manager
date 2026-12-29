@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe 업데이트 사용 가능</string>
     <string name="home_update_available_subtitle">새 버전 설치 준비 완료</string>
+    <string name="home_whats_new_subtitle">새로운 내용을 확인하려면 탭하세요</string>
+    <string name="home_manager_update_failed_subtitle">무엇이 잘못되었는지 확인하려면 탭하세요</string>
     <string name="home_blocked_source_title">차단된 패치 소스가 감지됨</string>
     <string name="home_blocked_source_subtitle">검토 및 제거하려면 탭하세요</string>
     <string name="home_metadata_errors_title">일부 패치 소스를 사용할 수 없음</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">탭하여 다운로드하세요</string>
     <string name="home_repatch_available_subtitle">새 패치 또는 앱 버전</string>
     <string name="home_repatch_available_add_subtitle">탭하여 대기열에 추가</string>
+    <string name="home_update_incomplete">업데이트 미완료</string>
     <string name="home_update_error">업데이트 실패</string>
     <string name="home_update_error_subtitle">소스 업데이트 중 오류가 발생하였습니다</string>
     <string name="home_updating_sources">소스를 업데이트하는 중…</string>
@@ -220,6 +223,7 @@
     <string name="sources_management_metadata_unavailable_hint">최신 릴리스를 확인하지 못했습니다. 설치된 번들을 사용한 패칭은 여전히 작동하며, 다음 업데이트 확인 시 다시 시도합니다</string>
     <string name="sources_management_metadata_unavailable_hint_missing">패치 번들을 다운로드할 수 없습니다. 소스 URL이 올바르지 않거나 파일이 존재하지 않을 수 있습니다</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">패치 번들을 다운로드할 수 없습니다. 소스 URL이 잘못되었거나 파일이 존재하지 않을 수 있습니다. 변경하려면 탭하세요</string>
+    <string name="sources_management_awaits_download_hint">패치 번들을 아직 다운로드하지 않았습니다. 탭하여 다운로드</string>
     <string name="sources_management_outdated_manager_badge">Morphe 업데이트</string>
     <string name="sources_management_outdated_manager_hint">이 소스는 패처 %1$s용으로 빌드되었지만, Morphe %2$s에는 패처 %3$s가 포함되어 있습니다. 이를 사용하려면 Morphe를 업데이트하세요</string>
     <string name="sources_management_held_back_badge">충돌 발생</string>
@@ -270,7 +274,8 @@
     <string name="sources_signing_key_changed_local">이 파일은 이 소스에서 이전에 사용하던 키로 서명되지 않았습니다. 이 파일을 신뢰하려면 해당 소스를 삭제한 다음 파일을 다시 추가하세요</string>
     <string name="sources_release_incomplete_named">\'%s\'의 최신 릴리스에 Morphe가 로드할 수 있는 패치가 없으므로 업데이트되지 않았습니다</string>
     <string name="sources_release_incomplete_local">파일에 Morphe가 로드할 수 있는 패치가 없습니다. Android 지원 없이 빌드되었을 가능성이 높습니다</string>
-    <string name="sources_signing_key_trust_title">새 키를 신뢰하시겠습니까?</string>
+    <string name="sources_signing_key_changed">서명 키가 변경되었습니다</string>
+    <string name="sources_signing_key_missing">릴리스에 서명되지 않았습니다</string>
     <string name="sources_signing_key_trust_message">최신 릴리스가 다른 키로 서명되었습니다. 개발자가 키를 교체했거나 다른 사람이 이 릴리스를 게시했을 수 있습니다. 개발자가 새 키를 공지한 경우에만 신뢰하세요</string>
     <string name="sources_signing_key_trust_message_unsigned">최신 릴리스에 서명되지 않았습니다. 개발자가 릴리스 서명을 중단했거나 다른 사람이 이 릴리스를 게시했을 수 있습니다. 개발자가 공지한 경우에만 신뢰하세요</string>
     <string name="sources_signing_key_trusted">신뢰할 수 있는 키</string>
@@ -389,10 +394,13 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="expert_mode_universal_patches">유니버설 패치</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">호환 가능한 버전</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">선택 해제</string>
     <string name="expert_mode_new_patches">신규</string>
     <string name="expert_mode_options_customized">사용자 정의</string>
     <string name="expert_mode_patch_required_by_installer">선택한 설치 대상에 필요합니다</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">그래도 적용됨, 다음 패치에 필요: %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">선택한 설치 대상에 사용할 수 없습니다</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s용으로 빌드된 APK가 필요합니다</string>
     <string name="expert_mode_multiple_sources_warning_title">여러 패치 소스가 선택됨</string>
@@ -412,13 +420,14 @@ APK를 가져올 위치를 선택하세요"</string>
 
 최상의 결과를 얻으려면 이 앱은 &lt;b&gt;완전한 APK&lt;/b&gt;를 패치하는 것을 권장합니다"</string>
     <string name="home_split_apk_warning_pick_another">다른 APK를 선택하세요</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">다른 APK 다운로드</string>
     <string name="home_foreign_abi_warning_title">다른 기기용 APK</string>
     <string name="home_foreign_abi_warning_message">"이 APK에는 &lt;b&gt;%1$s&lt;/b&gt;용 네이티브 코드만 포함되어 있어 이 기기(&lt;b&gt;%2$s&lt;/b&gt;)에서는 실행할 수 없습니다.
 
 패치된 앱을 여기에 설치할 수 없습니다. 대신 이 기기용으로 빌드된 APK를 선택하세요"</string>
     <string name="home_dialog_unsupported_version_experimental_label">실험 버전</string>
     <string name="home_dialog_unsupported_version_experimental_description">이 버전은 실험적 지원이 포함되어 있으며, 불안정하거나 완전하지 않을 수 있습니다</string>
-    <string name="morphe_experimental_app_version_dialog_title">실험해 보시겠습니까? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"이 &lt;b&gt;%s&lt;/b&gt; 버전은 초기 실험적 지원이 제공됩니다.
 
 🔧 이 앱 버전에 맞게 패치가 개선되는 과정이므로, 예상되지 않은 동작이나 확인되지 않은 버그가 발생할 수 있습니다"</string>
@@ -426,7 +435,6 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="home_dialog_unsupported_version_dialog_description">이 APK는 권장 앱 버전이 아닙니다. 계속 진행하면 앱이 제대로 작동하지 않을 수 있습니다</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">계속 진행</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">호환 가능한 버전:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">지원되지 않음</string>
     <string name="home_version_copy">버전 복사</string>
     <string name="home_version_copied">버전이 복사되었습니다</string>
@@ -435,8 +443,8 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="home_dialog_unsupported_version_build_mismatch_description">동일 버전이지만 다른 빌드입니다. 패치하려면 특정 빌드가 필요합니다</string>
     <string name="home_dialog_wrong_package_title">잘못된 패키지가 선택됨</string>
     <string name="home_dialog_wrong_package_description">선택된 APK는 패치하려는 애플리케이션이 아닙니다</string>
-    <string name="home_dialog_expected_package">예상된 패키지:</string>
-    <string name="home_dialog_selected_package">선택된 패키지:</string>
+    <string name="home_dialog_expected_package">예상된 패키지</string>
+    <string name="home_dialog_selected_package">선택된 패키지</string>
     <string name="home_outdated_patches_dialog_title">패치가 오래되었을 수 있습니다</string>
     <string name="home_outdated_patches_dialog_message">더 최신 패치를 사용할 수 있지만 아직 다운로드되지 않았습니다</string>
     <string name="home_outdated_patches_dialog_warning">오래된 패치를 사용하면 앱이 손상될 수 있습니다</string>
@@ -700,10 +708,11 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="patcher_split_step_writing">병합된 APK를 작성하는 중</string>
     <string name="patcher_split_step_finalizing">병합된 APK를 마무리하는 중</string>
     <string name="patcher_conflict_title">패키지 충돌</string>
-    <string name="patcher_conflict_subtitle">기존 버전을 제거해야 합니다</string>
-    <string name="patcher_conflict_unremovable_subtitle">기존 버전을 여기에서 제거할 수 없습니다</string>
-    <string name="patcher_conflict_permissions_subtitle">다른 앱이 해당 앱이 선언한 권한을 보유하고 있습니다</string>
-    <string name="patcher_conflict_hint">패치된 앱은 설치된 버전과 다른 인증서를 사용합니다. 제거하면 앱 데이터가 모두 삭제됩니다</string>
+    <string name="patcher_conflict_hint">설치된 앱이 다른 키로 서명되어 Android에서 업데이트할 수 없습니다. 먼저 앱을 삭제하세요. 이 작업은 앱의 데이터를 삭제합니다</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">설치된 앱이 이미 패치된 것으로 보이지만, 서명 키가 다릅니다. 데이터를 유지하려면 %1$s에서 해당 키를 가져온 후 다시 패치하세요. 키가 없다면 먼저 앱을 삭제하세요. 이 작업은 데이터를 삭제합니다</string>
+    <string name="patcher_conflict_newer_hint">Android는 설치된 앱을 이전 버전으로 교체할 수 없습니다. 데이터를 유지하려면 동일하거나 더 최신 버전을 패치하거나, 먼저 앱을 삭제하세요</string>
+    <string name="patcher_conflict_key_installed">설치된 키</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s용으로 빌드되었으므로 여기서는 시작되지 않을 수 있습니다. 해당 기기에 설치하려면 저장하세요</string>
     <string name="patcher_installed_conflict_title">제거가 필요합니다</string>
@@ -807,6 +816,7 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="patcher_out_of_memory_message">패처가 %1$s MB 힙 메모리를 사용하는 동안 메모리가 부족해졌습니다. 이 앱은 선택한 패치를 적용하기에는 너무 큽니다. 패치 소스를 더 적게 사용하거나 패치를 더 적게 선택한 후 다시 패치해 보세요</string>
     <string name="install_app_success">성공적으로 설치하였습니다</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">앱은 설치되었지만 Morphe에서 패치된 앱 목록에 추가할 수 없습니다</string>
     <string name="install_app_fail">앱을 설치할 수 없습니다: %s</string>
     <string name="install_ignore_signature">무시하고 설치</string>
     <string name="install_ignore_signature_description">앱 데이터를 유지하지만, 루트 모듈이 Android의 서명 검증을 비활성화한 경우에만 작동합니다</string>
@@ -902,7 +912,15 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="settings_appearance_color_accents_description">강조 색상 대신 각 앱과 소스의 고유 색상을 사용합니다</string>
     <string name="settings_appearance_outlines">윤곽선</string>
     <string name="settings_appearance_outlines_description">카드, 패널 및 버튼의 가장자리에 얇은 테두리를 표시합니다</string>
+    <string name="settings_appearance_glass">글래스 스타일</string>
     <string name="settings_appearance_blur">흐림</string>
+    <string name="settings_appearance_glass_solid">단색</string>
+    <string name="settings_appearance_glass_solid_description">헤더, 바, 패널 아래로 스크롤되는 콘텐츠를 숨깁니다</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">프로스티드</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">리퀴드</string>
+    <string name="settings_appearance_glass_liquid_description">렌즈처럼 헤더, 바, 패널 아래로 스크롤되는 콘텐츠를 굴절시킵니다</string>
     <string name="settings_appearance_blur_description">헤더, 바, 패널 아래로 스크롤되는 콘텐츠를 흐리게 처리합니다</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">앱 언어</string>
@@ -1155,9 +1173,8 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">설치된 Shizuku 버전은 지원되지 않습니다</string>
     <string name="installer_action_open_shizuku">Shizuku 열기</string>
     <string name="installer_hint_generic">설치할 수 없습니다. 다시 시도하거나 다른 설치 프로그램으로 변경하세요</string>
-    <string name="installer_hint_conflict">이 앱 패키지명을 가진 다른 앱이 이미 설치되어 있습니다. 계속하기 전에 제거하세요</string>
     <string name="installer_hint_conflict_system">이 패키지 이름과 동일한 시스템 앱이 설치되어 있으며, 시스템 앱은 제거할 수 없습니다. 고유한 패키지 이름으로 패치하거나 루트 권한으로 마운트하십시오</string>
-    <string name="installer_hint_conflict_elsewhere">업무 프로필이나 개인 공간과 같은 다른 프로필에 서명이 다른 동일한 앱의 복사본이 설치되어 있습니다. 또한 데이터를 유지한 채 제거된 앱일 수도 있습니다. 계속하려면 해당 복사본을 제거하십시오</string>
+    <string name="installer_hint_conflict_elsewhere">이 기기의 다른 사용자 또는 작업 프로필이나 개인 공간과 같은 다른 프로필에 이 앱의 다른 서명된 복사본이 설치되어 있습니다. 또는 데이터를 유지한 채 삭제된 상태일 수 있습니다. 계속하려면 해당 복사본을 제거하세요</string>
     <string name="installer_hint_conflict_permissions">다음 앱들이 이 앱과 권한을 공유하며 서명이 다릅니다: %s. 해당 앱들을 제거하거나, 이 앱을 고유한 패키지 이름으로 패치하십시오</string>
     <string name="installer_hint_conflict_permissions_unremovable">다음 앱들이 이 앱과 권한을 공유하지만 서명이 다릅니다: %s. 일부 앱은 여기서 삭제할 수 없으므로, 이 앱을 고유한 패키지 이름으로 패치하십시오</string>
     <string name="installer_confirm_notification_title">설치 확인</string>
@@ -1166,9 +1183,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">%s 여는 중…</string>
     <string name="installer_external_timeout">\'%s\'에서 설치를 확인하지 못했습니다. 다른 앱을 확인하고 다시 시도하세요</string>
     <string name="installer_external_success">\'%s\'에서 설치가 성공했다고 알렸습니다</string>
-    <string name="installer_unavailable_title">\'%s\'를 사용할 수 없음</string>
+    <string name="installer_unavailable_badge">설치 프로그램을 사용할 수 없음</string>
     <string name="installer_unavailable_message">선택된 설치 프로그램(%s)을 현재 사용할 수 없습니다. 문제를 해결하고 다시 시도하거나 일반 설치 프로그램을 사용해 보세요</string>
-    <string name="installer_unavailable_shizuku_hint">Shizuku가 실행 중이고, 이 앱에 권한이 부여되었는지 확인하세요</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">설치를 다시 시도할 수 있습니다</string>
     <string name="installer_choose_another">다른 설치 프로그램 선택</string>
     <string name="installer_play_store_warning_title">Play 스토어로 설치하시겠습니까?</string>
     <string name="installer_play_store_warning_message">패치된 앱은 Google Play 스토어에서 설치된 것으로 기록됩니다. 이를 통해 Android Auto와 같은 서비스에서 해당 앱을 Play 스토어에서 설치된 앱으로 인식하는 데 도움이 될 수 있지만, 모든 앱이나 기기에서 이를 보장하는 것은 아닙니다. 동작 방식은 Android 버전, ROM, 기기 제조사, 그리고 앱별 검증 방식에 따라 달라질 수 있습니다</string>
@@ -1502,7 +1520,6 @@ morphe_header_custom_dark.png
     <string name="apply">적용</string>
     <string name="confirm">확인</string>
     <string name="warning">경고</string>
-    <string name="error_">오류</string>
     <string name="failed">실패</string>
     <string name="canceled">취소됨</string>
     <string name="ready">준비 완료</string>
@@ -1650,6 +1667,8 @@ morphe_header_custom_dark.png
     <string name="ready_to_install_update">업데이트 설치 준비 완료</string>
     <string name="update_completed">업데이트를 설치했습니다</string>
     <string name="install_update_manager_failed">업데이트를 설치할 수 없습니다</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">설치된 Morphe가 다른 키로 서명되어 Android에서 업데이트할 수 없습니다. %1$s에 백업하고, 삭제한 후 %2$s에서 새 버전을 설치하세요</string>
     <string name="installing_manager_update">업데이트를 설치하는 중…</string>
     <string name="installing_manager_update_hint">Morphe가 업데이트를 완료하기 위해 종료됩니다</string>
     <string name="downloading_manager_update">업데이트를 다운로드 중…</string>

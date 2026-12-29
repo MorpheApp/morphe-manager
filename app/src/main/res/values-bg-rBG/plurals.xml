@@ -42,6 +42,7 @@
         <item quantity="one">Добавете %s източник</item>
         <item quantity="other">Добавете %s източника</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Източници на кръпки за %s приложение</item>
         <item quantity="other">Източници на кръпки за %s приложения</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">Източникът %s е скрит за това приложение. Изберете приложението на раздела \"Приложения\" и отворете \"Поправяне на източници\", за да го върнете</item>
         <item quantity="other">Източниците %s са скрити за това приложение. Изберете приложението на раздела \"Приложения\" и отворете \"Поправяне на източници\", за да ги върнете</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s избрани патч е създаден за други версии на приложението и може да не работи</item>
+        <item quantity="other">%s избрани патча са създадени за други версии на приложението и могат да не работят</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s източник е скрит. Докоснете, за да се покаже</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d ново</item>
         <item quantity="other">%1$s · %2$d нови</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s нова версия</item>
-        <item quantity="other">%s нови версии</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d връзка е активирана</item>
         <item quantity="other">%d връзки са активирани</item>

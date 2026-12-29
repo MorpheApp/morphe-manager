@@ -33,11 +33,15 @@
     <plurals name="sources_dialog_add_count">
         <item quantity="other">%s 개의 소스 추가</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="other">%s 개의 앱에 대한 패치 소스</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="other">이 앱에 대한  %s 개의 소스가 숨겨져 있습니다. 소스를 다시 표시하려면 앱 탭에서 해당 앱을 선택한 다음, 패치 소스를 여세요</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="other">선택한 %s개의 패치는 다른 앱 버전을 위해 제작되었으며 적용에 실패할 수 있습니다</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="other">%s 개의 소스가 숨겨져 있습니다. 표시하려면 탭하세요</item>
@@ -154,9 +158,7 @@
     <plurals name="sources_apps_count_with_new">
         <item quantity="other">%1$s · %2$d 개의 신규</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="other">%s 개의 새 릴리스</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="other">%d 개의 링크가 활성화됨</item>
     </plurals>

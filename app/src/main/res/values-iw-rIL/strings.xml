@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">עדכון Morphe זמין</string>
     <string name="home_update_available_subtitle">גרסה חדשה מוכנה להתקנה</string>
+    <string name="home_whats_new_subtitle">הקישו כדי לראות מה חדש</string>
+    <string name="home_manager_update_failed_subtitle">הקישו כדי לראות מה השתבש</string>
     <string name="home_blocked_source_title">מקור תיקון חסום מזוהה</string>
     <string name="home_blocked_source_subtitle">הקש כדי לעיין ולהסיר</string>
     <string name="home_metadata_errors_title">חלק ממקורות התיקונים אינם זמינים</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">הקישו להורדתם</string>
     <string name="home_repatch_available_subtitle">תיקונים חדשים או גרסאות אפליקציה</string>
     <string name="home_repatch_available_add_subtitle">הקש להוספה לתור</string>
+    <string name="home_update_incomplete">העדכון לא הושלם</string>
     <string name="home_update_error">העדכון נכשל</string>
     <string name="home_update_error_subtitle">משהו השתבש בזמן עדכון המקורות</string>
     <string name="home_updating_sources">מעדכן מקורות…</string>
@@ -220,6 +223,7 @@
     <string name="sources_management_metadata_unavailable_hint">לא ניתן היה לבדוק את הגרסה האחרונה. תיקון באמצעות החבילה המותקנת עדיין עובד, והבדיקה הבאה לעדכונים תנסה שוב</string>
     <string name="sources_management_metadata_unavailable_hint_missing">לא ניתן להוריד את חבילת התיקון. כתובת ה-URL של המקור עשויה להיות שגויה או שהקובץ אינו קיים</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">לא ניתן היה להוריד את חבילת התיקונים. ייתכן שכתובת ה-URL של המקור אינה נכונה או שהקובץ אינו קיים. לחץ כדי לשנות אותה</string>
+    <string name="sources_management_awaits_download_hint">חבילת התיקונים עדיין לא הורדה. הקש כדי להורידה</string>
     <string name="sources_management_outdated_manager_badge">עדכן Morphe</string>
     <string name="sources_management_outdated_manager_hint">מקור זה נבנה עבור patcher %1$s, אך Morphe %2$s כוללת את patcher %3$s. עדכן את Morphe כדי להשתמש בו</string>
     <string name="sources_management_held_back_badge">קרס</string>
@@ -270,7 +274,8 @@
     <string name="sources_signing_key_changed_local">הקובץ אינו חתום על ידי המפתח שבו השתמש מקור זה בעבר. כדי לסמוך עליו, מחק את המקור והוסף את הקובץ שוב</string>
     <string name="sources_release_incomplete_named">\'%s\' לא עודכן מכיוון שבגרסה האחרונה שלו אין תיקונים ש-Morphe יכולה לטעון</string>
     <string name="sources_release_incomplete_local">בקובץ אין תיקונים ש-Morphe יכולה לטעון. סביר להניח שהוא נבנה ללא תמיכה ב-Android</string>
-    <string name="sources_signing_key_trust_title">סמוך על המפתח החדש?</string>
+    <string name="sources_signing_key_changed">מפתח החתימה השתנה</string>
+    <string name="sources_signing_key_missing">הגרסה אינה חתומה</string>
     <string name="sources_signing_key_trust_message">הגרסה האחרונה חתומה על ידי מפתח שונה. ייתכן שהמפתח החליף את המפתח שלו, או שמישהו אחר פרסם את הגרסה הזו. סמוך עליה רק אם המפתח הודיע על מפתח חדש</string>
     <string name="sources_signing_key_trust_message_unsigned">הגרסה האחרונה אינה חתומה. ייתכן שהמפתח הפסיק לחתום על גרסאות, או שמישהו אחר פרסם את הגרסה הזו. סמוך עליה רק אם המפתח הודיע על כך</string>
     <string name="sources_signing_key_trusted">מפתח מהימן</string>
@@ -389,10 +394,13 @@
     <string name="expert_mode_universal_patches">טלאים אוניברסליים</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">גרסאות תואמות</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">בטל את הבחירה בהם</string>
     <string name="expert_mode_new_patches">חדש</string>
     <string name="expert_mode_options_customized">מותאם אישית</string>
     <string name="expert_mode_patch_required_by_installer">נדרש עבור יעד ההתקנה הנבחר</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">הוחל בכל זאת, נדרש על ידי %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">לא זמין עבור יעד ההתקנה הנבחר</string>
     <string name="expert_mode_patch_unavailable_for_architecture">נדרש APK שנבנה עבור %s</string>
     <string name="expert_mode_multiple_sources_warning_title">נבחרו מקורות טלאים מרובים</string>
@@ -412,21 +420,21 @@
 
 לתוצאות הטובות ביותר, האפליקציה הזו ממליצה על תיקון &lt;b&gt;APK מלא&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">בחר APK אחר</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">הורד APK אחר</string>
     <string name="home_foreign_abi_warning_title">APK עבור מכשיר אחר</string>
     <string name="home_foreign_abi_warning_message">"ל-APK זה יש קוד מקורי רק עבור &lt;b&gt;%1$s&lt;/b&gt;, אותו מכשיר זה (&lt;b&gt;%2$s&lt;/b&gt;) אינו יכול להריץ.
 
 האפליקציה שעברה תיקון לא תותקן כאן. בחר במקום זאת ב-APK שנבנה עבור מכשיר זה"</string>
     <string name="home_dialog_unsupported_version_experimental_label">ניסיוני</string>
     <string name="home_dialog_unsupported_version_experimental_description">גרסה זו בעלת תמיכה ניסיונית ועשויה להיות לא יציבה או לא שלמה</string>
-    <string name="morphe_experimental_app_version_dialog_title">האם תרצה להתנסות? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"גרסה זו של &lt;b&gt;%s&lt;/b&gt; כוללת תמיכה ניסיונית מוקדמת.
 
 🔧 צפו להתנהגות אפליקציה מוזרה או לבאגים לא מזוהים בעוד התיקונים מעודכנים עבור גרסת אפליקציה זו"</string>
-    <string name="home_dialog_unsupported_version_dialog_title">גרסה לא מומלצת</string>
+    <string name="home_dialog_unsupported_version_dialog_title">גרסה לא נתמכת</string>
     <string name="home_dialog_unsupported_version_dialog_description">APK זה אינו גרסה מומלצת של האפליקציה. להמשיך ייתכן שיביא לפגיעה בתפקוד של האפליקציה</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">המשך בכל זאת</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">גרסאות תואמות:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">לא תואם</string>
     <string name="home_version_copy">העתק גרסה</string>
     <string name="home_version_copied">הגרסה הועתקה</string>
@@ -435,8 +443,8 @@
     <string name="home_dialog_unsupported_version_build_mismatch_description">זו גרסה אחרת של אותה גרסה. התיקונים דורשים גרסה ספציפית</string>
     <string name="home_dialog_wrong_package_title">נבחרה חבילה שגויה</string>
     <string name="home_dialog_wrong_package_description">הקובץ APK שבחרת אינו עבור האפליקציה שברצונך לתקן</string>
-    <string name="home_dialog_expected_package">חבילה צפויה:</string>
-    <string name="home_dialog_selected_package">חבילה שנבחרה:</string>
+    <string name="home_dialog_expected_package">חבילה צפויה</string>
+    <string name="home_dialog_selected_package">חבילה שנבחרה</string>
     <string name="home_outdated_patches_dialog_title">הטלאים עשויים להיות מיושנים</string>
     <string name="home_outdated_patches_dialog_message">עדכוני התאמה חדשים יותר זמינים אך טרם הורדו</string>
     <string name="home_outdated_patches_dialog_warning">תיקון עם טלאים מיושנים עלול להוביל לאפליקציה שבורה</string>
@@ -700,10 +708,11 @@
     <string name="patcher_split_step_writing">כתיבת קובץ APK מאוחד</string>
     <string name="patcher_split_step_finalizing">סיום מיזוג קובץ APK</string>
     <string name="patcher_conflict_title">התנגשות חבילה</string>
-    <string name="patcher_conflict_subtitle">עליך להסיר את ההתקנה של הגרסה הקיימת</string>
-    <string name="patcher_conflict_unremovable_subtitle">לא ניתן להסיר את הגרסה הקיימת מכאן</string>
-    <string name="patcher_conflict_permissions_subtitle">אפליקציות אחרות מחזיקות בהרשאות שהיא מצהירה עליהן</string>
-    <string name="patcher_conflict_hint">האפליקציה שעברה תיקון משתמשת בתעודה שונה מזו של הגרסה המותקנת. הסרת ההתקנה תמחק את כל נתוני האפליקציה.</string>
+    <string name="patcher_conflict_hint">האפליקציה המותקנת חתומה עם מפתח שונה, לכן אנדרואיד אינו יכול לעדכן אותה. הסר אותה תחילה. פעולה זו תמחק את הנתונים שלה</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">נראה שהאפליקציה המותקנת כבר עברה פאטץ\', אך עם מפתח חתימה שונה. כדי לשמור על הנתונים שלה, ייבא את המפתח ב-%1$s ובצע פאטץ\' שוב. ללא המפתח, הסר תחילה את האפליקציה. פעולה זו תמחק את הנתונים שלה</string>
+    <string name="patcher_conflict_newer_hint">Android לא יכול להחליף את האפליקציה המותקנת בגרסה ישנה יותר. בצע תיקון לאותה גרסה או לגרסה חדישה יותר כדי לשמור על נתוניה, או הסר אותה תחילה</string>
+    <string name="patcher_conflict_key_installed">מפתח מותקן</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">נבנה עבור %s, לכן ייתכן שהוא לא יופעל כאן. שמור אותו כדי להתקינו במכשיר ההוא</string>
     <string name="patcher_installed_conflict_title">יש להסיר התקנה</string>
@@ -807,6 +816,7 @@
     <string name="patcher_out_of_memory_message">המתקן אזל לו הזיכרון עם ערימת זיכרון של %1$s MB. האפליקציה גדולה מדי עבור התיקונים שנבחרו. נסה לתקן עם פחות מקורות תיקונים, או בחר פחות תיקונים</string>
     <string name="install_app_success">הותקן בהצלחה</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">האפליקציה מותקנת, אך Morphe לא הצליחה להוסיף אותה לאפליקציות המתוקנות שלך</string>
     <string name="install_app_fail">נכשל להתקין את האפליקציה: %s</string>
     <string name="install_ignore_signature">התקן בכל זאת</string>
     <string name="install_ignore_signature_description">שומר על נתוני האפליקציה, אך עובד רק אם מודול root מבטל את אימות החתימה של Android</string>
@@ -902,7 +912,15 @@
     <string name="settings_appearance_color_accents_description">משתמש בצבע של כל אפליקציה ומקור במקום בצבע הדגש</string>
     <string name="settings_appearance_outlines">קווי מתאר</string>
     <string name="settings_appearance_outlines_description">מצייר קו מתאר דק סביב כרטיסים, פאנלים וכפתורים</string>
+    <string name="settings_appearance_glass">סגנון זכוכית</string>
     <string name="settings_appearance_blur">טשטוש</string>
+    <string name="settings_appearance_glass_solid">אטום</string>
+    <string name="settings_appearance_glass_solid_description">מסתיר תוכן הנגלל מתחת לכותרות, לסרגלים ולפאנלים</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">חריש</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">נוזלי</string>
+    <string name="settings_appearance_glass_liquid_description">מעקם תוכן הנגלל מתחת לכותרות, לסרגלים ולפאנלים כמו עדשה</string>
     <string name="settings_appearance_blur_description">מטשטש תוכן הנגלל מתחת לכותרות, לסרגלים ולפאנלים</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">שפת היישום</string>
@@ -1155,9 +1173,8 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">גרסת שיזוקה המותקנת אינה נתמכת</string>
     <string name="installer_action_open_shizuku">פתח את Shizuku</string>
     <string name="installer_hint_generic">ההתקנה נכשלה. נסה שוב או בחר מתקין אחר</string>
-    <string name="installer_hint_conflict">אפליקציה אחרת עם שם חבילה זה כבר מותקנת. הסר אותה לפני המשך</string>
     <string name="installer_hint_conflict_system">אפליקציית מערכת עם שם חבילה זה מותקנת, ולא ניתן להסיר אפליקציות מערכת. בצע לה פאטץ\' תחת שם חבילה משלה, או רכיב אותה עם root</string>
-    <string name="installer_hint_conflict_elsewhere">עותק חתום באופן שונה של אפליקציה זו מותקן בפרופיל אחר, כגון פרופיל עבודה או מרחב פרטי. ייתכן שזו אפליקציה שהוסרה אך הנתונים שלה נשמרו. הסר את העותק ההוא כדי להמשיך</string>
+    <string name="installer_hint_conflict_elsewhere">עותק עם חתימה שונה של אפליקציה זו מותקן עבור משתמש אחר במכשיר זה או בפרופיל אחר, כגון פרופיל עבודה או מרחב פרטי. ייתכן גם שמדובר באפליקציה שהוסרה אך נתוניה נשמרו. הסר עותק זה כדי להמשיך</string>
     <string name="installer_hint_conflict_permissions">אפליקציות אלו חולקות הרשאות עם אפליקציה זו וחתומות באופן שונה: %s. הסר אותן, או בצע לאפליקציה זו פאטץ\' תחת שם חבילה משלה</string>
     <string name="installer_hint_conflict_permissions_unremovable">אפליקציות אלו חולקות הרשאות עם אפליקציה זו וחתומות באופן שונה: %s. חלקן אינן ניתנות להסרה מכאן, לכן יש לבצע פאטץ\' לאפליקציה זו תחת שם חבילה משלה</string>
     <string name="installer_confirm_notification_title">אשר את ההתקנה</string>
@@ -1166,9 +1183,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">פותח את %s…</string>
     <string name="installer_external_timeout">%s לא אישר את ההתקנה. בדוק את האפליקציה האחרת ונסה שוב</string>
     <string name="installer_external_success">%s דיווח על התקנה מוצלחת</string>
-    <string name="installer_unavailable_title">%s אינו זמין</string>
+    <string name="installer_unavailable_badge">המתקין אינו זמין</string>
     <string name="installer_unavailable_message">המתקין המועדף שלך (%s) אינו זמין כעת. תוכל לתקן את הבעיה ולנסות שוב, או להשתמש במתקין הרגיל במקום זאת</string>
-    <string name="installer_unavailable_shizuku_hint">ודא ש-Shizuku פועל ושההרשאה ניתנה לאפליקציה זו</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">ניתן לנסות שוב את ההתקנה</string>
     <string name="installer_choose_another">בחר מתקין אחר</string>
     <string name="installer_play_store_warning_title">להתקין כ-Play Store?</string>
     <string name="installer_play_store_warning_message">האפליקציה שעברה תיקון תירשם כמותקנת מחנות Google Play. זה יכול לעזור לשירותים כמו Android Auto לזהות אותה כאפליקציית Play Store, אך זה לא מובטח לכל אפליקציה או מכשיר. ההתנהגות עשויה להשתנות בהתאם לגרסת Android, ROM, מותג המכשיר ובדיקות ספציפיות לאפליקציה.</string>
@@ -1498,11 +1516,10 @@ morphe_header_custom_dark.png
     <string name="filter">סינון</string>
     <string name="group">קבץ</string>
     <string name="reset">איפוס</string>
-    <string name="reset_all">אפס הכל</string>
+    <string name="reset_all">איפוס הכל</string>
     <string name="apply">החל</string>
     <string name="confirm">אשר</string>
     <string name="warning">אזהרה</string>
-    <string name="error_">שגיאה</string>
     <string name="failed">נכשל</string>
     <string name="canceled">מבוטל</string>
     <string name="ready">מוכן</string>
@@ -1650,6 +1667,8 @@ morphe_header_custom_dark.png
     <string name="ready_to_install_update">מוכן להתקנת עדכון</string>
     <string name="update_completed">העדכון הותקן</string>
     <string name="install_update_manager_failed">שגיאה בהתקנת עדכון</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">ה-Morphe המותקנת חתומה במפתח שונה, לכן Android אינה יכולה לעדכן אותה. גבה אותה ב-%1$s, הסר אותה ואז התקן את הגרסה החדשה מ-%2$s</string>
     <string name="installing_manager_update">מתקין עדכון…</string>
     <string name="installing_manager_update_hint">Morphe ייסגר כדי לסיים את העדכון</string>
     <string name="downloading_manager_update">מוריד עדכון…</string>

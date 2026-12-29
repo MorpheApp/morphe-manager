@@ -42,6 +42,7 @@
         <item quantity="one">%s эх сурвалж нэмэх</item>
         <item quantity="other">%s эх сурвалж нэмэх</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">%s апп-ын патчийн эх сурвалж</item>
         <item quantity="other">%s апп-ын патчийн эх сурвалж</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">Энэ апп-ын %s эх сурвалж нуугдсан байна. Apps таб дээр апп-аа сонгоод Patch sources-ийг нээж буцаан сэргээгээрэй</item>
         <item quantity="other">Энэ апп-ын %s эх сурвалж нуугдсан байна. Apps таб дээр апп-аа сонгоод Patch sources-ийг нээж буцаан сэргээгээрэй</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">Сонгосон %s патч нь аппликейшний бусад хувилбарт зориулагдсан тул алдаа гарч болзошгүй</item>
+        <item quantity="other">Сонгосон %s патчууд нь аппликейшний бусад хувилбарт зориулагдсан тул алдаа гарч болзошгүй</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s эх сурвалж нуугдсан. Харахын тулд дарна уу</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d шинэ</item>
         <item quantity="other">%1$s · %2$d шинэ</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s шинэ хувилбар</item>
-        <item quantity="other">%s шинэ хувилбар</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d холбоос идэвхжсэн</item>
         <item quantity="other">%d холбоос идэвхжсэн</item>

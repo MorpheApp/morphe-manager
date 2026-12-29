@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe\'i uuendus on saadaval</string>
     <string name="home_update_available_subtitle">Uus versioon on installimiseks valmis</string>
+    <string name="home_whats_new_subtitle">Puuduta, et näha, mis on uut</string>
+    <string name="home_manager_update_failed_subtitle">Puuduta, et näha, mis läks valesti</string>
     <string name="home_blocked_source_title">Tuvastati blokeeritud paigaallikas</string>
     <string name="home_blocked_source_subtitle">Puuduta ülevaatamiseks ja eemaldamiseks</string>
     <string name="home_metadata_errors_title">Mõned paigaallikad on kättesaamatud</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">Puudutage, et neid alla laadida</string>
     <string name="home_repatch_available_subtitle">Uued parandused või rakenduse versioonid</string>
     <string name="home_repatch_available_add_subtitle">Puudutage järjekorda lisamiseks</string>
+    <string name="home_update_incomplete">Värskendamine on katkestunud</string>
     <string name="home_update_error">Uuendamine ebaõnnestus</string>
     <string name="home_update_error_subtitle">Allikate uuendamise käigus tekis viga</string>
     <string name="home_updating_sources">Allikate uuendamine…</string>
@@ -220,6 +223,7 @@
     <string name="sources_management_metadata_unavailable_hint">Uusima versiooni kontrollimine ei õnnestunud. Parandamine installitud paketiga toimib ikka ning järgmine uuenduskontroll proovib uuesti</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Paigapaketti ei õnnestunud alla laadida. Allika URL võib olla vale või fail puudub</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Paigapaketti ei õnnestunud alla laadida. Allika URL võib olla vale või fail puudub. Muutmiseks puuduta</string>
+    <string name="sources_management_awaits_download_hint">Paranduspaketti pole veel alla laaditud. Puudutage allalaadimiseks</string>
     <string name="sources_management_outdated_manager_badge">Uuenda Morphet</string>
     <string name="sources_management_outdated_manager_hint">See allikas on loodud paikaja versioonile %1$s, kuid Morphe %2$s sisaldab paikajat %3$s. Selle kasutamiseks uuenda Morphet</string>
     <string name="sources_management_held_back_badge">Jooksis kokku</string>
@@ -270,7 +274,8 @@
     <string name="sources_signing_key_changed_local">Fail ei ole allkirjastatud võtmega, mida see allikas varem kasutas. Selle usaldamiseks kustuta allikas ja lisa fail uuesti</string>
     <string name="sources_release_incomplete_named">\'%s\' ei uuendatud, sest selle uusimal versioonil ei ole paiku, mida Morphe saaks laadida</string>
     <string name="sources_release_incomplete_local">Failil ei ole paiku, mida Morphe saaks laadida. See on tõenäoliselt loodud ilma Androidi toetusega</string>
-    <string name="sources_signing_key_trust_title">Kas usaldada uut võtit?</string>
+    <string name="sources_signing_key_changed">Allkirjastamise võti on muutunud</string>
+    <string name="sources_signing_key_missing">Väljalase ei ole allkirjastatud</string>
     <string name="sources_signing_key_trust_message">Uusim versioon on allkirjastatud teise võtme abil. Kas arendaja asendas oma võtme või on selle versiooni avaldanud keegi muu. Usalda seda ainult juhul, kui arendaja on teatanud uuest võtmest</string>
     <string name="sources_signing_key_trust_message_unsigned">Uusim versioon pole allkirjastatud. Kas arendaja lõpetas versioonide allkirjastamise või on selle versiooni avaldanud keegi muu. Usalda seda ainult juhul, kui arendaja on seda teatanud</string>
     <string name="sources_signing_key_trusted">Usaldatud võti</string>
@@ -389,10 +394,13 @@ Vali, kust selle APK võtta"</string>
     <string name="expert_mode_universal_patches">Universaalsed paigad</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Ühilduvad versioonid</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Tühista nende valik</string>
     <string name="expert_mode_new_patches">Uus</string>
     <string name="expert_mode_options_customized">Kohandatud</string>
     <string name="expert_mode_patch_required_by_installer">Nõutav valitud installimissihtkoha jaoks</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Rakendatud sellegipoolest, nõuab %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Valitud installamise sihtkohaga ei ole saadaval</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Vajalik %s jaoks ehitatud APK</string>
     <string name="expert_mode_multiple_sources_warning_title">Valitud on mitu paigaallikat</string>
@@ -412,13 +420,14 @@ Vali, kust selle APK võtta"</string>
 
 Parimate tulemuste saamiseks soovitab see rakendus kasutada &lt;b&gt;täielikku APK-faili&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Vali teine APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Laadi alla teine APK</string>
     <string name="home_foreign_abi_warning_title">APK teise seadme jaoks</string>
     <string name="home_foreign_abi_warning_message">"Sellel APK-l on kohalik kood ainult arhitektuurile &lt;b&gt;%1$s&lt;/b&gt;, mida see seade (&lt;b&gt;%2$s&lt;/b&gt;) ei saa käivitada.
 
 Parandatud rakendust ei installita siia. Vali selle asemel selle seadme jaoks ehitatud APK"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperimentaalne</string>
     <string name="home_dialog_unsupported_version_experimental_description">Selle versiooni tugi on eksperimentaalne ning see võib olla ebastabiilne või mittetäielik</string>
-    <string name="morphe_experimental_app_version_dialog_title">Kas soovid eksperimenteerida? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Sellel &lt;b&gt;%s&lt;/b&gt; versioonil on varajane eksperimentaalne tugi.
 
 🔧 Ole valmis rakenduse ebatavaliseks käitumiseks või tuvastamata vigadeks, kuna paiku selle rakenduse versiooni jaoks alles lihvitakse"</string>
@@ -426,7 +435,6 @@ Parandatud rakendust ei installita siia. Vali selle asemel selle seadme jaoks eh
     <string name="home_dialog_unsupported_version_dialog_description">See APK ei ole soovitatud rakenduse versioon. Jätkamisel ei pruugi rakendus enam toimida</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Jätka siiski</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Ühilduvad versioonid:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Mitte toetatud</string>
     <string name="home_version_copy">Kopeeri versioon</string>
     <string name="home_version_copied">Versioon kopeeritud</string>
@@ -435,8 +443,8 @@ Parandatud rakendust ei installita siia. Vali selle asemel selle seadme jaoks eh
     <string name="home_dialog_unsupported_version_build_mismatch_description">See on sama versiooni erinev järk. Paigad nõuavad konkreetset järku</string>
     <string name="home_dialog_wrong_package_title">Valitud vale pakett</string>
     <string name="home_dialog_wrong_package_description">Valitud APK ei ole mõeldud rakendusele, mida soovid paigata</string>
-    <string name="home_dialog_expected_package">Oodatud pakett:</string>
-    <string name="home_dialog_selected_package">Valitud pakett:</string>
+    <string name="home_dialog_expected_package">Oodatud pakett</string>
+    <string name="home_dialog_selected_package">Valitud pakett</string>
     <string name="home_outdated_patches_dialog_title">Paigad võivad olla aegunud</string>
     <string name="home_outdated_patches_dialog_message">Uuemad paigad on saadaval, kuid veel alla laadamata</string>
     <string name="home_outdated_patches_dialog_warning">Aegunud patchidega paigutamine võib rakenduse katki teha</string>
@@ -573,7 +581,7 @@ Parandatud rakendust ei installita siia. Vali selle asemel selle seadme jaoks eh
     <string name="home_app_info_uninstall_title">Kas eemaldada see rakendus?</string>
     <string name="home_app_info_uninstall_removes_data">Rakendus ja selle andmed eemaldatakse sellest seadmest</string>
     <string name="batch_uninstall_confirm_body">Valitud rakendused eemaldatakse sinu seadmest jäädavalt</string>
-    <string name="batch_delete_confirm_body">Selle seadme rakendused kustutatakse koos nende andmetega. Kustutatakse ka salvestatud paigutatud ja originaal APK-d</string>
+    <string name="batch_delete_confirm_body">Selle seadme rakendused kustutatakse koos nende andmetega. Kustutatakse ka salvestatud paigatud ja originaalsed APK-d</string>
     <string name="home_app_info_remove_app_warning">See kustutab jäädavalt:</string>
     <string name="home_app_info_delete_item_database">Andmebaasi kirje</string>
     <string name="home_app_info_delete_item_patched_apk">Paigatud APK-fail</string>
@@ -700,10 +708,11 @@ Parandatud rakendust ei installita siia. Vali selle asemel selle seadme jaoks eh
     <string name="patcher_split_step_writing">Ühendatud APK kirjutamine</string>
     <string name="patcher_split_step_finalizing">Ühendatud APK viimistlemine</string>
     <string name="patcher_conflict_title">Paketi konflikt</string>
-    <string name="patcher_conflict_subtitle">Pead olemasoleva versiooni eemaldama</string>
-    <string name="patcher_conflict_unremovable_subtitle">Olemasolevat versiooni ei saa siit kustutada</string>
-    <string name="patcher_conflict_permissions_subtitle">Teised rakendused kasutavad selle poolt deklareritud lubasid</string>
-    <string name="patcher_conflict_hint">Paigatud rakendus kasutab erinevat sertifikaati kui installitud versioon. Eemaldamine kustutab kõik rakenduse andmed</string>
+    <string name="patcher_conflict_hint">Paigaldatud rakendus on allkirjastatud teise võtmeTerega, seega ei saa Android seda uuendada. Eemalda see esmalt. See kustutab rakenduse andmed</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Paigaldatud rakendus näib olevat juba patchitud, kuid teise allkirjavõtme abil. Andmete säilitamiseks importige see võtme jaotisse %1$s ja patchige uuesti. Ilma võtmetta eemaldage rakendus esmalt. See kustutab selle andmed</string>
+    <string name="patcher_conflict_newer_hint">Android ei saa asendada paigaldatud rakendust vanema versiooniga. Andmete säilitamiseks patchige sama või uuema versiooni või eemaldage rakendus esmalt</string>
+    <string name="patcher_conflict_key_installed">Paigaldatud võtme</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Koostatud seadmele %s, seega ei prugu see siin käivituda. Salvestage see, et installida vastavale seadmele</string>
     <string name="patcher_installed_conflict_title">Vajalik on eemaldamine</string>
@@ -903,7 +912,15 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
     <string name="settings_appearance_color_accents_description">Kasutab rõhuvärvi asemel iga rakenduse ja allika oma värvi</string>
     <string name="settings_appearance_outlines">Piirjooned</string>
     <string name="settings_appearance_outlines_description">Joonistab kaartide, paneelide ja nuppude ümber õhukese äärise</string>
+    <string name="settings_appearance_glass">Klaasistiil</string>
     <string name="settings_appearance_blur">Hägu</string>
+    <string name="settings_appearance_glass_solid">Tahke</string>
+    <string name="settings_appearance_glass_solid_description">Peidab päiste, ribade ja paneelide alt läbi keritava sisu</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Mähitud</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Vedelik</string>
+    <string name="settings_appearance_glass_liquid_description">Kõverdab päiste, ribade ja paneelide alt läbi keritavat sisu nagu lens</string>
     <string name="settings_appearance_blur_description">Muudab päiste, ribade ja paneelide alt läbi keritava sisu hägusaks</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Rakenduse keel</string>
@@ -1156,9 +1173,8 @@ Piltide mõõdud peavad olema järgmised:
     <string name="installer_status_shizuku_unsupported">Installitud Shizuku versioon ei ole toetatud</string>
     <string name="installer_action_open_shizuku">Ava Shizuku</string>
     <string name="installer_hint_generic">Installimine ebaõnnestus. Proovi uuesti või vali teine installija</string>
-    <string name="installer_hint_conflict">Selle paketinimega rakendus on juba installitud. Eemalda see enne jätkamist</string>
     <string name="installer_hint_conflict_system">Selle paketi nimega on installitud süsteemirakendus ja süsteemirakendusi ei saa kustutada. Paigutage see omaenda paketi nime alla või kasutage root-õigustega ühendamist</string>
-    <string name="installer_hint_conflict_elsewhere">Teise digitaalse allkirjaga koopia sellest rakendusest on installitud teise profiili, näiteks tööprofiili või privaatse ala, alla. See võib olla ka selline, mis on eemaldatud, kuid mille andmed on alles jäetud. Jätkamiseks eemaldage see koopia</string>
+    <string name="installer_hint_conflict_elsewhere">Teise digitaalse allkirjaga koopia sellest rakendusest on installitud teise seadme kasutaja või teise profiili, näiteks tööprofiili või privaatse ala, alla. See võib olla ka selline, mis on eemaldatud, kuid mille andmed on alles jäetud. Jätkamiseks eemaldage see koopia</string>
     <string name="installer_hint_conflict_permissions">Need rakendused jagavad selle rakendusega lube ja on allkirjastatud teisiti: %s. Kustutage need või paigutage see rakendus omaenda paketi nime alla</string>
     <string name="installer_hint_conflict_permissions_unremovable">Need rakendused jagavad selle rakendusega õigusi ja on allkirjastatud erinevalt: %s. Mõneid ei saa siit uninstallida, seega paigandage see rakendus omaenda paketi nime alla</string>
     <string name="installer_confirm_notification_title">Kinnita installimine</string>
@@ -1167,9 +1183,10 @@ Piltide mõõdud peavad olema järgmised:
     <string name="installer_external_launched">Avatakse %s…</string>
     <string name="installer_external_timeout">%s ei kinnitanud installimisti. Kontrolli teist rakendust ja proovi uuesti</string>
     <string name="installer_external_success">%s teatas edukast installimisest</string>
-    <string name="installer_unavailable_title">%s pole saadaval</string>
+    <string name="installer_unavailable_badge">Installator pole saadaval</string>
     <string name="installer_unavailable_message">Sinu eelistatud installija (%s) pole hetkel saadaval. Saad probleemi parandada ja uuesti proovida või kasutada selle asemel standardset installijat</string>
-    <string name="installer_unavailable_shizuku_hint">Veendu, et Shizuku on käivitatud ja sellele rakendusele on antud luba</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Installimist võib uuesti proovida</string>
     <string name="installer_choose_another">Vali teine installija</string>
     <string name="installer_play_store_warning_title">Kas installida imiteerides Play poodi?</string>
     <string name="installer_play_store_warning_message">Paigatud rakendus märgistatakse kui Google Play poest installitud. See võib aidata sellistel teenustel nagu Android Auto seda Play poe rakendusena tuvastada, kuid see ei ole garanteeritud iga rakenduse või seadme puhul. Käitumine võib varieeruda sõltuvalt Androidi versioonist, ROM-ist, seadme margist ja rakendusepõhistest kontrollidest</string>
@@ -1499,11 +1516,10 @@ Piltide mõõdud peavad olema järgmised:
     <string name="filter">Filter</string>
     <string name="group">Grupp</string>
     <string name="reset">Lähtesta</string>
-    <string name="reset_all">Lähtesta kõik</string>
+    <string name="reset_all">Hoiuta kõik</string>
     <string name="apply">Rakenda</string>
     <string name="confirm">Kinnita</string>
     <string name="warning">Hoiatus</string>
-    <string name="error_">Viga</string>
     <string name="failed">Nurjus</string>
     <string name="canceled">Tühistatud</string>
     <string name="ready">Valmis</string>
@@ -1651,6 +1667,8 @@ Piltide mõõdud peavad olema järgmised:
     <string name="ready_to_install_update">Valmis uuenduse installimiseks</string>
     <string name="update_completed">Uuendus on installitud</string>
     <string name="install_update_manager_failed">Uuenduse installimine ebaõnnestus</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Installitud Morphe on allkirjastatud erineva võtmega, seega ei saa Android seda värskendada. Tee sellest varundus %1$s, uninstalli see ja installi seejärel uus versioon %2$s</string>
     <string name="installing_manager_update">Uuendust installitakse…</string>
     <string name="installing_manager_update_hint">Uuenduse lõpetamiseks Morphe sulgub</string>
     <string name="downloading_manager_update">Uuenduste alla laadimine…</string>

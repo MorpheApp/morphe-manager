@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe अपडेट उपलब्ध है</string>
     <string name="home_update_available_subtitle">नया वर्जन इंस्टॉल करने के लिए तैयार है</string>
+    <string name="home_whats_new_subtitle">नया क्या है देखने के लिए टैप करें</string>
+    <string name="home_manager_update_failed_subtitle">क्या गलत हुआ यह देखने के लिए टैप करें</string>
     <string name="home_blocked_source_title">ब्लॉक किया गया पैच सोर्स मिला है</string>
     <string name="home_blocked_source_subtitle">देखने और हटाने के लिए टैप करें</string>
     <string name="home_metadata_errors_title">कुछ पैच सोर्स अनुपलब्ध हैं</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">उन्हें डाउनलोड करने के लिए टैप करें</string>
     <string name="home_repatch_available_subtitle">नए पैच या ऐप वर्ज़न</string>
     <string name="home_repatch_available_add_subtitle">कतार में जोड़ने के लिए टैप करें</string>
+    <string name="home_update_incomplete">अपडेट अधूरा है</string>
     <string name="home_update_error">अपडेट विफल रहा</string>
     <string name="home_update_error_subtitle">सोर्स अपडेट करते समय कुछ गड़बड़ी हुई</string>
     <string name="home_updating_sources">सोर्स अपडेट हो रहे हैं…</string>
@@ -220,6 +223,7 @@
     <string name="sources_management_metadata_unavailable_hint">नवीनतम रिलीज़ की जाँच नहीं की जा सकी। इंस्टॉल किए गए बंडल के साथ पैचिंग अभी भी काम कर रही है, और अगली अपडेट जाँच फिर से प्रयास करेगी</string>
     <string name="sources_management_metadata_unavailable_hint_missing">पैच बंडल डाउनलोड नहीं किया जा सका। स्रोत URL गलत हो सकता है या फ़ाइल मौजूद नहीं है</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">पैच बंडल डाउनलोड नहीं किया जा सका। स्रोत URL गलत हो सकता है या फ़ाइल मौजूद नहीं है। इसे बदलने के लिए टैप करें</string>
+    <string name="sources_management_awaits_download_hint">पैच बंडल अभी तक डाउनलोड नहीं हुआ है। इसे डाउनलोड करने के लिए टैप करें</string>
     <string name="sources_management_outdated_manager_badge">Morphe को अपडेट करें</string>
     <string name="sources_management_outdated_manager_hint">यह स्रोत पैचर %1$s के लिए बनाया गया है, लेकिन Morphe %2$s में पैचर %3$s शामिल है। इसका उपयोग करने के लिए Morphe को अपडेट करें</string>
     <string name="sources_management_held_back_badge">क्रैश हो गया</string>
@@ -270,7 +274,8 @@
     <string name="sources_signing_key_changed_local">फ़ाइल उस कुंजी द्वारा हस्ताक्षरित नहीं है जिसे इस स्रोत ने पहले उपयोग किया था। इस पर भरोसा करने के लिए, स्रोत को हटा दें और फ़ाइल को फिर से जोड़ें</string>
     <string name="sources_release_incomplete_named">\'%s\' को अपडेट नहीं किया गया क्योंकि इसकी नवीनतम रिलीज़ में ऐसे कोई पैच नहीं हैं जिन्हें Morphe लोड कर सके</string>
     <string name="sources_release_incomplete_local">फ़ाइल में ऐसे कोई पैच नहीं हैं जिन्हें Morphe लोड कर सके। संभवतः इसे Android सपोर्ट के बिना बनाया गया था</string>
-    <string name="sources_signing_key_trust_title">क्या आप नई कुंजी पर भरोसा करते हैं?</string>
+    <string name="sources_signing_key_changed">साइनिंग की बदल गई है</string>
+    <string name="sources_signing_key_missing">रिलीज़ साइन नहीं की गई है</string>
     <string name="sources_signing_key_trust_message">नवीनतम रिलीज़ एक अलग कुंजी द्वारा हस्ताक्षरित है। या तो डेवलपर ने अपनी कुंजी बदल दी है, या किसी और ने इस रिलीज़ को प्रकाशित किया है। इस पर तभी भरोसा करें जब डेवलपर ने नई कुंजी की घोषणा की हो</string>
     <string name="sources_signing_key_trust_message_unsigned">नवीनतम रिलीज़ हस्ताक्षरित नहीं है। या तो डेवलपर ने रिलीज़ को हस्ताक्षरित करना बंद कर दिया है, या किसी और ने इस रिलीज़ को प्रकाशित किया है। इस पर तभी भरोसा करें जब डेवलपर ने इसकी घोषणा की हो</string>
     <string name="sources_signing_key_trusted">भरोसेमंद कुंजी</string>
@@ -389,10 +394,13 @@
     <string name="expert_mode_universal_patches">सार्वभौमिक पैच</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">संगत संस्करण</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">उन्हें डीसेलेक्ट करें</string>
     <string name="expert_mode_new_patches">नया</string>
     <string name="expert_mode_options_customized">अनुकूलित</string>
     <string name="expert_mode_patch_required_by_installer">चयनित इंस्टॉलेशन लक्ष्य के लिए आवश्यक</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">फिर भी लागू किया गया, %s द्वारा आवश्यक</string>
     <string name="expert_mode_patch_unavailable_for_installer">चयनित इंस्टॉलेशन लक्ष्य के लिए उपलब्ध नहीं है</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s के लिए एक APK बिल्ट करने की आवश्यकता है</string>
     <string name="expert_mode_multiple_sources_warning_title">कई पैच स्रोत चुने गए हैं</string>
@@ -412,13 +420,14 @@
 
 सर्वोत्तम परिणामों के लिए, यह ऐप एक &lt;b&gt;पूर्ण APK&lt;/b&gt; को पैच करने की अनुशंसा करता है"</string>
     <string name="home_split_apk_warning_pick_another">कोई दूसरा APK चुनें</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">दूसरा APK डाउनलोड करें</string>
     <string name="home_foreign_abi_warning_title">किसी अन्य डिवाइस के लिए APK</string>
     <string name="home_foreign_abi_warning_message">"इस APK में केवल &lt;b&gt;%1$s&lt;/b&gt; के लिए नेटिव कोड है, जिसे यह डिवाइस (&lt;b&gt;%2$s&lt;/b&gt;) नहीं चला सकता।
 
 पैच किया गया ऐप यहाँ इंस्टॉल नहीं होगा। इसके बजाय इस डिवाइस के लिए बिल्ट APK चुनें"</string>
     <string name="home_dialog_unsupported_version_experimental_label">प्रायोगिक</string>
     <string name="home_dialog_unsupported_version_experimental_description">इस संस्करण का प्रायोगिक समर्थन है और अस्थिर या अधूरा हो सकता है</string>
-    <string name="morphe_experimental_app_version_dialog_title">क्या आप प्रयोग करना चाहेंगे? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"&lt;b&gt;%s&lt;/b&gt; के इस वर्ज़न में शुरुआती प्रायोगिक सपोर्ट है।
 
 🔧 ऐप के व्यवहार में अजीबोगरीब बदलाव या अज्ञात बग्स की उम्मीद रखें क्योंकि इस ऐप वर्ज़न के लिए पैच को रिफ़ाइन किया जा रहा है"</string>
@@ -426,7 +435,6 @@
     <string name="home_dialog_unsupported_version_dialog_description">यह APK अनुशंसित एप्लिकेशन संस्करण नहीं है। जारी रखना परिणामस्वरूप एक कार्यक्षम एप्लिकेशन नहीं हो सकता है।</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">अब भी आगे बढ़ें</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">संगत संस्करण:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">असंगत</string>
     <string name="home_version_copy">वर्जन कॉपी करें</string>
     <string name="home_version_copied">वर्जन कॉपी किया गया</string>
@@ -435,8 +443,8 @@
     <string name="home_dialog_unsupported_version_build_mismatch_description">यह उसी संस्करण का एक अलग निर्माण है। पैच को एक विशिष्ट निर्माण की आवश्यकता होती है</string>
     <string name="home_dialog_wrong_package_title">गलत पैकेज चुना गया</string>
     <string name="home_dialog_wrong_package_description">चुनी गई APK उस ऐप के लिए नहीं है जिसे आप पैच करना चाहते थे</string>
-    <string name="home_dialog_expected_package">अपेक्षित पैकेज:</string>
-    <string name="home_dialog_selected_package">चयनित पैकेज:</string>
+    <string name="home_dialog_expected_package">अपेक्षित पैकेज</string>
+    <string name="home_dialog_selected_package">चयनित पैकेज</string>
     <string name="home_outdated_patches_dialog_title">पैच पुराने हो सकते हैं</string>
     <string name="home_outdated_patches_dialog_message">नए पैच उपलब्ध हैं लेकिन अभी तक डाउनलोड नहीं किए गए हैं</string>
     <string name="home_outdated_patches_dialog_warning">पुराने पैच से पैच करने पर ऐप टूट सकता है</string>
@@ -700,10 +708,11 @@
     <string name="patcher_split_step_writing">मर्ज किया गया APK लिख रहे हैं</string>
     <string name="patcher_split_step_finalizing">मर्ज किए गए APK को अंतिम रूप दे रहे हैं</string>
     <string name="patcher_conflict_title">पैकेज टकराव</string>
-    <string name="patcher_conflict_subtitle">आपको मौजूदा संस्करण अनइंस्टॉल करना होगा</string>
-    <string name="patcher_conflict_unremovable_subtitle">मौजूदा वर्ज़न को यहाँ से अनइंस्टॉल नहीं किया जा सकता</string>
-    <string name="patcher_conflict_permissions_subtitle">अन्य ऐप्स उन अनुमतियों को रखे हुए हैं जिन्हें यह घोषित करता है</string>
-    <string name="patcher_conflict_hint">पैच किया गया ऐप इंस्टॉल किए गए संस्करण से अलग प्रमाणपत्र का उपयोग करता है। अनइंस्टॉल करने से सभी ऐप डेटा मिट जाएगा।</string>
+    <string name="patcher_conflict_hint">इंस्टॉल किया गया ऐप एक अलग की के साथ साइन किया गया है, इसलिए Android इसे अपडेट नहीं कर सकता। पहले इसे अनइंस्टॉल करें। इससे इसका डेटा मिट जाएगा</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">इंस्टॉल किया गया ऐप पहले से पैच किया हुआ लगता है, लेकिन एक अलग साइनिंग की के साथ। इसके डेटा को सुरक्षित रखने के लिए, उस की को %1$s में इम्पोर्ट करें और फिर से पैच करें। की के बिना, पहले ऐप को अनइंस्टॉल करें। इससे इसका डेटा मिट जाएगा</string>
+    <string name="patcher_conflict_newer_hint">Android इंस्टॉल किए गए ऐप को पुराने वर्ज़न से नहीं बदल सकता। इसके डेटा को सुरक्षित रखने के लिए उसी या नए वर्ज़न को पैच करें, या पहले इसे अनइंस्टॉल करें</string>
+    <string name="patcher_conflict_key_installed">इंस्टॉल की गई की</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s के लिए बनाया गया है, इसलिए यह यहाँ शुरू नहीं हो सकता है। उस डिवाइस पर इंस्टॉल करने के लिए इसे सेव करें</string>
     <string name="patcher_installed_conflict_title">अनइंस्टॉल आवश्यक है</string>
@@ -807,6 +816,7 @@
     <string name="patcher_out_of_memory_message">पैचर की %1$s MB हीप के साथ मेमोरी समाप्त हो गई। यह ऐप चयनित पैचों के लिए बहुत बड़ा है। कम पैच स्रोतों के साथ पैच करने का प्रयास करें, या कम पैच चुनें</string>
     <string name="install_app_success">सफलतापूर्वक इंस्टॉल हो गया</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">ऐप इंस्टॉल हो गया है, लेकिन Morphe इसे आपके पैच किए गए ऐप्स में नहीं जोड़ सका</string>
     <string name="install_app_fail">अप्लिकेशन को तैयार करना असफल रहा: %s</string>
     <string name="install_ignore_signature">फिर भी स्थापित करें</string>
     <string name="install_ignore_signature_description">ऐप डेटा रखता है, लेकिन केवल तभी काम करता है जब कोई रूट मॉड्यूल Android की हस्ताक्षर सत्यापन अक्षम करता है।</string>
@@ -902,7 +912,15 @@
     <string name="settings_appearance_color_accents_description">एक्सेंट रंग के बजाय प्रत्येक ऐप और स्रोत का अपना-अपना रंग उपयोग करता है</string>
     <string name="settings_appearance_outlines">आउटलाइन</string>
     <string name="settings_appearance_outlines_description">कार्ड, पैनल और बटन के चारों ओर एक पतली किनारी बनाता है</string>
+    <string name="settings_appearance_glass">ग्लास स्टाइल</string>
     <string name="settings_appearance_blur">ब्लर</string>
+    <string name="settings_appearance_glass_solid">सॉलिड</string>
+    <string name="settings_appearance_glass_solid_description">हेडर, बार और पैनल के नीचे स्क्रॉल होने वाली सामग्री को छिपाता है</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">फ्रॉस्टेड</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">लिक्विड</string>
+    <string name="settings_appearance_glass_liquid_description">लेंस की तरह हेडर, बार और पैनल के नीचे स्क्रॉल होने वाली सामग्री को मोड़ता है</string>
     <string name="settings_appearance_blur_description">हेडर, बार और पैनल के नीचे स्क्रॉल होने वाली सामग्री को धुंधला करता है</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">एप्लिकेशन भाषा</string>
@@ -1155,9 +1173,8 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">इंस्टॉल किया गया शिज़ुकू वर्जन समर्थित नहीं है</string>
     <string name="installer_action_open_shizuku">Shizuku खोलें</string>
     <string name="installer_hint_generic">इंस्टॉलेशन विफल रही. पुन: प्रयास करें या अलग इंस्टॉलर का उपयोग करें।</string>
-    <string name="installer_hint_conflict">इस पैकेज नाम के साथ अन्य ऐप पहले से ही इंस्टॉल किया गया है. आगे बढ़ने से पहले इसे अनइंस्टॉल करें।</string>
     <string name="installer_hint_conflict_system">इस पैकेज नाम वाला एक सिस्टम ऐप इंस्टॉल है, और सिस्टम ऐप्स को अनइंस्टॉल नहीं किया जा सकता। इसे इसके अपने पैकेज नाम के तहत पैच करें, या इसे रूट के साथ माउंट करें</string>
-    <string name="installer_hint_conflict_elsewhere">इस ऐप की अलग तरह से साइन की गई एक कॉपी किसी अन्य प्रोफ़ाइल में इंस्टॉल है, जैसे कि वर्क प्रोफ़ाइल या प्राइवेट स्पेस। यह एक ऐसा ऐप भी हो सकता है जिसे डेटा रखे हुए अनइंस्टॉल कर दिया गया हो। आगे बढ़ने के लिए उस कॉपी को हटा दें</string>
+    <string name="installer_hint_conflict_elsewhere">इस ऐप की एक अलग तरह से साइन की गई कॉपी इस डिवाइस के किसी अन्य उपयोगकर्ता के लिए या किसी अन्य प्रोफ़ाइल में इंस्टॉल है, जैसे कि वर्क प्रोफ़ाइल या प्राइवेट स्पेस। यह वह ऐप भी हो सकता है जिसे डेटा सुरक्षित रखकर अनइंस्टॉल किया गया था। आगे बढ़ने के लिए उस कॉपी को हटा दें</string>
     <string name="installer_hint_conflict_permissions">ये ऐप्स इस ऐप के साथ अनुमतियाँ साझा करते हैं और अलग तरह से साइन किए गए हैं: %s। उन्हें अनइंस्टॉल करें, या इस ऐप को इसके अपने पैकेज नाम के तहत पैच करें</string>
     <string name="installer_hint_conflict_permissions_unremovable">ये ऐप्स इस ऐप के साथ अनुमतियाँ साझा करते हैं और अलग तरह से हस्ताक्षरित हैं: %s। कुछ को यहाँ से अनइंस्टॉल नहीं किया जा सकता, इसलिए इस ऐप को इसके अपने पैकेज नाम के तहत पैच करें</string>
     <string name="installer_confirm_notification_title">इंस्टॉलेशन की पुष्टि करें</string>
@@ -1166,9 +1183,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">%s खोला जा रहा है</string>
     <string name="installer_external_timeout">%s ने स्थापना की पुष्टि नहीं की। दूसरे ऐप की जांच करें और फिर से प्रयास करें।</string>
     <string name="installer_external_success">%s ने सफल स्थापना की सूचना दी।</string>
-    <string name="installer_unavailable_title">%s उपलब्ध नहीं है</string>
+    <string name="installer_unavailable_badge">इंस्टॉलर उपलब्ध नहीं है</string>
     <string name="installer_unavailable_message">आपका प्राथमिक इंस्टॉलर (%s) वर्तमान में उपलब्ध नहीं है. समस्या को ठीक करें और पुन: प्रयास करें, या मानक इंस्टॉलर का उपयोग करें।</string>
-    <string name="installer_unavailable_shizuku_hint">सुनिश्चित करें कि Shizuku चल रहा है और इस ऐप को अनुमति दी गई है।</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">आप इंस्टॉलेशन को फिर से प्रयास कर सकते हैं</string>
     <string name="installer_choose_another">कोई दूसरा इंस्टॉलर चुनें</string>
     <string name="installer_play_store_warning_title">प्ले स्टोर के रूप में इंस्टॉल करें?</string>
     <string name="installer_play_store_warning_message">पैच किए गए ऐप को Google Play Store से इंस्टॉल के रूप में रिकॉर्ड किया जाएगा। यह Android Auto जैसी सेवाओं को इसे Play Store ऐप के रूप में पहचानने में मदद कर सकता है, लेकिन हर ऐप या डिवाइस के लिए इसकी गारंटी नहीं है। व्यवहार Android संस्करण, ROM, डिवाइस ब्रांड और ऐप-विशिष्ट जांच के आधार पर भिन्न हो सकता है।</string>
@@ -1502,7 +1520,6 @@ morphe_header_custom_dark.png
     <string name="apply">लागू करें</string>
     <string name="confirm">पुष्टि करें</string>
     <string name="warning">चेतावनी</string>
-    <string name="error_">त्रुटि</string>
     <string name="failed">विफल</string>
     <string name="canceled">रद्द कर दिया गया</string>
     <string name="ready">तैयार</string>
@@ -1650,6 +1667,8 @@ morphe_header_custom_dark.png
     <string name="ready_to_install_update">अपडेट इंस्टॉल करने के लिए तैयार</string>
     <string name="update_completed">अपडेट इंस्टॉल हो गया</string>
     <string name="install_update_manager_failed">अपडेट स्थापित करने में विफल</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">इंस्टॉल किया गया Morphe एक अलग कुंजी से हस्ताक्षरित है, इसलिए Android इसे अपडेट नहीं कर सकता। %1$s में इसका बैकअप लें, इसे अनइंस्टॉल करें, फिर %2$s से नया वर्ज़न इंस्टॉल करें</string>
     <string name="installing_manager_update">अपडेट इंस्टॉल हो रहा है…</string>
     <string name="installing_manager_update_hint">अपडेट पूरा करने के लिए Morphe बंद हो जाएगा</string>
     <string name="downloading_manager_update">अपडेट डाउनलोड हो रहा है…</string>

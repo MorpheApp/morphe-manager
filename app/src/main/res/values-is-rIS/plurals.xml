@@ -42,6 +42,7 @@
         <item quantity="one">Bæta við %s uppruna</item>
         <item quantity="other">Bæta við %s uppruna</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Plástrauppsprettur fyrir %s app</item>
         <item quantity="other">Plástrauppsprettur fyrir %s öpp</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s uppspretta er falin fyrir þetta forrit. Veldu forritið í flipanum Forrit og opnaðu Laga uppsprettur til að færa hana aftur</item>
         <item quantity="other">%s uppsprettur eru falnar fyrir þetta forrit. Veldu forritið í flipanum Forrit og opnaðu Laga uppsprettur til að færa þær aftur</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s valda plásturinn er hannaður fyrir aðrar útgáfur forritsins og gæti mistekist</item>
+        <item quantity="other">%s valdir plástrar eru hannaðir fyrir aðrar útgáfur forritsins og gætu mistekist</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s uppspretta falin. Ýttu til að sýna</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d nýtt</item>
         <item quantity="other">%1$s · %2$d ný</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s ný útgáfa</item>
-        <item quantity="other">%s nýjar útgáfur</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d virkur tengill</item>
         <item quantity="other">%d virkir tenglar</item>

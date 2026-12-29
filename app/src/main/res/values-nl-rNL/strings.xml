@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe-update beschikbaar</string>
     <string name="home_update_available_subtitle">Nieuwe versie gereed voor installatie</string>
+    <string name="home_whats_new_subtitle">Tik om te zien wat er nieuw is</string>
+    <string name="home_manager_update_failed_subtitle">Tik om te zien wat er misging</string>
     <string name="home_blocked_source_title">Geblokkeerde patchbron gedetecteerd</string>
     <string name="home_blocked_source_subtitle">Tik om te bekijken en te verwijderen</string>
     <string name="home_metadata_errors_title">Sommige patchbronnen zijn niet beschikbaar</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">Tik om ze te downloaden</string>
     <string name="home_repatch_available_subtitle">Nieuwe patches of app-versies</string>
     <string name="home_repatch_available_add_subtitle">Tik om toe te voegen aan de wachtrij</string>
+    <string name="home_update_incomplete">Update onvolledig</string>
     <string name="home_update_error">Update mislukt</string>
     <string name="home_update_error_subtitle">Er is iets misgegaan tijdens het bijwerken van bronnen</string>
     <string name="home_updating_sources">Bronnen worden bijgewerkt…</string>
@@ -220,6 +223,7 @@
     <string name="sources_management_metadata_unavailable_hint">De nieuwste release kon niet worden gecontroleerd. Patchen met het geïnstalleerde pakket werkt nog steeds, en bij de volgende updatecontrole wordt het opnieuw geprobeerd</string>
     <string name="sources_management_metadata_unavailable_hint_missing">De patch-bundel kon niet worden gedownload. De bron-URL is mogelijk onjuist of het bestand bestaat niet</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">De patchbundel kon niet worden gedownload. De bron-URL is mogelijk onjuist of het bestand bestaat niet. Tik om deze te wijzigen</string>
+    <string name="sources_management_awaits_download_hint">De patchbundel is nog niet gedownload. Tik om deze te downloaden</string>
     <string name="sources_management_outdated_manager_badge">Update Morphe</string>
     <string name="sources_management_outdated_manager_hint">Deze bron is gebouwd voor patcher %1$s, maar Morphe %2$s bevat patcher %3$s. Update Morphe om deze te gebruiken</string>
     <string name="sources_management_held_back_badge">Gecrasht</string>
@@ -270,7 +274,8 @@
     <string name="sources_signing_key_changed_local">Dit bestand is niet ondertekend met de sleutel die de vorige bron gebruikte. Om dit te vertrouwen, verwijder de bron en voeg het bestand opnieuw toe</string>
     <string name="sources_release_incomplete_named">\'%s\' is niet bijgewerkt omdat de nieuwste release geen patches heeft die Morphe kan laden</string>
     <string name="sources_release_incomplete_local">Het bestand heeft geen patches die Morphe kan laden. Het is waarschijnlijk gebouwd zonder Android-ondersteuning</string>
-    <string name="sources_signing_key_trust_title">De nieuwe sleutel vertrouwen?</string>
+    <string name="sources_signing_key_changed">Ondertekeningssleutel gewijzigd</string>
+    <string name="sources_signing_key_missing">Release niet ondertekend</string>
     <string name="sources_signing_key_trust_message">De laatste release is met een andere sleutel ondertekend. Ofwel de ontwikkelaar heeft diens sleutel vervangen, of iemand anders heeft deze uitgave gepubliceerd. Vertrouw dit alleen als de ontwikkelaar een nieuwe sleutel heeft aangekondigd</string>
     <string name="sources_signing_key_trust_message_unsigned">De nieuwste uitgave is niet ondertekend. Ofwel de ontwikkelaar is gestopt met uitgaven ondertekenen, of iemand anders heeft deze uitgave vrijgegeven. Vertrouw dit alleen als de ontwikkelaar dit heeft aangekondigd.</string>
     <string name="sources_signing_key_trusted">Vertrouwde sleutel</string>
@@ -389,10 +394,13 @@ Kies waar de APK vandaan moet worden gehaald"</string>
     <string name="expert_mode_universal_patches">Universele patches</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Compatibele versies</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Deselecteer ze</string>
     <string name="expert_mode_new_patches">Nieuw</string>
     <string name="expert_mode_options_customized">Aangepast</string>
     <string name="expert_mode_patch_required_by_installer">Vereist voor het geselecteerde installatiedoel</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Toch toegepast, vereist door %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Niet beschikbaar voor het geselecteerde installatiedoel</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Heeft een APK nodig die is gebouwd voor %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Meerdere patch-bronnen geselecteerd</string>
@@ -412,13 +420,14 @@ Kies waar de APK vandaan moet worden gehaald"</string>
 
 Voor de beste resultaten beveelt deze app aan om een &lt;b&gt;volledig APK&lt;/b&gt; te patchen"</string>
     <string name="home_split_apk_warning_pick_another">Selecteer een ander APK-bestand</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Download een andere APK</string>
     <string name="home_foreign_abi_warning_title">APK voor een ander apparaat</string>
     <string name="home_foreign_abi_warning_message">"Deze APK heeft alleen native code voor &lt;b&gt;%1$s&lt;/b&gt;, wat dit apparaat (&lt;b&gt;%2$s&lt;/b&gt;) niet kan uitvoeren.
 
 De gepatchte app kan hier niet worden geïnstalleerd. Kies in plaats daarvan een APK die is gebouwd voor dit apparaat"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Experimenteel</string>
     <string name="home_dialog_unsupported_version_experimental_description">Deze versie heeft experimentele ondersteuning en kan instabiel of onvolledig zijn</string>
-    <string name="morphe_experimental_app_version_dialog_title">Wilt u experimenteren? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Deze versie van &lt;b&gt;%s&lt;/b&gt; heeft vroege experimentele ondersteuning.
 
 🔧 Houd rekening met vreemd app-gedrag of onbekende bugs terwijl de patches voor deze app-versie worden verfijnd"</string>
@@ -426,7 +435,6 @@ De gepatchte app kan hier niet worden geïnstalleerd. Kies in plaats daarvan een
     <string name="home_dialog_unsupported_version_dialog_description">Deze APK is geen aanbevolen app-versie. Doorgaan kan ertoe leiden dat de app niet werkt</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Toch doorgaan</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Compatibele versies:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Niet ondersteund</string>
     <string name="home_version_copy">Versie kopiëren</string>
     <string name="home_version_copied">Versie gekopieerd</string>
@@ -435,8 +443,8 @@ De gepatchte app kan hier niet worden geïnstalleerd. Kies in plaats daarvan een
     <string name="home_dialog_unsupported_version_build_mismatch_description">Dit is een andere build van dezelfde versie. De patches vereisen een specifieke build</string>
     <string name="home_dialog_wrong_package_title">Verkeerde package geselecteerd</string>
     <string name="home_dialog_wrong_package_description">Het geselecteerde APK-bestand is niet geschikt voor de applicatie die u wilde patchen</string>
-    <string name="home_dialog_expected_package">Verwacht pakket:</string>
-    <string name="home_dialog_selected_package">Geselecteerd pakket:</string>
+    <string name="home_dialog_expected_package">Verwacht pakket</string>
+    <string name="home_dialog_selected_package">Geselecteerd pakket</string>
     <string name="home_outdated_patches_dialog_title">Patches kunnen verouderd zijn</string>
     <string name="home_outdated_patches_dialog_message">Nieuwere patches zijn beschikbaar, maar nog niet gedownload</string>
     <string name="home_outdated_patches_dialog_warning">Het installeren van verouderde patches kan ertoe leiden dat de app niet meer werkt</string>
@@ -700,10 +708,11 @@ De gepatchte app kan hier niet worden geïnstalleerd. Kies in plaats daarvan een
     <string name="patcher_split_step_writing">Het schrijven van het samengevoegde APK</string>
     <string name="patcher_split_step_finalizing">Finalisatie van het samengevoegde APK</string>
     <string name="patcher_conflict_title">Pakketconflict</string>
-    <string name="patcher_conflict_subtitle">Je moet de bestaande versie verwijderen</string>
-    <string name="patcher_conflict_unremovable_subtitle">De bestaande versie kan hier niet worden verwijderd</string>
-    <string name="patcher_conflict_permissions_subtitle">Andere apps hebben de machtigingen die het declareert</string>
-    <string name="patcher_conflict_hint">De aangepaste app gebruikt een ander certificaat dan de geïnstalleerde versie. Door het verwijderen worden alle app-gegevens gewist.</string>
+    <string name="patcher_conflict_hint">De geïnstalleerde app is ondertekend met een andere sleutel, waardoor Android deze niet kan bijwerken. Verwijder deze eerst. Hiermee worden de gegevens gewist</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">De geïnstalleerde app lijkt al gepatcht te zijn, maar met een andere ondertekeningssleutel. Om de gegevens te behouden, importeer die sleutel in %1$s en patch opnieuw. Zonder de sleutel moet de app eerst worden gedeïnstalleerd. Dit wist de gegevens ervan</string>
+    <string name="patcher_conflict_newer_hint">Android kan de geïnstalleerde app niet vervangen door een oudere versie. Patch dezelfde of een nieuwere versie om de gegevens te behouden, of installeer deze eerst opnieuw</string>
+    <string name="patcher_conflict_key_installed">Geïnstalleerde sleutel</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Gebouwd voor %s, dus het start hier mogelijk niet. Sla het op om op dat apparaat te installeren</string>
     <string name="patcher_installed_conflict_title">Vereiste deïnstallatie</string>
@@ -807,6 +816,7 @@ Deïnstalleren wist alle app-gegevens permanent."</string>
     <string name="patcher_out_of_memory_message">De patcher is buiten geheugen geraakt met een heap van %1$s MB. Deze app is te groot voor de geselecteerde patches. Probeer te patchen met minder patchbronnen, of selecteer minder patches</string>
     <string name="install_app_success">Succesvol geïnstalleerd</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">De app is geïnstalleerd, maar Morphe kon deze niet toevoegen aan je gepatchte apps</string>
     <string name="install_app_fail">Kon app niet installeren: %s</string>
     <string name="install_ignore_signature">Toch installeren</string>
     <string name="install_ignore_signature_description">Behoudt de app-gegevens, maar werkt alleen als een root-module de handtekeningverificatie van Android uitschakelt.</string>
@@ -902,7 +912,15 @@ Deïnstalleren wist alle app-gegevens permanent."</string>
     <string name="settings_appearance_color_accents_description">Gebruikt de kleur van elke app en bron in plaats van het accent</string>
     <string name="settings_appearance_outlines">Contouren</string>
     <string name="settings_appearance_outlines_description">Tekent een dunne rand rond kaarten, panelen en knoppen</string>
+    <string name="settings_appearance_glass">Glasstijl</string>
     <string name="settings_appearance_blur">Vervaging</string>
+    <string name="settings_appearance_glass_solid">Massief</string>
+    <string name="settings_appearance_glass_solid_description">Verbergt wat onder kopteksten, balken en panelen verschuift</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Gematteerd</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Vloeibaar</string>
+    <string name="settings_appearance_glass_liquid_description">Buigt wat onder kopteksten, balken en panelen verschuift als een lens</string>
     <string name="settings_appearance_blur_description">Vervaagt wat onder kopteksten, balken en panelen verschuift</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">App-taal</string>
@@ -1155,9 +1173,8 @@ De afmetingen van de afbeelding moeten als volgt zijn:
     <string name="installer_status_shizuku_unsupported">De geïnstalleerde Shizuku-versie wordt niet ondersteund</string>
     <string name="installer_action_open_shizuku">Shizuku openen</string>
     <string name="installer_hint_generic">De installatie is mislukt. Probeer het opnieuw of schakel over naar een ander installatieprogramma</string>
-    <string name="installer_hint_conflict">Een andere app met hetzelfde pakketnaam is al geïnstalleerd. Verwijder deze voordat u doorgaat</string>
     <string name="installer_hint_conflict_system">Een systeem-app met deze pakketnaam is geïnstalleerd, en systeem-apps kunnen niet worden verwijderd. Patch het onder een eigen pakketnaam, of mount het met root</string>
-    <string name="installer_hint_conflict_elsewhere">Een anders ondertekende kopie van deze app is geïnstalleerd in een ander profiel, zoals een werkprofiel of privéruimte. Het kan ook een app zijn die is verwijderd terwijl de gegevens zijn behouden. Verwijder die kopie om door te gaan</string>
+    <string name="installer_hint_conflict_elsewhere">Een anders ondertekende kopie van deze app is geïnstalleerd voor een andere gebruiker van dit apparaat of in een ander profiel, zoals een werkprofiel of privéruimte. Het kan ook een kopie zijn die is gedeïnstalleerd terwijl de gegevens zijn bewaard. Verwijder die kopie om door te gaan</string>
     <string name="installer_hint_conflict_permissions">Deze apps delen machtigingen met deze app en zijn anders ondertekend: %s. Verwijder ze, of patch deze app onder een eigen pakketnaam</string>
     <string name="installer_hint_conflict_permissions_unremovable">Deze apps delen machtigingen met deze app en zijn anders ondertekend: %s. Sommige kunnen hier niet worden verwijderd, patch deze app dus onder een eigen pakketnaam</string>
     <string name="installer_confirm_notification_title">Bevestig de installatie</string>
@@ -1166,9 +1183,10 @@ De afmetingen van de afbeelding moeten als volgt zijn:
     <string name="installer_external_launched">%s wordt geopend…</string>
     <string name="installer_external_timeout">%s heeft de installatie niet bevestigd. Controleer de andere app en probeer het opnieuw</string>
     <string name="installer_external_success">%s heeft een succesvolle installatie gemeld</string>
-    <string name="installer_unavailable_title">%s niet beschikbaar</string>
+    <string name="installer_unavailable_badge">Installer niet beschikbaar</string>
     <string name="installer_unavailable_message">Uw voorkeursinstallatieprogramma (%s) is momenteel niet beschikbaar. U kunt het probleem oplossen en opnieuw proberen of het standaardinstallatieprogramma gebruiken</string>
-    <string name="installer_unavailable_shizuku_hint">Zorg ervoor dat Shizuku draait en dat toestemming is gegeven aan deze app</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Je kunt de installatie opnieuw proberen</string>
     <string name="installer_choose_another">Kies een andere installateur</string>
     <string name="installer_play_store_warning_title">Installeren als Play Store?</string>
     <string name="installer_play_store_warning_message">De gepatchte app wordt geregistreerd als geïnstalleerd vanuit de Google Play Store. Dit kan services zoals Android Auto helpen om het te herkennen als een Play Store-app, maar dit is niet gegarandeerd voor elke app of elk apparaat. Het gedrag kan variëren per Android-versie, ROM, apparaatmerk en app-specifieke controles.</string>
@@ -1502,7 +1520,6 @@ Details: %2$s"</string>
     <string name="apply">Toepassen</string>
     <string name="confirm">Bevestigen</string>
     <string name="warning">Waarschuwing</string>
-    <string name="error_">Fout</string>
     <string name="failed">Mislukt</string>
     <string name="canceled">Geannuleerd</string>
     <string name="ready">Klaar</string>
@@ -1650,6 +1667,8 @@ Details: %2$s"</string>
     <string name="ready_to_install_update">Klaar om update te installeren</string>
     <string name="update_completed">Update geïnstalleerd</string>
     <string name="install_update_manager_failed">Fout bij het installeren van update</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">De geïnstalleerde Morphe is ondertekend met een andere sleutel, waardoor Android deze niet kan bijwerken. Maak een back-up in %1$s, verwijder de app en installeer vervolgens de nieuwe versie van %2$s</string>
     <string name="installing_manager_update">Update installeren…</string>
     <string name="installing_manager_update_hint">Morphe zal sluiten om de update af te ronden</string>
     <string name="downloading_manager_update">Update downloaden…</string>

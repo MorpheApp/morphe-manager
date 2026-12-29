@@ -59,7 +59,7 @@
     <string name="home_held_back_title">Источник патчей вызвал сбой Morphe</string>
     <string name="home_held_back_subtitle">Он был пропущен, чтобы приложение могло запуститься. Нажмите, чтобы просмотреть</string>
     <string name="home_source_updates_title">Доступны обновления патчей</string>
-    <string name="home_source_updates_subtitle">Нажмите, чтобы загрузить их</string>
+    <string name="home_source_updates_subtitle">Нажмите, чтобы скачать их</string>
     <string name="home_repatch_available_subtitle">Новые патчи или версии приложений</string>
     <string name="home_repatch_available_add_subtitle">Нажмите, чтобы добавить в очередь</string>
     <string name="home_update_error">Обновление не удалось</string>
@@ -104,7 +104,7 @@
     <string name="home_category_name_description">Под этим названием приложения группируются на главном экране</string>
     <string name="home_category_move_to">Переместить в категорию</string>
     <!-- %s is the name of the category -->
-    <string name="home_category_delete_title">Delete %s?</string>
+    <string name="home_category_delete_title">Удалить: %s?</string>
     <!-- %s is the name of the category the apps fall back to -->
     <string name="home_category_delete_moves_apps">Приложения из неё вернутся в &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="home_category_actions_unavailable">Действия недоступны для этой категории</string>
@@ -115,7 +115,7 @@
     <!-- "Buckle up" referring to fastening your vehicle seat belt. A light-hearted joke to build excitement -->
     <string name="home_greeting_3">Пристегнитесь, пора патчить</string>
     <!-- Sarcastic joke about blocking ads, intentionally over-the-top -->
-    <string name="home_greeting_4">Еще один день, еще один шедевр без рекламы</string>
+    <string name="home_greeting_4">Ещё один день, ещё один шедевр без рекламы</string>
     <!-- "Watch ads" refers to watching video ads in unpatched apps -->
     <string name="home_greeting_5">Хотите смотреть рекламу? Я тоже нет</string>
     <!-- Friendly, slightly mischievous joke about controlling app behavior -->
@@ -176,7 +176,7 @@
     <string name="sources_filter_issues">Требуют внимания</string>
     <string name="sources_sort_manual_hint">Нажмите и удерживайте источник, чтобы изменить порядок</string>
     <string name="sources_sort_last_updated">Последнее обновление</string>
-    <string name="sources_sort_enabled_first">Сначала включенные</string>
+    <string name="sources_sort_enabled_first">Сначала включённые</string>
     <string name="sources_group_categories_hint">Долгое нажатие на источник, чтобы переместить его в категорию</string>
     <string name="sources_category_name_description">На странице источников его источники группируются под этим названием</string>
     <!-- %s is the name of the category the sources fall back to -->
@@ -212,14 +212,15 @@
     <string name="sources_management_experimental_versions_enable">Включить экспериментальные версии приложений</string>
     <string name="sources_management_experimental_versions_disable">Выключить экспериментальные версии приложений</string>
     <string name="sources_management_already_exists">Этот источник уже добавлен</string>
-    <string name="sources_management_invalid_url">Недопустимый URL-адрес источника. Пожалуйста, проверьте адрес и попробуйте еще раз</string>
+    <string name="sources_management_invalid_url">Недопустимый URL-адрес источника. Проверьте адрес и попробуйте снова</string>
     <string name="sources_management_blocked">Этот источник патчей заблокирован и не может быть добавлен</string>
     <string name="sources_management_source_blocked_badge">Заблокировано</string>
     <string name="sources_management_metadata_unavailable">Метаданные недоступны</string>
     <string name="sources_management_bundle_missing_badge">Не скачано</string>
-    <string name="sources_management_metadata_unavailable_hint">Не удалось проверить наличие последнего релиза. Патчинг с помощью установленного пакета всё еще работает, а при следующей проверке обновлений попытка будет повторена</string>
-    <string name="sources_management_metadata_unavailable_hint_missing">Не удалось загрузить пакет патчей. URL-адрес источника может быть указан неверно или файл не существует</string>
-    <string name="sources_management_metadata_unavailable_hint_missing_editable">Не удалось загрузить пакет патчей. Возможно, URL источника неверен или файл не существует. Нажмите, чтобы изменить адрес</string>
+    <string name="sources_management_metadata_unavailable_hint">Не удалось проверить наличие последнего релиза. Патчинг с помощью установленного пакета всё ещё работает, а при следующей проверке обновлений попытка будет повторена</string>
+    <string name="sources_management_metadata_unavailable_hint_missing">Не удалось скачать пакет патчей. URL-адрес источника может быть указан неверно или файл не существует</string>
+    <string name="sources_management_metadata_unavailable_hint_missing_editable">Не удалось скачать пакет патчей. URL-адрес источника может быть указан неверно или файл не существует. Нажмите, чтобы изменить адрес</string>
+    <string name="sources_management_awaits_download_hint">Набор патчей ещё не скачан. Нажмите, чтобы скачать его</string>
     <string name="sources_management_outdated_manager_badge">Обновить Morphe</string>
     <string name="sources_management_outdated_manager_hint">Этот источник собран для патчера %1$s, но Morphe %2$s включает патчер %3$s. Обновите Morphe, чтобы использовать его</string>
     <string name="sources_management_held_back_badge">Сбой</string>
@@ -236,7 +237,7 @@
     <string name="sources_dialog_display_name">Отображаемое имя</string>
     <string name="sources_dialog_rename">Переименовать источник патча</string>
     <string name="sources_dialog_renamed">Переименовано в %s</string>
-    <string name="sources_dialog_change_url">Изменить адрес, с которого загружается источник патчей</string>
+    <string name="sources_dialog_change_url">Изменить источник скачиваемых патчей</string>
     <string name="sources_dialog_duplicate_name_error">Источник патчей с таким названием уже существует</string>
     <string name="sources_dialog_missing_error">Не удалось обновить этот источник патчей</string>
     <string name="sources_dialog_add_source">Добавить источник патча</string>
@@ -246,7 +247,7 @@
     <string name="sources_dialog_remote_url_hint">Репозиторий или ссылка на JSON-файл пакета патчей. Вставьте несколько сразу, чтобы добавить их все</string>
     <string name="sources_dialog_paste_no_links">В буфере обмена не найдено ссылок</string>
     <string name="sources_dialog_local">Локальный</string>
-    <string name="sources_dialog_local_files">Выберите файлы источников патчей</string>
+    <string name="sources_dialog_local_files">Выбрать файлы источников патчей</string>
     <string name="sources_dialog_local_invalid_extension">Файл должен иметь расширение .mpp</string>
     <!-- %s is the name of the local source that another version of the same bundle replaces -->
     <string name="sources_dialog_local_updates">Обновляет %s</string>
@@ -261,16 +262,15 @@
     <string name="sources_dialog_community_notice_message">"Источники патчей сообщества создаются и поддерживаются их авторами. Morphe не проверяет и не верифицирует сторонние патчи, а также не несет ответственности за их содержимое или за их воздействие на ваше устройство"</string>
     <string name="sources_update_success">Обновление выполнено</string>
     <string name="sources_update_unavailable">Нет доступных обновлений</string>
-    <string name="sources_download_fail">Не удалось загрузить источники: %s</string>
+    <string name="sources_download_fail">Не удалось скачать источники: %s</string>
     <string name="sources_download_fail_named">Не удалось обновить \"%s\". Проверьте подключение к Интернету и повторите попытку</string>
     <string name="sources_download_endpoint_not_found">\"%s\": метаданные патчей не найдены</string>
     <!-- Shown on Android 17 when the Nearby devices permission, which covers the local network, is refused while a source is hosted there -->
     <string name="sources_local_network_denied">Источники в локальной сети нельзя обновить без разрешения \"Устройства поблизости\"</string>
     <string name="sources_signing_key_changed_named">\"%s\" не обновлён, так как его последний релиз подписан не тем ключом, который использовался ранее</string>
     <string name="sources_signing_key_changed_local">Файл подписан не тем ключом, который использовался этим источником ранее. Чтобы довериться ему, удалите источник и добавьте файл снова</string>
-    <string name="sources_release_incomplete_named">\"%s\" не был обновлен, так как в его последнем релизе нет патчей, которые Morphe может загрузить</string>
+    <string name="sources_release_incomplete_named">\"%s\" не был обновлён, так как в его последнем релизе нет патчей, которые Morphe может загрузить</string>
     <string name="sources_release_incomplete_local">В файле нет патчей, которые Morphe может загрузить. Вероятно, он был собран без поддержки Android</string>
-    <string name="sources_signing_key_trust_title">Доверять новому ключу?</string>
     <string name="sources_signing_key_trust_message">Последний релиз подписан другим ключом. Либо разработчик заменил свой ключ, либо этот релиз был опубликован кем-то другим. Доверяйте ему только в том случае, если разработчик сообщил о новом ключе</string>
     <string name="sources_signing_key_trust_message_unsigned">Последний релиз не подписан. Либо разработчик перестал подписывать релизы, либо этот релиз был опубликован кем-то другим. Доверяйте ему только в том случае, если разработчик сообщил об этом</string>
     <string name="sources_signing_key_trusted">Доверенный ключ</string>
@@ -305,7 +305,7 @@
     <string name="home_apk_helper_installed_unavailable">Morphe не смог использовать установленное приложение</string>
     <string name="home_apk_helper_installed_incompatible">Установленную версию невозможно пропатчить</string>
     <string name="home_apk_use_saved_copy">Сохранённая копия</string>
-    <string name="home_apk_use_installed_app">Использовать установленное приложение</string>
+    <string name="home_apk_use_installed_app">Из установленных</string>
     <string name="home_apk_use_saved_unsupported">Патчи не поддерживают эту сохранённую копию. Для патчинга потребуется подтверждение, либо выберите другой APK</string>
     <string name="home_apk_use_installed_unverified">Не удалось проверить подпись установленного приложения, поэтому оно, возможно, уже пропатчено</string>
     <string name="home_unverified">Непроверенный</string>
@@ -316,13 +316,13 @@
     <string name="home_apk_no_compatible_versions_title">Не поддерживается на этом устройстве</string>
     <string name="home_apk_no_compatible_versions_message">У &lt;b&gt;%1$s&lt;/b&gt; нет поддерживаемых версий для Android %2$s (API %3$s). Все заявленные версии требуют более новую версию Android</string>
     <!-- Home Screen - Dialog 2: Download Instructions -->
-    <string name="home_download_instructions_title">Загрузить оригинальный APK</string>
-    <string name="home_download_instructions_finding">Поиск страницы загрузки…</string>
-    <string name="home_download_instructions_step1">Нажмите кнопку \'%s\' ниже</string>
+    <string name="home_download_instructions_title">Скачать оригинальный APK</string>
+    <string name="home_download_instructions_finding">Поиск страницы скачивания…</string>
+    <string name="home_download_instructions_step1">Нажмите кнопку \"%s\" ниже</string>
     <string name="home_download_instructions_step2_part1">Прокрутите страницу вниз и нажмите</string>
     <string name="home_download_instructions_step2_apkcube">Прокрутите веб-страницу вниз, выберите версию &lt;b&gt;%s&lt;/b&gt; и нажмите</string>
-    <string name="home_download_instructions_step2_generic">Прокрутите страницу вниз и нажмите на ней кнопку загрузки</string>
-    <string name="home_download_instructions_step2_variant">Прокрутите страницу вниз и нажмите кнопку загрузки верхнего &lt;b&gt;варианта APK&lt;/b&gt;</string>
+    <string name="home_download_instructions_step2_generic">Прокрутите страницу вниз и нажмите на ней кнопку скачивания</string>
+    <string name="home_download_instructions_step2_variant">Прокрутите страницу вниз и нажмите кнопку скачивания верхнего &lt;b&gt;варианта APK&lt;/b&gt;</string>
     <string name="home_download_instructions_step2_search">Откройте результат поиска на сайте, которому вы доверяете</string>
     <string name="home_download_instructions_step2_search_note">Morphe не может поручиться за эти сайты. Пропустите те, которые предлагают собственный магазин приложений вместо APK-файла</string>
     <string name="home_download_instructions_step3_search">На этом сайте скачайте APK версии &lt;b&gt;%s&lt;/b&gt;, а не последней</string>
@@ -330,18 +330,18 @@
     <string name="home_download_instructions_step2_github">В разделе &lt;b&gt;Assets&lt;/b&gt; релиза &lt;b&gt;%s&lt;/b&gt; нажмите на файл, заканчивающийся на &lt;b&gt;.apk&lt;/b&gt;</string>
     <string name="home_download_instructions_step2_github_latest">В разделе &lt;b&gt;Assets&lt;/b&gt; последнего релиза нажмите на файл, заканчивающийся на &lt;b&gt;.apk&lt;/b&gt;</string>
     <string name="home_download_instructions_step2_github_note">Если доступно несколько APK-файлов, выберите тот, в названии которого есть %s, или универсальный</string>
-    <string name="home_download_instructions_download_button_toast">Нажмите скачать на веб-сайте, а не здесь 😊</string>
+    <string name="home_download_instructions_download_button_toast">Нажмите \"Скачать\" на сайте, а не здесь 😊</string>
     <string name="home_download_instructions_download_button_toast_2">Отлично! Теперь нажмите \"Продолжить\" и перейдите на сайт 👆</string>
     <string name="home_download_instructions_download_button_toast_3">Практика — залог успеха, и у вас всё получается 💪</string>
-    <string name="home_download_instructions_download_button_toast_4">Все еще не здесь… все еще не здесь… 🙈</string>
-    <string name="home_download_instructions_download_button_toast_5">ОК, я уважаю вашу целеустремлённость 🫡</string>
-    <string name="home_download_instructions_download_button_toast_6">Теперь вы официальный тестер кнопки Morphe 🏅</string>
+    <string name="home_download_instructions_download_button_toast_4">Всё ещё не здесь… всё ещё не здесь… 🙈</string>
+    <string name="home_download_instructions_download_button_toast_5">Ладно, уважаю настойчивость 🫡</string>
+    <string name="home_download_instructions_download_button_toast_6">Теперь вы — официальный тестировщик кнопки Morphe 🏅</string>
     <string name="home_download_instructions_step3">Дождитесь завершения загрузки и &lt;b&gt;не устанавливайте&lt;/b&gt; APK</string>
     <string name="home_download_instructions_step3_mount">Дождитесь завершения загрузки, затем &lt;b&gt;установите APK&lt;/b&gt;</string>
-    <string name="home_download_instructions_step4">После завершения загрузки вернитесь в Morphe</string>
+    <string name="home_download_instructions_step4">После завершения скачивания вернитесь в Morphe</string>
     <string name="home_download_instructions_step4_mount">После установки оригинального APK вернитесь в Morphe</string>
     <string name="home_download_instructions_continue_to">Перейти на %s</string>
-    <string name="home_download_instructions_destination">страницу загрузки</string>
+    <string name="home_download_instructions_destination">страницу скачивания</string>
     <string name="home_download_instructions_copy_link">Копировать ссылку</string>
     <string name="home_download_instructions_link_copied">Ссылка скопирована</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
@@ -354,22 +354,22 @@
     <string name="home_select_apk_title">Выбрать APK</string>
     <string name="home_select_apk_description">"Универсальные патчи работают с любыми приложениями
 
-Выберите, откуда загрузить APK"</string>
+Выберите, откуда скачать APK"</string>
     <string name="home_use_installed_app">Использовать установленное приложение</string>
     <string name="home_use_installed_app_description">Выберите приложение, которое уже установлено на этом устройстве</string>
     <string name="home_open_apk_file_description">Выберите файл APK, APKM, APKS или XAPK из хранилища</string>
-    <string name="home_installed_app_picker_title">Установленные приложения</string>
+    <string name="home_installed_app_picker_title">Установленные</string>
     <string name="home_installed_app_picker_empty">Приложения не найдены</string>
-    <string name="home_installed_app_picker_filter_user">Только пользовательские приложения</string>
-    <string name="home_installed_app_picker_filter_system">Только системные приложения</string>
+    <string name="home_installed_app_picker_filter_user">Только сторонние</string>
+    <string name="home_installed_app_picker_filter_system">Только системные</string>
     <string name="home_invalid_apk_unreadable">Не удалось прочитать файл. Убедитесь, что для приложения \"Внешнее хранилище\" не ограничен расход батареи</string>
     <string name="home_invalid_apk_not_an_apk">Выбранный файл не является допустимым APK</string>
     <string name="home_invalid_apk_already_patched">Выбранный APK уже пропатчен. Выберите оригинальное приложение</string>
-    <string name="home_invalid_apk_io_error">Не удалось открыть файл. Пожалуйста, попробуйте еще раз</string>
+    <string name="home_invalid_apk_io_error">Не удалось открыть файл. Попробуйте снова</string>
     <string name="home_external_apk_expert_mode_required">Эта функция доступна только в режиме эксперта</string>
     <!-- Home Screen - Dialog 4: Expert Mode Dialog -->
     <string name="expert_mode_search">Поиск патчей</string>
-    <string name="expert_mode_enable_all_universal_pending">Нажмите еще раз для универсальных патчей</string>
+    <string name="expert_mode_enable_all_universal_pending">Нажмите ещё раз для универсальных патчей</string>
     <string name="expert_mode_universal_all_warning_title">Включить все универсальные патчи?</string>
     <string name="expert_mode_universal_all_warning_message">Универсальные патчи не тестировались вместе. Одновременное включение всех может вызвать конфликты, ошибки патчинга или сбои</string>
     <string name="expert_mode_recommended">Рекомендуемые патчи</string>
@@ -389,10 +389,13 @@
     <string name="expert_mode_universal_patches">Универсальные патчи</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Совместимые версии</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Снять выделение</string>
     <string name="expert_mode_new_patches">Новые</string>
     <string name="expert_mode_options_customized">Настроено</string>
     <string name="expert_mode_patch_required_by_installer">Требуется для выбранного способа установки</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Применено всё равно, требуется для %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Недоступно для выбранного способа установки</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Требуется APK, созданный для %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Выбрано несколько источников патчей</string>
@@ -401,7 +404,7 @@
     <string name="home_invalid_signature_title">Непроверенный APK</string>
     <string name="home_invalid_signature_message">APK, выбранный для &lt;b&gt;%s&lt;/b&gt;, не соответствует ожидаемому сертификату подписи. Он мог быть изменен или получен из ненадежного источника</string>
     <string name="home_invalid_signature_badge">Этот APK может быть не оригинальным</string>
-    <string name="home_invalid_signature_broken_message">Выбранный вами APK для &lt;b&gt;%s&lt;/b&gt; не прошел проверку подписи. Вероятно, он поврежден или был загружен не полностью, поэтому загрузите его снова или выберите другой файл</string>
+    <string name="home_invalid_signature_broken_message">Выбранный вами APK для &lt;b&gt;%s&lt;/b&gt; не прошёл проверку подписи. Вероятно, он повреждён или был скачан не полностью, поэтому скачайте его снова или выберите другой файл</string>
     <string name="home_invalid_signature_broken_badge">Этот APK может быть поврежден или не полон</string>
     <string name="home_invalid_signature_expected">Ожидаемый сертификат</string>
     <string name="home_invalid_signature_actual">Сертификат APK</string>
@@ -412,21 +415,19 @@
 
 Для наилучших результатов рекомендуется патчить &lt;b&gt;полный APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Выберите другой APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
     <string name="home_foreign_abi_warning_title">APK для другого устройства</string>
     <string name="home_foreign_abi_warning_message">"Этот APK содержит нативный код только для &lt;b&gt;%1$s&lt;/b&gt;, который данное устройство (&lt;b&gt;%2$s&lt;/b&gt;) не может запустить.
 
 Патченное приложение не будет установлено здесь. Вместо этого выберите APK, созданный для этого устройства"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Экспериментальный</string>
     <string name="home_dialog_unsupported_version_experimental_description">Эта версия имеет экспериментальную поддержку и может быть нестабильной или неполной</string>
-    <string name="morphe_experimental_app_version_dialog_title">Хотите поэкспериментировать? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Эта версия &lt;b&gt;%s&lt;/b&gt; имеет раннюю экспериментальную поддержку.
 
 🔧 Ожидайте странного поведения приложения или неопознанных ошибок, пока патчи дорабатываются для этой версии"</string>
-    <string name="home_dialog_unsupported_version_dialog_title">Неподдерживаемая версия</string>
     <string name="home_dialog_unsupported_version_dialog_description">Этот APK не является рекомендуемой версией приложения. Если продолжить, приложение может не работать</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Все равно продолжить</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Совместимые версии:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Неподдерживаемая</string>
     <string name="home_version_copy">Копировать версию</string>
     <string name="home_version_copied">Версия скопирована</string>
@@ -435,10 +436,10 @@
     <string name="home_dialog_unsupported_version_build_mismatch_description">Это другая сборка той же версии. Патчи требуют конкретную сборку</string>
     <string name="home_dialog_wrong_package_title">Выбран неверный пакет</string>
     <string name="home_dialog_wrong_package_description">Выбранный APK не соответствует приложению, которое вы собирались пропатчить</string>
-    <string name="home_dialog_expected_package">Ожидаемый пакет:</string>
-    <string name="home_dialog_selected_package">Выбранный пакет:</string>
+    <string name="home_dialog_expected_package">Ожидаемый пакет</string>
+    <string name="home_dialog_selected_package">Выбранный пакет</string>
     <string name="home_outdated_patches_dialog_title">Патчи могут быть устаревшими</string>
-    <string name="home_outdated_patches_dialog_message">Новые патчи доступны, но еще не загружены</string>
+    <string name="home_outdated_patches_dialog_message">Новые патчи доступны, но ещё не скачаны</string>
     <string name="home_outdated_patches_dialog_warning">Патчинг устаревшими патчами может привести к неработающему приложению</string>
     <string name="home_outdated_patches_dialog_update_and_patch">Обновить и патчить</string>
     <string name="home_low_disk_space_dialog_title">Недостаточно места на диске</string>
@@ -475,7 +476,7 @@
     <string name="image_load_failed">Не удалось загрузить это изображение</string>
     <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
     <string name="adaptive_icon_launcher">Значок приложения</string>
-    <string name="adaptive_icon_gesture_hint">Перетаскивайте для перемещения, сводите и разводите пальцы для изменения размера</string>
+    <string name="adaptive_icon_gesture_hint">Потяните для перемещения, щипком — для размера</string>
     <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
     <string name="adaptive_icon_preview">Предпросмотр</string>
     <!-- Caption under the launcher icon in its own colors -->
@@ -531,13 +532,13 @@
     <string name="batch_patch_force_version_done">Всё равно поставлено в очередь, приложение может сломаться</string>
     <string name="batch_patch_accept_signature_done">Всё равно поставлено в очередь, APK не проверен</string>
     <string name="batch_patch_apk_selected">APK выбран</string>
-    <string name="batch_patch_auto_download_stopped">Автоматическая загрузка APK остановлена</string>
-    <string name="batch_patch_auto_download_stop">Остановить загрузку</string>
+    <string name="batch_patch_auto_download_stopped">Автоматическое скачивание APK остановлено</string>
+    <string name="batch_patch_auto_download_stop">Остановить скачивание</string>
     <string name="batch_patch_auto_download_kept">APK, скачанный для %s, не удалось использовать, поэтому сохранен предыдущий</string>
-    <string name="batch_patch_auto_skip_unverifiable">Не загружено автоматически, так как загруженный APK нельзя проверить на соответствие подписи приложения</string>
-    <string name="batch_patch_auto_skip_ignored">Не загружено автоматически, так как эта версия игнорируется</string>
-    <string name="batch_patch_auto_skip_stock_newer">Не загружено автоматически, так как для монтирования требуется стоковая версия приложения, а установленная новее</string>
-    <string name="batch_patch_auto_skip_install_newer">Не загружено автоматически, так как пропатченное приложение на этом устройстве новее, и Android не может установить поверх него более старую версию</string>
+    <string name="batch_patch_auto_skip_unverifiable">Не скачано автоматически, так как загруженный APK нельзя проверить на соответствие подписи приложения</string>
+    <string name="batch_patch_auto_skip_ignored">Не скачано автоматически, так как эта версия игнорируется</string>
+    <string name="batch_patch_auto_skip_stock_newer">Не скачано автоматически, так как для монтирования требуется стоковая версия приложения, а установленная новее</string>
+    <string name="batch_patch_auto_skip_install_newer">Не скачано автоматически, так как пропатченное приложение на этом устройстве новее, и Android не может установить поверх него более старую версию</string>
     <string name="batch_patch_edit_patches">Выбрать патчи</string>
     <string name="batch_patch_state_no_apk">Нет APK</string>
     <string name="batch_patch_state_no_patches">Нет патчей</string>
@@ -700,10 +701,7 @@
     <string name="patcher_split_step_writing">Запись объединенного APK</string>
     <string name="patcher_split_step_finalizing">Завершение объединения APK</string>
     <string name="patcher_conflict_title">Конфликт пакетов</string>
-    <string name="patcher_conflict_subtitle">Вам необходимо удалить существующую версию</string>
-    <string name="patcher_conflict_unremovable_subtitle">Существующую версию нельзя удалить отсюда</string>
-    <string name="patcher_conflict_permissions_subtitle">Объявленные в нём разрешения заняты другими приложениями</string>
-    <string name="patcher_conflict_hint">Пропатченное приложение подписано другим сертификатом, чем установленная версия. При удалении будут стёрты все данные приложения</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Собрано для %s, поэтому здесь может не запуститься. Сохраните файл, чтобы установить его на то устройство</string>
     <string name="patcher_installed_conflict_title">Требуется удаление</string>
@@ -723,7 +721,7 @@
     <string name="patcher_storage_permission_grant">Предоставить доступ к хранилищу</string>
     <string name="patcher_storage_permission_denied_warning">Отказано в доступе к хранилищу. Предоставьте разрешение, чтобы использовать этот путь, или переместите файлы в личный каталог приложения</string>
     <string name="patcher_storage_permission_open_settings">Открыть настройки хранилища</string>
-    <string name="patcher_storage_badge_denied">Доступ запрещен</string>
+    <string name="patcher_storage_badge_denied">Доступ запрещён</string>
     <string name="patcher_storage_badge_missing">Не найдено</string>
     <string name="patcher_storage_badge_rejected">Непригодно</string>
     <string name="batch_patch_option_paths_skipped">Файлы параметров патча отсутствуют и будут пропущены: %1$s</string>
@@ -807,6 +805,7 @@
     <string name="patcher_out_of_memory_message">Патчеру не хватило памяти при размере кучи %1$s МБ. Это приложение слишком большое для выбранных патчей. Попробуйте использовать меньше источников патчей или выберите меньше патчей</string>
     <string name="install_app_success">Успешно установлено</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Приложение установлено, но Morphe не смог добавить его в список ваших пропатченных приложений</string>
     <string name="install_app_fail">Не удалось установить приложение: %s</string>
     <string name="install_ignore_signature">Установить в любом случае</string>
     <string name="install_ignore_signature_description">Сохраняет данные приложения, но работает только в том случае, если root-модуль отключает проверку подписи Android</string>
@@ -850,7 +849,7 @@
     <string name="mini_game_dino_picker_subtitle">Касайтесь экрана, чтобы перепрыгивать кактусы</string>
     <string name="mini_game_dino_tap_to_start">Касайтесь экрана, чтобы бежать</string>
     <string name="mini_game_blocks_picker_subtitle">Расставляйте фигуры, убирайте линии</string>
-    <string name="mini_game_blocks_tap_to_start">Нажмите для поворота, ведите для перемещения, смахните вниз для сброса</string>
+    <string name="mini_game_blocks_tap_to_start">Нажатие — поворот, смахните — движение, смахните вниз — сброс</string>
     <string name="mini_game_bricks_picker_subtitle">Отбивайте мяч и разбейте стену</string>
     <string name="mini_game_bricks_tap_to_start">Тяните, чтобы прицелиться, нажмите для запуска</string>
     <string name="mini_game_miner_picker_subtitle">Нажмите, чтобы открыть, удерживайте, чтобы поставить флаг</string>
@@ -902,7 +901,15 @@
     <string name="settings_appearance_color_accents_description">Использует цвет каждого приложения и источника вместо акцентного</string>
     <string name="settings_appearance_outlines">Контуры</string>
     <string name="settings_appearance_outlines_description">Рисует тонкий контур вокруг карточек, панелей и кнопок</string>
+    <string name="settings_appearance_glass">Стеклянный стиль</string>
     <string name="settings_appearance_blur">Размытие</string>
+    <string name="settings_appearance_glass_solid">Сплошной</string>
+    <string name="settings_appearance_glass_solid_description">Скрывает то, что прокручивается под заголовками и панелями</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Матовый</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Жидкое</string>
+    <string name="settings_appearance_glass_liquid_description">Преломляет то, что прокручивается под заголовками и панелями, подобно линзе</string>
     <string name="settings_appearance_blur_description">Размывает то, что прокручивается под заголовками и панелями</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Язык приложения</string>
@@ -981,12 +988,12 @@
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Автообновления</string>
     <string name="settings_auto_updates_description">Что Morphe делает с обновлениями при запуске. Если потянуть экран вниз, проверка выполняется всегда</string>
-    <string name="settings_auto_updates_download">Загружать автоматически</string>
-    <string name="settings_auto_updates_download_description">Проверяет наличие обновлений при открытии Morphe и загружает обновления патчей в любой сети</string>
-    <string name="settings_auto_updates_wifi_only">Загрузка только через Wi-Fi</string>
+    <string name="settings_auto_updates_download">Скачивать автоматически</string>
+    <string name="settings_auto_updates_download_description">Проверяет наличие обновлений при открытии Morphe и скачивает обновления патчей в любой сети</string>
+    <string name="settings_auto_updates_wifi_only">Скачивание только через Wi-Fi</string>
     <string name="settings_auto_updates_wifi_only_description">В мобильной сети только проверяет и показывает доступные обновления</string>
     <string name="settings_auto_updates_check_only">Только проверить</string>
-    <string name="settings_auto_updates_check_only_description">Показывает доступные обновления и загружает их при нажатии</string>
+    <string name="settings_auto_updates_check_only_description">Показывает доступные обновления и скачивает их при нажатии</string>
     <string name="settings_auto_updates_off">Не проверять</string>
     <string name="settings_auto_updates_off_description">Проверяет, только когда вы тянете экран вниз</string>
     <string name="settings_advanced_updates_background_notifications">Уведомления о фоновых обновлениях</string>
@@ -1008,7 +1015,7 @@
     <string name="external_batch_patch_unknown_caller">Неизвестное приложение</string>
     <!-- Notification content -->
     <string name="notification_bundle_update_title">Доступны новые патчи</string>
-    <string name="notification_update_text">Версия %s готова к загрузке</string>
+    <string name="notification_update_text">Версия %s готова к скачиванию</string>
     <string name="notification_bundle_update_text_unversioned">Нажмите, чтобы открыть Morphe и обновить</string>
     <string name="notification_permission_dialog_title">Разрешить уведомления</string>
     <string name="notification_permission_dialog_description">Morphe требует разрешения на уведомление, чтобы сообщать вам о доступных обновлениях в фоновом режиме</string>
@@ -1023,7 +1030,7 @@
     <string name="notification_channel_mounted_apps">Смонтированные приложения</string>
     <string name="notification_channel_mounted_apps_description">Когда другая версия заменила смонтированное приложение и его патч больше не применяется</string>
     <string name="notification_mount_replaced_title">%1$s больше не пропатчено</string>
-    <string name="notification_mount_replaced_text">v%1$s заменила пропатченную v%2$s. Откройте Morphe, чтобы восстановить его</string>
+    <string name="notification_mount_replaced_text">вер. %1$s заменила пропатченную вер. %2$s. Откройте Morphe, чтобы восстановить его</string>
     <!-- Settings - Advanced Tab - Expert settings Section -->
     <string name="settings_advanced_expert_mode">Режим эксперта</string>
     <string name="settings_advanced_expert_mode_description">Разблокирует расширенные настройки патчинга и параметры патчей</string>
@@ -1155,20 +1162,17 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">Версия установленного Shizuku не поддерживается</string>
     <string name="installer_action_open_shizuku">Открыть Shizuku</string>
     <string name="installer_hint_generic">Установка не удалась. Повторите попытку или переключитесь на другой установщик</string>
-    <string name="installer_hint_conflict">Другое приложение с таким же именем пакета уже установлено. Удалите его перед продолжением</string>
     <string name="installer_hint_conflict_system">Установлено системное приложение с таким именем пакета, а системные приложения нельзя удалить. Патчите его под собственным именем пакета или смонтируйте с помощью root</string>
-    <string name="installer_hint_conflict_elsewhere">В другом профиле, например, в рабочем профиле или личном пространстве, установлена копия этого приложения с другой подписью. Также это может быть приложение, удаленное с сохранением данных. Удалите ту копию, чтобы продолжить</string>
     <string name="installer_hint_conflict_permissions">Эти приложения используют те же разрешения, что и это приложение, но имеют другую подпись: %s. Удалите их или патчите это приложение под собственным именем пакета</string>
     <string name="installer_hint_conflict_permissions_unremovable">Эти приложения используют те же разрешения, что и это приложение, но имеют другие подписи: %s. Некоторые из них нельзя удалить отсюда, поэтому пропатчите это приложение с собственным именем пакета</string>
     <string name="installer_confirm_notification_title">Подтвердите установку</string>
     <string name="installer_confirm_notification_text">Нажмите, чтобы завершить установку пропатченного приложения</string>
     <string name="installer_reopen">Открыть установщик</string>
     <string name="installer_external_launched">Открытие %s…</string>
-    <string name="installer_external_timeout">%s не подтвердил установку. Проверьте другое приложение и попробуйте еще раз</string>
+    <string name="installer_external_timeout">%s не подтвердил установку. Проверьте другое приложение и попробуйте снова</string>
     <string name="installer_external_success">%s сообщил об успешной установке</string>
-    <string name="installer_unavailable_title">%s недоступно</string>
     <string name="installer_unavailable_message">Выбранный вами установщик (%s) сейчас недоступен. Устраните проблему и повторите попытку или воспользуйтесь стандартным установщиком</string>
-    <string name="installer_unavailable_shizuku_hint">Убедитесь, что Shizuku запущен, и этому приложению предоставлено разрешение</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
     <string name="installer_choose_another">Выбрать другой установщик</string>
     <string name="installer_play_store_warning_title">Установить как из Play Store?</string>
     <string name="installer_play_store_warning_message">Пропатченное приложение будет записано как установленное из Google Play Store. Это может помочь таким сервисам, как Android Auto, распознать его как приложение из Play Store, но это не гарантируется для каждого приложения или устройства. Поведение может отличаться в зависимости от версии Android, прошивки, марки устройства и проверок, специфичных для приложения</string>
@@ -1212,7 +1216,7 @@ morphe_header_custom_dark.png
 
 Подробности: %2$s"</string>
     <string name="installer_shizuku_error_permission">Разрешение Shizuku отсутствует. Предоставьте разрешение Morphe и повторите попытку</string>
-    <string name="installer_shizuku_error_timeout">Shizuku не вернул результат установки. Убедитесь, что он все еще работает, и повторите попытку</string>
+    <string name="installer_shizuku_error_timeout">Shizuku не вернул результат установки. Убедитесь, что он всё ещё работает, и повторите попытку</string>
     <string name="installer_shizuku_error_downgrade">Android заблокировал это, поскольку это приведет к понижению версии установленного приложения</string>
     <string name="installer_shizuku_error_signature">Android заблокировал это, поскольку у установленного приложения другая подпись</string>
     <string name="installer_shizuku_error_invalid_apk">Android не смог прочитать этот APK</string>
@@ -1393,17 +1397,17 @@ morphe_header_custom_dark.png
     <string name="settings_system_custom_file_picker">Пользовательский файловый менеджер</string>
     <string name="settings_system_custom_file_picker_description">Использует средство выбора файлов встроенное в Morphe вместо системного</string>
     <!-- Settings - System Tab - APK download helper -->
-    <string name="settings_system_apk_download_helper">Вспомогательное приложение для загрузки APK</string>
+    <string name="settings_system_apk_download_helper">Вспомогательное приложение для скачивания APK</string>
     <string name="settings_system_apk_download_helper_trusted_count">Доверено: %1$d из %2$d</string>
-    <string name="settings_system_apk_download_helper_dialog_description">Вспомогательные приложения могут загружать оригинальные APK-файлы за вас. В инструкциях по загрузке предлагаются только те, которым вы доверяете</string>
+    <string name="settings_system_apk_download_helper_dialog_description">Вспомогательные приложения могут скачивать оригинальные APK-файлы за вас. В инструкциях по скачиванию предлагаются только те, которым вы доверяете</string>
     <string name="settings_system_apk_download_helper_trust_title">Доверять этому помощнику?</string>
     <string name="settings_system_apk_download_helper_warning">APK поступает из вспомогательного приложения, поэтому доверяйте только тем приложениям, которые вы знаете. Morphe по-прежнему проверяет пакет, версию и подпись каждого файла перед наложением патча</string>
     <string name="settings_system_apk_download_helper_installed_by">Установлено: %s</string>
     <string name="settings_system_apk_download_helper_installed_by_unknown">Установщик неизвестен</string>
     <string name="settings_system_apk_download_helper_open_directly">Открыть помощник сразу</string>
-    <string name="settings_system_apk_download_helper_open_directly_description">Пропускает инструкции по загрузке и открывает доверенный помощник</string>
-    <string name="settings_system_apk_download_helper_auto_batch">Автоматически загружать APK при массовом патчинге</string>
-    <string name="settings_system_apk_download_helper_auto_batch_description">Проверяет каждое приложение в очереди на наличие новейшей версии, поддерживаемой его патчами, и загружает её с помощью первого доверенного помощника, если она отсутствует или устарела</string>
+    <string name="settings_system_apk_download_helper_open_directly_description">Пропускает инструкции по скачиванию и открывает доверенный помощник</string>
+    <string name="settings_system_apk_download_helper_auto_batch">Автоматически скачивать APK при массовом патчинге</string>
+    <string name="settings_system_apk_download_helper_auto_batch_description">Проверяет каждое приложение в очереди на наличие новейшей версии, поддерживаемой его патчами, и скачивает её с помощью первого доверенного помощника, если она отсутствует или устарела</string>
     <string name="settings_system_apk_download_helper_auto_unverifiable">Автоматически скачивать непроверенные APK</string>
     <string name="settings_system_apk_download_helper_auto_unverifiable_description">Также скачивает APK, подпись которых Morphe не может проверить, поэтому модифицированный файл не будет обнаружен</string>
     <!-- File Picker -->
@@ -1414,8 +1418,8 @@ morphe_header_custom_dark.png
     <string name="file_picker_root">Корень (/)</string>
     <string name="file_picker_storage_access_unavailable">У этого устройства нет экрана для предоставления доступа ко всем файлам. Разрешите его через ADB с помощью: adb shell appops set %1$s MANAGE_EXTERNAL_STORAGE allow</string>
     <string name="file_picker_storages">Хранилища</string>
-    <string name="file_saver_downloads_failed">Не удалось создать файл в папке «Загрузки»</string>
-    <string name="file_saver_saving_to_downloads">У этого устройства нет экрана сохранения, поэтому файл будет сохранен в «Загрузки» как %1$s</string>
+    <string name="file_saver_downloads_failed">Не удалось создать файл в папке \"Загрузки\"</string>
+    <string name="file_saver_saving_to_downloads">У этого устройства нет экрана сохранения, поэтому файл будет сохранён в \"Загрузки\" как %1$s</string>
     <string name="file_picker_sort_size_desc">Размер (от большего к меньшему)</string>
     <string name="file_picker_sort_size_asc">Размер (от меньшего к большему)</string>
     <string name="file_picker_sort_date_desc">Дата (от новых к старым)</string>
@@ -1440,7 +1444,7 @@ morphe_header_custom_dark.png
     <string name="about_link_donate">Пожертвовать</string>
     <string name="about_link_website">Сайт</string>
     <string name="about_link_translations">Переводы</string>
-    <string name="contributors">Контрибьюторы</string>
+    <string name="contributors">Участники</string>
     <!-- Periods the contributors are listed for, picked from a menu in the header -->
     <string name="contributors_all_time">За все время</string>
     <string name="contributors_6_months">6 месяцев</string>
@@ -1498,11 +1502,9 @@ morphe_header_custom_dark.png
     <string name="filter">Фильтр</string>
     <string name="group">Группировать</string>
     <string name="reset">Сбросить</string>
-    <string name="reset_all">Сбросить все</string>
     <string name="apply">Применить</string>
     <string name="confirm">Подтвердить</string>
     <string name="warning">Предупреждение</string>
-    <string name="error_">Ошибка</string>
     <string name="failed">Не удалось</string>
     <string name="canceled">Отменено</string>
     <string name="ready">Готово</string>
@@ -1517,7 +1519,7 @@ morphe_header_custom_dark.png
     <string name="skip">Пропустить</string>
     <string name="clear">Очистить</string>
     <string name="paste">Вставить</string>
-    <string name="delete">Удалить</string>
+    <string name="delete">Снести</string>
     <string name="delete_all">Удалить все</string>
     <string name="remove">Убрать</string>
     <string name="exclude">Исключить</string>
@@ -1555,7 +1557,7 @@ morphe_header_custom_dark.png
     <string name="accessibility_select_source">Выбрать источник</string>
     <string name="accessibility_move_up">Переместить вверх</string>
     <string name="accessibility_move_down">Переместить вниз</string>
-    <string name="accessibility_app_moved_announcement">%1$s перемещен(а) на позицию %2$s из %3$s</string>
+    <string name="accessibility_app_moved_announcement">%1$s: позиция %2$s из %3$s</string>
     <string name="accessibility_scroll_to_top">Прокрутить к началу списка</string>
     <string name="rename">Переименовать</string>
     <string name="more_options">Дополнительные параметры</string>
@@ -1619,7 +1621,7 @@ morphe_header_custom_dark.png
     <string name="changelog_general_changes">Общие изменения</string>
     <string name="whats_new">Что нового</string>
     <string name="changelog_description">Что нового в этой версии</string>
-    <string name="changelog_download_fail">Не удалось загрузить историю изменений: %s</string>
+    <string name="changelog_download_fail">Не удалось скачать историю изменений: %s</string>
     <string name="changelog_empty">Нет доступных изменений</string>
     <string name="changelog_earlier_releases">Более ранние релизы</string>
     <string name="changelog_patched_with">Пропатчено с помощью %s</string>
@@ -1650,19 +1652,20 @@ morphe_header_custom_dark.png
     <string name="ready_to_install_update">Готово к установке обновления</string>
     <string name="update_completed">Обновление установлено</string>
     <string name="install_update_manager_failed">Не удалось установить обновление</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
     <string name="installing_manager_update">Установка обновления…</string>
     <string name="installing_manager_update_hint">Morphe закроется, чтобы завершить обновление</string>
-    <string name="downloading_manager_update">Загрузка обновления…</string>
+    <string name="downloading_manager_update">Скачивание обновления…</string>
     <!-- Shown while downloading when the server does not report the total size. "%1$s" is the megabytes so far. -->
-    <string name="manager_update_progress_downloaded">Загружено %1$s МБ</string>
+    <string name="manager_update_progress_downloaded">Скачано %1$s МБ</string>
     <!-- Shown under the download percentage. "%1$s" is the megabytes so far, "%2$s" the total. -->
     <string name="manager_update_progress_size">%1$s / %2$s МБ</string>
-    <string name="manager_update_not_ready">Этот релиз еще публикуется. Попробуйте снова через несколько минут</string>
-    <string name="update_download_missing">Загруженное обновление больше недоступно. Загрузите его снова</string>
+    <string name="manager_update_not_ready">Этот релиз ещё публикуется. Попробуйте снова через несколько минут</string>
+    <string name="update_download_missing">Скачанное обновление больше недоступно. Скачайте его снова</string>
     <string name="failed_to_check_updates">Не удалось проверить наличие обновлений: %s</string>
-    <string name="failed_to_download_update">Не удалось загрузить обновление: %s</string>
+    <string name="failed_to_download_update">Не удалось скачать обновление: %s</string>
     <string name="download_confirmation_metered">В данный момент вы используете лимитное подключение, и ваш поставщик услуг может взимать плату за передачу данных</string>
-    <string name="download_update_confirmation">Загрузить обновление?</string>
+    <string name="download_update_confirmation">Скачать обновление?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->
     <string name="onboarding_step_of">%1$s из %2$s</string>

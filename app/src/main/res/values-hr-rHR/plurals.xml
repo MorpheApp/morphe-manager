@@ -15,7 +15,7 @@
     <plurals name="patch_count">
         <item quantity="one">%s patch</item>
         <item quantity="few">%s patcheva </item>
-        <item quantity="other">%s patcheva </item>
+        <item quantity="other">%s patcheva</item>
     </plurals>
     <plurals name="universal_patch_count">
         <item quantity="one">%s univerzalni patch</item>
@@ -51,6 +51,7 @@
         <item quantity="few">Dodaj %s izvora</item>
         <item quantity="other">Dodaj %s izvora</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Izvori zakrpa za %s aplikaciju</item>
         <item quantity="few">Izvori zakrpa za %s aplikacije</item>
@@ -60,6 +61,11 @@
         <item quantity="one">Izvor %s skriven je za ovu aplikaciju. Odaberite aplikaciju na kartici Aplikacije i otvorite Korekcija izvora da biste ga vratili</item>
         <item quantity="few">Izvori %s skriveni su za ovu aplikaciju. Odaberite aplikaciju na kartici Aplikacije i otvorite Korekcija izvora da biste ih vratili</item>
         <item quantity="other">Izvori %s skriveni su za ovu aplikaciju. Odaberite aplikaciju na kartici Aplikacije i otvorite Korekcija izvora da biste ih vratili</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">Odabrani zakrpa %s je napravljena za druge verzije aplikacije i može zakazati</item>
+        <item quantity="few">Odabrane zakrpe %s su napravljene za druge verzije aplikacije i mogu zakazati</item>
+        <item quantity="other">Odabrane zakrpe %s su napravljene za druge verzije aplikacije i mogu zakazati</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s izvor skriven. Dodirnite za prikaz</item>
@@ -250,11 +256,7 @@
         <item quantity="few">%1$s · %2$d nova</item>
         <item quantity="other">%1$s · %2$d novih</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s novo izdanje</item>
-        <item quantity="few">%s nova izdanja</item>
-        <item quantity="other">%s novih izdanja</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d omogućena poveznica</item>
         <item quantity="few">%d omogućene poveznice</item>

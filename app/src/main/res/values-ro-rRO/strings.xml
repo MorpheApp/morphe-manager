@@ -220,6 +220,7 @@
     <string name="sources_management_metadata_unavailable_hint">Nu a putut fi verificată cea mai recentă versiune. Aplicarea patch-urilor cu pachetul instalat încă funcționează, iar următoarea verificare de actualizare va încerca din nou</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Pachetul de patch-uri nu a putut fi descărcat. URL-ul sursei poate fi incorect sau fișierul nu există</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Pachetul de patch-uri nu a putut fi descărcat. URL-ul sursei ar putea fi incorect sau fișierul nu există. Apasă pentru a-l schimba</string>
+    <string name="sources_management_awaits_download_hint">Pachetul de patch-uri nu a fost descărcat încă. Atinge pentru a-l descărca</string>
     <string name="sources_management_outdated_manager_badge">Actualizează Morphe</string>
     <string name="sources_management_outdated_manager_hint">Această sursă este construită pentru patcherul %1$s, însă Morphe %2$s include patcherul %3$s. Actualizează Morphe pentru a-l folosi</string>
     <string name="sources_management_held_back_badge">A cauzat prăbușirea</string>
@@ -270,7 +271,6 @@
     <string name="sources_signing_key_changed_local">Fișierul nu este semnat cu cheia pe care această sursă a folosit-o anterior. Pentru a avea încredere în el, ștergeți sursa și adăugați fișierul din nou</string>
     <string name="sources_release_incomplete_named">\"%s\" nu a fost actualizat deoarece cea mai recentă versiune a sa nu are patch-uri pe care Morphe să le poată încărca</string>
     <string name="sources_release_incomplete_local">Fișierul nu are patch-uri pe care Morphe să le poată încărca. Cel mai probabil a fost creat fără suport pentru Android</string>
-    <string name="sources_signing_key_trust_title">Aveți încredere în noua cheie?</string>
     <string name="sources_signing_key_trust_message">Ultima versiune este semnată cu o cheie diferită. Fie dezvoltatorul și-a înlocuit cheia, fie altcineva a publicat această versiune. Aveți încredere în ea doar dacă dezvoltatorul a anunțat o cheie nouă</string>
     <string name="sources_signing_key_trust_message_unsigned">Ultima versiune nu este semnată. Fie dezvoltatorul a încetat să semneze versiunile, fie altcineva a publicat această versiune. Aveți încredere în ea doar dacă dezvoltatorul a anunțat acest lucru</string>
     <string name="sources_signing_key_trusted">Cheie de încredere</string>
@@ -389,10 +389,13 @@ Selectați locul de unde să fie preluat fișierul APK"</string>
     <string name="expert_mode_universal_patches">Patch-uri universale</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Versiuni compatibile</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Deselectează-le</string>
     <string name="expert_mode_new_patches">Nou</string>
     <string name="expert_mode_options_customized">Personalizat</string>
     <string name="expert_mode_patch_required_by_installer">Necesar pentru ținta de instalare selectată</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Aplicat oricum, necesar pentru %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Nu este disponibil pentru ținta de instalare selectată</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Necesită un APK creat pentru %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Mai multe surse de patch-uri selectate</string>
@@ -412,21 +415,19 @@ Selectați locul de unde să fie preluat fișierul APK"</string>
 
 Pentru cele mai bune rezultate, această aplicație recomandă patch-uirea unui &lt;b&gt;APK complet&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Alege un alt APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
     <string name="home_foreign_abi_warning_title">APK pentru un alt dispozitiv</string>
     <string name="home_foreign_abi_warning_message">"Acest APK are cod nativ doar pentru &lt;b&gt;%1$s&lt;/b&gt;, pe care acest dispozitiv (&lt;b&gt;%2$s&lt;/b&gt;) nu îl poate rula.
 
 Aplicația patch-uită nu se va instala aici. Alege în schimb un APK creat pentru acest dispozitiv"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Experimental</string>
     <string name="home_dialog_unsupported_version_experimental_description">Această versiune are suport experimental și poate fi instabilă sau incompletă</string>
-    <string name="morphe_experimental_app_version_dialog_title">Vrei să experimentezi? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Această versiune a &lt;b&gt;%s&lt;/b&gt; are suport experimental timpuriu.
 
 🔧 Așteptați-vă la un comportament neobișnuit al aplicației sau la erori neidentificate, pe măsură ce patch-urile sunt rafinate pentru această versiune a aplicației"</string>
-    <string name="home_dialog_unsupported_version_dialog_title">Versiune neacceptată</string>
     <string name="home_dialog_unsupported_version_dialog_description">Acest APK nu este o versiune recomandată a aplicației. Continuarea poate duce la o aplicație nefuncțională</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Continuă oricum</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Versiuni compatibile:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Incompatibil</string>
     <string name="home_version_copy">Copiere versiune</string>
     <string name="home_version_copied">Versiune copiată</string>
@@ -435,8 +436,6 @@ Aplicația patch-uită nu se va instala aici. Alege în schimb un APK creat pent
     <string name="home_dialog_unsupported_version_build_mismatch_description">Aceasta este o versiune diferită a aceleiași versiuni. Patch-urile necesită o versiune specifică</string>
     <string name="home_dialog_wrong_package_title">Pachet greșit selectat</string>
     <string name="home_dialog_wrong_package_description">APK-ul selectat nu este pentru aplicația pe care dorești să o patch-uiești</string>
-    <string name="home_dialog_expected_package">Pachet așteptat:</string>
-    <string name="home_dialog_selected_package">Pachet selectat:</string>
     <string name="home_outdated_patches_dialog_title">Patch-urile pot fi depășite</string>
     <string name="home_outdated_patches_dialog_message">Sunt disponibile patch-uri mai noi, dar acestea nu au fost încă descărcate</string>
     <string name="home_outdated_patches_dialog_warning">Folosirea patch-urilor învechite poate duce la o aplicație defectuoasă</string>
@@ -700,10 +699,7 @@ Aplicația patch-uită nu se va instala aici. Alege în schimb un APK creat pent
     <string name="patcher_split_step_writing">Scrierea fișierului APK îmbinat</string>
     <string name="patcher_split_step_finalizing">Finalizarea fișierului APK îmbinat</string>
     <string name="patcher_conflict_title">Conflict de pachet</string>
-    <string name="patcher_conflict_subtitle">Trebuie să dezinstalați versiunea existentă</string>
-    <string name="patcher_conflict_unremovable_subtitle">Versiunea existentă nu poate fi dezinstalată de aici</string>
-    <string name="patcher_conflict_permissions_subtitle">Alte aplicații dețin permisiunile pe care aceasta le declară</string>
-    <string name="patcher_conflict_hint">Aplicația modificată utilizează un certificat diferit față de versiunea instalată. Dezinstalarea va șterge toate datele aplicației.</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Creat pentru %s, deci s-ar putea să nu pornească aici. Salvează-l pentru a-l instala pe acel dispozitiv</string>
     <string name="patcher_installed_conflict_title">Dezinstalare necesară</string>
@@ -807,6 +803,7 @@ Dezinstalarea va șterge definitiv toate datele aplicației."</string>
     <string name="patcher_out_of_memory_message">Programul de aplicare a modificărilor nu a avut memorie suficientă, cu un heap de %1$s MB. Această aplicație este prea mare pentru patch-urile selectate. Încercați aplicarea modificărilor cu mai puține surse sau selectați mai puține patch-uri</string>
     <string name="install_app_success">Instalat cu succes</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Aplicația este instalată, dar Morphe nu a putut-o adăuga la aplicațiile tale modificate</string>
     <string name="install_app_fail">Nu s-a putut instala aplicația: %s</string>
     <string name="install_ignore_signature">Instalează oricum</string>
     <string name="install_ignore_signature_description">Păstrează datele aplicației, dar funcționează doar dacă un modul root dezactivează verificarea semnăturii Android</string>
@@ -902,7 +899,15 @@ Dezinstalarea va șterge definitiv toate datele aplicației."</string>
     <string name="settings_appearance_color_accents_description">Folosește culoarea fiecărei aplicații și a sursei în loc de cea de accent</string>
     <string name="settings_appearance_outlines">Contururi</string>
     <string name="settings_appearance_outlines_description">Desenează un contur subțire în jurul cardurilor, panourilor și butoanelor</string>
+    <string name="settings_appearance_glass">Stil de sticlă</string>
     <string name="settings_appearance_blur">Efect de blur</string>
+    <string name="settings_appearance_glass_solid">Solid</string>
+    <string name="settings_appearance_glass_solid_description">Ascunde ceea ce defilează sub antete, bare și panouri</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Mătuiat</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Lichid</string>
+    <string name="settings_appearance_glass_liquid_description">Îndoaie ceea ce defilează sub antete, bare și panouri, ca o lentilă</string>
     <string name="settings_appearance_blur_description">Estompează ce se derulează sub antete, bare și panouri</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Limbă aplicație</string>
@@ -1155,9 +1160,7 @@ Dimensiunile imaginilor trebuie să fie următoarele:
     <string name="installer_status_shizuku_unsupported">Versiunea Shizuku instalată nu este suportată</string>
     <string name="installer_action_open_shizuku">Deschide Shizuku</string>
     <string name="installer_hint_generic">Instalarea a eșuat. Reîncercați sau schimbați la un instalator diferit</string>
-    <string name="installer_hint_conflict">Altă aplicație cu acest nume de pachet este deja instalată. Dezinstalați-o înainte de continuare</string>
     <string name="installer_hint_conflict_system">O aplicație de sistem cu acest nume de pachet este instalată, iar aplicațiile de sistem nu pot fi dezinstalate. Patch-ează aplicația sub un nume de pachet propriu sau monteaz-o cu root</string>
-    <string name="installer_hint_conflict_elsewhere">O copie cu o semnătură diferită a acestei aplicații este instalată într-un alt profil, cum ar fi un profil de lucru sau un spațiu privat. De asemenea, poate fi una dezinstalată cu datele păstrate. Elimină acea copie pentru a continua</string>
     <string name="installer_hint_conflict_permissions">Aceste aplicații partajează permisiuni cu această aplicație și au semnături diferite: %s. Dezinstalează-le sau patch-ează această aplicație sub un nume de pachet propriu</string>
     <string name="installer_hint_conflict_permissions_unremovable">Aceste aplicații partajează permisiuni cu această aplicație și sunt semnate diferit: %s. Unele nu pot fi dezinstalate de aici, deci patch-uiește această aplicație sub un nume de pachet propriu</string>
     <string name="installer_confirm_notification_title">Confirmă instalarea</string>
@@ -1166,9 +1169,8 @@ Dimensiunile imaginilor trebuie să fie următoarele:
     <string name="installer_external_launched">Se deschide %s…</string>
     <string name="installer_external_timeout">%s nu a confirmat instalarea. Verificați cealaltă aplicație și încercați din nou</string>
     <string name="installer_external_success">%s a raportat o instalare reușită</string>
-    <string name="installer_unavailable_title">%s indisponibil</string>
     <string name="installer_unavailable_message">Instalatorul preferat (%s) este momentan indisponibil. Puteți remedia problema și reîncerca, sau folosi instalatorul standard</string>
-    <string name="installer_unavailable_shizuku_hint">Asigurați-vă că Shizuku rulează și că permisiunea este acordată acestei aplicații</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
     <string name="installer_choose_another">Alege un alt installer</string>
     <string name="installer_play_store_warning_title">Instalează ca Play Store?</string>
     <string name="installer_play_store_warning_message">Aplicația modificată va fi înregistrată ca fiind instalată din Google Play Store. Acest lucru poate ajuta serviciile precum Android Auto să o recunoască drept o aplicație din Play Store, dar nu este garantat pentru fiecare aplicație sau dispozitiv. Comportamentul poate varia în funcție de versiunea Android, ROM, marca dispozitivului și verificările specifice aplicației.</string>
@@ -1498,11 +1500,9 @@ Detalii: %2$s"</string>
     <string name="filter">Filtru</string>
     <string name="group">Grupare</string>
     <string name="reset">Resetează</string>
-    <string name="reset_all">Resetează tot</string>
     <string name="apply">Aplică</string>
     <string name="confirm">Confirmă</string>
     <string name="warning">Atenție</string>
-    <string name="error_">Eroare</string>
     <string name="failed">Eșuat</string>
     <string name="canceled">Anulat</string>
     <string name="ready">Gata</string>
@@ -1650,6 +1650,7 @@ Detalii: %2$s"</string>
     <string name="ready_to_install_update">Actualizare pregătită pentru instalare</string>
     <string name="update_completed">Actualizare instalată</string>
     <string name="install_update_manager_failed">Eroare la instalarea actualizării</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
     <string name="installing_manager_update">Se instalează actualizarea...</string>
     <string name="installing_manager_update_hint">Morphe se va închide pentru a finaliza actualizarea</string>
     <string name="downloading_manager_update">Se descarcă actualizarea...</string>

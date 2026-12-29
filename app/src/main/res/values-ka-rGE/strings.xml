@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe-ის განახლება ხელმისაწვდომია</string>
     <string name="home_update_available_subtitle">ახალი ვერსია მზადაა ინსტალაციისთვის</string>
+    <string name="home_whats_new_subtitle">დააჭირეთ, რათა ნახოთ სიახლეები</string>
+    <string name="home_manager_update_failed_subtitle">დააჭირეთ, რათა ნახოთ რა წავიდა sbag-ად</string>
     <string name="home_blocked_source_title">აღმოჩენილია დაბლოკილი პატჩის წყარო</string>
     <string name="home_blocked_source_subtitle">დააჭირეთ განსახილველად და წასაშლელად</string>
     <string name="home_metadata_errors_title">პატჩის ზოგიერთი წყარო მიუწვდომელია</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">დააჭირეთ მათ გადმოსაწერად</string>
     <string name="home_repatch_available_subtitle">ახალი პატჩები ან აპლიკაციის ვერსიები</string>
     <string name="home_repatch_available_add_subtitle">დააჭირეთ რიგში დასამატებლად</string>
+    <string name="home_update_incomplete">განახლება ვერ დასრულდა</string>
     <string name="home_update_error">განახლება ვერ მოხერხდა</string>
     <string name="home_update_error_subtitle">წყაროების განახლებისას მოხდა შეცდომა</string>
     <string name="home_updating_sources">წყაროების განახლება…</string>
@@ -220,6 +223,7 @@
     <string name="sources_management_metadata_unavailable_hint">უახლეს რელიზზე შემოწმება ვერ მოხერხდა. დაინსტალირებული პაკეტის გამოყენებით პატჩირება კვლავ მუშაობს, ხოლო განახლების შემდეგი შემოწმებისას სისტემა ხელახლა სცადებს ამას</string>
     <string name="sources_management_metadata_unavailable_hint_missing">პატჩის პაკეტის ჩამოტვირთვა ვერ მოხერხდა. შესაძლოა წყაროს URL არასწორია ან ფაილი არ არსებობს</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">პატჩების პაკეტის ჩამოტვირთვა ვერ მოხერხდა. შესაძლოა წყაროს URL არასწორია ან ფაილი არ არსებობს. შეცვლისთვის დააჭირეთ</string>
+    <string name="sources_management_awaits_download_hint">პატჩების პაკეტი ჯერ არ არის ჩამოტვირთული. შეეხეთ მის ჩამოსატვირთად</string>
     <string name="sources_management_outdated_manager_badge">განაახლეთ Morphe</string>
     <string name="sources_management_outdated_manager_hint">ეს წყარო შექმნილია პატჩერის %1$s-ისთვის, მაგრამ Morphe %2$s მოიცავს პატჩერს %3$s. მისი გამოსაყენებლად განაახლეთ Morphe</string>
     <string name="sources_management_held_back_badge">გატეხილია</string>
@@ -270,7 +274,8 @@
     <string name="sources_signing_key_changed_local">ფაილი არ არის ხელმოწერილი იმ გასაღებით, რომელსაც ეს წყარო მანამდე იყენებდა. მის გასენდობად, წაშალეთ წყარო და დაამატეთ ფაილი თავიდან</string>
     <string name="sources_release_incomplete_named">\'%s\' არ განახლდა, რადგან მის უახლეს რელიზს არ აქვს პატჩები, რომელთა ჩატვირთვაც Morphe-ს შეუძლია</string>
     <string name="sources_release_incomplete_local">ფაილს არ აქვს პატჩები, რომელთა ჩატვირთვაც Morphe-ს შეუძლია. სავარაუდოდ, ის Android-ის მხარდაჭერის გარეშეა შექმნილი</string>
-    <string name="sources_signing_key_trust_title">გსურთ ახალი გასაღების დანდობა?</string>
+    <string name="sources_signing_key_changed">ხელმოწერის გასაღები შეიცვალა</string>
+    <string name="sources_signing_key_missing">ვერსია არ არის ხელმოწერილი</string>
     <string name="sources_signing_key_trust_message">ბოლო რელიზზე ხელმოწერილია სხვა გასაღებით. შესაძლოა დეველოპერმა შეცვალა გასაღები, ან ეს რელიზი სხვამ გამოაქვეყნა. დაენდეთ მას მხოლოდ იმ შემთხვევაში, თუ დეველოპერმა ახალი გასაღების შესახებ განაცხადა</string>
     <string name="sources_signing_key_trust_message_unsigned">ბოლო რელიზი არ არის ხელმოწერილი. შესაძლოა დეველოპერმა შეწყვიტა რელიზების ხელმოწერა, ან ეს რელიზი სხვამ გამოაქვეყნა. დაენდეთ მას მხოლოდ იმ შემთხვევაში, თუ დეველოპერმა ეს განაცხადა</string>
     <string name="sources_signing_key_trusted">სანდო გასაღები</string>
@@ -389,10 +394,13 @@
     <string name="expert_mode_universal_patches">უნივერსალური პატჩები</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">თავსებადი ვერსიები</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">მონიშვნის მოხსნა</string>
     <string name="expert_mode_new_patches">ახალი</string>
     <string name="expert_mode_options_customized">მორგებული</string>
     <string name="expert_mode_patch_required_by_installer">აუცილებელია არჩეული ინსტალაციის მიზნისთვის</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">მაინც იყო გამოყენებული, საჭიროა %s-ის მიერ</string>
     <string name="expert_mode_patch_unavailable_for_installer">ხელმისაწვდომი არ არის არჩეული ინსტალაციის მიზნისთვის</string>
     <string name="expert_mode_patch_unavailable_for_architecture">საჭიროა %s-ისთვის შექმნილი APK</string>
     <string name="expert_mode_multiple_sources_warning_title">შერჩეულია პატჩების რამდენიმე წყარო</string>
@@ -412,13 +420,14 @@
 
 საუკეთესო შედეგისთვის, ეს აპლიკაცია რეკომენდაციას გიწევთ გამოიყენოთ &lt;b&gt;სრული APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">აირჩიეთ სხვა APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">გადმოწერეთ სხვა APK</string>
     <string name="home_foreign_abi_warning_title">APK სხვა მოწყობილობისთვის</string>
     <string name="home_foreign_abi_warning_message">"ამ APK-ს აქვს მხოლოდ ნატიური კოდი &lt;b&gt;%1$s&lt;/b&gt;თვის, რომლის გაშვებაც ამ მოწყობილობას (&lt;b&gt;%2$s&lt;/b&gt;) არ შეუძლია.
 
 პატჩირებული აპლიკაცია აქ ვერ დაინსტალირდება. ამის ნაცვლად აირჩიეთ ამ მოწყობილობისთვის შექმნილი APK"</string>
     <string name="home_dialog_unsupported_version_experimental_label">ექსპერიმენტული</string>
     <string name="home_dialog_unsupported_version_experimental_description">ამ ვერსიას აქვს ექსპერიმენტული მხარდაჭერა და შესაძლოა იყოს არასტაბილური ან არასრული</string>
-    <string name="morphe_experimental_app_version_dialog_title">გსურთ ექსპერიმენტის ჩატარება? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"&lt;b&gt;%s&lt;/b&gt;-ის ამ ვერსიას აქვს ადრეული ექსპერიმენტული მხარდაჭერა.
 
 🔧 მოემზადეთ აპლიკაციის უცნაური ქცევისთვის ან გაურკვეველი ხარვეზებისთვის, სანამ პატჩები ამ ვერსიისთვის დაიხვეწება"</string>
@@ -426,7 +435,6 @@
     <string name="home_dialog_unsupported_version_dialog_description">ეს APK არ არის რეკომენდებული აპლიკაციის ვერსია. გაგრძელებამ შესაძლოა გამოიწვიოს აპლიკაციის არამუშაობის მდგომარეობა</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">გაგრძელება</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">თავსებადი ვერსიები:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">შეუზოგაველი</string>
     <string name="home_version_copy">ვერსიის კოპირება</string>
     <string name="home_version_copied">ვერსია დაკოპირებულია</string>
@@ -435,8 +443,8 @@
     <string name="home_dialog_unsupported_version_build_mismatch_description">ეს არის იმავე ვერსიის სხვაგვარი ბილდი. პატჩები საჭიროებს კონკრეტულ ბილდს</string>
     <string name="home_dialog_wrong_package_title">შერჩეულია არასწორი პაკეტი</string>
     <string name="home_dialog_wrong_package_description">შერჩეული APK არ არის იმ აპლიკაციისთვის, რომლის პატჩირებაც გსურდათ</string>
-    <string name="home_dialog_expected_package">მოსალოდნელი პაკეტი:</string>
-    <string name="home_dialog_selected_package">შერჩეული პაკეტი:</string>
+    <string name="home_dialog_expected_package">მოსალოდნელი პაკეტი</string>
+    <string name="home_dialog_selected_package">შერჩეული პაკეტი</string>
     <string name="home_outdated_patches_dialog_title">პატჩები შესაძლოა მოძველებული იყოს</string>
     <string name="home_outdated_patches_dialog_message">უფრო ახალი პატჩები ხელმისაწვდომია, მაგრამ ჯერ არ არის გადმოწერილი</string>
     <string name="home_outdated_patches_dialog_warning">მოძველებული პატჩების გამოყენებამ შესაძლოა გამოიწვიოს აპლიკაციის გაფუჭება</string>
@@ -700,10 +708,11 @@
     <string name="patcher_split_step_writing">გაერთიანებული APK-ს ჩაწერა</string>
     <string name="patcher_split_step_finalizing">გაერთიანებული APK-ს დასრულება</string>
     <string name="patcher_conflict_title">პაკეტების კონფლიქტი</string>
-    <string name="patcher_conflict_subtitle">თქვენ უნდა წაშალოთ არსებული ვერსია</string>
-    <string name="patcher_conflict_unremovable_subtitle">არსებული ვერსიის წაშლა აქედან შეუძლებელია</string>
-    <string name="patcher_conflict_permissions_subtitle">სხვა აპლიკაციებს გააჩნიათ მისი დეკლარირებული ნებართვები</string>
-    <string name="patcher_conflict_hint">პატჩირებული აპლიკაცია იყენებს განსხვავებულ სერტიფიკატს, ვიდრე დაინსტალირებული ვერსია. დეინსტალაცია წაშლის აპლიკაციის ყველა მონაცემს</string>
+    <string name="patcher_conflict_hint">ინსტალირებული აპლიკაცია ხელმოწერილია სხვა გასაღებით, ამიტომ Android-ს მისი განახლება არ შეუძლია. ჯერ წაშალეთ იგი. ეს წაშლის მის მონაცემებს</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">ინსტალირებული აპლიკაცია უკვე როგორც პატჩირებული ჩანს, თუმცა სხვა ხელმოწერის გასაღებით. მონაცემების შესანარჩუნებლად, შემოიტანეთ ეს გასაღები %1$s-ში და თავიდან გააკეთეთ პატჩირება. გასაღების გარეშე, ჯერ წაშალეთ აპლიკაცია. ეს წაშლის მის მონაცემებს</string>
+    <string name="patcher_conflict_newer_hint">Android-ს არ შეუძლია ინსტალირებული აპლიკაციის ჩანაცვლება უფრო ძველი ვერსიით. მონაცემების შესანარჩუნებლად, გააკეთეთ პატჩირება იმავე ან უფრო ახალ ვერსიაზე, ან ჯერ წაშალეთ აპლიკაცია</string>
+    <string name="patcher_conflict_key_installed">ინსტალირებული გასაღები</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">შექმნილია %s-ისთვის, ამიტომ შესაძლოა აქ არ ჩაირთოს. შეინახეთ ამ მოწყობილობაზე დასაინსტალირებლად</string>
     <string name="patcher_installed_conflict_title">საჭიროა დეინსტალაცია</string>
@@ -807,6 +816,7 @@
     <string name="patcher_out_of_memory_message">პატჩერს მეხსიერება გაუთავდა %1$s მბ-იანი heap-ით. ეს აპლიკაცია ძალიან დიდია არჩეული პატჩებისთვის. სცადეთ პატჩირება ნაკლები პატჩის წყაროთი ან შეირჩიეთ ნაკლები პატჩი</string>
     <string name="install_app_success">წარმატებით დაინსტალირდა</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">აპი დაინსტალირებულია, მაგრამ Morphe-ს არ შეუძლია მისი დამატება თქვენს პატჩირებულ აპებში</string>
     <string name="install_app_fail">აპლიკაციის ინსტალაცია ვერ მოხერხდა: %s</string>
     <string name="install_ignore_signature">ინსტალაცია მაინც</string>
     <string name="install_ignore_signature_description">ინახავს აპლიკაციის მონაცემებს, მაგრამ მუშაობს მხოლოდ იმ შემთხვევაში, თუ root მოდული თიშავს Android-ის ხელმოწერის ვერიფიკაციას</string>
@@ -902,7 +912,15 @@
     <string name="settings_appearance_color_accents_description">იყენებს თითოეული აპლიკაციისა და წყაროს ფერს აქცენტის ნაცვლად</string>
     <string name="settings_appearance_outlines">კონტურები</string>
     <string name="settings_appearance_outlines_description">ხატავს თხელ კონტურს ბარათების, პანელებისა და ღილაკების გარშემო</string>
+    <string name="settings_appearance_glass">შუშის სტილი</string>
     <string name="settings_appearance_blur">ბუნდოვანება</string>
+    <string name="settings_appearance_glass_solid">მყარი一项</string>
+    <string name="settings_appearance_glass_solid_description">მალავს იმას, რაც სქროლავს ჰედერების, ბარებისა და პანელების ქვეშ</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">გაუმტვრევებელი</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">თხევადი</string>
+    <string name="settings_appearance_glass_liquid_description">ალისებურად ამრუებს იმას, რაც სქროლავს ჰედერების, ბარებისა და პანელების ქვეშ, როგორც ლინზა</string>
     <string name="settings_appearance_blur_description">ბუნდოვანებს იმას, რაც სქროლავს ჰედერების, ბარებისა და პანელების ქვეშ</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">აპლიკაციის ენა</string>
@@ -1155,9 +1173,8 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">დაინსტალირებული Shizuku-ს ვერსია არ არის მხარდაჭერილი</string>
     <string name="installer_action_open_shizuku">გახსენით Shizuku</string>
     <string name="installer_hint_generic">ინსტალაცია ჩაიშალა. სცადეთ ხელახლა ან გამოიყენეთ სხვა ინსტალატორი</string>
-    <string name="installer_hint_conflict">ამ პაკეტის სახელით სხვა აპლიკაცია უკვე დაინსტალირებულია. გააგრძელებამდე წაშალეთ იგი</string>
     <string name="installer_hint_conflict_system">ინსტალირებულია სისტემური აპლიკაცია ამ პაკეტის სახელით, ხოლო სისტემური აპლიკაციების წაშლა შეუძლებელია. მოახდინეთ მისი პატჩინგი საკუთარი პაკეტის სახელით, ან დაამაუნთეთ root-ით</string>
-    <string name="installer_hint_conflict_elsewhere">ამ აპლიკაციის სხვაგვარად సంతაბური ასლი ინსტალირებულია სხვა პროფილში, მაგალითად, სამუშაო პროფილში ან პირად სივრცეში. ასევე, შესაძლოა ის იყოს წაშლილი აპლიკაცია, რომლის მონაცემებიც შენახულია. გააგრძელისთვის წაშალეთ აღნიშნული ასლი</string>
+    <string name="installer_hint_conflict_elsewhere">ამ აპლიკაციის სხვაგვარად ხელმოწერილი ასლი ინსტალირებულია მოწყობილობის სხვა მომხმარებლისთვის ან სხვა პროფილში, მაგალითად, სამუშაო პროფილში ან პირად სივრცეში. ეს ასევე შეიძლება იყოს წაშლილი აპლიკაცია, რომლის მონაცემებიც შენარჩუნებულია. გასაგრძელებლად წაშალეთ აღნიშნული ასლი</string>
     <string name="installer_hint_conflict_permissions">ეს აპლიკაციები ამ აპლიკაციასთან ნებართვებს ჰყოფენ და სხვაგვარად არიან సంతაბური: %s. წაშალეთ ისინი, ან მოახდინეთ ამ აპლიკაციის პატჩინგი საკუთარი პაკეტის სახელით</string>
     <string name="installer_hint_conflict_permissions_unremovable">ამ აპლიკაციებს გაზიარებული ნებართვები აქვთ ამ აპლიკაციასთან და განსხვავებულად არიან ხელმოწერილი: %s. ზოგიერთი მათგანი აქიდან წაშლა შეუძლებელია, ამიტომ დაპატჩეთ ეს აპლიკაცია საკუთარი პაკეტის სახელით</string>
     <string name="installer_confirm_notification_title">დაადასტურეთ ინსტალაცია</string>
@@ -1166,9 +1183,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">იხსნება %s…</string>
     <string name="installer_external_timeout">%s-მა არ დაადასტურა ინსტალაცია. შეამოწმეთ მეორე აპლიკაცია და სცადეთ ხელახლა</string>
     <string name="installer_external_success">%s-მა განაცხადა წარმატებული ინსტალაციის შესახებ</string>
-    <string name="installer_unavailable_title">%s მიუწვდომელია</string>
+    <string name="installer_unavailable_badge">ინსტალატორი მიუწვდომელია</string>
     <string name="installer_unavailable_message">თქვენი სასურველი ინსტალატორი (%s) ამჟამად მიუწვდომელია. შეგიძლიათ გამოასწოროთ პრობლემა და სცადოთ ხელახლა, ან გამოიყენოთ სტანდარტული ინსტალატორი</string>
-    <string name="installer_unavailable_shizuku_hint">დარწმუნდით, რომ Shizuku მუშაობს და ამ აპლიკაციას მინიჭებული აქვს შესაბამისი უფლებები</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">შეგიძლიათ სცადოთ ინსტალაცია ხელახლა</string>
     <string name="installer_choose_another">აირჩიეთ სხვა ინსტალატორი</string>
     <string name="installer_play_store_warning_title">დავაინსტალირო როგორც Play Store-იდან?</string>
     <string name="installer_play_store_warning_message">გაპატჩული აპლიკაცია დაფიქსირდება როგორც Google Play Store-იდან დაინსტალირებული. ეს დაეხმარება ისეთ სერვისებს, როგორიცაა Android Auto, რომ აღიქვან იგი Play Store-ის აპლიკაციად, თუმცა ეს გარანტირებული არ არის ყველა აპლიკაციისთვის ან მოწყობილობისთვის. ქცევა შეიძლება განსხვავდებოდეს Android-ის ვერსიის, ROM-ის, მოწყობილობის ბრენდისა და აპლიკაციის სპეციფიკური შემოწმებების მიხედვით</string>
@@ -1502,7 +1520,6 @@ morphe_header_custom_dark.png
     <string name="apply">გამოყენება</string>
     <string name="confirm">დადასტურება</string>
     <string name="warning">გაფრთხილება</string>
-    <string name="error_">შეცდომა</string>
     <string name="failed">წარუმატებელი</string>
     <string name="canceled">გაუქმა</string>
     <string name="ready">მზად არის</string>
@@ -1650,6 +1667,8 @@ morphe_header_custom_dark.png
     <string name="ready_to_install_update">მზადაა განახლების დასაინსტალირებლად</string>
     <string name="update_completed">განახლება დაინსტალირებულია</string>
     <string name="install_update_manager_failed">ვერ მოხერხდა განახლების ინსტალაცია</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">ინსტალირებული Morphe სხვა გასაღებითაა ხელმოწერილი, ამიტომ Android-ს მისი განახლება არ შეუძლია. შეინახეთ სარეზერვო ასლი %1$s-ში, წაშალეთ პროგრამა და შემდეგ დააინსტალირეთ ახალი ვერსია %2$s-დან</string>
     <string name="installing_manager_update">განახლების ინსტალაცია…</string>
     <string name="installing_manager_update_hint">Morphe დაიხურება განახლების დასასრულებლად</string>
     <string name="downloading_manager_update">განახლების ჩამოტვირთვა…</string>

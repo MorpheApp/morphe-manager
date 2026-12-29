@@ -33,11 +33,15 @@
     <plurals name="sources_dialog_add_count">
         <item quantity="other">Thêm %s nguồn</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="other">Nguồn vá cho %s ứng dụng</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="other">%s nguồn bị ẩn cho ứng dụng này. Chọn ứng dụng trong tab Ứng dụng và mở Nguồn vá lỗi để hiển thị lại chúng</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="other">%s bản vá được chọn được tạo cho các phiên bản ứng dụng khác và có thể thất bại</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="other">%s nguồn bị ẩn. Nhấn để hiển thị</item>
@@ -154,9 +158,7 @@
     <plurals name="sources_apps_count_with_new">
         <item quantity="other">%1$s · %2$d mới</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="other">%s bản phát hành mới</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="other">Đã bật %d liên kết</item>
     </plurals>

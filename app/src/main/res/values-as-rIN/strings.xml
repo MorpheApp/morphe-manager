@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe আপডেট উপলব্ধ</string>
     <string name="home_update_available_subtitle">ইনষ্টল কৰিবলৈ নতুন সংস্কৰণ সাজু</string>
+    <string name="home_whats_new_subtitle">নতুন কি আছে সেয়া চাবলৈ টিপক</string>
+    <string name="home_manager_update_failed_subtitle">কি ভুল হৈছে সেয়া চাবলৈ টিপক</string>
     <string name="home_blocked_source_title">বাৰিত পেচৰ উৎস ধৰা পৰিছে</string>
     <string name="home_blocked_source_subtitle">পৰীক্ষা আৰু আঁতৰ কৰিবলৈ ট্যাপ কৰক</string>
     <string name="home_metadata_errors_title">কিছুমান পেচৰ উৎস উপলব্ধ নহয়</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">বোৰ ডাউনলোড কৰিবলৈ টেপ কৰক</string>
     <string name="home_repatch_available_subtitle">নতুন পেচ বা এপ্লিকেচনৰ সংস্কৰণসমূহ</string>
     <string name="home_repatch_available_add_subtitle">কিউত যোগ কৰিবলৈ টেপ কৰক</string>
+    <string name="home_update_incomplete">আপডেট অসম্পূৰ্ণ</string>
     <string name="home_update_error">আপডেট বিফল হৈছে</string>
     <string name="home_update_error_subtitle">উৎসসমূহ আপডেট কৰাৰ সময়ত কিবা ভুল হৈছে</string>
     <string name="home_updating_sources">উৎসসমূহ আপডেট কৰা হৈছে…</string>
@@ -266,7 +269,8 @@
     <string name="sources_signing_key_changed_local">ফাইলটো এই উৎসটোৱে আগতে ব্যৱহাৰ কৰা কিৰ দ্বাৰা স্বাক্ষৰ কৰা হোৱা নাই। ইয়াক বিশ্বাস কৰিবলৈ, উৎসটো মচি পেলাওক আৰু ফাইলটো পুনৰ যোগ কৰক</string>
     <string name="sources_release_incomplete_named">\'%s\' আপডেট কৰা হোৱা নাই কাৰণ ইয়াৰ শেৰষ্ট ৰিলিজটোত Morphe-এ লোড কৰিব পৰা কোনো পেচ নেই</string>
     <string name="sources_release_incomplete_local">ফাইলটোত Morphe-এ লোড কৰিব পৰা কোনো পেচ নেই। সম্ভৱতঃ ই Android সমৰ্থন অবিহনে নিৰ্মিত হৈছে</string>
-    <string name="sources_signing_key_trust_title">নতুন কিটো বিশ্বাস কৰিবনে?</string>
+    <string name="sources_signing_key_changed">চাইনিং কী সলনি হৈছে</string>
+    <string name="sources_signing_key_missing">ৰিলিজটো চাইন কৰা হোৱা নাই</string>
     <string name="sources_signing_key_trust_message">সৰ্বশেষ ৰিলিজটো এটা বেলেগ কিৰ দ্বাৰা ছাইন কৰা হৈছে। হয়তো ডেভেলপাৰৰ তেওঁলোকৰ কিটো সলাইছে, অথবা অন্য কোনোবাই এই ৰিলিজটো প্ৰকাশ কৰিছে। যদি ডেভেলপাৰৰ দ্বাৰা নতুন কিৰ ঘোষণা কৰা হয় তেন্তেহে ইয়াক বিশ্বাস কৰক</string>
     <string name="sources_signing_key_trust_message_unsigned">সৰ্বশেষ ৰিলিজটো ছাইন কৰা হোৱা নাই। হয়তো ডেভেলপাৰৰ এই ৰিলিজবোৰ ছাইন কৰা বন্ধ কৰিছে, অথবা অন্য কোনোবাই এই ৰিলিজটো প্ৰকাশ কৰিছে। যদি ডেভেলপাৰৰ দ্বাৰা ইয়াৰ ঘোষণা কৰা হয় তেন্তেহে ইয়াক বিশ্বাস কৰক</string>
     <string name="sources_signing_key_trusted">বিশ্বাসযোগ্য কি</string>
@@ -384,6 +388,8 @@
     <string name="expert_mode_selected_only_off">সকলো পেচ দেখুওৱা হৈছে</string>
     <string name="expert_mode_universal_patches">ইউনিভাৰ্চেল পেচ</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">তহਾਨੂੰ নিৰ্বাচন নকৰক</string>
     <string name="expert_mode_new_patches">নতুন</string>
     <string name="expert_mode_options_customized">কাষ্টমাইজ কৰা</string>
     <string name="expert_mode_patch_required_by_installer">নিৰ্বাচিত ইনষ্টল টার্গেটৰ বাবে প্ৰয়োজনীয়</string>
@@ -407,13 +413,14 @@
 
 শ্ৰেষ্ঠ ফলাফলৰ বাবে, এই এপটোৱে এটা &lt;b&gt;full APK&lt;/b&gt; পেচিং কৰিবলৈ পৰামৰ্শ দিয়ে"</string>
     <string name="home_split_apk_warning_pick_another">আন এটা APK বাচনি কৰক</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">আন এটা APK ডাউনলোড কৰক</string>
     <string name="home_foreign_abi_warning_title">আন এটা ডিভাইচৰ বাবে APK</string>
     <string name="home_foreign_abi_warning_message">"এই APK টোত কেৱল &lt;b&gt;%1$s&lt;/b&gt; ৰ বাবে নেটিভ ক’ড আছে, যিটো এই ডিভাইচটোৱে (&lt;b&gt;%2$s&lt;/b&gt;) চলাব নোৱাৰে।
 
 পেচড এপটো ইয়াত ইন্সটল নহ’ব। তাৰ পৰিৱৰ্তে এই ডিভাইচটোৰ বাবে বিল্ড কৰা এটা APK বাছনি কৰক"</string>
     <string name="home_dialog_unsupported_version_experimental_label">পৰীক্ষামূলক</string>
     <string name="home_dialog_unsupported_version_experimental_description">এই সংস্কৰণটোত পৰীক্ষামূলক সমৰ্থন আছে আৰু ই অস্থিৰ বা অসম্পূৰ্ণ হ\'ব পাৰে</string>
-    <string name="morphe_experimental_app_version_dialog_title">আপুনি পৰীক্ষা কৰিব বিচাৰে নেকি? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"&lt;b&gt;%s&lt;/b&gt;-ৰ এই সংস্কৰণটোত প্ৰাৰম্ভিক পৰীক্ষামূলক সমৰ্থন আছে।
 
 🔧 এই এপ সংস্কৰণটোৰ বাবে পেচবোৰ উন্নত কৰা হৈ থকাৰ সময়ত এপৰ আচৰিত আচৰণ বা অজ্ঞাত বাগৰ কথা আশা কৰক"</string>
@@ -421,7 +428,6 @@
     <string name="home_dialog_unsupported_version_dialog_description">এই APK টো সুপৰিশ কৰা এপ সংস্কৰণ নহয়। আগবাঢ়িলে এপটো কাৰ্যক্ষম নহ\'ব পাৰে</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">তাৰপৰেও আগবাঢ়ক</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">সংগত সংস্কৰণসমূহ:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">অসমৰ্থিত</string>
     <string name="home_version_copy">সংস্কৰণ কপি কৰক</string>
     <string name="home_version_copied">সংস্কৰণ কপি কৰা হ\'ল</string>
@@ -430,8 +436,8 @@
     <string name="home_dialog_unsupported_version_build_mismatch_description">এইটো একেটা সংস্কৰণৰ এটা ভিন্ন বিল্ড। পেচবোৰৰ বাবে এটা নিৰ্দিষ্ট বিল্ডৰ প্ৰয়োজন</string>
     <string name="home_dialog_wrong_package_title">ভুল পেকেজ নিৰ্বাচিত হৈছে</string>
     <string name="home_dialog_wrong_package_description">নিৰ্বাচিত APK টো আপুনি পেচ কৰিব বিচৰা এপ্লিকেচনটোৰ বাবে নহয়</string>
-    <string name="home_dialog_expected_package">প্ৰত্যাশিত পেকেজ:</string>
-    <string name="home_dialog_selected_package">নিৰ্বাচিত পেকেজ:</string>
+    <string name="home_dialog_expected_package">প্ৰত্যাশিত পেকেজ</string>
+    <string name="home_dialog_selected_package">নিৰ্বাচিত পেকেজ</string>
     <string name="home_outdated_patches_dialog_title">পেচসমূহ পুৰণি হৈ থাকিব পাৰে</string>
     <string name="home_outdated_patches_dialog_message">নতুন পেচ উপলব্ধ হৈছে কিন্তু এতিয়াও ডাউনলোড কৰা হোৱা নাই</string>
     <string name="home_outdated_patches_dialog_warning">পুৰণি পেচৰ সহায়ত পেচিং কৰিলে এপটোত সমস্যা হ’ব পাৰে</string>
@@ -695,10 +701,11 @@
     <string name="patcher_split_step_writing">মিলোৱা APK লিখি থকা হৈছে</string>
     <string name="patcher_split_step_finalizing">মিলোৱা APK চূড়ান্ত কৰা হৈছে</string>
     <string name="patcher_conflict_title">পেকেজ সংঘাত</string>
-    <string name="patcher_conflict_subtitle">আপুনি বিদ্যমান সংস্কৰণটো আনইনষ্টল কৰিব লাগিব</string>
-    <string name="patcher_conflict_unremovable_subtitle">বিদ্যমান সংস্কৰণটো ইয়াৰ পৰা আনইনষ্টল কৰিব নোৱাৰি</string>
-    <string name="patcher_conflict_permissions_subtitle">অন্যান্য এপ্লিকেচনসমূহে ইয়াৰ ঘোষণা কৰা অনুমতিসমূহ ধৰি ৰাখিছে</string>
-    <string name="patcher_conflict_hint">পেচ কৰা এপটোৱে সংস্থাপন কৰা সংস্কৰণতকৈ বেলেগ চাৰ্টিফিকেট ব্যৱহাৰ কৰে। আন-ইনষ্টল কৰিলে এপটোৰ সকলো ডাটা মচি যাব</string>
+    <string name="patcher_conflict_hint">ইনষ্টল কৰা এপটো এটা ভিন্ন কীৰে চাইন কৰা হৈছে, সেয়েহে Android-এ ইয়াক আপডেট কৰিব নোৱাৰে। প্ৰথমে ইয়াক আন-ইনষ্টল কৰক। ইয়াৰ ফলত ইয়াৰ ডেটা মচি যাব</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">স্থাপন কৰা এপটো ইতিমধ্যে পেচড যেন দেখা গৈছে, কিন্তু ইয়াৰ ছাইনিং কি টো বেলেগ। ইয়াৰ ডাটা সংৰক্ষিত কৰি ৰাখিবলৈ, %1$s ত সেই কি-টো ইমপৰ্ট কৰক আৰু পুনৰ পেচ কৰক। কি-টো নোহোৱাকৈ, প্ৰথমে এপটো আন-ইনষ্টল কৰক। ইয়াৰ ফলত ইয়াৰ ডাটা মচি যাব</string>
+    <string name="patcher_conflict_newer_hint">এণ্ড্ৰইডে স্থাপন কৰা এপটোৰ সলনি কোনো পুৰণি সংস্কৰণ স্থাপন কৰিব নোৱাৰে। ইয়াৰ ডাটা সংৰক্ষিত কৰি ৰাখিবলৈ একেটা বা নতুন সংস্কৰণ পেচ কৰক, অথবা প্ৰথমে ইয়াক আন-ইনষ্টল কৰক</string>
+    <string name="patcher_conflict_key_installed">স্থাপন কৰা কি</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s ৰ বাবে নিৰ্মিত, সেয়ে ই ইয়াত আৰম্ভ নহ’বও পাৰে। সেই ডিভাইচত সংস্থাপন কৰিবলৈ ইয়াক সংৰক্ষণ কৰক</string>
     <string name="patcher_installed_conflict_title">আন-ইনষ্টল কৰাটো প্ৰয়োজনীয়</string>
@@ -897,7 +904,15 @@
     <string name="settings_appearance_color_accents_description">Accent ৰ পৰিৱৰ্তে প্ৰতিটো এপ আৰু উৎসৰ ৰং ব্যৱহাৰ কৰে</string>
     <string name="settings_appearance_outlines">আউটলাইন</string>
     <string name="settings_appearance_outlines_description">কাৰ্ড, পেনেল আৰু বুটামবোৰৰ চাৰিওফালে এটা পাতল প্ৰান্তৰেখা আঁকে</string>
+    <string name="settings_appearance_glass">গ্লাছ ষ্টাইল</string>
     <string name="settings_appearance_blur">ব্লুৰ</string>
+    <string name="settings_appearance_glass_solid">নিৰেট</string>
+    <string name="settings_appearance_glass_solid_description">হেডৰ, বাৰ আৰু প্যানেলৰ তলত কি স্ক্ৰল হয় তাক লুকুৱাই ৰাখে</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">ফ্ৰষ্টেড</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">লিকুইড</string>
+    <string name="settings_appearance_glass_liquid_description">এটা লেনজৰ দৰে হেডৰ, বাৰ আৰু প্যানেলৰ তলত স্ক্ৰল হোৱা বস্তুবোৰক বেঁক কৰি দিয়ে</string>
     <string name="settings_appearance_blur_description">হেডাৰ, বাৰ আৰু পেনেলৰ তলত স্ক্ৰল হোৱা অংশবোৰক ব্লাৰ কৰে</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">এপৰ ভাষা</string>
@@ -1150,9 +1165,8 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">ইনষ্টল কৰা Shizuku সংস্কৰণটো সমৰ্থিত নহয়</string>
     <string name="installer_action_open_shizuku">Shizuku খোলক</string>
     <string name="installer_hint_generic">ইনষ্টলেচন বিফল হৈছে। পুনৰ চেষ্টা কৰক বা অন্য ইনষ্টলাৰত পৰিৱৰ্তন কৰক</string>
-    <string name="installer_hint_conflict">এই পেকেজ নামৰ আন এটা এপ ইতিমধ্যে ইনষ্টল কৰা হৈছে। আগবাঢ়ি যোৱাৰ আগতে ইয়াক আনইনষ্টল কৰক</string>
     <string name="installer_hint_conflict_system">এই পেকেজ নামটোৰ সৈতে এটা চিষ্টেম এপ ইনস্টল কৰা হৈছে, আৰু চিষ্টেম এপসমূহ আনইনষ্টল কৰিব নোৱাৰি। ইয়াক ইয়াৰ নিজস্ব পেকেজ নামৰ অধীনত পেচ কৰক, অথবা ৰুটৰ সহায়ত মাউণ্ট কৰক</string>
-    <string name="installer_hint_conflict_elsewhere">এই এপৰ এটা পৃথককৈ স্বাক্ষৰিত কপি অন্য প্ৰফাইলত ইনস্টল কৰা হৈছে, যেনে কামৰ প্ৰফাইল বা ব্যক্তিগত স্থান। ই এনেকুৱা এটা এপো হ\'ব পাৰে যিটো ইয়াৰ ডাটা ৰাখি আনইনষ্টল কৰা হৈছে। আগবাঢ়িবলৈ সেই কপিটো আঁতৰাওক</string>
+    <string name="installer_hint_conflict_elsewhere">এই ডিভাইচৰ আন এজন ব্যৱহাৰকাৰীৰ বাবে বা আন কোনো প্ৰফাইলত, যেনে কৰ্ম প্ৰফাইল বা ব্যক্তিগত স্থানত, এই এপটোৰ এক বেলেগ ছাইন কৰা কপি স্থাপন কৰা হৈছে। ইয়াক ইয়াৰ ডাটা সংৰক্ষিত কৰি আন-ইনষ্টল কৰাহোৱা হৈ থাকিবও পাৰে। আগবাঢ়িবলৈ সেই কপিটো আঁতৰ কৰক</string>
     <string name="installer_hint_conflict_permissions">এই এপসমূহৰ সৈতে অনুমতিসমূহ ভাগ-বতৰা কৰা হৈছে আৰু সেইবোৰ পৃথককৈ স্বাক্ষৰিত: %s। সেইবোৰ আনইনষ্টল কৰক, অথবা এই এপটো ইয়াৰ নিজস্ব পেকেজ নামৰ অধীনত পেচ কৰক</string>
     <string name="installer_hint_conflict_permissions_unremovable">এই এপ্‌সমূহৰ এই এপটোৰ সৈতে পাৰমিছনসমূহ ভাগ কৰা হৈছে আৰু সেইবোৰ ভিন্নকৈ ছাইন কৰা হৈছে: %s। কিছুমান এপ ইয়াৰ পৰা আনইনষ্টল কৰিব নোৱাৰি, সেয়েহে এই এপটোক ইয়াৰ নিজস্ব পেকেজ নেমৰ অধীনত পেচ কৰক</string>
     <string name="installer_confirm_notification_title">ইনষ্টলেচনটো নিশ্চিত কৰক</string>
@@ -1161,9 +1175,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">%s খোলা হৈছে…</string>
     <string name="installer_external_timeout">%s-এ সংস্থাপন নিশ্চিত কৰা নাই। অন্য এপটো পৰীক্ষা কৰক আৰু পুনৰ চেষ্টা কৰক</string>
     <string name="installer_external_success">%s-এ সফল সংস্থাপনৰ কথা জনালে</string>
-    <string name="installer_unavailable_title">%s উপলব্ধ নহয়</string>
+    <string name="installer_unavailable_badge">ইনষ্টলাৰ উপলব্ধ নহয়</string>
     <string name="installer_unavailable_message">আপোনাৰ পছন্দৰ ইনষ্টলাৰটো (%s) বৰ্তমান উপলব্ধ নহয়। আপুনি সমস্যাটো সমাধান কৰি পুনৰ চেষ্টা কৰিব পাৰে, অথবা তাৰ পৰিবৰ্তে ষ্টেণ্ডাৰ্ড ইনষ্টলাৰ ব্যৱহাৰ কৰিব পাৰে</string>
-    <string name="installer_unavailable_shizuku_hint">Shizuku চলি আছে আৰু এই এপটোত অনুমতি প্ৰদান কৰা হৈছে নে নাই সেয়া নিশ্চিত কৰক</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">আপুনি স্থাপন প্ৰক্ৰিয়াটো পুনৰ চেষ্টা কৰিব পাৰে</string>
     <string name="installer_choose_another">আন এটা ইনষ্টলাৰ বাছুন</string>
     <string name="installer_play_store_warning_title">Play Store হিচাপে ইন্সটল কৰিব নেকি?</string>
     <string name="installer_play_store_warning_message">পেচড এপটো Google Play Store ৰ পৰা সংস্থাপন কৰা বুলি লিপিবদ্ধ কৰা হ\'ব। ই Android Auto ৰ দৰে সেৱাসমূহক ইয়াক Play Store এপ হিচাপে চিনাক্ত কৰাত সহায় কৰিব পাৰে, কিন্তু ই সকলো এপ বা ডিভাইচৰ বাবে নিশ্চিত নহয়। Android সংস্কৰণ, ROM, ডিভাইচ ব্ৰেণ্ড আৰু এপ-নিৰ্দিষ্ট পৰীক্ষাৰ ওপৰত ভিত্তি কৰি আচৰণ ভিন্ন হ\'ব পাৰে</string>
@@ -1497,7 +1512,6 @@ morphe_header_custom_dark.png
     <string name="apply">প্ৰয়োগ কৰক</string>
     <string name="confirm">নিশ্চিত কৰক</string>
     <string name="warning">সতৰ্কবাণী</string>
-    <string name="error_">ত্ৰুটি</string>
     <string name="failed">ব্যৰ্থ</string>
     <string name="canceled">বাতিল কৰা হৈছে</string>
     <string name="ready">তৈয়াৰ</string>
@@ -1645,6 +1659,8 @@ morphe_header_custom_dark.png
     <string name="ready_to_install_update">আপডেট ইনষ্টল কৰিবলৈ সাজু</string>
     <string name="update_completed">আপডেট ইনষ্টল হৈছে</string>
     <string name="install_update_manager_failed">আপডেট ইনষ্টল কৰাত ব্যৰ্থ হৈছে</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">ইনষ্টল কৰা Morphe টো এটা ভিন্ন কী-ৰ দ্বাৰা স্বাক্ষৰিত, সেয়েহে Android ই ইয়াক আপডেট কৰিব নোৱাৰে। ইয়াক %1$s ত বেকআপ লওক, আন-ইনষ্টল কৰক, তাৰ পিছত %2$s ৰ পৰা নতুন সংস্কৰণটো ইনষ্টল কৰক</string>
     <string name="installing_manager_update">আপডেট ইনষ্টল হৈ আছে…</string>
     <string name="installing_manager_update_hint">আপডেট সমাপ্ত কৰিবলৈ Morphe বন্ধ হৈ যাব</string>
     <string name="downloading_manager_update">আপডেট ডাউনলোড হৈ আছে…</string>

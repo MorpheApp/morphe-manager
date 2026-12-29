@@ -60,6 +60,7 @@
         <item quantity="many">Дадаць %s крыніц</item>
         <item quantity="other">Дадаць %s крыніцы</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Крыніцы патчаў для %s дадатка</item>
         <item quantity="few">Крыніцы патчаў для %s дадаткаў</item>
@@ -71,6 +72,12 @@
         <item quantity="few">%s крыніцы схаваны для гэтага дадатка. Выберыце дадатак на ўкладцы «Дадаткі» і адкрыйце «Крыніцы патчаў», каб вярнуць іх</item>
         <item quantity="many">%s крыніц схавана для гэтага дадатка. Выберыце дадатак на ўкладцы «Дадаткі» і адкрыйце «Крыніцы патчаў», каб вярнуць іх</item>
         <item quantity="other">%s крыніцы схавана для гэтага дадатка. Выберыце дадатак на ўкладцы «Дадаткі» і адкрыйце «Крыніцы патчаў», каб вярнуць іх</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s выбраны патч створаны для іншых версій праграмы і могуць працаваць няправільна</item>
+        <item quantity="few">%s выбраных патчаў створаны для іншых версій праграмы і могуць працаваць няправільна</item>
+        <item quantity="many">%s выбраных патчаў створаны для іншых версій праграмы і могуць працаваць няправільна</item>
+        <item quantity="other">%s выбраных патчаў створаны для іншых версій праграмы і могуць працаваць няправільна</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s крыніца схавана. Націсніце, каб паказаць</item>
@@ -298,12 +305,7 @@
         <item quantity="many">%1$s · %2$d новых</item>
         <item quantity="other">%1$s · %2$d новага</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s новы рэліз</item>
-        <item quantity="few">%s новыя рэлізы</item>
-        <item quantity="many">%s новых рэлізаў</item>
-        <item quantity="other">%s новага рэлізу</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d спасылка ўключана</item>
         <item quantity="few">%d спасылкі ўключаны</item>

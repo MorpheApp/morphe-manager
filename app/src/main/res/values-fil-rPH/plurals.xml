@@ -42,6 +42,7 @@
         <item quantity="one">Magdagdag ng %s source</item>
         <item quantity="other">Magdagdag ng %s source</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Mga pinagmumulan ng patch para sa %s app</item>
         <item quantity="other">Mga pinagmumulan ng patch para sa %s na app</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s source ay nakatago para sa app na ito. Piliin ang app sa Apps tab at buksan Patch sources upang mabalik ito</item>
         <item quantity="other">%s sources ay nakatago para sa app na ito. Piliin ang app sa Apps tab at buksan Patch sources upang mabalik sila</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">Ang %s piniling patch ay ginawa para sa ibang bersyon ng app at maaaring mabigo</item>
+        <item quantity="other">Ang %s piniling mga patch ay ginawa para sa ibang bersyon ng app at maaaring mabigo</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">Nakatago ang %s na pinagmumulan. I-tap upang ipakita</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d bagong</item>
         <item quantity="other">%1$s · %2$d bagong</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s bagong release</item>
-        <item quantity="other">%s bagong release</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d naka-enable na link</item>
         <item quantity="other">%d naka-enable na link</item>

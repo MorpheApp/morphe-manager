@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Διατίθεται ενημέρωση του Morphe</string>
     <string name="home_update_available_subtitle">Νέα έκδοση έτοιμη για εγκατάσταση</string>
+    <string name="home_whats_new_subtitle">Πατήστε για να δείτε τα νέα</string>
+    <string name="home_manager_update_failed_subtitle">Πατήστε για να δείτε τι πήγε στραβά</string>
     <string name="home_blocked_source_title">Εντοπίστηκε αποκλεισμένη πηγή τροποποιήσεων</string>
     <string name="home_blocked_source_subtitle">Πατήστε για έλεγχο και αφαίρεση</string>
     <string name="home_metadata_errors_title">Ορισμένες πηγές τροποποιήσεων δεν είναι διαθέσιμες</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">Πατήστε για λήψη</string>
     <string name="home_repatch_available_subtitle">Νέες τροποποιήσεις ή εκδόσεις εφαρμογών</string>
     <string name="home_repatch_available_add_subtitle">Πατήστε για προσθήκη στην ουρά</string>
+    <string name="home_update_incomplete">Η ενημέρωση είναι εincomplete</string>
     <string name="home_update_error">Η ενημέρωση απέτυχε</string>
     <string name="home_update_error_subtitle">Κάτι πήγε στραβά κατά την ενημέρωση των πηγών</string>
     <string name="home_updating_sources">Ενημέρωση πηγών…</string>
@@ -220,6 +223,7 @@
     <string name="sources_management_metadata_unavailable_hint">Δεν ήταν δυνατός ο έλεγχος για την τελευταία έκδοση. Η εφαρμογή διορθώσεων με το εγκατεστημένο πακέτο εξακολουθεί να λειτουργεί και ο επόμενος έλεγχος ενημερώσεων θα δοκιμάσει ξανά</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Δεν ήταν δυνατή η λήψη της δέσμης τροποποιήσεων. Η διεύθυνση URL της πηγής ενδέχεται να είναι λανθασμένη ή το αρχείο να μην υπάρχει</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Δεν ήταν δυνατή η λήψη της δέσμης τροποποιήσεων. Η διεύθυνση URL της πηγής ενδέχεται να είναι λανθασμένη ή το αρχείο να μην υπάρχει. Πατήστε για να την αλλάξετε</string>
+    <string name="sources_management_awaits_download_hint">Το πακέτο patch δεν έχει ληφθεί ακόμη. Πατήστε για λήψη του</string>
     <string name="sources_management_outdated_manager_badge">Ενημέρωση Morphe</string>
     <string name="sources_management_outdated_manager_hint">Αυτή η πηγή έχει δημιουργηθεί για το πρόγραμμα τροποποίησης %1$s, αλλά το Morphe %2$s περιλαμβάνει το %3$s. Ενημερώστε το Morphe για να τη χρησιμοποιήσετε</string>
     <string name="sources_management_held_back_badge">Προέκυψε κατάρρευση</string>
@@ -270,7 +274,8 @@
     <string name="sources_signing_key_changed_local">Το αρχείο δεν είναι υπογεγραμμένο με το κλειδί που χρησιμοποιούσε αυτή η πηγή προηγουμένως. Για να το εμπιστευτείτε, διαγράψτε την πηγή και προσθέστε ξανά το αρχείο</string>
     <string name="sources_release_incomplete_named">Το «%s» δεν ενημερώθηκε επειδή η τελευταία του έκδοση δεν διαθέτει διορθώσεις που μπορεί να φορτώσει το Morphe</string>
     <string name="sources_release_incomplete_local">Το αρχείο δεν έχει διορθώσεις που μπορεί να φορτώσει το Morphe. Πιθανότατα δημιουργήθηκε χωρίς υποστήριξη Android</string>
-    <string name="sources_signing_key_trust_title">Να θεωρείται έμπιστο το νέο κλειδί;</string>
+    <string name="sources_signing_key_changed">Το κλειδί υπογραφής άλλαξε</string>
+    <string name="sources_signing_key_missing">Η έκδοση δεν είναι υπογεγραμμένη</string>
     <string name="sources_signing_key_trust_message">Η τελευταία έκδοση είναι υπογεγραμμένη με διαφορετικό κλειδί. Είτε ο προγραμματιστής αντικατέστησε το κλειδί του, είτε κάποιος άλλος δημοσίευσε αυτήν την έκδοση. Εμπιστευτείτε τη μόνο αν ο προγραμματιστής έχει ανακοινώσει ένα νέο κλειδί</string>
     <string name="sources_signing_key_trust_message_unsigned">Η τελευταία έκδοση δεν είναι υπογεγραμμένη. Είτε ο προγραμματιστής σταμάτησε να υπογράφει τις εκδόσεις, είτε κάποιος άλλος δημοσίευσε αυτήν την έκδοση. Εμπιστευτείτε τη μόνο αν ο προγραμματιστής το έχει ανακοινώσει</string>
     <string name="sources_signing_key_trusted">Έμπιστο κλειδί</string>
@@ -389,10 +394,13 @@
     <string name="expert_mode_universal_patches">Γενικές τροποποιήσεις </string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Συμβατές εκδόσεις</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Αποεπιλέξτε τα</string>
     <string name="expert_mode_new_patches">Νέο</string>
     <string name="expert_mode_options_customized">Προσαρμοσμένο</string>
     <string name="expert_mode_patch_required_by_installer">Απαιτείται για τον επιλεγμένο προορισμό εγκατάστασης</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Εφαρμόστηκε ούτως ή άλλως, απαιτείται από το %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Δεν διατίθεται για τον επιλεγμένο προορισμό εγκατάστασης</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Απαιτείται η δημιουργία APK για %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Επιλέχθηκαν πολλαπλές πηγές τροποποιήσεων</string>
@@ -412,13 +420,14 @@
 
 Για καλύτερα αποτελέσματα, αυτή η εφαρμογή συνιστά την τροποποίηση ενός &lt;b&gt;πλήρους APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Επιλέξτε ένα άλλο APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Λήψη άλλου APK</string>
     <string name="home_foreign_abi_warning_title">APK για άλλη συσκευή</string>
     <string name="home_foreign_abi_warning_message">"Αυτό το APK διαθέτει αυτό codice μόνο για &lt;b&gt;%1$s&lt;/b&gt;, το οποίο αυτή η συσκευή (&lt;b&gt;%2$s&lt;/b&gt;) δεν μπορεί να εκτελέσει.
 
 Η τροποποιημένη εφαρμογή δεν θα εγκατασταθεί εδώ. Επιλέξτε αντί για αυτό ένα APK που έχει δημιουργηθεί για αυτή τη συσκευή"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Πειραματική </string>
     <string name="home_dialog_unsupported_version_experimental_description">Αυτή η έκδοση έχει πειραματική υποστήριξη και μπορεί να είναι ασταθής ή ελλιπής</string>
-    <string name="morphe_experimental_app_version_dialog_title">Θέλετε να πειραματιστείτε; 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Αυτή η έκδοση του &lt;b&gt;%s&lt;/b&gt; έχει πρώιμη πειραματική υποστήριξη.
 
 🔧 Αναμένετε ιδιόρρυθμη συμπεριφορά της εφαρμογής ή μη προσδιορισμένα σφάλματα καθώς οι τροποποιήσεις βελτιώνονται για αυτήν την έκδοση της εφαρμογής"</string>
@@ -426,7 +435,6 @@
     <string name="home_dialog_unsupported_version_dialog_description">Αυτό το APK δεν είναι μια συνιστώμενη έκδοση της εφαρμογής. Συνεχίζοντας με αυτή, το τελικό αποτέλεσμα ενδέχεται να μην είναι λειτουργικό</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Συνέχεια ούτως ή άλλως</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Συμβατές εκδόσεις:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Μη υποστηριζόμενο</string>
     <string name="home_version_copy">Αντιγραφή έκδοσης</string>
     <string name="home_version_copied">Η έκδοση αντιγράφηκε</string>
@@ -435,8 +443,8 @@
     <string name="home_dialog_unsupported_version_build_mismatch_description">Αυτή είναι μια διαφορετική δομή της ίδιας έκδοσης. Οι τροποποιήσεις απαιτούν μια συγκεκριμένη έκδοση δομής</string>
     <string name="home_dialog_wrong_package_title">Επιλέχθηκε εσφαλμένο πακέτο</string>
     <string name="home_dialog_wrong_package_description">Το επιλεγμένο APK δεν είναι για την εφαρμογή που επιθυμείτε να τροποποιήσετε</string>
-    <string name="home_dialog_expected_package">Αναμενόμενο πακέτο:</string>
-    <string name="home_dialog_selected_package">Επιλεγμένο πακέτο:</string>
+    <string name="home_dialog_expected_package">Αναμενόμενο πακέτο</string>
+    <string name="home_dialog_selected_package">Επιλεγμένο πακέτο</string>
     <string name="home_outdated_patches_dialog_title">Οι τροποποιήσεις μπορεί να είναι παρωχημένες</string>
     <string name="home_outdated_patches_dialog_message">Διατίθενται νεότερες τροποποιήσεις, αλλά δεν έχουν ληφθεί ακόμα</string>
     <string name="home_outdated_patches_dialog_warning">Η τροποποίηση με παρωχημένες εκδόσεις των τροποποιήσεων μπορεί να έχει ως αποτέλεσμα μια μη λειτουργική εφαρμογή</string>
@@ -700,10 +708,11 @@
     <string name="patcher_split_step_writing">Εγγραφή συγχωνευμένου APK</string>
     <string name="patcher_split_step_finalizing">Ολοκλήρωση συγχωνευμένου APK</string>
     <string name="patcher_conflict_title">Διένεξη πακέτων</string>
-    <string name="patcher_conflict_subtitle">Πρέπει να απεγκαταστήσετε την υπάρχουσα έκδοση</string>
-    <string name="patcher_conflict_unremovable_subtitle">Η υπάρχουσα έκδοση δεν μπορεί να απεγκατασταθεί από εδώ</string>
-    <string name="patcher_conflict_permissions_subtitle">Άλλες εφαρμογές κατέχουν τα δικαιώματα που δηλώνει</string>
-    <string name="patcher_conflict_hint">Η τροποποιημένη εφαρμογή χρησιμοποιεί διαφορετικό πιστοποιητικό από την εγκατεστημένη έκδοση. Η απεγκατάσταση θα διαγράψει όλα τα δεδομένα της εφαρμογής.</string>
+    <string name="patcher_conflict_hint">Η εγκατεστημένη εφαρμογή είναι υπογεγραμμένη με διαφορετικό κλειδί, επομένως το Android δεν μπορεί να την ενημερώσει. Απεγκαταστήστε την πρώτα. Αυτό θα διαγράψει τα δεδομένα της</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Η εγκατεστημένη εφαρμογή φαίνεται να έχει ήδη τροποποιηθεί, αλλά με διαφορετικό κλειδί υπογραφής. Για να διατηρηθούν τα δεδομένα της, εισαγάγετε αυτό το κλειδί στο %1$s και τροποποιήστε την ξανά. Χωρίς το κλειδί, απεγκαταστήστε πρώτα την εφαρμογή. Αυτό θα διαγράψει τα δεδομένα της</string>
+    <string name="patcher_conflict_newer_hint">Το Android δεν μπορεί να αντικαταστήσει την εγκατεστημένη εφαρμογή με μια παλαιότερη έκδοση. Τροποποιήστε την ίδια ή μια νεότερη έκδοση για να διατηρήσετε τα δεδομένα της, ή απεγκαταστήστε την πρώτα</string>
+    <string name="patcher_conflict_key_installed">Εγκατεστημένο κλειδί</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Δημιουργήθηκε για %s, οπότε ενδέχεται να μην λειτουργεί εδώ. Αποθηκεύστε το για να το εγκαταστήσετε σε κατάλληλη συσκευή</string>
     <string name="patcher_installed_conflict_title">Απαιτείται απεγκατάσταση</string>
@@ -807,6 +816,7 @@
     <string name="patcher_out_of_memory_message">Το πρόγραμμα τροποποίησης εξάντλησε τη μνήμη με έναν σωρό μνήμης %1$s MB. Αυτή η εφαρμογή είναι πολύ μεγάλη για τις επιλεγμένες τροποποιήσεις. Δοκιμάστε να τροποποιήσετε με λιγότερες πηγές ή επιλέξτε λιγότερες τροποποιήσεις</string>
     <string name="install_app_success">Επιτυχής εγκατάσταση</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Η εφαρμογή εγκαταστάθηκε, αλλά το Morphe δεν μπόρεσε να την προσθέσει στις εφαρμογές με patch σας</string>
     <string name="install_app_fail">Αποτυχία εγκατάστασης εφαρμογής: %s</string>
     <string name="install_ignore_signature">Εγκατάσταση ούτως ή άλλως</string>
     <string name="install_ignore_signature_description">Διατηρεί τα δεδομένα της εφαρμογής, αλλά λειτουργεί μόνο αν μια μονάδα root απενεργοποιήσει την επαλήθευση υπογραφής του Android</string>
@@ -902,7 +912,15 @@
     <string name="settings_appearance_color_accents_description">Χρησιμοποιεί τα χρώματα κάθε εφαρμογής και πηγής αντί για το χρώμα έμφασης</string>
     <string name="settings_appearance_outlines">Περιγράμματα</string>
     <string name="settings_appearance_outlines_description">Σχεδιάζει ένα λεπτό περίγραμμα γύρω από κάρτες, τους πίνακες και τα κουμπιά</string>
+    <string name="settings_appearance_glass">Γυάλινο στυλ</string>
     <string name="settings_appearance_blur">Θάμπωμα</string>
+    <string name="settings_appearance_glass_solid">Αμιγές</string>
+    <string name="settings_appearance_glass_solid_description">Κρύβει ό,τι μετακινείται κάτω από κεφαλίδες, μπάρες και πάνελ</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Θολό</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Υγρό</string>
+    <string name="settings_appearance_glass_liquid_description">Λυγίζει ό,τι μετακινείται κάτω από κεφαλίδες, μπάρες και πάνελ σαν φακός</string>
     <string name="settings_appearance_blur_description">Θολώνει το περιεχόμενο που κυλά κάτω από τις κεφαλίδες, τις μπάρες και τα παράθυρα</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Γλώσσα εφαρμογής</string>
@@ -1155,9 +1173,8 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">Η εγκατεστημένη έκδοση του Shizuku δεν υποστηρίζεται.</string>
     <string name="installer_action_open_shizuku">Άνοιγμα Shizuku</string>
     <string name="installer_hint_generic">Η εγκατάσταση απέτυχε. Προσπαθήστε ξανά ή χρησιμοποιήστε διαφορετικό εγκαταστάτη.</string>
-    <string name="installer_hint_conflict">Άλλη εφαρμογή με το ίδιο όνομα πακέτου είναι ήδη εγκατεστημένη. Απεγκαταστήσετε την πριν συνεχίσετε.</string>
     <string name="installer_hint_conflict_system">Είναι εγκατεστημένη μια εφαρμογή συστήματος με αυτό το όνομα πακέτου και οι εφαρμογές συστήματος δεν μπορούν να απεγκατασταθούν. Κάντε patch με ένα δικό της όνομα πακέτου ή τοποθετήστε την με root</string>
-    <string name="installer_hint_conflict_elsewhere">Μια διαφορετικά υπογεγραμμένη έκδοση αυτής της εφαρμογής είναι εγκατεστημένη σε ένα άλλο προφίλ, όπως προφίλ εργασίας ή ιδιωτικός χώρος. Μπορεί επίσης να είναι μία που απεγκαταστάθηκε διατηρώντας τα δεδομένα της. Αφαιρέστε εκείνη την έκδοση για να συνεχίσετε</string>
+    <string name="installer_hint_conflict_elsewhere">Μια διαφορετικά υπογεγραμμένη έκδοση αυτής της εφαρμογής είναι εγκατεστημένη για έναν άλλον χρήστη αυτής της συσκευής ή σε ένα άλλο προφίλ, όπως ένα προφίλ εργασίας ή έναν ιδιωτικό χώρο. Μπορεί επίσης να είναι μια εφαρμογή που απεγκαταστάθηκε αλλά τα δεδομένα της διατηρήθηκαν. Αφαιρέστε εκείνη την έκδοση για να συνεχίσετε</string>
     <string name="installer_hint_conflict_permissions">Αυτές οι εφαρμογές μοιράζονται άδειες με αυτήν την εφαρμογή και είναι υπογεγραμμένες διαφορετικά: %s. Απεγκαταστήστε τις ή κάντε patch σε αυτήν την εφαρμογή με ένα δικό της όνομα πακέτου</string>
     <string name="installer_hint_conflict_permissions_unremovable">Αυτές οι εφαρμογές μοιράζονται δικαιώματα με αυτήν την εφαρμογή και έχουν διαφορετική υπογραφή: %s. Ορισμένες δεν μπορούν να απεγκατασταθούν από εδώ, επομένως εφαρμόστε το patch σε αυτήν την εφαρμογή υπό ένα δικό της όνομα πακέτου</string>
     <string name="installer_confirm_notification_title">Επιβεβαιώστε την εγκατάσταση</string>
@@ -1166,9 +1183,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">Άνοιγμα του %s…</string>
     <string name="installer_external_timeout">Το %s δεν επιβεβαίωσε την εγκατάσταση. Ελέγξτε την άλλη εφαρμογή και δοκιμάστε ξανά</string>
     <string name="installer_external_success">Το %s ανέφερε μια επιτυχή εγκατάσταση</string>
-    <string name="installer_unavailable_title">Το %s δεν είναι διαθέσιμο</string>
+    <string name="installer_unavailable_badge">Ο εγκαταστάτης δεν είναι διαθέσιμος</string>
     <string name="installer_unavailable_message">Το προτιμώμενο πρόγραμμα εγκατάστασης (%s) δεν είναι διαθέσιμο αυτήν τη στιγμή. Μπορείτε είτε να διορθώσετε αυτό το πρόβλημα και να δοκιμάσετε ξανά είτε να χρησιμοποιήσετε το τυπικό πρόγραμμα εγκατάστασης</string>
-    <string name="installer_unavailable_shizuku_hint">Βεβαιωθείτε ότι το Shizuku εκτελείται και ότι η άδεια έχει δοθεί σε αυτήν την εφαρμογή</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Μπορείτε να ξαναπροσπαθήσετε στην εγκατάσταση</string>
     <string name="installer_choose_another">Επιλογή άλλου προγράμματος εγκατάστασης</string>
     <string name="installer_play_store_warning_title">Εγκατάσταση ως εφαρμογή του Play Store;</string>
     <string name="installer_play_store_warning_message">Η τροποποιημένη εφαρμογή θα καταγραφεί ως εγκατεστημένη από το Google Play Store. Αυτό μπορεί να βοηθήσει υπηρεσίες όπως το Android Auto να την αναγνωρίζουν ως εφαρμογή του Play Store, αλλά δεν είναι εγγυημένο για κάθε εφαρμογή ή συσκευή. Η συμπεριφορά ενδέχεται να διαφέρει ανάλογα με την έκδοση του Android, τη ROM, τη μάρκα της συσκευής και τους ελέγχους της εκάστοτε εφαρμογής</string>
@@ -1498,11 +1516,10 @@ morphe_header_custom_dark.png
     <string name="filter">Φίλτρο</string>
     <string name="group">Ομαδοποίηση</string>
     <string name="reset">Επαναφορά</string>
-    <string name="reset_all">Επαναφορά Όλων</string>
+    <string name="reset_all">Επαναφορά όλων</string>
     <string name="apply">Εφαρμογή</string>
     <string name="confirm">Επιβεβαίωση</string>
     <string name="warning">Προειδοποίηση</string>
-    <string name="error_">Σφάλμα</string>
     <string name="failed">Απέτυχε</string>
     <string name="canceled">Ακυρώθηκε</string>
     <string name="ready">Έτοιμο</string>
@@ -1650,6 +1667,8 @@ morphe_header_custom_dark.png
     <string name="ready_to_install_update">Έτοιμο για εγκατάσταση ενημέρωσης</string>
     <string name="update_completed">Η ενημέρωση εγκαταστάθηκε</string>
     <string name="install_update_manager_failed">Η εγκατάσταση της ενημέρωσης απέτυχε</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Το εγκατεστημένο Morphe είναι υπογεγραμμένο με διαφορετικό κλειδί, επομένως το Android δεν μπορεί να το ενημερώσει. Κάντε ένα αντίγραφο ασφαλείας στο %1$s, απεγκαταστήστε το και στη συνέχεια εγκαταστήστε την νέα έκδοση από το %2$s</string>
     <string name="installing_manager_update">Εγκατάσταση ενημέρωσης…</string>
     <string name="installing_manager_update_hint">Το Morphe θα κλείσει για να ολοκληρωθεί η ενημέρωση</string>
     <string name="downloading_manager_update">Λήψη ενημέρωσης…</string>

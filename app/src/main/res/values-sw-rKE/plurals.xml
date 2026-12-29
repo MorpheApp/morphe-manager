@@ -42,6 +42,7 @@
         <item quantity="one">Ongeza chanzo %s</item>
         <item quantity="other">Ongeza vyanzo %s</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Vyanzo vya patch kwa ajili ya app %s</item>
         <item quantity="other">Vyanzo vya patch kwa ajili ya apps %s</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">chanzo %s kimefichwa kwa programu hii. Chagua programu kwenye tabo ya Programu na ufungue Vyanzo vya Patch ili kukirudisha</item>
         <item quantity="other">vyanzo %s vimefichwa kwa programu hii. Chagua programu kwenye tabo ya Programu na ufungue Vyanzo vya Patch ili kuvirudisha</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">patch %s iliyochaguliwa imeundwa kwa ajili ya matoleo mengine ya programu na inaweza kufeli</item>
+        <item quantity="other">patch %s zilizochaguliwa zimeundwa kwa ajili ya matoleo mengine ya programu na zinaweza kufeli</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">Chanzo %s kimefichwa. Gusa ili kuonyesha</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d mpya</item>
         <item quantity="other">%1$s · %2$d mpya</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">toleo %s jipya</item>
-        <item quantity="other">matoleo %s mapya</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">linki %d imewezeshwa</item>
         <item quantity="other">linki %d zimewezeshwa</item>

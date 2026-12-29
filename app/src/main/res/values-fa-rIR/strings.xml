@@ -220,6 +220,7 @@
     <string name="sources_management_metadata_unavailable_hint">امکان بررسی آخرین نسخه وجود نداشت. وصله کردن با بسته نصب شده همچنان کار می‌کند و در بررسی بعدی به‌روزرسانی، دوباره تلاش خواهد شد</string>
     <string name="sources_management_metadata_unavailable_hint_missing">بستهٔ پچ قابل دانلود نیست. ممکن است نشانی منبع نادرست باشد یا فایل وجود نداشته باشد</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">بستهٔ پچ قابل دانلود نیست. ممکن است نشانی منبع نادرست باشد یا فایل وجود نداشته باشد. برای تغییر آن ضربه بزنید</string>
+    <string name="sources_management_awaits_download_hint">بسته وصله هنوز دانلود نشده است. برای دانلود ضربه بزنید</string>
     <string name="sources_management_outdated_manager_badge">به‌روزرسانی Morphe</string>
     <string name="sources_management_outdated_manager_hint">این منبع برای پچر %1$s ساخته شده است، اما Morphe %2$s شامل پچر %3$s است. برای استفاده از آن، Morphe را به‌روز کنید</string>
     <string name="sources_management_held_back_badge">از کار افتاد</string>
@@ -270,7 +271,6 @@
     <string name="sources_signing_key_changed_local">این فایل با کلیدی که این منبع قبلاً استفاده می‌کرد، امضا نشده است. برای اعتماد به آن، منبع را حذف کرده و فایل را دوباره اضافه کنید</string>
     <string name="sources_release_incomplete_named">\'%s\' به‌روزرسانی نشد زیرا آخرین نسخه آن هیچ وصله‌ای که Morphe بتواند بارگذاری کند ندارد</string>
     <string name="sources_release_incomplete_local">این فایل هیچ وصله‌ای که Morphe بتواند بارگذاری کند ندارد. احتمالاً بدون پشتیبانی از اندروید ساخته شده است</string>
-    <string name="sources_signing_key_trust_title">به کلید جدید اعتماد کنید؟</string>
     <string name="sources_signing_key_trust_message">آخرین نسخه با کلید متفاوتی امضا شده است. یا توسعه‌دهنده کلید خود را جایگزین کرده است، یا شخص دیگری این نسخه را منتشر کرده است. تنها در صورتی به آن اعتماد کنید که توسعه‌دهنده کلید جدیدی را اعلام کرده باشد</string>
     <string name="sources_signing_key_trust_message_unsigned">آخرین نسخه امضا نشده است. یا توسعه‌دهنده امضای نسخه‌ها را متوقف کرده است، یا شخص دیگری این نسخه را منتشر کرده است. تنها در صورتی به آن اعتماد کنید که توسعه‌دهنده آن را اعلام کرده باشد</string>
     <string name="sources_signing_key_trusted">کلید مورد اعتماد</string>
@@ -389,10 +389,13 @@
     <string name="expert_mode_universal_patches">پچ‌های جهانی</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">نسخه‌های سازگار</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">لغو انتخاب آن‌ها</string>
     <string name="expert_mode_new_patches">جدید</string>
     <string name="expert_mode_options_customized">سفارشی‌شده</string>
     <string name="expert_mode_patch_required_by_installer">برای هدف نصب انتخاب‌شده لازم است</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">با این حال اعمال شد، مورد نیاز %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">برای هدف نصب انتخاب‌شده در دسترس نیست</string>
     <string name="expert_mode_patch_unavailable_for_architecture">به یک APK ساخته شده برای %s نیاز است</string>
     <string name="expert_mode_multiple_sources_warning_title">چند منبع پچ انتخاب شده‌اند</string>
@@ -412,21 +415,20 @@
 
 برای دریافت بهترین نتیجه، این برنامه پچ‌کردن یک فایل &lt;b&gt;APK کامل&lt;/b&gt; را توصیه می‌کند."</string>
     <string name="home_split_apk_warning_pick_another">یک APK دیگر انتخاب کنید</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
     <string name="home_foreign_abi_warning_title">APK برای دستگاهی دیگر</string>
     <string name="home_foreign_abi_warning_message">"این APK فقط دارای کد نیتیو برای &lt;b&gt;%1$s&lt;/b&gt; است که این دستگاه (&lt;b&gt;%2$s&lt;/b&gt;) نمی‌تواند آن را اجرا کند.
 
 برنامه پچ شده در اینجا نصب نخواهد شد. در عوض، یک APK ساخته شده برای این دستگاه را انتخاب کنید"</string>
     <string name="home_dialog_unsupported_version_experimental_label">آزمایشی</string>
     <string name="home_dialog_unsupported_version_experimental_description">این نسخه از پشتیبانی آزمایشی برخوردار است و ممکن است ناپایدار یا ناقص باشد</string>
-    <string name="morphe_experimental_app_version_dialog_title">می‌خواهید آزمایش کنید؟ 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"این نسخه از &lt;b&gt;%s&lt;/b&gt; دارای پشتیبانی آزمایشی اولیه است
 
 🔧 از آنجایی که پچ‌ها برای این نسخه از برنامه در حال بهینه‌سازی هستند، احتمال بروز عملکردهای غیرمعمول یا باگ‌های ناشناخته در برنامه وجود دارد"</string>
-    <string name="home_dialog_unsupported_version_dialog_title">نسخه پشتیبانی نشده</string>
+    <string name="home_dialog_unsupported_version_dialog_title">نسخه پشتیبانی‌نشده</string>
     <string name="home_dialog_unsupported_version_dialog_description">این APK نسخه پیشنهادی برنامه نیست. ادامه ممکن است باعث شود برنامه به درستی کار نکند</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">با این حال ادامه دهید</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">نسخه‌های سازگار:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">پشتیبانی نشده</string>
     <string name="home_version_copy">کپی نسخه</string>
     <string name="home_version_copied">نسخه کپی شد</string>
@@ -435,8 +437,7 @@
     <string name="home_dialog_unsupported_version_build_mismatch_description">این ساختی متفاوت از همان نسخه است. پچ‌ها به ساختی مشخص نیاز دارند</string>
     <string name="home_dialog_wrong_package_title">بسته اشتباه انتخاب شد</string>
     <string name="home_dialog_wrong_package_description">APK انتخاب‌شده متعلق به برنامه‌ای نیست که قصد پچ کردن آن را داشتید</string>
-    <string name="home_dialog_expected_package">بسته مورد انتظار:</string>
-    <string name="home_dialog_selected_package">بسته منتخب: </string>
+    <string name="home_dialog_expected_package">بسته مورد انتظار</string>
     <string name="home_outdated_patches_dialog_title">ممکن است پچ‌ها قدیمی باشند</string>
     <string name="home_outdated_patches_dialog_message">پچ‌های جدیدتری در دسترس هستند اما هنوز دانلود نشده‌اند</string>
     <string name="home_outdated_patches_dialog_warning">استفاده از پچ‌های قدیمی ممکن است باعث خراب شدن برنامه شود</string>
@@ -700,10 +701,7 @@
     <string name="patcher_split_step_writing">در حال نوشتن APK ادغام‌شده</string>
     <string name="patcher_split_step_finalizing">در حال نهایی‌کردن APK ادغام‌شده</string>
     <string name="patcher_conflict_title">تداخل بسته</string>
-    <string name="patcher_conflict_subtitle">باید نسخهٔ موجود را حذف کنید</string>
-    <string name="patcher_conflict_unremovable_subtitle">نسخه موجود را نمی‌توان از اینجا حذف کرد</string>
-    <string name="patcher_conflict_permissions_subtitle">برنامه‌های دیگر مجوزهایی را که این برنامه اعلام کرده است، در اختیار دارند</string>
-    <string name="patcher_conflict_hint">برنامهٔ پچ‌شده از گواهی متفاوتی نسبت به نسخهٔ نصب‌شده استفاده می‌کند. حذف برنامه همهٔ داده‌های آن را پاک می‌کند</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">برای %s ساخته شده است، بنابراین ممکن است اینجا اجرا نشود. آن را برای نصب روی آن دستگاه ذخیره کنید</string>
     <string name="patcher_installed_conflict_title">حذف لازم است</string>
@@ -807,6 +805,7 @@
     <string name="patcher_out_of_memory_message">پچر با هیپ %1$s مگابایتی حافظه‌اش را تمام کرد. این برنامه برای پچ‌های انتخاب‌شده بیش از حد بزرگ است. با منابع پچ کمتر یا پچ‌های کمتری دوباره تلاش کنید</string>
     <string name="install_app_success">با موفقیت نصب شد</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">برنامه نصب شده است، اما Morphe نتوانست آن را به برنامه‌های وصله‌شده شما اضافه کند</string>
     <string name="install_app_fail">نصب برنامه ناموفق بود: %s</string>
     <string name="install_ignore_signature">به‌هرحال نصب کن</string>
     <string name="install_ignore_signature_description">داده‌های برنامه را نگه می‌دارد، اما فقط وقتی کار می‌کند که یک ماژول روت تأیید امضای Android را غیرفعال کند</string>
@@ -902,7 +901,15 @@
     <string name="settings_appearance_color_accents_description">استفاده از رنگ هر برنامه و منبع به جای رنگ تأکید</string>
     <string name="settings_appearance_outlines">خطوط دور</string>
     <string name="settings_appearance_outlines_description">یک لبه‌ی نازک دور کارت‌ها، پنل‌ها و دکمه‌ها می‌کشد</string>
+    <string name="settings_appearance_glass">استایل شیشه‌ای</string>
     <string name="settings_appearance_blur">تاری</string>
+    <string name="settings_appearance_glass_solid">یک‌دست</string>
+    <string name="settings_appearance_glass_solid_description">مواردی را که زیر سربرگ‌ها، نوارها و پنل‌ها اسکرول می‌شوند پنهان می‌کند</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">مات</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">مایع</string>
+    <string name="settings_appearance_glass_liquid_description">مواردی را که زیر سربرگ‌ها، نوارها و پنل‌ها اسکرول می‌شوند مانند یک لنز خم می‌کند</string>
     <string name="settings_appearance_blur_description">پنهان کردن محتوای زیر هدرها، نوارها و پنل‌ها</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">زبان برنامه</string>
@@ -1155,9 +1162,7 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">نسخهٔ نصب‌شدهٔ Shizuku پشتیبانی نمی‌شود</string>
     <string name="installer_action_open_shizuku">باز کردن Shizuku</string>
     <string name="installer_hint_generic">نصب ناموفق بود. دوباره تلاش کنید یا نصب‌کنندهٔ دیگری انتخاب کنید</string>
-    <string name="installer_hint_conflict">برنامهٔ دیگری با این نام بسته از قبل نصب است. پیش از ادامه آن را حذف کنید</string>
     <string name="installer_hint_conflict_system">یک برنامه سیستمی با این نام بسته نصب شده است و برنامه‌های سیستمی قابل حذف نیستند. آن را با نام بسته‌ای مجزا پچ کنید یا با دسترسی روت مونت کنید</string>
-    <string name="installer_hint_conflict_elsewhere">نسخه‌ای از این برنامه با امضای متفاوت در پروفایل دیگری، مانند پروفایل کاری یا فضای خصوصی، نصب شده است. همچنین ممکن است نسخه‌ای باشد که حذف شده اما داده‌های آن باقی مانده است. برای ادامه، آن نسخه را پاک کنید</string>
     <string name="installer_hint_conflict_permissions">این برنامه‌ها در مجوزها با این برنامه مشترک هستند و امضای متفاوتی دارند: %s. آن‌ها را حذف کنید یا این برنامه را با نام بسته اختصاصی پچ کنید</string>
     <string name="installer_hint_conflict_permissions_unremovable">این برنامه‌ها مجوزهای مشترکی با این برنامه دارند اما با امضای متفاوتی ثبت شده‌اند: %s. برخی از آن‌ها را نمی‌توان از اینجا حذف کرد، بنابراین این برنامه را با نام بسته‌ای مختص به خود پچ کنید</string>
     <string name="installer_confirm_notification_title">نصب را تایید کنید</string>
@@ -1166,9 +1171,8 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">در حال بازکردن %s…</string>
     <string name="installer_external_timeout">%s نصب را تأیید نکرد. برنامهٔ دیگر را بررسی و دوباره تلاش کنید</string>
     <string name="installer_external_success">%s نصب موفق را گزارش کرد</string>
-    <string name="installer_unavailable_title">%s در دسترس نیست</string>
     <string name="installer_unavailable_message">نصب‌کنندهٔ ترجیحی شما (%s) در حال حاضر در دسترس نیست. می‌توانید مشکل را برطرف و دوباره تلاش کنید یا به‌جای آن از نصب‌کنندهٔ استاندارد استفاده کنید</string>
-    <string name="installer_unavailable_shizuku_hint">مطمئن شوید Shizuku در حال اجراست و به این برنامه مجوز داده شده است</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
     <string name="installer_choose_another">انتخاب نصب‌کننده دیگر</string>
     <string name="installer_play_store_warning_title">به‌عنوان Play Store نصب شود؟</string>
     <string name="installer_play_store_warning_message">برنامهٔ پچ‌شده به‌عنوان نصب‌شده از Google Play Store ثبت می‌شود. این کار ممکن است به سرویس‌هایی مانند Android Auto کمک کند آن را به‌عنوان برنامهٔ Play Store بشناسند، اما برای همهٔ برنامه‌ها یا دستگاه‌ها تضمین‌شده نیست. رفتار ممکن است بر اساس نسخهٔ Android، رام، برند دستگاه و بررسی‌های مخصوص برنامه متفاوت باشد</string>
@@ -1500,11 +1504,9 @@ adb shell appops set %1$s MANAGE_EXTERNAL_STORAGE allow</string>
     <string name="filter">فیلتر</string>
     <string name="group">گروه</string>
     <string name="reset">بازنشانی</string>
-    <string name="reset_all">بازنشانی همه</string>
     <string name="apply">اعمال</string>
     <string name="confirm">تأیید</string>
     <string name="warning">هشدار</string>
-    <string name="error_">خطا</string>
     <string name="failed">ناموفق</string>
     <string name="canceled">لغوشده</string>
     <string name="ready">آماده</string>
@@ -1652,6 +1654,7 @@ adb shell appops set %1$s MANAGE_EXTERNAL_STORAGE allow</string>
     <string name="ready_to_install_update">به‌روزرسانی آمادهٔ نصب است</string>
     <string name="update_completed">به‌روزرسانی نصب شد</string>
     <string name="install_update_manager_failed">نصب به‌روزرسانی ناموفق بود</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
     <string name="installing_manager_update">در حال نصب به‌روزرسانی…</string>
     <string name="installing_manager_update_hint">Morphe برای تکمیل به‌روزرسانی بسته خواهد شد</string>
     <string name="downloading_manager_update">در حال دانلود به‌روزرسانی…</string>

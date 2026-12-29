@@ -78,6 +78,15 @@
         <item quantity="many">أضف %s مصدر</item>
         <item quantity="other">أضف %s مصدر</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="zero">%s تعذر تحديث المصدر</item>
+        <item quantity="one">%s تعذر تحديث المصدر</item>
+        <item quantity="two">%s تعذر تحديث المصدر</item>
+        <item quantity="few">%s تعذر تحديث المصدر</item>
+        <item quantity="many">%s تعذر تحديث المصدر</item>
+        <item quantity="other">%s تعذر تحديث المصدر</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="zero">مصدر تعديل لـ %s تطبيق</item>
         <item quantity="one">مصدر تعديل لـ %s تطبيق</item>
@@ -93,6 +102,14 @@
         <item quantity="few">%s مصادر مخفية لهذا التطبيق. اختر التطبيق على تبويب التطبيقات وافتح مصادر التعديل لإعادتها</item>
         <item quantity="many">%s مصدر مخفي لهذا التطبيق. اختر التطبيق على تبويب التطبيقات وافتح مصادر التعديل لإعادتها</item>
         <item quantity="other">%s مصدر مخفي لهذا التطبيق. اختر التطبيق على تبويب التطبيقات وافتح مصادر التعديل لإعادتها</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="zero">التعديلات المحددة %s مخصصة لإصدارات أخرى من التطبيق وقد تفشل</item>
+        <item quantity="one">التعديلات المحددة %s مخصصة لإصدارات أخرى من التطبيق وقد تفشل</item>
+        <item quantity="two">التعديلات المحددة %s مخصصة لإصدارات أخرى من التطبيق وقد تفشل</item>
+        <item quantity="few">التعديلات المحددة %s مخصصة لإصدارات أخرى من التطبيق وقد تفشل</item>
+        <item quantity="many">التعديلات المحددة %s مخصصة لإصدارات أخرى من التطبيق وقد تفشل</item>
+        <item quantity="other">التعديلات المحددة %s مخصصة لإصدارات أخرى من التطبيق وقد تفشل</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="zero">%s مصدر مخفي. انقر لإظهاره</item>
@@ -184,16 +201,16 @@
     </plurals>
     <plurals name="batch_delete_summary">
         <item quantity="zero">تم حذف %s تطبيق</item>
-        <item quantity="one">تم حذف تطبيق %s</item>
-        <item quantity="two">تم حذف تطبيقين %s</item>
+        <item quantity="one">تم حذف %s تطبيق</item>
+        <item quantity="two">تم حذف %s تطبيق</item>
         <item quantity="few">تم حذف %s تطبيقات</item>
         <item quantity="many">تم حذف %s تطبيق</item>
         <item quantity="other">تم حذف %s تطبيقات</item>
     </plurals>
     <plurals name="batch_delete_confirm_title">
         <item quantity="zero">حذف %s تطبيقات؟</item>
-        <item quantity="one">حذف تطبيق %s؟</item>
-        <item quantity="two">حذف تطبيقين %s؟</item>
+        <item quantity="one">حذف %s تطبيق؟</item>
+        <item quantity="two">حذف %s تطبيق؟</item>
         <item quantity="few">حذف %s تطبيقات؟</item>
         <item quantity="many">حذف %s تطبيقات؟</item>
         <item quantity="other">حذف %s تطبيق؟</item>
@@ -394,13 +411,14 @@
         <item quantity="many">%1$s · %2$d جديدًا</item>
         <item quantity="other">%1$s · %2$d جديد</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="zero">%s إصدار جديد</item>
-        <item quantity="one">%s إصدار جديد</item>
-        <item quantity="two">%s إصدار جديد</item>
-        <item quantity="few">%s إصدارات جديدة</item>
-        <item quantity="many">%s إصدارًا جديدًا</item>
-        <item quantity="other">%s إصدار جديد</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="zero">%1$s إصدار جديد منذ %2$s</item>
+        <item quantity="one">%1$s إصدار جديد منذ %2$s</item>
+        <item quantity="two">%1$s إصدار جديد منذ %2$s</item>
+        <item quantity="few">%1$s إصدار جديد منذ %2$s</item>
+        <item quantity="many">%1$s إصدار جديد منذ %2$s</item>
+        <item quantity="other">%1$s إصدار جديد منذ %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="zero">%d رابط مفعّل</item>

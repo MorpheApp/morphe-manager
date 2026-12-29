@@ -42,6 +42,7 @@
         <item quantity="one">Ajouter %s source</item>
         <item quantity="other">Ajouter %s sources</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Sources de patchs pour %s application</item>
         <item quantity="other">Sources de patchs pour %s applications</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">La source %s est masquée pour cette application. Sélectionnez l\'application dans l\'onglet \'Applications\', puis ouvrez \'Sources de patchs\' pour la réafficher</item>
         <item quantity="other">Les sources %s sont masquées pour cette application. Sélectionnez l\'application dans l\'onglet \'Applications\', puis ouvrez \'Sources de patchs\' pour les réafficher</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s patch sélectionné est conçu pour d\'autres versions de l\'application et risque d\'échouer</item>
+        <item quantity="other">%s patchs sélectionnés sont conçus pour d\'autres versions de l\'application et peuvent échouer</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s source masquée. Appuyez pour l\'afficher</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d nouvelle</item>
         <item quantity="other">%1$s · %2$d nouvelles</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s nouvelle version</item>
-        <item quantity="other">%s nouvelles versions</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d lien activé</item>
         <item quantity="other">%d liens activés</item>

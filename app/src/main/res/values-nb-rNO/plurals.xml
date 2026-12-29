@@ -42,6 +42,7 @@
         <item quantity="one">Legg til %s kilde</item>
         <item quantity="other">Legg til %s kilder</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Patchkilder for %s app</item>
         <item quantity="other">Patchkilder for %s apper</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s kilde er skjult for denne appen. Velg appen på fanen Apper og åpne Patch-kilder for å få den tilbake</item>
         <item quantity="other">%s kilder er skjult for denne appen. Velg appen på fanen Apper og åpne Patch-kilder for å få dem tilbake</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s valgte patch er laget for andre app-versjoner og kan feile</item>
+        <item quantity="other">%s valgte patcher er laget for andre app-versjoner og kan feile</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s kilde er skjult. Trykk for å vise</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d ny</item>
         <item quantity="other">%1$s · %2$d nye</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s ny utgivelse</item>
-        <item quantity="other">%s nye utgivelser</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d lenke aktivert</item>
         <item quantity="other">%d lenker aktivert</item>

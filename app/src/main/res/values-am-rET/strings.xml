@@ -50,6 +50,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">የMorphe ማዘመኛ ይገኛል</string>
     <string name="home_update_available_subtitle">አዲስ ስሪት ለመጫን ዝግጁ ነው</string>
+    <string name="home_whats_new_subtitle">አዲስ ምን እንዳለ ለማየት ይጫኑ</string>
+    <string name="home_manager_update_failed_subtitle">ምን ስህተት እንደተፈጠረ ለማየት ይጫኑ</string>
     <string name="home_blocked_source_title">የተከለከለ የፓች ምንጭ ተገኝቷል</string>
     <string name="home_blocked_source_subtitle">ለመገምገም እና ለማስወገድ ይጫኑ</string>
     <string name="home_metadata_errors_title">አንዳንድ የፓች ምንጮች አይገኙም</string>
@@ -62,6 +64,7 @@
     <string name="home_source_updates_subtitle">ለማውረድ ይጫኑ</string>
     <string name="home_repatch_available_subtitle">አዳዲስ ፓቾች ወይም የአፕሊኬሽን ስሪቶች</string>
     <string name="home_repatch_available_add_subtitle">ወደ ተራው ለመጨመር ይጫኑ</string>
+    <string name="home_update_incomplete">ዘመና ሁልቁ አልተጠናቀቀም</string>
     <string name="home_update_error">ዝማኔ አልተሳካም</string>
     <string name="home_update_error_subtitle">ምንጮችን በሚዘምኑበት ወቅት ችግር ተፈጥሯል</string>
     <string name="home_updating_sources">ምንጮች እየተዘመኑ ነው…</string>
@@ -220,6 +223,7 @@
     <string name="sources_management_metadata_unavailable_hint">የቅርብ ጊዜው ልቀት መፈተሽ አልቻለም። ከተጫነው ጥቅል ጋር ማስተካከያ ማድረግ አሁንም ይሠራል፣ እና የሚቀጥለው የዘመና aggiornamento ፍተሻ እንደገና ይሞክራል</string>
     <string name="sources_management_metadata_unavailable_hint_missing">የፓች ባንድሉን ማውረድ አልተቻለም። የምንጭ URL ስህተት ሊሆን ይችላል ወይም ፋይሉ የለም</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">የፓች ባንድሉ ሊወርድ አልቻለም። የምንጩ URL ስህተት ሊሆን ይችላል ወይም ፋይሉ የለም። ለመቀየር ይጫኑ</string>
+    <string name="sources_management_awaits_download_hint">የፕላስተር ቅርቅቡ እስካሁን አልወረደም። ለማውረድ ነካ ያድርጉት</string>
     <string name="sources_management_outdated_manager_badge">Morpheን ያዘምኑ</string>
     <string name="sources_management_outdated_manager_hint">ይህ ምንጭ ለፓቸር %1$s የተገነባ ነው፣ ነገር ግን Morphe %2$s ፓቸር %3$sን ያካትታል። ለመጠቀም Morpheን አዘምን</string>
     <string name="sources_management_held_back_badge">ተበላሽቷል</string>
@@ -270,7 +274,8 @@
     <string name="sources_signing_key_changed_local">ፋይሉ ይህ ምንጭ ቀደም ሲል የተጠቀመው ቁልፍ አልተፈረመበትም። ለማመን፣ ምንጩን ያጥፉ እና ፋይሉን እንደገና ያክሉ</string>
     <string name="sources_release_incomplete_named">\'%s\' አልተዘመናም ምክንያቱም የቅርብ ጊዜው ልቀቱ Morphe ሊጭናቸው የሚችላቸው ማስተካከያዎች የሉትም</string>
     <string name="sources_release_incomplete_local">ፋይሉ Morphe ሊጭናቸው የሚችላቸው ማስተካከያዎች የሉትም። ምናልባትም ያለ አንድሮይድ ድጋፍ የተገነባ ነው</string>
-    <string name="sources_signing_key_trust_title">አዲሱን ቁልፍ ያምኑ?</string>
+    <string name="sources_signing_key_changed">የፊርማ ቁልፉ ተቀይሯል</string>
+    <string name="sources_signing_key_missing">የ nicht ፊርማ የሌለው ስሪት</string>
     <string name="sources_signing_key_trust_message">የመጨረሻው ስሪት በተለየ ቁልፍ ተፈርሟል። ወይ አልሚው ቁልፉን ቀይሯል፣ ወይም ሌላ ሰው ይህንን ስሪት አውጥቷል። አልሚው አዲስ ቁልፍ ማሳወቁን ካረጋገጡ ብቻ ያምኑት</string>
     <string name="sources_signing_key_trust_message_unsigned">የመጨረሻው ስሪት አልተፈረመም። ወይ አልሚው ስሪቶችን መፈረም አቁሟል፣ ወይም ሌላ ሰው ይህንን ስሪት አውጥቷል። አልሚው ካሳወቀው ብቻ ያምኑት</string>
     <string name="sources_signing_key_trusted">የታመነ ቁልፍ</string>
@@ -389,10 +394,13 @@
     <string name="expert_mode_universal_patches">ዩኒቨርሳል ፓቾች</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">ተኳሃኝ ስሪቶች</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">ምርጫቸውን አንሳ</string>
     <string name="expert_mode_new_patches">አዲስ</string>
     <string name="expert_mode_options_customized">የተበጀ</string>
     <string name="expert_mode_patch_required_by_installer">ለተመረጠው የጫኚ ኢላማ አስፈላጊ ነው</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">ለማንኛውም ተተግብሯል፣ በ%s ያስፈልጋል</string>
     <string name="expert_mode_patch_unavailable_for_installer">ለተመረጠው የጫኚ ኢላማ አይገኝም</string>
     <string name="expert_mode_patch_unavailable_for_architecture">ለ %s የተገነባ APK ያስፈልጋል</string>
     <string name="expert_mode_multiple_sources_warning_title">በርካታ የፓች ምንጮች ተመርጠዋል</string>
@@ -412,13 +420,14 @@
 
 ለተሻለ ውጤት፣ ይህ መተግበሪያ &lt;b&gt;ሙሉ APK&lt;/b&gt; እንዲያስተካክሉ ይመክራል"</string>
     <string name="home_split_apk_warning_pick_another">ሌላ APK ይምረጡ</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">ሌላ APK ያውርዱ</string>
     <string name="home_foreign_abi_warning_title">ለሌላ መሳሪያ የተዘጋጀ APK</string>
     <string name="home_foreign_abi_warning_message">"ይህ APK የnative ኮድ ያለው ለ &lt;b&gt;%1$s&lt;/b&gt; ብቻ ሲሆን፣ ይህ መሳሪያ (&lt;b&gt;%2$s&lt;/b&gt;) ሊያነበው አይችልም።
 
 የተስተካከለው መተግበሪያ እዚህ ላይ አይጫንም። በምትኩ ለዚህ መሳሪያ የተገነባ APK ይምረጡ"</string>
     <string name="home_dialog_unsupported_version_experimental_label">ሙከራ</string>
     <string name="home_dialog_unsupported_version_experimental_description">ይህ ስሪት የሙከራ ድጋፍ ያለው ሲሆን ያልተረጋጋ ወይም ያልተሟላ ሊሆን ይችላል</string>
-    <string name="morphe_experimental_app_version_dialog_title">መሞከር ይፈልጋሉ? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"ይህ የ&lt;b&gt;%s&lt;/b&gt; ስሪት ቀድሞ የተጀመረ የሙከራ ድጋፍ አለው።
 
 🔧 ፓቾቹ ለዚህ የመተግበሪያ ስሪት እየተስተካከሉ ስለሆነ ያልተለመደ የመተግበሪያ ባህሪ ወይም ያልተለዩ ስህተቶችን ይጠብቁ"</string>
@@ -426,7 +435,6 @@
     <string name="home_dialog_unsupported_version_dialog_description">ይህ APK የሚመከር የመተግበሪያ ስሪት አይደለም። መቀጠሉ መተግበሪያው እንዳይሠራ ሊያደርግ ይችላል</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">አሁንም ቀጥል</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">ተስማሚ ስሪቶች፦</string>
     <string name="home_dialog_unsupported_version_unsupported_label">ያልተደገፈ</string>
     <string name="home_version_copy">የስሪት ቁጥሩን ቅዳ</string>
     <string name="home_version_copied">ስሪቱ ተቀድቷል</string>
@@ -435,8 +443,8 @@
     <string name="home_dialog_unsupported_version_build_mismatch_description">ይህ የዚያው ስሪት ሌላ ግንባታ ነው። ፓቾቹ የተወሰነ ግንባታን ይፈልጋሉ</string>
     <string name="home_dialog_wrong_package_title">የተሳሳተ ፓኬጅ ተመርጧል</string>
     <string name="home_dialog_wrong_package_description">የተመረጠው APK ለመጠገን ላሰቡት መተግበሪያ የተዘጋጀ አይደለም</string>
-    <string name="home_dialog_expected_package">የሚጠበቀው ጥቅል፦</string>
-    <string name="home_dialog_selected_package">የተመረጠው ጥቅል፦</string>
+    <string name="home_dialog_expected_package">የሚጠበቀው ጥቅል</string>
+    <string name="home_dialog_selected_package">የተመረጠው ጥቅል</string>
     <string name="home_outdated_patches_dialog_title">ፓቾች ጊዜ ያለፈባቸው ሊሆኑ ይችላሉ</string>
     <string name="home_outdated_patches_dialog_message">አዳዲስ ፓቾች ይገኛሉ ነገር ግን ገና አልወረዱም</string>
     <string name="home_outdated_patches_dialog_warning">ጊዜ ያለፈባቸው ፓቾችን መጠቀም መተግበሪያው እንዳይሰራ ሊያደርግ ይችላል</string>
@@ -700,10 +708,11 @@
     <string name="patcher_split_step_writing">የተዋሃደውን APK በመጻፍ ላይ</string>
     <string name="patcher_split_step_finalizing">የተዋሃደውን APK በማጠናቀቅ ላይ</string>
     <string name="patcher_conflict_title">የፓኬጅ ግጭት</string>
-    <string name="patcher_conflict_subtitle">ያለውን ስሪት ማጥፋት አለብዎት</string>
-    <string name="patcher_conflict_unremovable_subtitle">ያለው ስሪት ከዚህ ሊጠፋ አይችልም</string>
-    <string name="patcher_conflict_permissions_subtitle">ሌሎች መተግበሪያዎች የሚገልጻቸውን ፈቃዶች ይዘዋል</string>
-    <string name="patcher_conflict_hint">የተጠገነው መተግበሪያ ከተጫነው ስሪት የተለየ ሰርተፍኬት ይጠቀማል። ማስወገድ ሁሉንም የመተግበሪያ መረጃዎች ያጠፋል</string>
+    <string name="patcher_conflict_hint">የተጫነው መተግበሪያ የተለያየ ቁልፍ ስላለው Android ሊያዘምነው አይችልም። በመጀመሪያ ይሰርዙት። ይህም የዳታውን ያጠፋዋል</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">የተጫነው መተግበሪያ ቀድሞውኑ የተስተካከለ ይመስላል፣ ነገር ግን የተለያየ የምሥያ ቁልፍ አለው። ዳታውን ለማቆየት ያንን ቁልፍ በ %1$s ውስጥ ያስገቡ እና እንደገና ያስተካክሉት። ያለ ቁልፉ፣ መጀመሪያ መተግበሪያውን ይሰርዙ። ይህም የዳታውን ያጠፋዋል</string>
+    <string name="patcher_conflict_newer_hint">Android የተጫነውን መተግበሪያ በድሮ ስሪት ሊተካው አይችልም። ዳታውን ለማቆየት ተመሳሳይ ወይም አዲስ ስሪት ያስተካክሉ፣ ወይም መጀመሪያ ይሰርዙት</string>
+    <string name="patcher_conflict_key_installed">የተጫነ ቁልፍ</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">ለ %s የተገነባ ነው፣ ስለዚህ እዚህ ላይ ላይጀምር ይችላል። በዚያ መሳሪያ ላይ ለመጫን ያስቀምጡት</string>
     <string name="patcher_installed_conflict_title">ማስወገድ ያስፈልጋል</string>
@@ -807,6 +816,7 @@
     <string name="patcher_out_of_memory_message">ፓቸሩ በ %1$s MB ሂፕ ሜሞሪ አቅም አልቋል። ይህ አፕሊኬሽን ለተመረጡት ፓቾች በጣም ትልቅ ነው። በጥቂት የፓች ምንጮች በመጠቀም ይሞክሩ፣ ወይም ጥቂት ፓቾችን ይምረጡ</string>
     <string name="install_app_success">በስኬት ተጭኗል</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">መተግበሪያው ተጭኗል፣ ነገር ግን Morphe ወደ ተጣራ መተግበሪያዎችህ ማከል አልቻለም</string>
     <string name="install_app_fail">መተግበሪያውን ለመጫን አልተቻለም: %s</string>
     <string name="install_ignore_signature">ያም ሆኖ ይጫኑ</string>
     <string name="install_ignore_signature_description">የመተግበሪያውን መረጃ ይይዛል፣ ነገር ግን የሚሠራው የሩት ሞጁል የአንድሮይድን የፊርማ ማረጋገጫ ካገደ ብቻ ነው</string>
@@ -902,7 +912,15 @@
     <string name="settings_appearance_color_accents_description">ከቀለሙ ይልቅ የእያንዳንዱን መተግበሪያ እና ምንጭ ቀለም ይጠቀማል</string>
     <string name="settings_appearance_outlines">ውጫዊ መስመሮች</string>
     <string name="settings_appearance_outlines_description">በካርዶች፣ በፓነሎች እና በቁልፎች ዙሪያ ቀጭን ጠርዝ ይስላል</string>
+    <string name="settings_appearance_glass">የመስታወት ስታይል</string>
     <string name="settings_appearance_blur">ብዥታ</string>
+    <string name="settings_appearance_glass_solid">ጠንካራ</string>
+    <string name="settings_appearance_glass_solid_description">ከራስጌዎች፣ ስልባዎች እና ፓነሎች በታች የሚንሸራተቱትን ይደብቃል</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">ደብዘዝ ያለ</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">ፈሳሽ</string>
+    <string name="settings_appearance_glass_liquid_description">እንደ ሌንስ ከራስጌዎች፣ ስልባዎች እና ፓነሎች በታች የሚንሸራተቱትን ያጠ steigፋል</string>
     <string name="settings_appearance_blur_description">ከርዕሶች፣ ባሮች እና ፓነሎች ስር የሚንሸራተቱን ነገሮች ያብዥል</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">የመተግበሪያ ቋንቋ</string>
@@ -1155,9 +1173,8 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">የተጫነው የ Shizuku ስሪት ተቀባይነት የለውም</string>
     <string name="installer_action_open_shizuku">Shizukuን ክፈት</string>
     <string name="installer_hint_generic">መጫኑ አልተሳካም። እንደገና ይሞክሩ ወይም ወደ ሌላ ጫኝ ይቀይሩ</string>
-    <string name="installer_hint_conflict">በዚህ የጥቅል ስም ሌላ መተግበሪያ ቀድሞ ተጭኗል። ከመቀጠልዎ በፊት ያራግፉት</string>
     <string name="installer_hint_conflict_system">በዚህ የጥቅል ስም የሲስተም መተግበሪያ ተጭኗል፣ እና የሲስተም መተግበሪያዎች ሊጠፉ አይችሉም። በራሱ የጥቅል ስም ይጫኑት፣ ወይም በ root ይግጠሙት</string>
-    <string name="installer_hint_conflict_elsewhere">የዚህ መተግበሪያ የተለየ ፊርማ ያለው ቅጂ በሌላ ፕሮፋይል፣ ለምሳሌ በስራ ፕሮፋይል ወይም በግላዊ ቦታ ተጭኗል። እንዲሁም መረጃው ተጠብቆ የተጠፋ ሊሆን ይችላል። ለመቀጠል ያንን ቅጂ ያስወግዱ</string>
+    <string name="installer_hint_conflict_elsewhere">የዚህ መተግበሪያ የተለያየ የምሥያ ኮፒ ለሌላ የዚህ መሣሪያ ተጠቃሚ ወይም በሌላ ፕሮፋይል ለምሳሌ በሥራ ፕሮፋይል ወይም በግል ቦታ ተጭኗል። እንዲሁም ዳታው ተጠብቆ የተሰረዘ ሊሆን ይችላል። ለመቀጠል ያንን ኮፒ ያስወግዱ</string>
     <string name="installer_hint_conflict_permissions">እነዚህ መተግበሪያዎች ከዚህ መተግበሪያ ጋር ፈቃዶችን ይጋራሉ እና የተለየ ፊርማ አላቸው፡ %s። እነሱን ያጥፉ፣ ወይም ይህንን መተግበሪያ በራሱ የጥቅል ስም ይጫኑት</string>
     <string name="installer_hint_conflict_permissions_unremovable">እነዚህ መተግበሪያዎች ከዚህ መተግበሪያ ጋር ፈቃዶችን ይጋራሉ ነገር ግን የተለያየ ፊርማ አላቸው፦ %s። አንዳንዶቹን ከዚህ ማስወገድ አይቻልም፣ ስለዚህ ይህንን መተግበሪያ በራሱ የጥቅል ስም ስር ይጫኑት</string>
     <string name="installer_confirm_notification_title">የመጫን ሂደቱን ያረጋግጡ</string>
@@ -1166,9 +1183,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">%s እየተከፈተ ነው…</string>
     <string name="installer_external_timeout">%s ተከላውን አላረጋገጠም። ሌላውን መተግበሪያ አረጋግጠው እንደገና ይሞክሩ</string>
     <string name="installer_external_success">%s ተከላው ስኬታማ እንደሆነ ሪፖርት አድርጓል</string>
-    <string name="installer_unavailable_title">%s አይገኝም</string>
+    <string name="installer_unavailable_badge">ተከላዩ አይገኝም</string>
     <string name="installer_unavailable_message">የመረጡት ጫኝ (%s) በአሁኑ ጊዜ አይገኝም። ችግሩን አስተካክለው እንደገና መሞከር ወይም በምትኩ መደበኛውን ጫኝ መጠቀም ይችላሉ</string>
-    <string name="installer_unavailable_shizuku_hint">Shizuku እየሰራ መሆኑን እና ለዚህ መተግበሪያ ፈቃድ መሰጠቱን ያረጋግጡ</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">ተከላውን እንደገና መሞከር ይችላሉ</string>
     <string name="installer_choose_another">ሌላ ተቋናኝ ይምረጡ</string>
     <string name="installer_play_store_warning_title">እንደ Play Store መጫን ይፈልጋሉ?</string>
     <string name="installer_play_store_warning_message">የተስተካከለው መተግበሪያ ከ Google Play Store እንደተጫነ ተመዝግቦ ይቀመጣል። ይህም እንደ Android Auto ያሉ አገልግሎቶች እንደ Play Store መተግበሪያ እንዲያውቁት ሊረዳ ይችላል፣ ነገር ግን ለሁሉም መተግበሪያዎች ወይም መሳሪያዎች ዋስትና የለውም። ባህሪው እንደ Android ስሪት፣ ROM፣ የመሳሪያ ብራንድ እና እንደ መተግበሪያው ልዩ ፍተሻዎች ሊለያይ ይችላል</string>
@@ -1502,7 +1520,6 @@ morphe_header_custom_dark.png
     <string name="apply">ተግብር</string>
     <string name="confirm">አረጋግጥ</string>
     <string name="warning">ማስጠንቀቂያ</string>
-    <string name="error_">ስህተት</string>
     <string name="failed">ተከሽፏል</string>
     <string name="canceled">ተሰርዟል</string>
     <string name="ready">ዝግጁ ነው</string>
@@ -1650,6 +1667,8 @@ morphe_header_custom_dark.png
     <string name="ready_to_install_update">ማሻሻያውን ለመጫን ዝግጁ ነው</string>
     <string name="update_completed">ማሻሻያው ተጫኗል</string>
     <string name="install_update_manager_failed">ማሻሻያውን ለመጫን አልተሳካም</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">የተጫነው Morphe በሌላ ቁልፍ የተፈረመ ነው፣ ስለዚህ Android ሊያዘምነው አይችልም። በ %1$s ውስጥ ያስጠብቁት፣ ይሰርዙት፣ ከዚያ አዲሱን ስሪት ከ %2$s ይጫኑ</string>
     <string name="installing_manager_update">ማሻሻያ እየተጫነ ነው…</string>
     <string name="installing_manager_update_hint">Morphe ማዘመኛውን ለማጠናቀቅ ይዘጋል</string>
     <string name="downloading_manager_update">የማሻሻያ ፋይል እየወረደ ነው…</string>

@@ -42,6 +42,7 @@
         <item quantity="one">Voeg %s bron toe</item>
         <item quantity="other">Voeg %s bronnen toe</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Patchbronnen voor %s app</item>
         <item quantity="other">Patchbronnen voor %s apps</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">Bron %s is verborgen voor deze app. Selecteer de app op het tabblad Apps en open Bronnen patchen om deze weer te tonen</item>
         <item quantity="other">Bronnen %s zijn verborgen voor deze app. Selecteer de app op het tabblad Apps en open Bronnen patchen om ze weer te tonen</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s geselecteerde patch is gemaakt voor andere app-versies en kan mislukken</item>
+        <item quantity="other">%s geselecteerde patches zijn gemaakt voor andere app-versies en kunnen mislukken</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s bron verborgen. Tik om te tonen</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d nieuw</item>
         <item quantity="other">%1$s · %2$d nieuw</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s nieuwe release</item>
-        <item quantity="other">%s nieuwe releases</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d link ingeschakeld</item>
         <item quantity="other">%d links ingeschakeld</item>

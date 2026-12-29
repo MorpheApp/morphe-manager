@@ -18,6 +18,11 @@
     <!-- How many files and folders a folder holds, under its name in the file picker -->
     <!-- Button that confirms the files checked in the file picker -->
     <!-- Button that adds every source waiting in the add source dialog -->
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">தேர்ந்தெடுக்கப்பட்ட %s பேட்ச் மற்ற ஆப் பதிப்புகளுக்காக உருவாக்கப்பட்டது, எனவே இது தோல்வியடையக்கூடும்</item>
+        <item quantity="other">தேர்ந்தெடுக்கப்பட்ட %s பேட்ச்கள் மற்ற ஆப் பதிப்புகளுக்காக உருவாக்கப்பட்டது, எனவே இவை தோல்வியடையக்கூடும்</item>
+    </plurals>
     <plurals name="batch_delete_summary">
         <item quantity="one">%s செயலி நீக்கப்பட்டது</item>
         <item quantity="other">%s செயலிகள் நீக்கப்பட்டன</item>
@@ -58,4 +63,5 @@
         <item quantity="other">இறக்குமதி செய்யப்பட்டது, இந்த சாதனத்தில் சேர்க்கப்படாத %s மூலங்களின் தேர்வுகளைத் தவிர</item>
     </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
 </resources>

@@ -42,6 +42,7 @@
         <item quantity="one">Lägg till %s källa</item>
         <item quantity="other">Lägg till %s källor</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Tilläggskällor för %s app</item>
         <item quantity="other">Tilläggskällor för %s appar</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s källa har dolts för den här appen. Välj appen i fliken Appar och öppna Tilläggskällor om du vill återställa den</item>
         <item quantity="other">%s källor har dolts för den här appen. Välj appen i fliken Appar och öppna Tilläggskällor om du vill återställa dem</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s valda patch är gjord för andra appversioner och kan misslyckas</item>
+        <item quantity="other">%s valda patchar är gjorda för andra appversioner och kan misslyckas</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s källa har dolts. Tryck för att visa</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d ny</item>
         <item quantity="other">%1$s · %2$d nya</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s ny version</item>
-        <item quantity="other">%s nya versioner</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d aktiverad länk</item>
         <item quantity="other">%d aktiverade länkar</item>

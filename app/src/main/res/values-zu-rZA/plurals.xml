@@ -42,6 +42,7 @@
         <item quantity="one">Yengeka umthombo owodwa u%s</item>
         <item quantity="other">Faka imithombo engu %s</item>
     </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Imithombo ye-patch yo-app olunye u%s</item>
         <item quantity="other">Imithombo ye-patch yo-app u%s</item>
@@ -49,6 +50,10 @@
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">Umthombo owodwa %s ufihliwe kule app. Khetha i-app kuthabu ye-Apps bese uvula u-Patch sources ukuze ubuyise</item>
         <item quantity="other">Imithombo eyi-%s ifihliwe kule app. Khetha i-app kuthabu ye-Apps bese uvula u-Patch sources ukuze uyibuyise</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">i-patch ekezelwe ka-%s yenzelwe ezinye izinguqulo zohlelo futhi ingase ihlebelelwe</item>
+        <item quantity="other">ama-patch akhethiwe engama-%s anzelwe ezinye izinguqulo zohlelo futhi angase ahlebelelwe</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">Umthombo owodwa u%s ufihliwe. Thinta ukuze ubonakale</item>
@@ -202,10 +207,7 @@
         <item quantity="one">%1$s · %2$d entsha</item>
         <item quantity="other">%1$s · %2$d ezintsha</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">ukukhipha okusha okukodwa u%s</item>
-        <item quantity="other">ukukhipha okusha u%s</item>
-    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
     <plurals name="app_links_count_enabled">
         <item quantity="one">ukuxhumana okukodwa oku %d kuvunyelwe</item>
         <item quantity="other">izixhumano ezingu %d kuvunyelwe</item>
