@@ -1,3 +1,9 @@
+## [2.14.0-dev.5](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.4...v2.14.0-dev.5) (2026-12-29)
+
+### Features
+
+* Add liquid glass style with adjustable blur and draggable tab pill ([4ef7163](https://github.com/MorpheApp/morphe-manager/commit/4ef7163b84511c3dfbdcdc42d054f4e3d4e844f5))
+
 ## [2.14.0-dev.4](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.3...v2.14.0-dev.4) (2026-12-29)
 
 ### Features
