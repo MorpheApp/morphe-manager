@@ -169,6 +169,8 @@ private fun DialogHostScope.PatchFlowDialog(
     // Observed, as the sources may still be naming their apps when the first dialog opens
     val appNames by homeViewModel.appDisplayNamesFlow.collectAsStateWithLifecycle()
     fun appName(packageName: String) = session?.appName ?: flow.appNameFor(packageName, appNames)
+    // A file shared to the app, or one for any app, starts without a known app to look an APK up for
+    val downloadAnother = flow::showDownloadInstructions.takeIf { session?.packageName != null }
 
     when (dialog) {
         is HomeDialog.AppInfo -> {
@@ -268,6 +270,7 @@ private fun DialogHostScope.PatchFlowDialog(
                 isExpertMode = homeViewModel.prefs.useExpertMode.getBlocking(),
                 onDismiss = dismiss,
                 onPickAnother = storagePickerLauncher,
+                onDownloadAnother = downloadAnother,
                 onProceed = { flow.proceedDespiteVersion(dialog) }
             )
         }
@@ -285,6 +288,7 @@ private fun DialogHostScope.PatchFlowDialog(
             expectedPackage = dialog.state.expectedPackage,
             actualPackage = dialog.state.actualPackage,
             onPickAnother = storagePickerLauncher,
+            onDownloadAnother = downloadAnother,
             onDismiss = dismiss
         )
 
@@ -303,6 +307,7 @@ private fun DialogHostScope.PatchFlowDialog(
             message = stringResource(R.string.home_split_apk_warning_message),
             onProceed = flow::proceedWithSplitApk,
             onPickAnother = storagePickerLauncher,
+            onDownloadAnother = downloadAnother,
             onDismiss = dismiss
         )
 
@@ -318,6 +323,7 @@ private fun DialogHostScope.PatchFlowDialog(
             ),
             onProceed = flow::proceedWithForeignAbi,
             onPickAnother = storagePickerLauncher,
+            onDownloadAnother = downloadAnother,
             onDismiss = dismiss
         )
 
@@ -325,6 +331,7 @@ private fun DialogHostScope.PatchFlowDialog(
         is HomeDialog.InvalidSignature -> InvalidSignatureDialog(
             state = dialog.state,
             onPickAnother = storagePickerLauncher,
+            onDownloadAnother = downloadAnother,
             onProceed = flow::proceedIgnoringSignature,
             onDismiss = dismiss
         )

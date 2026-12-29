@@ -428,6 +428,8 @@ Choose where to take its APK from"</string>
 
 For the best results, this app recommends patching a &lt;b&gt;full APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Pick another APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Download another APK</string>
     <string name="home_foreign_abi_warning_title">APK for another device</string>
     <string name="home_foreign_abi_warning_message">"This APK only has native code for &lt;b&gt;%1$s&lt;/b&gt;, which this device (&lt;b&gt;%2$s&lt;/b&gt;) cannot run.
 

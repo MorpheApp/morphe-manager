@@ -62,6 +62,9 @@ class HomeDialogStack {
 
     val top: HomeDialog? get() = entries.lastOrNull()
 
+    /** Whether a run still has a dialog open to go on from, which the app information is not. */
+    val hasRunDialog: Boolean get() = entries.any { it !is HomeDialog.AppInfo }
+
     /** Opens [dialog] over the others, or brings it up there if it is open already. */
     fun open(dialog: HomeDialog) {
         entries = entries - dialog + dialog

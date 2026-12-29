@@ -622,7 +622,7 @@ class PatchFlow(
     fun handleApkSelection(uri: Uri?) {
         // Nothing picked leaves the run at the dialog the picker was opened from, if any is left
         if (uri == null) {
-            if (dialogs.entries.all { it is HomeDialog.AppInfo }) endRun()
+            if (!dialogs.hasRunDialog) endRun()
             return
         }
         scope.launch {
@@ -1305,7 +1305,10 @@ class PatchFlow(
         handleHelperInstalledAppSelection(packageName)
     }
 
-    /** Opens the download instructions over the APK availability, which going back returns to. */
+    /**
+     * Opens the download instructions over the APK availability or a warning about the picked APK,
+     * which going back returns to.
+     */
     fun showDownloadInstructions() {
         dialogs.open(HomeDialog.DownloadInstructions)
         resolveDownloadRedirect()
@@ -1336,10 +1339,13 @@ class PatchFlow(
         dialogs.open(HomeDialog.FilePickerPrompt)
     }
 
-    /** Goes back a step of getting the APK, which from the first one leaves the flow. */
+    /**
+     * Goes back a step of getting the APK, or to the warning that sent the user for another one.
+     * From the first step it leaves the flow.
+     */
     fun backFromApkSource() {
         (dialogs.top as? HomeDialog.ApkSource)?.let(dialogs::close)
-        if (dialogs.entries.none { it is HomeDialog.ApkSource }) endRun()
+        if (!dialogs.hasRunDialog) endRun()
     }
 
     /** Gives up the run being set up, the APK held for it and the dialogs it went through included. */

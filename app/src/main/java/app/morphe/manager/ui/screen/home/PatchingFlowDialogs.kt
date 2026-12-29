@@ -367,6 +367,7 @@ internal fun DialogHostScope.FilePickerPromptDialog(
  *
  * @param status The problem in a word or two, over the app's name.
  * @param onPickAnother Opens the file picker, or null where no other file helps.
+ * @param onDownloadAnother Shows where the right APK is downloaded, or null where nothing says that.
  * @param details What the problem comes down to, such as the versions or keys it is about.
  */
 @Composable
@@ -377,6 +378,7 @@ private fun DialogHostScope.ApkProblemDialog(
     message: CharSequence,
     onDismiss: () -> Unit,
     onPickAnother: (() -> Unit)? = null,
+    onDownloadAnother: (() -> Unit)? = null,
     onProceed: (() -> Unit)? = null,
     details: (@Composable () -> Unit)? = null
 ) {
@@ -385,30 +387,44 @@ private fun DialogHostScope.ApkProblemDialog(
         accentColor = rememberAppColor(packageName),
         header = null,
         footer = {
-            AppDialogActions(
-                actions = listOfNotNull(
-                    onPickAnother?.let {
+            Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
+                AppDialogActions(
+                    actions = listOfNotNull(
+                        onPickAnother?.let {
+                            DialogAction(
+                                text = stringResource(R.string.home_split_apk_warning_pick_another),
+                                onClick = it,
+                                icon = MaterialSymbols.Rounded.Folder_open
+                            )
+                        },
+                        onDownloadAnother?.let {
+                            DialogAction(
+                                text = stringResource(R.string.home_apk_download_another),
+                                onClick = it,
+                                icon = MaterialSymbols.Rounded.Download,
+                                emphasis = DialogActionEmphasis.Outlined
+                            )
+                        }
+                    ),
+                    layout = DialogButtonLayout.Vertical
+                )
+                AppDialogActions(
+                    actions = listOfNotNull(
+                        onProceed?.let {
+                            DialogAction(
+                                text = stringResource(R.string.home_dialog_unsupported_version_dialog_proceed),
+                                onClick = it,
+                                emphasis = DialogActionEmphasis.Outlined
+                            )
+                        },
                         DialogAction(
-                            text = stringResource(R.string.home_split_apk_warning_pick_another),
-                            onClick = it,
-                            icon = MaterialSymbols.Rounded.Folder_open
-                        )
-                    },
-                    onProceed?.let {
-                        DialogAction(
-                            text = stringResource(R.string.home_dialog_unsupported_version_dialog_proceed),
-                            onClick = it,
+                            text = stringResource(if (onPickAnother != null) android.R.string.cancel else R.string.close),
+                            onClick = onDismiss,
                             emphasis = DialogActionEmphasis.Outlined
                         )
-                    },
-                    DialogAction(
-                        text = stringResource(if (onPickAnother != null) android.R.string.cancel else R.string.close),
-                        onClick = onDismiss,
-                        emphasis = DialogActionEmphasis.Outlined
                     )
-                ),
-                layout = DialogButtonLayout.Vertical
-            )
+                )
+            }
         }
     ) {
         val gradientColors = rememberAppMetadata()[packageName]?.gradientColors
@@ -446,6 +462,7 @@ internal fun DialogHostScope.UnsupportedVersionWarningDialog(
     isExpertMode: Boolean,
     onDismiss: () -> Unit,
     onPickAnother: () -> Unit,
+    onDownloadAnother: (() -> Unit)?,
     onProceed: () -> Unit
 ) {
     // The sources name this version and refuse only this build of it
@@ -468,6 +485,7 @@ internal fun DialogHostScope.UnsupportedVersionWarningDialog(
         ),
         onDismiss = onDismiss,
         onPickAnother = onPickAnother,
+        onDownloadAnother = onDownloadAnother,
         onProceed = onProceed
     ) {
         Column(
@@ -516,6 +534,7 @@ internal fun DialogHostScope.UnsupportedVersionWarningDialog(
 fun DialogHostScope.InvalidSignatureDialog(
     state: InvalidSignatureDialogState,
     onPickAnother: () -> Unit,
+    onDownloadAnother: (() -> Unit)?,
     onProceed: () -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -532,6 +551,7 @@ fun DialogHostScope.InvalidSignatureDialog(
         ),
         onDismiss = onDismiss,
         onPickAnother = onPickAnother,
+        onDownloadAnother = onDownloadAnother,
         onProceed = onProceed
     ) {
         KeyComparison(
@@ -557,6 +577,7 @@ fun DialogHostScope.ApkFileWarningDialog(
     message: String,
     onProceed: () -> Unit,
     onPickAnother: () -> Unit,
+    onDownloadAnother: (() -> Unit)?,
     onDismiss: () -> Unit
 ) = ApkProblemDialog(
     packageName = packageName,
@@ -565,6 +586,7 @@ fun DialogHostScope.ApkFileWarningDialog(
     message = htmlAnnotatedString(message),
     onDismiss = onDismiss,
     onPickAnother = onPickAnother,
+    onDownloadAnother = onDownloadAnother,
     onProceed = onProceed
 )
 
@@ -600,6 +622,7 @@ fun DialogHostScope.WrongPackageDialog(
     expectedPackage: String,
     actualPackage: String,
     onPickAnother: () -> Unit,
+    onDownloadAnother: (() -> Unit)?,
     onDismiss: () -> Unit
 ) {
     ApkProblemDialog(
@@ -608,7 +631,8 @@ fun DialogHostScope.WrongPackageDialog(
         status = stringResource(R.string.home_dialog_wrong_package_title),
         message = stringResource(R.string.home_dialog_wrong_package_description),
         onDismiss = onDismiss,
-        onPickAnother = onPickAnother
+        onPickAnother = onPickAnother,
+        onDownloadAnother = onDownloadAnother
     ) {
         ValueComparison(
             icon = MaterialSymbols.Rounded.Inventory_2,
