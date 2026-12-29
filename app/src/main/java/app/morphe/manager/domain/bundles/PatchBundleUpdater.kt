@@ -423,7 +423,7 @@ class PatchBundleUpdater(
                     .map { bundle ->
                         async {
                             try {
-                                val latest = bundle.fetchLatestReleaseInfo().version.normalizeVersion()
+                                val latest = bundle.checkLatestReleaseInfo().version.normalizeVersion()
                                 // The installed signature keeps the tag's prefix, so both sides are normalized
                                 val installed = bundle.installedVersionSignature?.normalizeVersion()
                                 if (latest.isNotEmpty() && installed != latest)

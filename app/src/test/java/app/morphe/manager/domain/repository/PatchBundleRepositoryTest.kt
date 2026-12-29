@@ -346,7 +346,6 @@ class PatchBundleRepositoryTest {
         val uid = addSource("one")
         publish("one", "2.0.0")
         prefs.autoUpdates.update(AutoUpdates.CHECK_ONLY)
-        source(uid)!!.clearChangelogCache()
         repository.updateCheck()
 
         assertEquals("2.0.0", repository.pendingUpdates.first { uid in it }[uid])
@@ -419,13 +418,15 @@ class PatchBundleRepositoryTest {
     fun `an update found earlier keeps waiting while its source cannot be reached`() = test {
         val uid = addSource("one")
         spareMobileData()
+        // A check right before finds nothing, which must not hide the release that follows it
+        repository.updateCheckAndAwait()
+        assertNull(repository.pendingUpdates.value[uid])
+
         val link = publish("one", "2.0.0")
-        source(uid)!!.clearChangelogCache()
         repository.updateCheckAndAwait()
         assertEquals("2.0.0", repository.pendingUpdates.value[uid])
 
         pages.remove(link)
-        source(uid)!!.clearChangelogCache()
         repository.updateCheckAndAwait()
         assertEquals("2.0.0", repository.pendingUpdates.value[uid])
 

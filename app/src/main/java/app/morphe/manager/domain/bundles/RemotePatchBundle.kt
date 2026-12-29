@@ -176,12 +176,13 @@ sealed class RemotePatchBundle(
         }
     }
 
-    suspend fun fetchLatestReleaseInfo(): ReleaseAsset {
-        val key = "$uid|$endpoint"
-        releaseInfoCache[key]?.let { return it }
+    /** The latest release as a changelog names it, up to [CHANGELOG_CACHE_TTL] old. */
+    private suspend fun fetchLatestReleaseInfo(): ReleaseAsset =
+        releaseInfoCache["$uid|$endpoint"] ?: checkLatestReleaseInfo()
 
-        return latestInfo().also { releaseInfoCache[key] = it }
-    }
+    /** The latest release there is right now, as a check for updates has to know it. */
+    suspend fun checkLatestReleaseInfo(): ReleaseAsset =
+        latestInfo().also { releaseInfoCache["$uid|$endpoint"] = it }
 
     /**
      * Page URL declared by the manifest of the most recently fetched release, if any.
