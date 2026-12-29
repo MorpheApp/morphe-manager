@@ -161,7 +161,9 @@ enum class BatchInstallOutcome { INSTALLED, FAILED }
  * @param leftOutPatchNames Those of [patchNames] the plan does not select on its own, see
  *   [app.morphe.manager.patcher.patch.PatchBundleInfo.Scoped.patchesLeftOut].
  * @param otherVersionPatchNames Those of [patchNames] the preflight screen warns about once
- *   selected, see [app.morphe.manager.patcher.patch.PatchBundleInfo.Scoped.patchesForOtherVersions].
+ *   selected and offers to deselect, see
+ *   [app.morphe.manager.patcher.patch.PatchBundleInfo.Scoped.patchesForOtherVersions]. The ones the
+ *   install target requires are not among them.
  * @param otherBuildPatchNames Patches the source has for other builds of the app, see
  *   [app.morphe.manager.patcher.patch.PatchBundleInfo.Scoped.otherBuildPatches].
  */
@@ -260,6 +262,14 @@ data class BatchPatchItem(
             selection[bundle.uid].orEmpty().count { it in bundle.otherVersionPatchNames }
         }
 
+    /** [selection] without the patches [otherVersionPatchCount] counts. */
+    fun selectionForVersion(): PatchSelection {
+        val otherVersions = bundles.associate { it.uid to it.otherVersionPatchNames }
+        return selection
+            .mapValues { [bundleUid, names] -> names - otherVersions[bundleUid].orEmpty() }
+            .filterValues { it.isNotEmpty() }
+    }
+
     /**
      * The sources the app is patched from: those [selection] takes patches from, or while nothing
      * is picked the one simple mode was told to use. Read from [selection], so everything measured
@@ -297,7 +307,7 @@ data class BatchPatchItem(
 
     /**
      * State of this item with a selection picked by hand, over the [resolved] one: nothing picked
-     * leaves nothing to run, and anything picked runs even where the defaults had nothing.
+     * leaves anything to run, and anything picked runs even where the defaults had nothing.
      */
     fun stateForSelection(resolved: BatchItemState) = when {
         patchCount == 0 -> BatchItemState.NO_SELECTION

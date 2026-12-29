@@ -818,8 +818,8 @@ class BatchPatcherViewModel(
     fun setInstallTarget(itemId: String, useMount: Boolean) = coordinator.setInstallTarget(itemId, useMount)
 
     /**
-     * Accepts an unsupported version. Confirmed with a message because the card only swaps a
-     * badge, which does not say what was just taken on.
+     * Accepts an unsupported version. Confirmed with a message because the card only drops its
+     * notice, which does not say what was just taken on.
      */
     fun forceVersion(itemId: String) {
         coordinator.forceVersion(itemId)
@@ -828,12 +828,16 @@ class BatchPatcherViewModel(
 
     /**
      * Accepts an APK signed by someone the sources do not vouch for. Confirmed with a message for
-     * the same reason as [forceVersion]: the card only swaps a badge.
+     * the same reason as [forceVersion].
      */
     fun acceptUnverifiedSignature(itemId: String) {
         coordinator.acceptUnverifiedSignature(itemId)
         messages.show(R.string.batch_patch_accept_signature_done)
     }
+
+    /** Deselects what [item] has picked for other versions of the app, as the editor would. */
+    fun deselectOtherVersions(item: BatchPatchItem) =
+        coordinator.updateSelection(item.id, item.selectionForVersion(), item.options)
 
     fun setPolicy(policy: BatchInstallPolicy) = coordinator.setPolicy(policy)
 

@@ -34,6 +34,7 @@ class BatchPatchItemTest {
         val item = item(mapOf(1 to setOf("Current", "Old", "Older"), 2 to setOf("Older")))
 
         assertEquals(2, item.otherVersionPatchCount)
+        assertEquals(mapOf(1 to setOf("Current", "Older")), item.selectionForVersion())
         assertEquals(0, item.copy(selection = mapOf(1 to setOf("Current"))).otherVersionPatchCount)
     }
 }

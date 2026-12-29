@@ -11,6 +11,7 @@ import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -23,12 +24,11 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -38,7 +38,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
 import app.morphe.manager.R
 import app.morphe.manager.data.room.apps.installed.trackingKey
-import app.morphe.manager.domain.apk.exportFileName
 import app.morphe.manager.domain.batch.*
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.usesPrerelease
 import app.morphe.manager.domain.installer.shareApks
@@ -670,7 +669,7 @@ fun BatchPatcherScreen(
                 }
 
                 // Start runs what it can, so the apps it would leave behind are counted up front
-                // rather than found unpatched afterwards. Moot while nothing would run at all
+                // rather than found unpatched afterward. Moot while nothing would run at all
                 if (current.phase == BatchPhase.PREFLIGHT &&
                     (viewModel.canStart(current) || viewModel.autoStartPending)
                 ) {
@@ -736,6 +735,7 @@ fun BatchPatcherScreen(
                         onToggleExcluded = { viewModel.toggleExcluded(item.id) },
                         onForceVersion = { viewModel.forceVersion(item.id) },
                         onAcceptSignature = { viewModel.acceptUnverifiedSignature(item.id) },
+                        onDeselectOtherVersions = { viewModel.deselectOtherVersions(item) },
                         // Asked only where mounting is possible at all, since nothing else has a choice
                         onChooseTarget = { targetItem = item }.takeIf { viewModel.canMount },
                         // Simple mode exposes individual patches only where the source defaults
@@ -925,6 +925,7 @@ private fun BatchItemCard(
     onToggleExcluded: () -> Unit,
     onForceVersion: () -> Unit,
     onAcceptSignature: () -> Unit,
+    onDeselectOtherVersions: () -> Unit,
     onChooseTarget: (() -> Unit)? = null,
     onEditPatches: (() -> Unit)? = null,
     onShowChangelog: (() -> Unit)? = null,
@@ -936,10 +937,13 @@ private fun BatchItemCard(
     onShowError: () -> Unit = {}
 ) {
     val excluded = item.state == BatchItemState.EXCLUDED
-    val failed = !editable && item.state == BatchItemState.FAILED && !item.message.isNullOrBlank()
+    val headerAlpha by animateFloatAsState(
+        targetValue = if (editable && excluded) Defaults.DISABLED_ALPHA else 1f,
+        animationSpec = Animations.defaultTween(),
+        label = "batch_item_excluded"
+    )
     val hasResultActions = !editable &&
-            (onInstall != null || onExport != null || onOpen != null || onShowReport != null || failed)
-    val warningCount = item.warnings.size
+            (onInstall != null || onExport != null || onOpen != null || onShowReport != null)
 
     // Worn the way the home screen wears it, so the app reads as itself in the queue too. Looked
     // up by the app's own package, which a clone being rebuilt does not carry
@@ -948,6 +952,7 @@ private fun BatchItemCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .graphicsLayer { alpha = headerAlpha }
                     .padding(Defaults.SpaceLarge),
                 horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium),
                 verticalAlignment = Alignment.CenterVertically
@@ -975,123 +980,38 @@ private fun BatchItemCard(
                         overflow = TextOverflow.Ellipsis
                     )
 
-                    StatusBadgeRow {
-                        // The queue takes whatever APK is on hand and never stops to warn, so
-                        // the caveat the single-app flow raises a dialog for is tagged here
-                        if (item.experimentalVersion) {
-                            VersionTagBadge(VersionTag.Experimental)
-                        }
+                    // How each app came out is what the list is scanned for once the queue is done.
+                    // Before that the details and notices below say it all
+                    if (!editable) ResultBadges(item)
 
-                        // The build only works mounted over the stock app, which is worth knowing
-                        // before it is installed or shared
-                        if (item.useMount) {
-                            StatusBadge(text = stringResource(R.string.mount), tone = SemanticTone.Neutral)
-                        }
-
-                        // Once installing has been tried, its outcome is the newer and more
-                        // useful fact about the app than how the patching went
-                        when (item.installOutcome) {
-                            BatchInstallOutcome.INSTALLED -> StatusBadge(
-                                text = stringResource(if (item.useMount) R.string.mounted else R.string.installed),
-                                tone = SemanticTone.Success
-                            )
-
-                            BatchInstallOutcome.FAILED -> StatusBadge(
-                                text = stringResource(R.string.batch_patch_install_failed),
-                                tone = SemanticTone.Error
-                            )
-
-                            null -> BatchStateBadge(item.state)
-                        }
-
-                        // A patch that cannot do its work on this app warns and still succeeds,
-                        // so the app reads as done with part of what was picked missing from it
-                        if (warningCount > 0) {
-                            StatusBadge(
-                                text = pluralStringResource(
-                                    R.plurals.patcher_warning_count,
-                                    warningCount,
-                                    warningCount.toString()
-                                ),
-                                icon = MaterialSymbols.Rounded.Info,
-                                tone = SemanticTone.Neutral
-                            )
-                        }
-
-                        // The build is as old as the APK on hand, which the home card would go
-                        // on marking for a rebuild, so the version it is behind is named up front
-                        item.newerVersion?.let { newer ->
-                            val description =
-                                "${stringResource(R.string.home_app_info_newest_supported_version)} $newer"
-                            StatusBadge(
-                                text = newer,
-                                icon = AppStateIcons.NewerVersion,
-                                modifier = Modifier.clearAndSetSemantics { contentDescription = description }
-                            )
-                        }
-                    }
-
-                    // This entry's own package, which is what tells clones of one app apart
-                    Text(
-                        text = item.id,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = dialogSecondaryTextColor(),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-
-                    val installFailure = item.installMessage
-                        ?.takeIf { item.installOutcome == BatchInstallOutcome.FAILED }
-                    Text(
-                        text = installFailure ?: itemDetails(item),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = if (installFailure != null ||
-                            item.state.needsAttention ||
-                            item.state == BatchItemState.FAILED
-                        ) {
-                            MaterialTheme.colorScheme.error
-                        } else {
-                            dialogSecondaryTextColor()
-                        },
-                        // An install failure explains what to do about it, so it is shown in
-                        // full. Patcher errors are raw stack traces and stay clamped
-                        maxLines = if (installFailure != null) Int.MAX_VALUE else 3,
-                        overflow = TextOverflow.Ellipsis
-                    )
-
-                    // Paths planning left out. The app is patched either way, so this is said
-                    // here rather than held against the item as a state that blocks the run
-                    if (editable && item.unreadableOptionPaths.isNotEmpty()) {
-                        ItemWarning(
-                            stringResource(
-                                R.string.batch_patch_option_paths_skipped,
-                                item.unreadableOptionPaths.joinToString { it.path }
-                            )
-                        )
-                    }
-
-                    // Deselected in the editor, whose own notice offers it
-                    val otherVersionPatches = item.otherVersionPatchCount
-                    if (editable && otherVersionPatches > 0) {
-                        ItemWarning(
-                            pluralStringResource(
-                                R.plurals.expert_mode_other_versions_notice,
-                                otherVersionPatches,
-                                otherVersionPatches.toString()
-                            )
-                        )
-                    }
-
-                    // Why Start will not fetch the APK this app is missing or behind on
-                    autoDownloadSkip?.reasonRes?.takeIf { editable }?.let { reason ->
+                    // Tells clones of one app apart
+                    if (item.id != item.packageName) {
                         Text(
-                            text = stringResource(reason),
+                            text = item.id,
                             style = MaterialTheme.typography.bodySmall,
-                            color = dialogSecondaryTextColor()
+                            color = dialogSecondaryTextColor(),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
+                    }
+
+                    if (editable) {
+                        QueuedDetails(item, autoDownloadSkip)
+                    } else {
+                        DetailText(listOfNotNull(item.version, item.source?.label(), patchesLabel(item)))
                     }
                 }
             }
+
+            QueuedNotices(
+                item = item.takeIf { editable && !excluded },
+                onSelectApk = onSelectApk,
+                onEditPatches = onEditPatches,
+                onForceVersion = onForceVersion,
+                onAcceptSignature = onAcceptSignature,
+                onDeselectOtherVersions = onDeselectOtherVersions
+            )
+            ResultNotice(item = item.takeUnless { editable }, onShowError = onShowError)
 
             FoldingVisibility(visible = editable) {
                 Column {
@@ -1102,12 +1022,15 @@ private fun BatchItemCard(
                             vertical = Defaults.SpaceMedium
                         )
                     ) {
-                        val selectApkLabel = stringResource(R.string.home_select_apk_title)
-                        ActionPillButton(
-                            onClick = onSelectApk,
-                            icon = MaterialSymbols.Rounded.File_open,
-                            contentDescription = selectApkLabel
-                        )
+                        // What a notice above offers is left to it
+                        if (item.state != BatchItemState.NEEDS_APK) {
+                            val selectApkLabel = stringResource(R.string.home_select_apk_title)
+                            ActionPillButton(
+                                onClick = onSelectApk,
+                                icon = MaterialSymbols.Rounded.File_open,
+                                contentDescription = selectApkLabel
+                            )
+                        }
 
                         if (onChooseTarget != null) {
                             val targetLabel = stringResource(R.string.root_pre_patch_installer_title)
@@ -1122,7 +1045,7 @@ private fun BatchItemCard(
                             )
                         }
 
-                        if (onEditPatches != null) {
+                        if (onEditPatches != null && item.state != BatchItemState.NO_SELECTION) {
                             val editLabel = stringResource(R.string.batch_patch_edit_patches)
                             ActionPillButton(
                                 onClick = onEditPatches,
@@ -1137,28 +1060,6 @@ private fun BatchItemCard(
                                 onClick = onShowChangelog,
                                 icon = MaterialSymbols.Rounded.History,
                                 contentDescription = whatsNewLabel
-                            )
-                        }
-
-                        if (item.state == BatchItemState.VERSION_MISMATCH) {
-                            val forceLabel = stringResource(R.string.batch_patch_force_version)
-                            ActionPillButton(
-                                onClick = onForceVersion,
-                                icon = MaterialSymbols.Rounded.Warning,
-                                contentDescription = forceLabel,
-                                colors = ActionPillColors.warning()
-                            )
-                        }
-
-                        if (item.state == BatchItemState.UNVERIFIED_SIGNATURE) {
-                            // The same wording the single-app flow answers this very question with
-                            val acceptLabel =
-                                stringResource(R.string.home_dialog_unsupported_version_dialog_proceed)
-                            ActionPillButton(
-                                onClick = onAcceptSignature,
-                                icon = MaterialSymbols.Rounded.Gpp_bad,
-                                contentDescription = acceptLabel,
-                                colors = ActionPillColors.warning()
                             )
                         }
 
@@ -1184,16 +1085,6 @@ private fun BatchItemCard(
                             vertical = Defaults.SpaceMedium
                         )
                     ) {
-                        if (failed) {
-                            val errorLabel = stringResource(R.string.error_)
-                            ActionPillButton(
-                                onClick = onShowError,
-                                icon = MaterialSymbols.Rounded.Error,
-                                contentDescription = errorLabel,
-                                destructive = true
-                            )
-                        }
-
                         if (onShowReport != null) {
                             val reportLabel = stringResource(R.string.patcher_report_title)
                             ActionPillButton(
@@ -1246,15 +1137,174 @@ private fun BatchItemCard(
     }
 }
 
-/** What is wrong with an app the queue patches all the same. */
 @Composable
-private fun ItemWarning(text: String) = Text(
+private fun DetailText(details: List<String>) {
+    if (details.isEmpty()) return
+    Text(
+        text = details.joinToString(" • "),
+        style = MaterialTheme.typography.bodySmall,
+        color = dialogSecondaryTextColor(),
+        maxLines = 3,
+        overflow = TextOverflow.Ellipsis
+    )
+}
+
+/** What an app waiting in the queue is patched from, and whether a newer version could be. */
+@Composable
+private fun QueuedDetails(item: BatchPatchItem, autoDownloadSkip: AutoDownload?) {
+    val details = listOfNotNull(
+        stringResource(R.string.excluded).takeIf { item.state == BatchItemState.EXCLUDED },
+        item.version?.let { version ->
+            if (item.experimentalVersion) "$version (${VersionTag.Experimental.label()})" else version
+        },
+        item.source?.label(),
+        stringResource(R.string.mount).takeIf { item.useMount },
+        patchesLabel(item)
+    )
+    DetailText(details)
+
+    item.newerVersion?.let { newer ->
+        DetailText(listOf("${stringResource(R.string.home_app_info_newest_supported_version)}: $newer"))
+    }
+
+    // Why Start will not fetch the APK this app is missing or behind on
+    autoDownloadSkip?.reasonRes?.let { reason ->
+        Text(
+            text = stringResource(reason),
+            style = MaterialTheme.typography.bodySmall,
+            color = dialogSecondaryTextColor()
+        )
+    }
+}
+
+/**
+ * What keeps a queued app from running, or puts its result at risk, each with the way past it. The
+ * queue never stops to ask, so all of it is said on the card before the run. Nothing is said while
+ * there is no [item].
+ */
+@Composable
+private fun QueuedNotices(
+    item: BatchPatchItem?,
+    onSelectApk: () -> Unit,
+    onEditPatches: (() -> Unit)?,
+    onForceVersion: () -> Unit,
+    onAcceptSignature: () -> Unit,
+    onDeselectOtherVersions: () -> Unit
+) = Column(modifier = Modifier.padding(horizontal = Defaults.SpaceLarge)) {
+    FoldingContent(item?.takeIf { it.state.needsAttention }) { blocked ->
+        ItemNotice(
+            text = blockerText(blocked).orEmpty(),
+            tone = SemanticTone.Error,
+            action = when (blocked.state) {
+                BatchItemState.NEEDS_APK ->
+                    NoticeAction(stringResource(R.string.home_select_apk_title), onSelectApk)
+
+                BatchItemState.NO_SELECTION ->
+                    onEditPatches?.let { NoticeAction(stringResource(R.string.batch_patch_edit_patches), it) }
+
+                BatchItemState.VERSION_MISMATCH ->
+                    NoticeAction(stringResource(R.string.batch_patch_force_version), onForceVersion)
+
+                // The same wording the single-app flow answers this very question with
+                BatchItemState.UNVERIFIED_SIGNATURE -> NoticeAction(
+                    stringResource(R.string.home_dialog_unsupported_version_dialog_proceed),
+                    onAcceptSignature
+                )
+
+                else -> null
+            }
+        )
+    }
+
+    FoldingContent(item?.otherVersionPatchCount?.takeIf { it > 0 }) { count ->
+        ItemNotice(
+            text = pluralStringResource(R.plurals.expert_mode_other_versions_notice, count, count.toString()),
+            action = NoticeAction(
+                stringResource(R.string.expert_mode_other_versions_deselect),
+                onDeselectOtherVersions
+            )
+        )
+    }
+
+    FoldingContent(item?.unreadableOptionPaths?.takeIf { it.isNotEmpty() }) { paths ->
+        ItemNotice(stringResource(R.string.batch_patch_option_paths_skipped, paths.joinToString { it.path }))
+    }
+}
+
+/** Carries the gap below it, so the twofold together. */
+@Composable
+private fun ItemNotice(
+    text: String,
+    tone: SemanticTone = SemanticTone.Warning,
+    maxLines: Int = 3,
+    action: NoticeAction? = null
+) = Notice(
     text = text,
-    style = MaterialTheme.typography.bodySmall,
-    color = MaterialTheme.colorScheme.error,
-    maxLines = 3,
-    overflow = TextOverflow.Ellipsis
+    modifier = Modifier.padding(bottom = Defaults.SpaceMedium),
+    icon = if (tone == SemanticTone.Error) MaterialSymbols.Rounded.Error else MaterialSymbols.Rounded.Warning,
+    tone = tone,
+    density = NoticeDensity.Compact,
+    maxLines = maxLines,
+    action = action
 )
+
+@Composable
+private fun ResultBadges(item: BatchPatchItem) = StatusBadgeRow {
+    // The build only works mounted over the stock app, which is worth knowing
+    // before it is installed or shared
+    if (item.useMount) {
+        StatusBadge(text = stringResource(R.string.mount), tone = SemanticTone.Neutral)
+    }
+
+    // Once installing has been tried, its outcome is the newer and more
+    // useful fact about the app than how the patching went
+    when (item.installOutcome) {
+        BatchInstallOutcome.INSTALLED -> StatusBadge(
+            text = stringResource(if (item.useMount) R.string.mounted else R.string.installed),
+            tone = SemanticTone.Success
+        )
+
+        BatchInstallOutcome.FAILED -> StatusBadge(
+            text = stringResource(R.string.batch_patch_install_failed),
+            tone = SemanticTone.Error
+        )
+
+        null -> BatchStateBadge(item.state)
+    }
+
+    // A patch that cannot do its work on this app warns and still succeeds,
+    // so the app reads as done with part of what was picked missing from it
+    val warningCount = item.warnings.size
+    if (warningCount > 0) {
+        StatusBadge(
+            text = pluralStringResource(
+                R.plurals.patcher_warning_count,
+                warningCount,
+                warningCount.toString()
+            ),
+            icon = MaterialSymbols.Rounded.Info,
+            tone = SemanticTone.Neutral
+        )
+    }
+}
+
+/** Why an app of a finished queue was not patched or installed, if it was not. */
+@Composable
+private fun ResultNotice(item: BatchPatchItem?, onShowError: () -> Unit) =
+    Column(modifier = Modifier.padding(horizontal = Defaults.SpaceLarge)) {
+        val installFailure = item?.installMessage?.takeIf { item.installOutcome == BatchInstallOutcome.FAILED }
+        FoldingContent(installFailure ?: item?.let { blockerText(it) ?: failureText(it) }) { problem ->
+            ItemNotice(
+                text = problem,
+                tone = SemanticTone.Error,
+                // An install failure explains what to do about it, so it is shown in
+                // full. Patcher errors are raw stack traces and stay clamped
+                maxLines = if (installFailure != null) Int.MAX_VALUE else 3,
+                action = NoticeAction(stringResource(R.string.patcher_error_details), onShowError)
+                    .takeIf { item?.state == BatchItemState.FAILED && !item.message.isNullOrBlank() }
+            )
+        }
+    }
 
 /** What the card says about an app the automatic pass leaves, null where there is nothing to say. */
 private val AutoDownload.reasonRes: Int?
@@ -1266,9 +1316,9 @@ private val AutoDownload.reasonRes: Int?
         AutoDownload.INSTALL_NEWER -> R.string.batch_patch_auto_skip_install_newer
     }
 
-/** Second detail line: either why the app cannot run, or what it will be patched from. */
+/** Why the app cannot run, null where nothing keeps it from running. */
 @Composable
-private fun itemDetails(item: BatchPatchItem): String = when (item.state) {
+private fun blockerText(item: BatchPatchItem): String? = when (item.state) {
     BatchItemState.NEEDS_APK -> item.message?.let {
         stringResource(R.string.batch_patch_wrong_package, it)
     } ?: stringResource(R.string.batch_patch_needs_apk)
@@ -1287,32 +1337,38 @@ private fun itemDetails(item: BatchPatchItem): String = when (item.state) {
         else R.string.home_invalid_signature_badge
     )
 
-    // The patch is what the user can deselect, while the error itself is left to the dialog
-    BatchItemState.FAILED -> item.failedPatch?.let { stringResource(R.string.failed_to_execute_patch, it) }
+    else -> null
+}
+
+/** The patch is what the user can deselect, while the error itself is left to the dialog. */
+@Composable
+private fun failureText(item: BatchPatchItem): String? = if (item.state != BatchItemState.FAILED) null else {
+    item.failedPatch?.let { stringResource(R.string.failed_to_execute_patch, it) }
         ?: item.message
         ?: stringResource(R.string.patcher_unknown_error)
+}
 
-    else -> {
-        val source = when (item.source) {
-            is BatchApkSource.SavedOriginal -> stringResource(R.string.batch_patch_source_saved)
-            is BatchApkSource.Installed -> stringResource(R.string.batch_patch_source_installed)
-            is BatchApkSource.UserFile -> stringResource(R.string.batch_patch_source_file)
-            null -> stringResource(R.string.batch_patch_needs_apk)
-        }
-        val patches = pluralStringResource(
-            R.plurals.patch_count,
-            item.patchCount,
-            item.patchCount.toString()
-        )
-        // Only the sources actually contributing patches, so a source the user took nothing
-        // from is not listed as one the app is patched from. With nothing picked yet, every
-        // source the patches could come from
-        val bundles = item.patchSources.map { it.name }
-            .ifEmpty { item.bundles.map { it.name } }
-            .joinToString(", ")
-            .takeIf { it.isNotEmpty() }
-        listOfNotNull(item.version, source, patches, bundles).joinToString(" • ")
+@Composable
+private fun BatchApkSource.label(): String = stringResource(
+    when (this) {
+        is BatchApkSource.SavedOriginal -> R.string.batch_patch_source_saved
+        is BatchApkSource.Installed -> R.string.batch_patch_source_installed
+        is BatchApkSource.UserFile -> R.string.batch_patch_source_file
     }
+)
+
+/**
+ * How many patches the app gets, and the sources they come from. Null while something blocks the
+ * app, which leaves them unsettled.
+ */
+@Composable
+private fun patchesLabel(item: BatchPatchItem): String? {
+    if (item.state.needsAttention || item.patchCount == 0) return null
+    val count = pluralStringResource(R.plurals.patch_count, item.patchCount, item.patchCount.toString())
+    // Only the sources actually contributing patches, so a source the user took nothing
+    // from is not listed as one the app is patched from
+    val sources = item.patchSources.joinToString(", ") { it.name }
+    return if (sources.isEmpty()) count else "$count • $sources"
 }
 
 /** Compact status pill, sized to its text so the app name keeps the rest of the row. */

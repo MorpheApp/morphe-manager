@@ -33,6 +33,7 @@ import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
 import app.morphe.manager.domain.selection.PatchSelectionUtils.applyAvailability
+import app.morphe.manager.domain.selection.PatchSelectionUtils.selectedForOtherVersions
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
 import app.morphe.manager.domain.selection.declaresPackageName
 import app.morphe.manager.patcher.patch.PatchBundleInfo
@@ -48,6 +49,7 @@ import app.morphe.manager.util.Options
 import app.morphe.manager.util.PatchSelection
 import app.morphe.manager.util.UNSPECIFIED_VERSION
 import app.morphe.patcher.patch.ApkArchitecture
+import app.morphe.patcher.patch.InstallerType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -340,7 +342,7 @@ class BatchPlanResolver(
          * calling that "no patches" would hide both the reason and the buttons that fix it.
          */
         fun blocked(
-            contributing: List<PatchBundleInfo.Scoped> = emptyList(),
+            bundleRefs: List<BatchBundleRef> = emptyList(),
             nothingSelected: Boolean = false
         ) = BatchPatchItem(
             target = target,
@@ -350,7 +352,7 @@ class BatchPlanResolver(
             options = emptyMap(),
             // Nothing is selected only where the defaults leave nothing, which is set up by hand
             selectedByHand = nothingSelected,
-            bundles = contributing.map { it.toRef(allowIncompatible) },
+            bundles = bundleRefs,
             experimentalVersion = support.isExperimental,
             state = when {
                 versionMismatch -> BatchItemState.VERSION_MISMATCH
@@ -379,15 +381,18 @@ class BatchPlanResolver(
             )
         if (contributing.isEmpty()) return blocked()
 
+        val apkArchitecture = source.apkArchitecture()
+        val bundleRefs = contributing.map { it.toRef(allowIncompatible, installerTypeFor(useMount), apkArchitecture) }
+
         val selection = resolveSelection(
             configurationKey = configurationKey,
             bundles = contributing,
             allowIncompatible = allowIncompatible,
             useMount = useMount,
-            apkArchitecture = source.apkArchitecture()
+            apkArchitecture = apkArchitecture
         )
 
-        if (selection.patches.values.sumOf { it.size } == 0) return blocked(contributing, nothingSelected = true)
+        if (selection.patches.values.sumOf { it.size } == 0) return blocked(bundleRefs, nothingSelected = true)
 
         val savedOptions = resolveOptions(target, configurationKey, contributing, selection.selectedByHand)
 
@@ -403,7 +408,7 @@ class BatchPlanResolver(
             selection = selection.patches,
             options = options,
             selectedByHand = selection.selectedByHand,
-            bundles = contributing.map { it.toRef(allowIncompatible) },
+            bundles = bundleRefs,
             experimentalVersion = support.isExperimental,
             versionTargets = compatibleVersions.takeUnless { versionMismatch || source.version == UNSPECIFIED_VERSION }
                 .orEmpty(),
@@ -415,7 +420,11 @@ class BatchPlanResolver(
         )
     }
 
-    private fun PatchBundleInfo.Scoped.toRef(allowIncompatible: Boolean) = BatchBundleRef(
+    private fun PatchBundleInfo.Scoped.toRef(
+        allowIncompatible: Boolean,
+        installerType: InstallerType,
+        apkArchitecture: ApkArchitecture
+    ) = BatchBundleRef(
         uid = uid,
         name = name,
         version = version,
@@ -424,7 +433,9 @@ class BatchPlanResolver(
             .filter { it.declaresPackageName }
             .mapTo(mutableSetOf()) { it.name },
         leftOutPatchNames = patchesLeftOut(allowIncompatible),
-        otherVersionPatchNames = patchesForOtherVersions(),
+        otherVersionPatchNames = selectedForOtherVersions(patches.map { it to true }) {
+            it.lockState(installerType, apkArchitecture)
+        }.mapTo(mutableSetOf()) { [patch, _] -> patch.name },
         otherBuildPatchNames = otherBuildPatches
     )
 
