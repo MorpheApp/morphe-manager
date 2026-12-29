@@ -206,9 +206,10 @@
         <item quantity="one">%1$s · %2$d new</item>
         <item quantity="other">%1$s · %2$d new</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s new release</item>
-        <item quantity="other">%s new releases</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s new release since %2$s</item>
+        <item quantity="other">%1$s new releases since %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d link enabled</item>

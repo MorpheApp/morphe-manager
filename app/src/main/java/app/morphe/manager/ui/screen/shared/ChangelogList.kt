@@ -145,19 +145,19 @@ fun ChangelogList(
  * Footer of a changelog dialog: a row of actions on the changelog itself, translating it and
  * opening its release page, above the dialog's own [actions].
  *
- * @param translatable Whether a changelog is on screen for translation to act on.
+ * @param hasChangelog Whether a changelog is on screen, without which those actions are left out.
  * @param pageUrl Release page to open, or null when there is none.
  */
 @Composable
 fun ChangelogFooter(
     actions: List<DialogAction>,
-    translatable: Boolean = false,
+    hasChangelog: Boolean = false,
     pageUrl: String? = null
 ) {
     // A row lays its actions out from the right, so translation ends up on the left
     val changelogActions = listOfNotNull(
-        releasePageAction(pageUrl),
-        translateAction().takeIf { translatable }
+        releasePageAction(pageUrl).takeIf { hasChangelog },
+        translateAction().takeIf { hasChangelog }
     )
 
     Column(modifier = Modifier.fillMaxWidth()) {

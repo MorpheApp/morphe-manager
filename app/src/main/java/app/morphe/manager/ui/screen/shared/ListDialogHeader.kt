@@ -302,7 +302,7 @@ private fun HeaderTitleText(
     ) {
         // One line, so every header stands as tall beside its actions. A list named in a phrase
         // too long for it scrolls through twice and settles back at its start
-        Text(
+        CrossfadeText(
             text = title,
             style = DialogHeaderDefaults.titleStyle,
             color = dialogTextColor(),

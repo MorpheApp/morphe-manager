@@ -17,8 +17,10 @@ import app.morphe.manager.domain.batch.BatchRunState
 import app.morphe.manager.domain.batch.SavedBatchQueue
 import app.morphe.manager.domain.bundles.BundleUpdateProgress
 import app.morphe.manager.domain.manager.base.Preference
+import app.morphe.manager.ui.model.UpdateDownload
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.BundleUpdateStatus
+import app.morphe.manager.ui.viewmodel.UpdateViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
@@ -60,6 +62,17 @@ data class BatchQueueAlertState(val run: BatchRunState?, val saved: SavedBatchQu
 @Immutable
 data class RepatchAlertState(val alert: AlertState, val patchesOnly: Boolean)
 
+/** The alert of an available manager update, and how that update is doing once it was started. */
+@Immutable
+data class ManagerUpdateAlertState(
+    val alert: AlertState,
+    val stage: UpdateViewModel.State,
+    val failed: Boolean,
+    // Read by the card alone, as it changes with every chunk downloaded
+    val download: () -> UpdateDownload,
+    val waitingForNetwork: Boolean
+)
+
 /** Transient state driving the bundle update alert, from its progress to how it ended. */
 @Immutable
 data class BundleUpdateState(
@@ -74,7 +87,7 @@ data class BundleUpdateState(
 /** Aggregate of all notification-strip inputs, grouped by alert. */
 @Immutable
 data class HomeNotificationsUi(
-    val managerUpdate: AlertState,
+    val managerUpdate: ManagerUpdateAlertState,
     val outdatedManager: AlertState,
     val heldBackSources: AlertState,
     val blockedSources: AlertState,
@@ -189,6 +202,7 @@ private fun homeAlerts(notifications: HomeNotificationsUi): List<HomeAlert> {
         R.plurals.repatch_available_more_count to R.string.home_repatch_available_add_subtitle
     }
     val bundleUpdate = notifications.bundleUpdate
+    val managerUpdate = notifications.managerUpdate
 
     return listOf(
         // Leads while it lasts, so the progress of a running update stays in sight until swiped
@@ -257,14 +271,14 @@ private fun homeAlerts(notifications: HomeNotificationsUi): List<HomeAlert> {
             remembered = true
         ),
         // Snoozed for the session only, as a Morphe update is what keeps the rest working
-        alert(
+        HomeAlert(
             key = "manager_update",
-            state = notifications.managerUpdate,
-            tone = SemanticTone.Primary,
-            icon = MaterialSymbols.Rounded.Update,
-            title = stringResource(R.string.home_update_available),
-            subtitle = stringResource(R.string.home_update_available_subtitle)
-        ),
+            visible = managerUpdate.alert.visible,
+            // A failure brings back an update swiped aside
+            revision = managerUpdate.alert.revision + if (managerUpdate.failed) ":failed" else ""
+        ) {
+            ManagerUpdateCard(managerUpdate)
+        },
         // Once its screen is gone this is the only way back to a running queue, which holds
         // single-app patching back meanwhile, so it cannot be swiped away
         alert(

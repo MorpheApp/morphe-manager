@@ -5,20 +5,31 @@
 
 package app.morphe.manager.ui.screen.shared
 
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.key
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.lerp
 import app.morphe.manager.ui.theme.ThemeTraitsDefaults
 import app.morphe.manager.ui.theme.isDarkBackground
 
@@ -62,10 +73,15 @@ private fun resolveButtonColors(isDestructive: Boolean, filled: Boolean): Dialog
     }
 }
 
+/** Work under way that a button reports on in place of being tapped, [fraction] done or null while unknown. */
+@Immutable
+data class ButtonProgress(val fraction: Float?)
+
 /**
  * Semi-transparent primary button for dialogs.
  *
  * @param textSuffix Trailing value shown after [text], marqueed when it does not fit.
+ * @param progress Work the button started, which fills it up until it can be tapped again.
  */
 @Composable
 fun AppDialogButton(
@@ -75,7 +91,8 @@ fun AppDialogButton(
     enabled: Boolean = true,
     icon: ImageVector? = null,
     isDestructive: Boolean = false,
-    textSuffix: String? = null
+    textSuffix: String? = null,
+    progress: ButtonProgress? = null
 ) = DialogButton(
     text = text,
     onClick = onClick,
@@ -84,7 +101,8 @@ fun AppDialogButton(
     enabled = enabled,
     icon = icon,
     isDestructive = isDestructive,
-    textSuffix = textSuffix
+    textSuffix = textSuffix,
+    progress = progress
 )
 
 /**
@@ -125,11 +143,13 @@ private fun DialogButton(
     enabled: Boolean = true,
     icon: ImageVector? = null,
     isDestructive: Boolean = false,
-    textSuffix: String? = null
+    textSuffix: String? = null,
+    progress: ButtonProgress? = null
 ) {
     val colors = resolveButtonColors(isDestructive, filled)
     val interactionSource = remember { MutableInteractionSource() }
-    val shape = rememberPressShape(interactionSource, Defaults.PillShape, enabled)
+    val clickable = enabled && progress == null
+    val shape = rememberPressShape(interactionSource, Defaults.PillShape, clickable)
     val fill = colors.containerColor.let { if (enabled) it else it.copy(alpha = it.alpha * 0.5f) }
     // Over content scrolling on beneath it, such as a list dialog's footer, the fill blurs what
     // passes under it, so nothing shows through and an outlined button is frosted rather than empty
@@ -152,6 +172,7 @@ private fun DialogButton(
                 Modifier
             }
         )
+        .progressFill(progress, shape, fill = colors.borderColor, sheen = colors.contentColor)
     // An outlined button is drawn by its edge alone, so it keeps one whatever the outlines setting says
     val border = glassBorder(
         if (filled) CardBorder.of(colors.borderColor) else BorderStroke(1.dp, colors.borderColor),
@@ -162,21 +183,27 @@ private fun DialogButton(
         vertical = Defaults.SpaceLarge
     )
     val content: @Composable RowScope.() -> Unit = {
-        DialogButtonContent(text = text, icon = icon, textSuffix = textSuffix, filled = filled)
+        DialogButtonContent(
+            text = text,
+            icon = icon,
+            textSuffix = textSuffix,
+            filled = filled,
+            inProgress = progress != null
+        )
     }
 
     if (filled) {
         Button(
             onClick = onClick,
             modifier = buttonModifier,
-            enabled = enabled,
+            enabled = clickable,
             interactionSource = interactionSource,
             shape = shape,
             colors = ButtonDefaults.buttonColors(
                 containerColor = container,
                 contentColor = colors.contentColor,
                 disabledContainerColor = container,
-                disabledContentColor = colors.contentColor.copy(alpha = 0.5f)
+                disabledContentColor = if (progress != null) colors.contentColor else colors.contentColor.copy(alpha = 0.5f)
             ),
             border = border,
             contentPadding = contentPadding,
@@ -186,7 +213,7 @@ private fun DialogButton(
         OutlinedButton(
             onClick = onClick,
             modifier = buttonModifier,
-            enabled = enabled,
+            enabled = clickable,
             interactionSource = interactionSource,
             shape = shape,
             colors = ButtonDefaults.outlinedButtonColors(
@@ -202,26 +229,92 @@ private fun DialogButton(
     }
 }
 
+/**
+ * Fills [shape] from its leading edge as [progress] goes, with a [sheen] running across while its
+ * share is unknown. A button that stops reporting drains back.
+ */
+@Composable
+private fun Modifier.progressFill(progress: ButtonProgress?, shape: Shape, fill: Color, sheen: Color): Modifier {
+    // A spring keeps pace with every chunk, where a tween restarts slow and falls behind
+    val filled = animateFloatAsState(
+        targetValue = if (progress == null) 0f else progress.fraction ?: 1f,
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow, visibilityThreshold = 0.001f),
+        label = "button_progress"
+    )
+    val isEmpty by remember { derivedStateOf { filled.value <= 0f } }
+    if (progress == null && isEmpty) return this
+
+    val sweep = if (progress != null && progress.fraction == null) rememberSweep() else null
+    return clip(shape)
+        .drawBehind {
+            val width = size.width * filled.value.coerceIn(0f, 1f)
+            val start = if (layoutDirection == LayoutDirection.Rtl) size.width - width else 0f
+            drawRect(fill, topLeft = Offset(start, 0f), size = Size(width, size.height))
+
+            if (sweep != null) {
+                val band = size.width * SWEEP_WIDTH
+                val left = lerp(-band, size.width, sweep.value)
+                drawRect(
+                    Brush.horizontalGradient(
+                        listOf(Color.Transparent, sheen.copy(alpha = SWEEP_ALPHA), Color.Transparent),
+                        startX = left,
+                        endX = left + band
+                    )
+                )
+            }
+        }
+        .semantics {
+            if (progress != null) {
+                progressBarRangeInfo = progress.fraction?.let { ProgressBarRangeInfo(it, 0f..1f) }
+                    ?: ProgressBarRangeInfo.Indeterminate
+            }
+        }
+}
+
+private const val SWEEP_WIDTH = 0.5f
+private const val SWEEP_ALPHA = 0.2f
+
+/** How far the sheen of a [progressFill] is across, or null when accessibility services ask for less motion. */
+@Composable
+private fun rememberSweep(): State<Float>? {
+    if (rememberAccessibilityEnabled()) return null
+    return rememberInfiniteTransition(label = "button_sweep").animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(1400, easing = FastOutSlowInEasing)),
+        label = "button_sweep"
+    )
+}
+
 @Composable
 private fun RowScope.DialogButtonContent(
     text: String,
     icon: ImageVector?,
     textSuffix: String?,
-    filled: Boolean
+    filled: Boolean,
+    inProgress: Boolean
 ) {
     if (icon != null) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            modifier = Modifier.size(Defaults.IconSizeSmall)
-        )
+        Crossfade(targetState = icon, label = "button_icon") { shown ->
+            Icon(
+                imageVector = shown,
+                contentDescription = null,
+                modifier = Modifier.size(Defaults.IconSizeSmall)
+            )
+        }
         Spacer(Modifier.width(DialogButtonIconSpacing))
     }
 
     // A label that follows its action's state, such as one turning to an "in progress" form
+    val style = MaterialTheme.typography.labelLarge
     CrossfadeText(
         text = text,
-        style = MaterialTheme.typography.labelLarge,
+        // Figures of one width, so a running count does not shake the label
+        style = if (inProgress) style.copy(fontFeatureSettings = "tnum") else style,
+        // Told apart by what surrounds its figures, so those tick over in place
+        contentKey = { shown -> if (inProgress) shown?.filterNot(Char::isDigit) else shown },
+        // A figure gaining a digit outgrows the size the label is still easing to
+        transitionSpec = { Animations.fadeCrossfade()() using SizeTransform(clip = false) },
         maxLines = 1,
         // A label with a suffix holds one line and yields the remaining width rather than
         // wrapping the suffix out of view
@@ -270,6 +363,7 @@ enum class DialogActionEmphasis {
  * One action of a dialog footer, rendered by [AppDialogActions].
  *
  * @param textSuffix Trailing detail marqueed after the label.
+ * @param progress Work the action started, which a filled button shows by filling up.
  */
 @Immutable
 data class DialogAction(
@@ -279,7 +373,8 @@ data class DialogAction(
     val enabled: Boolean = true,
     val emphasis: DialogActionEmphasis = DialogActionEmphasis.Auto,
     val isDestructive: Boolean = false,
-    val textSuffix: String? = null
+    val textSuffix: String? = null,
+    val progress: ButtonProgress? = null
 )
 
 /**
@@ -409,6 +504,7 @@ private fun DialogActionButton(
             enabled = action.enabled,
             isDestructive = action.isDestructive,
             textSuffix = action.textSuffix,
+            progress = action.progress,
             modifier = modifier
         )
     } else {

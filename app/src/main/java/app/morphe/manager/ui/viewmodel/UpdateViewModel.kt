@@ -19,6 +19,8 @@ import androidx.lifecycle.viewModelScope
 import app.morphe.manager.BuildConfig
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.NetworkInfo
+import app.morphe.manager.domain.apk.KeyConflict
+import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.installer.ApkInstaller
 import app.morphe.manager.domain.installer.InstallCancelledException
 import app.morphe.manager.domain.installer.InstallResult
@@ -26,19 +28,27 @@ import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.ManagerUpdateRepository
 import app.morphe.manager.network.api.ReleaseAPI
+import app.morphe.manager.network.dto.AppUpdateCheck
 import app.morphe.manager.network.dto.ReleaseAsset
+import app.morphe.manager.notification.OngoingContent
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.notification.reportingFailure
+import app.morphe.manager.service.ForegroundWork
+import app.morphe.manager.ui.model.UpdateDownload
 import app.morphe.manager.util.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import java.io.File
+
+/** What ended an attempt to update, with the [keys] when the installed manager is signed unlike the update. */
+data class UpdateFailure(val message: String, val keys: KeyConflict? = null)
 
 /**
  * Drives the manager self-update, from the release lookup down to handing the APK to an
- * installer. The download is staged at a fixed path, so this must live as a single instance
- * shared by every screen that shows update or changelog UI.
+ * installer. Must live as a single instance shared by every screen that shows update or
+ * changelog UI, so they all show the same attempt.
  */
 class UpdateViewModel(
     private val app: Application,
@@ -48,26 +58,27 @@ class UpdateViewModel(
     private val networkInfo: NetworkInfo,
     private val prefs: PreferencesManager,
     private val installerManager: InstallerManager,
-    private val apkInstaller: ApkInstaller
+    private val apkInstaller: ApkInstaller,
+    private val pm: PM,
+    private val foregroundWork: ForegroundWork
 ) : ViewModel() {
-    var downloadedSize by mutableLongStateOf(0L)
+    var download by mutableStateOf(UpdateDownload())
         private set
-    var totalSize by mutableLongStateOf(0L)
-        private set
-    val downloadProgress by derivedStateOf {
-        if (totalSize <= 0L) return@derivedStateOf 0f
-
-        (downloadedSize.toFloat() / totalSize).coerceIn(0f, 1f)
-    }
     var showInternetCheckDialog by mutableStateOf(false)
     var state by mutableStateOf(State.CAN_DOWNLOAD)
+        private set
 
     /** Whether the download is held up by the device being offline. */
     val waitingForNetwork: StateFlow<Boolean> = networkInfo
         .offlineWhile(snapshotFlow { state == State.DOWNLOADING })
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
-    var installError by mutableStateOf("")
+    /** What ended the last download or install, until the next one starts. */
+    var failure by mutableStateOf<UpdateFailure?>(null)
+        private set
+
+    // The dialog shows how an update ended by itself, and a message would only cover its buttons
+    private var isDialogShown = false
 
     // Release info for update dialog
     var releaseInfo: ReleaseAsset? by mutableStateOf(null)
@@ -106,32 +117,57 @@ class UpdateViewModel(
     // and the older-entries expander to avoid duplicate fetches inside one VM lifetime
     private val managerEntriesCache = mutableMapOf<Boolean, List<ChangelogEntry>>()
 
-    private val location = managerUpdateRepository.downloadedApk
-    private var job = resolveUpdate()
+    private var job: Job? = null
+
+    init {
+        viewModelScope.launch {
+            managerUpdateRepository.lastCheck.collect { check ->
+                when (check) {
+                    is AppUpdateCheck.Available -> onRelease(check.asset)
+                    AppUpdateCheck.UpToDate -> onRelease(null)
+                    AppUpdateCheck.Failed, null -> Unit
+                }
+            }
+        }
+    }
+
+    /** Turns to the [release] the last check found, unless an attempt at an older one is under way. */
+    private fun onRelease(release: ReleaseAsset?) {
+        if (release?.version == releaseInfo?.version) return
+        if (state == State.DOWNLOADING || state == State.INSTALLING) return
+        releaseInfo = release
+        failure = null
+        // Whatever was downloaded is of the release before it
+        state = State.CAN_DOWNLOAD
+        if (isDialogShown) loadChangelog()
+    }
+
+    /** Looks for the update when a dialog first opens, so a screen only watching the state costs no request. */
+    fun onDialogShown() {
+        isDialogShown = true
+        if (job == null) job = resolveUpdate()
+        loadChangelog()
+    }
+
+    /** Drops the older releases, so the dialog reopens on the ones it starts with. */
+    fun onDialogHidden() {
+        isDialogShown = false
+        resetOlderManagerEntries()
+    }
 
     /**
      * Resolves the available update through [ManagerUpdateRepository] so the dialog shows the
-     * same release the home banner announced, then loads its changelog.
+     * same release the home banner announced.
      */
     private fun resolveUpdate() = viewModelScope.launch {
         isCheckingForUpdate = true
         try {
             messages.reportingFailure(R.string.failed_to_download_update, "Failed to download Morphe Manager") {
-                releaseInfo = managerUpdateRepository.getOrRefresh()
+                onRelease(managerUpdateRepository.getOrRefresh())
             }
         } finally {
             isCheckingForUpdate = false
         }
-
-        if (releaseInfo == null) {
-            state = State.CAN_DOWNLOAD
-            return@launch
-        }
-
-        // A changelog opened before the check resolved gains the releases the update brings
-        loadChangelog()
-
-        state = State.CAN_DOWNLOAD
     }
 
     /**
@@ -144,45 +180,56 @@ class UpdateViewModel(
     }
 
     fun downloadUpdate(ignoreInternetCheck: Boolean = false) = viewModelScope.launch {
-        messages.reportingFailure(R.string.failed_to_download_update, "Failed to download update") {
-            val release = releaseInfo ?: return@reportingFailure
-            if (prefs.autoUpdates.get().sparesMobileData && networkInfo.isMetered() && !ignoreInternetCheck) {
-                showInternetCheckDialog = true
-                return@reportingFailure
-            }
+        val release = releaseInfo ?: return@launch
+        if (prefs.autoUpdates.get().sparesMobileData && networkInfo.isMetered() && !ignoreInternetCheck) {
+            showInternetCheckDialog = true
+            return@launch
+        }
 
-            downloadedSize = 0L
-            // Left at 0 until the first progress callback reports the release size, so the dialog
-            // shows an indeterminate bar rather than one pinned at zero while bytes are arriving
-            totalSize = 0L
-            state = State.DOWNLOADING
+        failure = null
+        download = UpdateDownload()
+        state = State.DOWNLOADING
 
-            try {
-                managerUpdateRepository.download(release) { bytesRead, contentLength ->
-                    downloadedSize = bytesRead
-                    totalSize = contentLength ?: totalSize
-                }
-                installUpdate().join()
-            } catch (error: Exception) {
-                resetToDownload()
-                throw error
+        // Held in the foreground, since the system ends a process left without one once the user walks away
+        val title = app.getText(R.string.downloading_manager_update)
+        val hold = foregroundWork.hold(OngoingContent(title))
+        val shownProgress = launch {
+            snapshotFlow { download.fraction?.let { (it * 100).toInt() } }.collect {
+                hold.update(OngoingContent(title, percent = it))
             }
+        }
+        try {
+            managerUpdateRepository.download(release) { bytesRead, contentLength ->
+                download = UpdateDownload(bytesRead, contentLength ?: 0L)
+            }
+            shownProgress.cancel()
+            installUpdate().join()
+        } catch (error: Exception) {
+            if (error is CancellationException) throw error
+            Log.e(LOG_TAG, "Failed to download update", error)
+            failDownload(app.getString(R.string.failed_to_download_update, error.simpleMessage()))
+        } finally {
+            shownProgress.cancel()
+            hold.close()
         }
     }
 
+    /** Repeats the step the last attempt ended on. */
+    fun retryUpdate() = if (state == State.FAILED) installUpdate() else downloadUpdate()
+
     fun installUpdate() = viewModelScope.launch {
-        installError = ""
+        failure = null
 
         // The download is staged in a directory that is wiped on every process start, so an
         // install started from a dialog that outlived it has nothing left to hand over
         if (!managerUpdateRepository.hasDownloadedApk()) {
-            resetToDownload()
-            messages.show(R.string.update_download_missing)
+            failDownload(app.getString(R.string.update_download_missing))
             return@launch
         }
 
+        val apk = managerUpdateRepository.downloadedApk
         val plan = installerManager.resolvePlanWithStatus(
-            location,
+            apk,
             app.packageName
         ).plan
 
@@ -191,7 +238,9 @@ class UpdateViewModel(
         }
         state = State.INSTALLING
         try {
-            handleInstallResult(apkInstaller.install(plan, location, app.packageName))
+            foregroundWork.hold(OngoingContent(app.getText(R.string.installing_manager_update))).use {
+                handleInstallResult(apkInstaller.install(plan, apk, app.packageName), apk)
+            }
         } catch (_: InstallCancelledException) {
             state = State.CAN_INSTALL
         } catch (error: Exception) {
@@ -201,36 +250,53 @@ class UpdateViewModel(
         }
     }
 
-    /**
-     * Ends the attempt in [State.FAILED], showing [message] in the dialog and [userMessage] as a snackbar.
-     */
+    /** Ends the attempt in [State.FAILED], telling [userMessage] in place of [message] outside the dialog. */
     private fun failInstall(
         message: String,
+        keys: KeyConflict? = null,
         userMessage: String = app.getString(R.string.install_app_fail, message)
     ) {
-        installError = message
-        messages.show(userMessage)
+        failure = UpdateFailure(message, keys)
         state = State.FAILED
+        showOutsideDialog(userMessage)
     }
 
-    /** Clears the progress of a download that produced nothing and offers to start it over. */
-    private fun resetToDownload() {
-        downloadedSize = 0L
-        totalSize = 0L
+    /** Offers to start a download over that has left nothing to install. */
+    private fun failDownload(message: String) {
+        failure = UpdateFailure(message)
+        download = UpdateDownload()
         state = State.CAN_DOWNLOAD
+        showOutsideDialog(message)
     }
 
-    private fun handleInstallResult(result: InstallResult) {
+    private fun showOutsideDialog(message: String) {
+        if (!isDialogShown) messages.show(message)
+    }
+
+    private suspend fun handleInstallResult(result: InstallResult, apk: File) {
+        // Asked only once Android refused, as a device with its signature check turned off installs it
+        val keys = if (result is InstallResult.Conflict || result is InstallResult.Failure) {
+            withContext(Dispatchers.IO) { pm.keyConflict(app.packageName, apk) }
+        } else null
+        if (keys != null) {
+            failInstall(
+                app.getString(
+                    R.string.manager_update_key_conflict,
+                    app.settingsPath(R.string.settings_section_backup),
+                    MORPHE_WEBSITE_HOST
+                ),
+                keys = keys,
+                userMessage = app.getString(R.string.install_update_manager_failed)
+            )
+            return
+        }
+
         when (result) {
             InstallResult.Success -> {
-                installError = ""
                 state = State.SUCCESS
-                messages.show(R.string.install_app_success)
+                showOutsideDialog(app.getString(R.string.install_app_success))
             }
-            is InstallResult.Conflict -> {
-                val hint = app.getString(R.string.installer_hint_conflict)
-                failInstall(hint, userMessage = hint)
-            }
+            is InstallResult.Conflict -> failInstall(result.message ?: app.getString(R.string.installer_hint_generic))
             is InstallResult.Failure -> failInstall(result.message ?: app.getString(R.string.patcher_unknown_error))
             is InstallResult.Unconfirmed -> {
                 val timedOut = app.getString(R.string.installer_external_timeout, result.installerLabel)
@@ -242,7 +308,7 @@ class UpdateViewModel(
     override fun onCleared() {
         // The staged APK is deliberately left behind: an installer launched from here may still
         // be reading it, and Filesystem clears the directory on the next process start anyway
-        job.cancel()
+        job?.cancel()
     }
 
     /**
@@ -365,7 +431,7 @@ class UpdateViewModel(
         }
     }
 
-    fun resetOlderManagerEntries() {
+    private fun resetOlderManagerEntries() {
         olderEntriesJob?.cancel()
         olderManagerEntries = null
         isLoadingOlderEntries = false

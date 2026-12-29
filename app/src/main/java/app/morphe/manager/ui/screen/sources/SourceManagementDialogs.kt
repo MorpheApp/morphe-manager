@@ -453,7 +453,7 @@ private fun BundleChangelogFooter(changelog: BundleChangelogLoader, onDismissReq
                         emphasis = DialogActionEmphasis.Outlined
                     )
                 ),
-                translatable = hasList,
+                hasChangelog = hasList,
                 pageUrl = current.latestPageUrl
             )
         }

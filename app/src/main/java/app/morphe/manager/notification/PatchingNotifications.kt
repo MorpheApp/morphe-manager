@@ -59,6 +59,7 @@ object PatchingNotifications {
                 setSubText("$completed / $total")
                 setProgress(total, completed, false)
             }
+            content.percent?.let { setProgress(100, it, false) }
             if (content.live && Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
                 applyLiveUpdate(content.patchProgress)
             }

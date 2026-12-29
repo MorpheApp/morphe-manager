@@ -70,7 +70,6 @@ private val ReleaseSpacing = 20.dp
 
 // Shared by the content and the placeholders that stand in for it, so loading does not shift it
 private val SummaryPadding = 20.dp
-private val SummaryArrowSize = 18.dp
 private val SectionIconSize = 28.dp
 private val SectionIconShape = RoundedCornerShape(Defaults.CornerSmall)
 private val ItemDotSize = 6.dp
@@ -144,7 +143,7 @@ fun ChangelogListLoading(
     }
 }
 
-/** Stands in for [ChangelogUpdateSummary]: the version step, the release count and one tally. */
+/** Stands in for [ChangelogUpdateSummary]: the version, the release count and one tally. */
 @Composable
 private fun UpdateSummaryPlaceholder() {
     SectionCard(modifier = Modifier.fillMaxWidth()) {
@@ -155,20 +154,7 @@ private fun UpdateSummaryPlaceholder() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
-            ) {
-                ShimmerBox(
-                    modifier = Modifier.size(width = 96.dp, height = statusBadgeHeight),
-                    shape = Defaults.PillShape
-                )
-                ShimmerBox(modifier = Modifier.size(SummaryArrowSize), shape = CircleShape)
-                ShimmerBox(
-                    modifier = Modifier.size(width = 96.dp, height = statusBadgeHeight),
-                    shape = Defaults.PillShape
-                )
-            }
+            ShimmerText(widthFraction = 0.6f, height = 36.dp)
             ShimmerText(widthFraction = 0.5f, height = 20.dp)
             ShimmerBox(
                 modifier = Modifier.size(width = 110.dp, height = 36.dp),
@@ -367,8 +353,8 @@ private fun TimelineRow(
 }
 
 /**
- * Head of the update dialog: the step from the installed version to the new one, and what the
- * releases in between bring together.
+ * Head of the update dialog: the version on its way, how far it is ahead of the installed one, and
+ * what the releases in between bring together.
  */
 @Composable
 fun ChangelogUpdateSummary(
@@ -390,31 +376,29 @@ fun ChangelogUpdateSummary(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall)
             ) {
-                StatusBadge(text = fromVersion.withVersionPrefix())
-                Icon(
-                    imageVector = MaterialSymbols.Rounded.Arrow_forward.autoMirrored,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(SummaryArrowSize)
+                Text(
+                    text = toVersion.withVersionPrefix().isolateLtr(),
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = dialogTextColor(),
+                    textAlign = TextAlign.Center
                 )
-                StatusBadge(text = toVersion.withVersionPrefix(), tone = SemanticTone.Primary)
+                Text(
+                    text = pluralStringResource(
+                        R.plurals.changelog_new_releases_since,
+                        entries.size,
+                        entries.size.toString(),
+                        fromVersion.withVersionPrefix().isolateLtr()
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = dialogSecondaryTextColor(),
+                    textAlign = TextAlign.Center
+                )
             }
-
-            Text(
-                text = pluralStringResource(
-                    R.plurals.changelog_new_releases,
-                    entries.size,
-                    entries.size.toString()
-                ),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = dialogTextColor(),
-                textAlign = TextAlign.Center
-            )
 
             if (counts.isNotEmpty()) {
                 // Pills take the width their text needs, and a row too wide for one line wraps

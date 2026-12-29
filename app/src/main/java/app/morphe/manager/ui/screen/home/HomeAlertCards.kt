@@ -32,6 +32,7 @@ import app.morphe.manager.domain.bundles.BundleUpdateProgress
 import app.morphe.manager.domain.bundles.PatchBundleSource
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.BundleUpdateStatus
+import app.morphe.manager.ui.viewmodel.UpdateViewModel
 import app.morphe.manager.util.formatMegabytes
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
@@ -190,6 +191,54 @@ internal fun RingIcon(icon: ImageVector) {
         contentDescription = null,
         modifier = Modifier.size(20.dp),
         tint = MaterialTheme.colorScheme.onSurfaceVariant
+    )
+}
+
+/** The card of an available manager update, which follows the update while the dialog is closed. */
+@Composable
+internal fun ManagerUpdateCard(update: ManagerUpdateAlertState) {
+    val download = update.download().takeIf { update.stage == UpdateViewModel.State.DOWNLOADING }
+    val installing = update.stage == UpdateViewModel.State.INSTALLING
+    val tone = if (update.failed) SemanticTone.Error else SemanticTone.Primary
+
+    StatusCard(
+        tone = tone,
+        title = stringResource(
+            when {
+                update.failed -> R.string.home_update_error
+                download != null -> R.string.downloading_manager_update
+                installing -> R.string.installing_manager_update
+                else -> R.string.home_update_available
+            }
+        ),
+        subtitle = when {
+            update.failed -> stringResource(R.string.home_manager_update_failed_subtitle)
+            download != null -> listOfNotNull(
+                stringResource(R.string.app_name),
+                updateDownloadText(download, update.waitingForNetwork)
+            ).joinToString(DETAIL_SEPARATOR)
+            installing -> stringResource(R.string.installing_manager_update_hint)
+            update.stage == UpdateViewModel.State.CAN_INSTALL -> stringResource(R.string.home_update_available_subtitle)
+            else -> stringResource(R.string.home_whats_new_subtitle)
+        },
+        badge = download?.fraction?.let {
+            stringResource(R.string.patcher_percentage, (it * 100).toInt().toString())
+        },
+        // The percentage ticks over in place
+        badgeKey = {},
+        onClick = update.alert.onShow,
+        leading = {
+            Crossfade(targetState = download != null || installing, label = "managerUpdateLeading") { running ->
+                if (running) {
+                    ProgressRing(progress = download?.fraction) { RingIcon(MaterialSymbols.Rounded.Update) }
+                } else {
+                    StatusDisc(
+                        icon = if (update.failed) MaterialSymbols.Rounded.Warning else MaterialSymbols.Rounded.Update,
+                        tone = tone
+                    )
+                }
+            }
+        }
     )
 }
 

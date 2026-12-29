@@ -232,6 +232,9 @@ fun HomeScreen(
     // Kept as a state for the update card to read, so the screen does not recompose with each chunk
     val bundleUpdateProgress = homeViewModel.bundleUpdateProgress.collectAsStateWithLifecycle()
 
+    val updateViewModel = sharedUpdateViewModel()
+    val managerDownloadWaiting by updateViewModel.waitingForNetwork.collectAsStateWithLifecycle()
+
     // Manager update details dialog
     DialogHost(visible = showUpdateDetailsDialog.value) {
         ManagerChangelogDialog(
@@ -263,10 +266,16 @@ fun HomeScreen(
     InstallerFlowDialogs(installViewModel = installViewModel)
 
     val notifications = HomeNotificationsUi(
-        // By the version found, so a newer release brings a swiped one back
-        managerUpdate = AlertState.about(
-            listOfNotNull(homeViewModel.updatedManagerVersion?.takeIf(String::isNotEmpty))
-        ) { showUpdateDetailsDialog.value = true },
+        managerUpdate = ManagerUpdateAlertState(
+            // By the version found, so a newer release brings a swiped one back
+            alert = AlertState.about(
+                listOfNotNull(homeViewModel.updatedManagerVersion?.takeIf(String::isNotEmpty))
+            ) { showUpdateDetailsDialog.value = true },
+            stage = updateViewModel.state,
+            failed = updateViewModel.failure != null,
+            download = updateViewModel::download,
+            waitingForNetwork = managerDownloadWaiting
+        ),
         // Sources built for a newer patcher than this manager ships. They cannot be loaded or patched
         // with until the app is updated, so surface it instead of leaving the source silently broken
         outdatedManager = AlertState.about(sourceSummary.outdatedManager, onShow = openSourceIssues),

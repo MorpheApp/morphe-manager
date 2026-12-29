@@ -52,6 +52,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe update available</string>
     <string name="home_update_available_subtitle">New version ready to install</string>
+    <string name="home_whats_new_subtitle">Tap to see what\'s new</string>
+    <string name="home_manager_update_failed_subtitle">Tap to see what went wrong</string>
     <string name="home_blocked_source_title">Blocked patch source detected</string>
     <string name="home_blocked_source_subtitle">Tap to review and remove</string>
     <string name="home_metadata_errors_title">Some patch sources are unavailable</string>
@@ -1238,7 +1240,6 @@ The image dimensions must be as follows:
     <string name="installer_status_shizuku_unsupported">The installed Shizuku version is not supported</string>
     <string name="installer_action_open_shizuku">Open Shizuku</string>
     <string name="installer_hint_generic">The installation failed. Try again or switch to a different installer</string>
-    <string name="installer_hint_conflict">Another app with this package name is already installed. Uninstall it before continuing</string>
     <string name="installer_hint_conflict_system">A system app with this package name is installed, and system apps can\'t be uninstalled. Patch it under a package name of its own, or mount it with root</string>
     <string name="installer_hint_conflict_elsewhere">A differently signed copy of this app is installed for another user of this device or in another profile, such as a work profile or private space. It can also be one uninstalled with its data kept. Remove that copy to continue</string>
     <string name="installer_hint_conflict_permissions">These apps share permissions with this app and are signed differently: %s. Uninstall them, or patch this app under a package name of its own</string>
@@ -1756,6 +1757,8 @@ Details: %2$s"</string>
     <string name="ready_to_install_update">Ready to install update</string>
     <string name="update_completed">Update installed</string>
     <string name="install_update_manager_failed">Failed to install update</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">The installed Morphe is signed with a different key, so Android can\'t update it. Back it up in %1$s, uninstall it, then install the new version from %2$s</string>
     <string name="installing_manager_update">Installing update…</string>
     <string name="installing_manager_update_hint">Morphe will close to finish the update</string>
     <string name="downloading_manager_update">Downloading update…</string>
