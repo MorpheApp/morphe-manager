@@ -7,7 +7,6 @@ package app.morphe.manager.ui.screen.shared
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -21,7 +20,6 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.AbsoluteAlignment
@@ -34,6 +32,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -77,7 +76,7 @@ class FloatingPillItem(
 
 /**
  * Screen-level actions or tabs on a pill floating over the bottom of the content, which scrolls
- * on beneath it to the edge of the screen.
+ * on beneath it to the edge of the screen. A tab is tapped, or the indicator is drawn onto it.
  *
  * The bar takes the navigation bar inset itself, so the content under it should not, and should
  * leave room for the bar's height at the end of its scroll, which [FloatingBarsLayout] hands it.
@@ -103,7 +102,13 @@ fun FloatingPillBar(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Surface(
+            val selected = items.indexOfFirst { it.selected == true }
+            val drag = rememberIndicatorDrag(selected)
+            val liquid = isLiquidGlass()
+            // The bar with its tabs on it, for the lens over them to bend
+            val bar = rememberGlassBackdrop(behind = LocalGlassBackdrop.current)
+
+            Box(
                 // As wide as its actions need up to the room there is, so a few of them sit on a
                 // compact pill in the middle rather than spread across the whole screen
                 modifier = Modifier
@@ -111,38 +116,59 @@ fun FloatingPillBar(
                     .widthIn(max = PillInset * 2 + PillSlotMaxWidth * items.size)
                     .fillMaxWidth()
                     .height(FloatingPillHeight)
-                    .glassFill(GlassButtonDefaults.containerColor(), CircleShape),
-                shape = CircleShape,
-                color = Color.Transparent,
-                border = CardBorder.of(GlassButtonDefaults.borderColor())
             ) {
-                BoxWithConstraints(modifier = Modifier.padding(horizontal = PillInset)) {
-                    val weights = pillLabelWeights(items.map { it.label }, maxWidth)
-                    // Horizontal span of each slot from the pill's left edge, which the selection
-                    // indicator travels between. Measured from the left on either layout direction,
-                    // so the indicator is placed from that edge too rather than mirrored onto it
-                    val slots = remember { mutableStateMapOf<Int, IntRange>() }
+                Surface(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .then(if (liquid) Modifier.backdropSource(bar) else Modifier)
+                        .glassFill(GlassButtonDefaults.containerColor(), CircleShape),
+                    shape = CircleShape,
+                    color = Color.Transparent,
+                    border = glassBorder(CardBorder.of(GlassButtonDefaults.borderColor()))
+                ) {
+                    BoxWithConstraints(modifier = Modifier.padding(horizontal = PillInset)) {
+                        val weights = pillLabelWeights(items.map { it.label }, maxWidth)
 
-                    SelectionIndicator(
-                        span = slots[items.indexOfFirst { it.selected == true }],
-                        modifier = Modifier.align(AbsoluteAlignment.CenterLeft)
-                    )
-                    Row(
-                        modifier = Modifier.fillMaxSize(),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        items.forEachIndexed { index, item ->
-                            PillAction(
-                                item = item,
-                                weight = weights?.get(index) ?: 1f,
-                                showLabel = weights != null,
-                                modifier = Modifier.onPlaced { coordinates ->
-                                    val left = coordinates.positionInParent().x.roundToInt()
-                                    slots[index] = left until left + coordinates.size.width
-                                }
-                            )
+                        // Placed from the left on either layout direction, as the slots are measured
+                        SelectionIndicator(
+                            drag = drag,
+                            selected = selected,
+                            modifier = Modifier.align(AbsoluteAlignment.CenterLeft)
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxSize(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            items.forEachIndexed { index, item ->
+                                PillAction(
+                                    item = item,
+                                    weight = weights?.get(index) ?: 1f,
+                                    showLabel = weights != null,
+                                    modifier = Modifier
+                                        .onPlaced { coordinates ->
+                                            val left = coordinates.positionInParent().x.roundToInt()
+                                            drag.slots[index] = left until left + coordinates.size.width
+                                        }
+                                        .then(
+                                            if (index == selected) {
+                                                Modifier.drawsIndicator(drag, index) { items[it].onClick() }
+                                            } else {
+                                                Modifier
+                                            }
+                                        )
+                                )
+                            }
                         }
                     }
+                }
+                // Beside the bar rather than in it, which would cut the lens off at its edge
+                if (liquid) {
+                    IndicatorLens(
+                        drag = drag,
+                        selected = selected,
+                        bar = bar,
+                        modifier = Modifier.align(AbsoluteAlignment.CenterLeft)
+                    )
                 }
             }
         }
@@ -306,25 +332,57 @@ private class HeightKeyedContent(
 
 /**
  * Fill behind the selected tab, sliding over to the next one and taking its width rather than
- * jumping there. Filled and outlined as a selected segment or chip is, so all read as picked.
+ * jumping there, or held by the finger that [drag] follows. Filled and outlined as a selected
+ * segment or chip is, so all read as picked, or a glass bubble of its own on a pill of liquid glass.
  */
 @Composable
-private fun SelectionIndicator(span: IntRange?, modifier: Modifier = Modifier) {
-    span ?: return
-    val left by animateIntAsState(span.first, Animations.listSpring(), label = "pill_indicator_left")
-    val width by animateIntAsState(span.last + 1 - span.first, Animations.listSpring(), label = "pill_indicator_width")
+private fun SelectionIndicator(drag: IndicatorDrag, selected: Int, modifier: Modifier = Modifier) {
+    val motion = drag.motion(selected) ?: return
     val density = LocalDensity.current
-    val colors = BottomActionTone.Accent.colors()
+    val liquid = isLiquidGlass()
+    val colors = BottomActionTone.Accent.colors(liquid)
 
     Box(
         modifier = modifier
-            .absoluteOffset { IntOffset(left, 0) }
-            .width(with(density) { width.toDp() })
+            .absoluteOffset { IntOffset(motion.left, 0) }
+            .width(with(density) { motion.width.toDp() })
             .height(PillActionHeight)
-            .background(colors.container, CircleShape)
-            .border(SelectedEdgeWidth, colors.border, CircleShape)
+            .then(
+                if (liquid) {
+                    Modifier
+                        .graphicsLayer { alpha = 1f - lensAlpha(motion.lift) }
+                        .glassFill(colors.container, CircleShape, density = GlassDensity.ACCENT, litEdge = true)
+                } else {
+                    Modifier
+                        .background(colors.container, CircleShape)
+                        .border(SelectedEdgeWidth, colors.border, CircleShape)
+                }
+            )
     )
 }
+
+/**
+ * The indicator of a bar of liquid glass while a finger draws it, in place of the [SelectionIndicator]:
+ * lifted off the [bar] and over its tabs, which bend along its edge as it passes them.
+ */
+@Composable
+private fun IndicatorLens(drag: IndicatorDrag, selected: Int, bar: GlassBackdrop, modifier: Modifier = Modifier) {
+    val motion = drag.motion(selected) ?: return
+    if (motion.lift <= 0f) return
+    val growth = LensGrowth * motion.lift
+    val width = with(LocalDensity.current) { motion.width.toDp() }
+
+    Box(
+        modifier = modifier
+            .absoluteOffset { IntOffset(motion.left + (PillInset - growth / 2).roundToPx(), 0) }
+            .requiredSize(width = width + growth, height = PillActionHeight + growth)
+            .graphicsLayer { alpha = lensAlpha(motion.lift) }
+            .glassFill(GlassButtonDefaults.containerColor(), CircleShape, bar, GlassDensity.LENS, litEdge = true)
+    )
+}
+
+/** The lens takes over from the indicator while the two are still close to the same size. */
+private fun lensAlpha(lift: Float) = (lift * 4).coerceIn(0f, 1f)
 
 /**
  * One action of the pill: its icon over a short label, in a [weight] share of the pill. A tone
@@ -339,7 +397,7 @@ private fun RowScope.PillAction(
     modifier: Modifier = Modifier
 ) {
     val tone = if (item.selected == true) BottomActionTone.Accent else item.tone
-    val colors = tone.colors()
+    val colors = tone.colors(isLiquidGlass())
     val filled = item.selected == null && tone != BottomActionTone.Neutral
     val contentColor by animateColorAsState(colors.content, label = "pill_action_content")
     val description = item.contentDescription ?: item.label
@@ -429,6 +487,9 @@ private fun pillLabelWeights(labels: List<String>, width: Dp): List<Float>? {
 private val FloatingPillHeight = 64.dp
 private val PillActionHeight = 52.dp
 private val PillInset = 6.dp
+
+/** How much larger than the indicator the lens is, enough to reach over both edges of the bar. */
+private val LensGrowth = 24.dp
 private val PillSlotMaxWidth = 96.dp
 private val PillLabelPadding = 4.dp
 private val SelectedEdgeWidth = 1.dp

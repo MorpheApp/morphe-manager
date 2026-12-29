@@ -48,7 +48,7 @@ internal fun menuBorder() = CardBorder.of(MaterialTheme.colorScheme.outlineVaria
 /** Fill of a menu, which opens in a window of its own and so can blur the app from anywhere in it. */
 @Composable
 private fun Modifier.menuGlass(): Modifier =
-    glassFill(menuContainerColor(), MenuShape, LocalAppBackdrop.current, DenseGlassTintAlpha)
+    glassFill(menuContainerColor(), MenuShape, LocalAppBackdrop.current, GlassDensity.OVERLAY)
 
 /**
  * Popup menu in the app's own look: a rounded card outlined as the app's cards are, in place of
@@ -69,7 +69,7 @@ fun AppDropdownMenu(
         containerColor = Color.Transparent,
         tonalElevation = 0.dp,
         shadowElevation = MenuShadowElevation,
-        border = menuBorder(),
+        border = glassBorder(menuBorder(), LocalAppBackdrop.current),
         content = content
     )
 }
@@ -89,7 +89,7 @@ fun ExposedDropdownMenuBoxScope.AppExposedDropdownMenu(
         containerColor = Color.Transparent,
         tonalElevation = 0.dp,
         shadowElevation = MenuShadowElevation,
-        border = menuBorder(),
+        border = glassBorder(menuBorder(), LocalAppBackdrop.current),
         content = content
     )
 }

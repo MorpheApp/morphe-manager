@@ -184,7 +184,8 @@ class MainActivity : ComponentActivity() {
             val pureBlackTheme by vm.prefs.pureBlackTheme.getAsState()
             val colorAccents by vm.prefs.colorAccents.getAsState()
             val outlines by vm.prefs.outlines.getAsState()
-            val blur by vm.prefs.blur.getAsState()
+            val glassStyle by vm.prefs.glassStyle.getAsState()
+            val glassBlur by vm.prefs.glassBlur.getAsState()
             val customAccentColor by vm.prefs.customAccentColor.getAsState()
             val customThemeColor by vm.prefs.customThemeColor.getAsState()
             val appCardColorMode by vm.prefs.appCardColorMode.getAsState()
@@ -208,7 +209,8 @@ class MainActivity : ComponentActivity() {
                     monochrome = effectiveThemeStyle == ThemeStyle.MONOCHROME,
                     colorAccents = colorAccents,
                     outlines = outlines,
-                    blur = blur
+                    glass = glassStyle,
+                    glassBlur = glassBlur
                 ),
                 accentColorHex = customAccentColor.takeUnless { it.isBlank() },
                 themeColorHex = customThemeColor.takeUnless { it.isBlank() },

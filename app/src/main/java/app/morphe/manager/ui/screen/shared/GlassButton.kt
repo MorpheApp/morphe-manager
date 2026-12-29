@@ -94,6 +94,7 @@ fun GlassButton(
     val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
     val clickHandler = if (hapticFeedback) rememberHapticClick(onClick) else onClick
     val pressShape = rememberPressShape(interactionSource, shape, enabled)
+    val glassDensity = if (selected) GlassDensity.ACCENT else GlassDensity.CONTROL
 
     Surface(
         onClick = clickHandler,
@@ -102,7 +103,7 @@ fun GlassButton(
             // Mirror the surface shape on the outer modifier so the ripple stays inside
             // the rounded bounds instead of drawing a square
             .clip(pressShape)
-            .then(if (backdrop != null) Modifier.glassFill(containerColor, pressShape, backdrop) else Modifier)
+            .then(if (backdrop != null) Modifier.glassFill(containerColor, pressShape, backdrop, glassDensity) else Modifier)
             .semantics {
                 this.role = role
                 if (isSelectable) this.selected = selected
@@ -111,7 +112,7 @@ fun GlassButton(
         color = if (backdrop != null) Color.Transparent else containerColor,
         contentColor = contentColor,
         shape = pressShape,
-        border = CardBorder.of(borderColor),
+        border = glassBorder(CardBorder.of(borderColor), backdrop),
         interactionSource = interactionSource,
         enabled = enabled
     ) {
@@ -191,7 +192,7 @@ fun ActionGlassButton(
     interactionSource: MutableInteractionSource? = null,
     backdrop: GlassBackdrop? = null
 ) {
-    val colors = tone.colors()
+    val colors = tone.colors(isLiquidGlass(backdrop))
     val loadingLabel = stringResource(R.string.loading)
 
     val label = contentDescription ?: text

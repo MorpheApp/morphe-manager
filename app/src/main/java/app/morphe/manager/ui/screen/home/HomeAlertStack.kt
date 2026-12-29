@@ -347,13 +347,13 @@ private fun AlertChip(
         modifier = modifier,
         shape = CircleShape,
         color = Color.Transparent,
-        border = CardBorder.of(MaterialTheme.colorScheme.outlineVariant),
+        border = glassBorder(CardBorder.of(MaterialTheme.colorScheme.outlineVariant)),
         shadowElevation = 2.dp
     ) {
         Row(
             // Filled in here, as the surface's own modifier spans its larger touch target
             modifier = Modifier
-                .glassFill(MaterialTheme.colorScheme.surfaceColorAtElevation(3.dp), CircleShape, tintAlpha = DenseGlassTintAlpha)
+                .glassFill(MaterialTheme.colorScheme.surfaceColorAtElevation(3.dp), CircleShape, density = GlassDensity.OVERLAY)
                 .padding(start = Defaults.SpaceSmall, end = Defaults.SpaceMedium, top = Defaults.SpaceSmall, bottom = Defaults.SpaceSmall),
             horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
             verticalAlignment = Alignment.CenterVertically

@@ -961,7 +961,15 @@ Uninstalling will permanently erase all app data"</string>
     <string name="settings_appearance_color_accents_description">Uses each app\'s and source\'s color instead of the accent</string>
     <string name="settings_appearance_outlines">Outlines</string>
     <string name="settings_appearance_outlines_description">Draws a thin edge around cards, panels and buttons</string>
+    <string name="settings_appearance_glass">Glass style</string>
     <string name="settings_appearance_blur">Blur</string>
+    <string name="settings_appearance_glass_solid">Solid</string>
+    <string name="settings_appearance_glass_solid_description">Hides what scrolls under headers, bars and panels</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Frosted</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Liquid</string>
+    <string name="settings_appearance_glass_liquid_description">Bends what scrolls under headers, bars and panels like a lens</string>
     <string name="settings_appearance_blur_description">Blurs what scrolls under headers, bars and panels</string>
 
     <!-- Settings - Appearance Tab - Language Selector -->

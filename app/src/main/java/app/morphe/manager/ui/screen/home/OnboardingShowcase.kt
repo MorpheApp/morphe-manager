@@ -37,6 +37,7 @@ import app.morphe.manager.ui.screen.shared.AppDialogButtonRow
 import app.morphe.manager.ui.screen.shared.Animations
 import app.morphe.manager.ui.screen.shared.CardBorder
 import app.morphe.manager.ui.screen.shared.Defaults
+import app.morphe.manager.ui.screen.shared.GlassDensity
 import app.morphe.manager.ui.screen.shared.MainPage
 import app.morphe.manager.ui.screen.shared.Modal
 import app.morphe.manager.ui.screen.shared.PanelHeader
@@ -45,6 +46,7 @@ import app.morphe.manager.ui.screen.shared.PanelTitle
 import app.morphe.manager.ui.screen.shared.ProvideBringIntoViewInsets
 import app.morphe.manager.ui.screen.shared.autoMirrored
 import app.morphe.manager.ui.screen.shared.blocksPointerInputBelow
+import app.morphe.manager.ui.screen.shared.glassBorder
 import app.morphe.manager.ui.screen.shared.glassFill
 import app.morphe.manager.ui.screen.shared.TitleAction
 import app.morphe.manager.ui.screen.shared.TitleActionStyle
@@ -263,12 +265,12 @@ private fun OnboardingCard(
     Surface(
         modifier = modifier
             .widthIn(max = 380.dp)
-            .glassFill(surface, shape),
+            .glassFill(surface, shape, density = GlassDensity.PANEL),
         shape = shape,
         color = Color.Transparent,
         contentColor = contentColorFor(surface),
         // No shadow, which would show through the glass as one cast under a solid card does not
-        border = CardBorder.neutral
+        border = glassBorder(CardBorder.neutral)
     ) {
         Column(modifier = Modifier.padding(bottom = Defaults.SpaceLarge)) {
             PanelHeader(

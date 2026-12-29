@@ -21,6 +21,7 @@ import app.morphe.manager.R
 import app.morphe.manager.domain.manager.AppCardColorMode
 import app.morphe.manager.domain.manager.AppIcon
 import app.morphe.manager.domain.manager.BackgroundType
+import app.morphe.manager.domain.manager.GlassStyle
 import app.morphe.manager.domain.manager.RandomInterval
 import app.morphe.manager.domain.manager.Theme
 import app.morphe.manager.domain.manager.ThemeStyle
@@ -57,7 +58,8 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
     val showGamesButton by themeViewModel.prefs.showGamesButton.getAsState()
     val colorAccents by themeViewModel.prefs.colorAccents.getAsState()
     val outlines by themeViewModel.prefs.outlines.getAsState()
-    val blur by themeViewModel.prefs.blur.getAsState()
+    val glassStyle by themeViewModel.prefs.glassStyle.getAsState()
+    val glassBlur by themeViewModel.prefs.glassBlur.getAsState()
     val appCardColorMode by themeViewModel.prefs.appCardColorMode.getAsState()
     val customAppCardColors by themeViewModel.prefs.customAppCardColors.getAsState()
     val backgroundType by themeViewModel.prefs.backgroundType.getAsState()
@@ -133,8 +135,10 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
         EffectsSection(
             outlines = outlines,
             onOutlinesToggle = { themeViewModel.toggleOutlines(outlines) },
-            blur = blur,
-            onBlurToggle = { themeViewModel.toggleBlur(blur) },
+            glassStyle = glassStyle,
+            onGlassStyleSelected = themeViewModel::setGlassStyle,
+            glassBlur = glassBlur,
+            onGlassBlurPicked = themeViewModel::setGlassBlur,
             backgroundType = backgroundType,
             randomInterval = randomInterval,
             onBackgroundClick = { showBackgroundDialog.value = true }
@@ -349,13 +353,15 @@ private fun ThemeSection(
     }
 }
 
-/** How the surfaces are drawn: their edges, the blur under what floats, and the animated background. */
+/** How the surfaces are drawn: their edges, the glass of what floats, and the animated background. */
 @Composable
 private fun EffectsSection(
     outlines: Boolean,
     onOutlinesToggle: () -> Unit,
-    blur: Boolean,
-    onBlurToggle: () -> Unit,
+    glassStyle: GlassStyle,
+    onGlassStyleSelected: (GlassStyle) -> Unit,
+    glassBlur: Int,
+    onGlassBlurPicked: (Int) -> Unit,
     backgroundType: BackgroundType,
     randomInterval: RandomInterval,
     onBackgroundClick: () -> Unit
@@ -373,15 +379,21 @@ private fun EffectsSection(
                 onToggle = onOutlinesToggle
             )
 
-            // Where the platform cannot blur, what floats over the content is solid anyway
-            if (canBlur) {
-                SettingsSwitchItem(
-                    title = stringResource(R.string.settings_appearance_blur),
-                    subtitle = stringResource(R.string.settings_appearance_blur_description),
-                    icon = MaterialSymbols.Rounded.Blur_on,
-                    checked = blur,
-                    onToggle = onBlurToggle
-                )
+            val glassStyles = remember { GlassStyle.availableOn() }
+            if (glassStyles.size > 1) {
+                val texts = glassStyles.flatMap { listOf(stringResource(it.titleRes), stringResource(it.descriptionRes)) }
+                SearchableSetting(texts + stringResource(R.string.settings_appearance_glass)) {
+                    SettingsItemCard(onClick = null) {
+                        GlassStyleSelector(
+                            styles = glassStyles,
+                            selected = glassStyle.supportedOn(),
+                            onSelected = onGlassStyleSelected
+                        )
+                    }
+                }
+            }
+            FoldingVisibility(visible = glassStyle.supportedOn() == GlassStyle.LIQUID) {
+                GlassBlurSetting(blur = glassBlur, onBlurPicked = onGlassBlurPicked)
             }
 
             BackgroundSettingsItem(

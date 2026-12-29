@@ -21,6 +21,7 @@ import app.morphe.manager.domain.manager.AppCardColorMode
 import app.morphe.manager.domain.manager.AppIcon
 import app.morphe.manager.domain.manager.AppIconManager
 import app.morphe.manager.domain.manager.BackgroundType
+import app.morphe.manager.domain.manager.GlassStyle
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.manager.RandomInterval
 import app.morphe.manager.domain.manager.Theme
@@ -108,8 +109,12 @@ class ThemeSettingsViewModel(
         prefs.outlines.update(!current)
     }
 
-    fun toggleBlur(current: Boolean) = viewModelScope.launch {
-        prefs.blur.update(!current)
+    fun setGlassStyle(style: GlassStyle) = viewModelScope.launch {
+        prefs.glassStyle.update(style)
+    }
+
+    fun setGlassBlur(percent: Int) = viewModelScope.launch {
+        prefs.glassBlur.update(percent)
     }
 
     fun setBackgroundType(type: BackgroundType) = viewModelScope.launch {

@@ -98,10 +98,10 @@ fun ThemeSelector(
     }
 }
 
-private data class ThemeOption<T>(val value: T, val icon: ImageVector, val label: String)
+internal data class ThemeOption<T>(val value: T, val icon: ImageVector, val label: String)
 
 @Composable
-private fun <T> ThemeOptionRow(
+internal fun <T> ThemeOptionRow(
     title: String,
     options: List<ThemeOption<T>>,
     selected: T,

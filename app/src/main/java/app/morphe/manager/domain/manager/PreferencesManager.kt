@@ -67,8 +67,10 @@ class PreferencesManager(
     /** Whether cards, panels and buttons draw the hairline edge around them. */
     val outlines = booleanPreference("outlines", true)
 
-    /** Whether headers, bars and panels blur what scrolls under them, or stand solid over it. */
-    val blur = booleanPreference("blur", true)
+    val glassStyle = enumPreference("glass_style", GlassStyle.FROSTED)
+
+    /** How much liquid glass blurs what is under it, in percent of what frosted glass does. */
+    val glassBlur = intPreference("glass_blur", GLASS_BLUR_DEFAULT)
     val showGreetingPhrases = booleanPreference("show_greeting_phrases", true)
 
     /** The per-app badges carry the same news, so the banner is worth turning off. */
@@ -306,6 +308,13 @@ class PreferencesManager(
                 dataStore.edit { it.remove(legacyMeteredKey) }
             }
 
+            // The glass used to be a switch between blurred and solid
+            val legacyBlurKey = booleanPreferencesKey("blur")
+            dataStore.data.first()[legacyBlurKey]?.let { blurred ->
+                glassStyle.update(glassStyleFromBlurSwitch(blurred))
+                dataStore.edit { it.remove(legacyBlurKey) }
+            }
+
             // Auto-enable prereleases for dev versions
             if (isDevVersion() && !prereleaseAutoEnabled.get()) {
                 Log.d(LOG_TAG, "Dev version detected (${BuildConfig.VERSION_NAME}), auto-enabling prereleases")
@@ -353,6 +362,9 @@ class PreferencesManager(
         val pureBlackTheme: Boolean? = null,
         val colorAccents: Boolean? = null,
         val outlines: Boolean? = null,
+        val glassStyle: GlassStyle? = null,
+        val glassBlur: Int? = null,
+        // Read from exports older than [glassStyle], never written
         val blur: Boolean? = null,
         val customAccentColor: String? = null,
         val customThemeColor: String? = null,
@@ -443,6 +455,8 @@ class PreferencesManager(
                 pureBlackTheme = pureBlackTheme.takeIf { appearance },
                 colorAccents = colorAccents.takeIf { appearance },
                 outlines = outlines.takeIf { appearance },
+                glassStyle = glassStyle.takeIf { appearance },
+                glassBlur = glassBlur.takeIf { appearance },
                 blur = blur.takeIf { appearance },
                 customAccentColor = customAccentColor.takeIf { appearance },
                 customThemeColor = customThemeColor.takeIf { appearance },
@@ -513,7 +527,8 @@ class PreferencesManager(
         pureBlackTheme = pureBlackTheme.get(),
         colorAccents = colorAccents.get(),
         outlines = outlines.get(),
-        blur = blur.get(),
+        glassStyle = glassStyle.get(),
+        glassBlur = glassBlur.get(),
         customAccentColor = customAccentColor.get(),
         customThemeColor = customThemeColor.get(),
         appCardColorMode = appCardColorMode.get(),
@@ -577,7 +592,8 @@ class PreferencesManager(
         snapshot.pureBlackTheme?.let { pureBlackTheme.value = it }
         snapshot.colorAccents?.let { colorAccents.value = it }
         snapshot.outlines?.let { outlines.value = it }
-        snapshot.blur?.let { blur.value = it }
+        (snapshot.glassStyle ?: snapshot.blur?.let(::glassStyleFromBlurSwitch))?.let { glassStyle.value = it }
+        snapshot.glassBlur?.let { glassBlur.value = it.toFloat().toGlassBlur() }
         snapshot.customAccentColor?.let { customAccentColor.value = it }
         snapshot.customThemeColor?.let { customThemeColor.value = it }
         snapshot.appCardColorMode?.let { appCardColorMode.value = it }
@@ -660,6 +676,10 @@ class PreferencesManager(
 /** What the mobile data updates switch, [allowed] or not, stands for among [AutoUpdates]. */
 private fun autoUpdatesFromMeteredSwitch(allowed: Boolean) =
     if (allowed) AutoUpdates.DOWNLOAD else AutoUpdates.WIFI_ONLY
+
+/** What the blur switch, on while [blurred], stands for among [GlassStyle]. */
+private fun glassStyleFromBlurSwitch(blurred: Boolean) =
+    if (blurred) GlassStyle.FROSTED else GlassStyle.SOLID
 
 /** The installer standard builds used while [installer] stored root mount, null for any other value. */
 private fun legacyRootMountInstaller(installer: String): String? = when (installer) {

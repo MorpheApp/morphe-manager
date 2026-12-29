@@ -89,14 +89,16 @@ internal data class BottomActionColors(
     val border: Color
 )
 
+/** Colors of an action in this tone, on [liquid] glass or on any other surface. */
 @Composable
-internal fun BottomActionTone.colors(): BottomActionColors {
+internal fun BottomActionTone.colors(liquid: Boolean): BottomActionColors {
     // Every tone but Neutral borrows the selected treatment of the tab bar, so an emphasized
     // action reads at the same weight as the active settings tab
     return when (this) {
         BottomActionTone.Neutral -> BottomActionColors(
             container = GlassButtonDefaults.containerColor(),
-            content = GlassButtonDefaults.contentColor(),
+            // Clear glass takes the brightness of what is under it, which a muted color is lost on
+            content = if (liquid) MaterialTheme.colorScheme.onSurface else GlassButtonDefaults.contentColor(),
             border = GlassButtonDefaults.borderColor()
         )
 

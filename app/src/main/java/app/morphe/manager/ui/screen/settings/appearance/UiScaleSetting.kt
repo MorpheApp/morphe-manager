@@ -47,10 +47,8 @@ fun UiScaleSetting(
     if (previewing) previewScale = selectedScale
 
     SettingsSliderCard(
-        value = "${selectedScale.toUiScalePercent()}%",
         title = stringResource(R.string.settings_appearance_ui_scale),
-        rangeStart = "${UI_SCALE_MIN.toUiScalePercent()}%",
-        rangeEnd = "${UI_SCALE_MAX.toUiScalePercent()}%",
+        value = "${selectedScale.toUiScalePercent()}%",
         slider = {
             Slider(
                 state = sliderState,

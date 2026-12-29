@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.morphe.manager.ui.theme.ThemeTraitsDefaults
 import app.morphe.manager.ui.theme.isDarkBackground
 
 private val DialogButtonHorizontalPadding = 16.dp
@@ -54,7 +55,7 @@ private fun resolveButtonColors(isDestructive: Boolean, filled: Boolean): Dialog
     } else {
         DialogButtonColors(
             containerColor = if (filled) primaryColor.copy(alpha = if (isDark) 0.3f else 0.25f) else Color.Transparent,
-            contentColor = if (filled) textColor else textColor.copy(alpha = 0.85f),
+            contentColor = if (filled || isLiquidGlass()) textColor else textColor.copy(alpha = 0.85f),
             // An outlined button is edged as the cards above it are, see AccentAlpha.BORDER
             borderColor = primaryColor.copy(alpha = if (filled) (if (isDark) 0.5f else 0.4f) else AccentAlpha.BORDER)
         )
@@ -138,9 +139,24 @@ private fun DialogButton(
     // A floor rather than a fixed height, so a large font grows the button instead of clipping its label
     val buttonModifier = modifier
         .heightIn(min = Defaults.DialogButtonHeight)
-        .then(if (backdrop != null) Modifier.glassFill(fill, shape, backdrop) else Modifier)
+        .then(
+            if (backdrop != null) {
+                Modifier.glassFill(
+                    glass = fill,
+                    shape = shape,
+                    backdrop = backdrop,
+                    density = if (filled) GlassDensity.ACCENT else GlassDensity.CONTROL,
+                    litEdge = !filled || ThemeTraitsDefaults.hasOutlines()
+                )
+            } else {
+                Modifier
+            }
+        )
     // An outlined button is drawn by its edge alone, so it keeps one whatever the outlines setting says
-    val border = if (filled) CardBorder.of(colors.borderColor) else BorderStroke(1.dp, colors.borderColor)
+    val border = glassBorder(
+        if (filled) CardBorder.of(colors.borderColor) else BorderStroke(1.dp, colors.borderColor),
+        backdrop
+    )
     val contentPadding = PaddingValues(
         horizontal = DialogButtonHorizontalPadding,
         vertical = Defaults.SpaceLarge

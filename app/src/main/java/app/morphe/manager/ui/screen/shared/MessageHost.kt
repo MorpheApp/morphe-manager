@@ -35,9 +35,6 @@ import org.koin.compose.koinInject
 /** How far a message floats above the navigation bar or the keyboard, clear of the screen's bottom edge. */
 private val MessageBottomInset = 64.dp
 
-// Denser than other glass, as its color is the inverse of the page's and has to stand out from it
-private const val MessageTintAlpha = 0.85f
-
 /**
  * [content] with the app's messages shown over its bottom edge, over its dialogs too. The snackbar
  * keeps one place on every screen, just clear of the navigation bar or the keyboard. It sits over
@@ -111,7 +108,7 @@ private fun MessageBubble(message: Message, messages: UserMessages, backdrop: Gl
     ) {
         Surface(
             // Rounded off whole, as the pill floating over the screens is
-            modifier = Modifier.glassFill(SnackbarDefaults.color, CircleShape, backdrop, MessageTintAlpha),
+            modifier = Modifier.glassFill(SnackbarDefaults.color, CircleShape, backdrop, GlassDensity.MESSAGE),
             shape = CircleShape,
             color = Color.Transparent,
             contentColor = SnackbarDefaults.contentColor

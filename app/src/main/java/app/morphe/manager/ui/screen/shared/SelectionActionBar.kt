@@ -88,8 +88,8 @@ fun DockedPanel(
                 .predictiveBackSlide(backProgress)
                 .graphicsLayer { translationY = dragOffset.floatValue }
                 // A surface of its own with an edge of its own, blurring what scrolls under it
-                .glassFill(surface, SheetShape)
-                .sheetBorder(CardBorder.neutral, SheetShape),
+                .glassFill(surface, SheetShape, density = GlassDensity.PANEL, docked = ScreenEdge.BOTTOM)
+                .sheetBorder(glassBorder(CardBorder.neutral), SheetShape),
             shape = SheetShape,
             color = Color.Transparent,
             contentColor = contentColorFor(surface)

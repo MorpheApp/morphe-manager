@@ -75,12 +75,12 @@ internal fun StatusCard(
         modifier = Modifier.fillMaxWidth(),
         shape = shape,
         color = Color.Transparent,
-        border = CardBorder.of(borderColor),
+        border = glassBorder(CardBorder.of(borderColor)),
         shadowElevation = 2.dp
     ) {
         Row(
             modifier = Modifier
-                .glassFill(containerColor, shape, tintAlpha = DenseGlassTintAlpha)
+                .glassFill(containerColor, shape, density = GlassDensity.OVERLAY)
                 .animateContentSize()
                 .padding(Defaults.SpaceLarge),
             horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium),
