@@ -1,3 +1,16 @@
+## [2.14.0-dev.4](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.3...v2.14.0-dev.4) (2026-12-29)
+
+### Features
+
+* Show problems in the queue as notices with their actions ([dad4886](https://github.com/MorpheApp/morphe-manager/commit/dad4886ab82cd9f7f7ce18307345b31c96ae88ea))
+* Warn about selected patches made for other app versions ([5601e31](https://github.com/MorpheApp/morphe-manager/commit/5601e31e90b7078c7696981a92759c52f30119d2))
+* Warn in the queue about patches made for other app versions ([2ad50c5](https://github.com/MorpheApp/morphe-manager/commit/2ad50c58814f09f6bf65210f740100b3af5c7189))
+
+### Bug Fixes
+
+* Do not force in required patches made for other app versions ([bc40b71](https://github.com/MorpheApp/morphe-manager/commit/bc40b713852089c1a5a2f399af1772bd86c0ae97))
+* Keep patches for other app versions out of the selection ([592b258](https://github.com/MorpheApp/morphe-manager/commit/592b258775ffd768bceb7abd00f3515d0d8b1c52))
+
 ## [2.14.0-dev.3](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.2...v2.14.0-dev.3) (2026-12-28)
 
 ### Features
