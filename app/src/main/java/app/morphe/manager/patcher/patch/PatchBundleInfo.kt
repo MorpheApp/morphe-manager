@@ -99,8 +99,14 @@ sealed class PatchBundleInfo {
                     patch.compatibleWith(packageName) && !narrowed[index].compatibleWith(packageName)
                 }
                 .mapTo(mutableSetOf()) { it.name } - keys.toSet()
+            fun PatchInfo.supportsVersion() = supports(packageName, version, versionCode)
+
+            // A source made for this version requires nothing it made for another one. One that does
+            // not name the version may still depend on what it requires, so there it stays required
+            val madeForVersion = forThisPackage.any { it.targetsVersion(packageName, version) && it.supportsVersion() }
             val relevantPatches = forThisPackage.mapIndexed { index, patch ->
-                if (keys[index] == patch.name) patch else patch.copy(name = keys[index])
+                val named = if (keys[index] == patch.name) patch else patch.copy(name = keys[index])
+                if (madeForVersion && !named.supportsVersion()) named.withoutRequiring() else named
             }
             val compatible = mutableListOf<PatchInfo>()
             val incompatible = mutableListOf<PatchInfo>()
@@ -118,7 +124,7 @@ sealed class PatchBundleInfo {
                 // Categorize into compatible / incompatible / universal
                 val targetList = when {
                     patch.isUniversal -> universal
-                    patch.supports(packageName, version, versionCode) -> compatible
+                    patch.supportsVersion() -> compatible
                     else -> incompatible
                 }
                 targetList.add(patch)

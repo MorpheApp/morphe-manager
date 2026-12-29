@@ -231,6 +231,16 @@ data class PatchInfo(
         val kept = entries.filter { it.packageName != packageName || formFactor.isCoveredBy(it.formFactor) }
         return if (kept.size == entries.size) this else copy(compatiblePackages = kept.toImmutableList())
     }
+
+    /** This patch starting out selected where it would be REQUIRED, which leaves it to the user. */
+    fun withoutRequiring(): PatchInfo =
+        availabilityResolver?.let { copy(availabilityResolver = NeverRequired(it)) } ?: this
+}
+
+/** A data class, so patches scoped twice from the same bundle stay equal. */
+private data class NeverRequired(private val declared: AvailabilityResolver) : AvailabilityResolver {
+    override fun resolve(installer: InstallerType, arch: ApkArchitecture) =
+        declared.resolve(installer, arch).let { if (it == PatchAvailability.REQUIRED) PatchAvailability.ENABLED else it }
 }
 
 /**
