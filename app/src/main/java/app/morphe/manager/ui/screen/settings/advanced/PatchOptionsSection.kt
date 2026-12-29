@@ -29,6 +29,7 @@ import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.HomeViewModel
 import app.morphe.manager.ui.viewmodel.PatchOptionsViewModel
 import app.morphe.manager.util.KnownApps
+import app.morphe.manager.util.simpleMessage
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
@@ -88,6 +89,12 @@ fun PatchOptionsSection(
         )
     }
 
+    val retry = CardAction(
+        icon = MaterialSymbols.Rounded.Refresh,
+        label = stringResource(R.string.retry),
+        onClick = patchOptionsViewModel::refresh
+    )
+
     // Only the options themselves are what a search of the settings finds here
     val searching = LocalSettingsSearch.current?.isActive == true
 
@@ -118,18 +125,15 @@ fun PatchOptionsSection(
 
             noPatchesAvailable -> EmptyState(
                 message = stringResource(R.string.settings_advanced_patch_options_waiting_for_source),
-                icon = MaterialSymbols.Rounded.Hourglass_empty
+                icon = MaterialSymbols.Rounded.Hourglass_empty,
+                action = retry
             )
 
             loadError != null -> EmptyState(
                 message = stringResource(R.string.settings_advanced_patch_options_load_error),
                 icon = MaterialSymbols.Rounded.Error,
-                subtitle = loadError,
-                action = CardAction(
-                    icon = MaterialSymbols.Rounded.Refresh,
-                    label = stringResource(R.string.retry),
-                    onClick = patchOptionsViewModel::refresh
-                )
+                subtitle = loadError.simpleMessage(),
+                action = retry
             )
 
             else -> {

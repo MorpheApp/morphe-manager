@@ -13,7 +13,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -57,33 +56,39 @@ fun DialogHostScope.SigningKeyTrustDialog(
     onTrust: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    AppDialog(
+    ListDialog(
         onDismissRequest = onDismiss,
         accentColor = rememberSourceHeaderColor(bundle),
-        title = stringResource(R.string.sources_signing_key_trust_title),
-        description = stringResource(
-            if (newKey != null) R.string.sources_signing_key_trust_message
-            else R.string.sources_signing_key_trust_message_unsigned
-        ),
+        header = null,
         footer = {
-            AppDialogButtonRow(
-                primaryText = stringResource(R.string.trust),
-                onPrimaryClick = onTrust,
-                isPrimaryDestructive = true,
-                secondaryText = stringResource(android.R.string.cancel),
-                onSecondaryClick = onDismiss
+            AppDialogActions(
+                actions = listOf(
+                    DialogAction(
+                        text = stringResource(R.string.trust),
+                        onClick = onTrust,
+                        isDestructive = true
+                    ),
+                    DialogAction(
+                        text = stringResource(android.R.string.cancel),
+                        onClick = onDismiss
+                    )
+                ),
+                layout = DialogButtonLayout.Vertical
             )
         }
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge),
-            horizontalAlignment = Alignment.CenterHorizontally
+        FailureDetails(
+            status = stringResource(
+                if (newKey != null) R.string.sources_signing_key_changed
+                else R.string.sources_signing_key_missing
+            ),
+            name = bundle.displayTitle,
+            message = stringResource(
+                if (newKey != null) R.string.sources_signing_key_trust_message
+                else R.string.sources_signing_key_trust_message_unsigned
+            ),
+            icon = { BundleIcon(bundle = bundle, modifier = Modifier.fillMaxSize()) }
         ) {
-            ConfirmSubject(name = bundle.displayTitle) { modifier ->
-                BundleIcon(bundle = bundle, modifier = modifier)
-            }
-
             ValueComparison(
                 icon = MaterialSymbols.Rounded.Key,
                 expectedLabel = stringResource(R.string.sources_signing_key_trusted),

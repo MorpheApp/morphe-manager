@@ -60,6 +60,7 @@ private const val DiagnosticsMaxHeightFraction = 0.5f
  */
 @Composable
 fun DialogHostScope.IncompatiblePatcherVersionDialog(
+    bundleUid: Int,
     bundleName: String,
     requiredVersion: String,
     onDismiss: () -> Unit,
@@ -76,24 +77,47 @@ fun DialogHostScope.IncompatiblePatcherVersionDialog(
         return
     }
 
-    AppDialog(
+    val source = rememberSourcesByUid()[bundleUid]
+    ListDialog(
         onDismissRequest = onDismiss,
-        title = stringResource(R.string.patcher_incompatible_patcher_title),
-        description = htmlAnnotatedString(stringResource(
-            R.string.patcher_incompatible_patcher_description,
-            bundleName,
-            requiredVersion
-        )),
+        accentColor = source?.let { rememberBundleAccent(it) },
+        header = null,
         footer = {
-            AppDialogButtonRow(
-                primaryText = stringResource(R.string.sources_management_outdated_manager_badge),
-                onPrimaryClick = { showManagerUpdate.value = true },
-                primaryIcon = MaterialSymbols.Rounded.System_update,
-                secondaryText = stringResource(R.string.close),
-                onSecondaryClick = onDismiss
+            AppDialogActions(
+                actions = listOf(
+                    DialogAction(
+                        text = stringResource(R.string.sources_management_outdated_manager_badge),
+                        onClick = { showManagerUpdate.value = true },
+                        icon = MaterialSymbols.Rounded.System_update
+                    ),
+                    DialogAction(
+                        text = stringResource(R.string.close),
+                        onClick = onDismiss
+                    )
+                ),
+                layout = DialogButtonLayout.Vertical
             )
         }
-    )
+    ) {
+        FailureDetails(
+            status = stringResource(R.string.patcher_incompatible_patcher_title),
+            name = bundleName,
+            message = htmlAnnotatedString(
+                stringResource(
+                    R.string.patcher_incompatible_patcher_description,
+                    bundleName,
+                    requiredVersion
+                )
+            ),
+            icon = {
+                if (source != null) {
+                    BundleIcon(bundle = source, modifier = Modifier.fillMaxSize())
+                } else {
+                    IconDisc(MaterialSymbols.Rounded.Extension)
+                }
+            }
+        )
+    }
 }
 
 /**

@@ -784,6 +784,7 @@ private fun SourcesPageContent(
     // Outdated manager dialog, shared with the pre-flight check done when patching starts
     DialogHost(target = bundleRequiringManagerUpdate) { bundle ->
         IncompatiblePatcherVersionDialog(
+            bundleUid = bundle.uid,
             bundleName = bundle.displayTitle,
             requiredVersion = bundle.requiredPatcherVersion.orEmpty(),
             onDismiss = { bundleRequiringManagerUpdate = null }

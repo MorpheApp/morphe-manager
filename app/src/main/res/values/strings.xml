@@ -278,7 +278,8 @@
     <string name="sources_signing_key_changed_local">The file is not signed by the key this source used before. To trust it, delete the source and add the file again</string>
     <string name="sources_release_incomplete_named">\'%s\' was not updated because its latest release has no patches Morphe can load</string>
     <string name="sources_release_incomplete_local">The file has no patches Morphe can load. It was likely built without Android support</string>
-    <string name="sources_signing_key_trust_title">Trust the new key?</string>
+    <string name="sources_signing_key_changed">Signing key changed</string>
+    <string name="sources_signing_key_missing">Release not signed</string>
     <string name="sources_signing_key_trust_message">The latest release is signed by a different key. Either the developer replaced their key, or someone else published this release. Only trust it if the developer announced a new key</string>
     <string name="sources_signing_key_trust_message_unsigned">The latest release is not signed. Either the developer stopped signing releases, or someone else published this release. Only trust it if the developer announced it</string>
     <string name="sources_signing_key_trusted">Trusted key</string>
@@ -439,7 +440,7 @@ The patched app will not install here. Pick an APK built for this device instead
     <string name="morphe_experimental_app_version_dialog_message">"This version of &lt;b>%s&lt;/b> has early experimental support.
 
 🔧 Expect quirky app behavior or unidentified bugs as the patches are refined for this app version"</string>
-    <string name="home_dialog_unsupported_version_dialog_title">Unsupported Version</string>
+    <string name="home_dialog_unsupported_version_dialog_title">Unsupported version</string>
     <string name="home_dialog_unsupported_version_dialog_description">This APK is not a recommended app version. Proceeding may result in a non-functional app</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Proceed anyway</string>
@@ -1250,9 +1251,10 @@ The image dimensions must be as follows:
     <string name="installer_external_launched">Opening %s…</string>
     <string name="installer_external_timeout">%s did not confirm the installation. Check the other app and try again</string>
     <string name="installer_external_success">%s reported a successful installation</string>
-    <string name="installer_unavailable_title">%s unavailable</string>
+    <string name="installer_unavailable_badge">Installer unavailable</string>
     <string name="installer_unavailable_message">Your preferred installer (%s) is currently unavailable. You can fix the issue and retry, or use the standard installer instead</string>
-    <string name="installer_unavailable_shizuku_hint">Make sure Shizuku is running and permission is granted to this app</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">You can retry the installation</string>
     <string name="installer_choose_another">Choose another installer</string>
     <string name="installer_play_store_warning_title">Install as Play Store?</string>
     <string name="installer_play_store_warning_message">The patched app will be recorded as installed from Google Play Store. This can help services like Android Auto recognize it as a Play Store app, but it is not guaranteed for every app or device. Behavior may vary by Android version, ROM, device brand, and app-specific checks</string>
@@ -1602,7 +1604,7 @@ Details: %2$s"</string>
     <string name="filter">Filter</string>
     <string name="group">Group</string>
     <string name="reset">Reset</string>
-    <string name="reset_all">Reset All</string>
+    <string name="reset_all">Reset all</string>
     <string name="apply">Apply</string>
     <string name="confirm">Confirm</string>
     <string name="warning">Warning</string>

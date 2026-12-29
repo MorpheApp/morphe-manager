@@ -27,6 +27,8 @@ import app.morphe.manager.ui.viewmodel.InstallViewModel
 import app.morphe.manager.ui.viewmodel.SettingsViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
+import com.composables.icons.materialsymbols.roundedfilled.Check
+import com.composables.icons.materialsymbols.roundedfilled.Priority_high
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import org.koin.compose.koinInject
@@ -591,97 +593,85 @@ private fun InstallerOptionItem(
 }
 
 /**
- * Dialog shown when user's preferred installer (Shizuku/Root) is unavailable.
+ * Dialog shown when user's preferred installer (Shizuku/Root) is unavailable. It follows Shizuku
+ * while it is on screen, so starting it leaves only the install to retry.
  */
 @Composable
 fun DialogHostScope.InstallerUnavailableDialog(
     state: InstallViewModel.InstallerUnavailableState,
+    shizukuStatus: Flow<SessionInstaller.ShizukuStatus>,
     onOpenApp: () -> Unit,
     onRetry: () -> Unit,
     onChooseAnother: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val installerName = when (state.installerToken) {
-        InstallerManager.Token.Shizuku -> stringResource(R.string.home_app_info_install_type_shizuku)
-        InstallerManager.Token.ShizukuPlayStore -> stringResource(R.string.home_app_info_install_type_shizuku_play_store)
-        InstallerManager.Token.Root -> stringResource(R.string.home_app_info_install_type_root)
-        InstallerManager.Token.RootPlayStore -> stringResource(R.string.home_app_info_install_type_root_play_store)
-        else -> stringResource(R.string.home_app_info_install_type_system_installer)
-    }
+    val installer = state.installer
+    val status by remember(shizukuStatus, installer.token) {
+        if (installer.token.usesShizuku) shizukuStatus else flowOf(null)
+    }.collectAsStateWithLifecycle(initialValue = null)
+    val isReady = status?.availability?.available == true
+    // Its app starts the server and grants access, but can't replace a version too old
+    val opensApp = state.canOpenApp && !isReady && status?.supported != false
 
-    val reasonText = state.reason?.let { stringResource(it) }
-
-    AppDialog(
+    ListDialog(
         onDismissRequest = onDismiss,
-        title = stringResource(R.string.installer_unavailable_title, installerName),
-        description = stringResource(R.string.installer_unavailable_message, installerName),
+        header = null,
         footer = {
             AppDialogActions(
-                actions = buildList {
-                    // Primary action - Retry
-                    add(
+                actions = listOfNotNull(
+                    // Leads where it can be opened, since retrying helps only once it is running
+                    if (opensApp) {
                         DialogAction(
-                            text = stringResource(R.string.retry),
-                            onClick = onRetry
+                            text = stringResource(R.string.installer_action_open_shizuku),
+                            onClick = onOpenApp,
+                            icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored
                         )
+                    } else null,
+                    DialogAction(
+                        text = stringResource(R.string.retry),
+                        onClick = onRetry,
+                        icon = MaterialSymbols.Rounded.Refresh
+                    ),
+                    DialogAction(
+                        text = stringResource(R.string.installer_choose_another),
+                        onClick = onChooseAnother
+                    ),
+                    DialogAction(
+                        text = stringResource(android.R.string.cancel),
+                        onClick = onDismiss
                     )
-
-                    // Secondary action - Open app (if available)
-                    if (state.canOpenApp) {
-                        add(
-                            DialogAction(
-                                text = when (state.installerToken) {
-                                    InstallerManager.Token.Shizuku -> stringResource(R.string.installer_action_open_shizuku)
-                                    InstallerManager.Token.ShizukuPlayStore -> stringResource(R.string.installer_action_open_shizuku)
-                                    else -> stringResource(R.string.open)
-                                },
-                                onClick = onOpenApp,
-                                emphasis = DialogActionEmphasis.Filled
-                            )
-                        )
-                    }
-
-                    // Any other installer for this install, the standard one among them
-                    add(
-                        DialogAction(
-                            text = stringResource(R.string.installer_choose_another),
-                            onClick = onChooseAnother
-                        )
-                    )
-
-                    // Cancel
-                    add(
-                        DialogAction(
-                            text = stringResource(android.R.string.cancel),
-                            onClick = onDismiss
-                        )
-                    )
-                },
+                ),
                 layout = DialogButtonLayout.Vertical
             )
         }
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
-        ) {
-            // Error reason badge
-            if (reasonText != null) {
-                Notice(
-                    text = reasonText,
-                    tone = SemanticTone.Error,
-                    icon = MaterialSymbols.Rounded.Warning
-                )
-            }
-
-            // Shizuku-specific hint
-            if (state.canOpenApp && state.installerToken.usesShizuku) {
-                Footnote(
-                    text = stringResource(R.string.installer_unavailable_shizuku_hint),
-                    tone = SemanticTone.Primary
-                )
-            }
-        }
+        val iconPackageName = installer.iconPackageName
+        FailureDetails(
+            status = stringResource(
+                if (isReady) R.string.installer_shizuku_status_ready else R.string.installer_unavailable_badge
+            ),
+            name = installer.label,
+            message = if (isReady) {
+                stringResource(R.string.installer_unavailable_ready)
+            } else {
+                (status?.availability?.reason ?: state.reason)?.let { stringResource(it) }
+                    ?: stringResource(R.string.installer_unavailable_message, installer.label)
+            },
+            tone = if (isReady) SemanticTone.Success else SemanticTone.Error,
+            mark = if (isReady) MaterialSymbols.RoundedFilled.Check else MaterialSymbols.RoundedFilled.Priority_high,
+            icon = {
+                if (iconPackageName != null) {
+                    AppIcon(
+                        packageName = iconPackageName,
+                        contentDescription = null,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                } else {
+                    IconDisc(MaterialSymbols.Rounded.Android)
+                }
+            },
+            iconFraction = if (iconPackageName != null) AppIconContentFraction else 1f
+        )
     }
 }
 

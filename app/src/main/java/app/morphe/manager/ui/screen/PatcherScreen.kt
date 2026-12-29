@@ -340,6 +340,7 @@ private fun PatcherScreenContent(
     // Shown when a bundle's Patcher-Version is newer than what the manager ships
     DialogHost(target = patcherViewModel.incompatiblePatcherVersion) { state ->
         IncompatiblePatcherVersionDialog(
+            bundleUid = state.bundleUid,
             bundleName = state.bundleName,
             requiredVersion = state.requiredVersion,
             onDismiss = {

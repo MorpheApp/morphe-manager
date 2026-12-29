@@ -56,7 +56,7 @@ class PatchOptionsViewModel(
     var isLoading by mutableStateOf(true)
         private set
 
-    var loadError by mutableStateOf<String?>(null)
+    var loadError by mutableStateOf<Throwable?>(null)
         private set
 
     // Patch options state
@@ -83,16 +83,11 @@ class PatchOptionsViewModel(
                 val bundleInfo = bundleRepository.enabledBundlesInfoFlow.first()
                 val defaultBundle = bundleInfo[PatchBundleRepository.DEFAULT_SOURCE_UID]
 
-                if (defaultBundle == null) {
-                    loadError = "No patch bundle available"
-                    isLoading = false
-                    return@launch
-                }
-
                 val youtubeOptions = mutableListOf<PatchOptionInfo>()
                 val youtubeMusicOptions = mutableListOf<PatchOptionInfo>()
 
-                defaultBundle.patches.forEach { patch ->
+                // A source not loaded yet leaves the lists empty, which the section shows as waiting for it
+                defaultBundle?.patches.orEmpty().forEach { patch ->
                     // Only process allowed patches
                     if (patch.displayName !in ALLOWED_PATCHES) return@forEach
 
@@ -125,7 +120,7 @@ class PatchOptionsViewModel(
                 _youtubeMusicPatches.value = youtubeMusicOptions
 
             } catch (e: Exception) {
-                loadError = e.message ?: "Failed to load patch options"
+                loadError = e
             } finally {
                 isLoading = false
             }

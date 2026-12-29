@@ -156,9 +156,11 @@ class InstallViewModel(
 
     /**
      * State for installer unavailability dialog.
+     *
+     * @param canOpenApp Whether the installer has an app of its own to put it right in.
      */
     data class InstallerUnavailableState(
-        val installerToken: InstallerManager.Token,
+        val installer: InstallerManager.Entry,
         val reason: Int?,
         val canOpenApp: Boolean
     )
@@ -344,10 +346,11 @@ class InstallViewModel(
                         InstallerManager.Token.Shizuku,
                         InstallerManager.Token.ShizukuPlayStore -> {
                             Log.d(TAG, "Shizuku unavailable, showing dialog")
+                            val installer = installerManager.describeEntry(actualToken)
                             installerUnavailableDialog = InstallerUnavailableState(
-                                installerToken = actualToken,
+                                installer = installer,
                                 reason = resolved.unavailabilityReason,
-                                canOpenApp = true
+                                canOpenApp = installer.iconPackageName != null
                             )
                             installState = InstallState.Ready
                             selectedInstallerToken = null
@@ -357,7 +360,7 @@ class InstallViewModel(
                         InstallerManager.Token.RootPlayStore -> {
                             Log.d(TAG, "Root unavailable, showing dialog")
                             installerUnavailableDialog = InstallerUnavailableState(
-                                installerToken = actualToken,
+                                installer = installerManager.describeEntry(actualToken),
                                 reason = resolved.unavailabilityReason,
                                 canOpenApp = false
                             )
@@ -758,7 +761,7 @@ class InstallViewModel(
      */
     fun openInstallerApp() {
         val dialog = installerUnavailableDialog ?: return
-        when (dialog.installerToken) {
+        when (dialog.installer.token) {
             InstallerManager.Token.Shizuku,
             InstallerManager.Token.ShizukuPlayStore -> {
                 val opened = installerManager.openShizukuApp()

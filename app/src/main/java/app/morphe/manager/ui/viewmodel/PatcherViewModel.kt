@@ -326,10 +326,12 @@ class PatcherViewModel(
      * in this version of Morphe.
      *
      * @param requiredVersion  The minimum patcher version declared in the bundle.
+     * @param bundleUid        The offending bundle.
      * @param bundleName       The display name of the offending bundle.
      */
     data class IncompatiblePatcherVersionState(
         val requiredVersion: String,
+        val bundleUid: Int,
         val bundleName: String,
     )
     var incompatiblePatcherVersion by mutableStateOf<IncompatiblePatcherVersionState?>(null)
@@ -696,6 +698,7 @@ class PatcherViewModel(
             if (bundle.requiresNewerPatcher) {
                 incompatiblePatcherVersion = IncompatiblePatcherVersionState(
                     requiredVersion = bundle.patcherVersion.orEmpty(),
+                    bundleUid = uid,
                     bundleName = bundle.name,
                 )
                 return false

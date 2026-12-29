@@ -30,6 +30,7 @@ fun InstallerFlowDialogs(
     DialogHost(target = installViewModel.installerUnavailableDialog) { dialogState ->
         InstallerUnavailableDialog(
             state = dialogState,
+            shizukuStatus = installViewModel.shizukuStatus,
             onOpenApp = installViewModel::openInstallerApp,
             onRetry = installViewModel::retryWithPreferredInstaller,
             onChooseAnother = installViewModel::chooseAnotherInstaller,

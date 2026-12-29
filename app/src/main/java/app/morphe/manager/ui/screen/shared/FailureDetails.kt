@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -29,6 +30,7 @@ private val FailureIconSize = 112.dp
  * about it, plain or an [AnnotatedString], then the [details]. Centered between the dialog's bars,
  * and scrolled once it outgrows them.
  *
+ * @param mark What marks the [icon], for a problem solved while it is on screen.
  * @param iconFraction Share of its slot the [icon] covers, as [AppIconContentFraction] for an app's.
  */
 @Composable
@@ -39,6 +41,7 @@ fun FailureDetails(
     icon: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     tone: SemanticTone = SemanticTone.Error,
+    mark: ImageVector = MaterialSymbols.RoundedFilled.Priority_high,
     iconFraction: Float = 1f,
     details: (@Composable () -> Unit)? = null
 ) {
@@ -50,7 +53,7 @@ fun FailureDetails(
                 verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
             ) {
                 MarkedIcon(
-                    mark = MaterialSymbols.RoundedFilled.Priority_high,
+                    mark = mark,
                     markColor = tone.accent,
                     iconSize = FailureIconSize,
                     contentFraction = iconFraction,
