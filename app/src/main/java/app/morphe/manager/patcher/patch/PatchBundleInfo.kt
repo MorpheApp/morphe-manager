@@ -217,6 +217,13 @@ sealed class PatchBundleInfo {
         /** The patches [patchSequence] leaves out, by name. */
         fun patchesLeftOut(allowIncompatible: Boolean): Set<String> =
             if (allowIncompatible) emptySet() else incompatible.mapTo(mutableSetOf()) { it.name }
+
+        /**
+         * The patches to warn about as made for other app versions, by name. None where the source
+         * has nothing for this version, which the user is warned about before picking.
+         */
+        fun patchesForOtherVersions(): Set<String> =
+            if (compatible.isEmpty()) emptySet() else patchesLeftOut(allowIncompatible = false)
     }
 
     companion object Extensions {

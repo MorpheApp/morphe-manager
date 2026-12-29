@@ -1062,15 +1062,23 @@ private fun BatchItemCard(
                     // Paths planning left out. The app is patched either way, so this is said
                     // here rather than held against the item as a state that blocks the run
                     if (editable && item.unreadableOptionPaths.isNotEmpty()) {
-                        Text(
-                            text = stringResource(
+                        ItemWarning(
+                            stringResource(
                                 R.string.batch_patch_option_paths_skipped,
                                 item.unreadableOptionPaths.joinToString { it.path }
-                            ),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.error,
-                            maxLines = 3,
-                            overflow = TextOverflow.Ellipsis
+                            )
+                        )
+                    }
+
+                    // Deselected in the editor, whose own notice offers it
+                    val otherVersionPatches = item.otherVersionPatchCount
+                    if (editable && otherVersionPatches > 0) {
+                        ItemWarning(
+                            pluralStringResource(
+                                R.plurals.expert_mode_other_versions_notice,
+                                otherVersionPatches,
+                                otherVersionPatches.toString()
+                            )
                         )
                     }
 
@@ -1237,6 +1245,16 @@ private fun BatchItemCard(
         }
     }
 }
+
+/** What is wrong with an app the queue patches all the same. */
+@Composable
+private fun ItemWarning(text: String) = Text(
+    text = text,
+    style = MaterialTheme.typography.bodySmall,
+    color = MaterialTheme.colorScheme.error,
+    maxLines = 3,
+    overflow = TextOverflow.Ellipsis
+)
 
 /** What the card says about an app the automatic pass leaves, null where there is nothing to say. */
 private val AutoDownload.reasonRes: Int?

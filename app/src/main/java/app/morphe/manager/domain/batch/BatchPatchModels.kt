@@ -160,6 +160,8 @@ enum class BatchInstallOutcome { INSTALLED, FAILED }
  *   their own, which is what a run needs to know to tell a copy of the app from the app itself.
  * @param leftOutPatchNames Those of [patchNames] the plan does not select on its own, see
  *   [app.morphe.manager.patcher.patch.PatchBundleInfo.Scoped.patchesLeftOut].
+ * @param otherVersionPatchNames Those of [patchNames] the preflight screen warns about once
+ *   selected, see [app.morphe.manager.patcher.patch.PatchBundleInfo.Scoped.patchesForOtherVersions].
  * @param otherBuildPatchNames Patches the source has for other builds of the app, see
  *   [app.morphe.manager.patcher.patch.PatchBundleInfo.Scoped.otherBuildPatches].
  */
@@ -170,6 +172,7 @@ data class BatchBundleRef(
     val patchNames: Set<String>,
     val renamingPatchNames: Set<String>,
     val leftOutPatchNames: Set<String> = emptySet(),
+    val otherVersionPatchNames: Set<String> = emptySet(),
     val otherBuildPatchNames: Set<String> = emptySet()
 )
 
@@ -250,6 +253,12 @@ data class BatchPatchItem(
     val configurationKey get() = target.id
 
     val patchCount get() = selection.values.sumOf { it.size }
+
+    /** How many patches of [selection] are made for other versions of the app than [source]. */
+    val otherVersionPatchCount
+        get() = bundles.sumOf { bundle ->
+            selection[bundle.uid].orEmpty().count { it in bundle.otherVersionPatchNames }
+        }
 
     /**
      * The sources the app is patched from: those [selection] takes patches from, or while nothing

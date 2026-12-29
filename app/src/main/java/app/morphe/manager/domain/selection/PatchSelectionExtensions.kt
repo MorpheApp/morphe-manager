@@ -77,15 +77,14 @@ object PatchSelectionUtils {
     }
 
     /**
-     * The selected ones of [patches] made for other app versions, those locked on aside. None where
-     * the source has nothing for this version, which the user is warned about before picking.
+     * The selected ones of [patches] made for other app versions, those locked on aside, see
+     * [PatchBundleInfo.Scoped.patchesForOtherVersions].
      */
     fun PatchBundleInfo.Scoped.selectedForOtherVersions(
         patches: List<Pair<PatchInfo, Boolean>>,
         lockStateOf: (PatchInfo) -> PatchLockState
     ): List<Pair<PatchInfo, Boolean>> {
-        if (compatible.isEmpty()) return emptyList()
-        val otherVersions = patchesLeftOut(allowIncompatible = false)
+        val otherVersions = patchesForOtherVersions()
         return patches.filter { [patch, enabled] ->
             enabled && patch.name in otherVersions && lockStateOf(patch) != PatchLockState.LockedOn
         }

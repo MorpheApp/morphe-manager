@@ -424,6 +424,7 @@ class BatchPlanResolver(
             .filter { it.declaresPackageName }
             .mapTo(mutableSetOf()) { it.name },
         leftOutPatchNames = patchesLeftOut(allowIncompatible),
+        otherVersionPatchNames = patchesForOtherVersions(),
         otherBuildPatchNames = otherBuildPatches
     )
 
