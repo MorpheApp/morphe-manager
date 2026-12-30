@@ -28,7 +28,7 @@ copy, every app you patched before becomes un-updatable in place.
 Open **Settings → Signing key**, in the **Backup** section. The dialog shows the key Morphe
 signs with: its alias, the date it was created, and its SHA-256 fingerprint. The badge beside
 the alias is tinted from that fingerprint, so two different keys look different at a glance.
-Tap **Export** and Morphe writes a `Morphe.keystore` file wherever you choose.
+Tap **Export** and Morphe writes a `Morphe.p12` file wherever you choose.
 
 <p align="center">
   <img src="images/backup-and-keystore/01-signing-key.jpg" width="320" alt="Signing key dialog with the key fingerprint" />
@@ -54,10 +54,25 @@ If that fails, the **Enter keystore credentials** dialog asks for:
 
 - **Username (Alias)**
 - **Password**
-- **Keystore format**
 
 Keystores Morphe generated use `Morphe` as both alias and password. A mismatch is reported
 as **Incorrect keystore credentials**.
+
+## Using the same key in Morphe Desktop
+
+Morphe Desktop generates a key of its own, so Android refuses to install an APK patched there
+over an app patched here, and the other way around. Sign with one key in both to avoid that:
+
+1. **Export** the key here and move the file to your computer.
+2. In Morphe Desktop, open **Settings → Advanced → Signing**, click **Browse** and select it.
+
+To keep the Desktop key instead, click **Export** in that same Desktop section, move the file
+to your phone and **Import** it here. Apps already installed with the key you stop using have to
+be uninstalled once, which erases their data.
+
+> [!NOTE]
+> Only the key is shared. Each app keeps its own record of what it patched, so Morphe does not
+> know which patches a build made in Desktop has.
 
 ## Backing up your settings
 
@@ -145,7 +160,7 @@ need, see [Storage and saved data](storage-and-saved-data.md).
 
 | Problem | What to do |
 | --- | --- |
-| "Incorrect keystore credentials" | The alias, password, or format does not match. Morphe's own keystores use `Morphe` for alias and password |
+| "Incorrect keystore credentials" | The alias or password does not match. Morphe's own keystores use `Morphe` for alias and password |
 | The **Signing key** dialog offers no **Export** | Morphe has not generated a key yet. Patch an app once, then export |
 | Signature conflict after reinstalling Morphe | The keystore changed. Import your backup, then patch again. Without a backup, uninstall the patched app and start fresh |
 | Imported settings removed sources you still wanted | **Replace existing** matches the backup exactly. Use **Merge with existing** to keep what you have |
