@@ -6,13 +6,17 @@
 package app.morphe.manager.ui.viewmodel
 
 import android.content.pm.PackageInfo
+import android.util.Log
 import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.domain.apk.*
 import app.morphe.manager.domain.bundles.*
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.avatarUrls
+import app.morphe.manager.domain.installer.HiddenMountCause
+import app.morphe.manager.domain.installer.HiddenMountChecker
 import app.morphe.manager.domain.installer.RootInstaller
+import app.morphe.manager.domain.installer.updatedWith
 import app.morphe.manager.domain.manager.*
 import app.morphe.manager.domain.repository.*
 import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFAULT_SOURCE_UID
@@ -122,6 +126,7 @@ class HomeApps(
     versionCatalog: AppVersionCatalog,
     private val localApkSources: LocalApkSources,
     private val rootInstaller: RootInstaller,
+    private val hiddenMountChecker: HiddenMountChecker,
     private val appPatchUpdates: AppPatchUpdateChecker
 ) {
     /** Changes the user's own categories, whose items are the ids of the cards. */
@@ -233,10 +238,17 @@ class HomeApps(
     @Volatile
     private var activeTrackedApps: Map<String, InstalledApp> = emptyMap()
 
-    // Both signals rebuild the same cards, so they reach the home state as one source
-    private val appStateSignal = combine(_appStateTicker, _trackedSnapshots) { ticker, snapshots ->
-        ticker to snapshots
-    }
+    private val _hiddenMountCauses = MutableStateFlow<Map<String, HiddenMountCause>>(emptyMap())
+
+    /** What keeps the mounted patch from an app, by package name, only for the apps it is known of. */
+    val hiddenMountCauses = _hiddenMountCauses.asStateFlow()
+    private val hiddenMountTicker = MutableStateFlow(0L)
+
+    // These signals rebuild the same cards, so they reach the home state as one source
+    private val appStateSignal =
+        combine(_appStateTicker, _trackedSnapshots, _hiddenMountCauses) { _, snapshots, hiddenMounts ->
+            snapshots to hiddenMounts.keys
+        }
 
     // Package names worth reacting to, refreshed from the same flow that feeds the home cards
     @Volatile
@@ -306,9 +318,30 @@ class HomeApps(
     /** A mount swaps the APK behind a package without a broadcast, so it joins the package changes. */
     private fun observeMountChanges() = scope.launch {
         rootInstaller.mountChanges.collect { packageName ->
+            // Known of the previous mount only
+            _hiddenMountCauses.update { it - packageName }
             pendingPackageChanges.update { it + packageName }
         }
     }
+
+    private fun observeHiddenMounts() = scope.launch {
+        combine(installedAppRepository.getAll(), _appStateTicker, hiddenMountTicker) { apps, _, _ ->
+            apps.filter { it.installType == InstallType.MOUNT }.map { it.currentPackageName }
+        }.collectLatest { mountedApps ->
+            val checked = try {
+                hiddenMountChecker.check(mountedApps)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(LOG_TAG, "Failed to check for hidden mounts", e)
+                return@collectLatest
+            }
+            _hiddenMountCauses.update { it.updatedWith(checked, mountedApps) }
+        }
+    }
+
+    /** Checks the mounted apps again, as what hides a mount changes outside Morphe and without a signal. */
+    fun refreshHiddenMounts() = hiddenMountTicker.update { it + 1 }
 
     /** Drops what is known about [packageNames] and rebuilds the home state around them. */
     private fun refreshPackages(packageNames: Set<String>) {
@@ -483,7 +516,8 @@ class HomeApps(
         val prefs: HomePrefs,
         val installedApps: List<InstalledApp>,
         val updates: Map<String, List<AppPatchUpdate>>?,
-        val trackedSnapshots: Map<String, TrackedSnapshotEntry>
+        val trackedSnapshots: Map<String, TrackedSnapshotEntry>,
+        val hiddenMounts: Set<String>
     )
 
     /**
@@ -509,8 +543,8 @@ class HomeApps(
         },
         appUpdatesAvailable,
         appStateSignal,
-    ) { bundle, prefs, installedApps, updates, [_, trackedSnapshots] ->
-        HomeInputs(bundle, prefs, installedApps, updates, trackedSnapshots)
+    ) { bundle, prefs, installedApps, updates, [trackedSnapshots, hiddenMounts] ->
+        HomeInputs(bundle, prefs, installedApps, updates, trackedSnapshots, hiddenMounts)
     }
         // Inputs arriving mid-build are coalesced, only the newest one is built
         .conflate()
@@ -571,7 +605,7 @@ class HomeApps(
 
     /** The home cards for [inputs], or the cached ones while the bundles load. */
     private suspend fun buildHomeCards(inputs: HomeInputs): HomeCards? {
-        val [homeBundle, homePrefs, installedApps, updatesMap, trackedSnapshots] = inputs
+        val [homeBundle, homePrefs, installedApps, updatesMap, trackedSnapshots, hiddenMounts] = inputs
         val [bundleState, compatibleVersions, ignoredVersions, keptFrom, patchedFrom] = homeBundle
         val ready = bundleState as? PatchBundleRepository.BundleState.Ready
             ?: return cachedHomeCards?.toCards(installedApps, homePrefs)
@@ -670,6 +704,7 @@ class HomeApps(
                 isInstallStateNotPatched = trackedPresentation?.isNotPatched == true,
                 isInstallStateUnknown = trackedPresentation?.isUnknown == true,
                 isInstallStatePending = isInstallStatePending,
+                isMountHidden = installedApp?.currentPackageName in hiddenMounts,
                 savedApkFile = savedPatchedApk,
                 hasUpdate = hasUpdate,
                 // Keyed by the package the sources know: a clone shares that package with the
@@ -877,6 +912,7 @@ class HomeApps(
         observeSavedPatchedApkChanges()
         observeAppStateChanges()
         observeMountChanges()
+        observeHiddenMounts()
         observeTrackedApps()
         observeInstalledAppUpdates()
     }

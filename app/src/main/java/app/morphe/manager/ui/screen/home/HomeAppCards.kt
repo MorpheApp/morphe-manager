@@ -232,6 +232,11 @@ private fun HomeAppStatus.line(): AppCardLine? = when (this) {
     )
     HomeAppStatus.Uninstalled -> AppCardLine(stringResource(R.string.uninstalled), AppStateIcons.Uninstalled)
     HomeAppStatus.Unverified -> AppCardLine(stringResource(R.string.home_unverified), AppStateIcons.Unverified)
+    HomeAppStatus.HiddenMount -> AppCardLine(
+        stringResource(R.string.home_app_status_mount_hidden),
+        AppStateIcons.NotPatched,
+        emphasized = true
+    )
     is HomeAppStatus.NewerVersion -> AppCardLine(
         stringResource(R.string.home_app_status_newer_version, version.withVersionPrefix()),
         AppStateIcons.NewerVersion,

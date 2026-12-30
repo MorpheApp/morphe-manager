@@ -53,6 +53,7 @@ import app.morphe.manager.data.room.apps.installed.*
 import app.morphe.manager.domain.apk.exportFileName
 import app.morphe.manager.domain.bundles.AppVersionStatus
 import app.morphe.manager.domain.bundles.versionStatus
+import app.morphe.manager.domain.installer.HiddenMountCause
 import app.morphe.manager.domain.installer.shareApks
 import app.morphe.manager.domain.links.AppLinksStatus
 import app.morphe.manager.notification.UserMessages
@@ -104,6 +105,7 @@ fun DialogHostScope.InstalledAppInfoDialog(
     // Get update status from the shared HomeViewModel instance
     val appUpdates by homeViewModel.apps.appUpdatesAvailable.collectAsStateWithLifecycle()
     val ignoredAppUpdates by homeViewModel.apps.ignoredAppUpdates.collectAsStateWithLifecycle()
+    val hiddenMountCauses by homeViewModel.apps.hiddenMountCauses.collectAsStateWithLifecycle()
 
     // Where the install stands against the newest version the enabled sources cover. Keyed by the
     // package the sources know it as, which is the original one for a build that was renamed.
@@ -473,6 +475,8 @@ fun DialogHostScope.InstalledAppInfoDialog(
                     entered = entered.value,
                     staggerIndex = 1,
                     mountRestore = mountRestore,
+                    hiddenMountCause = hiddenMountCauses[app.currentPackageName]
+                        .takeIf { viewModel.isMounted },
                     onPatch = { onRepatch(app) },
                     onShowUpdateChangelog = updateChangelog,
                     onIgnoreVersion = onIgnoreVersion,
@@ -725,6 +729,7 @@ private fun InstalledAppBanners(
     entered: Boolean,
     staggerIndex: Int,
     mountRestore: MountRestore?,
+    hiddenMountCause: HiddenMountCause?,
     onPatch: () -> Unit,
     onShowUpdateChangelog: (() -> Unit)?,
     onIgnoreVersion: (() -> Unit)?,
@@ -807,6 +812,24 @@ private fun InstalledAppBanners(
                 text = stringResource(R.string.home_app_info_install_unverified),
                 tone = SemanticTone.Warning,
                 icon = AppStateIcons.Unverified
+            )
+        }
+        val shownHiddenMountCause = rememberLatest(hiddenMountCause)
+        BannerSlot(
+            visible = hiddenMountCause != null,
+            entered = entered,
+            staggerIndex = staggerIndex
+        ) {
+            Notice(
+                text = stringResource(
+                    if (shownHiddenMountCause == HiddenMountCause.NO_MOUNT_EXCLUSION) {
+                        R.string.home_app_info_mount_hidden_by_nomount
+                    } else {
+                        R.string.home_app_info_mount_hidden
+                    }
+                ),
+                tone = SemanticTone.Warning,
+                icon = AppStateIcons.NotPatched
             )
         }
         // Newer patches and a newer supported app version are both answered by rebuilding the

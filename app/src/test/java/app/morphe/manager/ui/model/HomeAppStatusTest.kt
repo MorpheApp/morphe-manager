@@ -33,6 +33,8 @@ class HomeAppStatusTest {
         )
         assertEquals(HomeAppStatus.Uninstalled, update.copy(isDeleted = true, isInstallStateUnknown = true).status)
         assertEquals(HomeAppStatus.Unverified, update.copy(isInstallStateUnknown = true).status)
+        assertEquals(HomeAppStatus.HiddenMount, update.copy(isMountHidden = true).status)
+        assertEquals(HomeAppStatus.Unverified, update.copy(isInstallStateUnknown = true, isMountHidden = true).status)
         assertEquals(HomeAppStatus.NewerPatches, update.status)
     }
 

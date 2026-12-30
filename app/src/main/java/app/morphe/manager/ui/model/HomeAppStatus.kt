@@ -28,6 +28,9 @@ sealed interface HomeAppStatus {
     /** The install could not be checked against the record. */
     data object Unverified : HomeAppStatus
 
+    /** The patch is mounted, but hidden from the app, which opens unpatched. */
+    data object HiddenMount : HomeAppStatus
+
     /** The sources support a newer [version] of the app, which takes a newer APK. */
     data class NewerVersion(val version: String) : HomeAppStatus {
         override val offersRebuild: Boolean get() = true

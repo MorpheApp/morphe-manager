@@ -48,7 +48,9 @@ data class HomeAppItem(
     /** Devices the sources say the app has a build for, empty where they do not say. */
     val formFactors: Set<FormFactor> = emptySet(),
     /** Build of the install, read only where [formFactors] holds more than one. */
-    val installedFormFactor: FormFactor? = null
+    val installedFormFactor: FormFactor? = null,
+    /** Whether the mounted patch is hidden from the app, which then opens unpatched. */
+    val isMountHidden: Boolean = false
 ) {
     val hasSavedCopy: Boolean get() = savedApkFile != null
 
@@ -90,6 +92,7 @@ data class HomeAppItem(
         isInstallStateNotPatched -> HomeAppStatus.UnpatchedInstall
         isDeleted -> HomeAppStatus.Uninstalled
         isInstallStateUnknown -> HomeAppStatus.Unverified
+        isMountHidden -> HomeAppStatus.HiddenMount
         else -> patchedStatus
     }
 

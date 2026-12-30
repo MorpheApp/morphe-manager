@@ -138,7 +138,7 @@ class RootInstaller(
      * The NoMount CLI, when its driver is loaded and speaks the protocol of the UID scoped rules.
      * Rechecked now and then, as the module can be installed or removed while Morphe runs.
      */
-    private suspend fun noMountBin(): String? {
+    internal suspend fun noMountBin(): String? {
         if (Shell.isAppGrantedRoot() != true) return null
         if (isMagisk()) {
             cachedNoMountReason = "NoMount does not run on Magisk"
