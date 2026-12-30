@@ -138,7 +138,7 @@ internal fun LazyListScope.hiddenSearchAndShowHiddenItems(
                 onUnhide = unhideReporting(item, appActions.onUnhideApp),
                 onAppClick = { appActions.onAppClick(item) },
                 onShowPatches = { appActions.onShowPatches(item) },
-                onUpdate = { appActions.onUpdateApp(item) },
+                onUpdate = { appActions.onPatchApp(item) },
                 modifier = Modifier.animateItem()
             )
         }

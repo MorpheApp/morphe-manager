@@ -22,6 +22,7 @@ import app.morphe.manager.domain.manager.AppIcon
 import app.morphe.manager.domain.manager.AppIconManager
 import app.morphe.manager.domain.manager.BackgroundType
 import app.morphe.manager.domain.manager.GlassStyle
+import app.morphe.manager.domain.manager.HomeSwipeAction
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.manager.RandomInterval
 import app.morphe.manager.domain.manager.Theme
@@ -87,6 +88,14 @@ class ThemeSettingsViewModel(
 
     fun toggleShowRepatchNotice(current: Boolean) = viewModelScope.launch {
         prefs.showRepatchNotice.update(!current)
+    }
+
+    fun setSwipeTowardStart(action: HomeSwipeAction) = viewModelScope.launch {
+        prefs.swipeTowardStart.update(action)
+    }
+
+    fun setSwipeTowardEnd(action: HomeSwipeAction) = viewModelScope.launch {
+        prefs.swipeTowardEnd.update(action)
     }
 
     fun toggleShowMoreAppsCard(current: Boolean) = viewModelScope.launch {

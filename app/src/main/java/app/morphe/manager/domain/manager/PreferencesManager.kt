@@ -79,6 +79,10 @@ class PreferencesManager(
     /** Whether the apps list ends on a card leading to the community patches for more apps. */
     val showMoreAppsCard = booleanPreference("show_more_apps_card", true)
 
+    /** What swiping an app card toward each edge does, the start being the left one in left-to-right layouts. */
+    val swipeTowardStart = enumPreference("swipe_toward_start", HomeSwipeAction.HIDE)
+    val swipeTowardEnd = enumPreference("swipe_toward_end", HomeSwipeAction.PATCHES)
+
     /** The games stay reachable from the settings, so the patcher screens can do without their button. */
     val showGamesButton = booleanPreference("show_games_button", true)
     val customAccentColor = stringPreference("custom_accent_color", "")
@@ -400,6 +404,8 @@ class PreferencesManager(
         val bundleExperimentalVersionsEnabled: Set<String>? = null,
         val showGreetingPhrases: Boolean? = null,
         val showRepatchNotice: Boolean? = null,
+        val swipeTowardStart: HomeSwipeAction? = null,
+        val swipeTowardEnd: HomeSwipeAction? = null,
         val showGamesButton: Boolean? = null,
         val backgroundType: BackgroundType? = null,
         val randomBackgroundInterval: RandomInterval? = null,
@@ -490,6 +496,8 @@ class PreferencesManager(
                 bundleExperimentalVersionsEnabled = bundleExperimentalVersionsEnabled.takeIf { sources },
                 showGreetingPhrases = showGreetingPhrases.takeIf { home },
                 showRepatchNotice = showRepatchNotice.takeIf { home },
+                swipeTowardStart = swipeTowardStart.takeIf { home },
+                swipeTowardEnd = swipeTowardEnd.takeIf { home },
                 showGamesButton = showGamesButton.takeIf { appearance },
                 backgroundType = backgroundType.takeIf { appearance },
                 randomBackgroundInterval = randomBackgroundInterval.takeIf { appearance },
@@ -558,6 +566,8 @@ class PreferencesManager(
             bundleExperimentalVersionsEnabled.get().contains(DEFAULT_SOURCE_UID.toString()),
         showGreetingPhrases = showGreetingPhrases.get(),
         showRepatchNotice = showRepatchNotice.get(),
+        swipeTowardStart = swipeTowardStart.get(),
+        swipeTowardEnd = swipeTowardEnd.get(),
         showGamesButton = showGamesButton.get(),
         backgroundType = backgroundType.get(),
         randomBackgroundInterval = randomBackgroundInterval.get(),
@@ -631,6 +641,8 @@ class PreferencesManager(
         snapshot.useManagerPrereleases?.let { useManagerPrereleases.value = it }
         snapshot.showGreetingPhrases?.let { showGreetingPhrases.value = it }
         snapshot.showRepatchNotice?.let { showRepatchNotice.value = it }
+        snapshot.swipeTowardStart?.let { swipeTowardStart.value = it }
+        snapshot.swipeTowardEnd?.let { swipeTowardEnd.value = it }
         snapshot.showGamesButton?.let { showGamesButton.value = it }
         snapshot.backgroundType?.let { backgroundType.value = it }
         snapshot.randomBackgroundInterval?.let { randomBackgroundInterval.value = it }

@@ -22,6 +22,7 @@ import app.morphe.manager.R
 import app.morphe.manager.domain.bundles.PatchBundleSource
 import app.morphe.manager.domain.bundles.RemotePatchBundle
 import app.morphe.manager.domain.bundles.RemoteUrlCheck
+import app.morphe.manager.domain.manager.HomeSwipeAction
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.AppChangelogRequest
@@ -814,7 +815,7 @@ fun DialogHostScope.SourceAppsDialog(
                     isSelectionMode = true
                 ) {
                     SwipeableCardContainer(
-                        end = SwipeAction(rememberPatchesSwipeAction(packageName)) { patchesFor = packageName }
+                        end = HomeSwipeAction.PATCHES.side(packageName) { patchesFor = packageName }
                     ) {
                         AppCardLayout(
                             gradientColors = gradientColors,

@@ -176,9 +176,7 @@ private fun HomeAppsFooterBars(
         selectedAppItems.filter { it.installedApp != null }
     }
     val selectedReinstallItems = remember(selectedAppItems) {
-        selectedAppItems.filter {
-            !it.isInstalledOnDevice && it.hasSavedCopy && it.installedApp != null
-        }
+        selectedAppItems.filter { it.canReinstall }
     }
     val messages = koinInject<UserMessages>()
     val reinstallLabel = stringResource(R.string.reinstall)
@@ -241,7 +239,8 @@ private fun HomeAppsFooterBars(
             SelectionAction(
                 icon = MaterialSymbols.Rounded.Folder_code,
                 label = patchSourcesLabel,
-                onClick = { state.showPatchSourcesDialog = true },
+                // By the app rather than the card, as sources know a clone by the app it was copied from
+                onClick = { state.patchSourcesFor = selectedAppItems.mapTo(mutableSetOf()) { it.packageName } },
                 tone = ActionTone.Secondary
             )
         )

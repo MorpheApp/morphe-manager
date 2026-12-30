@@ -23,6 +23,7 @@ import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
+import app.morphe.manager.domain.manager.HomeSwipeAction
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.screen.shared.*
@@ -121,7 +122,7 @@ internal fun DialogHostScope.HiddenAppsDialog(
     }
 
     val view = LocalView.current
-    val unhideConfig = rememberUnhideSwipeAction()
+    val unhideConfig = unhideSwipeConfig()
 
     // The apps a bulk unhide waits to be confirmed for
     val pendingUnhide = remember { mutableStateOf<List<HomeAppItem>?>(null) }
@@ -243,7 +244,7 @@ internal fun DialogHostScope.HiddenAppsDialog(
                 ) {
                     SwipeableCardContainer(
                         start = SwipeAction(unhideConfig, unhide),
-                        end = SwipeAction(rememberPatchesSwipeAction(item.packageName)) { onShowPatches(item) },
+                        end = HomeSwipeAction.PATCHES.side(item.packageName) { onShowPatches(item) },
                         enabled = !isMultiSelectMode.value
                     ) {
                         AppCardLayout(

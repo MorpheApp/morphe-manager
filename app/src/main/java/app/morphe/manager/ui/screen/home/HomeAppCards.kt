@@ -307,7 +307,7 @@ internal fun HomeAppCard(
         AppCardContent(
             // Named after the package the record was installed under: a clone carries an icon of
             // its own, which is regularly the whole point of keeping several copies of an app apart
-            packageName = installedApp?.currentPackageName ?: item.packageName,
+            packageName = item.currentPackageName,
             // Where none of its copies has an icon, the Play Store only knows the app itself
             storePackageName = item.packageName,
             packageInfo = item.packageInfo,

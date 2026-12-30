@@ -268,6 +268,26 @@ class HomeViewModel(
     }
 
     /**
+     * Adds [item] to the queue waiting on the home screen, saying how that went. A finished run is
+     * left alone, as its patched APKs are only installed from its own screen.
+     */
+    fun addToBatchQueue(item: HomeAppItem) {
+        if (!canStartPatching()) return
+        val target = item.batchTarget()
+        val run = batchRun.value
+        when {
+            run?.isActive == true -> messages.show(R.string.batch_patch_in_progress)
+            run?.hasOutcome == true -> messages.show(R.string.batch_queue_finished_unseen)
+            savedBatchQueue.value?.targets.orEmpty().any { it.id == target.id } ->
+                messages.show(R.string.batch_queue_app_already_added, item.displayName)
+            else -> {
+                batchPatchCoordinator.enqueue(listOf(target), keep = true)
+                messages.show(R.string.batch_queue_app_added, item.displayName)
+            }
+        }
+    }
+
+    /**
      * Mirrors the last check into [updatedManagerVersion] so the banner also appears when a
      * background check finds the release, and goes away once the channel has nothing newer.
      * A failed check is ignored rather than hiding a banner the user is already looking at.
@@ -364,7 +384,7 @@ class HomeViewModel(
         }
         AppPatchesPreview(
             sources = sources.inTabOrder(patchedFrom = applied.keys),
-            launchPackage = (item.installedApp?.currentPackageName ?: packageName)
+            launchPackage = item.currentPackageName
                 .takeIf { item.isInstalledOnDevice && pm.canLaunch(it) }
         )
     }
@@ -436,6 +456,15 @@ class HomeViewModel(
         val installedApp = item.installedApp
         when {
             installedApp != null -> patchFlow.openInstalledAppInfo(installedApp.currentPackageName)
+            else -> patchApp(item)
+        }
+    }
+
+    /** Rebuilds the install [item] stands for, or patches the app where it has none. */
+    fun patchApp(item: HomeAppItem) {
+        val installedApp = item.installedApp
+        when {
+            installedApp != null -> repatch(installedApp)
             canStartPatching() -> patchFlow.showPatchDialog(item.packageName)
         }
     }

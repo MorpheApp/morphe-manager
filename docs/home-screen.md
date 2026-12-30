@@ -19,10 +19,30 @@ that is gone from the device.
 Tapping a card starts patching if the app is not patched yet, and opens the app's info
 dialog once it is, see [Updating a patched app](updating-patched-apps.md).
 
-Two gestures work directly on a card:
+Two gestures work directly on a card. Drag it aside until the action under it fills with color,
+then let go:
 
 - **Swipe right** - shows the patches available for that app.
 - **Swipe left** - hides the card from the home screen.
+
+**Settings → Appearance → Card swipes** changes what each direction does:
+
+| Action | What it does |
+| --- | --- |
+| **Patches** | Shows the patches available for the app |
+| **What's new** | Shows the patch notes of a patched app |
+| **Patch** | Starts patching the app, or rebuilds it if it is already patched |
+| **Add to queue** | Adds the app to the batch queue, which waits on the home screen |
+| **Open** | Opens the app if it is installed |
+| **Reinstall** | Installs the saved patched APK again after the app was uninstalled |
+| **Patch sources** | Chooses which sources patch the app. At least one always stays on |
+| **Hide** | Hides the card from the home screen |
+| **Delete** | Deletes the patched app from the device and from Morphe |
+| **Switch page** | Turns to the next page, as a swipe beside the cards does |
+| **None** | Keeps the card still |
+
+An action that has nothing to do for an app, such as **What's new** for one not patched yet, shows
+faded under the card and does not run.
 
 Long-pressing a card enters multi-select.
 

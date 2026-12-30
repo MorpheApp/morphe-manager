@@ -8,7 +8,9 @@ package app.morphe.manager.ui.viewmodel
 import app.morphe.manager.domain.backup.BundleSnapshot
 import app.morphe.manager.domain.backup.PatchBundleDataExportFile
 import app.morphe.manager.domain.backup.SettingsExporter
+import app.morphe.manager.domain.manager.HomeSwipeAction
 import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.domain.manager.SettingsSection
 import kotlin.test.*
 
 /**
@@ -81,6 +83,22 @@ class ImportExportSerializationTest {
         assertEquals(true, channel("""{"bundlePrereleasesEnabled": ["0", "123"]}"""))
         assertEquals(false, channel("""{"bundlePrereleasesEnabled": ["123"]}"""))
         assertNull(channel("{}"))
+    }
+
+    @Test
+    fun `card swipes go with the home screen and are left alone by older backups`() {
+        val swipes = PreferencesManager.SettingsSnapshot(
+            swipeTowardStart = HomeSwipeAction.WHATS_NEW,
+            swipeTowardEnd = HomeSwipeAction.QUEUE
+        )
+        val home = settingsJson.decodeFromString<PreferencesManager.SettingsSnapshot>(
+            settingsJson.encodeToString(swipes.restrictedTo(setOf(SettingsSection.HOME)))
+        )
+        assertEquals(HomeSwipeAction.WHATS_NEW, home.swipeTowardStart)
+        assertEquals(HomeSwipeAction.QUEUE, home.swipeTowardEnd)
+
+        assertNull(swipes.restrictedTo(setOf(SettingsSection.APPEARANCE)).swipeTowardStart)
+        assertNull(settingsJson.decodeFromString<PreferencesManager.SettingsSnapshot>("{}").swipeTowardEnd)
     }
 
     @Test

@@ -23,8 +23,10 @@ import app.morphe.manager.R
 import app.morphe.manager.domain.batch.BatchTarget
 import app.morphe.manager.domain.manager.*
 import app.morphe.manager.notification.UserMessages
+import app.morphe.manager.ui.model.AppChangelogRequest
 import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.model.HomeAppStatus
+import app.morphe.manager.ui.model.HomeSwipes
 import app.morphe.manager.ui.model.batchTarget
 import app.morphe.manager.ui.model.navigation.Patcher
 import app.morphe.manager.ui.screen.home.*
@@ -42,6 +44,7 @@ import app.morphe.manager.ui.screen.shared.rememberAdaptiveFilePicker
 import app.morphe.manager.ui.screen.shared.rememberFloatingBarsRegion
 import app.morphe.manager.ui.screen.shared.rememberInstallQueue
 import app.morphe.manager.ui.screen.shared.turnTo
+import app.morphe.manager.ui.screen.sources.AppChangelogHost
 import app.morphe.manager.ui.screen.sources.LocalNetworkSourceAccess
 import app.morphe.manager.ui.screen.sources.SourcesPage
 import app.morphe.manager.ui.screen.sources.rememberSourcesPageState
@@ -113,6 +116,15 @@ fun HomeScreen(
 
     // Patches dialog state (swipe-right on app card)
     val patchesSheetItem = remember { mutableStateOf<HomeAppItem?>(null) }
+
+    // What the cards are swiped for, and the notes a swipe for "What's new" opened
+    val swipeTowardStart by prefs.swipeTowardStart.getAsState()
+    val swipeTowardEnd by prefs.swipeTowardEnd.getAsState()
+    val appChangelogs by homeViewModel.apps.appChangelogs.collectAsStateWithLifecycle()
+    val swipes = remember(swipeTowardStart, swipeTowardEnd, appChangelogs) {
+        HomeSwipes(swipeTowardStart, swipeTowardEnd, withChangelog = appChangelogs.keys)
+    }
+    var changelogRequest by remember { mutableStateOf<AppChangelogRequest?>(null) }
 
     // Pull to refresh state
     val isRefreshing by homeViewModel.isRefreshing.collectAsStateWithLifecycle()
@@ -242,6 +254,13 @@ fun HomeScreen(
             expectsUpdate = true
         )
     }
+
+    val sources by homeViewModel.patchBundleRepository.sources.collectAsStateWithLifecycle()
+    AppChangelogHost(
+        request = changelogRequest,
+        sources = sources,
+        onDismissRequest = { changelogRequest = null }
+    )
 
     // Android 11 Dialog
     DialogHost(visible = homeViewModel.showAndroid11Dialog) {
@@ -389,6 +408,7 @@ fun HomeScreen(
                         visible = homeAppItems,
                         hidden = hiddenAppItems,
                         leftOut = leftOutApps,
+                        swipes = swipes,
                         installedAppsLoading = bundlePipelineLoading || homeViewModel.installedAppsLoading,
                         showGestureHint = showGestureHint,
                         sortMode = homeAppSortMode,
@@ -402,7 +422,14 @@ fun HomeScreen(
                     ),
                     appActions = HomeAppActions(
                         onAppClick = homeViewModel::handleAppClick,
-                        onUpdateApp = { item -> item.installedApp?.let(homeViewModel::repatch) },
+                        onPatchApp = homeViewModel::patchApp,
+                        onOpenApp = { item -> homeViewModel.openApp(item.currentPackageName) },
+                        onAddToQueue = homeViewModel::addToBatchQueue,
+                        onShowChangelog = { item ->
+                            appChangelogs[item.installedApp?.currentPackageName]?.let { changelog ->
+                                scope.launch { changelogRequest = homeViewModel.apps.changelogRequest(changelog) }
+                            }
+                        },
                         onHideApp = { packageName -> homeViewModel.apps.hideApp(packageName) },
                         onHideMultiple = { packageNames -> packageNames.forEach { homeViewModel.apps.hideApp(it) } },
                         onDeleteMultiple = { items -> homeViewModel.deleteApps(items) },

@@ -80,9 +80,11 @@ internal class HomeAppsSectionState(
     // Dialogs
     var showHiddenAppsDialog by mutableStateOf(false)
     var showCommunityNotice by mutableStateOf(false)
-    var showPatchSourcesDialog by mutableStateOf(false)
+    /** Packages of the apps whose sources are being picked. */
+    var patchSourcesFor by mutableStateOf<Set<String>?>(null)
     val categoryDialogs = CategoryDialogsState()
     var pendingDeleteItems by mutableStateOf<List<HomeAppItem>?>(null)
+    var pendingHideItem by mutableStateOf<HomeAppItem?>(null)
 
     /** True while any bar owns the footer slot, which the list pads for. */
     val isFooterBarVisible: Boolean

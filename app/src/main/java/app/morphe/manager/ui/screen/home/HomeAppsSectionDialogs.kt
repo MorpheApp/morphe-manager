@@ -56,13 +56,24 @@ internal fun HomeAppsSectionDialogs(
         onSelectionMoved = state::exitMultiSelect
     )
 
-    DialogHost(visible = state.showPatchSourcesDialog) {
+    DialogHost(target = state.pendingHideItem) { item ->
+        HideAppDialog(
+            item = item,
+            onDismiss = { state.pendingHideItem = null },
+            onHide = {
+                appActions.onHideApp(item.id)
+                state.pendingHideItem = null
+            }
+        )
+    }
+
+    DialogHost(target = state.patchSourcesFor) { packages ->
         AppPatchSourcesDialog(
-            packages = state.selectedPackages.keys.toSet(),
+            packages = packages,
             // Every tap inside has already been applied, so closing is the end of the task rather
             // than a step back into picking apps for it
             onDismiss = {
-                state.showPatchSourcesDialog = false
+                state.patchSourcesFor = null
                 state.exitMultiSelect()
             }
         )

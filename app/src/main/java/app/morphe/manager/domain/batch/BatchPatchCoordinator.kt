@@ -137,14 +137,17 @@ class BatchPatchCoordinator(
     /**
      * Adds [targets] to the queue being prepared, or plans a new one around them. A queue stored
      * before the process died is planned again first, so the apps added to it earlier stay.
+     *
+     * @param keep Whether the queue is stored from the start, for apps added without opening its
+     *   screen, which is what asks about keeping it otherwise.
      */
-    fun enqueue(targets: List<BatchTarget>) {
+    fun enqueue(targets: List<BatchTarget>, keep: Boolean = false) {
         if (isRunning) return
         // Planning still under way finishes first, so its apps are there to add to
         runJob = launchInTurn {
             val current = _state.value
             when (current?.phase) {
-                BatchPhase.PREFLIGHT -> append(current, targets)
+                BatchPhase.PREFLIGHT -> append(current, targets, keep)
                 BatchPhase.PLANNING, BatchPhase.RUNNING -> Unit
                 null, BatchPhase.FINISHED -> {
                     val saved = if (hasPlanned) null else decodeQueue(prefs.batchQueue.get())
@@ -152,7 +155,7 @@ class BatchPatchCoordinator(
                         targets = (saved?.targets.orEmpty() + targets).distinctBy { it.id },
                         policy = saved?.policy ?: prefs.batchInstallPolicy.get(),
                         excludedIds = saved?.excluded.orEmpty(),
-                        kept = saved != null
+                        kept = keep || saved != null
                     )
                 }
             }
@@ -181,7 +184,8 @@ class BatchPatchCoordinator(
     }
 
     /** Resolves only the apps [current] does not hold yet, leaving what the user set up on the rest. */
-    private suspend fun append(current: BatchRunState, targets: List<BatchTarget>) {
+    private suspend fun append(current: BatchRunState, targets: List<BatchTarget>, keep: Boolean) {
+        if (keep) keep()
         val queued = current.items.mapTo(mutableSetOf()) { it.id }
         val added = targets.distinctBy { it.id }.filter { it.id !in queued }
         if (added.isEmpty()) return

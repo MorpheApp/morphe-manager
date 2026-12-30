@@ -22,6 +22,7 @@ import app.morphe.manager.domain.manager.AppCardColorMode
 import app.morphe.manager.domain.manager.AppIcon
 import app.morphe.manager.domain.manager.BackgroundType
 import app.morphe.manager.domain.manager.GlassStyle
+import app.morphe.manager.domain.manager.HomeSwipeAction
 import app.morphe.manager.domain.manager.RandomInterval
 import app.morphe.manager.domain.manager.Theme
 import app.morphe.manager.domain.manager.ThemeStyle
@@ -80,6 +81,10 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
     val currentTranslationLanguage = translationLanguages.find { it.code == translationLanguage }
         ?: translationLanguages.first()
 
+    val swipeTowardStart by themeViewModel.prefs.swipeTowardStart.getAsState()
+    val swipeTowardEnd by themeViewModel.prefs.swipeTowardEnd.getAsState()
+
+    val showSwipesDialog = remember { mutableStateOf(false) }
     val showLanguageDialog = remember { mutableStateOf(false) }
     val showTranslationLanguageDialog = remember { mutableStateOf(false) }
     val showBackgroundDialog = remember { mutableStateOf(false) }
@@ -149,6 +154,9 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
             showRepatchNotice = showRepatchNotice,
             onGreetingPhrasesToggle = { themeViewModel.toggleShowGreetingPhrases(showGreetingPhrases) },
             onRepatchNoticeToggle = { themeViewModel.toggleShowRepatchNotice(showRepatchNotice) },
+            swipeTowardStart = swipeTowardStart,
+            swipeTowardEnd = swipeTowardEnd,
+            onSwipesClick = { showSwipesDialog.value = true },
             showMoreAppsCard = showMoreAppsCard,
             onMoreAppsCardToggle = { themeViewModel.toggleShowMoreAppsCard(showMoreAppsCard) },
             showGamesButton = showGamesButton,
@@ -170,6 +178,16 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
             seasonalEvent = seasonalEvent,
             onSeasonalThemesToggle = { themeViewModel.toggleSeasonalThemes(seasonalThemes) },
             matrixUnlocked = matrixUnlocked
+        )
+    }
+
+    DialogHost(visible = showSwipesDialog.value) {
+        SwipesDialog(
+            towardStart = swipeTowardStart,
+            towardEnd = swipeTowardEnd,
+            onTowardStartSelected = themeViewModel::setSwipeTowardStart,
+            onTowardEndSelected = themeViewModel::setSwipeTowardEnd,
+            onDismiss = { showSwipesDialog.value = false }
         )
     }
 
@@ -414,6 +432,9 @@ private fun ScreensSection(
     showRepatchNotice: Boolean,
     onGreetingPhrasesToggle: () -> Unit,
     onRepatchNoticeToggle: () -> Unit,
+    swipeTowardStart: HomeSwipeAction,
+    swipeTowardEnd: HomeSwipeAction,
+    onSwipesClick: () -> Unit,
     showMoreAppsCard: Boolean,
     onMoreAppsCardToggle: () -> Unit,
     showGamesButton: Boolean,
@@ -437,6 +458,11 @@ private fun ScreensSection(
                 icon = MaterialSymbols.Rounded.Auto_fix_high,
                 checked = showRepatchNotice,
                 onToggle = onRepatchNoticeToggle
+            )
+            SwipesSettingsItem(
+                towardStart = swipeTowardStart,
+                towardEnd = swipeTowardEnd,
+                onClick = onSwipesClick
             )
             SettingsSwitchItem(
                 title = stringResource(R.string.settings_appearance_more_apps_card),

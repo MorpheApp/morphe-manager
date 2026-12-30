@@ -52,6 +52,12 @@ data class HomeAppItem(
 ) {
     val hasSavedCopy: Boolean get() = savedApkFile != null
 
+    /** Package the app goes by on the device, which patching may have changed. */
+    val currentPackageName: String get() = installedApp?.currentPackageName ?: packageName
+
+    /** Whether the patched app is gone from the device while its saved build can bring it back. */
+    val canReinstall: Boolean get() = installedApp != null && !isInstalledOnDevice && hasSavedCopy
+
     /**
      * Whether a build of the app is at hand, on the device or saved. An install still being checked
      * has no [packageInfo] yet and counts by being there, so cards hold their order as each check lands.

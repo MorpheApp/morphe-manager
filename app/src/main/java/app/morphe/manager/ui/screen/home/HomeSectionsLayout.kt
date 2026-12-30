@@ -43,6 +43,7 @@ import app.morphe.manager.domain.manager.HomeAppCategoryViewMode
 import app.morphe.manager.domain.manager.HomeAppSortMode
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.HomeAppItem
+import app.morphe.manager.ui.model.HomeSwipes
 import app.morphe.manager.ui.model.LeftOutApp
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.screen.sources.appMatchesQuery
@@ -65,6 +66,8 @@ data class HomeAppListUi(
     val hidden: List<HomeAppItem>,
     /** Apps of the enabled sources that none of them brings here, which only a search shows. */
     val leftOut: List<LeftOutApp> = emptyList(),
+    /** What swiping a card of [visible] does. */
+    val swipes: HomeSwipes,
     val installedAppsLoading: Boolean,
     val showGestureHint: Boolean,
     val sortMode: HomeAppSortMode,
@@ -82,8 +85,12 @@ data class HomeAppListUi(
 @Stable
 class HomeAppActions(
     val onAppClick: (HomeAppItem) -> Unit,
-    /** Rebuilds the app a card offers to, as the patch button of its dialog does. */
-    val onUpdateApp: (HomeAppItem) -> Unit,
+    /** Rebuilds the app, as the patch button of its dialog does, or patches one not patched yet. */
+    val onPatchApp: (HomeAppItem) -> Unit,
+    val onOpenApp: (HomeAppItem) -> Unit,
+    /** Queues the app for a batch run without leaving the home screen. */
+    val onAddToQueue: (HomeAppItem) -> Unit,
+    val onShowChangelog: (HomeAppItem) -> Unit,
     val onHideApp: (String) -> Unit,
     val onHideMultiple: (Set<String>) -> Unit,
     val onDeleteMultiple: (List<HomeAppItem>) -> Unit,
@@ -784,6 +791,7 @@ internal fun MainAppsSection(
                                             groups = displayedAppGroups,
                                             appGrouping = appGrouping,
                                             firstFilteredPackage = filteredItems.firstOrNull()?.id,
+                                            swipes = apps.swipes,
                                             showGestureHint = apps.showGestureHint,
                                             appActions = appActions,
                                             categoryReorderableState = categoryReorderableState,
@@ -795,6 +803,7 @@ internal fun MainAppsSection(
                                         flatAppCards(
                                             state = state,
                                             items = filteredItems,
+                                            swipes = apps.swipes,
                                             showGestureHint = apps.showGestureHint,
                                             // Direct reorder a11y actions are exposed only when the list is
                                             // unfiltered and no multi-select is active, so the indices
@@ -819,6 +828,7 @@ internal fun MainAppsSection(
 
                                     moreAppsCard(
                                         visible = showMoreAppsCard,
+                                        swipes = apps.swipes,
                                         onOpen = openCommunityPatches,
                                         onHide = onHideMoreAppsCard,
                                         keyPrefix = keyPrefix

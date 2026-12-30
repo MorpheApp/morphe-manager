@@ -22,6 +22,7 @@ import androidx.compose.ui.zIndex
 import app.morphe.manager.domain.manager.HomeAppCategoryViewMode
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.HomeAppItem
+import app.morphe.manager.ui.model.HomeSwipes
 import app.morphe.manager.ui.screen.shared.DragHandle
 import app.morphe.manager.ui.screen.shared.moved
 import sh.calvin.reorderable.ReorderableItem
@@ -70,14 +71,9 @@ internal fun LazyListScope.reorderableAppCards(
                         selectedPackages.toggle(item.id)
                     }
                 },
-                onHide = {},
-                onShowPatches = {},
-                showGestureHint = false,
-                onGestureHintShown = {},
                 isSelected = selectedPackages.contains(item.id),
                 isMultiSelectMode = selectedPackages.isNotEmpty,
                 onLongPress = { selectedPackages.toggle(item.id) },
-                swipeActionsEnabled = false,
                 dragHandleModifier = Modifier.draggableHandle(
                     onDragStarted = {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -120,6 +116,7 @@ internal fun LazyListScope.groupedAppCards(
     groups: List<HomeCategoryGroup>,
     appGrouping: HomeAppCategoryViewMode,
     firstFilteredPackage: String?,
+    swipes: HomeSwipes,
     showGestureHint: Boolean,
     appActions: HomeAppActions,
     categoryReorderableState: ReorderableLazyListState,
@@ -196,11 +193,11 @@ internal fun LazyListScope.groupedAppCards(
                             appActions.onAppClick(item)
                         }
                     },
-                    onHide = { appActions.onHideApp(item.id) },
-                    onShowPatches = { appActions.onShowPatches(item) },
+                    swipes = swipes,
+                    onSwipe = { action -> state.runSwipe(action, item, appActions) },
                     showGestureHint = item.id == firstFilteredPackage && showGestureHint,
                     onGestureHintShown = appActions.onGestureHintShown,
-                    onUpdate = { appActions.onUpdateApp(item) },
+                    onUpdate = { appActions.onPatchApp(item) },
                     isSelected = selectedPackages.contains(item.id),
                     isMultiSelectMode = state.isMultiSelectMode,
                     onLongPress = {
@@ -221,6 +218,7 @@ internal fun LazyListScope.groupedAppCards(
 internal fun LazyListScope.flatAppCards(
     state: HomeAppsSectionState,
     items: List<HomeAppItem>,
+    swipes: HomeSwipes,
     showGestureHint: Boolean,
     directReorderAllowed: Boolean,
     appActions: HomeAppActions,
@@ -261,12 +259,12 @@ internal fun LazyListScope.flatAppCards(
                     appActions.onAppClick(item)
                 }
             },
-            onHide = { appActions.onHideApp(item.id) },
-            onShowPatches = { appActions.onShowPatches(item) },
+            swipes = swipes,
+            onSwipe = { action -> state.runSwipe(action, item, appActions) },
             // Hint plays only on the first card
             showGestureHint = index == 0 && showGestureHint,
             onGestureHintShown = appActions.onGestureHintShown,
-            onUpdate = { appActions.onUpdateApp(item) },
+            onUpdate = { appActions.onPatchApp(item) },
             isSelected = selectedPackages.contains(item.id),
             isMultiSelectMode = state.isMultiSelectMode,
             onLongPress = {
