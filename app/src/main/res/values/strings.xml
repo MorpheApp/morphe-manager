@@ -996,6 +996,8 @@ Uninstalling will permanently erase all app data"</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Shows a greeting message</string>
     <string name="settings_appearance_repatch_notice">Re-patch notice</string>
     <string name="settings_appearance_repatch_notice_description">Shows a banner when patched apps can be updated</string>
+    <string name="settings_appearance_swipe_for_changelog">Swipe for what\'s new</string>
+    <string name="settings_appearance_swipe_for_changelog_description">Replaces Hide with What\'s new on app cards that have patch notes</string>
     <string name="settings_appearance_more_apps_card">More apps card</string>
     <string name="settings_appearance_more_apps_card_description">Shows a card under the apps leading to community patches</string>
     <string name="settings_appearance_games_button">Games button</string>
@@ -1784,6 +1786,7 @@ Details: %2$s"</string>
     <string name="onboarding_add_source_desc">Add a patch source from a link or a patch bundle file</string>
     <string name="onboarding_signing_key_desc">Back up the key that signs your patched apps. Without it, they can only be updated after uninstalling them</string>
     <string name="onboarding_swipe_title">Swipe gestures</string>
+    <string name="onboarding_swipe_changelog_desc">Swipe right to see available patches. Swipe left to read patch notes. Cards without notes offer Hide instead</string>
     <string name="onboarding_swipe_desc">Swipe right on an app card to view its available patches. Swipe left to hide the card from the home screen</string>
     <string name="onboarding_settings_desc">Customize Morphe: appearance, advanced options, and system tools</string>
     <string name="onboarding_sources_patches_desc">Tap to view all patches available from this source</string>

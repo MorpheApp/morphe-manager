@@ -76,6 +76,9 @@ class PreferencesManager(
     /** The per-app badges carry the same news, so the banner is worth turning off. */
     val showRepatchNotice = booleanPreference("show_repatch_notice", true)
 
+    /** Use the hide gesture for release notes on cards that have them. */
+    val swipeForChangelog = booleanPreference("swipe_for_changelog", false)
+
     /** Whether the apps list ends on a card leading to the community patches for more apps. */
     val showMoreAppsCard = booleanPreference("show_more_apps_card", true)
 
@@ -400,6 +403,7 @@ class PreferencesManager(
         val bundleExperimentalVersionsEnabled: Set<String>? = null,
         val showGreetingPhrases: Boolean? = null,
         val showRepatchNotice: Boolean? = null,
+        val swipeForChangelog: Boolean? = null,
         val showGamesButton: Boolean? = null,
         val backgroundType: BackgroundType? = null,
         val randomBackgroundInterval: RandomInterval? = null,
@@ -490,6 +494,7 @@ class PreferencesManager(
                 bundleExperimentalVersionsEnabled = bundleExperimentalVersionsEnabled.takeIf { sources },
                 showGreetingPhrases = showGreetingPhrases.takeIf { home },
                 showRepatchNotice = showRepatchNotice.takeIf { home },
+                swipeForChangelog = swipeForChangelog.takeIf { home },
                 showGamesButton = showGamesButton.takeIf { appearance },
                 backgroundType = backgroundType.takeIf { appearance },
                 randomBackgroundInterval = randomBackgroundInterval.takeIf { appearance },
@@ -558,6 +563,7 @@ class PreferencesManager(
             bundleExperimentalVersionsEnabled.get().contains(DEFAULT_SOURCE_UID.toString()),
         showGreetingPhrases = showGreetingPhrases.get(),
         showRepatchNotice = showRepatchNotice.get(),
+        swipeForChangelog = swipeForChangelog.get(),
         showGamesButton = showGamesButton.get(),
         backgroundType = backgroundType.get(),
         randomBackgroundInterval = randomBackgroundInterval.get(),
@@ -631,6 +637,7 @@ class PreferencesManager(
         snapshot.useManagerPrereleases?.let { useManagerPrereleases.value = it }
         snapshot.showGreetingPhrases?.let { showGreetingPhrases.value = it }
         snapshot.showRepatchNotice?.let { showRepatchNotice.value = it }
+        snapshot.swipeForChangelog?.let { swipeForChangelog.value = it }
         snapshot.showGamesButton?.let { showGamesButton.value = it }
         snapshot.backgroundType?.let { backgroundType.value = it }
         snapshot.randomBackgroundInterval?.let { randomBackgroundInterval.value = it }

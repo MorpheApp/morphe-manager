@@ -9,6 +9,7 @@ import app.morphe.manager.domain.backup.BundleSnapshot
 import app.morphe.manager.domain.backup.PatchBundleDataExportFile
 import app.morphe.manager.domain.backup.SettingsExporter
 import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.domain.manager.SettingsSection
 import kotlin.test.*
 
 /**
@@ -81,6 +82,19 @@ class ImportExportSerializationTest {
         assertEquals(true, channel("""{"bundlePrereleasesEnabled": ["0", "123"]}"""))
         assertEquals(false, channel("""{"bundlePrereleasesEnabled": ["123"]}"""))
         assertNull(channel("{}"))
+    }
+
+    @Test
+    fun `the swipe action belongs to home settings and is unset in older backups`() {
+        fun decode(value: String) = settingsJson.decodeFromString<PreferencesManager.SettingsSnapshot>(value)
+
+        assertNull(decode("{}").swipeForChangelog)
+        for (enabled in listOf(true, false)) {
+            val snapshot = PreferencesManager.SettingsSnapshot(swipeForChangelog = enabled)
+            val home = snapshot.restrictedTo(setOf(SettingsSection.HOME))
+            assertEquals(enabled, decode(settingsJson.encodeToString(home)).swipeForChangelog)
+            assertNull(snapshot.restrictedTo(setOf(SettingsSection.APPEARANCE)).swipeForChangelog)
+        }
     }
 
     @Test

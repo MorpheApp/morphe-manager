@@ -22,7 +22,9 @@ dialog once it is, see [Updating a patched app](updating-patched-apps.md).
 Two gestures work directly on a card:
 
 - **Swipe right** - shows the patches available for that app.
-- **Swipe left** - hides the card from the home screen.
+- **Swipe left** - asks to hide the card from the home screen. Turn on **Swipe for what's new**
+  in **Settings → Appearance → Screens** to open patch notes instead. Cards without notes still
+  offer **Hide**. You can also long-press a card and choose **Hide**.
 
 Long-pressing a card enters multi-select.
 

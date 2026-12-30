@@ -41,6 +41,16 @@ internal fun rememberHideSwipeAction(): SwipeActionConfig {
     }
 }
 
+@Composable
+private fun rememberChangelogSwipeAction(): SwipeActionConfig {
+    val label = stringResource(R.string.whats_new)
+    val container = MaterialTheme.colorScheme.secondaryContainer
+    val content = MaterialTheme.colorScheme.onSecondaryContainer
+    return remember(label, container, content) {
+        SwipeActionConfig(icon = MaterialSymbols.Rounded.History, label = label, containerColor = container, contentColor = content)
+    }
+}
+
 /** Swipe action bringing a hidden app back onto the list. */
 @Composable
 internal fun rememberUnhideSwipeAction(): SwipeActionConfig {
@@ -54,7 +64,7 @@ internal fun rememberUnhideSwipeAction(): SwipeActionConfig {
 
 /**
  * Single dynamic app card with horizontal swipe gestures:
- * - Swipe toward the start → reveal hide action
+ * - Swipe toward the start → show patch notes when configured and available, otherwise offer to hide
  * - Swipe toward the end   → reveal patches dialog
  *
  * On first appearance plays a one-time nudge hint animation.
@@ -68,6 +78,7 @@ internal fun DynamicAppCard(
     onShowPatches: () -> Unit,
     showGestureHint: Boolean,
     onGestureHintShown: () -> Unit,
+    onShowChangelog: (() -> Unit)? = null,
     onUpdate: (() -> Unit)? = null,
     isSelected: Boolean = false,
     isMultiSelectMode: Boolean = false,
@@ -102,12 +113,16 @@ internal fun DynamicAppCard(
     val moveUpLabel = stringResource(R.string.accessibility_move_up)
     val moveDownLabel = stringResource(R.string.accessibility_move_down)
 
-    val hideAction = SwipeAction(rememberHideSwipeAction()) { showHideDialog.value = true }
+    val startAction = if (onShowChangelog != null) {
+        SwipeAction(rememberChangelogSwipeAction(), onShowChangelog)
+    } else {
+        SwipeAction(rememberHideSwipeAction()) { showHideDialog.value = true }
+    }
     val patchesAction = SwipeAction(rememberPatchesSwipeAction(item.packageName), onShowPatches)
 
     Box(modifier = modifier.fillMaxWidth()) {
         SwipeableCardContainer(
-            start = hideAction,
+            start = startAction,
             end = patchesAction,
             enabled = swipeActionsEnabled && !isMultiSelectMode,
             offsetX = offsetX,

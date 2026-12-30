@@ -93,6 +93,8 @@ class HomeAppActions(
     /** Brings an app the sources left out to the home screen, from a search that found it. */
     val onBringLeftOutApp: (LeftOutApp) -> Unit,
     val onShowPatches: (HomeAppItem) -> Unit,
+    /** Null for cards that keep the hide gesture. */
+    val changelogAction: (HomeAppItem) -> (() -> Unit)?,
     val onGestureHintShown: () -> Unit,
     val onSaveOrder: (List<String>) -> Unit,
     val onSaveSourceOrder: (Int, List<String>) -> Unit,

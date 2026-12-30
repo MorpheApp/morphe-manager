@@ -198,6 +198,7 @@ internal fun LazyListScope.groupedAppCards(
                     },
                     onHide = { appActions.onHideApp(item.id) },
                     onShowPatches = { appActions.onShowPatches(item) },
+                    onShowChangelog = appActions.changelogAction(item),
                     showGestureHint = item.id == firstFilteredPackage && showGestureHint,
                     onGestureHintShown = appActions.onGestureHintShown,
                     onUpdate = { appActions.onUpdateApp(item) },
@@ -263,6 +264,7 @@ internal fun LazyListScope.flatAppCards(
             },
             onHide = { appActions.onHideApp(item.id) },
             onShowPatches = { appActions.onShowPatches(item) },
+            onShowChangelog = appActions.changelogAction(item),
             // Hint plays only on the first card
             showGestureHint = index == 0 && showGestureHint,
             onGestureHintShown = appActions.onGestureHintShown,

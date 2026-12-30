@@ -89,6 +89,10 @@ class ThemeSettingsViewModel(
         prefs.showRepatchNotice.update(!current)
     }
 
+    fun toggleSwipeForChangelog(current: Boolean) = viewModelScope.launch {
+        prefs.swipeForChangelog.update(!current)
+    }
+
     fun toggleShowMoreAppsCard(current: Boolean) = viewModelScope.launch {
         prefs.showMoreAppsCard.update(!current)
     }

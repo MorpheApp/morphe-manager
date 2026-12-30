@@ -523,7 +523,8 @@ private fun MorpheManager(vm: MainViewModel) {
     var showOnboarding by remember { mutableStateOf(false) }
     val onboardingState = remember { OnboardingState() }
 
-    val onboardingSteps = remember(onboardingState) {
+    val swipeForChangelog by prefs.swipeForChangelog.getAsState()
+    val onboardingSteps = remember(onboardingState, swipeForChangelog) {
         // Only the first step plays the swipe on the card, so every other one stops it
         fun endSwipeHint() {
             onboardingState.swipeActive = false
@@ -541,7 +542,8 @@ private fun MorpheManager(vm: MainViewModel) {
         )
         listOf(
             StepDef(
-                R.string.onboarding_swipe_title, R.string.onboarding_swipe_desc,
+                R.string.onboarding_swipe_title,
+                if (swipeForChangelog) R.string.onboarding_swipe_changelog_desc else R.string.onboarding_swipe_desc,
                 getBounds = { onboardingState.firstAppCardBounds },
                 onShow = {
                     onboardingState.page = MainPage.APPS

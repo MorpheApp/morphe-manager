@@ -23,6 +23,7 @@ import app.morphe.manager.R
 import app.morphe.manager.domain.batch.BatchTarget
 import app.morphe.manager.domain.manager.*
 import app.morphe.manager.notification.UserMessages
+import app.morphe.manager.ui.model.AppChangelogRequest
 import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.model.HomeAppStatus
 import app.morphe.manager.ui.model.batchTarget
@@ -42,6 +43,7 @@ import app.morphe.manager.ui.screen.shared.rememberAdaptiveFilePicker
 import app.morphe.manager.ui.screen.shared.rememberFloatingBarsRegion
 import app.morphe.manager.ui.screen.shared.rememberInstallQueue
 import app.morphe.manager.ui.screen.shared.turnTo
+import app.morphe.manager.ui.screen.sources.AppChangelogHost
 import app.morphe.manager.ui.screen.sources.LocalNetworkSourceAccess
 import app.morphe.manager.ui.screen.sources.SourcesPage
 import app.morphe.manager.ui.screen.sources.rememberSourcesPageState
@@ -113,6 +115,19 @@ fun HomeScreen(
 
     // Patches dialog state (swipe-right on app card)
     val patchesSheetItem = remember { mutableStateOf<HomeAppItem?>(null) }
+
+    val swipeForChangelog by prefs.swipeForChangelog.getAsState()
+    val swipeChangelogs = if (swipeForChangelog) {
+        homeViewModel.apps.appChangelogs.collectAsStateWithLifecycle().value
+    } else emptyMap()
+    var changelogRequest by remember(swipeForChangelog) { mutableStateOf<AppChangelogRequest?>(null) }
+
+    // The card can represent a renamed install or a clone. Each has its own patch history.
+    fun changelogAction(item: HomeAppItem): (() -> Unit)? {
+        val packageName = item.installedApp?.currentPackageName ?: return null
+        val changelog = swipeChangelogs[packageName] ?: return null
+        return { scope.launch { changelogRequest = homeViewModel.apps.changelogRequest(changelog) } }
+    }
 
     // Pull to refresh state
     val isRefreshing by homeViewModel.isRefreshing.collectAsStateWithLifecycle()
@@ -240,6 +255,15 @@ fun HomeScreen(
         ManagerChangelogDialog(
             onDismiss = { showUpdateDetailsDialog.value = false },
             expectsUpdate = true
+        )
+    }
+
+    if (swipeForChangelog) {
+        val sources by homeViewModel.patchBundleRepository.sources.collectAsStateWithLifecycle()
+        AppChangelogHost(
+            request = changelogRequest,
+            sources = sources,
+            onDismissRequest = { changelogRequest = null }
         )
     }
 
@@ -411,6 +435,7 @@ fun HomeScreen(
                         onUnhideApp = { packageName -> homeViewModel.apps.unhideApp(packageName) },
                         onBringLeftOutApp = homeViewModel.apps::bringLeftOutApp,
                         onShowPatches = { item -> patchesSheetItem.value = item },
+                        changelogAction = ::changelogAction,
                         onGestureHintShown = {
                             homeViewModel.apps.markSwipeGestureHintShown()
                             if (onboardingState != null && onboardingState.swipeActive) {

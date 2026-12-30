@@ -54,6 +54,7 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
     val appLanguage by AppLocale.selected.collectAsStateWithLifecycle()
     val showGreetingPhrases by themeViewModel.prefs.showGreetingPhrases.getAsState()
     val showRepatchNotice by themeViewModel.prefs.showRepatchNotice.getAsState()
+    val swipeForChangelog by themeViewModel.prefs.swipeForChangelog.getAsState()
     val showMoreAppsCard by themeViewModel.prefs.showMoreAppsCard.getAsState()
     val showGamesButton by themeViewModel.prefs.showGamesButton.getAsState()
     val colorAccents by themeViewModel.prefs.colorAccents.getAsState()
@@ -149,6 +150,8 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
             showRepatchNotice = showRepatchNotice,
             onGreetingPhrasesToggle = { themeViewModel.toggleShowGreetingPhrases(showGreetingPhrases) },
             onRepatchNoticeToggle = { themeViewModel.toggleShowRepatchNotice(showRepatchNotice) },
+            swipeForChangelog = swipeForChangelog,
+            onSwipeForChangelogToggle = { themeViewModel.toggleSwipeForChangelog(swipeForChangelog) },
             showMoreAppsCard = showMoreAppsCard,
             onMoreAppsCardToggle = { themeViewModel.toggleShowMoreAppsCard(showMoreAppsCard) },
             showGamesButton = showGamesButton,
@@ -414,6 +417,8 @@ private fun ScreensSection(
     showRepatchNotice: Boolean,
     onGreetingPhrasesToggle: () -> Unit,
     onRepatchNoticeToggle: () -> Unit,
+    swipeForChangelog: Boolean,
+    onSwipeForChangelogToggle: () -> Unit,
     showMoreAppsCard: Boolean,
     onMoreAppsCardToggle: () -> Unit,
     showGamesButton: Boolean,
@@ -437,6 +442,13 @@ private fun ScreensSection(
                 icon = MaterialSymbols.Rounded.Auto_fix_high,
                 checked = showRepatchNotice,
                 onToggle = onRepatchNoticeToggle
+            )
+            SettingsSwitchItem(
+                title = stringResource(R.string.settings_appearance_swipe_for_changelog),
+                subtitle = stringResource(R.string.settings_appearance_swipe_for_changelog_description),
+                icon = MaterialSymbols.Rounded.History,
+                checked = swipeForChangelog,
+                onToggle = onSwipeForChangelogToggle
             )
             SettingsSwitchItem(
                 title = stringResource(R.string.settings_appearance_more_apps_card),
