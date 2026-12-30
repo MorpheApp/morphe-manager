@@ -46,40 +46,46 @@ fun UiScaleSetting(
     var previewScale by remember { mutableFloatStateOf(selectedScale) }
     if (previewing) previewScale = selectedScale
 
-    SettingsSliderCard(
-        title = stringResource(R.string.settings_appearance_ui_scale),
-        value = "${selectedScale.toUiScalePercent()}%",
-        slider = {
-            Slider(
-                state = sliderState,
-                // Snapped here rather than on read, so the handle rests on the stops the scale has
-                onValueChange = { sliderState.value = it.coerceToUiScale() },
-                modifier = Modifier.fillMaxWidth()
-            )
-        },
-        footer = {
-            // Under the slider, so the preview growing with the scale never moves the handle out
-            // from under the finger. Shown only once the pick moves off the applied scale, which
-            // the whole app around it already shows
-            FoldingVisibility(visible = previewing) {
-                Column {
-                    UiScalePreview(
-                        relativeScale = previewScale / appliedScale,
-                        modifier = Modifier.padding(top = Defaults.SpaceSmall)
+    val title = stringResource(R.string.settings_appearance_ui_scale)
+    SearchableSetting(listOf(title)) {
+        SettingsItemCard(onClick = null) {
+            TitledSlider(
+                title = title,
+                modifier = Modifier.padding(Defaults.SpaceLarge),
+                value = "${selectedScale.toUiScalePercent()}%",
+                slider = {
+                    Slider(
+                        state = sliderState,
+                        // Snapped here rather than on read, so the handle rests on the stops the scale has
+                        onValueChange = { sliderState.value = it.coerceToUiScale() },
+                        modifier = Modifier.fillMaxWidth()
                     )
-                    // Reset sits here rather than beside the slider, where showing up would narrow
-                    // the track
-                    AppDialogButtonRow(
-                        primaryText = stringResource(R.string.apply),
-                        onPrimaryClick = { onApply(selectedScale) },
-                        secondaryText = stringResource(R.string.reset),
-                        onSecondaryClick = { sliderState.value = UI_SCALE_DEFAULT },
-                        modifier = Modifier.padding(top = Defaults.SpaceSmall)
-                    )
+                },
+                footer = {
+                    // Under the slider, so the preview growing with the scale never moves the handle out
+                    // from under the finger. Shown only once the pick moves off the applied scale, which
+                    // the whole app around it already shows
+                    FoldingVisibility(visible = previewing) {
+                        Column {
+                            UiScalePreview(
+                                relativeScale = previewScale / appliedScale,
+                                modifier = Modifier.padding(top = Defaults.SpaceSmall)
+                            )
+                            // Reset sits here rather than beside the slider, where showing up would narrow
+                            // the track
+                            AppDialogButtonRow(
+                                primaryText = stringResource(R.string.apply),
+                                onPrimaryClick = { onApply(selectedScale) },
+                                secondaryText = stringResource(R.string.reset),
+                                onSecondaryClick = { sliderState.value = UI_SCALE_DEFAULT },
+                                modifier = Modifier.padding(top = Defaults.SpaceSmall)
+                            )
+                        }
+                    }
                 }
-            }
+            )
         }
-    )
+    }
 }
 
 /**

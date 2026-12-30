@@ -281,42 +281,35 @@ fun SliderScaleLabel(text: String) {
 }
 
 /**
- * A setting picked on a slider, in a card of its own: its [title] and the picked [value] over the
- * [slider], then any [footer] the setting needs.
+ * A setting picked on a slider, drawn without a card of its own: its [title] and the picked [value]
+ * over the [slider], then any [footer] the setting needs.
  *
  * The footer is laid out without gaps of its own, so what it folds away leaves none behind;
  * each part of it brings its own top padding.
  */
 @Composable
-fun SettingsSliderCard(
+fun TitledSlider(
     title: String,
     value: String,
     slider: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
     footer: @Composable ColumnScope.() -> Unit = {}
 ) {
-    SearchableSetting(listOf(title)) {
-        SettingsItemCard(onClick = null) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(Defaults.SpaceLarge)
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Text(
-                        text = value,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                slider()
-                footer()
-            }
+    Column(modifier = modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f)
+            )
+            Text(
+                text = value,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
+        slider()
+        footer()
     }
 }

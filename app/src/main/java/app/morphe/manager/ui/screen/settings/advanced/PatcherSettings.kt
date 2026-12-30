@@ -21,14 +21,16 @@ import org.koin.androidx.compose.koinViewModel
 
 /**
  * How the patcher runs: the process it runs in, whether it keeps running in the background, how
- * much of the app it leaves out of the APK, and whether other apps may start it, on a page of
- * their own, see [SettingsSubpage.PATCHER]. A change made here is saved at once.
+ * much of the app it leaves out of the APK, whether other apps may start it, and what its screens
+ * offer besides the run, on a page of their own, see [SettingsSubpage.PATCHER]. A change made here
+ * is saved at once.
  */
 @Composable
 fun PatcherSettings(settingsViewModel: SettingsViewModel = koinViewModel()) {
     val prefs = settingsViewModel.prefs
     val stripUnusedNativeLibs by prefs.stripUnusedNativeLibs.getAsState()
     val externalBatchPatchEnabled by prefs.externalBatchPatchEnabled.getAsState()
+    val showGamesButton by prefs.showGamesButton.getAsState()
 
     SettingsColumn {
         SettingsSection(
@@ -63,6 +65,13 @@ fun PatcherSettings(settingsViewModel: SettingsViewModel = koinViewModel()) {
                     icon = MaterialSymbols.Rounded.Api,
                     title = stringResource(R.string.settings_advanced_external_batch_patch),
                     subtitle = stringResource(R.string.settings_advanced_external_batch_patch_description)
+                )
+                SettingsSwitchItem(
+                    checked = showGamesButton,
+                    onToggle = { settingsViewModel.toggleShowGamesButton(showGamesButton) },
+                    icon = MaterialSymbols.Rounded.Sports_esports,
+                    title = stringResource(R.string.settings_appearance_games_button),
+                    subtitle = stringResource(R.string.settings_appearance_games_button_description)
                 )
             }
         }

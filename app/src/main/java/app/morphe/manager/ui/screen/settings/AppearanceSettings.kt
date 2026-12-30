@@ -56,7 +56,6 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
     val showGreetingPhrases by themeViewModel.prefs.showGreetingPhrases.getAsState()
     val showRepatchNotice by themeViewModel.prefs.showRepatchNotice.getAsState()
     val showMoreAppsCard by themeViewModel.prefs.showMoreAppsCard.getAsState()
-    val showGamesButton by themeViewModel.prefs.showGamesButton.getAsState()
     val colorAccents by themeViewModel.prefs.colorAccents.getAsState()
     val outlines by themeViewModel.prefs.outlines.getAsState()
     val glassStyle by themeViewModel.prefs.glassStyle.getAsState()
@@ -149,7 +148,7 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
             onBackgroundClick = { showBackgroundDialog.value = true }
         )
 
-        ScreensSection(
+        HomeScreenSection(
             showGreetingPhrases = showGreetingPhrases,
             showRepatchNotice = showRepatchNotice,
             onGreetingPhrasesToggle = { themeViewModel.toggleShowGreetingPhrases(showGreetingPhrases) },
@@ -158,9 +157,7 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
             swipeTowardEnd = swipeTowardEnd,
             onSwipesClick = { showSwipesDialog.value = true },
             showMoreAppsCard = showMoreAppsCard,
-            onMoreAppsCardToggle = { themeViewModel.toggleShowMoreAppsCard(showMoreAppsCard) },
-            showGamesButton = showGamesButton,
-            onGamesButtonToggle = { themeViewModel.toggleShowGamesButton(showGamesButton) }
+            onMoreAppsCardToggle = { themeViewModel.toggleShowMoreAppsCard(showMoreAppsCard) }
         )
     }
 
@@ -242,7 +239,7 @@ private fun DisplaySection(
     ) {
         SettingsGroup {
             LanguageSettingsItem(
-                title = stringResource(R.string.settings_appearance_app_language_current),
+                title = stringResource(R.string.settings_appearance_app_language),
                 language = language,
                 onClick = onLanguageClick
             )
@@ -400,18 +397,19 @@ private fun EffectsSection(
             val glassStyles = remember { GlassStyle.availableOn() }
             if (glassStyles.size > 1) {
                 val texts = glassStyles.flatMap { listOf(stringResource(it.titleRes), stringResource(it.descriptionRes)) }
-                SearchableSetting(texts + stringResource(R.string.settings_appearance_glass)) {
+                SearchableSetting(
+                    texts + stringResource(R.string.settings_appearance_glass) + stringResource(R.string.settings_appearance_blur)
+                ) {
                     SettingsItemCard(onClick = null) {
                         GlassStyleSelector(
                             styles = glassStyles,
                             selected = glassStyle.supportedOn(),
-                            onSelected = onGlassStyleSelected
+                            onSelected = onGlassStyleSelected,
+                            blur = glassBlur,
+                            onBlurPicked = onGlassBlurPicked
                         )
                     }
                 }
-            }
-            FoldingVisibility(visible = glassStyle.supportedOn() == GlassStyle.LIQUID) {
-                GlassBlurSetting(blur = glassBlur, onBlurPicked = onGlassBlurPicked)
             }
 
             BackgroundSettingsItem(
@@ -423,11 +421,9 @@ private fun EffectsSection(
     }
 }
 
-/**
- * What the home screen shows besides the apps, and the patcher screens besides the run.
- */
+/** What the home screen shows besides the apps, and what swiping their cards does. */
 @Composable
-private fun ScreensSection(
+private fun HomeScreenSection(
     showGreetingPhrases: Boolean,
     showRepatchNotice: Boolean,
     onGreetingPhrasesToggle: () -> Unit,
@@ -436,12 +432,10 @@ private fun ScreensSection(
     swipeTowardEnd: HomeSwipeAction,
     onSwipesClick: () -> Unit,
     showMoreAppsCard: Boolean,
-    onMoreAppsCardToggle: () -> Unit,
-    showGamesButton: Boolean,
-    onGamesButtonToggle: () -> Unit
+    onMoreAppsCardToggle: () -> Unit
 ) {
     SettingsSection(
-        title = stringResource(R.string.settings_appearance_screens),
+        title = stringResource(R.string.settings_appearance_home_screen),
         icon = MaterialSymbols.Rounded.Dashboard
     ) {
         SettingsGroup {
@@ -470,13 +464,6 @@ private fun ScreensSection(
                 icon = MaterialSymbols.Rounded.Apps,
                 checked = showMoreAppsCard,
                 onToggle = onMoreAppsCardToggle
-            )
-            SettingsSwitchItem(
-                title = stringResource(R.string.settings_appearance_games_button),
-                subtitle = stringResource(R.string.settings_appearance_games_button_description),
-                icon = MaterialSymbols.Rounded.Sports_esports,
-                checked = showGamesButton,
-                onToggle = onGamesButtonToggle
             )
         }
     }

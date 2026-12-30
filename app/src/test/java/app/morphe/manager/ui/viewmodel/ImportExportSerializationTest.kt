@@ -102,6 +102,13 @@ class ImportExportSerializationTest {
     }
 
     @Test
+    fun `the games button goes with the patcher it is set on`() {
+        val snapshot = PreferencesManager.SettingsSnapshot(showGamesButton = false)
+        assertEquals(false, snapshot.restrictedTo(setOf(SettingsSection.PATCHING)).showGamesButton)
+        assertNull(snapshot.restrictedTo(setOf(SettingsSection.APPEARANCE)).showGamesButton)
+    }
+
+    @Test
     fun `unknown fields from newer backups are ignored`() {
         val forwardLooking = """
             {

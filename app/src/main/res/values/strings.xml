@@ -982,7 +982,6 @@ Uninstalling will permanently erase all app data"</string>
 
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">App language</string>
-    <string name="settings_appearance_app_language_current">Current language</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Translate content into</string>
     <string name="settings_appearance_translation_language_automatic_description">App language, or the device language while the app is in English</string>
@@ -992,9 +991,8 @@ Uninstalling will permanently erase all app data"</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Interface scale</string>
 
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Home screen</string>
-    <string name="settings_appearance_screens">Screens</string>
     <string name="settings_appearance_greeting_phrases">Greeting phrases</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Shows a greeting message</string>
     <string name="settings_appearance_repatch_notice">Re-patch notice</string>
@@ -1018,8 +1016,6 @@ Uninstalling will permanently erase all app data"</string>
     <string name="home_swipe_none_description">Keeps the card still, so nothing is triggered by accident</string>
     <string name="settings_appearance_more_apps_card">More apps card</string>
     <string name="settings_appearance_more_apps_card_description">Shows a card under the apps leading to community patches</string>
-    <string name="settings_appearance_games_button">Games button</string>
-    <string name="settings_appearance_games_button_description">Shows a button to the mini-games while patching and on the result</string>
     <string name="settings_appearance_app_card_colors">Card colors</string>
     <string name="settings_appearance_app_card_colors_default">Default</string>
     <string name="settings_appearance_app_card_colors_default_description">Give each app and source a color of its own</string>
@@ -1101,6 +1097,8 @@ Patches are not affected: enable pre-release patches for each source in the patc
 
     <string name="settings_advanced_external_batch_patch">Allow external triggers</string>
     <string name="settings_advanced_external_batch_patch_description">Lets automation apps start batch patching</string>
+    <string name="settings_appearance_games_button">Games button</string>
+    <string name="settings_appearance_games_button_description">Shows a button to the mini-games while patching and on the result</string>
     <string name="external_batch_patch_title">Start batch patching?</string>
     <string name="external_batch_patch_description">%s wants Morphe to patch and install apps</string>
     <string name="external_batch_patch_trust_caller">Always allow this app</string>

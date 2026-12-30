@@ -25,7 +25,7 @@ then let go:
 - **Swipe right** - shows the patches available for that app.
 - **Swipe left** - hides the card from the home screen.
 
-**Settings → Appearance → Card swipes** changes what each direction does:
+**Card swipes** in **Settings → Appearance → Home screen** changes what each direction does:
 
 | Action | What it does |
 | --- | --- |

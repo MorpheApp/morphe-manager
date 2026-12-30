@@ -498,7 +498,7 @@ class PreferencesManager(
                 showRepatchNotice = showRepatchNotice.takeIf { home },
                 swipeTowardStart = swipeTowardStart.takeIf { home },
                 swipeTowardEnd = swipeTowardEnd.takeIf { home },
-                showGamesButton = showGamesButton.takeIf { appearance },
+                showGamesButton = showGamesButton.takeIf { patching },
                 backgroundType = backgroundType.takeIf { appearance },
                 randomBackgroundInterval = randomBackgroundInterval.takeIf { appearance },
                 matrixBackgroundUnlocked = matrixBackgroundUnlocked.takeIf { appearance },

@@ -154,6 +154,10 @@ class SettingsViewModel(
         prefs.autoUpdates.update(mode)
     }
 
+    fun toggleShowGamesButton(current: Boolean) = viewModelScope.launch {
+        prefs.showGamesButton.update(!current)
+    }
+
     /**
      * Turns the external batch patch entry point on or off. Disabling it also forgets every
      * app that was trusted before, so re-enabling starts from a clean allowlist.
