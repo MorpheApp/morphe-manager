@@ -1,3 +1,10 @@
+## [2.14.0-dev.7](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.6...v2.14.0-dev.7) (2026-12-30)
+
+### Features
+
+* Choose what swiping an app card does in each direction ([b420e82](https://github.com/MorpheApp/morphe-manager/commit/b420e82fd088d102b5e1e347d7753986d3214064))
+* Move the games button to Patcher and tidy up Appearance ([d474437](https://github.com/MorpheApp/morphe-manager/commit/d474437f18cea32ece6e046d7ae2383e597a2ac5))
+
 ## [2.14.0-dev.6](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.5...v2.14.0-dev.6) (2026-12-29)
 
 ### Features
