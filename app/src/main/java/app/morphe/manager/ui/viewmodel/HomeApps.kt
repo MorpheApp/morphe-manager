@@ -238,15 +238,15 @@ class HomeApps(
     @Volatile
     private var activeTrackedApps: Map<String, InstalledApp> = emptyMap()
 
-    private val _hiddenMountCauses = MutableStateFlow<Map<String, HiddenMountCause>>(emptyMap())
-
     /** What keeps the mounted patch from an app, by package name, only for the apps it is known of. */
-    val hiddenMountCauses = _hiddenMountCauses.asStateFlow()
+    val hiddenMountCauses: StateFlow<Map<String, HiddenMountCause>>
+        field = MutableStateFlow<Map<String, HiddenMountCause>>(emptyMap())
+
     private val hiddenMountTicker = MutableStateFlow(0L)
 
     // These signals rebuild the same cards, so they reach the home state as one source
     private val appStateSignal =
-        combine(_appStateTicker, _trackedSnapshots, _hiddenMountCauses) { _, snapshots, hiddenMounts ->
+        combine(_appStateTicker, _trackedSnapshots, hiddenMountCauses) { _, snapshots, hiddenMounts ->
             snapshots to hiddenMounts.keys
         }
 
@@ -319,7 +319,7 @@ class HomeApps(
     private fun observeMountChanges() = scope.launch {
         rootInstaller.mountChanges.collect { packageName ->
             // A cause found for the previous mount says nothing about the new one
-            _hiddenMountCauses.update { it - packageName }
+            hiddenMountCauses.update { it - packageName }
             pendingPackageChanges.update { it + packageName }
         }
     }
@@ -336,7 +336,7 @@ class HomeApps(
                 Log.e(LOG_TAG, "Failed to check for hidden mounts", e)
                 return@collectLatest
             }
-            _hiddenMountCauses.update { it.updatedWith(checked, mountedApps) }
+            hiddenMountCauses.update { it.updatedWith(checked, mountedApps) }
         }
     }
 

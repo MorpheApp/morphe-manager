@@ -76,8 +76,8 @@ class BatchPatchCoordinator(
 ) {
     private val workManager = WorkManager.getInstance(app)
 
-    private val _state = MutableStateFlow<BatchRunState?>(null)
-    val state: StateFlow<BatchRunState?> = _state.asStateFlow()
+    val state: StateFlow<BatchRunState?>
+        field = MutableStateFlow<BatchRunState?>(null)
 
     private var runJob: Job? = null
 
@@ -102,7 +102,7 @@ class BatchPatchCoordinator(
     private val workspace: File get() = fs.uiTempDir.resolve("batch")
 
     /** True while the queue is patching, used to block a competing single-app run. */
-    val isRunning: Boolean get() = _state.value?.isActive == true
+    val isRunning: Boolean get() = state.value?.isActive == true
 
     /** The queue waiting to be started as last stored, which outlives the process unlike [state]. */
     val savedQueue: StateFlow<SavedBatchQueue?> = prefs.batchQueue.flow
@@ -113,7 +113,7 @@ class BatchPatchCoordinator(
         // Leading empty states are skipped: they only mean nothing was planned in this process,
         // and a queue stored by an earlier one has to survive until it is picked back up
         scope.launch {
-            _state
+            state
                 .map { it?.savedQueue }
                 .distinctUntilChanged()
                 .dropWhile { it == null }
@@ -145,7 +145,7 @@ class BatchPatchCoordinator(
         if (isRunning) return
         // Planning still under way finishes first, so its apps are there to add to
         runJob = launchInTurn {
-            val current = _state.value
+            val current = state.value
             when (current?.phase) {
                 BatchPhase.PREFLIGHT -> append(current, targets, keep)
                 BatchPhase.PLANNING, BatchPhase.RUNNING -> Unit
@@ -173,14 +173,14 @@ class BatchPatchCoordinator(
         fun BatchPatchItem.withExclusion() = if (id in excludedIds) excluded() else this
 
         hasPlanned = true
-        _state.value = BatchRunState(
+        state.value = BatchRunState(
             items = targets.map { placeholder(it).withExclusion() },
             phase = BatchPhase.PLANNING,
             policy = policy,
             kept = kept
         )
         val items = resolver.resolve(targets).map { it.withExclusion() }
-        _state.update { it.copy(items = items, phase = BatchPhase.PREFLIGHT) }
+        state.update { it.copy(items = items, phase = BatchPhase.PREFLIGHT) }
     }
 
     /** Resolves only the apps [current] does not hold yet, leaving what the user set up on the rest. */
@@ -190,9 +190,9 @@ class BatchPatchCoordinator(
         val added = targets.distinctBy { it.id }.filter { it.id !in queued }
         if (added.isEmpty()) return
 
-        _state.update { it.copy(items = it.items + added.map(::placeholder), phase = BatchPhase.PLANNING) }
+        state.update { it.copy(items = it.items + added.map(::placeholder), phase = BatchPhase.PLANNING) }
         val resolved = resolver.resolve(added).associateBy { it.id }
-        _state.update { state ->
+        state.update { state ->
             state.copy(items = state.items.map { resolved[it.id] ?: it }, phase = BatchPhase.PREFLIGHT)
         }
     }
@@ -210,7 +210,7 @@ class BatchPatchCoordinator(
      * whose patches were edited by hand keeps them, since planning it again would drop the edit.
      */
     private suspend fun refreshApps(packageNames: Set<String>) {
-        val current = _state.value ?: return
+        val current = state.value ?: return
         if (current.phase != BatchPhase.PREFLIGHT) return
         val stale = current.items.filter {
             it.packageName in packageNames && !it.selectionEdited && resolveJobs[it.id]?.isActive != true
@@ -221,7 +221,7 @@ class BatchPatchCoordinator(
             stale.map { async { replan(it) } }.awaitAll()
         }.associateBy { it.id }
 
-        _state.update { state ->
+        state.update { state ->
             if (state.phase != BatchPhase.PREFLIGHT) return@update state
             state.copy(items = state.items.map { refreshed[it.id] ?: it })
         }
@@ -239,7 +239,7 @@ class BatchPatchCoordinator(
         expectedState: BatchItemState? = null,
         resolve: suspend (item: BatchPatchItem) -> BatchPatchItem
     ): Job? {
-        val current = _state.value ?: return null
+        val current = state.value ?: return null
         if (current.phase != BatchPhase.PREFLIGHT) return null
         val item = current.items.firstOrNull { it.id == itemId } ?: return null
         if (expectedState != null && item.state != expectedState) return null
@@ -247,7 +247,7 @@ class BatchPatchCoordinator(
         val job = scope.launch {
             val resolved = resolve(item)
             // The queue may have started meanwhile, and an item it runs must not be swapped out
-            _state.update { state ->
+            state.update { state ->
                 if (state.phase != BatchPhase.PREFLIGHT) return@update state
                 state.copy(items = state.items.map { if (it.id == itemId) resolved else it })
             }
@@ -285,7 +285,7 @@ class BatchPatchCoordinator(
 
     /** Toggles an item between excluded and its resolved state. */
     fun toggleExcluded(itemId: String) {
-        _state.update { state ->
+        state.update { state ->
             if (state.phase != BatchPhase.PREFLIGHT) return@update state
             state.copy(
                 items = state.items.map { item ->
@@ -323,7 +323,7 @@ class BatchPatchCoordinator(
      * preflight screen. Deselecting everything leaves nothing to run until a patch is picked again.
      */
     fun updateSelection(itemId: String, selection: PatchSelection, options: Options) {
-        _state.update { state ->
+        state.update { state ->
             if (state.phase != BatchPhase.PREFLIGHT) return@update state
             state.copy(
                 items = state.items.map { item ->
@@ -350,7 +350,7 @@ class BatchPatchCoordinator(
      * reads it as well.
      */
     fun chooseSource(itemId: String, bundleUid: Int) {
-        _state.update { state ->
+        state.update { state ->
             if (state.phase != BatchPhase.PREFLIGHT) return@update state
             state.copy(items = state.items.map { if (it.id == itemId) it.copy(chosenBundleUid = bundleUid) else it })
         }
@@ -359,17 +359,17 @@ class BatchPatchCoordinator(
 
     /** Sets what this queue does once patched, remembered as the starting point of the next one. */
     fun setPolicy(policy: BatchInstallPolicy) {
-        _state.update { it.copy(policy = policy) }
+        state.update { it.copy(policy = policy) }
         scope.launch { prefs.batchInstallPolicy.update(policy) }
     }
 
     /** Keeps the queue that has not started yet for later, stored until it is started or cleared. */
     fun keep() {
-        _state.update { if (it.isPending) it.copy(kept = true) else it }
+        state.update { if (it.isPending) it.copy(kept = true) else it }
     }
 
     fun markAutoInstallStarted() {
-        _state.update { it.copy(autoInstallStarted = true) }
+        state.update { it.copy(autoInstallStarted = true) }
     }
 
     /** Records what the installer did with one patched app, for the summary to show. */
@@ -379,7 +379,7 @@ class BatchPatchCoordinator(
         message: String? = null,
         installedPackageName: String? = null
     ) {
-        _state.update { state ->
+        state.update { state ->
             state.copy(
                 items = state.items.map { item ->
                     if (item.id == itemId) {
@@ -398,7 +398,7 @@ class BatchPatchCoordinator(
 
     /** Starts the queue. Items that are not [BatchItemState.READY] are left untouched. */
     fun start() {
-        val current = _state.value ?: return
+        val current = state.value ?: return
         if (current.phase != BatchPhase.PREFLIGHT) return
         if (current.runnable.isEmpty()) return
 
@@ -410,7 +410,7 @@ class BatchPatchCoordinator(
             OngoingContent(app.getText(R.string.batch_patch_title), app.getText(R.string.patcher_notification_text))
         ).also { foregroundHold = it }
         runJob = launchInTurn {
-            _state.update { it.copy(phase = BatchPhase.RUNNING) }
+            state.update { it.copy(phase = BatchPhase.RUNNING) }
             try {
                 runQueue()
             } catch (e: CancellationException) {
@@ -421,7 +421,7 @@ class BatchPatchCoordinator(
                     activeWorkId = null
                     installUnattendedIfRequested()
                     hold.close()
-                    _state.update {
+                    state.update {
                         it.copy(
                             phase = BatchPhase.FINISHED,
                             activeIndex = null,
@@ -443,7 +443,7 @@ class BatchPatchCoordinator(
         runJob = null
         foregroundHold?.close()
         markRemainingCancelled()
-        _state.update {
+        state.update {
             it.copy(phase = BatchPhase.FINISHED, activeIndex = null, activeRun = null, preparingNext = false)
         }
     }
@@ -456,7 +456,7 @@ class BatchPatchCoordinator(
         if (isRunning) return
         runJob?.cancel()
         runJob = null
-        _state.value = null
+        state.value = null
     }
 
     /**
@@ -465,7 +465,7 @@ class BatchPatchCoordinator(
      */
     fun retryUnfinished() {
         if (isRunning) return
-        val current = _state.value ?: return
+        val current = state.value ?: return
         val unfinished = current.items.filter {
             it.state == BatchItemState.FAILED || it.state == BatchItemState.CANCELLED
         }
@@ -473,7 +473,7 @@ class BatchPatchCoordinator(
 
         runJob?.cancel()
         runJob = launchInTurn {
-            _state.value = BatchRunState(
+            state.value = BatchRunState(
                 items = unfinished.map { placeholder(it.target) },
                 phase = BatchPhase.PLANNING,
                 policy = current.policy
@@ -490,7 +490,7 @@ class BatchPatchCoordinator(
                     state = item.stateForSelection(resolved.state)
                 )
             }
-            _state.update { it.copy(items = items, phase = BatchPhase.PREFLIGHT) }
+            state.update { it.copy(items = items, phase = BatchPhase.PREFLIGHT) }
         }
     }
 
@@ -504,7 +504,7 @@ class BatchPatchCoordinator(
      * run the user is watching keeps going through the summary, which shows its progress.
      */
     private suspend fun installUnattendedIfRequested() {
-        val state = _state.value ?: return
+        val state = state.value ?: return
         if (state.policy != BatchInstallPolicy.INSTALL_AFTER) return
         if (ManagerApplication.isInForeground) return
 
@@ -565,7 +565,7 @@ class BatchPatchCoordinator(
      * ping eight times, and no single app finishing is something the user can act on.
      */
     private suspend fun announceCompletion() {
-        val state = _state.value ?: return
+        val state = state.value ?: return
         if (!state.hasOutcome) return
 
         CompletionSound.announce(
@@ -594,13 +594,13 @@ class BatchPatchCoordinator(
         }
 
         while (true) {
-            val current = _state.value ?: return
+            val current = state.value ?: return
             val index = current.items.indexOfFirst { it.state.isRunnable }
             if (index < 0) return
 
             updateItem(index) { it.copy(state = BatchItemState.RUNNING) }
 
-            val item = _state.value?.items?.get(index) ?: return
+            val item = state.value?.items?.get(index) ?: return
             runItem(index, item)
         }
     }
@@ -617,7 +617,7 @@ class BatchPatchCoordinator(
             )
         }
         runProgress.startStallWatch()
-        _state.update { it.copy(activeIndex = index, activeRun = runProgress, preparingNext = false) }
+        state.update { it.copy(activeIndex = index, activeRun = runProgress, preparingNext = false) }
 
         val selectedApp = withContext(Dispatchers.IO) { materialize(item) }
         if (selectedApp == null) {
@@ -654,7 +654,7 @@ class BatchPatchCoordinator(
             onTaskProgress = runProgress::onTaskProgress,
             patchSources = item.patchSources,
             announceCompletion = false,
-            queuePosition = _state.value?.let { it.position to it.total },
+            queuePosition = state.value?.let { it.position to it.total },
             useMount = item.useMount
         )
 
@@ -668,7 +668,7 @@ class BatchPatchCoordinator(
             // ahead of retaining the APKs, which takes seconds the run has no step for
             markRunOver()
             // The notification is the queue's again now that the worker is done, saying what comes next
-            val preparingNext = _state.value?.preparingNext == true
+            val preparingNext = state.value?.preparingNext == true
             foregroundHold?.update(
                 OngoingContent(
                     app.getText(R.string.batch_patch_title),
@@ -859,11 +859,11 @@ class BatchPatchCoordinator(
 
     /** Marks the active run as over, with more apps to come or not. */
     private fun markRunOver() {
-        _state.update { it.copy(preparingNext = it.runnable.isNotEmpty()) }
+        state.update { it.copy(preparingNext = it.runnable.isNotEmpty()) }
     }
 
     private fun markRemainingCancelled() {
-        _state.update { state ->
+        state.update { state ->
             state.copy(
                 items = state.items.map { item ->
                     if (item.state == BatchItemState.READY || item.state == BatchItemState.RUNNING) {
@@ -887,7 +887,7 @@ class BatchPatchCoordinator(
     )
 
     private fun updateItem(index: Int, transform: (BatchPatchItem) -> BatchPatchItem) {
-        _state.update { state ->
+        state.update { state ->
             state.copy(
                 items = state.items.mapIndexed { i, item -> if (i == index) transform(item) else item }
             )

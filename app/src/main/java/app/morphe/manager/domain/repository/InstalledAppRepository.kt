@@ -95,22 +95,20 @@ class InstalledAppRepository(
 ) {
     private val dao = db.installedAppDao()
 
-    private val _savedPatchedApkChanges = MutableSharedFlow<Set<String>>(extraBufferCapacity = 1)
-
     /** Package names whose retained patched APK evidence changed without changing its record. */
-    val savedPatchedApkChanges = _savedPatchedApkChanges.asSharedFlow()
-
-    private val _appStateChanges = MutableSharedFlow<String>(extraBufferCapacity = 16)
+    val savedPatchedApkChanges: SharedFlow<Set<String>>
+        field = MutableSharedFlow<Set<String>>(extraBufferCapacity = 1)
 
     /**
      * Packages whose install changed on the device in a way no record shows, so what is known
      * about them is stale, see [notifyAppStateChanged].
      */
-    val appStateChanges = _appStateChanges.asSharedFlow()
+    val appStateChanges: SharedFlow<String>
+        field = MutableSharedFlow<String>(extraBufferCapacity = 16)
 
     /** Reports [packageName] installed, removed or replaced by something that changed no record. */
     fun notifyAppStateChanged(packageName: String) {
-        _appStateChanges.tryEmit(packageName)
+        appStateChanges.tryEmit(packageName)
     }
 
     fun getAll() = dao.getAll().distinctUntilChanged()
@@ -358,7 +356,7 @@ class InstalledAppRepository(
                 }
             }
             if (changedPackages.isNotEmpty()) {
-                _savedPatchedApkChanges.emit(changedPackages)
+                savedPatchedApkChanges.emit(changedPackages)
             }
             deletedEverything
         }

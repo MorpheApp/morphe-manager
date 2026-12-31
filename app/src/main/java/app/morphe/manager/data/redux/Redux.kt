@@ -18,7 +18,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -33,11 +33,11 @@ import kotlin.time.Duration.Companion.milliseconds
  * concurrent dispatchers. The runner coroutine stops automatically after
  * 200 ms of inactivity and restarts on the next [dispatch].
  *
- * Consumers observe [state] as a [kotlinx.coroutines.flow.StateFlow].
+ * Consumers observe [state] as a [StateFlow].
  */
 class Store<S>(private val coroutineScope: CoroutineScope, initialState: S) : ActionContext {
-    private val _state = MutableStateFlow(initialState)
-    val state = _state.asStateFlow()
+    val state: StateFlow<S>
+        field = MutableStateFlow(initialState)
 
     // Guarded by [lock] - do not read or write without holding it
     private var isRunningActions = false
@@ -90,7 +90,7 @@ class Store<S>(private val coroutineScope: CoroutineScope, initialState: S) : Ac
 
             Log.d(LOG_TAG, "Running $action")
             try {
-                _state.value = with(action) { this@Store.execute(_state.value) }
+                state.value = with(action) { this@Store.execute(state.value) }
             } catch (c: CancellationException) {
                 // Cancellation means the store's scope is gone - stop the runner without the lock
                 isRunningActions = false

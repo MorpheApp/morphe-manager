@@ -548,8 +548,8 @@ class PatcherViewModel(
         }
 
     private val workManager = WorkManager.getInstance(app)
-    private val _patcherSucceeded = MutableStateFlow<Boolean?>(null)
-    val patcherSucceeded: StateFlow<Boolean?> = _patcherSucceeded.asStateFlow()
+    val patcherSucceeded: StateFlow<Boolean?>
+        field = MutableStateFlow<Boolean?>(null)
 
     /**
      * What the run logged, taken once it is over: a patch may warn up to its last moment. Null
@@ -570,7 +570,7 @@ class PatcherViewModel(
             }
         }
 
-    private val succeeded = _patcherSucceeded.filter { it == true }
+    private val succeeded = patcherSucceeded.filter { it == true }
 
     /** The sources the app was patched from, named on the success screen. */
     val patchSources: StateFlow<List<PatchSourceRef>> = succeeded
@@ -624,7 +624,7 @@ class PatcherViewModel(
                 putInt(KEY_COMPLETED_PATCHES, run.completedPatches)
                 putString(KEY_FAILED_PATCH, run.failedPatch)
                 putBoolean(KEY_SUCCESS_SCREEN, showSuccessScreen)
-                _patcherSucceeded.value?.let { putBoolean(KEY_SUCCEEDED, it) }
+                patcherSucceeded.value?.let { putBoolean(KEY_SUCCEEDED, it) }
             }
         }
 
@@ -647,10 +647,10 @@ class PatcherViewModel(
         val progress = restoredProgress ?: return
         if (!progress.containsKey(KEY_SUCCEEDED)) return
 
-        _patcherSucceeded.value = progress.getBoolean(KEY_SUCCEEDED)
+        patcherSucceeded.value = progress.getBoolean(KEY_SUCCEEDED)
         showSuccessScreen = progress.getBoolean(KEY_SUCCESS_SCREEN)
         isPatching = false
-        if (_patcherSucceeded.value == true) viewModelScope.launch { patchedApp() }
+        if (patcherSucceeded.value == true) viewModelScope.launch { patchedApp() }
     }
 
     /**
@@ -932,18 +932,18 @@ class PatcherViewModel(
     /**
      * True while an APK export is in progress. Observed by UI to disable the save button.
      */
-    private val _isSaving = MutableStateFlow(false)
-    val isSaving: StateFlow<Boolean> = _isSaving.asStateFlow()
+    val isSaving: StateFlow<Boolean>
+        field = MutableStateFlow(false)
 
     fun export(uri: Uri?) = viewModelScope.launch {
         uri?.let { targetUri ->
-            if (_isSaving.value) return@let
-            _isSaving.value = true
+            if (isSaving.value) return@let
+            isSaving.value = true
             try {
                 ensureExportMetadata()
                 finishExport(app.exportFileTo(outputFile, targetUri))
             } finally {
-                _isSaving.value = false
+                isSaving.value = false
             }
         }
     }
@@ -1031,7 +1031,7 @@ class PatcherViewModel(
             workManager.getWorkInfoByIdFlow(id).collect { workInfo ->
                 // An outcome restored after process death was handled already, auto-install and
                 // failure dialog included, and a pruned record says nothing new either
-                if (workInfo?.state?.isFinished != false && _patcherSucceeded.value != null) return@collect
+                if (workInfo?.state?.isFinished != false && patcherSucceeded.value != null) return@collect
 
                 when (workInfo?.state) {
                     WorkInfo.State.SUCCEEDED -> {
@@ -1058,10 +1058,10 @@ class PatcherViewModel(
                                 withContext(Dispatchers.Main) {
                                     if (!usingMountInstall) cleanupTemporaryInput()
                                     patchingCompletedAt = System.currentTimeMillis()
-                                    patchingCompletedInForeground = _patcherSucceeded.subscriptionCount.value > 0
+                                    patchingCompletedInForeground = patcherSucceeded.subscriptionCount.value > 0
                                     isPatching = false
                                     runReport = patchRun.report()
-                                    _patcherSucceeded.value = true
+                                    patcherSucceeded.value = true
                                     scheduleSuccessScreen()
                                     scheduleAutoInstallIfNeeded()
                                 }
@@ -1074,7 +1074,7 @@ class PatcherViewModel(
                         releaseForeground()
                         isPatching = false
                         runReport = patchRun.report()
-                        _patcherSucceeded.value = false
+                        patcherSucceeded.value = false
                         showSuccessScreen = true
                         _patchingFailedChannel.trySend(Unit)
                     }
@@ -1083,14 +1083,14 @@ class PatcherViewModel(
                     WorkInfo.State.ENQUEUED,
                     WorkInfo.State.BLOCKED -> {
                         isPatching = true
-                        _patcherSucceeded.value = null
+                        patcherSucceeded.value = null
                     }
                     WorkInfo.State.CANCELLED -> {
                         releaseForeground()
-                        _patcherSucceeded.value = null
+                        patcherSucceeded.value = null
                     }
                     // Not on record yet, or pruned
-                    null -> _patcherSucceeded.value = null
+                    null -> patcherSucceeded.value = null
                 }
             }
         }

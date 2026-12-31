@@ -19,7 +19,6 @@ import app.morphe.manager.patcher.patch.ExplicitOptionKind
 import app.morphe.manager.util.KnownApps
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -60,11 +59,11 @@ class PatchOptionsViewModel(
         private set
 
     // Patch options state
-    private val _youtubePatches = MutableStateFlow<List<PatchOptionInfo>>(emptyList())
-    val youtubePatches: StateFlow<List<PatchOptionInfo>> = _youtubePatches.asStateFlow()
+    val youtubePatches: StateFlow<List<PatchOptionInfo>>
+        field = MutableStateFlow<List<PatchOptionInfo>>(emptyList())
 
-    private val _youtubeMusicPatches = MutableStateFlow<List<PatchOptionInfo>>(emptyList())
-    val youtubeMusicPatches: StateFlow<List<PatchOptionInfo>> = _youtubeMusicPatches.asStateFlow()
+    val youtubeMusicPatches: StateFlow<List<PatchOptionInfo>>
+        field = MutableStateFlow<List<PatchOptionInfo>>(emptyList())
 
     init {
         loadPatchOptions()
@@ -116,8 +115,8 @@ class PatchOptionsViewModel(
                     if (isForYouTubeMusic) youtubeMusicOptions.add(patchOptionInfo)
                 }
 
-                _youtubePatches.value = youtubeOptions
-                _youtubeMusicPatches.value = youtubeMusicOptions
+                youtubePatches.value = youtubeOptions
+                youtubeMusicPatches.value = youtubeMusicOptions
 
             } catch (e: Exception) {
                 loadError = e
@@ -131,8 +130,8 @@ class PatchOptionsViewModel(
      * Returns the patch list for the given package name.
      */
     private fun patchesForPackage(packageName: String): List<PatchOptionInfo> = when (packageName) {
-        KnownApps.YOUTUBE -> _youtubePatches.value
-        KnownApps.YOUTUBE_MUSIC -> _youtubeMusicPatches.value
+        KnownApps.YOUTUBE -> youtubePatches.value
+        KnownApps.YOUTUBE_MUSIC -> youtubeMusicPatches.value
         else -> emptyList()
     }
 
@@ -148,7 +147,7 @@ class PatchOptionsViewModel(
      * Get Hide Shorts components patch options (YouTube only).
      */
     fun getHideShortsOptions(): PatchOptionInfo? =
-        _youtubePatches.value.find { it.patchName == PATCH_HIDE_SHORTS }
+        youtubePatches.value.find { it.patchName == PATCH_HIDE_SHORTS }
 
     /** Check if a patch has specific option. */
     fun hasOption(patchInfo: PatchOptionInfo?, optionKey: String): Boolean {

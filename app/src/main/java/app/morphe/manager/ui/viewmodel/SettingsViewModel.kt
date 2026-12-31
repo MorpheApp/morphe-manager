@@ -240,18 +240,17 @@ class SettingsViewModel(
         prefs.customFilePickerUserConfigured.update(true)
     }
 
-    private val _apkDownloadHelpers = MutableStateFlow(emptyList<ApkDownloadHelperApp>())
-
     /**
      * The APK download helpers installed on the device, one per app. Kept here rather than looked
      * up by each page that lists them, so a page coming back shows them at once instead of growing
      * a row under a scroll it restored, see [refreshApkDownloadHelpers].
      */
-    val apkDownloadHelpers: StateFlow<List<ApkDownloadHelperApp>> = _apkDownloadHelpers.asStateFlow()
+    val apkDownloadHelpers: StateFlow<List<ApkDownloadHelperApp>>
+        field = MutableStateFlow(emptyList<ApkDownloadHelperApp>())
 
     /** Looks the installed helpers up again, as one may have come or gone since the last look. */
     fun refreshApkDownloadHelpers() = viewModelScope.launch {
-        _apkDownloadHelpers.value = withContext(Dispatchers.IO) {
+        apkDownloadHelpers.value = withContext(Dispatchers.IO) {
             ApkDownloadHelperContract.findHelpers(appContext)
                 .distinctBy { it.componentName.packageName }
                 .map { helper ->

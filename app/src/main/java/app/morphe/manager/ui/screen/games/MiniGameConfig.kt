@@ -21,7 +21,6 @@ import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 
 /**
@@ -226,18 +225,18 @@ enum class GameHaptic {
  */
 @Stable
 class GameHaptics {
-    private val _events = MutableSharedFlow<GameHaptic>(
-        extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
-    )
-    val events: SharedFlow<GameHaptic> = _events.asSharedFlow()
+    val events: SharedFlow<GameHaptic>
+        field = MutableSharedFlow<GameHaptic>(
+            extraBufferCapacity = 4,
+            onBufferOverflow = BufferOverflow.DROP_OLDEST
+        )
 
     fun tick() {
-        _events.tryEmit(GameHaptic.Tick)
+        events.tryEmit(GameHaptic.Tick)
     }
 
     fun reward() {
-        _events.tryEmit(GameHaptic.Reward)
+        events.tryEmit(GameHaptic.Reward)
     }
 }
 

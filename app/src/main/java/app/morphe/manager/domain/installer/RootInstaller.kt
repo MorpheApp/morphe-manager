@@ -22,7 +22,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.time.withTimeoutOrNull
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -58,10 +58,9 @@ class RootInstaller(
         File(app.applicationInfo.nativeLibraryDir, NO_MOUNT_LIBRARY).takeIf { it.isFile }
     }
 
-    private val _mountChanges = MutableSharedFlow<String>(extraBufferCapacity = 8)
-
     /** Package names whose mount or redirect was put in place or lifted, which no package broadcast reports. */
-    val mountChanges = _mountChanges.asSharedFlow()
+    val mountChanges: SharedFlow<String>
+        field = MutableSharedFlow<String>(extraBufferCapacity = 8)
 
     private suspend fun getShell() = with(CompletableDeferred<Shell>()) {
         Shell.getShell(::complete)
@@ -259,7 +258,7 @@ class RootInstaller(
                 )
             }
 
-            _mountChanges.emit(packageName)
+            mountChanges.emit(packageName)
         }
     }
 
@@ -285,7 +284,7 @@ class RootInstaller(
                         "am force-stop ${packageName.shellQuote()}"
             ).assertSuccess("Failed to unmount APK")
             if (recompile) execute(recompileCommand(packageName))
-            _mountChanges.emit(packageName)
+            mountChanges.emit(packageName)
         }
     }
 

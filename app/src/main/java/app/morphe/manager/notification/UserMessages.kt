@@ -19,7 +19,6 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -44,7 +43,10 @@ class UserMessages(
     private val appContext = context.applicationContext
     private val incoming = Channel<Message>(Channel.UNLIMITED)
     private val hosts = MutableStateFlow(0)
-    private val playingNow = MutableStateFlow<Message?>(null)
+
+    /** The message up, as it changes. */
+    internal val playing: StateFlow<Message?>
+        field = MutableStateFlow<Message?>(null)
 
     init {
         scope.launch {
@@ -86,12 +88,12 @@ class UserMessages(
     private suspend fun play(message: Message) {
         if (message.closed.isCompleted) return
         hosts.first { it > 0 }
-        playingNow.value = message
+        playing.value = message
         val timeout = message.timeout()
         if (timeout == null) message.closed.await() else withTimeoutOrNull(timeout) { message.closed.await() }
         // Over, so a press landing on it as it fades no longer acts
         message.closed.complete(Unit)
-        playingNow.value = null
+        playing.value = null
     }
 
     /** How long [this] stays up, or null for one that stays until it is closed. */
@@ -101,9 +103,6 @@ class UserMessages(
         val accessibility = appContext.getSystemService(AccessibilityManager::class.java)
         return readableTimeout(base, accessibility, hasAction = action != null)
     }
-
-    /** The message up, as it changes. */
-    internal val playing: StateFlow<Message?> = playingNow.asStateFlow()
 
     internal fun attach() {
         hosts.update { it + 1 }

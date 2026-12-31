@@ -129,8 +129,8 @@ class HomeViewModel(
     var snackbarStatus by mutableStateOf(BundleUpdateStatus.Updating)
 
     /** Pull-to-refresh state. */
-    private val _isRefreshing = MutableStateFlow(false)
-    val isRefreshing: StateFlow<Boolean> = _isRefreshing.asStateFlow()
+    val isRefreshing: StateFlow<Boolean>
+        field = MutableStateFlow(false)
 
     // Loading state for installed apps
     var installedAppsLoading by mutableStateOf(true)
@@ -194,7 +194,7 @@ class HomeViewModel(
      */
     private fun observeSnackbarState() {
         viewModelScope.launch {
-            combine(patchBundleRepository.bundleUpdateProgress, _isRefreshing, ::Pair).collect { [progress, refreshing] ->
+            combine(patchBundleRepository.bundleUpdateProgress, isRefreshing, ::Pair).collect { [progress, refreshing] ->
                 // A pull spins its own indicator while the check runs, so the alert only tells how it ended,
                 // and a quiet check shows nothing until something is downloading.
                 // Updates left to download stay on their own alert, which outlasts this one
@@ -223,18 +223,18 @@ class HomeViewModel(
      * Guard against double-trigger if user swipes while refresh is in progress.
      */
     fun refresh() {
-        if (_isRefreshing.value) return
+        if (isRefreshing.value) return
         // Reported by its own banner, so offline its timeout does not hold the indicator up
         checkForManagerUpdates()
         viewModelScope.launch {
-            _isRefreshing.value = true
+            isRefreshing.value = true
             try {
                 // Awaited, so the indicator spins for as long as the check runs and stands in for
                 // its result when nothing was new
                 patchBundleRepository.updateCheckAndAwait(reportUpToDate = false)
                 delay(500.milliseconds)
             } finally {
-                _isRefreshing.value = false
+                isRefreshing.value = false
             }
             apps.reload()
         }

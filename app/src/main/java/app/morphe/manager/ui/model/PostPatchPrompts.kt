@@ -11,7 +11,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -26,15 +25,13 @@ class PostPatchPrompts(
     private val updateDelivery: UpdateNotificationDelivery,
     private val scope: CoroutineScope
 ) {
-    private val _notification = MutableStateFlow(false)
-
     /** True while the notification permission dialog should be on screen. */
-    val notification: StateFlow<Boolean> = _notification.asStateFlow()
-
-    private val _tour = MutableStateFlow(false)
+    val notification: StateFlow<Boolean>
+        field = MutableStateFlow(false)
 
     /** True while the tour dialog should be on screen. Raised only once [notification] clears, so the two never overlap. */
-    val tour: StateFlow<Boolean> = _tour.asStateFlow()
+    val tour: StateFlow<Boolean>
+        field = MutableStateFlow(false)
 
     private var pending: Job? = null
 
@@ -49,11 +46,11 @@ class PostPatchPrompts(
                     !prefs.backgroundUpdateNotifications.get()
             val needsTour = prefs.firstLaunch.get()
 
-            if (needsNotification) _notification.value = true
+            if (needsNotification) notification.value = true
             if (needsTour) {
-                _notification.first { !it }
-                _tour.value = true
-                _tour.first { !it }
+                notification.first { !it }
+                tour.value = true
+                tour.first { !it }
             }
         }
     }
@@ -70,10 +67,10 @@ class PostPatchPrompts(
                 updateDelivery.sync()
             }
         }
-        _notification.value = false
+        notification.value = false
     }
 
     fun consumeTour() {
-        _tour.value = false
+        tour.value = false
     }
 }

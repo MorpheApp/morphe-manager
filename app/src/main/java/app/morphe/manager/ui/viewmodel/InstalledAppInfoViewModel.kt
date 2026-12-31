@@ -121,10 +121,10 @@ class InstalledAppInfoViewModel(
     private var installedApkAbisJob: Job? = null
     private var usableSavedApk: File? = null
 
-    private val _installedFormFactor = MutableStateFlow<FormFactor?>(null)
-
     /** Build of the install where its sources declare more than one, see [ApkFormFactorResolver.installedBuild]. */
-    val installedFormFactor: StateFlow<FormFactor?> = _installedFormFactor.asStateFlow()
+    val installedFormFactor: StateFlow<FormFactor?>
+        field = MutableStateFlow<FormFactor?>(null)
+
     private var installedFormFactorJob: Job? = null
 
     private val _appliedPatches = MutableStateFlow<PatchSelection?>(null)
@@ -401,7 +401,7 @@ class InstalledAppInfoViewModel(
     private fun readInstalledFormFactor(app: InstalledApp, apk: File?) {
         installedFormFactorJob?.cancel()
         installedFormFactorJob = viewModelScope.launch {
-            _installedFormFactor.value = apk?.let {
+            installedFormFactor.value = apk?.let {
                 val metadata = patchBundleRepository.awaitSnapshot().appMetadata[app.originalPackageName]
                 ApkFormFactorResolver.installedBuild(metadata?.formFactors.orEmpty(), it)
             }
@@ -443,7 +443,7 @@ class InstalledAppInfoViewModel(
             installedAppRepository.getAsFlow(packageName),
             versionCatalog.compatibleVersions,
             _appliedPatches,
-            _installedFormFactor
+            installedFormFactor
         ) { app, versions, patches, build ->
             // Unknown until the applied patches load, so no banner offers a version meanwhile
             patches ?: return@combine null
