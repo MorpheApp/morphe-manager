@@ -19,6 +19,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,7 +44,6 @@ import androidx.compose.ui.text.*
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import app.morphe.manager.R
@@ -143,10 +143,10 @@ fun ChangelogListLoading(
     }
 }
 
-/** Stands in for [ChangelogUpdateSummary]: the version, the release count and one tally. */
+/** Stands in for [ChangelogUpdateSummary]: the release count and one tally. */
 @Composable
 private fun UpdateSummaryPlaceholder() {
-    SectionCard(modifier = Modifier.fillMaxWidth()) {
+    SectionCard(modifier = Modifier.fillMaxWidth(), accentColor = LocalAccent.current) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -154,10 +154,9 @@ private fun UpdateSummaryPlaceholder() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
         ) {
-            ShimmerText(widthFraction = 0.6f, height = 36.dp)
-            ShimmerText(widthFraction = 0.5f, height = 20.dp)
+            ShimmerText(widthFraction = 0.7f, height = 24.dp)
             ShimmerBox(
-                modifier = Modifier.size(width = 110.dp, height = 36.dp),
+                modifier = Modifier.size(width = 88.dp, height = statusBadgeHeight),
                 shape = Defaults.PillShape
             )
         }
@@ -353,13 +352,12 @@ private fun TimelineRow(
 }
 
 /**
- * Head of the update dialog: the version on its way, how far it is ahead of the installed one, and
- * what the releases in between bring together.
+ * Head of the update dialog: how far the update is ahead of the installed version, and what the
+ * releases in between bring together. The new version itself is named by the dialog's header.
  */
 @Composable
 fun ChangelogUpdateSummary(
     fromVersion: String,
-    toVersion: String,
     entries: List<ChangelogEntry>,
     modifier: Modifier = Modifier
 ) {
@@ -368,7 +366,7 @@ fun ChangelogUpdateSummary(
     }
     val counts = remember(sections) { changeCounts(sections) }
 
-    SectionCard(modifier = modifier.fillMaxWidth()) {
+    SectionCard(modifier = modifier.fillMaxWidth(), accentColor = LocalAccent.current) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -376,79 +374,37 @@ fun ChangelogUpdateSummary(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
         ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall)
-            ) {
-                Text(
-                    text = toVersion.withVersionPrefix().isolateLtr(),
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = dialogTextColor(),
-                    textAlign = TextAlign.Center
-                )
-                Text(
-                    text = pluralStringResource(
-                        R.plurals.changelog_new_releases_since,
-                        entries.size,
-                        entries.size.toString(),
-                        fromVersion.withVersionPrefix().isolateLtr()
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = dialogSecondaryTextColor(),
-                    textAlign = TextAlign.Center
-                )
-            }
+            Text(
+                text = pluralStringResource(
+                    R.plurals.changelog_new_releases_since,
+                    entries.size,
+                    entries.size.toString(),
+                    fromVersion.withVersionPrefix().isolateLtr()
+                ),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = dialogTextColor(),
+                textAlign = TextAlign.Center
+            )
 
             if (counts.isNotEmpty()) {
-                // Pills take the width their text needs, and a row too wide for one line wraps
-                // instead of shortening any of them
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(
-                        Defaults.SpaceSmall,
-                        Alignment.CenterHorizontally
-                    ),
-                    verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
-                ) {
-                    counts.forEach { count ->
-                        SummaryPill(
-                            text = count.label(),
-                            style = sectionStyleOf(count.kind, title = null)
-                        )
+                // Badges on an accented card are lifted off its fill, which would leave these paler
+                // than the same colors on the sections below
+                CompositionLocalProvider(LocalCardBackground provides null) {
+                    StatusBadgeRow(horizontalAlignment = Alignment.CenterHorizontally) {
+                        counts.forEach { count ->
+                            val style = sectionStyleOf(count.kind, title = null)
+                            StatusBadge(
+                                text = count.label(),
+                                icon = style.icon,
+                                containerColor = style.tone.container,
+                                contentColor = style.tone.content
+                            )
+                        }
                     }
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun SummaryPill(
-    text: String,
-    style: SectionStyle
-) {
-    Row(
-        modifier = Modifier
-            .clip(Defaults.PillShape)
-            .background(style.tone.container)
-            .padding(horizontal = Defaults.SpaceLarge, vertical = Defaults.SpaceSmall),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
-    ) {
-        Icon(
-            imageVector = style.icon,
-            contentDescription = null,
-            tint = style.tone.content,
-            modifier = Modifier.size(16.dp)
-        )
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelLarge,
-            color = style.tone.content,
-            // A long translation shortens rather than dropping under the icon
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
     }
 }
 
@@ -491,7 +447,7 @@ private fun ReleaseHeader(
                     StatusBadge(text = stringResource(badge.label), tone = badge.tone)
                 }
             }
-            releaseSummary(entry.date, sections)?.let { summary ->
+            releaseSummary(entry.date, sections, expanded)?.let { summary ->
                 Text(
                     text = summary,
                     style = MaterialTheme.typography.bodySmall,
@@ -696,11 +652,15 @@ private fun sectionStyleOf(kind: ChangelogSection.Kind, title: String?): Section
     )
 }
 
-/** When the release came out, then how many changes of each counted kind it brought. */
+/**
+ * When the release came out, then how many changes of each counted kind it brought. An [expanded]
+ * release leaves the counts to its section cards.
+ */
 @Composable
-private fun releaseSummary(date: String?, sections: List<ChangelogSection>): String? {
+private fun releaseSummary(date: String?, sections: List<ChangelogSection>, expanded: Boolean): String? {
     val locale = LocalConfiguration.current.locales[0]
     val released = remember(date, locale) { date?.let { formatReleaseDate(it, locale) } }
+    if (expanded && released != null) return released
 
     val counts = remember(sections) { changeCounts(sections) }
     val total = sections.sumOf { it.changeCount }

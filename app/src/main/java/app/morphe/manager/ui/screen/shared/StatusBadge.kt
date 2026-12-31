@@ -236,11 +236,12 @@ fun CounterBadge(
 @Composable
 fun StatusBadgeRow(
     modifier: Modifier = Modifier,
+    horizontalAlignment: Alignment.Horizontal = Alignment.Start,
     content: @Composable FlowRowScope.() -> Unit
 ) {
     FlowRow(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(BadgeDefaults.ItemSpacing),
+        horizontalArrangement = Arrangement.spacedBy(BadgeDefaults.ItemSpacing, horizontalAlignment),
         verticalArrangement = Arrangement.spacedBy(BadgeDefaults.ItemSpacing),
         content = content
     )

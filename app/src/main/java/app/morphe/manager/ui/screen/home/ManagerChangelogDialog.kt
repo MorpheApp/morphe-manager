@@ -220,7 +220,6 @@ private fun UpdateHead(
         } else if (newReleases.isNotEmpty()) {
             ChangelogUpdateSummary(
                 fromVersion = BuildConfig.VERSION_NAME,
-                toVersion = updateViewModel.releaseInfo?.version ?: newReleases.first().version,
                 entries = newReleases
             )
         }
