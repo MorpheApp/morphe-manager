@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.offset
 import app.morphe.manager.R
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.util.toFilePath
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
@@ -165,8 +166,8 @@ fun OptionInstructions(description: String) {
 enum class OptionAsset { Icon, Header }
 
 /**
- * Button that makes [asset] for an option asking for one, with the dialog it opens. Hands the
- * folder the picture was made in to [onCreated].
+ * Button that opens the screen making [asset] for an option asking for one. Hands the folder the
+ * picture was made in to [onCreated].
  */
 @Composable
 fun AssetCreatorAction(
@@ -174,7 +175,7 @@ fun AssetCreatorAction(
     packageName: String,
     onCreated: (String) -> Unit
 ) {
-    var showCreator by remember { mutableStateOf(false) }
+    val creator = rememberScreenForResult<String> { folder -> folder?.let(onCreated) }
 
     AppDialogOutlinedButton(
         text = stringResource(
@@ -183,32 +184,20 @@ fun AssetCreatorAction(
                 OptionAsset.Header -> R.string.header_creator_create
             }
         ),
-        onClick = { showCreator = true },
+        onClick = {
+            creator.open { request ->
+                when (asset) {
+                    OptionAsset.Icon -> Screen.IconCreator(request, packageName)
+                    OptionAsset.Header -> Screen.HeaderCreator(request, packageName)
+                }
+            }
+        },
         icon = when (asset) {
             OptionAsset.Icon -> MaterialSymbols.Rounded.Auto_awesome
             OptionAsset.Header -> MaterialSymbols.Rounded.Image
         },
         modifier = Modifier.fillMaxWidth()
     )
-
-    DialogHost(visible = showCreator) {
-        val onDone: (String) -> Unit = { path ->
-            onCreated(path)
-            showCreator = false
-        }
-        when (asset) {
-            OptionAsset.Icon -> AdaptiveIconCreatorDialog(
-                packageName = packageName,
-                onDismiss = { showCreator = false },
-                onIconCreated = onDone
-            )
-            OptionAsset.Header -> HeaderCreatorDialog(
-                packageName = packageName,
-                onDismiss = { showCreator = false },
-                onHeaderCreated = onDone
-            )
-        }
-    }
 }
 
 /**

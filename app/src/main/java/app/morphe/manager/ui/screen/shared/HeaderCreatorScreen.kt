@@ -5,7 +5,6 @@
 
 package app.morphe.manager.ui.screen.shared
 
-import androidx.annotation.StringRes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -23,150 +22,42 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toAndroidRectF
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
-import app.morphe.manager.domain.branding.BrandingImageWriter
-import app.morphe.manager.domain.branding.HeaderImage
-import app.morphe.manager.notification.UserMessages
-import app.morphe.manager.util.*
+import app.morphe.manager.ui.model.HeaderAnchor
+import app.morphe.manager.ui.model.HeaderLayout
+import app.morphe.manager.ui.model.HeaderScaleRange
+import app.morphe.manager.ui.model.HeaderTheme
+import app.morphe.manager.ui.model.ImageTransform
+import app.morphe.manager.ui.model.PickedImage
+import app.morphe.manager.ui.model.placeInSlot
+import app.morphe.manager.ui.model.pointAt
+import app.morphe.manager.ui.viewmodel.HeaderCreatorViewModel
+import app.morphe.manager.ui.viewmodel.HeaderVariant
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
-import kotlinx.coroutines.launch
-import org.koin.compose.koinInject
-
-private const val MIN_SCALE = 0.3f
-private const val MAX_SCALE = 3f
-
-/** A header starts at the left edge of the app's own logo, centered on it across. */
-private val HeaderAnchor = Offset(0f, 0.5f)
-
-/** One theme of a header, and how the app bar looks in it. */
-private enum class HeaderTheme(
-    val image: HeaderImage.Theme,
-    @param:StringRes val titleResId: Int,
-    val bar: Color,
-    val content: Color,
-    val field: Color
-) {
-    Light(
-        image = HeaderImage.Theme.LIGHT,
-        titleResId = R.string.header_creator_light_theme,
-        bar = Color.White,
-        content = Color(0xFF0F0F0F),
-        field = Color(0xFFF2F2F2)
-    ),
-    Dark(
-        image = HeaderImage.Theme.DARK,
-        titleResId = R.string.header_creator_dark_theme,
-        bar = Color(0xFF0F0F0F),
-        content = Color.White,
-        field = Color(0xFF272727)
-    )
-}
+import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 /**
- * How an app lays out its header logo, measured from its own: where the stock logo sits in the image
- * slot, and the gap the app bar leaves before it. Both apps take one slot.
- */
-private enum class HeaderLayout(
-    /** The stock logo within [slot], in dp. */
-    val logoArea: Rect,
-    val startInset: Dp,
-    val themes: List<HeaderTheme>
-) {
-    YouTube(
-        logoArea = Rect(16f, 14f, 117f, 34f),
-        startInset = 0.dp,
-        themes = listOf(HeaderTheme.Light, HeaderTheme.Dark)
-    ),
-
-    // YouTube Music has no light theme, and its logo starts at the slot, centered in its height
-    Music(
-        logoArea = Rect(0f, 11f, 77f, 37f),
-        startInset = 16.dp,
-        themes = listOf(HeaderTheme.Dark)
-    );
-
-    val slot = DpSize(129.dp, 48.dp)
-
-    val aspectRatio get() = slot.width / slot.height
-
-    /** [logoArea] stretched over a [frame] of the slot's proportions. */
-    fun logoBox(frame: Size): Rect {
-        val x = frame.width / slot.width.value
-        val y = frame.height / slot.height.value
-        return Rect(logoArea.left * x, logoArea.top * y, logoArea.right * x, logoArea.bottom * y)
-    }
-
-    companion object {
-        fun of(packageName: String) = if (packageName == KnownApps.YOUTUBE_MUSIC) Music else YouTube
-    }
-}
-
-/** Bounds of [picture] in a [frame] of the header slot, its visible part fitted to the stock logo. */
-private fun ImageTransform.placeInSlot(layout: HeaderLayout, frame: Size, picture: PickedImage): Rect =
-    place(frame, layout.logoBox(frame), picture.size, picture.content, HeaderAnchor)
-
-/** One theme's header: the picture picked for it and where it sits in the slot. */
-@Stable
-private class HeaderVariant(val theme: HeaderTheme) {
-    var picture by mutableStateOf<PickedImage?>(null)
-    var transform by mutableStateOf(ImageTransform())
-
-    /** The header to write, placed as the previews show it, or null while no picture is picked. */
-    fun toHeader(layout: HeaderLayout): HeaderImage? = picture?.let { picture ->
-        val placed = transform
-        HeaderImage(theme.image, picture.bitmap) { width, height ->
-            placed.placeInSlot(layout, Size(width.toFloat(), height.toFloat()), picture).toAndroidRectF()
-        }
-    }
-}
-
-/**
- * Dialog for creating custom headers, one per theme the app has. Each is placed in an editor of the
- * header slot and shown in the app bar it lands in, then written for every density the patch takes.
+ * Page that makes the headers of the app of [packageName], one per theme the app has. Each is placed in
+ * an editor of the header slot and shown in the app bar it lands in, then written for every density
+ * the patch takes.
+ *
+ * @param onCreated Handed the folder the headers were written to.
  */
 @Composable
-fun DialogHostScope.HeaderCreatorDialog(
+fun HeaderCreatorScreen(
     packageName: String,
-    onDismiss: () -> Unit,
-    onHeaderCreated: (String) -> Unit
+    onCreated: (String) -> Unit,
+    onBack: () -> Unit,
+    viewModel: HeaderCreatorViewModel = koinViewModel { parametersOf(packageName) }
 ) {
-    val scope = rememberCoroutineScope()
-    val messages = koinInject<UserMessages>()
-    val writer = koinInject<BrandingImageWriter>()
-    val layout = remember(packageName) { HeaderLayout.of(packageName) }
-    val variants = remember(layout) { layout.themes.map(::HeaderVariant) }
-
-    val successMessage = stringResource(R.string.header_creator_success)
-    val failureMessage = stringResource(R.string.header_creator_failed)
-    val isCreating = remember { mutableStateOf(false) }
-
     // Folder picker for saving
-    val openFolderPicker = rememberFolderPickerWithPermission { uri ->
-        scope.launch {
-            isCreating.value = true
-            val result = writer.writeHeaders(uri, packageName, variants.mapNotNull { it.toHeader(layout) })
-            isCreating.value = false
-            if (result != null) {
-                messages.show(successMessage)
-                onHeaderCreated(result)
-                onDismiss()
-            } else {
-                messages.show(failureMessage)
-            }
-        }
-    }
+    val openFolderPicker = rememberFolderPickerWithPermission { folder -> viewModel.create(folder, onCreated) }
 
-    CreatorDialogFrame(
+    CreatorScaffold(
         packageName = packageName,
         title = stringResource(R.string.header_creator_create),
         guideTitle = stringResource(R.string.header_creator_guide),
@@ -175,23 +66,19 @@ fun DialogHostScope.HeaderCreatorDialog(
             stringResource(R.string.header_creator_guide_themes_title) to stringResource(R.string.header_creator_guide_themes_body),
             stringResource(R.string.header_creator_guide_positioning_title) to stringResource(R.string.header_creator_guide_positioning_body)
         ),
-        createEnabled = variants.all { it.picture != null },
-        isCreating = isCreating.value,
-        onCreate = { openFolderPicker() },
-        onDismiss = onDismiss
+        createEnabled = viewModel.variants.all { it.picture != null },
+        isCreating = viewModel.isCreating,
+        onCreate = openFolderPicker,
+        onBack = onBack
     ) {
-        variants.forEach { variant -> HeaderVariantCard(layout, variant) }
+        viewModel.variants.forEach { variant -> HeaderVariantCard(viewModel.layout, variant) }
     }
 }
 
 /** Card of one theme's header: its editor, the app bar it lands in, and its size controls. */
 @Composable
 private fun HeaderVariantCard(layout: HeaderLayout, variant: HeaderVariant) {
-    val openPicker = rememberPickedImagePicker { picked ->
-        variant.picture = picked
-        // Reset transform when new image is loaded
-        variant.transform = ImageTransform()
-    }
+    val openPicker = rememberPickedImagePicker(variant::pick)
 
     CreatorCard(title = stringResource(variant.theme.titleResId)) {
         HeaderEditor(
@@ -200,7 +87,7 @@ private fun HeaderVariantCard(layout: HeaderLayout, variant: HeaderVariant) {
             picture = variant.picture,
             transform = variant.transform,
             onTransformChange = { variant.transform = it },
-            onSelectImage = { openPicker() }
+            onSelectImage = openPicker
         )
 
         if (variant.picture != null) {
@@ -223,7 +110,7 @@ private fun HeaderVariantCard(layout: HeaderLayout, variant: HeaderVariant) {
             ScaleSliderRow(
                 value = variant.transform.scale,
                 onValueChange = { variant.transform = variant.transform.copy(scale = it) },
-                valueRange = MIN_SCALE..MAX_SCALE
+                valueRange = HeaderScaleRange
             ) {
                 SliderResetAction(
                     visible = variant.transform != ImageTransform(),
@@ -234,7 +121,7 @@ private fun HeaderVariantCard(layout: HeaderLayout, variant: HeaderVariant) {
 
             AppDialogOutlinedButton(
                 text = stringResource(R.string.adaptive_icon_change_image),
-                onClick = { openPicker() },
+                onClick = openPicker,
                 icon = MaterialSymbols.Rounded.Image,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -269,7 +156,7 @@ private fun HeaderEditor(
     val input = Modifier.imageEditorInput(
         hasImage = picture != null,
         transform = transform,
-        scaleRange = MIN_SCALE..MAX_SCALE,
+        scaleRange = HeaderScaleRange,
         shape = shape,
         selectLabel = selectImage,
         onTransformChange = onTransformChange,

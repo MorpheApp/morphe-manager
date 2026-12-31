@@ -12,6 +12,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -129,7 +130,8 @@ private fun SigningKeyItem(
     onImport: () -> Unit,
     onExport: () -> Unit
 ) {
-    var showSigningKeyDialog by remember { mutableStateOf(false) }
+    // Saved, as Morphe's own picker is a screen that takes the place of this one
+    var showSigningKeyDialog by rememberSaveable { mutableStateOf(false) }
     val signingKey = importExportViewModel.signingKey
 
     // Patching creates the key and an import replaces it, both away from this screen

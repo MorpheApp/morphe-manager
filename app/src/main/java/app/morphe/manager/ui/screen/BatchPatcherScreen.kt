@@ -36,14 +36,12 @@ import androidx.lifecycle.compose.currentStateAsState
 import app.morphe.manager.R
 import app.morphe.manager.data.room.apps.installed.trackingKey
 import app.morphe.manager.domain.batch.*
-import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.usesPrerelease
 import app.morphe.manager.domain.installer.shareApks
-import app.morphe.manager.ui.model.PatcherErrorInfo
+import app.morphe.manager.ui.model.PatcherFailure
+import app.morphe.manager.ui.model.errorInfo
 import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.screen.home.*
 import app.morphe.manager.ui.screen.patcher.ExpertPatchingInProgress
-import app.morphe.manager.ui.screen.patcher.PatchRunReportDialog
-import app.morphe.manager.ui.screen.patcher.PatcherErrorDialog
 import app.morphe.manager.ui.screen.patcher.PatchingBackground
 import app.morphe.manager.ui.screen.patcher.PatchingBackgroundSpeedEffect
 import app.morphe.manager.ui.screen.patcher.PostPatchPromptDialogs
@@ -52,8 +50,6 @@ import app.morphe.manager.ui.screen.patcher.rememberDisplayedPatchProgress
 import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
 import app.morphe.manager.ui.screen.settings.system.PrePatchInstallerDialog
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.ui.theme.AppCardColorDefaults
-import app.morphe.manager.ui.theme.downloadColor
 import app.morphe.manager.ui.viewmodel.BatchPatcherViewModel
 import app.morphe.manager.ui.viewmodel.HomeApps
 import app.morphe.manager.ui.viewmodel.InstallQueueRequest
@@ -75,33 +71,26 @@ import kotlin.time.Duration.Companion.milliseconds
  *
  * @param homeApps Home app list, the one place that knows which patch update each queued install
  *   is waiting on.
+ * @param startHelper Has a download helper fetch an APK the queue asks for on its own, see
+ *   [ApkPickers.startHelper].
  * @param background The background of the app, which moves along with the run on screen.
  * @param onOpenGames Opens the mini-games, null where they are turned off.
  */
 @Composable
 fun BatchPatcherScreen(
-    targets: List<BatchTarget>,
     homeApps: HomeApps,
     background: PatchingBackground,
+    startHelper: (ApkDownloadHelperContract.Helper) -> Boolean,
     onOpen: (Screen) -> Unit,
     onBack: () -> Unit,
     onStartTour: () -> Unit,
     onDeclineTour: () -> Unit,
     onOpenGames: (() -> Unit)?,
-    viewModel: BatchPatcherViewModel = koinViewModel(),
+    viewModel: BatchPatcherViewModel,
     installViewModel: InstallViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
-
-    LaunchedEffect(targets) {
-        viewModel.ensurePlan(targets)
-    }
-
-    val openApkPicker = rememberAdaptiveFilePicker(
-        mimeTypes = APK_FILE_MIME_TYPES,
-        onResult = viewModel::onApkPicked
-    )
 
     val startInstallQueue = rememberInstallQueue(
         installViewModel = installViewModel,
@@ -229,176 +218,28 @@ fun BatchPatcherScreen(
         )
     }
 
-    // Opened straight from the actions that need it rather than by watching state: the target
-    // can repeat, and a repeated value is not an event a keyed effect would fire on again
-    val attachApkTo = { itemId: String ->
-        viewModel.requestAttach(itemId)
-        openApkPicker()
-    }
+    // While an APK given to an app is read and the app planned again against it
+    ProcessingApkOverlay(visible = viewModel.isProcessingApk)
 
-    // Blocks the screen while an APK given to an app is read and the app planned again against it
-    Overlay(visible = viewModel.processingApk) {
-        PulsingLogoWithCaption(caption = stringResource(R.string.processing_apk))
-    }
-
-    // The steps of getting a queued app its APK and patches share a stack, so each one takes
-    // over from the one before rather than opening after it has gone
-    val queueDialogs = listOfNotNull(
-        QueueDialog.SourcePick.takeIf { viewModel.sourcePick != null },
-        QueueDialog.ApkChoice.takeIf { viewModel.apkChoice != null },
-        QueueDialog.ApkSearch.takeIf { viewModel.apkSearch?.auto == false },
-        QueueDialog.AttachPrompt.takeIf { viewModel.attachPrompt != null },
-        QueueDialog.Edit.takeIf { viewModel.edit != null }
-    )
-
-    // Kept outside the dialogs so the picker state survives the download dialog's exit animation
-    WithApkDownloadHelpers(
+    // Helpers are found and started here, while the view model decides when one is asked for
+    val helpers = rememberApkDownloadHelpers(
         host = viewModel,
-        // A queue that downloads on its own needs the helpers resolved before it asks for one,
-        // with no dialog of its own to trigger that
-        enabled = viewModel.apkChoice != null ||
-                viewModel.apkSearch != null ||
-                (autoDownloadApkHelpers && current?.phase == BatchPhase.PREFLIGHT)
-    ) { apkDownloadHelpers ->
-        // Helpers are found and started here, while the view model decides when one is asked for
-        LaunchedEffect(apkDownloadHelpers.isResolved, apkDownloadHelpers.canOpenAutomatically) {
-            viewModel.updateAutoHelperAvailability(
-                apkDownloadHelpers.canOpenAutomatically.takeIf { apkDownloadHelpers.isResolved }
-            )
-        }
+        startHelper = startHelper,
+        enabled = autoDownloadApkHelpers && current?.phase == BatchPhase.PREFLIGHT
+    )
+    val canDownload = helpers.openFirst != null
+    LaunchedEffect(helpers.isResolved, canDownload) {
+        viewModel.updateAutoHelperAvailability(canDownload.takeIf { helpers.isResolved })
+    }
 
-        val helpers by rememberUpdatedState(apkDownloadHelpers)
-        val autoSearch = viewModel.apkSearch?.takeIf { it.auto && !it.launched }
-        val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
-        LaunchedEffect(autoSearch, lifecycleState) {
-            // A helper started from the background would be refused by the system
-            if (autoSearch == null || lifecycleState != Lifecycle.State.RESUMED) return@LaunchedEffect
-            viewModel.onAutoDownloadLaunched()
-            if (!helpers.openAutomatically()) viewModel.cancelAutoDownload()
-        }
-
-        DialogStack(queueDialogs) { dialog ->
-            when (dialog) {
-                // The same source question simple mode answers before a single-app patch, asked on
-                // the way to the APK since the source settles which versions are worth looking for
-                QueueDialog.SourcePick -> held(viewModel.sourcePick)?.let { pick ->
-                    SimpleBundleSelectDialog(
-                        packageName = pick.item.packageName,
-                        choices = pick.choices,
-                        versions = pick.versions,
-                        onSelect = viewModel::pickSource,
-                        onDismiss = viewModel::cancelSourcePick,
-                        initiallySelected = pick.item.chosenBundleUid
-                    )
-                }
-
-                // The single-app flow's own APK question, pointed at a queued app. It carries the
-                // version list, so picking a specific or experimental version works here exactly as it
-                // does there
-                QueueDialog.ApkChoice -> held(viewModel.apkChoice)?.let { choice ->
-                    ApkAvailabilityDialog(
-                        appName = choice.item.appName,
-                        packageName = choice.item.packageName,
-                        recommendedVersion = choice.recommended,
-                        compatibleVersions = choice.compatible,
-                        selectedDownloadVersion = choice.selectedVersion,
-                        onVersionSelect = viewModel::selectApkVersion,
-                        usingMountInstall = choice.item.useMount,
-                        stockAppInstalled = choice.hasStockInstall,
-                        isExpertMode = useExpertMode,
-                        savedApkInfo = choice.saved,
-                        installedApkInfo = choice.installed,
-                        installedAppVersion = choice.installedVersion,
-                        hiddenSourceCount = choice.hiddenSources,
-                        onDismiss = viewModel::cancelApkChoice,
-                        onHaveApk = {
-                            viewModel.cancelApkChoice()
-                            attachApkTo(choice.item.id)
-                        },
-                        onNeedApk = {
-                            apkDownloadHelpers.showInstructions {
-                                viewModel.beginApkSearch(choice.item, choice.selectedVersion?.target?.version)
-                            }
-                        },
-                        onUseSaved = { viewModel.useApkSource(preferInstalled = false) },
-                        onUseInstalled = { viewModel.useApkSource(preferInstalled = true) }
-                    )
-                }
-
-                // The same instructions the single-app flow shows before sending someone to download
-                // an APK, pointed at a queued app. Continuing hands off the link and then opens the
-                // file picker
-                QueueDialog.ApkSearch -> held(viewModel.apkSearch)?.let { search ->
-                    val bundleMetadata by viewModel.appMetadata.collectAsStateWithLifecycle()
-                    val metadata = bundleMetadata[search.item.packageName]
-
-                    DownloadInstructionsDialog(
-                        appName = search.item.appName,
-                        packageName = search.item.packageName,
-                        downloadUrl = search.url,
-                        requestedVersion = search.version,
-                        usingMountInstall = search.item.useMount,
-                        stockAppInstalled = search.item.source is BatchApkSource.Installed,
-                        downloadColor = metadata?.downloadColor ?: AppCardColorDefaults.defaultDownloadColor,
-                        apkFileType = metadata?.apkFileType,
-                        onDismiss = viewModel::cancelApkSearch,
-                        onOpenApkDownloadHelper = apkDownloadHelpers.open,
-                        onContinue = viewModel::confirmApkSearch
-                    )
-                }
-
-                // Waits on screen while the user is in the browser, so the picker opens on their tap
-                // once they are back rather than behind whatever the browser put in front
-                QueueDialog.AttachPrompt -> held(viewModel.attachPrompt)?.let { item ->
-                    FilePickerPromptDialog(
-                        appName = item.appName,
-                        packageName = item.packageName,
-                        isLoadingInstalledApps = false,
-                        onDismiss = viewModel::dismissAttachPrompt,
-                        onOpenFilePicker = {
-                            viewModel.dismissAttachPrompt()
-                            attachApkTo(item.id)
-                        },
-                        onUseInstalledApp = null,
-                        downloadedApk = viewModel.downloadedApk
-                    )
-                }
-
-                // The same dialog the single-app flow uses, pointed at one queued app instead of the
-                // patcher, so the queue never has to grow a second patch list
-                QueueDialog.Edit -> held(viewModel.edit)?.let { edit ->
-                    val sources by viewModel.sources.collectAsStateWithLifecycle()
-                    val sourcesByUid = remember(sources) { sources.associateBy { it.uid } }
-                    ExpertModeDialog(
-                        packageName = edit.packageName,
-                        appName = edit.appName,
-                        selection = ExpertPatchSelection(
-                            allPatchesInfo = edit.allPatchesInfo,
-                            options = edit.options,
-                            totalSelectedCount = edit.totalSelectedCount,
-                            changes = edit.changes,
-                            lockStateOf = edit::lockState,
-                            holdsUniversalPatches = edit::selectAllHoldsUniversal
-                        ),
-                        hasMultipleBundles = edit.hasMultipleBundles,
-                        patchActions = ExpertPatchActions(
-                            onPatchToggle = edit::togglePatch,
-                            onSelectAll = edit::selectAll,
-                            onDeselectAll = edit::deselectAll,
-                            onOptionChange = edit::updateOption,
-                            onResetOptions = edit::resetOptions
-                        ),
-                        usesPrerelease = { sourcesByUid[it]?.usesPrerelease == true },
-                        proceedText = stringResource(R.string.save),
-                        // The queue combines sources by design, and the tabs make it plain enough
-                        warnOnMultipleBundles = false,
-                        selectionPanel = expertSelectionPanel(edit),
-                        onDismiss = viewModel::cancelEdit,
-                        onProceed = viewModel::applyEdit
-                    )
-                }
-            }
-        }
+    val openFirstHelper by rememberUpdatedState(helpers.openFirst)
+    val autoDownload = viewModel.autoDownload?.takeUnless { it.launched }
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    LaunchedEffect(autoDownload, lifecycleState) {
+        // A helper started from the background would be refused by the system
+        if (autoDownload == null || lifecycleState != Lifecycle.State.RESUMED) return@LaunchedEffect
+        viewModel.onAutoDownloadLaunched()
+        if (openFirstHelper?.invoke() != true) viewModel.cancelAutoDownload()
     }
 
     // Saving a patched APK somewhere the user picks, the same export the single-app flow and
@@ -433,39 +274,6 @@ fun BatchPatcherScreen(
     // Keyed the way queued items are, which tells a clone apart from the app it was made from
     val updateChangelogs = remember(appChangelogs) {
         appChangelogs.values.filter { it.updates.isNotEmpty() }.associateBy { it.app.trackingKey }
-    }
-
-    // Cards clamp the failure text, so the full reason lives in the patcher's own error dialog
-    var errorItem by remember { mutableStateOf<BatchPatchItem?>(null) }
-    DialogHost(target = errorItem) { item ->
-        PatcherErrorDialog(
-            title = stringResource(R.string.patcher_failed_dialog_title),
-            packageName = item.packageName,
-            errorMessage = item.message ?: stringResource(R.string.patcher_unknown_error),
-            errorInfo = PatcherErrorInfo(
-                appName = item.appName,
-                packageName = item.packageName,
-                appVersion = item.version.orEmpty(),
-                patchCount = item.patchCount,
-                failedPatch = item.failedPatch,
-                bundles = item.patchSources,
-                stripsNativeLibs = null
-            ),
-            onDismiss = { errorItem = null }
-        )
-    }
-
-    // What the run of one app logged, which the summary still has once the queue moved past it
-    var reportItem by remember { mutableStateOf<BatchPatchItem?>(null) }
-    DialogHost(target = reportItem) { item ->
-        item.report?.let { report ->
-            PatchRunReportDialog(
-                appName = item.shownName,
-                packageName = item.packageName,
-                report = report,
-                onDismiss = { reportItem = null }
-            )
-        }
     }
 
     val isRunning = current?.phase == BatchPhase.RUNNING
@@ -694,8 +502,15 @@ fun BatchPatcherScreen(
                             onOpen = item.installedPackageName
                                 ?.takeIf { item.installOutcome == BatchInstallOutcome.INSTALLED }
                                 ?.let { { viewModel.openApp(it) } },
-                            onShowReport = item.report?.let { { reportItem = item } },
-                            onShowError = { errorItem = item }
+                            onShowReport = item.report?.let { report ->
+                                { onOpen(Screen.RunReport(item.packageName, item.shownName, report)) }
+                            },
+                            // Cards clamp the failure text, so the full reason has a page of its own
+                            onShowError = {
+                                onOpen(
+                                    Screen.RunFailure(PatcherFailure.PATCHING, item.errorInfo(), item.message.orEmpty())
+                                )
+                            }
                         )
                     }
                 }
@@ -789,8 +604,6 @@ private fun BatchRun(
     }
 }
 
-/** The dialogs of the queue that hand over to one another, see [DialogStack]. */
-private enum class QueueDialog { SourcePick, ApkChoice, ApkSearch, AttachPrompt, Edit }
 
 /** Queue counter shown above the patching screen while an app is being worked on. */
 @Composable

@@ -23,7 +23,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -48,12 +47,12 @@ import app.morphe.manager.domain.bundles.versionStatus
 import app.morphe.manager.domain.installer.HiddenMountCause
 import app.morphe.manager.domain.installer.shareApks
 import app.morphe.manager.domain.links.AppLinksStatus
+import app.morphe.manager.ui.model.InstallState
 import app.morphe.manager.ui.model.PatchedApp
 import app.morphe.manager.ui.model.installOffers
 import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.ui.screen.shared.Animations
 import app.morphe.manager.ui.theme.AppCardColorDefaults
 import app.morphe.manager.ui.viewmodel.HomeViewModel
 import app.morphe.manager.ui.viewmodel.InstallViewModel
@@ -201,6 +200,14 @@ fun InstalledAppInfoScreen(
         ConfirmSubject(name = appLabel) { modifier -> InstalledAppIcon(modifier) }
     }
 
+    AskOnScreen(
+        subject = viewModel.installConflict,
+        screen = { request, conflict ->
+            Screen.InstallConflict(request, PatchedApp(packageName, catalogPackageName, appLabel), conflict)
+        },
+        onAnswer = installViewModel::answerConflict
+    )
+
     // Every question raised over the page wears the app's color, as the page itself does
     ProvideAccent(infoAccentColor) {
         InstallerFlowDialogs(installViewModel)
@@ -230,27 +237,6 @@ fun InstalledAppInfoScreen(
                     showUninstallConfirm = false
                 },
                 onDismiss = { showUninstallConfirm = false }
-            )
-        }
-
-        DialogHost(target = viewModel.installConflict) { conflict ->
-            SignatureConflictDialog(
-                title = stringResource(R.string.patcher_conflict_title),
-                name = appLabel,
-                message = conflict.hint.text(LocalResources.current),
-                icon = { InstalledAppIcon(Modifier.fillMaxSize()) },
-                keys = conflict.keys,
-                onUninstall = if (conflict.canUninstall) {
-                    { installViewModel.requestUninstall(conflict.packageName, installAfterUninstall = true) }
-                } else {
-                    null
-                },
-                onDismiss = installViewModel::resetInstallState,
-                onIgnore = if (conflict.canIgnoreSignatureMismatch) {
-                    installViewModel::installIgnoringSignatureMismatch
-                } else {
-                    null
-                }
             )
         }
 
@@ -286,9 +272,6 @@ fun InstalledAppInfoScreen(
         }
     }
 
-    // Opened over this page, so backing out of it lands here
-    PatchFlowDialogs(homeViewModel = homeViewModel, onOpen = onOpen)
-
     val split = hasRoomForPanes()
 
     // Offered only once another version, usually a store update, replaced the mount. An unmounted
@@ -304,7 +287,7 @@ fun InstalledAppInfoScreen(
         MountRestore(
             versions = installedVersion.withVersionPrefix() to loadedApp.version.withVersionPrefix(),
             label = installState.stageLabel(),
-            isRunning = installState is InstallViewModel.InstallState.Installing,
+            isRunning = installState is InstallState.Installing,
             onRestore = viewModel::restoreMount,
             onOpenPlayStore = if (viewModel.isReplacedByPlayStore) {
                 { context.openPlayStorePage(loadedApp.currentPackageName) }
@@ -1000,7 +983,7 @@ private fun installedAppActionGroups(
     onUninstall: () -> Unit,
     onDelete: () -> Unit
 ): List<List<ActionItem>> {
-    val isInstalling = installViewModel.installState is InstallViewModel.InstallState.Installing
+    val isInstalling = installViewModel.installState is InstallState.Installing
     val isMountBusy = installViewModel.mountOperation != null
     val stageLabel = installViewModel.installState.stageLabel()
     val packageName = installedApp.currentPackageName
@@ -1092,8 +1075,8 @@ private fun installedAppActionGroups(
 
 /** The step a running mount install is on, in the words its buttons show. */
 @Composable
-private fun InstallViewModel.InstallState.stageLabel(): String? =
-    (this as? InstallViewModel.InstallState.Installing)?.stage?.let { stringResource(it.labelRes) }
+private fun InstallState.stageLabel(): String? =
+    (this as? InstallState.Installing)?.stage?.let { stringResource(it.labelRes) }
 
 /** The [primary] button over the [groups] of the rest, see [ActionGroup]. */
 @Composable

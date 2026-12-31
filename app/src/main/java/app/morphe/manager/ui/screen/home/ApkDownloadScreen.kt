@@ -21,6 +21,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -28,21 +29,18 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.ApkDownloadSource
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.screen.shared.*
+import app.morphe.manager.ui.theme.AppCardColorDefaults
 import app.morphe.manager.ui.theme.contrastingContent
+import app.morphe.manager.ui.theme.downloadColor
 import app.morphe.manager.ui.theme.ensureContrast
 import app.morphe.manager.ui.theme.isDarkTheme
+import app.morphe.manager.ui.viewmodel.RunSetup
 import app.morphe.manager.util.*
 import app.morphe.patcher.patch.ApkFileType
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -190,100 +188,73 @@ private fun ApkDownloadSource.instructionSteps(
 }
 
 /**
- * Dialog 2: Download instructions dialog.
+ * Walks the user through downloading the APK a run needs: the link to it, the steps on the website
+ * it leads to, and a trusted helper app that can fetch it instead.
  *
- * @param downloadUrl Best link known so far. Null or still unresolved keeps the wording generic.
- * @param requestedVersion Version the APK has to be. Null when any version can be patched.
- * @param downloadColor App accent color, which APKMirror tints its download button with.
- * @param apkFileType File type the bundle asks for, which APKMirror and APKCube put on their buttons.
- * @param onOpenApkDownloadHelper Downloads through a trusted helper app, null while none is.
- * @param onTrustApkDownloadHelpers Opens where a helper installed but not trusted yet is let in,
- * null while there is none or nowhere to open that from.
- * @param onContinue Moves on to picking the downloaded file once the link is handed off, given how
- * to hand it off. That returns false when the link could not be passed on.
+ * @param startHelper Has a helper download the APK, see [ApkPickers.startHelper].
+ * @param onOpenHelperSettings Opens where a helper installed but not trusted yet is let in.
  */
 @Composable
-internal fun DialogHostScope.DownloadInstructionsDialog(
-    appName: String,
-    packageName: String?,
-    downloadUrl: String?,
-    requestedVersion: String?,
-    usingMountInstall: Boolean,
-    stockAppInstalled: Boolean,
-    downloadColor: Color,
-    apkFileType: ApkFileType?,
-    onDismiss: () -> Unit,
-    onOpenApkDownloadHelper: (() -> Unit)? = null,
-    onTrustApkDownloadHelpers: (() -> Unit)? = null,
-    onContinue: (handOff: (String) -> Boolean) -> Unit
+fun ApkDownloadScreen(
+    setup: RunSetup,
+    startHelper: (ApkDownloadHelperContract.Helper) -> Boolean,
+    onOpenHelperSettings: () -> Unit,
+    onBack: () -> Unit
 ) {
+    // Held as the page leaves, by when the run may have let go of it
+    val request = rememberLatest(setup.apkRequest) ?: return
+    val requestedVersion = request.requestedVersion
+    val metadata = rememberAppMetadata()[request.packageName]
+
     val uriHandler = LocalUriHandler.current
     val copyToClipboard = rememberCopyToClipboard(stringResource(R.string.home_download_instructions_link_copied))
-    val openLink = { onContinue { url -> runCatching { uriHandler.openUri(url) }.isSuccess } }
+    val openLink = { setup.leaveForDownload { url -> runCatching { uriHandler.openUri(url) }.isSuccess } }
     // A copied link is opened in another browser or a download manager, and the file it fetches
     // comes back through the same picker an opened one leads to
-    val copyLink = { onContinue { url -> copyToClipboard(url); true } }
+    val copyLink = { setup.leaveForDownload { url -> copyToClipboard(url); true } }
 
-    // Read off the link the caller holds rather than kept here, so a dialog the screen brings back
-    // shows the steps already found instead of finding them all over again
-    val source = remember(downloadUrl) { ApkDownloadSource.from(downloadUrl) }
+    // Read off the link the run holds rather than kept here, so a page come back to shows the
+    // steps already found instead of finding them all over again
+    val source = remember(request.downloadUrl) { ApkDownloadSource.from(request.downloadUrl) }
 
     // Nothing can be said about the download until the redirect lands, and the link on hand
     // until then is the unfollowed one, which is exactly what must not be opened
     val resolving = source == ApkDownloadSource.Unresolved
 
-    // Latched for the same reason as the instructions above: dismissing the dialog withdraws the
-    // helper actions at once, and a dialog that drops one mid-exit reads as a glitch
-    val offersHelper = latchedOnce(onOpenApkDownloadHelper != null)
-    val offersTrust = latchedOnce(onTrustApkDownloadHelpers != null)
-
-    val continueText = stringResource(
-        R.string.home_download_instructions_continue_to,
-        source.destinationLabel()
-    )
-
-    // What the steps fetch, since the dialog before this one named it and is gone by now. The
-    // version copies on a press, for a site searched by hand
-    val copyVersion = rememberCopyToClipboard(stringResource(R.string.home_version_copied))
-    val description = remember(appName, requestedVersion, copyVersion) {
-        buildAnnotatedString {
-            append(appName)
-            if (requestedVersion != null) {
-                append(" · ")
-                withLink(
-                    LinkAnnotation.Clickable(
-                        tag = "version",
-                        styles = TextLinkStyles(SpanStyle(textDecoration = TextDecoration.Underline)),
-                        linkInteractionListener = { copyVersion(requestedVersion) }
-                    )
-                ) { append(requestedVersion.withVersionPrefix()) }
-            }
+    val helpers = rememberApkDownloadHelpers(setup, startHelper)
+    // Once as the page opens, so it is there to go back to where the helper finds nothing
+    var openedDirectly by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(helpers.isResolved) {
+        if (helpers.isResolved && helpers.opensDirectly && !openedDirectly) {
+            openedDirectly = true
+            helpers.open?.invoke()
         }
     }
 
-    AppDialog(
-        onDismissRequest = onDismiss,
-        accentColor = rememberAppColor(packageName),
+    RunStepScaffold(
         title = stringResource(R.string.home_download_instructions_title),
-        description = description,
+        packageName = request.packageName,
+        appName = request.appName,
+        onBack = onBack,
         footer = {
             AppDialogActions(
                 actions = listOfNotNull(
                     DialogAction(
-                        text = continueText,
+                        text = stringResource(
+                            R.string.home_download_instructions_continue_to,
+                            source.destinationLabel()
+                        ),
                         onClick = openLink,
                         icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored,
                         enabled = !resolving
                     ),
-                    if (offersHelper) {
+                    helpers.open?.let {
                         DialogAction(
                             text = stringResource(R.string.home_apk_helper_download),
-                            // Nothing to open once the action is withdrawn, which is only the case
-                            // while the dialog is on its way out
-                            onClick = { onOpenApkDownloadHelper?.invoke() },
+                            onClick = it,
                             icon = MaterialSymbols.Rounded.Download
                         )
-                    } else null,
+                    },
                     DialogAction(
                         text = stringResource(R.string.home_download_instructions_copy_link),
                         onClick = copyLink,
@@ -295,92 +266,98 @@ internal fun DialogHostScope.DownloadInstructionsDialog(
             )
         }
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)) {
-            // Waiting shows as waiting rather than as instructions that rewrite themselves once
-            // the destination turns out to be a different website
-            Crossfade(
-                targetState = source,
-                // Neither the wait nor the site specific steps are the same height, so the dialog
-                // grows into whatever it ends up holding
-                modifier = Modifier.animateContentSize(),
-                animationSpec = tween(Defaults.ANIMATION_DURATION_SHORT),
-                label = "downloadInstructions"
-            ) { currentSource ->
-                if (currentSource == ApkDownloadSource.Unresolved) {
-                    PulsingLogoWithCaption(
-                        caption = stringResource(R.string.home_download_instructions_finding),
-                        size = 96.dp,
-                        spacing = 12.dp
-                    )
-                    return@Crossfade
-                }
+        // What the steps fetch, which copies on a press for a site searched by hand
+        VersionCard(
+            version = requestedVersion,
+            tags = versionTagsOf(isUnpatched = true),
+            buildCode = request.compatibleVersions.buildCodeOf(requestedVersion)
+        )
 
-                val mountInstallRequired = usingMountInstall && !stockAppInstalled
-                val steps = currentSource.instructionSteps(
-                    requestedVersion = requestedVersion,
-                    mountInstallRequired = mountInstallRequired
+        // Waiting shows as waiting rather than as instructions that rewrite themselves once
+        // the destination turns out to be a different website
+        Crossfade(
+            targetState = source,
+            // Neither the wait nor the site specific steps are the same height, so the page
+            // grows into whatever it ends up holding
+            modifier = Modifier.animateContentSize(),
+            animationSpec = tween(Defaults.ANIMATION_DURATION_SHORT),
+            label = "downloadInstructions"
+        ) { currentSource ->
+            if (currentSource == ApkDownloadSource.Unresolved) {
+                PulsingLogoWithCaption(
+                    caption = stringResource(R.string.home_download_instructions_finding),
+                    size = 96.dp,
+                    spacing = 12.dp
                 )
+                return@Crossfade
+            }
 
-                // On a card of their own, as the version lists before them are, numbered down a rail
-                SurfaceCard(
-                    cornerRadius = Defaults.CornerLarge,
-                    showBorder = true,
-                    color = MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp)
+            val steps = currentSource.instructionSteps(
+                requestedVersion = requestedVersion,
+                mountInstallRequired = request.lacksMountTarget
+            )
+
+            // On a card of their own, as the version lists before them are, numbered down a rail
+            SurfaceCard(
+                cornerRadius = Defaults.CornerLarge,
+                showBorder = true,
+                color = MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp)
+            ) {
+                Column(
+                    modifier = Modifier.padding(
+                        horizontal = Defaults.SpaceLarge,
+                        vertical = Defaults.SpaceMedium
+                    )
                 ) {
-                    Column(
-                        modifier = Modifier.padding(
-                            horizontal = Defaults.SpaceLarge,
-                            vertical = Defaults.SpaceMedium
-                        )
-                    ) {
-                        steps.forEachIndexed { index, step ->
-                            InstructionStep(
-                                number = index + 1,
-                                isLast = index == steps.lastIndex
-                            ) {
-                                Text(
-                                    text = step.text,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
+                    steps.forEachIndexed { index, step ->
+                        InstructionStep(
+                            number = index + 1,
+                            isLast = index == steps.lastIndex
+                        ) {
+                            Text(
+                                text = step.text,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
 
-                                step.button?.let { button ->
-                                    Box(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        SiteDownloadButton(
-                                            button = button,
-                                            downloadColor = downloadColor,
-                                            apkFileType = apkFileType
-                                        )
-                                    }
-                                }
-
-                                step.note?.let { note ->
-                                    Footnote(
-                                        text = note,
-                                        tone = step.noteTone
+                            step.button?.let { button ->
+                                Box(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    SiteDownloadButton(
+                                        button = button,
+                                        downloadColor = metadata?.downloadColor
+                                            ?: AppCardColorDefaults.defaultDownloadColor,
+                                        // What the bundle asks for, as the sites label their buttons
+                                        apkFileType = metadata?.apkFileType
                                     )
                                 }
+                            }
+
+                            step.note?.let { note ->
+                                Footnote(
+                                    text = note,
+                                    tone = step.noteTone
+                                )
                             }
                         }
                     }
                 }
             }
+        }
 
-            // A helper the user has installed but not trusted is not offered above, so this says why
-            if (offersTrust) {
-                Notice(
-                    text = stringResource(R.string.home_apk_helper_untrusted),
-                    tone = SemanticTone.Primary,
-                    icon = MaterialSymbols.Rounded.Download,
-                    action = NoticeAction(
-                        text = stringResource(R.string.home_apk_helper_untrusted_action),
-                        onClick = { onTrustApkDownloadHelpers?.invoke() }
-                    )
+        // A helper the user has installed but not trusted is not offered above, so this says why
+        if (helpers.hasUntrusted) {
+            Notice(
+                text = stringResource(R.string.home_apk_helper_untrusted),
+                tone = SemanticTone.Primary,
+                icon = MaterialSymbols.Rounded.Download,
+                action = NoticeAction(
+                    text = stringResource(R.string.home_apk_helper_untrusted_action),
+                    onClick = onOpenHelperSettings
                 )
-            }
+            )
         }
     }
 }
@@ -696,14 +673,3 @@ private fun InstructionStep(
         )
     }
 }
-
-/** True from the first time [present] is, as a dialog holds what it offered while it animates out. */
-@Composable
-private fun latchedOnce(present: Boolean): Boolean {
-    // Read only as the caller recomposes for [present] anyway, so a plain field is enough
-    val latch = remember { Latch() }
-    if (present) latch.on = true
-    return latch.on
-}
-
-private class Latch(var on: Boolean = false)

@@ -54,7 +54,9 @@ val viewModelModule = module {
     viewModelOf(::AccessTokensViewModel)
     viewModelOf(::PatcherViewModel)
     viewModelOf(::BatchPatcherViewModel)
+    viewModelOf(::InstalledAppsViewModel)
     viewModelOf(::InstallViewModel)
+    viewModelOf(::InstallerUnavailableViewModel)
     viewModelOf(::UpdateViewModel)
     viewModelOf(::ImportExportViewModel)
     viewModelOf(::AboutViewModel)
@@ -67,6 +69,8 @@ val viewModelModule = module {
     viewModelOf(::AppliedPatchesViewModel)
     viewModelOf(::ChangelogViewModel)
     viewModelOf(::AppLinksViewModel)
+    viewModelOf(::IconCreatorViewModel)
+    viewModelOf(::HeaderCreatorViewModel)
     viewModelOf(::PatchedApksViewModel)
     viewModelOf(::OriginalApksViewModel)
     // One of its own for each screen that edits a selection, as it holds that screen's panel

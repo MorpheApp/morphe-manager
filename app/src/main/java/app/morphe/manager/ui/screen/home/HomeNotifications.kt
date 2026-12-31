@@ -192,7 +192,14 @@ private fun homeAlerts(notifications: HomeNotificationsUi): List<HomeAlert> {
     val batchRun = notifications.batchQueue.run
     val batchRunning = batchRun?.isActive == true
     val batchFinished = batchRun?.hasOutcome == true
-    val batchSucceeded = (batchRun?.succeeded ?: 0) > 0
+    val [batchTone, batchIcon, batchTitle] = when {
+        // Some of its apps are still to be patched, however many are done
+        batchRun?.wasStopped == true ->
+            Triple(SemanticTone.Warning, MaterialSymbols.Rounded.Stop, R.string.batch_patch_stopped_title)
+        (batchRun?.succeeded ?: 0) > 0 ->
+            Triple(SemanticTone.Success, MaterialSymbols.Rounded.Check, R.string.patcher_complete_title)
+        else -> Triple(SemanticTone.Error, MaterialSymbols.Rounded.Error, R.string.patcher_failed_title)
+    }
     val queued = notifications.batchQueue.saved?.queued.orEmpty()
     val repatch = notifications.repatchAvailable
     // Beside a waiting queue the update alert only counts the apps a tap would add to it
@@ -300,11 +307,9 @@ private fun homeAlerts(notifications: HomeNotificationsUi): List<HomeAlert> {
         alert(
             key = "batch_finished",
             visible = batchFinished,
-            tone = if (batchSucceeded) SemanticTone.Success else SemanticTone.Error,
-            icon = if (batchSucceeded) MaterialSymbols.Rounded.Check else MaterialSymbols.Rounded.Error,
-            title = stringResource(
-                if (batchSucceeded) R.string.patcher_complete_title else R.string.patcher_failed_title
-            ),
+            tone = batchTone,
+            icon = batchIcon,
+            title = stringResource(batchTitle),
             subtitle = stringResource(
                 R.string.batch_patch_summary,
                 (batchRun?.succeeded ?: 0).toString(),

@@ -43,6 +43,7 @@ import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.selection.appliedPatches
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.patcher.util.NativeLibs
+import app.morphe.manager.ui.model.InstallState
 import app.morphe.manager.ui.model.appliedBundles
 import app.morphe.manager.ui.model.displayedPackageInfo
 import app.morphe.manager.ui.model.trackedInstallPresentation
@@ -181,8 +182,8 @@ class InstalledAppInfoViewModel(
     private val earlierInstallState = installer.installState
 
     /** What an install from this page ran into, until it is answered. */
-    val installConflict: InstallViewModel.InstallState.Conflict?
-        get() = (installer.installState as? InstallViewModel.InstallState.Conflict).takeIf { it !== earlierInstallState }
+    val installConflict: InstallState.Conflict?
+        get() = (installer.installState as? InstallState.Conflict).takeIf { it !== earlierInstallState }
 
     // Counts the changes to the install that its record does not tell
     private val stateChanges = MutableStateFlow(0)
@@ -219,6 +220,10 @@ class InstalledAppInfoViewModel(
             }
         }
         observeInstaller()
+        // Also what the installer has no result for, such as an uninstall whose install is then given up on
+        viewModelScope.launch {
+            pm.packageChanges.filter { it == packageName }.collect { refreshAppState() }
+        }
     }
 
     /** Follows what the installer does from here on, also while another screen is open over the page. */
@@ -226,8 +231,8 @@ class InstalledAppInfoViewModel(
         viewModelScope.launch {
             snapshotFlow { installer.installState }.drop(1).collect { state ->
                 when (state) {
-                    is InstallViewModel.InstallState.Installed -> refreshAppState()
-                    is InstallViewModel.InstallState.Error -> messages.show(state.message)
+                    is InstallState.Installed -> refreshAppState()
+                    is InstallState.Error -> messages.show(state.message)
                     else -> Unit
                 }
             }

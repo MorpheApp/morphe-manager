@@ -5,19 +5,29 @@
 
 package app.morphe.manager.ui.model.navigation
 
+import androidx.annotation.StringRes
 import androidx.navigation3.runtime.NavKey
 import app.morphe.manager.domain.batch.BatchTarget
+import app.morphe.manager.domain.installer.InstallerManager
+import app.morphe.manager.patcher.progress.PatchRunReport
+import app.morphe.manager.ui.model.ApkProblem
 import app.morphe.manager.ui.model.ChangelogRequest
+import app.morphe.manager.ui.model.ConflictAnswer
+import app.morphe.manager.ui.model.InstallState
 import app.morphe.manager.ui.model.PatchedApp
+import app.morphe.manager.ui.model.PatcherErrorInfo
+import app.morphe.manager.ui.model.PatcherFailure
 import app.morphe.manager.ui.model.PeopleList
 import app.morphe.manager.ui.model.SavedApkType
 import app.morphe.manager.ui.model.SavedSelection
+import app.morphe.manager.ui.model.UnavailableInstallerAnswer
 import kotlinx.serialization.Serializable
+import java.io.File
 import java.util.UUID
 
 /**
  * A screen of the app along with what it opens on. Which screens are open is up to the
- * [app.morphe.manager.ui.viewmodel.Navigator], which saves them as they are.
+ * [app.morphe.manager.ui.viewmodel.Navigator], which saves them as they are, all but the [Unsaved] ones.
  */
 @Serializable
 sealed interface Screen : NavKey {
@@ -65,6 +75,14 @@ sealed interface Screen : NavKey {
     /** The key a refused release of the source [uid] is signed with, against the one it trusts. */
     @Serializable
     data class SigningKey(val uid: Int) : Screen
+
+    /**
+     * What keeps the source [uid] from being patched with, as it needs a newer patcher than this manager has.
+     *
+     * @param patcherVersion The version of the patcher it needs.
+     */
+    @Serializable
+    data class ManagerOutdated(val uid: Int, val sourceName: String, val patcherVersion: String) : Screen
 
     /** What is new in the sources of a [request]. */
     @Serializable
@@ -161,4 +179,103 @@ sealed interface Screen : NavKey {
         @Serializable(with = PatcherInputSerializer::class) val input: PatcherInput,
         val id: String = UUID.randomUUID().toString()
     ) : Screen
+
+    /**
+     * A screen of what only the running app holds. It is left out of what is saved, so the one under it
+     * is there once the system has ended the app.
+     */
+    sealed interface Unsaved : Screen
+
+    /**
+     * A step of setting a run up, which shows what the run knows by then, see
+     * [app.morphe.manager.ui.viewmodel.RunSetup]. It closes along with the run.
+     */
+    sealed interface RunStep : Unsaved {
+        /** The queue the app is in, null for a run of one app. */
+        val queue: BatchPatcher?
+    }
+
+    /** Which of its sources an app is patched from, asked in simple mode. */
+    data class SourceChoice(override val queue: BatchPatcher? = null) : RunStep
+
+    /** Where the APK of an app comes from. */
+    data class ApkSource(override val queue: BatchPatcher? = null) : RunStep
+
+    /** How the APK of an app is downloaded. */
+    data class ApkDownload(override val queue: BatchPatcher? = null) : RunStep
+
+    /** The APK file of an app, picked by the user or waited for while they download it. */
+    data class ApkFile(override val queue: BatchPatcher? = null) : RunStep
+
+    /** The installed apps, one of which is patched with universal patches. */
+    data object InstalledApps : RunStep {
+        override val queue: BatchPatcher? get() = null
+    }
+
+    /** The [problem] a run of one app has come upon. */
+    data class RunProblem(val problem: ApkProblem) : RunStep {
+        override val queue: BatchPatcher? get() = null
+    }
+
+    /** The patches an app is built with, picked by hand. */
+    data class PatchChoice(override val queue: BatchPatcher? = null) : RunStep
+
+    /** The options of the patch [patchName] of the source [bundleUid], opened from the [PatchChoice]. */
+    data class PatchOptions(
+        val bundleUid: Int,
+        val patchName: String,
+        override val queue: BatchPatcher? = null
+    ) : RunStep
+
+    /** What the run of the app [packageName] logged. */
+    data class RunReport(val packageName: String, val appName: String, val report: PatchRunReport) : Unsaved
+
+    /** Why the run of an app or the install of what it built failed, with what either said, if anything. */
+    data class RunFailure(val failure: PatcherFailure, val info: PatcherErrorInfo, val message: String) : Unsaved
+
+    /** A screen opened for what it is closed with, which goes to whoever made the [request]. */
+    sealed interface ForResult<out T : Any> : Unsaved {
+        val request: String
+    }
+
+    /**
+     * The files on the device, to pick from.
+     *
+     * @param mimeTypes What the files shown are narrowed down to, where that says which they are.
+     * @param multiple Whether several can be picked, across folders too.
+     * @param allowFolderSelection Whether it is a folder that is picked, which can be made there too.
+     * @param suggestedFolderName Names a folder made there until the user types another.
+     */
+    data class FilePicker(
+        override val request: String,
+        val mimeTypes: List<String>,
+        val multiple: Boolean = false,
+        val allowFolderSelection: Boolean = false,
+        val suggestedFolderName: String? = null
+    ) : ForResult<List<File>>
+
+    /** The editor making an icon for the app of [packageName], closed with the folder it is written to. */
+    data class IconCreator(override val request: String, val packageName: String) : ForResult<String>
+
+    /** The editor making a header for the app of [packageName], closed with the folder it is written to. */
+    data class HeaderCreator(override val request: String, val packageName: String) : ForResult<String>
+
+    /**
+     * The [conflict] keeping an [app] from being installed, closed with what to do about it.
+     *
+     * @param isExpected Whether it is a step on the way, the app having been patched from the one installed.
+     */
+    data class InstallConflict(
+        override val request: String,
+        val app: PatchedApp,
+        val conflict: InstallState.Conflict,
+        val isExpected: Boolean = false
+    ) : ForResult<ConflictAnswer>
+
+    /** The [installer] of an install that cannot be used for [reason], closed with how to go on without it. */
+    data class InstallerUnavailable(
+        override val request: String,
+        val installer: InstallerManager.Entry,
+        @param:StringRes val reason: Int?
+    ) : ForResult<UnavailableInstallerAnswer>
 }

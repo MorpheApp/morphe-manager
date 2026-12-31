@@ -7,26 +7,26 @@ package app.morphe.manager.ui.screen
 
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.viewmodel.ViewModelStoreProvider
+import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreProvider
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import app.morphe.manager.R
 import app.morphe.manager.ui.model.navigation.Screen
+import app.morphe.manager.ui.model.navigation.SettingsSubpage
 import app.morphe.manager.ui.screen.games.MiniGamesScreen
-import app.morphe.manager.ui.screen.home.AppLinksScreen
-import app.morphe.manager.ui.screen.home.AppPatchSourcesScreen
-import app.morphe.manager.ui.screen.home.AppPatchesScreen
-import app.morphe.manager.ui.screen.home.AppliedPatchesScreen
-import app.morphe.manager.ui.screen.home.HiddenAppsScreen
-import app.morphe.manager.ui.screen.home.InstalledAppInfoScreen
-import app.morphe.manager.ui.screen.home.ManagerChangelogScreen
-import app.morphe.manager.ui.screen.home.OnboardingState
-import app.morphe.manager.ui.screen.patcher.PatchingBackground
+import app.morphe.manager.ui.screen.home.*
+import app.morphe.manager.ui.screen.patcher.*
 import app.morphe.manager.ui.screen.settings.SettingsSubpageScreen
 import app.morphe.manager.ui.screen.settings.advanced.AccessTokensScreen
 import app.morphe.manager.ui.screen.settings.advanced.CustomBrandingScreen
@@ -44,19 +44,27 @@ import app.morphe.manager.ui.screen.settings.system.PeopleScreen
 import app.morphe.manager.ui.screen.settings.system.SavedApksScreen
 import app.morphe.manager.ui.screen.settings.system.SavedPatchesScreen
 import app.morphe.manager.ui.screen.shared.Animations
+import app.morphe.manager.ui.screen.shared.FilePickerScreen
+import app.morphe.manager.ui.screen.shared.HeaderCreatorScreen
+import app.morphe.manager.ui.screen.shared.IconCreatorScreen
+import app.morphe.manager.ui.screen.shared.LocalNavigator
 import app.morphe.manager.ui.screen.shared.ModalLayer
 import app.morphe.manager.ui.screen.shared.getAsState
+import app.morphe.manager.ui.screen.shared.rememberLatest
 import app.morphe.manager.ui.screen.shared.sharedAxisZEnter
 import app.morphe.manager.ui.screen.shared.sharedAxisZExit
 import app.morphe.manager.ui.screen.sources.ChangelogScreen
 import app.morphe.manager.ui.screen.sources.SigningKeyScreen
 import app.morphe.manager.ui.screen.sources.SourceAppsScreen
 import app.morphe.manager.ui.screen.sources.SourcePatchesScreen
+import app.morphe.manager.ui.viewmodel.BatchPatcherViewModel
 import app.morphe.manager.ui.viewmodel.HomeViewModel
 import app.morphe.manager.ui.viewmodel.InstallViewModel
 import app.morphe.manager.ui.viewmodel.MainViewModel
 import app.morphe.manager.ui.viewmodel.Navigator
+import app.morphe.manager.ui.viewmodel.PatchFlow
 import app.morphe.manager.ui.viewmodel.PatcherViewModel
+import app.morphe.manager.ui.viewmodel.RunSetup
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -88,92 +96,306 @@ fun AppNavigation(
         if (!patching) background.completed = false
     }
 
-    NavDisplay(
-        backStack = navigator.screens,
-        modifier = modifier,
-        onBack = navigator::back,
-        entryDecorators = listOf(
-            rememberSaveableStateHolderNavEntryDecorator(),
-            rememberViewModelStoreNavEntryDecorator(),
-            ModalLayerDecorator
-        ),
-        // Every screen opens deeper than the main one along Material's shared Z axis, rather than
-        // sideways, which the main screen's own pages already move. Back runs it in reverse, and
-        // under the predictive gesture the screen leaving shrinks away instead
-        transitionSpec = { sharedAxisZEnter(forward = true) togetherWith sharedAxisZExit(forward = true) },
-        popTransitionSpec = { sharedAxisZEnter(forward = false) togetherWith sharedAxisZExit(forward = false) },
-        predictivePopTransitionSpec = { sharedAxisZEnter(forward = false) togetherWith Animations.predictiveBackExit },
-        // Asked for its screens only as they open and close, so what changes while one is open has
-        // to be read inside it. A value captured from out here would stay as it was
-        entryProvider = entryProvider {
-            entry<Screen.Home> {
-                HomeScreen(
-                    homeViewModel = homeViewModel,
-                    onOpen = navigator::open,
-                    onStartTour = mainViewModel::startTour,
-                    onboardingState = tour.takeIf { mainViewModel.tourRunning }
-                )
-            }
+    // Kept here for a queue to share its view model with the screens its apps are set up on
+    val stores = rememberViewModelStoreProvider()
 
-            entry<Screen.Patcher>(clazzContentKey = { it.id }) { screen ->
-                // One installer for the run and its screen, so an install the run starts on its
-                // own reports where the user looks
-                val installViewModel: InstallViewModel = koinViewModel()
-                val patcherViewModel: PatcherViewModel = koinViewModel { parametersOf(screen.input, installViewModel) }
-                val leave = {
-                    patcherViewModel.stopCompletionSound()
-                    navigator.close(screen)
+    CompositionLocalProvider(LocalNavigator provides navigator) {
+        val pickers = rememberApkPickers(homeViewModel.patchFlow)
+
+        NavDisplay(
+            backStack = navigator.screens,
+            modifier = modifier,
+            onBack = navigator::back,
+            entryDecorators = listOf(
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator(stores),
+                ModalLayerDecorator
+            ),
+            // Every screen opens deeper than the main one along Material's shared Z axis, rather than
+            // sideways, which the main screen's own pages already move. Back runs it in reverse, and
+            // under the predictive gesture the screen leaving shrinks away instead
+            transitionSpec = { sharedAxisZEnter(forward = true) togetherWith sharedAxisZExit(forward = true) },
+            popTransitionSpec = { sharedAxisZEnter(forward = false) togetherWith sharedAxisZExit(forward = false) },
+            predictivePopTransitionSpec = { sharedAxisZEnter(forward = false) togetherWith Animations.predictiveBackExit },
+            // Asked for its screens only as they open and close, so what changes while one is open has
+            // to be read inside it. A value captured from out here would stay as it was
+            entryProvider = entryProvider {
+                entry<Screen.Home> {
+                    HomeScreen(
+                        homeViewModel = homeViewModel,
+                        onOpen = navigator::open,
+                        onStartTour = mainViewModel::startTour,
+                        onboardingState = tour.takeIf { mainViewModel.tourRunning }
+                    )
                 }
-                PatcherScreen(
-                    patcherViewModel = patcherViewModel,
-                    installViewModel = installViewModel,
-                    background = background,
-                    onOpen = navigator::open,
-                    onBack = leave,
-                    onChangePatches = {
-                        leave()
-                        homeViewModel.patchFlow.reopenPatchSelection(screen.input)
-                    },
-                    onStartTour = mainViewModel::startTour,
-                    onDeclineTour = mainViewModel::declineTour,
-                    onOpenGames = openGames(),
-                    onUpdateManager = {
-                        leave()
-                        navigator.open(Screen.ManagerChangelog(expectsUpdate = true))
+
+                entry<Screen.Patcher>(clazzContentKey = { it.id }) { screen ->
+                    // One installer for the run and its screen, so an install the run starts on its
+                    // own reports where the user looks
+                    val installViewModel: InstallViewModel = koinViewModel()
+                    val patcherViewModel: PatcherViewModel = koinViewModel { parametersOf(screen.input, installViewModel) }
+                    val leave = {
+                        patcherViewModel.stopCompletionSound()
+                        navigator.close(screen)
                     }
-                )
-            }
+                    PatcherScreen(
+                        patcherViewModel = patcherViewModel,
+                        installViewModel = installViewModel,
+                        background = background,
+                        onOpen = navigator::open,
+                        onBack = leave,
+                        onChangePatches = {
+                            leave()
+                            homeViewModel.patchFlow.reopenPatchSelection(screen.input)
+                        },
+                        onStartTour = mainViewModel::startTour,
+                        onDeclineTour = mainViewModel::declineTour,
+                        onOpenGames = openGames(),
+                        // Leaves the run nothing to go on with, so there is no way back to it
+                        onManagerOutdated = { outdated -> navigator.replace(outdated) { it == screen } }
+                    )
+                }
 
-            entry<Screen.BatchPatcher> { screen ->
-                BatchPatcherScreen(
-                    targets = screen.targets,
-                    homeApps = homeViewModel.apps,
-                    background = background,
-                    onOpen = navigator::open,
-                    onBack = { navigator.close(screen) },
-                    onStartTour = mainViewModel::startTour,
-                    onDeclineTour = mainViewModel::declineTour,
-                    onOpenGames = openGames()
-                )
-            }
+                entry<Screen.BatchPatcher>(clazzContentKey = { it.contentKey }) { screen ->
+                    val batchViewModel = batchPatcherViewModel(screen, stores)
+                    BatchPatcherScreen(
+                        homeApps = homeViewModel.apps,
+                        background = background,
+                        startHelper = { pickers.startHelper(batchViewModel, it) },
+                        onOpen = navigator::open,
+                        onBack = { navigator.close(screen) },
+                        onStartTour = mainViewModel::startTour,
+                        onDeclineTour = mainViewModel::declineTour,
+                        onOpenGames = openGames(),
+                        viewModel = batchViewModel
+                    )
+                }
 
-            entry<Screen.ManagerChangelog> { screen ->
-                ManagerChangelogScreen(
-                    expectsUpdate = screen.expectsUpdate,
-                    onBack = { navigator.close(screen) }
-                )
-            }
+                runSteps(navigator, homeViewModel.patchFlow, pickers, stores)
+                runOutcomeScreens(navigator)
 
-            installedAppScreens(navigator, homeViewModel)
-            appListScreens(navigator, homeViewModel)
-            sourceScreens(navigator, homeViewModel)
-            settingsScreens(navigator, homeViewModel, onStartTour = mainViewModel::startTour)
+                entry<Screen.ManagerChangelog> { screen ->
+                    ManagerChangelogScreen(
+                        expectsUpdate = screen.expectsUpdate,
+                        onBack = { navigator.close(screen) }
+                    )
+                }
 
-            entry<Screen.MiniGames> { screen ->
-                MiniGamesScreen(onBack = { navigator.close(screen) })
+                installedAppScreens(navigator, homeViewModel)
+                appListScreens(navigator, homeViewModel)
+                sourceScreens(navigator, homeViewModel)
+                settingsScreens(navigator, homeViewModel, onStartTour = mainViewModel::startTour)
+
+                pickerScreens(navigator)
+
+                entry<Screen.MiniGames> { screen ->
+                    MiniGamesScreen(onBack = { navigator.close(screen) })
+                }
             }
+        )
+
+        RunQuestions(homeViewModel)
+    }
+}
+
+/** Key of the queue's entry, which its view model is kept under. */
+private val Screen.BatchPatcher.contentKey: String get() = toString()
+
+/** The view model of [queue], the same one on its own screen and on those its apps are set up on. */
+@Composable
+private fun batchPatcherViewModel(
+    queue: Screen.BatchPatcher,
+    stores: ViewModelStoreProvider
+): BatchPatcherViewModel {
+    val navigator = LocalNavigator.current
+    return koinViewModel(
+        viewModelStoreOwner = rememberViewModelStoreOwner(queue.contentKey, stores)
+    ) { parametersOf(navigator, queue) }
+}
+
+/** The steps of setting a run up, for a run of one app in [flow] and for an app of the queue alike. */
+private fun EntryProviderScope<Screen>.runSteps(
+    navigator: Navigator,
+    flow: PatchFlow,
+    pickers: ApkPickers,
+    stores: ViewModelStoreProvider
+) {
+    /** Shows a step in [content], given the run it belongs to. */
+    @Composable
+    fun Step(step: Screen.RunStep, content: @Composable (RunSetup) -> Unit) {
+        val queue = step.queue ?: return content(flow)
+        val batchViewModel = batchPatcherViewModel(queue, stores)
+        content(batchViewModel)
+        ProcessingApkOverlay(visible = batchViewModel.isProcessingApk)
+    }
+
+    entry<Screen.SourceChoice> { step ->
+        Step(step) { setup -> SourceChoiceScreen(setup = setup, onBack = { navigator.close(step) }) }
+    }
+
+    entry<Screen.ApkSource> { step ->
+        Step(step) { setup ->
+            ApkSourceScreen(
+                setup = setup,
+                onPickFile = { pickers.pickFile(setup) },
+                onBack = { navigator.close(step) }
+            )
         }
-    )
+    }
+
+    entry<Screen.ApkDownload> { step ->
+        Step(step) { setup ->
+            ApkDownloadScreen(
+                setup = setup,
+                startHelper = { pickers.startHelper(setup, it) },
+                onOpenHelperSettings = { navigator.open(Screen.Settings(SettingsSubpage.APK_DOWNLOAD_HELPERS)) },
+                onBack = { navigator.close(step) }
+            )
+        }
+    }
+
+    entry<Screen.ApkFile> { step ->
+        Step(step) { setup ->
+            ApkFileScreen(
+                setup = setup,
+                onPickFile = { pickers.pickFile(setup) },
+                onPickInstalled = flow::openInstalledApps,
+                onBack = { navigator.close(step) }
+            )
+        }
+    }
+
+    entry<Screen.InstalledApps> { step ->
+        InstalledAppsScreen(onSelect = flow::useInstalledApp, onBack = { navigator.close(step) })
+    }
+
+    // Named by the kind of problem, as the whole of it is no key to save the page's state under
+    entry<Screen.RunProblem>(clazzContentKey = { "RunProblem:${it.problem::class.simpleName}" }) { step ->
+        // Held as the page leaves, by when the run may have been given up
+        val request = rememberLatest(flow.apkRequest)
+        RunProblemScreen(
+            problem = step.problem,
+            onPickAnother = { pickers.pickFile(flow) },
+            // A run for any app has no app to look an APK up for
+            onDownloadAnother = flow::openDownload.takeIf { request?.packageName != null },
+            onProceed = { flow.proceedDespite(step.problem) },
+            onBack = { navigator.close(step) }
+        )
+    }
+
+    entry<Screen.PatchChoice> { step ->
+        Step(step) { setup ->
+            // Held as the page leaves, by when the run has let go of it
+            val editor = rememberLatest(setup.patchChoice) ?: return@Step
+            val inQueue = step.queue != null
+            PatchChoiceScreen(
+                editor = editor,
+                proceedText = stringResource(if (inQueue) R.string.save else R.string.patch),
+                // The queue combines sources by design, and the tabs make it plain enough
+                warnOnMultipleBundles = !inQueue,
+                onConfigure = { bundleUid, patch ->
+                    navigator.open(Screen.PatchOptions(bundleUid, patch.name, step.queue)) {
+                        editor.remindOfRequiredOptions(bundleUid, patch.name)
+                    }
+                },
+                onProceed = setup::confirmPatches,
+                onBack = { navigator.close(step) }
+            )
+        }
+    }
+
+    entry<Screen.PatchOptions> { step ->
+        Step(step) { setup ->
+            val editor = rememberLatest(setup.patchChoice) ?: return@Step
+            PatchOptionsScreen(
+                editor = editor,
+                bundleUid = step.bundleUid,
+                patchName = step.patchName,
+                onBack = { navigator.close(step) }
+            )
+        }
+    }
+}
+
+/** What a run logged, and what stopped it or the install of what it built. */
+private fun EntryProviderScope<Screen>.runOutcomeScreens(navigator: Navigator) {
+    // Both named by the app, as a whole log is no key to save the page's state under
+    entry<Screen.RunReport>(clazzContentKey = { "RunReport:${it.packageName}" }) { screen ->
+        RunReportScreen(
+            appName = screen.appName,
+            packageName = screen.packageName,
+            report = screen.report,
+            onBack = { navigator.close(screen) }
+        )
+    }
+
+    entry<Screen.RunFailure>(clazzContentKey = { "RunFailure:${it.info.packageName}" }) { screen ->
+        RunFailureScreen(
+            failure = screen.failure,
+            info = screen.info,
+            message = screen.message,
+            onBack = { navigator.close(screen) }
+        )
+    }
+
+    entry<Screen.InstallConflict> { screen ->
+        InstallConflictScreen(
+            app = screen.app,
+            conflict = screen.conflict,
+            isExpected = screen.isExpected,
+            onAnswer = { navigator.closeWith(screen, it) },
+            onBack = { navigator.close(screen) }
+        )
+    }
+
+    entry<Screen.InstallerUnavailable> { screen ->
+        InstallerUnavailableScreen(
+            installer = screen.installer,
+            reason = screen.reason,
+            onAnswer = { navigator.closeWith(screen, it) },
+            onBack = { navigator.close(screen) }
+        )
+    }
+
+    entry<Screen.ManagerOutdated> { screen ->
+        ManagerOutdatedScreen(
+            uid = screen.uid,
+            sourceName = screen.sourceName,
+            patcherVersion = screen.patcherVersion,
+            onUpdate = { navigator.replace(Screen.ManagerChangelog(expectsUpdate = true)) { it == screen } },
+            onBack = { navigator.close(screen) }
+        )
+    }
+}
+
+/** The screens a page picks or makes something on, see [Screen.ForResult]. */
+private fun EntryProviderScope<Screen>.pickerScreens(navigator: Navigator) {
+    entry<Screen.FilePicker> { screen ->
+        FilePickerScreen(
+            mimeTypes = screen.mimeTypes,
+            multiple = screen.multiple,
+            allowFolderSelection = screen.allowFolderSelection,
+            suggestedFolderName = screen.suggestedFolderName,
+            onPicked = { navigator.closeWith(screen, it) },
+            onBack = { navigator.close(screen) }
+        )
+    }
+
+    entry<Screen.IconCreator> { screen ->
+        IconCreatorScreen(
+            packageName = screen.packageName,
+            onCreated = { navigator.closeWith(screen, it) },
+            onBack = { navigator.close(screen) }
+        )
+    }
+
+    entry<Screen.HeaderCreator> { screen ->
+        HeaderCreatorScreen(
+            packageName = screen.packageName,
+            onCreated = { navigator.closeWith(screen, it) },
+            onBack = { navigator.close(screen) }
+        )
+    }
 }
 
 /** What is known of an app patched here, and what that leads to. */

@@ -21,8 +21,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -40,69 +38,9 @@ fun DialogHost(
     visible: Boolean,
     content: @Composable DialogHostScope.() -> Unit
 ) {
-    DialogHost(visible = visible, onGone = null, content = content)
-}
-
-/**
- * [DialogHost] that calls [onGone] once it is no longer [visible] and has finished leaving, so
- * whatever keeps it composed for its way out can let it go.
- */
-@Composable
-private fun DialogHost(
-    visible: Boolean,
-    onGone: (() -> Unit)?,
-    content: @Composable DialogHostScope.() -> Unit
-) {
-    AnimatedModal(visible, onGone) { state ->
+    AnimatedModal(visible) { state ->
         val scope = remember(visible) { DialogHostScope(visible) }
         DialogSurface(state) { scope.content() }
-    }
-}
-
-/**
- * Shows each of [entries] in a [DialogHost] of its own, stacked in the order of the list. An entry
- * taken out keeps its place while it animates out, under those still open, which cover it from
- * their first frame.
- *
- * @param entries The dialogs open, bottom first, each told apart from the others by equality.
- */
-@Composable
-fun <T : Any> DialogStack(
-    entries: List<T>,
-    content: @Composable DialogHostScope.(T) -> Unit
-) {
-    val order = remember { DialogStackOrder(entries) }
-    order.update(entries).forEach { entry ->
-        key(entry) {
-            DialogHost(
-                visible = entry in entries,
-                onGone = { order.markGone(entry) }
-            ) {
-                content(entry)
-            }
-        }
-    }
-}
-
-/**
- * The order a [DialogStack] draws its entries in: those already there keep their place, the ones
- * still leaving included, and new ones go on top. An entry that has finished leaving is dropped, so
- * opening it again puts it on top rather than back where it once stood.
- */
-private class DialogStackOrder<T>(initial: List<T>) {
-    private var order = initial
-    private val gone = mutableSetOf<T>()
-
-    /** Read as the stack recomposes for new [entries], so plain fields are enough. */
-    fun update(entries: List<T>): List<T> {
-        val kept = order.filter { it !in gone }
-        gone.clear()
-        order = kept + entries.filter { it !in kept }
-        return order
-    }
-
-    fun markGone(entry: T) {
-        gone += entry
     }
 }
 
@@ -210,38 +148,14 @@ fun DialogHostScope.AppDialog(
     accentColor: Color? = null,
     content: @Composable ColumnScope.() -> Unit = {}
 ) {
-    ProvideAccent(accentColor) {
-        DialogShell(onDismissRequest) {
-            CompactDialogContent(title, description, footer, content)
-        }
-    }
-}
-
-/**
- * The room a dialog is laid out in, all of its [DialogHost]'s, and its dismissal by back. Holds the
- * [PageScaffold] of a page opened over the one under it, or the block of an [AppDialog].
- */
-@Composable
-fun DialogHostScope.DialogShell(
-    onDismissRequest: () -> Unit,
-    content: @Composable BoxScope.() -> Unit
-) {
     BackHandler(onBack = onDismissRequest)
 
-    // Over the page rather than in its list, so the list's insets stay behind
-    WithoutBringIntoViewInsets {
-        Box(modifier = Modifier.fillMaxSize(), content = content)
-    }
-}
-
-/**
- * Takes in every pointer event before the content under it sees one, leaving it shown but out of
- * reach of touch.
- */
-internal fun Modifier.consumesPointerInput(): Modifier = pointerInput(Unit) {
-    awaitPointerEventScope {
-        while (true) {
-            awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
+    ProvideAccent(accentColor) {
+        // Over the page rather than in its list, so the list's insets stay behind
+        WithoutBringIntoViewInsets {
+            Box(modifier = Modifier.fillMaxSize()) {
+                CompactDialogContent(title, description, footer, content)
+            }
         }
     }
 }
@@ -277,33 +191,6 @@ fun Overlay(
                 content = content
             )
         }
-    }
-}
-
-/**
- * Semi-transparent overlay within a [Box] parent. Blocks all interaction and fades in/out.
- * Must be called inside a [BoxScope] (e.g. as the last child of a Box).
- */
-@Composable
-fun BoxScope.ContentOverlay(
-    visible: Boolean,
-    backgroundAlpha: Float = 0.8f,
-    content: @Composable BoxScope.() -> Unit
-) {
-    AnimatedVisibility(
-        visible = visible,
-        modifier = Modifier.matchParentSize(),
-        enter = Animations.overlayEnter,
-        exit = Animations.overlayExit
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.surface.copy(alpha = backgroundAlpha))
-                .consumesPointerInput(),
-            contentAlignment = Alignment.Center,
-            content = content
-        )
     }
 }
 

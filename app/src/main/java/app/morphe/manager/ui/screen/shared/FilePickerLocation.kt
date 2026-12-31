@@ -14,7 +14,7 @@ import java.io.File
 import kotlin.time.Duration.Companion.milliseconds
 
 /**
- * The folder a [FilePicker] shows, null for the list of storages. It starts in [saved], the folder
+ * The folder a [FilePickerScreen] shows, null for the list of storages. It starts in [saved], the folder
  * last opened, or in [fallback] while that one is out of reach.
  */
 @Stable

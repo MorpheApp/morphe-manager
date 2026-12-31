@@ -127,9 +127,17 @@ object PatchingNotifications {
      * Post the result of a queue that finished while the user was not watching it. Tapping it
      * opens the queue on that run.
      *
+     * @param stopped Whether the queue ended before it got through every app.
      * @param silent Whether the completion tone of the app plays instead of the channel sound.
      */
-    fun showBatchResult(context: Context, patched: Int, failed: Int, skipped: Int, silent: Boolean) =
+    fun showBatchResult(
+        context: Context,
+        patched: Int,
+        failed: Int,
+        skipped: Int,
+        stopped: Boolean,
+        silent: Boolean
+    ) =
         showResult(
             context,
             BATCH_RESULT_ID,
@@ -143,7 +151,8 @@ object PatchingNotifications {
             NotificationIntents.activity(context, NotificationIntents.REQUEST_CODE_BATCH_RESULT) {
                 action = MainActivity.ACTION_SHOW_BATCH_RESULT
             },
-            silent
+            silent,
+            stopped
         )
 
     private fun showResult(
@@ -152,7 +161,8 @@ object PatchingNotifications {
         succeeded: Boolean,
         text: CharSequence,
         contentIntent: PendingIntent,
-        silent: Boolean
+        silent: Boolean,
+        stopped: Boolean = false
     ) {
         val notification = NotificationCompat.Builder(context, NotificationChannels.PATCHING_RESULTS)
             .setSmallIcon(
@@ -165,7 +175,11 @@ object PatchingNotifications {
             )
             .setContentTitle(
                 context.getString(
-                    if (succeeded) R.string.patcher_complete_title else R.string.patcher_failed_title
+                    when {
+                        stopped -> R.string.batch_patch_stopped_title
+                        succeeded -> R.string.patcher_complete_title
+                        else -> R.string.patcher_failed_title
+                    }
                 )
             )
             .setContentText(text)

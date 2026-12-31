@@ -32,6 +32,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
 import java.io.File
 import kotlin.math.max
 import kotlin.time.Duration.Companion.milliseconds
@@ -46,6 +47,7 @@ import kotlin.time.Duration.Companion.minutes
  * @param log Every entry the run logged, as its log panel listed them.
  */
 @Immutable
+@Serializable
 data class PatchRunReport(
     val warnings: List<String>,
     val log: List<Pair<LogLevel, String>>

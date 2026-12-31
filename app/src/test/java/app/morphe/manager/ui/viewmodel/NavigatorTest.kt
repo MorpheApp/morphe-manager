@@ -23,7 +23,10 @@ import org.robolectric.annotation.Config
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class)
@@ -102,8 +105,76 @@ class NavigatorTest {
     @Test
     fun `a screen opened over the main one waits under those open`() {
         navigator.open(about)
-        navigator.openOverHome(Screen.SourceApps(1))
+        navigator.openOver(Screen.Home, Screen.SourceApps(1))
         assertOpen(Screen.Home, Screen.SourceApps(1), about)
+    }
+
+    @Test
+    fun `a screen opened over one closed since stands over the main one`() {
+        navigator.open(about)
+        navigator.openOver(appInfo, Screen.SourceApps(1))
+        assertOpen(Screen.Home, Screen.SourceApps(1), about)
+    }
+
+    @Test
+    fun `a screen takes the place of the first it replaces`() {
+        navigator.open(appInfo)
+        navigator.open(Screen.ApkSource())
+        navigator.open(about)
+        navigator.open(Screen.ApkDownload())
+
+        navigator.replace(Screen.PatchChoice()) { it is Screen.RunStep }
+
+        assertOpen(Screen.Home, appInfo, Screen.PatchChoice(), about)
+    }
+
+    @Test
+    fun `a screen with none to replace stands over the one named`() {
+        navigator.open(appInfo)
+        navigator.open(about)
+
+        navigator.replace(Screen.ApkSource(), over = appInfo) { it is Screen.RunStep }
+
+        assertOpen(Screen.Home, appInfo, Screen.ApkSource(), about)
+    }
+
+    @Test
+    fun `what follows a screen closing runs once, whatever closes it`() {
+        listOf<(Screen) -> Unit>(
+            { navigator.back() },
+            { navigator.close(it) },
+            { navigator.backHome() },
+            { closed -> navigator.closeAll { it == closed } }
+        ).forEach { close ->
+            var closings = 0
+            navigator.open(Screen.ApkSource()) { closings++ }
+            close(Screen.ApkSource())
+            close(Screen.ApkSource())
+            assertEquals(1, closings)
+        }
+    }
+
+    @Test
+    fun `what follows a screen closing does not once another has taken its place`() {
+        var closings = 0
+        navigator.open(Screen.ApkSource()) { closings++ }
+        navigator.replace(Screen.PatchChoice()) { it is Screen.RunStep }
+        navigator.backHome()
+        assertEquals(0, closings)
+    }
+
+    @Test
+    fun `a screen is closed with a result once and hands it out once`() {
+        val editor = Screen.IconCreator(request = "icon", packageName = "com.example")
+        navigator.open(editor)
+        assertTrue(navigator.isOpen("icon"))
+
+        navigator.closeWith(editor, "/icons")
+        navigator.closeWith(editor, "/late")
+
+        assertFalse(navigator.isOpen("icon"))
+        assertEquals("/icons", navigator.takeResult("icon"))
+        assertNull(navigator.takeResult("icon"))
     }
 
     @Test
@@ -142,6 +213,7 @@ class NavigatorTest {
             appInfo,
             Screen.AppliedPatches(app),
             Screen.AppLinks(app),
+            Screen.ManagerOutdated(1, "Source", "2.0"),
             Screen.AppPatchSources(setOf("com.example", "com.other")),
             Screen.SourcePatches(1, query = "ads", packageName = "com.example"),
             Screen.Changelog(ChangelogRequest(listOf(SourceNotes(1, sinceVersion = "1.0"), SourceNotes(2)), "com.example"))
@@ -149,6 +221,13 @@ class NavigatorTest {
         screens.forEach(navigator::open)
 
         assertOpen(Screen.Home, *screens, on = startedOver(savedState.savedStateProvider().saveState()))
+    }
+
+    @Test
+    fun `the steps of a run are gone with the run once the system has ended the app`() {
+        listOf(appInfo, Screen.ApkSource(), Screen.ApkDownload()).forEach(navigator::open)
+
+        assertOpen(Screen.Home, appInfo, on = startedOver(savedState.savedStateProvider().saveState()))
     }
 
     @Test

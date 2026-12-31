@@ -145,28 +145,17 @@ internal fun Modal(
  * [Modal] shown while [visible] and kept on until it has animated out, by a transition [content]
  * runs on the state it is given. One already open as the screen it is part of comes in or back is
  * there with the screen rather than coming in over it.
- *
- * @param onGone Called once it is no longer [visible] and has finished leaving, so whatever keeps
- *   it composed for its way out can let it go.
  */
 @Composable
 internal fun AnimatedModal(
     visible: Boolean,
-    onGone: (() -> Unit)? = null,
     content: @Composable (MutableTransitionState<Boolean>) -> Unit
 ) {
     val composingIn = currentModalLayer.composingIn
     val state = remember { MutableTransitionState(visible && composingIn) }
     state.targetState = visible
-    val present = visible || state.currentState || !state.isIdle
-    if (present) {
+    if (visible || state.currentState || !state.isIdle) {
         Modal(covering = visible) { content(state) }
-    }
-
-    if (onGone != null) {
-        LaunchedEffect(present) {
-            if (!present) onGone()
-        }
     }
 }
 

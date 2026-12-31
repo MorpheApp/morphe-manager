@@ -3,6 +3,8 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
+@file:UseSerializers(FileSerializer::class)
+
 package app.morphe.manager.domain.batch
 
 import android.content.pm.PackageInfo
@@ -20,11 +22,14 @@ import app.morphe.manager.patcher.patch.PatchSourceRef
 import app.morphe.manager.patcher.patch.PathValidationResult
 import app.morphe.manager.patcher.progress.PatchRunProgress
 import app.morphe.manager.patcher.progress.PatchRunReport
+import app.morphe.manager.util.FileSerializer
 import app.morphe.manager.util.Options
 import app.morphe.manager.util.PatchSelection
 import app.morphe.patcher.patch.FormFactor
 import kotlinx.parcelize.Parcelize
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
+import kotlinx.serialization.UseSerializers
 import java.io.File
 
 /**
@@ -57,11 +62,13 @@ fun InstalledApp.batchTarget() = BatchTarget(
  * installed APK or packing its splits is expensive and pointless for an item the user
  * ends up excluding before starting the queue.
  */
+@Serializable
 sealed interface BatchApkSource {
     val version: String
     val versionCode: Long?
 
     /** Original APK kept by the manager after a previous patch, ready to use as is. */
+    @Serializable
     data class SavedOriginal(
         val file: File,
         override val version: String,
@@ -69,6 +76,7 @@ sealed interface BatchApkSource {
     ) : BatchApkSource
 
     /** Unpatched APK of the app currently installed on the device. */
+    @Serializable
     data class Installed(
         val apkPath: String,
         val splitPaths: List<String>,
@@ -79,6 +87,7 @@ sealed interface BatchApkSource {
     }
 
     /** APK the user attached manually on the preflight screen. */
+    @Serializable
     data class UserFile(
         val file: File,
         override val version: String,
@@ -138,11 +147,12 @@ enum class BatchItemState {
  * @param packageInfo The APK as the run built it, which shows the name and icon a patch gave it.
  *   Null where the APK could not be read.
  */
+@Serializable
 data class PatchedBuild(
     val file: File,
     val exportData: ApkExportData,
     val kept: Boolean,
-    val packageInfo: PackageInfo?
+    @Transient val packageInfo: PackageInfo? = null
 ) {
     val exportFileName get() = ExportNameFormatter.format(exportData)
 }
@@ -167,6 +177,7 @@ enum class BatchInstallOutcome { INSTALLED, FAILED }
  * @param otherBuildPatchNames Patches the source has for other builds of the app, see
  *   [app.morphe.manager.patcher.patch.PatchBundleInfo.Scoped.otherBuildPatches].
  */
+@Serializable
 data class BatchBundleRef(
     val uid: Int,
     val name: String,
@@ -181,6 +192,10 @@ data class BatchBundleRef(
 /**
  * A single app queued for patching, carrying everything the patcher needs so the run
  * itself never has to ask the user anything.
+ *
+ * Stored for the summary of its run without what only planning goes by, which patching the app
+ * again resolves anew. Option values have no type of their own to be stored with, so an edit made
+ * by hand is not stored either.
  *
  * @param bundles Every enabled source that contributes patches to this app. An app covered by
  *   more than one source is patched with all of them at once, exactly like the single-app flow.
@@ -200,12 +215,13 @@ data class BatchBundleRef(
  * @param installOutcome Set once the user installs from the summary, so a failure is visible
  *   on the app it belongs to rather than only in a message that is gone a moment later.
  */
+@Serializable
 data class BatchPatchItem(
     val target: BatchTarget,
     val appName: String,
     val source: BatchApkSource?,
     val selection: PatchSelection,
-    val options: Options,
+    @Transient val options: Options = emptyMap(),
     /**
      * Whether [selection] is set up by hand rather than taken from the source defaults. Only such
      * a selection can be edited in simple mode, whose own [options] stay on its preference screen.
@@ -224,9 +240,9 @@ data class BatchPatchItem(
      * there is nothing to measure: an unsupported version has a warning of its own, and an APK
      * that names no version cannot be behind.
      */
-    val versionTargets: List<BundledAppTarget> = emptyList(),
+    @Transient val versionTargets: List<BundledAppTarget> = emptyList(),
     /** The build of the app [source] is, which the patches were narrowed to, if they were. */
-    val apkBuild: FormFactor? = null,
+    @Transient val apkBuild: FormFactor? = null,
     /** The supported version the user turned down, see [versionStatus]. */
     val ignoredVersion: String? = null,
     val forceVersionMismatch: Boolean = false,
@@ -235,8 +251,8 @@ data class BatchPatchItem(
     /** The one source simple mode was told to patch this app from, null to use every source. */
     val chosenBundleUid: Int? = null,
     /** True once the user edited the patches by hand, which resolving the app again would lose. */
-    val selectionEdited: Boolean = false,
-    val unreadableOptionPaths: List<PathValidationResult> = emptyList(),
+    @Transient val selectionEdited: Boolean = false,
+    @Transient val unreadableOptionPaths: List<PathValidationResult> = emptyList(),
     val restoreState: BatchItemState? = null,
     val patchedBuild: PatchedBuild? = null,
     val report: PatchRunReport? = null,
@@ -363,14 +379,15 @@ enum class BatchPhase {
  * @param finishedInForeground Whether a Morphe screen was in focus when the queue finished, so the
  *   screen celebrates only an end the user saw rather than one they come back to.
  */
+@Serializable
 data class BatchRunState(
     val items: List<BatchPatchItem>,
     val phase: BatchPhase,
     val policy: BatchInstallPolicy,
     val activeIndex: Int? = null,
-    val activeRun: PatchRunProgress? = null,
+    @Transient val activeRun: PatchRunProgress? = null,
     val preparingNext: Boolean = false,
-    val finishedInForeground: Boolean = false,
+    @Transient val finishedInForeground: Boolean = false,
     /** Set once the summary started installing on its own, which a reopened summary must not repeat. */
     val autoInstallStarted: Boolean = false,
     /**
@@ -419,6 +436,27 @@ data class BatchRunState(
 
     /** A queue that has not started yet and that leaving would lose, since nobody chose to keep it. */
     val asksBeforeLeaving get() = isPending && !kept
+
+    /** This run ended where it stands, with every app it has not got through canceled. */
+    fun stopped() = copy(
+        items = items.map { item ->
+            if (item.state == BatchItemState.READY || item.state == BatchItemState.RUNNING) {
+                item.copy(state = BatchItemState.CANCELLED)
+            } else {
+                item
+            }
+        },
+        phase = BatchPhase.FINISHED,
+        activeIndex = null,
+        activeRun = null,
+        preparingNext = false
+    )
+
+    /**
+     * What is stored of a run for its summary, null for a queue that has not started. One still
+     * going is stored the way the end of its process would leave it.
+     */
+    val savedRun: BatchRunState? get() = if (isPending) null else stopped()
 
     /** What is stored of a queue kept for later, null for any other. */
     val savedQueue: SavedBatchQueue?

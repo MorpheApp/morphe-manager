@@ -5,7 +5,6 @@
 
 package app.morphe.manager.ui.screen.home
 
-import android.graphics.drawable.Drawable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -30,6 +29,7 @@ import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.screen.shared.colorpicker.ColorPresetGrid
 import app.morphe.manager.ui.screen.shared.colorpicker.ColorPresetSwatch
 import app.morphe.manager.ui.theme.toColorOrNull
+import app.morphe.manager.ui.viewmodel.PatchSelectionEditor
 import app.morphe.manager.util.*
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
@@ -207,31 +207,24 @@ private fun optionValueEquals(a: Any?, b: Any?): Boolean = when {
 }
 
 /**
- * Page to configure the options of [patch] on. Headed by the app the patch is for, as the patch
- * list it opens from is, with each option on a card of its own that says where it stands.
- *
- * @param packageName App being patched, whose icon heads the page.
- * @param appName Name of that app, shown with the option count under the patch name.
- * @param appIcon Icon of that app where no source has one.
- * @param accentColor Color of that app, which tints the header band.
+ * Page to configure the options of a patch on, [patchName] of the source [bundleUid]. Headed by the
+ * app the patch is for, as the patch list it opens from is, with each option on a card of its own
+ * that says where it stands.
  */
 @Composable
-internal fun DialogHostScope.PatchOptionsDialog(
-    patch: PatchInfo,
-    packageName: String,
-    appName: String,
-    appIcon: Drawable?,
-    accentColor: Color?,
-    isDefaultBundle: Boolean,
-    values: Map<String, Any?>?,
-    onValueChange: (String, Any?) -> Unit,
-    onReset: () -> Unit,
-    onDismiss: () -> Unit
+fun PatchOptionsScreen(
+    editor: PatchSelectionEditor,
+    bundleUid: Int,
+    patchName: String,
+    onBack: () -> Unit
 ) {
+    val patch = editor.patch(bundleUid, patchName) ?: return
     val options = patch.options.orEmpty()
+    val values = editor.options[bundleUid]?.get(patchName)
     // A key the stored map lacks is still on the patch's own value
     fun valueOf(option: Option<*>): Any? =
         if (values == null || option.key !in values) option.default else values[option.key]
+    fun setValue(key: String, value: Any?) = editor.updateOption(bundleUid, patchName, key, value)
     val anyChanged = options.any { !optionValueEquals(valueOf(it), it.default) }
     val search = rememberSearchFieldState(searchable = options.size >= 2)
     val matchesOption = rememberTranslatedMatcher(
@@ -243,78 +236,82 @@ internal fun DialogHostScope.PatchOptionsDialog(
     val shownOptions = remember(options, matchesOption) { options.filter(matchesOption) }
 
     // The option the color picker is open for and the color it holds
-    var pickedColor by remember { mutableStateOf<Pair<String, String>?>(null) }
-    DialogShell(onDismissRequest = onDismiss) {
-        PageScaffold(
-            header = {
-                PageHeader(
-                    title = patch.displayName,
-                    subtitle = listOf(
-                        appName,
-                        pluralStringResource(R.plurals.option_count, options.size, options.size.toString())
-                    ).joinToString(" · "),
-                    icon = { modifier ->
-                        AppIcon(packageName = packageName, icon = appIcon, contentDescription = null, modifier = modifier)
-                    },
-                    onBack = onDismiss,
-                    search = search
-                ) {
-                    TitleAction(
-                        icon = MaterialSymbols.Rounded.History,
-                        contentDescription = stringResource(R.string.reset),
-                        onClick = onReset,
-                        style = TitleActionStyle.Accent,
-                        enabled = anyChanged
-                    )
-                }
-            },
-            accentColor = accentColor,
-            alwaysShowBand = true
-        ) {
-            SearchFieldBackHandler(search)
+    var pickedColor by rememberSaveable { mutableStateOf<Pair<String, String>?>(null) }
 
-            // Spaced as the patch list the page opens from
-            PageScrollColumn(query = search.query, verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
-                // What the patch does leads into its options, and a search looks for an option instead
-                if (!search.isFiltering && !patch.description.isNullOrBlank()) {
-                    PageDescription(rememberTranslated(patch.description))
-                }
+    PageScaffold(
+        header = {
+            PageHeader(
+                title = patch.displayName,
+                subtitle = listOf(
+                    editor.appName,
+                    pluralStringResource(R.plurals.option_count, options.size, options.size.toString())
+                ).joinToString(" · "),
+                icon = { modifier ->
+                    AppIcon(
+                        packageName = editor.packageName,
+                        icon = editor.appIcon,
+                        contentDescription = null,
+                        modifier = modifier
+                    )
+                },
+                onBack = onBack,
+                search = search
+            ) {
+                TitleAction(
+                    icon = MaterialSymbols.Rounded.History,
+                    contentDescription = stringResource(R.string.reset),
+                    onClick = { editor.resetOptions(bundleUid, patchName) },
+                    style = TitleActionStyle.Accent,
+                    enabled = anyChanged
+                )
+            }
+        },
+        accentColor = rememberAppColor(editor.packageName),
+        alwaysShowBand = true
+    ) {
+        SearchFieldBackHandler(search)
 
-                val editor: @Composable (Option<*>) -> Unit = { option ->
-                    val value = valueOf(option)
-                    PatchOptionEditor(
-                        option = option,
-                        value = value,
-                        heading = OptionHeading(
-                            title = option.title,
-                            // Only shown translated, the option kind is still told from the original
-                            description = rememberTranslated(option.description),
-                            required = option.required,
-                            missing = option.required && value.isUnsetOptionValue(),
-                            changed = !optionValueEquals(value, option.default),
-                            // Dropping the stored value puts the option back on the patch's own
-                            onReset = { onValueChange(option.key, null) }
-                        ),
-                        packageName = packageName,
-                        isDefaultBundle = isDefaultBundle,
-                        onValueChange = { onValueChange(option.key, it) },
-                        onCustomColorClick = { pickedColor = option.key to it }
-                    )
-                }
-                if (shownOptions.isEmpty()) {
-                    EmptyState(
-                        message = stringResource(R.string.search_no_results),
-                        icon = MaterialSymbols.Rounded.Search_off
-                    )
-                }
-                // Switches stand together as one segmented group, as the settings keep theirs, while
-                // every other option keeps a card of its own
-                shownOptions.runsBy { resolveOptionKind(it, valueOf(it)) == OptionKind.BooleanToggle }.forEach { [toggles, run] ->
-                    if (toggles && run.size > 1) {
-                        SettingsGroup { run.forEach { editor(it) } }
-                    } else {
-                        run.forEach { editor(it) }
-                    }
+        // Spaced as the patch list the page opens from
+        PageScrollColumn(query = search.query, verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
+            // What the patch does leads into its options, and a search looks for an option instead
+            if (!search.isFiltering && !patch.description.isNullOrBlank()) {
+                PageDescription(rememberTranslated(patch.description))
+            }
+
+            val editor: @Composable (Option<*>) -> Unit = { option ->
+                val value = valueOf(option)
+                PatchOptionEditor(
+                    option = option,
+                    value = value,
+                    heading = OptionHeading(
+                        title = option.title,
+                        // Only shown translated, the option kind is still told from the original
+                        description = rememberTranslated(option.description),
+                        required = option.required,
+                        missing = option.required && value.isUnsetOptionValue(),
+                        changed = !optionValueEquals(value, option.default),
+                        // Dropping the stored value puts the option back on the patch's own
+                        onReset = { setValue(option.key, null) }
+                    ),
+                    packageName = editor.packageName,
+                    isDefaultBundle = bundleUid == 0,
+                    onValueChange = { setValue(option.key, it) },
+                    onCustomColorClick = { pickedColor = option.key to it }
+                )
+            }
+            if (shownOptions.isEmpty()) {
+                EmptyState(
+                    message = stringResource(R.string.search_no_results),
+                    icon = MaterialSymbols.Rounded.Search_off
+                )
+            }
+            // Switches stand together as one segmented group, as the settings keep theirs, while
+            // every other option keeps a card of its own
+            shownOptions.runsBy { resolveOptionKind(it, valueOf(it)) == OptionKind.BooleanToggle }.forEach { [toggles, run] ->
+                if (toggles && run.size > 1) {
+                    SettingsGroup { run.forEach { editor(it) } }
+                } else {
+                    run.forEach { editor(it) }
                 }
             }
         }
@@ -326,7 +323,7 @@ internal fun DialogHostScope.PatchOptionsDialog(
             title = options.find { it.key == key }?.title ?: key,
             currentColor = currentColor,
             onColorSelected = { newColor ->
-                onValueChange(key, newColor)
+                setValue(key, newColor)
                 pickedColor = null
             },
             onDismiss = { pickedColor = null }

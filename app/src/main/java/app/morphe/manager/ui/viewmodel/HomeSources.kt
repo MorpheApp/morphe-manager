@@ -358,7 +358,7 @@ class HomeSources(
                     loaded[uid] = bundle
                     // Universal patches put no app on the home screen, so there would be nothing to list
                     if (options.chooseApps && bundle.listedApps.isNotEmpty()) {
-                        navigator.openOverHome(Screen.SourceApps(uid))
+                        navigator.openOver(Screen.Home, Screen.SourceApps(uid))
                     }
                     true
                 }

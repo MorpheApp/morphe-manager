@@ -38,12 +38,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import app.morphe.manager.patcher.patch.PatchSourceRef
-import app.morphe.manager.ui.screen.shared.*
+import app.morphe.manager.ui.model.InstallState
 import app.morphe.manager.ui.screen.home.mark
-import app.morphe.manager.ui.viewmodel.InstallViewModel.InstallState
-import app.morphe.patcher.patch.FormFactor
+import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.labelRes
 import app.morphe.manager.util.withVersionPrefix
+import app.morphe.patcher.patch.FormFactor
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import com.composables.icons.materialsymbols.roundedfilled.*
@@ -62,12 +62,6 @@ enum class PatcherState {
             false -> FAILED
         }
     }
-}
-
-/** The failure the error dialog is open on. */
-enum class PatcherFailure {
-    PATCHING,
-    INSTALL
 }
 
 /**

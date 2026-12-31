@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -27,7 +28,7 @@ import com.composables.icons.materialsymbols.rounded.*
  * @param isCreating Covers the page while the files are written, and keeps it from closing.
  */
 @Composable
-fun DialogHostScope.CreatorDialogFrame(
+fun CreatorScaffold(
     packageName: String,
     title: String,
     guideTitle: String,
@@ -35,50 +36,47 @@ fun DialogHostScope.CreatorDialogFrame(
     createEnabled: Boolean,
     isCreating: Boolean,
     onCreate: () -> Unit,
-    onDismiss: () -> Unit,
+    onBack: () -> Unit,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    var showGuide by remember { mutableStateOf(false) }
+    var showGuide by rememberSaveable { mutableStateOf(false) }
 
-    val leave = { if (!isCreating) onDismiss() }
-    DialogShell(onDismissRequest = leave) {
-        PageScaffold(
-            header = {
-                PageHeader(
-                    title = title,
-                    subtitle = KnownApps.getAppName(packageName),
-                    icon = { modifier ->
-                        AppIcon(packageName = packageName, contentDescription = null, modifier = modifier)
-                    },
-                    onBack = leave
-                ) {
-                    TitleAction(
-                        icon = MaterialSymbols.Rounded.Info,
-                        contentDescription = guideTitle,
-                        onClick = { showGuide = true },
-                        style = TitleActionStyle.Accent
-                    )
-                }
-            },
-            accentColor = rememberAppColor(packageName),
-            alwaysShowBand = true,
-            footer = {
-                AppDialogButton(
-                    text = title,
-                    onClick = onCreate,
-                    enabled = createEnabled && !isCreating,
-                    icon = MaterialSymbols.Rounded.Save,
-                    modifier = Modifier.fillMaxWidth()
+    PageScaffold(
+        header = {
+            PageHeader(
+                title = title,
+                subtitle = KnownApps.getAppName(packageName),
+                icon = { modifier ->
+                    AppIcon(packageName = packageName, contentDescription = null, modifier = modifier)
+                },
+                onBack = onBack
+            ) {
+                TitleAction(
+                    icon = MaterialSymbols.Rounded.Info,
+                    contentDescription = guideTitle,
+                    onClick = { showGuide = true },
+                    style = TitleActionStyle.Accent
                 )
             }
-        ) {
-            // Spaced as the option cards that open the creator
-            PageScrollColumn(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall), content = content)
+        },
+        accentColor = rememberAppColor(packageName),
+        alwaysShowBand = true,
+        footer = {
+            AppDialogButton(
+                text = title,
+                onClick = onCreate,
+                enabled = createEnabled && !isCreating,
+                icon = MaterialSymbols.Rounded.Save,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
+    ) {
+        // Spaced as the option cards that open the creator
+        PageScrollColumn(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall), content = content)
+    }
 
-        ContentOverlay(visible = isCreating) {
-            PulsingLogoWithCaption(caption = stringResource(R.string.creating))
-        }
+    Overlay(visible = isCreating) {
+        PulsingLogoWithCaption(caption = stringResource(R.string.creating))
     }
 
     DialogHost(visible = showGuide) {

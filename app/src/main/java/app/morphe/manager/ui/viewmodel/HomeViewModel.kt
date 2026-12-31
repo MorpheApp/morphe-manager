@@ -362,24 +362,6 @@ class HomeViewModel(
     }
 
     /**
-     * Metadata for all apps across enabled bundles - display names, icon colors, signatures, etc.
-     * Delegates to [PatchBundleRepository.appMetadata] as the single source of truth.
-     */
-    val bundleAppMetadataFlow: StateFlow<Map<String, BundleAppMetadata>> =
-        patchBundleRepository.appMetadata
-
-    /** What the sources call each app, see [PatchBundleRepository.appDisplayNames]. */
-    val appDisplayNamesFlow: StateFlow<Map<String, String>> = patchBundleRepository.appDisplayNames
-
-    private val patchSourcesState: StateFlow<Map<Int, PatchBundleSource>> =
-        patchBundleRepository.sources
-            .map { list -> list.associateBy { it.uid } }
-            .stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
-
-    /** Returns the [PatchBundleSource] with [uid], or null if it has not been loaded yet. */
-    fun getPatchSource(uid: Int): PatchBundleSource? = patchSourcesState.value[uid]
-
-    /**
      * What the patches screen of [item] lists: the patches every enabled source has for it. A card
      * without bundle metadata was patched via "Other apps" with universal patches, which no source
      * names the app for, so it shows what was actually applied instead of an empty list. Applied
@@ -480,7 +462,7 @@ class HomeViewModel(
         val installedApp = item.installedApp
         when {
             installedApp != null -> repatch(installedApp)
-            canStartPatching() -> patchFlow.showPatchDialog(item.packageName)
+            canStartPatching() -> patchFlow.start(item.packageName)
         }
     }
 
@@ -494,7 +476,7 @@ class HomeViewModel(
 
     /** Starts patching an app the home screen does not list, under [title]. */
     fun startOtherAppsFlow(title: String) {
-        if (sourcesLoaded()) patchFlow.startOtherAppsFlow(title)
+        if (sourcesLoaded()) patchFlow.startForAnyApp(title)
     }
 
     /**
@@ -511,7 +493,7 @@ class HomeViewModel(
         withTimeoutOrNull(30.seconds) {
             snapshotFlow { installedAppsLoading }.first { !it }
         }
-        patchFlow.handleApkSelection(uri)
+        patchFlow.useApk(uri)
     }
 
     override fun onCleared() {

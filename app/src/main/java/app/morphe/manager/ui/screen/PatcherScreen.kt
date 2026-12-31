@@ -26,9 +26,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.installer.shareApks
 import app.morphe.manager.domain.manager.PreferencesManager
-import app.morphe.manager.ui.model.InstallConflictReason
+import app.morphe.manager.ui.model.InstallState
 import app.morphe.manager.ui.model.PatchedApp
-import app.morphe.manager.ui.model.PatcherErrorInfo
+import app.morphe.manager.ui.model.PatcherFailure
 import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.screen.patcher.*
 import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
@@ -49,7 +49,7 @@ import kotlin.time.Duration.Companion.milliseconds
  * @param onOpen Opens a screen the result leads to.
  * @param onChangePatches Goes back to the selection a failed run was started from.
  * @param onOpenGames Opens the mini-games, null where they are turned off.
- * @param onUpdateManager Leaves for the manager's update, which a run with a newer source waits for.
+ * @param onManagerOutdated Gives way to the page on the manager's update, which a newer source waits for.
  */
 @Composable
 fun PatcherScreen(
@@ -62,7 +62,7 @@ fun PatcherScreen(
     onStartTour: () -> Unit,
     onDeclineTour: () -> Unit,
     onOpenGames: (() -> Unit)?,
-    onUpdateManager: () -> Unit,
+    onManagerOutdated: (Screen.ManagerOutdated) -> Unit,
     prefs: PreferencesManager = koinInject()
 ) {
     // Worn by everything the screen shows, its dialogs included, down to the install button
@@ -77,7 +77,7 @@ fun PatcherScreen(
             onStartTour = onStartTour,
             onDeclineTour = onDeclineTour,
             onOpenGames = onOpenGames,
-            onUpdateManager = onUpdateManager,
+            onManagerOutdated = onManagerOutdated,
             prefs = prefs
         )
     }
@@ -94,7 +94,7 @@ private fun PatcherScreenContent(
     onStartTour: () -> Unit,
     onDeclineTour: () -> Unit,
     onOpenGames: (() -> Unit)?,
-    onUpdateManager: () -> Unit,
+    onManagerOutdated: (Screen.ManagerOutdated) -> Unit,
     prefs: PreferencesManager
 ) {
     val haptics = LocalHapticFeedback.current
@@ -103,9 +103,6 @@ private fun PatcherScreenContent(
 
     val patcherSucceeded by patcherViewModel.patcherSucceeded.collectAsStateWithLifecycle()
 
-    // The error dialog open, if any, kept through a rotation or a font change
-    var shownFailure by rememberSaveable { mutableStateOf<PatcherFailure?>(null) }
-    var errorInfo by remember { mutableStateOf<PatcherErrorInfo?>(null) }
     var showCancelDialog by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
@@ -147,19 +144,13 @@ private fun PatcherScreenContent(
         }
     }
 
-    val unknownErrorText = stringResource(R.string.patcher_unknown_error)
-
-    // A failed run opens the error dialog once. The event is not heard again by a recreated
-    // screen, so a rotation or a font change leaves a dismissed dialog closed
-    EventEffect(flow = patcherViewModel.patchingFailedEvent) {
-        errorInfo = patcherViewModel.buildErrorInfo()
-        shownFailure = PatcherFailure.PATCHING
+    fun showFailure(failure: PatcherFailure) {
+        scope.launch { onOpen(patcherViewModel.failurePage(failure)) }
     }
 
-    // The diagnostics are not kept through a recreated screen, so a dialog left open reads them again
-    LaunchedEffect(shownFailure) {
-        if (shownFailure != null && errorInfo == null) errorInfo = patcherViewModel.buildErrorInfo()
-    }
+    // A failed run opens its error once. The event is not heard again by a recreated screen, so
+    // the way back from the error, a rotation or a font change leaves it closed
+    EventEffect(flow = patcherViewModel.patchingFailedEvent) { showFailure(PatcherFailure.PATCHING) }
 
     BackHandler {
         if (patcherViewModel.isPatching) {
@@ -175,17 +166,14 @@ private fun PatcherScreenContent(
 
     // Post-patch prompts follow a successful install
     val installState = installViewModel.installState
-    // Conflict is expected when patching from installed (non-root): handled via dialog instead of UI state.
-    // Only one with the installed app itself that an uninstall here clears, as the dialog speaks of it
-    val autoHandleConflict = patcherViewModel.patchedFromInstalledDevice && !usingMountInstall &&
-            (installState as? InstallViewModel.InstallState.Conflict)
-                ?.let {
-                    it.canUninstall && it.permissionHolders.isEmpty() && it.reason == InstallConflictReason.DIFFERENT_KEY
-                } != false
     // The installer reports the app it installed even after the state has moved on
     val installedPackageName by remember { derivedStateOf { installViewModel.installedPackageName } }
     val targetInstalledPackage = installedPackageName ?: patcherViewModel.packageName
-    val appName = patcherViewModel.exportMetadata?.appName ?: targetInstalledPackage
+    val patchedApp = PatchedApp(
+        packageName = targetInstalledPackage,
+        originalPackageName = patcherViewModel.packageName,
+        name = patcherViewModel.exportMetadata?.appName ?: targetInstalledPackage
+    )
 
     // Re-signing drops the verified web links of the original publisher, worth a word once installed
     val appLinksStatus = patcherViewModel.appLinksStatus
@@ -193,67 +181,23 @@ private fun PatcherScreenContent(
     val linksOpenInBrowser = appLinksStatus?.opensInBrowser == true &&
             targetInstalledPackage !in ignoredAppLinksPackages
 
-    val showInstalledSourceConflictDialog = remember { mutableStateOf(false) }
-
     // Named on the success screen so the finished app says what the install method left out
     val excludedPatches by patcherViewModel.excludedPatches.collectAsStateWithLifecycle()
     val foreignFormFactor by patcherViewModel.foreignFormFactor.collectAsStateWithLifecycle()
 
     LaunchedEffect(installState, targetInstalledPackage) {
-        if (installState is InstallViewModel.InstallState.Installed) {
+        if (installState is InstallState.Installed) {
             patcherViewModel.postPatchPrompts.trigger()
             patcherViewModel.refreshAppLinks(targetInstalledPackage)
         }
-        if (installState is InstallViewModel.InstallState.Conflict && autoHandleConflict) {
-            showInstalledSourceConflictDialog.value = true
-        }
     }
 
-    val openAppLinks = {
-        val app = PatchedApp(
-            packageName = targetInstalledPackage,
-            originalPackageName = patcherViewModel.packageName,
-            name = appName
-        )
-        onOpen(Screen.AppLinks(app))
-    }
-
-    DialogHost(visible = showInstalledSourceConflictDialog.value && installPromptsShown) {
-        val conflict = installState as? InstallViewModel.InstallState.Conflict
-
-        SignatureConflictDialog(
-            title = stringResource(R.string.patcher_installed_conflict_title),
-            name = appName,
-            message = stringResource(R.string.patcher_installed_conflict_body),
-            icon = {
-                AppIcon(
-                    packageInfo = patcherViewModel.patchedPackageInfo,
-                    packageName = targetInstalledPackage,
-                    contentDescription = null,
-                    modifier = Modifier.fillMaxSize()
-                )
-            },
-            tone = SemanticTone.Warning,
-            onUninstall = {
-                showInstalledSourceConflictDialog.value = false
-                conflict?.let {
-                    installViewModel.requestUninstall(it.packageName, installAfterUninstall = true)
-                }
-            },
-            onDismiss = {
-                showInstalledSourceConflictDialog.value = false
-                installViewModel.resetInstallState()
-            },
-            onIgnore = if (conflict?.canIgnoreSignatureMismatch == true) {
-                {
-                    showInstalledSourceConflictDialog.value = false
-                    installViewModel.installIgnoringSignatureMismatch()
-                }
-            } else {
-                null
-            }
-        )
-    }
+    val expectedConflict = patcherViewModel.expectedConflict
+    AskOnScreen(
+        subject = expectedConflict.takeIf { installPromptsShown },
+        screen = { request, conflict -> Screen.InstallConflict(request, patchedApp, conflict, isExpected = true) },
+        onAnswer = installViewModel::answerConflict
+    )
 
     if (installPromptsShown) {
         PostPatchPromptDialogs(
@@ -287,16 +231,8 @@ private fun PatcherScreenContent(
 
     // What the run logged, opened from the result that says how it went
     val runReport = patcherViewModel.runReport
-    var showReport by rememberSaveable { mutableStateOf(false) }
-    DialogHost(visible = showReport && runReport != null) {
-        runReport?.let { report ->
-            PatchRunReportDialog(
-                appName = appName,
-                packageName = patcherViewModel.packageName,
-                report = report,
-                onDismiss = { showReport = false }
-            )
-        }
+    val showReport: () -> Unit = {
+        runReport?.let { onOpen(Screen.RunReport(patcherViewModel.packageName, patchedApp.name, it)) }
     }
 
     // Cancel patching confirmation dialog
@@ -343,20 +279,9 @@ private fun PatcherScreenContent(
         )
     }
 
-    // Patcher version incompatibility pre-flight dialog.
-    // Shown when a bundle's Patcher-Version is newer than what the manager ships
-    DialogHost(target = patcherViewModel.incompatiblePatcherVersion) { state ->
-        IncompatiblePatcherVersionDialog(
-            bundleUid = state.bundleUid,
-            bundleName = state.bundleName,
-            requiredVersion = state.requiredVersion,
-            onUpdate = onUpdateManager,
-            onDismiss = {
-                patcherViewModel.dismissIncompatiblePatcherVersion()
-                onBack()
-            }
-        )
-    }
+    // Set when a bundle's Patcher-Version is newer than what the manager ships
+    val managerOutdated = patcherViewModel.managerOutdated
+    LaunchedEffect(managerOutdated) { managerOutdated?.let(onManagerOutdated) }
 
     // Battery optimization pre-flight dialog.
     // Shown once when the app is not excluded from battery optimization
@@ -377,26 +302,6 @@ private fun PatcherScreenContent(
         )
     }
 
-    // Error dialog, for a failed run and a failed install alike
-    DialogHost(target = shownFailure) { failure ->
-        val errorMessage = when (failure) {
-            PatcherFailure.PATCHING -> patcherViewModel.failureDetails
-            PatcherFailure.INSTALL -> (installState as? InstallViewModel.InstallState.Error)?.message.orEmpty()
-        }
-        PatcherErrorDialog(
-            title = stringResource(
-                when (failure) {
-                    PatcherFailure.PATCHING -> R.string.patcher_failed_dialog_title
-                    PatcherFailure.INSTALL -> R.string.patcher_install_error_title
-                }
-            ),
-            packageName = patcherViewModel.packageName,
-            errorMessage = errorMessage.ifBlank { unknownErrorText },
-            errorInfo = errorInfo,
-            onDismiss = { shownFailure = null }
-        )
-    }
-
     if (installPromptsShown) InstallerFlowDialogs(installViewModel)
 
     val patchSources by patcherViewModel.patchSources.collectAsStateWithLifecycle()
@@ -411,17 +316,16 @@ private fun PatcherScreenContent(
 
     val autoInstallUnderWay = patcherViewModel.autoInstallPending &&
             patcherSucceeded == true &&
-            installState is InstallViewModel.InstallState.Ready &&
+            installState is InstallState.Ready &&
             // Auto-install stops at the rename warning, so the screen must
             // not go on claiming install the user has yet to allow
             patcherViewModel.heldInstallWarning == null && !patcherViewModel.renameDeclined
     // The state the result screen and the way back to it are drawn from answers two things the
     // installer's own does not: an auto-install is under way before it is reported, and a
-    // conflict this run resolves by dialog is not a screen state at all
+    // conflict asked about on a page of its own is not a screen state at all
     val shownInstallState = when {
-        autoInstallUnderWay -> InstallViewModel.InstallState.Installing()
-        installState is InstallViewModel.InstallState.Conflict && autoHandleConflict ->
-            InstallViewModel.InstallState.Ready
+        autoInstallUnderWay -> InstallState.Installing()
+        expectedConflict != null -> InstallState.Ready
         else -> installState
     }
 
@@ -477,21 +381,15 @@ private fun PatcherScreenContent(
                             },
                             onIgnoreSignatureMismatch = installViewModel::installIgnoringSignatureMismatch,
                             onOpen = installViewModel::openApp,
-                            onShowInstallError = {
-                                scope.launch {
-                                    // A run that patched fine has not collected these yet
-                                    if (errorInfo == null) errorInfo = patcherViewModel.buildErrorInfo()
-                                    shownFailure = PatcherFailure.INSTALL
-                                }
-                            },
+                            onShowInstallError = { showFailure(PatcherFailure.INSTALL) },
                             onReopenInstaller = installViewModel::reopenInstaller,
                             onCancelInstall = installViewModel::cancelAwaitingInstall
                         ),
                         excludedPatches = excludedPatches,
                         warningCount = runReport?.warnings?.size,
-                        onReportClick = { showReport = true },
+                        onReportClick = showReport,
                         foreignFormFactor = foreignFormFactor,
-                        onConfigureAppLinks = openAppLinks.takeIf { linksOpenInBrowser },
+                        onConfigureAppLinks = { onOpen(Screen.AppLinks(patchedApp)) }.takeIf { linksOpenInBrowser },
                         onHomeClick = onBack,
                         onSaveClick = {
                             if (!isSaving) {
@@ -516,9 +414,9 @@ private fun PatcherScreenContent(
                         errorMessage = patcherViewModel.failureMessage,
                         failedPatch = patcherViewModel.failedPatch,
                         onHomeClick = onBack,
-                        onErrorClick = { shownFailure = PatcherFailure.PATCHING },
+                        onErrorClick = { showFailure(PatcherFailure.PATCHING) },
                         warningCount = runReport?.warnings?.size,
-                        onReportClick = { showReport = true },
+                        onReportClick = showReport,
                         // Simple mode keeps no selection of its own to return to
                         onChangePatchesClick = onChangePatches.takeIf { useExpertMode },
                         onGamesClick = onOpenGames

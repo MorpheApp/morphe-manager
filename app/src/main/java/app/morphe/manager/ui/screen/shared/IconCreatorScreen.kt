@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -23,7 +24,6 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
@@ -34,7 +34,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.graphics.toAndroidRectF
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
@@ -43,53 +42,41 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.toSize
 import androidx.core.content.ContextCompat
 import app.morphe.manager.R
-import app.morphe.manager.domain.branding.AdaptiveIcon
-import app.morphe.manager.domain.branding.BrandingImageWriter
-import app.morphe.manager.notification.UserMessages
+import app.morphe.manager.ui.model.IconMeasures
+import app.morphe.manager.ui.model.ImageTransform
+import app.morphe.manager.ui.model.PickedImage
+import app.morphe.manager.ui.model.centeredSquare
+import app.morphe.manager.ui.model.maxIconScale
+import app.morphe.manager.ui.model.notificationBounds
+import app.morphe.manager.ui.model.placeOnLayer
+import app.morphe.manager.ui.model.startingTransform
 import app.morphe.manager.ui.screen.shared.colorpicker.ColorPresetGrid
 import app.morphe.manager.ui.screen.shared.colorpicker.THEME_PRESET_COLORS
 import app.morphe.manager.ui.theme.contrastingContent
 import app.morphe.manager.ui.theme.darken
 import app.morphe.manager.ui.theme.toColorOrNull
 import app.morphe.manager.ui.theme.toHexString
+import app.morphe.manager.ui.viewmodel.IconCreatorViewModel
 import app.morphe.manager.util.*
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.koin.compose.koinInject
+import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.parametersOf
 
-/**
- * Measures of the icon editor and its previews.
- */
+/** Measures of the previews and of the editor's own look, see [IconMeasures] for those of the icon. */
 private object AdaptiveIconConfig {
-    // Transform constraints
-    const val MIN_SCALE = 0.5f
-    const val MAX_SCALE = 2.5f
-    // How far past its starting size a picture can still be zoomed in
-    const val ZOOM_HEADROOM = 1.5f
-
-    // A launcher shows the middle 72 dp of the 108 dp layer, and every icon shape keeps a
-    // 66 dp circle, so the picture starts fitted into that circle
-    const val VISIBLE_FRACTION = 72f / 108f
-    const val SAFE_ZONE_FRACTION = 66f / 108f
-
-    // A notification icon keeps its glyph to the middle 20 dp of its 24 dp canvas, and the status
-    // bar draws that canvas about 15 dp across
-    const val NOTIFICATION_LIVE_FRACTION = 20f / 24f
-    // Notification icon must not exceed the status bar slot boundary
-    const val MAX_NOTIFICATION_SCALE = 1f / NOTIFICATION_LIVE_FRACTION
+    // The status bar draws the canvas of a notification icon about this far across
     val STATUS_BAR_ICON_SIZE = 15.dp
 
     // Where the patch is given no themed or notification icon it keeps its Morphe logo, which fills
     // the notification canvas and spans this share of the themed layer
     const val FALLBACK_THEMED_LOGO_FRACTION = 0.44f
 
-    // Leaves room around the editor to scroll the dialog without dragging the picture
+    // Leaves room around the editor to scroll the page without dragging the picture
     val EDITOR_MAX_WIDTH = 260.dp
     val LAUNCHER_ICON_SIZE = 56.dp
     val SCRIM = Color.Black.copy(alpha = 0.55f)
@@ -101,117 +88,41 @@ private object AdaptiveIconConfig {
  */
 private val BackgroundPresetColors = listOf(Color.White) + THEME_PRESET_COLORS
 
-/** A square in the middle of a square [side] across, spanning [fraction] of it. */
-private fun centeredSquare(side: Float, fraction: Float): Rect {
-    val inset = side * (1f - fraction) / 2
-    return Rect(inset, inset, side - inset, side - inset)
-}
-
-/** Bounds of a [picture] on an icon layer [side] across, the whole of it fitted into the safe zone. */
-private fun ImageTransform.placeOnLayer(side: Float, picture: IntSize): Rect = place(
-    frame = Size(side, side),
-    box = centeredSquare(side, AdaptiveIconConfig.SAFE_ZONE_FRACTION),
-    size = picture,
-    fitted = Rect(Offset.Zero, picture.toSize())
-)
-
-/** Bounds of a [picture] on a notification icon [side] across, its [content] kept to the live area. */
-private fun notificationBounds(side: Float, picture: IntSize, content: Rect, scale: Float): Rect =
-    ImageTransform(scale = scale).place(
-        frame = Size(side, side),
-        box = centeredSquare(side, AdaptiveIconConfig.NOTIFICATION_LIVE_FRACTION),
-        size = picture,
-        fitted = content
-    )
-
-/** The icon to write for this picture, placed as the previews show it. */
-private fun PickedImage.toIcon(background: Color, transform: ImageTransform, notificationScale: Float) = AdaptiveIcon(
-    picture = bitmap,
-    backgroundColor = background.toArgb(),
-    layerBounds = { side -> transform.placeOnLayer(side.toFloat(), size).toAndroidRectF() },
-    notificationBounds = if (isOpaque) {
-        null
-    } else {
-        { side -> notificationBounds(side.toFloat(), size, content, notificationScale).toAndroidRectF() }
-    }
-)
-
-/** An opaque picture starts covering the whole layer, so the background never shows around it. */
-private fun PickedImage.startingTransform(): ImageTransform = if (isOpaque) {
-    val aspect = maxOf(size.width, size.height).toFloat() / minOf(size.width, size.height)
-    ImageTransform(scale = aspect / AdaptiveIconConfig.SAFE_ZONE_FRACTION)
-} else {
-    ImageTransform()
-}
-
-/** How far the picture zooms, with room past where it starts. */
-private fun PickedImage.maxIconScale(): Float =
-    maxOf(AdaptiveIconConfig.MAX_SCALE, startingTransform().scale * AdaptiveIconConfig.ZOOM_HEADROOM)
-
 /**
- * Dialog for creating adaptive icons with foreground and background customization. Generates both
- * layers for every density, plus the monochrome layer and notification icon cut from the picture's
- * transparency where it has any.
+ * Page that makes an adaptive icon for the app of [packageName] from a picture and a background color:
+ * both layers for every density, plus the monochrome layer and notification icon cut from the
+ * picture's transparency where it has any.
+ *
+ * @param onCreated Handed the folder the icon was written to.
  */
 @Composable
-fun DialogHostScope.AdaptiveIconCreatorDialog(
+fun IconCreatorScreen(
     packageName: String,
-    onDismiss: () -> Unit,
-    onIconCreated: (String) -> Unit
+    onCreated: (String) -> Unit,
+    onBack: () -> Unit,
+    viewModel: IconCreatorViewModel = koinViewModel { parametersOf(packageName) }
 ) {
-    val scope = rememberCoroutineScope()
     val context = LocalContext.current
-    val messages = koinInject<UserMessages>()
-    val writer = koinInject<BrandingImageWriter>()
+    val picture = viewModel.picture
+    val transform = viewModel.transform
+    val background = viewModel.background ?: MaterialTheme.colorScheme.primaryContainer
+    var showColorPicker by rememberSaveable { mutableStateOf(false) }
 
-    val foreground = remember { mutableStateOf<PickedImage?>(null) }
-    val initialBackground = MaterialTheme.colorScheme.primaryContainer
-    val background = remember { mutableStateOf(initialBackground) }
-    val showColorPicker = remember { mutableStateOf(false) }
-    val transform = remember { mutableStateOf(ImageTransform()) }
-    val notificationScale = remember { mutableFloatStateOf(1f) }
-
-    // Foreground image picker, resets all transforms when a new image is loaded
-    val openForegroundPicker = rememberPickedImagePicker { picked ->
-        foreground.value = picked
-        transform.value = picked.startingTransform()
-        notificationScale.floatValue = 1f
-    }
-
-    val successMessage = stringResource(R.string.adaptive_icon_created_success)
-    val failureMessage = stringResource(R.string.adaptive_icon_creation_failed)
+    val openForegroundPicker = rememberPickedImagePicker(viewModel::pick)
     val resetDescription = stringResource(R.string.adaptive_icon_reset_transform)
-
-    val isCreating = remember { mutableStateOf(false) }
 
     // The patch keeps its Morphe logo for the icons a picture without transparency cannot be cut into
     val morpheLogo = rememberDrawablePainter(
         drawable = remember(context) { ContextCompat.getDrawable(context, R.drawable.ic_mpp) }
     )
-    val logoFallback = morpheLogo.takeIf { foreground.value?.isOpaque == true }
+    val logoFallback = morpheLogo.takeIf { picture?.isOpaque == true }
 
     // Folder picker for saving
-    val openFolderPicker = rememberFolderPickerWithPermission { uri ->
-        val picked = foreground.value ?: return@rememberFolderPickerWithPermission
-        scope.launch {
-            isCreating.value = true
-            val result = writer.writeIcon(
-                folder = uri,
-                packageName = packageName,
-                icon = picked.toIcon(background.value, transform.value, notificationScale.floatValue)
-            )
-            isCreating.value = false
-            if (result != null) {
-                messages.show(successMessage)
-                onIconCreated(result)
-                onDismiss()
-            } else {
-                messages.show(failureMessage)
-            }
-        }
+    val openFolderPicker = rememberFolderPickerWithPermission { folder ->
+        viewModel.create(folder, background, onCreated)
     }
 
-    CreatorDialogFrame(
+    CreatorScaffold(
         packageName = packageName,
         title = stringResource(R.string.adaptive_icon_create),
         guideTitle = stringResource(R.string.adaptive_icon_guide),
@@ -221,24 +132,24 @@ fun DialogHostScope.AdaptiveIconCreatorDialog(
             stringResource(R.string.adaptive_icon_guide_notification_title) to stringResource(R.string.adaptive_icon_guide_notification_body),
             stringResource(R.string.adaptive_icon_guide_monochrome_title) to stringResource(R.string.adaptive_icon_guide_monochrome_body)
         ),
-        createEnabled = foreground.value != null,
-        isCreating = isCreating.value,
-        onCreate = { openFolderPicker() },
-        onDismiss = onDismiss
+        createEnabled = picture != null,
+        isCreating = viewModel.isCreating,
+        onCreate = openFolderPicker,
+        onBack = onBack
     ) {
         // The picture placed on the icon, with the image picked right on the editor
         CreatorCard(title = stringResource(R.string.adaptive_icon_launcher)) {
             IconEditor(
-                foreground = foreground.value?.image,
-                maxScale = foreground.value?.maxIconScale() ?: AdaptiveIconConfig.MAX_SCALE,
-                background = background.value,
-                transform = transform.value,
-                onTransformChange = { transform.value = it },
-                onSelectImage = { openForegroundPicker() },
+                foreground = picture?.image,
+                maxScale = picture?.maxIconScale() ?: IconMeasures.MAX_SCALE,
+                background = background,
+                transform = transform,
+                onTransformChange = { viewModel.transform = it },
+                onSelectImage = openForegroundPicker,
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             )
 
-            foreground.value?.let { picked ->
+            if (picture != null) {
                 Text(
                     text = stringResource(R.string.adaptive_icon_gesture_hint),
                     style = MaterialTheme.typography.bodySmall,
@@ -248,27 +159,27 @@ fun DialogHostScope.AdaptiveIconCreatorDialog(
 
                 // Adaptive scale slider
                 ScaleSliderRow(
-                    value = transform.value.scale,
-                    onValueChange = { transform.value = transform.value.copy(scale = it) },
-                    valueRange = AdaptiveIconConfig.MIN_SCALE..picked.maxIconScale()
+                    value = transform.scale,
+                    onValueChange = { viewModel.transform = transform.copy(scale = it) },
+                    valueRange = IconMeasures.MIN_SCALE..picture.maxIconScale()
                 ) {
                     SliderResetAction(
-                        visible = transform.value != picked.startingTransform(),
+                        visible = transform != picture.startingTransform(),
                         contentDescription = resetDescription,
-                        onReset = { transform.value = picked.startingTransform() }
+                        onReset = { viewModel.transform = picture.startingTransform() }
                     )
                 }
 
                 FoldingColumn(spacing = Defaults.SpaceMedium) {
                     AppDialogOutlinedButton(
                         text = stringResource(R.string.adaptive_icon_change_image),
-                        onClick = { openForegroundPicker() },
+                        onClick = openForegroundPicker,
                         icon = MaterialSymbols.Rounded.Image,
                         modifier = Modifier.fillMaxWidth()
                     )
 
                     // Transparency warning shown when the selected image has no transparent pixels
-                    FoldingVisibility(visible = picked.isOpaque) {
+                    FoldingVisibility(visible = picture.isOpaque) {
                         Footnote(
                             text = stringResource(R.string.adaptive_icon_no_transparency_warning),
                             tone = SemanticTone.Warning
@@ -282,9 +193,9 @@ fun DialogHostScope.AdaptiveIconCreatorDialog(
         CreatorCard(title = stringResource(R.string.adaptive_icon_background_color)) {
             ColorPresetGrid(
                 colors = BackgroundPresetColors,
-                selected = background.value,
-                onSelect = { background.value = it },
-                onCustomClick = { showColorPicker.value = true }
+                selected = background,
+                onSelect = { viewModel.background = it },
+                onCustomClick = { showColorPicker = true }
             )
         }
 
@@ -292,9 +203,9 @@ fun DialogHostScope.AdaptiveIconCreatorDialog(
         CreatorCard(title = stringResource(R.string.adaptive_icon_preview)) {
             HomeScreenPreview(
                 appName = KnownApps.getAppName(packageName),
-                foreground = foreground.value?.image,
-                background = background.value,
-                transform = transform.value,
+                foreground = picture?.image,
+                background = background,
+                transform = transform,
                 themedFallback = logoFallback
             )
 
@@ -305,22 +216,22 @@ fun DialogHostScope.AdaptiveIconCreatorDialog(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             StatusBarPreview(
-                picture = foreground.value,
-                scale = notificationScale.floatValue,
+                picture = picture,
+                scale = viewModel.notificationScale,
                 fallback = logoFallback
             )
 
             // Notification scale slider
-            if (foreground.value?.isOpaque == false) {
+            if (picture?.isOpaque == false) {
                 ScaleSliderRow(
-                    value = notificationScale.floatValue,
-                    onValueChange = { notificationScale.floatValue = it },
-                    valueRange = AdaptiveIconConfig.MIN_SCALE..AdaptiveIconConfig.MAX_NOTIFICATION_SCALE
+                    value = viewModel.notificationScale,
+                    onValueChange = { viewModel.notificationScale = it },
+                    valueRange = IconMeasures.MIN_SCALE..IconMeasures.MAX_NOTIFICATION_SCALE
                 ) {
                     SliderResetAction(
-                        visible = notificationScale.floatValue != 1f,
+                        visible = viewModel.notificationScale != 1f,
                         contentDescription = resetDescription,
-                        onReset = { notificationScale.floatValue = 1f }
+                        onReset = { viewModel.notificationScale = 1f }
                     )
                 }
             }
@@ -328,18 +239,18 @@ fun DialogHostScope.AdaptiveIconCreatorDialog(
     }
 
     // Color picker dialog
-    DialogHost(visible = showColorPicker.value) {
+    DialogHost(visible = showColorPicker) {
         // The presets are already on the card behind the dialog, so repeating them inside it
         // would only push the panel down
         ColorPickerDialog(
             title = stringResource(R.string.adaptive_icon_background_color),
-            currentColor = background.value.toHexString(),
+            currentColor = background.toHexString(),
             presets = emptyList(),
             onColorSelected = { color ->
-                color.toColorOrNull()?.let { background.value = it }
-                showColorPicker.value = false
+                color.toColorOrNull()?.let { viewModel.background = it }
+                showColorPicker = false
             },
-            onDismiss = { showColorPicker.value = false }
+            onDismiss = { showColorPicker = false }
         )
     }
 }
@@ -398,7 +309,7 @@ private fun IconEditor(
     val input = Modifier.imageEditorInput(
         hasImage = foreground != null,
         transform = transform,
-        scaleRange = AdaptiveIconConfig.MIN_SCALE..maxScale,
+        scaleRange = IconMeasures.MIN_SCALE..maxScale,
         shape = shape,
         selectLabel = selectImage,
         onTransformChange = onTransformChange,
@@ -415,7 +326,7 @@ private fun IconEditor(
             .then(input)
             .drawWithCache {
                 val side = size.width
-                val visibleShape = appIconOutline(centeredSquare(side, AdaptiveIconConfig.VISIBLE_FRACTION))
+                val visibleShape = appIconOutline(centeredSquare(side, IconMeasures.VISIBLE_FRACTION))
                 val outline = Stroke(width = 2.dp.toPx())
                 val dashed = dashedGuideStroke()
                 onDrawBehind {
@@ -426,7 +337,7 @@ private fun IconEditor(
 
                     if (guideAlpha > 0f) {
                         val guide = guideColor.copy(alpha = 0.7f * guideAlpha)
-                        drawCircle(guide, radius = side * AdaptiveIconConfig.SAFE_ZONE_FRACTION / 2, style = dashed)
+                        drawCircle(guide, radius = side * IconMeasures.SAFE_ZONE_FRACTION / 2, style = dashed)
                         if (currentForeground != null) drawSnapGuides(shown, center, guide, dashed)
                     }
                 }
@@ -554,7 +465,7 @@ private fun LauncherIcon(
                 .size(AdaptiveIconConfig.LAUNCHER_ICON_SIZE)
                 .clip(AppIconShape)
                 .drawBehind {
-                    val side = size.width / AdaptiveIconConfig.VISIBLE_FRACTION
+                    val side = size.width / IconMeasures.VISIBLE_FRACTION
                     val inset = (size.width - side) / 2
                     translate(inset, inset) { layers(side) }
                 }

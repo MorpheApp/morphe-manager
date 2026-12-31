@@ -38,9 +38,11 @@ class SourcesPageState internal constructor(
     /** The sources picked, by uid. */
     val selection: SelectionState<Int>,
     val listState: LazyListState,
+    addingSource: MutableState<Boolean>,
     showingIssues: MutableState<Boolean>
 ) {
-    var isAddingSource by mutableStateOf(false)
+    /** Whether the add panel is open. Kept while the picker it opens for files covers the page. */
+    var isAddingSource by addingSource
         private set
 
     var isListOptionsOpen by mutableStateOf(false)
@@ -154,6 +156,9 @@ class SourcesPageState internal constructor(
 fun rememberSourcesPageState(): SourcesPageState {
     val selection = rememberSelectionState<Int>()
     val listState = rememberLazyListState()
+    val addingSource = rememberSaveable { mutableStateOf(false) }
     val showingIssues = rememberSaveable { mutableStateOf(false) }
-    return remember(selection, listState, showingIssues) { SourcesPageState(selection, listState, showingIssues) }
+    return remember(selection, listState, addingSource, showingIssues) {
+        SourcesPageState(selection, listState, addingSource, showingIssues)
+    }
 }

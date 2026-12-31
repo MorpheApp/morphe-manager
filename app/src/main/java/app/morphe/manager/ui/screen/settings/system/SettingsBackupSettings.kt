@@ -8,6 +8,7 @@ package app.morphe.manager.ui.screen.settings.system
 import android.net.Uri
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -93,12 +94,13 @@ private fun lastBackupSummary(lastBackupAt: Long): String =
  */
 @Composable
 private fun TransferItems(importExportViewModel: ImportExportViewModel) {
-    var showExportDialog by remember { mutableStateOf(false) }
-    var showImportDialog by remember { mutableStateOf(false) }
+    var showExportDialog by rememberSaveable { mutableStateOf(false) }
+    // Saved, as Morphe's own picker is a screen that takes the place of this one
+    var showImportDialog by rememberSaveable { mutableStateOf(false) }
 
     // Replace and Merge only differ for sources and patch selections, so the mode is asked only
     // when one of them is taken
-    var pendingImportUri by remember { mutableStateOf<Uri?>(null) }
+    var pendingImportUri by rememberSaveable { mutableStateOf<Uri?>(null) }
     val importLauncher = rememberAdaptiveFilePicker(
         mimeTypes = arrayOf(JSON_MIMETYPE, TEXT_MIMETYPE),
         customPickerMimeTypes = arrayOf(JSON_MIMETYPE),

@@ -359,8 +359,6 @@
     <string name="home_download_instructions_link_copied">Link copied</string>
 
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Select the %s APK</string>
     <string name="home_file_picker_prompt_where">Browsers usually save it to the Download folder</string>
     <string name="home_file_picker_prompt_open_apk">Open APK file</string>
     <string name="home_recommended_version">Recommended version</string>
@@ -540,6 +538,7 @@ The patched app will not install here. Pick an APK built for this device instead
     <string name="batch_patch_planning">Preparing the queue…</string>
     <string name="batch_patch_preparing_next">Preparing the next app…</string>
     <string name="batch_patch_progress_counter">Patching %1$s of %2$s</string>
+    <string name="batch_patch_stopped_title">Patching stopped</string>
     <string name="batch_patch_summary">%1$s patched, %2$s failed, %3$s skipped</string>
     <string name="batch_patch_saved_hint">Patched APKs are saved. Install them now or later from the home screen</string>
     <string name="batch_patch_not_kept_hint">Patched APKs are not kept. Install or export them before closing this screen</string>

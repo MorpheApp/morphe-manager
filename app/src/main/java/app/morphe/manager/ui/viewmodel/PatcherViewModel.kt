@@ -83,6 +83,7 @@ import app.morphe.manager.patcher.progress.toLogText
 import app.morphe.manager.service.ForegroundWork
 import app.morphe.manager.ui.model.*
 import app.morphe.manager.ui.model.navigation.PatcherInput
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.util.*
 import app.morphe.patcher.apk.ApkManifest
 import app.morphe.patcher.apk.SplitArchive
@@ -101,7 +102,7 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 /**
- * Log lines the error dialog already spells out field by field in its diagnostics card, dropped
+ * Log lines the error page already spells out field by field in its diagnostics card, dropped
  * from the log it falls back to so the same values are not read twice.
  */
 private val SummarisedLogPrefixes = listOf(
@@ -159,8 +160,20 @@ class PatcherViewModel(
     }
     private var appliedSelection: PatchSelection = input.selectedPatches.mapValues { it.value.toSet() }
     private var appliedOptions: Options = input.options
-    val patchedFromInstalledDevice: Boolean
+    private val patchedFromInstalledDevice: Boolean
         get() = (selectedApp as? SelectedApp.Local)?.fromInstalledDevice == true
+
+    /**
+     * The conflict the install has stopped at, where that is with the installed app this run was
+     * patched from. Its key was bound to differ, so the user is asked about it on a page of its own
+     * instead of the result showing a failure. Only one that an uninstall here clears, as the page
+     * speaks of it.
+     */
+    val expectedConflict: InstallState.Conflict?
+        get() = (installer.installState as? InstallState.Conflict)?.takeIf {
+            patchedFromInstalledDevice && !usingMountInstall && it.canUninstall &&
+                    it.permissionHolders.isEmpty() && it.reason == InstallConflictReason.DIFFERENT_KEY
+        }
 
     private var currentActivityRequest: Pair<CompletableDeferred<Boolean>, String>? by mutableStateOf(
         null
@@ -173,7 +186,7 @@ class PatcherViewModel(
 
     private val _patchingFailedChannel = Channel<Unit>(Channel.CONFLATED)
 
-    /** Fires once a run fails, for the screen to open the error dialog on. A recreated screen does not hear it again. */
+    /** Fires once a run fails, for the screen to open the error on. A recreated screen does not hear it again. */
     val patchingFailedEvent: Flow<Unit> = _patchingFailedChannel.receiveAsFlow()
 
     /** Whether this run installs on its own, set before the install starts so the screen shows it coming. */
@@ -322,24 +335,11 @@ class PatcherViewModel(
     }
 
     /**
-     * Non-null when a bundle requires a newer morphe-patcher than the one bundled
-     * in this version of Morphe.
-     *
-     * @param requiredVersion  The minimum patcher version declared in the bundle.
-     * @param bundleUid        The offending bundle.
-     * @param bundleName       The display name of the offending bundle.
+     * Set when a bundle requires a newer morphe-patcher than the one bundled in this version of
+     * Morphe, which leaves nothing to run. The page that says so takes the place of the run's.
      */
-    data class IncompatiblePatcherVersionState(
-        val requiredVersion: String,
-        val bundleUid: Int,
-        val bundleName: String,
-    )
-    var incompatiblePatcherVersion by mutableStateOf<IncompatiblePatcherVersionState?>(null)
+    var managerOutdated by mutableStateOf<Screen.ManagerOutdated?>(null)
         private set
-
-    fun dismissIncompatiblePatcherVersion() {
-        incompatiblePatcherVersion = null
-    }
 
     /**
      * Called when the user acknowledges the storage permission warning and chooses
@@ -429,12 +429,17 @@ class PatcherViewModel(
         }.distinctBy { it.name }
     }
 
-    /**
-     * Collects app and bundle metadata to populate [PatcherErrorInfo] in the error dialog.
-     * Called as soon as patching fails so the dialog opens without an extra async wait, and
-     * before the dialog opens on a failed install.
-     */
-    suspend fun buildErrorInfo(): PatcherErrorInfo {
+    /** The page on why [failure] came about, opened as soon as patching fails and from a failed install. */
+    suspend fun failurePage(failure: PatcherFailure): Screen.RunFailure {
+        val message = when (failure) {
+            PatcherFailure.PATCHING -> failureDetails
+            PatcherFailure.INSTALL -> (installer.installState as? InstallState.Error)?.message.orEmpty()
+        }
+        return Screen.RunFailure(failure, buildErrorInfo(), message)
+    }
+
+    /** Collects the app and bundle metadata the error is reported with. */
+    private suspend fun buildErrorInfo(): PatcherErrorInfo {
         // Read from what the run started with, since a failed run leaves no output APK to name
         val label = withContext(Dispatchers.IO) {
             runCatching {
@@ -447,7 +452,8 @@ class PatcherViewModel(
         }
         val bundles = collectSelectedBundleMetadata()
         return PatcherErrorInfo(
-            appName = label ?: packageName,
+            // A temporary input is gone once its run has ended well, by when the build is named
+            appName = label ?: exportMetadata?.appName ?: packageName,
             packageName = packageName,
             appVersion = version ?: UNSPECIFIED_VERSION,
             patchCount = patchCount,
@@ -537,10 +543,10 @@ class PatcherViewModel(
         get() = patchRun.state.value.steps.firstOrNull { it.state == State.FAILED }?.message.orEmpty()
 
     /**
-     * The error as the error dialog spells it out. A failed step that says nothing falls back to
+     * The error as its page spells it out. A failed step that says nothing falls back to
      * the patching log, so the user always has something to act on.
      */
-    val failureDetails: String
+    private val failureDetails: String
         get() = failureMessage.ifBlank {
             patchRun.report().log
                 .filterNot { [_, message] -> SummarisedLogPrefixes.any { message.startsWith(it) } }
@@ -691,16 +697,16 @@ class PatcherViewModel(
         patchSourcesForLog = collectSelectedBundleMetadata()
 
         // Check that all selected bundles are compatible with the patcher bundled in this
-        // version of the manager. If a bundle requires a newer patcher, block and show a dialog
-        // asking the user to update the manager app
+        // version of the manager. If a bundle requires a newer patcher, block and ask the user to
+        // update the manager app
         val globalBundlesForCheck = patchBundleRepository.awaitSnapshot().enabledInfo
         appliedSelection.keys.forEach { uid ->
             val bundle = globalBundlesForCheck[uid] ?: return@forEach
             if (bundle.requiresNewerPatcher) {
-                incompatiblePatcherVersion = IncompatiblePatcherVersionState(
-                    requiredVersion = bundle.patcherVersion.orEmpty(),
-                    bundleUid = uid,
-                    bundleName = bundle.name,
+                managerOutdated = Screen.ManagerOutdated(
+                    uid = uid,
+                    sourceName = bundle.name,
+                    patcherVersion = bundle.patcherVersion.orEmpty()
                 )
                 return false
             }
@@ -1030,7 +1036,7 @@ class PatcherViewModel(
         observeWorkerJob = viewModelScope.launch {
             workManager.getWorkInfoByIdFlow(id).collect { workInfo ->
                 // An outcome restored after process death was handled already, auto-install and
-                // failure dialog included, and a pruned record says nothing new either
+                // error page included, and a pruned record says nothing new either
                 if (workInfo?.state?.isFinished != false && patcherSucceeded.value != null) return@collect
 
                 when (workInfo?.state) {
@@ -1189,7 +1195,7 @@ class PatcherViewModel(
         // Allowed only where no system dialog comes up, so it starts right away, whatever is on
         // screen. What it may still have to ask waits for the success screen. An install the
         // user already started takes its place
-        if (installer.installState is InstallViewModel.InstallState.Ready) startInstall(automatic = true)
+        if (installer.installState is InstallState.Ready) startInstall(automatic = true)
         // The installer owns the state from here, and an attempt that ends in nothing must not
         // leave the screen claiming an install forever
         autoInstallPending = false

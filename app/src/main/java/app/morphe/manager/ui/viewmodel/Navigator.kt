@@ -18,14 +18,23 @@ import app.morphe.manager.util.LOG_TAG
 /**
  * The screens open. A view model of the activity keeps them, so a notification, a link or a patch
  * flow opens one the way a tap does. They are saved to [savedState], which brings them back once the
- * system has ended the app in the background.
+ * system has ended the app in the background, all but the [Screen.Unsaved] ones.
  */
 class Navigator(savedState: SavedStateHandle) {
     /** The screens open, the one shown last. The first is always [Screen.Home]. */
     val screens: NavBackStack<Screen> = savedState.restoreScreens() ?: NavBackStack(Screen.Home)
 
+    // What follows an unsaved screen being closed, gone with the app just as that screen is
+    private val whenClosed = mutableMapOf<Screen.Unsaved, () -> Unit>()
+
+    // What screens were closed with, by request, until it is taken
+    private val results = mutableMapOf<String, Any>()
+
     init {
-        savedState.setSavedStateProvider(KEY_SCREENS) { encodeToSavedState(ScreensSerializer, screens) }
+        savedState.setSavedStateProvider(KEY_SCREENS) {
+            val saved = screens.filter { it !is Screen.Unsaved }
+            encodeToSavedState(ScreensSerializer, NavBackStack(*saved.toTypedArray()))
+        }
     }
 
     /**
@@ -38,12 +47,40 @@ class Navigator(savedState: SavedStateHandle) {
         screens += screen
     }
 
+    /** Opens [screen] as [open] does and calls [onClosed] once it is closed, whatever closes it. */
+    fun open(screen: Screen.Unsaved, onClosed: () -> Unit) {
+        whenClosed[screen] = onClosed
+        open(screen)
+    }
+
     /**
-     * Opens [screen] right over the main one, under any other open. It comes up once the user is back
-     * there, as what loads in the background is not to break into what they are doing.
+     * Opens [screen] right over [under], below any opened over that since, or over the main one where
+     * [under] is gone. It comes up once the user is back there, as what loads in the background is not
+     * to break into what they are doing.
      */
-    fun openOverHome(screen: Screen) {
-        if (screen !in screens) screens.add(1, screen)
+    fun openOver(under: Screen, screen: Screen) {
+        if (screen !in screens) screens.add(screens.indexOf(under).coerceAtLeast(0) + 1, screen)
+    }
+
+    /**
+     * Opens [screen] in place of the screens [replaced] picks, which are not gone back to. It stands
+     * where the first of them stood, or right over [over] where none is open, see [openOver]. What was
+     * to follow their closing does not, as they are moved on from rather than closed.
+     */
+    fun replace(
+        screen: Screen,
+        over: Screen = screens.last(),
+        onClosed: (() -> Unit)? = null,
+        replaced: (Screen) -> Boolean
+    ) {
+        val left = screens.drop(1).filter { it != screen && replaced(it) }
+        val under = left.firstOrNull()?.let { screens[screens.indexOf(it) - 1] } ?: over
+        left.forEach(whenClosed::remove)
+        if (onClosed != null && screen is Screen.Unsaved) whenClosed[screen] = onClosed
+
+        // Added before the others leave, as the display is never to find the stack without either
+        openOver(under, screen)
+        screens.removeAll(left)
     }
 
     /** Closes [screen] while it is the one shown, so a second tap on it as it leaves closes no other. */
@@ -51,18 +88,33 @@ class Navigator(savedState: SavedStateHandle) {
         if (screens.last() == screen) back()
     }
 
-    /** Closes every screen [predicate] picks, wherever it stands over the main one. */
-    fun closeAll(predicate: (Screen) -> Boolean) {
-        screens.removeAll { it != Screen.Home && predicate(it) }
+    /** Closes [screen] wherever it stands and leaves [result] for whoever opened it. */
+    fun <T : Any> closeWith(screen: Screen.ForResult<T>, result: T) {
+        if (screen !in screens) return
+        results[screen.request] = result
+        leave(listOf(screen))
     }
+
+    /** Whether the screen opened for the result of [request] is still open. */
+    fun isOpen(request: String): Boolean = screens.any { it is Screen.ForResult<*> && it.request == request }
+
+    /** What the screen of [request] was closed with, handed out once, or null where it was left without. */
+    fun takeResult(request: String): Any? = results.remove(request)
+
+    /** Closes every screen [predicate] picks, wherever it stands over the main one. */
+    fun closeAll(predicate: (Screen) -> Boolean) = leave(screens.drop(1).filter(predicate))
 
     /** Closes the screen shown, down to the main one. */
-    fun back() {
-        if (screens.size > 1) screens.removeAt(screens.lastIndex)
-    }
+    fun back() = leave(screens.drop(1).takeLast(1))
 
     /** Closes every screen over the main one. */
-    fun backHome() = screens.subList(1, screens.size).clear()
+    fun backHome() = leave(screens.drop(1))
+
+    private fun leave(left: List<Screen>) {
+        screens.removeAll(left)
+        // The topmost first, as the user would have closed them
+        left.asReversed().forEach { whenClosed.remove(it)?.invoke() }
+    }
 
     private companion object {
         const val KEY_SCREENS = "screens"

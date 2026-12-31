@@ -24,7 +24,7 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import com.composables.icons.materialsymbols.roundedfilled.Content_copy
 
-/** Share of a [PatchRunPage] its upper card may take before it scrolls, the log under it keeping the rest. */
+/** Share of a [RunPageScaffold] its upper card may take before it scrolls, the log under it keeping the rest. */
 private const val UpperCardMaxHeightFraction = 0.5f
 
 /**
@@ -35,45 +35,43 @@ private const val UpperCardMaxHeightFraction = 0.5f
  * @param cards One or two [FoldingSectionCard]s, the log last.
  */
 @Composable
-internal fun DialogHostScope.PatchRunPage(
+internal fun RunPageScaffold(
     appName: String,
     packageName: String,
     subtitle: String,
     logExpanded: MutableTransitionState<Boolean>,
     onCopy: () -> Unit,
-    onDismiss: () -> Unit,
+    onBack: () -> Unit,
     cards: @Composable () -> Unit
 ) {
-    DialogShell(onDismissRequest = onDismiss) {
-        PageScaffold(
-            header = {
-                PageHeader(
-                    title = appName,
-                    subtitle = subtitle,
-                    icon = { modifier -> AppIcon(packageName = packageName, contentDescription = null, modifier = modifier) },
-                    onBack = onDismiss
-                )
-            },
-            accentColor = rememberAppColor(packageName),
-            alwaysShowBand = true,
-            footer = {
-                AppDialogButton(
-                    text = stringResource(android.R.string.copy),
-                    onClick = onCopy,
-                    icon = MaterialSymbols.RoundedFilled.Content_copy,
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-        ) {
-            FoldingCardStack(
-                fillExpanded = logExpanded,
-                upperShare = UpperCardMaxHeightFraction,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(LocalPageInsets.current.contentPadding),
-                content = cards
+    PageScaffold(
+        header = {
+            PageHeader(
+                title = appName,
+                subtitle = subtitle,
+                icon = { modifier -> AppIcon(packageName = packageName, contentDescription = null, modifier = modifier) },
+                onBack = onBack
+            )
+        },
+        accentColor = rememberAppColor(packageName),
+        alwaysShowBand = true,
+        footer = {
+            AppDialogButton(
+                text = stringResource(android.R.string.copy),
+                onClick = onCopy,
+                icon = MaterialSymbols.RoundedFilled.Content_copy,
+                modifier = Modifier.fillMaxWidth()
             )
         }
+    ) {
+        FoldingCardStack(
+            fillExpanded = logExpanded,
+            upperShare = UpperCardMaxHeightFraction,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(LocalPageInsets.current.contentPadding),
+            content = cards
+        )
     }
 }
 
@@ -82,11 +80,11 @@ internal fun DialogHostScope.PatchRunPage(
  * to say, then the whole log they come from. A log on its own has nothing to fold for.
  */
 @Composable
-fun DialogHostScope.PatchRunReportDialog(
+fun RunReportScreen(
     appName: String,
     packageName: String,
     report: PatchRunReport,
-    onDismiss: () -> Unit
+    onBack: () -> Unit
 ) {
     val copyToClipboard = rememberCopyToClipboard()
     // Laid out as the expert log panel lays out a live run
@@ -101,13 +99,13 @@ fun DialogHostScope.PatchRunReportDialog(
         initialFirstVisibleItemIndex = (logItems.size - 1).coerceAtLeast(0)
     )
 
-    PatchRunPage(
+    RunPageScaffold(
         appName = appName,
         packageName = packageName,
         subtitle = stringResource(R.string.patcher_report_title),
         logExpanded = logExpanded,
         onCopy = { copyToClipboard(report.log.toLogText()) },
-        onDismiss = onDismiss
+        onBack = onBack
     ) {
         if (report.warnings.isNotEmpty()) {
             FoldingSectionCard(

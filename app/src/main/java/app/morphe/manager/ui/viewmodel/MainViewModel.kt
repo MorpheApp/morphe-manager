@@ -130,8 +130,10 @@ class MainViewModel(
      * keeps the finished state, which the batch screen would otherwise re-plan away.
      */
     fun openBatchResult() {
-        val targets = batchPatchCoordinator.state.value?.targets
-        if (!targets.isNullOrEmpty()) openBatchQueue(targets)
+        viewModelScope.launch {
+            val targets = batchPatchCoordinator.current()?.targets
+            if (!targets.isNullOrEmpty()) openBatchQueue(targets)
+        }
     }
 
     private fun openBatchQueue(targets: List<BatchTarget>) {

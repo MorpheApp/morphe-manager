@@ -28,7 +28,6 @@ import app.morphe.manager.domain.bundles.*
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.hasPrereleaseChannel
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.isDefault
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.usesPrerelease
-import app.morphe.manager.domain.bundles.RemoteUrlCheck
 import app.morphe.manager.domain.manager.SourceBundleSortMode
 import app.morphe.manager.domain.manager.SourceGrouping
 import app.morphe.manager.notification.UserMessages
@@ -37,7 +36,6 @@ import app.morphe.manager.ui.model.ChangelogRequest
 import app.morphe.manager.ui.model.SourceFilterMode
 import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.screen.home.*
-import app.morphe.manager.ui.screen.patcher.IncompatiblePatcherVersionDialog
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.CategoryActions
 import app.morphe.manager.ui.viewmodel.HomeViewModel
@@ -285,7 +283,6 @@ private fun SourcesPageContent(
         }
     }
 
-    var bundleRequiringManagerUpdate by remember { mutableStateOf<PatchBundleSource?>(null) }
     var bundleToChangeLink by remember { mutableStateOf<RemotePatchBundle?>(null) }
 
     fun setPrerelease(bundles: List<PatchBundleSource>, usePrerelease: Boolean) {
@@ -582,7 +579,15 @@ private fun SourcesPageContent(
                                                 onOpen(Screen.Changelog(ChangelogRequest(bundle.uid)))
                                             }
                                         },
-                                        onOutdatedManagerClick = { bundleRequiringManagerUpdate = bundle },
+                                        onOutdatedManagerClick = {
+                                            onOpen(
+                                                Screen.ManagerOutdated(
+                                                    uid = bundle.uid,
+                                                    sourceName = bundle.displayTitle,
+                                                    patcherVersion = bundle.requiredPatcherVersion.orEmpty()
+                                                )
+                                            )
+                                        },
                                         onReviewSigningKey = { onOpen(Screen.SigningKey(bundle.uid)) },
                                         // Only while nothing was downloaded, see PatchBundleRepository.changeRemoteLink
                                         onChangeLink = (bundle as? RemotePatchBundle)
@@ -724,20 +729,6 @@ private fun SourcesPageContent(
                 bundleToChangeLink = null
                 onChangeLink(bundle, url)
             }
-        )
-    }
-
-    // Outdated manager dialog, shared with the pre-flight check done when patching starts
-    DialogHost(target = bundleRequiringManagerUpdate) { bundle ->
-        IncompatiblePatcherVersionDialog(
-            bundleUid = bundle.uid,
-            bundleName = bundle.displayTitle,
-            requiredVersion = bundle.requiredPatcherVersion.orEmpty(),
-            onUpdate = {
-                bundleRequiringManagerUpdate = null
-                onOpen(Screen.ManagerChangelog(expectsUpdate = true))
-            },
-            onDismiss = { bundleRequiringManagerUpdate = null }
         )
     }
 }

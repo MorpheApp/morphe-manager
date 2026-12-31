@@ -15,6 +15,7 @@ import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.patcher.patch.PatchSourceRef
 import app.morphe.manager.util.FilenameUtils
 import app.morphe.manager.util.normalizeVersion
+import kotlinx.serialization.Serializable
 
 /**
  * What an APK handed out of the manager is named by.
@@ -23,6 +24,7 @@ import app.morphe.manager.util.normalizeVersion
  * @param isClone Whether the build is a copy of the app the user asked for, see
  *   [app.morphe.manager.domain.selection.producesClone].
  */
+@Serializable
 data class ApkExportData(
     val appName: String?,
     val packageName: String,
