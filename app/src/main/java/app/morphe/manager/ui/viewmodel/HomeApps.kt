@@ -84,12 +84,15 @@ data class HomeAppState(
  *
  * The default (Morphe) source is treated specially: it can never be collapsed by the user
  * ([collapsible] is false and [isDefault] is true), so its group always stays open.
+ *
+ * @param cardOrder Ids of its cards as the user arranged them, empty where they did not. A card it
+ *   does not name comes after those it does, and an id left of a card that is gone changes nothing.
  */
 data class HomeAppSourceGroup(
     val uid: Int,
     val name: String,
     val packageNames: Set<String>,
-    val packageOrder: List<String>,
+    val cardOrder: List<String>,
     val collapsed: Boolean,
     val avatarUrl: String?,
     val fallbackAvatarUrl: String?
@@ -121,6 +124,49 @@ private data class HomeCategoryPrefs(
     val categoryViewMode: HomeAppCategoryViewMode,
     val expandedSourceGroups: Set<Int>
 )
+
+/**
+ * The groups the home list sorts its cards into by source, in the order the user keeps the sources.
+ * The sort mode arranges the cards within a group and never moves the group itself.
+ *
+ * @param enabledInfo The sources that are on.
+ * @param appsBySource The apps each source brings, without those it is kept from.
+ */
+internal fun homeAppSourceGroups(
+    enabledInfo: Map<Int, PatchBundleInfo.Global>,
+    appsBySource: Map<Int, Set<String>>,
+    sources: Map<Int, PatchBundleSource>,
+    sortMode: HomeAppSortMode,
+    sourceOrders: Map<Int, List<String>>
+): List<HomeAppSourceGroup> {
+    val sourceOrder = sources.keys.mapIndexed { index, uid -> uid to index }.toMap()
+    return enabledInfo.values
+        .sortedWith(
+            compareBy(
+                { sourceOrder[it.uid] ?: Int.MAX_VALUE },
+                { it.uid }
+            )
+        )
+        .mapNotNull { info ->
+            // A source kept from an app does not list it, even while another source does
+            val packageNames = appsBySource[info.uid].orEmpty()
+            if (packageNames.isEmpty()) return@mapNotNull null
+
+            val source = sources[info.uid]
+            val avatarUrls = source?.avatarUrls
+            HomeAppSourceGroup(
+                uid = info.uid,
+                name = source?.displayTitle?.takeUnless { it.isBlank() }
+                    ?: info.name.takeUnless { it.isBlank() }
+                    ?: "#${info.uid}",
+                packageNames = packageNames,
+                cardOrder = if (sortMode == HomeAppSortMode.MANUAL) sourceOrders[info.uid].orEmpty() else emptyList(),
+                collapsed = false,
+                avatarUrl = avatarUrls?.primary,
+                fallbackAvatarUrl = avatarUrls?.fallback
+            )
+        }
+}
 
 /**
  * The home screen's app list: the cards built from the bundles, the records and the device,
@@ -630,7 +676,7 @@ class HomeApps(
         val [metadata, bundleNames] = homeMetadataFor(ready.info, enabledInfo)
         val appsBySource = enabledInfo.mapValues { [_, info] -> info.appsBrought(keptFrom) }
         val packages = appsBySource.values.flatMapTo(mutableSetOf()) { it }
-        val sourceGroups = buildHomeAppSourceGroups(
+        val sourceGroups = homeAppSourceGroups(
             enabledInfo = enabledInfo,
             appsBySource = appsBySource,
             sources = ready.sources,
@@ -805,57 +851,6 @@ class HomeApps(
         installedAppRepository.updateInstalledVersion(app, liveVersion)
     }
 
-    private fun buildHomeAppSourceGroups(
-        enabledInfo: Map<Int, PatchBundleInfo.Global>,
-        appsBySource: Map<Int, Set<String>>,
-        sources: Map<Int, PatchBundleSource>,
-        sortMode: HomeAppSortMode,
-        sourceOrders: Map<Int, List<String>>
-    ): List<HomeAppSourceGroup> {
-        // enabledInfo is already filtered to enabled entries by the caller
-        // Keep source sections in repository order. Home sorting should reorder app cards
-        // inside each source section, not move source headers around.
-        val sourceOrder = sources.keys.mapIndexed { index, uid -> uid to index }.toMap()
-        return enabledInfo.values
-            .sortedWith(
-                compareBy(
-                    { sourceOrder[it.uid] ?: Int.MAX_VALUE },
-                    { it.uid }
-                )
-            )
-            .mapNotNull { info ->
-                // A source kept from an app does not list it, even while another source does
-                val packageNames = appsBySource[info.uid].orEmpty()
-
-                if (packageNames.isEmpty()) {
-                    null
-                } else {
-                    val packageOrder = if (sortMode == HomeAppSortMode.MANUAL) {
-                        sourceOrders[info.uid]
-                            .orEmpty()
-                            .filter { packageName -> packageName in packageNames }
-                    } else {
-                        emptyList()
-                    }
-                    val source = sources[info.uid]
-                    val avatarUrls = source?.avatarUrls
-                    val sourceName = source?.displayTitle
-                        ?.takeUnless { it.isBlank() }
-                        ?: info.name.takeUnless { it.isBlank() }
-                        ?: "#${info.uid}"
-                    HomeAppSourceGroup(
-                        uid = info.uid,
-                        name = sourceName,
-                        packageNames = packageNames,
-                        packageOrder = packageOrder,
-                        collapsed = false,
-                        avatarUrl = avatarUrls?.primary,
-                        fallbackAvatarUrl = avatarUrls?.fallback
-                    )
-                }
-            }
-    }
-
     private fun sortHomeAppItems(
         items: List<HomeAppItem>,
         sortMode: HomeAppSortMode,
@@ -943,8 +938,8 @@ class HomeApps(
         homeAppButtonPrefs.saveOrder(packageNames)
     }
 
-    fun saveAppSourceOrder(sourceUid: Int, packageNames: List<String>) {
-        homeAppButtonPrefs.saveSourceOrder(sourceUid, packageNames)
+    fun saveAppSourceOrder(sourceUid: Int, cardIds: List<String>) {
+        homeAppButtonPrefs.saveSourceOrder(sourceUid, cardIds)
     }
 
     fun resetAppOrder() {

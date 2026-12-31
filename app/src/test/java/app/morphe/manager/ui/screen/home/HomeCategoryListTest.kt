@@ -7,8 +7,11 @@ package app.morphe.manager.ui.screen.home
 
 import app.morphe.manager.domain.manager.Category
 import app.morphe.manager.domain.manager.CategoryState
+import app.morphe.manager.domain.manager.HomeAppSortMode
+import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.ui.model.homeAppItem
 import app.morphe.manager.ui.viewmodel.HomeAppSourceGroup
+import app.morphe.manager.ui.viewmodel.homeAppSourceGroups
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -44,6 +47,31 @@ class HomeCategoryListTest {
         val open = listOf(false to false, false to false)
         assertEquals(open, categories(true).map { it.collapsed to it.collapsible })
         assertEquals(open, sources(true).map { it.collapsed to it.collapsible })
+    }
+
+    @Test
+    fun `a copy under a package name of its own keeps the place it was given in a source`() {
+        val cards = listOf(
+            homeAppItem("app.one", "app.one"),
+            homeAppItem("app.one.copy", "app.one"),
+            homeAppItem("app.two", "app.two")
+        )
+        fun order(sortMode: HomeAppSortMode) = buildHomeSourceGroups(
+            items = cards,
+            sourceGroups = homeAppSourceGroups(
+                enabledInfo = mapOf(7 to PatchBundleInfo.Global("Source", null, 7, true, emptyList())),
+                appsBySource = mapOf(7 to setOf("app.one", "app.two")),
+                sources = emptyMap(),
+                sortMode = sortMode,
+                sourceOrders = mapOf(7 to listOf("app.one.copy", "app.gone", "app.two", "app.one"))
+            ),
+            uncategorizedTitle = "Uncategorized",
+            uncategorizedCollapsed = false,
+            ignoreCollapsed = false
+        ).single().items.map { it.id }
+
+        assertEquals(listOf("app.one.copy", "app.two", "app.one"), order(HomeAppSortMode.MANUAL))
+        assertEquals(cards.map { it.id }, order(HomeAppSortMode.NAME_ASC))
     }
 
     @Test

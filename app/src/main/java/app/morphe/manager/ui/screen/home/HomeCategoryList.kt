@@ -95,7 +95,7 @@ internal fun buildHomeSourceGroups(
     }
 
     val groups = sourceGroups.mapNotNull { sourceGroup ->
-        val sourceItems = itemsPerSource[sourceGroup.uid]?.orderedByPackageOrder(sourceGroup.packageOrder)
+        val sourceItems = itemsPerSource[sourceGroup.uid]?.arrangedBy(sourceGroup.cardOrder)
         if (sourceItems.isNullOrEmpty()) {
             null
         } else {
@@ -129,10 +129,11 @@ internal fun buildHomeSourceGroups(
     return groups + listOfNotNull(uncategorizedGroup)
 }
 
-private fun List<HomeAppItem>.orderedByPackageOrder(packageOrder: List<String>): List<HomeAppItem> {
-    if (packageOrder.isEmpty()) return this
+/** These cards in the order of their ids in [cardOrder], those it does not name after the rest. */
+private fun List<HomeAppItem>.arrangedBy(cardOrder: List<String>): List<HomeAppItem> {
+    if (cardOrder.isEmpty()) return this
 
-    val orderIndex = packageOrder.mapIndexed { index, pkg -> pkg to index }.toMap()
+    val orderIndex = cardOrder.withIndex().associate { [index, id] -> id to index }
     return sortedBy { orderIndex[it.id] ?: Int.MAX_VALUE }
 }
 

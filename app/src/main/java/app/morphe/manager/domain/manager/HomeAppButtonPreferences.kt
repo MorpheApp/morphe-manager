@@ -77,6 +77,7 @@ class HomeAppButtonPreferences(context: Context) {
     val customOrder: StateFlow<List<String>>
         field = MutableStateFlow(loadCustomOrder())
 
+    /** Ids of the cards in each source's group, as the user arranged them. */
     val sourceOrders: StateFlow<Map<Int, List<String>>>
         field = MutableStateFlow(loadSourceOrders())
 
@@ -131,10 +132,10 @@ class HomeAppButtonPreferences(context: Context) {
         return prefs.getString(KEY_SOURCE_ORDERS, null).persistedLines()
             .mapNotNull { parts ->
                 val uid = parts.getOrNull(0)?.toIntOrNull() ?: return@mapNotNull null
-                val packageNames = parts.drop(1)
+                val cardIds = parts.drop(1)
                     .filter { it.isNotBlank() }
                     .distinct()
-                if (packageNames.isEmpty()) null else uid to packageNames
+                if (cardIds.isEmpty()) null else uid to cardIds
             }
             .toMap()
     }
@@ -231,13 +232,13 @@ class HomeAppButtonPreferences(context: Context) {
         sortMode.value = HomeAppSortMode.MANUAL
     }
 
-    fun saveSourceOrder(sourceUid: Int, packageNames: List<String>) {
+    fun saveSourceOrder(sourceUid: Int, cardIds: List<String>) {
         val current = sourceOrders.value.toMutableMap()
-        val cleanPackageNames = packageNames.filter { it.isNotBlank() }.distinct()
-        if (cleanPackageNames.isEmpty()) {
+        val cleanCardIds = cardIds.filter { it.isNotBlank() }.distinct()
+        if (cleanCardIds.isEmpty()) {
             current.remove(sourceUid)
         } else {
-            current[sourceUid] = cleanPackageNames
+            current[sourceUid] = cleanCardIds
         }
         saveSourceOrders(current)
     }
@@ -345,7 +346,7 @@ class HomeAppButtonPreferences(context: Context) {
 
     private fun saveSourceOrders(sourceOrders: Map<Int, List<String>>) {
         val cleanSourceOrders = sourceOrders
-            .mapValues { [_, packageNames] -> packageNames.filter { it.isNotBlank() }.distinct() }
+            .mapValues { [_, cardIds] -> cardIds.filter { it.isNotBlank() }.distinct() }
             .filterValues { it.isNotEmpty() }
         prefs.edit {
             if (cleanSourceOrders.isEmpty()) {
@@ -353,8 +354,8 @@ class HomeAppButtonPreferences(context: Context) {
             } else {
                 putString(
                     KEY_SOURCE_ORDERS,
-                    cleanSourceOrders.entries.joinToString("\n") { [uid, packageNames] ->
-                        persistedLine(uid.toString(), *packageNames.map { it.sanitizePersistedField() }.toTypedArray())
+                    cleanSourceOrders.entries.joinToString("\n") { [uid, cardIds] ->
+                        persistedLine(uid.toString(), *cardIds.map { it.sanitizePersistedField() }.toTypedArray())
                     }
                 )
             }

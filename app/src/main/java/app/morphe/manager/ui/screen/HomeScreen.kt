@@ -387,8 +387,8 @@ fun HomeScreen(
                             }
                         },
                         onSaveOrder = { packageNames -> homeViewModel.apps.saveAppOrder(packageNames) },
-                        onSaveSourceOrder = { sourceUid, packageNames ->
-                            homeViewModel.apps.saveAppSourceOrder(sourceUid, packageNames)
+                        onSaveSourceOrder = { sourceUid, cardIds ->
+                            homeViewModel.apps.saveAppSourceOrder(sourceUid, cardIds)
                         },
                         onResetOrder = { homeViewModel.apps.resetAppOrder() },
                         onResetSourceOrder = { sourceUid -> homeViewModel.apps.resetAppSourceOrder(sourceUid) },
