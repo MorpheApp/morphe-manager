@@ -275,7 +275,11 @@ fun DialogHostScope.ExpertModeDialog(
         )
     }
 
-    val pagerState = rememberSourcePagerState(displayedBundles.map { [bundle, _] -> bundle.uid })
+    val pagerState = rememberSourcePagerState(
+        uids = displayedBundles.map { [bundle, _] -> bundle.uid },
+        query = search.query,
+        order = isSelectedOnly
+    )
     // The source whose controls head the selection panel: the lone one, or the one whose tab is open
     val openBundle = displayedBundles.getOrNull(pagerState.openIndex)?.first
 

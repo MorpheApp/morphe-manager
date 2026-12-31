@@ -61,7 +61,7 @@ fun AppPatchesScreen(cardId: String, homeViewModel: HomeViewModel, onBack: () ->
             if (matches.isEmpty()) null else source to matches
         }
     }
-    val pagerState = rememberSourcePagerState(shownSources.map { [source, _] -> source.uid })
+    val pagerState = rememberSourcePagerState(shownSources.map { [source, _] -> source.uid }, query = search.query)
 
     PageScaffold(
         header = {

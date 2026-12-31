@@ -109,7 +109,7 @@ fun SourceAppsScreen(
         SearchFieldBackHandler(search)
 
         PageBody(loading = state == null) {
-            PageLazyList(verticalArrangement = Arrangement.spacedBy(CardSpacing)) {
+            PageLazyList(query = search.query, verticalArrangement = Arrangement.spacedBy(CardSpacing)) {
                 // Scrolls with the apps, so it gives the list its room back once read
                 item(key = "description") {
                     PageDescription(text = stringResource(R.string.sources_apps_description))

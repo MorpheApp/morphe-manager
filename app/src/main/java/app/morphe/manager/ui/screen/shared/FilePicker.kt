@@ -685,7 +685,11 @@ private fun FolderListing(
         else sortedContents.filter { it.name.contains(query, ignoreCase = true) }
     }
 
-    PageLazyList(verticalArrangement = Arrangement.spacedBy(CompactCardSpacing)) {
+    PageLazyList(
+        query = query,
+        order = sortMode to showHiddenFiles,
+        verticalArrangement = Arrangement.spacedBy(CompactCardSpacing)
+    ) {
         val contents = dirContents
         when {
             dir == null -> items(roots, key = { it.second.absolutePath }) { [label, root] ->

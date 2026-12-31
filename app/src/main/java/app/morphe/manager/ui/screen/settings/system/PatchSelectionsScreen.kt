@@ -403,7 +403,7 @@ private fun SelectionList(
         }
     }
 
-    PageLazyList(verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
+    PageLazyList(query = search.query, verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
         if (shownApps.isEmpty()) {
             // No matches for the current search query
             item(key = "search_empty") {

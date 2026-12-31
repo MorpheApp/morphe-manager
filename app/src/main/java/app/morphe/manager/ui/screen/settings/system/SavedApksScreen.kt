@@ -257,7 +257,11 @@ fun SavedApksScreen(type: SavedApkType, onBack: () -> Unit) {
     ) {
         SearchFieldBackHandler(search)
 
-        PageLazyList(verticalArrangement = Arrangement.spacedBy(CardSpacing)) {
+        PageLazyList(
+            query = search.query,
+            order = sortMode,
+            verticalArrangement = Arrangement.spacedBy(CardSpacing)
+        ) {
             when {
                 rows == null -> items(3) { ShimmerApkItem() }
 

@@ -77,12 +77,16 @@ fun TrackPageScroll(state: ScrollableState) {
  * The lazy list of a page, running on under its bars and fading at whichever end has more to show,
  * with [PageScrollIndicators] over it.
  *
+ * @param query What the rows are searched by, see [RepositionOnNewRows].
+ * @param order What else they are filtered, sorted and grouped by.
  * @param showIndicators Off for a page of a [SourcePager], which draws them over all its pages.
  */
 @Composable
 fun PageLazyList(
     modifier: Modifier = Modifier,
     state: LazyListState = rememberLazyListState(),
+    query: String = "",
+    order: Any? = null,
     verticalArrangement: Arrangement.Vertical = Arrangement.Top,
     userScrollEnabled: Boolean = true,
     showIndicators: Boolean = true,
@@ -90,6 +94,7 @@ fun PageLazyList(
 ) {
     val rowResizing = remember { ListRowResizing() }
     val backdrop = rememberGlassBackdrop()
+    RepositionOnNewRows(state, query, order)
 
     Box(modifier = modifier.fillMaxSize()) {
         CompositionLocalProvider(LocalListRowResizing provides rowResizing) {
@@ -114,16 +119,20 @@ fun PageLazyList(
  * [PageLazyList] for content laid out in full rather than row by row, such as a few sections of
  * details that are never long enough to need a lazy list. It fills the page, so an arrangement
  * around the center holds short content there.
+ *
+ * @param query What the content is searched by, see [RepositionOnNewRows].
  */
 @Composable
 fun PageScrollColumn(
     modifier: Modifier = Modifier,
     state: ScrollState = rememberScrollState(),
+    query: String = "",
     verticalArrangement: Arrangement.Vertical = Arrangement.Top,
     horizontalAlignment: Alignment.Horizontal = Alignment.Start,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val backdrop = rememberGlassBackdrop()
+    RepositionOnNewRows(state, query)
 
     Box(modifier = modifier.fillMaxSize()) {
         Column(

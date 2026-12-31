@@ -236,13 +236,13 @@ private fun SourcesPageContent(
     // The tour points into the first source, which a collapsed category would hide
     val isGrouped = list.grouping == SourceGrouping.CATEGORIES && isSearchable && !isTourRunning
     val isManualSort = sourceSortMode == SourceBundleSortMode.MANUAL
-    // The list otherwise holds on to whichever source led it, which a new order leaves somewhere
-    // in the middle, so a new order starts the list over from its top. A search ranks its results,
-    // so every new query is a new order too, and so is a new filter or grouping. Requested in the
-    // pass that brings the order, so the list is laid out from the top at once rather than a frame
-    // later
-    val order = listOf(sourceSortMode, sourceFilter, isGrouped, search.query)
-    OnValueChange(order) { listState.requestScrollToItem(0) }
+    // A reorder closes the search as it begins, staying by what was found
+    RepositionOnNewRows(
+        state = listState,
+        query = search.query,
+        order = listOf(sourceSortMode, sourceFilter, isGrouped),
+        enabled = !state.isReordering
+    )
     val searchMatches = remember(list.search, search.query) { list.search.matches(search.query) }
     val visibleSources = remember(list, localOrder, sourceFilter, search.query, searchMatches) {
         list.arrange(localOrder, sourceFilter, search.query, searchMatches)

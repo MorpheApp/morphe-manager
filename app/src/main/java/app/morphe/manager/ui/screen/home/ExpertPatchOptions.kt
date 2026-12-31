@@ -274,7 +274,7 @@ internal fun DialogHostScope.PatchOptionsDialog(
             SearchFieldBackHandler(search)
 
             // Spaced as the patch list the page opens from
-            PageScrollColumn(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
+            PageScrollColumn(query = search.query, verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
                 // What the patch does leads into its options, and a search looks for an option instead
                 if (!search.isFiltering && !patch.description.isNullOrBlank()) {
                     PageDescription(rememberTranslated(patch.description))

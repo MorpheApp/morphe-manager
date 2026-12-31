@@ -7,7 +7,6 @@ package app.morphe.manager.ui.screen.sources
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -169,11 +168,11 @@ fun SourcePatchesScreen(
         SearchFieldBackHandler(search)
 
         PageBody(loading = patches == null) {
-            val listState = rememberLazyListState()
-            // The list otherwise holds on to whichever row led it, which another block leaves
-            // somewhere in the middle, so picking one starts the list over from its top
-            OnValueChange(selected) { listState.requestScrollToItem(0) }
-            PageLazyList(state = listState, verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
+            PageLazyList(
+                query = search.query,
+                order = selected,
+                verticalArrangement = Arrangement.spacedBy(SegmentGap)
+            ) {
                 // The list is reachable while the source is off, so it says so up front rather than
                 // reading as patches that are ready to be applied
                 if (!source.enabled) {

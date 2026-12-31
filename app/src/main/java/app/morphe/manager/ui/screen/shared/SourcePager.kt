@@ -18,14 +18,17 @@ import androidx.compose.ui.Modifier
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
+/** One source's list: its scroll, and where a search in it leads back to. */
+internal class SourceList(val scroll: LazyListState = LazyListState(), val detour: SearchDetour = SearchDetour())
+
 /**
  * The sources a screen has a page for, turned to by a [SourceTabRow] or a swipe across the
- * [SourcePager]. Each source keeps its own scroll, whichever page a search leaves it on.
+ * [SourcePager]. Each source keeps its own scroll.
  */
 @Stable
 class SourcePagerState internal constructor(
     internal val pager: PagerState,
-    private val listStates: MutableMap<Int, LazyListState>,
+    private val lists: MutableMap<Int, SourceList>,
     private val scope: CoroutineScope,
     uids: State<List<Int>>
 ) {
@@ -40,7 +43,10 @@ class SourcePagerState internal constructor(
     /** The page last come to rest on, which leaves out the ones a swipe passes over. */
     val settledIndex: Int get() = pager.settledPage
 
-    internal fun listStateOf(uid: Int) = listStates.getOrPut(uid) { LazyListState() }
+    internal fun listStateOf(uid: Int) = lists.getOrPut(uid) { SourceList() }.scroll
+
+    /** Repositions every source's list, the ones out of view included, see [RepositionOnNewRows]. */
+    internal fun reposition(change: RowsChange) = lists.values.forEach { it.detour.reposition(it.scroll, change) }
 
     fun open(index: Int) {
         scope.launch { pager.animateScrollToPage(index) }
@@ -49,49 +55,77 @@ class SourcePagerState internal constructor(
 
 /**
  * Pages for the sources [uids], which a search may narrow. The open page is held to its source
- * rather than to its index, and gives way to the first one left when a search drops that source.
+ * rather than to its index. A search that drops that source shows the first one left in its place,
+ * and leads back to it once it finds it again or is over, unless another page was turned to.
+ *
+ * @param query What the rows of every page are searched by, see [RepositionOnNewRows].
+ * @param order What else they are filtered, sorted and grouped by.
  */
 @Composable
-fun rememberSourcePagerState(uids: List<Int>): SourcePagerState {
+fun rememberSourcePagerState(uids: List<Int>, query: String = "", order: Any? = null): SourcePagerState {
     val currentUids = rememberUpdatedState(uids)
     val pager = rememberPagerState { currentUids.value.size }
     val scope = rememberCoroutineScope()
-    val listStates = rememberSaveable(saver = ListStatesSaver) { mutableMapOf() }
+    val lists = rememberSaveable(saver = SourceListsSaver) { mutableMapOf() }
+    var openUid by rememberSaveable { mutableStateOf<Int?>(null) }
+    // Shown in place of the open source while a search leaves that one without rows
+    var standIn by rememberSaveable { mutableStateOf<Int?>(null) }
 
     // One collector outlives every change: an effect keyed on the search would be torn down by the
     // next keystroke, leaving the pager halfway between two sources
     LaunchedEffect(pager) {
-        // Only the settled page counts, so pages a swipe passes over are not a choice
-        var openUid: Int? = null
-        launch {
-            snapshotFlow { pager.settledPage }.collect { page ->
-                currentUids.value.getOrNull(page)?.let { openUid = it }
+        var lastShown = emptyList<Int>()
+        snapshotFlow { currentUids.value to pager.settledPage }.collect { [shown, page] ->
+            if (openUid == null || shown == lastShown) {
+                lastShown = shown
+                // Only the settled page counts, so pages a swipe passes over are not a choice
+                val settled = shown.getOrNull(page)
+                if (settled != null && settled != standIn) {
+                    openUid = settled
+                    standIn = null
+                }
+                return@collect
             }
-        }
-        snapshotFlow { currentUids.value }.collect { shown ->
-            val target = shown.indexOf(openUid ?: return@collect)
-            if (target == pager.currentPage) return@collect
-            if (target >= 0) {
-                // The same source at a new index, so it must not appear to move
-                pager.scrollToPage(target)
-            } else if (shown.isNotEmpty()) {
-                // The open source lost every row: follow to one that kept some
-                pager.animateScrollToPage(0)
+            lastShown = shown
+
+            val lastStandIn = standIn
+            standIn = when {
+                openUid in shown -> null
+                lastStandIn in shown -> lastStandIn
+                else -> shown.firstOrNull()
             }
+            val target = shown.indexOf(standIn ?: openUid)
+            if (target < 0 || target == pager.currentPage) return@collect
+            // A move of its own, as a swipe that takes the pager over cancels it
+            launch {
+                // Only a source taking the place of another is seen to move in
+                if (standIn == null || standIn == lastStandIn) pager.scrollToPage(target)
+                else pager.animateScrollToPage(target)
+            }.join()
         }
     }
 
-    return remember(pager, listStates, scope) { SourcePagerState(pager, listStates, scope, currentUids) }
+    val state = remember(pager, lists, scope) { SourcePagerState(pager, lists, scope, currentUids) }
+    OnRowsChange(query, order) { state.reposition(it) }
+    return state
 }
 
-private val ListStatesSaver = listSaver<MutableMap<Int, LazyListState>, Int>(
-    save = { states ->
-        states.flatMap { [uid, state] ->
-            listOf(uid, state.firstVisibleItemIndex, state.firstVisibleItemScrollOffset)
+private val SourceListsSaver = listSaver<MutableMap<Int, SourceList>, Int>(
+    save = { lists ->
+        lists.flatMap { [uid, list] ->
+            listOf(
+                uid,
+                list.scroll.firstVisibleItemIndex,
+                list.scroll.firstVisibleItemScrollOffset,
+                list.detour.index,
+                list.detour.offset
+            )
         }
     },
     restore = { saved ->
-        saved.chunked(3).associateTo(mutableMapOf()) { [uid, index, offset] -> uid to LazyListState(index, offset) }
+        saved.chunked(5).associateTo(mutableMapOf()) { [uid, index, offset, leftIndex, leftOffset] ->
+            uid to SourceList(LazyListState(index, offset), SearchDetour(leftIndex, leftOffset))
+        }
     }
 )
 

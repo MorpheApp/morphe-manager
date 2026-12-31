@@ -80,6 +80,8 @@ fun DialogHostScope.InstalledAppPickerDialog(
             SearchFieldBackHandler(search)
 
             PageLazyList(
+                query = search.query,
+                order = appFilter,
                 verticalArrangement = Arrangement.spacedBy(CompactCardSpacing),
                 userScrollEnabled = !isLoading
             ) {

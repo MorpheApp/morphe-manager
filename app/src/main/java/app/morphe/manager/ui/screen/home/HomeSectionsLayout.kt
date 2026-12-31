@@ -615,6 +615,16 @@ internal fun MainAppsSection(
     OnValueChange(listOrderKeys) {
         if (!listState.canScrollBackward && !state.isReorderMode) listState.requestScrollToItem(0)
     }
+    val detour = rememberSearchDetour()
+    // A reorder closes the search as it begins, going to the card it began with
+    RepositionOnNewRows(listState, searchQuery, filterMode to appGrouping, detour, enabled = !state.isReordering)
+    // It saves its order as the manual sort, which the cards already stand in
+    RepositionOnNewRows(
+        state = listState,
+        order = apps.sortMode,
+        detour = detour,
+        enabled = apps.sortMode != HomeAppSortMode.MANUAL
+    )
 
     // Flat-only: grouped scrolls in enterReorder before the items list swaps
     LaunchedEffect(state.isReorderMode) {

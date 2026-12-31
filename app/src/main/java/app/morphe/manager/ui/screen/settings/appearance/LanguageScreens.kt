@@ -112,7 +112,7 @@ private fun LanguageList(
     ) {
         SearchFieldBackHandler(search)
 
-        PageLazyList(verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
+        PageLazyList(query = search.query, verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
             // Offered ahead of the languages rather than on a page of its own before them, and
             // left out of a search, which looks for a language rather than how to add one
             if (offersTranslating && search.query.isBlank()) {

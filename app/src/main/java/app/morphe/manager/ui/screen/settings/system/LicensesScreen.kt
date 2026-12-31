@@ -123,7 +123,7 @@ fun LicensesScreen(onOpen: (library: String) -> Unit, onBack: () -> Unit) {
     ) {
         PageBody(loading = index == null) {
             val loaded = index ?: return@PageBody
-            PageLazyList(verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
+            PageLazyList(query = search.query, verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
                 if (shown.isEmpty()) {
                     item(key = "search_empty") {
                         EmptyState(

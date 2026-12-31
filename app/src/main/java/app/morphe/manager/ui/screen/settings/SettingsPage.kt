@@ -67,7 +67,7 @@ fun SettingsPage(
         onHeaderHeightChange = onHeaderHeightChange
     ) {
         CompositionLocalProvider(LocalSettingsSearch provides settingsSearch) {
-            PageScrollColumn(state = scrollState) {
+            PageScrollColumn(state = scrollState, query = search.query) {
                 SettingsColumn {
                     GeneralSection(onOpen, onboardingState)
                     PatchingSection(settingsViewModel, onOpen, onboardingState)
