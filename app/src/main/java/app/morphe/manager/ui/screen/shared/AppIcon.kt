@@ -55,6 +55,8 @@ import coil3.compose.AsyncImagePainter
 import coil3.compose.rememberAsyncImagePainter
 import coil3.compose.useExistingImageAsPlaceholder
 import coil3.decode.DataSource
+import coil3.imageLoader
+import coil3.memory.MemoryCache
 import coil3.request.ImageRequest
 import coil3.request.transformations
 import coil3.size.Size as CoilSize
@@ -114,7 +116,8 @@ fun AppIcon(
         shownInfo != null -> SimpleAppIcon(
             packageInfo = shownInfo,
             contentDescription = contentDescription,
-            modifier = modifier
+            modifier = modifier,
+            fallback = placeholder
         )
         // No packageInfo but a Drawable, resolved (rare path) or handed in
         shownDrawable != null -> DrawableAppIcon(
@@ -168,14 +171,16 @@ private fun AppIconShimmer() {
 }
 
 /**
- * Simple icon display when PackageInfo is already available.
+ * Simple icon display when PackageInfo is already available. [fallback] shows while it loads
+ * (loading true) and where the APK it came from cannot be read (loading false).
  */
 @OptIn(ExperimentalCoilApi::class)
 @Composable
-private fun SimpleAppIcon(
+internal fun SimpleAppIcon(
     packageInfo: PackageInfo,
     contentDescription: String?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    fallback: @Composable (loading: Boolean) -> Unit
 ) {
     val context = LocalContext.current
     // Keyed by the APK the info came from as well: an installed app and the copies Morphe keeps
@@ -196,15 +201,17 @@ private fun SimpleAppIcon(
     var state by remember { mutableStateOf<AsyncImagePainter.State>(AsyncImagePainter.State.Empty) }
     // Collecting the state of the painter instead lags behind it, and the slot stays blank meanwhile
     val painter = rememberAsyncImagePainter(request, onState = { state = it })
+    // An icon in memory is there by the first frame, so a row scrolled in is spared the fallback
+    val inMemory = remember { context.imageLoader.memoryCache?.get(MemoryCache.Key(cacheKey)) != null }
+    val blank = if (state is AsyncImagePainter.State.Empty) !inMemory else state.painter == null
+    val failed = state is AsyncImagePainter.State.Error
 
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
-        if (state is AsyncImagePainter.State.Loading && state.painter == null) {
-            AppIconShimmer()
-        }
+        if (blank) fallback(!failed)
 
         Image(
             painter = painter,
-            contentDescription = contentDescription,
+            contentDescription = contentDescription.takeUnless { failed },
             modifier = Modifier.fillMaxSize()
         )
     }
