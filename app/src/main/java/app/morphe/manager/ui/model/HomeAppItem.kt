@@ -92,7 +92,7 @@ data class HomeAppItem(
         isInstallStateNotPatched -> HomeAppStatus.UnpatchedInstall
         isDeleted -> HomeAppStatus.Uninstalled
         isInstallStateUnknown -> HomeAppStatus.Unverified
-        isMountHidden -> HomeAppStatus.HiddenMount
+        isMountHidden -> HomeAppStatus.HiddenMount(patchedStatus.rebuild)
         else -> patchedStatus
     }
 

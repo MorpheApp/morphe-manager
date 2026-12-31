@@ -318,9 +318,9 @@ fun HomeScreen(
         // swiped one back
         repatchAvailable = RepatchAlertState(
             alert = AlertState.about(
-                repatchableApps.takeIf { showRepatchNotice }.orEmpty().map { "${it.id}:${it.status}" }
+                repatchableApps.takeIf { showRepatchNotice }.orEmpty().map { "${it.id}:${it.status.rebuild}" }
             ) { startBatchPatch(repatchableApps) },
-            patchesOnly = repatchableApps.all { it.status == HomeAppStatus.NewerPatches }
+            patchesOnly = repatchableApps.all { it.status.rebuild == HomeAppStatus.NewerPatches }
         ),
         // Reopened on its own apps, so the batch screen keeps the run instead of
         // planning a new one. A queue left by an earlier process is only stored
