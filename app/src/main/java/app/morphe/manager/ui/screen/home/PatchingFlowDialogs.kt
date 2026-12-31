@@ -186,14 +186,14 @@ internal fun DialogHostScope.ApkAvailabilityDialog(
             // A lone version leaves nothing to pick, so it is asked for in the singular and only read
             val picksVersion = isExpertMode && offeredVersions.size > 1
             Text(
-                text = htmlAnnotatedString(stringResource(
+                text = htmlStringResource(
                     if (picksVersion) {
                         R.string.home_apk_availability_dialog_expert
                     } else {
                         R.string.home_apk_availability_dialog_simple
                     },
                     appName
-                )),
+                ),
                 style = MaterialTheme.typography.bodyLarge,
                 color = dialogSecondaryTextColor(),
                 textAlign = TextAlign.Center
@@ -532,12 +532,10 @@ fun DialogHostScope.InvalidSignatureDialog(
         packageName = state.packageName,
         appName = state.appName,
         status = stringResource(R.string.home_invalid_signature_title),
-        message = htmlAnnotatedString(
-            stringResource(
-                if (state.broken) R.string.home_invalid_signature_broken_message
-                else R.string.home_invalid_signature_message,
-                state.appName
-            )
+        message = htmlStringResource(
+            if (state.broken) R.string.home_invalid_signature_broken_message
+            else R.string.home_invalid_signature_message,
+            state.appName
         ),
         onDismiss = onDismiss,
         onPickAnother = onPickAnother,
@@ -556,15 +554,13 @@ fun DialogHostScope.InvalidSignatureDialog(
 /**
  * Warning about the picked APK file itself, such as a split archive for an app that requires a
  * full APK, or native code the device cannot run. Offers to patch it anyway or pick another one.
- *
- * @param message HTML text of the warning.
  */
 @Composable
 fun DialogHostScope.ApkFileWarningDialog(
     appName: String,
     packageName: String,
     title: String,
-    message: String,
+    message: CharSequence,
     onProceed: () -> Unit,
     onPickAnother: () -> Unit,
     onDownloadAnother: (() -> Unit)?,
@@ -573,7 +569,7 @@ fun DialogHostScope.ApkFileWarningDialog(
     packageName = packageName,
     appName = appName,
     status = title,
-    message = htmlAnnotatedString(message),
+    message = message,
     onDismiss = onDismiss,
     onPickAnother = onPickAnother,
     onDownloadAnother = onDownloadAnother,
@@ -595,9 +591,7 @@ fun DialogHostScope.ExperimentalVersionWarningDialog(
     packageName = packageName,
     appName = appName,
     status = stringResource(R.string.home_dialog_unsupported_version_experimental_label),
-    message = htmlAnnotatedString(
-        stringResource(R.string.morphe_experimental_app_version_dialog_message, appName)
-    ),
+    message = htmlStringResource(R.string.morphe_experimental_app_version_dialog_message, appName),
     onDismiss = onDismiss,
     onPickAnother = onPickAnother,
     onProceed = onProceed
@@ -650,13 +644,11 @@ internal fun DialogHostScope.NoCompatibleVersionsDialog(
         packageName = packageName,
         appName = appName,
         status = stringResource(R.string.home_apk_no_compatible_versions_title),
-        message = htmlAnnotatedString(
-            stringResource(
-                R.string.home_apk_no_compatible_versions_message,
-                appName,
-                deviceSdk.androidVersionName(),
-                deviceSdk
-            )
+        message = htmlStringResource(
+            R.string.home_apk_no_compatible_versions_message,
+            appName,
+            deviceSdk.androidVersionName(),
+            deviceSdk
         ),
         onDismiss = onDismiss
     )

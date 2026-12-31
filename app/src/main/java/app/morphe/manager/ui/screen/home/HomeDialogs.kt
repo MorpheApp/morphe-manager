@@ -302,7 +302,7 @@ private fun DialogHostScope.PatchFlowDialog(
             appName = appName(dialog.packageName),
             packageName = dialog.packageName,
             title = stringResource(R.string.home_split_apk_warning_title),
-            message = stringResource(R.string.home_split_apk_warning_message),
+            message = htmlStringResource(R.string.home_split_apk_warning_message),
             onProceed = flow::proceedWithSplitApk,
             onPickAnother = storagePickerLauncher,
             onDownloadAnother = downloadAnother,
@@ -314,7 +314,7 @@ private fun DialogHostScope.PatchFlowDialog(
             appName = appName(dialog.packageName),
             packageName = dialog.packageName,
             title = stringResource(R.string.home_foreign_abi_warning_title),
-            message = stringResource(
+            message = htmlStringResource(
                 R.string.home_foreign_abi_warning_message,
                 dialog.apkAbis.joinToString(),
                 dialog.deviceAbis.joinToString()

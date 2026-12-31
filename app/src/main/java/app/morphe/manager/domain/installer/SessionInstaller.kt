@@ -19,6 +19,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.Process
 import android.util.Log
+import androidx.core.content.IntentCompat
 import app.morphe.manager.ManagerApplication
 import app.morphe.manager.R
 import app.morphe.manager.notification.PatchingNotifications
@@ -654,12 +655,7 @@ class SessionInstaller(private val app: Application) {
 
     /** The system dialog carried by a [PackageInstaller.STATUS_PENDING_USER_ACTION] broadcast. */
     private fun confirmationIntentOf(statusIntent: Intent): Intent {
-        @Suppress("DEPRECATION", "UnsafeIntentLaunch")
-        val confirmIntent = if (Build.VERSION.SDK_INT >= 33) {
-            statusIntent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)
-        } else {
-            statusIntent.getParcelableExtra(Intent.EXTRA_INTENT)
-        }
+        val confirmIntent = IntentCompat.getParcelableExtra(statusIntent, Intent.EXTRA_INTENT, Intent::class.java)
         // Safe to launch: intent originates from the system PackageInstaller.
         @Suppress("UnsafeIntentLaunch")
         return checkNotNull(confirmIntent) { "The status broadcast carries no confirmation dialog" }

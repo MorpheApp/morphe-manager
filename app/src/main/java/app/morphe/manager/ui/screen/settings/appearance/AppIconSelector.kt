@@ -105,8 +105,9 @@ fun AppIconSettingsItem(currentIcon: AppIcon, onApply: (AppIcon) -> Unit) {
     DialogHost(target = showConfirmDialog.value) { selectedIcon ->
         ConfirmDialog(
             title = stringResource(R.string.settings_appearance_app_icon_change_dialog_title),
-            message = htmlAnnotatedString(
-                stringResource(R.string.settings_appearance_app_icon_change_restarts, appIconName(selectedIcon))
+            message = htmlStringResource(
+                R.string.settings_appearance_app_icon_change_restarts,
+                appIconName(selectedIcon)
             ),
             primaryText = stringResource(R.string.settings_appearance_app_icon_change_dialog_confirm),
             isPrimaryDestructive = false,

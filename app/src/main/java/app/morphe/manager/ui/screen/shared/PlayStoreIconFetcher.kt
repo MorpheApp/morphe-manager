@@ -6,14 +6,14 @@
 package app.morphe.manager.ui.screen.shared
 
 import app.morphe.manager.data.images.PlayStoreIcons
-import coil.ImageLoader
-import coil.decode.DataSource
-import coil.decode.ImageSource
-import coil.fetch.FetchResult
-import coil.fetch.Fetcher
-import coil.fetch.SourceResult
-import coil.key.Keyer
-import coil.request.Options
+import coil3.ImageLoader
+import coil3.decode.DataSource
+import coil3.decode.ImageSource
+import coil3.fetch.FetchResult
+import coil3.fetch.Fetcher
+import coil3.fetch.SourceFetchResult
+import coil3.key.Keyer
+import coil3.request.Options
 import okio.Buffer
 import java.io.IOException
 
@@ -33,8 +33,8 @@ class PlayStoreIconFetcher(
     override suspend fun fetch(): FetchResult {
         val bytes = icons.load(data.packageName)
             ?: throw PlayStoreIconUnavailableException(data.packageName)
-        return SourceResult(
-            source = ImageSource(Buffer().write(bytes), options.context),
+        return SourceFetchResult(
+            source = ImageSource(Buffer().write(bytes), options.fileSystem),
             mimeType = null,
             dataSource = DataSource.DISK
         )

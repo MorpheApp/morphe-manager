@@ -851,7 +851,11 @@ private fun DialogHostScope.ConfirmResetPackageBundleDialog(
         ?: stringResource(R.string.settings_system_patch_selection_source_format, bundleUid)
     ConfirmDialog(
         title = stringResource(R.string.settings_system_patch_selection_reset_source_confirm_title),
-        message = htmlAnnotatedString(stringResource(R.string.settings_system_patch_selection_reset_source_warning, appDisplayName, bundleDisplayName)),
+        message = htmlStringResource(
+            R.string.settings_system_patch_selection_reset_source_warning,
+            appDisplayName,
+            bundleDisplayName
+        ),
         primaryText = stringResource(R.string.reset),
         onConfirm = onConfirm,
         onDismiss = onDismiss,

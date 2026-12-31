@@ -102,12 +102,10 @@ fun DialogHostScope.IncompatiblePatcherVersionDialog(
         FailureDetails(
             status = stringResource(R.string.patcher_incompatible_patcher_title),
             name = bundleName,
-            message = htmlAnnotatedString(
-                stringResource(
-                    R.string.patcher_incompatible_patcher_description,
-                    bundleName,
-                    requiredVersion
-                )
+            message = htmlStringResource(
+                R.string.patcher_incompatible_patcher_description,
+                bundleName,
+                requiredVersion
             ),
             icon = {
                 if (source != null) {
@@ -134,12 +132,7 @@ fun DialogHostScope.RenameWarningDialog(
     AppDialog(
         onDismissRequest = onDismiss,
         title = stringResource(R.string.patcher_rename_title),
-        description = htmlAnnotatedString(
-            stringResource(
-                R.string.patcher_rename_description,
-                warning.targetPackageName
-            )
-        ),
+        description = htmlStringResource(R.string.patcher_rename_description, warning.targetPackageName),
         footer = {
             AppDialogButtonRow(
                 primaryText = stringResource(R.string.continue_),

@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.core.content.IntentCompat
 import androidx.core.net.toUri
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.ScheduleInterval
@@ -70,11 +71,8 @@ fun NotificationsSettings(settingsViewModel: SettingsViewModel = koinViewModel()
         val target = pendingRingtoneFor
         pendingRingtoneFor = null
         if (result.resultCode != Activity.RESULT_OK || target == null) return@rememberLauncherForActivityResult
-        val picked: Uri? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            result.data?.getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI, Uri::class.java)
-        } else {
-            @Suppress("DEPRECATION")
-            result.data?.getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
+        val picked = result.data?.let {
+            IntentCompat.getParcelableExtra(it, RingtoneManager.EXTRA_RINGTONE_PICKED_URI, Uri::class.java)
         }
         applySound(target, picked?.toString().orEmpty())
     }

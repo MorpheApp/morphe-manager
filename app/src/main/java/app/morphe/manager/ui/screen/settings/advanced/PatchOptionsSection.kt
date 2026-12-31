@@ -41,8 +41,8 @@ fun PatchOptionsSection(
     homeViewModel: HomeViewModel
 ) {
     // Collect patch options from ViewModel
-    val youtubePatches by patchOptionsViewModel.youtubePatches.collectAsState()
-    val youtubeMusicPatches by patchOptionsViewModel.youtubeMusicPatches.collectAsState()
+    val youtubePatches by patchOptionsViewModel.youtubePatches.collectAsStateWithLifecycle()
+    val youtubeMusicPatches by patchOptionsViewModel.youtubeMusicPatches.collectAsStateWithLifecycle()
     val loadError = patchOptionsViewModel.loadError
 
     // Track bundle update progress to show loading state

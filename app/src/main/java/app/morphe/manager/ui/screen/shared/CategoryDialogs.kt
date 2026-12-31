@@ -55,9 +55,7 @@ internal fun <K> CategoryDialogs(
     DialogHost(target = state.deleting) { category ->
         ConfirmDialog(
             title = stringResource(R.string.home_category_delete_title, category.name),
-            message = htmlAnnotatedString(
-                stringResource(deleteMessage, stringResource(R.string.home_category_uncategorized))
-            ),
+            message = htmlStringResource(deleteMessage, stringResource(R.string.home_category_uncategorized)),
             primaryText = stringResource(R.string.delete),
             onDismiss = { state.deleting = null },
             onConfirm = {

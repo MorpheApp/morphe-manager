@@ -21,13 +21,13 @@ val patcherHost: Configuration = configurations.create("patcherHost") {
 
 dependencies {
     // AndroidX Core
-    implementation(libs.androidx.ktx)
-    implementation(libs.runtime.ktx)
+    implementation(libs.androidx.core)
+    implementation(libs.lifecycle.runtime)
     implementation(libs.runtime.compose)
     implementation(libs.viewmodel.navigation3)
     implementation(libs.splash.screen)
     implementation(libs.activity.compose)
-    implementation(libs.work.runtime.ktx)
+    implementation(libs.work.runtime)
     implementation(libs.preferences.datastore)
 
     // Compose
@@ -39,9 +39,9 @@ dependencies {
     implementation(libs.navigation3.runtime)
     implementation(libs.navigation3.ui)
 
-    // Coil (async image loading, network image)
+    // App icons
     implementation(libs.coil.compose)
-    implementation(libs.coil.appiconloader)
+    implementation(libs.appiconloader)
     implementation(libs.appiconloader.iconloaderlib)
 
     // KotlinX
@@ -50,7 +50,6 @@ dependencies {
 
     // Room
     implementation(libs.room.runtime)
-    implementation(libs.room.ktx)
     ksp(libs.room.compiler)
 
     // Morphe

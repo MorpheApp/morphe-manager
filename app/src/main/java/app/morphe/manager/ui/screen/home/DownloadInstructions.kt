@@ -110,11 +110,7 @@ private fun ApkDownloadSource.instructionSteps(
             // A release page lists the variants of one version, and only the variant's own page
             // carries the download button the next step points at
             if (!onDownloadPage) {
-                add(
-                    DownloadStep(
-                        htmlAnnotatedString(stringResource(R.string.home_download_instructions_step2_variant))
-                    )
-                )
+                add(DownloadStep(htmlStringResource(R.string.home_download_instructions_step2_variant)))
             }
             add(pressSiteButton(SiteButton.ApkMirror))
         }
@@ -130,13 +126,11 @@ private fun ApkDownloadSource.instructionSteps(
             val tag = release ?: requestedVersion
             listOf(
                 DownloadStep(
-                    text = htmlAnnotatedString(
-                        if (tag == null) {
-                            stringResource(R.string.home_download_instructions_step2_github_latest)
-                        } else {
-                            stringResource(R.string.home_download_instructions_step2_github, tag)
-                        }
-                    ),
+                    text = if (tag == null) {
+                        htmlStringResource(R.string.home_download_instructions_step2_github_latest)
+                    } else {
+                        htmlStringResource(R.string.home_download_instructions_step2_github, tag)
+                    },
                     button = SiteButton.GitHubAssets,
                     // Releases often attach one APK per architecture next to a universal one
                     note = stringResource(
@@ -154,9 +148,7 @@ private fun ApkDownloadSource.instructionSteps(
                 pressSiteButton(SiteButton.ApkCube)
             } else {
                 DownloadStep(
-                    text = htmlAnnotatedString(
-                        stringResource(R.string.home_download_instructions_step2_apkcube, requestedVersion)
-                    ),
+                    text = htmlStringResource(R.string.home_download_instructions_step2_apkcube, requestedVersion),
                     button = SiteButton.ApkCube
                 )
             }
@@ -168,15 +160,13 @@ private fun ApkDownloadSource.instructionSteps(
                 note = stringResource(R.string.home_download_instructions_step2_search_note)
             ),
             DownloadStep(
-                htmlAnnotatedString(
-                    // Results are ordered by the website, not by version, so the one to pick has
-                    // to be named again here. Without a requested version any of them will do
-                    if (requestedVersion == null) {
-                        stringResource(R.string.home_download_instructions_step3_search_any)
-                    } else {
-                        stringResource(R.string.home_download_instructions_step3_search, requestedVersion)
-                    }
-                )
+                // Results are ordered by the website, not by version, so the one to pick has
+                // to be named again here. Without a requested version any of them will do
+                if (requestedVersion == null) {
+                    htmlStringResource(R.string.home_download_instructions_step3_search_any)
+                } else {
+                    htmlStringResource(R.string.home_download_instructions_step3_search, requestedVersion)
+                }
             )
         )
 
@@ -192,7 +182,7 @@ private fun ApkDownloadSource.instructionSteps(
         R.string.home_download_instructions_step3 to R.string.home_download_instructions_step4
     }
     val backInMorphe = listOf(
-        DownloadStep(htmlAnnotatedString(stringResource(waitStep))),
+        DownloadStep(htmlStringResource(waitStep)),
         DownloadStep(AnnotatedString(stringResource(returnStep)))
     )
 
