@@ -17,7 +17,9 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
@@ -30,6 +32,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -41,9 +44,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -175,6 +178,9 @@ private fun IconBuilder(
         scope.launch { pagerState.animateScrollToPage(target) }
     }
 
+    var drag by remember { mutableFloatStateOf(0f) }
+    val turnDistance = with(LocalDensity.current) { 48.dp.toPx() }
+
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -184,18 +190,12 @@ private fun IconBuilder(
             background = pending.background,
             mark = pending.mark,
             size = 132.dp,
-            modifier = Modifier.pointerInput(Unit) {
-                var drag = 0f
-                detectHorizontalDragGestures(
-                    onDragStart = { drag = 0f },
-                    onDragEnd = {
-                        if (abs(drag) > 48.dp.toPx()) turnBy(if (drag < 0f) 1 else -1)
-                    }
-                ) { change, amount ->
-                    change.consume()
-                    drag += amount
-                }
-            }
+            modifier = Modifier.draggable(
+                state = rememberDraggableState { drag += it },
+                orientation = Orientation.Horizontal,
+                onDragStarted = { drag = 0f },
+                onDragStopped = { if (abs(drag) > turnDistance) turnBy(if (drag < 0f) 1 else -1) }
+            )
         )
 
         CrossfadeText(

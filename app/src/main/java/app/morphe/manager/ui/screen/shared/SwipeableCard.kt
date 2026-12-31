@@ -14,7 +14,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
-import androidx.compose.foundation.gestures.horizontalDrag
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -27,6 +26,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.AwaitPointerEventScope
+import androidx.compose.ui.input.pointer.PointerId
+import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.layout
@@ -301,11 +303,7 @@ internal fun SwipeableCardContainer(
                                 }
                             } ?: return@awaitEachGesture
 
-                            val released = horizontalDrag(drag.id) { change ->
-                                val amount = change.positionChange().x
-                                change.consume()
-                                dragBy(amount)
-                            }
+                            val released = heldHorizontalDrag(drag.id, onDrag = ::dragBy)
                             val action = sideOf(distance) as? SwipeAction
                             scope.launch { offsetX.animateTo(0f, SwipeSettle) }
                             if (released && armed) action?.onTrigger?.invoke()
@@ -315,6 +313,29 @@ internal fun SwipeableCardContainer(
         ) {
             content()
         }
+    }
+}
+
+/**
+ * Follows a drag until its last finger lifts, or returns false once another gesture takes it over.
+ * Consumes every event, as a pager around the card picks up the drag on the first one left to it.
+ * `horizontalDrag` leaves those without sideways movement.
+ */
+private suspend fun AwaitPointerEventScope.heldHorizontalDrag(
+    pointerId: PointerId,
+    onDrag: (amount: Float) -> Unit
+): Boolean {
+    var pointer = pointerId
+    while (true) {
+        val event = awaitPointerEvent()
+        val change = event.changes.firstOrNull { it.id == pointer } ?: return false
+        if (change.isConsumed) return false
+        if (change.changedToUpIgnoreConsumed()) {
+            pointer = event.changes.firstOrNull { it.pressed }?.id ?: return true
+        }
+        val amount = change.positionChange().x
+        event.changes.forEach { it.consume() }
+        if (change.pressed && amount != 0f) onDrag(amount)
     }
 }
 

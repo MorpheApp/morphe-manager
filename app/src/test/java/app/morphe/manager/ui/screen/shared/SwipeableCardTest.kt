@@ -20,6 +20,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.TouchInjectionScope
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
@@ -90,6 +91,37 @@ class SwipeableCardTest {
         drag(0.6f)
         drag(1.5f, -1.2f)
         assertTrue(ran.isEmpty())
+    }
+
+    /** Drags the card past half of the page, runs [hold] with the finger still down, and lets go. */
+    private fun holdFarOut(hold: TouchInjectionScope.() -> Unit) {
+        rule.onNodeWithTag("card").performTouchInput {
+            down(0, centerRight)
+            repeat(10) { moveBy(0, Offset(-width * 0.08f, 0f), delayMillis = 30) }
+            hold()
+        }
+        rule.waitForIdle()
+        assertEquals(0f, pager.currentPageOffsetFraction)
+        rule.onNodeWithTag("card").performTouchInput { up(0) }
+        rule.waitForIdle()
+        assertEquals(listOf("start"), ran)
+        assertEquals(1, pager.currentPage)
+    }
+
+    @Test
+    fun `a held card keeps the drag as the finger wavers up and down`() {
+        setCard(start = action("start"), end = action("end"))
+        holdFarOut { repeat(4) { moveBy(0, Offset(0f, 2f), delayMillis = 30) } }
+    }
+
+    @Test
+    fun `a held card keeps the drag as a second finger moves`() {
+        setCard(start = action("start"), end = action("end"))
+        holdFarOut {
+            down(1, center)
+            repeat(4) { moveBy(1, Offset(-2f, 0f), delayMillis = 30) }
+            up(1)
+        }
     }
 
     @Test
