@@ -318,7 +318,7 @@ class HomeApps(
     /** A mount swaps the APK behind a package without a broadcast, so it joins the package changes. */
     private fun observeMountChanges() = scope.launch {
         rootInstaller.mountChanges.collect { packageName ->
-            // Known of the previous mount only
+            // A cause found for the previous mount says nothing about the new one
             _hiddenMountCauses.update { it - packageName }
             pendingPackageChanges.update { it + packageName }
         }
