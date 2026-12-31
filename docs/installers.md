@@ -174,6 +174,8 @@ with a **Mount** chip and offers **Remount** and **Unmount**, an unmounted one o
   stock APK.
   A module an older Morphe wrote does not find a built-in NoMount at boot until the app is
   installed or updated with root mount again.
+  Without a NoMount driver, [Hybrid Mount](https://github.com/Hybrid-Mount/meta-hybrid_mount)
+  6.2.5 or newer redirects the app the same way while its VFS driver is loaded.
   To keep the mount table clean, turn on **NoMount only** in **Settings → Installation**. A
   preinstalled app's system copy is then redirected to the stock APK with NoMount as well, and
   when NoMount is missing or its redirect fails the app stays unmounted instead of being bind
