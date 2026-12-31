@@ -539,7 +539,7 @@ class SettingsViewModel(
      * Scoped to the app because that is where duplicate names get their suffix.
      */
     private suspend fun targetBundlePatchInfos(packageName: String, bundleUid: Int): Map<String, PatchInfo> {
-        val info = patchBundleRepository.allBundlesInfoFlow.first()[bundleUid] ?: return emptyMap()
+        val info = patchBundleRepository.awaitSnapshot().info[bundleUid] ?: return emptyMap()
         return info.forPackage(packageName, null).patches.associateBy { it.name }
     }
 }

@@ -125,6 +125,7 @@ class InstalledAppInfoViewModel(
 
     /** Build of the install where its sources declare more than one, see [ApkFormFactorResolver.installedBuild]. */
     val installedFormFactor: StateFlow<FormFactor?> = _installedFormFactor.asStateFlow()
+    private var installedFormFactorJob: Job? = null
 
     private val _appliedPatches = MutableStateFlow<PatchSelection?>(null)
     var appliedPatches: PatchSelection?
@@ -353,10 +354,7 @@ class InstalledAppInfoViewModel(
         installedApkSize = installedApk?.length()
         readInstalledApkAbis(installedApk)
         usableSavedApk = snapshot.savedPatchedApk
-        _installedFormFactor.value = (installedApk ?: usableSavedApk)?.let { apk ->
-            val declared = patchBundleRepository.appMetadata.value[app.originalPackageName]?.formFactors.orEmpty()
-            ApkFormFactorResolver.installedBuild(declared, apk)
-        }
+        readInstalledFormFactor(app, installedApk ?: usableSavedApk)
         hasSavedCopy = usableSavedApk != null
         val trackedPatchState = snapshot.patchState
         val trackedPresentation = trackedInstallPresentation(app.installType, trackedPatchState)
@@ -395,6 +393,18 @@ class InstalledAppInfoViewModel(
         installedApkAbisJob?.cancel()
         installedApkAbisJob = viewModelScope.launch {
             installedApkAbis = apk?.let { withContext(Dispatchers.IO) { NativeLibs.abisOf(it) } }.orEmpty()
+        }
+    }
+
+    // Needs the sources, which details opened from a notification can be ahead of, so it is read on
+    // its own and holds nothing else back
+    private fun readInstalledFormFactor(app: InstalledApp, apk: File?) {
+        installedFormFactorJob?.cancel()
+        installedFormFactorJob = viewModelScope.launch {
+            _installedFormFactor.value = apk?.let {
+                val metadata = patchBundleRepository.awaitSnapshot().appMetadata[app.originalPackageName]
+                ApkFormFactorResolver.installedBuild(metadata?.formFactors.orEmpty(), it)
+            }
         }
     }
 

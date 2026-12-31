@@ -64,7 +64,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -692,8 +691,7 @@ class BatchPatcherViewModel(
     private suspend fun openEdit(item: BatchPatchItem) {
         val source = item.source ?: return
         val bundles = patchBundleRepository
-            .offeredBundleInfoFlow(item.packageName, source.version, source.versionCode) { source.formFactor() }
-            .first()
+            .offeredBundleInfo(item.packageName, source.version, source.versionCode) { source.formFactor() }
             .filter { it.enabled }
 
         val opened = BatchPatchEdit(

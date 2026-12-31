@@ -943,7 +943,7 @@ class HomeApps(
         scope.launch {
             val visibleUids = sourceUids.distinct()
             val visibleUidSet = visibleUids.toSet()
-            val currentUids = patchBundleRepository.sources.first().map { it.uid }
+            val currentUids = patchBundleRepository.awaitSnapshot().sources.map { it.uid }
             val mergedUids = visibleUids + currentUids.filter { it !in visibleUidSet }
             prefs.sourceBundleSortMode.update(SourceBundleSortMode.MANUAL.name)
             patchBundleRepository.reorderBundles(mergedUids)
@@ -1015,7 +1015,7 @@ class HomeApps(
         val app = changelog.app
         val patchedWith = changelog.updates.associate { it.bundleUid to it.patchedWithVersion }
         // Read once for every source, as the names take a trip to the package manager
-        val bundlesInfo = patchBundleRepository.allBundlesInfoFlow.first()
+        val bundlesInfo = patchBundleRepository.awaitSnapshot().info
         val appNames = appPatchUpdates.changelogNames(app.originalPackageName)
         AppChangelogRequest(
             packageName = app.currentPackageName,

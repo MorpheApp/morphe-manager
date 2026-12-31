@@ -386,10 +386,11 @@ class HomeViewModel(
      */
     suspend fun patchesPreview(item: HomeAppItem): AppPatchesPreview = withContext(Dispatchers.Default) {
         val packageName = item.packageName
-        val bundleInfo = patchBundleRepository.allBundlesInfoFlow.first()
+        // Waited for, as a card can show from the cache before the sources are read
+        val snapshot = patchBundleRepository.awaitSnapshot()
         val applied = item.installedApp?.appliedPatches.orEmpty()
-        val appliedOnly = item.installedApp != null && packageName !in bundleAppMetadataFlow.value
-        val sources = bundleInfo.mapNotNull { [uid, info] ->
+        val appliedOnly = item.installedApp != null && packageName !in snapshot.appMetadata
+        val sources = snapshot.info.mapNotNull { [uid, info] ->
             if (!info.enabled && !appliedOnly) return@mapNotNull null
             val patches = info.forPackage(packageName, null).patches
                 .filter { !appliedOnly || it.name in applied[uid].orEmpty() }

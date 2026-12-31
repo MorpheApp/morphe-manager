@@ -31,11 +31,13 @@ import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFA
 import app.morphe.manager.domain.repository.PatchBundleRepository.LocalFileCheck
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
@@ -43,6 +45,9 @@ import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.runner.RunWith
 import org.koin.android.ext.koin.androidContext
+import org.koin.core.module.dsl.factoryOf
+import org.koin.core.module.dsl.named
+import org.koin.core.qualifier.named
 import org.koin.dsl.koinApplication
 import org.koin.dsl.module
 import org.robolectric.RobolectricTestRunner
@@ -107,6 +112,8 @@ class PatchBundleRepositoryTest {
             module {
                 single { client }
                 single { Room.inMemoryDatabaseBuilder(get<Context>(), AppDatabase::class.java).build() }
+                // One whose sources nobody has read
+                factoryOf(::PatchBundleRepository) { named("unread") }
             }
         )
     }.koin
@@ -175,6 +182,16 @@ class PatchBundleRepositoryTest {
         downloads.countDown()
         manifests.countDown()
         koin.close()
+    }
+
+    @Test
+    fun `what an app may be patched from waits for the sources to be read`() = test {
+        val unread = koin.get<PatchBundleRepository>(named("unread"))
+        val offered = async { unread.offeredBundleInfo("com.example.app", version = null) }
+        assertNull(withTimeoutOrNull(300.milliseconds) { offered.await() })
+
+        unread.reload()
+        offered.await()
     }
 
     @Test

@@ -23,7 +23,6 @@ import app.morphe.manager.patcher.patch.installerTypeFor
 import app.morphe.manager.util.Options
 import app.morphe.manager.util.PatchSelection
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
 /**
@@ -170,12 +169,7 @@ class RunPlanner(
         // Everything this app has patches in, the sources it is kept from included: the expert
         // dialog offers those back, so it has to be told what it is hiding
         val availableBundles = patchBundleRepository
-            .scopedBundleInfoFlow(
-                app.packageName,
-                app.version,
-                app.versionCode
-            ) { ApkFormFactorResolver.resolve(app, pm) }
-            .first()
+            .scopedBundleInfo(app.packageName, app.version, app.versionCode) { ApkFormFactorResolver.resolve(app, pm) }
         if (availableBundles.isEmpty()) return RunPlan.NoPatches
 
         // A source picked by hand answers for the run alone, so the others are held back the way

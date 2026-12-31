@@ -153,47 +153,44 @@ class PatchBundleRepository(
             .toMap()
 
     /**
-     * The enabled sources scoped to [packageName] at [version].
+     * The enabled sources scoped to [packageName] at [version], once they have been read.
      *
      * [readFormFactor] reads the build the APK is for, see
      * [app.morphe.manager.domain.apk.ApkFormFactorResolver]. It narrows the patches of a source
      * only when that source tells builds of the package apart, see [splitsBuildsOf], and is not
      * called for any other app, which spares nearly every run reading the APK.
      */
-    fun scopedBundleInfoFlow(
+    suspend fun scopedBundleInfo(
         packageName: String,
         version: String?,
         versionCode: Long? = null,
         readFormFactor: (suspend () -> FormFactor?)? = null
-    ) = enabledBundlesInfoFlow.map { bundles ->
+    ): List<PatchBundleInfo.Scoped> {
+        val bundles = awaitSnapshot().enabledInfo
         val narrowTo = readFormFactor
             ?.takeIf { bundles.values.any { it.patches.splitsBuildsOf(packageName) } }
             ?.invoke()
-        bundles.map { [_, bundleInfo] ->
+        return bundles.map { [_, bundleInfo] ->
             bundleInfo.forPackage(packageName, version, versionCode, narrowTo)
         }
     }
 
     /**
-     * [scopedBundleInfoFlow] narrowed to the sources this app may be patched from, which is what
+     * [scopedBundleInfo] narrowed to the sources this app may be patched from, which is what
      * every point that offers the user a choice reads.
      *
-     * The unnarrowed flow stays the description of what exists, and a run reads that one. A
+     * The unnarrowed list stays the description of what exists, and a run reads that one. A
      * selection is answered for by the sources it was made from, whether the app has since
      * been kept from one.
      */
-    fun offeredBundleInfoFlow(
+    suspend fun offeredBundleInfo(
         packageName: String,
         version: String?,
         versionCode: Long? = null,
         readFormFactor: (suspend () -> FormFactor?)? = null
-    ) =
-        combine(
-            scopedBundleInfoFlow(packageName, version, versionCode, readFormFactor),
-            sourceMuteRepository.mutedFor(packageName)
-        ) { bundles, muted ->
-            bundles.withoutMutedSources(muted) { it.uid }
-        }
+    ): List<PatchBundleInfo.Scoped> =
+        scopedBundleInfo(packageName, version, versionCode, readFormFactor)
+            .withoutMutedSources(sourceMuteRepository.getMutedFor(packageName)) { it.uid }
 
     /**
      * The enabled sources an APK of [version] is resolved against. A chosen source answers for
@@ -206,7 +203,7 @@ class PatchBundleRepository(
         readFormFactor: suspend () -> FormFactor?,
         chosenBundleUid: Int?
     ): List<PatchBundleInfo.Scoped> =
-        offeredBundleInfoFlow(packageName, version, versionCode, readFormFactor).first()
+        offeredBundleInfo(packageName, version, versionCode, readFormFactor)
             .filter { it.enabled }
             .let { offered -> offered.filter { it.uid == chosenBundleUid }.ifEmpty { offered } }
 
@@ -216,7 +213,7 @@ class PatchBundleRepository(
      * counts.
      */
     suspend fun simpleSourceChoices(packageName: String): List<Pair<PatchBundleInfo.Scoped, Set<String>>> =
-        offeredBundleInfoFlow(packageName, version = null).first()
+        offeredBundleInfo(packageName, version = null)
             .filter { it.enabled }
             .map { bundle ->
                 bundle to bundle.patchSequence(allowIncompatible = true)
@@ -237,11 +234,11 @@ class PatchBundleRepository(
 
     /**
      * How many sources with patches for [packageName] it is kept from, which every point
-     * offering a choice leaves out. Counted the way [offeredBundleInfoFlow] drops them, so an
+     * offering a choice leaves out. Counted the way [offeredBundleInfo] drops them, so an
      * app kept from every source hides none.
      */
     suspend fun hiddenSourceCount(packageName: String): Int {
-        val covering = scopedBundleInfoFlow(packageName, version = null).first()
+        val covering = scopedBundleInfo(packageName, version = null)
             .filter { it.enabled && it.patchSequence(allowIncompatible = true).any() }
         val muted = sourceMuteRepository.getMutedFor(packageName)
         return covering.size - covering.withoutMutedSources(muted) { it.uid }.size

@@ -41,10 +41,7 @@ class SourceMuteRepository(db: AppDatabase) {
         }
         .distinctUntilChanged()
 
-    /** The sources [packageName] rules out, as a flow of its own for the per-app call sites. */
-    fun mutedFor(packageName: String): Flow<Set<Int>> =
-        mutedSources.map { it[packageName].orEmpty() }.distinctUntilChanged()
-
+    /** The sources [packageName] rules out. */
     suspend fun getMutedFor(packageName: String): Set<Int> = dao.getForPackage(packageName).toSet()
 
     /** Rules every source out for [packageName] except [keepUid], out of [candidates]. */

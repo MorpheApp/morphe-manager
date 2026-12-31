@@ -236,11 +236,11 @@ class PatcherViewModel(
 
     /** The sources this run drew from, scoped to the app it started from. */
     private suspend fun scopedBundles(): Map<Int, PatchBundleInfo.Scoped> = runBundlesLock.withLock {
-        runBundles ?: patchBundleRepository.scopedBundleInfoFlow(
+        runBundles ?: patchBundleRepository.scopedBundleInfo(
             packageName,
             input.selectedApp.version,
             input.selectedApp.versionCode
-        ) { apkFormFactor.await() }.first().associateBy { it.uid }.also { runBundles = it }
+        ) { apkFormFactor.await() }.associateBy { it.uid }.also { runBundles = it }
     }
 
     /**
@@ -379,7 +379,7 @@ class PatcherViewModel(
      */
     private suspend fun resolveForeignFormFactor(): FormFactor? {
         val device = pm.deviceFormFactor()
-        val declared = patchBundleRepository.appMetadata.value[packageName]?.formFactors.orEmpty()
+        val declared = patchBundleRepository.awaitSnapshot().appMetadata[packageName]?.formFactors.orEmpty()
         if (declared.none { it.isForeignTo(device) }) return null
         return ApkFormFactorResolver.resolve(outputFile)?.takeIf { it.isForeignTo(device) }
     }
@@ -412,10 +412,11 @@ class PatcherViewModel(
     }
 
     private suspend fun collectSelectedBundleMetadata(): List<PatchSourceRef> {
-        val globalBundles = patchBundleRepository.enabledBundlesInfoFlow.first()
+        val snapshot = patchBundleRepository.awaitSnapshot()
+        val globalBundles = snapshot.enabledInfo
         val scopedBundles = scopedBundles()
         val sanitizedSelection = sanitizeSelection(appliedSelection, scopedBundles)
-        val displayNames = patchBundleRepository.sources.first().associate { it.uid to it.displayTitle }
+        val displayNames = snapshot.sources.associate { it.uid to it.displayTitle }
 
         return sanitizedSelection.inSourceOrder(displayNames.keys.toList()).keys.mapNotNull { uid ->
             val name = (displayNames[uid] ?: scopedBundles[uid]?.name ?: globalBundles[uid]?.name)
@@ -692,7 +693,7 @@ class PatcherViewModel(
         // Check that all selected bundles are compatible with the patcher bundled in this
         // version of the manager. If a bundle requires a newer patcher, block and show a dialog
         // asking the user to update the manager app
-        val globalBundlesForCheck = patchBundleRepository.enabledBundlesInfoFlow.first()
+        val globalBundlesForCheck = patchBundleRepository.awaitSnapshot().enabledInfo
         appliedSelection.keys.forEach { uid ->
             val bundle = globalBundlesForCheck[uid] ?: return@forEach
             if (bundle.requiresNewerPatcher) {
