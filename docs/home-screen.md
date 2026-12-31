@@ -14,7 +14,8 @@ version of the patched build; for one you have not, it is the version sitting on
 next to **Not patched yet**. A small mark on the app icon appears when newer patches exist or
 when the sources support a newer version of the app, and in the second case the card shows the
 installed version followed by an arrow and the newer one. **Uninstalled** marks a patched app
-that is gone from the device.
+that is gone from the device. **Patch hidden from the app** marks a mounted app that still opens
+unpatched, see [Troubleshooting](installers.md#troubleshooting).
 
 Tapping a card starts patching if the app is not patched yet, and opens the app's info
 dialog once it is, see [Updating a patched app](updating-patched-apps.md).

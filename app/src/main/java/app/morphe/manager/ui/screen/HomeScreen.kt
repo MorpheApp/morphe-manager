@@ -18,6 +18,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.batch.BatchTarget
@@ -85,6 +87,11 @@ fun HomeScreen(
     val otherAppsText = stringResource(R.string.home_other_apps)
     val settingsLabel = stringResource(R.string.settings)
     val expertModeLabel = stringResource(R.string.settings_advanced_expert_mode)
+
+    // What hides a mount changes in the root manager or as the app runs, which both leave this screen
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        homeViewModel.apps.refreshHiddenMounts()
+    }
 
     val pagerState = rememberPagerState(initialPage = MainPage.APPS.ordinal) { MainPage.entries.size }
     val openPage: (MainPage) -> Unit = { page ->
@@ -311,9 +318,9 @@ fun HomeScreen(
         // swiped one back
         repatchAvailable = RepatchAlertState(
             alert = AlertState.about(
-                repatchableApps.takeIf { showRepatchNotice }.orEmpty().map { "${it.id}:${it.status}" }
+                repatchableApps.takeIf { showRepatchNotice }.orEmpty().map { "${it.id}:${it.status.rebuild}" }
             ) { startBatchPatch(repatchableApps) },
-            patchesOnly = repatchableApps.all { it.status == HomeAppStatus.NewerPatches }
+            patchesOnly = repatchableApps.all { it.status.rebuild == HomeAppStatus.NewerPatches }
         ),
         // Reopened on its own apps, so the batch screen keeps the run instead of
         // planning a new one. A queue left by an earlier process is only stored

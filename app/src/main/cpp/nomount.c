@@ -24,7 +24,13 @@
 
 #define EXIT_USAGE 2
 
-enum { COMMAND_VERSION = 1, COMMAND_ADD_RULE = 2, COMMAND_DELETE_RULE = 3, COMMAND_LIST_RULES = 9 };
+enum {
+    COMMAND_VERSION = 1,
+    COMMAND_ADD_RULE = 2,
+    COMMAND_DELETE_RULE = 3,
+    COMMAND_LIST_RULES = 9,
+    COMMAND_LIST_UIDS = 10
+};
 
 enum { FLAG_VIRTUAL_DIR = 1 << 1, FLAG_WHITEOUT = 1 << 2, FLAG_OPAQUE = 1 << 3 };
 
@@ -170,6 +176,34 @@ static int listRules(void) {
     return EXIT_SUCCESS;
 }
 
+// Prints the UIDs on the exclusion list, which the driver redirects nothing for
+static int listUids(void) {
+    const char *separator = "";
+    uint32_t cursor = 0;
+    printf("[\n");
+    do {
+        payload.cursor = cursor;
+        payload.size = 0;
+        const int status = run(COMMAND_LIST_UIDS);
+        if (status != 0) return report(status);
+        if (payload.size == 0) break;
+        if (payload.size > sizeof(payload.data) || payload.size % sizeof(uint32_t) != 0 ||
+            payload.cursor == cursor) {
+            return report(-EPROTO);
+        }
+
+        for (size_t offset = 0; offset < payload.size; offset += sizeof(uint32_t)) {
+            uint32_t uid;
+            memcpy(&uid, payload.data + offset, sizeof(uid));
+            printf("%s  %u", separator, uid);
+            separator = ",\n";
+        }
+        cursor = payload.cursor;
+    } while (cursor != LIST_END);
+    printf("\n]\n");
+    return EXIT_SUCCESS;
+}
+
 static bool parseUid(const char *text, char end, uint32_t *uid, const char **rest) {
     if (*text < '0' || *text > '9') return false;
     char *parsed;
@@ -213,12 +247,14 @@ static int usage(void) {
             "       nm rule add [scope] <virtual path> <real path>\n"
             "       nm rule del [scope] <virtual path>\n"
             "       nm rule list\n"
+            "       nm uid list\n"
             "Scope: --uid-range <all|first-last> [--uid-excluded <first-last>]\n");
     return EXIT_USAGE;
 }
 
 int main(int argc, char **argv) {
     if (argc == 2 && strcmp(argv[1], "version") == 0) return printVersion();
+    if (argc == 3 && strcmp(argv[1], "uid") == 0 && strcmp(argv[2], "list") == 0) return listUids();
     if (argc < 3 || strcmp(argv[1], "rule") != 0) return usage();
 
     const char *action = argv[2];

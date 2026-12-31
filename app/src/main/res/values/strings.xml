@@ -6,6 +6,7 @@
     <string name="home_unpatched_version_installed">Unpatched version installed</string>
     <string name="home_app_status_newer_version">Update to %s</string>
     <string name="home_app_status_newer_patches">New patches</string>
+    <string name="home_app_status_mount_hidden">Patch hidden from the app</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -633,6 +634,8 @@ The patched app will not install here. Pick an APK built for this device instead
     <string name="home_app_info_not_patched_description">A version without the patches replaced the one Morphe patched. Patch it again to bring them back</string>
     <string name="home_app_info_mount_replaced_description">Another version replaced the mounted app, so the patch no longer applies. Restore puts the patched version back</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play updated the mounted app, so the patch no longer applies. Restore puts the patched version back. Turn off auto-update for it in Google Play to keep it patched</string>
+    <string name="home_app_info_mount_hidden">The app is mounted but runs unpatched, as it does not see the mount. Restart the app. If this stays, turn off module unmounting or hiding for it in your root manager</string>
+    <string name="home_app_info_mount_hidden_by_nomount">The app is mounted but opens unpatched, as it is on NoMount\'s exclusion list. Take it off the list, then restart the app</string>
     <string name="app_links_title">Supported web links</string>
     <string name="app_links_description">On Android 12+, links to supported domains open in your browser by default unless approved</string>
     <string name="app_links_unverified_banner_title">Web links not verified</string>

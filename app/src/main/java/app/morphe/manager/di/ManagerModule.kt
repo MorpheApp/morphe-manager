@@ -25,6 +25,7 @@ import app.morphe.manager.domain.bundles.AppPatchUpdateChecker
 import app.morphe.manager.domain.bundles.AppVersionCatalog
 import app.morphe.manager.domain.installer.ApkInstaller
 import app.morphe.manager.domain.installer.BatchUninstaller
+import app.morphe.manager.domain.installer.HiddenMountChecker
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.installer.RootInstaller
 import app.morphe.manager.domain.installer.SessionInstaller
@@ -55,6 +56,7 @@ val managerModule = module {
     singleOf(::ApkSignatureCache)
     singleOf(::PM)
     singleOf(::RootInstaller)
+    singleOf(::HiddenMountChecker)
     singleOf(::SessionInstaller)
     singleOf(::InstallerManager)
     singleOf(::ApkInstaller)

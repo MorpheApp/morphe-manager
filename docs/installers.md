@@ -208,7 +208,7 @@ with a **Mount** chip and offers **Remount** and **Unmount**, an unmounted one o
 | Play Store replaced the patched app with the original | Turn off updates for that app on its Play Store page. Tap the notification or open the app in Morphe and use **Restore** to reinstall the matching stock version and remount |
 | Mount fails with a version mismatch | Install the stock version that matches the patched APK, then mount again |
 | "NoMount driver protocol ... is outdated" | Update NoMount to 2.2.0 or newer, or the kernel or root manager it is built into, and reboot the device |
-| Morphe says the app is mounted but the stock app still runs | On KernelSU or APatch, disable module unmounting or hiding for that app, or install NoMount 2.2.0 or newer. With NoMount, take the app off its exclusion list |
+| Morphe says the app is mounted but the stock app still runs | On KernelSU or APatch, disable module unmounting or hiding for that app, or install NoMount 2.2.0 or newer. With NoMount, take the app off its exclusion list. Morphe warns on the app's card and page when it finds one of these, for a bind mount only once the app runs |
 
 ## Next steps
 
