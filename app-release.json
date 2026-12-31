@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-30T16:51:02",
-  "description": "## [2.14.0-dev.7](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.6...v2.14.0-dev.7) (2026-12-30)\n\n### Features\n\n* Choose what swiping an app card does in each direction ([b420e82](https://github.com/MorpheApp/morphe-manager/commit/b420e82fd088d102b5e1e347d7753986d3214064))\n* Move the games button to Patcher and tidy up Appearance ([d474437](https://github.com/MorpheApp/morphe-manager/commit/d474437f18cea32ece6e046d7ae2383e597a2ac5))",
-  "download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.14.0-dev.7/morphe-manager-2.14.0-dev.7.apk",
-  "signature_download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.14.0-dev.7/morphe-manager-2.14.0-dev.7.apk.asc",
-  "version": "2.14.0-dev.7"
+  "created_at": "2026-12-31T10:28:23",
+  "description": "## [2.14.0-dev.8](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.7...v2.14.0-dev.8) (2026-12-31)\n\n### Features\n\n* Warn when a mounted app is hidden from its patch ([#1748](https://github.com/MorpheApp/morphe-manager/issues/1748)) ([7259dbf](https://github.com/MorpheApp/morphe-manager/commit/7259dbf88d446c7413b1c218dcaf039516fffac8))\n\n### Performance Improvements\n\n* Do not collect the heap each time the code cache of a 32-bit JVM grows ([3f9af17](https://github.com/MorpheApp/morphe-manager/commit/3f9af172ac67d0617cb7271261fa1d06c8b91ff0))\n\n### Bug Fixes\n\n* Keep the tab in place while an app card is held mid-swipe ([054df8a](https://github.com/MorpheApp/morphe-manager/commit/054df8afc3c2657379578d452feda96b6bb4e4b7))",
+  "download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.14.0-dev.8/morphe-manager-2.14.0-dev.8.apk",
+  "signature_download_url": "https://github.com/MorpheApp/morphe-manager/releases/download/v2.14.0-dev.8/morphe-manager-2.14.0-dev.8.apk.asc",
+  "version": "2.14.0-dev.8"
 }
