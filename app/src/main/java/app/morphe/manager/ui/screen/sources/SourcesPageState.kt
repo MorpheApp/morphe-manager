@@ -5,6 +5,8 @@
 
 package app.morphe.manager.ui.screen.sources
 
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.*
 import app.morphe.manager.domain.bundles.PatchBundleSource
 import app.morphe.manager.domain.manager.Category
@@ -33,7 +35,8 @@ sealed interface SourceReorder {
 @Stable
 class SourcesPageState internal constructor(
     /** The sources picked, by uid. */
-    val selection: SelectionState<Int>
+    val selection: SelectionState<Int>,
+    val listState: LazyListState
 ) {
     var isAddingSource by mutableStateOf(false)
         private set
@@ -147,5 +150,6 @@ class SourcesPageState internal constructor(
 @Composable
 fun rememberSourcesPageState(): SourcesPageState {
     val selection = rememberSelectionState<Int>()
-    return remember(selection) { SourcesPageState(selection) }
+    val listState = rememberLazyListState()
+    return remember(selection, listState) { SourcesPageState(selection, listState) }
 }

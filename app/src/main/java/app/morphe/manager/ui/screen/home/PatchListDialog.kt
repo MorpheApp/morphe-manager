@@ -301,17 +301,19 @@ internal fun LazyListScope.patchInfoRows(
  */
 @Composable
 internal fun PatchListFooter(onClose: () -> Unit) {
-    AppDialogActions(
-        // A row lays its actions out from the right, so the close button ends up there
-        actions = listOfNotNull(
-            DialogAction(
-                text = stringResource(R.string.close),
-                onClick = onClose,
-                emphasis = DialogActionEmphasis.Outlined
-            ),
-            translateAction()
+    FoldsOnScroll {
+        AppDialogActions(
+            // A row lays its actions out from the right, so the close button ends up there
+            actions = listOfNotNull(
+                DialogAction(
+                    text = stringResource(R.string.close),
+                    onClick = onClose,
+                    emphasis = DialogActionEmphasis.Outlined
+                ),
+                translateAction()
+            )
         )
-    )
+    }
 }
 
 /** Panel picking one block of the list to show alone, in the order the list has them. */

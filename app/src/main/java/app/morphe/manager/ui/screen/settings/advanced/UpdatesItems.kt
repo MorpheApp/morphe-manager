@@ -5,9 +5,7 @@
 
 package app.morphe.manager.ui.screen.settings.advanced
 
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.AutoUpdates
@@ -98,11 +96,7 @@ private fun DialogHostScope.AutoUpdatesDialog(
         title = stringResource(R.string.settings_auto_updates),
         description = stringResource(R.string.settings_auto_updates_description),
         footer = {
-            AppDialogOutlinedButton(
-                text = stringResource(android.R.string.cancel),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
+            DismissFooter(onDismiss = onDismiss, text = stringResource(android.R.string.cancel))
         }
     ) {
         ModeChoice(

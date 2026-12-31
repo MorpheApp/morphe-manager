@@ -58,6 +58,7 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
     val showMoreAppsCard by themeViewModel.prefs.showMoreAppsCard.getAsState()
     val colorAccents by themeViewModel.prefs.colorAccents.getAsState()
     val outlines by themeViewModel.prefs.outlines.getAsState()
+    val hideButtonsOnScroll by themeViewModel.prefs.hideButtonsOnScroll.getAsState()
     val glassStyle by themeViewModel.prefs.glassStyle.getAsState()
     val glassBlur by themeViewModel.prefs.glassBlur.getAsState()
     val appCardColorMode by themeViewModel.prefs.appCardColorMode.getAsState()
@@ -143,6 +144,8 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
             onGlassStyleSelected = themeViewModel::setGlassStyle,
             glassBlur = glassBlur,
             onGlassBlurPicked = themeViewModel::setGlassBlur,
+            hideButtonsOnScroll = hideButtonsOnScroll,
+            onHideButtonsOnScrollToggle = { themeViewModel.toggleHideButtonsOnScroll(hideButtonsOnScroll) },
             backgroundType = backgroundType,
             randomInterval = randomInterval,
             onBackgroundClick = { showBackgroundDialog.value = true }
@@ -368,7 +371,10 @@ private fun ThemeSection(
     }
 }
 
-/** How the surfaces are drawn: their edges, the glass of what floats, and the animated background. */
+/**
+ * How the surfaces are drawn: their edges, the glass of what floats and whether it makes way for a
+ * scrolling list, and the animated background.
+ */
 @Composable
 private fun EffectsSection(
     outlines: Boolean,
@@ -377,6 +383,8 @@ private fun EffectsSection(
     onGlassStyleSelected: (GlassStyle) -> Unit,
     glassBlur: Int,
     onGlassBlurPicked: (Int) -> Unit,
+    hideButtonsOnScroll: Boolean,
+    onHideButtonsOnScrollToggle: () -> Unit,
     backgroundType: BackgroundType,
     randomInterval: RandomInterval,
     onBackgroundClick: () -> Unit
@@ -411,6 +419,14 @@ private fun EffectsSection(
                     }
                 }
             }
+
+            SettingsSwitchItem(
+                title = stringResource(R.string.settings_appearance_hide_buttons),
+                subtitle = stringResource(R.string.settings_appearance_hide_buttons_description),
+                icon = MaterialSymbols.Rounded.Bottom_panel_close,
+                checked = hideButtonsOnScroll,
+                onToggle = onHideButtonsOnScrollToggle
+            )
 
             BackgroundSettingsItem(
                 selectedBackground = backgroundType,

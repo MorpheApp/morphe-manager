@@ -143,16 +143,19 @@ fun ChangelogList(
 
 /**
  * Footer of a changelog dialog: a row of actions on the changelog itself, translating it and
- * opening its release page, above the dialog's own [actions].
+ * opening its release page, above the dialog's own [actions]. The row folds away as the list scrolls
+ * on, and the [actions] stay.
  *
  * @param hasChangelog Whether a changelog is on screen, without which those actions are left out.
  * @param pageUrl Release page to open, or null when there is none.
+ * @param onlyDismisses Whether the [actions] do no more than close the dialog, and so fold away too.
  */
 @Composable
 fun ChangelogFooter(
     actions: List<DialogAction>,
     hasChangelog: Boolean = false,
-    pageUrl: String? = null
+    pageUrl: String? = null,
+    onlyDismisses: Boolean = false
 ) {
     // A row lays its actions out from the right, so translation ends up on the left
     val changelogActions = listOfNotNull(
@@ -160,22 +163,26 @@ fun ChangelogFooter(
         translateAction().takeIf { hasChangelog }
     )
 
-    Column(modifier = Modifier.fillMaxWidth()) {
-        AnimatedContent(
-            targetState = changelogActions,
-            transitionSpec = Animations.fadeCrossfade(),
-            // Labels follow the translation toggle, while the icons tell which actions are shown
-            contentKey = { shown -> shown.map(DialogAction::icon) },
-            modifier = Modifier.fillMaxWidth(),
-            label = "changelogActions"
-        ) { shown ->
-            AppDialogActions(
-                actions = shown,
-                modifier = Modifier.padding(bottom = Defaults.SpaceLarge / 2)
-            )
-        }
+    FoldsOnScroll(enabled = onlyDismisses) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            FoldsOnScroll {
+                AnimatedContent(
+                    targetState = changelogActions,
+                    transitionSpec = Animations.fadeCrossfade(),
+                    // Labels follow the translation toggle, while the icons tell which actions are shown
+                    contentKey = { shown -> shown.map(DialogAction::icon) },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = "changelogActions"
+                ) { shown ->
+                    AppDialogActions(
+                        actions = shown,
+                        modifier = Modifier.padding(bottom = Defaults.SpaceLarge / 2)
+                    )
+                }
+            }
 
-        AppDialogActions(actions = actions, layout = DialogButtonLayout.Vertical)
+            AppDialogActions(actions = actions, layout = DialogButtonLayout.Vertical)
+        }
     }
 }
 

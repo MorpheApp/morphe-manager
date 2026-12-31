@@ -114,6 +114,10 @@ class ThemeSettingsViewModel(
         prefs.outlines.update(!current)
     }
 
+    fun toggleHideButtonsOnScroll(current: Boolean) = viewModelScope.launch {
+        prefs.hideButtonsOnScroll.update(!current)
+    }
+
     fun setGlassStyle(style: GlassStyle) = viewModelScope.launch {
         prefs.glassStyle.update(style)
     }

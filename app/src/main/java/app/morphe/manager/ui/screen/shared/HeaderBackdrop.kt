@@ -38,6 +38,9 @@ class HeaderBackdrop {
     /** Whether the list rests at its start, as one still loading does. */
     val atStart: Boolean get() = source?.canScrollBackward != true
 
+    /** Whether the list rests at neither end, see [ScrollableState.isMidway]. */
+    val isMidway: Boolean get() = source?.isMidway == true
+
     internal fun track(state: ScrollableState) {
         source = state
     }

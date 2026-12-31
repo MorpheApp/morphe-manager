@@ -107,11 +107,7 @@ private fun DialogHostScope.CreatorGuideDialog(
         onDismissRequest = onDismiss,
         title = title,
         footer = {
-            AppDialogOutlinedButton(
-                text = stringResource(R.string.close),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
+            DismissFooter(onDismiss = onDismiss)
         }
     ) {
         Column(

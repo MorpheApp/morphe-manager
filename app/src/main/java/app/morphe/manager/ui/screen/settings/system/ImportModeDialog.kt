@@ -6,9 +6,7 @@
 package app.morphe.manager.ui.screen.settings.system
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
 import app.morphe.manager.domain.repository.PatchBundleRepository.ImportMode
@@ -34,11 +32,7 @@ fun DialogHostScope.ImportModeDialog(
         description = stringResource(descriptionRes),
         footer = {
             // The rows are the choice, so the way out is kept outlined
-            AppDialogOutlinedButton(
-                text = stringResource(android.R.string.cancel),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
+            DismissFooter(onDismiss = onDismiss, text = stringResource(android.R.string.cancel))
         }
     ) {
         SettingsGroup {

@@ -109,6 +109,13 @@ class ImportExportSerializationTest {
     }
 
     @Test
+    fun `hiding buttons on scroll goes with the appearance`() {
+        val snapshot = PreferencesManager.SettingsSnapshot(hideButtonsOnScroll = false)
+        assertEquals(false, snapshot.restrictedTo(setOf(SettingsSection.APPEARANCE)).hideButtonsOnScroll)
+        assertNull(snapshot.restrictedTo(setOf(SettingsSection.HOME)).hideButtonsOnScroll)
+    }
+
+    @Test
     fun `unknown fields from newer backups are ignored`() {
         val forwardLooking = """
             {

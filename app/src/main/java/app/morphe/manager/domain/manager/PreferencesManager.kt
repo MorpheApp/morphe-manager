@@ -67,6 +67,9 @@ class PreferencesManager(
     /** Whether cards, panels and buttons draw the hairline edge around them. */
     val outlines = booleanPreference("outlines", true)
 
+    /** Whether buttons and the navigation floating over a list slide away as it scrolls on. */
+    val hideButtonsOnScroll = booleanPreference("hide_buttons_on_scroll", true)
+
     val glassStyle = enumPreference("glass_style", GlassStyle.FROSTED)
 
     /** How much liquid glass blurs what is under it, in percent of what frosted glass does. */
@@ -366,6 +369,7 @@ class PreferencesManager(
         val pureBlackTheme: Boolean? = null,
         val colorAccents: Boolean? = null,
         val outlines: Boolean? = null,
+        val hideButtonsOnScroll: Boolean? = null,
         val glassStyle: GlassStyle? = null,
         val glassBlur: Int? = null,
         // Read from exports older than [glassStyle], never written
@@ -461,6 +465,7 @@ class PreferencesManager(
                 pureBlackTheme = pureBlackTheme.takeIf { appearance },
                 colorAccents = colorAccents.takeIf { appearance },
                 outlines = outlines.takeIf { appearance },
+                hideButtonsOnScroll = hideButtonsOnScroll.takeIf { appearance },
                 glassStyle = glassStyle.takeIf { appearance },
                 glassBlur = glassBlur.takeIf { appearance },
                 blur = blur.takeIf { appearance },
@@ -535,6 +540,7 @@ class PreferencesManager(
         pureBlackTheme = pureBlackTheme.get(),
         colorAccents = colorAccents.get(),
         outlines = outlines.get(),
+        hideButtonsOnScroll = hideButtonsOnScroll.get(),
         glassStyle = glassStyle.get(),
         glassBlur = glassBlur.get(),
         customAccentColor = customAccentColor.get(),
@@ -602,6 +608,7 @@ class PreferencesManager(
         snapshot.pureBlackTheme?.let { pureBlackTheme.value = it }
         snapshot.colorAccents?.let { colorAccents.value = it }
         snapshot.outlines?.let { outlines.value = it }
+        snapshot.hideButtonsOnScroll?.let { hideButtonsOnScroll.value = it }
         (snapshot.glassStyle ?: snapshot.blur?.let(::glassStyleFromBlurSwitch))?.let { glassStyle.value = it }
         snapshot.glassBlur?.let { glassBlur.value = it.toFloat().toGlassBlur() }
         snapshot.customAccentColor?.let { customAccentColor.value = it }

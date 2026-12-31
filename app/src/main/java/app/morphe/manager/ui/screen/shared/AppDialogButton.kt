@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
@@ -30,6 +31,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
+import app.morphe.manager.R
 import app.morphe.manager.ui.theme.ThemeTraitsDefaults
 import app.morphe.manager.ui.theme.isDarkBackground
 
@@ -376,6 +378,27 @@ data class DialogAction(
     val textSuffix: String? = null,
     val progress: ButtonProgress? = null
 )
+
+/**
+ * Footer of a dialog whose only button leaves it, which folds away as the content scrolls on.
+ *
+ * @param text That button's text, such as Cancel for a dialog something is picked in.
+ */
+@Composable
+fun DismissFooter(
+    onDismiss: () -> Unit,
+    text: String = stringResource(R.string.close),
+    enabled: Boolean = true
+) {
+    FoldsOnScroll {
+        AppDialogOutlinedButton(
+            text = text,
+            onClick = onDismiss,
+            modifier = Modifier.fillMaxWidth(),
+            enabled = enabled
+        )
+    }
+}
 
 /**
  * Footer button group for any number of [actions], listed in priority order with the primary first.

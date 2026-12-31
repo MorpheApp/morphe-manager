@@ -27,6 +27,8 @@ import androidx.compose.ui.unit.Dp
  *   [footer] or [bottomBar] under the second, see [ListDialog].
  * @param wrapContentHeight Takes the height of the content, centered on the screen, rather than all
  *   of it, for a dialog that is one block until it runs out of room and scrolls.
+ * @param isMidway Whether the content's scroll stands at neither end, the only place where scrolling
+ *   on folds the parts of the [footer] in a [FoldsOnScroll] away.
  * @param contentModifier Applied to what holds the content, such as a header following its scroll.
  * @param content Handed the heights of the bars it runs on under, to leave room for at its ends.
  */
@@ -39,10 +41,14 @@ internal fun DialogLayout(
     footerFolded: Boolean = false,
     split: Boolean = false,
     wrapContentHeight: Boolean = false,
+    isMidway: () -> Boolean = { false },
     contentModifier: Modifier = Modifier,
     content: @Composable BoxScope.(headerHeight: Dp, bottomHeight: Dp) -> Unit
 ) {
     val backdrop = rememberGlassBackdrop()
+    // Side by side the buttons stand over a pane of their own on a screen with the room for them
+    val folds = buttonsFoldOnScroll() && !split
+    val collapse = rememberScrollCollapse { folds && isMidway() }
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -71,7 +77,9 @@ internal fun DialogLayout(
                     Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
                         if (footer != null) {
                             FoldingVisibility(visible = bottomBar == null && !footerFolded) {
-                                DialogFooter(footer, split)
+                                CompositionLocalProvider(LocalDialogFooterCollapse provides collapse) {
+                                    DialogFooter(footer, split)
+                                }
                             }
                         } else if (bottomBar == null) {
                             // Nothing floats over the content, which still ends clear of the navigation bar
@@ -99,6 +107,7 @@ internal fun DialogLayout(
                     .then(if (wrapContentHeight) Modifier.fillMaxWidth() else Modifier.fillMaxSize())
                     // What the bars blur, laid from the screen's edges
                     .backdropSource(backdrop)
+                    .drivesCollapse(collapse)
                     .then(contentModifier)
                     .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Horizontal)),
                 contentAlignment = Alignment.TopCenter

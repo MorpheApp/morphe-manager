@@ -704,11 +704,7 @@ fun DialogHostScope.PrePatchInstallerDialog(
         title = stringResource(R.string.root_pre_patch_installer_title),
         description = stringResource(R.string.root_pre_patch_installer_description),
         footer = {
-            AppDialogOutlinedButton(
-                text = stringResource(android.R.string.cancel),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
+            DismissFooter(onDismiss = onDismiss, text = stringResource(android.R.string.cancel))
         }
     ) {
         FoldingColumn(spacing = Defaults.SpaceLarge, modifier = Modifier.fillMaxWidth()) {

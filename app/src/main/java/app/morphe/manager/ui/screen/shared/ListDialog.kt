@@ -8,15 +8,12 @@ package app.morphe.manager.ui.screen.shared
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.flow.filter
 
 /**
  * Room at a [ListDialog]'s content ends for the bars floating over them. A scrolling list takes it
@@ -43,7 +40,7 @@ val LocalDialogColumnWidth = compositionLocalOf<Dp?> { null }
  *
  * @param header Heads the list, such as a [ListDialogHeader], which blurs what scrolls under it
  *   where the platform can blur and folds its collapsible part away as the list scrolls on.
- * @param footer The dialog's buttons.
+ * @param footer The dialog's buttons, of which those in a [FoldsOnScroll] make way for the list.
  * @param bottomBar Bar standing in for the [footer] while there is one, such as a
  *   [DockedPanel] while a selection is being made. It clears the navigation bar itself.
  * @param accentColor Color of the app or source the list is about, see [DialogShell].
@@ -106,15 +103,10 @@ private fun ListDialogLayout(
     sidePane: (@Composable ColumnScope.() -> Unit)?,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val collapse = remember { DialogHeaderCollapse() }
     val backdrop = remember { HeaderBackdrop() }
     // A list back at its start shows the whole header however it got there, as a jump made in
     // code, such as to the top or onto another page, leaves no scroll for the header to follow
-    if (header != null) {
-        LaunchedEffect(collapse, backdrop) {
-            snapshotFlow { backdrop.atStart }.filter { it }.collect { collapse.unfold() }
-        }
-    }
+    val collapse = rememberScrollCollapse { !backdrop.atStart }
     val split = sidePane != null
     val columnWidth = if (split) Defaults.SplitContentMaxWidth else Defaults.ContentMaxWidth
     DialogLayout(
@@ -134,8 +126,9 @@ private fun ListDialogLayout(
         bottomBar = bottomBar,
         footerFolded = footerFolded,
         split = split,
-        // The list's scroll folds the header's collapsible part away and back
-        contentModifier = Modifier.drivesHeaderCollapse(collapse)
+        isMidway = backdrop::isMidway,
+        // The list's scroll folds the collapsible part of the header away and back
+        contentModifier = Modifier.drivesCollapse(collapse)
     ) { headerHeight, bottomHeight ->
         // The list starts a step below the header, as a dialog's content starts below its top
         val topInset = if (header != null) headerHeight + Defaults.SpaceMedium else headerHeight

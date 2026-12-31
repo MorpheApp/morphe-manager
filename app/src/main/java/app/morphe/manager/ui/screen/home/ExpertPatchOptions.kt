@@ -269,11 +269,7 @@ internal fun DialogHostScope.PatchOptionsDialog(
             }
         },
         footer = {
-            AppDialogOutlinedButton(
-                text = stringResource(R.string.close),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
+            DismissFooter(onDismiss = onDismiss)
         },
         hideFooterWhileTyping = true
     ) {

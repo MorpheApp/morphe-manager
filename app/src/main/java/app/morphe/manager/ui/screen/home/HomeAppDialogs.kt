@@ -175,11 +175,7 @@ internal fun DialogHostScope.HiddenAppsDialog(
             )
         },
         footer = {
-            AppDialogOutlinedButton(
-                text = stringResource(R.string.close),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
+            DismissFooter(onDismiss = onDismiss)
         },
         bottomBar = if (isMultiSelectMode.value) {
             {
@@ -308,11 +304,7 @@ fun DialogHostScope.AppPatchSourcesDialog(
         ),
         description = stringResource(R.string.home_app_patch_sources_description),
         footer = {
-            AppDialogOutlinedButton(
-                text = stringResource(R.string.close),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
+            DismissFooter(onDismiss = onDismiss)
         },
         scrollable = false
     ) {

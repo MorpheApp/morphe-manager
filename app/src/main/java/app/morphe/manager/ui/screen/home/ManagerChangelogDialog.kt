@@ -329,7 +329,12 @@ private fun UpdateDialogFooter(
     val pageUrl = releaseInfo?.pageUrl
         ?: updateViewModel.changelogEntries?.firstOrNull()?.version?.let { releasePageUrl(MANAGER_REPO_URL, it) }
 
-    ChangelogFooter(actions = actions, hasChangelog = hasChangelog, pageUrl = pageUrl)
+    ChangelogFooter(
+        actions = actions,
+        hasChangelog = hasChangelog,
+        pageUrl = pageUrl,
+        onlyDismisses = actions.singleOrNull() === close
+    )
 }
 
 /** The download button while it fills up, labeled with how much has arrived. */

@@ -6,8 +6,8 @@
 package app.morphe.manager.ui.screen.settings
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -33,6 +33,7 @@ import org.koin.compose.koinInject
  * too long for a group each opening a page of its own.
  *
  * @param navigation Where the page and the pages it opens lead out to.
+ * @param scrollState The page's scroll, which the navigation floating over it follows.
  * @param bottomBarHeight Height of the navigation floating over the page, which it ends clear of.
  * @param onboardingState Set while the tour runs, which points at some of the rows.
  * @param onHeaderHeightChange Told the header's height, for the alerts floating over the page below it.
@@ -41,13 +42,13 @@ import org.koin.compose.koinInject
 fun SettingsPage(
     homeViewModel: HomeViewModel,
     navigation: SettingsNavigation,
+    scrollState: ScrollState,
     bottomBarHeight: Dp,
     modifier: Modifier = Modifier,
     onboardingState: OnboardingState? = null,
     onHeaderHeightChange: (Dp) -> Unit = {},
     settingsViewModel: SettingsViewModel = koinViewModel()
 ) {
-    val scrollState = rememberScrollState()
     val search = rememberSearchFieldState()
     val settingsSearch = remember(search) { SettingsSearch { search.query } }
     val searchLabel = stringResource(R.string.settings_search)

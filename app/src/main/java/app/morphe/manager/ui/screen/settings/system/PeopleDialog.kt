@@ -312,20 +312,22 @@ fun DialogHostScope.PeopleDialog(
             )
         },
         footer = {
-            Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
-                if (list == PeopleList.SUPPORTERS) {
+            if (list == PeopleList.SUPPORTERS) {
+                Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
                     AppDialogButton(
                         text = stringResource(R.string.supporters_become),
                         icon = MaterialSymbols.Rounded.Favorite,
                         onClick = { openUrl(AboutViewModel.donateLink.url) },
                         modifier = Modifier.fillMaxWidth()
                     )
+                    AppDialogOutlinedButton(
+                        text = stringResource(R.string.close),
+                        onClick = onDismiss,
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 }
-                AppDialogOutlinedButton(
-                    text = stringResource(R.string.close),
-                    onClick = onDismiss,
-                    modifier = Modifier.fillMaxWidth()
-                )
+            } else {
+                DismissFooter(onDismiss = onDismiss)
             }
         }
     ) {

@@ -7,9 +7,7 @@ package app.morphe.manager.ui.screen.settings.system
 
 import android.net.Uri
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -347,11 +345,7 @@ private fun DialogHostScope.BackupIntervalDialog(
         title = stringResource(R.string.settings_system_auto_backup_interval),
         description = stringResource(R.string.settings_system_auto_backup_interval_description),
         footer = {
-            AppDialogOutlinedButton(
-                text = stringResource(android.R.string.cancel),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
+            DismissFooter(onDismiss = onDismiss, text = stringResource(android.R.string.cancel))
         }
     ) {
         ModeChoice(

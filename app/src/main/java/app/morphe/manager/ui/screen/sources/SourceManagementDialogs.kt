@@ -460,7 +460,8 @@ private fun BundleChangelogFooter(changelog: BundleChangelogLoader, onDismissReq
                     )
                 ),
                 hasChangelog = hasList,
-                pageUrl = current.latestPageUrl
+                pageUrl = current.latestPageUrl,
+                onlyDismisses = true
             )
         }
         is BundleChangelogState.Error -> {
@@ -481,11 +482,7 @@ private fun BundleChangelogFooter(changelog: BundleChangelogLoader, onDismissReq
             )
         }
         BundleChangelogState.Loading -> {
-            AppDialogOutlinedButton(
-                text = stringResource(R.string.close),
-                onClick = onDismissRequest,
-                modifier = Modifier.fillMaxWidth()
-            )
+            DismissFooter(onDismiss = onDismissRequest)
         }
     }
 }
@@ -750,11 +747,7 @@ fun DialogHostScope.SourceAppsDialog(
             )
         },
         footer = {
-            AppDialogOutlinedButton(
-                text = stringResource(R.string.close),
-                onClick = ::dismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
+            DismissFooter(onDismiss = ::dismiss)
         },
         hideFooterWhileTyping = true
     ) {

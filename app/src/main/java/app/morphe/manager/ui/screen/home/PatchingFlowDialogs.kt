@@ -326,11 +326,7 @@ internal fun DialogHostScope.FilePickerPromptDialog(
         description = stringResource(R.string.home_select_apk_description),
         footer = {
             // The cards are the choice, so the way out is kept outlined
-            AppDialogOutlinedButton(
-                text = stringResource(android.R.string.cancel),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
+            DismissFooter(onDismiss = onDismiss, text = stringResource(android.R.string.cancel))
         }
     ) {
         SettingsGroup {

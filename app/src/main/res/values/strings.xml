@@ -972,6 +972,8 @@ Uninstalling will permanently erase all app data"</string>
     <string name="settings_appearance_color_accents_description">Uses each app\'s and source\'s color instead of the accent</string>
     <string name="settings_appearance_outlines">Outlines</string>
     <string name="settings_appearance_outlines_description">Draws a thin edge around cards, panels and buttons</string>
+    <string name="settings_appearance_hide_buttons">Hide buttons while scrolling</string>
+    <string name="settings_appearance_hide_buttons_description">Moves tabs and closing buttons out of the way as you scroll down</string>
     <string name="settings_appearance_glass">Glass style</string>
     <string name="settings_appearance_blur">Blur</string>
     <string name="settings_appearance_glass_solid">Solid</string>

@@ -6,9 +6,7 @@
 package app.morphe.manager.ui.screen.shared
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.Category
@@ -150,11 +148,7 @@ private fun DialogHostScope.MoveToCategoryDialog(
         onDismissRequest = onDismiss,
         title = stringResource(R.string.home_category_move_to),
         footer = {
-            AppDialogOutlinedButton(
-                text = stringResource(R.string.close),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
+            DismissFooter(onDismiss = onDismiss)
         }
     ) {
         SettingsGroup {

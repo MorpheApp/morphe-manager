@@ -595,11 +595,7 @@ fun DialogHostScope.InstalledAppInfoDialog(
                         onReopen = installViewModel::reopenInstaller,
                         onCancel = installViewModel::cancelAwaitingInstall
                     )
-                    shown == null -> AppDialogOutlinedButton(
-                        text = stringResource(R.string.close),
-                        onClick = onDismiss,
-                        modifier = Modifier.fillMaxWidth()
-                    )
+                    shown == null -> DismissFooter(onDismiss = onDismiss)
                     else -> DetailsFooter(
                         dismissText = stringResource(R.string.back),
                         onDismiss = { page = InfoPage.Main },

@@ -463,7 +463,8 @@ private fun CompactDialogContent(
                 }
             },
             footer = footer,
-            wrapContentHeight = true
+            wrapContentHeight = true,
+            isMidway = { scrollState?.isMidway == true }
         ) { titleHeight, footerHeight ->
             // Without buttons under it the content still ends a step above the navigation bar
             val bottomInset = if (footer != null) footerHeight else footerHeight + Defaults.SpaceLarge

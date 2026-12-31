@@ -73,11 +73,7 @@ fun DialogHostScope.SwipesDialog(
         title = stringResource(R.string.settings_appearance_swipes),
         description = stringResource(R.string.settings_appearance_swipes_description),
         footer = {
-            AppDialogOutlinedButton(
-                text = stringResource(R.string.close),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
+            DismissFooter(onDismiss = onDismiss)
         }
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)) {

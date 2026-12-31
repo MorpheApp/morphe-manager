@@ -366,12 +366,7 @@ private fun DialogHostScope.ApkManagementDialogContent(
                 exit = Animations.fadeOut
             ) {
                 // Held like the dismiss gesture, so closing never cuts a ZIP export short
-                AppDialogOutlinedButton(
-                    text = stringResource(R.string.close),
-                    onClick = { if (!isExporting) onDismiss() },
-                    modifier = Modifier.fillMaxWidth(),
-                    enabled = !isExporting
-                )
+                DismissFooter(onDismiss = onDismiss, enabled = !isExporting)
             }
         },
         bottomBar = if (isMultiSelectMode) {

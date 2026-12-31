@@ -10064,7 +10064,7 @@ HSPLapp/morphe/manager/ui/screen/shared/Defaults;->getSpaceExtraSmall-D9Ej5fM()F
 HSPLapp/morphe/manager/ui/screen/shared/Defaults;->getSpaceLarge-D9Ej5fM()F
 HSPLapp/morphe/manager/ui/screen/shared/Defaults;->getSpaceMedium-D9Ej5fM()F
 HSPLapp/morphe/manager/ui/screen/shared/Defaults;->getSpaceSmall-D9Ej5fM()F
-HPLapp/morphe/manager/ui/screen/shared/DialogHeaderCollapse$connection$1;->onPostScroll-DzOQY0M(JJI)J
+HPLapp/morphe/manager/ui/screen/shared/ScrollCollapse$connection$1;->onPostScroll-DzOQY0M(JJI)J
 HPLapp/morphe/manager/ui/screen/shared/DialogScrollContainersKt;->DialogLazyList(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/foundation/layout/Arrangement$Vertical;ZZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
 Lapp/morphe/manager/ui/screen/shared/DialogStackOrder;
 HSPLapp/morphe/manager/ui/screen/shared/DialogStackOrder;-><init>(Ljava/util/List;)V

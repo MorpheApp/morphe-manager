@@ -345,11 +345,7 @@ fun DialogHostScope.FilePicker(
                     onSecondaryClick = onDismiss
                 )
             } else {
-                AppDialogOutlinedButton(
-                    text = stringResource(R.string.close),
-                    onClick = onDismiss,
-                    modifier = Modifier.fillMaxWidth()
-                )
+                DismissFooter(onDismiss = onDismiss)
             }
         },
         header = {

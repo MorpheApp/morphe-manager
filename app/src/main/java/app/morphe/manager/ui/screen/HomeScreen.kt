@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -189,6 +190,7 @@ fun HomeScreen(
 
     // Held here for the same reason, the sources' panels docking over their page's lower edge
     val sourcesPageState = rememberSourcesPageState()
+    val settingsScroll = rememberScrollState()
     // Opened on just the sources in trouble, which a long list would otherwise bury
     val openSourceIssues = {
         sourcesPageState.showIssues()
@@ -349,6 +351,13 @@ fun HomeScreen(
 
     MainPagerScaffold(
         pagerState = pagerState,
+        pageScroll = { page ->
+            when (page) {
+                MainPage.APPS -> sectionState.listState
+                MainPage.SOURCES -> sourcesPageState.listState
+                MainPage.SETTINGS -> settingsScroll
+            }
+        },
         // By whatever the page on screen docks over its lower edge
         navigationCovered = {
             when (MainPage.entries[pagerState.currentPage]) {
@@ -398,6 +407,7 @@ fun HomeScreen(
             MainPage.SETTINGS -> SettingsPage(
                 homeViewModel = homeViewModel,
                 navigation = settingsNavigation,
+                scrollState = settingsScroll,
                 bottomBarHeight = bottomBarHeight,
                 onboardingState = onboardingState,
                 onHeaderHeightChange = { pageHeaderHeights[MainPage.SETTINGS] = it }

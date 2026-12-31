@@ -8,6 +8,7 @@ package app.morphe.manager.ui.screen.shared
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
@@ -58,7 +59,10 @@ suspend fun PagerState.turnTo(page: MainPage) {
  * @param navigationCovered Whether something docked over the bottom of a page stands in for the
  *   navigation, such as a selection's action bar. The pill fades out and swiping holds off. The
  *   landscape sidebar stays, as the bars dock beside it.
- * @param swipeEnabled Whether the pages follow a swipe, rather than only a pick on the navigation.
+ * @param swipeEnabled Whether the pages follow a swipe, rather than only a pick on the navigation,
+ *   which then stays in place however they scroll.
+ * @param pageScroll Each page's scroll. The pill slides away as the page on screen scrolls on, and is
+ *   back at either end of it and on every other page turned to.
  * @param settingsIcon The settings page's icon, which marks expert mode.
  * @param settingsDescription What a screen reader says for the settings page, when its icon says more
  *   than its label.
@@ -68,6 +72,7 @@ suspend fun PagerState.turnTo(page: MainPage) {
 @Composable
 fun MainPagerScaffold(
     pagerState: PagerState,
+    pageScroll: (MainPage) -> ScrollableState,
     modifier: Modifier = Modifier,
     navigationCovered: () -> Boolean = { false },
     swipeEnabled: Boolean = true,
@@ -130,6 +135,7 @@ fun MainPagerScaffold(
                 pager(Modifier.weight(1f).fillMaxHeight(), sidebarFocus, 0.dp)
             }
         } else {
+            val collapse = rememberNavigationCollapse(pagerState, pageScroll, enabled = swipeEnabled)
             FloatingBarsLayout(
                 modifier = Modifier.fillMaxSize(),
                 bottomBar = {
@@ -151,16 +157,34 @@ fun MainPagerScaffold(
                                         contentDescription = item.contentDescription,
                                         modifier = item.modifier
                                     )
-                                }
+                                },
+                                modifier = Modifier.slidesAwayWith(collapse)
                             )
                         }
                     }
                 }
             ) { _, bottomBarHeight ->
-                pager(Modifier.fillMaxSize(), null, bottomBarHeight)
+                pager(Modifier.fillMaxSize().drivesCollapse(collapse), null, bottomBarHeight)
             }
         }
     }
+}
+
+/** Folds the navigation with the scroll of the page [pagerState] has on screen, and back on a turn to another. */
+@Composable
+private fun rememberNavigationCollapse(
+    pagerState: PagerState,
+    pageScroll: (MainPage) -> ScrollableState,
+    enabled: Boolean
+): ScrollCollapse {
+    val folds = buttonsFoldOnScroll() && enabled
+    val collapse = rememberScrollCollapse {
+        folds && pageScroll(MainPage.entries[pagerState.currentPage]).isMidway
+    }
+    LaunchedEffect(pagerState, collapse) {
+        snapshotFlow { pagerState.currentPage }.collect { collapse.unfold() }
+    }
+    return collapse
 }
 
 /** Back on a side page returns to the apps. A scope of its own, so a page change recomposes only this. */

@@ -10,7 +10,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -212,7 +211,7 @@ private fun SourcesPageContent(
     var expandedBundleUids by remember { mutableStateOf<Set<Int>>(emptySet()) }
 
     // Drag-and-drop state
-    val listState = rememberLazyListState()
+    val listState = state.listState
     val listBackdrop = rememberGlassBackdrop()
     // The rows the tour points at are on the first card, which has to be in the list for them to
     // bring themselves into view

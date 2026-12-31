@@ -137,7 +137,7 @@ private fun Float.startingAt(start: Float): Float = ((this - start) / (1f - star
  *   dialog's own by default, see [ListDialog].
  * @param badges What the whole list shares, in a row under the title as the app details keep theirs.
  *   It folds away under the rest of the header as the list scrolls on, and comes back as the list
- *   scrolls back, see [DialogHeaderCollapse].
+ *   scrolls back, see [ScrollCollapse].
  * @param content More of the list's head, under the title, that stays in place however far the
  *   list scrolls, such as where a file picker is in the folder tree or the tabs between sources.
  *   It leads into the list, so the header ends as close under it as it sits under the title.

@@ -97,11 +97,7 @@ fun DialogHostScope.BackgroundPickerDialog(
         title = stringResource(R.string.settings_appearance_background),
         description = stringResource(R.string.settings_appearance_background_description),
         footer = {
-            AppDialogOutlinedButton(
-                text = stringResource(R.string.close),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
+            DismissFooter(onDismiss = onDismiss)
         },
         backdrop = {
             AnimatedBackground(

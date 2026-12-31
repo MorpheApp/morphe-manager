@@ -108,11 +108,7 @@ fun DialogHostScope.InstalledAppPickerDialog(
             }
         },
         footer = {
-            AppDialogOutlinedButton(
-                text = stringResource(android.R.string.cancel),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
+            DismissFooter(onDismiss = onDismiss, text = stringResource(android.R.string.cancel))
         }
     ) {
         SearchFieldBackHandler(search)

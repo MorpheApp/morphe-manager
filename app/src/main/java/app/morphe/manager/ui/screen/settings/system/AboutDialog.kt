@@ -97,11 +97,7 @@ fun DialogHostScope.AboutDialog(
     AppDialog(
         onDismissRequest = onDismiss,
         footer = {
-            AppDialogOutlinedButton(
-                text = stringResource(R.string.close),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
+            DismissFooter(onDismiss = onDismiss)
         }
     ) {
         Column(

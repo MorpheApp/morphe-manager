@@ -65,12 +65,15 @@ fun DetailsFooter(
     val others = actions.map {
         if (it.emphasis == DialogActionEmphasis.Auto) it.copy(emphasis = DialogActionEmphasis.Outlined) else it
     }
-    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-        val row = listOf(dismiss) + others
-        if (actionsFitInRow(row, maxWidth)) {
-            AppDialogActions(actions = row, layout = DialogButtonLayout.Horizontal)
-        } else {
-            AppDialogActions(actions = others + dismiss, layout = DialogButtonLayout.Vertical)
+    // With nothing else to offer it only leaves
+    FoldsOnScroll(enabled = actions.isEmpty()) {
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            val row = listOf(dismiss) + others
+            if (actionsFitInRow(row, maxWidth)) {
+                AppDialogActions(actions = row, layout = DialogButtonLayout.Horizontal)
+            } else {
+                AppDialogActions(actions = others + dismiss, layout = DialogButtonLayout.Vertical)
+            }
         }
     }
 }
