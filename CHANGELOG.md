@@ -1,3 +1,17 @@
+## [2.14.0-dev.8](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.7...v2.14.0-dev.8) (2026-12-31)
+
+### Features
+
+* Warn when a mounted app is hidden from its patch ([#1748](https://github.com/MorpheApp/morphe-manager/issues/1748)) ([7259dbf](https://github.com/MorpheApp/morphe-manager/commit/7259dbf88d446c7413b1c218dcaf039516fffac8))
+
+### Performance Improvements
+
+* Do not collect the heap each time the code cache of a 32-bit JVM grows ([3f9af17](https://github.com/MorpheApp/morphe-manager/commit/3f9af172ac67d0617cb7271261fa1d06c8b91ff0))
+
+### Bug Fixes
+
+* Keep the tab in place while an app card is held mid-swipe ([054df8a](https://github.com/MorpheApp/morphe-manager/commit/054df8afc3c2657379578d452feda96b6bb4e4b7))
+
 ## [2.14.0-dev.7](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.6...v2.14.0-dev.7) (2026-12-30)
 
 ### Features
