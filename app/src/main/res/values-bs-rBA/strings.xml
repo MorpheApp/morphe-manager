@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Instalirana je nezakrpljena verzija</string>
     <string name="home_app_status_newer_version">Ažuriraj na %s</string>
     <string name="home_app_status_newer_patches">Novi zakrpe</string>
+    <string name="home_app_status_mount_hidden">Patch sakriven od aplikacije</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -79,7 +80,7 @@
     <string name="list_sort_manual">Ručno</string>
     <string name="list_sort_name_asc">Ime (A–Z)</string>
     <string name="list_sort_name_desc">Ime (Z–A)</string>
-    <string name="home_app_filter_all">Sve applicant</string>
+    <string name="home_app_filter_all">Sve</string>
     <string name="home_app_filter_not_patched">Nije zakrpljeno</string>
     <string name="home_app_filter_installed_not_patched">Instalirano, nije zakrpljeno</string>
     <string name="home_app_filter_clones">Klonovi</string>
@@ -567,6 +568,9 @@ Zakrpljena aplikacija se ovdje neće instalirati. Umjesto toga, odaberite APK iz
     <string name="batch_patch_in_progress">Grupno zakrpljivanje je već u toku</string>
     <string name="batch_patch_nothing_outdated">Svaka zakrpljena aplikacija je ažurirana</string>
     <string name="batch_queue_add_action">Dodaj u red</string>
+    <string name="batch_queue_app_added">%s je dodano u red</string>
+    <string name="batch_queue_app_already_added">%s je već u redu</string>
+    <string name="batch_queue_finished_unseen">Prvo provjerite završeni red, zatim dodajte nove aplikacije</string>
     <string name="batch_queue_pending_subtitle">Dodirnite za pregled i pokretanje</string>
     <string name="batch_queue_clear_title">Očistiti red?</string>
     <string name="batch_queue_clear_description">Sve aplikacije će biti uklonjene iz reda</string>
@@ -613,6 +617,8 @@ Zakrpljena aplikacija se ovdje neće instalirati. Umjesto toga, odaberite APK iz
     <string name="home_app_info_not_patched_description">Verzija bez zakrpa je zamijenila onu koju je Morphe zakrpio. Zakrpite je ponovo kako biste ih vratili</string>
     <string name="home_app_info_mount_replaced_description">Druga verzija je zamijenila montiranu aplikaciju, pa zakrpa više ne vrijedi. Vraćanje vraća zakrpljenu verziju</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play je ažurirao montiranu aplikaciju, pa zakrpa više ne vrijedi. Vraćanje vraća zakrpljenu verziju. Isključite automatsko ažuriranje za nju u Google Play-u kako bi ostala zakrpljena</string>
+    <string name="home_app_info_mount_hidden">Aplikacija je montirana ali radi bez patcha, jer ne vidi mount. Ponovno pokrenite aplikaciju. Ako ovo potraje, isključite odmontiranje modula ili skrivanje za nju u svom root menadžeru</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Aplikacija je montirana ali se otvara bez patcha, jer se nalazi na NoMount listi izuzetaka. Uklonite je sa liste, a zatim ponovno pokrenite aplikaciju</string>
     <string name="app_links_title">Podržane web veze</string>
     <string name="app_links_description">Na Androidu 12+, veze do podržanih domena po zadanim postavkama otvaraju se u vašem pretraživaču osim ako nisu odobrene</string>
     <string name="app_links_unverified_banner_title">Web veze nisu provjerene</string>
@@ -784,7 +790,7 @@ Deinstalacija će trajno izbrisati sve podatke aplikacije"</string>
     <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
     <string name="patcher_message_9">Ispravljanje grešaka u nezakrpljenoj aplikaciji… 🪲</string>
     <string name="patcher_message_10">Odlične zakrpe vrijede čekanja… ⏳</string>
-    <string name="patcher_message_11">Odlične zakrpe vrijede čekanja… ⏳</string>
+    <string name="patcher_message_11">Poliramo piksele dok ne zablistaju… 💎</string>
     <string name="patcher_message_12">Molimo ostanite na svojim mjestima dok kapetan ne ugasi znak \"Zakrpljivanje je u toku\"… 💺✈️</string>
     <string name="patcher_message_13">Kuhanje vaše zakrpljene aplikacije, vruće i svježe… 🍳</string>
     <!-- "bytecode" can be translated from "the app code" -->
@@ -924,7 +930,6 @@ Deinstalacija će trajno izbrisati sve podatke aplikacije"</string>
     <string name="settings_appearance_blur_description">Zamućuje sadržaj koji se pomiče ispod zaglavlja, traka i panela</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Jezik aplikacije</string>
-    <string name="settings_appearance_app_language_current">Trenutni jezik</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Prevedi sadržaj na</string>
     <string name="settings_appearance_translation_language_automatic_description">Jezik aplikacije, ili jezik uređaja dok je aplikacija na engleskom</string>
@@ -932,17 +937,31 @@ Deinstalacija će trajno izbrisati sve podatke aplikacije"</string>
     <string name="settings_appearance_translations_info_title">Prevod za neke jezike može nedostajati ili biti nepotpun</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Razmjer interfejsa</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Početni ekran</string>
-    <string name="settings_appearance_screens">Ekrani</string>
     <string name="settings_appearance_greeting_phrases">Fraze za pozdravljanje</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Prikazuje pozdravnu poruku</string>
     <string name="settings_appearance_repatch_notice">Obavještenje o ponovnom zakrpljivanju</string>
     <string name="settings_appearance_repatch_notice_description">Prikazuje baner kada se zakrpljene aplikacije mogu ažurirati</string>
+    <string name="settings_appearance_swipes">Prevlačenje kartica</string>
+    <string name="settings_appearance_swipes_description">Odaberite šta prevlačenje kartice aplikacije radi u svakom smjeru, zatim to isprobajte na ovoj kartici</string>
+    <string name="settings_appearance_swipes_left">Prevucite lijevo</string>
+    <string name="settings_appearance_swipes_right">Prevucite desno</string>
+    <string name="home_swipe_none">Nema</string>
+    <string name="home_swipe_switch_page">Promijeni stranicu</string>
+    <string name="home_swipe_patches_description">Prikazuje dostupne zakrpe za aplikaciju</string>
+    <string name="home_swipe_whats_new_description">Prikazuje bilješke o zakrpama zakrpljene aplikacije</string>
+    <string name="home_swipe_patch_description">Pokreće zakrpljivanje aplikacije ili je ponovo gradi ako je već zakrpljena</string>
+    <string name="home_swipe_queue_description">Dodaje aplikaciju u red za grupno zakrpljivanje, koji čeka na početnom ekranu dok ga ne pokrenete</string>
+    <string name="home_swipe_open_description">Otvara aplikaciju ako je instalirana</string>
+    <string name="home_swipe_reinstall_description">Ponovo instalira sačuvani zakrpljeni APK nakon što je aplikacija bila deinstalirana</string>
+    <string name="home_swipe_sources_description">Birajte koje izvore koristi aplikacija za patchovanje</string>
+    <string name="home_swipe_hide_description">Sakriva karticu sa početnog ekrana</string>
+    <string name="home_swipe_delete_description">Briše patchovanu aplikaciju sa uređaja i iz Morphe</string>
+    <string name="home_swipe_switch_page_description">Prelazi na sljedeću stranicu, kao što to čini prevlačenje pored kartica</string>
+    <string name="home_swipe_none_description">Drži karticu mirnom, kako se ništa ne bi slučajno aktiviralo</string>
     <string name="settings_appearance_more_apps_card">Kartica \"Više aplikacija\"</string>
     <string name="settings_appearance_more_apps_card_description">Prikazuje karticu ispod aplikacija koja vodi do zakrpa zajednice</string>
-    <string name="settings_appearance_games_button">Dugme za igre</string>
-    <string name="settings_appearance_games_button_description">Prikazuje dugme za mini-igre tokom patchovanja i na rezultatu</string>
     <string name="settings_appearance_app_card_colors">Boje kartica</string>
     <string name="settings_appearance_app_card_colors_default">Zadano</string>
     <string name="settings_appearance_app_card_colors_default_description">Dodijelite svakoj aplikaciji i izvoru vlastitu boju</string>
@@ -1020,6 +1039,8 @@ Zakrpe nisu pogođene: omogući pre-release zakrpe za svaki izvor u listi izvora
     <string name="settings_advanced_update_interval_battery_warning">Provjere u pozadini možda neće raditi pouzdano na uređajima koji ograničavaju aplikacije u pozadini, kao što su Xiaomi, Huawei, Samsung i OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Dozvoli vanjske okidače</string>
     <string name="settings_advanced_external_batch_patch_description">Omogućava aplikacijama za automatizaciju da pokrenu grupno zakrpljivanje</string>
+    <string name="settings_appearance_games_button">Dugme za igre</string>
+    <string name="settings_appearance_games_button_description">Prikazuje dugme za mini-igre tokom patchovanja i na rezultatu</string>
     <string name="external_batch_patch_title">Pokrenuti grupno zakrpljivanje?</string>
     <string name="external_batch_patch_description">%s želi da Morphe zakrpli i instalira aplikacije</string>
     <string name="external_batch_patch_trust_caller">Uvijek dozvoli ovoj aplikaciji</string>
@@ -1457,7 +1478,7 @@ Detalji: %2$s"</string>
     <string name="about_links">Službeni linkovi</string>
     <string name="about_link_donate">Doniraj</string>
     <string name="about_link_website">Web stranica</string>
-    <string name="about_link_translations">Prevozi</string>
+    <string name="about_link_translations">Prevodi</string>
     <string name="contributors">Pridonositelji</string>
     <!-- Periods the contributors are listed for, picked from a menu in the header -->
     <string name="contributors_all_time">Svo vrijeme</string>
@@ -1502,7 +1523,7 @@ Detalji: %2$s"</string>
     <string name="settings_section_patching">Patchovanje</string>
     <string name="settings_section_appearance_summary">Kako Morphe izgleda</string>
     <string name="settings_section_patch_options_summary">Čime jednostavni način zakrpljuje aplikacije</string>
-    <string name="settings_section_general">Opširno</string>
+    <string name="settings_section_general">Opšte</string>
     <string name="settings_section_patcher_summary">Kako se aplikacije patchuju na ovom uređaju</string>
     <string name="settings_section_help_info">Pomoć &amp; informacije</string>
     <string name="settings_section_about_summary">Više o Morphe-u i pomoć</string>
@@ -1691,6 +1712,7 @@ Detalji: %2$s"</string>
     <string name="onboarding_signing_key_desc">Napravite sigurnosnu kopiju ključa kojim potpisujete svoje zakrpljene aplikacije. Bez njega, one se mogu ažurirati samo nakon deinstalacije</string>
     <string name="onboarding_swipe_title">Gestovi prevlačenja</string>
     <string name="onboarding_swipe_desc">Prevucite desno preko kartice aplikacije da vidite dostupne zakrpe. Prevucite lijevo da sakrijete karticu sa početnog ekrana</string>
+    <string name="onboarding_swipe_custom_desc">Prevucite karticu aplikacije za brze akcije. Odaberite šta svaki smjer radi u Postavkama, pod Izgledom</string>
     <string name="onboarding_settings_desc">Prilagodite Morphe: izgled, napredne opcije i sistemske alate</string>
     <string name="onboarding_sources_patches_desc">Dodirnite da vidite sve dostupne zakrpe iz ovog izvora</string>
     <string name="onboarding_sources_version_desc">Dodirnite verziju kako biste vidjeli kompletan dnevnik promjena za ovaj izvor</string>

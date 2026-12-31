@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">نسخهٔ پچ‌نشده نصب شده است</string>
     <string name="home_app_status_newer_version">به‌روزرسانی به %s</string>
     <string name="home_app_status_newer_patches">پچ‌های جدید</string>
+    <string name="home_app_status_mount_hidden">پچ از اپلیکیشن پنهان شده است</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">تلویزیون</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -50,6 +51,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">به‌روزرسانی Morphe در دسترس است</string>
     <string name="home_update_available_subtitle">نسخهٔ جدید آمادهٔ نصب است</string>
+    <string name="home_whats_new_subtitle">برای دیدن موارد جدید بزنید</string>
+    <string name="home_manager_update_failed_subtitle">برای دیدن مشکل، بزنید</string>
     <string name="home_blocked_source_title">منبع پچ مسدودشده شناسایی شد</string>
     <string name="home_blocked_source_subtitle">برای بررسی و حذف، ضربه بزنید</string>
     <string name="home_metadata_errors_title">برخی منابع پچ در دسترس نیستند</string>
@@ -62,6 +65,7 @@
     <string name="home_source_updates_subtitle">برای دانلود آن‌ها ضربه بزنید</string>
     <string name="home_repatch_available_subtitle">پچ‌های جدید یا نسخه‌های جدید برنامه</string>
     <string name="home_repatch_available_add_subtitle">برای افزودن به صف ضربه بزنید</string>
+    <string name="home_update_incomplete">بروزرسانی ناقص است</string>
     <string name="home_update_error">به‌روزرسانی ناموفق بود</string>
     <string name="home_update_error_subtitle">هنگام به‌روزرسانی منابع مشکلی پیش آمد</string>
     <string name="home_updating_sources">در حال به‌روزرسانی منابع…</string>
@@ -271,6 +275,8 @@
     <string name="sources_signing_key_changed_local">این فایل با کلیدی که این منبع قبلاً استفاده می‌کرد، امضا نشده است. برای اعتماد به آن، منبع را حذف کرده و فایل را دوباره اضافه کنید</string>
     <string name="sources_release_incomplete_named">\'%s\' به‌روزرسانی نشد زیرا آخرین نسخه آن هیچ وصله‌ای که Morphe بتواند بارگذاری کند ندارد</string>
     <string name="sources_release_incomplete_local">این فایل هیچ وصله‌ای که Morphe بتواند بارگذاری کند ندارد. احتمالاً بدون پشتیبانی از اندروید ساخته شده است</string>
+    <string name="sources_signing_key_changed">کلید امضا تغییر یافته است</string>
+    <string name="sources_signing_key_missing">نسخه منتشر شده امضا نشده است</string>
     <string name="sources_signing_key_trust_message">آخرین نسخه با کلید متفاوتی امضا شده است. یا توسعه‌دهنده کلید خود را جایگزین کرده است، یا شخص دیگری این نسخه را منتشر کرده است. تنها در صورتی به آن اعتماد کنید که توسعه‌دهنده کلید جدیدی را اعلام کرده باشد</string>
     <string name="sources_signing_key_trust_message_unsigned">آخرین نسخه امضا نشده است. یا توسعه‌دهنده امضای نسخه‌ها را متوقف کرده است، یا شخص دیگری این نسخه را منتشر کرده است. تنها در صورتی به آن اعتماد کنید که توسعه‌دهنده آن را اعلام کرده باشد</string>
     <string name="sources_signing_key_trusted">کلید مورد اعتماد</string>
@@ -416,6 +422,7 @@
 برای دریافت بهترین نتیجه، این برنامه پچ‌کردن یک فایل &lt;b&gt;APK کامل&lt;/b&gt; را توصیه می‌کند."</string>
     <string name="home_split_apk_warning_pick_another">یک APK دیگر انتخاب کنید</string>
     <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">دانلود APK دیگر</string>
     <string name="home_foreign_abi_warning_title">APK برای دستگاهی دیگر</string>
     <string name="home_foreign_abi_warning_message">"این APK فقط دارای کد نیتیو برای &lt;b&gt;%1$s&lt;/b&gt; است که این دستگاه (&lt;b&gt;%2$s&lt;/b&gt;) نمی‌تواند آن را اجرا کند.
 
@@ -438,6 +445,7 @@
     <string name="home_dialog_wrong_package_title">بسته اشتباه انتخاب شد</string>
     <string name="home_dialog_wrong_package_description">APK انتخاب‌شده متعلق به برنامه‌ای نیست که قصد پچ کردن آن را داشتید</string>
     <string name="home_dialog_expected_package">بسته مورد انتظار</string>
+    <string name="home_dialog_selected_package">بسته منتخب</string>
     <string name="home_outdated_patches_dialog_title">ممکن است پچ‌ها قدیمی باشند</string>
     <string name="home_outdated_patches_dialog_message">پچ‌های جدیدتری در دسترس هستند اما هنوز دانلود نشده‌اند</string>
     <string name="home_outdated_patches_dialog_warning">استفاده از پچ‌های قدیمی ممکن است باعث خراب شدن برنامه شود</string>
@@ -560,6 +568,9 @@
     <string name="batch_patch_in_progress">پچ‌کردن گروهی از قبل در حال اجراست</string>
     <string name="batch_patch_nothing_outdated">همهٔ برنامه‌های پچ‌شده به‌روز هستند</string>
     <string name="batch_queue_add_action">افزودن به صف</string>
+    <string name="batch_queue_app_added">%s به صف اضافه شد</string>
+    <string name="batch_queue_app_already_added">%s از قبل در صف است</string>
+    <string name="batch_queue_finished_unseen">ابتدا صف تمام‌شده را بررسی کنید، سپس برنامه‌های جدید را اضافه کنید</string>
     <string name="batch_queue_pending_subtitle">برای بررسی و شروع، ضربه بزنید</string>
     <string name="batch_queue_clear_title">صف پاک شود؟</string>
     <string name="batch_queue_clear_description">تمام برنامه‌ها از صف حذف خواهند شد</string>
@@ -606,6 +617,8 @@
     <string name="home_app_info_not_patched_description">نسخه‌ای بدون پچ‌ها جایگزین نسخه‌ای شده است که Morphe پچ کرده بود. برای بازگرداندن آن‌ها، دوباره آن را پچ کنید</string>
     <string name="home_app_info_mount_replaced_description">نسخهٔ دیگری جایگزین برنامهٔ نصب‌شده با روت شده است، بنابراین پچ دیگر اعمال نمی‌شود. بازیابی، نسخهٔ پچ‌شده را به جای خود برمی‌گرداند</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play برنامهٔ نصب‌شده با روت را به‌روزرسانی کرده است، بنابراین پچ دیگر اعمال نمی‌شود. بازیابی، نسخهٔ پچ‌شده را به جای خود برمی‌گرداند. برای حفظ پچ، به‌روزرسانی خودکار آن را در Google Play خاموش کنید</string>
+    <string name="home_app_info_mount_hidden">اپلیکیشن مانت شده است اما بدون پچ اجرا می‌شود، زیرا مانت را نمی‌بیند. اپلیکیشن را ری‌استارت کنید. اگر این وضعیت ادامه یافت، قابلیت unmounting یا پنهان‌سازی ماژول را برای آن در مدیریت روت خود خاموش کنید</string>
+    <string name="home_app_info_mount_hidden_by_nomount">اپلیکیشن مانت شده است اما بدون پچ باز می‌شود، زیرا در لیست استثنائات NoMount قرار دارد. آن را از لیست خارج کرده و سپس اپلیکیشن را ری‌استارت کنید</string>
     <string name="app_links_title">پیوندهای وب پشتیبانی‌شده</string>
     <string name="app_links_description">در اندروید ۱۲ به بعد، پیوندهای دامنه‌های پشتیبانی‌شده به‌طور پیش‌فرض در مرورگر شما باز می‌شوند، مگر اینکه تأیید شده باشند</string>
     <string name="app_links_unverified_banner_title">پیوندهای وب تأییدنشده</string>
@@ -701,7 +714,11 @@
     <string name="patcher_split_step_writing">در حال نوشتن APK ادغام‌شده</string>
     <string name="patcher_split_step_finalizing">در حال نهایی‌کردن APK ادغام‌شده</string>
     <string name="patcher_conflict_title">تداخل بسته</string>
+    <string name="patcher_conflict_hint">برنامهٔ نصب‌شده با کلید متفاوتی امضا شده است، بنابراین اندروید نمی‌تواند آن را به‌روزرسانی کند. ابتدا آن را پاک‌نصب کنید. این کار داده‌های آن را پاک می‌کند</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">به نظر می‌رسد برنامهٔ نصب‌شده پیش از این پچ شده است، اما با یک کلید امضای متفاوت. برای حفظ داده‌های آن، آن کلید را در %1$s وارد کرده و دوباره پچ کنید. بدون داشتن کلید، ابتدا برنامه را پاک‌نصب کنید. این کار داده‌های آن را پاک می‌کند</string>
+    <string name="patcher_conflict_newer_hint">اندروید نمی‌تواند برنامهٔ نصب‌شده را با نسخه‌ای قدیمی‌تر جایگزین کند. برای حفظ داده‌های آن، همان نسخه یا نسخه‌ای جدیدتر را پچ کنید، یا ابتدا آن را پاک‌نصب کنید</string>
+    <string name="patcher_conflict_key_installed">کلید نصب‌شده</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">برای %s ساخته شده است، بنابراین ممکن است اینجا اجرا نشود. آن را برای نصب روی آن دستگاه ذخیره کنید</string>
     <string name="patcher_installed_conflict_title">حذف لازم است</string>
@@ -910,10 +927,9 @@
     <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
     <string name="settings_appearance_glass_liquid">مایع</string>
     <string name="settings_appearance_glass_liquid_description">مواردی را که زیر سربرگ‌ها، نوارها و پنل‌ها اسکرول می‌شوند مانند یک لنز خم می‌کند</string>
-    <string name="settings_appearance_blur_description">پنهان کردن محتوای زیر هدرها، نوارها و پنل‌ها</string>
+    <string name="settings_appearance_blur_description">تار کردن محتوای زیر هدرها، نوارها و پنل‌ها</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">زبان برنامه</string>
-    <string name="settings_appearance_app_language_current">زبان فعلی</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">ترجمه محتوا به</string>
     <string name="settings_appearance_translation_language_automatic_description">زبان برنامه، یا زبان دستگاه در حالی که برنامه روی انگلیسی است</string>
@@ -921,17 +937,31 @@
     <string name="settings_appearance_translations_info_title">ترجمهٔ بعضی زبان‌ها ممکن است ناقص یا موجود نباشد</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">مقیاس رابط کاربری</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">صفحهٔ اصلی</string>
-    <string name="settings_appearance_screens">صفحه‌ها</string>
     <string name="settings_appearance_greeting_phrases">عبارت‌های خوشامدگویی</string>
     <string name="settings_appearance_greeting_phrases_subtitle">نمایش پیام خوش‌آمدگویی</string>
     <string name="settings_appearance_repatch_notice">اعلان پچ دوباره</string>
     <string name="settings_appearance_repatch_notice_description">نمایش بنر هنگامی که برنامه‌های پچ‌شده قابل به‌روزرسانی باشند</string>
+    <string name="settings_appearance_swipes">سوییپ‌های کارت</string>
+    <string name="settings_appearance_swipes_description">انتخاب کنید که سوییپ کردن کارت برنامه در هر جهت چه کاری انجام دهد، سپس آن را روی این کارت امتحان کنید</string>
+    <string name="settings_appearance_swipes_left">کشیدن به چپ</string>
+    <string name="settings_appearance_swipes_right">کشیدن به راست</string>
+    <string name="home_swipe_none">هیچ‌کدام</string>
+    <string name="home_swipe_switch_page">تغییر صفحه</string>
+    <string name="home_swipe_patches_description">نمایش پچ‌های موجود برای اپلیکیشن</string>
+    <string name="home_swipe_whats_new_description">نمایش یادداشت‌های پچ یک اپلیکیشن پچ شده</string>
+    <string name="home_swipe_patch_description">شروع پچ کردن اپلیکیشن، یا بازسازی آن در صورتی که قبلاً پچ شده باشد</string>
+    <string name="home_swipe_queue_description">افزودن اپلیکیشن به صف دسته‌ای، که در صفحه اصلی منتظر می‌ماند تا آن را شروع کنید</string>
+    <string name="home_swipe_open_description">باز کردن اپلیکیشن در صورت نصب بودن</string>
+    <string name="home_swipe_reinstall_description">نصب مجدد APK پچ شده ذخیره‌شده پس از حذف اپلیکیشن</string>
+    <string name="home_swipe_sources_description">انتخاب می‌کند که کدام منابع برنامه را پچ کنند</string>
+    <string name="home_swipe_hide_description">کارت را از صفحه اصلی مخفی می‌کند</string>
+    <string name="home_swipe_delete_description">برنامه پچ شده را از دستگاه و از Morphe حذف می‌کند</string>
+    <string name="home_swipe_switch_page_description">به صفحه بعد می‌رود، مشابه کشیدن انگشت در کنار کارت‌ها</string>
+    <string name="home_swipe_none_description">کارت را ثابت نگه می‌دارد تا هیچ چیزی به‌طور تصادفی فعال نشود</string>
     <string name="settings_appearance_more_apps_card">کارت برنامه‌های بیشتر</string>
     <string name="settings_appearance_more_apps_card_description">یک کارت را زیر برنامه‌ها نمایش می‌دهد که به وصله‌های جامعه منجر می‌شود</string>
-    <string name="settings_appearance_games_button">دکمهٔ بازی‌ها</string>
-    <string name="settings_appearance_games_button_description">نمایش دکمه‌ای برای مینی‌بازی‌ها هنگام وصله کردن و در صفحهٔ نتیجه</string>
     <string name="settings_appearance_app_card_colors">رنگ کارت برنامه‌ها</string>
     <string name="settings_appearance_app_card_colors_default">پیش‌فرض</string>
     <string name="settings_appearance_app_card_colors_default_description">برای هر برنامه و منبع، رنگ مخصوص به خود را تعیین کنید</string>
@@ -1009,6 +1039,8 @@
     <string name="settings_advanced_update_interval_battery_warning">بررسی‌های پس‌زمینه ممکن است در دستگاه‌هایی که برنامه‌های پس‌زمینه را محدود می‌کنند، مانند شیائومی، هواوی، سامسونگ و وان‌پلاس، به‌طور قابل‌اعتمادی اجرا نشوند</string>
     <string name="settings_advanced_external_batch_patch">اجازهٔ محرک‌های خارجی</string>
     <string name="settings_advanced_external_batch_patch_description">اجازه به برنامه‌های اتوماسیون برای شروع پچ دسته‌ای</string>
+    <string name="settings_appearance_games_button">دکمهٔ بازی‌ها</string>
+    <string name="settings_appearance_games_button_description">نمایش دکمه‌ای برای مینی‌بازی‌ها هنگام وصله کردن و در صفحهٔ نتیجه</string>
     <string name="external_batch_patch_title">پچ‌کردن گروهی شروع شود؟</string>
     <string name="external_batch_patch_description">%s می‌خواهد برنامه‌ها را با Morphe پچ و نصب کند</string>
     <string name="external_batch_patch_trust_caller">همیشه به این برنامه اجازه بده</string>
@@ -1163,6 +1195,7 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">باز کردن Shizuku</string>
     <string name="installer_hint_generic">نصب ناموفق بود. دوباره تلاش کنید یا نصب‌کنندهٔ دیگری انتخاب کنید</string>
     <string name="installer_hint_conflict_system">یک برنامه سیستمی با این نام بسته نصب شده است و برنامه‌های سیستمی قابل حذف نیستند. آن را با نام بسته‌ای مجزا پچ کنید یا با دسترسی روت مونت کنید</string>
+    <string name="installer_hint_conflict_elsewhere">نسخهٔی از این برنامه با امضای متفاوت برای کاربر دیگری از این دستگاه یا در پروفایل دیگری، مانند پروفایل کاری یا فضای خصوصی، نصب شده است. همچنین ممکن است نسخه‌ای باشد که پاک‌نصب شده اما داده‌هایش حفظ شده است. برای ادامه، آن نسخه را حذف کنید</string>
     <string name="installer_hint_conflict_permissions">این برنامه‌ها در مجوزها با این برنامه مشترک هستند و امضای متفاوتی دارند: %s. آن‌ها را حذف کنید یا این برنامه را با نام بسته اختصاصی پچ کنید</string>
     <string name="installer_hint_conflict_permissions_unremovable">این برنامه‌ها مجوزهای مشترکی با این برنامه دارند اما با امضای متفاوتی ثبت شده‌اند: %s. برخی از آن‌ها را نمی‌توان از اینجا حذف کرد، بنابراین این برنامه را با نام بسته‌ای مختص به خود پچ کنید</string>
     <string name="installer_confirm_notification_title">نصب را تایید کنید</string>
@@ -1171,8 +1204,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">در حال بازکردن %s…</string>
     <string name="installer_external_timeout">%s نصب را تأیید نکرد. برنامهٔ دیگر را بررسی و دوباره تلاش کنید</string>
     <string name="installer_external_success">%s نصب موفق را گزارش کرد</string>
+    <string name="installer_unavailable_badge">نصب‌کننده در دسترس نیست</string>
     <string name="installer_unavailable_message">نصب‌کنندهٔ ترجیحی شما (%s) در حال حاضر در دسترس نیست. می‌توانید مشکل را برطرف و دوباره تلاش کنید یا به‌جای آن از نصب‌کنندهٔ استاندارد استفاده کنید</string>
     <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">می‌توانید نصب را مجدداً امتحان کنید</string>
     <string name="installer_choose_another">انتخاب نصب‌کننده دیگر</string>
     <string name="installer_play_store_warning_title">به‌عنوان Play Store نصب شود؟</string>
     <string name="installer_play_store_warning_message">برنامهٔ پچ‌شده به‌عنوان نصب‌شده از Google Play Store ثبت می‌شود. این کار ممکن است به سرویس‌هایی مانند Android Auto کمک کند آن را به‌عنوان برنامهٔ Play Store بشناسند، اما برای همهٔ برنامه‌ها یا دستگاه‌ها تضمین‌شده نیست. رفتار ممکن است بر اساس نسخهٔ Android، رام، برند دستگاه و بررسی‌های مخصوص برنامه متفاوت باشد</string>
@@ -1504,6 +1539,7 @@ adb shell appops set %1$s MANAGE_EXTERNAL_STORAGE allow</string>
     <string name="filter">فیلتر</string>
     <string name="group">گروه</string>
     <string name="reset">بازنشانی</string>
+    <string name="reset_all">بازنشانی همه</string>
     <string name="apply">اعمال</string>
     <string name="confirm">تأیید</string>
     <string name="warning">هشدار</string>
@@ -1655,6 +1691,7 @@ adb shell appops set %1$s MANAGE_EXTERNAL_STORAGE allow</string>
     <string name="update_completed">به‌روزرسانی نصب شد</string>
     <string name="install_update_manager_failed">نصب به‌روزرسانی ناموفق بود</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">نسخه نصب شده Morphe با کلید متفاوتی امضا شده است، بنابراین اندروید نمی‌تواند آن را بروزرسانی کند. از آن در %1$s نسخه پشتیبان بگیرید، آن را پاک کنید و سپس نسخه جدید را از %2$s نصب کنید</string>
     <string name="installing_manager_update">در حال نصب به‌روزرسانی…</string>
     <string name="installing_manager_update_hint">Morphe برای تکمیل به‌روزرسانی بسته خواهد شد</string>
     <string name="downloading_manager_update">در حال دانلود به‌روزرسانی…</string>
@@ -1677,6 +1714,7 @@ adb shell appops set %1$s MANAGE_EXTERNAL_STORAGE allow</string>
     <string name="onboarding_signing_key_desc">از کلیدی که برنامه‌های پچ شما را امضا می‌کند پشتیبان تهیه کنید. بدون آن، آنها فقط پس از حذف نصب قابل به روز رسانی هستند</string>
     <string name="onboarding_swipe_title">حرکت‌های کشیدنی</string>
     <string name="onboarding_swipe_desc">برای دیدن پچ‌های موجود، روی کارت برنامه به راست بکشید. برای پنهان‌کردن کارت از صفحهٔ اصلی، به چپ بکشید</string>
+    <string name="onboarding_swipe_custom_desc">کارت یک برنامه را برای دسترسی سریع به اقدامات بکشید. در تنظیمات، زیر بخش Appearance، تعیین کنید که هر جهت چه کاری انجام دهد</string>
     <string name="onboarding_settings_desc">Morphe را سفارشی کنید: ظاهر، گزینه‌های پیشرفته و ابزارهای سیستم</string>
     <string name="onboarding_sources_patches_desc">برای دیدن همهٔ پچ‌های موجود از این منبع، ضربه بزنید</string>
     <string name="onboarding_sources_version_desc">برای دیدن تغییرات کامل این منبع، روی نسخه ضربه بزنید</string>

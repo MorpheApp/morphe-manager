@@ -43,6 +43,10 @@
         <item quantity="other">Tilføj %s kilder</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s kilde kunne ikke opdateres</item>
+        <item quantity="other">%s kilder kunne ikke opdateres</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Patchkilder til %s app</item>
         <item quantity="other">Patchkilder til %s apps</item>
@@ -52,7 +56,7 @@
         <item quantity="other">%s kilder er skjult for denne app. Vælg appen på fanen Apps, og åbn Patch sources for at få dem tilbage</item>
     </plurals>
     <plurals name="expert_mode_other_versions_notice">
-        <item quantity="one">%s valgte patch er lavet til andre app-versioner og kan mislykkes</item>
+        <item quantity="one">%s valgt patch er lavet til andre app-versioner og kan mislykkes</item>
         <item quantity="other">%s valgte patche er lavet til andre app-versioner og kan mislykkes</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d nye</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s ny udgivelse siden %2$s</item>
+        <item quantity="other">%1$s nye udgivelser siden %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d aktiveret link</item>
         <item quantity="other">%d aktiverede links</item>

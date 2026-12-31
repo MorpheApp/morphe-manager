@@ -43,6 +43,10 @@
         <item quantity="other">%s सोर्स जोड़ें</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s स्रोत को अपडेट नहीं किया जा सका</item>
+        <item quantity="other">%s स्रोतों को अपडेट नहीं किया जा सका</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">%s ऐप के लिए पैच सोर्स</item>
         <item quantity="other">%s ऐप्स के लिए पैच सोर्स</item>
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d नए</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%2$s के बाद से %1$s नया रिलीज़</item>
+        <item quantity="other">%2$s के बाद से %1$s नए रिलीज़</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d लिंक चालू किया गया</item>
         <item quantity="other">%d लिंक चालू किए गए</item>

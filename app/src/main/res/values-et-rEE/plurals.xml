@@ -43,6 +43,10 @@
         <item quantity="other">Lisa %s allikat</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Allikat %s ei õnnestunud uuendada</item>
+        <item quantity="other">Allikate %s uuendamine ebaõnnestus</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Paiga allikad %s rakenduse jaoks</item>
         <item quantity="other">Paiga allikad %s rakenduse jaoks</item>
@@ -52,8 +56,8 @@
         <item quantity="other">Selle rakenduse jaoks on %s allikat peidetud. Vali rakendus vahekaardilt \"Rakendused\" ja ava \"Paiga allikad\", et need nähtavale tuua</item>
     </plurals>
     <plurals name="expert_mode_other_versions_notice">
-        <item quantity="one">%s valitud lapp on mõeldud teiste rakenduse versioonide jaoks ja võib mitte töötada</item>
-        <item quantity="other">%s valitud lapid on mõeldud teiste rakenduse versioonide jaoks ja võivad mitte töötada</item>
+        <item quantity="one">%s valitud tarkvaralapp on mõeldud teiste rakenduse versioonide jaoks ja võib mitte töötada</item>
+        <item quantity="other">%s valitud tarkvaralapid on mõeldud teiste rakenduse versioonide jaoks ja võivad mitte töötada</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s allikas on peidetud. Puuduta, et näidata</item>
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d uut</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s uus väljalase alates %2$s</item>
+        <item quantity="other">%1$s uut väljalaset alates %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d link on aktiveeritud</item>
         <item quantity="other">%d linki on aktiveeritud</item>

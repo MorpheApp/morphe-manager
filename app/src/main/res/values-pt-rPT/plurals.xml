@@ -12,7 +12,7 @@
     </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s patch</item>
-        <item quantity="other">%s patch</item>
+        <item quantity="other">%s patches</item>
     </plurals>
     <plurals name="universal_patch_count">
         <item quantity="one">%s modificação universal</item>
@@ -25,7 +25,7 @@
     </plurals>
     <plurals name="option_count">
         <item quantity="one">%s patch option</item>
-        <item quantity="other">%s opção de patch</item>
+        <item quantity="other">%s opções de patch</item>
     </plurals>
     <!-- How many files and folders a folder holds, under its name in the file picker -->
     <plurals name="file_picker_item_count">
@@ -43,12 +43,16 @@
         <item quantity="other">Adicionar %s fontes</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">A fonte %s não pôde ser atualizada</item>
+        <item quantity="other">As fontes %s não puderam ser atualizadas</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Fontes de patch para %s aplicativo</item>
         <item quantity="other">Fontes de patch para %s apps</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">A fonte %s está oculta para este aplicativo. Selecione o aplicativo na guia Aplicativos e abra Correção de fontes para restaurá-la</item>
+        <item quantity="one">A fonte %s está oculta para este aplicativo. Selecione o aplicativo na guia Aplicativos e abra Fontes de patch para restaurá-la</item>
         <item quantity="other">As fontes %s estão ocultas para este aplicativo. Selecione o aplicativo na guia Aplicativos e abra Correção de fontes para restaurá-las</item>
     </plurals>
     <plurals name="expert_mode_other_versions_notice">
@@ -131,7 +135,7 @@
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s notificação oculta, toque para exibi-la</item>
-        <item quantity="other">%s notificações ocultas, toque para exibí-las</item>
+        <item quantity="other">%s notificações ocultas, toque para exibi-las</item>
     </plurals>
     <plurals name="repatch_available_count">
         <item quantity="one">%s app pode ser atualizado</item>
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d novos</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s nova versão desde %2$s</item>
+        <item quantity="other">%1$s novas versões desde %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d link ativado</item>
         <item quantity="other">%d links ativados</item>

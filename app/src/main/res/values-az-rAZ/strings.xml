@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Yamaqlanmayan versiya quraşdırılıb</string>
     <string name="home_app_status_newer_version">%s \'ə yenilə</string>
     <string name="home_app_status_newer_patches">Yeni yamaqlar</string>
+    <string name="home_app_status_mount_hidden">Yama tətbiqdən gizlədilib</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -341,7 +342,7 @@
     <string name="home_download_instructions_download_button_toast_4">Hələ burada deyil... hələ burada deyil... 🙈 </string>
     <string name="home_download_instructions_download_button_toast_5">Yaxşı, inadkarlığa hörmət edirəm 🫡 </string>
     <string name="home_download_instructions_download_button_toast_6">Artıq rəsmi Morphe düyməsi sınaqçısısınız 🏅</string>
-    <string name="home_download_instructions_step3">Endirmənin tamamlanmasını gözləyin və &lt;/b&gt;APK quraşdırmayın&lt;/b&gt;</string>
+    <string name="home_download_instructions_step3">Endirmənin tamamlanmasını gözləyin və &lt;b&gt;APK quraşdırmayın&lt;/b&gt;</string>
     <string name="home_download_instructions_step3_mount">Endirmənin tamamlanmasını gözləyin, sonra &lt;b&gt;APK quraşdırın&lt;/b&gt;</string>
     <string name="home_download_instructions_step4">Yükləmə bitəndən sonra Morphe-yə qayıt</string>
     <string name="home_download_instructions_step4_mount">Əsil APK-nı quraşdırandan sonra, Morphe-yə qayıt</string>
@@ -567,6 +568,9 @@ Yamalanmış tətbiq burada quraşdırılmayacaq. Bunun əvəzinə bu cihaz üç
     <string name="batch_patch_in_progress">Toplu yamaqlama artıq icra olunur</string>
     <string name="batch_patch_nothing_outdated">Yamaqlanmış bütün tətbiqlər yenilənib</string>
     <string name="batch_queue_add_action">Növbəyə əlavə et</string>
+    <string name="batch_queue_app_added">%s növbəyə əlavə edildi</string>
+    <string name="batch_queue_app_already_added">%s artıq növbədədir</string>
+    <string name="batch_queue_finished_unseen">Əvvəlcə tamamlanmış növbəni yoxlayın, sonra yeni tətbiqlər əlavə edin</string>
     <string name="batch_queue_pending_subtitle">Gözdən keçirmək və başlatmaq üçün toxun</string>
     <string name="batch_queue_clear_title">Növbəni təmizləsin?</string>
     <string name="batch_queue_clear_description">Bütün tətbiqlər növbədən silinəcək</string>
@@ -613,6 +617,8 @@ Yamalanmış tətbiq burada quraşdırılmayacaq. Bunun əvəzinə bu cihaz üç
     <string name="home_app_info_not_patched_description">Morphe-nin yamaqladığı versiya yamaqları olmayan versiya ilə əvəzləndi. Onları geri qaytarmaq üçün yenidən yamaqla</string>
     <string name="home_app_info_mount_replaced_description">Başqa versiya quraşdırılmış tətbiqi əvəzlədi, buna görə də yamaq artıq tətbiq olunmur. Bərpa yamaqlanmış versiyanı geri qaytarır</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play quraşdırılmış tətbiqi yenilədi, buna görə də yamaq artıq tətbiq olunmur. Bərpa yamaqlanmış versiyanı geri qaytarır. Yamaqlanmış qalması üçün Google Play-də onun avtomatik yenilənməsini qapat</string>
+    <string name="home_app_info_mount_hidden">Tətbiq quraşdırılıb, lakin mount-u görmədiyi üçün yamasız işləyir. Tətbiqi yenidən başladın. Əgər bu vəziyyət davam edərsə, root menecerinizdə modulun quraşdırılmasını ləğv etməni və ya gizlətməni söndürün</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Tətbiq quraşdırılıb, lakin NoMount-un istisna siyahısında olduğu üçün yamasız açılır. Onu siyahıdan çıxarın, sonra tətbiqi yenidən başladın</string>
     <string name="app_links_title">Dəstəklənən veb linklər</string>
     <string name="app_links_description">Android 12+\'da, dəstəklənən domenlərin keçidləri təsdiqlənmədiyi təqdirdə standarta görə brauzerinizdə açılır</string>
     <string name="app_links_unverified_banner_title">Veb linklər təsdiqlənməyib</string>
@@ -924,7 +930,6 @@ Quraşdırma ləğvi bütün tətbiq məlumatını qalıcı siləcək"</string>
     <string name="settings_appearance_blur_description">Başlıqların, zolaqların və panellərin altından keçən hissəni bulanıqlaşdırır</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Tətbiq dili</string>
-    <string name="settings_appearance_app_language_current">Hazırkı dil</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Məzmunu bu dilə tərcümə et</string>
     <string name="settings_appearance_translation_language_automatic_description">Tətbiqin dili və ya tətbiq ingilis dilində olduqda cihazın dili</string>
@@ -932,17 +937,31 @@ Quraşdırma ləğvi bütün tətbiq məlumatını qalıcı siləcək"</string>
     <string name="settings_appearance_translations_info_title">Bəzi dillər üçün tərcümələr əskik və ya nöqsanlı ola bilər.</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">İnterfeys miqyası</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Əsas ekran</string>
-    <string name="settings_appearance_screens">Ekranlar</string>
     <string name="settings_appearance_greeting_phrases">Salamlaşma ifadələri</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Salamlama mesajını göstərir</string>
     <string name="settings_appearance_repatch_notice">Yenidən yamaqlama bildirişi</string>
     <string name="settings_appearance_repatch_notice_description">Yamaqlanmış tətbiqlər yenilənə bildikdə etiket göstərir</string>
+    <string name="settings_appearance_swipes">Kart sürüşdürmələri</string>
+    <string name="settings_appearance_swipes_description">Tətbiq kartını hər tərəfə sürüşdürməyin nə edəcəyini seçin, sonra bunu bu kartda yoxlayın</string>
+    <string name="settings_appearance_swipes_left">Sola sürüşdürün</string>
+    <string name="settings_appearance_swipes_right">Sağa sürüşdürün</string>
+    <string name="home_swipe_none">Heç biri</string>
+    <string name="home_swipe_switch_page">Səhifəni dəyiş</string>
+    <string name="home_swipe_patches_description">Tətbiq üçün mövcud olan yamaqları göstərir</string>
+    <string name="home_swipe_whats_new_description">Yamaqlanmış tətbiqin yamaq qeydlərini göstərir</string>
+    <string name="home_swipe_patch_description">Tətbiqi yamaqlamağa başlayır və ya artıq yamaqlanmışdırsa, onu yenidən qurur</string>
+    <string name="home_swipe_queue_description">Tətbiqi toplu növbəyə əlavə edir, növbə siz onu başladana qədər əsas ekranda gözləyir</string>
+    <string name="home_swipe_open_description">Tətbiq quraşdırılıbsa, onu açır</string>
+    <string name="home_swipe_reinstall_description">Tətbiq silindikdən sonra yadda saxlanılan modifikasiya olunmuş APK-nı yenidən quraşdırır</string>
+    <string name="home_swipe_sources_description">Tətbiqi hansı mənbələrin modifikasiya edəcəyini seçir</string>
+    <string name="home_swipe_hide_description">Kartı əsas ekrandan gizlədir</string>
+    <string name="home_swipe_delete_description">Modifikasiya olunmuş tətbiqi cihazdan və Morphe-dən silir</string>
+    <string name="home_swipe_switch_page_description">Kartların yanındakı sürüşdürmə kimi növbəti səhifəyə keçir</string>
+    <string name="home_swipe_none_description">Kartı sabit saxlayır ki, təsadüfən heç nə tetiklənməsin</string>
     <string name="settings_appearance_more_apps_card">Daha çox tətbiq kartı</string>
     <string name="settings_appearance_more_apps_card_description">Tətbiqlərin altında icma yamaqlarına yönləndirən kart göstərir</string>
-    <string name="settings_appearance_games_button">Oyunlar düyməsi</string>
-    <string name="settings_appearance_games_button_description">Yamaqlama zamanı və nəticədə kiçik oyunlar üçün düymə göstərir</string>
     <string name="settings_appearance_app_card_colors">Kart rəngləri</string>
     <string name="settings_appearance_app_card_colors_default">İlkin</string>
     <string name="settings_appearance_app_card_colors_default_description">Hər tətbiqə və mənbəyə özünəməxsus rəng ver</string>
@@ -1020,6 +1039,8 @@ Quraşdırma ləğvi bütün tətbiq məlumatını qalıcı siləcək"</string>
     <string name="settings_advanced_update_interval_battery_warning">Fon yoxlamaları arxa plan tətbiqlərini məhdudlaşdıran Xiaomi, Huawei, Samsung və OnePlus kimi cihazlarda sabit işləməyə bilər</string>
     <string name="settings_advanced_external_batch_patch">Xarici tətikləyicilərə icazə ver</string>
     <string name="settings_advanced_external_batch_patch_description">Avtomatlaşdırma tətbiqlərinə toplu yamaqlamağa başlamağa icazə verir</string>
+    <string name="settings_appearance_games_button">Oyunlar düyməsi</string>
+    <string name="settings_appearance_games_button_description">Yamaqlama zamanı və nəticədə kiçik oyunlar üçün düymə göstərir</string>
     <string name="external_batch_patch_title">Toplu yamaqlamaya başlanılsın?</string>
     <string name="external_batch_patch_description">%s Morphe-nin tətbiqləri yamaqlamasını və quraşdırmasını istəyir</string>
     <string name="external_batch_patch_trust_caller">Bu tətbiqə həmişə icazə ver</string>
@@ -1691,6 +1712,7 @@ Təfərrüatlar: %2$s"</string>
     <string name="onboarding_signing_key_desc">Yamaqlanmış tətbiqlərinizi imzalayan açarın ehtiyat nüsxəsini çıxarın. Bu olmadan, onlar yalnız silindikdən sonra yenilənə bilər</string>
     <string name="onboarding_swipe_title">Sürüşdürmə jestləri</string>
     <string name="onboarding_swipe_desc">Mövcud yamaqlara baxmaq üçün tətbiq kartında sağa sürüşdür. Kartı əsas ekrandan gizlətmək üçün sola sürüşdür</string>
+    <string name="onboarding_swipe_custom_desc">Sürətli hərəkətlər üçün tətbiq kartını sürüşdürün. Hər bir istiqamətin nə edəcəyini Ayarlar bölməsində, Görünüş altında seçin</string>
     <string name="onboarding_settings_desc">Morphe-ni fərdiləşdir: görünüş, qabaqcıl seçimlər və sistem alətləri</string>
     <string name="onboarding_sources_patches_desc">Bu mənbədən əlçatan bütün yamaqlara baxmaq üçün toxun</string>
     <string name="onboarding_sources_version_desc">Bu mənbə üçün tam dəyişiklik jurnalına baxmaq məqsədilə versiyaya toxun</string>

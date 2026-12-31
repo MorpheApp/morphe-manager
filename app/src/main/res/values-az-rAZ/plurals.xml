@@ -43,6 +43,10 @@
         <item quantity="other">%s mənbəsini əlavə et</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s mənbə yenilənə bilmədi</item>
+        <item quantity="other">%s mənbə yenilənə bilmədi</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">%s tətbiq üçün yamaq mənbələri</item>
         <item quantity="other">%s tətbiq üçün yamaq mənbələri</item>
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d yeni</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%2$s versiyadan bəri %1$s yeni buraxılış</item>
+        <item quantity="other">%2$s versiyadan bəri %1$s yeni buraxılış</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d link aktivdir</item>
         <item quantity="other">%d link aktivdir</item>

@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Патчлагдаагүй хувилбар суурилуулагдсан байна</string>
     <string name="home_app_status_newer_version">%s хувилбар руу шинэчлэх</string>
     <string name="home_app_status_newer_patches">Шинэ патчууд</string>
+    <string name="home_app_status_mount_hidden">Патч аппликейшнээс нуугдсан байна</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">Зурагт</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -50,6 +51,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe-ийн шинэчлэл боломжтой</string>
     <string name="home_update_available_subtitle">Шинэ хувилбар суурилуулахад бэлэн</string>
+    <string name="home_whats_new_subtitle">Шинэ зүйлсийг харахын тулд дарна уу</string>
+    <string name="home_manager_update_failed_subtitle">Юу буруу болсныг харахын тулд дарна уу</string>
     <string name="home_blocked_source_title">Хориглосон патчийн эх сурвалж илэрлээ</string>
     <string name="home_blocked_source_subtitle">Шалгаж, устгахын тулд дарна уу</string>
     <string name="home_metadata_errors_title">Зарим нөхөх эх сурвалжууд боломжгүй байна</string>
@@ -60,8 +63,9 @@
     <string name="home_held_back_subtitle">Аппликейшныг эхлүүлэхийн тулд үүнийг алгасав. Шалгахын тулд товшино уу</string>
     <string name="home_source_updates_title">Патчийн шинэчлэлтүүд боломжтой</string>
     <string name="home_source_updates_subtitle">Татаж авахын тулд дарна уу</string>
-    <string name="home_repatch_available_subtitle">Шинэ пат эсвэл апп-ын хувилбарууд</string>
-    <string name="home_repatch_available_add_subtitle">Дараад дарааллын жагсаалтад нэмэх</string>
+    <string name="home_repatch_available_subtitle">Шинэ патч эсвэл апп-ын хувилбарууд</string>
+    <string name="home_repatch_available_add_subtitle">Дарааллын жагсаалтад нэмэхийн тулд товшино уу</string>
+    <string name="home_update_incomplete">Шинэчлэл дуусаагүй</string>
     <string name="home_update_error">Шинэчлэл амжилтгүй боллоо</string>
     <string name="home_update_error_subtitle">Эх сурвалжуудыг шинэчлэх явцад алдаа гарлаа</string>
     <string name="home_updating_sources">Эх сурвалжуудыг шинэчилж байна…</string>
@@ -78,7 +82,7 @@
     <string name="list_sort_name_desc">Нэр (Я–А)</string>
     <string name="home_app_filter_all">Бүгд</string>
     <string name="home_app_filter_not_patched">Патчлаагүй</string>
-    <string name="home_app_filter_installed_not_patched">Сууがрсан, засваарлаагүй</string>
+    <string name="home_app_filter_installed_not_patched">Суурилуулсан, засварлаагүй</string>
     <string name="home_app_filter_clones">Хуулбарууд</string>
     <string name="home_app_grouping_none">Байхгүй</string>
     <string name="home_app_sort_manual_hint">Аппликейшн дээр удаан дарж, дараа нь дарааллыг өөрчлөх товчийг дарна уу</string>
@@ -271,6 +275,8 @@
     <string name="sources_signing_key_changed_local">Файл нь энэ эх сурвалжийн өмнө нь ашиглаж байсан түлхүүрээр гарын үсэг зураагүй байна. Үүнийг итгэх бол эх сурвалжийг устгаад файлыг дахин нэмнэ үү</string>
     <string name="sources_release_incomplete_named">\'%s\'-ийн хамгийн сүүлийн хувилбарт Morphe-ийн ачаалж чадах нөхцөл байхгүй тул шинэчлэгдээгүй байна</string>
     <string name="sources_release_incomplete_local">Энэ файлд Morphe-ийн ачаалж чадах нөхцөл байхгүй байна. Энэ нь Android-ийн дэмжлэггүйгээр бүтээгдсэн байх магадлалтай</string>
+    <string name="sources_signing_key_changed">Гарын үсгийн түлхүүр өөрчлөгдсөн</string>
+    <string name="sources_signing_key_missing">Хувилбар гарын үсгээр баталгаажаагүй</string>
     <string name="sources_signing_key_trust_message">Хамгийн сүүлийн хувилбарыг өөр түлхүүрээр гарын үсэг зурсан байна. Хөгжүүлэгч түлхүүрээ сольсон эсвэл өөр хэн нэгэн энэ хувилбарыг нийтлэгдүүлсэн байж болзошгүй. Хөгжүүлэгч шинэ түлхүүрийн талаар зарласан тохиолдолд л итгээрэй</string>
     <string name="sources_signing_key_trust_message_unsigned">Хамгийн сүүлийн хувилбар нь гарын үсэггүй байна. Хөгжүүлэгч хувилбаруудад гарын үсэг зурахаа зогсоосон, эсвэл өөр хүн энэ хувилбарыг нийтлэгдүүлсэн байж болзошгүй. Зөвхөн хөгжүүлэгч үүнийг зарласан тохиолдолд л итгээрэй</string>
     <string name="sources_signing_key_trusted">Итгэмжлэгдсэн түлхүүр</string>
@@ -416,6 +422,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
 Хамгийн сайн үр дүнд хүрэхийн тулд энэ аппликейшн &lt;b&gt;бүрэн APK&lt;/b&gt; файлыг патчлахыг зөвлөж байна"</string>
     <string name="home_split_apk_warning_pick_another">Өөр APK сонгох</string>
     <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Өөр APK татаж авах</string>
     <string name="home_foreign_abi_warning_title">Өөр төхөөрөмжийн APK</string>
     <string name="home_foreign_abi_warning_message">"Энэхүү APK нь зөвхөн &lt;b&gt;%1$s&lt;/b&gt; архитектурт зориулсан кодтой бөгөөд энэ төхөөрөмж (&lt;b&gt;%2$s&lt;/b&gt;) дээр ажиллах боломжгүй.
 
@@ -425,6 +432,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="morphe_experimental_app_version_dialog_message">"&lt;b&gt;%s&lt;/b&gt;-ийн энэ хувилбар нь туршилтын түвшний дэмжлэгтэй байна.
 
 🔧 Энэхүү аппликейшны хувилбарт зориулсан нөхөж засваруудыг сайжруулах явцад аппликейшн тогтворгүй ажиллах эсвэл тодорхойгүй алдаа гарч болзошгүйг анхаарна уу"</string>
+    <string name="home_dialog_unsupported_version_dialog_title">Дэмжигдээгүй хувилбар</string>
     <string name="home_dialog_unsupported_version_dialog_description">Энэхүү APK нь зөвлөсөн аппликейшны хувилбар биш байна. Үргэлжлүүлсэн тохиолдолд аппликейшн ажиллахгүй байх магадлалтай</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Үргэлжлүүлэх</string>
@@ -436,6 +444,8 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="home_dialog_unsupported_version_build_mismatch_description">Энэ нь нэг хувилбарын өөр бүтээн байгуулалт юм. Патчууд нь тодорхой бүтээн байгуулалтыг шаарддаг</string>
     <string name="home_dialog_wrong_package_title">Буруу багц сонгосон байна</string>
     <string name="home_dialog_wrong_package_description">Сонгосон APK нь таны патчлахыг хүссэн аппликейшнд зориулаагүй байна</string>
+    <string name="home_dialog_expected_package">Хүлээгдэж буй багц</string>
+    <string name="home_dialog_selected_package">Сонгосон багц</string>
     <string name="home_outdated_patches_dialog_title">Патчууд хуучирсан байж болзошгүй</string>
     <string name="home_outdated_patches_dialog_message">Шинэ патчууд боломжтой байгаа боловч хараахан татаж аваагүй байна</string>
     <string name="home_outdated_patches_dialog_warning">Хуучирсан патч ашиглан патчлах нь аппликейшнийг алдаатай болгох эрсдэлтэй</string>
@@ -490,7 +500,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="adaptive_icon_guide_png_title">Тунгалаг дэвсгэртэй PNG ашиглана уу</string>
     <string name="adaptive_icon_guide_png_body">Тунгалаг дэвсгэртэй лого нь хамгийн тохиромжтой бөгөөд дэвсгэрийн өнгийг доороос сонгоно. Тунгалаг бус зураг нь дүрсний бүх хэсгийг дүүргэх бөгөөд энэ тохиолдолд сэдэвтэй болон мэдэгдлийн дүрсүүд нь Morphe логог хэвээр хадгална.</string>
     <string name="adaptive_icon_guide_safe_zones_title">Аюулгүй бүсүүд</string>
-    <string name="adaptive_icon_guide_safe_zones_body">Гадна хүрээ нь таны лаунчерийн дүрсний хэлбэрийг харуулна бөгөөд түүний гаднах бүх зүйл таслагдана. Бусад лаунчерууд өөр хэлбэр ашигладаг тул чухал нарийн ширийн зүйлсийг бүх хэлбэрт харагддаг таслагдуулах тойрог дотор байлгаарай.</string>
+    <string name="adaptive_icon_guide_safe_zones_body">Гадна хүрээ нь таны лаунчерийн дүрсний хэлбэрийг харуулна бөгөөд түүний гаднах бүх зүйл таслагдана. Бусад лаунчерууд өөр хэлбэр ашигладаг тул чухал нарийн ширийн зүйлсийг бүх хэлбэрт харагддаг тасархай тойрог дотор байлгаарай.</string>
     <string name="adaptive_icon_guide_notification_title">Мэдэгдлийн дүрс</string>
     <string name="adaptive_icon_guide_notification_body">Зургийн харагдах хэсгээс таслагдаж, файлын ямар ч хүрээтэй байсан бусад статусын мөрний дүрсүүдтэй ижил хэмжээтэй болно. Урьдчилан харахын доорх гулсагчаар тохируулна уу. Android үүнийг нэг өнгөөр харуулна.</string>
     <string name="adaptive_icon_guide_monochrome_title">Сэдэвт дүрс</string>
@@ -498,8 +508,8 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="notification_icon_preview">Мэдэгдэл</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Тусгай толгой хэсэг үүсгэх</string>
-    <string name="header_creator_light_theme">Гэрэлтэй сэвэргийн толгой хэсэг</string>
-    <string name="header_creator_dark_theme">Харанхуй сэвэргийн толгой хэсэг</string>
+    <string name="header_creator_light_theme">Гэрэлтэй сэдвийн толгой хэсэг</string>
+    <string name="header_creator_dark_theme">Харанхуй сэдвийн толгой хэсэг</string>
     <string name="header_creator_success">Толгой хэсгийг амжилттай үүсгэлээ</string>
     <string name="header_creator_failed">Толгой хэсгийг үүсгэхэд алдаа гарлаа</string>
     <string name="header_creator_guide">Толгой хэсгийг үүсгэх заавар</string>
@@ -508,7 +518,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="header_creator_guide_themes_title">Гэрэлгээн ба бараан theme-үүд</string>
     <string name="header_creator_guide_themes_body">Ихэнх аппликейшнүүдэд гэрэлгээн болон бараан theme-д зориулсан тусдаа зураг шаардлагатай байдаг. Зарим аппликейшнүүд (жишээ нь YouTube Music) зөвхөн бараан theme ашигладаг тул зөвхөн тухайн хэсэг харагдана.</string>
     <string name="header_creator_guide_positioning_title">Байршил ба хэмжээг тохируулах</string>
-    <string name="header_creator_guide_positioning_body">Засварлагчид зургийг чирж, хуруугаараа шахан томруулах эсвэл гулсагчаар хэмжээг нь тохируулна уу. Цэгцгэр хайрцаг нь үндсэн логогийн байрлалыг заана бөгөөд зураг түүнтэй таарах үед чиглүүлэгч шугамууд гарна.</string>
+    <string name="header_creator_guide_positioning_body">Засварлагчид зургийг чирж, хуруугаараа шахан томруулах эсвэл гулсагчаар хэмжээг нь тохируулна уу. Тасархай хайрцаг нь үндсэн логогийн байрлалыг заана бөгөөд зураг түүнтэй таарах үед чиглүүлэгч шугамууд гарна.</string>
     <!-- Batch patching -->
     <string name="batch_patch_action">Сонгосныг патчлах</string>
     <string name="batch_patch_title">Багцаар патчлах</string>
@@ -526,7 +536,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="batch_patch_source_installed">Сууригдсан апп</string>
     <string name="batch_patch_source_file">Хавсаргасан файл</string>
     <string name="batch_patch_source_unavailable">APK-г бэлдэж чадсангүй</string>
-    <string name="batch_patch_force_version">Шаардлагагүйгээр патчлах</string>
+    <string name="batch_patch_force_version">Үл хамааран патчлах</string>
     <string name="batch_patch_force_version_done">Дарааллын жагсаалтад нэмэгдлээ, апп ажиллахгүй болж магадгүй</string>
     <string name="batch_patch_accept_signature_done">Дарааллын жагсаалтад нэмэгдлээ, APK баталгаажсангүй</string>
     <string name="batch_patch_apk_selected">APK сонгогдсон</string>
@@ -558,14 +568,17 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="batch_patch_in_progress">Багц засах процесс аль хэдийн ажиллаж байна</string>
     <string name="batch_patch_nothing_outdated">Зассан апп бүр шинэчлэгдсэн байна</string>
     <string name="batch_queue_add_action">Дарааллд нэмэх</string>
+    <string name="batch_queue_app_added">%s-ийг дарааллын жагсаалтад нэмлээ</string>
+    <string name="batch_queue_app_already_added">%s аль хэдийн дарааллын жагсаалтад байна</string>
+    <string name="batch_queue_finished_unseen">Эхлээд дууссан жагсаалтыг шалгаад, дараа нь шинэ апп нэмнэ үү</string>
     <string name="batch_queue_pending_subtitle">Шалгаж, эхлүүлэхийн тулд товшино уу</string>
     <string name="batch_queue_clear_title">Дарааллыг цэвэрлэх үү?</string>
     <string name="batch_queue_clear_description">Бүх апп-уудыг дарааллаас хасах болно</string>
     <string name="batch_queue_keep_title">Дарааллыг хадгалах уу?</string>
-    <string name="batch_queue_keep_description">Та эхлүүл 때л хүртэл дараалал нүүр дэлгэц дээр хүлээж байна</string>
+    <string name="batch_queue_keep_description">Та эхлүүлэх хүртэл дараалал нүүр дэлгэц дээр хүлээж байна</string>
     <string name="batch_queue_keep">Хадгалах</string>
-    <string name="shortcut_repatch_short">Дахин патлах</string>
-    <string name="shortcut_repatch_long">Хуучирсан апп-уудыг дахин патлах</string>
+    <string name="shortcut_repatch_short">Дахин патчлах</string>
+    <string name="shortcut_repatch_long">Хуучирсан апп-уудыг дахин патчлах</string>
     <string name="shortcut_check_updates_short">Шинэчлэлийг шалгах</string>
     <string name="shortcut_check_updates_long">Патчийн шинэчлэлтийг шалгах</string>
     <!-- Home Screen - App Info Screen -->
@@ -584,7 +597,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="home_app_info_patches_replace_fail">Патчуудыг импортлох үйлдэл амжилтгүй боллоо: %s</string>
     <string name="home_app_info_repatch_no_original_apk">Эх APK олдсонгүй. Энэхүү апп-ыг дахин патчлах боломжгүй</string>
     <string name="home_app_info_original_package_name">Анхны багцын нэр</string>
-    <string name="home_app_info_applied_patches">Хэрэглэсэн нөхцөлүүд</string>
+    <string name="home_app_info_applied_patches">Хэрэглэсэн засварууд</string>
     <string name="home_app_info_patch_source_used">Патчийн эх сурвалж ашиглагдсан</string>
     <string name="home_app_info_install_type_custom_installer">Тусгай суулгагч</string>
     <string name="home_app_info_install_type_system_installer">Системийн суулгагч</string>
@@ -604,8 +617,10 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="home_app_info_not_patched_description">Засваргүй хувилбар нь Morphe-ийн засварласан хувилбарыг сольсон байна. Сэргээхийн тулд дахин засварлана уу</string>
     <string name="home_app_info_mount_replaced_description">Өөр хувилбар суурилуулсан апп-ыг сольсон тул патч хүчин төгөлдөр байхгүй байна. Сэргээх товчлуур патч хийсэн хувилбарыг буцаан суулгана</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play суурилуулсан апп-ыг шинэчилсэн тул патч хүчин төгөлдөр байхгүй байна. Сэргээх товчлуур патч хийсэн хувилбарыг буцаан суулгана. Патчтай хэвээр үлдээхийн тулд Google Play-д автоматаар шинэчлэх тохиргоог унтраагаарай</string>
+    <string name="home_app_info_mount_hidden">Аппликейшн mount хийгдсэн боловч mount-ыг харж чадахгүй байгаа тул патчгүй ажиллаж байна. Аппликейшнийг дахин ачаална уу. Хэрэв энэ төлөв хэвээр байвал root менежер дээрх модуль unmounting эсвэл нуух тохиргоог унтраагаарай</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Аппликейшн mount хийгдсэн боловч NoMount-ын хасах жагсаалтад байгаа тул патчгүй нээгдэж байна. Жагсаалтаас хасаад аппликейшнийг дахин ачаална уу</string>
     <string name="app_links_title">Дэмжигдсэн вэб холбоосууд</string>
-    <string name="app_links_description">Android 12 болон түүнээс дээш хувилбарт дэмжигдсэн домэйн руух холбоосууд зөвшөөрөл аваагүй тохиолдолд анхнаасаа таны хөтөч дээр нээгдэнэ</string>
+    <string name="app_links_description">Android 12 болон түүнээс дээш хувилбарт дэмжигдсэн домэйн руу холбоосууд зөвшөөрөл аваагүй тохиолдолд анхнаасаа таны хөтөч дээр нээгдэнэ</string>
     <string name="app_links_unverified_banner_title">Веб холбоосууд баталгаажаагүй байна</string>
     <string name="app_links_unverified_banner_description">Дэмжигдсэн веб холбоосууд одоогоор энэ аппликейшний оронд таны хөтөч дээр нээгдэж байна</string>
     <string name="app_links_enable_auto">Автоматаар идэвхжүүлэх</string>
@@ -624,7 +639,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="app_links_shizuku_not_running_hint">Эдгээр холбоосыг идэвхжүүлэхийн тулд Shizuku-г эхлүүлнэ үү</string>
     <string name="configure">Тохируулах</string>
     <string name="patcher_rename_title">Энэ нь хуулбарыг суулгах болно</string>
-    <string name="patcher_rename_description">Патчууд энэ аппликейшнийг өөрсдийн багцын нэрээр үүсгэсэн тул үүнийг суулгаснаар &lt;b&gt;%s&lt;/b&gt;-ийг шинэчлэх eikä харин хажууд нь хуулбарыг нэмж суулгана</string>
+    <string name="patcher_rename_description">Патчууд энэ аппликейшнийг өөрсдийн багцын нэрээр үүсгэсэн тул үүнийг суулгаснаар &lt;b&gt;%s&lt;/b&gt;-ийг шинэчлэхийн оронд хажууд нь хуулбарыг нэмж суулгана</string>
     <string name="patcher_rename_result_package">Дараах нэрээр суулгана</string>
     <string name="patcher_rename_replaces">Энэхүү нэрээр аппликейшн аль хэдийн суулгагдсан байгаа тул солигдох болно</string>
     <string name="home_app_info_apk_size">APK хэмжээ</string>
@@ -685,9 +700,9 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="patcher_success_title">Бүх зүйл бэлэн боллоо! 🎉</string>
     <string name="patcher_success_subtitle">Таны аппликейшн патчлагдаж, суурилуулагдлаа!</string>
     <string name="patcher_mounted_subtitle">Таны апп патчлагдаж, суурилуулагдлаа!</string>
-    <string name="patcher_complete_title">Нэвлэлт амжилттай дууслаа! ✨</string>
+    <string name="patcher_complete_title">Патч амжилттай дууслаа! ✨</string>
     <string name="patcher_failed_title">Өө! Алдаа гарлаа</string>
-    <string name="patcher_failed_dialog_title">Нэвлэлт амжилтгүй боллоо</string>
+    <string name="patcher_failed_dialog_title">Патч амжилтгүй боллоо</string>
     <string name="patcher_error_details">Алдааны дэлгэрэнгүй</string>
     <string name="patcher_report_title">Патчлах тайлан болно</string>
     <string name="patcher_report_warnings">Анхааруулга</string>
@@ -699,7 +714,11 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="patcher_split_step_writing">Нэгтгэсэн APK-г бичиж байна</string>
     <string name="patcher_split_step_finalizing">Нэгтгэсэн APK-г эцэслэж байна</string>
     <string name="patcher_conflict_title">Багцын зөрчил</string>
+    <string name="patcher_conflict_hint">Суурилуулсан аппликейшн нь өөр түлхүүрээр баталгаажсан тул Android түүнийг шинэчлэх боломжгүй байна. Эхлээд түүнийг устгана уу. Энэ нь түүний өгөгдлийг устгана</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Суулгасан аппликейшн аль хэдийн патч хийгдсэн боловч өөр гарын үсгийн түлхүүртэй байна. Өгөгдлийг нь хадгалахын тулд тухайн түлхүүрийг %1$s хэсэгт импортлоод дахин патч хийнэ үү. Түлхүүргүйгээр аппликейшнийг эхлээд устгах шаардлагатай. Ингэснээр өгөгдөл нь устна</string>
+    <string name="patcher_conflict_newer_hint">Android суулгасан аппликейшнийг хуучин хувилбараар сольж болохгүй. Өгөгдлийг хадгалахын тулд ижил эсвэл илүү шинэ хувилбарыг патчлах, эсвэл эхлээд устгана уу</string>
+    <string name="patcher_conflict_key_installed">Суулгасан түлхүүр</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s-д зориулж бүтээгдсэн тул энд ажиллахгүй байж магадгүй. Тухайн төхөөрөмж дээр суулгахын тулд хадгална уу</string>
     <string name="patcher_installed_conflict_title">Устгах шаардлагатай</string>
@@ -772,12 +791,12 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="patcher_message_9">Засаагүй аппликейшны алдааг засаж байна… 🪲</string>
     <string name="patcher_message_10">Сайн патч хүлээхэд үнэ цэнтэй… ⏳</string>
     <string name="patcher_message_11">Пиксель бүрийг гялалзаж байна… 💎</string>
-    <string name="patcher_message_12">Капитан \"Патч хийгдэж байна\" тэмдэглэгээг унтраатал суудагяа… 💺✈️</string>
+    <string name="patcher_message_12">Капитан \"Патч хийгдэж байна\" тэмдэглэгээг унтраатал суугаарай… 💺✈️</string>
     <string name="patcher_message_13">Патч хийгдсэн апп-аа халуунаар нь бэлдэж байна… 🍳</string>
     <!-- "bytecode" can be translated from "the app code" -->
     <string name="patcher_message_14">Апп-ын кодтой эвтэйхэн тохиролцож байна… 🤝</string>
     <!-- Space flight communications callout. -->
-    <string name="patcher_message_15">Бүх систем хэвийн… замын засвар тогтвортой байна… 🚀</string>
+    <string name="patcher_message_15">Бүх систем хэвийн… засварын чиглэл тогтвортой байна… 🚀</string>
     <string name="patcher_message_16">Дижитал нимбэгнээс шүүс шахаж байгаа мэт нэмэлт эрчим хүч гаргаж байна… 🍋</string>
     <string name="patcher_message_17">Аппликейшнийг шинэ, илүү сайжруулсан хувилбараа хүлээн зөвшөөрөхөд нь уриалан дэмжиж байна… 🌱</string>
     <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
@@ -805,7 +824,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_not_recorded">Апп суулгагдсан боловч Morphe түүнийг таны патчлагдсан аппуудад нэмж чадсангүй</string>
     <string name="install_app_fail">Аппликейшн суулгахад алдаа гарлаа: %s</string>
-    <string name="install_ignore_signature">Сайжруулж суулгах</string>
+    <string name="install_ignore_signature">Ямар ч байсан суулгах</string>
     <string name="install_ignore_signature_description">Апп-ын өгөгдлийг хадгална, гэвч root модуль Android-ын гарын үсгийн шалгалтыг идэвхгүй болгосон тохиолдолд л ажиллана</string>
     <string name="uninstall_app_fail">Аппликейшнийг устгах үйлдэл амжилтгүй боллоо: %s</string>
     <string name="uninstall_app_unverified">Хэвээр үлдээв: Суурилуулсан аппликейшн нь Morphe-ын засварласан хувилбар мөн эсэхийг баталгаажуулж чадсангүй</string>
@@ -837,7 +856,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <!-- Counts a game keeps besides its score, shown above the field -->
     <string name="mini_game_level">Түвшин</string>
     <string name="mini_game_lines">Мөр</string>
-    <string name="mini_game_lives">Ами</string>
+    <string name="mini_game_lives">Амь</string>
     <string name="mini_game_flags">Тулга</string>
     <string name="mini_game_2048_picker_subtitle">Нэгтгэхийн тулд хавтаснуудыг гүйлгэ</string>
     <string name="mini_game_flappy_picker_subtitle">Хоолойгоор нисэхийн тулд товшо</string>
@@ -848,7 +867,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="mini_game_dino_tap_to_start">Гүйхийн тулд товшо</string>
     <string name="mini_game_blocks_picker_subtitle">Дүрсийг тааруулж, шугамуудыг арилгаарай</string>
     <string name="mini_game_blocks_tap_to_start">Эргүүлэхийн тулд товшиж, хөдөлгөхөд чирж, буулгахын тулд доош чирнэ үү</string>
-    <string name="mini_game_bricks_picker_subtitle">Бөмбөгийг үсгүүлж, ханаыг арилгаарай</string>
+    <string name="mini_game_bricks_picker_subtitle">Бөмбөгийг үсрүүлж, ханаыг арилгаарай</string>
     <string name="mini_game_bricks_tap_to_start">Чиглэлийг тааруулахын тулд чирж, шидэхын тулд товшино уу</string>
     <string name="mini_game_miner_picker_subtitle">Нээхийн тулд товшиж, тэмдэглэхийн тулд удаан дарна уу</string>
     <string name="mini_game_pairs_picker_subtitle">Картуудыг эргүүлж, хосоо ол</string>
@@ -902,16 +921,15 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="settings_appearance_glass">Шилэн загвар</string>
     <string name="settings_appearance_blur">Бүдгэрүүлэг</string>
     <string name="settings_appearance_glass_solid">Хатуу</string>
-    <string name="settings_appearance_glass_solid_description">Гарчиг, хэрхэм, панел доор гүйлгэж буй зүйлсийг нуух болно</string>
+    <string name="settings_appearance_glass_solid_description">Гарчиг, хэвтээ зурвас, панел доор гүйлгэж буй зүйлсийг нуух болно</string>
     <!-- Glass that blurs what is behind it -->
     <string name="settings_appearance_glass_frosted">Бүрсгэр</string>
     <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
     <string name="settings_appearance_glass_liquid">Шингэн</string>
-    <string name="settings_appearance_glass_liquid_description">Гарчиг, хэрхэм, панел доор гүйлгэж буй зүйлсийг линз шиг хуناسبгаална</string>
+    <string name="settings_appearance_glass_liquid_description">Гарчиг, хэрхэм, панел доор гүйлгэж буй зүйлсийг линз шиг хотойлгоно</string>
     <string name="settings_appearance_blur_description">Толгой хэсэг, хэвтээ зурвас болон панел доор гүйлгэгдэх хэсгийг бүдгэрүүлнэ</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Аппликейшны хэл</string>
-    <string name="settings_appearance_app_language_current">Одоогийн хэл</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Агуулгыг орчуулах хэл</string>
     <string name="settings_appearance_translation_language_automatic_description">Апп-ны хэл, эсвэл апп Англи хэл дээр байх үед төхөөрөмжийн хэл</string>
@@ -919,17 +937,31 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="settings_appearance_translations_info_title">Зарим хэлний орчуулга дутуу эсвэл бүрэн бус байж болно</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Интерфэйсийн хэмжээ</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Нүүр дэлгэц</string>
-    <string name="settings_appearance_screens">Дэлгэцүүд</string>
     <string name="settings_appearance_greeting_phrases">Мэндчилгээний хэллэгүүд</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Мэндчилгээний зурвас харуулах</string>
     <string name="settings_appearance_repatch_notice">Дахин патчлах мэдэгдэл</string>
     <string name="settings_appearance_repatch_notice_description">Патлагдсан апп-уудыг шинэчлэх боломжтой үед баннер харуулна</string>
+    <string name="settings_appearance_swipes">Картыг гүйлгэх</string>
+    <string name="settings_appearance_swipes_description">Апп-ын картыг гүйлгэх бүрд юу хийхийг сонгоод, энэ карт дээр туршаад үзээрэй</string>
+    <string name="settings_appearance_swipes_left">Зүүн тийш гүйлгэх</string>
+    <string name="settings_appearance_swipes_right">Баруун тийш гүйлгэх</string>
+    <string name="home_swipe_none">Байхгүй</string>
+    <string name="home_swipe_switch_page">Хуудсыг солих</string>
+    <string name="home_swipe_patches_description">Аппликейшнд зориулсан боломжит патчуудыг харуулна</string>
+    <string name="home_swipe_whats_new_description">Патч хийгдсэн аппликейшны патчийн тэмдэглэлийг харуулна</string>
+    <string name="home_swipe_patch_description">Аппликейшны патчлах үйлдлийг эхлүүлнэ, эсвэл аль хэдийн патчлагдсан бол дахин угсарна</string>
+    <string name="home_swipe_queue_description">Аппликейшнийг багц дарааллын жагсаалтад нэмэх бөгөөд та эхлүүлэх хүртэл нүүр дэлгэц дээр хүлээх болно</string>
+    <string name="home_swipe_open_description">Сууригдсан бол аппликейшнийг нээнэ</string>
+    <string name="home_swipe_reinstall_description">Аппликейшнийг устгасны дараа хадгалагдсан патчлагдсан APK-г дахин суулгана</string>
+    <string name="home_swipe_sources_description">Аппликейшнийг аль эх сурвалжаар патлахыг сонгоно</string>
+    <string name="home_swipe_hide_description">Картыг нүүр дэлгэцээс нуух</string>
+    <string name="home_swipe_delete_description">Патчлагдсан аппликейшнийг төхөөрөмж болон Morphe-ээс устгах</string>
+    <string name="home_swipe_switch_page_description">Картуудын хажуугаар гүйлгэж хуудас солилтойг шилжүүлнэ</string>
+    <string name="home_swipe_none_description">Картыг хөдөлгөхгүй байлгаснаар санамсаргүй үйлдлээс сэргийлнэ</string>
     <string name="settings_appearance_more_apps_card">Илүү олон апп-ын карт</string>
     <string name="settings_appearance_more_apps_card_description">Апп-уудын доор хамт олны патчууд руу хөтлөх картыг харуулна</string>
-    <string name="settings_appearance_games_button">Тоглоомын товч</string>
-    <string name="settings_appearance_games_button_description">Нэвтрүүлэг хийх болон үр дүн дээр жижиг тоглоомуудын товчийг харуулна</string>
     <string name="settings_appearance_app_card_colors">Картын өнгөнүүд</string>
     <string name="settings_appearance_app_card_colors_default">Өгөгдсөн</string>
     <string name="settings_appearance_app_card_colors_default_description">Аппликейшн болон эх сурвалж бүрт өөрийн гэсэн өнгө оноо</string>
@@ -991,11 +1023,11 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="settings_auto_updates_wifi_only">Зөвхөн Wi-Fi-аар татаж авах</string>
     <string name="settings_auto_updates_wifi_only_description">Мобайл дата дээр зөвхөн боломжтой шинэчлэлтүүдийг шалгаж харуулна</string>
     <string name="settings_auto_updates_check_only">Зөвхөн шалгах</string>
-    <string name="settings_auto_updates_check_only_description">Боломжтой шинэчлэлтүүдийг харуулах бөгөөд та да랐ж татаж авна</string>
+    <string name="settings_auto_updates_check_only_description">Боломжтой шинэчлэлтүүдийг харуулах бөгөөд та дарж татаж авна</string>
     <string name="settings_auto_updates_off">Шалгахгүй</string>
     <string name="settings_auto_updates_off_description">Зөвхөн татаж шинэчлэх үед шалгана</string>
-    <string name="settings_advanced_updates_background_notifications">Ард фондоор шинэчлэгдэх мэдэгдэл</string>
-    <string name="settings_advanced_updates_background_notifications_description">Ард фондоор тогтмол шинэчлэлт шалгаж, бэлэн болмогц мэдэгдэнэ</string>
+    <string name="settings_advanced_updates_background_notifications">Арын горимд шинэчлэгдэх мэдэгдэл</string>
+    <string name="settings_advanced_updates_background_notifications_description">Арын горимд тогтмол шинэчлэлт шалгаж, бэлэн болмогц мэдэгдэнэ</string>
     <string name="settings_advanced_updates_background_notifications_description_fcm">Апп хаалттай байсан ч шинэ хувилбаруудын push мэдэгдлийг хүлээн авах</string>
     <string name="settings_system_notifications_categories">Мэдэгдлийн ангилал</string>
     <string name="settings_system_notifications_categories_description">Системийн тохиргооноос аль шинэчлэлтүүд мэдэгдэл илгээхийг сонгоно уу</string>
@@ -1007,8 +1039,10 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="settings_advanced_update_interval_battery_warning">Xiaomi, Huawei, Samsung болон OnePlus зэрэг арын горимын аппликейшнийг хязгаарладаг төхөөрөмжүүд дээр арын горимын шалгалт найдвартай ажиллахгүй байж болзошгүй</string>
     <string name="settings_advanced_external_batch_patch">Гадаад триггэрүүдийг зөвшөөрөх</string>
     <string name="settings_advanced_external_batch_patch_description">Автоматжуулалтын аппликейшнүүдэд багц засвар хийхийг зөвшөөрөх</string>
-    <string name="external_batch_patch_title">Багц патлалтыг эхлүүлэх үү?</string>
-    <string name="external_batch_patch_description">%s нь Morphe-оор апп-уудыг патлах болон суулгахыг хүсэж байна</string>
+    <string name="settings_appearance_games_button">Тоглоомын товч</string>
+    <string name="settings_appearance_games_button_description">Патчлах явцад болон үр дүн дээр жижиг тоглоомуудын товчийг харуулна</string>
+    <string name="external_batch_patch_title">Багц патчлалтыг эхлүүлэх үү?</string>
+    <string name="external_batch_patch_description">%s нь Morphe-оор апп-уудыг патчлах болон суулгахыг хүсэж байна</string>
     <string name="external_batch_patch_trust_caller">Энэ апп-ыг үргэлж зөвшөөрөх</string>
     <string name="external_batch_patch_unknown_caller">Үл мэдэгдэх апп</string>
     <!-- Notification content -->
@@ -1022,7 +1056,7 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="notification_channel_manager_updates_description">Morphe-ийн шинэ хувилбаруудын тухай мэдэгдлүүд</string>
     <string name="notification_channel_patch_updates">Патчийн шинэчлэлтүүд</string>
     <string name="notification_channel_patch_updates_description">Шинэ патчийн хувилбаруудын тухай мэдэгдлүүд</string>
-    <string name="notification_channel_patcher_description">Morphe-ийн ард фондоор апп-ыг патчлах үед харагддаг</string>
+    <string name="notification_channel_patcher_description">Morphe-ийн арын горимд апп-ыг патчлах үед харагддаг</string>
     <string name="notification_channel_patching_results">Патчийн үр дүн</string>
     <string name="notification_channel_patching_results_description">Morphe аппликейшн арын горимд ажиллаж байх үед патч хийх үйл явц дуусах эсвэл суулгалт таныг хүлээж байх үед</string>
     <string name="notification_channel_mounted_apps">Суурилуулсан апп-ууд</string>
@@ -1161,6 +1195,7 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Shizuku-г нээх</string>
     <string name="installer_hint_generic">Суурилуулалт амжилтгүй боллоо. Дахин оролдох эсвэл өөр суурилуулагч сонгоно уу</string>
     <string name="installer_hint_conflict_system">Энэхүү багцын нэртэй систем апп суурилуулагдсан бөгөөд систем апп-ыг устгах боломжгүй. Үүнийг өөрийн гэсэн багцын нэрээр пачлах эсвэл root-оор mount хийнэ үү</string>
+    <string name="installer_hint_conflict_elsewhere">Энэхүү аппликейшний өөр гарын үсэгтэй хувилбар нь энэ төхөөрөмжийн өөр хэрэглэгчид эсвэл ажлын профайл, хувийн орон зэрэг өөр профайл дээр суулгасан байна. Мөн өгөгдлийг нь хадгалсан хэвээр устгасан хувилбар байж болно. Үргэлжлүүлэхийн тулд тухайн хувилбарыг устгана уу</string>
     <string name="installer_hint_conflict_permissions">Эдгээр апп-ууд нь энэ апп-тай эрхээ хуваалцдаг бөгөөд өөр гарын үсэгтэй байна: %s. Тэдгээрийг устгах, эсвэл энэ апп-ыг өөрийн гэсэн багцын нэрээр пачлана уу</string>
     <string name="installer_hint_conflict_permissions_unremovable">Эдгээр аппликейшнүүд нь энэхүү апп-тай зөвшөөрлүүдийг хуваалцсан боловч өөрөөр гарын үсэг зурсан байна: %s. Заримыг эндээс устгах боломжгүй тул энэ апп-ыг өөрийн гэсэн багцын нэрээр патч хийнэ үү</string>
     <string name="installer_confirm_notification_title">Суурилуулалтыг баталгаажуулах</string>
@@ -1169,8 +1204,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">%s-ийг нээж байна…</string>
     <string name="installer_external_timeout">%s суулгахыг баталгаажсангүй. Нөгөө аппликейшнээ шалгаад дахин оролдоно уу</string>
     <string name="installer_external_success">%s амжилттай суулгасан гэж мэдээллээ</string>
+    <string name="installer_unavailable_badge">Суулгагч олдохгүй байна</string>
     <string name="installer_unavailable_message">Таны сонгосон суурилуулагч (%s) одоогоор боломжгүй байна. Та асуудлыг засаад дахин оролдох эсвэл стандарт суурилуулагчийг ашиглах боломжтой</string>
     <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Та суулга замыг дахин оролдож болно</string>
     <string name="installer_choose_another">Өөр суулгагч сонгох</string>
     <string name="installer_play_store_warning_title">Play Store-оор суулгах уу?</string>
     <string name="installer_play_store_warning_message">Патч хийсэн апп нь Google Play Store-оос суулгагдсан гэж бүртгэгдэх болно. Энэ нь Android Auto зэрэг үйлчилгээнүүдэд тухайн аппыг Play Store-ийн апп гэж танихад тусална, гэхдээ бүх апп эсвэл төхөөрөмжид баталгаа болохгүй. Ажиллах байдал нь Android хувилбар, ROM, төхөөрөмжийн брэнд болон апп-ын өөрийн шалгалтаас хамаарч өөр өөр байж болно</string>
@@ -1204,7 +1241,7 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">Дэмжигдэнэ</string>
     <string name="installer_shizuku_status_running">Ажиллаж байна</string>
     <string name="installer_shizuku_status_permission">Зөвшөөрөл</string>
-    <string name="installer_shizuku_status_mode">Төлөв</string>
+    <string name="installer_shizuku_status_mode">Горим</string>
     <string name="installer_shizuku_status_provider">Нийлүүлэгч</string>
     <string name="installer_shizuku_status_granted">Зөвшөөрөгдсөн</string>
     <string name="installer_shizuku_status_missing">Дутуу</string>
@@ -1253,7 +1290,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_backup_updates_description">Урьдчилсан хувилбарууд болон шинэчлэлтийн шалгалт</string>
     <string name="settings_system_backup_sources_description">Custom эх сурвалж болон GitHub токен</string>
     <string name="settings_system_backup_patch_selections_description">Аппликейшн бүрийн сонгосон патчууд</string>
-    <string name="settings_system_backup_signing_key_note">Гарынжлэлийн түлхүүрийг тусдаа нөөцлөдөг</string>
+    <string name="settings_system_backup_signing_key_note">Гарын үсгийн түлхүүрийг тусдаа нөөцлөдөг</string>
     <string name="settings_system_import_keystore_dialog_title">Keystore-ийн эрх бүхий мэдээллийг оруулна уу</string>
     <string name="settings_system_import_keystore_dialog_description">Үүнийг импортлохын тулд keystore-ийн эрх бүхий мэдээллийг оруулах шаардлагатай</string>
     <string name="settings_system_import_keystore_dialog_alias_field">Хэрэглэгчийн нэр (Alias)</string>
@@ -1281,18 +1318,18 @@ morphe_header_custom_dark.png
     <string name="settings_system_auto_backup_folder_name">Morphe нөөцлөлтүүд</string>
     <string name="settings_system_auto_backup_folder_failed">Энэ хавтсыг ашиглах боломжгүй: %s</string>
     <string name="settings_system_auto_backup_interval">Нөөцлөлтийн давтамж</string>
-    <string name="settings_system_auto_backup_signing_key">Гарын書の түлхүүрийг багтаах</string>
-    <string name="settings_system_auto_backup_signing_key_description">Тохиргооны хажууд патч хийгдсэн апп-уудыг гарыншрын түлхүүрийг хадгална</string>
-    <string name="settings_system_auto_backup_signing_key_warning_title">Гарыншрын түлхүүрийг нөөцлөх үү?</string>
-    <string name="settings_system_auto_backup_signing_key_warning_message">Энэ файлыг олж авсан хэн бүхэн таны патч хийгдсэн апп-уудын дээрээс суулгах шинэчлэлтүүдийг гарыншруулж болно. Хавтсыг нууцалж, зөвхөн өөрийн төхөөрөмжүүдтэйгээ хуваалцаарай</string>
+    <string name="settings_system_auto_backup_signing_key">Гарын үсгийн түлхүүрийг багтаах</string>
+    <string name="settings_system_auto_backup_signing_key_description">Тохиргооны хажууд патч хийгдсэн апп-уудыг гарын үсгийн түлхүүрийг хадгална</string>
+    <string name="settings_system_auto_backup_signing_key_warning_title">Гарын үсгийн түлхүүрийг нөөцлөх үү?</string>
+    <string name="settings_system_auto_backup_signing_key_warning_message">Энэ файлыг олж авсан хэн бүхэн таны патч хийгдсэн апп-уудын дээрээс суулгах шинэчлэлтүүдийг гарын үсэг зурж болно. Хавтсыг нууцалж, зөвхөн өөрийн төхөөрөмжүүдтэйгээ хуваалцаарай</string>
     <string name="settings_system_auto_backup_footer">Ямар нэг зүйлийг өөрчилсний дараа Morphe-ээс гарах үед хуулбар хадгалагдана. Хамгийн сүүлийн %s хуулбарыг хадгална</string>
     <string name="settings_system_auto_backup_failed">Сүүлийн нөөцлөлтийг хадгалах боломжгүй боллоо. Хавтсыг дахин сонгоно уу</string>
     <string name="settings_system_import_manager_settings_fail">Morphe тохиргоог импортлоход алдаа гарлаа: %s</string>
     <string name="settings_system_import_manager_settings_success">Morphe тохиргоог импортлолоо</string>
     <string name="settings_system_import_manager_settings_mode_title">Morphe тохиргоог импортлох</string>
     <string name="settings_system_import_manager_settings_mode_description">Импортолсон тохиргоо болон эх сурвалжуудыг хэрхэн хэрэглэхийг сонгоно уу</string>
-    <string name="settings_system_import_selections_mode_title">Нэвлэлтийн сонголтуудыг импортлох</string>
-    <string name="settings_system_import_selections_mode_description">Импортолсон сонголт болон нэвлэлтийн тохиргоог хэрхэн хэрэглэхийг сонгоно уу</string>
+    <string name="settings_system_import_selections_mode_title">Патчийн сонголтуудыг импортлох</string>
+    <string name="settings_system_import_selections_mode_description">Импортолсон сонголт болон патчийн тохиргоог хэрхэн хэрэглэхийг сонгоно уу</string>
     <string name="import_mode_replace_title">Одоо байгааг солих</string>
     <string name="import_mode_replace_description">Нөөц хуулбартай яг таг тааруулна. Нөөц хуулбарт байхгүй зүйлс устгагдана</string>
     <string name="import_mode_merge_title">Одоо байгаатай нэгтгэх</string>
@@ -1500,6 +1537,7 @@ morphe_header_custom_dark.png
     <string name="filter">Шүүлтүүр</string>
     <string name="group">Бүлэг</string>
     <string name="reset">Дахин тохируулах</string>
+    <string name="reset_all">Бүгдийг шинэчлэх</string>
     <string name="apply">Хэрэглэх</string>
     <string name="confirm">Баталгаажуулах</string>
     <string name="warning">Анхааруулга</string>
@@ -1599,7 +1637,7 @@ morphe_header_custom_dark.png
     <string name="update">Шинэчлэх</string>
     <string name="allow">Зөвшөөрөх</string>
     <string name="hide">Нуух</string>
-    <string name="hidden">Нууцлах</string>
+    <string name="hidden">Нуугдсан</string>
     <string name="unhide">Нууцаас гаргах</string>
     <string name="show_all">Бүгдийг харах</string>
     <string name="ignore">Үл тоомсорлох</string>
@@ -1643,7 +1681,7 @@ morphe_header_custom_dark.png
     <string name="changelog_badge_prerelease">Урьдчилсан хувилбар</string>
     <!-- "%s" is the number of changes in the section -->
     <string name="changelog_show_all">Бүгдийг харах (%s)</string>
-    <string name="changelog_show_less">Цаашруулах</string>
+    <string name="changelog_show_less">Цөөн харуулах</string>
     <string name="no_network_toast">Интернэт холболтгүй байна</string>
     <string name="download_waiting_for_network">Сүлжээг хүлээж байна</string>
     <string name="update_available">Шинэчлэл бэлэн боллоо</string>
@@ -1651,6 +1689,7 @@ morphe_header_custom_dark.png
     <string name="update_completed">Шинэчлэл суулгагдлаа</string>
     <string name="install_update_manager_failed">Шинэчлэл суулгаж чадсангүй</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Суурилуулсан Morphe нь өөр түлхүүрээр гарын үсэг зурсан тул Android түүнийг шинэчлэх боломжгүй байна. Үүнийг %1$s хэсэгт нөөцлөөд, устгаад, дараа нь %2$s-оос шинэ хувилбарыг суулгаарай</string>
     <string name="installing_manager_update">Шинэчлэл суулгаж байна…</string>
     <string name="installing_manager_update_hint">Шинэчлэлтийг дуусгахын тулд Morphe хаагдах болно</string>
     <string name="downloading_manager_update">Шинэчлэлийг татаж авч байна…</string>
@@ -1673,6 +1712,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">Патчлагдсан апп-уудаа гарын үсэг зурдаг түлхүүрээ нөөцлөөрэй. Түлхүүргүйгээр тэдгээрийг зөвхөн устгасны дараа шинэчлэх боломжтой</string>
     <string name="onboarding_swipe_title">Гүйлгэх дохио</string>
     <string name="onboarding_swipe_desc">Апп-ын картаг баруун тийш гүйлгэж боломжит патчуудыг харна уу. Нүүр хуудаснаас нуухын тулд зүүн тийш гүйлгэнэ үү</string>
+    <string name="onboarding_swipe_custom_desc">Хурдан үйлдлүүдийг гүйцэтгэхийн тулд аппликейшний карт дээр гүйлгэнэ. Чиглэл бүрийн үүргийг Тохиргоо цэсний Гадаад төрх хэсгээс сонгоно</string>
     <string name="onboarding_settings_desc">Morphe-ийг тохируулах: гадаад төрх, ахисан түвшний тохиргоо болон системийн хэрэгслүүд</string>
     <string name="onboarding_sources_patches_desc">Энэхүү эх сурвалжаас боломжтой бүх патчуудыг харахын тулд товшино уу</string>
     <string name="onboarding_sources_version_desc">Энэхүү эх сурвалжийн өөрчлөлтийн бүрэн түүхийг харахын тулд хувилбар дээр товшино уу</string>

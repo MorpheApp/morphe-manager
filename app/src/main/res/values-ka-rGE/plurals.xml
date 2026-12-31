@@ -43,6 +43,10 @@
         <item quantity="other">დაამატეთ %s წყარო</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">წყაროს %s განახლება ვერ მოხერხდა</item>
+        <item quantity="other">წყაროების %s განახლება ვერ მოხერხდა</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">პაჩის წყაროები %s აპლიკაციისთვის</item>
         <item quantity="other">პაჩის წყაროები %s აპლიკაციისთვის</item>
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d ახალი</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s ახალი გამოშვება %2$s-ის შემდეგ</item>
+        <item quantity="other">%1$s ახალი გამოშვება %2$s-ის შემდეგ</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d ბმული ჩართულია</item>
         <item quantity="other">%d ბმული ჩართულია</item>

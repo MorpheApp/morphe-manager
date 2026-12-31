@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">تم تثبيت إصدار غير معدل</string>
     <string name="home_app_status_newer_version">تحديث إلى %s</string>
     <string name="home_app_status_newer_patches">تعديلات جديدة</string>
+    <string name="home_app_status_mount_hidden">التصحيح مخفي عن التطبيق</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -567,6 +568,9 @@
     <string name="batch_patch_in_progress">عملية التعديل على دفعات قيد التشغيل بالفعل</string>
     <string name="batch_patch_nothing_outdated">كل التطبيقات التي تم تعديلها محدثة</string>
     <string name="batch_queue_add_action">إضافة إلى قائمة الانتظار</string>
+    <string name="batch_queue_app_added">تم إضافة %s إلى قائمة الانتظار</string>
+    <string name="batch_queue_app_already_added">%s موجود بالفعل في قائمة الانتظار</string>
+    <string name="batch_queue_finished_unseen">تحقق من قائمة الانتظار المنتهية أولًا، ثم أضف تطبيقات جديدة</string>
     <string name="batch_queue_pending_subtitle">انقر للمراجعة والبدء</string>
     <string name="batch_queue_clear_title">مسح قائمة الانتظار؟</string>
     <string name="batch_queue_clear_description">سيتم إزالة كل التطبيقات من قائمة الانتظار</string>
@@ -613,6 +617,8 @@
     <string name="home_app_info_not_patched_description">تم استبدال النسخة التي قام Morphe بتعديلها بنسخة بدون تعديلات. قم بتعديلها مرة أخرى لاستعادتها</string>
     <string name="home_app_info_mount_replaced_description">استبدل إصدار آخر التطبيق المُركَّب، لذلك لم يعد التعديل ساريًا. تعمل الاستعادة على إعادة الإصدار المعدل إلى مكانه</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">حدّث Google Play التطبيق المُركَّب، لذلك لم يعد التعديل ساريًا. تعمل الاستعادة على إعادة الإصدار المعدل إلى مكانه. أوقِف التحديث التلقائي له في Google Play لإبقائه معدلًا</string>
+    <string name="home_app_info_mount_hidden">التطبيق مثبت ولكن يعمل بدون تصحيح، لأنه لا يرى التثبيت. أعد تشغيل التطبيق. إذا استمر هذا، قم بإيقاف إلغاء تثبيت الوحدة أو إخفائها للتطبيق في مدير الروت الخاص بك</string>
+    <string name="home_app_info_mount_hidden_by_nomount">التطبيق مثبت ولكنه يفتح بدون تصحيح، لأنه موجود في قائمة استثناءات NoMount. قم بإزالته من القائمة، ثم أعد تشغيل التطبيق</string>
     <string name="app_links_title">روابط الويب المدعومة</string>
     <string name="app_links_description">على أندرويد 12+، تُفتح روابط النطاقات المدعومة في متصفحك افتراضيًا ما لم تتم الموافقة عليها</string>
     <string name="app_links_unverified_banner_title">روابط الويب غير الموثَّقة</string>
@@ -814,9 +820,7 @@
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">تعطلت أداة التعديل قبل أن تنتهي. إذا تكرر ذلك، قم بإيقاف تشغيل %1$s وأبلغ عن المشكلة مع إرفاق السجل</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
-    <string name="patcher_out_of_memory_message">نفدت ذاكرة أداة التعديل، حيث بلغ حجم الكومة %1$s ميجابايت. هذا التطبيق كبير جدًا بالنسبة للتعديلات المحددة. حاول التعديل باستخدام عدد أقل من مصادر التعديل، أو حدد عددًا أقل من التعديلات
-
-</string>
+    <string name="patcher_out_of_memory_message">نفدت ذاكرة أداة التعديل، حيث بلغ حجم الكومة %1$s ميجابايت. هذا التطبيق كبير جدًا بالنسبة للتعديلات المحددة. حاول التعديل باستخدام عدد أقل من مصادر التعديل، أو حدد عددًا أقل من التعديلات</string>
     <string name="install_app_success">تم التثبيت بنجاح</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_not_recorded">تم تثبيت التطبيق، لكن Morphe لم يتمكن من إضافته إلى تطبيقاتك المعدلة</string>
@@ -927,7 +931,6 @@
     <string name="settings_appearance_blur_description">يُضفي ضبابية على ما يمرّ تحت العناوين، الأشرطة واللوحات</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">لغة التطبيق</string>
-    <string name="settings_appearance_app_language_current">اللغة الحالية</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">ترجمة المحتوى إلى</string>
     <string name="settings_appearance_translation_language_automatic_description">لغة التطبيق، أو لغة الجهاز عندما يكون التطبيق باللغة الإنجليزية</string>
@@ -935,17 +938,31 @@
     <string name="settings_appearance_translations_info_title">قد تكون ترجمات بعض اللغات مفقودة أو غير مكتملة</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">مقياس الواجهة</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">الشاشة الرئيسية</string>
-    <string name="settings_appearance_screens">الشاشات</string>
     <string name="settings_appearance_greeting_phrases">عبارات الترحيب</string>
     <string name="settings_appearance_greeting_phrases_subtitle">يعرض رسالة ترحيب</string>
     <string name="settings_appearance_repatch_notice">إشعار إعادة التعديل</string>
     <string name="settings_appearance_repatch_notice_description">يعرض شريطًا إعلاميًا عندما يمكن تحديث التطبيقات المعدلة</string>
+    <string name="settings_appearance_swipes">سحب البطاقات</string>
+    <string name="settings_appearance_swipes_description">حدد الإجراء الذي يقوم به سحب بطاقة التطبيق في كل اتجاه، ثم جربه على هذه البطاقة</string>
+    <string name="settings_appearance_swipes_left">سحب لليسار</string>
+    <string name="settings_appearance_swipes_right">سحب لليمين</string>
+    <string name="home_swipe_none">بدون</string>
+    <string name="home_swipe_switch_page">تبديل الصفحة</string>
+    <string name="home_swipe_patches_description">يعرض التعديلات المتاحة للتطبيق</string>
+    <string name="home_swipe_whats_new_description">يعرض ملاحظات التعديل لتطبيق تم تعديله</string>
+    <string name="home_swipe_patch_description">بدء تعديل التطبيق، أو إعادة بنائه إذا كان معدلًا بالفعل</string>
+    <string name="home_swipe_queue_description">يضيف التطبيق إلى قائمة انتظار الدفعات، والتي تنتظر في الشاشة الرئيسية حتى تقوم بتشغيلها</string>
+    <string name="home_swipe_open_description">يفتح التطبيق إذا كان مثبتًا</string>
+    <string name="home_swipe_reinstall_description">يعيد تثبيت ملف APK المعدل المحفوظ بعد إلغاء تثبيت التطبيق</string>
+    <string name="home_swipe_sources_description">يختار المصادر التي تقوم بتعديل التطبيق</string>
+    <string name="home_swipe_hide_description">يخفي البطاقة من الشاشة الرئيسية</string>
+    <string name="home_swipe_delete_description">يحذف التطبيق المعدل من الجهاز ومن Morphe</string>
+    <string name="home_swipe_switch_page_description">ينتقل إلى الصفحة التالية، تمامًا كما يفعل السحب بجانب البطاقات</string>
+    <string name="home_swipe_none_description">يُبقي البطاقة ثابتة، حتى لا يتم تفعيل أي شيء عن طريق الخطأ</string>
     <string name="settings_appearance_more_apps_card">بطاقة المزيد من التطبيقات</string>
     <string name="settings_appearance_more_apps_card_description">يعرض بطاقة أسفل التطبيقات تؤدي إلى تعديلات المجتمع</string>
-    <string name="settings_appearance_games_button">زر الألعاب</string>
-    <string name="settings_appearance_games_button_description">يعرض زرًا للألعاب الصغيرة أثناء التعديل وفي النتيجة</string>
     <string name="settings_appearance_app_card_colors">ألوان البطاقة</string>
     <string name="settings_appearance_app_card_colors_default">الافتراضية</string>
     <string name="settings_appearance_app_card_colors_default_description">امنح كل تطبيق ومصدر لونًا خاصًا به</string>
@@ -1023,6 +1040,8 @@
     <string name="settings_advanced_update_interval_battery_warning">قد لا تعمل عمليات التحقق في الخلفية بشكل موثوق على الأجهزة التي تقيد تطبيقات الخلفية، مثل Xiaomi, Huawei, Samsung و OnePlus</string>
     <string name="settings_advanced_external_batch_patch">السماح بالمشغلات الخارجية</string>
     <string name="settings_advanced_external_batch_patch_description">يسمح لتطبيقات الأتمتة ببدء تعديل عدة تطبيقات</string>
+    <string name="settings_appearance_games_button">زر الألعاب</string>
+    <string name="settings_appearance_games_button_description">يعرض زرًا للألعاب الصغيرة أثناء التعديل وفي النتيجة</string>
     <string name="external_batch_patch_title">بدء تعديل التطبيقات على دفعات؟</string>
     <string name="external_batch_patch_description">%s يريد من Morphe تعديل التطبيقات وتثبيتها</string>
     <string name="external_batch_patch_trust_caller">السماح لهذا التطبيق دائمًا</string>
@@ -1695,6 +1714,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">احفظ نسخة احتياطية من المفتاح الذي يوقّع تطبيقاتك المعدلة. بدونه، لا يمكن تحديثها إلا بعد إلغاء تثبيتها</string>
     <string name="onboarding_swipe_title">إيماءات التمرير</string>
     <string name="onboarding_swipe_desc">مرِّر لليمين على بطاقة التطبيق لعرض التعديلات المتاحة له. مرٍّر لليسار لإخفاء البطاقة من الشاشة الرئيسية</string>
+    <string name="onboarding_swipe_custom_desc">اسحب بطاقة التطبيق للقيام بإجراءات سريعة. اختر وظيفة كل اتجاه من الإعدادات، تحت خيار المظهر</string>
     <string name="onboarding_settings_desc">تخصيص Morphe: المظهر، الخيارات المتقدمة، وأدوات النظام</string>
     <string name="onboarding_sources_patches_desc">انقر لعرض جميع التعديلات المتاحة من هذا المصدر</string>
     <string name="onboarding_sources_version_desc">انقر على الإصدار لعرض سجل التغييرات الكامل لهذا المصدر</string>

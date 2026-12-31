@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Patch qilinmagan versiya oʻrnatilgan</string>
     <string name="home_app_status_newer_version">%s versiyaga yangilang</string>
     <string name="home_app_status_newer_patches">Yangi patchlar</string>
+    <string name="home_app_status_mount_hidden">Patch ilovadan yashirilgan</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -50,18 +51,21 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe\'da yangilanish mavjud</string>
     <string name="home_update_available_subtitle">Yangi versiya o‘rnatishga tayyor</string>
+    <string name="home_whats_new_subtitle">Yangi nimalar borligini ko\'rish uchun bosing</string>
+    <string name="home_manager_update_failed_subtitle">Xatolik sababini ko\'rish uchun bosing</string>
     <string name="home_blocked_source_title">Bloklangan patch manbasi aniqlandi</string>
     <string name="home_blocked_source_subtitle">Tekshirish va olib tashlash uchun bosing</string>
     <string name="home_metadata_errors_title"> patch manbalari mavjud emas</string>
     <string name="home_metadata_errors_subtitle">Manbalarni ko‘rib chiqish uchun bosing</string>
     <string name="home_outdated_manager_title">Morphe eskirgan</string>
-    <string name="home_outdated_manager_subtitle">Ba\'zi yamoq manbalari yangiroq versiyani talab qiladi</string>
+    <string name="home_outdated_manager_subtitle">Ba\'zi patch manbalari yangiroq versiyani talab qiladi</string>
     <string name="home_held_back_title">Patch manbai Morphe’ni ishdan chiqardi</string>
     <string name="home_held_back_subtitle">Ilova ishga tushishi uchun u o‘tkazib yuborildi. Ko‘rib chiqish uchun bosing</string>
     <string name="home_source_updates_title">Patch yangilanishlari mavjud</string>
     <string name="home_source_updates_subtitle">Ularni yuklab olish uchun bosing</string>
     <string name="home_repatch_available_subtitle">Yangi patchlar yoki ilova versiyalari</string>
     <string name="home_repatch_available_add_subtitle">Navbatga qo\'shish uchun bosing</string>
+    <string name="home_update_incomplete">Yangilash yakunlanmadi</string>
     <string name="home_update_error">Yangilanishda xatolik</string>
     <string name="home_update_error_subtitle">Manbalarni yangilashda xatolik yuzaga keldi</string>
     <string name="home_updating_sources">Manbalar yangilanmoqda…</string>
@@ -106,7 +110,7 @@
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">%s o\'chirilsinmi?</string>
     <!-- %s is the name of the category the apps fall back to -->
-    <string name="home_category_delete_moves_apps">Uning ilovalari &lt;b&gt;%s&lt;/b&gt; bo\"lib qaytadi</string>
+    <string name="home_category_delete_moves_apps">Uning ilovalari &lt;b&gt;%s&lt;/b&gt; bo\'lib qaytadi</string>
     <string name="home_category_actions_unavailable">Ushbu kategoriya uchun harakatlar mavjud emas</string>
     <!-- Home Screen - Home Greetings -->
     <string name="home_greeting_1">Qaysi ilovani patch qilmoqchisiz?</string>
@@ -148,7 +152,7 @@
     <string name="home_greeting_super_late_2">Uxlay olmaysizmi? Bir narsani patchlang</string>
     <string name="home_greeting_super_late_3">Bu vaqtga, faqat uyg\'oq bo\'lib patchlang</string>
     <string name="home_greeting_super_late_4">Siz va serverlar, ikkalasi ham uyg\'oq</string>
-    <string name="home_greeting_super_late_5">Tunki va unumli</string>
+    <string name="home_greeting_super_late_5">Tungi va unumli</string>
     <!-- Halloween greetings, shown instead of the ones above around October 31 -->
     <!-- Pun on "Trick or treat" -->
     <string name="home_greeting_halloween_1">Hiyla yoki yamoq?</string>
@@ -219,7 +223,7 @@
     <string name="sources_management_bundle_missing_badge">Yuklab olinmagan</string>
     <string name="sources_management_metadata_unavailable_hint">Oxirgi versiyani tekshirib bo\'lmadi. O\'rnatilgan paket bilan yamama qilish hali ham ishlaydi va keyingi yangilanish tekshiruvi qayta urinib ko\'radi</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Patch to‘plamini yuklab olish imkoniyati yo‘q. Manba URL noto‘g‘ri yoki fayl mavjud emas</string>
-    <string name="sources_management_metadata_unavailable_hint_missing_editable">Patch paketi yuklab olunamadi. Manba URL manzili noto\"g\'ri bo\'lishi mumkin yoki fayl mavjud emas. Uni o\'zgartirish uchun bosing</string>
+    <string name="sources_management_metadata_unavailable_hint_missing_editable">Patch paketi yuklab olunamadi. Manba URL manzili noto\'g\'ri bo\'lishi mumkin yoki fayl mavjud emas. Uni o\'zgartirish uchun bosing</string>
     <string name="sources_management_awaits_download_hint">Patch to‘plami hali yuklab olinmagan. Yuklab olish uchun bosing</string>
     <string name="sources_management_outdated_manager_badge">Morphe ni yangilang</string>
     <string name="sources_management_outdated_manager_hint">Ushbu manba %1$s yamoqchisi uchun yaratilgan, lekin Morphe %2$s %3$s yamoqchisini o\'z ichiga oladi. Undan foydalanish uchun Morphe ni yangilang</string>
@@ -271,6 +275,8 @@
     <string name="sources_signing_key_changed_local">Fayl ushbu manba avval ishlatgan kalit bilan imzolanmagan. Unga ishonish uchun manbani o\'chirib, faylni qaytadan qo\'shing</string>
     <string name="sources_release_incomplete_named">\'%s\' yangilanmadi, chunki uning oxirgi versiyasida Morphe yuklay oladigan yamamalar yo\'q</string>
     <string name="sources_release_incomplete_local">Faylda Morphe yuklay oladigan yamamalar yo\'q. U katta ehtimol bilan Android qo\'llab-quvvatlanmasdan yaratilgan</string>
+    <string name="sources_signing_key_changed">Imzolash kaliti o\'zgardi</string>
+    <string name="sources_signing_key_missing">Reliz imzolanmagan</string>
     <string name="sources_signing_key_trust_message">Oxirgi versiya boshqa kalit bilan imzolangan. Yo dasturchi kalitini almashtirgan, yoki ushbu versiyani boshqa kimdir nashr etgan. Faqat dasturchi yangi kalit haqida e\'lon qilgan bo\'lsagina unga ishoning</string>
     <string name="sources_signing_key_trust_message_unsigned">Oxirgi versiya imzolanmagan. Yoki dasturchi versiyalarni imzolashni to\'xtatgan, yoki ushbu versiyani boshqa kimdir nashr qilgan. Faqat dasturchi buni e\'lon qilgan bo\'lsagina ishoning</string>
     <string name="sources_signing_key_trusted">Ishonchli kalit</string>
@@ -286,7 +292,7 @@
     <string name="home_apk_availability_unpatched_label">Tuzatilmagan</string>
     <string name="home_apk_availability_incompatible_label">Mos kelmaydi</string>
     <!-- %1$s is the app name, %2$s the version of the unpatched app installed on the device, such as v21.18.164 -->
-    <string name="home_apk_availability_newer_original">Ushbu qurilmadagi asl %1$s versiyasi %2$s bo\"lib, u patchlar qo\"llab-quvvatlaganidan ko\"ra yangiroq</string>
+    <string name="home_apk_availability_newer_original">Ushbu qurilmadagi asl %1$s versiyasi %2$s bo\'lib, u patchlar qo\'llab-quvvatlaganidan ko\'ra yangiroq</string>
     <string name="home_apk_availability_find">Ha, uni topishga yordam bering</string>
     <string name="home_apk_availability_have">Yo\'q, u menda bor</string>
     <string name="home_apk_helper_download">Yordamchi ilovadan foydalaning</string>
@@ -296,14 +302,14 @@
     <string name="home_apk_helper_description">Morphe quyidagi yordamchi ilovadan asl APK ni yuklab olishni soʻraydi va faylni qaytarib beradi</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_apk_helper_continue">Yordamchini ochish</string>
-    <string name="home_apk_helper_warning">Agar ushbu yordamchi ilovaga ishonmasangiz, davom etmang. Morphe patch yamoqni qoʻllashdan oldin olgan narsaning paketini, versiyasini va imzosini tekshiradi</string>
+    <string name="home_apk_helper_warning">Agar ushbu yordamchi ilovaga ishonmasangiz, davom etmang. Morphe patchni qoʻllashdan oldin olgan narsaning paketini, versiyasini va imzosini tekshiradi</string>
     <string name="home_apk_helper_warning_unverified">Agar ushbu yordamchi ilovaga ishonmasangiz, davom etmang. Morphe ushbu APK ning imzosini tasdiqlay olmaydi, shuning uchun oʻzgartirilgan fayl aniqlanmaydi</string>
     <string name="home_apk_helper_no_result">Yordamchi ilova APK ni qaytarib bermadi</string>
     <string name="home_apk_helper_no_access">Yordamchi ilova qaytargan APK ga kirish huquqini bermadi</string>
     <string name="home_apk_helper_no_package">Yordamchi ilova qaysi o\'rnatilgan ilovadan foydalanish kerakligini aytmadi.</string>
-    <string name="home_apk_helper_wrong_package">Yordamchi ilova yamlanayotgan ilovadan boshqa ilovani qaytardi.</string>
+    <string name="home_apk_helper_wrong_package">Yordamchi ilova patchlanayotgan ilovadan boshqa ilovani qaytardi.</string>
     <string name="home_apk_helper_installed_unavailable">Morphe o\'rnatilgan ilovadan foydalana olmadi.</string>
-    <string name="home_apk_helper_installed_incompatible">O\'rnatilgan versiyani yamlab bo\'lmaydi.</string>
+    <string name="home_apk_helper_installed_incompatible">O\'rnatilgan versiyani patchlab bo\'lmaydi.</string>
     <string name="home_apk_use_saved_copy">Saqlangan nusxadan foydalanish</string>
     <string name="home_apk_use_installed_app">O\'rnatilgan ilovadan foydalanish</string>
     <string name="home_apk_use_saved_unsupported">Yamoqlar bu saqlangan nusxani qo\'llab-quvvatlamaydi. Uni yamash sizdan tasdiqlashni so\'raydi yoki boshqa APK tanlang.</string>
@@ -369,7 +375,7 @@ Uning APK faylini qayerdan olishni tanlang"</string>
     <string name="home_external_apk_expert_mode_required">Bu funksiya faqat Ekspert rejimida mavjud</string>
     <!-- Home Screen - Dialog 4: Expert Mode Dialog -->
     <string name="expert_mode_search">Patchlarni qidirish</string>
-    <string name="expert_mode_enable_all_universal_pending">Universal yamalar uchun yana bir marta bosing</string>
+    <string name="expert_mode_enable_all_universal_pending">Universal patchlar uchun yana bir marta bosing</string>
     <string name="expert_mode_universal_all_warning_title">Barcha universal yangilanishlarni yoqish?</string>
     <string name="expert_mode_universal_all_warning_message">Universal yangilanishlar birgalikda sinovdan o\'tkazilmagan. Ularning hammasini bir vaqtda yoqish konfliktlarga, yangilanishning muvaffaqiyatsiz bo\'lishiga yoki ishdan chiqishiga olib kelishi mumkin.</string>
     <string name="expert_mode_recommended">Tavsiya etilgan patchlar</string>
@@ -408,7 +414,7 @@ Uning APK faylini qayerdan olishni tanlang"</string>
     <string name="home_invalid_signature_broken_badge">Ushbu APK shikastlangan yoki tugallanmagan bo\'lishi mumkin</string>
     <string name="home_invalid_signature_expected">Kutilgan sertifikat</string>
     <string name="home_invalid_signature_actual">APK sertifikati</string>
-    <string name="home_invalid_signature_none">Yaroqli imzo yo\"q</string>
+    <string name="home_invalid_signature_none">Yaroqli imzo yo\'q</string>
     <string name="home_split_apk_warning_title">Split APK aniqlandi</string>
     <string name="home_split_apk_warning_message">"Bu fayl APK to‘plami
 (&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;).
@@ -416,6 +422,7 @@ Uning APK faylini qayerdan olishni tanlang"</string>
 Eng yaxshi natijalar uchun ushbu ilova to‘liq &lt;b&gt;APK&lt;/b&gt;ni patchlashni tavsiya qiladi"</string>
     <string name="home_split_apk_warning_pick_another">Boshqa APKni tanlang</string>
     <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Boshqa APKni yuklab olish</string>
     <string name="home_foreign_abi_warning_title">Boshqa qurilma uchun APK</string>
     <string name="home_foreign_abi_warning_message">"Ushbu APK faqat &lt;b&gt;%1$s&lt;/b&gt; uchun mahalliy kodga ega, uni ushbu qurilma (&lt;b&gt;%2$s&lt;/b&gt;) ishga tushira olmaydi.
 
@@ -425,6 +432,7 @@ Patch qilingan ilova bu yerga o'rnatilmaydi. Buning o'rniga ushbu qurilma uchun 
     <string name="morphe_experimental_app_version_dialog_message">"&lt;b&gt;%s&lt;/b&gt; ning ushbu versiyasi erta eksperimental qo'llab-quvvatlashga ega.
 
 🔧 Patchlar ushbu ilova versiyasi uchun takomillashtirilguncha, ilovaning g'alati ishlashini yoki aniqlanmagan xatoliklarni kuting"</string>
+    <string name="home_dialog_unsupported_version_dialog_title">Qo\"llab-quvvatlanmaydigan versiya</string>
     <string name="home_dialog_unsupported_version_dialog_description">Bu APK tavsiya etilgan ilova versiyasi emas. Davom etish ilovaning ishlamasligiga olib kelishi mumkin</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Baribir davom etish</string>
@@ -436,6 +444,8 @@ Patch qilingan ilova bu yerga o'rnatilmaydi. Buning o'rniga ushbu qurilma uchun 
     <string name="home_dialog_unsupported_version_build_mismatch_description">Bu xuddi shu versiyaning boshqa qurilishi. Patchlar muayyan qurilishni talab qiladi</string>
     <string name="home_dialog_wrong_package_title">Noto\'g\'ri paket tanlangan</string>
     <string name="home_dialog_wrong_package_description">Tanlangan APK siz patch qilmoqchi bo\'lgan ilova uchun emas</string>
+    <string name="home_dialog_expected_package">Kutilayotgan paket</string>
+    <string name="home_dialog_selected_package">Tanlangan paket</string>
     <string name="home_outdated_patches_dialog_title">Patchlar eskirgan bo\'lishi mumkin</string>
     <string name="home_outdated_patches_dialog_message">Yangi patchlar mavjud, ammo hali yuklab olinmagan</string>
     <string name="home_outdated_patches_dialog_warning">Eskirgan patchlar bilan patchlash ilovaning buzilishiga olib kelishi mumkin</string>
@@ -558,6 +568,9 @@ Patch qilingan ilova bu yerga o'rnatilmaydi. Buning o'rniga ushbu qurilma uchun 
     <string name="batch_patch_in_progress">Ommaviy ta’mirlash allaqachon ishlamoqda</string>
     <string name="batch_patch_nothing_outdated">Ta’mirlangan barcha ilovalar yangilangan</string>
     <string name="batch_queue_add_action">Navbatga qo\'shish</string>
+    <string name="batch_queue_app_added">%s navbatga qo\'shildi</string>
+    <string name="batch_queue_app_already_added">%s allaqachon navbatda</string>
+    <string name="batch_queue_finished_unseen">Avval tugallangan navbatni tekshiring, so\'ngra yangi ilovalarni qo\'shing</string>
     <string name="batch_queue_pending_subtitle">Ko\'rib chiqish va boshlash uchun bosing.</string>
     <string name="batch_queue_clear_title">Navbatni tozalaysizmi?</string>
     <string name="batch_queue_clear_description">Barcha ilovalar navbatdan olib tashlanadi.</string>
@@ -577,7 +590,7 @@ Patch qilingan ilova bu yerga o'rnatilmaydi. Buning o'rniga ushbu qurilma uchun 
     <string name="home_app_info_delete_item_database">Ma\'lumotlar bazasidagi yozuv</string>
     <string name="home_app_info_delete_item_patched_apk">Tuzatilgan APK fayli</string>
     <string name="home_app_info_delete_item_original_apk">Asl APK fayli</string>
-    <string name="home_app_info_delete_preservation_note">Tuzatish tanlashingiz saqlanib qoladi</string>
+    <string name="home_app_info_delete_preservation_note">Patch tanlovlaringiz va opsiyalaringiz kelgusidagi patchlash uchun saqlanib qoladi</string>
     <string name="home_app_info_patches_name_default">Tuzatishlar</string>
     <string name="home_app_info_patches_name_fallback">Nomsiz</string>
     <string name="home_app_info_patches_source_removed">Patch manbasi oʻchirildi</string>
@@ -604,6 +617,8 @@ Patch qilingan ilova bu yerga o'rnatilmaydi. Buning o'rniga ushbu qurilma uchun 
     <string name="home_app_info_not_patched_description">Patchlarsiz versiya Morphe patch qilgan versiyaning o\'rnini egalladi. Ularni qaytarish uchun qaytadan patch qiling</string>
     <string name="home_app_info_mount_replaced_description">Boshqa versiya mount qilingan ilovani almashtirdi, shuning uchun patch endi qo\'llanilmaydi. Qayta tiklash patchlangan versiyani qaytaradi.</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play mount qilingan ilovani yangiladi, shuning uchun patch endi qo\'llanilmaydi. Qayta tiklash patchlangan versiyani qaytaradi. Uni patchlangan holda saqlash uchun Google Play\'da avtomatik yangilashni o\'chiring.</string>
+    <string name="home_app_info_mount_hidden">Ilova mount qilingan, lekin mountni ko\'rmagani sababli patchsiz ishlayapti. Ilovani qayta ishga tushiring. Agar holat o\'zgarmasa, root menejeringizda ushbu ilova uchun modulni unmount qilish yoki yashirish funksiyasini o\'chiring</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Ilova mount qilingan, lekin NoMount istisnolari ro\'yxatida bo\'lgani sababli patchsiz ochiladi. Uni ro\'yxatdan olib tashlang va ilovani qayta ishga tushiring</string>
     <string name="app_links_title">Qo‘llab-quvvatlanadigan veb havolalar</string>
     <string name="app_links_description">Android 12+ da qo‘llab-quvvatlanadigan domenlarga havolalar tasdiqlanmasa, sukut bo‘yicha brauzeringizda ochiladi</string>
     <string name="app_links_unverified_banner_title">Veb havolalar tasdiqlanmagan</string>
@@ -691,7 +706,7 @@ Patch qilingan ilova bu yerga o'rnatilmaydi. Buning o'rniga ushbu qurilma uchun 
     <string name="patcher_error_details">Xato tafsilotlari</string>
     <string name="patcher_report_title">Patching hisoboti</string>
     <string name="patcher_report_warnings">Ogohlantirishlar</string>
-    <string name="patcher_report_no_warnings">Ogohlantirishlar yo\"q</string>
+    <string name="patcher_report_no_warnings">Ogohlantirishlar yo\'q</string>
     <string name="patcher_change_patches">Yamoqlarni o‘zgartirish</string>
     <string name="patcher_unknown_error">Noma’lum xatolik sodir bo‘ldi</string>
     <string name="patcher_split_step_extracting">Split APKlarni chiqarish</string>
@@ -699,7 +714,11 @@ Patch qilingan ilova bu yerga o'rnatilmaydi. Buning o'rniga ushbu qurilma uchun 
     <string name="patcher_split_step_writing">Birlashtirilgan APKni yozish</string>
     <string name="patcher_split_step_finalizing">Birlashtirilgan APKni yakunlash</string>
     <string name="patcher_conflict_title">Paketlar o‘rtasida ziddiyat</string>
+    <string name="patcher_conflict_hint">O\'rnatilgan ilova boshqa kalit bilan imzolangan, shuning uchun Android uni yangilay olmaydi. Avval uni o\'chirib tashlang. Bu uning ma\'lumotlarini o\'chiradi</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">O‘rnatilgan ilova allaqachon patch qilingan ko‘rinadi, ammo imzo kaliti boshqacha. Ma’lumotlarni saqlab qolish uchun ushbu kalitni %1$s ga import qiling va qayta patch qiling. Kalitsiz, avval ilovani o‘chirib tashlang. Bu uning ma’lumotlarini o‘chiradi</string>
+    <string name="patcher_conflict_newer_hint">Android o‘rnatilgan ilovani eskiroq versiya bilan almashtira olmaydi. Ma’lumotlarni saqlab qolish uchun xuddi shu yoki yangiroq versiyani patch qiling yoki avval uni o‘chirib tashlang</string>
+    <string name="patcher_conflict_key_installed">O‘rnatilgan kalit</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s uchun yaratilgan, shuning uchun bu yerda ishga tushmasligi mumkin. Uni o\'sha qurilmaga o\'rnatish uchun saqlang</string>
     <string name="patcher_installed_conflict_title">O‘chirish talab qilinadi</string>
@@ -781,7 +800,7 @@ O‘chirish barcha ilova ma'lumotlarini butunlay o‘chirib tashlaydi"</string>
     <string name="patcher_message_16">Raqamli limon sharbatidan quvvatni siqib chiqaryapmiz… 🍋</string>
     <string name="patcher_message_17">Ilovingizni yangi, yaxshiroq o‘ziga moslashishga undayapmiz… 🌱</string>
     <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
-    <string name="patcher_message_18">Ilovning superpozitsiyasini yamoqlanmagandan patchlanganiga o‘zgartiryapmiz… 📦⚛️</string>
+    <string name="patcher_message_18">Ilovaning superpozitsiyasini yamoqlanmagandan patchlanganiga o‘zgartiryapmiz… 📦⚛️</string>
     <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
     <string name="patcher_message_19">Ilovingizda isitma bor, yagona dori – ko‘proq patchlar… 🩺🔔</string>
     <string name="patcher_message_20">Keraksiz narsalarni olib tashlamoqdamiz. Iltimos, kuting… 🗑️</string>
@@ -805,12 +824,12 @@ O‘chirish barcha ilova ma'lumotlarini butunlay o‘chirib tashlaydi"</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_not_recorded">Ilova o‘rnatildi, lekin Morphe uni patchlangan ilovalaringizga qo‘sha olmadi</string>
     <string name="install_app_fail">Ilovni o‘rnatishda xatolik: %s</string>
-    <string name="install_ignore_signature">Bari bir o\'rnatish</string>
+    <string name="install_ignore_signature">Baribir o\'rnatish</string>
     <string name="install_ignore_signature_description">Ilova maʼlumotlarini saqlaydi, lekin faqat root modul Androidʼning imzo tekshiruvini oʻchirib qoʻyganida ishlaydi.</string>
-    <string name="uninstall_app_fail">Ilova o\'rnatishda xatolik: %s</string>
+    <string name="uninstall_app_fail">Ilovani o\'chirishda xatolik: %s</string>
     <string name="uninstall_app_unverified">Joyida qoldirildi: Morphe o\'rnatilgan ilova u yamagan build ekanligini tasdiqlay olmadi.</string>
     <string name="launch_app_unverified">Morphe o\'rnatilgan ilova u yamagan build ekanligini tasdiqlay olmadi.</string>
-    <string name="uninstall_timeout">O\'rnatish vaqti tugadi</string>
+    <string name="uninstall_timeout">O\'chirish vaqti tugadi</string>
     <string name="save_apk_success">APK saqlab qolindi</string>
     <string name="saved_app_export_failed">Patchlangan ilovni eksport qilishda xatolik</string>
     <string name="saved_app_removed_toast">Saqlangan patchlangan ilov o‘chirildi</string>
@@ -831,13 +850,13 @@ O‘chirish barcha ilova ma'lumotlarini butunlay o‘chirib tashlaydi"</string>
     <string name="mini_game_paused">To‘xtatildi</string>
     <string name="mini_game_resume">Davom etish</string>
     <string name="mini_game_restart">Qaytadan boshlash</string>
-    <string name="mini_game_pause">Tanaqlash</string>
+    <string name="mini_game_pause">Pauza</string>
     <string name="mini_game_score_label">Hisob</string>
     <string name="mini_game_best_label">Eng yaxshi</string>
     <!-- Counts a game keeps besides its score, shown above the field -->
     <string name="mini_game_level">Daraja</string>
     <string name="mini_game_lines">Satrlar</string>
-    <string name="mini_game_lives">Yonlar</string>
+    <string name="mini_game_lives">Jonlar</string>
     <string name="mini_game_flags">Bayroqlar</string>
     <string name="mini_game_2048_picker_subtitle">Plitkalarni surib birlashtiring</string>
     <string name="mini_game_flappy_picker_subtitle">Quvurlar orasidan uchish uchun bosing</string>
@@ -885,7 +904,7 @@ O‘chirish barcha ilova ma'lumotlarini butunlay o‘chirib tashlaydi"</string>
     <string name="settings_appearance_display">Displey</string>
     <string name="settings_appearance_effects">Effektlar</string>
     <string name="settings_appearance_theme">Mavzu</string>
-    <string name="settings_appearance_theme_mode">Mavzu rejim</string>
+    <string name="settings_appearance_theme_mode">Mavzu rejimi</string>
     <string name="settings_appearance_system">Tizim</string>
     <string name="settings_appearance_light">Yorqin</string>
     <string name="settings_appearance_dark">Qorong\'i</string>
@@ -902,16 +921,15 @@ O‘chirish barcha ilova ma'lumotlarini butunlay o‘chirib tashlaydi"</string>
     <string name="settings_appearance_glass">Shisha uslubi</string>
     <string name="settings_appearance_blur">Xiralashtirish</string>
     <string name="settings_appearance_glass_solid">Yaxlit</string>
-    <string name="settings_appearance_glass_solid_description">Sarlavhalar, panellar va shriflar ostida aylanadigan narsalarni yashiradi</string>
+    <string name="settings_appearance_glass_solid_description">Sarlavhalar, barlar va panellar ostida aylanadigan narsalarni yashiradi</string>
     <!-- Glass that blurs what is behind it -->
     <string name="settings_appearance_glass_frosted">Xira</string>
     <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
     <string name="settings_appearance_glass_liquid">Suyuq</string>
-    <string name="settings_appearance_glass_liquid_description">Sarlavhalar, panellar va shriflar ostida aylanadigan narsalarni linza kabi egadi</string>
+    <string name="settings_appearance_glass_liquid_description">Sarlavhalar, barlar va panellar ostida aylanadigan narsalarni linza kabi egadi</string>
     <string name="settings_appearance_blur_description">Sarlavhalar, barlar va panellar ostida aylanadigan narsalarni xiralashtiradi.</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Ilova tili</string>
-    <string name="settings_appearance_app_language_current">Hozirgi til</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Kontentni tarjima qilish tilini tanlang</string>
     <string name="settings_appearance_translation_language_automatic_description">Ilova tili yoki ilova ingliz tilida bo\'lganda qurilma tili</string>
@@ -919,17 +937,31 @@ O‘chirish barcha ilova ma'lumotlarini butunlay o‘chirib tashlaydi"</string>
     <string name="settings_appearance_translations_info_title">Ba\'zi tillar uchun tarjimaning yo\'qligi yoki to\'liq bo\'lmasligi mumkin</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Interfeys masshtabi</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Bosh ekran</string>
-    <string name="settings_appearance_screens">Ekranlar</string>
     <string name="settings_appearance_greeting_phrases">Salomlashish iborasi</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Tabrik xabarini ko\'rsatadi.</string>
     <string name="settings_appearance_repatch_notice">Qayta yamash bildirishnomasi</string>
     <string name="settings_appearance_repatch_notice_description">Patchlangan ilovalarni yangilash mumkin bo\'lganda banner ko\'rsatiladi</string>
+    <string name="settings_appearance_swipes">Kartani surish</string>
+    <string name="settings_appearance_swipes_description">Ilova kartasini har bir tomonga surish nima qilishini tanlang va uni ushbu kartada sinab ko\'ring</string>
+    <string name="settings_appearance_swipes_left">Chapga surish</string>
+    <string name="settings_appearance_swipes_right">O\'ngga surish</string>
+    <string name="home_swipe_none">Yo\'q</string>
+    <string name="home_swipe_switch_page">Sahifani almashtirish</string>
+    <string name="home_swipe_patches_description">Ilova uchun mavjud patchlarni ko\'rsatadi</string>
+    <string name="home_swipe_whats_new_description">Patch qilingan ilovaning patch eslatmalarini ko\'rsatadi</string>
+    <string name="home_swipe_patch_description">Ilovani patch qilishni boshlaydi yoki u allaqachon patch qilingan bo\'lsa, uni qayta quradi</string>
+    <string name="home_swipe_queue_description">Ilovani paket navbatiga qo\'shadi, u siz uni boshlaguningizcha bosh sahifada kutadi</string>
+    <string name="home_swipe_open_description">Agar ilova o\'rnatilgan bo\'lsa, uni ochadi</string>
+    <string name="home_swipe_reinstall_description">Ilova o\'chirilganidan keyin saqlangan patch qilingan APKni qayta o\'rnatadi</string>
+    <string name="home_swipe_sources_description">Ilovani qaysi manbalar patch qilishini tanlaydi</string>
+    <string name="home_swipe_hide_description">Kartani asosiy ekrandan yashiradi</string>
+    <string name="home_swipe_delete_description">Patch qilingan ilovani qurilmadan va Morphe\'dan o\'chiradi</string>
+    <string name="home_swipe_switch_page_description">Kartalar yonidan surgan kabi keyingi sahifaga o\'tadi</string>
+    <string name="home_swipe_none_description">Kartani qimirlamay saqlaydi, shunda tasodifan hech narsa ishga tushmaydi</string>
     <string name="settings_appearance_more_apps_card">Yana ko\'proq ilovalar kartasi</string>
     <string name="settings_appearance_more_apps_card_description">Ilovalar ostida hamjamiyat yamoqlariga olib boruvchi kartani ko\'rsatadi</string>
-    <string name="settings_appearance_games_button">O\'yinlar tugmasi</string>
-    <string name="settings_appearance_games_button_description">Patch jarayonida va natijada mini-o\'yinlar tugmasini ko\'rsatadi</string>
     <string name="settings_appearance_app_card_colors">Karta ranglari</string>
     <string name="settings_appearance_app_card_colors_default">Standart</string>
     <string name="settings_appearance_app_card_colors_default_description">Har bir ilova va manbaga o\'zining shaxsiy rangini bering</string>
@@ -973,7 +1005,7 @@ O‘chirish barcha ilova ma'lumotlarini butunlay o‘chirib tashlaydi"</string>
     <!-- %s is the name of the icon picked -->
     <string name="settings_appearance_app_icon_change_restarts">Morphe &lt;b&gt;%s&lt;/b&gt; ga o‘tish uchun qayta ishga tushadi</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
-    <string name="settings_appearance_app_icon_change_dialog_confirm">Tasdiqlash</string>
+    <string name="settings_appearance_app_icon_change_dialog_confirm">Ikonani o‘zgartirish</string>
     <!-- Settings - Advanced Tab - Updates Section -->
     <string name="settings_advanced_updates_manager_prereleases">Oldindan chiqish yangilanishlari</string>
     <!-- "Morphe" here is the app itself, not the patches. Do not translate this as pre-release patches -->
@@ -985,7 +1017,7 @@ O‘chirish barcha ilova ma'lumotlarini butunlay o‘chirib tashlaydi"</string>
 Patchlar ta'sirlanmaydi: patch manbalari ro'yxatidagi har bir manba uchun pre-release patchlarni yoqing"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Avtomatik yangilanishlar</string>
-    <string name="settings_auto_updates_description">Morphe ochilganda yangilanishlar bo\"yicha nima qilishi. Pastga tortib yangilash har doim tekshiradi</string>
+    <string name="settings_auto_updates_description">Morphe ochilganda yangilanishlar bo\'yicha nima qilishi. Pastga tortib yangilash har doim tekshiradi</string>
     <string name="settings_auto_updates_download">Avtomatik yuklab olish</string>
     <string name="settings_auto_updates_download_description">Morphe ochilganda yangilanishlarni tekshiradi va har qanday tarmoqda patch yangilanishlarini yuklab oladi</string>
     <string name="settings_auto_updates_wifi_only">Faqat Wi-Fi orqali yuklab olish</string>
@@ -1007,6 +1039,8 @@ Patchlar ta'sirlanmaydi: patch manbalari ro'yxatidagi har bir manba uchun pre-re
     <string name="settings_advanced_update_interval_battery_warning">Fon tekshiruvlari Xiaomi, Huawei, Samsung va OnePlus kabi fon ilovalarini cheklovchi qurilmalarda ishonchli ishlamasligi mumkin</string>
     <string name="settings_advanced_external_batch_patch">Tashqi hodisalarni ruxsat berish</string>
     <string name="settings_advanced_external_batch_patch_description">Avtomatlashtirish ilovalariga ommaviy patchlashni boshlashga ruxsat beradi.</string>
+    <string name="settings_appearance_games_button">O\'yinlar tugmasi</string>
+    <string name="settings_appearance_games_button_description">Patch jarayonida va natijada mini-o\'yinlar tugmasini ko\'rsatadi</string>
     <string name="external_batch_patch_title">Ommaviy ta’mirlashni boshlash kerakmi?</string>
     <string name="external_batch_patch_description">%s Morphe ga ilovalarni ta’mirlash va o‘rnatishni boshlashni xohlaydi</string>
     <string name="external_batch_patch_trust_caller">Ushbu ilovaga har doim ruxsat berish</string>
@@ -1161,6 +1195,7 @@ Tasvir o'lchamlari quyidagicha bo'lishi kerak:
     <string name="installer_action_open_shizuku">Shizuku ochish</string>
     <string name="installer_hint_generic">O\'rnatish muvaffaqiyatsiz yakunlandi. Yana urinib ko\'ring yoki boshqa o\'rnatuvchiga o\'ting</string>
     <string name="installer_hint_conflict_system">Ushbu paket nomli tizim ilovasi o\'rnatilgan va tizim ilovalarini o\'chirib bo\'lmaydi. Uni o\'zining paket nomi ostida patch qiling yoki root yordamida mount qiling</string>
+    <string name="installer_hint_conflict_elsewhere">Ushbu ilovaning boshqacha imzolangan nusxasi ushbu qurilmaning boshqa foydalanuvchisi uchun yoki boshqa profilga, masalan, ish profili yoki shaxsiy hududga o‘rnatilgan. Shuningdek, u ma‘lumotlari saqlangan holda o‘chirilgan nusxa bo‘lishi ham mumkin. Davom etish uchun o‘sha nusxani olib tashlang</string>
     <string name="installer_hint_conflict_permissions">Ushbu ilovalar ushbu ilova bilan ruxsatnomalarni baham ko\'radi va boshqacha imzolangan: %s. Ularni o\'chirib tashlang yoki ushbu ilovani o\'zining paket nomi ostida patch qiling</string>
     <string name="installer_hint_conflict_permissions_unremovable">Ushbu ilovalar ushbu ilova bilan ruxsatnomalarni baham ko\'radi va ular turlicha imzolangan: %s. Ba\'zilarini bu yerdan o\'chirib bo\'lmaydi, shuning uchun ushbu ilovani o\'zining paket nomi ostida patch qiling</string>
     <string name="installer_confirm_notification_title">O‘rnatishni tasdiqlang</string>
@@ -1169,8 +1204,10 @@ Tasvir o'lchamlari quyidagicha bo'lishi kerak:
     <string name="installer_external_launched">%s ochilmoqda…</string>
     <string name="installer_external_timeout">%s o‘rnatishni tasdiqlamadi. Iltimos, boshqa ilovani tekshiring va yana urinib ko‘ring</string>
     <string name="installer_external_success">%s muvaffaqiyatli o‘rnatilganini bildirdi</string>
+    <string name="installer_unavailable_badge">O‘rnatuvchi mavjud emas</string>
     <string name="installer_unavailable_message">Afzal ko‘rilgan o‘rnatuvchi (%s) hozirda mavjud emas. Muammoni bartaraf etib qayta urinishingiz yoki o‘rniga standart o‘rnatuvchidan foydalanishingiz mumkin.</string>
     <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">O‘rnatishga qayta urinib ko‘rishingiz mumkin</string>
     <string name="installer_choose_another">Boshqa o\'rnatuvchini tanlang</string>
     <string name="installer_play_store_warning_title">Play Store sifatida o\'rnatishni xohlaysizmi?</string>
     <string name="installer_play_store_warning_message">O‘zgartirilgan ilova Google Play Do‘konidan o‘rnatilgan deb qayd etiladi. Bu Android Auto kabi xizmatlarga uni Play Do‘konidan ilova sifatida tan olishga yordam berishi mumkin, lekin har bir ilova yoki qurilma uchun kafolatlanmaydi. Xatti-harakatlar Android versiyasiga, ROM-ga, qurilma brendiga va ilovaga xos tekshiruvlarga qarab farq qilishi mumkin</string>
@@ -1279,14 +1316,14 @@ Ma’lumotlar: %2$s"</string>
     <string name="settings_system_auto_backup_last">Oxirgi zaxira nusxa: %s</string>
     <string name="settings_system_auto_backup_folder">Papka</string>
     <string name="settings_system_auto_backup_folder_name">Morphe zaxira nusxalari</string>
-    <string name="settings_system_auto_backup_folder_failed">Ushbu papkadan foydalanib bo\"lib bo\"lmadi: %s</string>
+    <string name="settings_system_auto_backup_folder_failed">Ushbu papkadan foydalanib bo\'lib bo\'lmadi: %s</string>
     <string name="settings_system_auto_backup_interval">Zaxiralash chastotasi</string>
     <string name="settings_system_auto_backup_signing_key">Imzolash kalitini kiritish</string>
     <string name="settings_system_auto_backup_signing_key_description">Sozlamalar bilan birga patch qilingan ilovalarni imzolaydigan kalitni saqlaydi</string>
     <string name="settings_system_auto_backup_signing_key_warning_title">Imzolash kalitini zaxiralashmi?</string>
-    <string name="settings_system_auto_backup_signing_key_warning_message">Ushbu faylni qo\"lga kiritgan har qanday shaxs patch qilingan ilovalaringiz ustiga o\"rnatiladigan yangilanishlarni imzolashi mumkin. Papkani maxfiy saqlang va uni faqat o\"z qurilmalaringiz bilan baham ko\"ring</string>
+    <string name="settings_system_auto_backup_signing_key_warning_message">Ushbu faylni qo\'lga kiritgan har qanday shaxs patch qilingan ilovalaringiz ustiga o\'rnatiladigan yangilanishlarni imzolashi mumkin. Papkani maxfiy saqlang va uni faqat o\'z qurilmalaringiz bilan baham ko\"ring</string>
     <string name="settings_system_auto_backup_footer">Biror narsani o\'zgartirgandan so\'ng Morphe\'dan chiqqanda nusxa saqlanadi. Eng yangi %s saqlanadi</string>
-    <string name="settings_system_auto_backup_failed">Oxirgi zaxira nusxasini saqlab bo\"lmadi. Papkani qaytadan tanlang</string>
+    <string name="settings_system_auto_backup_failed">Oxirgi zaxira nusxasini saqlab bo\'lmadi. Papkani qaytadan tanlang</string>
     <string name="settings_system_import_manager_settings_fail">Morphe sozlamalarini import qilishda xatolik: %s</string>
     <string name="settings_system_import_manager_settings_success">Morphe sozlamalari import qilindi</string>
     <string name="settings_system_import_manager_settings_mode_title">Morphe sozlamalarini import qilish</string>
@@ -1457,7 +1494,7 @@ Ma’lumotlar: %2$s"</string>
     <string name="supporters_become">Homiylikka qo\'shiling</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Yana %s ta</string>
-    <string name="people_unavailable">Roºtni yuklab bo¼lmadi</string>
+    <string name="people_unavailable">Ro\'yxatni yuklab bo\'lmadi</string>
     <string name="opensource_licenses">Ochiq kodli litsenziyalar</string>
     <string name="opensource_licenses_description">Morphe qurilgan kutubxonalar</string>
     <string name="opensource_licenses_search">Kutubxonalar va litsenziyalarni qidirish</string>
@@ -1500,6 +1537,7 @@ Ma’lumotlar: %2$s"</string>
     <string name="filter">Filtrlash</string>
     <string name="group">Guruh</string>
     <string name="reset">Qayta tiklash</string>
+    <string name="reset_all">Hammasini tiklash</string>
     <string name="apply">Qo\'llash</string>
     <string name="confirm">Yaxshi</string>
     <string name="warning">Diqqat</string>
@@ -1651,6 +1689,7 @@ Ma’lumotlar: %2$s"</string>
     <string name="update_completed">Yangilanish o‘rnatildi</string>
     <string name="install_update_manager_failed">Yangilanishni o‘rnatishda xatolik</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">O‘rnatilgan Morphe boshqa kalit bilan imzolangan, shuning uchun Android uni yangilay olmaydi. Uni %1$s ga zaxira nusxasini oling, o‘chirib tashlang, so‘ngra %2$s dan yangi versiyani o‘rnating</string>
     <string name="installing_manager_update">Yangilanish o‘rnatilmoqda…</string>
     <string name="installing_manager_update_hint">Yangilanishni yakunlash uchun Morphe yopiladi</string>
     <string name="downloading_manager_update">Yangilanish yuklanmoqda…</string>
@@ -1673,6 +1712,7 @@ Ma’lumotlar: %2$s"</string>
     <string name="onboarding_signing_key_desc">Patchlangan ilovalaringizni imzolaydigan kalitni zaxiralang. Usiz ular faqat o\'chirilgandan keyin yangilanishi mumkin.</string>
     <string name="onboarding_swipe_title">Surish imo-ishoralari</string>
     <string name="onboarding_swipe_desc">Ilova kartasini o‘ngga surib mavjud patchlarni ko‘ring. Bosh ekrandan yashirish uchun chapga suring</string>
+    <string name="onboarding_swipe_custom_desc">Tezkor harakatlar uchun ilova kartasini suring. Har bir yo\'nalish nima qilishini Sozlamalar \'Tashqi ko\'rinish\' bo\'limida tanlang</string>
     <string name="onboarding_settings_desc">Morphe ni moslashtiring: ko\'rinish, kengaytirilgan opsiyalar va tizim vositalari</string>
     <string name="onboarding_sources_patches_desc">Ushbu manbadan mavjud barcha patchlarni ko\'rish uchun bosish</string>
     <string name="onboarding_sources_version_desc">Ushbu manba uchun to\'liq o\'zgarishlar jurnallarini ko\'rish uchun versiyaga bosish</string>

@@ -52,14 +52,19 @@
         <item quantity="other">Adaugă %s de surse</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Sursa %s nu a putut fi actualizată</item>
+        <item quantity="few">%s surse nu au putut fi actualizate</item>
+        <item quantity="other">%s surse nu au putut fi actualizate</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Surse de patch pentru %s aplicație</item>
         <item quantity="few">Surse de patch pentru %s aplicații</item>
         <item quantity="other">Surse de patch pentru %s de aplicații</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">%s sursa este ascunsă pentru această aplicație. Selectați aplicația din fila Aplicații și deschideți Sursa patch-ului pentru a o aduce înapoi</item>
-        <item quantity="few">%sursele sunt ascunse pentru această aplicație. Selectați aplicația din fila Aplicații și deschideți Surse patch-ului pentru a le aduce înapoi</item>
+        <item quantity="one">%s sursă este ascunsă pentru această aplicație. Selectați aplicația din fila Aplicații și deschideți Sursa patch-ului pentru a o aduce înapoi</item>
+        <item quantity="few">%s surse sunt ascunse pentru această aplicație. Selectați aplicația din fila Aplicații și deschideți Surse patch-ului pentru a le aduce înapoi</item>
         <item quantity="other">%s surse sunt ascunse pentru această aplicație. Selectați aplicația din fila Aplicații și deschideți Surse patch-ului pentru a le aduce înapoi</item>
     </plurals>
     <plurals name="expert_mode_other_versions_notice">
@@ -208,12 +213,12 @@
     <plurals name="home_app_show_hidden_count">
         <item quantity="one">%s aplicație ascunsă</item>
         <item quantity="few">%s aplicații ascunse</item>
-        <item quantity="other">%s aplicații ascunse</item>
+        <item quantity="other">%s de aplicații ascunse</item>
     </plurals>
     <plurals name="home_category_app_count">
         <item quantity="one">%s aplicație</item>
         <item quantity="few">%s aplicații</item>
-        <item quantity="other">%s aplicații</item>
+        <item quantity="other">%s de aplicații</item>
     </plurals>
     <plurals name="expert_mode_selected_count">
         <item quantity="one">%s selectat</item>
@@ -257,6 +262,11 @@
         <item quantity="other">%1$s · %2$d de noi</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s versiune nouă din %2$s</item>
+        <item quantity="few">%1$s versiuni noi din %2$s</item>
+        <item quantity="other">%1$s versiuni noi din %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d link activat</item>
         <item quantity="few">%d linkuri activate</item>

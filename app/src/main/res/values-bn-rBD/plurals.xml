@@ -43,6 +43,10 @@
         <item quantity="other">%sটি উৎস যোগ করুন</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s সোর্স আপডেট করা যায়নি</item>
+        <item quantity="other">%s সোর্সগুলো আপডেট করা যায়নি</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">%sটি অ্যাপের জন্য প্যাচ সোর্স</item>
         <item quantity="other">%sটি অ্যাপের জন্য প্যাচ সোর্স</item>
@@ -72,8 +76,8 @@
         <item quantity="other">%s টি প্যাকেজ</item>
     </plurals>
     <plurals name="patches_executed">
-        <item quantity="one">%s টি প্যাচ প্রয়োগ করুন</item>
-        <item quantity="other">%s টি প্যাচ প্রয়োগ করুন</item>
+        <item quantity="one">%s টি প্যাচ প্রয়োগ করা হয়েছে</item>
+        <item quantity="other">%s টি প্যাচ প্রয়োগ করা হয়েছে</item>
     </plurals>
     <plurals name="settings_system_apks_count">
         <item quantity="one">%s টি APK ফাইল</item>
@@ -163,8 +167,8 @@
         <item quantity="other">%s অ্যাপ্লিকেশন দেখানো</item>
     </plurals>
     <plurals name="home_apps_unhide_title">
-        <item quantity="one">%s অ্যাপটি অনাদ্যাকৃত করা হবে?</item>
-        <item quantity="other">%s অ্যাপগুলি অনাদ্যাকৃত করা হবে?</item>
+        <item quantity="one">%s অ্যাপটি লুকানো বন্ধ করা হবে?</item>
+        <item quantity="other">%s অ্যাপগুলি লুকানো বন্ধ করা হবে?</item>
     </plurals>
     <plurals name="home_app_show_hidden_count">
         <item quantity="one">%s লুকানো অ্যাপ্লিকেশন</item>
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d নতুন</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%2$s এর পর থেকে %1$s টি নতুন রিলিজ</item>
+        <item quantity="other">%2$s এর পর থেকে %1$s টি নতুন রিলিজ</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%dটি লিংক সক্রিয়</item>
         <item quantity="other">%dটি লিংক সক্রিয়</item>

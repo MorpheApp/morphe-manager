@@ -3,6 +3,7 @@
     <!-- Home Screen -->
     <string name="home_app_status_newer_version">%s க்கு புதுப்பிக்கவும்</string>
     <string name="home_app_status_newer_patches">புதிய பேட்ச்கள்</string>
+    <string name="home_app_status_mount_hidden">ஆப்பிலிருந்து பேட்ச் மறைக்கப்பட்டுள்ளது</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">டிவி</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -18,10 +19,13 @@
     <!-- Asked when a .mpp file opened from a file manager is another version of a local source, %s being its name -->
     <string name="incoming_file_not_patch_source">இந்தக் கோப்பு ஒரு பேட்ச் மூலக் கோப்பு அல்ல</string>
     <!-- Home Screen - Update Notifications -->
+    <string name="home_whats_new_subtitle">புதியவற்றை காணத் தட்டவும்</string>
+    <string name="home_manager_update_failed_subtitle">என்ன தவறு நடந்தது என்று காணத் தட்டவும்</string>
     <string name="home_source_updates_title">பேட்ச் புதுப்பிப்புகள் கிடைக்கின்றன</string>
     <string name="home_source_updates_subtitle">அவற்றை பதிவிறக்கத் தட்டவும்</string>
     <string name="home_repatch_available_subtitle">புதிய பேட்ச்கள் அல்லது ஆப் பதிப்புகள்</string>
     <string name="home_repatch_available_add_subtitle">வரிசையில் சேர்க்கத் தட்டவும்</string>
+    <string name="home_update_incomplete">மேம்படுத்தல் முழுமையடையவில்லை</string>
     <!-- Orders every sortable list offers -->
     <string name="list_sort_manual">கைமுறை</string>
     <string name="list_sort_name_asc">பெயர் (A–Z)</string>
@@ -88,6 +92,8 @@
     <string name="sources_local_network_denied">அருகிலுள்ள சாதனங்கள் அனுமதி இல்லாமல் உங்கள் உள்ளூர் நெட்வொர்க்கில் உள்ள ஆதாரங்களை மேம்படுத்த முடியாது</string>
     <string name="sources_release_incomplete_named">\'%s\' புதுப்பிக்கப்படவில்லை, ஏனெனில் அதன் சமீபத்திய வெளியீட்டில் Morphe ஏற்றக்கூடிய பேட்ச்கள் ஏதுமில்லை</string>
     <string name="sources_release_incomplete_local">இந்தக் கோப்பில் Morphe ஏற்றக்கூடிய பேட்ச்கள் ஏதுமில்லை. இது Android ஆதரவு இல்லாமல் உருவாக்கப்பட்டிருக்கலாம்</string>
+    <string name="sources_signing_key_changed">கையெழுத்துச் சாவி மாற்றப்பட்டது</string>
+    <string name="sources_signing_key_missing">வெளியீடு கையொப்பமிடப்படவில்லை</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Expert mode", built from the names on those screens. -->
     <string name="sources_patch_expert_badge_tooltip">இந்த பேட்ச்-ஐ கைமுறையாகச் சேர்க்க %1$s-ஐ ஆன் செய்யவும்</string>
     <!-- Home Screen - Dialog 1: APK Availability -->
@@ -122,14 +128,18 @@
     <string name="home_invalid_signature_actual">APK-இன் சான்றிதழ்</string>
     <string name="home_invalid_signature_none">செல்லுபடியாகும் கையொப்பம் இல்லை</string>
     <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">மற்றொரு APK-வை பதிவிறக்கவும்</string>
     <string name="home_foreign_abi_warning_title">மற்றொரு சாதனத்திற்கான APK</string>
     <string name="home_foreign_abi_warning_message">"இந்த APK-வில் &lt;b&gt;%1$s&lt;/b&gt;க்கான நேட்டிவ் கோட் மட்டுமே உள்ளது, அதை இந்த சாதனத்தால் (&lt;b&gt;%2$s&lt;/b&gt;) இயக்க முடியாது.
 
 பேட்ச் செய்யப்பட்ட ஆப் இங்கே நிறுவப்படாது. அதற்கு பதிலாக இந்த சாதனத்திற்காக உருவாக்கப்பட்ட APK-வை தேர்வு செய்யவும்"</string>
+    <string name="home_dialog_unsupported_version_dialog_title">ஆதரிக்கப்படாத பதிப்பு</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_version_copy">பதிப்பை நகலெடு</string>
     <string name="home_version_copied">பதிப்பு நகலெடுக்கப்பட்டது</string>
     <!-- "Build" here refers to a specific compiled version of the app (versionCode) -->
+    <string name="home_dialog_expected_package">எதிர்பார்த்த தொகுப்பு</string>
+    <string name="home_dialog_selected_package">தேர்ந்தெடுக்கப்பட்ட தொகுப்பு</string>
     <string name="home_outdated_patches_dialog_message">புதிய பேட்ச்கள் கிடைக்கின்றன ஆனால் இன்னும் பதிவிறக்கம் செய்யப்படவில்லை</string>
     <!-- "%1$s" is the free storage and "%2$s" the amount patching needs, both in gigabytes. -->
     <!-- Color picker -->
@@ -159,6 +169,9 @@
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_stop_description">தற்போதைய ஆப் மற்றும் வரிசையில் உள்ள மற்றவை ரத்து செய்யப்படும்</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="batch_queue_app_added">%s வரிசையில் சேர்க்கப்பட்டது</string>
+    <string name="batch_queue_app_already_added">%s ஏற்கனவே வரிசையில் உள்ளது</string>
+    <string name="batch_queue_finished_unseen">முதலில் முடிந்த வரிசையைச் சரிபார்க்கவும், பின்னர் புதிய செயலிகளைச் சேர்க்கவும்</string>
     <string name="batch_queue_keep_title">வரிசையைத் தக்கவைக்க வேண்டுமா?</string>
     <string name="batch_queue_keep_description">நீங்கள் தொடங்கும் வரை வரிசை ஹோம் ஸ்கிரீனில் காத்திருக்கும்</string>
     <string name="batch_queue_keep">தக்கவை</string>
@@ -169,6 +182,8 @@
     <string name="home_app_info_app_update_available_description">பேட்ச் ஆதாரங்கள் இந்த செயலியின் புதிய பதிப்பை ஆதரிக்கின்றன. அதற்கு மாற மீண்டும் பேட்ச் செய்யவும்</string>
     <string name="home_app_info_app_deleted_description">இந்த செயலி இனி இந்த சாதனத்தில் இல்லை. அதை மீண்டும் கொண்டுவர மீண்டும் பேட்ச் செய்யவும்</string>
     <string name="home_app_info_not_patched_description">Morphe பேட்ச் செய்த பதிப்பிற்கு பதிலாக பேட்ச்கள் இல்லாத ஒரு பதிப்பு வந்துள்ளது. அவற்றை மீண்டும் கொண்டுவர மீண்டும் பேட்ச் செய்யவும்</string>
+    <string name="home_app_info_mount_hidden">ஆப் மவுண்ட் செய்யப்பட்டுள்ளது, ஆனால் மவுண்ட்டை அது பார்க்காததால் பேட்ச் செய்யப்படாமல் இயங்குகிறது. ஆப்பை மீண்டும் தொடங்கவும். இது தொடர்ந்தால், உங்கள் ரூட் மேனேஜரில் அதற்கான மாடியூல் அன்பவுண்டிங் அல்லது ஹைடிங் வசதியை ஆஃப் செய்யவும்</string>
+    <string name="home_app_info_mount_hidden_by_nomount">ஆப் மவுண்ட் செய்யப்பட்டுள்ளது, ஆனால் அது NoMount-ன் விலக்கு பட்டியலில் இருப்பதால் பேட்ச் செய்யப்படாமல் திறக்கிறது. அந்தப் பட்டியலிலிருந்து அதை நீக்கிவிட்டு, பின்னர் ஆப்பை மீண்டும் தொடங்கவும்</string>
     <string name="app_links_disable_all_in_progress">இணைப்புகளை முடக்குகிறது…</string>
     <string name="app_links_disable_success">செயலி இணைப்புகள் முடக்கப்பட்டது</string>
     <string name="app_links_disable_failed">செயலி இணைப்புகளை முடக்க முடியவில்லை</string>
@@ -194,7 +209,11 @@
     <string name="patcher_report_title">பேட்ச் அறிக்கை</string>
     <string name="patcher_report_warnings">எச்சரிக்கைகள்</string>
     <string name="patcher_report_no_warnings">எச்சரிக்கைகள் இல்லை</string>
+    <string name="patcher_conflict_hint">நிறுவப்பட்ட செயலி வேறு சாவி கொண்டு கையொப்பமிடப்பட்டுள்ளது, எனவே ஆண்ட்ராய்டால் அதை மேம்படுத்த முடியாது. முதலில் அதை நிறுவல் நீக்கம் செய்யவும். இது அதன் தரவுகளை அழித்துவிடும்</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">நிறுவப்பட்ட ஆப் ஏற்கனவே பேட்ச் செய்யப்பட்டது போல் தெரிகிறது, ஆனால் வேறு கையொப்பத் திறவுகோலுடன் உள்ளது. அதன் தரவைப் பேண, அந்தத் திறவுகோலை %1$s-இல் இறக்குமதி செய்து மீண்டும் பேட்ச் செய்யவும். திறவுகோல் இல்லையெனில், முதலில் ஆப்பினை நீக்கவும். இது அதன் தரவை அழித்துவிடும்</string>
+    <string name="patcher_conflict_newer_hint">நிறுவப்பட்ட ஆப்பை பழைய பதிப்பால் Android-ஆல் மாற்ற முடியாது. அதன் தரவைப் பேண, அதே பதிப்பையோ அல்லது புதிய பதிப்பையோ பேட்ச் செய்யவும், அல்லது முதலில் அதை நிறுவி நீக்கவும்</string>
+    <string name="patcher_conflict_key_installed">நிறுவப்பட்ட திறவுகோல்</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">இது %s காக உருவாக்கப்பட்டது, எனவே இங்கே தொடங்காமல் இருக்கலாம். அந்த சாதனத்தில் நிறுவுவதற்கு இதைச் சேமிக்கவும்</string>
     <!-- Patcher Screen - Patcher Steps -->
@@ -225,7 +244,7 @@
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <!-- Mini-games -->
     <string name="mini_games">மினி-கேம்கள்</string>
-    <string name="mini_games_description">உறக்க நேரத்தை கழிக்க விரைவான விளையாட்டுகள்</string>
+    <string name="mini_games_description">ஓய்வு நேரத்தை கழிக்க விரைவான விளையாட்டுகள்</string>
     <!-- Short label of the patcher button that opens the mini-games, shared with Cancel and Copy in one row -->
     <string name="mini_games_short">விளையாட்டுகள்</string>
     <string name="mini_game_pause">நிறுத்து</string>
@@ -254,11 +273,25 @@
     <string name="settings_appearance_translation_language">உள்ளடக்கத்தை மொழிபெயர்க்கவும்</string>
     <string name="settings_appearance_translation_language_automatic_description">செயலியின் மொழி, அல்லது செயலி ஆங்கிலத்தில் இருக்கும்போது சாதனத்தின் மொழி</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
-    <!-- Settings - Appearance Tab - Screens Section -->
-    <string name="settings_appearance_screens">திரைகள்</string>
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_repatch_notice_description">பேட்ச் செய்யப்பட்ட ஆப்-களைப் புதுப்பிக்க முடியும் போது ஒரு பேனரைக் காண்பிக்கும்</string>
-    <string name="settings_appearance_games_button">விளையாட்டுகள் பொத்தான்</string>
-    <string name="settings_appearance_games_button_description">பேட்ச் செய்யும் போதும் மற்றும் முடிவின் போதும் மினி-விளையாட்டுகளுக்கான பொத்தானைக் காட்டுகிறது</string>
+    <string name="settings_appearance_swipes">கார்டு ஸ்வைப்கள்</string>
+    <string name="settings_appearance_swipes_description">செயலி கார்டை ஸ்வைப் செய்யும்போது ஒவ்வொரு திசையிலும் என்ன நடக்க வேண்டும் என்பதைத் தேர்ந்தெடுத்து, பின்னர் இந்த கார்டில் முயற்சி செய்து பாருங்கள்</string>
+    <string name="settings_appearance_swipes_left">இடதுபுறமாக ஸ்வைப் செய்யவும்</string>
+    <string name="settings_appearance_swipes_right">வலதுபுறமாக ஸ்வைப் செய்யவும்</string>
+    <string name="home_swipe_none">எதுவுமில்லை</string>
+    <string name="home_swipe_switch_page">பக்கத்தை மாற்றவும்</string>
+    <string name="home_swipe_patches_description">செயலிக்கான கிடைக்கும் பேட்ச்களைக் காட்டுகிறது</string>
+    <string name="home_swipe_whats_new_description">பேட்ச் செய்யப்பட்ட செயலியின் பேட்ச் குறிப்புகளைக் காட்டுகிறது</string>
+    <string name="home_swipe_patch_description">செயலியை பேட்ச் செய்யத் தொடங்குகிறது, அல்லது ஏற்கனவே பேட்ச் செய்யப்பட்டிருந்தால் அதை மீண்டும் உருவாக்குகிறது</string>
+    <string name="home_swipe_queue_description">செயலியை பேட்ச் வரிசையில் சேர்க்கிறது, நீங்கள் அதைத் தொடங்கும் வரை இது முகப்புத் திரையில் காத்திருக்கும்</string>
+    <string name="home_swipe_open_description">செயலி நிறுவப்பட்டிருந்தால் அதைத் திறக்கிறது</string>
+    <string name="home_swipe_reinstall_description">செயலி நீக்கப்பட்ட பிறகு, சேமிக்கப்பட்ட பேட்ச் செய்யப்பட்ட APK-வை மீண்டும் நிறுவுகிறது</string>
+    <string name="home_swipe_sources_description">செயலியை எந்த மூலங்கள் பேட்ச் செய்ய வேண்டும் என்பதைத் தேர்வு செய்கிறது</string>
+    <string name="home_swipe_hide_description">முகப்புத் திரையிலிருந்து அட்டையை மறைக்கிறது</string>
+    <string name="home_swipe_delete_description">பேட்ச் செய்யப்பட்ட செயலியை சாதனத்திலிருந்தும் Morphe-இலிருந்தும் நீக்குகிறது</string>
+    <string name="home_swipe_switch_page_description">அட்டைகளுக்கு அருகில் ஸ்வைப் செய்வது போலவே, அடுத்த பக்கத்திற்கு மாறுகிறது</string>
+    <string name="home_swipe_none_description">தவறுதலாக எதுவும் தூண்டப்படாமல் இருக்க, அட்டையை அப்படியே வைத்திருக்கும்</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <!-- %s is the name of the icon picked -->
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
@@ -276,6 +309,8 @@
     <string name="settings_auto_updates_check_only_description">கிடைக்கக்கூடிய புதுப்பிப்புகளைக் காண்பிக்கும் மற்றும் நீங்கள் தட்டும்போது அவற்றை பதிவிறக்கும்</string>
     <string name="settings_auto_updates_off">சரிபார்க்க வேண்டாம்</string>
     <string name="settings_auto_updates_off_description">நீங்கள் புதுப்பிக்க இழுக்கும்போது மட்டுமே சரிபார்க்கும்</string>
+    <string name="settings_appearance_games_button">விளையாட்டுகள் பொத்தான்</string>
+    <string name="settings_appearance_games_button_description">பேட்ச் செய்யும் போதும் மற்றும் முடிவின் போதும் மினி-விளையாட்டுகளுக்கான பொத்தானைக் காட்டுகிறது</string>
     <!-- Notification content -->
     <string name="notification_channel_patching_results">பேட்ச் செய்யும் முடிவுகள்</string>
     <string name="notification_channel_patching_results_description">Morphe பின்னணியில் இருக்கும்போது, பேட்ச் செய்தல் முடிந்தாலோ அல்லது நிறுவல் உங்களுக்காகக் காத்திருக்கும்போதோ</string>
@@ -328,10 +363,13 @@ morphe_header_custom_dark.png
     <string name="mount_downgrade_message">%1$s %2$s நிறுவப்பட்டுள்ளது. இந்த பேட்ச்-ஐ மவுண்ட் செய்வது, பழைய பதிப்பான %3$s-ஐ அதன் மேல் நிறுவி, ஆப் தரவை அப்படியே வைத்திருக்கும்</string>
     <string name="mount_downgrade_notice">புதிய பதிப்பால் சேமிக்கப்பட்ட தரவு பழைய பதிப்பில் திறக்கப்படாமல் இருக்கலாம், மேலும் தரவை அழிக்கும் வரை ஆப் தொடங்கும் போது கிராஷ் ஆகலாம்</string>
     <string name="installer_hint_conflict_system">இந்த தொகுப்பு பெயருடன் ஒரு கணினி செயலி நிறுவப்பட்டுள்ளது, மேலும் கணினி செயலிகளை அகற்ற முடியாது. அதன் சொந்த தொகுப்பு பெயரின் கீழ் அதை பேட்ச் செய்யவும், அல்லது ரூட் மூலம் மவுண்ட் செய்யவும்</string>
+    <string name="installer_hint_conflict_elsewhere">இந்த ஆப்பின் வேறு கையொப்பம் கொண்ட நகல், இந்த சாதனத்தின் மற்றொரு பயனருக்கோ அல்லது வேலைப் சுயவிவரம் அல்லது தனிப்பட்ட இடம் போன்ற மற்றொரு சுயவிவரத்திலோ நிறுவப்பட்டுள்ளது. தரவுகள் பேணப்பட்டு நீக்கப்பட்ட ஆப்பாகவும் இது இருக்கலாம். தொடர அந்த நகலை நீக்கவும்</string>
     <string name="installer_hint_conflict_permissions">இந்த செயலிகளுடன் அனுமதிகளைப் பகிர்ந்து கொள்கின்றன மற்றும் அவை வேறுவிதமாக கையொப்பமிடப்பட்டுள்ளன: %s. அவற்றை அகற்றவும், அல்லது இந்த செயலியை அதன் சொந்த தொகுப்பு பெயரின் கீழ் பேட்ச் செய்யவும்</string>
     <string name="installer_hint_conflict_permissions_unremovable">இந்த செயலிகள் இந்த செயலியுடன் அனுமதிகளைப் பகிர்ந்து கொள்கின்றன மற்றும் அவை வேறுவிதமாக கையொப்பமிடப்பட்டுள்ளன: %s. சிலவற்றை இங்கிருந்து அகற்ற முடியாது, எனவே இந்த செயலியை அதன் சொந்த தொகுப்பு பெயரின் கீழ் பேட்ச் செய்யவும்</string>
     <string name="installer_reopen">இன்ஸ்டாலரைத் திறக்கவும்</string>
+    <string name="installer_unavailable_badge">நிறுவியாளர் கிடைக்கவில்லை</string>
     <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">நீங்கள் மீண்டும் நிறுவ முயற்சிக்கலாம்</string>
     <string name="settings_section_patch_mode">பேட்ச் பயன்முறை</string>
     <string name="settings_patch_mode_ask">ஒவ்வொரு முறையும் கேட்கவும்</string>
     <string name="settings_patch_mode_ask_description">ஒவ்வொரு ஆப்பையும் பேட்ச் செய்வதற்கு முன்னால், அதை ரூட் மவுண்ட் அல்லது நிலையான நிறுவலுக்கு பேட்ச் செய்ய வேண்டுமா என்று கேட்கும்</string>
@@ -362,7 +400,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_auto_backup_signing_key">கையெழுத்திடும் விசையை உள்ளடக்கு</string>
     <string name="settings_system_auto_backup_signing_key_description">மாற்றப்பட்ட செயலிகளை கையெழுத்திடும் விசையை அமைப்புகளுடன் சேமிக்கிறது</string>
     <string name="settings_system_auto_backup_signing_key_warning_title">கையெழுத்திடும் விசையை காப்புப்பிரதி எடுக்கவா?</string>
-    <string name="settings_system_auto_backup_signing_key_warning_message">இந்தக் கோப்பைப் பெறுபவர் எவரunque உங்கள் மாற்றப்பட்ட செயலிகளின் மீது நிறுவப்படும் புதுப்பிப்புகளை கையெழுத்திட முடியும். கோப்புறையை ரகசியமாக வைத்திருங்கள் மற்றும் உங்கள் சொந்த சாதனங்களுடன் மட்டுமே பகிர்ந்து கொள்ளுங்கள்</string>
+    <string name="settings_system_auto_backup_signing_key_warning_message">இந்தக் கோப்பைப் பெறுபவர் எவரும் உங்கள் மாற்றப்பட்ட செயலிகளின் மீது நிறுவப்படும் புதுப்பிப்புகளை கையெழுத்திட முடியும். கோப்புறையை ரகசியமாக வைத்திருங்கள் மற்றும் உங்கள் சொந்த சாதனங்களுடன் மட்டுமே பகிர்ந்து கொள்ளுங்கள்</string>
     <string name="settings_system_auto_backup_footer">ஏதேனும் மாற்றங்களைச் செய்த பிறகு நீங்கள் Morphe-லிருந்து வெளியேறும்போது ஒரு நகல் சேமிக்கப்படுகிறது. சமீபத்திய %s பராமரிக்கப்படும்</string>
     <string name="settings_system_auto_backup_failed">கடைசி காப்புப்பிரதியைச் சேமிக்க முடியவில்லை. கோப்புறையை மீண்டும் தேர்வு செய்யவும்</string>
     <!-- Settings - System Tab - Files & Storage Section -->
@@ -423,6 +461,7 @@ morphe_header_custom_dark.png
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <!-- Sections the settings page lists, each opening a page of its own. A summary names what the section holds -->
     <string name="settings_section_import_export">இறக்குமதி மற்றும் ஏற்றுமதி</string>
+    <string name="reset_all">அனைத்தையும் மீட்டமை</string>
     <string name="create">உருவாக்கு</string>
     <string name="enable_all">அனைத்தையும் இயக்கு</string>
     <string name="disable_all">அனைத்தையும் முடக்கவும்</string>
@@ -436,11 +475,13 @@ morphe_header_custom_dark.png
     <!-- "%s" is the number of changes in the section -->
     <string name="download_waiting_for_network">பிணையத்திற்காக காத்திருக்கிறது</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">நிறுவப்பட்டுள்ள Morphe வேறு விசையினால் கையொப்பமிடப்பட்டுள்ளது, எனவே ஆண்ட்ராய்டால் அதை மேம்படுத்த முடியாது. அதை %1$s-இல் பேக்கப் எடுத்து, நிறுவி நீக்கிவிட்டு, பின்னர் %2$s-லிருந்து புதிய பதிப்பை நிறுவவும்</string>
     <!-- Shown while downloading when the server does not report the total size. "%1$s" is the megabytes so far. -->
     <!-- Shown under the download percentage. "%1$s" is the megabytes so far, "%2$s" the total. -->
     <string name="download_confirmation_metered">நீங்கள் தற்போது அளவிடப்பட்ட இணைப்பில் இருக்கிறீர்கள், உங்கள் சேவை வழங்குநரிடமிருந்து தரவு கட்டணங்கள் வசூலிக்கப்படலாம்</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->
+    <string name="onboarding_swipe_custom_desc">விரைவான செயல்பாடுகளுக்கு செயலி அட்டையை ஸ்வைப் செய்யவும். ஒவ்வொரு திசையும் என்ன செய்ய வேண்டும் என்பதை Settings-ல் Appearance என்பதன் கீழ் தேர்வு செய்யவும்</string>
     <!-- Translate "System" the same way as the System settings tab -->
     <!-- Tour prompt dialog shown after first successful patch install -->
     <!-- Label of a footer button beside "Skip". Keep it short, a longer one moves the buttons onto two rows -->

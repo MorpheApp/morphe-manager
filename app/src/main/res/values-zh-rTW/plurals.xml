@@ -34,6 +34,9 @@
         <item quantity="other">新增 %s 個來源</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="other">%s 個來源無法更新</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="other">%s 個應用程式的修補來源</item>
     </plurals>
@@ -159,6 +162,9 @@
         <item quantity="other">%1$s · %2$d 個新支援</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="other">自 %2$s 以來有 %1$s 個新發行版本</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="other">已啟用 %d 個連結</item>
     </plurals>

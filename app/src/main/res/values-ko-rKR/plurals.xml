@@ -34,6 +34,9 @@
         <item quantity="other">%s 개의 소스 추가</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="other">%s 개의 소스를 업데이트할 수 없음</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="other">%s 개의 앱에 대한 패치 소스</item>
     </plurals>
@@ -159,6 +162,9 @@
         <item quantity="other">%1$s · %2$d 개의 신규</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="other">%2$s 이후 %1$s 개의 새 릴리스</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="other">%d 개의 링크가 활성화됨</item>
     </plurals>

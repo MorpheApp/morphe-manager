@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Versione non modificata installata</string>
     <string name="home_app_status_newer_version">Aggiorna a %s</string>
     <string name="home_app_status_newer_patches">Nuove patch</string>
+    <string name="home_app_status_mount_hidden">Patch nascosta all\'app</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -567,6 +568,9 @@ L'app patchata non verrà installata qui. Scegli invece un APK compilato per que
     <string name="batch_patch_in_progress">La modifica in batch è già in esecuzione</string>
     <string name="batch_patch_nothing_outdated">Ogni app modificata è aggiornata</string>
     <string name="batch_queue_add_action">Aggiungi alla coda</string>
+    <string name="batch_queue_app_added">%s aggiunto alla coda</string>
+    <string name="batch_queue_app_already_added">%s è già in coda</string>
+    <string name="batch_queue_finished_unseen">Controlla prima la coda completata, poi aggiungi nuove app</string>
     <string name="batch_queue_pending_subtitle">Tocca per rivedere e avviare</string>
     <string name="batch_queue_clear_title">Eliminare la coda?</string>
     <string name="batch_queue_clear_description">Tutte le app verranno rimosse dalla coda</string>
@@ -613,6 +617,8 @@ L'app patchata non verrà installata qui. Scegli invece un APK compilato per que
     <string name="home_app_info_not_patched_description">Una versione senza patch ha sostituito quella patchata da Morphe. Patchala di nuovo per ripristinarle</string>
     <string name="home_app_info_mount_replaced_description">Un\'altra versione ha sostituito l\'app montata, quindi la patch non si applica più. Il ripristino riporta la versione con patch</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play ha aggiornato l\'app montata, quindi la patch non si applica più. Il ripristino riporta la versione con patch. Disattiva l\'aggiornamento automatico per questa app in Google Play per mantenerla con patch</string>
+    <string name="home_app_info_mount_hidden">L\'app è montata ma viene eseguita senza patch, poiché non rileva il mount. Riavvia l\'app. Se il problema persiste, disattiva lo smontaggio del modulo o l\'occultamento per l\'app nel tuo gestore root</string>
+    <string name="home_app_info_mount_hidden_by_nomount">L\'app è montata ma si apre senza patch, poiché è nell\'elenco di esclusione di NoMount. Rimuovila dall\'elenco, quindi riavvia l\'app</string>
     <string name="app_links_title">Collegamenti web supportati</string>
     <string name="app_links_description">Su Android 12+, i collegamenti ai domini supportati si aprono nel browser per impostazione predefinita, a meno che non siano approvati</string>
     <string name="app_links_unverified_banner_title">Collegamenti web non verificati</string>
@@ -924,7 +930,6 @@ La disinstallazione cancellerà definitivamente tutti i dati dell'app."</string>
     <string name="settings_appearance_blur_description">Sfuma ciò che scorre sotto intestazioni, barre e pannelli</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Lingua dell\'app</string>
-    <string name="settings_appearance_app_language_current">Lingua attuale</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Traduci i contenuti in</string>
     <string name="settings_appearance_translation_language_automatic_description">Lingua dell\'app, oppure la lingua del dispositivo quando l\'app è in inglese</string>
@@ -932,17 +937,31 @@ La disinstallazione cancellerà definitivamente tutti i dati dell'app."</string>
     <string name="settings_appearance_translations_info_title">Le traduzioni per alcune lingue potrebbero essere incomplete o mancanti</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Scala dell\'interfaccia</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Schermata home</string>
-    <string name="settings_appearance_screens">Schermi</string>
     <string name="settings_appearance_greeting_phrases">Frasi di saluto</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Mostra un messaggio di saluto</string>
     <string name="settings_appearance_repatch_notice">Avviso di re-patch</string>
     <string name="settings_appearance_repatch_notice_description">Mostra un banner quando le app modificate possono essere aggiornate</string>
+    <string name="settings_appearance_swipes">Swipe delle schede</string>
+    <string name="settings_appearance_swipes_description">Scegli cosa fare scorrendo la scheda di un\'app in ogni direzione, quindi provalo su questa scheda</string>
+    <string name="settings_appearance_swipes_left">Scorri a sinistra</string>
+    <string name="settings_appearance_swipes_right">Scorri a destra</string>
+    <string name="home_swipe_none">Nessuna</string>
+    <string name="home_swipe_switch_page">Cambia pagina</string>
+    <string name="home_swipe_patches_description">Mostra le patch disponibili per l\'app</string>
+    <string name="home_swipe_whats_new_description">Mostra le note della patch di un\'app patchata</string>
+    <string name="home_swipe_patch_description">Avvia il patching dell\'app, o la ricostruisce se è già patchata</string>
+    <string name="home_swipe_queue_description">Aggiunge l\'app alla coda di elaborazione, che attende nella schermata principale fino all\'avvio</string>
+    <string name="home_swipe_open_description">Apre l\'app se è installata</string>
+    <string name="home_swipe_reinstall_description">Installa nuovamente l\'APK patchato salvato dopo che l\'app è stata disinstallata</string>
+    <string name="home_swipe_sources_description">Sceglie quali sorgenti patchano l\'app</string>
+    <string name="home_swipe_hide_description">Nasconde la scheda dalla schermata Home</string>
+    <string name="home_swipe_delete_description">Elimina l\'app patchata dal dispositivo e da Morphe</string>
+    <string name="home_swipe_switch_page_description">Passa alla pagina successiva, come farebbe uno swipe accanto alle schede</string>
+    <string name="home_swipe_none_description">Mantiene la scheda ferma, così nulla viene attivato accidentalmente</string>
     <string name="settings_appearance_more_apps_card">Scheda Altre applicazioni</string>
     <string name="settings_appearance_more_apps_card_description">Mostra una scheda sotto le app che conduce alle patch della community</string>
-    <string name="settings_appearance_games_button">Pulsante Giochi</string>
-    <string name="settings_appearance_games_button_description">Mostra un pulsante per i mini-giochi durante il patching e nel risultato</string>
     <string name="settings_appearance_app_card_colors">Colori della scheda</string>
     <string name="settings_appearance_app_card_colors_default">Predefinita</string>
     <string name="settings_appearance_app_card_colors_default_description">Assegna a ogni app e fonte un colore specifico</string>
@@ -998,7 +1017,7 @@ La disinstallazione cancellerà definitivamente tutti i dati dell'app."</string>
 Le patch non sono interessate: abilita le patch pre-release per ciascuna fonte nell'elenco delle fonti delle patch"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Aggiornamenti automatici</string>
-    <string name="settings_auto_updates_description">Cosa fa Morphe riguardo agli aggiornamenti all\'apertura. Il comando \'pull to refresh\' esegue sempre un controllo</string>
+    <string name="settings_auto_updates_description">Cosa fa Morphe riguardo agli aggiornamenti all\'apertura. Lo scorrimento verso il basso per aggiornare esegue sempre un controllo</string>
     <string name="settings_auto_updates_download">Scarica automaticamente</string>
     <string name="settings_auto_updates_download_description">Cerca aggiornamenti all\'apertura di Morphe e scarica gli aggiornamenti delle patch su qualsiasi rete</string>
     <string name="settings_auto_updates_wifi_only">Scarica solo via Wi-Fi</string>
@@ -1020,6 +1039,8 @@ Le patch non sono interessate: abilita le patch pre-release per ciascuna fonte n
     <string name="settings_advanced_update_interval_battery_warning">I controlli in background potrebbero non funzionare in modo affidabile su dispositivi che limitano le app in background, come Xiaomi, Huawei, Samsung e OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Consenti trigger esterni</string>
     <string name="settings_advanced_external_batch_patch_description">Permette alle app di automazione di avviare il patch in batch</string>
+    <string name="settings_appearance_games_button">Pulsante Giochi</string>
+    <string name="settings_appearance_games_button_description">Mostra un pulsante per i mini-giochi durante il patching e nel risultato</string>
     <string name="external_batch_patch_title">Avvia la modifica in batch?</string>
     <string name="external_batch_patch_description">%s vuole che Morphe modifichi e installi le app</string>
     <string name="external_batch_patch_trust_caller">Consenti sempre questa app</string>
@@ -1316,7 +1337,7 @@ Dettagli: %2$s"</string>
     <string name="settings_system_export_manager_settings_fail">Impossibile esportare le impostazioni di Morphe: %s</string>
     <string name="settings_system_export_manager_settings_success">Impostazioni di Morphe esportate</string>
     <string name="settings_system_export_debug_logs">Esporta log di debug</string>
-    <string name="settings_system_export_debug_logs_description">Gestione dei file delle applicazioni modificate</string>
+    <string name="settings_system_export_debug_logs_description">Salva i log di sistema per la risoluzione dei problemi</string>
     <string name="settings_system_export_debug_logs_export_read_failed">Lettura dei log non riuscita (codice di uscita %s)</string>
     <string name="settings_system_export_debug_logs_export_failed">Esportazione dei logs non riuscita</string>
     <string name="settings_system_export_debug_logs_export_success">Logs esportati</string>
@@ -1691,6 +1712,7 @@ Dettagli: %2$s"</string>
     <string name="onboarding_signing_key_desc">Effettua il backup della chiave che firma le tue app patchate. Senza di essa, potranno essere aggiornate solo dopo la disinstallazione</string>
     <string name="onboarding_swipe_title">Gesti di scorrimento</string>
     <string name="onboarding_swipe_desc">Scorri verso destra su una scheda app per visualizzare le patch disponibili. Scorri verso sinistra per nascondere la scheda dalla schermata Home</string>
+    <string name="onboarding_swipe_custom_desc">Fai uno swipe su una scheda app per azioni rapide. Scegli cosa fa ogni direzione nelle Impostazioni, sotto Aspetto</string>
     <string name="onboarding_settings_desc">Personalizza Morphe: aspetto, opzioni avanzate e strumenti di sistema</string>
     <string name="onboarding_sources_patches_desc">Tocca per visualizzare tutte le patch disponibili da questa sorgente</string>
     <string name="onboarding_sources_version_desc">Tocca la versione per visualizzare il changelog completo per questa sorgente</string>

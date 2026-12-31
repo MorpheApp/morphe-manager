@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Korjaamaton versio asennettu</string>
     <string name="home_app_status_newer_version">Päivitä versioon %s</string>
     <string name="home_app_status_newer_patches">Uusia korjauksia</string>
+    <string name="home_app_status_mount_hidden">Paikkaus piilotettu sovellukselta</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -567,6 +568,9 @@ Muokattua sovellusta ei voida asentaa tähän. Valitse sen sijaan tälle laittee
     <string name="batch_patch_in_progress">Eräkorjaus on jo käynnissä</string>
     <string name="batch_patch_nothing_outdated">Kaikki korjatut sovellukset ovat ajan tasalla</string>
     <string name="batch_queue_add_action">Lisää jonohon</string>
+    <string name="batch_queue_app_added">%s lisätty jonoon</string>
+    <string name="batch_queue_app_already_added">%s on jo jonossa</string>
+    <string name="batch_queue_finished_unseen">Tarkista ensin valmiit jonot ja lisää sitten uusia sovelluksia</string>
     <string name="batch_queue_pending_subtitle">Tarkista ja aloita</string>
     <string name="batch_queue_clear_title">Tyhjennetäänkö jono?</string>
     <string name="batch_queue_clear_description">Sovellukset poistetaan jonosta</string>
@@ -613,6 +617,8 @@ Muokattua sovellusta ei voida asentaa tähän. Valitse sen sijaan tälle laittee
     <string name="home_app_info_not_patched_description">Versio ilman paikkauksia korvasi Morphen paikkaaman version. Paikkaa se uudelleen palauttaaksesi ne</string>
     <string name="home_app_info_mount_replaced_description">Toinen versio korvasi mountatun sovelluksen, joten paikkaus ei enää päde. Palautus palauttaa paikatun version takaisin</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play päivitti mountatun sovelluksen, joten paikkaus ei enää päde. Palautus palauttaa paikatun version takaisin. Poista sen automaattipäivitys käytöstä Google Play -kaupassa, jotta se pysyy paikattuna</string>
+    <string name="home_app_info_mount_hidden">Sovellus on asennettu, mutta se toimii ilman paikkausta, koska se ei näe asennusta. Käynnistä sovellus uudelleen. Jos tilanne jatkuu, poista moduulin purku tai piilottaminen käytöstä root-hallinnastasi</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Sovellus on asennettu, mutta se avautuu ilman paikkausta, koska se on NoMountin poikkeuslistalla. Poista se listalta ja käynnistä sovellus uudelleen</string>
     <string name="app_links_title">Tuetut verkkolinkit</string>
     <string name="app_links_description">Android 12+:ssa linkit tuettuihin verkkotunnuksiin avautuvat oletuksena selaimessasi, ellei niitä ole hyväksytty</string>
     <string name="app_links_unverified_banner_title">Vahvistamattomat verkkolinkit</string>
@@ -771,7 +777,7 @@ Poistaminen poistaa pysyvästi kaikki sovelluksen tiedot."</string>
     <string name="patcher_stop_title">Lopetetaanko muokkaus?</string>
     <string name="patcher_stop_discards">Tähänastinen edistyminen hylätään, eikä mitään asenneta</string>
     <!-- Keeps the run going, the way out of a dialog that asks whether to stop it -->
-    <string name="patcher_keep_patching">Jatka päivitystä</string>
+    <string name="patcher_keep_patching">Jatka paikkausta</string>
     <!-- Patcher Screen - Patcher Messages -->
     <string name="patcher_message_1">Muunnetaan sovelluksesi mahtavaksi… 🏆</string>
     <string name="patcher_message_2">Opetetaan vanhoille sovelluksille uusia temppuja… 🎩</string>
@@ -850,7 +856,7 @@ Poistaminen poistaa pysyvästi kaikki sovelluksen tiedot."</string>
     <!-- Counts a game keeps besides its score, shown above the field -->
     <string name="mini_game_level">Taso</string>
     <string name="mini_game_lines">Rivit</string>
-    <string name="mini_game_lives">Henget</string>
+    <string name="mini_game_lives">Elämät</string>
     <string name="mini_game_flags">Liput</string>
     <string name="mini_game_2048_picker_subtitle">Liu\'uta laattoja yhdistääksesi ne</string>
     <string name="mini_game_flappy_picker_subtitle">Napauta lentääksesi putkien läpi</string>
@@ -858,7 +864,7 @@ Poistaminen poistaa pysyvästi kaikki sovelluksen tiedot."</string>
     <string name="mini_game_snake_picker_subtitle">Syö ruokaa, älä osu itseesi</string>
     <string name="mini_game_snake_swipe_to_start">Pyyhkäise aloittaaksesi</string>
     <string name="mini_game_dino_picker_subtitle">Napauta hypätäksesi kaktusten yli</string>
-    <string name="mini_game_dino_tap_to_start">Napauta juostaaksesi</string>
+    <string name="mini_game_dino_tap_to_start">Napauta juostaksesi</string>
     <string name="mini_game_blocks_picker_subtitle">Sovita muodot, selkeät linjat</string>
     <string name="mini_game_blocks_tap_to_start">Napauta kääntääksesi, pyyhkäise liikuttaaksesi, pyyhkäise alas pudottaaksesi</string>
     <string name="mini_game_bricks_picker_subtitle">Pomputa palloa, raivaa seinä</string>
@@ -924,7 +930,6 @@ Poistaminen poistaa pysyvästi kaikki sovelluksen tiedot."</string>
     <string name="settings_appearance_blur_description">Sumuttaa otsikoiden, palkkien ja paneelien alla skrollattavan sisällön</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Sovelluksen kieli</string>
-    <string name="settings_appearance_app_language_current">Nykyinen kieli</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Käännä sisältö kielelle</string>
     <string name="settings_appearance_translation_language_automatic_description">Sovelluksen kieli tai laitteen kieli, kun sovellus on englanniksi</string>
@@ -932,17 +937,31 @@ Poistaminen poistaa pysyvästi kaikki sovelluksen tiedot."</string>
     <string name="settings_appearance_translations_info_title">Joidenkin kielten käännökset saattavat puuttua tai olla puutteellisia</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Käyttöliittymän skaalaus</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Aloitusnäyttö</string>
-    <string name="settings_appearance_screens">Ruudut</string>
     <string name="settings_appearance_greeting_phrases">Tervehdysviestit</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Näyttää tervehdysviestin</string>
     <string name="settings_appearance_repatch_notice">Uudelleenkorjausilmoitus</string>
     <string name="settings_appearance_repatch_notice_description">Näyttää bannerin, kun paikattuja sovelluksia voi päivittää</string>
+    <string name="settings_appearance_swipes">Kortin pyyhkäisyt</string>
+    <string name="settings_appearance_swipes_description">Valitse, mitä sovelluskortin pyyhkäisy tekee kumpaankin suuntaan, ja kokeile sitä tällä kortilla</string>
+    <string name="settings_appearance_swipes_left">Pyyhkäise vasemmalle</string>
+    <string name="settings_appearance_swipes_right">Pyyhkäise oikealle</string>
+    <string name="home_swipe_none">Ei mitään</string>
+    <string name="home_swipe_switch_page">Vaihda sivu</string>
+    <string name="home_swipe_patches_description">Näyttää sovellukselle saatavilla olevat korjaukset</string>
+    <string name="home_swipe_whats_new_description">Näyttää paikatun sovelluksen muutoslokin</string>
+    <string name="home_swipe_patch_description">Aloittaa sovelluksen paikkauksen tai rakentaa sen uudelleen, jos se on jo paikattu</string>
+    <string name="home_swipe_queue_description">Lisää sovelluksen eräjonoon, joka odottaa kotinäkymässä, kunnes käynnistät sen</string>
+    <string name="home_swipe_open_description">Avaa sovelluksen, jos se on asennettu</string>
+    <string name="home_swipe_reinstall_description">Asentaa tallennetun päivitetyn APK:n uudelleen sovelluksen poistamisen jälkeen</string>
+    <string name="home_swipe_sources_description">Valitsee, mitkä lähteet päivittävät sovelluksen</string>
+    <string name="home_swipe_hide_description">Piilottaa kortin aloitusnäytöltä</string>
+    <string name="home_swipe_delete_description">Poistaa muokatun sovelluksen laitteelta ja Morphesta</string>
+    <string name="home_swipe_switch_page_description">Siirtyy seuraavalle sivulle, aivan kuten pyyhkäisy korttien vierestä tekisi</string>
+    <string name="home_swipe_none_description">Pitää kortin paikallaan, jotta mitään ei käynnisty vahingossa</string>
     <string name="settings_appearance_more_apps_card">Lisää sovelluksia -kortti</string>
     <string name="settings_appearance_more_apps_card_description">Näyttää sovellusten alapuolella kortin, joka johtaa yhteisön korjauksiin</string>
-    <string name="settings_appearance_games_button">Pelipainike</string>
-    <string name="settings_appearance_games_button_description">Näyttää painikkeen minipeleihin päivityksen aikana ja tulossivulla</string>
     <string name="settings_appearance_app_card_colors">Korttien värit</string>
     <string name="settings_appearance_app_card_colors_default">Oletus</string>
     <string name="settings_appearance_app_card_colors_default_description">Anna jokaiselle sovellukselle ja lähteelle oma värinsä</string>
@@ -1020,6 +1039,8 @@ Paikkaukset eivät ole vaikutuksen alaisia: ota käyttöön esijulkaisupaikkauks
     <string name="settings_advanced_update_interval_battery_warning">Taustatarkistukset eivät välttämättä toimi luotettavasti laitteilla, jotka rajoittavat taustasovelluksia, kuten Xiaomi, Huawei, Samsung ja OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Salli ulkoiset käynnistimet</string>
     <string name="settings_advanced_external_batch_patch_description">Sallii automatisointisovellusten käynnistää joukkopatchauksen</string>
+    <string name="settings_appearance_games_button">Pelipainike</string>
+    <string name="settings_appearance_games_button_description">Näyttää painikkeen minipeleihin päivityksen aikana ja tulossivulla</string>
     <string name="external_batch_patch_title">Aloita eräkorjaus?</string>
     <string name="external_batch_patch_description">%s haluaa Morphen korjata ja asentaa sovelluksia</string>
     <string name="external_batch_patch_trust_caller">Salli tämä sovellus aina</string>
@@ -1173,10 +1194,10 @@ Kuvien mittojen on oltava seuraavat:
     <string name="installer_status_shizuku_unsupported">Asennettu Shizuku-versio ei ole tuettu.</string>
     <string name="installer_action_open_shizuku">Avaa Shizuku</string>
     <string name="installer_hint_generic">Asennus epäonnistui. Yritä uudelleen tai vaihda toiseen asennukseen.</string>
-    <string name="installer_hint_conflict_system">Järjestelmäsovellus, jolla on tämä paketin nimi, on asennettu, eikä järjestelmäsovelluksia voida poistaa. Päivitä se omalla paketin nimellään tai asenna se root-oikeuksilla</string>
+    <string name="installer_hint_conflict_system">Järjestelmäsovellus, jolla on tämä paketin nimi, on asennettu, eikä järjestelmäsovelluksia voida poistaa. Paikkaa se omalla paketin nimellään tai asenna se root-oikeuksilla</string>
     <string name="installer_hint_conflict_elsewhere">Tämän sovelluksen eri tavalla allekirjoitettu kopio on asennettu toiselle tämän laitteen käyttäjälle tai toiseen profiiliin, kuten työprofiiliin tai yksityiseen tilaan. Kyseessä voi olla myös sovellus, joka on poistettu asennuksesta, mutta jonka tiedot on säilytetty. Poista kyseinen kopio jatkaaksesi</string>
-    <string name="installer_hint_conflict_permissions">Nämä sovellukset jakavat käyttöoikeuksia tämän sovelluksen kanssa ja niillä on eri allekirjoitus: %s. Poista ne tai päivitä tämä sovellus omalla paketin nimellään</string>
-    <string name="installer_hint_conflict_permissions_unremovable">Nämä sovellukset jakavat käyttöluvat tämän sovelluksen kanssa ja on allekirjoitettu eri tavalla: %s. Joitakin ei voida poistaa täältä, joten patchaa tämä sovellus omalla paketinimellään</string>
+    <string name="installer_hint_conflict_permissions">Nämä sovellukset jakavat käyttöoikeuksia tämän sovelluksen kanssa ja niillä on eri allekirjoitus: %s. Poista ne tai paikkaa tämä sovellus omalla paketin nimellään</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Nämä sovellukset jakavat käyttöluvat tämän sovelluksen kanssa ja on allekirjoitettu eri tavalla: %s. Joitakin ei voida poistaa täältä, joten paikkaa tämä sovellus omalla paketinimellään</string>
     <string name="installer_confirm_notification_title">Vahvista asennus</string>
     <string name="installer_confirm_notification_text">Napauta viimeistelläksesi paikatun sovelluksen asennuksen</string>
     <string name="installer_reopen">Avaa asennusohjelma</string>
@@ -1497,7 +1518,7 @@ Yksityiskohdat: %2$s"</string>
     <string name="settings">Asetukset</string>
     <string name="apps">Sovellukset</string>
     <!-- Sections the settings page lists, each opening a page of its own. A summary names what the section holds -->
-    <string name="settings_section_patcher">Päivitystyökalu</string>
+    <string name="settings_section_patcher">Paikkaaja</string>
     <string name="settings_section_updates">Päivitykset</string>
     <string name="settings_section_patching">Muokkaaminen</string>
     <string name="settings_section_appearance_summary">Miten Morphe näyttää</string>
@@ -1691,6 +1712,7 @@ Yksityiskohdat: %2$s"</string>
     <string name="onboarding_signing_key_desc">Varmuuskopioi sovellustesi allekirjoitusavain. Ilman sitä niitä voi päivittää vain poistamalla ne kokonaan.</string>
     <string name="onboarding_swipe_title">Pyyhkäisyeleet</string>
     <string name="onboarding_swipe_desc">Pyyhkäise oikealle sovelluskortissa nähdäksesi sen käytettävissä olevat korjaukset. Pyyhkäise vasemmalle piilottaaksesi kortin aloitusnäytöltä</string>
+    <string name="onboarding_swipe_custom_desc">Pyyhkäise sovelluskorttia nopeita toimintoja varten. Valitse Asetuksista kohdasta Ulkoasu, mitä kukin suunta tekee</string>
     <string name="onboarding_settings_desc">Muokkaa Morphea: ulkoasua, lisäasetuksia ja järjestelmätyökaluja</string>
     <string name="onboarding_sources_patches_desc">Napauta nähdäksesi kaikki tästä lähteestä saatavilla olevat korjaukset</string>
     <string name="onboarding_sources_version_desc">Napauta versiota nähdäksesi tämän lähteen täydellisen muutoshistorian</string>

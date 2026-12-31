@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Nem módosított verzió van telepítve</string>
     <string name="home_app_status_newer_version">Frissítés a(z) %s verzióra</string>
     <string name="home_app_status_newer_patches">Új módosítások</string>
+    <string name="home_app_status_mount_hidden">A patch rejtve van az alkalmazástól</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -63,7 +64,7 @@
     <string name="home_source_updates_title">Módosításfrissítések érhetők el</string>
     <string name="home_source_updates_subtitle">Koppints a letöltéshez</string>
     <string name="home_repatch_available_subtitle">Új javítások vagy alkalmazásverziók</string>
-    <string name="home_repatch_available_add_subtitle">Koppints a sorba szorításához</string>
+    <string name="home_repatch_available_add_subtitle">Koppints a sorba helyezéshez</string>
     <string name="home_update_incomplete">A frissítés nem fejeződött be</string>
     <string name="home_update_error">A frissítés sikertelen</string>
     <string name="home_update_error_subtitle">Hiba történt a források frissítése közben</string>
@@ -71,7 +72,7 @@
     <string name="home_update_success">A források frissítése befejeződött</string>
     <string name="home_update_success_subtitle">A forrásaid naprakészek</string>
     <string name="home_sources_are_loading">Források betöltése...</string>
-    <string name="home_sources_no_patches">A engedélyezett források egyikében sincsenek foltok</string>
+    <string name="home_sources_no_patches">Az engedélyezett források egyikében sincsenek foltok</string>
     <string name="home_search_apps">Alkalmazások keresése</string>
     <string name="list_options_title">Rendezés és szűrés</string>
     <string name="list_options_state_description">Rendezés: %1$s, szűrés: %2$s</string>
@@ -275,7 +276,7 @@ Az újrapróbáláshoz frissítsd vagy importáld újra</string>
     <string name="sources_signing_key_changed_local">A fájlt nem azzal kulccsal írták alá, mint amit ez a forrás korábban használt. Ha megbízol benne töröld a forrást, majd add hozzá újra a fájlt</string>
     <string name="sources_release_incomplete_named">A(z) \'%s\' nem frissült, mert a legújabb kiadása nem tartalmaz olyan javításokat, amelyeket a Morphe be tudna tölteni</string>
     <string name="sources_release_incomplete_local">A fájl nem tartalmaz olyan javításokat, amelyeket a Morphe be tudna tölteni. Valószínűleg Android-támogatás nélkül épült</string>
-    <string name="sources_signing_key_changed">A aláírási kulcs megváltozott</string>
+    <string name="sources_signing_key_changed">Az aláírási kulcs megváltozott</string>
     <string name="sources_signing_key_missing">A kiadás nincs alájegyezve</string>
     <string name="sources_signing_key_trust_message">A legújabb kiadás egy másik kulccsal van aláírva. A fejlesztő lecserélte a kulcsát vagy valaki más publikálta ezt a kiadást. Csak akkor bízz meg benne, ha a fejlesztő bejelentette az új kulcsot</string>
     <string name="sources_signing_key_trust_message_unsigned">A legújabb kiadás nincs aláírva. A fejlesztő abbahagyta a kiadások aláírását vagy valaki más publikálta ezt a kiadást. Csak akkor bízz meg benne, ha a fejlesztő bejelentette ezt</string>
@@ -362,7 +363,7 @@ Az újrapróbáláshoz frissítsd vagy importáld újra</string>
 
 Válaszd ki, honnan szerezd be az APK-t"</string>
     <string name="home_use_installed_app">Telepített alkalmazás használata</string>
-    <string name="home_use_installed_app_description">Válasszon egy már ezen a készültéken található alkalmazást</string>
+    <string name="home_use_installed_app_description">Válasszon egy már ezen a készüléken található alkalmazást</string>
     <string name="home_open_apk_file_description">Válasszon egy APK, APKM, APKS vagy XAPK fájlt a tárterületről</string>
     <string name="home_installed_app_picker_title">Telepített alkalmazások</string>
     <string name="home_installed_app_picker_empty">Nincs alkalmazás található</string>
@@ -412,7 +413,7 @@ Válaszd ki, honnan szerezd be az APK-t"</string>
     <string name="home_invalid_signature_badge">Lehet, hogy ez nem az eredeti APK.</string>
     <string name="home_invalid_signature_broken_message">A &lt;b&gt;%s&lt;/b&gt; alkalmazáshoz választott APK aláírás-ellenőrzése sikertelen. Valószínűleg sérült, vagy nem töltődött le teljesen, ezért töltse le újra, vagy válasszon egy másik fájlt</string>
     <string name="home_invalid_signature_broken_badge">Ez az APK sérült vagy nem teljes lehet</string>
-    <string name="home_invalid_signature_expected">Várった tanúsítvány</string>
+    <string name="home_invalid_signature_expected">Várt tanúsítvány</string>
     <string name="home_invalid_signature_actual">Az APK tanúsítványa</string>
     <string name="home_invalid_signature_none">Nincs érvényes aláírás</string>
     <string name="home_split_apk_warning_title">Osztott APK észlelve</string>
@@ -568,6 +569,9 @@ A módosított alkalmazás nem telepíthető ide. Válasszon helyette egy ehhez 
     <string name="batch_patch_in_progress">A csoportos javítás már fut</string>
     <string name="batch_patch_nothing_outdated">Minden javított alkalmazás naprakész</string>
     <string name="batch_queue_add_action">Hozzáadás a várólistához</string>
+    <string name="batch_queue_app_added">%s hozzáadva a sorba</string>
+    <string name="batch_queue_app_already_added">%s már szerepel a sorban</string>
+    <string name="batch_queue_finished_unseen">Ellenőrizze először a befejezett sorban lévőket, majd adjon hozzá új alkalmazásokat</string>
     <string name="batch_queue_pending_subtitle">Koppints az áttekintéshez és a kezdéshez</string>
     <string name="batch_queue_clear_title">Várólista törlése?</string>
     <string name="batch_queue_clear_description">Minden alkalmazás eltávolításra kerül a várólistáról</string>
@@ -614,6 +618,8 @@ A módosított alkalmazás nem telepíthető ide. Válasszon helyette egy ehhez 
     <string name="home_app_info_not_patched_description">Egy módosítások nélküli verzió helyettesítette a Morphe által módosítottat. Módosítsd újra a visszaállításához</string>
     <string name="home_app_info_mount_replaced_description">Egy másik verzió váltotta fel a csatlakoztatott alkalmazást, így a javítás már nem érvényes. A visszaállítás visszahelyezi a javított verziót</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">A Google Play frissítette a csatlakoztatott alkalmazást, így a javítás már nem érvényes. A visszaállítás visszahelyezi a javított verziót. Kapcsold ki az automatikus frissítést a Google Playen, hogy javítva maradjon</string>
+    <string name="home_app_info_mount_hidden">Az alkalmazás csatolva van, de módosítás nélkül fut, mivel nem látja a csatolást. Indítsa újra az alkalmazást. Ha ez továbbra is fennáll, kapcsolja ki a modul leválasztását vagy rejtetését a root kezelőjében</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Az alkalmazás csatolva van, de módosítás nélkül nyílik meg, mivel a NoMount kizárási listáján szerepel. Vegye le a listáról, majd indítsa újra az alkalmazást</string>
     <string name="app_links_title">Támogatott webes hivatkozások</string>
     <string name="app_links_description">Android 12+ rendszeren a támogatott domainekre mutató hivatkozások alapértelmezetten a böngésződben nyílnak meg, hacsak nem hagyod jóvá</string>
     <string name="app_links_unverified_banner_title">Nem ellenőrzött webes hivatkozások</string>
@@ -921,11 +927,10 @@ Az eltávolítás véglegesen törli az alkalmazás összes adatát."</string>
     <string name="settings_appearance_glass_frosted">Matt</string>
     <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
     <string name="settings_appearance_glass_liquid">Folyékony</string>
-    <string name="settings_appearance_glass_liquid_description">Lencse처럼 torzítja a fejlécek, sávok és panelek alatt görgetett tartalmat</string>
+    <string name="settings_appearance_glass_liquid_description">Lencseként torzítja a fejlécek, sávok és panelek alatt görgetett tartalmat</string>
     <string name="settings_appearance_blur_description">Elmosítja a fejlécek, sávok és panelek alatt görgetett tartalmat</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Alkalmazás nyelve</string>
-    <string name="settings_appearance_app_language_current">Jelenlegi nyelv</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Tartalom fordítása a következő nyelvre</string>
     <string name="settings_appearance_translation_language_automatic_description">Az alkalmazás nyelve, vagy az eszköz nyelve, amennyiben az alkalmazás angol nyelven fut</string>
@@ -933,17 +938,31 @@ Az eltávolítás véglegesen törli az alkalmazás összes adatát."</string>
     <string name="settings_appearance_translations_info_title">Egyes nyelvek fordításai hiányozhatnak vagy hiányosak lehetnek</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Felület mérete</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Kezdőképernyő</string>
-    <string name="settings_appearance_screens">Képernyők</string>
     <string name="settings_appearance_greeting_phrases">Üdvözlő szövegek</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Üdvözlő üzenet megjelenítése</string>
     <string name="settings_appearance_repatch_notice">Újrajavítási értesítés</string>
     <string name="settings_appearance_repatch_notice_description">Bannert jelenít meg, ha a javított alkalmazások frissíthetőek</string>
+    <string name="settings_appearance_swipes">Kártyahúzások</string>
+    <string name="settings_appearance_swipes_description">Válassza ki, hogy az alkalmazáskártya húzása milyen műveletet váltson ki az egyes irányokban, majd próbálja ki ezen a kártyán</string>
+    <string name="settings_appearance_swipes_left">Húzd balra</string>
+    <string name="settings_appearance_swipes_right">Húzd jobbra</string>
+    <string name="home_swipe_none">Egyik sem</string>
+    <string name="home_swipe_switch_page">Oldal váltása</string>
+    <string name="home_swipe_patches_description">Megmutatja az alkalmazáshoz elérhető módosításokat</string>
+    <string name="home_swipe_whats_new_description">Megmutatja egy módosított alkalmazás módosítási naplóját</string>
+    <string name="home_swipe_patch_description">Indítja az alkalmazás módosítását, vagy újraépíti azt, ha már módosítva van</string>
+    <string name="home_swipe_queue_description">Hozzáadja az alkalmazást a tömeges sorba, amely a kezdőképernyőn vár, amíg elindítod</string>
+    <string name="home_swipe_open_description">Megnyitja az alkalmazást, ha telepítve van</string>
+    <string name="home_swipe_reinstall_description">Újra telepíti a mentett módosított APK-t az alkalmazás eltávolítása után</string>
+    <string name="home_swipe_sources_description">Kiválasztja, hogy mely források módosítsák az alkalmazást</string>
+    <string name="home_swipe_hide_description">Elrejti a kártyát a kezdőképernyőről</string>
+    <string name="home_swipe_delete_description">Törli a módosított alkalmazást a készülékről és a Morphe alkalmazásból</string>
+    <string name="home_swipe_switch_page_description">Áttér a következő oldalra, hasonlóan a kártyák melletti törléshez</string>
+    <string name="home_swipe_none_description">Mozgástlanul hagyja a kártyát, hogy semmi ne induljon véletlenül</string>
     <string name="settings_appearance_more_apps_card">További alkalmazások kártya</string>
     <string name="settings_appearance_more_apps_card_description">Kártyát jelenít az alkalmazások alatt, amely a közösségi javításokhoz vezet</string>
-    <string name="settings_appearance_games_button">Játékok gomb</string>
-    <string name="settings_appearance_games_button_description">Gombot jelenít a mini-játékokhoz a patchelés során és az eredménynél</string>
     <string name="settings_appearance_app_card_colors">Kártyaszínek</string>
     <string name="settings_appearance_app_card_colors_default">Alapértelmezett</string>
     <string name="settings_appearance_app_card_colors_default_description">Adjon egy saját színt minden alkalmazásnak és forrásnak</string>
@@ -1002,7 +1021,7 @@ A javításokat ez nem érinti: az előzetes javításokat forrásonként a jav�
     <string name="settings_auto_updates_description">Hogyan kezeli a Morphe a frissítéseket nyitáskor. A lehúzással történő frissítés mindig ellenőriz</string>
     <string name="settings_auto_updates_download">Automatikus letöltés</string>
     <string name="settings_auto_updates_download_description">Frissítésekre ellenőriz nyitáskor, és bármilyen hálózaton letölti a módosításfrissítéseket</string>
-    <string name="settings_auto_updates_wifi_only">Csak Wi-Fi überleten letöltés</string>
+    <string name="settings_auto_updates_wifi_only">Csak Wi-Fi-n letöltés</string>
     <string name="settings_auto_updates_wifi_only_description">Mobiladatok esetén csak ellenőrzi és megjeleníti az elérhető tartalmat</string>
     <string name="settings_auto_updates_check_only">Csak ellenőrzés</string>
     <string name="settings_auto_updates_check_only_description">Megjeleníti az elérhető frissítéseket, és letölti őket, ha rákattint</string>
@@ -1021,6 +1040,8 @@ A javításokat ez nem érinti: az előzetes javításokat forrásonként a jav�
     <string name="settings_advanced_update_interval_battery_warning">A háttérben történő ellenőrzések nem működhetnek megbízhatóan olyan eszközökön, amelyek korlátozzák a háttérben futó alkalmazásokat, például a Xiaomi, Huawei, Samsung és OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Külső események engedélyezése</string>
     <string name="settings_advanced_external_batch_patch_description">Automatizációs alkalmazások számára lehetővé teszi a kötegelt patchelést</string>
+    <string name="settings_appearance_games_button">Játékok gomb</string>
+    <string name="settings_appearance_games_button_description">Gombot jelenít a mini-játékokhoz a patchelés során és az eredménynél</string>
     <string name="external_batch_patch_title">Elindítsa a csoportos javítást?</string>
     <string name="external_batch_patch_description">A(z) %s alkalmazás javításokat és telepítéseket szeretne végrehajtani a Morphe-val</string>
     <string name="external_batch_patch_trust_caller">Mindig engedélyezze ezt az alkalmazást</string>
@@ -1065,7 +1086,7 @@ A javításokat ez nem érinti: az előzetes javításokat forrásonként a jav�
     <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
     <string name="settings_advanced_access_token_account">Bejelentkezve a %1$s oldalára, mint %2$s</string>
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
-    <string name="settings_advanced_access_token_rejected">A %s elutasította ezt a tokent. Lehet, hogy lejárt vagy visszrevont</string>
+    <string name="settings_advanced_access_token_rejected">A %s elutasította ezt a tokent. Lehet, hogy lejárt vagy visszavont</string>
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_unreachable">Nem sikerült elérni a %s szerverét a token ellenőrzéséhez</string>
     <string name="settings_advanced_github_pat_export_include_label">Felvétel az exportált beállítások közé</string>
@@ -1170,7 +1191,7 @@ A képek méretei a következőknek kell lenniük:
     <string name="mount_stock_mismatch_message">A telepített alkalmazás nem az eredeti. Válassza ki az eredeti APK-t, vagy telepítse újra a gyári verziót, majd próbálja meg újra a csatolást</string>
     <string name="mount_downgrade_title">Régebbi verzió telepítése?</string>
     <string name="mount_downgrade_message">A %1$s %2$s telepítve van. A patch alkalmazása a régebbi %3$s verziót telepíti rá, az alkalmazás adatainak megőrzésével</string>
-    <string name="mount_downgrade_notice">A újabb verzió által mentett adatokt nem lehet megnyitni a régebbi verzióban, és az alkalmazás összeomlhat az indításkor, amíg az adatokat töröljük</string>
+    <string name="mount_downgrade_notice">Az újabb verzió által mentett adatokat nem lehet megnyitni a régebbi verzióban, és az alkalmazás összeomlhat az indításkor, amíg az adatokat töröljük</string>
     <string name="installer_status_shizuku_unsupported">A telepített Shizuku verzió nem támogatott</string>
     <string name="installer_action_open_shizuku">Shizuku megnyitása</string>
     <string name="installer_hint_generic">A telepítés sikertelen volt. Próbáld újra, vagy válts egy másik telepítőre</string>
@@ -1291,14 +1312,14 @@ Részletek: %2$s"</string>
     <string name="settings_system_auto_backup_switch">Automatikusan mentés</string>
     <string name="settings_system_auto_backup_now">Mentés most</string>
     <string name="settings_system_auto_backup_saved">Mentés sikeres</string>
-    <string name="settings_system_auto_backup_interval_description">A Morphe legalább ennyi időt wait az egy másolat elkészítése után a következő előtt</string>
+    <string name="settings_system_auto_backup_interval_description">A Morphe legalább ennyi időt vár az egy másolat elkészítése után a következő előtt</string>
     <string name="settings_system_auto_backup_description">Menti a Morphe beállításait egy kiválasztott mappába</string>
     <string name="settings_system_auto_backup_last">Utolsó mentés: %s</string>
     <string name="settings_system_auto_backup_folder">Mappa</string>
     <string name="settings_system_auto_backup_folder_name">Morphe biztonsági másolatok</string>
     <string name="settings_system_auto_backup_folder_failed">Nem sikerült használni ezt a mappát: %s</string>
     <string name="settings_system_auto_backup_interval">Mentés gyakorisága</string>
-    <string name="settings_system_auto_backup_signing_key">Aláírási kulcs be inclusion-ja</string>
+    <string name="settings_system_auto_backup_signing_key">Aláírási kulcs mentése</string>
     <string name="settings_system_auto_backup_signing_key_description">Menti a módosított alkalmazásokat aláíró kulcsot a beállítások mellé</string>
     <string name="settings_system_auto_backup_signing_key_warning_title">Mentjük az aláírási kulcsot?</string>
     <string name="settings_system_auto_backup_signing_key_warning_message">Bárki, aki hozzájut ehhez a fájlhoz, aláírhat olyan frissítéseket, amelyek felülírják a módosított alkalmazásaidat. Tartsd a mappát privátnak, és oszd meg csak a saját eszközeiddel</string>
@@ -1358,7 +1379,7 @@ Részletek: %2$s"</string>
     <string name="settings_system_storage_open_app_info_title">Android alkalmazástár megnyitása</string>
     <string name="settings_system_storage_open_app_info_description">Morphe adatok kezelése vagy törlése a rendszerbeállításokon keresztül</string>
     <string name="settings_system_save_original_apks_title">Tartsd meg az eredeti APK fájlokat</string>
-    <string name="settings_system_save_original_apks_description">Használja újra az eredeti APK-t a مجátomáskor, anélkül hogy újra ki kellene választania a fájlt</string>
+    <string name="settings_system_save_original_apks_description">Használja újra az eredeti APK-t az újramódosításkor, anélkül hogy újra ki kellene választania a fájlt</string>
     <string name="settings_system_save_patched_apks_title">Tartsd meg a patch-elt APK fájlokat</string>
     <string name="settings_system_save_patched_apks_description">Tartson egy másolatot a későbbi exportáláshoz vagy újratelepítéshez</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
@@ -1422,7 +1443,7 @@ Részletek: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly">Segítő azonnali megnyitása</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Átlépi a letöltési útmutatót, és megnyitja a megbízható segítőt</string>
     <string name="settings_system_apk_download_helper_auto_batch">APK-k automatikus letöltése csomagban</string>
-    <string name="settings_system_apk_download_helper_auto_batch_description">Ellenőrzi a sorban álló összes alkalmazást a foltok által támogatott legújabb verzió tekintetében, és letölti az első megbízható segéddelűvel, ha az hiányzik vagy elavult</string>
+    <string name="settings_system_apk_download_helper_auto_batch_description">Ellenőrzi a sorban álló összes alkalmazást a foltok által támogatott legújabb verzió tekintetében, és letölti az első megbízható segédprogrammal, ha az hiányzik vagy elavult</string>
     <string name="settings_system_apk_download_helper_auto_unverifiable">Ellenőrizetlen APK-k automatikus letöltése</string>
     <string name="settings_system_apk_download_helper_auto_unverifiable_description">Az olyan APK-kat is letölti, amelyek aláírását a Morphe nem tud ellenőrizni, így a módosított fájlok nem lesznek észrevehetők</string>
     <!-- File Picker -->
@@ -1445,7 +1466,7 @@ Részletek: %2$s"</string>
     <string name="file_picker_new_folder_description">Létrehozva a %1$s mappában, és azonnal megnyitva</string>
     <string name="file_picker_folder_name_taken">Már létezik egy ilyen nevű elem</string>
     <string name="file_picker_folder_name_invalid">A mappa neve nem tartalmazhat \" * / : &lt; &gt; ? \\ | karaktereket</string>
-    <string name="file_picker_new_folder_failed">A mappa nem oluşturható</string>
+    <string name="file_picker_new_folder_failed">A mappa nem hozható létre</string>
     <!-- Settings - System Tab - About Section -->
     <string name="settings_system_about">Névjegy</string>
     <string name="settings_about_section_project">Projekt</string>
@@ -1459,7 +1480,7 @@ Részletek: %2$s"</string>
     <string name="about_link_donate">Adományozás</string>
     <string name="about_link_website">Weboldal</string>
     <string name="about_link_translations">Fordítások</string>
-    <string name="contributors">Hozzálisoulók</string>
+    <string name="contributors">Közreműködők</string>
     <!-- Periods the contributors are listed for, picked from a menu in the header -->
     <string name="contributors_all_time">Mindig</string>
     <string name="contributors_6_months">6 hónap</string>
@@ -1540,7 +1561,7 @@ Részletek: %2$s"</string>
     <string name="remove">Eltávolítás</string>
     <string name="exclude">Kizárás</string>
     <string name="excluded">Kizárt</string>
-    <string name="include">Bevés</string>
+    <string name="include">Belefoglalás</string>
     <string name="disable">Letiltás</string>
     <string name="enable">Engedélyezés</string>
     <string name="enable_all">Minden módosítás engedélyezése</string>
@@ -1692,6 +1713,7 @@ Részletek: %2$s"</string>
     <string name="onboarding_signing_key_desc">Biztosítson biztonsági mentést az aláíró kulcsról, amellyel módosított alkalmazásait jelöli. Enélkül csak az alkalmazások eltávolítása után frissíthetők</string>
     <string name="onboarding_swipe_title">Csúsztatásos gesztusok</string>
     <string name="onboarding_swipe_desc">Csúsztass jobbra egy alkalmazáskártyán a rendelkezésre álló patchekért. Csúsztass balra, hogy elrejtsd a kártyát a kezdőképernyőről</string>
+    <string name="onboarding_swipe_custom_desc">Húzza el egy alkalmazás kártyáját a gyors műveletekért. Válassza ki a Beállítások > Megjelenés menüben, hogy az egyes irányok mit tegyenek</string>
     <string name="onboarding_settings_desc">A Morphe testreszabása: megjelenés, haladó beállítások és rendszereszközök</string>
     <string name="onboarding_sources_patches_desc">Érintsd meg a forrásból elérhető összes patch megtekintéséhez</string>
     <string name="onboarding_sources_version_desc">Érintsd meg a verziót a forráshoz tartozó teljes változási napló megtekintéséhez</string>

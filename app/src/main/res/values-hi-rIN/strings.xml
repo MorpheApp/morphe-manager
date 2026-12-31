@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">​बिना पैच वाला वर्ज़न इंस्टॉल है</string>
     <string name="home_app_status_newer_version">%s पर अपडेट करें</string>
     <string name="home_app_status_newer_patches">नए पैच</string>
+    <string name="home_app_status_mount_hidden">ऐप से पैच छिपा हुआ है</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">टीवी</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -315,8 +316,8 @@
     <string name="home_apk_use_installed_unverified">इंस्टॉल किए गए ऐप के हस्ताक्षर को सत्यापित नहीं किया जा सका, इसलिए यह पहले से ही पैच किया जा सकता है</string>
     <string name="home_unverified">असत्यापित</string>
     <string name="home_install_verification_pending">इंस्टॉल की जाँच हो रही है…</string>
-    <string name="home_app_info_install_unverified">Morphe इस बात की पुष्टि नहीं कर सकता कि यह वही बिल्ड है जिसे उसने पैच किया था। इसके कार्यों को वापस लाने के लिए इसे फिर से पैच करें या सहेजे गए APK को पुनर इंस्टॉल करें</string>
-    <string name="home_app_info_no_saved_apk">कोई प्रतिलिपि APK नहीं है। पट्च करना पुनः APK फ़ाइल का चयन करना आवश्यक होगा</string>
+    <string name="home_app_info_install_unverified">Morphe इस बात की पुष्टि नहीं कर सकता कि यह वही बिल्ड है जिसे उसने पैच किया था। इसके कार्यों को वापस लाने के लिए इसे फिर से पैच करें या सहेजे गए APK को पुनः इंस्टॉल करें</string>
+    <string name="home_app_info_no_saved_apk">कोई प्रतिलिपि APK नहीं है। पैच करना पुनः APK फ़ाइल का चयन करना आवश्यक होगा</string>
     <string name="home_version_requires_android">Android %s+ की आवश्यकता है</string>
     <string name="home_apk_no_compatible_versions_title">इस डिवाइस पर समर्थित नहीं है</string>
     <string name="home_apk_no_compatible_versions_message">&lt;b&gt;%1$s&lt;/b&gt; के Android %2$s (API %3$s) के लिए कोई समर्थित संस्करण नहीं है। सभी घोषित संस्करणों के लिए उच्चतर Android संस्करण की आवश्यकता है</string>
@@ -567,6 +568,9 @@
     <string name="batch_patch_in_progress">बैच पैचिंग पहले से ही चल रही है</string>
     <string name="batch_patch_nothing_outdated">प्रत्येक पैच किया गया ऐप अप टू डेट है</string>
     <string name="batch_queue_add_action">कतार में जोड़ें</string>
+    <string name="batch_queue_app_added">%s कतार में जोड़ा गया</string>
+    <string name="batch_queue_app_already_added">%s पहले से ही कतार में है</string>
+    <string name="batch_queue_finished_unseen">पहले समाप्त हुई कतार की जाँच करें, फिर नए ऐप्स जोड़ें</string>
     <string name="batch_queue_pending_subtitle">समीक्षा करने के लिए टैप करें और शुरू करें</string>
     <string name="batch_queue_clear_title">कतार साफ़ करें?</string>
     <string name="batch_queue_clear_description">सभी ऐप्स कतार से हटा दिए जाएंगे</string>
@@ -613,6 +617,8 @@
     <string name="home_app_info_not_patched_description">बिना पैच वाले एक वर्शन ने Morphe द्वारा पैच किए गए वर्शन की जगह ले ली है। उन्हें वापस लाने के लिए इसे फिर से पैच करें</string>
     <string name="home_app_info_mount_replaced_description">किसी अन्य संस्करण ने माउंटेड ऐप को बदल दिया, इसलिए पैच अब लागू नहीं होता। पुनर्स्थापित करने पर पैच किया गया संस्करण वापस आ जाता है</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play ने माउंटेड ऐप को अपडेट कर दिया, इसलिए पैच अब लागू नहीं होता। पुनर्स्थापित करने पर पैच किया गया संस्करण वापस आ जाता है। इसे पैच रखने के लिए Google Play में इसके लिए ऑटो-अपडेट बंद कर दें</string>
+    <string name="home_app_info_mount_hidden">ऐप माउंट है लेकिन बिना पैच के चल रहा है, क्योंकि यह माउंट को नहीं देख पा रहा है। ऐप को रीस्टार्ट करें। यदि यह बना रहता है, तो अपने रूट मैनेजर में इसके लिए मॉड्यूल अनमाउंटिंग या हाइडिंग बंद करें</string>
+    <string name="home_app_info_mount_hidden_by_nomount">ऐप माउंट है लेकिन बिना पैच के खुल रहा है, क्योंकि यह NoMount की एक्सक्लूजन लिस्ट में है। इसे लिस्ट से हटाएं, फिर ऐप को रीस्टार्ट करें</string>
     <string name="app_links_title">सपोर्टेड वेब लिंक</string>
     <string name="app_links_description">Android 12+ पर, सपोर्टेड डोमेन के लिंक तब तक डिफ़ॉल्ट रूप से ब्राउज़र में खुलते हैं जब तक उन्हें अनुमति न दी जाए</string>
     <string name="app_links_unverified_banner_title">वेब लिंक सत्यापित नहीं हैं</string>
@@ -817,7 +823,7 @@
     <string name="install_app_success">सफलतापूर्वक इंस्टॉल हो गया</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <string name="install_app_not_recorded">ऐप इंस्टॉल हो गया है, लेकिन Morphe इसे आपके पैच किए गए ऐप्स में नहीं जोड़ सका</string>
-    <string name="install_app_fail">अप्लिकेशन को तैयार करना असफल रहा: %s</string>
+    <string name="install_app_fail">ऐप इंस्टॉल करना विफल रहा: %s</string>
     <string name="install_ignore_signature">फिर भी स्थापित करें</string>
     <string name="install_ignore_signature_description">ऐप डेटा रखता है, लेकिन केवल तभी काम करता है जब कोई रूट मॉड्यूल Android की हस्ताक्षर सत्यापन अक्षम करता है।</string>
     <string name="uninstall_app_fail">ऐप को अनइंस्टॉल करने में विफल: %s</string>
@@ -889,7 +895,7 @@
     <string name="settings_appearance_background_random_interval_daily">दैनिक</string>
     <string name="settings_appearance_background_random_interval_3days">हर 3 दिन में</string>
     <string name="settings_appearance_parallax_effect">परालैक्स प्रभाव</string>
-    <string name="settings_appearance_parallax_effect_description">डिवाइस को झुकाने पर पृष्ठभूमि को मधयम गति से बदलना</string>
+    <string name="settings_appearance_parallax_effect_description">डिवाइस को झुकाने पर पृष्ठभूमि को मध्यम गति से बदलना</string>
     <string name="settings_appearance_seasonal_themes">मौसमी थीम</string>
     <string name="settings_appearance_seasonal_themes_description">छुट्टियों के दौरान उत्सवी पृष्ठभूमियाँ और शुभकामनाएँ</string>
     <!-- %1$s is a holiday background name, such as Halloween. %2$s is a date, such as November 1 -->
@@ -924,7 +930,6 @@
     <string name="settings_appearance_blur_description">हेडर, बार और पैनल के नीचे स्क्रॉल होने वाली सामग्री को धुंधला करता है</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">एप्लिकेशन भाषा</string>
-    <string name="settings_appearance_app_language_current">वर्तमान भाषा</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">सामग्री का अनुवाद करें इसमें</string>
     <string name="settings_appearance_translation_language_automatic_description">ऐप की भाषा, या डिवाइस की भाषा जब ऐप अंग्रेजी में हो</string>
@@ -932,17 +937,31 @@
     <string name="settings_appearance_translations_info_title">कुछ भाषाओं के लिए अनुवाद या अपूर्ण अनुवाद उपलब्ध हो सकते हैं</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">इंटरफ़ेस स्केल</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">मुखपृष्ठ</string>
-    <string name="settings_appearance_screens">स्क्रीन</string>
     <string name="settings_appearance_greeting_phrases">अभिवादन वाक्यांश</string>
     <string name="settings_appearance_greeting_phrases_subtitle">अभिवादन संदेश दिखाता है</string>
     <string name="settings_appearance_repatch_notice">पुनः पैच सूचना</string>
     <string name="settings_appearance_repatch_notice_description">जब पैच किए गए ऐप्स को अपडेट किया जा सकता है, तब एक बैनर दिखाता है</string>
+    <string name="settings_appearance_swipes">कार्ड स्वाइप</string>
+    <string name="settings_appearance_swipes_description">चुनें कि ऐप कार्ड को प्रत्येक दिशा में स्वाइप करने से क्या होता है, फिर इसे इस कार्ड पर आज़माएँ</string>
+    <string name="settings_appearance_swipes_left">बाएँ स्वाइप करें</string>
+    <string name="settings_appearance_swipes_right">दाएँ स्वाइप करें</string>
+    <string name="home_swipe_none">कोई नहीं</string>
+    <string name="home_swipe_switch_page">पेज बदलें</string>
+    <string name="home_swipe_patches_description">ऐप के लिए उपलब्ध पैच दिखाता है</string>
+    <string name="home_swipe_whats_new_description">पैच किए गए ऐप के पैच नोट्स दिखाता है</string>
+    <string name="home_swipe_patch_description">ऐप को पैच करना शुरू करता है, या यदि यह पहले से पैच है तो इसे दोबारा बनाता है</string>
+    <string name="home_swipe_queue_description">ऐप को बैच क्यू में जोड़ता है, जो आपके द्वारा शुरू करने तक होम स्क्रीन पर प्रतीक्षा करता है</string>
+    <string name="home_swipe_open_description">यदि ऐप इंस्टॉल है तो उसे खोलता है</string>
+    <string name="home_swipe_reinstall_description">ऐप अनइंस्टॉल होने के बाद सहेजे गए पैच किए गए APK को फिर से इंस्टॉल करता है</string>
+    <string name="home_swipe_sources_description">यह चुनें कि कौन से स्रोत ऐप को पैच करते हैं</string>
+    <string name="home_swipe_hide_description">होम स्क्रीन से कार्ड को छिपाता है</string>
+    <string name="home_swipe_delete_description">पैच किए गए ऐप को डिवाइस से और Morphe से हटाता है</string>
+    <string name="home_swipe_switch_page_description">अगले पेज पर जाता है, जैसा कि कार्ड के बगल में स्वाइप करने से होता है</string>
+    <string name="home_swipe_none_description">कार्ड को स्थिर रखता है, ताकि गलती से कुछ भी ट्रिगर न हो</string>
     <string name="settings_appearance_more_apps_card">और ऐप्स कार्ड</string>
     <string name="settings_appearance_more_apps_card_description">ऐप्स के नीचे एक कार्ड दिखाता है जो कम्युनिटी पैच की ओर ले जाता है</string>
-    <string name="settings_appearance_games_button">गेम्स बटन</string>
-    <string name="settings_appearance_games_button_description">पैचिंग के दौरान और परिणाम पर मिनी-गेम्स के लिए एक बटन दिखाता है</string>
     <string name="settings_appearance_app_card_colors">कार्ड रंग</string>
     <string name="settings_appearance_app_card_colors_default">डिफ़ॉल्ट</string>
     <string name="settings_appearance_app_card_colors_default_description">प्रत्येक ऐप और स्रोत को अपना अलग रंग दें</string>
@@ -982,7 +1001,7 @@
     <string name="settings_appearance_app_icon_mark_color">रंगीन</string>
     <string name="settings_appearance_app_icon_mark_white">सफ़ेद</string>
     <string name="settings_appearance_app_icon_mark_black">काला</string>
-    <string name="settings_appearance_app_icon_change_dialog_title">एप्लिकेशन आइकॉन बदलें? फिर से स्टार्ट करना होगा।</string>
+    <string name="settings_appearance_app_icon_change_dialog_title">एप्लिकेशन आइकॉन बदलें?</string>
     <!-- %s is the name of the icon picked -->
     <string name="settings_appearance_app_icon_change_restarts">&lt;b&gt;%s&lt;/b&gt; पर स्विच करने के लिए Morphe रीस्टार्ट होगा</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
@@ -1020,6 +1039,8 @@
     <string name="settings_advanced_update_interval_battery_warning">Xiaomi, Huawei, Samsung और OnePlus जैसे उन उपकरणों पर बैकग्राउंड चेक विश्वसनीय रूप से नहीं चल सकते हैं जो बैकग्राउंड ऐप्स को प्रतिबंधित करते हैं</string>
     <string name="settings_advanced_external_batch_patch">बाहरी ट्रिगर की अनुमति दें</string>
     <string name="settings_advanced_external_batch_patch_description">स्वचालन ऐप्स को बैच पैचिंग शुरू करने देता है</string>
+    <string name="settings_appearance_games_button">गेम्स बटन</string>
+    <string name="settings_appearance_games_button_description">पैचिंग के दौरान और परिणाम पर मिनी-गेम्स के लिए एक बटन दिखाता है</string>
     <string name="external_batch_patch_title">बैच पैचिंग शुरू करें?</string>
     <string name="external_batch_patch_description">%s चाहता है कि Morphe ऐप्स को पैच और इंस्टॉल करे</string>
     <string name="external_batch_patch_trust_caller">हमेशा इस ऐप की अनुमति दें</string>
@@ -1257,7 +1278,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_notifications_ringtone_picker_title">एक धुन चुनें</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">साइनिंग कुंजी</string>
-    <string name="settings_system_signing_key_description">पैच्ड ऐप्स को साइन करने वाले कुंजी को बैकअप या पुनर्स्थापित करता है</string>
+    <string name="settings_system_signing_key_description">पैच्ड ऐप्स को साइन करने वाली कुंजी को बैकअप या पुनर्स्थापित करता है</string>
     <string name="settings_system_signing_key_dialog_description">Morphe द्वारा पैच किया गया हर ऐप इसी कुंजी से साइन किया जाता है। इसकी एक प्रति सुरक्षित रखें: इसके बिना पैच किए गए ऐप को अपडेट करने के लिए पहले उसे अनइंस्टॉल करना होगा</string>
     <string name="settings_system_signing_key_missing">Morphe आपके पहले पैच के साथ एक बनाता है।</string>
     <string name="settings_system_signing_key_created">%s को बनाया गया</string>
@@ -1297,9 +1318,9 @@ morphe_header_custom_dark.png
     <string name="settings_system_auto_backup_folder_name">Morphe बैकअप</string>
     <string name="settings_system_auto_backup_folder_failed">इस फ़ोल्डर का उपयोग नहीं किया जा सका: %s</string>
     <string name="settings_system_auto_backup_interval">बैकअप आवृत्ति</string>
-    <string name="settings_system_auto_backup_signing_key">साइनिंग की शामिल करें</string>
-    <string name="settings_system_auto_backup_signing_key_description">सेटिंग्स के साथ उस की को सहेजता है जो पैच किए गए ऐप्स को साइन करती है</string>
-    <string name="settings_system_auto_backup_signing_key_warning_title">साइनिंग की का बैकअप लें?</string>
+    <string name="settings_system_auto_backup_signing_key">साइनिंग कुंजी शामिल करें</string>
+    <string name="settings_system_auto_backup_signing_key_description">सेटिंग्स के साथ उस कुंजी को सहेजता है जो पैच किए गए ऐप्स को साइन करती है</string>
+    <string name="settings_system_auto_backup_signing_key_warning_title">साइनिंग कुंजी का बैकअप लें?</string>
     <string name="settings_system_auto_backup_signing_key_warning_message">जिस किसी को भी यह फ़ाइल मिलेगी, वह आपके पैच किए गए ऐप्स पर इंस्टॉल होने वाले अपडेट को साइन कर सकता है। फ़ोल्डर को निजी रखें और इसे केवल अपने स्वयं के उपकरणों के साथ साझा करें</string>
     <string name="settings_system_auto_backup_footer">जब आप कुछ बदलने के बाद Morphe छोड़ते हैं तो एक कॉपी सहेजी जाती है। नवीनतम %s रखे जाते हैं</string>
     <string name="settings_system_auto_backup_failed">पिछला बैकअप सहेजा नहीं जा सका। फिर से फ़ोल्डर चुनें</string>
@@ -1381,7 +1402,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_patch_selection_reset_source_confirm_title">स्रोत चयन रीसेट करें?</string>
     <string name="settings_system_patch_selection_total_summary_format">%1$s · %2$s</string>
     <string name="settings_system_patch_selection_source_format">स्रोत #%s</string>
-    <string name="settings_system_patch_selection_reset_all_warning">यह सभी पैकेजों और स्रोतों के लिए सहेजे गए सभी पटच चयन को स्थायी रूप से हटाएगा</string>
+    <string name="settings_system_patch_selection_reset_all_warning">यह सभी पैकेजों और स्रोतों के लिए सहेजे गए सभी पैच चयन को स्थायी रूप से हटाएगा</string>
     <string name="settings_system_patch_selection_reset_source_warning">यह &lt;b&gt;%1$s&lt;/b&gt; में &lt;b&gt;%2$s&lt;/b&gt; के लिए सहेजे गए पैच चयन को स्थायी रूप से हटा देगा</string>
     <string name="settings_system_patch_selection_reset_selected_warning">यह चयनित पैकेजों के लिए सहेजे गए सभी पैच चयन को स्थायी रूप से हटा देगा</string>
     <string name="settings_system_export_source_data_fail">स्रोत डेटा निर्यात करने में विफल</string>
@@ -1389,7 +1410,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_import_source_data_fail">स्रोत डेटा आयात करने में विफल</string>
     <string name="settings_system_import_source_data_success">स्रोत डेटा सफलतापूर्वक आयात किया गया</string>
     <string name="settings_system_selected_patches_section">चयनित पैच</string>
-    <string name="settings_system_no_patches_or_options">कोई पटच या विकल्प सहेजे गए नहीं</string>
+    <string name="settings_system_no_patches_or_options">कोई पैच या विकल्प सहेजे गए नहीं</string>
     <!-- Selection panel: saved selection, sets and copies -->
     <string name="selection_panel_title">चयन</string>
     <string name="selection_panel_copy_into">%s में कॉपी करें</string>
@@ -1574,7 +1595,7 @@ morphe_header_custom_dark.png
     <string name="accessibility_move_down">नीचे ले जाएं</string>
     <string name="accessibility_app_moved_announcement">%1$s को %3$s के %2$s स्थान पर ले जाया गया</string>
     <string name="accessibility_scroll_to_top">सूची के शीर्ष पर स्क्रॉल करें</string>
-    <string name="rename">रename</string>
+    <string name="rename">नाम बदलें</string>
     <string name="more_options">अधिक विकल्प</string>
     <string name="import_">आयात करें</string>
     <string name="export">निर्यात करें</string>
@@ -1691,6 +1712,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">अपने पैच किए गए ऐप्स पर हस्ताक्षर करने वाली कुंजी का बैकअप लें। इसके बिना, उन्हें अनइंस्टॉल करने के बाद ही अपडेट किया जा सकता है</string>
     <string name="onboarding_swipe_title">स्वाइप इशारे</string>
     <string name="onboarding_swipe_desc">अपने उपलब्ध पैच देखने के लिए किसी ऐप कार्ड पर दाईं ओर स्वाइप करें। होम स्क्रीन से कार्ड को छिपाने के लिए बाईं ओर स्वाइप करें।</string>
+    <string name="onboarding_swipe_custom_desc">त्वरित कार्यों के लिए ऐप कार्ड को स्वाइप करें। सेटिंग्स में, अपीयरेंस के तहत चुनें कि प्रत्येक दिशा क्या करती है</string>
     <string name="onboarding_settings_desc">Morphe को अनुकूलित करें: दिखावट, उन्नत विकल्प और सिस्टम उपकरण।</string>
     <string name="onboarding_sources_patches_desc">इस स्रोत से उपलब्ध सभी पैच देखने के लिए टैप करें।</string>
     <string name="onboarding_sources_version_desc">इस स्रोत के लिए पूर्ण चेंजलॉग देखने के लिए संस्करण पर टैप करें।</string>

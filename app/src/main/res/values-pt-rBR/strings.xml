@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Versão sem mods instalada</string>
     <string name="home_app_status_newer_version">Atualizar para %s</string>
     <string name="home_app_status_newer_patches">Novos mods</string>
+    <string name="home_app_status_mount_hidden">Patch oculto do app</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -567,6 +568,9 @@ O aplicativo modificado não será instalado aqui. Em vez disso, escolha um APK 
     <string name="batch_patch_in_progress">A modificação em lote já está em execução</string>
     <string name="batch_patch_nothing_outdated">Todos os aplicativos modificados estão atualizados</string>
     <string name="batch_queue_add_action">Adicionar à fila</string>
+    <string name="batch_queue_app_added">%s adicionado à fila</string>
+    <string name="batch_queue_app_already_added">%s já está na fila</string>
+    <string name="batch_queue_finished_unseen">Verifique a fila finalizada primeiro, depois adicione novos apps</string>
     <string name="batch_queue_pending_subtitle">Toque para revisar e iniciar</string>
     <string name="batch_queue_clear_title">Limpar a fila?</string>
     <string name="batch_queue_clear_description">Todos os aplicativos serão removidos da fila</string>
@@ -613,6 +617,8 @@ O aplicativo modificado não será instalado aqui. Em vez disso, escolha um APK 
     <string name="home_app_info_not_patched_description">Uma versão sem modificações substituiu a versão que o Morphe modificou. Modifique novamente para restaurá-los</string>
     <string name="home_app_info_mount_replaced_description">Outra versão substituiu o aplicativo montado, então a modificação não se aplica mais. Restaurar coloca a versão modificada de volta</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">O Google Play atualizou o aplicativo montado, então a modificação não se aplica mais. Restaurar coloca a versão modificada de volta. Desative a atualização automática no Google Play para mantê-lo modificado</string>
+    <string name="home_app_info_mount_hidden">O app está montado, mas é executado sem patch, pois não detecta a montagem. Reinicie o app. Se isso persistir, desative a desmontagem de módulo ou a ocultação para ele no seu gerenciador de root</string>
+    <string name="home_app_info_mount_hidden_by_nomount">O app está montado, mas abre sem patch, pois está na lista de exclusão do NoMount. Remova-o da lista e reinicie o app</string>
     <string name="app_links_title">Links da web compatíveis</string>
     <string name="app_links_description">No Android 12+, links para domínios compatíveis abrem no seu navegador por padrão, a menos que sejam aprovados</string>
     <string name="app_links_unverified_banner_title">Links da web não verificados</string>
@@ -924,7 +930,6 @@ A desinstalação apagará permanentemente todos os dados do aplicativo"</string
     <string name="settings_appearance_blur_description">Desfoca o que aparece abaixo dos cabeçalhos, barras e painéis</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Idioma do aplicativo</string>
-    <string name="settings_appearance_app_language_current">Idioma atual</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Traduzir conteúdo para</string>
     <string name="settings_appearance_translation_language_automatic_description">Idioma do app, ou o idioma do dispositivo enquanto o app estiver em inglês</string>
@@ -932,17 +937,31 @@ A desinstalação apagará permanentemente todos os dados do aplicativo"</string
     <string name="settings_appearance_translations_info_title">As traduções para alguns idiomas podem estar ausentes ou incompletas</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Escala da interface</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Tela inicial</string>
-    <string name="settings_appearance_screens">Telas</string>
     <string name="settings_appearance_greeting_phrases">Frases de saudação</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Mostra uma mensagem de saudação</string>
     <string name="settings_appearance_repatch_notice">Aviso de reaplicação de modificações</string>
     <string name="settings_appearance_repatch_notice_description">Exibe um banner quando aplicativos modificados podem ser atualizados</string>
+    <string name="settings_appearance_swipes">Deslizes de cartão</string>
+    <string name="settings_appearance_swipes_description">Escolha o que o deslize do cartão de um app faz em cada direção e, em seguida, teste-o neste cartão</string>
+    <string name="settings_appearance_swipes_left">Deslizar para a esquerda</string>
+    <string name="settings_appearance_swipes_right">Deslizar para a direita</string>
+    <string name="home_swipe_none">Nenhum</string>
+    <string name="home_swipe_switch_page">Alternar página</string>
+    <string name="home_swipe_patches_description">Mostra os patches disponíveis para o app</string>
+    <string name="home_swipe_whats_new_description">Mostra as notas do patch de um app com patch</string>
+    <string name="home_swipe_patch_description">Inicia a aplicação do patch no app, ou o reconstrói se já estiver com patch</string>
+    <string name="home_swipe_queue_description">Adiciona o app à fila de processamento, que fica na tela principal até você iniciar</string>
+    <string name="home_swipe_open_description">Abre o app se ele estiver instalado</string>
+    <string name="home_swipe_reinstall_description">Instala o APK patcheado salvo novamente após o app ter sido desinstalado</string>
+    <string name="home_swipe_sources_description">Escolhe quais fontes patcheiam o app</string>
+    <string name="home_swipe_hide_description">Oculta o cartão da tela inicial</string>
+    <string name="home_swipe_delete_description">Exclui o app patcheado do dispositivo e do Morphe</string>
+    <string name="home_swipe_switch_page_description">Vira para a próxima página, como um deslize ao lado dos cartões</string>
+    <string name="home_swipe_none_description">Mantém o cartão parado, para que nada seja acionado por acidente</string>
     <string name="settings_appearance_more_apps_card">Cartão de mais aplicativos</string>
     <string name="settings_appearance_more_apps_card_description">Exibe um cartão abaixo dos aplicativos que leva às modificações da comunidade</string>
-    <string name="settings_appearance_games_button">Botão de jogos</string>
-    <string name="settings_appearance_games_button_description">Mostra um botão para os mini-jogos durante a modificação e no resultado</string>
     <string name="settings_appearance_app_card_colors">Cores dos cartões</string>
     <string name="settings_appearance_app_card_colors_default">Padrão</string>
     <string name="settings_appearance_app_card_colors_default_description">Dar a cada aplicativo e fonte uma cor própria</string>
@@ -1020,6 +1039,8 @@ As modificações não são afetadas: ative as modificações de pré-lançament
     <string name="settings_advanced_update_interval_battery_warning">As verificações em segundo plano podem não funcionar de forma confiável em dispositivos que restringem aplicativos em segundo plano, como Xiaomi, Huawei, Samsung e OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Permitir gatilhos externos</string>
     <string name="settings_advanced_external_batch_patch_description">Permite que aplicativos de automação iniciem a modificação em lote</string>
+    <string name="settings_appearance_games_button">Botão de jogos</string>
+    <string name="settings_appearance_games_button_description">Mostra um botão para os mini-jogos durante a modificação e no resultado</string>
     <string name="external_batch_patch_title">Iniciar a modificação em lote?</string>
     <string name="external_batch_patch_description">%s quer que o Morphe modifique e instale aplicativos</string>
     <string name="external_batch_patch_trust_caller">Sempre permitir este aplicativo</string>
@@ -1691,6 +1712,7 @@ Detalhes: %2$s"</string>
     <string name="onboarding_signing_key_desc">Faça backup da chave que assina seus aplicativos modificados. Sem ela, eles só podem ser atualizados após serem desinstalados</string>
     <string name="onboarding_swipe_title">Gestos de deslizar</string>
     <string name="onboarding_swipe_desc">Deslize o dedo para a direita em um cartão de aplicativo para visualizar as modificações disponíveis. Deslize para a esquerda para ocultar o cartão da tela inicial</string>
+    <string name="onboarding_swipe_custom_desc">Deslize o cartão de um app para ações rápidas. Escolha o que cada direção faz nas Configurações, em Aparência</string>
     <string name="onboarding_settings_desc">Personalize o Morphe: aparência, opções avançadas e ferramentas do sistema</string>
     <string name="onboarding_sources_patches_desc">Toque para visualizar todas as modificações disponíveis desta fonte</string>
     <string name="onboarding_sources_version_desc">Toque na versão para visualizar o registro de alterações completo desta fonte</string>

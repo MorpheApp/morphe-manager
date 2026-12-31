@@ -34,11 +34,14 @@
         <item quantity="other">Thêm %s nguồn</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="other">%s nguồn không thể cập nhật</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="other">Nguồn vá cho %s ứng dụng</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="other">%s nguồn bị ẩn cho ứng dụng này. Chọn ứng dụng trong tab Ứng dụng và mở Nguồn vá lỗi để hiển thị lại chúng</item>
+        <item quantity="other">%s nguồn bị ẩn cho ứng dụng này. Chọn ứng dụng trong tab Ứng dụng và mở Nguồn vá để hiện lại</item>
     </plurals>
     <plurals name="expert_mode_other_versions_notice">
         <item quantity="other">%s bản vá được chọn được tạo cho các phiên bản ứng dụng khác và có thể thất bại</item>
@@ -77,7 +80,7 @@
         <item quantity="other">Gỡ cài đặt %s ứng dụng?</item>
     </plurals>
     <plurals name="batch_delete_summary">
-        <item quantity="other">Đã xoá %s ứng dụng</item>
+        <item quantity="other">Đã xóa %s ứng dụng</item>
     </plurals>
     <plurals name="batch_delete_confirm_title">
         <item quantity="other">Xoá %s ứng dụng?</item>
@@ -159,6 +162,9 @@
         <item quantity="other">%1$s · %2$d mới</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="other">%1$s bản phát hành mới kể từ %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="other">Đã bật %d liên kết</item>
     </plurals>

@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Ungepatchte Version installiert</string>
     <string name="home_app_status_newer_version">Auf %s aktualisieren</string>
     <string name="home_app_status_newer_patches">Neue Patches</string>
+    <string name="home_app_status_mount_hidden">Patch vor der App verborgen</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">Fernseher</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -567,6 +568,9 @@ Die gepatchte App wird hier nicht installiert. Wählen Sie stattdessen eine für
     <string name="batch_patch_in_progress">Batch-Patchen ist bereits aktiv</string>
     <string name="batch_patch_nothing_outdated">Alle gepatchten Apps sind auf dem neuesten Stand</string>
     <string name="batch_queue_add_action">Zur Warteschlange hinzufügen</string>
+    <string name="batch_queue_app_added">%s wurde zur Warteschlange hinzugefügt</string>
+    <string name="batch_queue_app_already_added">%s befindet sich bereits in der Warteschlange</string>
+    <string name="batch_queue_finished_unseen">Prüfen Sie zuerst die abgeschlossene Warteschlange, bevor Sie neue Apps hinzufügen</string>
     <string name="batch_queue_pending_subtitle">Tippen zum Überprüfen und Starten</string>
     <string name="batch_queue_clear_title">Warteschlange löschen?</string>
     <string name="batch_queue_clear_description">Alle Apps werden aus der Warteschlange entfernt</string>
@@ -613,6 +617,8 @@ Die gepatchte App wird hier nicht installiert. Wählen Sie stattdessen eine für
     <string name="home_app_info_not_patched_description">Eine Version ohne die Patches hat die ersetzt, die Morphe gepatcht hat. Patche sie erneut, um sie wiederherzustellen</string>
     <string name="home_app_info_mount_replaced_description">Eine andere Version hat die gemountete App ersetzt, daher ist der Patch nicht mehr anwendbar. Durch Wiederherstellen wird die gepatchte Version wiederhergestellt</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play hat die gemountete App aktualisiert, daher ist der Patch nicht mehr anwendbar. Durch Wiederherstellen wird die gepatchte Version wiederhergestellt. Deaktiviere automatische Updates für die App in Google Play, damit sie gepatcht bleibt</string>
+    <string name="home_app_info_mount_hidden">Die App ist gemountet, läuft aber ungepatcht, da sie den Mount nicht sieht. Starte die App neu. Wenn dies bestehen bleibt, schalte das Unmounting oder Verbergen von Modulen dafür in deinem Root-Manager aus</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Die App ist gemountet, öffnet sich aber ungepatcht, da sie auf der Ausschlussliste von NoMount steht. Entferne sie von der Liste und starte die App dann neu</string>
     <string name="app_links_title">Unterstützte Weblinks</string>
     <string name="app_links_description">Unter Android 12+ werden Links zu unterstützten Domains standardmäßig in deinem Browser geöffnet, sofern sie nicht genehmigt wurden</string>
     <string name="app_links_unverified_banner_title">Weblinks nicht verifiziert</string>
@@ -650,7 +656,7 @@ Die gepatchte App wird hier nicht installiert. Wählen Sie stattdessen eine für
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Gefragt, während %1$s auf %2$s eingestellt ist. Der Patch-Modus kann nach dem Patchen nicht mehr geändert werden</string>
     <!-- Patcher Screen -->
-    <string name="patcher_error_copied">URL in Zwischenablage kopiert</string>
+    <string name="patcher_error_copied">Fehler in Zwischenablage kopiert</string>
     <string name="patcher_error_log">Fehlerprotokoll</string>
     <string name="patcher_error_technical">Technische Details</string>
     <string name="patcher_error_dialog_diagnostics">Diagnose</string>
@@ -796,7 +802,7 @@ Durch die Deinstallation werden alle App-Daten dauerhaft gelöscht"</string>
     <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
     <string name="patcher_message_18">Ändere die App-Superposition von ungepatcht zu gepatcht… 📦⚛️</string>
     <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
-    <string name="patcher_message_19">Deine App hat Fieber und das einzige Rezept sind mehr Patches… 🩺🔔</string>
+    <string name="patcher_message_19">Deine App hat Fieber und das einzige Rezept ist mehr Patches… 🩺🔔</string>
     <string name="patcher_message_20">Unsinn entfernen. Bitte warten… 🗑️</string>
     <!-- Expert patcher Screen -->
     <string name="patching_app">App wird gepatcht</string>
@@ -924,7 +930,6 @@ Durch die Deinstallation werden alle App-Daten dauerhaft gelöscht"</string>
     <string name="settings_appearance_blur_description">Verschleiert, was unter Kopfzeilen, Leisten und Panels scrollt</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">App-Sprache</string>
-    <string name="settings_appearance_app_language_current">Aktuelle Sprache</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Inhalte übersetzen in</string>
     <string name="settings_appearance_translation_language_automatic_description">App-Sprache oder die Gerätesprache, während die App auf Englisch eingestellt ist</string>
@@ -932,17 +937,31 @@ Durch die Deinstallation werden alle App-Daten dauerhaft gelöscht"</string>
     <string name="settings_appearance_translations_info_title">Für einige Sprachen können Übersetzungen fehlen oder unvollständig sein</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Interface-Skalierung</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Startbildschirm</string>
-    <string name="settings_appearance_screens">Bildschirme</string>
     <string name="settings_appearance_greeting_phrases">Begrüßungsnachricht</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Zeigt eine Grußnachricht an</string>
     <string name="settings_appearance_repatch_notice">Hinweis zum erneuten Patchen</string>
     <string name="settings_appearance_repatch_notice_description">Zeigt ein Banner an, wenn gepatchte Apps aktualisiert werden können</string>
+    <string name="settings_appearance_swipes">Karten-Wischgesten</string>
+    <string name="settings_appearance_swipes_description">Legen Sie fest, was das Wischen einer App-Karte in die jeweilige Richtung bewirkt, und testen Sie es dann an dieser Karte</string>
+    <string name="settings_appearance_swipes_left">Nach links wischen</string>
+    <string name="settings_appearance_swipes_right">Nach rechts wischen</string>
+    <string name="home_swipe_none">Keine</string>
+    <string name="home_swipe_switch_page">Seite wechseln</string>
+    <string name="home_swipe_patches_description">Zeigt die für die App verfügbaren Patches an</string>
+    <string name="home_swipe_whats_new_description">Zeigt die Patch-Notizen einer gepatchten App an</string>
+    <string name="home_swipe_patch_description">Startet das Patchen der App oder baut sie neu, falls sie bereits gepatcht ist</string>
+    <string name="home_swipe_queue_description">Fügt die App zur Stapelwarteschlange hinzu, die auf dem Startbildschirm wartet, bis Sie sie starten</string>
+    <string name="home_swipe_open_description">Öffnet die App, falls sie installiert ist</string>
+    <string name="home_swipe_reinstall_description">Installiert die gespeicherte gepatchte APK erneut, nachdem die App deinstalliert wurde</string>
+    <string name="home_swipe_sources_description">Wählt aus, welche Quellen die App patchen</string>
+    <string name="home_swipe_hide_description">Blendet die Karte vom Startbildschirm aus</string>
+    <string name="home_swipe_delete_description">Löscht die gepatchte App vom Gerät und aus Morphe</string>
+    <string name="home_swipe_switch_page_description">Blättert zur nächsten Seite, wie ein Wischen neben den Karten</string>
+    <string name="home_swipe_none_description">Hält die Karte still, sodass nichts versehentlich ausgelöst wird</string>
     <string name="settings_appearance_more_apps_card">Karte „Weitere Apps“</string>
     <string name="settings_appearance_more_apps_card_description">Zeigt unter den Apps eine Karte an, die zu Community-Patches führt</string>
-    <string name="settings_appearance_games_button">Spiele-Button</string>
-    <string name="settings_appearance_games_button_description">Zeigt einen Button zu den Minispielen während des Patchvorgangs und im Ergebnis an</string>
     <string name="settings_appearance_app_card_colors">Farben der App-Karten</string>
     <string name="settings_appearance_app_card_colors_default">Standard</string>
     <string name="settings_appearance_app_card_colors_default_description">Weise jeder App und Quelle eine eigene Farbe zu</string>
@@ -1020,6 +1039,8 @@ Patches sind nicht betroffen: Aktiviere Vorab-Patches für jede Quelle in der Li
     <string name="settings_advanced_update_interval_battery_warning">Hintergrundprüfungen funktionieren möglicherweise nicht zuverlässig auf Geräten, die Hintergrund-Apps einschränken, wie z. B. Xiaomi, Huawei, Samsung und OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Externe Trigger zulassen</string>
     <string name="settings_advanced_external_batch_patch_description">Ermöglicht Automatisierungsapps den Start des Batch-Patchens</string>
+    <string name="settings_appearance_games_button">Spiele-Button</string>
+    <string name="settings_appearance_games_button_description">Zeigt einen Button zu den Minispielen während des Patchvorgangs und im Ergebnis an</string>
     <string name="external_batch_patch_title">Batch-Patchen starten?</string>
     <string name="external_batch_patch_description">%s möchte Morphe Apps patchen und installieren</string>
     <string name="external_batch_patch_trust_caller">Immer diese App zulassen</string>
@@ -1691,6 +1712,7 @@ Details: %2$s"</string>
     <string name="onboarding_signing_key_desc">Sichere den Schlüssel, der deine gepatchten Apps signiert. Ohne ihn können sie nur nach dem Deinstallieren aktualisiert werden</string>
     <string name="onboarding_swipe_title">Wischgesten</string>
     <string name="onboarding_swipe_desc">Wische auf einer App-Karte nach rechts, um die verfügbaren Patches anzuzeigen. Wische nach links, um die Karte vom Startbildschirm auszublenden</string>
+    <string name="onboarding_swipe_custom_desc">Wische eine App-Karte für Schnellaktionen. Wähle in den Einstellungen unter Erscheinungsbild aus, was jede Richtung bewirkt</string>
     <string name="onboarding_settings_desc">Passe Morphe an: Aussehen, erweiterte Optionen und Systemtools</string>
     <string name="onboarding_sources_patches_desc">Tippe, um alle Patches dieser Quelle anzuzeigen</string>
     <string name="onboarding_sources_version_desc">Tippe auf die Version, um das vollständige Änderungsprotokoll dieser Quelle anzuzeigen</string>

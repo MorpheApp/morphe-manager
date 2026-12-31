@@ -43,6 +43,10 @@
         <item quantity="other">Ongeza vyanzo %s</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">chanzo %s hakikuweza kusasishwa</item>
+        <item quantity="other">vyanzo %s havikuweza kusasishwa</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Vyanzo vya patch kwa ajili ya app %s</item>
         <item quantity="other">Vyanzo vya patch kwa ajili ya apps %s</item>
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d mpya</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">toleo %1$s jipya tangu %2$s</item>
+        <item quantity="other">matoleo %1$s mapya tangu %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">linki %d imewezeshwa</item>
         <item quantity="other">linki %d zimewezeshwa</item>

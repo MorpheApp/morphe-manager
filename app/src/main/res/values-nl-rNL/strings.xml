@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Ongepatchte versie geïnstalleerd</string>
     <string name="home_app_status_newer_version">Bijwerken naar %s</string>
     <string name="home_app_status_newer_patches">Nieuwe patches</string>
+    <string name="home_app_status_mount_hidden">Patch verborgen voor de app</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -567,6 +568,9 @@ De gepatchte app kan hier niet worden geïnstalleerd. Kies in plaats daarvan een
     <string name="batch_patch_in_progress">Batch patchen is al bezig</string>
     <string name="batch_patch_nothing_outdated">Elke gepatchte app is up-to-date</string>
     <string name="batch_queue_add_action">Toevoegen aan wachtrij</string>
+    <string name="batch_queue_app_added">%s is toegevoegd aan de wachtrij</string>
+    <string name="batch_queue_app_already_added">%s staat al in de wachtrij</string>
+    <string name="batch_queue_finished_unseen">Controleer eerst de voltooide wachtrij en voeg dan nieuwe apps toe</string>
     <string name="batch_queue_pending_subtitle">Tik om te controleren en te starten</string>
     <string name="batch_queue_clear_title">Wachtrij wissen?</string>
     <string name="batch_queue_clear_description">Alle apps worden uit de wachtrij verwijderd</string>
@@ -613,6 +617,8 @@ De gepatchte app kan hier niet worden geïnstalleerd. Kies in plaats daarvan een
     <string name="home_app_info_not_patched_description">Een versie zonder patches heeft de versie die Morphe heeft gepatcht vervangen. Patch deze opnieuw om ze terug te brengen</string>
     <string name="home_app_info_mount_replaced_description">Een andere versie heeft de gemounte app vervangen, dus de patch is niet meer van toepassing. Herstellen zet de gepatchte versie terug</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play heeft de gemounte app bijgewerkt, waardoor de patch niet meer van toepassing is. Herstellen zet de gepatchte versie terug. Schakel automatische updates voor de app uit in Google Play om deze gepatcht te houden</string>
+    <string name="home_app_info_mount_hidden">De app is gemount maar wordt ongepatcht uitgevoerd, omdat deze de mount niet ziet. Start de app opnieuw op. Als dit aanhoudt, schakel dan het onmounten of verbergen van modules voor deze app uit in je rootmanager</string>
+    <string name="home_app_info_mount_hidden_by_nomount">De app is gemount maar opent ongepatcht, omdat deze op de uitsluitingslijst van NoMount staat. Verwijder de app van de lijst en start deze vervolgens opnieuw op</string>
     <string name="app_links_title">Ondersteunde weblinks</string>
     <string name="app_links_description">Op Android 12+ worden links naar ondersteunde domeinen standaard in je browser geopend, tenzij ze zijn goedgekeurd</string>
     <string name="app_links_unverified_banner_title">Weblinks niet geverifieerd</string>
@@ -924,7 +930,6 @@ Deïnstalleren wist alle app-gegevens permanent."</string>
     <string name="settings_appearance_blur_description">Vervaagt wat onder kopteksten, balken en panelen verschuift</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">App-taal</string>
-    <string name="settings_appearance_app_language_current">Huidige taal</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Vertaal inhoud naar</string>
     <string name="settings_appearance_translation_language_automatic_description">App-taal, of de apparaattaal wanneer de app in het Engels staat</string>
@@ -932,17 +937,31 @@ Deïnstalleren wist alle app-gegevens permanent."</string>
     <string name="settings_appearance_translations_info_title">Vertalingen voor sommige talen kunnen ontbreken of onvolledig zijn</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Interfaceschaal</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Startscherm</string>
-    <string name="settings_appearance_screens">Schermen</string>
     <string name="settings_appearance_greeting_phrases">Begroetingszinnen</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Toont een begroetingsbericht</string>
     <string name="settings_appearance_repatch_notice">Melding over opnieuw patchen</string>
     <string name="settings_appearance_repatch_notice_description">Toont een banner wanneer gepatchte apps kunnen worden bijgewerkt</string>
+    <string name="settings_appearance_swipes">Kaartvegen</string>
+    <string name="settings_appearance_swipes_description">Kies wat het vegen van een app-kaart per richting doet, en probeer het dan uit op deze kaart</string>
+    <string name="settings_appearance_swipes_left">Swipe naar links</string>
+    <string name="settings_appearance_swipes_right">Swipe naar rechts</string>
+    <string name="home_swipe_none">Geen</string>
+    <string name="home_swipe_switch_page">Pagina wisselen</string>
+    <string name="home_swipe_patches_description">Toont de beschikbare patches voor de app</string>
+    <string name="home_swipe_whats_new_description">Toont de patchnotas van een gepatchte app</string>
+    <string name="home_swipe_patch_description">Start het patchen van de app, of bouwt deze opnieuw op als deze al is gepatcht</string>
+    <string name="home_swipe_queue_description">Voegt de app toe aan de batchwachtrij, die op het startscherm wacht tot u deze start</string>
+    <string name="home_swipe_open_description">Opent de app als deze is geïnstalleerd</string>
+    <string name="home_swipe_reinstall_description">Installeert de opgeslagen gepatchte APK opnieuw nadat de app is verwijderd</string>
+    <string name="home_swipe_sources_description">Kiest welke bronnen de app patchen</string>
+    <string name="home_swipe_hide_description">Verbergt de kaart van het startscherm</string>
+    <string name="home_swipe_delete_description">Verwijdert de gepatchte app van het apparaat en uit Morphe</string>
+    <string name="home_swipe_switch_page_description">Gaat naar de volgende pagina, net als bij een swipe naast de kaarten</string>
+    <string name="home_swipe_none_description">Houdt de kaart stil, zodat er niets per ongeluk wordt geactiveerd</string>
     <string name="settings_appearance_more_apps_card">Kaart Meer apps</string>
     <string name="settings_appearance_more_apps_card_description">Toont een kaart onder de apps die leidt naar community-patches</string>
-    <string name="settings_appearance_games_button">Games-knop</string>
-    <string name="settings_appearance_games_button_description">Toont een knop naar de mini-games tijdens het patchen en op het resultaat</string>
     <string name="settings_appearance_app_card_colors">Kaartkleuren</string>
     <string name="settings_appearance_app_card_colors_default">Standaard</string>
     <string name="settings_appearance_app_card_colors_default_description">Geef elke app en bron een eigen kleur</string>
@@ -1020,6 +1039,8 @@ Patches worden niet beïnvloed: schakel pre-release-patches in voor elke bron in
     <string name="settings_advanced_update_interval_battery_warning">Achtergrondcontroles werken mogelijk niet betrouwbaar op apparaten die achtergrondapps beperken, zoals Xiaomi, Huawei, Samsung en OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Externe triggers toestaan</string>
     <string name="settings_advanced_external_batch_patch_description">Stelt automatiseringsapps in staat batch-patching te starten</string>
+    <string name="settings_appearance_games_button">Games-knop</string>
+    <string name="settings_appearance_games_button_description">Toont een knop naar de mini-games tijdens het patchen en op het resultaat</string>
     <string name="external_batch_patch_title">Batch patchen starten?</string>
     <string name="external_batch_patch_description">%s wil dat Morphe apps patched en installeert</string>
     <string name="external_batch_patch_trust_caller">Sta deze app altijd toe</string>
@@ -1310,7 +1331,7 @@ Details: %2$s"</string>
     <string name="settings_system_import_selections_mode_title">Patch-selecties importeren</string>
     <string name="settings_system_import_selections_mode_description">Kies hoe de geïmporteerde selecties en patch-opties moeten worden toegepast</string>
     <string name="import_mode_replace_title">Bestaande vervangen</string>
-    <string name="import_mode_replace_description">De back-up exact overeenkomen. Items die ontbreken in de back-up worden verwijderd</string>
+    <string name="import_mode_replace_description">Exact overeenkomen met de back-up. Items die ontbreken in de back-up worden verwijderd</string>
     <string name="import_mode_merge_title">Samenvoegen met bestaande</string>
     <string name="import_mode_merge_description">Ontbrekende items vanuit de back-up toevoegen. Bestaande items blijven ongewijzigd</string>
     <string name="settings_system_export_manager_settings_fail">Exporteren van Morphe-instellingen mislukt: %s</string>
@@ -1379,7 +1400,7 @@ Details: %2$s"</string>
     <string name="settings_system_patch_selection_reset_all_confirm_title">Alle selecties resetten?</string>
     <string name="settings_system_patch_selection_reset_selected_confirm_title">Geselecteerde pakketten resetten?</string>
     <string name="settings_system_patch_selection_reset_source_confirm_title">Bronselectie resetten?</string>
-    <string name="settings_system_patch_selection_total_summary_format">%1$s tot %2$s</string>
+    <string name="settings_system_patch_selection_total_summary_format">%1$s over %2$s</string>
     <string name="settings_system_patch_selection_source_format">Bron #%s</string>
     <string name="settings_system_patch_selection_reset_all_warning">Dit zal permanent alle opgeslagen patchselecties voor alle pakketten en bronnen verwijderen</string>
     <string name="settings_system_patch_selection_reset_source_warning">Dit verwijdert permanent opgeslagen patchselecties voor &lt;b&gt;%1$s&lt;/b&gt; in &lt;b&gt;%2$s&lt;/b&gt;</string>
@@ -1409,7 +1430,7 @@ Details: %2$s"</string>
     <string name="copy_selection_available_format">%1$s van %2$s beschikbaar</string>
     <!-- Settings - System Tab - Custom file picker -->
     <string name="settings_system_custom_file_picker">Aangepaste bestandsselector</string>
-    <string name="settings_system_custom_file_picker_description">Gebruikt Morphe\'s ingebouwde bestandkiezer in plaats van de systeemkiezer</string>
+    <string name="settings_system_custom_file_picker_description">Gebruikt Morphe\'s ingebouwde bestandskiezer in plaats van de systeemkiezer</string>
     <!-- Settings - System Tab - APK download helper -->
     <string name="settings_system_apk_download_helper">APK-downloadhelper</string>
     <string name="settings_system_apk_download_helper_trusted_count">Vertrouwd: %1$d van %2$d</string>
@@ -1691,9 +1712,10 @@ Details: %2$s"</string>
     <string name="onboarding_signing_key_desc">Back-up van de sleutel die je gepatchte apps ondertekent. Zonder deze sleutel kunnen ze alleen worden bijgewerkt na het verwijderen ervan</string>
     <string name="onboarding_swipe_title">Veeggebaren</string>
     <string name="onboarding_swipe_desc">Veeg naar rechts op een app-kaart om de beschikbare patches te bekijken. Veeg naar links om de kaart te verbergen van het startscherm</string>
+    <string name="onboarding_swipe_custom_desc">Swipe een app-kaart voor snelle acties. Kies in Instellingen, onder Weergave, wat elke richting doet</string>
     <string name="onboarding_settings_desc">Pas Morphe aan: uiterlijk, geavanceerde opties en systeemtools</string>
     <string name="onboarding_sources_patches_desc">Tik om alle patches te bekijken die beschikbaar zijn vanuit deze bron</string>
-    <string name="onboarding_sources_version_desc">Tik op de versie om de volledige wijzigingslogboek voor deze bron te bekijken</string>
+    <string name="onboarding_sources_version_desc">Tik op de versie om het volledige wijzigingslogboek voor deze bron te bekijken</string>
     <string name="onboarding_sources_apps_desc">Tik om de apps te zien die door deze bron worden gepatcht en kies welke er patches voor aanbiedt</string>
     <string name="onboarding_sources_prerelease_desc">Activeer dit om pre-release patchversies van deze bron te ontvangen</string>
     <string name="onboarding_appearance_tab_desc">Pas het uiterlijk van de app aan: thema, accentkleur en achtergrond</string>

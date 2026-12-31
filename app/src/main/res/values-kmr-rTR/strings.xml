@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Versiyona nepatchkirî hatiye sazkirin</string>
     <string name="home_app_status_newer_version">Nûkirin bo %s</string>
     <string name="home_app_status_newer_patches">Patchên nû</string>
+    <string name="home_app_status_mount_hidden">Patch ji app veşartî ye</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -291,7 +292,7 @@
     <string name="home_apk_availability_unpatched_label">Nepatchkirî</string>
     <string name="home_apk_availability_incompatible_label">Ne lihevhatî</string>
     <!-- %1$s is the app name, %2$s the version of the unpatched app installed on the device, such as v21.18.164 -->
-    <string name="home_apk_availability_newer_original">%1$s ê orjînal li ser vê ampirê %2$s e, ji piştgiriyên patchan nûتر e</string>
+    <string name="home_apk_availability_newer_original">%1$s ê orjînal li ser vê ampirê %2$s e, ji piştgiriyên patchan nûtir e</string>
     <string name="home_apk_availability_find">Erê, alîkariya min bike ku ez wê bibînim</string>
     <string name="home_apk_availability_have">Na, min jixwe hêsî kirye</string>
     <string name="home_apk_helper_download">Appa arîkar bikar bîne</string>
@@ -329,7 +330,7 @@
     <string name="home_download_instructions_step2_generic">Rûpelê berjêr bigerîne û bişkoja daxistinê ya wê bitikîne</string>
     <string name="home_download_instructions_step2_variant">Rûpelê berjêr bigerîne û bişkoja daxistinê ya &lt;b&gt;guhertoya APK&lt;/b&gt; ya jorîn bitikîne</string>
     <string name="home_download_instructions_step2_search">Netîceyek lêgerînê ji malpereke ku hûn pê bawer in vekin</string>
-    <string name="home_download_instructions_step2_search_note">Morphe nikare ji bo van malperan garantiyê bide. Yên ku li şûna dosyeyeke APK firoşgeha xwe ya sepanan pêşkêş dikin derbas bikin</string>
+    <string name="home_download_instructions_step2_search_note">Morphe nikare ji bo van malperan garantiyê bide. Yên ku li şûna pelekê APK firoşgeha xwe ya sepanan pêşkêş dikin derbas bikin</string>
     <string name="home_download_instructions_step3_search">Li ser wê malperê, APKya versiyona &lt;b&gt;%s&lt;/b&gt; daxe, ne ya herî nû</string>
     <string name="home_download_instructions_step3_search_any">Li ser wê malperê, APKya appê daxe. &lt;b&gt;Her versiyonek&lt;/b&gt; dikare were patchkirin</string>
     <string name="home_download_instructions_step2_github">Di bin &lt;b&gt;Assets&lt;/b&gt; ya berbelavkirina &lt;b&gt;%s&lt;/b&gt; de, pelê ku bi &lt;b&gt;.apk&lt;/b&gt; bidawî dibe bitikîne</string>
@@ -497,7 +498,7 @@ Bernameya patchkirî li vir nayê sazkirin. Li şûma wê, APKyeke ku ji bo vê 
     <string name="adaptive_icon_creation_failed">Çêkirina îkona adaptîv têk çû</string>
     <string name="adaptive_icon_guide">Rêbernameya çêkirina îkonê</string>
     <string name="adaptive_icon_guide_png_title">PNGeke bi paşbingeha şefaf bikar bîne</string>
-    <string name="adaptive_icon_guide_png_body">Logoyek li serleya paşbingehek şefaf herî baş dixebite, ku rengê paşbingehê li jêr tê hilbijartin. Wêneyek bêyî şefafiyê li şûma wê hemû îkonê tije dike, û piştî wê îkonên temayê û agahdariyê logo ya Morphe diparêzin.</string>
+    <string name="adaptive_icon_guide_png_body">Logoyek li ser paşbingehek şefaf herî baş dixebite, ku rengê paşbingehê li jêr tê hilbijartin. Wêneyek bêyî şefafiyê li şûna wê hemû îkonê tije dike, û piştî wê îkonên temayê û agahdariyê logo ya Morphe diparêzin.</string>
     <string name="adaptive_icon_guide_safe_zones_title">Herêmên ewle</string>
     <string name="adaptive_icon_guide_safe_zones_body">Xetê derve şêweyê îkona launcherê ya we nîşan dide, û her tiştê derve ji wê tê birîn. Launcherên din şêweyên din bikar tînin, lewma hûrguliyên girîng di nav xwerêya xêzkirî de bihêlin, ku her şêweyeke îkonê wê nîşan dide.</string>
     <string name="adaptive_icon_guide_notification_title">Îkona agahdariyê</string>
@@ -567,10 +568,13 @@ Bernameya patchkirî li vir nayê sazkirin. Li şûma wê, APKyeke ku ji bo vê 
     <string name="batch_patch_in_progress">Patchkirina batchê niha dimeşe</string>
     <string name="batch_patch_nothing_outdated">Hemû appên patchkirî nû ne</string>
     <string name="batch_queue_add_action">Di rêzê de zêde bike</string>
+    <string name="batch_queue_app_added">%s hate zêdekirin rêzê</string>
+    <string name="batch_queue_app_already_added">%s jixwe di rêzê de ye</string>
+    <string name="batch_queue_finished_unseen">Pêşî rêza bi dawî kontrol bike, piştre sepanên nû zêde bike</string>
     <string name="batch_queue_pending_subtitle">Ji bo vekolîn û destpêkirinê bitikîne</string>
     <string name="batch_queue_clear_title">Rêzê vala bike?</string>
     <string name="batch_queue_clear_description">Hemû app dê ji rêzê bên jêbirin</string>
-    <string name="batch_queue_keep_title">Rîzê biparêze?</string>
+    <string name="batch_queue_keep_title">Rêzê biparêze?</string>
     <string name="batch_queue_keep_description">Rêz li ser ekrana sereke li benda te dimîne heta tu wê destpêbikî</string>
     <string name="batch_queue_keep">Biparêze</string>
     <string name="shortcut_repatch_short">Dîsa patch bike</string>
@@ -581,7 +585,7 @@ Bernameya patchkirî li vir nayê sazkirin. Li şûma wê, APKyeke ku ji bo vê 
     <string name="home_app_info_uninstall_title">Vê appê jê bibe?</string>
     <string name="home_app_info_uninstall_removes_data">App û daneyên wê ji vê amûrê tên jêbirin</string>
     <string name="batch_uninstall_confirm_body">Appên hilbijartî ji cîhazê bi domdarî tên jêbirin</string>
-    <string name="batch_delete_confirm_body">Appên ku hîşta li ser vê amûrê ne, ligel daneyên wan tên jêbirin. APKyên orjînal û yên patched ên hatine paranormal kirin jî tên jêbirin</string>
+    <string name="batch_delete_confirm_body">Appên ku hîşta li ser vê amûrê ne, ligel daneyên wan tên jêbirin. APKyên orjînal û yên patchkirî ên hatine tomarkirin jî tên jêbirin</string>
     <string name="home_app_info_remove_app_warning">Ev ê bi domdarî jê bibe:</string>
     <string name="home_app_info_delete_item_database">Tomara databasê</string>
     <string name="home_app_info_delete_item_patched_apk">Pela APK ya patchkirî</string>
@@ -613,6 +617,8 @@ Bernameya patchkirî li vir nayê sazkirin. Li şûma wê, APKyeke ku ji bo vê 
     <string name="home_app_info_not_patched_description">Versiyoneke bê patchan şûna wê ya ku Morphe patch kiriye girtiye. Ji bo vegerandina wan dîsa patch bike</string>
     <string name="home_app_info_mount_replaced_description">Versiyonek din appa mountkirî guhert, ji ber vê yekê patch êdî nayê sepandin. Restore guhertoya patchkirî vedigerîne</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play appa mountkirî nûve kir, ji ber vê yekê patch êdî nayê sepandin. Restore guhertoya patchkirî vedigerîne. Ji bo ku patchkirî bimîne, di Google Play de auto-update jê neçalak bike</string>
+    <string name="home_app_info_mount_hidden">App hatî mountkirin lê bêyî patch dixebite, ji ber ku mount nabîne. Appê dîsa veke. Ger ev weha bimîne, di rêvebirê root ê xwe de unmounting an veşartina modûlê ji bo wê ragire</string>
+    <string name="home_app_info_mount_hidden_by_nomount">App hatî mountkirin lê bêyî patch vedibe, ji ber ku di lîsteya derweya NoMount de ye. Ji lîsteyê derxe, piştre appê dîsa veke</string>
     <string name="app_links_title">Girêdanên webê yên piştgirîkirî</string>
     <string name="app_links_description">Li ser Android 12+, girêdanên domainên piştgirîkirî bi xweragiriyê di geroka te de vedibin heya ku neyên pejirandin.</string>
     <string name="app_links_unverified_banner_title">Girêdanên webê nehatine verastkirin</string>
@@ -648,7 +654,7 @@ Bernameya patchkirî li vir nayê sazkirin. Li şûma wê, APKyeke ku ji bo vê 
     <string name="root_pre_patch_installer_standard_title">Moda sazkirina standard</string>
     <string name="root_pre_patch_installer_standard_description">Wekî APKyeke normal bi piştgiriya GmsCore patch dike. Piştî patchkirinê sazkera we ya mîhengê tê bikaranîn</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
-    <string name="root_pre_patch_installer_hint">Hat pirsîn gava %1$s li ser %2$s hat setkirin. Piştî patching-ê, moda patchê nayê guhertin</string>
+    <string name="root_pre_patch_installer_hint">Hat pirsîn gava %1$s li ser %2$s hat setkirin. Piştî patchkirinê, moda patchê nayê guhertin</string>
     <!-- Patcher Screen -->
     <string name="patcher_error_copied">Xeletî ser clipboardê hate kopîkirin</string>
     <string name="patcher_error_log">Logê xeletiyê</string>
@@ -711,17 +717,17 @@ Bernameya patchkirî li vir nayê sazkirin. Li şûma wê, APKyeke ku ji bo vê 
     <string name="patcher_conflict_hint">Appa hatî sazkirin bi kêyekî din hat îmzekirin, lewma Android nikare wê nû bike. Berî her tiştî wê jê bibe. Ev yek daneyên wê jê dibe</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
     <string name="patcher_conflict_other_key_hint">Wusa xuya dike ku appa hatî sazkirin jixwe hatî patchkirin, lê bi kêya îmzayê ya cuda. Ji bo ku daneyên wê bimînin, wê kêyê di %1$s de împort bike û careke din patch bike. Bêyî kêyê, berî her tiştî appê jê bibe. Ev yek daneyên wê jê dibe</string>
-    <string name="patcher_conflict_newer_hint">Android nikare appa ya sazkirî bi guhertoyeke kevin hơn biguhore. Ji bo ku daneyên wê bimînin, guhertoya heman an jî ya nûtır patch bike, an jî berê wê jê bibe</string>
+    <string name="patcher_conflict_newer_hint">Android nikare appa ya sazkirî bi guhertoyeke kevintir biguhere. Ji bo ku daneyên wê bimînin, guhertoya heman an jî ya nûtır patch bike, an jî berê wê jê bibe</string>
     <string name="patcher_conflict_key_installed">Kîleta sazkirî</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
-    <string name="patcher_built_for_other_device">Ji bo %s hatiye avakirin, lewma dibe ku li vir dest pê neke. Ji bo ku li ser wê ampirê instalação bike, wêyî biparêze</string>
+    <string name="patcher_built_for_other_device">Ji bo %s hatiye avakirin, lewma dibe ku li vir dest pê neke. Ji bo ku li ser wê ampirê saz bike, wê biparêze</string>
     <string name="patcher_installed_conflict_title">Jêbirin pêwist e</string>
     <string name="patcher_installed_conflict_body">"Morphe appên patchkirî bi sertîfîka xwe ya taybet îmze dike, ku ji ya orjînal cuda ye. Android hewce dike ku guhertoya heyî berî sazkirina appa patchkirî were jêbirin.
 
 Jêbirin dê hemû daneyên appê bi domdarî jê bibe"</string>
     <string name="patcher_install_error_title">Xetalî sazkirinê</string>
     <string name="patcher_mount_error_title">Xeletiya mountê</string>
-    <string name="patcher_install_error_subtitle">Heke hewce bike, saz bike û dîsa saz bike</string>
+    <string name="patcher_install_error_subtitle">Jêbibe û dîsa saz bike</string>
     <string name="patcher_ready_to_mount_subtitle">Ji bo mountkirinê li jêr bikirtînin</string>
     <string name="patcher_patches_excluded_for_installer">Ji bo vê rêbaza sazkirinê peyda nabe û hatiye derxistin: %s</string>
     <string name="patcher_storage_permission_dialog_title">Riya depoyê nayê gihîştin</string>
@@ -924,7 +930,6 @@ Jêbirin dê hemû daneyên appê bi domdarî jê bibe"</string>
     <string name="settings_appearance_blur_description">Tiştên ku di bin sernavên, şirîtan û panelan de diherikin tîr dike</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Zimanê sepanê</string>
-    <string name="settings_appearance_app_language_current">Zimana niha</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Naveroka wergerîne</string>
     <string name="settings_appearance_translation_language_automatic_description">Zimanê appê, yan zimanê amûrê gava app bi Îngilîzî ye</string>
@@ -932,17 +937,31 @@ Jêbirin dê hemû daneyên appê bi domdarî jê bibe"</string>
     <string name="settings_appearance_translations_info_title">Wergerandin ji bo hin zimanên kêmtir an jî ne tamkirin</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Mezinahiya navrûyê</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Ekrana sereke</string>
-    <string name="settings_appearance_screens">Ekran</string>
     <string name="settings_appearance_greeting_phrases">Peyvên silavê</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Payameke silavê nîşan dide</string>
     <string name="settings_appearance_repatch_notice">Agahdariya ji nû ve patchkirinê</string>
     <string name="settings_appearance_repatch_notice_description">Dema appên patchkirî dikarin werin nûkirin, bannerekê nîşan dide</string>
+    <string name="settings_appearance_swipes">Xulandina karta</string>
+    <string name="settings_appearance_swipes_description">Bijêre ku xulandina karta sepanê di her alîkî de çi bike, piştre li ser vê kartê ceribîne</string>
+    <string name="settings_appearance_swipes_left">Ber bi çepê ve bikişîne</string>
+    <string name="settings_appearance_swipes_right">Ber bi rastê ve bikişîne</string>
+    <string name="home_swipe_none">Tune</string>
+    <string name="home_swipe_switch_page">Rûpelê biguherîne</string>
+    <string name="home_swipe_patches_description">Patchên berdest ji bo appê nîşan dide</string>
+    <string name="home_swipe_whats_new_description">Têbilînyên patchê yên appekî patchkirî nîşan dide</string>
+    <string name="home_swipe_patch_description">Patchkirina appê destpê dike, an jî heger berê hatiye patchkirin, dîsa ava dike</string>
+    <string name="home_swipe_queue_description">Appê lê rêza batchê zêde dike, ku heta hûn destpê bikin li ser ekrana sereke li benda we dimîne</string>
+    <string name="home_swipe_open_description">Heger hatiye sazkirin, appê vedike</string>
+    <string name="home_swipe_reinstall_description">Piştî ku app hate jêbirin, APK ya patchkirî ya tomarkirî dîsa saz dike</string>
+    <string name="home_swipe_sources_description">Hêlbêjîna kîjan çavkaniyan appê patch dikin</string>
+    <string name="home_swipe_hide_description">Karta ji ekrana sereke veşêre</string>
+    <string name="home_swipe_delete_description">Appê patched ji amûrê û ji Morphe jê dibe</string>
+    <string name="home_swipe_switch_page_description">Her weku xişandina li kêleka kartan, herê rûpelê ya din</string>
+    <string name="home_swipe_none_description">Kartê jêdikeve, da ku tiştek bi şaşî nebe</string>
     <string name="settings_appearance_more_apps_card">Karta app-ên zêdetir</string>
     <string name="settings_appearance_more_apps_card_description">Karteke bin aplikasyonan nîşan dide ku bi patchên civakê ve girêdayî ye</string>
-    <string name="settings_appearance_games_button">Bişkoja Lîban</string>
-    <string name="settings_appearance_games_button_description">Bişkojekê ya lîbanên piçûk di dema patching û li ser encaman nîşan dide</string>
     <string name="settings_appearance_app_card_colors">Rengên kartan</string>
     <string name="settings_appearance_app_card_colors_default">Bixweber</string>
     <string name="settings_appearance_app_card_colors_default_description">Ji bo her aplikasyon û çavkaniyê rengê xwe yê taybet bide</string>
@@ -1008,7 +1027,7 @@ Patch ne bandor in: ji bo her çavkaniyê di lîsteya çavkaniyên patch de patc
     <string name="settings_auto_updates_off">Kontrol neke</string>
     <string name="settings_auto_updates_off_description">Tenê gava tu ji bo nûkirinê dikşînî kontrol dike</string>
     <string name="settings_advanced_updates_background_notifications">Agahdariyên nûvekirinên paşperdê</string>
-    <string name="settings_advanced_updates_background_notifications_description">Ji bo melêstirkirina nûvekirinên paşîn baldarê de bibe û dema ku zafinan debedo bike.</string>
+    <string name="settings_advanced_updates_background_notifications_description">Di paşperdê de bi awayekî birêkûpêk nûvekirinan kontrol bike û dema ku hebin agahdar bike.</string>
     <string name="settings_advanced_updates_background_notifications_description_fcm">Agahdariyên push ji bo versiyonên nû, heta dema app girtî ye</string>
     <string name="settings_system_notifications_categories">Kategorîyên agahdariyan</string>
     <string name="settings_system_notifications_categories_description">Di mîhengên pergalê de hilbijêre ku kîjan nûvekirin agahdarî bidin te.</string>
@@ -1020,6 +1039,8 @@ Patch ne bandor in: ji bo her çavkaniyê di lîsteya çavkaniyên patch de patc
     <string name="settings_advanced_update_interval_battery_warning">Li ser amûrên ku aplikasyonên li piştperdeyê sînordar dikin, wek Xiaomi, Huawei, Samsung û OnePlus, kontrolên piştperde dibe ku bi awayekî bawer kirî neçin</string>
     <string name="settings_advanced_external_batch_patch">Destpêkirina ji derve bihêle</string>
     <string name="settings_advanced_external_batch_patch_description">Rê dide appên otomasyonê ku patchkirina komî dest pê bikin</string>
+    <string name="settings_appearance_games_button">Bişkoja Lîstikan</string>
+    <string name="settings_appearance_games_button_description">Bişkojekê ya lîstikên piçûk di dema patching û li ser encaman nîşan dide</string>
     <string name="external_batch_patch_title">Dest bi patchkirina batchê bike?</string>
     <string name="external_batch_patch_description">%s dixwaze Morphe appan patch bike û saz bike</string>
     <string name="external_batch_patch_trust_caller">Her dem vê appê bawer bike</string>
@@ -1108,10 +1129,10 @@ Mezinahiyên wêneyan divê wiha be:
 - mipmap-xxhdpi: 324x324 px
 - mipmap-xxxhdpi: 432x432 px
 
-Bi taybetî, rêzê pêde dest wan folder kontrol e, folder ku pelê monochrome ikonê heye:
+Bi dilxwazî, folder ku pelê monochrome ikonê heye:
 morphe_adaptive_monochrome_custom.xml
 
-Bi taybetî, rêzê pêde dest wan folder kontrol e, ikonê ragihîner di yek ji formatên jêrîn de heye:
+Bi dilxwazî, ikonê ragihîner di yek ji formatên jêrîn de heye:
 - XML vector drawable di 'drawable':
   morphe_notification_icon_custom.xml
 - PNG raster images di 'drawable-dpi' folders:
@@ -1297,8 +1318,8 @@ Detay: %2$s"</string>
     <string name="settings_system_auto_backup_folder_name">Backupên Morphe</string>
     <string name="settings_system_auto_backup_folder_failed">Nekirî ev foldera bikar bîne: %s</string>
     <string name="settings_system_auto_backup_interval">Frekansa backupê</string>
-    <string name="settings_system_auto_backup_signing_key">Kêya îmzayê bibe navê</string>
-    <string name="settings_system_auto_backup_signing_key_description">Kêya ku appên patched îmze dike li kêleka mîhengên saved dike</string>
+    <string name="settings_system_auto_backup_signing_key">Kêya îmzayê tevlî bike</string>
+    <string name="settings_system_auto_backup_signing_key_description">Kêya ku appên patchkirî îmze dike li kêleka mîhengên tomar dike</string>
     <string name="settings_system_auto_backup_signing_key_warning_title">Kêya îmzayê backup bike?</string>
     <string name="settings_system_auto_backup_signing_key_warning_message">Her kesê ku vê dosyeyê bidest bîne dikare nûjenkirinên ku li ser appên patched yên we têne sazkirin îmze bike. Folderê veşartî bihêle û tenê bi amûrên xwe re parve bike</string>
     <string name="settings_system_auto_backup_footer">Gava hûn piştî guhertina tiştekî Morphe terik dikin, kopiyek têne parastin. %s yên herî nû tên girtin</string>
@@ -1351,7 +1372,7 @@ Detay: %2$s"</string>
     <string name="settings_system_storage_clear_all_description">Her cache\'ekî ku li jor hat listedkirin</string>
     <string name="settings_system_storage_clear_all_confirm">Her cacheyê li jor dê were paqijkirin. APKyên orjînal û yên patchkirî tên parastin</string>
     <string name="settings_system_storage_cleared">%s hat azadkirin</string>
-    <string name="settings_system_storage_patch_running_warning">Paçekek dixebite û van faylan bikar tîne. Paqijkirina wan niha dibe sedema têkçûnê</string>
+    <string name="settings_system_storage_patch_running_warning">Patchek dixebite û van faylan bikar tîne. Paqijkirina wan niha dibe sedema têkçûnê</string>
     <string name="settings_system_storage_clear_anyway">Her wiha paqij bike</string>
     <string name="settings_system_storage_nothing_to_clear">Tiştek tune ye ku were paqijkirin</string>
     <string name="settings_system_storage_open_app_info_title">Depoya appa Android veke</string>
@@ -1359,7 +1380,7 @@ Detay: %2$s"</string>
     <string name="settings_system_save_original_apks_title">APK-yên orîjînal biparêze</string>
     <string name="settings_system_save_original_apks_description">Dema dîsa patch dikî, APKya orjînal dubare bikar bîne, bêyî ku pel dîsa hilbijêrî</string>
     <string name="settings_system_save_patched_apks_title">APKyên patchkirî biparêze</string>
-    <string name="settings_system_save_patched_apks_description">Kopiyekê bipare da ku paşê eksport bikî yan dîsa instalação bikî</string>
+    <string name="settings_system_save_patched_apks_description">Kopiyekê bipare da ku paşê eksport bikî yan dîsa saz bikî</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">APKyên patchkirî</string>
     <string name="settings_system_patched_apks_empty">Heta niha APKyên patchkirî nehatine tomarkirin</string>
@@ -1575,7 +1596,7 @@ Detay: %2$s"</string>
     <string name="accessibility_app_moved_announcement">\"%1$s\" di cihê %2$s ji %3$s de hat veguhastin</string>
     <string name="accessibility_scroll_to_top">Biçe serê lîsteyê</string>
     <string name="rename">Nav biguherîne</string>
-    <string name="more_options">Bêhên zêdetir</string>
+    <string name="more_options">Vebijarkên zêdetir</string>
     <string name="import_">Import</string>
     <string name="export">Derxe</string>
     <string name="copy">Kopî bike</string>
@@ -1691,6 +1712,7 @@ Detay: %2$s"</string>
     <string name="onboarding_signing_key_desc">Kîla ku appên te yên patchkirî îmze dike back up bike. Bêyî wê, ew tenê piştî ku hatin jêbarkirin dikarin werin nûkirin</string>
     <string name="onboarding_swipe_title">Tevgerên swipe</string>
     <string name="onboarding_swipe_desc">Ji bo dîtina patchên berdest li ser kartê pêşî biçipe. Ji bo veşartina kartê ji ekranê biçîpe çepê</string>
+    <string name="onboarding_swipe_custom_desc">Karta appekê bi xişandin ji bo çalakiyên bilez. Di Settings de, di bin Appearance de hilbijêre ku her alî çi bike</string>
     <string name="onboarding_settings_desc">Morphe xweş bike: xuya, vebijarkên pêşkeftî, û amûrên sîstemê</string>
     <string name="onboarding_sources_patches_desc">Bitikîne ku hemû patchên vê çavkaniyê bibînî</string>
     <string name="onboarding_sources_version_desc">Têke bin serî de dîtina guhertoyên vê çavkaniyê</string>
@@ -1700,7 +1722,7 @@ Detay: %2$s"</string>
     <string name="onboarding_expert_mode_desc">Moda Pispor</string>
     <!-- Translate "System" the same way as the System settings tab -->
     <string name="onboarding_system_installer_desc">Hilbijêre ka çawa appên patchkirî werin sazkirin: standard, root mount, an Shizuku</string>
-    <string name="onboarding_system_file_picker_desc">Çalak bike da ku bikaribîne gerstêrka pelan a bingehîn lê hûn hilbijêrin APKan an anahtorên</string>
+    <string name="onboarding_system_file_picker_desc">Çalak bike da ku bikaribîne gerstêrka pelan a bingehîn lê hûn hilbijêrin APKan an keystoreyan</string>
     <!-- Tour prompt dialog shown after first successful patch install -->
     <string name="tour_prompt_title">Gerîşta bilez a taybetmendiyan</string>
     <string name="tour_prompt_desc">Dixwazî gerîşka taybetmendiyên sereke yên Morphe bikî?</string>

@@ -43,6 +43,10 @@
         <item quantity="other">Додај %s извори</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Изворот %s не може да се ажурира</item>
+        <item quantity="other">Изворите %s не можат да се ажурираат</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Извори на поправки за %s апликација</item>
         <item quantity="other">Извори на поправки за %s апликации</item>
@@ -52,12 +56,12 @@
         <item quantity="other">Изворите %s се скриени за оваа апликација. Изберете ја апликацијата во табот Апликации и отворете Извори за закрпи за да ги вратите</item>
     </plurals>
     <plurals name="expert_mode_other_versions_notice">
-        <item quantity="one">%s избраниот закрпа е направена за други верзии на апликацијата и може да не успее</item>
+        <item quantity="one">%s избраната закрпа е направена за други верзии на апликацијата и може да не успее</item>
         <item quantity="other">%s избраните закрпи се направени за други верзии на апликацијата и може да не успеат</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
-        <item quantity="one">%s извор е skjкриен. Допрете за да прикажете</item>
-        <item quantity="other">%s извори се skjкриени. Допрете за да прикажете</item>
+        <item quantity="one">%s извор е скриен. Допрете за да прикажете</item>
+        <item quantity="other">%s извори се скриени. Допрете за да прикажете</item>
     </plurals>
     <plurals name="source_count">
         <item quantity="one">%s извор</item>
@@ -147,7 +151,7 @@
         <item quantity="other">Пропуштени %s апликации</item>
     </plurals>
     <plurals name="settings_system_import_skipped_sources">
-        <item quantity="one">Импортирано, освен за селекциите одн %s извор кој не е додаден на овој уред</item>
+        <item quantity="one">Импортирано, освен за селекциите од %s извор кој не е додаден на овој уред</item>
         <item quantity="other">Импортирано, освен за селекциите од %s извори кои не се додадени на овој уред</item>
     </plurals>
     <plurals name="sources_management_subtitle">
@@ -179,8 +183,8 @@
         <item quantity="other">%s избрани</item>
     </plurals>
     <plurals name="expert_mode_copy_from_bundle_done">
-        <item quantity="one">Копиран е %s крпа од избраниот пакет</item>
-        <item quantity="other">Копирани се %s крпи од избраниот пакет</item>
+        <item quantity="one">Копирана е %s закрпа од избраниот пакет</item>
+        <item quantity="other">Копирани се %s закрпи од избраниот пакет</item>
     </plurals>
     <plurals name="core_count">
         <item quantity="one">%s јадро</item>
@@ -208,8 +212,12 @@
         <item quantity="other">%1$s · %2$d нови</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s ново издание од %2$s</item>
+        <item quantity="other">%1$s нови изданија од %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
-        <item quantity="one">%d линка е овозможен</item>
+        <item quantity="one">%d врска е овозможена</item>
         <item quantity="other">%d овозможени врски</item>
     </plurals>
     <plurals name="app_links_count_unverified">

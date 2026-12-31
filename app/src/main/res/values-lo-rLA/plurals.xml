@@ -12,7 +12,7 @@
         <item quantity="other">%s ແພັດ</item>
     </plurals>
     <plurals name="universal_patch_count">
-        <item quantity="other">%s ແພັດທຊ໌ສາກົນ</item>
+        <item quantity="other">%s ແພັດຊ໌ສາກົນ</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -34,6 +34,9 @@
         <item quantity="other">ເພີ່ມແຫຼ່ງທີ່ມາ %s</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="other">ບໍ່ສາມາດອັບເດດ %s ແຫຼ່ງຂໍ້ມູນໄດ້</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="other">ແຫຼ່ງແພັດຊ໌ສຳລັບ %s ແອັບ</item>
     </plurals>
@@ -137,7 +140,7 @@
         <item quantity="other">ເລືອກແລ້ວ %s</item>
     </plurals>
     <plurals name="expert_mode_copy_from_bundle_done">
-        <item quantity="other">ຄັດລອກ %s ແພັດຊ໌ ຈາກບັນດລ໌ທີ່ເລືອກແລ້ວ</item>
+        <item quantity="other">ຄັດລອກ %s ແພັດຊ໌ ຈາກບັນເດີລ໌ທີ່ເລືອກແລ້ວ</item>
     </plurals>
     <plurals name="core_count">
         <item quantity="other">%s ຄໍຣ໌</item>
@@ -159,6 +162,9 @@
         <item quantity="other">%1$s · ໃໝ່ %2$d</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="other">ມີ %1$s ລຸ້ນໃໝ່ ນັບຕັ້ງແຕ່ %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="other">ເປີດໃຊ້ລິງກ໌ %d</item>
     </plurals>

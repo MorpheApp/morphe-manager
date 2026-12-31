@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">ያልተስተካከለ ስሪት ተጭኗል</string>
     <string name="home_app_status_newer_version">ወደ %s ያዘምኑ</string>
     <string name="home_app_status_newer_patches">አዲስ ፓቾች</string>
+    <string name="home_app_status_mount_hidden">ፓቹ ከአፑ ተደብቋል</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">ቲቪ</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -187,9 +188,9 @@
     <string name="sources_patches_source_disabled_hint">ይህ ምንጭ ተሰናክሏል። ፓቾቹ ለማጣቀሻ ተዘርዝረዋል ነገር ግን አልተተገበሩም</string>
     <string name="sources_management_open_in_browser">በብራውዘር ይክፈቱ</string>
     <string name="sources_management_report_issue">ችግርን ሪፖርት ያድርጉ</string>
-    <string name="sources_management_export_patches">የፓட்ச ፋይሎችን ላክ</string>
-    <string name="sources_management_export_patches_success">የፓட்ச ፋይል ተቀምጧል</string>
-    <string name="sources_management_export_patches_failed">የፓட்ச ፋይሎችን ለመላክ አልተቻለም</string>
+    <string name="sources_management_export_patches">የፓች ፋይሎችን ላክ</string>
+    <string name="sources_management_export_patches_success">የፓች ፋይል ተቀምጧል</string>
+    <string name="sources_management_export_patches_failed">የፓች ፋይሎችን ለመላክ አልተቻለም</string>
     <string name="sources_management_failed_to_open_url">URL-ን ለመክፈት አልተቻለም</string>
     <string name="sources_apps">መተግበሪያዎች</string>
     <string name="sources_apps_description">ምልክት የተደረገላቸው መተግበሪያዎች ከዚህ ምንጭ የተገኙ ናቸው። አንድን መተግበሪያ ለማስወገድ ወይም ለመመለስ ይጫኑት፣ ፓቾቹን ለማየት ደግሞ ወደ ጎን ይሳቡት። አንድ መተግበሪያ ምንም ምንጭ ካላመጣው ከዋናው ስክሪን ላይ ይወገዳል፣ እርስዎ ካስተካከሉት ግን ይቀራል</string>
@@ -220,7 +221,7 @@
     <string name="sources_management_source_blocked_badge">ታግዷል</string>
     <string name="sources_management_metadata_unavailable">ሜታዳታ አይገኝም</string>
     <string name="sources_management_bundle_missing_badge">አልወረደም</string>
-    <string name="sources_management_metadata_unavailable_hint">የቅርብ ጊዜው ልቀት መፈተሽ አልቻለም። ከተጫነው ጥቅል ጋር ማስተካከያ ማድረግ አሁንም ይሠራል፣ እና የሚቀጥለው የዘመና aggiornamento ፍተሻ እንደገና ይሞክራል</string>
+    <string name="sources_management_metadata_unavailable_hint">የቅርብ ጊዜው ልቀት መፈተሽ አልቻለም። ከተጫነው ጥቅል ጋር ማስተካከያ ማድረግ አሁንም ይሠራል፣ እና የሚቀጥለው የማዘመኛ ፍተሻ እንደገና ይሞክራል</string>
     <string name="sources_management_metadata_unavailable_hint_missing">የፓች ባንድሉን ማውረድ አልተቻለም። የምንጭ URL ስህተት ሊሆን ይችላል ወይም ፋይሉ የለም</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">የፓች ባንድሉ ሊወርድ አልቻለም። የምንጩ URL ስህተት ሊሆን ይችላል ወይም ፋይሉ የለም። ለመቀየር ይጫኑ</string>
     <string name="sources_management_awaits_download_hint">የፕላስተር ቅርቅቡ እስካሁን አልወረደም። ለማውረድ ነካ ያድርጉት</string>
@@ -275,7 +276,7 @@
     <string name="sources_release_incomplete_named">\'%s\' አልተዘመናም ምክንያቱም የቅርብ ጊዜው ልቀቱ Morphe ሊጭናቸው የሚችላቸው ማስተካከያዎች የሉትም</string>
     <string name="sources_release_incomplete_local">ፋይሉ Morphe ሊጭናቸው የሚችላቸው ማስተካከያዎች የሉትም። ምናልባትም ያለ አንድሮይድ ድጋፍ የተገነባ ነው</string>
     <string name="sources_signing_key_changed">የፊርማ ቁልፉ ተቀይሯል</string>
-    <string name="sources_signing_key_missing">የ nicht ፊርማ የሌለው ስሪት</string>
+    <string name="sources_signing_key_missing">ፊርማ የሌለው ስሪት</string>
     <string name="sources_signing_key_trust_message">የመጨረሻው ስሪት በተለየ ቁልፍ ተፈርሟል። ወይ አልሚው ቁልፉን ቀይሯል፣ ወይም ሌላ ሰው ይህንን ስሪት አውጥቷል። አልሚው አዲስ ቁልፍ ማሳወቁን ካረጋገጡ ብቻ ያምኑት</string>
     <string name="sources_signing_key_trust_message_unsigned">የመጨረሻው ስሪት አልተፈረመም። ወይ አልሚው ስሪቶችን መፈረም አቁሟል፣ ወይም ሌላ ሰው ይህንን ስሪት አውጥቷል። አልሚው ካሳወቀው ብቻ ያምኑት</string>
     <string name="sources_signing_key_trusted">የታመነ ቁልፍ</string>
@@ -554,7 +555,7 @@
     <string name="batch_patch_policy_install">ሲያልቅ ይጫኑ</string>
     <string name="batch_patch_policy_install_description">ወረፋው እንደተጠናቀቀ እያንዳንዱን ፓች የተደረገ መተግበሪያ ይጭናል። ማጥፋት APKዎችን በዚህ ስክሪን ላይ ያስቀራል</string>
     <string name="batch_patch_policy_mount">ሲጠናቀቅ Mount አድርግ</string>
-    <string name="batch_patch_policy_mount_description">ወረፋው እንደተጠናቀቀ እያንዳንዱን ፓች የተደረገ መተግበሪያ ይጭናል። ማጥፋት APKዎችን በዚህ ስክሪን ላይ ያስቀረ them</string>
+    <string name="batch_patch_policy_mount_description">ወረፋው እንደተጠናቀቀ እያንዳንዱን ፓች የተደረገ መተግበሪያ ይጭናል። ማጥፋት APKዎችን በዚህ ስክሪን ላይ ያስቀራል</string>
     <string name="batch_patch_policy_install_mount">ሲጠናቀቅ ጫን ወይም Mount አድርግ</string>
     <string name="batch_patch_policy_install_mount_description">ወረፋው እንደተጠናቀቀ እያንዳንዱን ፓች የተደረገ መተግበሪያ ይጭናል ወይም ይጭናል። ማጥፋት APKዎችን በዚህ ስክሪን ላይ ያስቀረዋል</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
@@ -567,6 +568,9 @@
     <string name="batch_patch_in_progress">ባች ፓቺንግ ቀድሞውኑ እየሰራ ነው</string>
     <string name="batch_patch_nothing_outdated">እያንዳንዱ ፓች የተደረገ መተግበሪያ ወቅታዊ ነው</string>
     <string name="batch_queue_add_action">ወደ ተራው አክል</string>
+    <string name="batch_queue_app_added">%s ወደ ተራው ተጨምሯል</string>
+    <string name="batch_queue_app_already_added">%s ቀድሞውኑ በተራው ውስጥ ይገኛል</string>
+    <string name="batch_queue_finished_unseen">መጀመሪያ የተጠናቀቀውን ተራ ያረጋግጡ፣ ከዚያ አዳዲስ መተግበሪያዎችን ይጨምሩ</string>
     <string name="batch_queue_pending_subtitle">ለመገምገም እና ለመጀመር ይጫኑ</string>
     <string name="batch_queue_clear_title">ተራውን ላጽዳው?</string>
     <string name="batch_queue_clear_description">ሁሉም መተግበሪያዎች ከተራው ይወገዳሉ</string>
@@ -613,6 +617,8 @@
     <string name="home_app_info_not_patched_description">ፓች ያልተደረገ ስሪት Morphe ፓች ያደረገውን ተክቶታል። እነሱን ለመመለስ እንደገና ፓች ያድርጉት</string>
     <string name="home_app_info_mount_replaced_description">ሌላ ስሪት የተጫነውን መተግበሪያ ተክቶታል፣ ስለዚህ ማስተካከያው ከአሁን በኋላ አይሰራም። ወደ ነበረበት መመለስ የተስተካከለውን ስሪት መልሶ ይጭናል</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play የተጫነውን መተግበሪያ አዘምኖታል፣ ስለዚህ ማስተካከያው ከአሁን በኋላ አይሰራም። ወደ ነበረበት መመለስ የተስተካከለውን ስሪት መልሶ ይጭናል። ማስተካከያው እንዲቀጥል በGoogle Play ውስጥ አውቶማቲክ ማዘመኛውን ያጥፉ</string>
+    <string name="home_app_info_mount_hidden">አፑ ተገጥሟል ነገር ግን ማውንቱን ስላላየው ያለ ፓች ይሰራል። አፑን እንደገና ያስጀምሩት። ይህ ሁኔታ ከቀጠለ፣ በሩት ማኔጀርዎ ውስጥ የሞጁል ማላቀቅን ወይም መደበቅን ያጥፉ</string>
+    <string name="home_app_info_mount_hidden_by_nomount">አፑ ተገጥሟል ነገር ግን በNoMount የብացያ ዝርዝር ውስጥ ስለሆነ ያለ ፓች ይከፈታል። ከዝርዝሩ ውስጥ ያስወግዱት፣ ከዚያም አፑን እንደገና ያስጀምሩት</string>
     <string name="app_links_title">የሚደገፉ የድረ-ገጽ ሊንኮች</string>
     <string name="app_links_description">በAndroid 12+ ላይ፣ ወደሚደገፉ ዶሜኖች የሚወስዱ ሊንኮች ካልተፈቀዱ በስተቀር በነባሪ በብሮውዘርዎ ውስጥ ይከፈታሉ</string>
     <string name="app_links_unverified_banner_title">የድረ-ገጽ ሊንኮች አልተረጋገጡም</string>
@@ -920,11 +926,10 @@
     <string name="settings_appearance_glass_frosted">ደብዘዝ ያለ</string>
     <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
     <string name="settings_appearance_glass_liquid">ፈሳሽ</string>
-    <string name="settings_appearance_glass_liquid_description">እንደ ሌንስ ከራስጌዎች፣ ስልባዎች እና ፓነሎች በታች የሚንሸራተቱትን ያጠ steigፋል</string>
+    <string name="settings_appearance_glass_liquid_description">እንደ ሌንስ ከራስጌዎች፣ ስልባዎች እና ፓነሎች በታች የሚንሸራተቱትን ያጠምማል</string>
     <string name="settings_appearance_blur_description">ከርዕሶች፣ ባሮች እና ፓነሎች ስር የሚንሸራተቱን ነገሮች ያብዥል</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">የመተግበሪያ ቋንቋ</string>
-    <string name="settings_appearance_app_language_current">የአሁኑ ቋንቋ</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">ይዘቱን ወደዚህ ተርጉም</string>
     <string name="settings_appearance_translation_language_automatic_description">የመተግበሪያው ቋንቋ፣ ወይም መተግበሪያው በእንግሊዝኛ በሆነበት ወቅት የመሳሪያው ቋንቋ</string>
@@ -932,17 +937,31 @@
     <string name="settings_appearance_translations_info_title">የአንዳንድ ቋንቋዎች ትርጉሞች ሊጠፉ ወይም ያልተሟሉ ሊሆኑ ይችላሉ</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">የኢንተርፌስ መጠን</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">የቤት ስክሪን</string>
-    <string name="settings_appearance_screens">ስክሪኖች</string>
     <string name="settings_appearance_greeting_phrases">የሰላምታ ቃላት</string>
     <string name="settings_appearance_greeting_phrases_subtitle">የሰላምታ መልእክትን ያሳያል</string>
     <string name="settings_appearance_repatch_notice">እንደገና ፓች የማድረግ ማሳሰቢያ</string>
     <string name="settings_appearance_repatch_notice_description">የተፓች አፕሊኬሽኖች ሊዘመኑ ሲችሉ ባነር ያሳያል</string>
+    <string name="settings_appearance_swipes">የካርድ ስዊፕስ</string>
+    <string name="settings_appearance_swipes_description">የመተግበሪያ ካርድን በየአቅጣጫው ስዊፕ ማድረግ ምን እንዲያደርግ እንደሚፈልጉ ይምረጡ፣ ከዚያም በዚህ ካርድ ላይ ይሞክሩት</string>
+    <string name="settings_appearance_swipes_left">ወደ ግራ ስላይድ ያድርጉ</string>
+    <string name="settings_appearance_swipes_right">ወደ ቀኝ ስላይድ ያድርጉ</string>
+    <string name="home_swipe_none">የለም</string>
+    <string name="home_swipe_switch_page">ገጽ ይቀይሩ</string>
+    <string name="home_swipe_patches_description">ለአፕሊኬሽኑ የሚገኙ ፓቾችን ያሳያል</string>
+    <string name="home_swipe_whats_new_description">የፓች ተደረገ የአፕሊኬሽን ማስታወሻዎችን ያሳያል</string>
+    <string name="home_swipe_patch_description">አፕሊኬሽኑን ፓች ማድረግ ይጀምራል፣ ወይም ቀድሞ ፓች ከተደረገ እንደገና ይገነባዋል</string>
+    <string name="home_swipe_queue_description">አፕሊኬሽኑን ወደ ባች ተራ ይጨምራል፣ ይህም እርስዎ እስኪጀምሩት ድረስ በዋናው ስክሪን ላይ ይጠብቃል</string>
+    <string name="home_swipe_open_description">አፕሊኬሽኑ ከተጫነ ይከፍታል</string>
+    <string name="home_swipe_reinstall_description">አፕሊኬሽኑ ከተሰረዘ በኋላ የተቀመጠውን ፓች የተደረገ APK እንደገና ይጭናል</string>
+    <string name="home_swipe_sources_description">የትኞቹ ምንጮች መተግበሪያውን እንደሚጠግኑ ይመርጣል</string>
+    <string name="home_swipe_hide_description">ካርዱን ከመነሻ ገጹ ላይ ይደብቃል</string>
+    <string name="home_swipe_delete_description">የተጠገነውን መተግበሪያ ከመሳሪያው እና ከMorphe ላይ ይሰራል</string>
+    <string name="home_swipe_switch_page_description">ካርዶቹን ወደ ጎን በማንሸራተት እንደሚደረገው ወደ ቀጣዩ ገጽ ይለውጣል</string>
+    <string name="home_swipe_none_description">ምንም ነገር በአጋጣሚ እንዳይነሳ ካርዱን እንዳለ ያቆየዋል</string>
     <string name="settings_appearance_more_apps_card">የተጨማሪ መተግበሪያዎች ካርድ</string>
     <string name="settings_appearance_more_apps_card_description">ወደ ማህበረሰብ ጥገናዎች የሚመራ ካርድ በመተግበሪያዎች ስር ያሳያል</string>
-    <string name="settings_appearance_games_button">የጨዋታዎች ቁልፍ</string>
-    <string name="settings_appearance_games_button_description">በማዘመን እና በውጤቱ ወቅት ወደ ትናንሽ ጨዋታዎች የሚወስድ ቁልፍ ያሳያል</string>
     <string name="settings_appearance_app_card_colors">የካርድ ቀለሞች</string>
     <string name="settings_appearance_app_card_colors_default">መደበኛ</string>
     <string name="settings_appearance_app_card_colors_default_description">ለእያንዳንዱ መተግበሪያ እና ምንጭ የራሱ የሆነ ቀለም ይስጡ</string>
@@ -1020,6 +1039,8 @@
     <string name="settings_advanced_update_interval_battery_warning">እንደ Xiaomi፣ Huawei፣ Samsung እና OnePlus ባሉ የጀርባ መተግበሪያዎችን በሚገድቡ መሳሪያዎች ላይ የጀርባ ፍተሻዎች በአስተማማኝ ሁኔታ ላይሰሩ ይችላሉ</string>
     <string name="settings_advanced_external_batch_patch">የውጭ ማነቃቂያዎችን ይፍቀዱ</string>
     <string name="settings_advanced_external_batch_patch_description">የአውቶሜሽን መተግበሪያዎች የጅምላ ማስተካከያ እንዲጀምሩ ያስችላል</string>
+    <string name="settings_appearance_games_button">የጨዋታዎች ቁልፍ</string>
+    <string name="settings_appearance_games_button_description">በማዘመን እና በውጤቱ ወቅት ወደ ትናንሽ ጨዋታዎች የሚወስድ ቁልፍ ያሳያል</string>
     <string name="external_batch_patch_title">ባች ፓቺንግ ይጀምሩ?</string>
     <string name="external_batch_patch_description">%s Morphe መተግበሪያዎችን እንዲፓች እና እንዲጭን ይፈልጋል</string>
     <string name="external_batch_patch_trust_caller">ሁልጊዜ ይህንን መተግበሪያ ይፍቀዱ</string>
@@ -1466,7 +1487,7 @@ morphe_header_custom_dark.png
     <!-- Card that opens when a contributor is tapped, with what they committed in the period picked. Row at its foot that opens their page -->
     <string name="contributor_profile">የGitHub ፕሮፋይል</string>
     <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
-    <string name="contributor_commits_search">በGitHub ላይ የพวกเขา ኮሚቶችን ይፈልጉ</string>
+    <string name="contributor_commits_search">በGitHub ላይ የእነሱን ኮሚቶችን ይፈልጉ</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">ደጋፊዎች</string>
     <string name="supporters_description">በ Open Collective ላይ ደጋፊዎች</string>
@@ -1691,6 +1712,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">ፓች የተደረጉ አፕሊኬሽኖችን የሚፈርመውን ቁልፍ ባክአፕ ያድርጉ። ያለ እሱ፣ አፕሊኬሽኖቹን ለማዘመን መጀመሪያ ማጥፋት ይኖርብዎታል</string>
     <string name="onboarding_swipe_title">የስላይድ ምልክቶች</string>
     <string name="onboarding_swipe_desc">ለሚገኙ ፓቾች ለማየት በአንድ የመተግበሪያ ካርድ ላይ ወደ ቀኝ ስላይድ ያድርጉ። ካርዱን ከቤት ስክሪኑ ለመደበቅ ወደ ግራ ስላይድ ያድርጉ</string>
+    <string name="onboarding_swipe_custom_desc">ለፈጣን እርምጃዎች የመተግበሪያ ካርዱን ያንሸራቱ። እያንዳንዱ አቅጣጫ ምን እንደሚሰራ በቅንብሮች ውስጥ፣ በገጽታ ስር ይምረጡ</string>
     <string name="onboarding_settings_desc">Morphe-ን ያበጁ፡ ገጽታ፣ የላቁ አማራጮች እና የስርዓት መሳሪያዎች</string>
     <string name="onboarding_sources_patches_desc">ከዚህ ምንጭ የሚገኙ ሁሉንም ፓቾች ለማየት ይጫኑ</string>
     <string name="onboarding_sources_version_desc">የዚህን ምንጭ ሙሉ የለውጥ ዝርዝር ለማየት ስሪቱን ይጫኑ</string>

@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Инсталирана е версия без пачове</string>
     <string name="home_app_status_newer_version">Обновяване до %s</string>
     <string name="home_app_status_newer_patches">Нови пачове</string>
+    <string name="home_app_status_mount_hidden">Патчът е скрит от приложението</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">ТВ</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -333,11 +334,9 @@
     <string name="home_download_instructions_step2_search_note">Morphe не може да гарантира за тези уебсайтове. Пропуснете тези, които предлагат собствен магазин за приложения вместо APK файл.</string>
     <string name="home_download_instructions_step3_search">На този уебсайт изтеглете APK на версия &lt;b&gt;%s&lt;/b&gt;, а не най-новата.</string>
     <string name="home_download_instructions_step3_search_any">На този уебсайт изтеглете APK на приложението. &lt;b&gt;Всяка версия&lt;/b&gt; може да бъде кръпната.</string>
-    <string name="home_download_instructions_step2_github">В <b>Assets</b> на версия <b>%s</b> докоснете файла, завършващ на <b>.apk</b>“
-(или: „...натиснете файла, завършващ на <b>.apk</b></string>
-    <string name="home_download_instructions_step2_github_latest">В <b>Assets</b> на най-новата версия докоснете файла, завършващ на “
-(или: „...натиснете файла, завършващ на “)</string>
-    <string name="home_download_instructions_step2_github_note">В <b>Assets</b> на версия <b>%s</b> докосни файла, завършващ на <b>.apk</b></string>
+    <string name="home_download_instructions_step2_github">В &lt;b&gt;Assets&lt;/b&gt; на версия &lt;b&gt;%s&lt;/b&gt; докоснете файла, завършващ на &lt;b&gt;.apk&lt;/b&gt;</string>
+    <string name="home_download_instructions_step2_github_latest">В &lt;b&gt;Assets&lt;/b&gt; на най-новата версия докоснете файла, завършващ на &lt;b&gt;.apk&lt;/b&gt;</string>
+    <string name="home_download_instructions_step2_github_note">Ако има няколко APK файла, изберете този, наречен на %s, или универсалния</string>
     <string name="home_download_instructions_download_button_toast">Натиснете \"Изтеглете\" на уебсайта, а не тук 😊</string>
     <string name="home_download_instructions_download_button_toast_2">Чудесно! Сега натиснете продължи и отидете на уебсайта 👆</string>
     <string name="home_download_instructions_download_button_toast_3">Практиката прави майстора и ти се справяш добре 💪</string>
@@ -570,6 +569,9 @@
     <string name="batch_patch_in_progress">Пакетното закърпване вече работи</string>
     <string name="batch_patch_nothing_outdated">Всички закърпени приложения са актуални</string>
     <string name="batch_queue_add_action">Добави в опашката</string>
+    <string name="batch_queue_app_added">%s беше добавено към опашката</string>
+    <string name="batch_queue_app_already_added">%s вече е в опашката</string>
+    <string name="batch_queue_finished_unseen">Първо проверете приключената опашка, след което добавете нови приложения</string>
     <string name="batch_queue_pending_subtitle">Докоснете, за да прегледате и започнете</string>
     <string name="batch_queue_clear_title">Изчистване на опашката?</string>
     <string name="batch_queue_clear_description">Всички приложения ще бъдат премахнати от опашката</string>
@@ -616,6 +618,8 @@
     <string name="home_app_info_not_patched_description">Версия без пачове замени тази, която Morphe е пачнала. Пачнете я отново, за да ги върнете</string>
     <string name="home_app_info_mount_replaced_description">Друга версия замени монтираното приложение, така че кръпката вече не се прилага. Възстановяването връща пачнатата версия обратно</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play актуализира монтираното приложение, така че кръпката вече не се прилага. Възстановяването връща пачнатата версия. Изключете автоматичното актуализиране за него в Google Play, за да остане с кръпка</string>
+    <string name="home_app_info_mount_hidden">Приложението е монтирано, но работи без патч, тъй като не вижда монтирането. Рестартирайте приложението. Ако проблемът продължи, изключете размонтирането или скриването на модула за него във вашия root мениджър</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Приложението е монтирано, но се отваря без патч, тъй като е в списъка с изключения на NoMount. Премахнете го от списъка и след това рестартирайте приложението</string>
     <string name="app_links_title">Поддържани уеб връзки</string>
     <string name="app_links_description">На Android 12+ връзките към поддържани домейни по подразбиране се отварят в браузъра, освен ако не са одобрени</string>
     <string name="app_links_unverified_banner_title">Непроверени уеб връзки</string>
@@ -927,7 +931,6 @@
     <string name="settings_appearance_blur_description">Размива елементите, които се превъртат под заглавките, лентите и панелите</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Език на приложението</string>
-    <string name="settings_appearance_app_language_current">Текущият език</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Преведи съдържанието на</string>
     <string name="settings_appearance_translation_language_automatic_description">Език на приложението или език на устройството, докато приложението е на английски</string>
@@ -935,17 +938,31 @@
     <string name="settings_appearance_translations_info_title">Преводите за някои езици може да липсват или да са непълни</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Мащаб на интерфейса</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Начален екран</string>
-    <string name="settings_appearance_screens">Екрани</string>
     <string name="settings_appearance_greeting_phrases">Поздравителни фрази</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Показва приветствено съобщение</string>
     <string name="settings_appearance_repatch_notice">Известие за повторно кръпване</string>
     <string name="settings_appearance_repatch_notice_description">Показва банер, когато пачнатите приложения могат да бъдат актуализирани</string>
+    <string name="settings_appearance_swipes">Плъзгане на карти</string>
+    <string name="settings_appearance_swipes_description">Изберете какво да прави плъзгането на картата на приложение във всяка посока, след което го изпробвайте върху тази карта</string>
+    <string name="settings_appearance_swipes_left">Плъзване наляво</string>
+    <string name="settings_appearance_swipes_right">Плъзване надясно</string>
+    <string name="home_swipe_none">Без</string>
+    <string name="home_swipe_switch_page">Превключване на страницата</string>
+    <string name="home_swipe_patches_description">Показва наличните пачове за приложението</string>
+    <string name="home_swipe_whats_new_description">Показва бележките към пача на пачовано приложение</string>
+    <string name="home_swipe_patch_description">Започва пачоване на приложението или го преизгражда, ако вече е пачовано</string>
+    <string name="home_swipe_queue_description">Добавя приложението в опашката за пакетна обработка, която чака на началния екран, докато не я стартирате</string>
+    <string name="home_swipe_open_description">Отваря приложението, ако е инсталирано</string>
+    <string name="home_swipe_reinstall_description">Инсталира отново запазения пачован APK след като приложението е било деинсталирано</string>
+    <string name="home_swipe_sources_description">Избира кои източници да пачоват приложението</string>
+    <string name="home_swipe_hide_description">Скрива картата от началния екран</string>
+    <string name="home_swipe_delete_description">Изтрива пачнатото приложение от устройството и от Morphe</string>
+    <string name="home_swipe_switch_page_description">Преминава към следващата страница, подобно на плъзгане до картите</string>
+    <string name="home_swipe_none_description">Задържа картата неподвижна, така че нищо да не се задейства случайно</string>
     <string name="settings_appearance_more_apps_card">Карта \"Още приложения\"</string>
     <string name="settings_appearance_more_apps_card_description">Показва карта под приложенията, водеща към общностни пачове</string>
-    <string name="settings_appearance_games_button">Бутон „Игри“</string>
-    <string name="settings_appearance_games_button_description">Показва бутон за мини-игрите по време на пачването и в резултата</string>
     <string name="settings_appearance_app_card_colors">Цветове на картите</string>
     <string name="settings_appearance_app_card_colors_default">По подразбиране</string>
     <string name="settings_appearance_app_card_colors_default_description">Присвоете собствен цвят на всяко приложение и източник</string>
@@ -1023,6 +1040,8 @@
     <string name="settings_advanced_update_interval_battery_warning">Проверките във фонов режим може да не работят надеждно на устройства, които ограничават приложенията във фонов режим, като Xiaomi, Huawei, Samsung и OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Разрешаване на външни тригери</string>
     <string name="settings_advanced_external_batch_patch_description">Позволява на приложения за автоматизация да стартират пакетно пачване</string>
+    <string name="settings_appearance_games_button">Бутон „Игри“</string>
+    <string name="settings_appearance_games_button_description">Показва бутон за мини-игрите по време на пачването и в резултата</string>
     <string name="external_batch_patch_title">Стартиране на пакетно закърпване?</string>
     <string name="external_batch_patch_description">%s иска Morphe да закърпи и инсталира приложения</string>
     <string name="external_batch_patch_trust_caller">Винаги разрешавай това приложение</string>
@@ -1065,7 +1084,7 @@
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_checking">Проверка с %s…</string>
     <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
-    <string name="settings_advanced_access_token_account">Вхождате в %1$s като %2$s</string>
+    <string name="settings_advanced_access_token_account">Влезли сте в %1$s като %2$s</string>
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_rejected">%s отхвърли този токен. Може да е изтекъл или да е бил отменен</string>
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
@@ -1455,7 +1474,7 @@ morphe_header_custom_dark.png
     <string name="credits_prior_development">Предишно развитие</string>
     <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The patched apps say "Patches" in the same place -->
     <string name="about_component">Мениджър</string>
-    <string name="about_update_available">Достигна достъпно обновление: %s</string>
+    <string name="about_update_available">Налично е обновление: %s</string>
     <string name="about_up_to_date">Актуализирано</string>
     <string name="about_links">Официални линкове</string>
     <string name="about_link_donate">Дарение</string>
@@ -1694,6 +1713,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">Архивирайте ключа, който подписва вашите патчнати приложения. Без него те могат да се актуализират само след деинсталирането им</string>
     <string name="onboarding_swipe_title">Жестове с плъзгане</string>
     <string name="onboarding_swipe_desc">Плъзнете надясно върху карта на приложение, за да видите наличните пачове. Плъзнете наляво, за да скриете картата от началния екран.</string>
+    <string name="onboarding_swipe_custom_desc">Плъзнете картата на приложение за бързи действия. Изберете какво прави всяка посока в Настройки, в раздел Външен вид</string>
     <string name="onboarding_settings_desc">Персонализирайте Morphe: външен вид, разширени опции и системни инструменти</string>
     <string name="onboarding_sources_patches_desc">Докоснете, за да видите всички пачове, налични от този източник</string>
     <string name="onboarding_sources_version_desc">Докоснете версията, за да видите пълния списък с промени за този източник</string>

@@ -7,20 +7,21 @@
     <string name="home_unpatched_version_installed">Ongepleisterde weergawe geïnstalleer</string>
     <string name="home_app_status_newer_version">Opdateer na %s</string>
     <string name="home_app_status_newer_patches">Nuwe regstellings</string>
+    <string name="home_app_status_mount_hidden">Kolkweg weggesteek vir die toepassing</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
     <string name="form_factor_mobile">Foon</string>
     <string name="form_factor_automotive">Outomobiel</string>
     <string name="home_no_patches_available">Geen veranderinge beskikbaar</string>
-    <string name="home_no_patches_for_build">Geen kolle vir die %s-bou van hierdie toepassing nie</string>
-    <string name="home_no_patches_for_phone_build">Geen kolle vir die foonbou van hierdie toepassing nie</string>
+    <string name="home_no_patches_for_build">Geen patches vir die %s-bou van hierdie toepassing nie</string>
+    <string name="home_no_patches_for_phone_build">Geen patches vir die foonbou van hierdie toepassing nie</string>
     <string name="home_app_hide_title">Versteek hierdie program?</string>
     <string name="home_more_apps_title">Meer programme</string>
     <string name="home_more_apps_hide_title">Versteek hierdie kaart?</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Appearance > Home screen", built from the names on those screens. -->
     <string name="home_more_apps_hide_message">Jy kan dit enige tyd terugbring in %1$s</string>
-    <string name="home_app_hide_message">Jy kan dit later uit die versteekte programme herstel deur die knoppie onderaan die lys te gebruik</string>
+    <string name="home_app_hide_message">Hierdie program sal van die tuisskerm versteek word. Jy kan dit later uit die versteekte programme herstel deur die knoppie onderaan die lys te gebruik</string>
     <string name="home_app_will_be_hidden">Hierdie program sal versteek word</string>
     <string name="home_app_hidden_named">%s versteek</string>
     <string name="home_app_shown_named">%s gewys</string>
@@ -38,15 +39,15 @@
     <string name="deep_link_add_source_message">Wil jy hierdie verandering oorsprong by Morphe voeg?</string>
     <string name="deep_link_add_source_warning">Voeg slegs oorspronge wat jy vertrou by</string>
     <!-- Shown under the app a link was opened for -->
-    <string name="deep_link_add_source_only_app">Slegs hierdie app is bygevoeg. Jy kan ander apps uit die bron se applys byvoeg</string>
+    <string name="deep_link_add_source_only_app">Slegs hierdie app is bygevoeg. Jy kan ander apps uit die bron se appslys byvoeg</string>
     <!-- Shown when the link was opened for the universal patches of a source, which no app is added with -->
-    <string name="deep_link_add_source_only_universal">Slegs die universele patches word bygevoeg. Jy kan apps uit die bron se applys byvoeg</string>
+    <string name="deep_link_add_source_only_universal">Slegs die universele patches word bygevoeg. Jy kan apps uit die bron se appslys byvoeg</string>
     <!-- Asked when the link names an app of a source that is already added -->
     <string name="deep_link_add_source_app_back">Hierdie bron is reeds bygevoeg. Wil jy hierdie app uit die bestaande bron byvoeg?</string>
     <!-- Asked when a .mpp file opened from a file manager is another version of a local source, %s being its name -->
     <string name="mpp_import_update_message">Hierdie is \'n nuwe weergawe van %s. Wil jy dit opdateer?</string>
     <string name="mpp_import_unreadable">Hierdie lêer kan nie gelees word nie</string>
-    <string name="incoming_file_not_patch_source">Hierdie lêer is nie \'n kollebron nie</string>
+    <string name="incoming_file_not_patch_source">Hierdie lêer is nie \'n patchbron nie</string>
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe-opdatering beskikbaar</string>
     <string name="home_update_available_subtitle">Nuwe weergawe gereed om te installeer</string>
@@ -192,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Kon nie regstellingslêer uitvoer nie</string>
     <string name="sources_management_failed_to_open_url">Mislukking om URL oop te maak</string>
     <string name="sources_apps">Toepassings</string>
-    <string name="sources_apps_description">Aangetekende apps kom van hierdie bron. Tik op \'n app om dit uit te los of terug te bring, vee dit om sy patches te sien. \'n App verdwyn van die tuisskerm sodra geen bron dit bring nie, tensy jy dit gepatch het</string>
+    <string name="sources_apps_description">Afgemerkte apps kom van hierdie bron. Tik op \'n app om dit uit te los of terug te bring, vee dit om sy patches te sien. \'n App verdwyn van die tuisskerm sodra geen bron dit bring nie, tensy jy dit gepatch het</string>
     <string name="sources_apps_brought">Deur hierdie bron gebring</string>
     <string name="sources_apps_left_out">Uitgelaat uit hierdie bron</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -291,7 +292,7 @@
     <string name="home_apk_availability_unpatched_label">Onveranderd</string>
     <string name="home_apk_availability_incompatible_label">Onversoenbaar</string>
     <!-- %1$s is the app name, %2$s the version of the unpatched app installed on the device, such as v21.18.164 -->
-    <string name="home_apk_availability_newer_original">Die oorspronklike %1$s op hierdie toestel is %2$s, nuwer as wat die kollewerktighede ondersteun</string>
+    <string name="home_apk_availability_newer_original">Die oorspronklike %1$s op hierdie toestel is %2$s, nuwer as wat die patches ondersteun</string>
     <string name="home_apk_availability_find">Ja, help my om dit te vind</string>
     <string name="home_apk_availability_have">Nee, ek het dit reeds</string>
     <string name="home_apk_helper_download">Gebruik \'n hulp-app</string>
@@ -352,7 +353,7 @@
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
     <!-- %s is the name of the app whose APK was just downloaded -->
     <string name="home_file_picker_prompt_app_title">Kies die %s APK</string>
-    <string name="home_file_picker_prompt_where">Blaaier stoor dit gewoonlik in die Aflaai-houer</string>
+    <string name="home_file_picker_prompt_where">Blaaier stoor dit gewoonlik in die Aflaai-vouer</string>
     <string name="home_file_picker_prompt_open_apk">Open APK vyl</string>
     <string name="home_recommended_version">Aanbevole weergawe</string>
     <string name="home_selected_version">Gekose weergawe</string>
@@ -409,7 +410,7 @@ Kies waar om die APK vandaan te kry"</string>
     <string name="home_invalid_signature_title">Ongeverifieerde APK</string>
     <string name="home_invalid_signature_message">Die APK wat jy vir &lt;b&gt;%s&lt;/b&gt; gekies het, stem nie ooreen met die verwagte handtekeningsertifikaat nie. Dit is moontlik dat dit verander is of van \'n onbetroubare bron af kom</string>
     <string name="home_invalid_signature_badge">Hierdie APK is moontlik nie die oorspronklike een nie</string>
-    <string name="home_invalid_signature_broken_message">Die APK wat jy vir &lt;b&gt;%s&lt;/b&gt; gekies het, druis nie die handtekeningkontrole nie. Dit is waarskynlik beskadig of is nog nie volledig afgelaai nie, so laai dit weer af of kies \'n ander lêer</string>
+    <string name="home_invalid_signature_broken_message">Die APK wat jy vir &lt;b&gt;%s&lt;/b&gt; gekies het, slaag nie die handtekeningkontrole nie. Dit is waarskynlik beskadig of is nog nie volledig afgelaai nie, so laai dit weer af of kies \'n ander lêer</string>
     <string name="home_invalid_signature_broken_badge">Hierdie APK is moontlik beskadig of onvolledig</string>
     <string name="home_invalid_signature_expected">Verwagte sertifikaat</string>
     <string name="home_invalid_signature_actual">Sertifikaat van die APK</string>
@@ -567,6 +568,9 @@ Die gepatchte toepassing sal nie hier geïnstalleer word nie. Kies eerder 'n APK
     <string name="batch_patch_in_progress">Groepspleistering is reeds aan die gang</string>
     <string name="batch_patch_nothing_outdated">Elke gepleisterde program is op datum</string>
     <string name="batch_queue_add_action">Voeg by waglys</string>
+    <string name="batch_queue_app_added">%s is bygevoeg tot die tou</string>
+    <string name="batch_queue_app_already_added">%s is reeds in die tou</string>
+    <string name="batch_queue_finished_unseen">Kontroleer eers die voltooide tou, en voeg dan nuwe toepassings by</string>
     <string name="batch_queue_pending_subtitle">Tik om te hersien en te begin</string>
     <string name="batch_queue_clear_title">Maak die waglys skoon?</string>
     <string name="batch_queue_clear_description">Alle apps sal uit die waglys verwyder word</string>
@@ -610,9 +614,11 @@ Die gepatchte toepassing sal nie hier geïnstalleer word nie. Kies eerder 'n APK
     <string name="home_app_info_version_restore">Geïnstalleer %1$s, gepleister %2$s</string>
     <string name="home_app_info_app_deleted_warning">App is verwyder</string>
     <string name="home_app_info_app_deleted_description">Die toepassing is nie meer op hierdie toestel nie. Pleister dit weer om dit terug te bring</string>
-    <string name="home_app_info_not_patched_description">\'n Weergawe sonder die kolleksies het die een wat Morphe gepatch het, vervang. Patch dit weer om hulle terug te bring</string>
+    <string name="home_app_info_not_patched_description">\'n Weergawe sonder die patches het die een wat Morphe gepatch het, vervang. Patch dit weer om hulle terug te bring</string>
     <string name="home_app_info_mount_replaced_description">\'n Ander weergawe het die gemonteerde app vervang, sodat die patch nie meer van toepassing is nie. Herstel plaas die gepleisterde weergawe terug</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play het die gemonteerde app opgedateer, sodat die patch nie meer van toepassing is nie. Herstel plaas die gepleisterde weergawe terug. Skakel die outomatiese opdatering daarvoor in Google Play af om dit gepleister te hou</string>
+    <string name="home_app_info_mount_hidden">Die toepassing is gemonteer maar loop ongekolkweg, aangesien dit nie die montering sien nie. Herbegin die toepassing. As dit voortduur, skakel module-ontmontering of versteek vir dit in jou wortelbestuurder af</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Die toepassing is gemonteer maar maak ongekolkweg oop, aangesien dit op NoMount se uitsluitingslys is. Verwyder dit van die lys en herbegin dan die toepassing</string>
     <string name="app_links_title">Ondersteunde webskakels</string>
     <string name="app_links_description">Op Android 12+ maak skakels na ondersteunde domeine by verstek in jou blaaier oop, tensy dit goedgekeur is</string>
     <string name="app_links_unverified_banner_title">Webskakels nie geverifieer nie</string>
@@ -924,7 +930,6 @@ Deïnstallering sal alle toepassingsdata permanent uitwis."</string>
     <string name="settings_appearance_blur_description">Vervaag wat onder kopskrifte, balke en panele gly</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">App taal</string>
-    <string name="settings_appearance_app_language_current">Huidige taal</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Vertaal inhoud in</string>
     <string name="settings_appearance_translation_language_automatic_description">Toepassingstaal, of die toesteltaal terwyl die toepassing in Engels is</string>
@@ -932,17 +937,31 @@ Deïnstallering sal alle toepassingsdata permanent uitwis."</string>
     <string name="settings_appearance_translations_info_title">Vertalings vir sommige tale is dalk ontbrekend of onvoltooid</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Koppelvlak-skaal</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Tuisskerm</string>
-    <string name="settings_appearance_screens">Skerms</string>
     <string name="settings_appearance_greeting_phrases">Groetfrases</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Wys \'n begroetingboodskap</string>
     <string name="settings_appearance_repatch_notice">Herpleister-kennisgewing</string>
     <string name="settings_appearance_repatch_notice_description">Wys \'n banier wanneer gepatchte apps opgedateer kan word</string>
+    <string name="settings_appearance_swipes">Kaart-veegbewegings</string>
+    <string name="settings_appearance_swipes_description">Kies wat die veeg van \'n toepassingskaart in elke rigting doen, en probeer dit dan op hierdie kaart</string>
+    <string name="settings_appearance_swipes_left">Vee links</string>
+    <string name="settings_appearance_swipes_right">Vee regs</string>
+    <string name="home_swipe_none">Geen</string>
+    <string name="home_swipe_switch_page">Wissel bladsy</string>
+    <string name="home_swipe_patches_description">Wys die patches wat beskikbaar is vir die toepassing</string>
+    <string name="home_swipe_whats_new_description">Wys die kolle-notas van \'n gekolde toepassing</string>
+    <string name="home_swipe_patch_description">Begin om die toepassing te kol, of bou dit weer as dit reeds gekol is</string>
+    <string name="home_swipe_queue_description">Voeg die toepassing by die groep-wagtraplys, wat op die tuisskerm wag totdat jy dit begin</string>
+    <string name="home_swipe_open_description">Maak die toepassing oop as dit geïnstalleer is</string>
+    <string name="home_swipe_reinstall_description">Installeer die gestode gekolde APK weer nadat die toepassing gedeïnstalleer is</string>
+    <string name="home_swipe_sources_description">Kies watter bronne die toepassing kol</string>
+    <string name="home_swipe_hide_description">Versteek die kaart van die tuisskerm</string>
+    <string name="home_swipe_delete_description">Vee die gepatchte toepassing van die toestel en van Morphe uit</string>
+    <string name="home_swipe_switch_page_description">Gaan na die volgende bladsy, soos \'n veeg langs die kaarte doen</string>
+    <string name="home_swipe_none_description">Hou die kaart stil, sodat niks per ongeluk geaktiveer word nie</string>
     <string name="settings_appearance_more_apps_card">Meer programme-kaart</string>
     <string name="settings_appearance_more_apps_card_description">Wys \'n kaart onder die apps wat na gemeenskapspatches lei</string>
-    <string name="settings_appearance_games_button">Speletjies-knoppie</string>
-    <string name="settings_appearance_games_button_description">Wys \'n knoppie na die mini-speletjies terwyl daar gepatch word en op die resultaat</string>
     <string name="settings_appearance_app_card_colors">Kaartkleure</string>
     <string name="settings_appearance_app_card_colors_default">Verstek</string>
     <string name="settings_appearance_app_card_colors_default_description">Gee elke toepassing en bron sy eie kleur</string>
@@ -1020,6 +1039,8 @@ Patches word nie beïnvloed nie: aktiveer voorafvrystelling-patches vir elke bro
     <string name="settings_advanced_update_interval_battery_warning">Agtergrondkontroles werk dalk nie betroubaar op toestelle wat agtergrondapps beperk nie, soos Xiaomi, Huawei, Samsung en OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Laat eksterne snellers toe</string>
     <string name="settings_advanced_external_batch_patch_description">Laat outomatiseringsapps toe om bondelpatching te begin</string>
+    <string name="settings_appearance_games_button">Speletjies-knoppie</string>
+    <string name="settings_appearance_games_button_description">Wys \'n knoppie na die mini-speletjies terwyl daar gepatch word en op die resultaat</string>
     <string name="external_batch_patch_title">Begin groepspleistering?</string>
     <string name="external_batch_patch_description">%s wil hê Morphe moet programme pleister en installeer</string>
     <string name="external_batch_patch_trust_caller">Altyd hierdie program toelaat</string>
@@ -1062,7 +1083,7 @@ Patches word nie beïnvloed nie: aktiveer voorafvrystelling-patches vir elke bro
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_checking">Kontroleer tans met %s…</string>
     <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
-    <string name="settings_advanced_access_token_account">Tegeneet by %1$s as %2$s</string>
+    <string name="settings_advanced_access_token_account">Aangemeld by %1$s as %2$s</string>
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_rejected">%s het hierdie token afgewys. Dit het moontlik verval of is herroep</string>
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
@@ -1168,8 +1189,8 @@ Die beeld-afmetings moet as volg wees:
     <string name="mount_stock_restore_failed_message">Android het die gestoorde oorspronklike APK verwerp. Installeer die ooreenstemmende standaardweergawe, en probeer dan weer monteer.</string>
     <string name="mount_stock_mismatch_message">Die geïnstalleerde toepassing is nie die oorspronklike een nie. Kies die oorspronklike APK of herinstalleer die standaardweergawe, en probeer dan weer om te Mount</string>
     <string name="mount_downgrade_title">Installeer \'n ouer weergawe?</string>
-    <string name="mount_downgrade_message">%1$s %2$s is geïnstalleer. Die montering van hierdie kolle installeer die ouer weergawe %3$s daaroor en behou die app-data</string>
-    <string name="mount_downgrade_notice">Data wat deur die nuwer weergawe gestoor is, mag dalk nie in die ouer een oopmaak nie, en die app kan dan by begin vasloop totdat die data geklaar is</string>
+    <string name="mount_downgrade_message">%1$s %2$s is geïnstalleer. Die montering van hierdie patch installeer die ouer weergawe %3$s daaroor en behou die app-data</string>
+    <string name="mount_downgrade_notice">Data wat deur die nuwer weergawe gestoor is, mag dalk nie in die ouer een oopmaak nie, en die app kan dan by begin vasloop totdat die data skoongemaak is</string>
     <string name="installer_status_shizuku_unsupported">Die geïnstalleerde Shizuku weergawe is nie ondersteun nie</string>
     <string name="installer_action_open_shizuku">Maak Shizuku oop</string>
     <string name="installer_hint_generic">Die installasie het misluk. Probeer weer of skakel oor na \'n ander installer</string>
@@ -1668,7 +1689,7 @@ Besonderhede: %2$s"</string>
     <string name="update_completed">Opdatering geïnstalleer</string>
     <string name="install_update_manager_failed">Kon nie opdatering installeer nie</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
-    <string name="manager_update_key_conflict">Die geïnstalleerde Morphe is met \'n ander sleutel onderteken, dus kan Android dit nie opdateer nie. Maak \'n rugsteun daarvan in %1$s, installeer dit uit, en installeer dan die nuwe weergawe vanaf %2$s</string>
+    <string name="manager_update_key_conflict">Die geïnstalleerde Morphe is met \'n ander sleutel onderteken, dus kan Android dit nie opdateer nie. Maak \'n rugsteun daarvan in %1$s, deïnstalleer dit, en installeer dan die nuwe weergawe vanaf %2$s</string>
     <string name="installing_manager_update">Installeer opdatering…</string>
     <string name="installing_manager_update_hint">Morphe sal sluit om die opdatering te voltooi</string>
     <string name="downloading_manager_update">Laai opdatering af…</string>
@@ -1691,6 +1712,7 @@ Besonderhede: %2$s"</string>
     <string name="onboarding_signing_key_desc">Maak \'n rugsteun van die sleutel wat jou gepatchte apps onderteken. Sonder dit kan hulle eers opgedateer word nadat jy hulle verwyder het</string>
     <string name="onboarding_swipe_title">Swiepgebare</string>
     <string name="onboarding_swipe_desc">Swiep regs op \'n programkaart om die beskikbare pleisters te besigtig. Swiep links om die kaart van die hoofskerm te verberg.</string>
+    <string name="onboarding_swipe_custom_desc">Veeg \'n toepassingkaart vir vinnige aksies. Kies wat elke rigting doen in Instellings, onder Voorkoms</string>
     <string name="onboarding_settings_desc">Pas Morphe aan: voorkoms, gevorderde opsies en stelselgereedskap</string>
     <string name="onboarding_sources_patches_desc">Tik om alle pleisters wat van hierdie bron beskikbaar is, te besigtig.</string>
     <string name="onboarding_sources_version_desc">Tik op die weergawe om die volledige veranderingslogboek vir hierdie bron te besigtig.</string>

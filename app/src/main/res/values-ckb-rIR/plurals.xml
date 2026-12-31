@@ -43,6 +43,10 @@
         <item quantity="other">زیادکردنی %s سەرچاوە</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">سۆرسی %s نەتوانرا نوێبکرێتەوە</item>
+        <item quantity="other">سۆرسەکانی %s نەتوانرا نوێبکرێنەوە</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">سەرچاوەکانی پین بۆ %s ئەپ</item>
         <item quantity="other">سەرچاوەکانی پین بۆ %s ئەپ</item>
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d نوێ</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s بڵاوکراوەی نوێ لە %2$s وە</item>
+        <item quantity="other">%1$s بڵاوکراوەی نوێ لە %2$s وەرە</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d لینک چاڵاککراوە</item>
         <item quantity="other">%d لینک چالاککراوە</item>

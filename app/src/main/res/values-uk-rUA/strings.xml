@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Встановлено непропатчену версію</string>
     <string name="home_app_status_newer_version">Оновити до %s</string>
     <string name="home_app_status_newer_patches">Нові патчі</string>
+    <string name="home_app_status_mount_hidden">Патч приховано із застосунку</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">ТВ</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -567,6 +568,9 @@
     <string name="batch_patch_in_progress">Пакетний патчинг вже виконується</string>
     <string name="batch_patch_nothing_outdated">Усі пропатчені застосунки актуальні</string>
     <string name="batch_queue_add_action">Додати до черги</string>
+    <string name="batch_queue_app_added">%s додано до черги</string>
+    <string name="batch_queue_app_already_added">%s уже в черзі</string>
+    <string name="batch_queue_finished_unseen">Спочатку перевірте завершену чергу, а потім додавайте нові застосунки</string>
     <string name="batch_queue_pending_subtitle">Натисніть, щоб переглянути та почати</string>
     <string name="batch_queue_clear_title">Очистити чергу?</string>
     <string name="batch_queue_clear_description">Усі застосунки буде видалено з черги</string>
@@ -613,6 +617,8 @@
     <string name="home_app_info_not_patched_description">Версія без патчів замінила ту, яку пропатчив Morphe. Пропатчте її знову, щоб повернути патчі</string>
     <string name="home_app_info_mount_replaced_description">Інша версія замінила змонтований застосунок, тому патч більше не застосовується. Відновлення поверне пропатчену версію</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play оновив змонтований застосунок, тому патч більше не застосовується. Відновлення поверне пропатчену версію. Вимкніть для нього автооновлення в Google Play, щоб він залишався пропатченим</string>
+    <string name="home_app_info_mount_hidden">Застосунок змонтовано, але він запускається непропатченим, бо не бачить монтування. Перезапустіть застосунок. Якщо проблема не зникне, вимкніть для нього відмонтування модулів або приховування у вашому root-менеджері</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Застосунок змонтовано, але він відкривається непропатченим, бо є у списку винятків NoMount. Приберіть його зі списку, а потім перезапустіть застосунок</string>
     <string name="app_links_title">Підтримувані вебпосилання</string>
     <string name="app_links_description">На Android 12+ посилання на підтримувані домени типово відкриваються у браузері, якщо їх не схвалено</string>
     <string name="app_links_unverified_banner_title">Вебпосилання не підтверджено</string>
@@ -924,7 +930,6 @@
     <string name="settings_appearance_blur_description">Розмиває вміст, що прокручується під заголовками, панелями та вікнами</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Мова застосунку</string>
-    <string name="settings_appearance_app_language_current">Поточна мова</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Перекладати вміст на</string>
     <string name="settings_appearance_translation_language_automatic_description">Мова застосунку або мова пристрою, якщо застосунок використовує англійську</string>
@@ -932,17 +937,31 @@
     <string name="settings_appearance_translations_info_title">Переклади деяких мов можуть бути відсутніми або неповними</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Масштаб інтерфейсу</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Головний екран</string>
-    <string name="settings_appearance_screens">Екрани</string>
     <string name="settings_appearance_greeting_phrases">Вітальні фрази</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Показує вітальне повідомлення</string>
     <string name="settings_appearance_repatch_notice">Сповіщення про перепатчинг</string>
     <string name="settings_appearance_repatch_notice_description">Показує банер, коли пропатчені застосунки можна оновити</string>
+    <string name="settings_appearance_swipes">Жести на картках</string>
+    <string name="settings_appearance_swipes_description">Виберіть, що робить жест по картці застосунку в кожен бік, а потім випробуйте це на цій картці</string>
+    <string name="settings_appearance_swipes_left">Жест ліворуч</string>
+    <string name="settings_appearance_swipes_right">Жест праворуч</string>
+    <string name="home_swipe_none">Немає</string>
+    <string name="home_swipe_switch_page">Перемкнути сторінку</string>
+    <string name="home_swipe_patches_description">Показує доступні патчі для застосунку</string>
+    <string name="home_swipe_whats_new_description">Показує примітки до патчів пропатченого застосунку</string>
+    <string name="home_swipe_patch_description">Починає патчинг застосунку або перепатчує його, якщо він уже пропатчений</string>
+    <string name="home_swipe_queue_description">Додає застосунок до черги пакетної обробки, яка чекатиме на головному екрані, доки ви її не запустите</string>
+    <string name="home_swipe_open_description">Відкриває застосунок, якщо він встановлений</string>
+    <string name="home_swipe_reinstall_description">Повторно встановлює збережений пропатчений APK після того, як застосунок було видалено</string>
+    <string name="home_swipe_sources_description">Визначає, які джерела патчать застосунок</string>
+    <string name="home_swipe_hide_description">Приховує картку з головного екрана</string>
+    <string name="home_swipe_delete_description">Видаляє пропатчений застосунок із пристрою та з Morphe</string>
+    <string name="home_swipe_switch_page_description">Перемикає на наступну сторінку, як і жест поруч із картками</string>
+    <string name="home_swipe_none_description">Залишає картку нерухомою, щоб нічого не спрацювало випадково</string>
     <string name="settings_appearance_more_apps_card">Картка \"Більше застосунків\"</string>
     <string name="settings_appearance_more_apps_card_description">Показує картку під застосунками, що веде до патчів спільноти</string>
-    <string name="settings_appearance_games_button">Кнопка \"Ігри\"</string>
-    <string name="settings_appearance_games_button_description">Показує кнопку міні ігор під час патчингу та на екрані результату</string>
     <string name="settings_appearance_app_card_colors">Кольори карток</string>
     <string name="settings_appearance_app_card_colors_default">Типовий</string>
     <string name="settings_appearance_app_card_colors_default_description">Надати кожному застосунку та джерелу власний колір</string>
@@ -1020,6 +1039,8 @@
     <string name="settings_advanced_update_interval_battery_warning">Фонові перевірки можуть працювати ненадійно на пристроях, які обмежують фонові застосунки, наприклад Xiaomi, Huawei, Samsung і OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Дозволити зовнішні тригери</string>
     <string name="settings_advanced_external_batch_patch_description">Дозволяє застосункам автоматизації запускати пакетний патчинг</string>
+    <string name="settings_appearance_games_button">Кнопка \"Ігри\"</string>
+    <string name="settings_appearance_games_button_description">Показує кнопку міні ігор під час патчингу та на екрані результату</string>
     <string name="external_batch_patch_title">Почати пакетний патчинг?</string>
     <string name="external_batch_patch_description">%s хоче, щоб Morphe пропатчив і встановив застосунки</string>
     <string name="external_batch_patch_trust_caller">Завжди дозволяти цьому застосунку</string>
@@ -1691,6 +1712,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">Створіть резервну копію ключа, яким підписуються ваші пропатчені застосунки. Без нього їх можна оновити лише після видалення</string>
     <string name="onboarding_swipe_title">Жести</string>
     <string name="onboarding_swipe_desc">Проведіть праворуч по картці застосунку, щоб переглянути доступні патчі. Проведіть ліворуч, щоб приховати картку з головного екрана</string>
+    <string name="onboarding_swipe_custom_desc">Проведіть по картці застосунку для швидких дій. Виберіть дію для кожного напрямку в Налаштуваннях у розділі \"Вигляд\"</string>
     <string name="onboarding_settings_desc">Налаштуйте Morphe: зовнішній вигляд, розширені параметри та системні інструменти</string>
     <string name="onboarding_sources_patches_desc">Натисніть, щоб переглянути всі патчі з цього джерела</string>
     <string name="onboarding_sources_version_desc">Натисніть на версію, щоб переглянути повний список змін для цього джерела</string>

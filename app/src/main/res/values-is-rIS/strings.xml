@@ -7,14 +7,15 @@
     <string name="home_unpatched_version_installed">Óplástruð útgáfa uppsett</string>
     <string name="home_app_status_newer_version">Uppfæra í %s</string>
     <string name="home_app_status_newer_patches">Nýir plástrar</string>
+    <string name="home_app_status_mount_hidden">Páttur felldur fyrir appinu</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">Sjónvarp</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
     <string name="form_factor_mobile">Sími</string>
     <string name="form_factor_automotive">Ökutæki</string>
     <string name="home_no_patches_available">Engar breytistillingar eru til staðar</string>
-    <string name="home_no_patches_for_build">Engar plökkunir fyrir %s útgáfu þessa forrits</string>
-    <string name="home_no_patches_for_phone_build">Engar plökkunir fyrir símaútgáfu þessa forrits</string>
+    <string name="home_no_patches_for_build">Engir plástrar fyrir %s útgáfu þessa forrits</string>
+    <string name="home_no_patches_for_phone_build">Engir plástrar fyrir símaútgáfu þessa forrits</string>
     <string name="home_app_hide_title">Fela þetta app?</string>
     <string name="home_more_apps_title">Fleiri öpp</string>
     <string name="home_more_apps_hide_title">Fela þetta kort?</string>
@@ -46,7 +47,7 @@
     <!-- Asked when a .mpp file opened from a file manager is another version of a local source, %s being its name -->
     <string name="mpp_import_update_message">Þetta er ný útgáfa af %s. Viltu uppfæra hana?</string>
     <string name="mpp_import_unreadable">Ekki hægt að lesa þessa skrá</string>
-    <string name="incoming_file_not_patch_source">Þessi skrá er ekki uppfæringarskrá</string>
+    <string name="incoming_file_not_patch_source">Þessi skrá er ekki plástrauppspretta</string>
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe uppfærsla í boði</string>
     <string name="home_update_available_subtitle">Ný útgáfa tilbúin til að setja upp</string>
@@ -60,7 +61,7 @@
     <string name="home_outdated_manager_subtitle">Sumar uppsprettur þurfa nýrri útgáfu</string>
     <string name="home_held_back_title">Uppspretta plástra olli því að Morphe hrundi</string>
     <string name="home_held_back_subtitle">Því var sleppt svo appið gæti ræst. Snertu til að skoða</string>
-    <string name="home_source_updates_title">Uppfærsleir á púðum tiltækar</string>
+    <string name="home_source_updates_title">Uppfærslur á plástrum tiltækar</string>
     <string name="home_source_updates_subtitle">Snertu til að hlaða þeim niður</string>
     <string name="home_repatch_available_subtitle">Nýjar plástrar eða útgáfur af appi</string>
     <string name="home_repatch_available_add_subtitle">Ýttu til að bæta í biðröð</string>
@@ -81,7 +82,7 @@
     <string name="list_sort_name_desc">Nafn (Z–A)</string>
     <string name="home_app_filter_all">Allt</string>
     <string name="home_app_filter_not_patched">Ekki plástrað</string>
-    <string name="home_app_filter_installed_not_patched">Uppsett, ekki lagað</string>
+    <string name="home_app_filter_installed_not_patched">Uppsett, ekki plástrað</string>
     <string name="home_app_filter_clones">Klónar</string>
     <string name="home_app_grouping_none">Engin</string>
     <string name="home_app_sort_manual_hint">Ýttu lengi á app og ýttu svo á endurröðunarhnappinn</string>
@@ -126,7 +127,7 @@
     <!-- Whimsical forecast-style joke, not meant literally -->
     <string name="home_greeting_7" formatted="false">Dagsins spá: 100% möguleiki á breytingum</string>
     <!-- From mediocrity to amazing -->
-    <string name="home_greeting_8">Tilbúinn að breyta undirframleiðslu yfir í frábært?</string>
+    <string name="home_greeting_8">Tilbúinn að breyta daufu yfir í frábært?</string>
     <!-- Playful exaggeration, making patching feel heroic -->
     <string name="home_greeting_9">Bjargar öppum frá sjálfum sér frá og með deginum í dag</string>
     <!-- Light sarcasm, casual and tech-savvy humor -->
@@ -187,9 +188,9 @@
     <string name="sources_patches_source_disabled_hint">Þessi uppspretta er óvirk. Plástrar hennar eru skráðir til viðmiðunar og ekki notaðir</string>
     <string name="sources_management_open_in_browser">Opna í vafra</string>
     <string name="sources_management_report_issue">Tilkynna vandamál</string>
-    <string name="sources_management_export_patches">Flytja út spækruskrá</string>
-    <string name="sources_management_export_patches_success">Spækruskrá vistuð</string>
-    <string name="sources_management_export_patches_failed">Mistókst að flytja út spækruskrá</string>
+    <string name="sources_management_export_patches">Flytja út plástraskrá</string>
+    <string name="sources_management_export_patches_success">Plástraskrá vistuð</string>
+    <string name="sources_management_export_patches_failed">Mistókst að flytja út plástraskrá</string>
     <string name="sources_management_failed_to_open_url">Ekki tókst að opna vefslóð</string>
     <string name="sources_apps">Forrit</string>
     <string name="sources_apps_description">Öpp sem eru hakuð koma frá þessari uppsprettu. Ýttu á app til að sleppa því eða taka það aftur með, renndu yfir það til að sjá plástra þess. App hverfur af heimaskjánum ef engin uppspretta ber það, nema þú hafir plástrað það</string>
@@ -220,7 +221,7 @@
     <string name="sources_management_source_blocked_badge">Lokuð</string>
     <string name="sources_management_metadata_unavailable">Lýsigögn ekki tiltæk</string>
     <string name="sources_management_bundle_missing_badge">Ekki sótt</string>
-    <string name="sources_management_metadata_unavailable_hint">Gatl ekki athuga nýjasta útgáfuna. Patchun með uppsettum pakka virkar enn og næsta uppfærslukall mun reyna aftur</string>
+    <string name="sources_management_metadata_unavailable_hint">Ekki tókst að athuga nýjustu útgáfuna. Plástrun með uppsettum pakka virkar enn og næsta uppfærslukall mun reyna aftur</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Ekki tókst að sækja breytistillingapakkann. Vefslóð uppsprettunnar gæti verið röng eða skráin er ekki til</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Ekki tókst að sækja plástrasafnið. Vefslóð uppsprettunnar gæti verið röng eða skráin er ekki til. Ýttu til að breyta henni</string>
     <string name="sources_management_awaits_download_hint">Plástrapakkinn hefur ekki verið sóttur ennþá. Ýttu til að sækja hann</string>
@@ -232,7 +233,7 @@
     <string name="sources_management_signing_key_changed_badge">Lykill breytt</string>
     <string name="sources_management_signing_key_changed_hint">Nýjasta útgáfan er ekki undirrituð með lykilnum sem þessi uppspretta notaði áður, svo hún var ekki sett upp. Ýttu til að skoða hana</string>
     <string name="sources_management_release_incomplete_badge">Galli í útgáfu</string>
-    <string name="sources_management_release_incomplete_hint">Nýjasta útgáfan hefur engar patchanir sem Morphe getur hlaðið, svo hún var ekki uppsett. Höfundur hennar verður að gefa út lagaða útgáfu</string>
+    <string name="sources_management_release_incomplete_hint">Nýjasta útgáfan hefur enga plástra sem Morphe getur hlaðið, svo hún var ekki uppsett. Höfundur hennar verður að gefa út lagaða útgáfu</string>
     <string name="sources_management_source_enabled">Heimild virkjuð</string>
     <string name="sources_management_source_disabled">Heimild óvirkjuð</string>
     <string name="sources_management_source_updating">Uppfæri heimild</string>
@@ -269,11 +270,11 @@
     <string name="sources_download_fail_named">Ekki tókst að uppfæra \"%s\". Athugaðu nettenginguna og reyndu aftur</string>
     <string name="sources_download_endpoint_not_found">\"%s\": lýsigögn breytistillinga fundust ekki</string>
     <!-- Shown on Android 17 when the Nearby devices permission, which covers the local network, is refused while a source is hosted there -->
-    <string name="sources_local_network_denied">Upplýsingagjafar á staðbundnu netinu þínu geta ekki verið uppfærðar án leyfis fyrir tæki í nágrenni</string>
+    <string name="sources_local_network_denied">Uppsprettur á staðbundnu netinu þínu geta ekki verið uppfærðar án leyfis fyrir tæki í nágrenni</string>
     <string name="sources_signing_key_changed_named">\'%s\' var ekki uppfært því nýjasta útgáfan er ekki undirrituð með lykilnum sem hún notaði áður</string>
     <string name="sources_signing_key_changed_local">Skráin er ekki undirrituð með lyklinum sem þessi uppspretta notaði áður. Til að treysta henni, eyddu uppsprettunni og bættu skránni aftur við</string>
-    <string name="sources_release_incomplete_named">\'%s\' var ekki uppfærð því nýjasta útgáfan hennar hefur engar patchanir sem Morphe getur hlaðið</string>
-    <string name="sources_release_incomplete_local">Skráin hefur engar patchanir sem Morphe getur hlaðið. Hún var líklega búin til án Android stuðnings</string>
+    <string name="sources_release_incomplete_named">\'%s\' var ekki uppfærð því nýjasta útgáfan hennar hefur enga plástra sem Morphe getur hlaðið</string>
+    <string name="sources_release_incomplete_local">Skráin hefur enga plástra sem Morphe getur hlaðið. Hún var líklega búin til án Android stuðnings</string>
     <string name="sources_signing_key_changed">Undirritunarlykill breyttur</string>
     <string name="sources_signing_key_missing">Útgáfa ekki undirrituð</string>
     <string name="sources_signing_key_trust_message">Nýjasta útgáfan er undirrituð með öðrum lykli. Annaðhvort skipti þróunaraðilinn um lykil, eða einhver annar gaf út þessa útgáfu. Treystu henni aðeins ef þróunaraðilinn tilkynnti nýjan lykil</string>
@@ -291,12 +292,12 @@
     <string name="home_apk_availability_unpatched_label">Óbreytt</string>
     <string name="home_apk_availability_incompatible_label">Ósamhæft</string>
     <!-- %1$s is the app name, %2$s the version of the unpatched app installed on the device, such as v21.18.164 -->
-    <string name="home_apk_availability_newer_original">Upprunalega %1$s á þessu tæki er %2$s, sem er nýra en það sem uppfærsla styður</string>
+    <string name="home_apk_availability_newer_original">Upprunalega %1$s á þessu tæki er %2$s, sem er nýrra en það sem uppfærsla styður</string>
     <string name="home_apk_availability_find">Já, hjálpaðu mér að finna hana</string>
     <string name="home_apk_availability_have">Nei, ég er þegar með hana</string>
     <string name="home_apk_helper_download">Notaðu hjálparforrit</string>
     <string name="home_apk_helper_untrusted">Hjálparforrit er uppsett en ekki treyst enn, þess vegna er það ekki í boði hér</string>
-    <string name="home_apk_helper_untrusted_action">Yfirfara hjálpforrit</string>
+    <string name="home_apk_helper_untrusted_action">Yfirfara hjálparforrit</string>
     <string name="home_apk_helper_title">Niðurhal með hjálparforriti</string>
     <string name="home_apk_helper_description">Morphe mun biðja hjálparforritið hér að neðan um að sækja upprunalega APK og skila skránni</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
@@ -395,7 +396,7 @@ Veldu hvaðan á að sækja APK-skrána"</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Samhæfar útgáfur</string>
     <!-- Button under the warning about selected patches made for other app versions -->
-    <string name="expert_mode_other_versions_deselect">Afmarkaðu þau</string>
+    <string name="expert_mode_other_versions_deselect">Afveldu þau</string>
     <string name="expert_mode_new_patches">Nýtt</string>
     <string name="expert_mode_options_customized">Sérsniðið</string>
     <string name="expert_mode_patch_required_by_installer">Krafist fyrir valið uppsetningarmarkmið</string>
@@ -409,7 +410,7 @@ Veldu hvaðan á að sækja APK-skrána"</string>
     <string name="home_invalid_signature_title">Óstaðfest APK</string>
     <string name="home_invalid_signature_message">Þetta APK sem þú valdir fyrir &lt;b&gt;%s&lt;/b&gt; samsvarar ekki væntanlegu undirritunarvottorði. Það gæti hafa verið breytt eða komið frá óáreiðanlegum uppruna</string>
     <string name="home_invalid_signature_badge">Þetta APK gæti ekki verið upprunalega útgáfan</string>
-    <string name="home_invalid_signature_broken_message">APK-skráin sem þú valdir fyrir &lt;b&gt;%s&lt;/b&gt; หลังจาก staðfestingar á undirskrift hennar mistekist. Hún er líklega skemmd eða var ekki hlaðin niður að lokum, svo hlað henni niður aftur eða veldu aðra skrá</string>
+    <string name="home_invalid_signature_broken_message">APK-skráin sem þú valdir fyrir &lt;b&gt;%s&lt;/b&gt; stenst ekki undirskriftarstaðfestingu hennar. Hún er líklega skemmd eða var ekki hlaðin niður að lokum, svo hlaða henni niður aftur eða veldu aðra skrá</string>
     <string name="home_invalid_signature_broken_badge">Þessi APK gæti verið skemmd eða ófullnægjandi</string>
     <string name="home_invalid_signature_expected">Vænt vottorð</string>
     <string name="home_invalid_signature_actual">Vottorð APK-skrárinnar</string>
@@ -422,9 +423,9 @@ Til að ná bestum árangri mælir þetta app með því að breyta &lt;b&gt;hei
     <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
     <string name="home_apk_download_another">Sækja önnur APK</string>
     <string name="home_foreign_abi_warning_title">APK fyrir annað tæki</string>
-    <string name="home_foreign_abi_warning_message">"Þessi APK inniheldur aðeins native kóða fyrir &lt;b&gt;%1$s&lt;/b&gt;, sem þetta tæki (&lt;b&gt;%2$s&lt;/b&gt;) getur ekki keyrt.
+    <string name="home_foreign_abi_warning_message">"Þessi APK inniheldur aðeins innfæddan kóða fyrir &lt;b&gt;%1$s&lt;/b&gt;, sem þetta tæki (&lt;b&gt;%2$s&lt;/b&gt;) getur ekki keyrt.
 
-Uppfæraða forritinu mun ekki hæga að uppsetja hér. Veldu frekar APK sem er byggður fyrir þetta tæki"</string>
+Plástraða forritið verður ekki hægt að setja upp hér. Veldu frekar APK sem er byggður fyrir þetta tæki"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Tilraunakennt</string>
     <string name="home_dialog_unsupported_version_experimental_description">Þessi útgáfa hefur tilraunastuðning og gæti verið óstöðug eða ófullkomin</string>
     <string name="morphe_experimental_app_version_dialog_message">"Þessi útgáfa af &lt;b&gt;%s&lt;/b&gt; hefur snemmbúinn tilraunastuðning.
@@ -445,7 +446,7 @@ Uppfæraða forritinu mun ekki hæga að uppsetja hér. Veldu frekar APK sem er 
     <string name="home_dialog_expected_package">Væntanlegur pakki</string>
     <string name="home_dialog_selected_package">Valinn pakki</string>
     <string name="home_outdated_patches_dialog_title">Breytistillingar gætu verið úreltar</string>
-    <string name="home_outdated_patches_dialog_message">Nýjari plástrar eru tiltæk en ekki enn hlaðnir niður</string>
+    <string name="home_outdated_patches_dialog_message">Nýjari plástrar eru tiltækir en ekki enn hlaðnir niður</string>
     <string name="home_outdated_patches_dialog_warning">Breyting með úreltum breytistillingum getur valdið biluðu appi</string>
     <string name="home_outdated_patches_dialog_update_and_patch">Uppfæra &amp; breyta</string>
     <string name="home_low_disk_space_dialog_title">Lítið pláss á diski</string>
@@ -524,8 +525,8 @@ Uppfæraða forritinu mun ekki hæga að uppsetja hér. Veldu frekar APK sem er 
     <string name="batch_patch_preparing_next">Undirbý næsta app…</string>
     <string name="batch_patch_progress_counter">Plástrar %1$s af %2$s</string>
     <string name="batch_patch_summary">%1$s plástrað, %2$s mistókst, %3$s sleppt</string>
-    <string name="batch_patch_saved_hint">Plástruð APK eru vistuð. Settu þau upp núna eða síðar af heimsíðunni</string>
-    <string name="batch_patch_not_kept_hint">Plástruð APK eru ekki geymd. Settu þau upp eða útgerðu þau áður en þessum skjá er lokað</string>
+    <string name="batch_patch_saved_hint">Plástruð APK eru vistuð. Settu þau upp núna eða síðar af heimaskjánum</string>
+    <string name="batch_patch_not_kept_hint">Plástruð APK eru ekki geymd. Settu þau upp eða flyttu þau út áður en þessum skjá er lokað</string>
     <string name="batch_patch_multiple_sources">Sum öpp sameina plástra frá fleiri en einni uppsprettu, sem getur valdið árekstrum</string>
     <string name="batch_patch_needs_apk">Enginn APK tiltækur, bættu við skrá</string>
     <string name="batch_patch_wrong_package">Skráin sem bætt var við tilheyrir %s</string>
@@ -540,11 +541,11 @@ Uppfæraða forritinu mun ekki hæga að uppsetja hér. Veldu frekar APK sem er 
     <string name="batch_patch_apk_selected">APK valið</string>
     <string name="batch_patch_auto_download_stopped">Sjálfvirkt niðurhal APK stöðvað</string>
     <string name="batch_patch_auto_download_stop">Stöðva niðurhal</string>
-    <string name="batch_patch_auto_download_kept">Gatkst við að nota APK sem sótt var fyrir %s, svo er sú fyrri geymd</string>
+    <string name="batch_patch_auto_download_kept">Ekki tókst að nota APK sem sótt var fyrir %s, svo er sú fyrri geymd</string>
     <string name="batch_patch_auto_skip_unverifiable">Ekki hlaðið niður sjálfkrafa, þar sem ekki er hægt að staðfesta hlaðna APK gegn undirskrift appsins</string>
     <string name="batch_patch_auto_skip_ignored">Ekki hlaðið niður sjálfkrafa, þar sem þessari útgáfu er sleppt</string>
-    <string name="batch_patch_auto_skip_stock_newer">Ekki hlaðið niður sjálfkrafa, þar sem festing krefst upprunalegs apps í studda útgáfu og sú sem uppsett er er nýri</string>
-    <string name="batch_patch_auto_skip_install_newer">Ekki hlaðið niður sjálfkrafa, þar sem breytta appið á þessu tæki er nýra og Android getur ekki uppsett eldri útgáfu yfir</string>
+    <string name="batch_patch_auto_skip_stock_newer">Ekki hlaðið niður sjálfkrafa, þar sem festing krefst upprunalegs apps í studda útgáfu og sú sem uppsett er er nýrri</string>
+    <string name="batch_patch_auto_skip_install_newer">Ekki hlaðið niður sjálfkrafa, þar sem breytta appið á þessu tæki er nýrra og Android getur ekki uppsett eldri útgáfu yfir</string>
     <string name="batch_patch_edit_patches">Veldu plástra</string>
     <string name="batch_patch_state_no_apk">Enginn APK</string>
     <string name="batch_patch_state_no_patches">Engir plástrar</string>
@@ -559,13 +560,16 @@ Uppfæraða forritinu mun ekki hæga að uppsetja hér. Veldu frekar APK sem er 
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">Byrja</string>
     <string name="batch_patch_stop_title">Hætta hópplástrun?</string>
-    <string name="batch_patch_stop_description">Núverandi app og restin af biðröðinni verða aflitin</string>
+    <string name="batch_patch_stop_description">Núverandi app og restin af biðröðinni verða afturkölluð</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">Setja upp allt</string>
     <string name="batch_patch_install_failed">Uppsetning mistókst</string>
     <string name="batch_patch_in_progress">Hópplástrun er þegar í gangi</string>
     <string name="batch_patch_nothing_outdated">Öll plástruð öpp eru uppfærð</string>
     <string name="batch_queue_add_action">Bæta í biðröð</string>
+    <string name="batch_queue_app_added">%s bætt í biðröð</string>
+    <string name="batch_queue_app_already_added">%s er þegar í biðröð</string>
+    <string name="batch_queue_finished_unseen">Athugaðu loknaða biðröðina fyrst, og bættu svo við nýjum forritum</string>
     <string name="batch_queue_pending_subtitle">Ýttu til að yfirfara og hefja</string>
     <string name="batch_queue_clear_title">Hreinsa biðröðina?</string>
     <string name="batch_queue_clear_description">Öllum öppum verður fjarlægt úr biðröðinni</string>
@@ -580,7 +584,7 @@ Uppfæraða forritinu mun ekki hæga að uppsetja hér. Veldu frekar APK sem er 
     <string name="home_app_info_uninstall_title">Fjarlægja þetta app?</string>
     <string name="home_app_info_uninstall_removes_data">Appið og gögn þess verða fjarlægð af þessu tæki</string>
     <string name="batch_uninstall_confirm_body">Völdum öppum verður varanlega eytt af tækinu þínu</string>
-    <string name="batch_delete_confirm_body">Forrit sem eru enn á þessu tæki eru afstalld saman með gögnum þeirra. Vistaðar lagaðar og upprunalegar APK skrár eru einnig eyttar</string>
+    <string name="batch_delete_confirm_body">Forrit sem eru enn á þessu tæki eru afstalld saman með gögnum þeirra. Vistaðar lagaðar og upprunalegar APK skrár eru einnig eyddar</string>
     <string name="home_app_info_remove_app_warning">Þetta mun varanlega eyða:</string>
     <string name="home_app_info_delete_item_database">Gagnagrunnsfærslu</string>
     <string name="home_app_info_delete_item_patched_apk">Breytt APK skrá</string>
@@ -608,10 +612,12 @@ Uppfæraða forritinu mun ekki hæga að uppsetja hér. Veldu frekar APK sem er 
     <string name="home_app_info_version_move">Uppsett útgáfa: %1$s, nýjasta studda útgáfan: %2$s</string>
     <string name="home_app_info_version_restore">Uppsett %1$s, plástrað %2$s</string>
     <string name="home_app_info_app_deleted_warning">Appið var fjarlægt</string>
-    <string name="home_app_info_app_deleted_description">Forritið er ekki lengur á þessu tæki. Patchaðu það aftur til að fá það tilbaka</string>
-    <string name="home_app_info_not_patched_description">Útgáfa án patcha kom í stað þeirrar sem Morphe patchaði. Patchaðu hana aftur til að fá þau tilbaka</string>
+    <string name="home_app_info_app_deleted_description">Forritið er ekki lengur á þessu tæki. Plástraðu það aftur til að fá það tilbaka</string>
+    <string name="home_app_info_not_patched_description">Útgáfa án plástra kom í stað þeirrar sem Morphe plástraði. Plástraðu hana aftur til að fá þau tilbaka</string>
     <string name="home_app_info_mount_replaced_description">Önnur útgáfa kom í stað tengda forritsins, svo plástrinn á ekki lengur við. Endurheimt setur plástruðu útgáfuna aftur</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play uppfærði tengda forritið, svo plástrinn á ekki lengur við. Endurheimt setur plástruðu útgáfuna aftur. Slökktu á sjálfvirkri uppfærslu á því í Google Play til að það haldist plástrað</string>
+    <string name="home_app_info_mount_hidden">Appið er sett upp en keyrir án þágangs, þar sem það sér ekki uppsetninguna. Endurræktu appið. Ef þetta heldur áfram, slökkvið á uppsetningarfellingu eða felldu það fyrir í root-stýraranum þínum</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Appið er sett upp en opnast án þágangs, þar sem það er á útlukningslista NoMount. Fjarlægið það af listanum og endurræktu síðan appið</string>
     <string name="app_links_title">Studdir veftenglar</string>
     <string name="app_links_description">Á Android 12+ opnast tenglar á studd lén sjálfgefið í vafranum þínum nema þeir séu samþykktir</string>
     <string name="app_links_unverified_banner_title">Veftenglar ekki staðfestir</string>
@@ -623,8 +629,8 @@ Uppfæraða forritinu mun ekki hæga að uppsetja hér. Veldu frekar APK sem er 
     <string name="app_links_repair_success">Tenglar appsins virkjaðir</string>
     <string name="app_links_repair_failed">Mistókst að virkja app-tengla sjálfkrafa</string>
     <string name="app_links_disable_success">Tenglar appa óvirkir</string>
-    <string name="app_links_disable_failed">Misvistik við að óvirkja tengla appa</string>
-    <string name="app_links_change_failed">Mislaðistst við að breyta tenglum forritsins</string>
+    <string name="app_links_disable_failed">Mistókst að óvirkja tengla appa</string>
+    <string name="app_links_change_failed">Mistókst að breyta tenglum forritsins</string>
     <string name="app_links_all_verified">Allir studdir tenglar eru stilltir til að opnast í þessu appi</string>
     <string name="app_links_fix">Laga tengla</string>
     <string name="app_links_allow_shizuku">Leyfa Shizuku aðgangi</string>
@@ -698,8 +704,8 @@ Uppfæraða forritinu mun ekki hæga að uppsetja hér. Veldu frekar APK sem er 
     <string name="patcher_failed_dialog_title">Breytingin mistókst</string>
     <string name="patcher_error_details">Villuupplýsingar</string>
     <string name="patcher_report_title">Skýrsla um plástrun</string>
-    <string name="patcher_report_warnings">Ávaringar</string>
-    <string name="patcher_report_no_warnings">Engar viðvörunir</string>
+    <string name="patcher_report_warnings">Aðvaranir</string>
+    <string name="patcher_report_no_warnings">Engar viðvaranir</string>
     <string name="patcher_change_patches">Breyta plástrum</string>
     <string name="patcher_unknown_error">Óþekkt villa kom upp</string>
     <string name="patcher_split_step_extracting">Útdráttur á klofnum APK-skrám</string>
@@ -709,11 +715,11 @@ Uppfæraða forritinu mun ekki hæga að uppsetja hér. Veldu frekar APK sem er 
     <string name="patcher_conflict_title">Pakkaárekstur</string>
     <string name="patcher_conflict_hint">Uppsett forrit er undirritað með öðrum lykli, svo Android getur ekki uppfært það. Afuppsetja það fyrst. Þetta eyðir gögnum þess</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
-    <string name="patcher_conflict_other_key_hint">Uppsetta forritin virðast þegar vera breytt, en með öðrum undirritaðlykil. Til að halda gögnum þeirra, innleiðu þennan lykil í %1$s og breytu aftur. Án lyklins verður að afuppsetja forritið fyrst. Þetta eyðir gögnum þess</string>
-    <string name="patcher_conflict_newer_hint">Android getur ekki skipt út uppsettu forriti fyrir eldri útgáfu. Breytu sömu eða nýrri útgáfu til að halda gögnum þess, eða afuppsetju það fyrst</string>
+    <string name="patcher_conflict_other_key_hint">Uppsetta forritin virðast þegar vera breytt, en með öðrum undirritunarlykli. Til að halda gögnum þeirra, innleiðu þennan lykil í %1$s og plástraðu aftur. Án lyklins verður að afuppsetja forritið fyrst. Þetta eyðir gögnum þess</string>
+    <string name="patcher_conflict_newer_hint">Android getur ekki skipt út uppsettu forriti fyrir eldri útgáfu. Plástraðu sömu eða nýrri útgáfu til að halda gögnum þess, eða afuppsetju það fyrst</string>
     <string name="patcher_conflict_key_installed">Uppsettur lykill</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
-    <string name="patcher_built_for_other_device">Smíðuð fyrir %s, svo hún gæti ekki rásað hér. Vistaðu hana til að uppsetja á það tæki</string>
+    <string name="patcher_built_for_other_device">Smíðuð fyrir %s, svo hún gæti ekki ræst sig hér. Vistaðu hana til að uppsetja á það tæki</string>
     <string name="patcher_installed_conflict_title">Nauðsynlegt að fjarlægja</string>
     <string name="patcher_installed_conflict_body">"Morphe undirritar breytt öpp með sínu eigin vottorði, sem er frábrugðið upprunalega vottorðinu. Android krefst þess að eldri útgáfan sé fjarlægð áður en hægt er að setja upp breytta appið.
 
@@ -789,7 +795,7 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <!-- "bytecode" can be translated from "the app code" -->
     <string name="patcher_message_14">Semjum vel um bytecode… 🤝</string>
     <!-- Space flight communications callout. -->
-    <string name="patcher_message_15">Öll kerfi eru í lagi… breytistilstraður er stöðugur… 🚀</string>
+    <string name="patcher_message_15">Öll kerfi eru í lagi… breytingarferillinn er stöðugur… 🚀</string>
     <string name="patcher_message_16">Kreistum út auka kraft, eins og safa úr digital sítrónu… 🍋</string>
     <string name="patcher_message_17">Hvetjum appið til að samþykkja sjálf sitt nýja, betra sjálf… 🌱</string>
     <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
@@ -808,14 +814,14 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <string name="plugin_activity_dialog_body">Krefst samskipta við notanda til að halda áfram með þessa viðbót</string>
     <string name="patcher_process_killed_message">Kerfið stöðvaði plástrarann áður en hann lauk, yfirleitt til að losa minni. Lokaðu öðrum öppum og reyndu aftur</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">Morphe var lokað áður en plöstrun lýktist. Reyndu aftur</string>
+    <string name="patcher_interrupted_message">Morphe var lokað áður en plástrun lýktist. Reyndu aftur</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">Plástrarinn hrundi áður en hann lauk. Ef þetta gerist aftur skaltu slökkva á %1$s og tilkynna vandamálið með loggnum</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Plástrarinn kláraði minnið með %1$s MB haug. Þetta app er of stórt fyrir valda plástra. Reyndu að plástra með færri uppsprettum eða veldu færri plástra</string>
     <string name="install_app_success">Uppsett með góðum árangri</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
-    <string name="install_app_not_recorded">Forritið er uppsett, en Morphe tókst ekki að bæta því við lagfærð forrit þín</string>
+    <string name="install_app_not_recorded">Forritið er uppsett, en Morphe tókst ekki að bæta því við plástruð forrit þín</string>
     <string name="install_app_fail">Ekki tókst að setja upp app: %s</string>
     <string name="install_ignore_signature">Setja upp samt</string>
     <string name="install_ignore_signature_description">Geymir gögn forritsins, en virkar aðeins ef root-eining slekkur á staðfestingu undirritana í Android</string>
@@ -844,7 +850,7 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <string name="mini_game_resume">Halda áfram</string>
     <string name="mini_game_restart">Byrja upp á nýtt</string>
     <string name="mini_game_pause">Stöðva</string>
-    <string name="mini_game_score_label">Stuð</string>
+    <string name="mini_game_score_label">Stig</string>
     <string name="mini_game_best_label">Besta</string>
     <!-- Counts a game keeps besides its score, shown above the field -->
     <string name="mini_game_level">Stig</string>
@@ -872,7 +878,7 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <string name="settings_appearance_background">Bakgrunnshreyfing</string>
     <string name="settings_appearance_background_description">Hreyfimyndin sem spilar á bak við skjái appsins</string>
     <string name="settings_appearance_background_circles">Hringir</string>
-    <string name="settings_appearance_background_rings">Rennar</string>
+    <string name="settings_appearance_background_rings">Plánetuhringir</string>
     <string name="settings_appearance_background_mesh">Mesh</string>
     <string name="settings_appearance_background_space">Rými</string>
     <string name="settings_appearance_background_shapes">Hringar</string>
@@ -914,16 +920,15 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <string name="settings_appearance_glass">Glerstíll</string>
     <string name="settings_appearance_blur">Þoka</string>
     <string name="settings_appearance_glass_solid">Fast</string>
-    <string name="settings_appearance_glass_solid_description">Felar það sem skrollar undir hausum, stikum og spjöldum</string>
+    <string name="settings_appearance_glass_solid_description">Felur það sem skrollar undir hausum, stikum og spjöldum</string>
     <!-- Glass that blurs what is behind it -->
     <string name="settings_appearance_glass_frosted">Frostað</string>
     <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
-    <string name="settings_appearance_glass_liquid">Vökva</string>
+    <string name="settings_appearance_glass_liquid">Vökvi</string>
     <string name="settings_appearance_glass_liquid_description">Beygir það sem skrollar undir hausum, stikum og spjöldum eins og linsa</string>
     <string name="settings_appearance_blur_description">Gerir þoku yfir það sem skrollar undir hausum, stikum og spjöldum</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">App tungumál</string>
-    <string name="settings_appearance_app_language_current">Núverandi tungumál</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Þýða efni yfir í</string>
     <string name="settings_appearance_translation_language_automatic_description">Tungumál appsins, eða tungumál tækisins þegar appið er á ensku</string>
@@ -931,17 +936,31 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <string name="settings_appearance_translations_info_title">Þýðingar fyrir sum tungumál gætu vantað eða verið ófullkomnar</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Stærð viðmóts</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Heimaskjár</string>
-    <string name="settings_appearance_screens">Skjár</string>
     <string name="settings_appearance_greeting_phrases">Kveðjusetningar</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Sýnir kveðjuskilaboð</string>
     <string name="settings_appearance_repatch_notice">Tilkynning um endurplástrun</string>
     <string name="settings_appearance_repatch_notice_description">Sýnir borða þegar hægt er að uppfæra plástraðar öpp</string>
+    <string name="settings_appearance_swipes">Kortasveiflanir</string>
+    <string name="settings_appearance_swipes_description">Veldu hvað gerist þegar sveift er yfir forritarkort í hverja átt, og prófaðu það svo á þessu korti</string>
+    <string name="settings_appearance_swipes_left">Strjúktu til vinstri</string>
+    <string name="settings_appearance_swipes_right">Strjúka til hægri</string>
+    <string name="home_swipe_none">Neitt</string>
+    <string name="home_swipe_switch_page">Skipta síðu</string>
+    <string name="home_swipe_patches_description">Sýnir plástra sem eru í boði fyrir appið</string>
+    <string name="home_swipe_whats_new_description">Sýnir breytingar á plástruðu appi</string>
+    <string name="home_swipe_patch_description">Byrjar að plástra appið, eða býr það aftur til ef það er þegar lagað</string>
+    <string name="home_swipe_queue_description">Bætir appinu við í biðröð, sem bíður á heimasíðunni þar til þú ræsir hana</string>
+    <string name="home_swipe_open_description">Opnar appið ef það er uppsett</string>
+    <string name="home_swipe_reinstall_description">Uppsetur vistuð plástruð APK aftur eftir að appið var fjarlægt</string>
+    <string name="home_swipe_sources_description">Velur hvaða uppsprettur plástra appið</string>
+    <string name="home_swipe_hide_description">Felur kortið af heimaskjánum</string>
+    <string name="home_swipe_delete_description">Eyðir breyttu forritinu af tækinu og úr Morphe</string>
+    <string name="home_swipe_switch_page_description">Færir á næsta síðu, eins og það gerist þegar strokið er við hlið kortanna</string>
+    <string name="home_swipe_none_description">Heldur kortinu kyrrt svo ekkert fari óvart af stað</string>
     <string name="settings_appearance_more_apps_card">Kort með fleiri öppum</string>
     <string name="settings_appearance_more_apps_card_description">Sýnir kort undir öppunum sem leiðir á samfélagsplástra</string>
-    <string name="settings_appearance_games_button">Leiki hnappur</string>
-    <string name="settings_appearance_games_button_description">Sýnir hnapp fyrir smáþráleiki á meðan uppfært er og á niðurstöðusíðunni</string>
     <string name="settings_appearance_app_card_colors">Litir kortanna</string>
     <string name="settings_appearance_app_card_colors_default">Sjálfgefið</string>
     <string name="settings_appearance_app_card_colors_default_description">Gefðu hverju appi og uppsprettu sinn eigin lit</string>
@@ -999,11 +1018,11 @@ Plástrar verða ekki fyrir áhrifum: virkjaðu forútgáfuplástra fyrir hverja
     <string name="settings_auto_updates">Sjálfvirk uppfærslur</string>
     <string name="settings_auto_updates_description">Hvað Morphe gerir varðandi uppfærslur þegar það opnast. Dragið til að endurnýja athugar alltaf</string>
     <string name="settings_auto_updates_download">Hlaða niður sjálfkrafa</string>
-    <string name="settings_auto_updates_download_description">Athugar uppfærslur þegar Morphe opnast og hlaður plástruppfærslum niður á öllum netum</string>
-    <string name="settings_auto_updates_wifi_only">Hlaða niður að sameiginlegu Wi-Fi</string>
+    <string name="settings_auto_updates_download_description">Athugar uppfærslur þegar Morphe opnast og hleður plástruppfærslum niður á öllum netum</string>
+    <string name="settings_auto_updates_wifi_only">Hlaða niður aðeins á Wi-Fi</string>
     <string name="settings_auto_updates_wifi_only_description">Á farsímagögnum er aðeins athugað og sýnt hvað er í boði</string>
     <string name="settings_auto_updates_check_only">Aðeins athuga</string>
-    <string name="settings_auto_updates_check_only_description">Sýnir í boði vera uppfærslur og hleður þeim niður þegar þú smellir</string>
+    <string name="settings_auto_updates_check_only_description">Sýnir tiltækar uppfærslur og hleður þeim niður þegar þú smellir</string>
     <string name="settings_auto_updates_off">Ekki athuga</string>
     <string name="settings_auto_updates_off_description">Athugar aðeins þegar þú dragar niður til að endurnýja</string>
     <string name="settings_advanced_updates_background_notifications">Tilkynningar um uppfærslur í bakgrunni</string>
@@ -1019,6 +1038,8 @@ Plástrar verða ekki fyrir áhrifum: virkjaðu forútgáfuplástra fyrir hverja
     <string name="settings_advanced_update_interval_battery_warning">Bakgrunnskönnunum gæti ekki gengið vel á tækjum sem takmarka forrit í bakgrunni, eins og Xiaomi, Huawei, Samsung og OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Leyfa ytri kveikjur</string>
     <string name="settings_advanced_external_batch_patch_description">Leyfir sjálfvirkniforritum að ræsa hópplástrun</string>
+    <string name="settings_appearance_games_button">Leikjahnappur</string>
+    <string name="settings_appearance_games_button_description">Sýnir hnapp fyrir smáþráleiki á meðan plástrun fer fram og á niðurstöðusíðunni</string>
     <string name="external_batch_patch_title">Hefja hópplástrun?</string>
     <string name="external_batch_patch_description">%s vill að Morphe plástri og setji upp öpp</string>
     <string name="external_batch_patch_trust_caller">Alltaf leyfa þessu appi</string>
@@ -1042,12 +1063,12 @@ Plástrar verða ekki fyrir áhrifum: virkjaðu forútgáfuplástra fyrir hverja
     <string name="notification_mount_replaced_title">%1$s er ekki lengur plástrað</string>
     <string name="notification_mount_replaced_text">v%1$s kom í stað hins plástraða v%2$s. Opnaðu Morphe til að endurheimta það</string>
     <!-- Settings - Advanced Tab - Expert settings Section -->
-    <string name="settings_advanced_expert_mode">Sérstakur háttur</string>
+    <string name="settings_advanced_expert_mode">Sérfræðiham</string>
     <string name="settings_advanced_expert_mode_description">Opnar háþróaðar plástrunarstillingar og valkosti plástra</string>
     <string name="settings_advanced_expert_mode_dialog_title">Virkja sérfræðiham?</string>
     <string name="settings_advanced_expert_mode_dialog_message">Sérfræðiham veitir meiri stjórn á því hvernig breytistillingar eru notaðar, en rangar stillingar í sérfræðiham geta valdið því að appið virkar ekki</string>
     <string name="settings_advanced_strip_unused_libs">Hámarka fyrir örgjörva tækisins</string>
-    <string name="settings_advanced_strip_unused_libs_description">Fjarlægir ónotuðum innfæðum bókasafnum og APK-skiptingum úr uppfærdum forritum og vistuðum upprunalegum útgáfum</string>
+    <string name="settings_advanced_strip_unused_libs_description">Fjarlægir ónotuðum innfæðum bókasafnum og APK-skiptingum úr plástruðum forritum og vistuðum upprunalegum útgáfum</string>
     <!-- Settings - Advanced Tab - Access Token Settings -->
     <string name="settings_advanced_access_tokens">Aðgangstákn</string>
     <string name="settings_advanced_github_pat_summary">Opnar aðgang að pull request-uppsprettum og einkageymslum</string>
@@ -1122,7 +1143,7 @@ Valfrjálst er að slóðin innihaldi tilkynningartákn á einu af eftirfarandi 
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <string name="settings_advanced_patch_options_custom_header">Sérsniðinn haus</string>
     <string name="settings_advanced_patch_options_custom_header_description">Breytir merki hauss</string>
-    <string name="settings_advanced_patch_options_custom_header_instruction">"Möppu með myndum til að nota sem sérsniðna yfirbúrsstærð.
+    <string name="settings_advanced_patch_options_custom_header_instruction">"Möppu með myndum til að nota sem sérsniðið lógó í haus.
 
 Mappan verður að innihalda einar eða fleiri af eftirfarandi möppum, eftir DPI tækisins:
 - drawable-hdpi
@@ -1130,7 +1151,7 @@ Mappan verður að innihalda einar eða fleiri af eftirfarandi möppum, eftir DP
 - drawable-xxhdpi
 - drawable-xxxhdpi
 
-Hver möppu verður að innihalda allar eftirfarandi skrár:
+Hver mappa verður að innihalda allar eftirfarandi skrár:
 morphe_header_custom_light.png
 morphe_header_custom_dark.png
 
@@ -1167,22 +1188,22 @@ Stærð myndanna verður að vera eftirfarandi:
     <string name="mount_stock_restore_failed_message">Android hafnaði vistaðri upprunalegri APK. Settu upp samsvarandi upprunalega útgáfu, prófaðu síðan Tengja aftur</string>
     <string name="mount_stock_mismatch_message">Uppsett forritið er ekki upprunalega útgáfan. Veldu upprunalega APK skrána eða settu upp upprunalega útgáfuna aftur og reyndu að festa Mount aftur</string>
     <string name="mount_downgrade_title">Uppsetja eldri útgáfu?</string>
-    <string name="mount_downgrade_message">%1$s %2$s er uppsett. Með því að setja upp þetta plástur uppsetja eldri útgáfan %3$s yfir hana og halda gögnum forritsins</string>
+    <string name="mount_downgrade_message">%1$s %2$s er uppsett. Með því að festa þetta er eldri útgáfan %3$s sett upp yfir hana og gögn forritsins varðveitt</string>
     <string name="mount_downgrade_notice">Gögnum sem nýri útgáfan vistaði gæti ekki opnast í eldri útgáfunni, og forritið gæti þá hrunið við ræsingu þar til gögnin eru hreinsuð</string>
     <string name="installer_status_shizuku_unsupported">Uppsett útgáfa Shizuku er ekki studd</string>
     <string name="installer_action_open_shizuku">Opna Shizuku</string>
     <string name="installer_hint_generic">Uppsetningin mistókst. Reyndu aftur eða skiptu yfir í annað uppsetningarforrit</string>
-    <string name="installer_hint_conflict_system">Kerfisforrit með þessu pakkanafni er uppsett og kerfisforrit er ekki hægt að afstalla. Bæta það undir eigin pakkanafn eða festa það með root</string>
-    <string name="installer_hint_conflict_elsewhere">Önnur útgáfa af þessu forriti með öðrum undirritaðlykil er uppsett fyrir annan notanda á þessu tæki eða í öðrum prófíli, eins og vinnuprófíli eða einkarými. Það getur einnig verið forrit sem var afuppsett en gögn þess varðveitt. Fyrst verður að fjarlæga þessa útgáfu til að halda áfram</string>
-    <string name="installer_hint_conflict_permissions">Þessi forrit deila leyfum við þetta forrit og eru undirrituð að öðru vísi: %s. Afstallaðu þau, eða bæta þetta forrit undir eigin pakkanafn</string>
-    <string name="installer_hint_conflict_permissions_unremovable">Þessar forrit deila leyfum við þetta forrit og eru með mismunandi staðfestingu: %s. Suma er ekki hægt að afskilja hér, svo skal bæta þetta forrit undir eigin pakkanafn</string>
+    <string name="installer_hint_conflict_system">Kerfisforrit með þessu pakkanafni er uppsett og kerfisforrit er ekki hægt að afstalla. Plástraðu það undir eigin pakkanafn eða festa það með root</string>
+    <string name="installer_hint_conflict_elsewhere">Önnur útgáfa af þessu forriti með öðrum undirritunarlykli er uppsett fyrir annan notanda á þessu tæki eða í öðrum prófíli, eins og vinnuprófíli eða einkarými. Það getur einnig verið forrit sem var afuppsett en gögn þess varðveitt. Fyrst verður að fjarlægja þessa útgáfu til að halda áfram</string>
+    <string name="installer_hint_conflict_permissions">Þessi forrit deila leyfum við þetta forrit og eru undirrituð að öðru vísi: %s. Afstallaðu þau, eða plástraðu þetta forrit undir eigin pakkanafn</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Þessi forrit deila leyfum við þetta forrit og eru með mismunandi staðfestingu: %s. Suma er ekki hægt að fjarlægja hér, svo skal plástra þetta forrit undir eigin pakkanafn</string>
     <string name="installer_confirm_notification_title">Staðfestu uppsetninguna</string>
     <string name="installer_confirm_notification_text">Snertu til að ljúka við að setja upp plástraða appið</string>
     <string name="installer_reopen">Opna uppsetningarforrit</string>
     <string name="installer_external_launched">Opna %s…</string>
     <string name="installer_external_timeout">%s staðfestir ekki uppsetningu. Athugaðu annað forrit og reyndu aftur</string>
     <string name="installer_external_success">%s tilkynnti árangursríka uppsetningu</string>
-    <string name="installer_unavailable_badge">Uppsetjandi ekki tiltækum</string>
+    <string name="installer_unavailable_badge">Uppsetningarforrit ekki tiltækt</string>
     <string name="installer_unavailable_message">Valin uppsetningaraðferð (%s) er ekki tiltæk eins og er. Þú getur lagað vandamálið og reynt aftur, eða notað venjulega uppsetningu í staðinn</string>
     <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
     <string name="installer_unavailable_ready">Þú getur reynt uppsetninguna aftur</string>
@@ -1284,7 +1305,7 @@ Nánari upplýsingar: %2$s"</string>
     <string name="settings_system_import_manager_settings_description">Tekur öryggisafrit og endurheimtir Morphe-stillingar</string>
     <string name="settings_system_export_manager_settings_title">Flytja út Morphe-stillingar</string>
     <string name="settings_system_export_manager_settings_description">Vista stillingum sem þú velur í skrá</string>
-    <string name="settings_system_import_manager_settings_file_description">Endurtekur stillingar úr öryggiskopy</string>
+    <string name="settings_system_import_manager_settings_file_description">Endurheimtir stillingar úr öryggisafriti</string>
     <string name="settings_system_auto_backup">Sjálfvirk öryggiskopy</string>
     <string name="settings_system_auto_backup_switch">Gera öryggiskopy sjálfkrafa</string>
     <string name="settings_system_auto_backup_now">Gera öryggiskopy núna</string>
@@ -1296,10 +1317,10 @@ Nánari upplýsingar: %2$s"</string>
     <string name="settings_system_auto_backup_folder_name">Morphe öryggiskopy</string>
     <string name="settings_system_auto_backup_folder_failed">Gat ekki notað þessa möppu: %s</string>
     <string name="settings_system_auto_backup_interval">Tíðni öryggisafritunar</string>
-    <string name="settings_system_auto_backup_signing_key">Fela meðundaðlykil</string>
+    <string name="settings_system_auto_backup_signing_key">Fela undirritunarlykil</string>
     <string name="settings_system_auto_backup_signing_key_description">Geymir lykilinn sem undirritaðar forrit nota ásamt stillingunum</string>
-    <string name="settings_system_auto_backup_signing_key_warning_title">Öryggisafrita meðundaðlykil?</string>
-    <string name="settings_system_auto_backup_signing_key_warning_message">Sá sem fær þessa skrá getur undirritað uppfærslur sem uppsetningar yfir þínar breyttu forrit. Haltu möppunni einkastróngri og deilðu henni aðeins með þínum eigin tækjum</string>
+    <string name="settings_system_auto_backup_signing_key_warning_title">Öryggisafrita undirritunarlykil?</string>
+    <string name="settings_system_auto_backup_signing_key_warning_message">Sá sem fær þessa skrá getur undirritað uppfærslur sem uppsetningar yfir þínar breyttu forrit. Haltu möppunni leynilegri og deildu henni aðeins með þínum eigin tækjum</string>
     <string name="settings_system_auto_backup_footer">Afrit er vistað þegar þú yfirgefir Morphe eftir að hafa breytt einhverju. Nýjastu %s eru geymd</string>
     <string name="settings_system_auto_backup_failed">Gat ekki vistað síðasta öryggisafritið. Veldu möppuna aftur</string>
     <string name="settings_system_import_manager_settings_fail">Ekki tókst að flytja inn Morphe stillingar: %s</string>
@@ -1324,7 +1345,7 @@ Nánari upplýsingar: %2$s"</string>
     <string name="settings_system_apks_delete_all_confirm">Þetta mun varanlega eyða vistuðum APK-skrám sem birtast hér</string>
     <string name="settings_system_apks_delete_selected_title">Eyða völdum APK-skrám?</string>
     <string name="settings_system_apks_delete_selected_confirm">Þetta mun varanlega eyða völdum APK-skrám</string>
-    <string name="settings_system_apks_deleted_all">APK-skrár eyttar</string>
+    <string name="settings_system_apks_deleted_all">APK-skrár eyddar</string>
     <string name="settings_system_apks_delete_failed">Ekki tókst að eyða sumum APK-skrám</string>
     <string name="settings_system_apks_export_zip_success">Völdum APK-skrám flutt út</string>
     <string name="settings_system_apks_export_zip_failed">Útflutningur valdra APK-skráa tókst ekki</string>
@@ -1347,8 +1368,8 @@ Nánari upplýsingar: %2$s"</string>
     <string name="settings_system_storage_temporary_title">Tímabundnar skrár</string>
     <string name="settings_system_storage_temporary_description">Vinnuskrár sem verða til við breytingar</string>
     <string name="settings_system_storage_clear_all">Hreinsa allt skyndiminni</string>
-    <string name="settings_system_storage_clear_all_description">Öll vistahlaðning sem listað er að ofan</string>
-    <string name="settings_system_storage_clear_all_confirm">Öll vistahlaðning að ofan verður hreinsuð. Upprunalegar og breyttar APK-skrár varðveitast</string>
+    <string name="settings_system_storage_clear_all_description">Öll skyndiminni sem listað er að ofan</string>
+    <string name="settings_system_storage_clear_all_confirm">Öll skyndiminni að ofan verður hreinsuð. Upprunalegar og breyttar APK-skrár varðveitast</string>
     <string name="settings_system_storage_cleared">Losaði %s</string>
     <string name="settings_system_storage_patch_running_warning">Plástrun er í gangi og notar þessar skrár. Ef þær eru hreinsaðar núna mun hún mistakast</string>
     <string name="settings_system_storage_clear_anyway">Hreinsa þrátt fyrir allt</string>
@@ -1356,9 +1377,9 @@ Nánari upplýsingar: %2$s"</string>
     <string name="settings_system_storage_open_app_info_title">Opna geymslu Android-appsins</string>
     <string name="settings_system_storage_open_app_info_description">Stjórnaðu eða hreinsaðu öll Morphe-gögn í gegnum kerfisstillingar</string>
     <string name="settings_system_save_original_apks_title">Geymtu upprunalega APK-skrár</string>
-    <string name="settings_system_save_original_apks_description">Notaðu upprunalegu APK-skrána aftur við endurbreytingar án þess að velja skrána á ný</string>
+    <string name="settings_system_save_original_apks_description">Notaðu upprunalegu APK-skrána aftur við endurplástrun án þess að velja skrána á ný</string>
     <string name="settings_system_save_patched_apks_title">Geymtu breyttu APK-skrár</string>
-    <string name="settings_system_save_patched_apks_description">Geymdu afrit til að exportersa eða uppsetja aftur síðar</string>
+    <string name="settings_system_save_patched_apks_description">Geymdu afrit til að flytja út eða uppsetja aftur síðar</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">Breytt APK</string>
     <string name="settings_system_patched_apks_empty">Engin breytt APK vistuð enn</string>
@@ -1419,9 +1440,9 @@ Nánari upplýsingar: %2$s"</string>
     <string name="settings_system_apk_download_helper_installed_by_unknown">Óþekktur uppsetningaraðili</string>
     <string name="settings_system_apk_download_helper_open_directly">Opna hjálparforrit strax</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Sleppir niðurhalsleiðbeiningunum og opnar treyst hjálparforrit</string>
-    <string name="settings_system_apk_download_helper_auto_batch">Hlaða APK-skrám niður sjálfkrafa í hróp</string>
-    <string name="settings_system_apk_download_helper_auto_batch_description">Athugar hverja biðraðaforrit fyrir nýjasta útgáfuna sem váðir hennar styðja og hleður henni niður með fyrsta trausta hjálparforritinu ef hún vantar eða er úrelt</string>
-    <string name="settings_system_apk_download_helper_auto_unverifiable">Sæktu óstaðstaðfestar APK-skrár sjálfkrafa</string>
+    <string name="settings_system_apk_download_helper_auto_batch">Hlaða APK-skrám niður sjálfkrafa í lotu</string>
+    <string name="settings_system_apk_download_helper_auto_batch_description">Athugar hverja biðraðaforrit fyrir nýjasta útgáfuna sem plástrar hennar styðja og hleður henni niður með fyrsta trausta hjálparforritinu ef hún vantar eða er úrelt</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable">Sæktu óstaðfestar APK-skrár sjálfkrafa</string>
     <string name="settings_system_apk_download_helper_auto_unverifiable_description">Sækir einnig APK-skrár sem Morphe getur ekki staðfest undirskrift á, svo breyttar skrár myndu ekki vera greindar</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Engar skrár hér</string>
@@ -1679,7 +1700,7 @@ Nánari upplýsingar: %2$s"</string>
     <string name="update_download_missing">Niðurhalaða uppfærslan er ekki lengur tiltæk. Sæktu hana aftur</string>
     <string name="failed_to_check_updates">Ekki tókst að skoða uppfærslur: %s</string>
     <string name="failed_to_download_update">Ekki tókst að sækja uppfærslu: %s</string>
-    <string name="download_confirmation_metered">Þú ert núna tengdur við mældu tengingu og gátum vera að gilda gjöld fyrir gagnanýtingu frá þjónustuaðila þínum</string>
+    <string name="download_confirmation_metered">Þú ert núna tengdur við mældu tengingu og gætu gilt gjöld fyrir gagnanýtingu frá þjónustuaðila þínum</string>
     <string name="download_update_confirmation">Sækja uppfærslu?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->
@@ -1690,6 +1711,7 @@ Nánari upplýsingar: %2$s"</string>
     <string name="onboarding_signing_key_desc">Taktu öryggisafrit af lyklinum sem undirritar plástruðu öppin. Án hans er aðeins hægt að uppfæra þau eftir að þau hafa verið fjarlægð</string>
     <string name="onboarding_swipe_title">Strokbendingar</string>
     <string name="onboarding_swipe_desc">Strjúktu til hægri á appspjaldi til að skoða tiltækar breytistillingar. Strjúktu til vinstri til að fela spjaldið af heimaskjánum</string>
+    <string name="onboarding_swipe_custom_desc">Strjúktu yfir forritskort fyrir flýtiaðgerðir. Veldu hvað hver átt geri í Stillingum, undir Útliti</string>
     <string name="onboarding_settings_desc">Sérsníddu Morphe: útlit, háþróaða valkosti og kerfisverkfæri</string>
     <string name="onboarding_sources_patches_desc">Ýttu til að skoða allar breytistillingar sem eru tiltækar frá þessari uppsprettu</string>
     <string name="onboarding_sources_version_desc">Ýttu á útgáfuna til að skoða alla breytingaskrána fyrir þessa uppsprettu</string>

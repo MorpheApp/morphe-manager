@@ -2,7 +2,7 @@
 <resources>
     <!-- Under the title of the contributors, how many are listed for the period picked -->
     <plurals name="contributor_count">
-        <item quantity="one">%s notandur</item>
+        <item quantity="one">%s notendur</item>
         <item quantity="other">%s notendur</item>
     </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
@@ -11,12 +11,12 @@
         <item quantity="other">+%s commita</item>
     </plurals>
     <plurals name="patch_count">
-        <item quantity="one">%s fláki</item>
-        <item quantity="other">%s flákir</item>
+        <item quantity="one">%s plástur</item>
+        <item quantity="other">%s plástrar</item>
     </plurals>
     <plurals name="universal_patch_count">
-        <item quantity="one">%s almenn breytistilling</item>
-        <item quantity="other">%s almennar breytistillingar</item>
+        <item quantity="one">%s almennur plástur</item>
+        <item quantity="other">%s almennir plástrar</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -24,8 +24,8 @@
         <item quantity="other">%s söfn</item>
     </plurals>
     <plurals name="option_count">
-        <item quantity="one">%s fláka valmöguleiki</item>
-        <item quantity="other">%s fláka valmöguleikar</item>
+        <item quantity="one">%s valkostur fyrir plástur</item>
+        <item quantity="other">%s valkostir fyrir plástra</item>
     </plurals>
     <!-- How many files and folders a folder holds, under its name in the file picker -->
     <plurals name="file_picker_item_count">
@@ -39,20 +39,24 @@
     </plurals>
     <!-- Button that adds every source waiting in the add source dialog -->
     <plurals name="sources_dialog_add_count">
-        <item quantity="one">Bæta við %s uppruna</item>
-        <item quantity="other">Bæta við %s uppruna</item>
+        <item quantity="one">Bæta við %s uppsprettu</item>
+        <item quantity="other">Bæta við %s uppsprettur</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Gatu ekki uppfært %s uppspretta</item>
+        <item quantity="other">Gatu ekki uppfært %s uppsprettur</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Plástrauppsprettur fyrir %s app</item>
         <item quantity="other">Plástrauppsprettur fyrir %s öpp</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">%s uppspretta er falin fyrir þetta forrit. Veldu forritið í flipanum Forrit og opnaðu Laga uppsprettur til að færa hana aftur</item>
-        <item quantity="other">%s uppsprettur eru falnar fyrir þetta forrit. Veldu forritið í flipanum Forrit og opnaðu Laga uppsprettur til að færa þær aftur</item>
+        <item quantity="one">%s uppspretta er falin fyrir þetta forrit. Veldu forritið í flipanum Forrit og opnaðu Plástrauppsprettur til að færa hana aftur</item>
+        <item quantity="other">%s uppsprettur eru falnar fyrir þetta forrit. Veldu forritið í flipanum Forrit og opnaðu Plástrauppsprettur til að færa þær aftur</item>
     </plurals>
     <plurals name="expert_mode_other_versions_notice">
-        <item quantity="one">%s valda plásturinn er hannaður fyrir aðrar útgáfur forritsins og gæti mistekist</item>
+        <item quantity="one">%s valinn plástur er hannaður fyrir aðrar útgáfur forritsins og gæti mistekist</item>
         <item quantity="other">%s valdir plástrar eru hannaðir fyrir aðrar útgáfur forritsins og gætu mistekist</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
@@ -64,16 +68,16 @@
         <item quantity="other">%s uppsprettur</item>
     </plurals>
     <plurals name="selection_set_count">
-        <item quantity="one">%s set</item>
-        <item quantity="other">%s set</item>
+        <item quantity="one">%s sett</item>
+        <item quantity="other">%s sett</item>
     </plurals>
     <plurals name="package_count">
-        <item quantity="one">%s pakkinn</item>
+        <item quantity="one">%s pakki</item>
         <item quantity="other">%s pakkar</item>
     </plurals>
     <plurals name="patches_executed">
-        <item quantity="one">Keyrði %s flák</item>
-        <item quantity="other">Keyrði %s fláka</item>
+        <item quantity="one">Keyrði %s plástur</item>
+        <item quantity="other">Keyrði %s plástra</item>
     </plurals>
     <plurals name="settings_system_apks_count">
         <item quantity="one">%s APK skrá</item>
@@ -81,35 +85,35 @@
     </plurals>
     <plurals name="batch_install_summary">
         <item quantity="one">%s app uppsett</item>
-        <item quantity="other">%s app uppsett</item>
+        <item quantity="other">%s öpp uppsett</item>
     </plurals>
     <plurals name="batch_mount_summary">
         <item quantity="one">%s forrit tengt</item>
         <item quantity="other">%s forrit tengd</item>
     </plurals>
     <plurals name="batch_reinstall_summary">
-        <item quantity="one">%s app endurskipt</item>
-        <item quantity="other">%s app endurskipt</item>
+        <item quantity="one">%s app sett upp aftur</item>
+        <item quantity="other">%s öpp sett upp aftur</item>
     </plurals>
     <plurals name="batch_uninstall_summary">
-        <item quantity="one">%s app afhent</item>
-        <item quantity="other">%s app afhent</item>
+        <item quantity="one">%s app fjarlægt</item>
+        <item quantity="other">%s öpp fjarlægð</item>
     </plurals>
     <plurals name="batch_uninstall_confirm_title">
-        <item quantity="one">Afhent %s app?</item>
-        <item quantity="other">Afhent %s app?</item>
+        <item quantity="one">Fjarlægja %s app?</item>
+        <item quantity="other">Fjarlægja %s öpp?</item>
     </plurals>
     <plurals name="batch_delete_summary">
-        <item quantity="one">Hlaðið %s forritinu af</item>
-        <item quantity="other">Hlaðið %s forritum af</item>
+        <item quantity="one">Eytt %s forriti</item>
+        <item quantity="other">Eytt %s forritum</item>
     </plurals>
     <plurals name="batch_delete_confirm_title">
         <item quantity="one">Eyða %s forriti?</item>
         <item quantity="other">Eyða %s forritum?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
-        <item quantity="one">%s app tilbúið til að flikka</item>
-        <item quantity="other">%s app tilbúið til að flikka</item>
+        <item quantity="one">%s app tilbúið til plástrunar</item>
+        <item quantity="other">%s öpp tilbúin til plástrunar</item>
     </plurals>
     <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
@@ -118,12 +122,12 @@
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">
-        <item quantity="one">%s forrit var bætt við með viðvörunum</item>
-        <item quantity="other">%s forrit voru bætt við með viðvörunum</item>
+        <item quantity="one">%s forrit var plástrað með viðvörunum</item>
+        <item quantity="other">%s forrit voru plástruð með viðvörunum</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
-        <item quantity="one">%s forrit verður skiljið eftir þar til það er með APK sem hægt er að bæta úr</item>
-        <item quantity="other">%s forrit verða skiljuf eftir þar til þau eru með APK sem hægt er að bæta úr</item>
+        <item quantity="one">%s forrit verður skilið eftir þar til það er með APK sem hægt er að plástra</item>
+        <item quantity="other">%s forrit verða skilin eftir þar til þau eru með APK sem hægt er að plástra</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s app í biðröð</item>
@@ -143,8 +147,8 @@
         <item quantity="other">%s apps til viðbót geta verið uppfærð</item>
     </plurals>
     <plurals name="batch_skipped_summary">
-        <item quantity="one">Hlétt af %s app</item>
-        <item quantity="other">Hlétt af %s app</item>
+        <item quantity="one">%s app sleppt</item>
+        <item quantity="other">%s öpp sleppt</item>
     </plurals>
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">Innflutt, nema val á %s uppsprettu sem var ekki bætt við á þessu tæki</item>
@@ -163,8 +167,8 @@
         <item quantity="other">%s forrit sýnileg</item>
     </plurals>
     <plurals name="home_apps_unhide_title">
-        <item quantity="one">Fela ekki %s app?</item>
-        <item quantity="other">Fela ekki %s apps?</item>
+        <item quantity="one">Hætta að fela %s app?</item>
+        <item quantity="other">Hætta að fela %s apps?</item>
     </plurals>
     <plurals name="home_app_show_hidden_count">
         <item quantity="one">%s falinn app</item>
@@ -172,15 +176,15 @@
     </plurals>
     <plurals name="home_category_app_count">
         <item quantity="one">%s app</item>
-        <item quantity="other">%s apps</item>
+        <item quantity="other">%s öpp</item>
     </plurals>
     <plurals name="expert_mode_selected_count">
         <item quantity="one">%s valið</item>
         <item quantity="other">%s valin</item>
     </plurals>
     <plurals name="expert_mode_copy_from_bundle_done">
-        <item quantity="one">Afritað %s breytingu úr völdum pakka</item>
-        <item quantity="other">Afritaðar %s breytingar úr völdum pakka</item>
+        <item quantity="one">Afritaður %s plástur úr völdu plástrasafni</item>
+        <item quantity="other">Afritaðir %s plástrar úr völdu plástrasafni</item>
     </plurals>
     <plurals name="core_count">
         <item quantity="one">%s kjarni</item>
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d ný</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s ný útgáfa síðan %2$s</item>
+        <item quantity="other">%1$s nýjar útgáfur síðan %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d virkur tengill</item>
         <item quantity="other">%d virkir tenglar</item>

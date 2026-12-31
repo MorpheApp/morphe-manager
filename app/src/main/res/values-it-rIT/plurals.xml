@@ -43,13 +43,17 @@
         <item quantity="other">Aggiungi %s sorgenti</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">La sorgente %s non è stata aggiornata</item>
+        <item quantity="other">Le sorgenti %s non sono state aggiornate</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Fonti delle modifiche per %s applicazione</item>
         <item quantity="other">Sorgenti patch per %s app</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">%s sorgente è nascosta per questa app. Seleziona l\'app nella scheda App e apri Patch sources per ripristinarla</item>
-        <item quantity="other">%s sorgenti sono nascoste per questa app. Seleziona l\'app nella scheda App e apri Patch sources per ripristinarle</item>
+        <item quantity="one">%s sorgente è nascosta per questa app. Seleziona l\'app nella scheda App e apri Sorgenti patch per ripristinarla</item>
+        <item quantity="other">%s sorgenti sono nascoste per questa app. Seleziona l\'app nella scheda App e apri Sorgenti patch per ripristinarle</item>
     </plurals>
     <plurals name="expert_mode_other_versions_notice">
         <item quantity="one">La patch selezionata %s è stata creata per altre versioni dell\'app e potrebbe non funzionare</item>
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d nuovi</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s nuova release dal %2$s</item>
+        <item quantity="other">%1$s nuove release dal %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d link abilitato</item>
         <item quantity="other">%d link abilitati</item>

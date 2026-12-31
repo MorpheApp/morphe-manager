@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">अनपॅच केलेली आवृत्ती स्थापित</string>
     <string name="home_app_status_newer_version">%s वर अपडेट करा</string>
     <string name="home_app_status_newer_patches">नवीन पॅचेस</string>
+    <string name="home_app_status_mount_hidden">पॅच ॲपपासून लपवला आहे</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">टीव्ही</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -50,6 +51,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe नवीन सुधारणा उपलब्ध आहे</string>
     <string name="home_update_available_subtitle">नवीन सुधारणा स्थापनेसाठी तयार आहे</string>
+    <string name="home_whats_new_subtitle">नवीन काय आहे ते पाहण्यासाठी टॅप करा</string>
+    <string name="home_manager_update_failed_subtitle">काय चुकले ते पाहण्यासाठी टॅप करा</string>
     <string name="home_blocked_source_title">अवरोधित पॅच स्त्रोत आढळला</string>
     <string name="home_blocked_source_subtitle">पुनरावलोकन करण्यासाठी आणि काढण्यासाठी टॅप करा</string>
     <string name="home_metadata_errors_title">काही पॅच स्त्रोत अनुपलब्ध आहेत</string>
@@ -62,6 +65,7 @@
     <string name="home_source_updates_subtitle">ते डाउनलोड करण्यासाठी टॅप करा</string>
     <string name="home_repatch_available_subtitle">नवीन पॅचेस किंवा ॲप आवृत्त्या</string>
     <string name="home_repatch_available_add_subtitle">रांगेत जोडण्यासाठी टॅप करा</string>
+    <string name="home_update_incomplete">अपडेट अपूर्ण आहे</string>
     <string name="home_update_error">सुधारणा अयशस्वी झाली</string>
     <string name="home_update_error_subtitle">स्त्रोत अद्यतन करताना काहीतरी चूक झाली</string>
     <string name="home_updating_sources">स्रोतांमध्ये सुधारणा करत आहे</string>
@@ -271,6 +275,8 @@
     <string name="sources_signing_key_changed_local">ही फाईल या स्त्रोताने पूर्वी वापरलेल्या की ने स्वाक्षरित केलेली नाही. यावर विश्वास ठेवण्यासाठी, स्त्रोत हटवा आणि फाईल पुन्हा जोडा</string>
     <string name="sources_release_incomplete_named">\'%s\' अपडेट केले गेले नाही कारण त्याच्या ताज्या रिलीजमध्ये Morphe लोड करू शकेल असे कोणतेही पॅचेस नाहीत</string>
     <string name="sources_release_incomplete_local">या फाईलमध्ये Morphe लोड करू शकेल असे कोणतेही पॅचेस नाहीत. ही फाईल बहुधा Android सपोर्टशिवाय तयार करण्यात आली आहे</string>
+    <string name="sources_signing_key_changed">साइनिंग की बदलली आहे</string>
+    <string name="sources_signing_key_missing">रिलीज साइन केलेले नाही</string>
     <string name="sources_signing_key_trust_message">नवीनतम रिलीज वेगळ्या की ने स्वाक्षरित केलेले आहे. एकतर डेव्हलपरने त्यांची की बदलली आहे, किंवा दुसऱ्या कोणीतरी हे रिलीज प्रकाशित केले आहे. डेव्हलपरने नवीन की बद्दल घोषणा केली असल्यासच यावर विश्वास ठेवा</string>
     <string name="sources_signing_key_trust_message_unsigned">नवीनतम रिलीज स्वाक्षरित केलेले नाही. एकतर डेव्हलपरने रिलीज स्वाक्षरित करणे थांबवले आहे, किंवा दुसऱ्या कोणीतरी हे रिलीज प्रकाशित केले आहे. डेव्हलपरने तशी घोषणा केली असल्यासच यावर विश्वास ठेवा</string>
     <string name="sources_signing_key_trusted">विश्वसनीय की</string>
@@ -336,8 +342,8 @@
     <string name="home_download_instructions_download_button_toast_4">अजून इथे नाही... अजून इथे नाही... 🙈</string>
     <string name="home_download_instructions_download_button_toast_5">ठीक आहे, मी तुमच्या समर्पणाचा आदर करतो 🫡</string>
     <string name="home_download_instructions_download_button_toast_6">आता तुम्ही अधिकृत Morphe बटण परीक्षक आहात 🏅</string>
-    <string name="home_download_instructions_step3">डाउनलोड पूर्ण होऊ द्या, पण APK  &lt;b&gt;इन्स्टॉल करू नका.&lt;b&gt;</string>
-    <string name="home_download_instructions_step3_mount">डाउनलोड पूर्ण होण्याची प्रतीक्षा करा, त्यानंतर  &lt;b&gt;APK इन्स्टॉल करा&lt;b&gt;</string>
+    <string name="home_download_instructions_step3">डाउनलोड पूर्ण होऊ द्या, पण APK  &lt;b&gt;इन्स्टॉल करू नका.&lt;/b&gt;</string>
+    <string name="home_download_instructions_step3_mount">डाउनलोड पूर्ण होण्याची प्रतीक्षा करा, त्यानंतर  &lt;b&gt;APK इन्स्टॉल करा&lt;/b&gt;</string>
     <string name="home_download_instructions_step4">डाउनलोड झाल्यावर पुन्हा Morphe उघडा.</string>
     <string name="home_download_instructions_step4_mount">इन्स्टॉलेशन पूर्ण झाल्यावर Morphe कडे परत वळा.</string>
     <string name="home_download_instructions_continue_to">%s वर पुढे जा</string>
@@ -415,6 +421,7 @@
 सर्वोत्तम परिणामांसाठी, हे ॲप &lt;b&gt;full APK&lt;/b&gt; पॅच करण्याची शिफारस करते"</string>
     <string name="home_split_apk_warning_pick_another">दुसरा APK निवडा</string>
     <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">दुसरे APK डाउनलोड करा</string>
     <string name="home_foreign_abi_warning_title">दुसऱ्या उपकरणासाठी APK</string>
     <string name="home_foreign_abi_warning_message">"या APK मध्ये फक्त &lt;b&gt;%1$s&lt;/b&gt; साठी नेटिव्ह कोड आहे, जो हे उपकरण (&lt;b&gt;%2$s&lt;/b&gt;) चालवू शकत नाही.
 
@@ -424,6 +431,7 @@
     <string name="morphe_experimental_app_version_dialog_message">"&lt;b&gt;%s&lt;/b&gt; च्या या आवृत्तीमध्ये सुरुवातीचे प्रायोगिक समर्थन आहे.
 
 🔧 या ॲप आवृत्तीसाठी पॅचेस अधिक अचूक केले जात असताना, ॲपचे विचित्र वर्तन किंवा अज्ञात बग्स असू शकतात"</string>
+    <string name="home_dialog_unsupported_version_dialog_title">समर्थित नसलेली आवृत्ती</string>
     <string name="home_dialog_unsupported_version_dialog_description">ही APK शिफारस केलेली app version नाही. पुढे गेल्यास app काम न करण्याची शक्यता आहे</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">तरीही पुढे जा</string>
@@ -435,6 +443,8 @@
     <string name="home_dialog_unsupported_version_build_mismatch_description">ही त्याच आवृत्तीची वेगळी बिल्ड आहे. पॅचेससाठी विशिष्ट बिल्ड आवश्यक आहे</string>
     <string name="home_dialog_wrong_package_title">चुकीचे संकुल निवडले आहे</string>
     <string name="home_dialog_wrong_package_description">तुम्ही निवडलेला APK तुम्ही पॅच करू इच्छित असलेल्या ॲप्लिकेशनसाठी नाही</string>
+    <string name="home_dialog_expected_package">अपेक्षित पॅकेज</string>
+    <string name="home_dialog_selected_package">निवडलेले पॅकेज</string>
     <string name="home_outdated_patches_dialog_title">पॅच कालबाह्य होऊ शकतात</string>
     <string name="home_outdated_patches_dialog_message">नवीन पॅचेस उपलब्ध आहेत पण अजून डाउनलोड केलेले नाहीत</string>
     <string name="home_outdated_patches_dialog_warning">कालबाह्य पॅचसह पॅचिंग केल्याने ॲप खंडित होऊ शकते</string>
@@ -557,6 +567,9 @@
     <string name="batch_patch_in_progress">बॅच पॅचिंग आधीच सुरू आहे</string>
     <string name="batch_patch_nothing_outdated">प्रत्येक पॅच केलेले ॲप अद्ययावत आहे</string>
     <string name="batch_queue_add_action">रांगेत जोडा</string>
+    <string name="batch_queue_app_added">%s रांगेत जोडले गेले</string>
+    <string name="batch_queue_app_already_added">%s आधीच रांगेत आहे</string>
+    <string name="batch_queue_finished_unseen">प्रथम पूर्ण झालेली रांग तपासा, त्यानंतर नवीन ॲप्स जोडा</string>
     <string name="batch_queue_pending_subtitle">पुनरावलोकन करून सुरू करण्यासाठी टॅप करा</string>
     <string name="batch_queue_clear_title">रांग रिकामी करायची?</string>
     <string name="batch_queue_clear_description">सर्व ॲप्स रांगेतून काढून टाकले जातील</string>
@@ -603,6 +616,8 @@
     <string name="home_app_info_not_patched_description">पॅच नसलेल्या आवृत्तीने Morphe ने पॅच केलेल्या आवृत्तीची जागा घेतली आहे. पॅचेस पुन्हा मिळवण्यासाठी पुन्हा पॅच करा</string>
     <string name="home_app_info_mount_replaced_description">दुसऱ्या आवृत्तीने माउंट केलेले ॲप बदलले आहे, त्यामुळे पॅच आता लागू होत नाही. रिस्टोर केल्याने पॅच केलेली आवृत्ती परत येते</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play ने माउंट केलेले ॲप अपडेट केले आहे, त्यामुळे पॅच आता लागू होत नाही. रिस्टोर केल्याने पॅच केलेली आवृत्ती परत येते. ते पॅच केलेले ठेवण्यासाठी Google Play मध्ये त्याचे ऑटो-अपडेट बंद करा</string>
+    <string name="home_app_info_mount_hidden">ॲप माउंट केलेले आहे परंतु अनपॅच्ड स्वरूपात चालते, कारण त्याला माउंट दिसत नाही. ॲप रीस्टार्ट करा. जर ही समस्या कायम राहिली, तर तुमच्या रूट मॅनेजरमध्ये यासाठी मॉड्यूल अनमाउंटिंग किंवा हायडिंग बंद करा</string>
+    <string name="home_app_info_mount_hidden_by_nomount">ॲप माउंट केलेले आहे परंतु अनपॅच्ड स्वरूपात उघडते, कारण ते NoMount च्या एक्सक्लूजन लिस्टमध्ये आहे. त्याला लिस्ट मधून काढून टाका आणि त्यानंतर ॲप रीस्टार्ट करा</string>
     <string name="app_links_title">समर्थित वेब लिंक</string>
     <string name="app_links_description">अँड्रॉइड 12+ वर, समर्थित डोमेनच्या लिंक मंजूर न केल्यास डीफॉल्टनुसार तुमच्या ब्राउझरमध्ये उघडतात</string>
     <string name="app_links_unverified_banner_title">वेब लिंक सत्यापित नाहीत</string>
@@ -698,7 +713,11 @@
     <string name="patcher_split_step_writing">विलीन केलेले APK लिहित आहे</string>
     <string name="patcher_split_step_finalizing">विलीन केलेले APK अंतिम करत आहे</string>
     <string name="patcher_conflict_title">पॅकेज संघर्ष</string>
+    <string name="patcher_conflict_hint">इन्स्टॉल केलेले ॲप वेगळ्या की ने साइन केलेले आहे, त्यामुळे अँड्रॉइड ते अपडेट करू शकत नाही. प्रथम ते अनइन्स्टॉल करा. यामुळे त्याचा डेटा पुसला जाईल</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">इन्स्टॉल केलेले ॲप आधीच पॅच केलेले दिसते, परंतु वेगळ्या साइनिंग की सह आहे. त्याचा डेटा जपण्यासाठी, ती की %1$s मध्ये इम्पोर्ट करा आणि पुन्हा पॅच करा. कीशिवाय, आधी ॲप अनइन्स्टॉल करा. यामुळे त्याचा डेटा पुसला जाईल</string>
+    <string name="patcher_conflict_newer_hint">Android इन्स्टॉल केलेले ॲप जुन्या आवृत्तीने रिप्लेस करू शकत नाही. त्याचा डेटा जपण्यासाठी तीच किंवा नवीन आवृत्ती पॅच करा, किंवा आधी ते अनइन्स्टॉल करा</string>
+    <string name="patcher_conflict_key_installed">इन्स्टॉल केलेली की</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s साठी तयार केले आहे, त्यामुळे ते येथे सुरू होणार नाही. त्या डिव्हाइसवर इंस्टॉल करण्यासाठी ते सेव्ह करा</string>
     <string name="patcher_installed_conflict_title">अनइंस्टॉल करणे आवश्यक आहे</string>
@@ -780,7 +799,7 @@
     <string name="patcher_message_16">डिजिटल लिंबातून ज्यूस काढण्यासारखी अतिरिक्त शक्ती निचोळत आहे… 🍋</string>
     <string name="patcher_message_17">ॲपला त्याचे नवीन, चांगले स्वरूप स्वीकारण्यास प्रोत्साहित करत आहे… 🌱</string>
     <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
-    <string name="patcher_message_18">पॅच न केलेल्या ॲपचे सुपरपोजिशन बदलणे… 📦⚛️</string>
+    <string name="patcher_message_18">पॅच न केलेल्या ॲपपासून पॅच केलेल्या ॲपपर्यंत सुपरपोजिशन बदलणे… 📦⚛️</string>
     <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
     <string name="patcher_message_19">तुमच्या ॲपला ताप आला आहे, आणि उपायासाठी अधिक पॅच आवश्यक आहेत… 🩺🔔</string>
     <string name="patcher_message_20">निरर्थक गोष्टी काढून टाकणे. कृपया थांबा… 🗑️</string>
@@ -809,7 +828,7 @@
     <string name="uninstall_app_fail">ॲप अनइंस्टॉल करण्यात अयशस्वी: %s</string>
     <string name="uninstall_app_unverified">ठिकाणी सोडले: Morphe हे सत्यापित करू शकला नाही की स्थापित अॅप हा त्याने पॅच केलेला बिल्ड आहे.</string>
     <string name="launch_app_unverified">Morphe हे सत्यापित करू शकला नाही की स्थापित अॅप हा त्याने पॅच केलेला बिल्ड आहे.</string>
-    <string name="uninstall_timeout">अनइंस्टॉल टाइम आउट हुआ</string>
+    <string name="uninstall_timeout">अनइंस्टॉल टाइम आउट झाला</string>
     <string name="save_apk_success">APK जतन केले</string>
     <string name="saved_app_export_failed">पॅच केलेले ॲप एक्सपोर्ट करण्यात अयशस्वी</string>
     <string name="saved_app_removed_toast">जतन केलेले पॅच केलेले ॲप काढले</string>
@@ -910,7 +929,6 @@
     <string name="settings_appearance_blur_description">हेडर्स, बार्स आणि पॅनेलच्या खाली जे स्क्रोल होते त्याला ब्लर करते</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">ॲप भाषा</string>
-    <string name="settings_appearance_app_language_current">वर्तमान भाषा</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">मजकूर यामध्ये अनुवादित करा</string>
     <string name="settings_appearance_translation_language_automatic_description">अ‍ॅपची भाषा, किंवा अ‍ॅप इंग्रजीत असताना उपकरणाची भाषा</string>
@@ -918,17 +936,31 @@
     <string name="settings_appearance_translations_info_title">काही भाषांसाठी भाषांतरे गहाळ किंवा अपूर्ण असू शकतात</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">इंटरफेस स्केल</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">मुख्य स्क्रीन</string>
-    <string name="settings_appearance_screens">स्क्रीन्ज</string>
     <string name="settings_appearance_greeting_phrases">शुभेच्छा संदेश</string>
     <string name="settings_appearance_greeting_phrases_subtitle">अभिवादन संदेश दाखवते</string>
     <string name="settings_appearance_repatch_notice">री-पॅच सूचना</string>
     <string name="settings_appearance_repatch_notice_description">पॅच केलेले ॲप्स अपडेट केले जाऊ शकतात तेव्हा बॅनर दर्शवा</string>
+    <string name="settings_appearance_swipes">कार्ड स्वाइप्स</string>
+    <string name="settings_appearance_swipes_description">ॲप कार्ड स्वाइप केल्यावर प्रत्येक दिशेला काय व्हावे ते निवडा, त्यानंतर या कार्डवर ते वापरून पहा</string>
+    <string name="settings_appearance_swipes_left">डावीकडे स्वाइप करा</string>
+    <string name="settings_appearance_swipes_right">उजवीकडे स्वाइप करा</string>
+    <string name="home_swipe_none">काहीही नाही</string>
+    <string name="home_swipe_switch_page">पृष्ठ बदला</string>
+    <string name="home_swipe_patches_description">ॲपसाठी उपलब्ध असलेले पॅचेस दाखवते</string>
+    <string name="home_swipe_whats_new_description">पॅच केलेल्या ॲपचे पॅच नोट्स दाखवते</string>
+    <string name="home_swipe_patch_description">ॲप पॅच करणे सुरू करते, किंवा आधीच पॅच केलेले असल्यास ते पुन्हा तयार करते</string>
+    <string name="home_swipe_queue_description">ॲपला बॅच क्यूमध्ये जोडते, जे तुम्ही ते सुरू करेपर्यंत होम स्क्रीनवर प्रतीक्षा करते</string>
+    <string name="home_swipe_open_description">ॲप स्थापित असल्यास ते उघडते</string>
+    <string name="home_swipe_reinstall_description">ॲप अनइन्स्टॉल केल्यानंतर सेव्ह केलेले पॅच केलेले APK पुन्हा स्थापित करते</string>
+    <string name="home_swipe_sources_description">कोणते स्त्रोत ॲप पॅच करतील हे निवडते</string>
+    <string name="home_swipe_hide_description">होम स्क्रीनवरून कार्ड लपवते</string>
+    <string name="home_swipe_delete_description">पॅच केलेले ॲप डिव्हाइसमधून आणि Morphe मधून हटवते</string>
+    <string name="home_swipe_switch_page_description">पुढील पानावर जाते, जसे कार्डच्या बाजूला स्वाइप केल्यावर होते</string>
+    <string name="home_swipe_none_description">कार्ड स्थिर ठेवते, जेणेकरून चुकून काहीही ट्रिगर होणार नाही</string>
     <string name="settings_appearance_more_apps_card">अधिक ॲप्स कार्ड</string>
     <string name="settings_appearance_more_apps_card_description">ॲप्सच्या खाली एक कार्ड दाखवते जे समुदाय पॅचेसकडे घेऊन जाते</string>
-    <string name="settings_appearance_games_button">गेम्स बटण</string>
-    <string name="settings_appearance_games_button_description">पॅचिंग दरम्यान आणि रिझल्टवर मिनी-गेम्ससाठी बटण दर्शवते</string>
     <string name="settings_appearance_app_card_colors">कार्डचे रंग</string>
     <string name="settings_appearance_app_card_colors_default">डीफॉल्ट</string>
     <string name="settings_appearance_app_card_colors_default_description">प्रत्येक ॲप आणि स्त्रोताला स्वतःचा वेगळा रंग द्या</string>
@@ -1006,6 +1038,8 @@
     <string name="settings_advanced_update_interval_battery_warning">Xiaomi, Huawei, Samsung आणि OnePlus सारख्या बॅकग्राउंड ॲप्सवर निर्बंध घालणाऱ्या उपकरणांवर बॅकग्राउंड चेक्स विश्वसनीयपणे चालणार नाहीत</string>
     <string name="settings_advanced_external_batch_patch">बाह्य ट्रिगरला अनुमती द्या</string>
     <string name="settings_advanced_external_batch_patch_description">ऑटोमेशन ॲप्सना बॅच पॅचिंग सुरू करण्याची परवानगी देते</string>
+    <string name="settings_appearance_games_button">गेम्स बटण</string>
+    <string name="settings_appearance_games_button_description">पॅचिंग दरम्यान आणि रिझल्टवर मिनी-गेम्ससाठी बटण दर्शवते</string>
     <string name="external_batch_patch_title">बॅच पॅचिंग सुरू करायची?</string>
     <string name="external_batch_patch_description">%s ला ॲप्स पॅच आणि इंस्टॉल करण्यासाठी Morphe इच्छित आहे.</string>
     <string name="external_batch_patch_trust_caller">या ॲपला नेहमी अनुमती द्या</string>
@@ -1160,6 +1194,7 @@ morphe_header_custom_dark.png
     <string name="installer_action_open_shizuku">Shizuku उघडा</string>
     <string name="installer_hint_generic">स्थापना अयशस्वी झाली. पुन्हा प्रयत्न करा किंवा दुसरा इंस्टॉलर स्विच करा</string>
     <string name="installer_hint_conflict_system">या पॅकेज नावाचे सिस्टम ॲप इन्स्टॉल केलेले आहे आणि सिस्टम ॲप्स अनइन्स्टॉल करता येत नाहीत. ते स्वतःच्या पॅकेज नावाखाली पॅच करा किंवा रूटसह माउंट करा</string>
+    <string name="installer_hint_conflict_elsewhere">या डिव्हाइसच्या दुसऱ्या वापरकर्त्यासाठी किंवा वर्क प्रोफाइल किंवा प्रायव्हेट स्पेस सारख्या दुसऱ्या प्रोफाइलमध्ये या ॲपची वेगळ्या प्रकारे साईन केलेली कॉपी इन्स्टॉल आहे. हे डेटा जपून अनइन्स्टॉल केलेले ॲप देखील असू शकते. पुढे जाण्यासाठी ती कॉपी काढून टाका</string>
     <string name="installer_hint_conflict_permissions">ही ॲप्स या ॲपसोबत परवानग्या शेअर करतात आणि त्यांची स्वाक्षरी वेगळी आहे: %s. ती अनइन्स्टॉल करा किंवा हे ॲप स्वतःच्या पॅकेज नावाखाली पॅच करा</string>
     <string name="installer_hint_conflict_permissions_unremovable">ही ॲप्स या ॲपसोबत परवानग्या शेअर करतात आणि त्यांची स्वाक्षरी वेगळी आहे: %s. काही ॲप्स येथून अनइन्स्टॉल करता येत नाहीत, त्यामुळे हे ॲप स्वतःच्या पॅकेज नावाखाली पॅच करा</string>
     <string name="installer_confirm_notification_title">स्थापनेची पुष्टी करा</string>
@@ -1168,8 +1203,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">%s उघडत आहे…</string>
     <string name="installer_external_timeout">%s ने इंस्टॉलेशनची पुष्टी केली नाही. कृपया इतर ॲप तपासा आणि पुन्हा प्रयत्न करा</string>
     <string name="installer_external_success">%s ने यशस्वी इंस्टॉलेशनची नोंद केली</string>
+    <string name="installer_unavailable_badge">इन्स्टॉलर अनुपलब्ध आहे</string>
     <string name="installer_unavailable_message">तुमचा प्राधान्य इंस्टॉलर (%s) सध्या अनुपलब्ध आहे. तुम्ही समस्येचे निराकरण करू शकता आणि पुन्हा प्रयत्न करू शकता किंवा त्याऐवजी मानक इंस्टॉलर वापरू शकता</string>
     <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">तुम्ही इन्स्टॉलेशन पुन्हा करण्याचा प्रयत्न करू शकता</string>
     <string name="installer_choose_another">दुसरा इंस्टॉलर निवडा</string>
     <string name="installer_play_store_warning_title">प्ले स्टोअर म्हणून स्थापित करा?</string>
     <string name="installer_play_store_warning_message">पॅच केलेले ॲप Google Play Store मधून इंस्टॉल केलेले म्हणून रेकॉर्ड केले जाईल. यामुळे Android Auto सारख्या सेवांना ते Play Store ॲप म्हणून ओळखायला मदत होऊ शकते, परंतु प्रत्येक ॲप किंवा डिव्हाइससाठी याची हमी नाही. Android आवृत्ती, ROM, डिव्हाइस ब्रँड आणि ॲप-विशिष्ट तपासणीनुसार वर्तन बदलू शकते.</string>
@@ -1241,7 +1278,7 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">स्वाक्षरी की</string>
     <string name="settings_system_signing_key_description">पॅच केलेल्या ॲप्सवर स्वाक्षरी करणाऱ्या की चा बॅकअप घेते किंवा रिस्टोअर करते</string>
-    <string name="settings_system_signing_key_dialog_description">Morphe पॅच करत असलेल्या प्रत्येक अॅपवर या कीने स्वाक्षरी केली जाते. एक प्रत ठेवा: त्याशिवाय, पॅच केलेले अॅप्स अनइंस्टॉल केल्याशिवाय केवळ अपडेट करता येतात</string>
+    <string name="settings_system_signing_key_dialog_description">Morphe पॅच करत असलेल्या प्रत्येक अॅपवर या कीने स्वाक्षरी केली जाते. एक प्रत ठेवा: त्याशिवाय, पॅच केलेले अॅप्स फक्त अनइंस्टॉल केल्यानंतरच अपडेट करता येतात</string>
     <string name="settings_system_signing_key_missing">Morphe तुमच्या पहिल्या पॅचसह एक तयार करते</string>
     <string name="settings_system_signing_key_created">%s रोजी तयार केली</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 फिंगरप्रिंट</string>
@@ -1499,6 +1536,7 @@ morphe_header_custom_dark.png
     <string name="filter">गाळण</string>
     <string name="group">गट</string>
     <string name="reset">रीसेट</string>
+    <string name="reset_all">सर्व रिसेट करा</string>
     <string name="apply">लागू करा</string>
     <string name="confirm">पुष्टी करा</string>
     <string name="warning">चेतावणी</string>
@@ -1650,6 +1688,7 @@ morphe_header_custom_dark.png
     <string name="update_completed">अपडेट स्थापित झाले</string>
     <string name="install_update_manager_failed">अपडेट स्थापित करण्यात अयशस्वी</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">स्थापित केलेले Morphe वेगळ्या की ने साईन केलेले आहे, त्यामुळे Android ते अपडेट करू शकत नाही. त्याचा बॅकअप %1$s मध्ये घ्या, ते अनइन्स्टॉल करा आणि नंतर %2$s वरून नवीन व्हर्जन इन्स्टॉल करा</string>
     <string name="installing_manager_update">अपडेट स्थापित करत आहे…</string>
     <string name="installing_manager_update_hint">अपडेट पूर्ण करण्यासाठी Morphe बंद होईल</string>
     <string name="downloading_manager_update">अपडेट डाउनलोड करत आहे…</string>
@@ -1672,6 +1711,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">तुमच्या पॅच केलेल्या अ‍ॅप्सना स्वाक्षरी करणाऱ्या कीचा बॅकअप घ्या. त्याशिवाय, ते फक्त अनइन्स्टॉल केल्यानंतरच अपडेट केले जाऊ शकतात</string>
     <string name="onboarding_swipe_title">स्वॅप हावभाव</string>
     <string name="onboarding_swipe_desc">ॲप कार्डवर स्वाइप करून त्याचे उपलब्ध पॅच पहा. होम स्क्रीनवरून कार्ड लपवण्यासाठी डावीकडे स्वाइप करा.</string>
+    <string name="onboarding_swipe_custom_desc">त्वरित क्रियांसाठी ॲप कार्ड स्वाइप करा. प्रत्येक दिशा काय करेल हे Settings मधील Appearance अंतर्गत निवडा</string>
     <string name="onboarding_settings_desc">Morphe सानुकूलित करा: स्वरूप, प्रगत पर्याय आणि सिस्टम साधने</string>
     <string name="onboarding_sources_patches_desc">या स्रोतामधून उपलब्ध असलेले सर्व पॅच पाहण्यासाठी टॅप करा</string>
     <string name="onboarding_sources_version_desc">या स्रोतासाठी संपूर्ण बदलॉग पाहण्यासाठी आवृत्तीवर टॅप करा</string>

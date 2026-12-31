@@ -34,8 +34,8 @@
     </plurals>
     <!-- Button that confirms the files checked in the file picker -->
     <plurals name="file_picker_select_count">
-        <item quantity="one">hautatu %s fitxari</item>
-        <item quantity="other">hautatu %s fitxari</item>
+        <item quantity="one">hautatu %s fitxategi</item>
+        <item quantity="other">hautatu %s fitxategi</item>
     </plurals>
     <!-- Button that adds every source waiting in the add source dialog -->
     <plurals name="sources_dialog_add_count">
@@ -43,13 +43,17 @@
         <item quantity="other">%s iturri gehitu</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s iturria ezin da eguneratu</item>
+        <item quantity="other">%s iturriak ezin dira eguneratu</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Patch iturriak %s aplikaziorako</item>
         <item quantity="other">Patch iturriak %s aplikaziorako</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">%s iturria ezkututa dago aplikazio honentzat. Hautatu aplikazioa Aplikazioak fitxan eta ireki Patch iturriak berreskuratzeko</item>
-        <item quantity="other">%s iturriak ezkututa daude aplikazio honentzat. Hautatu aplikazioa Aplikazioak fitxan eta ireki Patch iturriak berreskuratzeko</item>
+        <item quantity="one">%s iturria ezkutatuta dago aplikazio honentzat. Hautatu aplikazioa Aplikazioak fitxan eta ireki Patch iturriak berreskuratzeko</item>
+        <item quantity="other">%s iturriak ezkutatuta daude aplikazio honentzat. Hautatu aplikazioa Aplikazioak fitxan eta ireki Patch iturriak berreskuratzeko</item>
     </plurals>
     <plurals name="expert_mode_other_versions_notice">
         <item quantity="one">%s hautatutako patch-a beste aplikazio-bertsioentzat egin da eta huts egin dezake</item>
@@ -77,7 +81,7 @@
     </plurals>
     <plurals name="settings_system_apks_count">
         <item quantity="one">%s APK fitxategi</item>
-        <item quantity="other">%s APK fitxailu</item>
+        <item quantity="other">%s APK fitxategi</item>
     </plurals>
     <plurals name="batch_install_summary">
         <item quantity="one">%s app instalatuta</item>
@@ -100,8 +104,8 @@
         <item quantity="other">%s aplikazioak ezabatu?</item>
     </plurals>
     <plurals name="batch_delete_summary">
-        <item quantity="one">%s aplikazioaezabatu da</item>
-        <item quantity="other">%s aplikazioezabatu dira</item>
+        <item quantity="one">%s aplikazioa ezabatu da</item>
+        <item quantity="other">%s aplikazio ezabatu dira</item>
     </plurals>
     <plurals name="batch_delete_confirm_title">
         <item quantity="one">%s aplikazioa ezabatu?</item>
@@ -143,8 +147,8 @@
         <item quantity="other">%s aplikazio gehiago eguneratu daitezke</item>
     </plurals>
     <plurals name="batch_skipped_summary">
-        <item quantity="one">%s aplikazioa bostatu da</item>
-        <item quantity="other">%s aplikazioak bostatu dira</item>
+        <item quantity="one">%s aplikazioa saltatu da</item>
+        <item quantity="other">%s aplikazioak saltatu dira</item>
     </plurals>
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">Importatu egin da, gailu honetan gehitu gabeko %s iturriko aukerak izanik</item>
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d berriak</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s bertsio berri %2$s-tik aurrera</item>
+        <item quantity="other">%1$s bertsio berri %2$s-tik aurrera</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d esteka aktibatuta</item>
         <item quantity="other">%d esteka aktibatuta</item>

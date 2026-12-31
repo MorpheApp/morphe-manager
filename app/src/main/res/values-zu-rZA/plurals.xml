@@ -16,7 +16,7 @@
     </plurals>
     <plurals name="universal_patch_count">
         <item quantity="one">%s i-patch yonke</item>
-        <item quantity="other">ama-patch anamandla angu-%s</item>
+        <item quantity="other">ama-patch aphelele angu-%s</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -43,8 +43,12 @@
         <item quantity="other">Faka imithombo engu %s</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">u-%s akukwazanga ukubuyiselwa kwakhe</item>
+        <item quantity="other">imithombo u-%s akukwazanga ukubuyiselwa kwayo</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Imithombo ye-patch yo-app olunye u%s</item>
+        <item quantity="one">Imithombo ye-patch yo-app olulodwa u%s</item>
         <item quantity="other">Imithombo ye-patch yo-app u%s</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
@@ -152,7 +156,7 @@
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">u-%s source ufakwe</item>
-        <item quantity="other">izinkomba ezingu-%s ezifakwe</item>
+        <item quantity="other">imithombo engu-%s efakiwe</item>
     </plurals>
     <plurals name="home_apps_hidden_count">
         <item quantity="one">i-app eyodwa efihliwe %s</item>
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d ezintsha</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s ukukhishwa okusha kusukela ku-%2$s</item>
+        <item quantity="other">%1$s ukukhishwa okusha kusukela ku-%2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">ukuxhumana okukodwa oku %d kuvunyelwe</item>
         <item quantity="other">izixhumano ezingu %d kuvunyelwe</item>

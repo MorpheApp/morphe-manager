@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Versi tanpa tambalan terpasang</string>
     <string name="home_app_status_newer_version">Perbarui ke %s</string>
     <string name="home_app_status_newer_patches">Tambalan baru</string>
+    <string name="home_app_status_mount_hidden">Patch tersembunyi dari aplikasi</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -567,6 +568,9 @@ Aplikasi yang telah dipatch tidak akan terinstal di sini. Pilih APK yang dibuat 
     <string name="batch_patch_in_progress">Penambalan massal sedang berjalan</string>
     <string name="batch_patch_nothing_outdated">Semua aplikasi yang ditambal sudah versi terbaru</string>
     <string name="batch_queue_add_action">Tambahkan ke antrean</string>
+    <string name="batch_queue_app_added">%s ditambahkan ke antrean</string>
+    <string name="batch_queue_app_already_added">%s sudah ada dalam antrean</string>
+    <string name="batch_queue_finished_unseen">Periksa antrean yang selesai terlebih dahulu, lalu tambahkan aplikasi baru</string>
     <string name="batch_queue_pending_subtitle">Ketuk untuk meninjau dan memulai</string>
     <string name="batch_queue_clear_title">Bersihkan antrean?</string>
     <string name="batch_queue_clear_description">Semua aplikasi akan dihapus dari antrean</string>
@@ -613,6 +617,8 @@ Aplikasi yang telah dipatch tidak akan terinstal di sini. Pilih APK yang dibuat 
     <string name="home_app_info_not_patched_description">Versi tanpa patch menggantikan versi yang telah dipatch oleh Morphe. Patch kembali untuk mengembalikannya</string>
     <string name="home_app_info_mount_replaced_description">Versi lain menggantikan aplikasi yang terpasang, sehingga tambalan tidak lagi berlaku. Pulihkan mengembalikan versi yang sudah ditambal</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play memperbarui aplikasi yang terpasang, sehingga tambalan tidak lagi berlaku. Pulihkan mengembalikan versi yang sudah ditambal. Matikan pembaruan otomatis untuk aplikasi tersebut di Google Play agar tetap ditambal</string>
+    <string name="home_app_info_mount_hidden">Aplikasi terpasang tetapi berjalan tanpa patch, karena tidak melihat mount. Mulai ulang aplikasi. Jika ini tetap terjadi, matikan pelepasan mount modul atau penyembunyian untuk aplikasi ini di pengelola root Anda</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Aplikasi terpasang tetapi terbuka tanpa patch, karena berada dalam daftar pengecualian NoMount. Keluarkan dari daftar, lalu mulai ulang aplikasi</string>
     <string name="app_links_title">Tautan web yang didukung</string>
     <string name="app_links_description">Di Android 12+, tautan ke domain yang didukung terbuka di browser Anda secara default kecuali disetujui</string>
     <string name="app_links_unverified_banner_title">Tautan web tidak terverifikasi</string>
@@ -924,7 +930,6 @@ Mencopot akan menghapus semua data aplikasi secara permanen"</string>
     <string name="settings_appearance_blur_description">Mengaburkan yang bergulir di bawah header, bilah, dan panel</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Bahasa aplikasi</string>
-    <string name="settings_appearance_app_language_current">Bahasa saat ini</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Terjemahkan konten ke dalam</string>
     <string name="settings_appearance_translation_language_automatic_description">Bahasa aplikasi, atau bahasa perangkat saat aplikasi menggunakan bahasa Inggris</string>
@@ -932,17 +937,31 @@ Mencopot akan menghapus semua data aplikasi secara permanen"</string>
     <string name="settings_appearance_translations_info_title">Terjemahan untuk beberapa bahasa mungkin belum tersedia atau belum lengkap</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Skala antarmuka</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Layar beranda</string>
-    <string name="settings_appearance_screens">Layar</string>
     <string name="settings_appearance_greeting_phrases">Frasa sapaan</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Menampilkan pesan sapaan</string>
     <string name="settings_appearance_repatch_notice">Notifikasi penambalan ulang</string>
     <string name="settings_appearance_repatch_notice_description">Menampilkan spanduk ketika aplikasi yang telah ditambal dapat diperbarui</string>
+    <string name="settings_appearance_swipes">Gesekan kartu</string>
+    <string name="settings_appearance_swipes_description">Pilih fungsi gesekan kartu aplikasi untuk setiap arah, lalu coba pada kartu ini</string>
+    <string name="settings_appearance_swipes_left">Geser ke kiri</string>
+    <string name="settings_appearance_swipes_right">Geser ke kanan</string>
+    <string name="home_swipe_none">Tidak ada</string>
+    <string name="home_swipe_switch_page">Ganti halaman</string>
+    <string name="home_swipe_patches_description">Menampilkan patch yang tersedia untuk aplikasi</string>
+    <string name="home_swipe_whats_new_description">Menampilkan catatan patch dari aplikasi yang telah dipatch</string>
+    <string name="home_swipe_patch_description">Mulai mempatch aplikasi, atau membangun ulang jika sudah dipatch</string>
+    <string name="home_swipe_queue_description">Menambahkan aplikasi ke antrean batch, yang menunggu di layar utama sampai Anda memulainya</string>
+    <string name="home_swipe_open_description">Membuka aplikasi jika sudah terinstal</string>
+    <string name="home_swipe_reinstall_description">Menginstal kembali APK patch yang tersimpan setelah aplikasi dihapus</string>
+    <string name="home_swipe_sources_description">Memilih sumber mana yang menambal aplikasi</string>
+    <string name="home_swipe_hide_description">Menyembunyikan kartu dari layar beranda</string>
+    <string name="home_swipe_delete_description">Menghapus aplikasi yang ditambal dari perangkat dan dari Morphe</string>
+    <string name="home_swipe_switch_page_description">Beralih ke halaman berikutnya, seperti saat menggesek di samping kartu</string>
+    <string name="home_swipe_none_description">Menjaga kartu tetap diam, agar tidak ada yang terpicu secara tidak sengaja</string>
     <string name="settings_appearance_more_apps_card">Kartu lebih banyak aplikasi</string>
     <string name="settings_appearance_more_apps_card_description">Menampilkan kartu di bawah aplikasi yang mengarah ke tambalan komunitas</string>
-    <string name="settings_appearance_games_button">Tombol Game</string>
-    <string name="settings_appearance_games_button_description">Menampilkan tombol ke mini-game saat patching dan pada hasil</string>
     <string name="settings_appearance_app_card_colors">Warna kartu</string>
     <string name="settings_appearance_app_card_colors_default">Bawaan</string>
     <string name="settings_appearance_app_card_colors_default_description">Berikan warna tersendiri untuk setiap aplikasi dan sumber</string>
@@ -1020,6 +1039,8 @@ Tambalan tidak terpengaruh: aktifkan tambalan pra-rilis untuk setiap sumber dala
     <string name="settings_advanced_update_interval_battery_warning">Pemeriksaan latar belakang mungkin tidak berjalan dengan andal pada perangkat yang membatasi aplikasi latar belakang, seperti Xiaomi, Huawei, Samsung, dan OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Izinkan pemicu eksternal</string>
     <string name="settings_advanced_external_batch_patch_description">Memungkinkan aplikasi otomatisasi memulai penambalan batch</string>
+    <string name="settings_appearance_games_button">Tombol Game</string>
+    <string name="settings_appearance_games_button_description">Menampilkan tombol ke mini-game saat patching dan pada hasil</string>
     <string name="external_batch_patch_title">Mulai penambalan massal?</string>
     <string name="external_batch_patch_description">%s ingin Morphe menambal dan memasang aplikasi</string>
     <string name="external_batch_patch_trust_caller">Selalu izinkan aplikasi ini</string>
@@ -1691,6 +1712,7 @@ Rincian: %2$s"</string>
     <string name="onboarding_signing_key_desc">Cadangkan kunci yang menandatangani aplikasi hasil tambalan Anda. Tanpa kunci ini, aplikasi hanya dapat diperbarui setelah menghapusnya</string>
     <string name="onboarding_swipe_title">Gerakan usapan</string>
     <string name="onboarding_swipe_desc">Usap ke kanan pada kartu aplikasi untuk melihat tambalan yang tersedia. Usap ke kiri untuk menyembunyikan kartu dari layar beranda</string>
+    <string name="onboarding_swipe_custom_desc">Gesek kartu aplikasi untuk tindakan cepat. Pilih fungsi setiap arah di Pengaturan, di bawah Tampilan</string>
     <string name="onboarding_settings_desc">Sesuaikan Morphe: tampilan, pilihan lanjutan, dan peralatan sistem</string>
     <string name="onboarding_sources_patches_desc">Ketuk untuk melihat semua tambalan yang tersedia dari sumber ini</string>
     <string name="onboarding_sources_version_desc">Ketuk versi untuk melihat seluruh catatan perubahan untuk sumber ini</string>

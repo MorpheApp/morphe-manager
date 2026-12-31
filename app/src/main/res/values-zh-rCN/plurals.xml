@@ -34,6 +34,9 @@
         <item quantity="other">添加 %s 个来源</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="other">%s 个来源无法更新</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="other">适用于 %s 个应用的补丁源</item>
     </plurals>
@@ -119,10 +122,10 @@
         <item quantity="other">已安装 %s 个源</item>
     </plurals>
     <plurals name="home_apps_hidden_count">
-        <item quantity="other">%s apps hidden</item>
+        <item quantity="other">%s 个应用已隐藏</item>
     </plurals>
     <plurals name="home_apps_shown_count">
-        <item quantity="other">%s apps shown</item>
+        <item quantity="other">%s 个应用已显示</item>
     </plurals>
     <plurals name="home_apps_unhide_title">
         <item quantity="other">是否取消隐藏 %s 个应用？</item>
@@ -159,6 +162,9 @@
         <item quantity="other">%1$s · %2$d 新应用</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="other">自 %2$s 以来有 %1$s 个新版本</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="other">%d 个链接已启用</item>
     </plurals>

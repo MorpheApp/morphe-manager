@@ -3,14 +3,14 @@
     <!-- Under the title of the contributors, how many are listed for the period picked -->
     <plurals name="contributor_count">
         <item quantity="one">%s uživatel</item>
-        <item quantity="few">%s uživatelů</item>
+        <item quantity="few">%s uživatelé</item>
         <item quantity="many">%s uživatelů</item>
         <item quantity="other">%s uživatelů</item>
     </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s commit</item>
-        <item quantity="few">+%s commitů</item>
+        <item quantity="few">+%s commity</item>
         <item quantity="many">+%s commitů</item>
         <item quantity="other">+%s commitů</item>
     </plurals>
@@ -43,7 +43,7 @@
     <plurals name="file_picker_item_count">
         <item quantity="one">%s položka</item>
         <item quantity="few">%s položky</item>
-        <item quantity="many">%s položky</item>
+        <item quantity="many">%s položek</item>
         <item quantity="other">%s položek</item>
     </plurals>
     <!-- Button that confirms the files checked in the file picker -->
@@ -51,16 +51,22 @@
         <item quantity="one">Vybrat %s soubor</item>
         <item quantity="few">Vybrat %s soubory</item>
         <item quantity="many">Vybrat %s souborů</item>
-        <item quantity="other">Vybrat %s souboru</item>
+        <item quantity="other">Vybrat %s souborů</item>
     </plurals>
     <!-- Button that adds every source waiting in the add source dialog -->
     <plurals name="sources_dialog_add_count">
         <item quantity="one">Přidat %s zdroj</item>
         <item quantity="few">Přidat %s zdroje</item>
         <item quantity="many">Přidat %s zdrojů</item>
-        <item quantity="other">Přidat %s zdroje</item>
+        <item quantity="other">Přidat %s zdrojů</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Zdroj %s se nepodařilo aktualizovat</item>
+        <item quantity="few">Zdroje %s se nepodařilo aktualizovat</item>
+        <item quantity="many">%s zdrojů nešlo aktualizovat</item>
+        <item quantity="other">%s zdrojů nešlo aktualizovat</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Zdroje záplat pro %s aplikaci</item>
         <item quantity="few">Zdroje záplat pro %s aplikace</item>
@@ -68,10 +74,10 @@
         <item quantity="other">Zdroje záplat pro %s aplikací</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">Zdroj %s je pro tuto aplikaci skrytý. Vyberte aplikaci na kartě Aplikace a otevřete Opravit zdroje, abyste ho znovu viděli</item>
-        <item quantity="few">Zdroje %s jsou pro tuto aplikaci skryté. Vyberte aplikaci na kartě Aplikace a otevřete Opravit zdroje, abyste je znovu viděli</item>
-        <item quantity="many">Zdroje %s jsou pro tuto aplikaci skryté. Vyberte aplikaci na kartě Aplikace a otevřete Opravit zdroje, abyste je znovu viděli</item>
-        <item quantity="other">Zdroje %s jsou pro tuto aplikaci skryté. Vyberte aplikaci na kartě Aplikace a otevřete Opravit zdroje, abyste je znovu viděli</item>
+        <item quantity="one">Zdroj %s je pro tuto aplikaci skrytý. Vyberte aplikaci na kartě Aplikace a otevřete Zdroje záplat, abyste ho znovu viděli</item>
+        <item quantity="few">Zdroje %s jsou pro tuto aplikaci skryté. Vyberte aplikaci na kartě Aplikace a otevřete Zdroje záplat, abyste je znovu viděli</item>
+        <item quantity="many">%s zdrojů jsou pro tuto aplikaci skryté. Vyberte aplikaci na kartě Aplikace a otevřete Zdroje záplat, abyste je znovu viděli</item>
+        <item quantity="other">%s zdrojů jsou pro tuto aplikaci skryté. Vyberte aplikaci na kartě Aplikace a otevřete Zdroje záplat, abyste je znovu viděli</item>
     </plurals>
     <plurals name="expert_mode_other_versions_notice">
         <item quantity="one">%s vybraný patch je určen pro jiné verze aplikace a nemusí fungovat</item>
@@ -82,7 +88,7 @@
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s skrytý zdroj. Klepnutím zobrazíte</item>
         <item quantity="few">%s skryté zdroje. Klepnutím zobrazíte</item>
-        <item quantity="many">Zdroje záplat pro %s aplikací</item>
+        <item quantity="many">%s skrytých zdrojů. Klepnutím zobrazíte</item>
         <item quantity="other">Skryto %s zdrojů. Klepnutím zobrazíte.</item>
     </plurals>
     <plurals name="source_count">
@@ -95,7 +101,7 @@
         <item quantity="one">%s sada</item>
         <item quantity="few">%s sady</item>
         <item quantity="many">%s sad</item>
-        <item quantity="other">%s sady</item>
+        <item quantity="other">%s sad</item>
     </plurals>
     <plurals name="package_count">
         <item quantity="one">%s balíček</item>
@@ -118,8 +124,8 @@
     <plurals name="batch_install_summary">
         <item quantity="one">Nainstalována %s aplikace</item>
         <item quantity="few">Nainstalovány %s aplikace</item>
-        <item quantity="many">Nainstalovány %s aplikace</item>
-        <item quantity="other">Nainstalovány %s aplikace</item>
+        <item quantity="many">Nainstalováno %s aplikací</item>
+        <item quantity="other">Nainstalováno %s aplikací</item>
     </plurals>
     <plurals name="batch_mount_summary">
         <item quantity="one">Připojena %s aplikace</item>
@@ -130,24 +136,24 @@
     <plurals name="batch_reinstall_summary">
         <item quantity="one">Přeinstalována %s aplikace</item>
         <item quantity="few">Přeinstalovány %s aplikace</item>
-        <item quantity="many">Přeinstalovány %s aplikace</item>
-        <item quantity="other">Přeinstalovány %s aplikace</item>
+        <item quantity="many">Přeinstalováno %s aplikací</item>
+        <item quantity="other">Přeinstalováno %s aplikací</item>
     </plurals>
     <plurals name="batch_uninstall_summary">
         <item quantity="one">Odinstalována %s aplikace</item>
         <item quantity="few">Odinstalovány %s aplikace</item>
-        <item quantity="many">Odinstalovány %s aplikace</item>
-        <item quantity="other">Odinstalovány %s aplikace</item>
+        <item quantity="many">Odinstalováno %s aplikací</item>
+        <item quantity="other">Odinstalováno %s aplikací</item>
     </plurals>
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="one">Odinstalovat %s aplikaci?</item>
         <item quantity="few">Odinstalovat %s aplikace?</item>
-        <item quantity="many">Odinstalovat %s aplikace?</item>
-        <item quantity="other">Odinstalovat %s aplikace?</item>
+        <item quantity="many">Odinstalovat %s aplikací?</item>
+        <item quantity="other">Odinstalovat %s aplikací?</item>
     </plurals>
     <plurals name="batch_delete_summary">
         <item quantity="one">Smazána %s aplikace</item>
-        <item quantity="few">Smazáno %s aplikací</item>
+        <item quantity="few">Smazány %s aplikace</item>
         <item quantity="many">Smazáno %s aplikací</item>
         <item quantity="other">Smazáno %s aplikací</item>
     </plurals>
@@ -158,10 +164,10 @@
         <item quantity="other">Smazat %s aplikací?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
-        <item quantity="one">%s aplikace připravena k opravě</item>
-        <item quantity="few">%s aplikace připraveny k opravě</item>
-        <item quantity="many">%s aplikace připraveny k opravě</item>
-        <item quantity="other">%s aplikace připraveny k opravě</item>
+        <item quantity="one">%s aplikace připravena k patchování</item>
+        <item quantity="few">%s aplikace připraveny k patchování</item>
+        <item quantity="many">%s aplikací připraveno k patchování</item>
+        <item quantity="other">%s aplikací připraveno k patchování</item>
     </plurals>
     <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
@@ -179,7 +185,7 @@
     </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s aplikace bude vynechána, dokud nebude mít APK, ze kterého lze provést patchování</item>
-        <item quantity="few">%s aplikací bude vynecháno, dokud nebudou mít APK, ze kterého lze provést patchování</item>
+        <item quantity="few">%s aplikace budou vynechány, dokud nebudou mít APK, ze kterého lze provést patchování</item>
         <item quantity="many">%s aplikací bude vynecháno, dokud nebudou mít APK, ze kterého lze provést patchování</item>
         <item quantity="other">%s aplikací bude vynecháno, dokud nebudou mít APK, ze kterého lze provést patchování</item>
     </plurals>
@@ -197,7 +203,7 @@
     </plurals>
     <plurals name="repatch_available_count">
         <item quantity="one">%s aplikace může být aktualizována</item>
-        <item quantity="few">%s aplikací může být aktualizováno</item>
+        <item quantity="few">%s aplikace mohou být aktualizovány</item>
         <item quantity="many">%s aplikací může být aktualizováno</item>
         <item quantity="other">%s aplikací může být aktualizováno</item>
     </plurals>
@@ -211,8 +217,8 @@
     <plurals name="batch_skipped_summary">
         <item quantity="one">Přeskočena %s aplikace</item>
         <item quantity="few">Přeskočeny %s aplikace</item>
-        <item quantity="many">Přeskočeny %s aplikace</item>
-        <item quantity="other">Přeskočeny %s aplikace</item>
+        <item quantity="many">Přeskočeno %s aplikací</item>
+        <item quantity="other">Přeskočeno %s aplikací</item>
     </plurals>
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">Importováno, s vynecháním výběrů z %s zdroje, který není v tomto zařízení přidán</item>
@@ -227,8 +233,8 @@
         <item quantity="other">%s zdrojů nainstalováno</item>
     </plurals>
     <plurals name="home_apps_hidden_count">
-        <item quantity="one">Aplikace %s skryté</item>
-        <item quantity="few">%s aplikace skryty</item>
+        <item quantity="one">Aplikace %s skrytá</item>
+        <item quantity="few">%s aplikace skryté</item>
         <item quantity="many">%s aplikací skryto</item>
         <item quantity="other">%s aplikací skryto</item>
     </plurals>
@@ -265,19 +271,19 @@
     <plurals name="expert_mode_copy_from_bundle_done">
         <item quantity="one">Zkopírovaná %s záplata z vybraného balíčku</item>
         <item quantity="few">Zkopírovány %s záplaty z vybraného balíčku</item>
-        <item quantity="many">Zkopírovány %s záplaty z vybraného balíčku</item>
-        <item quantity="other">Zkopírovány %s záplaty z vybraného balíčku</item>
+        <item quantity="many">Zkopírováno %s záplat z vybraného balíčku</item>
+        <item quantity="other">Zkopírováno %s záplat z vybraného balíčku</item>
     </plurals>
     <plurals name="core_count">
         <item quantity="one">%s jádro</item>
         <item quantity="few">%s jádra</item>
         <item quantity="many">%s jader</item>
-        <item quantity="other">%s jádra</item>
+        <item quantity="other">%s jader</item>
     </plurals>
     <plurals name="changelog_feature_count">
         <item quantity="one">%s funkce</item>
         <item quantity="few">%s funkce</item>
-        <item quantity="many">%s funkce</item>
+        <item quantity="many">%s funkcí</item>
         <item quantity="other">%s funkcí</item>
     </plurals>
     <plurals name="changelog_fix_count">
@@ -289,7 +295,7 @@
     <plurals name="changelog_performance_count">
         <item quantity="one">%s optimalizace</item>
         <item quantity="few">%s optimalizace</item>
-        <item quantity="many">%s optimalizace</item>
+        <item quantity="many">%s optimalizací</item>
         <item quantity="other">%s optimalizací</item>
     </plurals>
     <plurals name="changelog_change_count">
@@ -306,16 +312,22 @@
         <item quantity="other">%1$s · %2$d nových</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s nová verze od %2$s</item>
+        <item quantity="few">%1$s nové verze od %2$s</item>
+        <item quantity="many">%1$s nových verzí od %2$s</item>
+        <item quantity="other">%1$s nových verzí od %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d povolený odkaz</item>
         <item quantity="few">%d povolené odkazy</item>
         <item quantity="many">%d povolených odkazů</item>
-        <item quantity="other">%d povoleného odkazu</item>
+        <item quantity="other">%d povolených odkazů</item>
     </plurals>
     <plurals name="app_links_count_unverified">
         <item quantity="one">%d neověřený odkaz</item>
         <item quantity="few">%d neověřené odkazy</item>
         <item quantity="many">%d neověřených odkazů</item>
-        <item quantity="other">%d neověřeného odkazu</item>
+        <item quantity="other">%d neověřených odkazů</item>
     </plurals>
 </resources>

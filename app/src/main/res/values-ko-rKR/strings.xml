@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">미패치된 버전이 설치됨</string>
     <string name="home_app_status_newer_version">%s으로 업데이트</string>
     <string name="home_app_status_newer_patches">새 패치</string>
+    <string name="home_app_status_mount_hidden">앱에서 패치 숨김됨</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -567,6 +568,9 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="batch_patch_in_progress">일괄 패치가 이미 실행 중입니다</string>
     <string name="batch_patch_nothing_outdated">모든 패치된 앱이 최신 상태입니다</string>
     <string name="batch_queue_add_action">패치 목록에 추가</string>
+    <string name="batch_queue_app_added">%s이(가) 대기열에 추가되었습니다</string>
+    <string name="batch_queue_app_already_added">%s이(가) 이미 대기열에 있습니다</string>
+    <string name="batch_queue_finished_unseen">완료된 대기열을 먼저 확인한 후 새 앱을 추가하세요</string>
     <string name="batch_queue_pending_subtitle">탭하여 검토하고 시작하세요</string>
     <string name="batch_queue_clear_title">패치 목록을 지우겠습니까?</string>
     <string name="batch_queue_clear_description">모든 앱이 패치 목록에서 제거됩니다</string>
@@ -613,6 +617,8 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="home_app_info_not_patched_description">패치가 적용되지 않은 버전이 Morphe에서 패치한 버전을 대체했습니다. 다시 패치하여 복구하세요</string>
     <string name="home_app_info_mount_replaced_description">다른 버전이 마운트된 앱을 교체하여 패치가 더 이상 적용되지 않습니다. 복원하면 패치된 버전을 다시 적용할 수 있습니다</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play에서 마운트된 앱을 업데이트하여 패치가 더 이상 적용되지 않습니다. 복원을 탭하면 패치된 버전을 다시 적용할 수 있습니다. 패치 상태를 유지하려면 Google Play에서 해당 앱의 자동 업데이트를 비활성화하세요</string>
+    <string name="home_app_info_mount_hidden">앱이 마운트되었지만 마운트를 인식하지 못해 패치되지 않은 상태로 실행됩니다. 앱을 재시작하십시오. 문제가 지속되면 루트 관리자에서 해당 앱의 모듈 언마운트 또는 숨기기 설정을 끄십시오</string>
+    <string name="home_app_info_mount_hidden_by_nomount">앱이 마운트되었지만 NoMount 제외 목록에 포함되어 있어 패치되지 않은 상태로 열립니다. 목록에서 제거한 후 앱을 재시작하십시오</string>
     <string name="app_links_title">지원되는 웹 링크</string>
     <string name="app_links_description">Android 12 이상에서는 승인된 경우를 제외하고 지원되는 도메인 링크가 기본적으로 브라우저에서 열립니다</string>
     <string name="app_links_unverified_banner_title">웹 링크가 확인되지 않음</string>
@@ -924,7 +930,6 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="settings_appearance_blur_description">헤더, 바, 패널 아래로 스크롤되는 콘텐츠를 흐리게 처리합니다</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">앱 언어</string>
-    <string name="settings_appearance_app_language_current">현재 언어</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">콘텐츠 번역 언어 선택</string>
     <string name="settings_appearance_translation_language_automatic_description">앱 언어, 또는 앱이 영어로 설정된 경우 기기 언어</string>
@@ -932,17 +937,31 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="settings_appearance_translations_info_title">일부 언어의 번역이 누락되거나 불완전할 수 있습니다</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">인터페이스 배율</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">홈 화면</string>
-    <string name="settings_appearance_screens">화면</string>
     <string name="settings_appearance_greeting_phrases">인사말</string>
     <string name="settings_appearance_greeting_phrases_subtitle">인사말을 표시합니다</string>
     <string name="settings_appearance_repatch_notice">다시 패치 알림</string>
     <string name="settings_appearance_repatch_notice_description">패치된 앱을 업데이트할 수 있을 때 배너를 표시합니다</string>
+    <string name="settings_appearance_swipes">카드 스와이프</string>
+    <string name="settings_appearance_swipes_description">앱 카드를 각 방향으로 스와이프했을 때의 동작을 선택한 다음, 이 카드에서 시도해 보세요</string>
+    <string name="settings_appearance_swipes_left">왼쪽으로 스와이프</string>
+    <string name="settings_appearance_swipes_right">오른쪽으로 스와이프</string>
+    <string name="home_swipe_none">없음</string>
+    <string name="home_swipe_switch_page">페이지 전환</string>
+    <string name="home_swipe_patches_description">앱에서 사용 가능한 패치를 표시합니다</string>
+    <string name="home_swipe_whats_new_description">패치된 앱의 패치 노트를 표시합니다</string>
+    <string name="home_swipe_patch_description">앱 패치를 시작하거나, 이미 패치된 경우 다시 빌드합니다</string>
+    <string name="home_swipe_queue_description">앱을 일괄 처리 대기열에 추가하며, 홈 화면에서 시작할 때까지 대기합니다</string>
+    <string name="home_swipe_open_description">앱이 설치되어 있는 경우 앱을 엽니다</string>
+    <string name="home_swipe_reinstall_description">앱이 삭제된 후 저장된 패치 APK를 다시 설치합니다</string>
+    <string name="home_swipe_sources_description">앱을 패치할 소스를 선택합니다</string>
+    <string name="home_swipe_hide_description">홈 화면에서 카드를 숨깁니다</string>
+    <string name="home_swipe_delete_description">기기 및 Morphe에서 패치된 앱을 삭제합니다</string>
+    <string name="home_swipe_switch_page_description">카드 옆을 스와이프하는 것과 같이 다음 페이지로 이동합니다</string>
+    <string name="home_swipe_none_description">카드를 고정하여 실수로 아무것도 실행되지 않도록 합니다</string>
     <string name="settings_appearance_more_apps_card">앱 카드 더보기</string>
     <string name="settings_appearance_more_apps_card_description">앱 목록 아래에 커뮤니티 패치로 연결되는 카드를 표시합니다</string>
-    <string name="settings_appearance_games_button">게임 버튼</string>
-    <string name="settings_appearance_games_button_description">패칭 중 및 결과 화면에서 미니 게임 버튼을 표시합니다</string>
     <string name="settings_appearance_app_card_colors">카드 색상</string>
     <string name="settings_appearance_app_card_colors_default">기본값</string>
     <string name="settings_appearance_app_card_colors_default_description">각 앱과 소스에 고유한 색상을 지정하세요</string>
@@ -1020,6 +1039,8 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="settings_advanced_update_interval_battery_warning">Xiaomi, Huawei, Samsung 및 OnePlus와 같이 백그라운드 앱 실행을 제한하는 기기에서는 백그라운드 확인 기능이 안정적으로 작동하지 않을 수 있습니다</string>
     <string name="settings_advanced_external_batch_patch">외부 트리거 허용</string>
     <string name="settings_advanced_external_batch_patch_description">자동화 앱에서 일괄 패치를 시작할 수 있도록 합니다</string>
+    <string name="settings_appearance_games_button">게임 버튼</string>
+    <string name="settings_appearance_games_button_description">패칭 중 및 결과 화면에서 미니 게임 버튼을 표시합니다</string>
     <string name="external_batch_patch_title">일괄 패치 시작</string>
     <string name="external_batch_patch_description">\'%s\'가 Morphe를 사용하여 앱을 패치하고 설치하려고 합니다</string>
     <string name="external_batch_patch_trust_caller">이 앱을 항상 허용</string>
@@ -1378,7 +1399,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_patch_selections_description">저장된 패치 선택 목록은 앱을 제거한 후에도 유지됩니다</string>
     <string name="settings_system_patch_selection_reset_all_confirm_title">모든 선택 목록 초기화</string>
     <string name="settings_system_patch_selection_reset_selected_confirm_title">선택된 패키지 초기화</string>
-    <string name="settings_system_patch_selection_reset_source_confirm_title">스소 선택 목록 초기화</string>
+    <string name="settings_system_patch_selection_reset_source_confirm_title">소스 선택 목록 초기화</string>
     <string name="settings_system_patch_selection_total_summary_format">%2$s의 %1$s</string>
     <string name="settings_system_patch_selection_source_format">소스 #%s</string>
     <string name="settings_system_patch_selection_reset_all_warning">모든 패키지 및 소스에 대해 저장된 모든 패치 선택 목록을 영구적으로 삭제합니다</string>
@@ -1386,7 +1407,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_patch_selection_reset_selected_warning">선택된 패키지에 대해 저장된 모든 패치 선택 목록을 영구적으로 삭제합니다</string>
     <string name="settings_system_export_source_data_fail">소스 데이터를 내보낼 수 없습니다</string>
     <string name="settings_system_export_source_data_success">소스 데이터를 성공적으로 내보냈습니다</string>
-    <string name="settings_system_import_source_data_fail">소스 데이터를 가저올 수 없습니다</string>
+    <string name="settings_system_import_source_data_fail">소스 데이터를 가져올 수 없습니다</string>
     <string name="settings_system_import_source_data_success">소스 데이터를 성공적으로 가져왔습니다</string>
     <string name="settings_system_selected_patches_section">선택된 패치</string>
     <string name="settings_system_no_patches_or_options">저장된 패치 또는 옵션이 없습니다</string>
@@ -1691,6 +1712,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">패치한 앱에 서명하는 데 사용되는 키를 백업합니다. 이 키가 없으면 해당 앱을 업데이트하려면 기존 앱을 삭제한 후 다시 설치해야 합니다.</string>
     <string name="onboarding_swipe_title">스와이프 제스처</string>
     <string name="onboarding_swipe_desc">앱 카드를 오른쪽으로 스와이프하여 사용 가능한 패치를 확인할 수 있고, 왼쪽으로 스와이프하여 홈 화면에서 카드를 숨길 수 있습니다</string>
+    <string name="onboarding_swipe_custom_desc">앱 카드를 스와이프하여 빠른 작업을 수행하세요. 설정의 디자인 메뉴에서 각 방향의 동작을 선택할 수 있습니다</string>
     <string name="onboarding_settings_desc">레이아웃, 고급 옵션 및 시스템 도구와 같은 Morphe 설정을 관리할 수 있습니다</string>
     <string name="onboarding_sources_patches_desc">패치 버튼을 탭하여 이 소스에서 사용할 수 있는 모든 패치를 볼 수 있습니다</string>
     <string name="onboarding_sources_version_desc">버전 버튼을 탭하여 이 소스의 전체 변경 사항을 볼 수 있습니다</string>

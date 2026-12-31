@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">已安装未修补版本</string>
     <string name="home_app_status_newer_version">更新至 %s</string>
     <string name="home_app_status_newer_patches">新补丁</string>
+    <string name="home_app_status_mount_hidden">补丁对应用隐藏</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">电视</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -238,7 +239,7 @@
     <string name="sources_management_source_updating">正在更新源</string>
     <!-- Home Screen - Sources Dialogs -->
     <string name="sources_dialog_display_name">显示名称</string>
-    <string name="sources_dialog_rename">重命名补丁配置文件</string>
+    <string name="sources_dialog_rename">重命名补丁源</string>
     <string name="sources_dialog_renamed">已重命名为 %s</string>
     <string name="sources_dialog_change_url">更改补丁源的下载地址</string>
     <string name="sources_dialog_duplicate_name_error">已存在同名的补丁包</string>
@@ -387,7 +388,7 @@
     <string name="expert_mode_saved_selection">已保存的选项</string>
     <string name="expert_mode_restore_saved_done">已保存的选择已恢复</string>
     <string name="expert_mode_copy_from_bundle_no_patches">此包中没有匹配的补丁</string>
-    <string name="expert_mode_no_results">未找到修补的应用</string>
+    <string name="expert_mode_no_results">未找到补丁</string>
     <string name="expert_mode_selected_only">仅选中的补丁</string>
     <string name="expert_mode_selected_only_on">仅显示选中的补丁</string>
     <string name="expert_mode_selected_only_off">正在显示所有补丁</string>
@@ -567,6 +568,9 @@
     <string name="batch_patch_in_progress">批量修补已经在运行</string>
     <string name="batch_patch_nothing_outdated">每个已修补的应用程序都是最新的</string>
     <string name="batch_queue_add_action">添加到队列</string>
+    <string name="batch_queue_app_added">%s 已添加到队列</string>
+    <string name="batch_queue_app_already_added">%s 已在队列中</string>
+    <string name="batch_queue_finished_unseen">请先检查已完成的队列，然后再添加新应用</string>
     <string name="batch_queue_pending_subtitle">点击以审核并开始</string>
     <string name="batch_queue_clear_title">是否清空队列？</string>
     <string name="batch_queue_clear_description">所有应用将从队列中移除</string>
@@ -613,6 +617,8 @@
     <string name="home_app_info_not_patched_description">一个未经修补的版本替换了 Morphe 修补过的版本。请再次修补以恢复它们</string>
     <string name="home_app_info_mount_replaced_description">另一个版本替换了已挂载的应用，因此补丁不再生效。恢复会将已修补的版本还原</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play 更新了已挂载的应用，因此补丁不再生效。恢复会将已修补的版本还原。在 Google Play 中关闭该应用的自动更新，以保持其已修补状态</string>
+    <string name="home_app_info_mount_hidden">应用已挂载但以未补丁状态运行，因为它无法识别挂载。请重启应用。如果问题仍然存在，请在 Root 管理器中关闭该应用的模块卸载或隐藏功能</string>
+    <string name="home_app_info_mount_hidden_by_nomount">应用已挂载但以未补丁状态打开，因为它在 NoMount 的排除列表中。请将其从列表中移除，然后重启应用</string>
     <string name="app_links_title">支持的网页链接</string>
     <string name="app_links_description">在 Android 12 及更高版本中，指向受支持域的链接默认会在浏览器中打开，除非已获得批准</string>
     <string name="app_links_unverified_banner_title">网页链接未经验证</string>
@@ -924,7 +930,6 @@
     <string name="settings_appearance_blur_description">模糊标题、栏和面板下方的滚动内容</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">应用语言</string>
-    <string name="settings_appearance_app_language_current">当前语言</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">将内容翻译为</string>
     <string name="settings_appearance_translation_language_automatic_description">应用语言，或在应用语言为英语时的设备语言</string>
@@ -932,17 +937,31 @@
     <string name="settings_appearance_translations_info_title">某些语言的翻译可能缺失或不完整</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">界面缩放</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">主屏幕</string>
-    <string name="settings_appearance_screens">屏幕</string>
     <string name="settings_appearance_greeting_phrases">问候语</string>
     <string name="settings_appearance_greeting_phrases_subtitle">显示问候语</string>
     <string name="settings_appearance_repatch_notice">重新打补丁通知</string>
     <string name="settings_appearance_repatch_notice_description">当已打补丁的应用可以更新时显示横幅</string>
+    <string name="settings_appearance_swipes">卡片滑动</string>
+    <string name="settings_appearance_swipes_description">选择向每个方向滑动应用卡片的操作，然后在该卡片上尝试</string>
+    <string name="settings_appearance_swipes_left">向左滑动</string>
+    <string name="settings_appearance_swipes_right">向右滑动</string>
+    <string name="home_swipe_none">无</string>
+    <string name="home_swipe_switch_page">切换页面</string>
+    <string name="home_swipe_patches_description">显示该应用可用的补丁</string>
+    <string name="home_swipe_whats_new_description">显示已补丁应用的补丁说明</string>
+    <string name="home_swipe_patch_description">开始为应用打补丁，如果已打补丁则重新构建</string>
+    <string name="home_swipe_queue_description">将应用添加到批量队列中，队列将在主屏幕上等待直到您开始执行</string>
+    <string name="home_swipe_open_description">如果已安装则打开该应用</string>
+    <string name="home_swipe_reinstall_description">在应用被卸载后，再次安装保存的已补丁 APK</string>
+    <string name="home_swipe_sources_description">选择哪些来源对应用进行补丁</string>
+    <string name="home_swipe_hide_description">从主屏幕隐藏卡片</string>
+    <string name="home_swipe_delete_description">从设备和 Morphe 中删除已补丁的应用</string>
+    <string name="home_swipe_switch_page_description">翻到下一页，效果等同于在卡片旁边滑动</string>
+    <string name="home_swipe_none_description">保持卡片不动，以免意外触发任何操作</string>
     <string name="settings_appearance_more_apps_card">更多应用卡片</string>
     <string name="settings_appearance_more_apps_card_description">在应用下方显示一个指向社区补丁的卡片</string>
-    <string name="settings_appearance_games_button">游戏按钮</string>
-    <string name="settings_appearance_games_button_description">在补丁更新期间和结果界面显示一个进入小游戏的按钮</string>
     <string name="settings_appearance_app_card_colors">卡片颜色</string>
     <string name="settings_appearance_app_card_colors_default">默认</string>
     <string name="settings_appearance_app_card_colors_default_description">为每个应用和来源赋予专属颜色</string>
@@ -1020,6 +1039,8 @@
     <string name="settings_advanced_update_interval_battery_warning">在限制后台应用的设备（如小米、华为、三星和一加）上，后台检查可能无法可靠运行</string>
     <string name="settings_advanced_external_batch_patch">允许外部触发器</string>
     <string name="settings_advanced_external_batch_patch_description">允许自动化工具启动批量修补</string>
+    <string name="settings_appearance_games_button">游戏按钮</string>
+    <string name="settings_appearance_games_button_description">在补丁更新期间和结果界面显示一个进入小游戏的按钮</string>
     <string name="external_batch_patch_title">开始批量修补？</string>
     <string name="external_batch_patch_description">%s 想要 Morphe 修补和安装应用程序</string>
     <string name="external_batch_patch_trust_caller">始终允许此应用程序</string>
@@ -1085,7 +1106,7 @@
     <string name="settings_advanced_patch_options_custom_branding_app_name_hint">输入自定义名称</string>
     <string name="settings_advanced_patch_options_path_gone">无法再读取此文件夹。请重新选择或清除，否则修补将停止并询问此事</string>
     <string name="settings_advanced_patch_options_custom_branding_app_icon">应用图标</string>
-    <string name="settings_advanced_patch_options_custom_branding_app_icon_description">应用程序补丁所使用的图标，也用于以后无法更改的地方，例如 Android 自动驾驶</string>
+    <string name="settings_advanced_patch_options_custom_branding_app_icon_description">应用程序补丁所使用的图标，也用于以后无法更改的地方，例如 Android Auto</string>
     <string name="settings_advanced_patch_options_custom_branding_app_icon_needs_folder">自定义应用图标需要包含图标图片的文件夹</string>
     <string name="settings_advanced_patch_options_custom_branding_custom_icon">自定义图标</string>
     <string name="settings_advanced_patch_options_custom_branding_custom_icon_instruction">"用于作为自定义图标的图像文件夹。
@@ -1379,7 +1400,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_patch_selection_reset_all_confirm_title">重置补丁选择?</string>
     <string name="settings_system_patch_selection_reset_selected_confirm_title">重置选定的软件包？</string>
     <string name="settings_system_patch_selection_reset_source_confirm_title">重置补丁选择?</string>
-    <string name="settings_system_patch_selection_total_summary_format">%1$s 到 %2$s</string>
+    <string name="settings_system_patch_selection_total_summary_format">%1$s 跨 %2$s</string>
     <string name="settings_system_patch_selection_source_format">源 #%s</string>
     <string name="settings_system_patch_selection_reset_all_warning">这将永久删除所有保存的补丁选择，适用于所有包和源</string>
     <string name="settings_system_patch_selection_reset_source_warning">这将永久删除在&lt;b&gt;%2$s&lt;/b&gt;中，为&lt;b&gt;%1$s&lt;/b&gt;保存的补丁选择。</string>
@@ -1691,6 +1712,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">备份签署您补丁应用的密钥。没有它，只能在卸载后更新这些应用</string>
     <string name="onboarding_swipe_title">滑动手势</string>
     <string name="onboarding_swipe_desc">向右滑动应用程序卡片以查看其可用补丁。向左滑动可从主屏幕隐藏该卡片</string>
+    <string name="onboarding_swipe_custom_desc">滑动应用卡片可执行快速操作。可在“设置”的“外观”中选择每个方向的操作</string>
     <string name="onboarding_settings_desc">自定义 Morphe：外观、高级选项和系统工具</string>
     <string name="onboarding_sources_patches_desc">点击以查看此源可用的所有补丁</string>
     <string name="onboarding_sources_version_desc">点击版本以查看此源的完整更改日志</string>

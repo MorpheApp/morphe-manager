@@ -7,13 +7,14 @@
     <string name="home_unpatched_version_installed">Усталявана версія без патчаў</string>
     <string name="home_app_status_newer_version">Абнавіць да %s</string>
     <string name="home_app_status_newer_patches">Новыя патчы</string>
+    <string name="home_app_status_mount_hidden">Патч схаваны ад праграмы</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">ТБ</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
     <string name="form_factor_mobile">Телефон</string>
     <string name="form_factor_automotive">Аўтамабілі</string>
     <string name="home_no_patches_available">Няма даступных патчаў</string>
-    <string name="home_no_patches_for_build">Няма патчаў для зборкі %s гэтага праграмы</string>
+    <string name="home_no_patches_for_build">Няма патчаў для зборкі %s гэтай праграмы</string>
     <string name="home_no_patches_for_phone_build">Няма патчаў для тэлефоннай зборкі гэтай праграмы</string>
     <string name="home_app_hide_title">Схаваць гэтую праграму?</string>
     <string name="home_more_apps_title">Больш праграм</string>
@@ -46,7 +47,7 @@
     <!-- Asked when a .mpp file opened from a file manager is another version of a local source, %s being its name -->
     <string name="mpp_import_update_message">Гэта новая версія %s. Жадаеце абнавіць яе?</string>
     <string name="mpp_import_unreadable">Гэты файл немагчыма прачытаць</string>
-    <string name="incoming_file_not_patch_source">Гэты файл не з\'яўляецца крыніцам патча</string>
+    <string name="incoming_file_not_patch_source">Гэты файл не з\'яўляецца крыніцай патча</string>
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Даступна абнаўленне Morphe</string>
     <string name="home_update_available_subtitle">Новая версія гатовая да ўстаноўкі</string>
@@ -396,7 +397,7 @@
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Сумяшчальныя версіі</string>
     <!-- Button under the warning about selected patches made for other app versions -->
-    <string name="expert_mode_other_versions_deselect">Адзначыць іх</string>
+    <string name="expert_mode_other_versions_deselect">Зняць выбар з іх</string>
     <string name="expert_mode_new_patches">Новыя</string>
     <string name="expert_mode_options_customized">Карыстальніцкае</string>
     <string name="expert_mode_patch_required_by_installer">Патрабуецца для выбранай мэты ўсталёўкі</string>
@@ -410,7 +411,7 @@
     <string name="home_invalid_signature_title">Неправераны APK</string>
     <string name="home_invalid_signature_message">APK, які вы выбралі для &lt;b&gt;%s&lt;/b&gt;, не адпавядае чаканаму сертыфікату падпіса. Ён мог быць зменены або паходзіць з ненадзейнай крыніцы</string>
     <string name="home_invalid_signature_badge">Гэты APK можа быць не арыгінальным</string>
-    <string name="home_invalid_signature_broken_message">Выбраны APK для &lt;b&gt;%s&lt;/b&gt; не прайшоў праверку подпісу. Ён, верагодна, пашкоджаны або быў спампоўваны не цалкам, таму спампруйце яго зноў або выберыце іншы файл</string>
+    <string name="home_invalid_signature_broken_message">Выбраны APK для &lt;b&gt;%s&lt;/b&gt; не прайшоў праверку подпісу. Ён, верагодна, пашкоджаны або быў спампоўваны не цалкам, таму спампуйце яго зноў або выберыце іншы файл</string>
     <string name="home_invalid_signature_broken_badge">Гэты APK можа быць пашкоджаны або няпоўны</string>
     <string name="home_invalid_signature_expected">Очаківаны сертыфікат</string>
     <string name="home_invalid_signature_actual">Сертыфікат APK</string>
@@ -426,7 +427,7 @@
     <string name="home_foreign_abi_warning_title">APK для іншай прылады</string>
     <string name="home_foreign_abi_warning_message">"Гэты APK змяшчае толькі ўродны код для &lt;b&gt;%1$s&lt;/b&gt;, які гэтая прылада (&lt;b&gt;%2$s&lt;/b&gt;) не можа запусціць.
 
-Патэчаная праграма не будзе ўсталявана тут. Замест гэтага выберыце APK, створаны для гэтай прылады"</string>
+Патчаная праграма не будзе ўсталявана тут. Замест гэтага выберыце APK, створаны для гэтай прылады"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Эксперыментальны</string>
     <string name="home_dialog_unsupported_version_experimental_description">Гэтая версія мае эксперыментальную падтрымку і можа быць нестабільнай або няпоўнай</string>
     <string name="morphe_experimental_app_version_dialog_message">"Гэтая версія &lt;b&gt;%s&lt;/b&gt; мае раннюю эксперыментальную падтрымку.
@@ -447,7 +448,7 @@
     <string name="home_dialog_expected_package">Чаканы пакет</string>
     <string name="home_dialog_selected_package">Выбраны пакет</string>
     <string name="home_outdated_patches_dialog_title">Патчы могуць быць састарэлымі</string>
-    <string name="home_outdated_patches_dialog_message">Даступныя новыяшыя патчы, але яны яшчэ не спампочаны</string>
+    <string name="home_outdated_patches_dialog_message">Даступныя новыя патчы, але яны яшчэ не спампочаны</string>
     <string name="home_outdated_patches_dialog_warning">Патчынг са састарэлымі патчамі можа прывесці да паломкі праграмы</string>
     <string name="home_outdated_patches_dialog_update_and_patch">Абнавіць &amp; патчыць</string>
     <string name="home_low_disk_space_dialog_title">Мала месца на дыску</string>
@@ -546,7 +547,7 @@
     <string name="batch_patch_auto_skip_unverifiable">Не спампувана аўтаматычна, бо спампуваны APK нельга праверыць па подпісе праграмы</string>
     <string name="batch_patch_auto_skip_ignored">Не спампувана аўтаматычна, бо гэтая версія ігнаруецца</string>
     <string name="batch_patch_auto_skip_stock_newer">Не спампувана аўтаматычна, бо для мантавання патрэбна стакавая праграма падтрымліванай версіі, а ўсталяваная версія ноўшая</string>
-    <string name="batch_patch_auto_skip_install_newer">Не спампувана аўтаматычна, бо патчаная праграма на гэтай прыладнасці ноўшая, і Android не можа ўсталяваць старэю версію паверх яе</string>
+    <string name="batch_patch_auto_skip_install_newer">Не спампувана аўтаматычна, бо патчаная праграма на гэтай прыладнасці ноўшая, і Android не можа ўсталяваць старэйшую версію паверх яе</string>
     <string name="batch_patch_edit_patches">Выберыце патчы</string>
     <string name="batch_patch_state_no_apk">Няма APK</string>
     <string name="batch_patch_state_no_patches">Няма патчаў</string>
@@ -568,6 +569,9 @@
     <string name="batch_patch_in_progress">Пакетнае патчаванне ўжо запушчана</string>
     <string name="batch_patch_nothing_outdated">Усе патчаныя праграмы абноўленыя</string>
     <string name="batch_queue_add_action">Дадаць у чаргу</string>
+    <string name="batch_queue_app_added">%s дададзена ў чаргу</string>
+    <string name="batch_queue_app_already_added">%s ужо ёсць у чардзе</string>
+    <string name="batch_queue_finished_unseen">Спачатку праверце завершаную чаргу, затым дадайце новыя праграмы</string>
     <string name="batch_queue_pending_subtitle">Націсніце, каб прагледзець і запусціць</string>
     <string name="batch_queue_clear_title">Ачысціць чаргу?</string>
     <string name="batch_queue_clear_description">Усе праграмы будуць выдалены з чаргі</string>
@@ -614,18 +618,20 @@
     <string name="home_app_info_not_patched_description">Версія без патчаў замяніла тую, якую патчыў Morphe. Патчыце яе зноў, каб вернуць іх</string>
     <string name="home_app_info_mount_replaced_description">Іншая версія замяніла прымацаную праграму, таму патч больш не прымяняецца. «Аднавіць» верне патчаную версію</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play абнавіў прымацаную праграму, таму патч больш не прымяняецца. «Аднавіць» верне патчаную версію. Выключыце аўтаабнаўленне для яе ў Google Play, каб захаваць патч</string>
+    <string name="home_app_info_mount_hidden">Праграма падкалетана, але працуе без патча, бо яна не бачыць падкаплення. Перазапусціце праграму. Калі гэта не дапаможа, выключаце размантаванне або схаванне модуля для яе ў вашым root-менеджары</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Праграма падкалетана, але адкрываецца без патча, бо яна знаходзіцца ў спісе выключэнняў NoMount. Выдаліце яе са спісу, а затым перазапусціце праграму</string>
     <string name="app_links_title">Падтрыманыя вэб-спасылкі</string>
     <string name="app_links_description">У Android 12+ спасылкі на падтрыманыя дамены па змаўчанні адкрываюцца ў браўзеры, калі яны не зацверджаны</string>
     <string name="app_links_unverified_banner_title">Вэб-спасылкі не правераны</string>
     <string name="app_links_unverified_banner_description">Падтрыманыя вэб-спасылкі зараз адкрываюцца ў браўзеры замест гэтай праграмы</string>
     <string name="app_links_enable_auto">Уключыць аўтаматычна</string>
     <string name="app_links_enable_auto_in_progress">Уключэнне спасылак…</string>
-    <string name="app_links_disable_all_in_progress">Адключаэнне спасылак…</string>
+    <string name="app_links_disable_all_in_progress">Адключэнне спасылак…</string>
     <string name="app_links_open_settings">Адкрыць налады спасылак</string>
     <string name="app_links_repair_success">Спасылкі праграмы паспяхова ўключаны</string>
     <string name="app_links_repair_failed">Не ўдалося аўтаматычна ўключыць спасылкі праграмы</string>
     <string name="app_links_disable_success">Спасылкі праграмы адключаны</string>
-    <string name="app_links_disable_failed">Не удалось адключыць спасылкі праграмы</string>
+    <string name="app_links_disable_failed">Не ўдалося адключыць спасылкі праграмы</string>
     <string name="app_links_change_failed">Не ўдалося змяніць спасылкі праграмы</string>
     <string name="app_links_all_verified">Усе падтрыманыя спасылкі наладжаны на адкрыццё ў гэтай праграме</string>
     <string name="app_links_fix">Выправіць спасылкі</string>
@@ -920,12 +926,11 @@
     <!-- Glass that blurs what is behind it -->
     <string name="settings_appearance_glass_frosted">Матавае</string>
     <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
-    <string name="settings_appearance_glass_liquid">Рвадкое</string>
+    <string name="settings_appearance_glass_liquid">Вадкае</string>
     <string name="settings_appearance_glass_liquid_description">Выгінае тое, што пракручваецца пад загалоўкамі, панэлямі і паскамі, падобна да лінзы</string>
     <string name="settings_appearance_blur_description">Размывае тое, што пракручваецца пад загалоўкамі, панэлямі і плашкамі</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Мова праграмы</string>
-    <string name="settings_appearance_app_language_current">Бягучая мова</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Перакласці змест на</string>
     <string name="settings_appearance_translation_language_automatic_description">Мова праграмы або мова прылады, калі праграма на англійскай мове</string>
@@ -933,17 +938,31 @@
     <string name="settings_appearance_translations_info_title">Пераклады для некаторых моў могуць адсутнічаць або быць няпоўнымі</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Маштаб інтэрфейсу</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Галоўны экран</string>
-    <string name="settings_appearance_screens">Экраны</string>
     <string name="settings_appearance_greeting_phrases">Прывітальныя фразы</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Паказвае прывітальнае паведамленне</string>
     <string name="settings_appearance_repatch_notice">Паведамленне аб перапатчынгу</string>
     <string name="settings_appearance_repatch_notice_description">Паказвае банер, калі прапатчаныя праграмы можна абнавіць</string>
+    <string name="settings_appearance_swipes">Свайпы карт</string>
+    <string name="settings_appearance_swipes_description">Выберыце, што робіць свайп карткі праграмы ў кожным кірунку, а затым выпрабуйце гэта на гэтай картцы</string>
+    <string name="settings_appearance_swipes_left">Свайп налева</string>
+    <string name="settings_appearance_swipes_right">Свайп направа</string>
+    <string name="home_swipe_none">Няма</string>
+    <string name="home_swipe_switch_page">Пераключыць старонку</string>
+    <string name="home_swipe_patches_description">Паказвае патчы, даступныя для праграмы</string>
+    <string name="home_swipe_whats_new_description">Паказвае запіскі да патчаў патчанай праграмы</string>
+    <string name="home_swipe_patch_description">Пачынае патчыць праграму або перабірае яе, калі яна ўжо патчаная</string>
+    <string name="home_swipe_queue_description">Дадае праграму ў чаргу пакетнага выканання, якая чакае на галоўным экране да вашага запуску</string>
+    <string name="home_swipe_open_description">Адкрывае праграму, калі яна ўсталявана</string>
+    <string name="home_swipe_reinstall_description">Паўторна ўсталёўвае захаваны патчаны APK пасля выдалення праграмы</string>
+    <string name="home_swipe_sources_description">Вызначае, якія крыніцы патчаць праграму</string>
+    <string name="home_swipe_hide_description">Хавае картку з галоўнага экрана</string>
+    <string name="home_swipe_delete_description">Выдаляе патчаную праграму з прылады і з Morphe</string>
+    <string name="home_swipe_switch_page_description">Пераключае на наступную старонку, як пры свайпе побач з карткамі</string>
+    <string name="home_swipe_none_description">Застаўляе картку нярухомай, каб нічога не спрацавала выпадкова</string>
     <string name="settings_appearance_more_apps_card">Больш картак праграм</string>
     <string name="settings_appearance_more_apps_card_description">Паказвае картку пад праграмамі, якая вядзе да патчаў супольнасці</string>
-    <string name="settings_appearance_games_button">Кнопка гульняў</string>
-    <string name="settings_appearance_games_button_description">Паказвае кнопку міні-гульняў падчас патчынга і ў выніках</string>
     <string name="settings_appearance_app_card_colors">Колеры карткі</string>
     <string name="settings_appearance_app_card_colors_default">Звычайны</string>
     <string name="settings_appearance_app_card_colors_default_description">Прызначыце кожнай праграме і крыніцы ўласны колер</string>
@@ -983,7 +1002,7 @@
     <string name="settings_appearance_app_icon_mark_color">Колер</string>
     <string name="settings_appearance_app_icon_mark_white">Белы</string>
     <string name="settings_appearance_app_icon_mark_black">Чорны</string>
-    <string name="settings_appearance_app_icon_change_dialog_title">Змяніць колер іконкі?</string>
+    <string name="settings_appearance_app_icon_change_dialog_title">Змяніць іконку праграмы?</string>
     <!-- %s is the name of the icon picked -->
     <string name="settings_appearance_app_icon_change_restarts">Morphe перазагрузіцца, каб пераключыцца на &lt;b&gt;%s&lt;/b&gt;</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
@@ -1021,6 +1040,8 @@
     <string name="settings_advanced_update_interval_battery_warning">Праверка ў фоне можа працаваць ненадзейна на прыладах, якія абмяжоўваюць працу праграм у фоне, такіх як Xiaomi, Huawei, Samsung і OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Дазволіць знешнія трыгеры</string>
     <string name="settings_advanced_external_batch_patch_description">Дазваляе праграмам аўтаматызацыі запускаць пакетнае патчаванне</string>
+    <string name="settings_appearance_games_button">Кнопка гульняў</string>
+    <string name="settings_appearance_games_button_description">Паказвае кнопку міні-гульняў падчас патчынга і ў выніках</string>
     <string name="external_batch_patch_title">Запусціць пакетнае патчаванне?</string>
     <string name="external_batch_patch_description">%s хоча, каб Morphe патчыў і ўсталёўваў праграмы</string>
     <string name="external_batch_patch_trust_caller">Заўсёды дазваляць гэтай праграме</string>
@@ -1167,7 +1188,7 @@ morphe_header_custom_dark.png
     <string name="installer_mount_warning_install">Рэжым патчынгу ўсталяваны на root mount. Гэтая захаваная праграма была ўсталявана не праз mount</string>
     <string name="mount_version_mismatch_message">Версія стандартнай праграмы (%2$s) не супадае з версіяй патчанай праграмы (%1$s). Мантуйце адпаведную стандартную версію, а затым паспрабуйце зноў</string>
     <string name="mount_stock_restore_failed_message">Android адхіліў захаваны арыгінальны APK. Усталюйце адпаведную стандартную версію, а затым паспрабуйце мантаваць зноў</string>
-    <string name="mount_stock_mismatch_message">Усталяванае праграма не з\'яўляецца арыгінальнай. Выберыце арыгінальны APK або пераўсталюйце штатную версію, а затым паспрабуйце Mount зноў</string>
+    <string name="mount_stock_mismatch_message">Усталяваная праграма не з\'яўляецца арыгінальнай. Выберыце арыгінальны APK або пераўсталюйце штатную версію, а затым паспрабуйце Mount зноў</string>
     <string name="mount_downgrade_title">Усталяваць старую версію?</string>
     <string name="mount_downgrade_message">%1$s %2$s усталяваны. Мантаж гэтага патча усталюе старэйшую версію %3$s поверх яго і захавае даныя праграмы</string>
     <string name="mount_downgrade_notice">Даныя, захаваныя больш новай версіяй, могуць не адкрыцца ў старэйшай, і праграма можа зачыніцца пры запуску, пакуль яе даныя не будуць ачыщены</string>
@@ -1184,7 +1205,7 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">Адкрыццё %s…</string>
     <string name="installer_external_timeout">%s не пацвердзіў усталёўку. Праверце іншую праграму і паспрабуйце зноў</string>
     <string name="installer_external_success">%s паведаміў пра паспяховую усталёўку</string>
-    <string name="installer_unavailable_badge">Усталяўчы недаступны</string>
+    <string name="installer_unavailable_badge">Усталёўшчык недаступны</string>
     <string name="installer_unavailable_message">Ваш пераважны інсталятар (%s) цяпер недаступны. Вы можаце выправіць праблему і паўтарыць спробу або выкарыстаць стандартны інсталятар</string>
     <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
     <string name="installer_unavailable_ready">Вы можаце паўтарыць спробу ўсталёўкі</string>
@@ -1295,14 +1316,14 @@ morphe_header_custom_dark.png
     <string name="settings_system_auto_backup_description">Запіс налад Morphe ў выбраную вамі папку</string>
     <string name="settings_system_auto_backup_last">Апошні раз рэзервавана: %s</string>
     <string name="settings_system_auto_backup_folder">Папка</string>
-    <string name="settings_system_auto_backup_folder_name">Рэзэрвовыя копіі Morphe</string>
+    <string name="settings_system_auto_backup_folder_name">Рэзервовыя копіі Morphe</string>
     <string name="settings_system_auto_backup_folder_failed">Не ўдалося выкарыстаць гэтую папку: %s</string>
     <string name="settings_system_auto_backup_interval">Частата рэзервовага капіявання</string>
     <string name="settings_system_auto_backup_signing_key">Уключыць ключ падпіса</string>
     <string name="settings_system_auto_backup_signing_key_description">Захоўвае ключ, які падпісвае патчаныя праграмы, побач з наладамі</string>
     <string name="settings_system_auto_backup_signing_key_warning_title">Зрабіць рэзервовую копію ключа падпіса?</string>
     <string name="settings_system_auto_backup_signing_key_warning_message">Любы, хто атрымае гэты файл, зможа падпісваць абнаўленні, якія ўсталёўваюцца паверх вашых патчаных праграм. Трымайце папку ў сакрэце і перадавайце яе толькі на свае прылады</string>
-    <string name="settings_system_auto_backup_footer">Копія захраняецца, калі вы пакідаеце Morphe пасля змены чаго-небудзь. Захоўваюцца найноўшыя %s</string>
+    <string name="settings_system_auto_backup_footer">Копія захоўваецца, калі вы пакідаеце Morphe пасля змены чаго-небудзь. Захоўваюцца найноўшыя %s</string>
     <string name="settings_system_auto_backup_failed">Апошнюю рэзервовую копію не ўдалося захаваць. Выберыце папку паўторна</string>
     <string name="settings_system_import_manager_settings_fail">Не ўдалося імпартаваць налады Morphe: %s</string>
     <string name="settings_system_import_manager_settings_success">Налады Morphe імпартаваны</string>
@@ -1669,7 +1690,7 @@ morphe_header_custom_dark.png
     <string name="update_completed">Абнаўленне ўсталявана</string>
     <string name="install_update_manager_failed">Не ўдалося ўсталяваць абнаўленне</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
-    <string name="manager_update_key_conflict">Усталяваны Morphe падкапісаны іншым ключом, таму Android не можа яго абнавіць. Зрабіце рэзервовую копію ў %1$s, выдаліце яго, а затым усталюйце новую версію з %2$s</string>
+    <string name="manager_update_key_conflict">Усталяваны Morphe падпісаны іншым ключом, таму Android не можа яго абнавіць. Зрабіце рэзервовую копію ў %1$s, выдаліце яго, а затым усталюйце новую версію з %2$s</string>
     <string name="installing_manager_update">Усталёўка абнаўлення…</string>
     <string name="installing_manager_update_hint">Morphe закроецца для завяршэння абнаўлення</string>
     <string name="downloading_manager_update">Спампоўка абнаўлення…</string>
@@ -1692,6 +1713,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">Зрабіце рэзервную копію ключа, які падпісвае вашы патчаныя праграмы. Без яго іх можна будзе абнавіць толькі пасля выдалення</string>
     <string name="onboarding_swipe_title">Жэсты свайпа</string>
     <string name="onboarding_swipe_desc">Свайпайце ўправа па картцы праграмы, каб пабачыць даступныя патчы. Свайпайце ўлева, каб схаваць картку з галоўнага экрана</string>
+    <string name="onboarding_swipe_custom_desc">Свайпайце картку праграмы для хуткіх дзеянняў. Выберыце, што робіць кожны кірунак у Настройках, у раздзеле \"Знешні выгляд\"</string>
     <string name="onboarding_settings_desc">Наладзьце Morphe: знешні выгляд, пашыраныя параметры і сістэмныя інструменты</string>
     <string name="onboarding_sources_patches_desc">Націсніце, каб пабачыць усе патчы, даступныя з гэтай крыніцы</string>
     <string name="onboarding_sources_version_desc">Націсніце на версію, каб пабачыць поўны спіс змен для гэтай крыніцы</string>

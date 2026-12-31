@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Versão não corrigida instalada</string>
     <string name="home_app_status_newer_version">Atualizar para %s</string>
     <string name="home_app_status_newer_patches">Novas modificações</string>
+    <string name="home_app_status_mount_hidden">Patch oculto do app</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -50,6 +51,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Atualização do Morphe disponível</string>
     <string name="home_update_available_subtitle">Nova versão disponível para instalação</string>
+    <string name="home_whats_new_subtitle">Toque para ver as novidades</string>
+    <string name="home_manager_update_failed_subtitle">Toque para ver o que deu errado</string>
     <string name="home_blocked_source_title">Fonte de patch bloqueada detectada</string>
     <string name="home_blocked_source_subtitle">Toque para analisar e remover</string>
     <string name="home_metadata_errors_title">Algumas fontes de patch estão indisponíveis</string>
@@ -62,6 +65,7 @@
     <string name="home_source_updates_subtitle">Toque para transferi-las</string>
     <string name="home_repatch_available_subtitle">Novos patches ou versões do app</string>
     <string name="home_repatch_available_add_subtitle">Toque para adicionar à fila</string>
+    <string name="home_update_incomplete">Atualização incompleta</string>
     <string name="home_update_error">Atualização falhou</string>
     <string name="home_update_error_subtitle">Algo deu errado ao atualizar as fontes</string>
     <string name="home_updating_sources">A atualizar fontes…</string>
@@ -129,10 +133,10 @@
     <!-- Light sarcasm, casual and tech-savvy humor -->
     <string name="home_greeting_10">Alimentado por cafeína e boas modificações</string>
     <!-- Morning greetings (5:00–11:59) -->
-    <string name="home_greeting_morning_1">Levantar e atualizar</string>
-    <string name="home_greeting_morning_2">Bom dia! As aplicações não se atualizam sozinhas</string>
+    <string name="home_greeting_morning_1">Levantar e modificar</string>
+    <string name="home_greeting_morning_2">Bom dia! As aplicações não se modificam sozinhas</string>
     <!-- Afternoon greetings (12:00–16:59) -->
-    <string name="home_greeting_afternoon_1">Quebra de energia à tarde? Atualizar algo</string>
+    <string name="home_greeting_afternoon_1">Quebra de energia à tarde? Modificar algo</string>
     <string name="home_greeting_afternoon_2">A pausa para o almoço e os patches têm outra vibe</string>
     <string name="home_greeting_afternoon_3">O turno da tarde: edição de patches</string>
     <!-- Evening greetings (17:00–21:59) -->
@@ -140,7 +144,7 @@
     <string name="home_greeting_evening_2">A descansar? Aplicar primeiro um patch a uma aplicação</string>
     <string name="home_greeting_evening_3">A sair do trabalho? Aplicar primeiro um patch a algo</string>
     <!-- Late night greetings (22:00–23:59) -->
-    <string name="home_greeting_late_night_1">Ainda acordado? As aplicações que precisam de patch também estão</string>
+    <string name="home_greeting_late_night_1">Ainda acordado? As aplicações que precisam de patch também estão acordadas</string>
     <string name="home_greeting_late_night_2">Sessão de patch noturna? Respeito</string>
     <string name="home_greeting_late_night_3">Modo coruja noturna: ativado</string>
     <!-- Super late night greetings (0:00–4:59) -->
@@ -213,7 +217,7 @@
     <string name="sources_management_experimental_versions_disable">Desativar versões experimentais da aplicação</string>
     <string name="sources_management_already_exists">Esta fonte já foi adicionada</string>
     <string name="sources_management_invalid_url">URL de origem inválida. Verifique o endereço e tente novamente</string>
-    <string name="sources_management_blocked">Esta fonte de atualização está bloqueada e não pode ser adicionada</string>
+    <string name="sources_management_blocked">Esta fonte de modificações está bloqueada e não pode ser adicionada</string>
     <string name="sources_management_source_blocked_badge">Bloqueado</string>
     <string name="sources_management_metadata_unavailable">Metadados não disponíveis</string>
     <string name="sources_management_bundle_missing_badge">Não transferido</string>
@@ -271,6 +275,8 @@
     <string name="sources_signing_key_changed_local">O ficheiro não está assinado pela chave que esta fonte usou anteriormente. Para confiar nele, elimine a fonte e adicione o ficheiro novamente</string>
     <string name="sources_release_incomplete_named">\'%s\' não foi atualizado porque a sua versão mais recente não possui patches que o Morphe possa carregar</string>
     <string name="sources_release_incomplete_local">O arquivo não possui patches que o Morphe possa carregar. Provavelmente foi compilado sem suporte ao Android</string>
+    <string name="sources_signing_key_changed">Chave de assinatura alterada</string>
+    <string name="sources_signing_key_missing">Versão não assinada</string>
     <string name="sources_signing_key_trust_message">A versão mais recente está assinada por uma chave diferente. Ou o programador substituiu a chave, ou outra pessoa publicou esta versão. Confie apenas se o programador tiver anunciado uma nova chave</string>
     <string name="sources_signing_key_trust_message_unsigned">A versão mais recente não está assinada. Ou o programador deixou de assinar as versões, ou outra pessoa publicou esta versão. Confie apenas se o programador tiver anunciado isso</string>
     <string name="sources_signing_key_trusted">Chave confiável</string>
@@ -416,6 +422,7 @@ Escolha de onde obter o seu APK"</string>
 Para obteres os melhores resultados, este ficheiro recomenda a modificação de um &lt;b&gt;APK completo&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Escolhe outro APK</string>
     <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Baixar outro APK</string>
     <string name="home_foreign_abi_warning_title">APK para outro dispositivo</string>
     <string name="home_foreign_abi_warning_message">"Este APK possui apenas código nativo para &lt;b&gt;%1$s&lt;/b&gt;, que este dispositivo (&lt;b&gt;%2$s&lt;/b&gt;) não consegue executar.
 
@@ -425,6 +432,7 @@ O app patcheado não será instalado aqui. Em vez disso, escolha um APK compilad
     <string name="morphe_experimental_app_version_dialog_message">"Esta versão de &lt;b&gt;%s&lt;/b&gt; tem suporte experimental antecipado.
 
 🔧 Espere comportamentos estranhos no app ou bugs não identificados à medida que os patches são refinados para esta versão do app"</string>
+    <string name="home_dialog_unsupported_version_dialog_title">Versão não suportada</string>
     <string name="home_dialog_unsupported_version_dialog_description">Este APK não é uma versão recomendada da aplicação. Se continuares, pode resultar numa aplicação não funcional</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Continuar na mesma</string>
@@ -436,6 +444,8 @@ O app patcheado não será instalado aqui. Em vez disso, escolha um APK compilad
     <string name="home_dialog_unsupported_version_build_mismatch_description">Esta é uma compilação diferente da mesma versão. Os patches exigem uma compilação específica</string>
     <string name="home_dialog_wrong_package_title">Pacote incorreto selecionado</string>
     <string name="home_dialog_wrong_package_description">O APK selecionado não serve para a aplicação que pretendes modificar</string>
+    <string name="home_dialog_expected_package">Pacote esperado</string>
+    <string name="home_dialog_selected_package">Pacote selecionado</string>
     <string name="home_outdated_patches_dialog_title">As modificações podem estar desatualizadas</string>
     <string name="home_outdated_patches_dialog_message">Modificações mais recentes estão disponíveis, mas ainda não foram transferidas</string>
     <string name="home_outdated_patches_dialog_warning">Modificar utilizando modificações desatualizadas pode resultar numa aplicação não funcional</string>
@@ -558,6 +568,9 @@ O app patcheado não será instalado aqui. Em vez disso, escolha um APK compilad
     <string name="batch_patch_in_progress">Correção em lote já está em execução</string>
     <string name="batch_patch_nothing_outdated">Todas as aplicações corrigidas estão atualizadas</string>
     <string name="batch_queue_add_action">Adicionar à fila</string>
+    <string name="batch_queue_app_added">%s adicionado à fila</string>
+    <string name="batch_queue_app_already_added">%s já está na fila</string>
+    <string name="batch_queue_finished_unseen">Verifique primeiro a fila finalizada e depois adicione novos apps</string>
     <string name="batch_queue_pending_subtitle">Toque para revisar e iniciar</string>
     <string name="batch_queue_clear_title">Limpar a fila?</string>
     <string name="batch_queue_clear_description">Todas as aplicações serão removidas da fila</string>
@@ -604,6 +617,8 @@ O app patcheado não será instalado aqui. Em vez disso, escolha um APK compilad
     <string name="home_app_info_not_patched_description">Uma versão sem os patches substituiu a que o Morphe patcheou. Patcheie-a novamente para trazê-los de volta</string>
     <string name="home_app_info_mount_replaced_description">Outra versão substituiu a aplicação montada, então o patch já não se aplica. Restaurar repõe a versão corrigida</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">O Google Play atualizou a aplicação montada, então o patch já não se aplica. Restaurar repõe a versão corrigida. Desativar a atualização automática dela no Google Play para a manter corrigida</string>
+    <string name="home_app_info_mount_hidden">O app está montado, mas é executado sem patch, pois não reconhece a montagem. Reinicie o app. Se isso persistir, desative a desmontagem ou o ocultamento de módulos para ele no seu gerenciador de root</string>
+    <string name="home_app_info_mount_hidden_by_nomount">O app está montado, mas abre sem patch, pois está na lista de exclusão do NoMount. Remova-o da lista e reinicie o app</string>
     <string name="app_links_title">Links da web suportados</string>
     <string name="app_links_description">No Android 12+, links para domínios suportados abrem no seu navegador por padrão, a menos que sejam aprovados</string>
     <string name="app_links_unverified_banner_title">Links da web não verificados</string>
@@ -699,11 +714,15 @@ O app patcheado não será instalado aqui. Em vez disso, escolha um APK compilad
     <string name="patcher_split_step_writing">A gravar APK unido</string>
     <string name="patcher_split_step_finalizing">A finalizar APK unido</string>
     <string name="patcher_conflict_title">Conflito de pacote</string>
+    <string name="patcher_conflict_hint">O app instalado está assinado com uma chave diferente, portanto o Android não pode atualizá-lo. Desinstale-o primeiro. Isso apagará os dados dele</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">O app instalado parece já estar patcheado, mas com uma chave de assinatura diferente. Para manter os dados, importe essa chave em %1$s e patcheie novamente. Sem a chave, desinstale o app primeiro. Isso apagará os dados dele</string>
+    <string name="patcher_conflict_newer_hint">O Android não pode substituir o app instalado por uma versão mais antiga. Patcheie a mesma versão ou uma mais recente para manter os dados, ou desinstale-o primeiro</string>
+    <string name="patcher_conflict_key_installed">Chave instalada</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Criado para %s, então pode não iniciar aqui. Salve-o para instalar nesse dispositivo</string>
     <string name="patcher_installed_conflict_title">Desinstalação necessária</string>
-    <string name="patcher_installed_conflict_body">"Morphe assina aplicações corrigidas com o seu próprio certificado, que difere do original. O Android exige a remoção da versão existente antes que a aplicação corrigida possa ser instalada.
+    <string name="patcher_installed_conflict_body">"Morphe assina aplicações modificadas com o seu próprio certificado, que difere do original. O Android exige a remoção da versão existente antes que a aplicação modificada possa ser instalada.
 
 Desinstalar vai apagar permanentemente todos os dados da aplicação."</string>
     <string name="patcher_install_error_title">Erro de instalação</string>
@@ -911,7 +930,6 @@ Desinstalar vai apagar permanentemente todos os dados da aplicação."</string>
     <string name="settings_appearance_blur_description">Desfoca o conteúdo que desliza sob os cabeçalhos, barras e painéis</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Idioma da aplicação</string>
-    <string name="settings_appearance_app_language_current">Idioma atual</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Traduzir conteúdo para</string>
     <string name="settings_appearance_translation_language_automatic_description">Idioma do app, ou o idioma do dispositivo enquanto o app estiver em inglês</string>
@@ -919,17 +937,31 @@ Desinstalar vai apagar permanentemente todos os dados da aplicação."</string>
     <string name="settings_appearance_translations_info_title">As traduções para alguns idiomas podem estar ausentes ou incompletas</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Escala da interface</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Ecrã principal</string>
-    <string name="settings_appearance_screens">Telas</string>
     <string name="settings_appearance_greeting_phrases">Frases de boas-vindas</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Mostra uma mensagem de saudação</string>
     <string name="settings_appearance_repatch_notice">Aviso de reaplicação de patch</string>
     <string name="settings_appearance_repatch_notice_description">Mostra um banner quando aplicações modificadas podem ser atualizadas</string>
+    <string name="settings_appearance_swipes">Deslizes de cartão</string>
+    <string name="settings_appearance_swipes_description">Escolha o que o deslize do cartão de um app faz em cada direção e depois teste neste cartão</string>
+    <string name="settings_appearance_swipes_left">Deslizar para a esquerda</string>
+    <string name="settings_appearance_swipes_right">Deslizar para a direita</string>
+    <string name="home_swipe_none">Nenhum</string>
+    <string name="home_swipe_switch_page">Alternar página</string>
+    <string name="home_swipe_patches_description">Mostra os patches disponíveis para o app</string>
+    <string name="home_swipe_whats_new_description">Mostra as notas de patch de um app patcheado</string>
+    <string name="home_swipe_patch_description">Inicia o patch do app, ou o reconstrói se já estiver patcheado</string>
+    <string name="home_swipe_queue_description">Adiciona o app à fila de processamento em lote, que aguarda na tela inicial até você iniciá-la</string>
+    <string name="home_swipe_open_description">Abre o app se estiver instalado</string>
+    <string name="home_swipe_reinstall_description">Instala o APK patcheado salvo novamente após o app ter sido desinstalado</string>
+    <string name="home_swipe_sources_description">Escolhe quais fontes aplicam o patch na aplicação</string>
+    <string name="home_swipe_hide_description">Oculta o cartão do ecrã principal</string>
+    <string name="home_swipe_delete_description">Elimina a aplicação com patch do dispositivo e do Morphe</string>
+    <string name="home_swipe_switch_page_description">Passa para a página seguinte, tal como acontece ao deslizar ao lado dos cartões</string>
+    <string name="home_swipe_none_description">Mantém o cartão imóvel, para que nada seja acionado por acidente</string>
     <string name="settings_appearance_more_apps_card">Cartão de mais aplicações</string>
     <string name="settings_appearance_more_apps_card_description">Apresenta um cartão abaixo das aplicações que leva aos patches da comunidade</string>
-    <string name="settings_appearance_games_button">Botão de jogos</string>
-    <string name="settings_appearance_games_button_description">Mostra um botão para os minijogos durante a aplicação do patch e no resultado</string>
     <string name="settings_appearance_app_card_colors">Cores dos cartões</string>
     <string name="settings_appearance_app_card_colors_default">Padrão</string>
     <string name="settings_appearance_app_card_colors_default_description">Dê a cada aplicação e fonte uma cor própria</string>
@@ -1007,6 +1039,8 @@ Os patches não são afetados: ative os patches de pré-lançamento para cada fo
     <string name="settings_advanced_update_interval_battery_warning">As verificações em segundo plano podem não funcionar de forma fiável em dispositivos que restringem aplicações em segundo plano, como Xiaomi, Huawei, Samsung e OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Permitir gatilhos externos</string>
     <string name="settings_advanced_external_batch_patch_description">Permite que aplicações de automação iniciem o lote de modificações</string>
+    <string name="settings_appearance_games_button">Botão de jogos</string>
+    <string name="settings_appearance_games_button_description">Mostra um botão para os minijogos durante a aplicação do patch e no resultado</string>
     <string name="external_batch_patch_title">Iniciar correção em lote?</string>
     <string name="external_batch_patch_description">%s deseja que o Morphe corrija e instale aplicações</string>
     <string name="external_batch_patch_trust_caller">Sempre permitir esta aplicação</string>
@@ -1161,6 +1195,7 @@ As dimensões da imagem devem ser as seguintes:
     <string name="installer_action_open_shizuku">Abrir Shizuku</string>
     <string name="installer_hint_generic">A instalação falhou. Tenta de novo ou muda para um instalador diferente</string>
     <string name="installer_hint_conflict_system">Um aplicativo do sistema com este nome de pacote está instalado, e aplicativos do sistema não podem ser desinstalados. Faça o patch sob um nome de pacote próprio ou monte-o com root</string>
+    <string name="installer_hint_conflict_elsewhere">Uma cópia deste app assinada de forma diferente está instalada para outro usuário deste dispositivo ou em outro perfil, como um perfil de trabalho ou espaço privado. Também pode ser um app desinstalado com a manutenção dos dados. Remova essa cópia para continuar</string>
     <string name="installer_hint_conflict_permissions">Estes aplicativos compartilham permissões com este aplicativo e são assinados de forma diferente: %s. Desinstale-os ou faça o patch deste aplicativo sob um nome de pacote próprio</string>
     <string name="installer_hint_conflict_permissions_unremovable">Estes apps compartilham permissões com este app e são assinados de forma diferente: %s. Alguns não podem ser desinstalados daqui, portanto, aplique o patch neste app sob um nome de pacote próprio</string>
     <string name="installer_confirm_notification_title">Confirme a instalação</string>
@@ -1169,8 +1204,10 @@ As dimensões da imagem devem ser as seguintes:
     <string name="installer_external_launched">A abrir %s…</string>
     <string name="installer_external_timeout">%s não confirmou a instalação. Verifica a outra aplicação e tenta de novo</string>
     <string name="installer_external_success">%s relatou uma instalação bem-sucedida</string>
+    <string name="installer_unavailable_badge">Instalador indisponível</string>
     <string name="installer_unavailable_message">O teu instalador preferido (%s) está atualmente indisponível. Podes reparar o problema e tentar de novo, ou em vez disso utilizar o instalador padrão.</string>
     <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Você pode tentar a instalação novamente</string>
     <string name="installer_choose_another">Escolher outro instalador</string>
     <string name="installer_play_store_warning_title">Instalar como Play Store?</string>
     <string name="installer_play_store_warning_message">A aplicação corrigida ficará registada como instalada a partir da Google Play Store. Isto pode ajudar serviços como o Android Auto a reconhecê-la como uma aplicação da Play Store, mas não é garantido para cada aplicação ou dispositivo. O comportamento pode variar consoante a versão do Android, a ROM, a marca do dispositivo e as verificações específicas de cada aplicação</string>
@@ -1322,7 +1359,7 @@ Detalhes: %2$s"</string>
     <string name="settings_system_storage_caches">Cache</string>
     <string name="settings_system_storage_keystore_title">Armazenamento de chaves de assinatura</string>
     <string name="settings_system_storage_app_data_title">Dados da aplicação</string>
-    <string name="settings_system_storage_patch_bundles_title">Pacotes de correção</string>
+    <string name="settings_system_storage_patch_bundles_title">Pacotes de modificações</string>
     <string name="settings_system_storage_http_cache_title">Cache da rede</string>
     <string name="settings_system_storage_http_cache_description">Respostas HTTP armazenadas em cache para acelerar as atualizações</string>
     <string name="settings_system_storage_installer_cache_title">Cache do instalador externo</string>
@@ -1500,6 +1537,7 @@ Detalhes: %2$s"</string>
     <string name="filter">Filtrar</string>
     <string name="group">Agrupar</string>
     <string name="reset">Repor</string>
+    <string name="reset_all">Redefinir tudo</string>
     <string name="apply">Aplicar</string>
     <string name="confirm">Confirmar</string>
     <string name="warning">Aviso</string>
@@ -1651,6 +1689,7 @@ Detalhes: %2$s"</string>
     <string name="update_completed">Atualização instalada</string>
     <string name="install_update_manager_failed">Erro ao instalar a atualização</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">O Morphe instalado está assinado com uma chave diferente, portanto o Android não pode atualizá-lo. Faça o backup em %1$s, desinstale-o e instale a nova versão de %2$s</string>
     <string name="installing_manager_update">A instalar atualização…</string>
     <string name="installing_manager_update_hint">O Morphe será fechado para concluir a atualização</string>
     <string name="downloading_manager_update">A transferir atualização…</string>
@@ -1673,6 +1712,7 @@ Detalhes: %2$s"</string>
     <string name="onboarding_signing_key_desc">Faça uma cópia de segurança da chave que assina as suas aplicações com patch. Sem ela, só podem ser atualizadas depois de desinstaladas</string>
     <string name="onboarding_swipe_title">Gestos de deslizar</string>
     <string name="onboarding_swipe_desc">Deslizar o dedo para a direita num cartão de aplicação para ver os patches disponíveis. Deslizar para a esquerda para ocultar o cartão do ecrã inicial.</string>
+    <string name="onboarding_swipe_custom_desc">Desliza o cartão de uma aplicação para ações rápidas. Escolhe o que cada direção faz nas Definições, em Aparência</string>
     <string name="onboarding_settings_desc">Personalizar o Morphe: aparência, opções avançadas e ferramentas do sistema.</string>
     <string name="onboarding_sources_patches_desc">Tocar para ver todos os patches disponíveis desta fonte.</string>
     <string name="onboarding_sources_version_desc">Tocar na versão para ver o registo de alterações completo desta fonte.</string>

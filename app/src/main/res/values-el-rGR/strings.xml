@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Εγκαταστάθηκε μη τροποποιημένη έκδοση</string>
     <string name="home_app_status_newer_version">Ενημέρωση σε %s</string>
     <string name="home_app_status_newer_patches">Νέες τροποποιήσεις</string>
+    <string name="home_app_status_mount_hidden">Το patch είναι κρυμμένο από την εφαρμογή</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">Τηλεόραση</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -64,7 +65,7 @@
     <string name="home_source_updates_subtitle">Πατήστε για λήψη</string>
     <string name="home_repatch_available_subtitle">Νέες τροποποιήσεις ή εκδόσεις εφαρμογών</string>
     <string name="home_repatch_available_add_subtitle">Πατήστε για προσθήκη στην ουρά</string>
-    <string name="home_update_incomplete">Η ενημέρωση είναι εincomplete</string>
+    <string name="home_update_incomplete">Η ενημέρωση είναι ατελής</string>
     <string name="home_update_error">Η ενημέρωση απέτυχε</string>
     <string name="home_update_error_subtitle">Κάτι πήγε στραβά κατά την ενημέρωση των πηγών</string>
     <string name="home_updating_sources">Ενημέρωση πηγών…</string>
@@ -374,7 +375,7 @@
     <string name="home_external_apk_expert_mode_required">Αυτή η λειτουργία είναι διαθέσιμη μόνο στην Εξειδικευμένη λειτουργία</string>
     <!-- Home Screen - Dialog 4: Expert Mode Dialog -->
     <string name="expert_mode_search">Αναζήτηση τροποποιήσεων</string>
-    <string name="expert_mode_enable_all_universal_pending">Πατήστε ξανά για καθολικά patches</string>
+    <string name="expert_mode_enable_all_universal_pending">Πατήστε ξανά για γενικές τροποποιήσεις</string>
     <string name="expert_mode_universal_all_warning_title">Ενεργοποίηση όλων των καθολικών επιδιορθώσεων;</string>
     <string name="expert_mode_universal_all_warning_message">Οι καθολικές επιδιορθώσεις δεν δοκιμάζονται μαζί. Η ενεργοποίηση όλων ταυτόχρονα μπορεί να προκαλέσει συγκρούσεις, αποτυχία επιδιόρθωσης ή σφάλματα</string>
     <string name="expert_mode_recommended">Συνιστώμενες τροποποιήσεις</string>
@@ -423,7 +424,7 @@
     <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
     <string name="home_apk_download_another">Λήψη άλλου APK</string>
     <string name="home_foreign_abi_warning_title">APK για άλλη συσκευή</string>
-    <string name="home_foreign_abi_warning_message">"Αυτό το APK διαθέτει αυτό codice μόνο για &lt;b&gt;%1$s&lt;/b&gt;, το οποίο αυτή η συσκευή (&lt;b&gt;%2$s&lt;/b&gt;) δεν μπορεί να εκτελέσει.
+    <string name="home_foreign_abi_warning_message">"Αυτό το APK διαθέτει εγγενή κώδικα μόνο για &lt;b&gt;%1$s&lt;/b&gt;, το οποίο αυτή η συσκευή (&lt;b&gt;%2$s&lt;/b&gt;) δεν μπορεί να εκτελέσει.
 
 Η τροποποιημένη εφαρμογή δεν θα εγκατασταθεί εδώ. Επιλέξτε αντί για αυτό ένα APK που έχει δημιουργηθεί για αυτή τη συσκευή"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Πειραματική </string>
@@ -552,7 +553,7 @@
     <string name="batch_patch_state_no_selection">Καμία επιλογή</string>
     <string name="batch_patch_no_selection">Κανένα από τα διαθέσιμα patches δεν έχει επιλεγεί</string>
     <string name="batch_patch_policy_install">Εγκατάσταση μετά την ολοκλήρωση</string>
-    <string name="batch_patch_policy_install_description">Εγκατασταίνει κάθε τροποποιημένη εφαρμογή μόλις ολοκληρωθεί η ουρά. Η απενεργοποίηση αφήνει τα APK σε αυτή την οθόνη</string>
+    <string name="batch_patch_policy_install_description">Εγκαθιστά κάθε τροποποιημένη εφαρμογή μόλις ολοκληρωθεί η ουρά. Η απενεργοποίηση αφήνει τα APK σε αυτή την οθόνη</string>
     <string name="batch_patch_policy_mount">Προσάρτηση κατά την ολοκλήρωση</string>
     <string name="batch_patch_policy_mount_description">Προσαρτά κάθε τροποποιημένη εφαρμογή μόλις ολοκληρωθεί η ουρά. Η απενεργοποίηση αφήνει τα APK σε αυτήν την οθόνη</string>
     <string name="batch_patch_policy_install_mount">Εγκατάσταση ή προσάρτηση κατά την ολοκλήρωση</string>
@@ -567,6 +568,9 @@
     <string name="batch_patch_in_progress">Η ομαδική διόρθωση είναι ήδη σε εξέλιξη</string>
     <string name="batch_patch_nothing_outdated">Κάθε διορθωμένη εφαρμογή είναι ενημερωμένη</string>
     <string name="batch_queue_add_action">Προσθήκη στην ουρά</string>
+    <string name="batch_queue_app_added">Το %s προστέθηκε στην ουρά</string>
+    <string name="batch_queue_app_already_added">Το %s βρίσκεται ήδη στην ουρά</string>
+    <string name="batch_queue_finished_unseen">Ελέγξτε πρώτα την ολοκληρωμένη ουρά, και μετά προσθέστε νέες εφαρμογές</string>
     <string name="batch_queue_pending_subtitle">Πατήστε για να ελέγξετε και να ξεκινήσετε</string>
     <string name="batch_queue_clear_title">Καθαρισμός ουράς;</string>
     <string name="batch_queue_clear_description">Όλες οι εφαρμογές θα αφαιρεθούν από την ουρά</string>
@@ -581,7 +585,7 @@
     <string name="home_app_info_uninstall_title">Καταργήστε την εγκατάσταση αυτής της εφαρμογής;</string>
     <string name="home_app_info_uninstall_removes_data">Η εφαρμογή και τα δεδομένα της αφαιρούνται από αυτή τη συσκευή</string>
     <string name="batch_uninstall_confirm_body">Οι επιλεγμένες εφαρμογές θα διαγραφούν οριστικά από τη συσκευή σας</string>
-    <string name="batch_delete_confirm_body">Οι εφαρμογές που βρίσκονται ακόμα σε αυτή τη συσκευή απεγκατασταίvät μαζί με τα δεδομένα τους. Τα αποθηκευμένα τροποποιημένα και τα πρωτότυπα APK διαγράφονται επίσης</string>
+    <string name="batch_delete_confirm_body">Οι εφαρμογές που βρίσκονται ακόμα σε αυτή τη συσκευή απεγκαθίστανται μαζί με τα δεδομένα τους. Τα αποθηκευμένα τροποποιημένα και τα πρωτότυπα APK διαγράφονται επίσης</string>
     <string name="home_app_info_remove_app_warning">Αυτό θα διαγράψει οριστικά:</string>
     <string name="home_app_info_delete_item_database">Την καταχώριση της βάσης δεδομένων</string>
     <string name="home_app_info_delete_item_patched_apk">Το τροποποιημένο αρχείο APK</string>
@@ -613,6 +617,8 @@
     <string name="home_app_info_not_patched_description">Μια έκδοση χωρίς τροποποιήσεις αντικατέστησε αυτήν που είχε τροποποιήσει το Morphe. Εφαρμόστε τις τροποποιήσεις ξανά για να τις επαναφέρετε</string>
     <string name="home_app_info_mount_replaced_description">Μια άλλη έκδοση αντικατέστησε την προσαρτημένη εφαρμογή, οπότε η τροποποίηση δεν ισχύει πλέον. Η λειτουργίας επαναφοράς ανακτά την τροποποιημένη έκδοση</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Το Google Play ενημέρωσε την προσαρτημένη εφαρμογή, οπότε η τροποποίηση δεν ισχύει πλέον. Η λειτουργία επαναφοράς ανακτά την τροποποιημένη έκδοση. Απενεργοποιήστε την αυτόματη ενημέρωση για αυτήν την εφαρμογή στο Google Play, ώστε να παραμένει τροποποιημένη</string>
+    <string name="home_app_info_mount_hidden">Η εφαρμογή είναι τοποθετημένη αλλά εκτελείται χωρίς patch, καθώς δεν ανιχνεύει το mount. Επανεκκινήστε την εφαρμογή. Εάν αυτό συνεχιστεί, απενεργοποιήστε την αποσύνδεση του module ή την απόκρυψή του στον διαχειριστή root σας</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Η εφαρμογή είναι τοποθετημένη αλλά ανοίγει χωρίς patch, καθώς βρίσκεται στη λίστα εξαιρέσεων του NoMount. Αφαιρέστε την από τη λίστα και στη συνέχεια επανεκκινήστε την εφαρμογή</string>
     <string name="app_links_title">Υποστηριζόμενοι σύνδεσμοι ιστού</string>
     <string name="app_links_description">Στο Android 12+, οι σύνδεσμοι προς υποστηριζόμενους τομείς ανοίγουν στο πρόγραμμα περιήγησης από προεπιλογή, εκτός αν έχουν εγκριθεί</string>
     <string name="app_links_unverified_banner_title">Μη επαληθευμένοι σύνδεσμοι ιστού</string>
@@ -924,7 +930,6 @@
     <string name="settings_appearance_blur_description">Θολώνει το περιεχόμενο που κυλά κάτω από τις κεφαλίδες, τις μπάρες και τα παράθυρα</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Γλώσσα εφαρμογής</string>
-    <string name="settings_appearance_app_language_current">Τρέχουσα γλώσσα</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Μετάφραση περιεχομένου σε</string>
     <string name="settings_appearance_translation_language_automatic_description">Γλώσσα εφαρμογής, ή η γλώσσα της συσκευής όταν η εφαρμογή είναι στα Αγγλικά</string>
@@ -932,17 +937,31 @@
     <string name="settings_appearance_translations_info_title">Οι μεταφράσεις για ορισμένες γλώσσες μπορεί να λείπουν ή να μην είναι ολοκληρωμένες</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Κλίμακα γραφικού περιβάλλοντος</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Αρχική οθόνη</string>
-    <string name="settings_appearance_screens">Οθόνες</string>
     <string name="settings_appearance_greeting_phrases">Φράσεις υποδοχής</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Εμφανίζει ένα μήνυμα χαιρετισμού</string>
     <string name="settings_appearance_repatch_notice">Ειδοποίηση νέων τροποποιήσεων</string>
     <string name="settings_appearance_repatch_notice_description">Εμφανίζει ένα μήνυμα όταν υπάρχουν ενημερώσεις για τροποποιημένες εφαρμογές</string>
+    <string name="settings_appearance_swipes">Σύρσιμο καρτών</string>
+    <string name="settings_appearance_swipes_description">Επιλέξτε τι κάνει το σύρσιμο μιας κάρτας εφαρμογής για κάθε κατεύθυνση, και στη συνέχεια δοκιμάστε το σε αυτή την κάρτα</string>
+    <string name="settings_appearance_swipes_left">Σύρσιμο αριστερά</string>
+    <string name="settings_appearance_swipes_right">Σύρσιμο δεξιά</string>
+    <string name="home_swipe_none">Καμία</string>
+    <string name="home_swipe_switch_page">Αλλαγή σελίδας</string>
+    <string name="home_swipe_patches_description">Εμφανίζει τα διαθέσιμα patches για την εφαρμογή</string>
+    <string name="home_swipe_whats_new_description">Εμφανίζει τις σημειώσεις του patch μιας εφαρμογής που έχει τροποποιηθεί</string>
+    <string name="home_swipe_patch_description">Ξεκινά το patching της εφαρμογής, ή την ξαναχτίζει εάν έχει ήδη τροποποιηθεί</string>
+    <string name="home_swipe_queue_description">Προσθέτει την εφαρμογή στην ουρά παρτίδας, η οποία αναμένει στην αρχική οθόνη μέχρι να την ξεκινήσετε</string>
+    <string name="home_swipe_open_description">Ανοίγει την εφαρμογή εάν είναι εγκατεστημένη</string>
+    <string name="home_swipe_reinstall_description">Εγκαθιστά ξανά το αποθηκευμένο τροποποιημένο APK αφού η εφαρμογή απεγκαταστάθηκε</string>
+    <string name="home_swipe_sources_description">Επιλέγει ποιες πηγές θα τροποποιήσουν την εφαρμογή</string>
+    <string name="home_swipe_hide_description">Κρύβει την κάρτα από την αρχική οθόνη</string>
+    <string name="home_swipe_delete_description">Διαγράφει την τροποποιημένη εφαρμογή από τη συσκευή και από το Morphe</string>
+    <string name="home_swipe_switch_page_description">Μεταβαίνει στην επόμενη σελίδα, όπως συμβαίνει με το σάρωμα δίπλα από τις κάρτες</string>
+    <string name="home_swipe_none_description">Κρατά την κάρτα ακίνητη, ώστε να μην ενεργοποιηθεί τίποτα κατά λάθος</string>
     <string name="settings_appearance_more_apps_card">Κάρτα περισσότερων εφαρμογών</string>
     <string name="settings_appearance_more_apps_card_description">Εμφανίζει μια κάρτα κάτω από τις εφαρμογές, η οποία οδηγεί σε τροποποιήσεις από την κοινότητα</string>
-    <string name="settings_appearance_games_button">Κουμπί παιχνιδιών</string>
-    <string name="settings_appearance_games_button_description">Εμφανίζει ένα κουμπί για τα μίνι παιχνίδια κατά την τροποποίηση, καθώς και στο αποτέλεσμα</string>
     <string name="settings_appearance_app_card_colors">Χρώματα καρτών</string>
     <string name="settings_appearance_app_card_colors_default">Προεπιλογή</string>
     <string name="settings_appearance_app_card_colors_default_description">Δώστε σε κάθε εφαρμογή και πηγή το δικό της χρώμα</string>
@@ -1020,6 +1039,8 @@
     <string name="settings_advanced_update_interval_battery_warning">Οι έλεγχοι στο παρασκήνιο ενδέχεται να μην εκτελούνται αξιόπιστα σε συσκευές που περιορίζουν τις εφαρμογές παρασκηνίου, όπως Xiaomi, Huawei, Samsung και OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Να επιτρέπονται εξωτερικά εναύσματα</string>
     <string name="settings_advanced_external_batch_patch_description">Επιτρέπει σε εφαρμογές αυτοματοποίησης να ξεκινούν μαζική τροποποίηση</string>
+    <string name="settings_appearance_games_button">Κουμπί παιχνιδιών</string>
+    <string name="settings_appearance_games_button_description">Εμφανίζει ένα κουμπί για τα μίνι παιχνίδια κατά την τροποποίηση, καθώς και στο αποτέλεσμα</string>
     <string name="external_batch_patch_title">Έναρξη ομαδικής διόρθωσης;</string>
     <string name="external_batch_patch_description">Το %s ζητά από το Morphe να τροποποιεί και να εγκαθιστά εφαρμογές</string>
     <string name="external_batch_patch_trust_caller">Να επιτρέπεται πάντα σε αυτήν την εφαρμογή</string>
@@ -1421,9 +1442,9 @@ morphe_header_custom_dark.png
     <string name="settings_system_apk_download_helper_open_directly">Άνοιγμα βοηθού αμέσως</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Παραλείπει τις οδηγίες λήψης και ανοίγει τον έμπιστο βοηθό</string>
     <string name="settings_system_apk_download_helper_auto_batch">Λήψη APK αυτόματα σε παρτίδα</string>
-    <string name="settings_system_apk_download_helper_auto_batch_description">Ελέγχει κάθε εφαρμογή στην ουρά για την νεότερη έκδοση που υποστηρίζουν τα πακέτα διορθώσεών της και τη λήγει με τον πρώτο αξιόπιστο βοηθό όταν αυτή λείπει ή είναι παλιά</string>
+    <string name="settings_system_apk_download_helper_auto_batch_description">Ελέγχει κάθε εφαρμογή στην ουρά για την νεότερη έκδοση που υποστηρίζουν τα πακέτα διορθώσεών της και τη λαμβάνει με τον πρώτο αξιόπιστο βοηθό όταν αυτή λείπει ή είναι παλιά</string>
     <string name="settings_system_apk_download_helper_auto_unverifiable">Λήψη μη επαληθευμένων APK αυτόματα</string>
-    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Κατεβάζει επίσης APK whose υπογραφή δεν μπορεί να ελέγξει το Morphe, επομένως ένα τροποποιημένο αρχείο δεν θα ανιχνευθεί</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Κατεβάζει επίσης APK των οποίων η υπογραφή δεν μπορεί να ελέγξει το Morphe, επομένως ένα τροποποιημένο αρχείο δεν θα ανιχνευθεί</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Δεν υπάρχουν αρχεία εδώ</string>
     <string name="file_picker_read_error">Δεν είναι δυνατή η ανάγνωση αυτού του καταλόγου</string>
@@ -1691,6 +1712,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">Δημιουργήστε αντίγραφο ασφαλείας του κλειδιού υπογραφής των τροποποιημένων εφαρμογών σας. Χωρίς αυτό, μπορούν να ενημερωθούν μόνο μετά την απεγκατάστασή τους</string>
     <string name="onboarding_swipe_title">Χειρονομίες σύρσιμου</string>
     <string name="onboarding_swipe_desc">Σύρετε προς τα δεξιά σε μια κάρτα εφαρμογής για να δείτε τις διαθέσιμες τροποποιήσεις της. Σύρετε προς τα αριστερά για να αποκρύψετε την κάρτα από την αρχική οθόνη</string>
+    <string name="onboarding_swipe_custom_desc">Σαρώστε την κάρτα μιας εφαρμογής για γρήγορες ενέργειες. Επιλέξτε τι κάνει κάθε κατεύθυνση στις Ρυθμίσεις, στην ενότητα Εμφάνιση</string>
     <string name="onboarding_settings_desc">Προσαρμόστε το Morphe: εμφάνιση, προχωρημένες επιλογές και εργαλεία συστήματος</string>
     <string name="onboarding_sources_patches_desc">Πατήστε για να δείτε όλες τις τροποποιήσεις που είναι διαθέσιμες από αυτήν την πηγή</string>
     <string name="onboarding_sources_version_desc">Πατήστε στην έκδοση για να δείτε το πλήρες αρχείο αλλαγών για αυτήν την πηγή</string>

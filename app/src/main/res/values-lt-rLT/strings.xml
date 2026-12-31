@@ -7,14 +7,15 @@
     <string name="home_unpatched_version_installed">Įdiegta nepataisyta versija</string>
     <string name="home_app_status_newer_version">Atnaujinkite iki %s</string>
     <string name="home_app_status_newer_patches">Nauji pataisai</string>
+    <string name="home_app_status_mount_hidden">Patch paslėpta nuo programėlės</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">Televizorius</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
     <string name="form_factor_mobile">Telefonas</string>
     <string name="form_factor_automotive">Automobiliai</string>
     <string name="home_no_patches_available">Nėra prieinamų pataisų</string>
-    <string name="home_no_patches_for_build">Šios programėlės %s versijai nėra pataikymų</string>
-    <string name="home_no_patches_for_phone_build">Šios programėlės telefono versijai nėra pataikymų</string>
+    <string name="home_no_patches_for_build">Šios programėlės %s versijai nėra pataisų</string>
+    <string name="home_no_patches_for_phone_build">Šios programėlės telefono versijai nėra pataisų</string>
     <string name="home_app_hide_title">Paslėpti šią programą?</string>
     <string name="home_more_apps_title">Daugiau programų</string>
     <string name="home_more_apps_hide_title">Paslėpti šią kortelę?</string>
@@ -46,7 +47,7 @@
     <!-- Asked when a .mpp file opened from a file manager is another version of a local source, %s being its name -->
     <string name="mpp_import_update_message">Tai %s nauja versija. Ar norite ją atnaujinti?</string>
     <string name="mpp_import_unreadable">Šio failo nepavyko perskaityti</string>
-    <string name="incoming_file_not_patch_source">Šis failas nėra pataiko šaltinis</string>
+    <string name="incoming_file_not_patch_source">Šis failas nėra pataisų šaltinis</string>
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe atnaujinimas prieinamas</string>
     <string name="home_update_available_subtitle">Nauja versija paruošta įdiegti</string>
@@ -92,7 +93,7 @@
     <string name="home_no_apps_subtitle">Pridėti pataisos šaltinį arba įjungti jau esantį iš %s</string>
     <string name="home_no_apps_search_subtitle">Nėra programų, atitinkančių \"%s\"</string>
     <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
-    <string name="home_search_left_out">Išlieto iš jūsų šaltinių</string>
+    <string name="home_search_left_out">Pašalinta iš jūsų šaltinių</string>
     <string name="home_all_apps_hidden_title">Visos programos paslėptos</string>
     <string name="home_all_apps_hidden_subtitle">Jūs paslėpėte visas programėles iš pagrindinio ekrano</string>
     <string name="home_no_apps_filter_title">Jokios programos neatitinka šio filtro</string>
@@ -199,7 +200,7 @@
     <string name="sources_apps_stays_patched">Palikta kaip pataisyta</string>
     <!-- Marks an app (not a patch) the source started supporting since its app list was last opened -->
     <string name="sources_apps_new">Nauja</string>
-    <string name="sources_apps_new_apps">Atnaujinti programėlės</string>
+    <string name="sources_apps_new_apps">Pridėti naujas programėles</string>
     <!-- Under the Bring new apps switch in a source's app list, whichever way it is set. "It" is the patch source -->
     <string name="sources_apps_new_apps_description">Vėliau pridėtos programėlės rodomos namų ekrane</string>
     <string name="sources_management_prerelease_toggle">Bandomosios versijos pataisos</string>
@@ -219,11 +220,11 @@
     <string name="sources_management_blocked">Šis pataisų šaltinis užblokuotas ir jo negalima pridėti</string>
     <string name="sources_management_source_blocked_badge">Užblokuota</string>
     <string name="sources_management_metadata_unavailable">Metaduomenys N/A</string>
-    <string name="sources_management_bundle_missing_badge">Nusiunčiamas</string>
-    <string name="sources_management_metadata_unavailable_hint">Nepavyko patikrinti naujausio versijos išleidimo. Patikslinimas su įdiegtu paketu vis dar veikia, o kitos atnaujinimo patikros metu bus pabandytumėte dar kartą</string>
+    <string name="sources_management_bundle_missing_badge">Neatsisiųsta</string>
+    <string name="sources_management_metadata_unavailable_hint">Nepavyko patikrinti naujausio versijos išleidimo. Pataisymas su įdiegtu paketu vis dar veikia, o kitos atnaujinimo patikros metu bus bandoma dar kartą</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Šaltinio paketo rinkinys nepavyko atsisiųsti. Galbūt neteisingas šaltinio URL arba failas neegzistuoja.</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Pataisų rinkinio nepavyko atsisiųsti. Šaltinio URL gali būti neteisingas arba failo nėra. Bakstelėkite, kad jį pakeistumėte</string>
-    <string name="sources_management_awaits_download_hint">Pleistro paketas dar neatsisiųstas. Palieskite, kad jį atsisiųstumėte</string>
+    <string name="sources_management_awaits_download_hint">Pataisų paketas dar neatsisiųstas. Palieskite, kad jį atsisiųstumėte</string>
     <string name="sources_management_outdated_manager_badge">Atnaujinti „Morphe“</string>
     <string name="sources_management_outdated_manager_hint">Šis šaltinis sukurtas pataisymo įrankiui %1$s, o „Morphe“ %2$s apima pataisymo įrankį %3$s. Atnaujinkite „Morphe“, kad galėtumėte jį naudoti</string>
     <string name="sources_management_held_back_badge">Sugriuvo</string>
@@ -232,7 +233,7 @@
     <string name="sources_management_signing_key_changed_badge">Raktas pakeistas</string>
     <string name="sources_management_signing_key_changed_hint">Naujausia versija nėra pasirašyta raktu, kurio šis šaltinis naudojo anksčiau, todėl ji nebuvo įdiegta. Bakstelėkite, kad peržiūrėtumėte</string>
     <string name="sources_management_release_incomplete_badge">Sugadintas išleidimas</string>
-    <string name="sources_management_release_incomplete_hint">Naujausiame išleidime nėra patch\'ų, kuriuos Morphe galėtų įkrauti, todėl jis nebuvo įdiegtas. Autorius turi paskelbti sutvarkytą versiją</string>
+    <string name="sources_management_release_incomplete_hint">Naujausiame išleidime nėra pataisų, kuriuos Morphe galėtų įkrauti, todėl jis nebuvo įdiegtas. Autorius turi paskelbti sutvarkytą versiją</string>
     <string name="sources_management_source_enabled">Šaltinis įjungtas</string>
     <string name="sources_management_source_disabled">Šaltinis išjungtas</string>
     <string name="sources_management_source_updating">Atnaujinamas šaltinis</string>
@@ -272,8 +273,8 @@
     <string name="sources_local_network_denied">Šaltinių jūsų vietiniame tinkle neįmanoma atnaujinti be leidimo naudoti aplinkinius įrenginius</string>
     <string name="sources_signing_key_changed_named">\"%s\" nebuvo atnaujinta, nes naujausia versija nėra pasirašyta raktu, kurio ji naudojo anksčiau</string>
     <string name="sources_signing_key_changed_local">Failas nėra pasirašytas raktu, kurio šis šaltinis naudojo anksčiau. Norėdami jį patikėti, ištrinkite šaltinį ir pridėkite failą iš naujo</string>
-    <string name="sources_release_incomplete_named">\"%s\" nebuvo atnaujinta, nes naujausiame išleidime nėra patch\'ų, kuriuos Morphe galėtų įkrauti</string>
-    <string name="sources_release_incomplete_local">Faile nėra patch\'ų, kuriuos Morphe galėtų įkrauti. Tikriausiai jis buvo sukurtas be \"Android\" palaikymo</string>
+    <string name="sources_release_incomplete_named">\"%s\" nebuvo atnaujinta, nes naujausiame išleidime nėra pataisų, kuriuos Morphe galėtų įkrauti</string>
+    <string name="sources_release_incomplete_local">Faile nėra pataisų, kuriuos Morphe galėtų įkrauti. Tikriausiai jis buvo sukurtas be \"Android\" palaikymo</string>
     <string name="sources_signing_key_changed">Pasikeitė pasirašymo raktas</string>
     <string name="sources_signing_key_missing">Relizas nepasirašytas</string>
     <string name="sources_signing_key_trust_message">Naujausia versija pasirašyta kitu raktu. Galbūt kūrėjas pakeitė savo raktą arba šią versiją paskelbė kažkas kitas. Pasitikėkite ja tik tada, jei kūrėjas pranešė apie naują raktą</string>
@@ -395,7 +396,7 @@ Pasirinkite, iš kur paimti jos APK"</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Suderinamos versijos</string>
     <!-- Button under the warning about selected patches made for other app versions -->
-    <string name="expert_mode_other_versions_deselect">Atšvinkite juos</string>
+    <string name="expert_mode_other_versions_deselect">Atžymėkite juos</string>
     <string name="expert_mode_new_patches">Nauja</string>
     <string name="expert_mode_options_customized">Pritaikyta</string>
     <string name="expert_mode_patch_required_by_installer">Būtina pasirinktam diegimo tikslui</string>
@@ -409,7 +410,7 @@ Pasirinkite, iš kur paimti jos APK"</string>
     <string name="home_invalid_signature_title">Nepatvirtintas APK</string>
     <string name="home_invalid_signature_message">Pasirinktas &lt;b&gt;%s&lt;/b&gt; APK nesutampa su numatytu pasirašymo sertifikatu. Jis gali būti modifikuotas arba gautas iš nepatikimo šaltinio</string>
     <string name="home_invalid_signature_badge">Šis APK galimai neoriginalus</string>
-    <string name="home_invalid_signature_broken_message">&lt;b&gt;%s&lt;/b&gt; pasirinktas APK nepražindo signature patikros. Tikima, kad jis yra sugadintas arba dar nebuvo visiškai atsisiųstas, todėl atsisiųskite jį dar kartą arba pasirinkite kitą failą</string>
+    <string name="home_invalid_signature_broken_message">&lt;b&gt;%s&lt;/b&gt; pasirinktas APK nepraėjo parašo patikros. Tikima, kad jis yra sugadintas arba dar nebuvo visiškai atsisiųstas, todėl atsisiųskite jį dar kartą arba pasirinkite kitą failą</string>
     <string name="home_invalid_signature_broken_badge">Šis APK gali būti sugadintas arba nepilnas</string>
     <string name="home_invalid_signature_expected">Tikimas sertifikatas</string>
     <string name="home_invalid_signature_actual">APK sertifikatas</string>
@@ -423,9 +424,9 @@ Norint gauti geriausią rezultatą, ši programa rekomenduoja pataisyti &lt;b&gt
     <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
     <string name="home_apk_download_another">Atsisiųskite kitą APK</string>
     <string name="home_foreign_abi_warning_title">APK kitam įrenginiui</string>
-    <string name="home_foreign_abi_warning_message">"Šis APK turi tik natyvų kodą &lt;b&gt;%1$s&lt;/b&gt;, kurio šis įrenginys (&lt;b&gt;%2$s&lt;/b&gt;) paleidžti negali.
+    <string name="home_foreign_abi_warning_message">"Šis APK turi tik natyvų kodą &lt;b&gt;%1$s&lt;/b&gt;, kurio šis įrenginys (&lt;b&gt;%2$s&lt;/b&gt;) paleisti negali.
 
-Patikslinta programėlė čia nebus įdiegta. Vietoje to pasirinkite šiam įrenginiui skirtą APK"</string>
+Pataisyta programėlė čia nebus įdiegta. Vietoje to pasirinkite šiam įrenginiui skirtą APK"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperimentinis</string>
     <string name="home_dialog_unsupported_version_experimental_description">Ši versija turi eksperimentinę palaikymą ir gali būti nestabili arba nebaigta</string>
     <string name="morphe_experimental_app_version_dialog_message">"Ši versija &lt;b&gt;%s&lt;/b&gt; turi ankstyvą eksperimentinį palaikymą.
@@ -442,16 +443,16 @@ Patikslinta programėlė čia nebus įdiegta. Vietoje to pasirinkite šiam įren
     <string name="home_dialog_unsupported_version_build">Versija %s</string>
     <string name="home_dialog_unsupported_version_build_mismatch_description">Tai kita tos pačios versijos kompiliacija. Pataisoms reikia konkrečios kompiliacijos</string>
     <string name="home_dialog_wrong_package_title">Pasirinktas netinkamas failas</string>
-    <string name="home_dialog_wrong_package_description">Pasirinktas APK failas nėra skirtas jums reikiamo programavimo apipavidalinimui</string>
+    <string name="home_dialog_wrong_package_description">Pasirinktas APK failas nėra skirtas programai, kurią norėjote pataisyti</string>
     <string name="home_dialog_expected_package">Lauktas paketas</string>
-    <string name="home_dialog_selected_package">Pasirinktas failas</string>
-    <string name="home_outdated_patches_dialog_title">Patobėjimai gali būti pasenę</string>
+    <string name="home_dialog_selected_package">Pasirinktas paketas</string>
+    <string name="home_outdated_patches_dialog_title">Pataisos gali būti pasenusios</string>
     <string name="home_outdated_patches_dialog_message">Prieinami naujesni pataisai, tačiau jie dar nėra atsisiųsti</string>
     <string name="home_outdated_patches_dialog_warning">Pataisius pasenusiomis pataisomis, programa gali sugesti</string>
     <string name="home_outdated_patches_dialog_update_and_patch">Atnaujinti &amp; pataisa</string>
     <string name="home_low_disk_space_dialog_title">Mažai vietos diske</string>
     <!-- "%1$s" is the free storage and "%2$s" the amount patching needs, both in gigabytes. -->
-    <string name="home_low_disk_space_dialog_message">Laisvos vietos liko tik %1$s GB. Atnaujinimui reikia bent %2$s GB laisvos vietos, kad veiktų tinkamai</string>
+    <string name="home_low_disk_space_dialog_message">Laisvos vietos liko tik %1$s GB. Pataisymui reikia bent %2$s GB laisvos vietos, kad veiktų tinkamai</string>
     <string name="home_low_disk_space_dialog_warning">Tęsiant gali atsirasti klaida „failas nerastas“ arba sugadintas išvesties APK</string>
     <string name="home_simple_bundle_select_title">Pasirinkite pataisos šaltinio failą</string>
     <string name="home_simple_bundle_select_remember">Visada naudoti šį šaltinį šiai programai</string>
@@ -525,8 +526,8 @@ Patikslinta programėlė čia nebus įdiegta. Vietoje to pasirinkite šiam įren
     <string name="batch_patch_preparing_next">Ruošiama kita programa…</string>
     <string name="batch_patch_progress_counter">Taikoma pataisa %1$s iš %2$s</string>
     <string name="batch_patch_summary">%1$s pataisyta, %2$s nepavyko, %3$s praleista</string>
-    <string name="batch_patch_saved_hint">Patčiuoti APK failai išsaugoti. Įsidinkite juos dabar arba vėliau iš pagrindinio ekrano</string>
-    <string name="batch_patch_not_kept_hint">Patčiuoti APK failai nesaugomi. Prieš uždarydami šį ekraną juos įsidinkite arba eksportuokite</string>
+    <string name="batch_patch_saved_hint">Pataisyti APK failai išsaugoti. Įdiekite juos dabar arba vėliau iš pagrindinio ekrano</string>
+    <string name="batch_patch_not_kept_hint">Pataisyti APK failai nesaugomi. Prieš uždarydami šį ekraną juos įdiekite arba eksportuokite</string>
     <string name="batch_patch_multiple_sources">Kai kurios programos sujungia pataisas iš daugiau nei vieno šaltinio, o tai gali sukelti konfliktų</string>
     <string name="batch_patch_needs_apk">Nėra APK, pridėkite failą</string>
     <string name="batch_patch_wrong_package">Pridėtas failas priklauso %s</string>
@@ -542,19 +543,19 @@ Patikslinta programėlė čia nebus įdiegta. Vietoje to pasirinkite šiam įren
     <string name="batch_patch_auto_download_stopped">Automatinis APK atsisiuntimas sustabdytas</string>
     <string name="batch_patch_auto_download_stop">Sustabdyti atsisiuntimus</string>
     <string name="batch_patch_auto_download_kept">„%s“ atsisiuntimo APK failo nepavyko naudoti, todėl išsaugotas ankstesnis</string>
-    <string name="batch_patch_auto_skip_unverifiable">Nenuilsi automatingai, nes atsisiųsti APK failo neįmanoma patikrinti lyginant su programėlės parašu</string>
-    <string name="batch_patch_auto_skip_ignored">Nenuilsi automatingai, nes ši versija yra ignoruojama</string>
-    <string name="batch_patch_auto_skip_stock_newer">Nenuilsi automatingai, nes montavimui reikalinga originali programėlė palaikoma versija, o įdengta versija yra naujesnė</string>
-    <string name="batch_patch_auto_skip_install_newer">Nenuilsi automatingai, nes šio įrenginio modifikuota programėlė yra naujesnė ir „Android“ negali įdengti senesnės versijos virš jos</string>
+    <string name="batch_patch_auto_skip_unverifiable">Neatsisiųsta automatiškai, nes atsisiųsti APK failo neįmanoma patikrinti lyginant su programėlės parašu</string>
+    <string name="batch_patch_auto_skip_ignored">Neatsisiųsta automatiškai, nes ši versija yra ignoruojama</string>
+    <string name="batch_patch_auto_skip_stock_newer">Neatsisiųsta automatiškai, nes montavimui reikalinga originali programėlė palaikoma versija, o įdengta versija yra naujesnė</string>
+    <string name="batch_patch_auto_skip_install_newer">Neatsisiųsta automatiškai, nes šio įrenginio modifikuota programėlė yra naujesnė ir „Android“ negali įdengti senesnės versijos virš jos</string>
     <string name="batch_patch_edit_patches">Pasirinkti pataisas</string>
     <string name="batch_patch_state_no_apk">Nėra APK</string>
     <string name="batch_patch_state_no_patches">Nėra pataisų</string>
     <string name="batch_patch_state_no_selection">Niekas nepažymėta</string>
     <string name="batch_patch_no_selection">Nė vienas iš prieinamų pataisų nėra pažymėtas</string>
     <string name="batch_patch_policy_install">Įdiegti, kai baigsis</string>
-    <string name="batch_patch_policy_install_description">Baigę eilę, įsiddiega kiekviena patčiuota programėlė. Išjungus, APK failai lieka šiame ekrane</string>
+    <string name="batch_patch_policy_install_description">Baigę eilę, įdiegiama kiekviena pataisyta programėlė. Išjungus, APK failai lieka šiame ekrane</string>
     <string name="batch_patch_policy_mount">Montuoti pabaigus</string>
-    <string name="batch_patch_policy_mount_description">Baigę eilę, pritvirtina kiekvieną patčiuotą programėlę. Išjungus, APK failai lieka šiame ekrane</string>
+    <string name="batch_patch_policy_mount_description">Baigę eilę, pritvirtina kiekvieną pataisytą programėlę. Išjungus, APK failai lieka šiame ekrane</string>
     <string name="batch_patch_policy_install_mount">Įdiegti arba montuoti pabaigus</string>
     <string name="batch_patch_policy_install_mount_description">Baigusi eilė, kiekviena pataisyta programėlė bus įdiegta arba sumontuota. Išjungus, APK failai liks šiame ekrane</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
@@ -567,6 +568,9 @@ Patikslinta programėlė čia nebus įdiegta. Vietoje to pasirinkite šiam įren
     <string name="batch_patch_in_progress">Paketinis pataisymas jau vykdomas</string>
     <string name="batch_patch_nothing_outdated">Visos pataisytos programos yra atnaujintos</string>
     <string name="batch_queue_add_action">Pridėti į eilę</string>
+    <string name="batch_queue_app_added">%s pridėta į eilę</string>
+    <string name="batch_queue_app_already_added">%s jau yra eilėje</string>
+    <string name="batch_queue_finished_unseen">Pirmiausia peržiūrėkite baigtą eilę, tada pridėkite naujas programėles</string>
     <string name="batch_queue_pending_subtitle">Paspauskite, kad peržiūrėtumėte ir pradėtumėte</string>
     <string name="batch_queue_clear_title">Išvalyti eilę?</string>
     <string name="batch_queue_clear_description">Visos programėlės bus pašalintos iš eilės</string>
@@ -581,7 +585,7 @@ Patikslinta programėlė čia nebus įdiegta. Vietoje to pasirinkite šiam įren
     <string name="home_app_info_uninstall_title">Ištrinti šią programėlę?</string>
     <string name="home_app_info_uninstall_removes_data">Programėlė ir jos duomenys bus pašalinti iš šio įrenginio</string>
     <string name="batch_uninstall_confirm_body">Pasirinktos programos bus visam laikui pašalintos iš jūsų įrenginio</string>
-    <string name="batch_delete_confirm_body">Šioje įrenginyje vis dar esančios programėlės yra pašalinamos kartu su jų duomenimis. Ištrinkami ir išsaugoti pataisyti bei originalūs APK</string>
+    <string name="batch_delete_confirm_body">Šiame įrenginyje vis dar esančios programėlės yra pašalinamos kartu su jų duomenimis. Ištrinkami ir išsaugoti pataisyti bei originalūs APK</string>
     <string name="home_app_info_remove_app_warning">Tai visam laikui ištryns:</string>
     <string name="home_app_info_delete_item_database">Duomenų bazės įrašas</string>
     <string name="home_app_info_delete_item_patched_apk">Patobulintas APK failas</string>
@@ -604,15 +608,17 @@ Patikslinta programėlė čia nebus įdiegta. Vietoje to pasirinkite šiam įren
     <string name="home_app_info_patch_update_available">Pataisos atnaujinimas prieinamas</string>
     <string name="home_app_info_patch_update_available_description">Šiai versijai pasirodė naujesni pataisai. Modifikuokite ją dar kartą, kad gautumėte naujausius ištaisymus</string>
     <string name="home_app_info_app_update_available">Yra programos naujinimas</string>
-    <string name="home_app_info_app_update_available_description">Pataisų šaltiniai palaiko naujesnį šios programėlės versiją. Modifikuokite ją dar kartą, kad perėitumėte prie jos</string>
+    <string name="home_app_info_app_update_available_description">Pataisų šaltiniai palaiko naujesnį šios programėlės versiją. Modifikuokite ją dar kartą, kad pereitumėte prie jos</string>
     <string name="home_app_info_newest_supported_version">Naujausia palaikoma</string>
     <string name="home_app_info_version_move">Įdiegta %1$s, naujausia palaikoma %2$s</string>
     <string name="home_app_info_version_restore">Įdiegta %1$s, pataisyta %2$s</string>
     <string name="home_app_info_app_deleted_warning">Programėlė buvo pašalinta</string>
-    <string name="home_app_info_app_deleted_description">Programėlės nebeyra šiame įrenginyje. Modifikuokite ją dar kartą, kad grąžintumėte ją</string>
+    <string name="home_app_info_app_deleted_description">Programėlės nebėra šiame įrenginyje. Modifikuokite ją dar kartą, kad grąžintumėte ją</string>
     <string name="home_app_info_not_patched_description">Versija be pataisų pakeitė versiją, kurią modifikavo Morphe. Modifikuokite ją dar kartą, kad grąžintumėte juos</string>
     <string name="home_app_info_mount_replaced_description">Kita versija pakeitė prijungtą programėlę, todėl pataisa nebepritaikoma. Atkūrimas grąžina pataisytą versiją</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">„Google Play“ atnaujino prijungtą programą, todėl pataisa nebepritaikoma. Atkūrimas grąžina pataisytą versiją. Kad ji išliktų pataisyta, „Google Play“ programoje išjunkite automatinį atnaujinimą.</string>
+    <string name="home_app_info_mount_hidden">Programėlė yra sumontuota, tačiau veikia be patch\'iaus, nes nemato montavimo. Perkelkite programėlę. Jei tai tęsiasi, išjunkite modulių numontavimą arba slėpimą šiai programėlei savo root valdytoje</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Programėlė yra sumontuota, tačiau atsidaro be patch\'iaus, nes yra \"NoMount\" išimčių sąraše. Pašalinkite ją iš sąrašo ir perkelkite programėlę</string>
     <string name="app_links_title">Palaikomos žiniatinklio nuorodos</string>
     <string name="app_links_description">„Android 12“ ir naujesnėse versijose nuorodos į palaikomus domenus pagal numatytuosius atidaromos naršyklėje, nebent patvirtintos.</string>
     <string name="app_links_unverified_banner_title">Žiniatinklio nuorodos nepatvirtintos</string>
@@ -710,7 +716,7 @@ Patikslinta programėlė čia nebus įdiegta. Vietoje to pasirinkite šiam įren
     <string name="patcher_conflict_title">Paketų konfliktas</string>
     <string name="patcher_conflict_hint">Įdiegta programėlė pasirašyta kitu raktu, todėl „Android“ jos negali atnaujinti. Pirmiausia ją pašalinkite. Tai ištrins jos duomenis</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
-    <string name="patcher_conflict_other_key_hint">Atrodos, kad įdiegta programėlė jau yra pataisyta, tačiau naudojamas kitas pasirašymo raktas. Norėdami išsaugoti duomenis, importuokite tą raktą į %1$s ir pataisykite vėl. Be rakto pirmiausia ištrinkite programėlę. Tai ištrins jos duomenis</string>
+    <string name="patcher_conflict_other_key_hint">Atrodo, kad įdiegta programėlė jau yra pataisyta, tačiau naudojamas kitas pasirašymo raktas. Norėdami išsaugoti duomenis, importuokite tą raktą į %1$s ir pataisykite vėl. Be rakto pirmiausia ištrinkite programėlę. Tai ištrins jos duomenis</string>
     <string name="patcher_conflict_newer_hint">\"Android\" negali pakeisti įdiegtos programėlės senesne versija. Norėdami išsaugoti duomenis, pataisykite tą pačią arba naujesnę versiją, arba pirmiausia ištrinkite programėlę</string>
     <string name="patcher_conflict_key_installed">Įdiegtas raktas</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
@@ -909,40 +915,53 @@ Pašalinus bus visam laikui ištrinti visi programos duomenys."</string>
     <string name="settings_appearance_pure_black">Gili juoda</string>
     <string name="settings_appearance_pure_black_description">Naudoja grynus juodus fonus</string>
     <string name="settings_appearance_color_accents">Programų ir šaltinių spalvos</string>
-    <string name="settings_appearance_color_accents_description">Naudojamas kiekvienos programėlės ir šaltinio spalva, o ne akcentinė</string>
+    <string name="settings_appearance_color_accents_description">Naudojama kiekvienos programėlės ir šaltinio spalva, o ne akcentinė</string>
     <string name="settings_appearance_outlines">Kontūrai</string>
     <string name="settings_appearance_outlines_description">Nubrėžia ploną kraštą aplink korteles, skydelius ir mygtukus</string>
     <string name="settings_appearance_glass">Stiklo stilius</string>
     <string name="settings_appearance_blur">Blukinimas</string>
     <string name="settings_appearance_glass_solid">Vienlydis</string>
-    <string name="settings_appearance_glass_solid_description">Paslepia tai, kas slyja po antraščių, juostų ir panelių</string>
+    <string name="settings_appearance_glass_solid_description">Paslepia tai, kas slenka po antraščių, juostų ir panelių</string>
     <!-- Glass that blurs what is behind it -->
-    <string name="settings_appearance_glass_frosted">Matuminis</string>
+    <string name="settings_appearance_glass_frosted">Matinis</string>
     <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
     <string name="settings_appearance_glass_liquid">Skystas</string>
-    <string name="settings_appearance_glass_liquid_description">Lygiai per lėšį išlenkia tai, kas slyja po antraščių, juostų ir panelių</string>
+    <string name="settings_appearance_glass_liquid_description">Lygiai per lęšį išlenkia tai, kas slenka po antraščių, juostų ir panelių</string>
     <string name="settings_appearance_blur_description">Neryškiuoja tai, kas slenka po antraštėmis, juostomis ir skyriais</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Programėlės kalba</string>
-    <string name="settings_appearance_app_language_current">Dabartinė kalba</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
-    <string name="settings_appearance_translation_language">Vertinti turinį į</string>
+    <string name="settings_appearance_translation_language">Versti turinį į</string>
     <string name="settings_appearance_translation_language_automatic_description">Programėlės kalba arba įrenginio kalba, kai programėlė yra anglų kalba</string>
     <string name="settings_appearance_translate">Padėti versti „Morphe“</string>
     <string name="settings_appearance_translations_info_title">Kai kurių kalbų vertimų gali trūkti arba jie gali būti nepilni</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Sąsajos mastelis</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Pagrindinis ekranas</string>
-    <string name="settings_appearance_screens">Ekranai</string>
     <string name="settings_appearance_greeting_phrases">Pasveikinimo frazės</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Rodo pasisveikinimo žinutę</string>
     <string name="settings_appearance_repatch_notice">Pakartotinio pataisymo pranešimas</string>
     <string name="settings_appearance_repatch_notice_description">Rodo pranešimą, kai pataisytas programėles galima atnaujinti</string>
+    <string name="settings_appearance_swipes">Kortelių braukimas</string>
+    <string name="settings_appearance_swipes_description">Pasirinkite, ką atliks programėlės kortelės braukimas kiekviena puse, tada išbandykite tai su šia kortele</string>
+    <string name="settings_appearance_swipes_left">Braukyti į kairę</string>
+    <string name="settings_appearance_swipes_right">Braukyti į dešinę</string>
+    <string name="home_swipe_none">Nieko</string>
+    <string name="home_swipe_switch_page">Keisti puslapį</string>
+    <string name="home_swipe_patches_description">Rodo programėlei prieinamus pataisymus</string>
+    <string name="home_swipe_whats_new_description">Rodo pataisyto programėlės naujienas</string>
+    <string name="home_swipe_patch_description">Pradeda programėlės taisymą arba perkuria ją, jei ji jau yra pataisyta</string>
+    <string name="home_swipe_queue_description">Prideda programėlę į grupinio apdorojimo eilę, kuri palieka pagrindiniame ekrane, kol ją paleidite</string>
+    <string name="home_swipe_open_description">Atidaro programėlę, jei ji yra įdiegta</string>
+    <string name="home_swipe_reinstall_description">Pakartotinai įdiegia išsaugotą pataisytą APK po programėlės pašalinimo</string>
+    <string name="home_swipe_sources_description">Pasirinkite, kurie šaltiniai modifikuos programėlę</string>
+    <string name="home_swipe_hide_description">Paslepia kortelę iš pagrindinio ekrano</string>
+    <string name="home_swipe_delete_description">Ištrina modifikuotą programėlę iš įrenginio ir iš Morphe</string>
+    <string name="home_swipe_switch_page_description">Pereina į kitą puslapį, kaip ir braukiant šalia kortelių</string>
+    <string name="home_swipe_none_description">Kortelė lieka vietoje, kad niekas nebūtų atlikta netyčia</string>
     <string name="settings_appearance_more_apps_card">„Daugiau programų“ kortelė</string>
     <string name="settings_appearance_more_apps_card_description">Rodo kortelę po programėlėmis, vedančią į bendruomenės pataisymus</string>
-    <string name="settings_appearance_games_button">Žaidimų mygtukas</string>
-    <string name="settings_appearance_games_button_description">Rodo mygtuką į mini-žaidimus atnaujinimo metu ir rezultate</string>
     <string name="settings_appearance_app_card_colors">Kortelių spalvos</string>
     <string name="settings_appearance_app_card_colors_default">Numatytasis</string>
     <string name="settings_appearance_app_card_colors_default_description">Priskirkite kiekvienai programėliui ir šaltiniui savo spalvą</string>
@@ -1020,6 +1039,8 @@ Pataisoms tai įtakos neturi: įjunkite išankstines pataisas kiekvienam šaltin
     <string name="settings_advanced_update_interval_battery_warning">Fono patikros gali neveikti patikimai įrenginiuose, kurie riboja fono programėles, pavyzdžiui, „Xiaomi“, „Huawei“, „Samsung“ ir „OnePlus“</string>
     <string name="settings_advanced_external_batch_patch">Leisti išorinius paleidimus</string>
     <string name="settings_advanced_external_batch_patch_description">Leidžia automatizavimo programėlėms pradėti paketinį pataisymą</string>
+    <string name="settings_appearance_games_button">Žaidimų mygtukas</string>
+    <string name="settings_appearance_games_button_description">Rodo mygtuką į mini-žaidimus pataisymo metu ir rezultate</string>
     <string name="external_batch_patch_title">Pradėti paketinį pataisymą?</string>
     <string name="external_batch_patch_description">%s nori, kad „Morphe“ pataisytų ir įdiegtų programas</string>
     <string name="external_batch_patch_trust_caller">Visada leisti šiai programai</string>
@@ -1064,7 +1085,7 @@ Pataisoms tai įtakos neturi: įjunkite išankstines pataisas kiekvienam šaltin
     <!-- "%1$s" is the name of the code host, "%2$s" is the account name -->
     <string name="settings_advanced_access_token_account">Prisijungta prie %1$s kaip %2$s</string>
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
-    <string name="settings_advanced_access_token_rejected">%s šį raktą atmetė. Galbūt jis pasenoko arba buvo panaikintas</string>
+    <string name="settings_advanced_access_token_rejected">%s šį raktą atmetė. Galbūt jis pasenęs arba buvo panaikintas</string>
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_unreachable">Nepavyko susisiekti su %s, kad būtų patikrintas šis raktas</string>
     <string name="settings_advanced_github_pat_export_include_label">Įtraukti į nustatymų eksportą</string>
@@ -1168,14 +1189,14 @@ Vaizdų matmenys turi būti tokie:
     <string name="mount_stock_restore_failed_message">„Android“ atmetė išsaugotą originalų APK. Įdiekite atitinkančią originalią versiją ir bandykite prijungti dar kartą</string>
     <string name="mount_stock_mismatch_message">Įdiegta programėlė nėra originali. Pasirinkite originalų APK arba pakartotinai įdiekite gamyklinę versiją ir dar kartą pabandykite prijungti (Mount)</string>
     <string name="mount_downgrade_title">Įdiegti senesnę versiją?</string>
-    <string name="mount_downgrade_message">%1$s %2$s yra įdiegta. Montuojant šį pataikymą, ant jos bus įdiegta senesnė versija %3$s ir išsaugomi programėlės duomenys</string>
+    <string name="mount_downgrade_message">%1$s %2$s yra įdiegta. Montuojant šią pataisą, ant jos bus įdiegta senesnė versija %3$s ir išsaugomi programėlės duomenys</string>
     <string name="mount_downgrade_notice">Naujesnės versijos išsaugoti duomenys gali neatsidaryti senesnėje, todėl programėlė gali lūžti paleidžiant, kol duomenys bus išvalyti</string>
     <string name="installer_status_shizuku_unsupported">Įdiegta „Shizuku“ versija nepalaikoma</string>
     <string name="installer_action_open_shizuku">Atidaryti „Shizuku“</string>
     <string name="installer_hint_generic">Diegimas nepavyko. Bandykite dar kartą arba pasirinkite kitą diegimo įrankį</string>
-    <string name="installer_hint_conflict_system">Įdengta sisteminė programėlė su šiuo paketo pavadimu, o sisteminių programėlių pašalinti negalima. Patikslinkite ją naudojant unikalią paketo pavadinimą arba įmontuokite ją naudojant root teisėmis</string>
+    <string name="installer_hint_conflict_system">Įdengta sisteminė programėlė su šiuo paketo pavadimu, o sisteminių programėlių pašalinti negalima. Pataisykite ją naudojant unikalią paketo pavadinimą arba įmontuokite ją naudojant root teisėmis</string>
     <string name="installer_hint_conflict_elsewhere">Kito pasirašymo kopija šios programėlės yra įdiegta kitam šio įrenginio vartotojui arba kitame profilyje, pavyzdžiui, darbo profilyje ar privačioje erdvėje. Tai taip pat gali būti programėlė, kuri buvo ištrinta, bet jos duomenys buvo išsaugoti. Norėdami tęsti, pašalinkite tą kopiją</string>
-    <string name="installer_hint_conflict_permissions">Šios programėlės dalijasi leidimais su šia programėle ir turi skirtingus parašus: %s. Pašalinkite jas arba patikslinkite šią programėlę naudojant unikalią paketo pavadinimą</string>
+    <string name="installer_hint_conflict_permissions">Šios programėlės dalijasi leidimais su šia programėle ir turi skirtingus parašus: %s. Pašalinkite jas arba pataisykite šią programėlę naudojant unikalią paketo pavadinimą</string>
     <string name="installer_hint_conflict_permissions_unremovable">Šios programėlės dalijasi leidimais su šia programėle ir yra pasirašytos kitaip: %s. Kai kurių čia pašalinti neįmanoma, todėl modifikuokite šią programėlę naudodami jai skirtą paketo pavadinimą</string>
     <string name="installer_confirm_notification_title">Patvirtinkite diegimą</string>
     <string name="installer_confirm_notification_text">Palieskite, kad užbaigtumėte pataisytos programos diegimą</string>
@@ -1213,7 +1234,7 @@ Vaizdų matmenys turi būti tokie:
     <string name="settings_auto_uninstall_warning_title">Įjungti automatinį pašalinimą?</string>
     <string name="settings_auto_uninstall_warning_message">Jei „Android“ praneša apie parašo konfliktą automatinio diegimo per „Shizuku“ metu, „Morphe“ pašalins esamą programą prieš įdiegdamas pataisytą APK</string>
     <string name="settings_auto_uninstall_warning_risk">Tai gali pašalinti programos duomenis. Jei po pašalinimo pataisytas APK neįdiegiamas, ankstesnės programos gali jau nebebūti</string>
-    <string name="installer_shizuku_status_action">Būsenas</string>
+    <string name="installer_shizuku_status_action">Būsena</string>
     <string name="installer_shizuku_status_title">„Shizuku“ būsena</string>
     <string name="installer_shizuku_status_ready">Paruošta</string>
     <string name="installer_shizuku_status_issue">Reikia dėmesio</string>
@@ -1284,7 +1305,7 @@ Išsami informacija: %2$s"</string>
     <string name="settings_system_morphe_settings">„Morphe“ nustatymai</string>
     <string name="settings_system_import_manager_settings_description">Kuria atsargines kopijas ir atkuria jūsų „Morphe“ nustatymus</string>
     <string name="settings_system_export_manager_settings_title">Eksportuoti „Morphe“ nustatymus</string>
-    <string name="settings_system_export_manager_settings_description">Išsirinktas nustatymus išsaugo į failą</string>
+    <string name="settings_system_export_manager_settings_description">Išsaugo pasirinktus nustatymus į failą</string>
     <string name="settings_system_import_manager_settings_file_description">Atkuria nustatymus iš atsarginio kopijos failo</string>
     <string name="settings_system_auto_backup">Automatinė atsarginė kopija</string>
     <string name="settings_system_auto_backup_switch">Kurti atsargines kopijas automatiškai</string>
@@ -1299,8 +1320,8 @@ Išsami informacija: %2$s"</string>
     <string name="settings_system_auto_backup_interval">Atsarginių kopijų dažnumas</string>
     <string name="settings_system_auto_backup_signing_key">Įtraukti pasirašymo raktą</string>
     <string name="settings_system_auto_backup_signing_key_description">Išsaugo programėlių modifikacijas pasirašantį raktą šalia nustatymų</string>
-    <string name="settings_system_auto_backup_signing_key_warning_title">Ar atsirinkti pasirašymo raktą?</string>
-    <string name="settings_system_auto_backup_signing_key_warning_message">Bet kas, gavęs šį failą, gali pasirašyti atnaujinimus, kurie bus įdiegti virš jūsų modifikuotų programėlių. Laikykite aplanką privačiu ir bendraukite juo tik su savo įrenginiais</string>
+    <string name="settings_system_auto_backup_signing_key_warning_title">Kurti pasirašymo rakto atsarginę kopiją?</string>
+    <string name="settings_system_auto_backup_signing_key_warning_message">Bet kas, gavęs šį failą, gali pasirašyti atnaujinimus, kurie bus įdiegti virš jūsų modifikuotų programėlių. Laikykite aplanką privačiu ir bendrinkite juo tik su savo įrenginiais</string>
     <string name="settings_system_auto_backup_footer">Kopija išsaugoma, kai paliekate „Morphe“ po kažko pakeitimo. Išlaikomos naujausios %s</string>
     <string name="settings_system_auto_backup_failed">Nepavyko išsaugoti paskutinės atsarginės kopijos. Pasirinkite aplanką dar kartą</string>
     <string name="settings_system_import_manager_settings_fail">Nepavyko importuoti „Morphe“ nustatymų: %s</string>
@@ -1348,8 +1369,8 @@ Išsami informacija: %2$s"</string>
     <string name="settings_system_storage_temporary_title">Laikinieji failai</string>
     <string name="settings_system_storage_temporary_description">Darbo failai, sukurti pataisymo metu</string>
     <string name="settings_system_storage_clear_all">Išvalyti visas talpyklas</string>
-    <string name="settings_system_storage_clear_all_description">Visi aukščiau išvardinti grynadyviai</string>
-    <string name="settings_system_storage_clear_all_confirm">Visi aukščiau nurodyti grynadyviai bus išvalyti. Originalūs ir pataisyti APK failai bus išsaugoti</string>
+    <string name="settings_system_storage_clear_all_description">Visos aukščiau išvardintos talpyklos</string>
+    <string name="settings_system_storage_clear_all_confirm">Visos aukščiau nurodytos talpyklos bus išvalytos. Originalūs ir pataisyti APK failai bus išsaugoti</string>
     <string name="settings_system_storage_cleared">Atlaisvinta %s</string>
     <string name="settings_system_storage_patch_running_warning">Veikia pataisymas ir naudoja šiuos failus. Jei jų dabar ištrinsite, jis nepavyks</string>
     <string name="settings_system_storage_clear_anyway">Vis tiek išvalyti</string>
@@ -1359,12 +1380,12 @@ Išsami informacija: %2$s"</string>
     <string name="settings_system_save_original_apks_title">Išsaugoti originalius APK</string>
     <string name="settings_system_save_original_apks_description">Pakartotinai modifikuojant naudoti originalų APK, vėl nepasirenkant failo</string>
     <string name="settings_system_save_patched_apks_title">Išsaugoti pataisytus APK</string>
-    <string name="settings_system_save_patched_apks_description">Pasaugoti kopiją, kad būtų galima eksportuoti arba persiųsti vėliau</string>
+    <string name="settings_system_save_patched_apks_description">Išsaugoti kopiją, kad būtų galima eksportuoti arba įdiegti iš naujo vėliau</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">Pataisyti APK</string>
     <string name="settings_system_patched_apks_empty">Dar nėra išsaugotų pataisytų APK</string>
     <string name="settings_system_patched_apks_delete_title">Ištrinti pataisytą APK?</string>
-    <string name="settings_system_patched_apks_deleted">Patobulintas APK ištrintas</string>
+    <string name="settings_system_patched_apks_deleted">Pataisytas APK ištrintas</string>
     <string name="settings_system_patched_apks_delete_all_title">Ištrinti visus pataisytus APK?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">Originalūs APK</string>
@@ -1402,7 +1423,7 @@ Išsami informacija: %2$s"</string>
     <string name="selection_set_deleted">%s ištrinta</string>
     <string name="selection_set_renamed">Pervardyta į %s</string>
     <string name="selection_set_rename_title">Pervardyti rinkinį</string>
-    <string name="selection_set_rename_description">Naudojant kitos rinkinys pavadinimą, tas rinkinys bus pakeistas</string>
+    <string name="selection_set_rename_description">Naudojant kito rinkinio pavadinimą, tas rinkinys bus pakeistas</string>
     <string name="selection_set_delete_title">Ištrinti rinkinį?</string>
     <string name="selection_set_delete_message">Ši operacija visiškai ištrins rinkinį %s</string>
     <string name="copy_selection_empty">Nėra kitų išsaugotų pasirinkimų, iš kurių būtų galima kopijuoti</string>
@@ -1458,7 +1479,7 @@ Išsami informacija: %2$s"</string>
     <string name="about_link_donate">Aukoti</string>
     <string name="about_link_website">Svetainė</string>
     <string name="about_link_translations">Vertimai</string>
-    <string name="contributors">Kūryboi</string>
+    <string name="contributors">Prisidėjėliai</string>
     <!-- Periods the contributors are listed for, picked from a menu in the header -->
     <string name="contributors_all_time">Visą laiką</string>
     <string name="contributors_6_months">6 mėnesiai</string>
@@ -1691,6 +1712,7 @@ Išsami informacija: %2$s"</string>
     <string name="onboarding_signing_key_desc">Sukurkite rakto, pasirašančio jūsų pataisytas programėles, atsarginę kopiją. Be jo jas bus galima atnaujinti tik jas pašalinus</string>
     <string name="onboarding_swipe_title">Braukimo gestai</string>
     <string name="onboarding_swipe_desc">Braukite dešinėn programos kortelėje, kad pamatytumėte galimas pataisas. Braukite kairėn, kad paslėptumėte kortelę iš pradinio ekrano</string>
+    <string name="onboarding_swipe_custom_desc">Braukite programėlės kortele, kad atliktumėte greituosius veiksmus. Pasirinkite, ką atliks kiekviena kryptis, nustatymuose, skiltyje „Išvaizda“</string>
     <string name="onboarding_settings_desc">Tinkinkite „Morphe“: išvaizdą, išplėstines parinktis ir sistemos įrankius</string>
     <string name="onboarding_sources_patches_desc">Palieskite, kad pamatytumėte visas iš šio šaltinio prieinamas pataisas</string>
     <string name="onboarding_sources_version_desc">Palieskite versiją, kad pamatytumėte visą šio šaltinio pakeitimų žurnalą</string>

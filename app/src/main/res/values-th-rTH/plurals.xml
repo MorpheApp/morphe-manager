@@ -34,6 +34,9 @@
         <item quantity="other">เพิ่ม %s แหล่งที่มา</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="other">ไม่สามารถอัปเดตแหล่งที่มา %s แหล่งได้</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="other">แหล่งที่มาแพตช์สำหรับ %s แอป</item>
     </plurals>
@@ -159,6 +162,9 @@
         <item quantity="other">%1$s · %2$d ใหม่</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="other">รุ่นใหม่ %1$s รุ่น ตั้งแต่ %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="other">เปิดใช้งานแล้ว %d ลิงก์</item>
     </plurals>

@@ -43,6 +43,10 @@
         <item quantity="other">%s дереккөзді қосу</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s дереккөзін жаңарту мүмкін болмады</item>
+        <item quantity="other">%s дереккөзін жаңарту мүмкін болмады</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">%s қолданбасы үшін патч көздері</item>
         <item quantity="other">%s қолданбалар үшін патч көздері</item>
@@ -56,8 +60,8 @@
         <item quantity="other">%s таңдалған патчтар басқа қолданба нұсқалары үшін жасалған және жұмыс істемеуі мүмкін</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
-        <item quantity="one">%s көз жасырындалды. Көрсету үшін түктіңіз</item>
-        <item quantity="other">%s көздер жасырындалды. Көрсету үшін түктіңіз</item>
+        <item quantity="one">%s көз жасырылды. Көрсету үшін түртіңіз</item>
+        <item quantity="other">%s көздер жасырылды. Көрсету үшін түртіңіз</item>
     </plurals>
     <plurals name="source_count">
         <item quantity="one">%s дереккөз </item>
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d жаңа</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%2$s нұсқасынан бастап %1$s жаңа шығарылым</item>
+        <item quantity="other">%2$s нұсқасынан бастап %1$s жаңа шығарылым</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d сілтеме қосылды</item>
         <item quantity="other">%d сілтеме қосылды</item>

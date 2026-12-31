@@ -21,10 +21,10 @@
         <item quantity="other">%s pataisų</item>
     </plurals>
     <plurals name="universal_patch_count">
-        <item quantity="one">%s univeralus pataisymas</item>
-        <item quantity="few">%s universalūs pataisymax</item>
-        <item quantity="many">%s universalūs pataisymax</item>
-        <item quantity="other">%s universalūs pataisymax</item>
+        <item quantity="one">%s universalus pataisymas</item>
+        <item quantity="few">%s universalūs pataisymai</item>
+        <item quantity="many">%s universalių pataisymų</item>
+        <item quantity="other">%s universalių pataisymų</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -61,6 +61,12 @@
         <item quantity="other">Pridėti %s šaltinių</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s šaltinio nepavyko atnaujinti</item>
+        <item quantity="few">%s šaltinių nepavyko atnaujinti</item>
+        <item quantity="many">%s šaltinių nepavyko atnaujinti</item>
+        <item quantity="other">%s šaltinių nepavyko atnaujinti</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Pataisos šaltiniai %s programai</item>
         <item quantity="few">Pataisos šaltiniai %s programoms</item>
@@ -75,9 +81,9 @@
     </plurals>
     <plurals name="expert_mode_other_versions_notice">
         <item quantity="one">%s pasirinktas pataisymas yra skirtas kitoms programėlės versijoms ir gali neveikti</item>
-        <item quantity="few">%s pasirinkti pataisymaxai yra skirti kitoms programėlės versijoms ir gali neveikti</item>
-        <item quantity="many">%s pasirinkti pataisymaxai yra skirti kitoms programėlės versijoms ir gali neveikti</item>
-        <item quantity="other">%s pasirinkti pataisymaxai yra skirti kitoms programėlės versijoms ir gali neveikti</item>
+        <item quantity="few">%s pasirinkti pataisymai yra skirti kitoms programėlės versijoms ir gali neveikti</item>
+        <item quantity="many">%s pasirinktų pataisymų yra skirta kitoms programėlės versijoms ir gali neveikti</item>
+        <item quantity="other">%s pasirinktų pataisymų yra skirta kitoms programėlės versijoms ir gali neveikti</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s šaltinis paslėptas. Palieskite norint parodyti</item>
@@ -147,7 +153,7 @@
     </plurals>
     <plurals name="batch_delete_summary">
         <item quantity="one">Ištrinta %s programėlė</item>
-        <item quantity="few">Ištrinta %s programėlės</item>
+        <item quantity="few">Ištrintos %s programėlės</item>
         <item quantity="many">Ištrinta %s programėlių</item>
         <item quantity="other">Ištrinta %s programėlių</item>
     </plurals>
@@ -172,10 +178,10 @@
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">
-        <item quantity="one">%s programėlė sureguliuota su įspėjimais</item>
-        <item quantity="few">%s programėlės sureguliuotos su įspėjimais</item>
-        <item quantity="many">%s programėlių sureguliuota su įspėjimais</item>
-        <item quantity="other">%s programėlių sureguliuota su įspėjimais</item>
+        <item quantity="one">%s programėlė pataisyta su įspėjimais</item>
+        <item quantity="few">%s programėlės pataisytos su įspėjimais</item>
+        <item quantity="many">%s programėlių pataisyta su įspėjimais</item>
+        <item quantity="other">%s programėlių pataisyta su įspėjimais</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s programėlė bus praleista, kol jos bus APK, iš kurios galima bus atlikti pataisymą</item>
@@ -187,19 +193,19 @@
         <item quantity="one">%s programa eilėje</item>
         <item quantity="few">%s programos eilėje</item>
         <item quantity="many">%s programų eilėje</item>
-        <item quantity="other">%s programos eilėje</item>
+        <item quantity="other">%s programų eilėje</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
         <item quantity="one">%s paslėptas pranešimas, bakstelėkite norėdami jį rodyti</item>
         <item quantity="few">%s paslėpti pranešimai, bakstelėkite norėdami juos rodyti</item>
-        <item quantity="many">%s paslėptų pranešimų, baktelėkite norėdami juos rodyti</item>
+        <item quantity="many">%s paslėptų pranešimų, bakstelėkite norėdami juos rodyti</item>
         <item quantity="other">%s paslėptų pranešimų, bakstelėkite norėdami juos rodyti</item>
     </plurals>
     <plurals name="repatch_available_count">
         <item quantity="one">%s programą galima atnaujinti</item>
         <item quantity="few">%s programas galima atnaujinti</item>
         <item quantity="many">%s programų galima atnaujinti</item>
-        <item quantity="other">%s programas galima atnaujinti</item>
+        <item quantity="other">%s programų galima atnaujinti</item>
     </plurals>
     <!-- Shown beside a waiting queue, counting the apps not in it yet -->
     <plurals name="repatch_available_more_count">
@@ -215,10 +221,10 @@
         <item quantity="other">Praleista %s programų</item>
     </plurals>
     <plurals name="settings_system_import_skipped_sources">
-        <item quantity="one">Importuota, išskyrus %s šaltinio pasirinkimus, kurie nepridėta į šį įrenginį</item>
-        <item quantity="few">Importuota, išskyrus %s šaltinių pasirinkimus, kurie nepridėta į šį įrenginį</item>
-        <item quantity="many">Importuota, išskyrus %s šaltinių pasirinkimus, kurie nepridėta į šį įrenginį</item>
-        <item quantity="other">Importuota, išskyrus %s šaltinių pasirinkimus, kurie nepridėta į šį įrenginį</item>
+        <item quantity="one">Importuota, išskyrus %s šaltinio pasirinkimus, kurie nepridėti į šį įrenginį</item>
+        <item quantity="few">Importuota, išskyrus %s šaltinių pasirinkimus, kurie nepridėti į šį įrenginį</item>
+        <item quantity="many">Importuota, išskyrus %s šaltinių pasirinkimus, kurie nepridėti į šį įrenginį</item>
+        <item quantity="other">Importuota, išskyrus %s šaltinių pasirinkimus, kurie nepridėti į šį įrenginį</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s šaltinis įdiegtas</item>
@@ -306,6 +312,12 @@
         <item quantity="other">%1$s · %2$d naujų</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s naujas leidimas nuo %2$s</item>
+        <item quantity="few">%1$s nauji leidimai nuo %2$s</item>
+        <item quantity="many">%1$s nauji leidimai nuo %2$s</item>
+        <item quantity="other">%1$s nauji leidimai nuo %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d nuoroda įjungta</item>
         <item quantity="few">%d nuorodos įjungtos</item>

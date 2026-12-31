@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Versi tanpa tampalan dipasang</string>
     <string name="home_app_status_newer_version">Kemas kini ke %s</string>
     <string name="home_app_status_newer_patches">Tampalan baharu</string>
+    <string name="home_app_status_mount_hidden">Patch tersembunyi daripada apl</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -35,7 +36,7 @@
     <string name="android_11_bug_dialog_title">Pepijat Android 11</string>
     <string name="android_11_bug_dialog_description">Kebenaran pemasangan aplikasi mesti diberikan lebih awal untuk mengelakkan pepijat dalam sistem Android 11 yang akan menjejaskan pengalaman pengguna secara negatif</string>
     <string name="deep_link_add_source_title">Tambah sumber</string>
-    <string name="deep_link_add_source_message">Adakah anda mahu tambahkan sumber tampalan ini ke Morphie</string>
+    <string name="deep_link_add_source_message">Adakah anda mahu tambahkan sumber tampalan ini ke Morphe</string>
     <string name="deep_link_add_source_warning">Hanya tambahkan sumber yang anda percayai</string>
     <!-- Shown under the app a link was opened for -->
     <string name="deep_link_add_source_only_app">Hanya aplikasi ini ditambah. Anda boleh menambah aplikasi lain daripada senarai aplikasi sumber</string>
@@ -48,8 +49,10 @@
     <string name="mpp_import_unreadable">Fail ini tidak dapat dibaca</string>
     <string name="incoming_file_not_patch_source">Fail ini bukan sumber tampalan</string>
     <!-- Home Screen - Update Notifications -->
-    <string name="home_update_available">Kemas kini Morphie tersedia</string>
+    <string name="home_update_available">Kemas kini Morphe tersedia</string>
     <string name="home_update_available_subtitle">Kemas kini baharu tersedia untuk di muat turun</string>
+    <string name="home_whats_new_subtitle">Ketik untuk melihat apa yang baharu</string>
+    <string name="home_manager_update_failed_subtitle">Ketik untuk melihat apa yang tidak kena</string>
     <string name="home_blocked_source_title">Sumber tampalan disekat dikesan</string>
     <string name="home_blocked_source_subtitle">Ketuk untuk menyemak dan mengalih keluar</string>
     <string name="home_metadata_errors_title">Sesetengah sumber tampalan tidak tersedia</string>
@@ -62,6 +65,7 @@
     <string name="home_source_updates_subtitle">Ketik untuk memuat turunnya</string>
     <string name="home_repatch_available_subtitle">Tampalan baharu atau versi aplikasi</string>
     <string name="home_repatch_available_add_subtitle">Ketik untuk tambah ke dalam giliran</string>
+    <string name="home_update_incomplete">Kemas kini tidak lengkap</string>
     <string name="home_update_error">Kemas kini gagal</string>
     <string name="home_update_error_subtitle">Sesuatu tidak kena semasa mengemas kini sumber</string>
     <string name="home_updating_sources">Kemas kini sumber-sumber… </string>
@@ -271,6 +275,8 @@
     <string name="sources_signing_key_changed_local">Fail ini tidak ditandatangani oleh kunci yang digunakan oleh sumber ini sebelum ini. Untuk mempercayainya, padam sumber tersebut dan tambah fail itu sekali lagi</string>
     <string name="sources_release_incomplete_named">\'%s\' tidak dikemas kini kerana keluaran terbarunya tidak mempunyai tampalan yang boleh dimuatkan oleh Morphe</string>
     <string name="sources_release_incomplete_local">Fail ini tidak mempunyai tampalan yang boleh dimuatkan oleh Morphe. Ia berkemungkinan dibina tanpa sokongan Android</string>
+    <string name="sources_signing_key_changed">Kunci menandatangani telah berubah</string>
+    <string name="sources_signing_key_missing">Keluaran tidak ditandatangani</string>
     <string name="sources_signing_key_trust_message">Keluaran terbaru ditandatangani oleh kunci yang berbeza. Sama ada pembangun telah menggantikan kunci mereka, atau orang lain telah menerbitkan keluaran ini. Hanya percayainya jika pembangun telah mengumumkan kunci baharu</string>
     <string name="sources_signing_key_trust_message_unsigned">Keluaran terbaru tidak ditandatangani. Sama ada pembangun telah berhenti menandatangani keluaran, atau orang lain telah menerbitkan keluaran ini. Hanya percayainya jika pembangun telah mengumumkannya</string>
     <string name="sources_signing_key_trusted">Kunci dipercayai</string>
@@ -336,7 +342,7 @@
     <string name="home_download_instructions_download_button_toast_4">Belum lagi… belum lagi… 🙈</string>
     <string name="home_download_instructions_download_button_toast_5">Okey, saya menghormati dedikasi ini 🫡</string>
     <string name="home_download_instructions_download_button_toast_6">Anda kini penguji butang Morphe yang rasmi 🏅</string>
-    <string name="home_download_instructions_step3">Tunggu untuk muat turun selesai, dan &lt;b&gt;jangan muat turun&lt;/b&gt; APK itu</string>
+    <string name="home_download_instructions_step3">Tunggu untuk muat turun selesai, dan &lt;b&gt;jangan pasang&lt;/b&gt; APK itu</string>
     <string name="home_download_instructions_step3_mount">Tunggu untuk mhat turun selesai, kemudian &lt;b&gt;instal APK itu&lt;/b&gt;</string>
     <string name="home_download_instructions_step4">Selepas muat turun selesai, pulang ke Morphe</string>
     <string name="home_download_instructions_step4_mount">Selepas pasang APK asal, pulang ke Morphe</string>
@@ -416,6 +422,7 @@ Pilih dari mana untuk mengambil APK tersebut"</string>
 Untuk hasil yang terbaik, aplikasi ini merekomenkan tampalan &lt;b&gt; APK penuh &lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Pilih APK lain</string>
     <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Muat turun APK lain</string>
     <string name="home_foreign_abi_warning_title">APK untuk peranti lain</string>
     <string name="home_foreign_abi_warning_message">"APK ini hanya mempunyai kod asli untuk &lt;b&gt;%1$s&lt;/b&gt;, yang tidak boleh dijalankan oleh peranti ini (&lt;b&gt;%2$s&lt;/b&gt;).
 
@@ -425,6 +432,7 @@ Aplikasi yang telah ditampal tidak akan dipasang di sini. Pilih APK yang dibina 
     <string name="morphe_experimental_app_version_dialog_message">"Versi &lt;b&gt;%s&lt;/b&gt; ini mempunyai sokongan eksperimen awal.
 
 🔧 Jangkakan tingkah laku aplikasi yang pelik atau pepijat yang tidak dikenal pasti sementara tampalan diperhalusi untuk versi aplikasi ini"</string>
+    <string name="home_dialog_unsupported_version_dialog_title">Versi tidak disokong</string>
     <string name="home_dialog_unsupported_version_dialog_description">APK ini bukan versi aplikasi yang disyorkan.
 Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
@@ -561,6 +569,9 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="batch_patch_in_progress">Tampalan kelompok sudah berjalan</string>
     <string name="batch_patch_nothing_outdated">Setiap aplikasi bertampal sudah terkini</string>
     <string name="batch_queue_add_action">Tambah ke giliran</string>
+    <string name="batch_queue_app_added">%s ditambah ke giliran</string>
+    <string name="batch_queue_app_already_added">%s sudah ada dalam giliran</string>
+    <string name="batch_queue_finished_unseen">Semak giliran yang telah selesai terlebih dahulu, kemudian tambah aplikasi baharu</string>
     <string name="batch_queue_pending_subtitle">Ketik untuk menyemak dan mula</string>
     <string name="batch_queue_clear_title">Kosongkan giliran?</string>
     <string name="batch_queue_clear_description">Semua aplikasi akan dialih keluar daripada giliran</string>
@@ -606,7 +617,9 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="home_app_info_app_deleted_description">Aplikasi tidak lagi berada pada peranti ini. Tampal semula untuk mengembalikannya</string>
     <string name="home_app_info_not_patched_description">Versi tanpa tampalan telah menggantikan versi yang ditampal oleh Morphe. Tampal semula untuk mengembalikannya</string>
     <string name="home_app_info_mount_replaced_description">Versi lain telah menggantikan aplikasi yang dipasang, jadi tampalan tidak lagi terpakai. Pulihkan akan mengembalikan versi yang ditampal</string>
-    <string name="home_app_info_mount_replaced_by_play_store_description">Matikan kemas kini automatik untuk aplikasi tersebut di Google Play untuk mengekalkannya ditampal</string>
+    <string name="home_app_info_mount_replaced_by_play_store_description">Google Play mengemas kini aplikasi yang dipasang, jadi tampalan tidak lagi terpakai. Pulihkan akan mengembalikan versi yang ditampal. Matikan kemas kini automatik untuk aplikasi tersebut di Google Play untuk mengekalkannya ditampal</string>
+    <string name="home_app_info_mount_hidden">Apl telah dipasang tetapi berjalan tanpa patch, kerana ia tidak melihat pemasangan tersebut. Mulakan semula apl. Jika ini berterusan, matikan pemasangan semula modul atau penyembunyian untuk apl tersebut dalam pengurus root anda</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Apl telah dipasang tetapi dibuka tanpa patch, kerana ia berada dalam senarai pengecualian NoMount. Keluarkannya daripada senarai, kemudian mulakan semula apl</string>
     <string name="app_links_title">Pautan web disokong</string>
     <string name="app_links_description">Pada Android 12+, pautan ke domain disokong dibuka dalam pelayar anda secara lalai kecuali diluluskan</string>
     <string name="app_links_unverified_banner_title">Pautan web tidak disahkan</string>
@@ -702,7 +715,11 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="patcher_split_step_writing">Menulis APK gabungan</string>
     <string name="patcher_split_step_finalizing">Menyiapkan APK gabungan</string>
     <string name="patcher_conflict_title">Konflik pakej</string>
+    <string name="patcher_conflict_hint">Apl yang dipasang ditandatangani dengan kunci yang berbeza, jadi Android tidak dapat mengemas kininya. Nyahpasang apl tersebut terlebih dahulu. Tindakan ini akan memadamkan datanya</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Aplikasi yang dipasang kelihatan sudah ditampal, tetapi dengan kunci tandatangan yang berbeza. Untuk mengekalkan datanya, import kunci tersebut dalam %1$s dan tampal semula. Tanpa kunci tersebut, nyahpasang aplikasi terlebih dahulu. Ini akan memadamkan datanya</string>
+    <string name="patcher_conflict_newer_hint">Android tidak dapat menggantikan aplikasi yang dipasang dengan versi yang lebih lama. Tampal versi yang sama atau lebih baharu untuk mengekalkan datanya, atau nyahpasang terlebih dahulu</string>
+    <string name="patcher_conflict_key_installed">Kunci dipasang</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Dibina untuk %s, jadi ia mungkin tidak dapat dimulakan di sini. Simpan untuk dipasang pada peranti tersebut</string>
     <string name="patcher_installed_conflict_title">Nyahpasang diperlukan</string>
@@ -914,7 +931,6 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <string name="settings_appearance_blur_description">Mengaburkan apa yang tatal di bawah pengepala, bar dan panel</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Bahasa aplikasi</string>
-    <string name="settings_appearance_app_language_current">Bahasa semasa</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Terjemah kandungan ke dalam</string>
     <string name="settings_appearance_translation_language_automatic_description">Bahasa aplikasi, atau bahasa peranti semasa aplikasi dalam bahasa Inggeris</string>
@@ -922,17 +938,31 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <string name="settings_appearance_translations_info_title">Terjemahan untuk sesetengah bahasa mungkin kurang atau tidak lengkap</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Skala antara muka</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Skrin utama</string>
-    <string name="settings_appearance_screens">Skrin</string>
     <string name="settings_appearance_greeting_phrases">Frasa ucapan</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Menunjukkan mesej ucapan</string>
     <string name="settings_appearance_repatch_notice">Notis tampalan semula</string>
     <string name="settings_appearance_repatch_notice_description">Menunjukkan banner apabila aplikasi yang ditampal boleh dikemas kini</string>
+    <string name="settings_appearance_swipes">Leretan kad</string>
+    <string name="settings_appearance_swipes_description">Pilih tindakan leretan kad aplikasi untuk setiap arah, kemudian cuba pada kad ini</string>
+    <string name="settings_appearance_swipes_left">Sapu kiri</string>
+    <string name="settings_appearance_swipes_right">Sapu kanan</string>
+    <string name="home_swipe_none">Tiada</string>
+    <string name="home_swipe_switch_page">Tukar halaman</string>
+    <string name="home_swipe_patches_description">Menunjukkan tampalan yang tersedia untuk aplikasi</string>
+    <string name="home_swipe_whats_new_description">Menunjukkan nota tampalan bagi aplikasi yang telah ditampal</string>
+    <string name="home_swipe_patch_description">Memulakan proses menampal aplikasi, atau membina semula jika ia sudah ditampal</string>
+    <string name="home_swipe_queue_description">Menambah aplikasi ke dalam barisan kelompok, yang akan menunggu di skrin utama sehingga anda memulakannya</string>
+    <string name="home_swipe_open_description">Membuka aplikasi jika ia dipasang</string>
+    <string name="home_swipe_reinstall_description">Memasang semula APK yang telah ditampal dan disimpan setelah aplikasi dinyahpasang</string>
+    <string name="home_swipe_sources_description">Memilih sumber mana yang menampal aplikasi</string>
+    <string name="home_swipe_hide_description">Menyorokkan kad daripada skrin utama</string>
+    <string name="home_swipe_delete_description">Memadamkan aplikasi yang telah ditampal daripada peranti dan daripada Morphe</string>
+    <string name="home_swipe_switch_page_description">Beralih ke halaman seterusnya, seperti leretan di sebelah kad</string>
+    <string name="home_swipe_none_description">Mengekalkan kad supaya tidak ada apa-apa yang dicetuskan secara tidak sengaja</string>
     <string name="settings_appearance_more_apps_card">Kad lebih banyak aplikasi</string>
     <string name="settings_appearance_more_apps_card_description">Menunjukkan kad di bawah aplikasi yang membawa ke tampalan komuniti</string>
-    <string name="settings_appearance_games_button">Butang Permainan</string>
-    <string name="settings_appearance_games_button_description">Menunjukkan butang ke mini-permainan semasa menampal dan pada hasil</string>
     <string name="settings_appearance_app_card_colors">Warna kad</string>
     <string name="settings_appearance_app_card_colors_default">Lalai</string>
     <string name="settings_appearance_app_card_colors_default_description">Berikan setiap apl dan sumber warna tersendiri</string>
@@ -1010,6 +1040,8 @@ Tampalan tidak terjejas: aktifkan tampalan prakeluaran untuk setiap sumber dalam
     <string name="settings_advanced_update_interval_battery_warning">Semakan latar belakang mungkin tidak berjalan dengan stabil pada peranti yang menyekat aplikasi latar belakang, seperti Xiaomi, Huawei, Samsung dan OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Benarkan pencetus luaran</string>
     <string name="settings_advanced_external_batch_patch_description">Benarkan aplikasi automasi memulakan penambalan kelompok</string>
+    <string name="settings_appearance_games_button">Butang Permainan</string>
+    <string name="settings_appearance_games_button_description">Menunjukkan butang ke mini-permainan semasa menampal dan pada hasil</string>
     <string name="external_batch_patch_title">Mula tampalan kelompok?</string>
     <string name="external_batch_patch_description">%s mahu Morphe menampal dan memasang aplikasi</string>
     <string name="external_batch_patch_trust_caller">Sentiasa benarkan aplikasi ini</string>
@@ -1164,6 +1196,7 @@ Dimensi imej mestilah seperti berikut:
     <string name="installer_action_open_shizuku">Buka Shizuku</string>
     <string name="installer_hint_generic">Pemasangan gagal. Cuba lagi atau tukar kepada pemasang yang berbeza</string>
     <string name="installer_hint_conflict_system">Aplikasi sistem dengan nama pakej ini telah dipasang, dan aplikasi sistem tidak boleh dinyahpasang. Tampalnya di bawah nama pakej tersendiri, atau pasangkannya dengan root</string>
+    <string name="installer_hint_conflict_elsewhere">Salinan aplikasi ini dengan tandatangan berbeza telah dipasang untuk pengguna lain bagi peranti ini atau dalam profil lain, seperti profil kerja atau ruang peribadi. Ia juga mungkin satu salinan yang telah dinyahpasang tetapi datanya dikekalkan. Alih padam salinan tersebut untuk meneruskan</string>
     <string name="installer_hint_conflict_permissions">Aplikasi ini berkongsi kebenaran dengan aplikasi ini dan ditandatangani secara berbeza: %s. Nyahpasang aplikasi tersebut, atau tampal aplikasi ini di bawah nama pakej tersendiri</string>
     <string name="installer_hint_conflict_permissions_unremovable">Aplikasi ini berkongsi kebenaran dengan aplikasi ini dan ditandatangani secara berbeza: %s. Sesetengah tidak boleh dinyahpasang dari sini, jadi tampal aplikasi ini di bawah nama pakejnya sendiri</string>
     <string name="installer_confirm_notification_title">Sahkan pemasangan</string>
@@ -1172,8 +1205,10 @@ Dimensi imej mestilah seperti berikut:
     <string name="installer_external_launched">Membuka %s…</string>
     <string name="installer_external_timeout">%s tidak mengesahkan pemasangan. Semak aplikasi lain dan cuba lagi</string>
     <string name="installer_external_success">%s melaporkan pemasangan berjaya</string>
+    <string name="installer_unavailable_badge">Pemasang tidak tersedia</string>
     <string name="installer_unavailable_message">Pemasang pilihan anda (%s) tidak tersedia pada masa ini. Anda boleh memperbaiki isu itu dan cuba lagi, atau gunakan pemasang standard sebagai gantinya</string>
     <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Anda boleh cuba semula pemasangan</string>
     <string name="installer_choose_another">Pilih pemasang lain</string>
     <string name="installer_play_store_warning_title">Pasang sebagai Play Store?</string>
     <string name="installer_play_store_warning_message">Aplikasi bertampal akan direkodkan sebagai dipasang daripada Google Play Store. Ini boleh membantu perkhidmatan seperti Android Auto mengenalinya sebagai aplikasi Play Store, tetapi ia tidak dijamin untuk setiap aplikasi atau peranti. Tingkah laku mungkin berbeza mengikut versi Android, ROM, jenama peranti dan semakan khusus aplikasi</string>
@@ -1503,6 +1538,7 @@ Butiran: %2$s"</string>
     <string name="filter">Penapis</string>
     <string name="group">Kumpulan</string>
     <string name="reset">Reset</string>
+    <string name="reset_all">Set semula semua</string>
     <string name="apply">Guna</string>
     <string name="confirm">Sahkan</string>
     <string name="warning">Amaran</string>
@@ -1654,6 +1690,7 @@ Butiran: %2$s"</string>
     <string name="update_completed">Kemas kini dipasang</string>
     <string name="install_update_manager_failed">Gagal memasang kemas kini</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Morphe yang dipasang ditandatangani dengan kunci yang berbeza, jadi Android tidak dapat mengemas kininya. Sandarkannya dalam %1$s, nyahpasangnya, kemudian pasang versi baharu daripada %2$s</string>
     <string name="installing_manager_update">Memasang kemas kini…</string>
     <string name="installing_manager_update_hint">Morphe akan ditutup untuk menyelesaikan kemas kini</string>
     <string name="downloading_manager_update">Memuat turun kemas kini…</string>
@@ -1676,6 +1713,7 @@ Butiran: %2$s"</string>
     <string name="onboarding_signing_key_desc">Sandarkan kunci yang menandatangani aplikasi yang dipatch anda. Tanpanya, aplikasi tersebut hanya boleh dikemas kini selepas dinyahpasang</string>
     <string name="onboarding_swipe_title">Gerak isyarat leret</string>
     <string name="onboarding_swipe_desc">Leret ke kanan pada kad aplikasi untuk melihat tampalan yang tersedia. Leret ke kiri untuk menyembunyikan kad daripada skrin utama</string>
+    <string name="onboarding_swipe_custom_desc">Leret kad aplikasi untuk tindakan pantas. Pilih fungsi setiap arah dalam Tetapan, di bawah Penampilan</string>
     <string name="onboarding_settings_desc">Sesuaikan Morphe: penampilan, pilihan lanjutan dan alat sistem</string>
     <string name="onboarding_sources_patches_desc">Ketuk untuk melihat semua tampalan yang tersedia daripada sumber ini</string>
     <string name="onboarding_sources_version_desc">Ketuk versi untuk melihat log perubahan penuh untuk sumber ini</string>

@@ -43,6 +43,10 @@
         <item quantity="other">%s kaynak ekle</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s kaynak güncellenemedi</item>
+        <item quantity="other">%s kaynak güncellenemedi</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">%s uygulama için yama kaynakları</item>
         <item quantity="other">%s uygulama için yama kaynakları</item>
@@ -53,7 +57,7 @@
     </plurals>
     <plurals name="expert_mode_other_versions_notice">
         <item quantity="one">Seçilen %s yama diğer uygulama sürümleri için yapılmıştır ve başarısız olabilir</item>
-        <item quantity="other">Seçilen %s yamalar diğer uygulama sürümleri için yapılmıştır ve başarısız olabilir</item>
+        <item quantity="other">Seçilen %s yama diğer uygulama sürümleri için yapılmıştır ve başarısız olabilir</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s kaynak gizlendi. Göstermek için dokunun</item>
@@ -104,7 +108,7 @@
         <item quantity="other">%s uygulama silindi</item>
     </plurals>
     <plurals name="batch_delete_confirm_title">
-        <item quantity="one">%s uygulama silinsin mi appetite?</item>
+        <item quantity="one">%s uygulama silinsin mi?</item>
         <item quantity="other">%s uygulama silinsin mi?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d yeni</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%2$s sürümünden beri %1$s yeni sürüm</item>
+        <item quantity="other">%2$s sürümünden beri %1$s yeni sürüm</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d bağlantı etkinleştirildi</item>
         <item quantity="other">%d bağlantı etkinleştirildi</item>

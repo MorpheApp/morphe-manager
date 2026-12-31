@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Upatchet version installeret</string>
     <string name="home_app_status_newer_version">Opdater til %s</string>
     <string name="home_app_status_newer_patches">Nye patches</string>
+    <string name="home_app_status_mount_hidden">Patch skjult for appen</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -567,6 +568,9 @@ Den patchede app kan ikke installeres her. Vælg i stedet en APK bygget til denn
     <string name="batch_patch_in_progress">Batch-patchning er allerede i gang</string>
     <string name="batch_patch_nothing_outdated">Alle patchede apps er opdaterede</string>
     <string name="batch_queue_add_action">Tilføj til kø</string>
+    <string name="batch_queue_app_added">%s blev tilføjet til køen</string>
+    <string name="batch_queue_app_already_added">%s er allerede i køen</string>
+    <string name="batch_queue_finished_unseen">Tjek den færdige kø først, og tilføj derefter nye apps</string>
     <string name="batch_queue_pending_subtitle">Tryk for at gennemse og starte</string>
     <string name="batch_queue_clear_title">Ryd køen?</string>
     <string name="batch_queue_clear_description">Alle apps vil blive fjernet fra køen</string>
@@ -613,6 +617,8 @@ Den patchede app kan ikke installeres her. Vælg i stedet en APK bygget til denn
     <string name="home_app_info_not_patched_description">En version uden patches har erstattet den, Morphe patchede. Patch den igen for at bringe dem tilbage</string>
     <string name="home_app_info_mount_replaced_description">En anden version erstattede den monterede app, så patchen ikke længere gælder. Gendannelse sætter den patchede version tilbage</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play opdaterede den monterede app, så patchen ikke længere gælder. Gendannelse sætter den patchede version tilbage. Slå auto-opdatering fra for den i Google Play for at holde den patchet</string>
+    <string name="home_app_info_mount_hidden">Appen er mountet, men kører upatchet, da den ikke ser mountet. Genstart appen. Hvis dette fortsætter, skal du slå afmontering eller skjulning af modulet fra for den i din root-manager</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Appen er mountet, men åbner upatchet, da den er på NoMounts eksklusionsliste. Fjern den fra listen og genstart derefter appen</string>
     <string name="app_links_title">Understøttede weblinks</string>
     <string name="app_links_description">På Android 12+ åbnes links til understøttede domæner som standard i din browser, medmindre de er godkendt</string>
     <string name="app_links_unverified_banner_title">Weblinks ikke verificeret</string>
@@ -737,7 +743,7 @@ Afinstallation sletter permanent alle appdata."</string>
     <string name="patcher_storage_badge_rejected">Kan ikke bruges</string>
     <string name="batch_patch_option_paths_skipped">Patch-indstillingsfiler mangler og vil blive sprunget over: %1$s</string>
     <string name="patcher_missing_patches_title">Nogle patches er væk</string>
-    <string name="patcher_missing_patches_description">Den gemte valgmulighed for denne app refererer til patches, som ingen aktiveret kilde længere tilbyder. Hvis du fortsætter, patches appen uden dem</string>
+    <string name="patcher_missing_patches_description">Den gemte valgmulighed for denne app refererer til patches, som ingen aktiveret kilde længere tilbyder. Hvis du fortsætter, patcher appen uden dem</string>
     <string name="patcher_missing_patches_label">Tilbydes ikke længere</string>
     <string name="patcher_option_paths_gone_title">Patch-indstillingsfiler mangler</string>
     <string name="patcher_option_paths_gone_description">En eller flere patch-indstillinger peger på filer, der ikke længere findes. Fjern stierne for at patche uden dem, eller læg filerne tilbage og prøv igen</string>
@@ -924,7 +930,6 @@ Afinstallation sletter permanent alle appdata."</string>
     <string name="settings_appearance_blur_description">Slører det, der ruller under overskrifter, bjælker og paneler</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">App-sprog</string>
-    <string name="settings_appearance_app_language_current">Nuværende sprog</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Oversæt indhold til</string>
     <string name="settings_appearance_translation_language_automatic_description">App-sprog, eller enhedens sprog, mens appen er på engelsk</string>
@@ -932,17 +937,31 @@ Afinstallation sletter permanent alle appdata."</string>
     <string name="settings_appearance_translations_info_title">Oversættelser for visse sprog kan mangle eller være ufærdige</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Interface-skala</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Startskærm</string>
-    <string name="settings_appearance_screens">Skærme</string>
     <string name="settings_appearance_greeting_phrases">Hilsenfraser</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Viser en hilsen</string>
     <string name="settings_appearance_repatch_notice">Meddelelse om gen-patch</string>
     <string name="settings_appearance_repatch_notice_description">Viser et banner, når patchede apps kan opdateres</string>
+    <string name="settings_appearance_swipes">Kort-swipes</string>
+    <string name="settings_appearance_swipes_description">Vælg, hvad det skal gøre at swipe et app-kort i hver retning, og prøv det derefter på dette kort</string>
+    <string name="settings_appearance_swipes_left">Stryg til venstre</string>
+    <string name="settings_appearance_swipes_right">Stryg til højre</string>
+    <string name="home_swipe_none">Ingen</string>
+    <string name="home_swipe_switch_page">Skift side</string>
+    <string name="home_swipe_patches_description">Viser de tilgængelige patches til appen</string>
+    <string name="home_swipe_whats_new_description">Viser patch-noterne for en patchet app</string>
+    <string name="home_swipe_patch_description">Starter patching af appen, eller genopbygger den, hvis den allerede er patchet</string>
+    <string name="home_swipe_queue_description">Tilføjer appen til batch-køen, som venter på startskærmen, indtil du starter den</string>
+    <string name="home_swipe_open_description">Åbner appen, hvis den er installeret</string>
+    <string name="home_swipe_reinstall_description">Installerer den gemte patchede APK igen efter appen er blevet afinstalleret</string>
+    <string name="home_swipe_sources_description">Vælg hvilke kilder der patcher appen</string>
+    <string name="home_swipe_hide_description">Skjuler kortet fra startskærmen</string>
+    <string name="home_swipe_delete_description">Sletter den patchede app fra enheden og fra Morphe</string>
+    <string name="home_swipe_switch_page_description">Går til næste side, ligesom et swipe ved siden af kortene gør</string>
+    <string name="home_swipe_none_description">Holder kortet stille, så intet aktiveres ved et uheld</string>
     <string name="settings_appearance_more_apps_card">Kort med flere apps</string>
     <string name="settings_appearance_more_apps_card_description">Viser et kort under apps, der fører til community-patches</string>
-    <string name="settings_appearance_games_button">Spil-knap</string>
-    <string name="settings_appearance_games_button_description">Viser en knap til minispillene under patching og på resultatet</string>
     <string name="settings_appearance_app_card_colors">Kortfarver</string>
     <string name="settings_appearance_app_card_colors_default">Standard</string>
     <string name="settings_appearance_app_card_colors_default_description">Giv hver app og kilde sin egen farve</string>
@@ -1020,6 +1039,8 @@ Patcher er ikke påvirket: aktivér præ-release-patcher for hver kilde i patch-
     <string name="settings_advanced_update_interval_battery_warning">Baggrundstjek kører muligvis ikke pålideligt på enheder, der begrænser apps i baggrunden, såsom Xiaomi, Huawei, Samsung og OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Tillad eksterne triggere</string>
     <string name="settings_advanced_external_batch_patch_description">Lader automatiseringsapps starte batchpatchning</string>
+    <string name="settings_appearance_games_button">Spil-knap</string>
+    <string name="settings_appearance_games_button_description">Viser en knap til minispillene under patching og på resultatet</string>
     <string name="external_batch_patch_title">Start batch-patchning?</string>
     <string name="external_batch_patch_description">%s vil have Morphe til at patche og installere apps</string>
     <string name="external_batch_patch_trust_caller">Tillad altid denne app</string>
@@ -1451,7 +1472,7 @@ Detaljer: %2$s"</string>
     <string name="settings_about_section_help">Hjælp</string>
     <string name="credits_prior_development">Tidligere udvikling</string>
     <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The patched apps say "Patches" in the same place -->
-    <string name="about_component">Administrator</string>
+    <string name="about_component">Manager</string>
     <string name="about_update_available">Opdatering tilgængelig: %s</string>
     <string name="about_up_to_date">Opdateret</string>
     <string name="about_links">Officielle links</string>
@@ -1691,6 +1712,7 @@ Detaljer: %2$s"</string>
     <string name="onboarding_signing_key_desc">Sikkerhedskopier nøglen, der signerer dine patchede apps. Uden den kan de kun opdateres efter afinstallation</string>
     <string name="onboarding_swipe_title">Swipe-gestusser</string>
     <string name="onboarding_swipe_desc">Stryg til højre på et app-kort for at se de tilgængelige patches. Stryg til venstre for at skjule kortet fra startskærmen</string>
+    <string name="onboarding_swipe_custom_desc">Swipe et app-kort for hurtige handlinger. Vælg hvad hver retning gør i Indstillinger, under Udseende</string>
     <string name="onboarding_settings_desc">Tilpas Morphe: udseende, avancerede indstillinger og systemværktøjer</string>
     <string name="onboarding_sources_patches_desc">Tryk for at se alle patches, der er tilgængelige fra denne kilde</string>
     <string name="onboarding_sources_version_desc">Tryk på versionen for at se den fulde ændringslog for denne kilde</string>

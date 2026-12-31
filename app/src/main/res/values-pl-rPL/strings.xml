@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Zainstalowano niezmodyfikowaną wersję</string>
     <string name="home_app_status_newer_version">Zaktualizuj do %s</string>
     <string name="home_app_status_newer_patches">Nowe modyfikacje</string>
+    <string name="home_app_status_mount_hidden">Patch ukryty przed aplikacją</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">Telewizor</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -50,6 +51,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Dostępna aktualizacja Morphe</string>
     <string name="home_update_available_subtitle">Nowa wersja gotowa do instalacji</string>
+    <string name="home_whats_new_subtitle">Dotknij, aby zobaczyć, co nowego</string>
+    <string name="home_manager_update_failed_subtitle">Dotknij, aby zobaczyć, co poszło nie tak</string>
     <string name="home_blocked_source_title">Wykryto zablokowane źródło modyfikacji</string>
     <string name="home_blocked_source_subtitle">Dotknij, aby przejrzeć i usunąć</string>
     <string name="home_metadata_errors_title">Niektóre źródła modyfikacji są niedostępne</string>
@@ -62,6 +65,7 @@
     <string name="home_source_updates_subtitle">Dotknij, aby je pobrać</string>
     <string name="home_repatch_available_subtitle">Nowe modyfikacje lub wersje aplikacji</string>
     <string name="home_repatch_available_add_subtitle">Dotknij, aby dodać do kolejki</string>
+    <string name="home_update_incomplete">Aktualizacja niekompletna</string>
     <string name="home_update_error">Błąd aktualizacji</string>
     <string name="home_update_error_subtitle">Coś poszło nie tak podczas aktualizacji źródeł</string>
     <string name="home_updating_sources">Aktualizowanie źródeł…</string>
@@ -272,6 +276,8 @@
     <string name="sources_signing_key_changed_local">Plik nie jest podpisany kluczem używanym wcześniej przez to źródło. Aby mu zaufać, usuń to źródło i dodaj plik ponownie</string>
     <string name="sources_release_incomplete_named">Nie zaktualizowano \"%s\", ponieważ jego najnowsze wydanie nie zawiera modyfikacji, które Morphe może wczytać</string>
     <string name="sources_release_incomplete_local">Plik nie zawiera modyfikacji, które Morphe może wczytać. Prawdopodobnie został skompilowany bez obsługi systemu Android</string>
+    <string name="sources_signing_key_changed">Zmieniono klucz podpisywania</string>
+    <string name="sources_signing_key_missing">Wydanie nie jest podpisane</string>
     <string name="sources_signing_key_trust_message">Najnowsze wydanie jest podpisane innym kluczem. Programista zmienił swój klucz lub wydanie opublikował ktoś inny. Zaufaj mu tylko wtedy, gdy programista poinformował o nowym kluczu</string>
     <string name="sources_signing_key_trust_message_unsigned">Najnowsze wydanie nie jest podpisane. Programista przestał podpisywać wydania lub opublikował je ktoś inny. Zaufaj mu tylko wtedy, gdy programista o tym poinformował</string>
     <string name="sources_signing_key_trusted">Zaufany klucz</string>
@@ -417,6 +423,7 @@
 Aby uzyskać najlepszy efekt, zalecamy zmodyfikowanie &lt;b&gt;pełnego pliku APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Wybierz inny plik APK</string>
     <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Pobierz inny plik APK</string>
     <string name="home_foreign_abi_warning_title">Plik APK dla innego urządzenia</string>
     <string name="home_foreign_abi_warning_message">"Ten plik APK zawiera kod natywny tylko dla &lt;b&gt;%1$s&lt;/b&gt;, którego to urządzenie (&lt;b&gt;%2$s&lt;/b&gt;) nie może uruchomić.
 
@@ -562,6 +569,9 @@ Zmodyfikowana aplikacja nie zainstaluje się tutaj. Wybierz zamiast tego plik AP
     <string name="batch_patch_in_progress">Modyfikowanie grupowe już trwa</string>
     <string name="batch_patch_nothing_outdated">Wszystkie zmodyfikowane aplikacje są aktualne</string>
     <string name="batch_queue_add_action">Dodaj do kolejki</string>
+    <string name="batch_queue_app_added">Dodano %s do kolejki</string>
+    <string name="batch_queue_app_already_added">%s jest już w kolejce</string>
+    <string name="batch_queue_finished_unseen">Najpierw sprawdź zakończoną kolejkę, a następnie dodaj nowe aplikacje</string>
     <string name="batch_queue_pending_subtitle">Dotknij, aby przejrzeć i rozpocząć</string>
     <string name="batch_queue_clear_title">Wyczyścić kolejkę?</string>
     <string name="batch_queue_clear_description">Wszystkie aplikacje zostaną usunięte z kolejki</string>
@@ -608,6 +618,8 @@ Zmodyfikowana aplikacja nie zainstaluje się tutaj. Wybierz zamiast tego plik AP
     <string name="home_app_info_not_patched_description">Wersja bez modyfikacji zastąpiła tę zmodyfikowaną przez Morphe. Zmodyfikuj ją ponownie, aby je przywrócić</string>
     <string name="home_app_info_mount_replaced_description">Inna wersja zastąpiła zamontowaną aplikację, dlatego modyfikacja przestała działać. Użycie opcji Przywróć przywraca zmodyfikowaną wersję</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Sklep Play zaktualizował zamontowaną aplikację, dlatego modyfikacja przestała działać. Użycie opcji Przywróć przywraca zmodyfikowaną wersję. Wyłącz dla niej automatyczne aktualizacje w Sklepie Play, aby zachować modyfikację</string>
+    <string name="home_app_info_mount_hidden">Aplikacja jest zamontowana, ale uruchamia się bez patcha, ponieważ nie widzi punktu montowania. Zrestartuj aplikację. Jeśli problem nadal występuje, wyłącz odmontowywanie modułu lub jego ukrywanie w menedżerze roota</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Aplikacja jest zamontowana, ale otwiera się bez patcha, ponieważ znajduje się na liście wykluczeń NoMount. Usuń ją z listy, a następnie zrestartuj aplikację</string>
     <string name="app_links_title">Obsługiwane linki internetowe</string>
     <string name="app_links_description">W systemie Android 12+ linki do obsługiwanych domen otwierają się domyślnie w przeglądarce, chyba że zostaną zatwierdzone</string>
     <string name="app_links_unverified_banner_title">Niezweryfikowane linki internetowe</string>
@@ -703,7 +715,11 @@ Zmodyfikowana aplikacja nie zainstaluje się tutaj. Wybierz zamiast tego plik AP
     <string name="patcher_split_step_writing">Zapisywanie scalonego pliku APK</string>
     <string name="patcher_split_step_finalizing">Finalizowanie scalonego pliku APK</string>
     <string name="patcher_conflict_title">Konflikt pakietów</string>
+    <string name="patcher_conflict_hint">Zainstalowana aplikacja jest podpisana innym kluczem, więc Android nie może jej zaktualizować. Najpierw ją odinstaluj. Spowoduje to usunięcie jej danych</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Zainstalowana aplikacja wygląda na już zmodyfikowaną, ale z innym kluczem podpisywania. Aby zachować jej dane, zaimportuj ten klucz w %1$s i zmodyfikuj ponownie. Bez klucza najpierw odinstaluj aplikację. Spowoduje to usunięcie jej danych</string>
+    <string name="patcher_conflict_newer_hint">Android nie może zastąpić zainstalowanej aplikacji starszą wersją. Zmodyfikuj tę samą lub nowszą wersję, aby zachować jej dane, albo najpierw ją odinstaluj</string>
+    <string name="patcher_conflict_key_installed">Zainstalowany klucz</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Zbudowano dla %s, więc aplikacja może się tu nie uruchomić. Zapisz ją, aby zainstalować na tamtym urządzeniu</string>
     <string name="patcher_installed_conflict_title">Wymagane odinstalowanie</string>
@@ -915,7 +931,6 @@ Odinstalowanie bezpowrotnie usunie wszystkie dane aplikacji"</string>
     <string name="settings_appearance_blur_description">Rozmywa zawartość przewijaną pod nagłówkami, paskami i panelami</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Język aplikacji</string>
-    <string name="settings_appearance_app_language_current">Bieżący język</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Tłumacz treści na</string>
     <string name="settings_appearance_translation_language_automatic_description">Język aplikacji lub język urządzenia, gdy aplikacja jest w języku angielskim</string>
@@ -923,17 +938,31 @@ Odinstalowanie bezpowrotnie usunie wszystkie dane aplikacji"</string>
     <string name="settings_appearance_translations_info_title">Tłumaczenia dla niektórych języków mogą być niekompletne lub może ich brakować</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Skala interfejsu</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Ekran główny</string>
-    <string name="settings_appearance_screens">Ekrany</string>
     <string name="settings_appearance_greeting_phrases">Powitania</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Wyświetla wiadomość powitalną</string>
     <string name="settings_appearance_repatch_notice">Powiadomienie o ponownym modyfikowaniu</string>
     <string name="settings_appearance_repatch_notice_description">Wyświetla baner, gdy zmodyfikowane aplikacje można zaktualizować</string>
+    <string name="settings_appearance_swipes">Przesuwanie kart</string>
+    <string name="settings_appearance_swipes_description">Wybierz, co robi przesunięcie karty aplikacji w każdą stronę, a następnie wypróbuj to na tej karcie</string>
+    <string name="settings_appearance_swipes_left">Przesunięcie w lewo</string>
+    <string name="settings_appearance_swipes_right">Przesunięcie w prawo</string>
+    <string name="home_swipe_none">Brak</string>
+    <string name="home_swipe_switch_page">Przełącz stronę</string>
+    <string name="home_swipe_patches_description">Wyświetla modyfikacje dostępne dla aplikacji</string>
+    <string name="home_swipe_whats_new_description">Wyświetla listę zmian zmodyfikowanej aplikacji</string>
+    <string name="home_swipe_patch_description">Rozpoczyna modyfikowanie aplikacji lub buduje ją ponownie, jeśli jest już zmodyfikowana</string>
+    <string name="home_swipe_queue_description">Dodaje aplikację do kolejki grupowej, która czeka na ekranie głównym, dopóki jej nie uruchomisz</string>
+    <string name="home_swipe_open_description">Otwiera aplikację, jeśli jest zainstalowana</string>
+    <string name="home_swipe_reinstall_description">Instaluje ponownie zapisany zmodyfikowany plik APK po odinstalowaniu aplikacji</string>
+    <string name="home_swipe_sources_description">Wybiera, które źródła modyfikują aplikację</string>
+    <string name="home_swipe_hide_description">Ukrywa kartę z ekranu głównego</string>
+    <string name="home_swipe_delete_description">Usuwa zmodyfikowaną aplikację z urządzenia oraz z Morphe</string>
+    <string name="home_swipe_switch_page_description">Przechodzi do następnej strony, tak jak przesunięcie obok kart</string>
+    <string name="home_swipe_none_description">Utrzymuje kartę nieruchomo, aby nic nie uruchomiło się przypadkiem</string>
     <string name="settings_appearance_more_apps_card">Karta \"Więcej aplikacji\"</string>
     <string name="settings_appearance_more_apps_card_description">Wyświetla kartę pod listą aplikacji, prowadzącą do modyfikacji społeczności</string>
-    <string name="settings_appearance_games_button">Przycisk gier</string>
-    <string name="settings_appearance_games_button_description">Wyświetla przycisk do minigier podczas modyfikowania i na ekranie wyników</string>
     <string name="settings_appearance_app_card_colors">Kolory kart</string>
     <string name="settings_appearance_app_card_colors_default">Domyślne</string>
     <string name="settings_appearance_app_card_colors_default_description">Nadaj każdej aplikacji i źródłu własny kolor</string>
@@ -1011,6 +1040,8 @@ Modyfikacje nie są tym objęte: włącz przedpremierowe modyfikacje dla każdeg
     <string name="settings_advanced_update_interval_battery_warning">Sprawdzanie w tle może nie działać niezawodnie na urządzeniach ograniczających działanie aplikacji w tle, takich jak Xiaomi, Huawei, Samsung czy OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Zezwalaj na zewnętrzne wyzwalacze</string>
     <string name="settings_advanced_external_batch_patch_description">Pozwala aplikacjom do automatyzacji uruchamiać modyfikowanie grupowe</string>
+    <string name="settings_appearance_games_button">Przycisk gier</string>
+    <string name="settings_appearance_games_button_description">Wyświetla przycisk do minigier podczas modyfikowania i na ekranie wyników</string>
     <string name="external_batch_patch_title">Rozpocząć modyfikowanie grupowe?</string>
     <string name="external_batch_patch_description">%s chce, aby Morphe zmodyfikował i zainstalował aplikacje</string>
     <string name="external_batch_patch_trust_caller">Zawsze zezwalaj tej aplikacji</string>
@@ -1165,6 +1196,7 @@ Wymagane są następujące wymiary obrazów:
     <string name="installer_action_open_shizuku">Otwórz Shizuku</string>
     <string name="installer_hint_generic">Instalacja nie powiodła się. Spróbuj ponownie lub wybierz inny instalator</string>
     <string name="installer_hint_conflict_system">Zainstalowana jest aplikacja systemowa o tej nazwie pakietu, a aplikacji systemowych nie można odinstalować. Zmodyfikuj ją pod własną nazwą pakietu lub zamontuj z uprawnieniami root</string>
+    <string name="installer_hint_conflict_elsewhere">Inaczej podpisana kopia tej aplikacji jest zainstalowana dla innego użytkownika tego urządzenia lub w innym profilu, na przykład w profilu służbowym albo przestrzeni prywatnej. Może to być również kopia odinstalowana z zachowaniem jej danych. Usuń tę kopię, aby kontynuować</string>
     <string name="installer_hint_conflict_permissions">Te aplikacje współdzielą uprawnienia z tą aplikacją i mają inny podpis: %s. Odinstaluj je lub zmodyfikuj tę aplikację pod własną nazwą pakietu</string>
     <string name="installer_hint_conflict_permissions_unremovable">Te aplikacje współdzielą uprawnienia z tą aplikacją i mają inny podpis: %s. Części z nich nie można odinstalować z tego miejsca, więc zmodyfikuj tę aplikację pod własną nazwą pakietu</string>
     <string name="installer_confirm_notification_title">Potwierdź instalację</string>
@@ -1173,8 +1205,10 @@ Wymagane są następujące wymiary obrazów:
     <string name="installer_external_launched">Otwieranie %s…</string>
     <string name="installer_external_timeout">Brak potwierdzenia instalacji ze strony %s. Sprawdź drugą aplikację i spróbuj ponownie</string>
     <string name="installer_external_success">Instalacja przez %s zakończona pomyślnie</string>
+    <string name="installer_unavailable_badge">Instalator niedostępny</string>
     <string name="installer_unavailable_message">Twój preferowany instalator (%s) jest obecnie niedostępny. Możesz naprawić problem i ponowić lub po prostu użyć standardowego instalatora</string>
     <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Możesz ponowić próbę instalacji</string>
     <string name="installer_choose_another">Wybierz inny instalator</string>
     <string name="installer_play_store_warning_title">Oznaczyć jako instalację ze Sklepu Play?</string>
     <string name="installer_play_store_warning_message">Zmodyfikowana aplikacja zostanie zapisana jako zainstalowana ze Sklepu Play. Może to pomóc usługom takim jak Android Auto rozpoznać ją jako aplikację ze Sklepu Play, ale nie ma gwarancji, że zadziała to dla każdej aplikacji czy urządzenia. Działanie może się różnić w zależności od wersji Androida, ROM-u, marki urządzenia oraz weryfikacji wbudowanych w samą aplikację</string>
@@ -1504,6 +1538,7 @@ Wymagane są następujące wymiary obrazów:
     <string name="filter">Filtr</string>
     <string name="group">Grupuj</string>
     <string name="reset">Zresetuj</string>
+    <string name="reset_all">Zresetuj wszystko</string>
     <string name="apply">Zastosuj</string>
     <string name="confirm">Potwierdź</string>
     <string name="warning">Ostrzeżenie</string>
@@ -1655,6 +1690,7 @@ Wymagane są następujące wymiary obrazów:
     <string name="update_completed">Zainstalowano aktualizację</string>
     <string name="install_update_manager_failed">Nie udało się zainstalować aktualizacji</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Zainstalowany Morphe jest podpisany innym kluczem, więc Android nie może go zaktualizować. Utwórz jego kopię zapasową w %1$s, odinstaluj go, a następnie zainstaluj nową wersję z %2$s</string>
     <string name="installing_manager_update">Instalowanie aktualizacji…</string>
     <string name="installing_manager_update_hint">Morphe zostanie zamknięte, aby ukończyć aktualizację</string>
     <string name="downloading_manager_update">Pobieranie aktualizacji…</string>
@@ -1677,6 +1713,7 @@ Wymagane są następujące wymiary obrazów:
     <string name="onboarding_signing_key_desc">Utwórz kopię zapasową klucza podpisującego zmodyfikowane aplikacje. Bez niego ich aktualizacja będzie wymagała wcześniejszego odinstalowania</string>
     <string name="onboarding_swipe_title">Gesty przesunięcia</string>
     <string name="onboarding_swipe_desc">Przesuń kartę aplikacji w prawo, aby zobaczyć dostępne modyfikacje. Przesuń w lewo, aby ukryć ją z ekranu głównego</string>
+    <string name="onboarding_swipe_custom_desc">Przesuń kartę aplikacji, aby skorzystać z szybkich akcji. Wybierz działanie każdego kierunku w Ustawieniach, w sekcji Wygląd</string>
     <string name="onboarding_settings_desc">Dostosuj Morphe: wygląd, opcje zaawansowane i narzędzia systemowe</string>
     <string name="onboarding_sources_patches_desc">Dotknij, aby zobaczyć wszystkie modyfikacje z tego źródła</string>
     <string name="onboarding_sources_version_desc">Dotknij numeru wersji, aby zobaczyć pełną listę zmian dla tego źródła</string>

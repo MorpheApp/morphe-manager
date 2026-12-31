@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">已安裝未修補版本</string>
     <string name="home_app_status_newer_version">更新至 %s</string>
     <string name="home_app_status_newer_patches">新修補程式</string>
+    <string name="home_app_status_mount_hidden">補丁對應用程式隱藏</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">電視</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -567,6 +568,9 @@
     <string name="batch_patch_in_progress">批次修補正在執行</string>
     <string name="batch_patch_nothing_outdated">每個已修補的應用程式都是最新的</string>
     <string name="batch_queue_add_action">新增至佇列</string>
+    <string name="batch_queue_app_added">%s 已加入佇列</string>
+    <string name="batch_queue_app_already_added">%s 已在佇列中</string>
+    <string name="batch_queue_finished_unseen">請先檢查已完成的佇列，然後再新增應用程式</string>
     <string name="batch_queue_pending_subtitle">輕觸以檢視並開始</string>
     <string name="batch_queue_clear_title">確定要清除佇列？</string>
     <string name="batch_queue_clear_description">所有應用程式都將從佇列中移除</string>
@@ -613,6 +617,8 @@
     <string name="home_app_info_not_patched_description">未修補的版本已取代 Morphe 修補的版本。請再次修補以恢復修補功能</string>
     <string name="home_app_info_mount_replaced_description">另一個版本已取代掛載的應用程式，因此修補程式不再適用。輕觸「還原」即可換回已修補的版本</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play 已更新掛載的應用程式，因此修補程式不再適用。輕觸「還原」即可換回已修補的版本。若要維持修補狀態，請在 Google Play 中關閉此應用程式的自動更新</string>
+    <string name="home_app_info_mount_hidden">應用程式已掛載但以未補丁狀態運行，因為它無法偵測到掛載。請重新啟動應用程式。如果問題仍然存在，請在您的 root 管理器中關閉對該應用程式的模組卸載或隱藏功能</string>
+    <string name="home_app_info_mount_hidden_by_nomount">應用程式已掛載但以未補丁狀態開啟，因為它在 NoMount 的排除名單中。請將其從名單中移除，然後重新啟動應用程式</string>
     <string name="app_links_title">支援的網頁連結</string>
     <string name="app_links_description">在 Android 12 以上版本中，除非您同意，否則支援網域的連結預設會在瀏覽器中開啟</string>
     <string name="app_links_unverified_banner_title">網頁連結未經驗證</string>
@@ -924,7 +930,6 @@
     <string name="settings_appearance_blur_description">捲動畫面時，讓經過標頭、工具列和面板下方的內容呈現模糊效果</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">應用程式語言</string>
-    <string name="settings_appearance_app_language_current">目前語言</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">將內容翻譯為</string>
     <string name="settings_appearance_translation_language_automatic_description">應用程式語言，或當應用程式為英文時使用裝置語言</string>
@@ -932,17 +937,31 @@
     <string name="settings_appearance_translations_info_title">某些語言的翻譯可能遺失或不完整</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">介面縮放</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">主畫面</string>
-    <string name="settings_appearance_screens">螢幕</string>
     <string name="settings_appearance_greeting_phrases">問候語</string>
     <string name="settings_appearance_greeting_phrases_subtitle">顯示問候訊息</string>
     <string name="settings_appearance_repatch_notice">重新修補通知</string>
     <string name="settings_appearance_repatch_notice_description">當修補後的應用程式有可用更新時，顯示橫幅通知</string>
+    <string name="settings_appearance_swipes">卡片滑動</string>
+    <string name="settings_appearance_swipes_description">選擇滑動應用程式卡片在各個方向的動作，然後在此卡片上嘗試</string>
+    <string name="settings_appearance_swipes_left">向左滑動</string>
+    <string name="settings_appearance_swipes_right">向右滑動</string>
+    <string name="home_swipe_none">無</string>
+    <string name="home_swipe_switch_page">切換頁面</string>
+    <string name="home_swipe_patches_description">顯示該應用程式可用的修補</string>
+    <string name="home_swipe_whats_new_description">顯示已修補應用程式的修補說明</string>
+    <string name="home_swipe_patch_description">開始修補應用程式，或在已修補的情況下重新建構</string>
+    <string name="home_swipe_queue_description">將應用程式新增至批次佇列，佇列會保留在主畫面，直到您開始執行</string>
+    <string name="home_swipe_open_description">如果已安裝，則開啟應用程式</string>
+    <string name="home_swipe_reinstall_description">在應用程式被卸載後，再次安裝儲存的已修補 APK</string>
+    <string name="home_swipe_sources_description">選擇哪些來源對應用程式進行修補</string>
+    <string name="home_swipe_hide_description">從主畫面隱藏該卡片</string>
+    <string name="home_swipe_delete_description">從裝置和 Morphe 中刪除已修補的應用程式</string>
+    <string name="home_swipe_switch_page_description">翻到下一頁，就像在卡片旁邊滑動一樣</string>
+    <string name="home_swipe_none_description">保持卡片不動，以免意外觸發任何操作</string>
     <string name="settings_appearance_more_apps_card">更多應用程式卡片</string>
     <string name="settings_appearance_more_apps_card_description">在應用程式下方顯示導向社群修補程式的卡片</string>
-    <string name="settings_appearance_games_button">遊戲按鈕</string>
-    <string name="settings_appearance_games_button_description">在修補期間和結果畫面中，顯示前往小遊戲的按鈕</string>
     <string name="settings_appearance_app_card_colors">卡片色彩</string>
     <string name="settings_appearance_app_card_colors_default">預設</string>
     <string name="settings_appearance_app_card_colors_default_description">讓應用程式和來源卡片皆使用各自的品牌色彩</string>
@@ -1020,6 +1039,8 @@
     <string name="settings_advanced_update_interval_battery_warning">在限制背景應用程式的裝置（例如 Xiaomi、Huawei、Samsung 和 OnePlus）上，背景檢查可能無法可靠地執行</string>
     <string name="settings_advanced_external_batch_patch">允許外部觸發器</string>
     <string name="settings_advanced_external_batch_patch_description">允許自動化應用程式啟動批次修補</string>
+    <string name="settings_appearance_games_button">遊戲按鈕</string>
+    <string name="settings_appearance_games_button_description">在修補期間和結果畫面中，顯示前往小遊戲的按鈕</string>
     <string name="external_batch_patch_title">確定要開始批次修補？</string>
     <string name="external_batch_patch_description">%s 想要 Morphe 修補和安裝應用程式</string>
     <string name="external_batch_patch_trust_caller">一律允許此應用程式</string>
@@ -1691,6 +1712,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">備份簽署您修補後應用程式的金鑰。若無此金鑰，則必須先解除安裝才能更新這些應用程式</string>
     <string name="onboarding_swipe_title">滑動手勢</string>
     <string name="onboarding_swipe_desc">在應用程式卡片上向右滑動，即可查看可用的修補程式。向左滑動則會從主畫面隱藏卡片</string>
+    <string name="onboarding_swipe_custom_desc">滑動應用程式卡片以執行快速操作。可在「設定」的「外觀」中選擇每個方向的功能</string>
     <string name="onboarding_settings_desc">自訂 Morphe：外觀、進階選項和系統工具</string>
     <string name="onboarding_sources_patches_desc">輕觸以檢視此來源提供的所有修補程式</string>
     <string name="onboarding_sources_version_desc">輕觸版本以檢視此來源的完整變更記錄</string>

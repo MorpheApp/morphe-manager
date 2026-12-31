@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">未パッチ版がインストールされています</string>
     <string name="home_app_status_newer_version">%s にアップデート</string>
     <string name="home_app_status_newer_patches">新しいパッチ</string>
+    <string name="home_app_status_mount_hidden">パッチがアプリから隠されています</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">テレビ</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -51,7 +52,7 @@
     <string name="home_update_available">Morphe の更新が利用可能です</string>
     <string name="home_update_available_subtitle">新しいバージョンがインストール可能です</string>
     <string name="home_whats_new_subtitle">タップして新機能を確認</string>
-    <string name="home_manager_update_failed_subtitle">をタップしてエラー内容を確認</string>
+    <string name="home_manager_update_failed_subtitle">タップしてエラー内容を確認</string>
     <string name="home_blocked_source_title">ブロックされたパッチソースが検出されました</string>
     <string name="home_blocked_source_subtitle">タップして確認・削除</string>
     <string name="home_metadata_errors_title">一部のパッチソースは利用できません</string>
@@ -198,7 +199,7 @@
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
     <string name="sources_apps_stays_patched">パッチ適用済みの状態を維持</string>
     <!-- Marks an app (not a patch) the source started supporting since its app list was last opened -->
-    <string name="sources_apps_new">新機能</string>
+    <string name="sources_apps_new">新規</string>
     <string name="sources_apps_new_apps">新しいアプリを追加</string>
     <!-- Under the Bring new apps switch in a source's app list, whichever way it is set. "It" is the patch source -->
     <string name="sources_apps_new_apps_description">後で追加されるアプリはホーム画面に表示されます</string>
@@ -341,7 +342,7 @@
     <string name="home_download_instructions_download_button_toast_4">ゴールはまだまだ先です…🙈</string>
     <string name="home_download_instructions_download_button_toast_5">分かりました。その熱意に敬意を表します🫡</string>
     <string name="home_download_instructions_download_button_toast_6">これであなたも Morphe の公式「ボタン」テスターです🏅</string>
-    <string name="home_download_instructions_step3">ダウンロードが完了するまで待ち、その APK はまだ &lt;b&gt;インストールしない&lt;b&gt;</string>
+    <string name="home_download_instructions_step3">ダウンロードが完了するまで待ち、その APK はまだ &lt;b&gt;インストールしない&lt;/b&gt;</string>
     <string name="home_download_instructions_step3_mount">ダウンロードが完了するまで待ち、&lt;b&gt;その APK をインストールする&lt;/b&gt;</string>
     <string name="home_download_instructions_step4">ダウンロード完了後、 Morphe に戻る</string>
     <string name="home_download_instructions_step4_mount">オリジナルの APK をインストール後、 Morphe に戻る</string>
@@ -567,6 +568,9 @@ APK ファイルの取得元を選択してください"</string>
     <string name="batch_patch_in_progress">一括パッチはすでに実行中です</string>
     <string name="batch_patch_nothing_outdated">すべてのパッチ適用済みアプリは最新の状態です</string>
     <string name="batch_queue_add_action">キューに追加</string>
+    <string name="batch_queue_app_added">%s をキューに追加しました</string>
+    <string name="batch_queue_app_already_added">%s はすでにキューに入っています</string>
+    <string name="batch_queue_finished_unseen">先に完了したキューを確認してから、新しいアプリを追加してください</string>
     <string name="batch_queue_pending_subtitle">タップして確認・開始</string>
     <string name="batch_queue_clear_title">キューをクリアしますか？</string>
     <string name="batch_queue_clear_description">すべてのアプリがキューから削除されます</string>
@@ -613,6 +617,8 @@ APK ファイルの取得元を選択してください"</string>
     <string name="home_app_info_not_patched_description">Morphe でパッチを適用したバージョンのアプリが、パッチを適用していないバージョンのアプリに置き換えられました。パッチを再度適用して復元してください</string>
     <string name="home_app_info_mount_replaced_description">別のバージョンによってマウント済みアプリが置き換えられたため、パッチが適用されなくなりました。「復元」を実行すると、パッチ適用済みのバージョンに戻せます</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play ストアによってマウント済みアプリが更新されたため、パッチが適用されなくなりました。「復元」を実行すると、パッチ適用済みのバージョンに戻せます。パッチが適用された状態を維持するには、Google Play ストアで「アプリの自動更新」をオフにしてください</string>
+    <string name="home_app_info_mount_hidden">アプリはマウントされていますが、マウントが認識されないため、パッチが適用されない状態で動作しています。アプリを再起動してください。状況が変わらない場合は、ルートマネージャーでこのアプリのモジュールのアンマウントまたは非表示設定をオフにしてください</string>
+    <string name="home_app_info_mount_hidden_by_nomount">アプリはマウントされていますが、NoMountの除外リストに含まれているため、パッチが適用されない状態で開かれます。リストから削除して、アプリを再起動してください</string>
     <string name="app_links_title">サポート対象のウェブリンク</string>
     <string name="app_links_description">Android 12 以降では、許可されていない限り、サポートされているドメインへのリンクはデフォルトのブラウザで開きます</string>
     <string name="app_links_unverified_banner_title">未検証のウェブリンク</string>
@@ -925,7 +931,6 @@ APK ファイルの取得元を選択してください"</string>
     <string name="settings_appearance_blur_description">ヘッダーやバー、パネルの下をスクロールする内容にぼかしをかけます</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">アプリの言語</string>
-    <string name="settings_appearance_app_language_current">現在の言語</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">コンテンツを翻訳する言語</string>
     <string name="settings_appearance_translation_language_automatic_description">アプリの言語、またはアプリが英語設定の場合のデバイスの言語</string>
@@ -933,17 +938,31 @@ APK ファイルの取得元を選択してください"</string>
     <string name="settings_appearance_translations_info_title">一部の言語では、翻訳が存在しない、または不完全である可能性があります</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">インターフェースのスケール</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">ホーム画面</string>
-    <string name="settings_appearance_screens">画面</string>
     <string name="settings_appearance_greeting_phrases">挨拶メッセージ</string>
     <string name="settings_appearance_greeting_phrases_subtitle">挨拶メッセージを表示します</string>
     <string name="settings_appearance_repatch_notice">再パッチ通知</string>
     <string name="settings_appearance_repatch_notice_description">パッチ済みのアプリを更新できる場合にバナーを表示します</string>
+    <string name="settings_appearance_swipes">カードのスワイプ</string>
+    <string name="settings_appearance_swipes_description">アプリカードをスワイプした際の動作を方向ごとに設定し、このカードで試してみてください</string>
+    <string name="settings_appearance_swipes_left">左にスワイプ</string>
+    <string name="settings_appearance_swipes_right">右にスワイプ</string>
+    <string name="home_swipe_none">なし</string>
+    <string name="home_swipe_switch_page">ページを切り替える</string>
+    <string name="home_swipe_patches_description">アプリで利用可能なパッチを表示します</string>
+    <string name="home_swipe_whats_new_description">パッチ適用済みアプリのパッチノートを表示します</string>
+    <string name="home_swipe_patch_description">アプリのパッチ適用を開始します。すでにパッチ適用済みの場合は再構築します</string>
+    <string name="home_swipe_queue_description">アプリをバッチキューに追加します。開始するまでホーム画面で待機します</string>
+    <string name="home_swipe_open_description">インストールされている場合はアプリを開きます</string>
+    <string name="home_swipe_reinstall_description">アプリがアンインストールされた後、保存されたパッチ済みAPKを再度インストールします</string>
+    <string name="home_swipe_sources_description">アプリにパッチを適用するソースを選択します</string>
+    <string name="home_swipe_hide_description">ホーム画面からカードを非表示にします</string>
+    <string name="home_swipe_delete_description">デバイスおよびMorpheからパッチ適用済みアプリを削除します</string>
+    <string name="home_swipe_switch_page_description">カードの横をスワイプしたときと同様に、次のページに切り替えます</string>
+    <string name="home_swipe_none_description">カードを固定し、誤操作による動作を防ぎます</string>
     <string name="settings_appearance_more_apps_card">その他のアプリカード</string>
     <string name="settings_appearance_more_apps_card_description">アプリ一覧の下に、コミュニティ製パッチへのリンクカードを表示します</string>
-    <string name="settings_appearance_games_button">ゲームボタン</string>
-    <string name="settings_appearance_games_button_description">パッチ適用中および結果画面にミニゲームへのボタンを表示します</string>
     <string name="settings_appearance_app_card_colors">アプリカードの色</string>
     <string name="settings_appearance_app_card_colors_default">デフォルト</string>
     <string name="settings_appearance_app_card_colors_default_description">アプリやソースごとに個別の色を使用します</string>
@@ -1021,6 +1040,8 @@ APK ファイルの取得元を選択してください"</string>
     <string name="settings_advanced_update_interval_battery_warning">Xiaomi、Huawei、Samsung、OnePlus など、バックグラウンドでのアプリの動作を制限するデバイスでは、バックグラウンド チェックが正常に実行されない場合があります</string>
     <string name="settings_advanced_external_batch_patch">外部トリガーを許可</string>
     <string name="settings_advanced_external_batch_patch_description">自動化アプリから一括パッチ処理を実行できるようにします</string>
+    <string name="settings_appearance_games_button">ゲームボタン</string>
+    <string name="settings_appearance_games_button_description">パッチ適用中および結果画面にミニゲームへのボタンを表示します</string>
     <string name="external_batch_patch_title">一括パッチを開始しますか？</string>
     <string name="external_batch_patch_description">%s が Morphe にアプリのパッチ適用とインストールを要求しています</string>
     <string name="external_batch_patch_trust_caller">このアプリを常に許可</string>
@@ -1191,7 +1212,7 @@ morphe_header_custom_dark.png
     <string name="installer_choose_another">別のインストーラーを選択</string>
     <string name="installer_play_store_warning_title">Play ストア経由としてインストールしますか？</string>
     <string name="installer_play_store_warning_message">パッチ適用済みアプリは Google Play ストアからインストールしたものとして記録されます。Android Auto などのサービスで Play ストアのアプリとして認識されやすくなりますが、すべてのアプリやデバイスで保証されるわけではありません。Android のバージョン、ROM、デバイスのメーカー、アプリ固有のチェックによって動作が異なる場合があります</string>
-    <string name="installer_play_store_warning_risk">Play ストアからパッチ適用済みアプリにアップデートが提供される場合があります。アップデートがインストールされると、パッチ適用済みの APK は元のバージョンで上書きされます。アップデートを求められた場合は、アプリの Play ストアページで三点リーダーをタップし、「自動更新の有効化」をオフにしてください</string>
+    <string name="installer_play_store_warning_risk">Play ストアからパッチ適用済みアプリにアップデートが提供される場合があります。アップデートがインストールされると、パッチ適用済みの APK は元のバージョンで上書きされます。アップデートを求められた場合は、アプリの Play ストアページで三点リーダーをタップし、「自動更新を無効にする」を選択してください</string>
     <string name="installer_play_store_warning_continue">了解しました。続行します</string>
     <string name="installer_play_store_mode">Play ストア経由としてインストール</string>
     <string name="installer_play_store_mode_description">Google Play ストアをインストール元として設定します</string>
@@ -1692,6 +1713,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">パッチ適用済みアプリの署名に使うキーをバックアップしてください。このキーがないと、アプリを更新するには一度アンインストールする必要があります</string>
     <string name="onboarding_swipe_title">ジェスチャー操作</string>
     <string name="onboarding_swipe_desc">アプリカードを右にスワイプすると、利用可能なパッチを表示できます。左にスワイプすると、ホーム画面からカードを非表示にできます</string>
+    <string name="onboarding_swipe_custom_desc">アプリカードをスワイプしてクイックアクションを実行します。各方向の動作は、「設定」の「外観」から選択してください</string>
     <string name="onboarding_settings_desc">Morphe の外観や詳細設定、システムツールをカスタマイズできます</string>
     <string name="onboarding_sources_patches_desc">タップすると、このソースで利用できるすべてのパッチを表示できます</string>
     <string name="onboarding_sources_version_desc">バージョンをタップすると、このソースの変更履歴を確認できます</string>

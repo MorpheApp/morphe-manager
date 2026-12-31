@@ -2,8 +2,8 @@
 <resources>
     <!-- Under the title of the contributors, how many are listed for the period picked -->
     <plurals name="contributor_count">
-        <item quantity="one">%s коллеги</item>
-        <item quantity="other">%s коллеги</item>
+        <item quantity="one">%s катышуучу</item>
+        <item quantity="other">%s катышуучу</item>
     </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
@@ -43,6 +43,10 @@
         <item quantity="other">%s булакты кошуу</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s булагы жаңыланган жок</item>
+        <item quantity="other">%s булактары жаңыланган жок</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">%s тиркеме үчүн патч булактары</item>
         <item quantity="other">%s тиркемелер үчүн патч булактары</item>
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d жаңы</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%2$s версиясынан бери %1$s жаңы чыгарылым</item>
+        <item quantity="other">%2$s версиясынан бери %1$s жаңы чыгарылым</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d шилтеме күйгүзүлгөн</item>
         <item quantity="other">%d шилтеме күйгүзүлгөн</item>

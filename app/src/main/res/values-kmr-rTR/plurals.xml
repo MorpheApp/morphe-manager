@@ -43,6 +43,10 @@
         <item quantity="other">%s çavkaniyan zêde bike</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Çavkaniya %s nehat nûkirin</item>
+        <item quantity="other">Çavkaniyên %s nehatin nûkirin</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Çavkaniyên Pêçanê ji bo %s sepanê</item>
         <item quantity="other">Çavkaniyên Pêçanê ji bo %s sepanan</item>
@@ -108,8 +112,8 @@
         <item quantity="other">%s sepan jê bike?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
-        <item quantity="one">%s app pêşniyar kirin bo paqijkirinê</item>
-        <item quantity="other">%s appan pêşniyar kirin bo paqijkirinê</item>
+        <item quantity="one">%s app amade ji bo patchkirinê</item>
+        <item quantity="other">%s appan amade ji bo patchkirinê</item>
     </plurals>
     <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
@@ -122,8 +126,8 @@
         <item quantity="other">%s app bi hişyariyan hatin patchkirin</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
-        <item quantity="one">%s app dê hatin paşguh kirin heta ku APKyek hebe ku ew bi wê bê patched kirin</item>
-        <item quantity="other">%s app dê hatin paşguh kirin heta ku APKyek hebin ku ew bi wan bê patched kirin</item>
+        <item quantity="one">%s app dê hate paşguh kirin heta ku APKyek hebe ku ew bi wê bê patchkirin</item>
+        <item quantity="other">%s app dê hatin paşguh kirin heta ku APKyek hebin ku ew bi wan bê patchkirin</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s app di rêzê de ye</item>
@@ -139,7 +143,7 @@
     </plurals>
     <!-- Shown beside a waiting queue, counting the apps not in it yet -->
     <plurals name="repatch_available_more_count">
-        <item quantity="one">%s appên din dikarin werin nûkirin</item>
+        <item quantity="one">%s appên din dikare were nûkirin</item>
         <item quantity="other">%s appên din dikarin werin nûkirin</item>
     </plurals>
     <plurals name="batch_skipped_summary">
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d nû</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s berdana nû ji %2$s ve</item>
+        <item quantity="other">%1$s berdanên nû ji %2$s ve</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d girêdan çalak e</item>
         <item quantity="other">%d girêdan çalak in</item>

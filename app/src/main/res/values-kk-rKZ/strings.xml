@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Патч жасалмаған нұсқа орнатылған</string>
     <string name="home_app_status_newer_version">%s нұсқасына жаңарту</string>
     <string name="home_app_status_newer_patches">Жаңа патчтар</string>
+    <string name="home_app_status_mount_hidden">Патч қолданбадан жасырылған</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">ТВ</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -285,8 +286,8 @@
     <string name="sources_patch_expert_badge_tooltip">Бұл патчты қолмен қосу үшін %1$s бөлімін қосыңыз</string>
     <!-- Home Screen - Dialog 1: APK Availability -->
     <string name="home_apk_availability_title">APK файлын табуға көмек керек пе?</string>
-    <string name="home_apk_availability_dialog_simple">&lt;b&gt;%s&lt;/b&gt; патчить үшін сізге патчтелмеген APK нұсқасы қажет:</string>
-    <string name="home_apk_availability_dialog_expert">&lt;b&gt;%s&lt;/b&gt; патчить үшін сізге келесі нұсқалардың патчтелмеген APK-сы қажет:</string>
+    <string name="home_apk_availability_dialog_simple">&lt;b&gt;%s&lt;/b&gt; патчтеу үшін сізге патчтелмеген APK нұсқасы қажет:</string>
+    <string name="home_apk_availability_dialog_expert">&lt;b&gt;%s&lt;/b&gt; патчтеу үшін сізге келесі нұсқалардың патчтелмеген APK-сы қажет:</string>
     <string name="home_apk_availability_recommended_label">Ұсынылған</string>
     <string name="home_apk_availability_unpatched_label">Патчталмаған</string>
     <string name="home_apk_availability_incompatible_label">Сәйкес емес</string>
@@ -545,7 +546,7 @@
     <string name="batch_patch_auto_skip_unverifiable">Автоматты түрде жүктелмеді, себебі жүктелген APK қолданбаның қолтаңбасына сәйкес тексерілмейді</string>
     <string name="batch_patch_auto_skip_ignored">Автоматты түрде жүктелмеді, себебі бұл нұсқа ескерілмеді</string>
     <string name="batch_patch_auto_skip_stock_newer">Автоматты түрде жүктелмеді, себебі mount үшін қолдау көрсетілетін нұсқадағы стандартты қолданба қажет, ал орнатылған нұсқа жаңарақ</string>
-    <string name="batch_patch_auto_skip_install_newer">Автоматты түрде жүктелмеді, себебі бұл құрылғыдағы паттелген қолданба жаңарақ және Android оның үстіне ескі нұсқаны орната алмайды</string>
+    <string name="batch_patch_auto_skip_install_newer">Автоматты түрде жүктелмеді, себебі бұл құрылғыдағы патчталған қолданба жаңарақ және Android оның үстіне ескі нұсқаны орната алмайды</string>
     <string name="batch_patch_edit_patches">Патчтарды таңдау</string>
     <string name="batch_patch_state_no_apk">APK жоқ</string>
     <string name="batch_patch_state_no_patches">Патчтар жоқ</string>
@@ -567,6 +568,9 @@
     <string name="batch_patch_in_progress">Топтық патчтау қазірдің өзінде жүріп жатыр</string>
     <string name="batch_patch_nothing_outdated">Әрбір патчталған қолданба жаңартылған</string>
     <string name="batch_queue_add_action">Кезекке қосу</string>
+    <string name="batch_queue_app_added">%s кезекке қосылды</string>
+    <string name="batch_queue_app_already_added">%s кезекте бар</string>
+    <string name="batch_queue_finished_unseen">Алдымен аяқталған кезекті тексеріңіз, содан кейін жаңа қолданбаларды қосыңыз</string>
     <string name="batch_queue_pending_subtitle">Қарап шығу және бастау үшін түктіңіз</string>
     <string name="batch_queue_clear_title">Кезекті тазалау керек пе?</string>
     <string name="batch_queue_clear_description">Барлық қосымшалар кезектен жойылады</string>
@@ -613,6 +617,8 @@
     <string name="home_app_info_not_patched_description">Патчтерсіз нұсқа Morphe патчтеген нұсқаны алмастырды. Оларды қайтару үшін қайта патчтеңіз</string>
     <string name="home_app_info_mount_replaced_description">Орнатылған қолданбаны басқа нұсқа алмастырды, сондықтан патч енді қолданылмайды. Қалпына келтіру патчталған нұсқаны қайтарады</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play орнатылған қолданбаны жаңартты, сондықтан патч енді қолданылмайды. Қалпына келтіру патчталған нұсқаны қайтарады. Патчталған күйін сақтау үшін Google Play-де автожаңартуды өшіріңіз</string>
+    <string name="home_app_info_mount_hidden">Қолданба орнатылған, бірақ монтаждауды көрмейтіндіктен, патчсіз жұмыс істейді. Қолданбаны қайта қосыңыз. Егер бұл жағдай қайталанса, root менеджеріңізде модульді монтаждаудан шығаруды немесе жасыруды өшіріңіз</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Қолданба орнатылған, бірақ NoMount-тың ерекшелеу тізімінде болғандықтан, патчсіз ашылады. Оны тізімнен алып тастаңыз, содан кейін қолданбаны қайта қосыңыз</string>
     <string name="app_links_title">Қолдау көрсетілетін веб-сілтемелер</string>
     <string name="app_links_description">Android 12+ нұсқасында қолдау көрсетілетін домендерге сілтемелер, мақұлданбаған жағдайда, әдепкі бойынша браузерде ашылады</string>
     <string name="app_links_unverified_banner_title">Веб-сілтемелер расталмады</string>
@@ -644,7 +650,7 @@
     <string name="root_pre_patch_installer_description">Құрылғыңызда root қолжетімділігі бар. Бұл қосымшаны root mount үшін патчтеуді немесе стандартты түрде орнатуды таңдаңыз</string>
     <string name="root_pre_patch_installer_mount_title">Root mount режимі</string>
     <string name="root_pre_patch_installer_mount_description">Root mount үшін патчтейді, содан кейін APK-ны сәйкес келетін стандартты қосымшаның үстіне орнатады. GmsCore қажет емес</string>
-    <string name="root_mount_module_unmount_warning">Егер KernelSU-да \"Модульдерді әдепкі бойынша бөлшектеу\" қосулы болса, KernelSU &gt; Superuser &gt; сіз бөлшектеген бағдарлама &gt; Profile &gt; Custom бөліміне өтіп, \"Unmount modules\" функциясын өшіріңіз. Әйтпесе, Morphe оның бөлшектелгенін көрсеткен күннің өзінде, патчталған APK әсер етпеуі мүмкін</string>
+    <string name="root_mount_module_unmount_warning">Егер KernelSU-да \"Модульдерді әдепкі бойынша бөлшектеу\" қосулы болса, KernelSU &gt; Superuser &gt; сіз бөлшектеген бағдарлама &gt; Profile &gt; Custom бөліміне өтіп, \"Unmount modules\" функциясын өшіріңіз. Әйтпесе, Morphe оның бөлшектелгенін көрсеткенімен, патчталған APK әсер етпеуі мүмкін</string>
     <string name="root_pre_patch_installer_standard_title">Стандартты орнату режимі</string>
     <string name="root_pre_patch_installer_standard_description">GmsCore қолдауы бар қалыпты APK ретінде патчтейді. Патчтеуден кейін орнатушы параметрлері қолданылады</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
@@ -816,7 +822,7 @@
     <string name="patcher_out_of_memory_message">Патчердің %1$s МБ үйінді жады таусылды. Бұл қолданба таңдалған патчтар үшін тым үлкен. Патч дереккөздерінің санын азайтып немесе аз патчтарды таңдап қайта көріңіз</string>
     <string name="install_app_success">Сәтті орнатылды</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
-    <string name="install_app_not_recorded">Қолданба орнатылды, бірақ Morphe оны түзетілген қолданbalарыңызға қоса алмады</string>
+    <string name="install_app_not_recorded">Қолданба орнатылды, бірақ Morphe оны патчталған қолданбаларыңызға қоса алмады</string>
     <string name="install_app_fail">Қосымшаны орнату мүмкін болмады: %s</string>
     <string name="install_ignore_signature">Бәрібір орнату</string>
     <string name="install_ignore_signature_description">Қолданба деректерін сақтайды, бірақ бұл тек root модулі Android қолқолтаңбасын тексеруді өшірген жағдайда ғана жұмыс істейді</string>
@@ -917,14 +923,13 @@
     <string name="settings_appearance_glass_solid">Бір түсті</string>
     <string name="settings_appearance_glass_solid_description">Тақырыптар, жолақтар мен панельдердің астына жылжыған мәліметтерді жасырады</string>
     <!-- Glass that blurs what is behind it -->
-    <string name="settings_appearance_glass_frosted">Мұңлы</string>
+    <string name="settings_appearance_glass_frosted">Қырау</string>
     <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
     <string name="settings_appearance_glass_liquid">Сұйық</string>
     <string name="settings_appearance_glass_liquid_description">Тақырыптар, жолақтар мен панельдердің астына жылжыған мәліметтерді линза сияқты қисайтады</string>
     <string name="settings_appearance_blur_description">Тақырыптар, жолақтар және панельдер астында жылжыған элементтерді бұлдыратады</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Қосымша тілі</string>
-    <string name="settings_appearance_app_language_current">Ағымдағы тіл</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Мазмұнды аудару тілі</string>
     <string name="settings_appearance_translation_language_automatic_description">Қолданба тілі немесе қолданба ағылшын тілінде болғандағы құрылғы тілі</string>
@@ -932,17 +937,31 @@
     <string name="settings_appearance_translations_info_title">Кейбір тілдер үшін аудармалар жоқ болуы мүмкін немесе толық емес</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Интерфейс масштабы</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Басты экран</string>
-    <string name="settings_appearance_screens">Экрандар</string>
     <string name="settings_appearance_greeting_phrases">Сәлемдесу сөздері</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Сәлемдеме хабарламасын көрсетеді</string>
     <string name="settings_appearance_repatch_notice">Қайта патчтеу туралы хабарлама</string>
     <string name="settings_appearance_repatch_notice_description">Патчталған қосымшаларды жаңартуға болатын кезде баннерді көрсетеді</string>
+    <string name="settings_appearance_swipes">Карточканы сырғыту</string>
+    <string name="settings_appearance_swipes_description">Қолданба карточкасын әр бағытқа сырғытқанда не болатынын таңдаңыз, содан кейін оны осы карточкада байқап көріңіз</string>
+    <string name="settings_appearance_swipes_left">Солға сырғыту</string>
+    <string name="settings_appearance_swipes_right">Оңға сырғыту</string>
+    <string name="home_swipe_none">Жоқ</string>
+    <string name="home_swipe_switch_page">Бетті ауыстыру</string>
+    <string name="home_swipe_patches_description">Қолданба үшін қолжетімді патчтарды көрсетеді</string>
+    <string name="home_swipe_whats_new_description">Патчталған қолданбаның патч туралы жазбаларын көрсетеді</string>
+    <string name="home_swipe_patch_description">Қолданбаны патчтауды бастайды немесе ол патчталған болса, қайта құрастырады</string>
+    <string name="home_swipe_queue_description">Қолданбаны топтық кезекке қосады, ол сіз бастағанша басты экранда күтеді</string>
+    <string name="home_swipe_open_description">Егер қолданба орнатылған болса, оны ашады</string>
+    <string name="home_swipe_reinstall_description">Қолданба жойылғаннан кейін сақталған патчталған APK-ны қайта орнатады</string>
+    <string name="home_swipe_sources_description">Қосымшаны қай дереккөздер патчтайтынын таңдайды</string>
+    <string name="home_swipe_hide_description">Карточканы басты экраннан жасырады</string>
+    <string name="home_swipe_delete_description">Патчталған қосымшаны құрылғыдан және Morphe-ден жояды</string>
+    <string name="home_swipe_switch_page_description">Карточкалардың жанындағы сырғыту сияқты келесі бетке ауысады</string>
+    <string name="home_swipe_none_description">Кездейсоқ ештеңе іске қосылмауы үшін карточканы қозғалмай сақтайды</string>
     <string name="settings_appearance_more_apps_card">Көбірек қолданбалар картасы</string>
     <string name="settings_appearance_more_apps_card_description">Қолданбалардың астында қауымдастық патчтарына бағыттайтын картаны көрсетеді</string>
-    <string name="settings_appearance_games_button">Ойындар батырмасы</string>
-    <string name="settings_appearance_games_button_description">Патчинг кезінде және нәтижеде шағын ойындарға батырманы көрсетеді</string>
     <string name="settings_appearance_app_card_colors">Карточка түстері</string>
     <string name="settings_appearance_app_card_colors_default">Әдепкі</string>
     <string name="settings_appearance_app_card_colors_default_description">Әрбір қосымша мен дереккөзге жеке түс беріңіз</string>
@@ -961,7 +980,7 @@
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Қосымша белгішесі</string>
     <string name="settings_appearance_app_icon_selector_description">Morphe басты экранда және қолданбалар тізімінде қалай көрінеді</string>
-    <string name="settings_appearance_app_icon_default">Әдепті</string>
+    <string name="settings_appearance_app_icon_default">Әдепкі</string>
     <string name="settings_appearance_app_icon_light_2">Аспан</string>
     <string name="settings_appearance_app_icon_light_3">Күн батуы</string>
     <string name="settings_appearance_app_icon_light_4">Лаванда</string>
@@ -970,7 +989,7 @@
     <string name="settings_appearance_app_icon_light_7">Құм</string>
     <string name="settings_appearance_app_icon_dark_1">Көк-жасыл</string>
     <string name="settings_appearance_app_icon_dark_2">Бостық</string>
-    <string name="settings_appearance_app_icon_dark_3">Алма</string>
+    <string name="settings_appearance_app_icon_dark_3">Алмұрт</string>
     <string name="settings_appearance_app_icon_dark_4">Түн</string>
     <string name="settings_appearance_app_icon_dark_5">Сланец</string>
     <string name="settings_appearance_app_icon_accent_1">Аврора</string>
@@ -1020,6 +1039,8 @@
     <string name="settings_advanced_update_interval_battery_warning">Фондық тексерулер Xiaomi, Huawei, Samsung және OnePlus сияқты фондық қолданбаларды шектейтін құрылғыларда сенімді жұмыс істемеуі мүмкін</string>
     <string name="settings_advanced_external_batch_patch">Сыртқы триггерлерге рұқсат беру</string>
     <string name="settings_advanced_external_batch_patch_description">Автоматтандыру қолданбаларына топтық патчтеуді бастауға мүмкіндік береді</string>
+    <string name="settings_appearance_games_button">Ойындар батырмасы</string>
+    <string name="settings_appearance_games_button_description">Патчинг кезінде және нәтижеде шағын ойындарға батырманы көрсетеді</string>
     <string name="external_batch_patch_title">Топтық патчтеуді бастау?</string>
     <string name="external_batch_patch_description">%s Morphe-ге қолданбаларды патчтеуді және орнатуды сұрайды</string>
     <string name="external_batch_patch_trust_caller">Бұл қолданбаға әрқашан рұқсат беру</string>
@@ -1205,7 +1226,7 @@ morphe_header_custom_dark.png
     <string name="settings_after_patching_manual_description">\"Орнату\" түймесін басқаннан кейін әдепкі орнатушы арқылы орнатылады</string>
     <string name="settings_nomount_only">Тек NoMount</string>
     <string name="settings_nomount_only_description">Қосымшаларды тек NoMount арқылы монтаждайды және bind mount-қа ешқашан қайтпайды, сондықтан олар онсыз монтаждалмаған күйде қалады</string>
-    <string name="settings_auto_install_with_shizuku_description">Патштау аяқталған бойда патшталған APK-ны орнатады немесе монтилейді</string>
+    <string name="settings_auto_install_with_shizuku_description">Патчтау аяқталған бойда патчталған APK-ны орнатады немесе монтаждайды</string>
     <string name="settings_auto_uninstall_with_shizuku">Конфликт кезінде автоматты түрде жою</string>
     <string name="settings_auto_uninstall_with_shizuku_description">Қолтаңба қайшылығы кезінде қолданбаны жояды. Бұл қолданба деректерін жоюы мүмкін</string>
     <string name="settings_ignore_install_target_rules">Орнату нысанының талаптарын ескермеу</string>
@@ -1232,7 +1253,7 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_error_permission">Shizuku рұқсаты жоқ. Morphe қолданбасына рұқсат беріп, қайтадан көріңіз</string>
     <string name="installer_shizuku_error_timeout">Shizuku орнату нәтижесін қайтарған жоқ. Оның әлі де жұмыс істеп тұрғанына көз жеткізіп, қайтадан көріңіз</string>
     <string name="installer_shizuku_error_downgrade">Android бұл әрекетті бұғаттады, себебі ол орнатылған қолданбаның нұсқасын төмендетеді</string>
-    <string name="installer_shizuku_error_signature">Android бұл әрекетті бұғаттады, себебі орнатылған қолданбаның қол қолы басқа</string>
+    <string name="installer_shizuku_error_signature">Android бұл әрекетті бұғаттады, себебі орнатылған қолданбаның қолтаңбасы басқа</string>
     <string name="installer_shizuku_error_invalid_apk">Android бұл APK файлын оқи алмады</string>
     <string name="installer_shizuku_error_user_profile">Жүйе бұл орнатуды бұғаттады. Xiaomi және ұқсас құрылғыларда әзірлеуші параметрлерінде \"USB арқылы орнату\" функциясын қосыңыз. Жұмыс профилінде орнатулар саясатпен шектелуі мүмкін</string>
     <!-- Settings - System Tab - Performance Section -->
@@ -1267,7 +1288,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_backup_patching">Патчтау және орнату</string>
     <string name="settings_system_backup_patching_description">Орнатқыш, патчер және сақталған APK файлдары</string>
     <string name="settings_system_backup_updates_description">Алдын ала шығарылымдар және жаңартуларды тексеру</string>
-    <string name="settings_system_backup_sources_description">Custom дереккөздері және GitHub токені</string>
+    <string name="settings_system_backup_sources_description">Теңшелген дереккөздер және GitHub токені</string>
     <string name="settings_system_backup_patch_selections_description">Әрбір қолданба үшін таңдалған патчтар</string>
     <string name="settings_system_backup_signing_key_note">Қол қою кілті бөлек резервтеледі</string>
     <string name="settings_system_import_keystore_dialog_title">Keystore деректемелерін енгізіңіз</string>
@@ -1346,14 +1367,14 @@ morphe_header_custom_dark.png
     <string name="settings_system_storage_patcher_workspace_title">Патчер жұмыс кеңістігі</string>
     <string name="settings_system_storage_patcher_workspace_description">Патчердің орындалу файлдары мен жетім жобалау деректері</string>
     <string name="settings_system_storage_temporary_title">Уақытша файлдар</string>
-    <string name="settings_system_storage_temporary_description">Патштау кезінде жасалған жұмыс файлдары</string>
+    <string name="settings_system_storage_temporary_description">Патчтау кезінде жасалған жұмыс файлдары</string>
     <string name="settings_system_storage_clear_all">Барлық кэшті тазалау</string>
     <string name="settings_system_storage_clear_all_description">Жоғарыда тізілген барлық кэш</string>
     <string name="settings_system_storage_clear_all_confirm">Жоғарыдағы барлық кэш тазаланады. Түпнұсқа және патчтелген APK-лар сақталады</string>
     <string name="settings_system_storage_cleared">Босатылды %s</string>
     <string name="settings_system_storage_patch_running_warning">Патч жұмыс істеп тұр және осы файлдарды қолданады. Оларды қазір тазалау қателікке әкеледі</string>
     <string name="settings_system_storage_clear_anyway">Бәрібір тазалау</string>
-    <string name="settings_system_storage_nothing_to_clear">Тазартқышқа ештеңе жоқ</string>
+    <string name="settings_system_storage_nothing_to_clear">Тазалайтын ештеңе жоқ</string>
     <string name="settings_system_storage_open_app_info_title">Android қолданбасының қоймасын ашу</string>
     <string name="settings_system_storage_open_app_info_description">Жүйелік параметрлер арқылы Morphe деректерін басқарыңыз немесе бәрін тазалаңыз</string>
     <string name="settings_system_save_original_apks_title">Түпнұсқа APK-ларды сақтау</string>
@@ -1442,7 +1463,7 @@ morphe_header_custom_dark.png
     <string name="file_picker_new_folder">Жаңа папка</string>
     <string name="file_picker_folder_name">Папка атауы</string>
     <string name="file_picker_new_folder_description">%1$s ішінде жасалып, бірден ашылады</string>
-    <string name="file_picker_folder_name_taken">Бұл атаулы объект мұнда redan бар</string>
+    <string name="file_picker_folder_name_taken">Бұл атаулы объект мұнда бұрыннан бар</string>
     <string name="file_picker_folder_name_invalid">Папка атауында \" * / : &lt; &gt; ? \\ | белгілері болмауы керек</string>
     <string name="file_picker_new_folder_failed">Папканы жасау мүмкін болмады</string>
     <!-- Settings - System Tab - About Section -->
@@ -1475,7 +1496,7 @@ morphe_header_custom_dark.png
     <string name="people_more">Және тағы %s адам</string>
     <string name="people_unavailable">Тізімді жүктеу мүмкін болмады</string>
     <string name="opensource_licenses">Ашық бастапқы кодтық лицензиялар</string>
-    <string name="opensource_licenses_description">Morphe құрылған кітапханалар</string>
+    <string name="opensource_licenses_description">Morphe негізделген кітапханалар</string>
     <string name="opensource_licenses_search">Кітапханалар мен лицензияларды іздеу</string>
     <!-- Easter egg offered after seven taps on the version in the About dialog -->
     <string name="easter_egg_pill_title">Таңдау</string>
@@ -1579,7 +1600,7 @@ morphe_header_custom_dark.png
     <string name="import_">Импорт</string>
     <string name="export">Экспорттау</string>
     <string name="copy">Көшіру</string>
-    <string name="copied_to_clipboard">Жалпақшаға көшірілді</string>
+    <string name="copied_to_clipboard">Алмасу буферіне көшірілді</string>
     <string name="download">Жүктеу</string>
     <string name="less">Аз</string>
     <string name="expand">Кеңейту</string>
@@ -1691,6 +1712,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">Патчтелген қолданбаларыңызға қол қоятын кілтті резервті көшіріңіз. Олсыз қолданбаларды тек жойғаннан кейін ғана жаңартуға болады</string>
     <string name="onboarding_swipe_title">Сырғыту қимылдары</string>
     <string name="onboarding_swipe_desc">Қолжетімді патчтарды көру үшін қолданба картасын оңға сырғытыңыз. Картаны басты экраннан жасыру үшін солға сырғытыңыз</string>
+    <string name="onboarding_swipe_custom_desc">Жылдам әрекеттер үшін қосымша карточкасын сырғытыңыз. Әр бағыттың не істейтінін Баптаулар бөліміндегі Сыртқы келбет мәзірінен таңдаңыз</string>
     <string name="onboarding_settings_desc">Morphe баптаулары: сыртқы түрі, кеңейтілген опциялар және жүйелік құралдар</string>
     <string name="onboarding_sources_patches_desc">Осы дереккөзден қолжетімді барлық патчтарды көру үшін түртіңіз</string>
     <string name="onboarding_sources_version_desc">Осы дереккөздің толық өзгерістер журналын көру үшін нұсқаны түртіңіз</string>

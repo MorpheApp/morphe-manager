@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Omodifierad version installerad</string>
     <string name="home_app_status_newer_version">Uppdatera till %s</string>
     <string name="home_app_status_newer_patches">Nya patchar</string>
+    <string name="home_app_status_mount_hidden">Patch dold för appen</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -50,6 +51,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Uppdatering för Morphe är tillgänglig</string>
     <string name="home_update_available_subtitle">Ny version är redo att installeras</string>
+    <string name="home_whats_new_subtitle">Tryck för att se vad som är nytt</string>
+    <string name="home_manager_update_failed_subtitle">Tryck för att se vad som gick fel</string>
     <string name="home_blocked_source_title">Blockerad tilläggskälla har identifierats</string>
     <string name="home_blocked_source_subtitle">Tryck för att granska och ta bort</string>
     <string name="home_metadata_errors_title">Vissa tilläggskällor är inte tillgängliga</string>
@@ -62,6 +65,7 @@
     <string name="home_source_updates_subtitle">Tryck för att ladda ned dem</string>
     <string name="home_repatch_available_subtitle">Nya patchar eller appversioner</string>
     <string name="home_repatch_available_add_subtitle">Tryck för att lägga till i kön</string>
+    <string name="home_update_incomplete">Uppdatering ofullständig</string>
     <string name="home_update_error">Uppdatering misslyckades</string>
     <string name="home_update_error_subtitle">Något gick fel vid uppdatering av källor</string>
     <string name="home_updating_sources">Uppdaterar källor …</string>
@@ -271,6 +275,8 @@
     <string name="sources_signing_key_changed_local">Filen är inte signerad med den nyckel som den här källan använde tidigare. För att lita på den, ta bort källan och lägg till filen igen</string>
     <string name="sources_release_incomplete_named">\'%s\' uppdaterades inte eftersom dess senaste version inte har några patchar som Morphe kan ladda</string>
     <string name="sources_release_incomplete_local">Filen har inga patchar som Morphe kan ladda. Den byggdes sannolikt utan Android-stöd</string>
+    <string name="sources_signing_key_changed">Signeringsnyckeln har ändrats</string>
+    <string name="sources_signing_key_missing">Release är inte signerad</string>
     <string name="sources_signing_key_trust_message">Den senaste versionen är signerad med en annan nyckel. Antingen har utvecklaren bytt ut sin nyckel, eller så har någon annan publicerat den här versionen. Lita bara på den om utvecklaren har meddelat en ny nyckel</string>
     <string name="sources_signing_key_trust_message_unsigned">Den senaste versionen är inte signerad. Antingen har utvecklaren slutat signera versioner, eller så har någon annan publicerat den här versionen. Lita bara på den om utvecklaren har meddelat det</string>
     <string name="sources_signing_key_trusted">Betrodd nyckel</string>
@@ -416,6 +422,7 @@ Välj var dess APK ska hämtas ifrån"</string>
 För bästa resultat rekommenderar den här appen att du modifierar en &lt;b&gt;fullständig APK-fil&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Välj en annan APK-fil</string>
     <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Ladda ner en annan APK</string>
     <string name="home_foreign_abi_warning_title">APK för en annan enhet</string>
     <string name="home_foreign_abi_warning_message">"Denna APK har endast nativ kod för &lt;b&gt;%1$s&lt;/b&gt;, vilket denna enhet (&lt;b&gt;%2$s&lt;/b&gt;) inte kan köra.
 
@@ -425,6 +432,7 @@ Den patchade appen kommer inte att installeras här. Välj istället en APK bygg
     <string name="morphe_experimental_app_version_dialog_message">"Den här versionen av &lt;b&gt;%s&lt;/b&gt; har tidigt experimentellt stöd.
 
 🔧 Räkna med underligt appbeteende eller okända fel medan patcharna finjusteras för den här appversionen"</string>
+    <string name="home_dialog_unsupported_version_dialog_title">Version som inte stöds</string>
     <string name="home_dialog_unsupported_version_dialog_description">Den här APK-filen är inte en rekommenderad appversion. Om du fortsätter kan det leda till att appen inte fungerar</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Fortsätt ändå</string>
@@ -560,6 +568,9 @@ Den patchade appen kommer inte att installeras här. Välj istället en APK bygg
     <string name="batch_patch_in_progress">Gruppmodifiering körs redan</string>
     <string name="batch_patch_nothing_outdated">Alla modifierade appar är uppdaterade</string>
     <string name="batch_queue_add_action">Lägg till i kön</string>
+    <string name="batch_queue_app_added">%s lades till i kön</string>
+    <string name="batch_queue_app_already_added">%s finns redan i kön</string>
+    <string name="batch_queue_finished_unseen">Kontrollera den färdiga kön först, lägg sedan till nya appar</string>
     <string name="batch_queue_pending_subtitle">Tryck för att granska och starta</string>
     <string name="batch_queue_clear_title">Rensa kön?</string>
     <string name="batch_queue_clear_description">Alla appar tas bort från kön</string>
@@ -606,6 +617,8 @@ Den patchade appen kommer inte att installeras här. Välj istället en APK bygg
     <string name="home_app_info_not_patched_description">En version utan modifieringar har ersatt den som Morphe modifierade. Modifiera den igen för att få tillbaka dem</string>
     <string name="home_app_info_mount_replaced_description">En annan version har ersatt den monterade appen, så modifieringen gäller inte längre. Knappen Återställ återställer den modifierade versionen</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play uppdaterade den monterade appen, så modifieringen gäller inte längre. Knappen Återställ återställer den modifierade versionen. Inaktivera automatiska uppdateringar för den i Google Play för att hålla den modifierad</string>
+    <string name="home_app_info_mount_hidden">Appen är monterad men körs opatchad, då den inte ser monteringen. Starta om appen. Om detta kvarstår, stäng av modulavmontering eller döljning för den i din root-hanterare</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Appen är monterad men öppnas opatchad, då den finns med på NoMounts exkluderingslista. Ta bort den från listan och starta sedan om appen</string>
     <string name="app_links_title">Webblänkar som stöds</string>
     <string name="app_links_description">På Android 12 och senare öppnas länkar till stödda domäner i din webbläsare som standard om de inte har godkänts</string>
     <string name="app_links_unverified_banner_title">Webblänkar är inte verifierade</string>
@@ -701,7 +714,11 @@ Den patchade appen kommer inte att installeras här. Välj istället en APK bygg
     <string name="patcher_split_step_writing">Skriver sammanslagen APK-fil</string>
     <string name="patcher_split_step_finalizing">Slutför sammanslagen APK-fil</string>
     <string name="patcher_conflict_title">Paketkonflikt</string>
+    <string name="patcher_conflict_hint">Den installerade appen är signerad med en annan nyckel, så Android kan inte uppdatera den. Avinstallera den först. Detta raderar dess data</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Den installerade appen ser redan ut att vara patchad, men med en annan signeringsnyckel. För att behålla dess data, importera den nyckeln i %1$s och patcha igen. Utan nyckeln, avinstallera appen först. Detta raderar dess data</string>
+    <string name="patcher_conflict_newer_hint">Android kan inte ersätta den installerade appen med en äldre version. Patcha samma eller en nyare version för att behålla dess data, eller avinstallera den först</string>
+    <string name="patcher_conflict_key_installed">Installerad nyckel</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Byggd för %s, så den startar kanske inte här. Spara den för att installera på den enheten</string>
     <string name="patcher_installed_conflict_title">Avinstallation krävs</string>
@@ -913,7 +930,6 @@ Om du avinstallerar raderas alla appdata permanent"</string>
     <string name="settings_appearance_blur_description">Gör det som skrollas under rubriker, fält och paneler oskarpt</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Appspråk</string>
-    <string name="settings_appearance_app_language_current">Aktuellt språk</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Översätt innehåll till</string>
     <string name="settings_appearance_translation_language_automatic_description">Appspråk, eller enhetens språk när appen är på engelska</string>
@@ -921,17 +937,31 @@ Om du avinstallerar raderas alla appdata permanent"</string>
     <string name="settings_appearance_translations_info_title">Översättningar till vissa språk kan saknas eller vara ofullständiga</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Gränssnittsskala</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Startskärm</string>
-    <string name="settings_appearance_screens">Skärmar</string>
     <string name="settings_appearance_greeting_phrases">Hälsningsfraser</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Visar ett hälsningsmeddelande</string>
     <string name="settings_appearance_repatch_notice">Meddelande om att modifiera igen</string>
     <string name="settings_appearance_repatch_notice_description">Visa en banner när modifierade appar kan uppdateras</string>
+    <string name="settings_appearance_swipes">Svep på kort</string>
+    <string name="settings_appearance_swipes_description">Välj vad svepning av ett appkort ska göra åt varje håll, och prova sedan på det här kortet</string>
+    <string name="settings_appearance_swipes_left">Svep åt vänster</string>
+    <string name="settings_appearance_swipes_right">Svep åt höger</string>
+    <string name="home_swipe_none">Ingen</string>
+    <string name="home_swipe_switch_page">Byt sida</string>
+    <string name="home_swipe_patches_description">Visar de korrigeringar som är tillgängliga för appen</string>
+    <string name="home_swipe_whats_new_description">Visar ändringsloggen för en modifierad app</string>
+    <string name="home_swipe_patch_description">Börjar modifiera appen, eller bygger om den om den redan är modifierad</string>
+    <string name="home_swipe_queue_description">Lägger till appen i batchkön, som väntar på startskärmen tills du startar den</string>
+    <string name="home_swipe_open_description">Öppnar appen om den är installerad</string>
+    <string name="home_swipe_reinstall_description">Installerar den sparade modifierade APK:n igen efter att appen avinstallerats</string>
+    <string name="home_swipe_sources_description">Väljer vilka källor som patchar appen</string>
+    <string name="home_swipe_hide_description">Döljer kortet från startskärmen</string>
+    <string name="home_swipe_delete_description">Tar bort den patchade appen från enheten och från Morphe</string>
+    <string name="home_swipe_switch_page_description">Bläddrar till nästa sida, precis som när man sveper bredvid korten</string>
+    <string name="home_swipe_none_description">Håller kortet stilla, så att inget utlöses av misstag</string>
     <string name="settings_appearance_more_apps_card">Kortet Fler appar</string>
     <string name="settings_appearance_more_apps_card_description">Visar ett kort under apparna som leder till tillägg från communityn</string>
-    <string name="settings_appearance_games_button">Knappen Spel</string>
-    <string name="settings_appearance_games_button_description">Visar en knapp till minispelen under patchning och på resultatet</string>
     <string name="settings_appearance_app_card_colors">Färger för appkort</string>
     <string name="settings_appearance_app_card_colors_default">Standard</string>
     <string name="settings_appearance_app_card_colors_default_description">Ge varje app och källa en egen färg</string>
@@ -1009,6 +1039,8 @@ Tillägg påverkas inte: aktivera förhandsversioner av tillägg för varje käl
     <string name="settings_advanced_update_interval_battery_warning">Bakgrundskontroller kanske inte körs tillförlitligt på enheter som begränsar bakgrundsappar, såsom Xiaomi, Huawei, Samsung och OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Tillåt externa utlösare</string>
     <string name="settings_advanced_external_batch_patch_description">Låter automatiseringsappar starta gruppmodifiering</string>
+    <string name="settings_appearance_games_button">Knappen Spel</string>
+    <string name="settings_appearance_games_button_description">Visar en knapp till minispelen under patchning och på resultatet</string>
     <string name="external_batch_patch_title">Starta gruppmodifiering?</string>
     <string name="external_batch_patch_description">%s vill att Morphe ska modifiera och installera appar</string>
     <string name="external_batch_patch_trust_caller">Tillåt alltid den här appen</string>
@@ -1163,6 +1195,7 @@ Bilddimensionerna måste vara följande:
     <string name="installer_action_open_shizuku">Öppna Shizuku</string>
     <string name="installer_hint_generic">Installationen misslyckades. Försök igen eller byt till en annan installerare</string>
     <string name="installer_hint_conflict_system">En systemapp med detta paketnamn är installerad, och systemappar kan inte avinstalleras. Patcha den under ett eget paketnamn, eller montera den med root</string>
+    <string name="installer_hint_conflict_elsewhere">En annorlunda signerad kopia av den här appen är installerad för en annan användare av den här enheten eller i en annan profil, till exempel en arbetsprofil eller ett privat utrymme. Det kan också vara en som avinstallerats men där data har behållits. Ta bort den kopian för att fortsätta</string>
     <string name="installer_hint_conflict_permissions">Dessa appar delar behörigheter med den här appen och är signerade på olika sätt: %s. Avinstallera dem, eller patcha den här appen under ett eget paketnamn</string>
     <string name="installer_hint_conflict_permissions_unremovable">Dessa appar delar behörigheter med den här appen och är signerade på olika sätt: %s. Vissa kan inte avinstalleras härifrån, så patcha den här appen under ett eget paketnamn</string>
     <string name="installer_confirm_notification_title">Bekräfta installationen</string>
@@ -1171,8 +1204,10 @@ Bilddimensionerna måste vara följande:
     <string name="installer_external_launched">Öppnar %s …</string>
     <string name="installer_external_timeout">%s bekräftade inte installationen. Kontrollera den andra appen och försök igen</string>
     <string name="installer_external_success">%s meddelade om en lyckad installation</string>
+    <string name="installer_unavailable_badge">Installerare inte tillgänglig</string>
     <string name="installer_unavailable_message">Din föredragna installerare (%s) är för närvarande inte tillgänglig. Du kan åtgärda problemet och försöka igen eller använda standardinstalleraren istället</string>
     <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Du kan försöka installera igen</string>
     <string name="installer_choose_another">Välj en annan installerare</string>
     <string name="installer_play_store_warning_title">Installera som Play Butik?</string>
     <string name="installer_play_store_warning_message">Den modifierade appen registreras som installerad från Google Play Butik. Det här kan hjälpa tjänster som Android Auto att känna igen den som en Play Butik-app, men det kan inte garanteras för alla appar och enheter. Beteendet kan variera beroende på Android-version, ROM, enhetsmärke och appspecifika kontroller</string>
@@ -1502,6 +1537,7 @@ Information: %2$s"</string>
     <string name="filter">Filtrera</string>
     <string name="group">Gruppera</string>
     <string name="reset">Återställ</string>
+    <string name="reset_all">Återställ alla</string>
     <string name="apply">Verkställ</string>
     <string name="confirm">Bekräfta</string>
     <string name="warning">Varning</string>
@@ -1653,6 +1689,7 @@ Information: %2$s"</string>
     <string name="update_completed">Uppdatering installerades</string>
     <string name="install_update_manager_failed">Det gick inte att installera uppdateringen</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Den installerade Morphe är signerad med en annan nyckel, så Android kan inte uppdatera den. Säkerhetskopiera den i %1$s, avinstallera den och installera sedan den nya versionen från %2$s</string>
     <string name="installing_manager_update">Installerar uppdatering …</string>
     <string name="installing_manager_update_hint">Morphe stängs för att slutföra uppdateringen</string>
     <string name="downloading_manager_update">Laddar ned uppdatering …</string>
@@ -1675,6 +1712,7 @@ Information: %2$s"</string>
     <string name="onboarding_signing_key_desc">Säkerhetskopiera nyckeln som signerar dina modifierade appar. Utan den kan de endast uppdateras efter att du har avinstallerat dem</string>
     <string name="onboarding_swipe_title">Svepgester</string>
     <string name="onboarding_swipe_desc">Svep åt höger på ett appkort om du vill visa dess tillgängliga tillägg. Svep åt vänster om du vill dölja kortet från startskärmen</string>
+    <string name="onboarding_swipe_custom_desc">Svep på ett app-kort för snabbåtgärder. Välj vad varje riktning gör i Inställningar, under Utseende</string>
     <string name="onboarding_settings_desc">Anpassa Morphe: utseende, avancerade alternativ och systemverktyg</string>
     <string name="onboarding_sources_patches_desc">Tryck om du vill visa alla tillägg som är tillgängliga från den här källan</string>
     <string name="onboarding_sources_version_desc">Tryck på versionen om du vill visa den fullständiga ändringsloggen för den här källan</string>

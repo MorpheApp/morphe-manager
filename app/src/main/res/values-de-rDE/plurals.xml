@@ -43,6 +43,10 @@
         <item quantity="other">%s Quellen hinzufügen</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s Quelle konnte nicht aktualisiert werden</item>
+        <item quantity="other">%s Quellen konnten nicht aktualisiert werden</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Patch-Quellen für %s App</item>
         <item quantity="other">Patch-Quellen für %s Apps</item>
@@ -163,8 +167,8 @@
         <item quantity="other">%s Apps angezeigt</item>
     </plurals>
     <plurals name="home_apps_unhide_title">
-        <item quantity="one">Unhide-App %s anzeigen?</item>
-        <item quantity="other">Apps %s unhide?</item>
+        <item quantity="one">%s App anzeigen?</item>
+        <item quantity="other">%s Apps anzeigen?</item>
     </plurals>
     <plurals name="home_app_show_hidden_count">
         <item quantity="one">%s ausgeblendete App</item>
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d neu</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s neue Veröffentlichung seit %2$s</item>
+        <item quantity="other">%1$s neue Veröffentlichungen seit %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d Link aktiviert</item>
         <item quantity="other">%d Links aktiviert</item>

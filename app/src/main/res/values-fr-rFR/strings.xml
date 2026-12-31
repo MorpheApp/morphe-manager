@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Version non patchée installée</string>
     <string name="home_app_status_newer_version">Mise à jour vers %s</string>
     <string name="home_app_status_newer_patches">Nouveaux patchs</string>
+    <string name="home_app_status_mount_hidden">Patch masqué de l\'application</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -442,8 +443,8 @@ L'application patchée ne s'installera pas ici. Choisissez plutôt un APK compil
     <string name="home_dialog_unsupported_version_build_mismatch_description">Il s\'agit d\'un build différent de la même version. Les patchs nécessitent un build spécifique</string>
     <string name="home_dialog_wrong_package_title">Mauvais paquet sélectionné</string>
     <string name="home_dialog_wrong_package_description">L\'APK sélectionné ne correspond pas à l\'application que vous aviez l\'intention de patcher</string>
-    <string name="home_dialog_expected_package">Package attendu</string>
-    <string name="home_dialog_selected_package">Package sélectionné</string>
+    <string name="home_dialog_expected_package">Paquet attendu</string>
+    <string name="home_dialog_selected_package">Paquet sélectionné</string>
     <string name="home_outdated_patches_dialog_title">Les patchs peuvent être obsolètes</string>
     <string name="home_outdated_patches_dialog_message">De nouveaux patchs sont disponibles mais pas encore téléchargés</string>
     <string name="home_outdated_patches_dialog_warning">Le patching avec des patchs obsolètes peut rendre l\'application inutilisable</string>
@@ -566,6 +567,9 @@ L'application patchée ne s'installera pas ici. Choisissez plutôt un APK compil
     <string name="batch_patch_in_progress">Le patching par lots est déjà en cours d\'exécution</string>
     <string name="batch_patch_nothing_outdated">Toutes les applications patchées sont à jour</string>
     <string name="batch_queue_add_action">Ajouter à la file d\'attente</string>
+    <string name="batch_queue_app_added">%s ajouté à la file d\'attente</string>
+    <string name="batch_queue_app_already_added">%s est déjà dans la file d\'attente</string>
+    <string name="batch_queue_finished_unseen">Vérifiez d\'abord la file d\'attente terminée, puis ajoutez de nouvelles applications</string>
     <string name="batch_queue_pending_subtitle">Appuyez ici pour consulter et commencer</string>
     <string name="batch_queue_clear_title">Vider la file d\'attente ?</string>
     <string name="batch_queue_clear_description">Toutes les applications seront retirées de la file d\'attente</string>
@@ -613,6 +617,8 @@ L'application patchée ne s'installera pas ici. Choisissez plutôt un APK compil
     <string name="home_app_info_mount_replaced_description">Une autre version a remplacé l\'application montée, donc le patch ne s\'applique plus. Restaurer remet la version patchée</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play a mis à jour l\'application montée, donc le patch ne s\'applique plus.
 Restaurer remet la version patchée. Désactive les mises à jour automatiques pour cette application dans Google Play afin de la garder patchée</string>
+    <string name="home_app_info_mount_hidden">L\'application est montée, mais s\'exécute sans être patchée, car elle ne détecte pas le montage. Redémarrez l\'application. Si le problème persiste, désactivez le démontage ou le masquage des modules pour celle-ci dans votre gestionnaire root</string>
+    <string name="home_app_info_mount_hidden_by_nomount">L\'application est montée, mais s\'ouvre sans être patchée, car elle figure dans la liste d\'exclusion de NoMount. Retirez-la de la liste, puis redémarrez l\'application</string>
     <string name="app_links_title">Liens web pris en charge</string>
     <string name="app_links_description">Sur Android 12 et plus, les liens vers les domaines pris en charge s\'ouvrent par défaut dans votre navigateur, sauf s\'ils sont approuvés</string>
     <string name="app_links_unverified_banner_title">Liens web non vérifiés</string>
@@ -663,7 +669,7 @@ Restaurer remet la version patchée. Désactive les mises à jour automatiques p
     <string name="patcher_field_failed_patch">Échec du patch</string>
     <string name="patcher_field_source">Source</string>
     <string name="patcher_field_split">APK fractionné</string>
-    <string name="patcher_field_manager">Gestionnaire</string>
+    <string name="patcher_field_manager">Manager</string>
     <string name="patcher_field_runtime">Temps d\'exécution</string>
     <!-- Native code libraries (.so files) packed inside the APK -->
     <string name="patcher_field_libraries">Bibliothèques</string>
@@ -710,7 +716,7 @@ Restaurer remet la version patchée. Désactive les mises à jour automatiques p
     <string name="patcher_conflict_title">Paquet en conflit</string>
     <string name="patcher_conflict_hint">L\'application installée est signée avec une clé différente, Android ne peut donc pas la mettre à jour. Désinstallez-la d\'abord. Cela effacera ses données</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
-    <string name="patcher_conflict_other_key_hint">L\'application installée semble déjà patchée, mais avec une clé de signature différente. Pour conserver ses données, importez cette clé dans %1$s et patchez à nouveau. Sans la clé, désinstallez d\'abord l\'application. Cela efface ses données</string>
+    <string name="patcher_conflict_other_key_hint">L\'application installée semble déjà avoir été patchée, mais avec une clé de signature différente. Pour conserver ses données, importez cette clé dans %1$s puis patchez à nouveau. Sans la clé, désinstallez d\'abord l\'application. Cela effacera ses données</string>
     <string name="patcher_conflict_newer_hint">Android ne peut pas remplacer l\'application installée par une version plus ancienne. Patchez la même version ou une version plus récente pour conserver ses données, ou désinstallez-la d\'abord</string>
     <string name="patcher_conflict_key_installed">Clé installée</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
@@ -924,7 +930,6 @@ La désinstallation effacera définitivement toutes les données de l'applicatio
     <string name="settings_appearance_blur_description">Floute ce qui défile derrière les en-têtes, les barres et les panneaux</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Langue de l\'application</string>
-    <string name="settings_appearance_app_language_current">Langue actuelle</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Traduire le contenu en</string>
     <string name="settings_appearance_translation_language_automatic_description">Langue de l\'application, ou langue de l\'appareil lorsque l\'application est en anglais</string>
@@ -932,17 +937,31 @@ La désinstallation effacera définitivement toutes les données de l'applicatio
     <string name="settings_appearance_translations_info_title">Certaines traductions peuvent être manquantes ou incomplètes</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Échelle de l\'interface</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Écran d\'accueil</string>
-    <string name="settings_appearance_screens">Écrans</string>
     <string name="settings_appearance_greeting_phrases">Phrases de salutation</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Affiche un message de salutation</string>
     <string name="settings_appearance_repatch_notice">Avis de re-patch</string>
     <string name="settings_appearance_repatch_notice_description">Affiche une bannière lorsque les applications patchées peuvent être mises à jour</string>
+    <string name="settings_appearance_swipes">Balayages de carte</string>
+    <string name="settings_appearance_swipes_description">Choisissez ce que fait le balayage d\'une carte d\'application dans chaque direction, puis essayez sur cette carte</string>
+    <string name="settings_appearance_swipes_left">Balayer vers la gauche</string>
+    <string name="settings_appearance_swipes_right">Balayer vers la droite</string>
+    <string name="home_swipe_none">Aucun</string>
+    <string name="home_swipe_switch_page">Changer de page</string>
+    <string name="home_swipe_patches_description">Affiche les patchs disponibles pour l\'application</string>
+    <string name="home_swipe_whats_new_description">Affiche les notes de mise à jour d\'une application patchée</string>
+    <string name="home_swipe_patch_description">Lance le patching de l\'application, ou la reconstruit si elle est déjà patchée</string>
+    <string name="home_swipe_queue_description">Ajoute l\'application à la file d’attente par lots, où elle reste en attente sur l’écran d\'accueil jusqu\'à ce que vous la lanciez</string>
+    <string name="home_swipe_open_description">Ouvre l\'application si elle est installée</string>
+    <string name="home_swipe_reinstall_description">Réinstalle l\'APK patché enregistré après la désinstallation de l\'application</string>
+    <string name="home_swipe_sources_description">Choisit quelles sources patchent l\'application</string>
+    <string name="home_swipe_hide_description">Masque la carte de l\'écran d\'accueil</string>
+    <string name="home_swipe_delete_description">Supprime l\'application patchée de l\'appareil et de Morphe</string>
+    <string name="home_swipe_switch_page_description">Passe à la page suivante, comme lors d\'un balayage à côté des cartes</string>
+    <string name="home_swipe_none_description">Maintient la carte immobile afin d\'éviter tout déclenchement accidentel</string>
     <string name="settings_appearance_more_apps_card">Carte \'Plus d\'applications\'</string>
     <string name="settings_appearance_more_apps_card_description">Affiche une carte sous les applications permettant d\'accéder aux patchs communautaires</string>
-    <string name="settings_appearance_games_button">Bouton \'Jeux\'</string>
-    <string name="settings_appearance_games_button_description">Affiche un bouton permettant d\'accéder aux mini-jeux pendant le patching et sur le résultat</string>
     <string name="settings_appearance_app_card_colors">Couleurs des cartes</string>
     <string name="settings_appearance_app_card_colors_default">Par défaut</string>
     <string name="settings_appearance_app_card_colors_default_description">Attribuez une couleur propre à chaque application et source</string>
@@ -1020,6 +1039,8 @@ Les patchs ne sont pas affectés : activez les patchs en préversion pour chaque
     <string name="settings_advanced_update_interval_battery_warning">Les vérifications en arrière-plan peuvent ne pas s\'exécuter de manière fiable sur les appareils qui restreignent les applications en arrière-plan, tels que Xiaomi, Huawei, Samsung et OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Autoriser les déclencheurs externes</string>
     <string name="settings_advanced_external_batch_patch_description">Permet aux applications d\'automatisation de lancer le patching par lots</string>
+    <string name="settings_appearance_games_button">Bouton \'Jeux\'</string>
+    <string name="settings_appearance_games_button_description">Affiche un bouton permettant d\'accéder aux mini-jeux pendant le patching et sur le résultat</string>
     <string name="external_batch_patch_title">Démarrer le patching par lots ?</string>
     <string name="external_batch_patch_description">%s souhaite que Morphe patche et installe des applications</string>
     <string name="external_batch_patch_trust_caller">Toujours autoriser cette application</string>
@@ -1455,7 +1476,7 @@ Détails : %2$s"</string>
     <string name="settings_about_section_help">Aide</string>
     <string name="credits_prior_development">Développements antérieurs</string>
     <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The patched apps say "Patches" in the same place -->
-    <string name="about_component">Gestionnaire</string>
+    <string name="about_component">Manager</string>
     <string name="about_update_available">Mise à jour disponible : %s</string>
     <string name="about_up_to_date">À jour</string>
     <string name="about_links">Liens officiels</string>
@@ -1695,6 +1716,7 @@ Détails : %2$s"</string>
     <string name="onboarding_signing_key_desc">Sauvegardez la clé qui signe vos applications patchées. Sans elle, elles ne pourront être mises à jour qu\'après avoir été désinstallées</string>
     <string name="onboarding_swipe_title">Gestes de balayage</string>
     <string name="onboarding_swipe_desc">Balayez vers la droite sur une carte d\'application pour afficher les patchs disponibles. Balayez vers la gauche pour la masquer de l\'écran d\'accueil</string>
+    <string name="onboarding_swipe_custom_desc">Balayez une carte d\'application pour accéder aux actions rapides. Choisissez l\'action associée à chaque direction dans \'Paramètres\', sous \'Apparence\'</string>
     <string name="onboarding_settings_desc">Personnalisez Morphe : apparence, options avancées et outils système</string>
     <string name="onboarding_sources_patches_desc">Appuyez pour afficher tous les patchs disponibles depuis cette source</string>
     <string name="onboarding_sources_version_desc">Appuyez sur la version pour afficher l\'historique complet des modifications de cette source</string>

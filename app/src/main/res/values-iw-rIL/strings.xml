@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">מותקנת גרסה לא מתוקנת</string>
     <string name="home_app_status_newer_version">עדכון ל-%s</string>
     <string name="home_app_status_newer_patches">תיקונים חדשים</string>
+    <string name="home_app_status_mount_hidden">הטלאי מוסתר מהאפליקציה</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">טלוויזיה</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -531,7 +532,7 @@
     <string name="batch_patch_needs_apk">אין APK זמין, צרף קובץ</string>
     <string name="batch_patch_wrong_package">הקובץ המצורף שייך ל-%s</string>
     <string name="batch_patch_version_mismatch">גרסה %s אינה נתמכת על ידי הטלאים</string>
-    <string name="batch_patch_source_saved">שמר מקור</string>
+    <string name="batch_patch_source_saved">מקור שמור</string>
     <string name="batch_patch_source_installed">אפליקציה מותקנת</string>
     <string name="batch_patch_source_file">קובץ מצורף</string>
     <string name="batch_patch_source_unavailable">לא ניתן היה להכין את ה-APK</string>
@@ -567,6 +568,9 @@
     <string name="batch_patch_in_progress">תיקון באצווה כבר פועל</string>
     <string name="batch_patch_nothing_outdated">כל האפליקציות שעברו תיקון מעודכנות</string>
     <string name="batch_queue_add_action">הוסף לתור</string>
+    <string name="batch_queue_app_added">%s נוסף לתור</string>
+    <string name="batch_queue_app_already_added">%s כבר נמצא בתור</string>
+    <string name="batch_queue_finished_unseen">בדוק תחילה את התור שהסתיים, ואז הוסף אפליקציות חדשות</string>
     <string name="batch_queue_pending_subtitle">הקש כדי לבדוק ולהתחיל</string>
     <string name="batch_queue_clear_title">לנקות את התור?</string>
     <string name="batch_queue_clear_description">כל האפליקציות יוסרו מהתור</string>
@@ -613,6 +617,8 @@
     <string name="home_app_info_not_patched_description">גרסה ללא התיקונים החליפה את זו ש-Morphe תיקנה. תקנו אותה שוב כדי להחזיר אותם</string>
     <string name="home_app_info_mount_replaced_description">גרסה אחרת החליפה את האפליקציה שהורכבה, ולכן התיקון כבר לא חל. השחזור מחזיר את הגרסה המתוקנת</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play עדכן את האפליקציה שהורכבה, ולכן התיקון כבר לא חל. השחזור מחזיר את הגרסה המתוקנת. כבה את העדכון האוטומטי עבורה ב-Google Play כדי לשמור עליה מתוקנת</string>
+    <string name="home_app_info_mount_hidden">האפליקציה מותקנת אך רצה ללא טלאי, כיוון שהיא אינה רואה את ההתקנה. הפעל מחדש את האפליקציה. אם המצב נמשך, בטל את ביטול ההתקנה של המודול או את ההסתרה עבורה במנהל השורש שלך</string>
+    <string name="home_app_info_mount_hidden_by_nomount">האפליקציה מותקנת אך נפתחת ללא טלאי, כיוון שהיא ברשימת ההחרגות של NoMount. הסר אותה מהרשימה, ואז הפעל מחדש את האפליקציה</string>
     <string name="app_links_title">קישורי אינטרנט נתמכים</string>
     <string name="app_links_description">באנדרואיד 12+, קישורים לדומיינים נתמכים נפתחים בדפדפן כברירת מחדל אלא אם כן אושרו</string>
     <string name="app_links_unverified_banner_title">קישורי אינטרנט לא מאומתים</string>
@@ -773,7 +779,7 @@
     <!-- Keeps the run going, the way out of a dialog that asks whether to stop it -->
     <string name="patcher_keep_patching">המשך בתיקון</string>
     <!-- Patcher Screen - Patcher Messages -->
-    <string name="patcher_message_1">ממפים את האפליקציה שלך למשהו מדהים… 🏆</string>
+    <string name="patcher_message_1">משנים את האפליקציה שלך למשהו מדהים… 🏆</string>
     <string name="patcher_message_2">מלמדים אפליקציות ישנות טריקים חדשים… 🎩</string>
     <string name="patcher_message_3">נותנים לאפליקציה שלך טיפול דיגיטלי… 🔧</string>
     <string name="patcher_message_4">מבשלים קסם דיגיטלי… ☕</string>
@@ -917,14 +923,13 @@
     <string name="settings_appearance_glass_solid">אטום</string>
     <string name="settings_appearance_glass_solid_description">מסתיר תוכן הנגלל מתחת לכותרות, לסרגלים ולפאנלים</string>
     <!-- Glass that blurs what is behind it -->
-    <string name="settings_appearance_glass_frosted">חריש</string>
+    <string name="settings_appearance_glass_frosted">מט</string>
     <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
     <string name="settings_appearance_glass_liquid">נוזלי</string>
     <string name="settings_appearance_glass_liquid_description">מעקם תוכן הנגלל מתחת לכותרות, לסרגלים ולפאנלים כמו עדשה</string>
     <string name="settings_appearance_blur_description">מטשטש תוכן הנגלל מתחת לכותרות, לסרגלים ולפאנלים</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">שפת היישום</string>
-    <string name="settings_appearance_app_language_current">שפה נוכחית</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">תרגם תוכן ל</string>
     <string name="settings_appearance_translation_language_automatic_description">שפת האפליקציה, או שפת המכשיר כאשר האפליקציה באנגלית</string>
@@ -932,17 +937,31 @@
     <string name="settings_appearance_translations_info_title">ייתכן שתרגומים עבור חלק מהשפות חסרים או לא שלמים</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">קנה מידה של הממשק</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">מסך הבית</string>
-    <string name="settings_appearance_screens">מסכים</string>
     <string name="settings_appearance_greeting_phrases">משפטי פתיחה</string>
     <string name="settings_appearance_greeting_phrases_subtitle">מציג הודעת ברכה</string>
     <string name="settings_appearance_repatch_notice">הודעת תיקון מחדש</string>
     <string name="settings_appearance_repatch_notice_description">מציג באנר כאשר ניתן לעדכן אפליקציות שעברו תיקון</string>
+    <string name="settings_appearance_swipes">החלקות כרטיס</string>
+    <string name="settings_appearance_swipes_description">בחר מה תעשה החלקת כרטיס אפליקציה בכל כיוון, ואז נסה זאת בכרטיס זה</string>
+    <string name="settings_appearance_swipes_left">החלק שמאלה</string>
+    <string name="settings_appearance_swipes_right">החלק ימינה</string>
+    <string name="home_swipe_none">אין</string>
+    <string name="home_swipe_switch_page">החלף דף</string>
+    <string name="home_swipe_patches_description">מציג את הפאצ\'ים הזמינים עבור האפליקציה</string>
+    <string name="home_swipe_whats_new_description">מציג את הערות הפאץ\' של אפליקציה שעברה פאצ\'</string>
+    <string name="home_swipe_patch_description">מתחיל את תהליך הפאצ\' של האפליקציה, או בונה אותה מחדש אם היא כבר עברה פאצ\'</string>
+    <string name="home_swipe_queue_description">מוסיף את האפליקציה לתור האצווה, שממתין במסך הבית עד שתפעיל אותו</string>
+    <string name="home_swipe_open_description">פותח את האפליקציה אם היא מותקנת</string>
+    <string name="home_swipe_reinstall_description">מתקין שוב את ה-APK שעבר פאץ\' ונשמר לאחר שהאפליקציה הוסרה</string>
+    <string name="home_swipe_sources_description">בוחר אילו מקורות יבצעו פאץ\' לאפליקציה</string>
+    <string name="home_swipe_hide_description">מסתיר את הכרטיס ממסך הבית</string>
+    <string name="home_swipe_delete_description">מוחק את האפליקציה המעובדת מהמכשיר ומ-Morphe</string>
+    <string name="home_swipe_switch_page_description">עובר לדף הבא, בדומה להחלקה לצד הכרטיסים</string>
+    <string name="home_swipe_none_description">משאיר את הכרטיס ללא תנועה, כדי ששום דבר לא יופעל בטעות</string>
     <string name="settings_appearance_more_apps_card">כרטיס עוד אפליקציות</string>
     <string name="settings_appearance_more_apps_card_description">מציג כרטיס מתחת לאפליקציות המוביל לתיקוני קהילה</string>
-    <string name="settings_appearance_games_button">לחצן משחקים</string>
-    <string name="settings_appearance_games_button_description">מציג לחצן למשחקים קטנים בזמן עדכון ובתוצאה</string>
     <string name="settings_appearance_app_card_colors">צבעי כרטיסים</string>
     <string name="settings_appearance_app_card_colors_default">ברירת מחדל</string>
     <string name="settings_appearance_app_card_colors_default_description">הענק לכל אפליקציה ומקור צבע משלהם</string>
@@ -1020,6 +1039,8 @@
     <string name="settings_advanced_update_interval_battery_warning">בדיקות רקע עשויות שלא לפעול באופן אמין במכשירים המגבילים אפליקציות ברקע, כגון Xiaomi, Huawei, Samsung ו-OnePlus</string>
     <string name="settings_advanced_external_batch_patch">אפשר טריגרים חיצוניים</string>
     <string name="settings_advanced_external_batch_patch_description">מתיר לאפליקציות אוטומציה להתחיל תיקון באצווה</string>
+    <string name="settings_appearance_games_button">לחצן משחקים</string>
+    <string name="settings_appearance_games_button_description">מציג לחצן למשחקים קטנים בזמן עדכון ובתוצאה</string>
     <string name="external_batch_patch_title">התחל תיקון באצווה?</string>
     <string name="external_batch_patch_description">%s רוצה ש-Morphe יתקן ויתקין אפליקציות</string>
     <string name="external_batch_patch_trust_caller">אפשר תמיד לאפליקציה זו</string>
@@ -1377,7 +1398,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_patch_selections_title">ניהול בחירות תיקון</string>
     <string name="settings_system_patch_selections_description">שומר בחירות תיקון, נשמר לאחר הסרה</string>
     <string name="settings_system_patch_selection_reset_all_confirm_title">לאפס את כל הבחירות?</string>
-    <string name="settings_system_patch_selection_reset_selected_confirm_title">לאפס את החבילות שנשארו?</string>
+    <string name="settings_system_patch_selection_reset_selected_confirm_title">לאפס את החבילות שנבחרו?</string>
     <string name="settings_system_patch_selection_reset_source_confirm_title">לאפס את בחירת המקור?</string>
     <string name="settings_system_patch_selection_total_summary_format">%1$s על %2$s</string>
     <string name="settings_system_patch_selection_source_format">מקור #%s</string>
@@ -1637,7 +1658,7 @@ morphe_header_custom_dark.png
     <string name="whats_new">מה חדש</string>
     <string name="changelog_description">מה חדש בגרסה זו</string>
     <string name="changelog_download_fail">שגיאה בהורדת היסטוריית שינויים: %s</string>
-    <string name="changelog_empty">אין תיקון זמין</string>
+    <string name="changelog_empty">אין יומן שינויים זמין</string>
     <string name="changelog_earlier_releases">מהדורות קודמות</string>
     <string name="changelog_patched_with">תוקן עם %s</string>
     <string name="changelog_older_empty">אין גרסאות ישנות יותר להצגה</string>
@@ -1691,6 +1712,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">גבה את מפתח החתימה שחותם על האפליקציות המתוקנות שלך. בלעדיו, ניתן לעדכן אותן רק לאחר הסרת ההתקנה שלהן</string>
     <string name="onboarding_swipe_title">מחוות החלקה</string>
     <string name="onboarding_swipe_desc">החלק ימינה על כרטיס אפליקציה כדי לראות את התיקונים הזמינים. החלק שמאלה כדי להסתיר את הכרטיס ממסך הבית</string>
+    <string name="onboarding_swipe_custom_desc">החליקו על כרטיס אפליקציה לפעולות מהירות. בחרו מה כל כיוון יבצע בהגדרות, תחת מראה</string>
     <string name="onboarding_settings_desc">התאם אישית את Morphe: מראה, אפשרויות מתקדמות וכלי מערכת</string>
     <string name="onboarding_sources_patches_desc">הקש כדי לראות את כל התיקונים הזמינים ממקור זה</string>
     <string name="onboarding_sources_version_desc">הקש על הגרסה כדי לראות את יומן השינויים המלא עבור מקור זה</string>

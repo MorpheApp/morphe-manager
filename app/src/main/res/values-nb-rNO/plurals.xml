@@ -43,6 +43,10 @@
         <item quantity="other">Legg til %s kilder</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s kilde kunne ikke oppdateres</item>
+        <item quantity="other">%s kilder kunne ikke oppdateres</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Patchkilder for %s app</item>
         <item quantity="other">Patchkilder for %s apper</item>
@@ -156,15 +160,15 @@
     </plurals>
     <plurals name="home_apps_hidden_count">
         <item quantity="one">%s app er skjult</item>
-        <item quantity="other">%sapper er skjult</item>
+        <item quantity="other">%s apper er skjult</item>
     </plurals>
     <plurals name="home_apps_shown_count">
         <item quantity="one">%s app vist</item>
-        <item quantity="other">%sapper er vist</item>
+        <item quantity="other">%s apper er vist</item>
     </plurals>
     <plurals name="home_apps_unhide_title">
-        <item quantity="one">Skjul ikke %s app?</item>
-        <item quantity="other">Skjul ikke %s apper?</item>
+        <item quantity="one">Vis %s app igjen?</item>
+        <item quantity="other">Vis %s apper igjen?</item>
     </plurals>
     <plurals name="home_app_show_hidden_count">
         <item quantity="one">%s skjult app</item>
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d nye</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s ny utgivelse siden %2$s</item>
+        <item quantity="other">%1$s nye utgivelser siden %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d lenke aktivert</item>
         <item quantity="other">%d lenker aktivert</item>

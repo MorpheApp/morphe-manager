@@ -18,13 +18,13 @@
         <item quantity="other">%s תיקונים</item>
     </plurals>
     <plurals name="universal_patch_count">
-        <item quantity="one">%s טלאי אוניברסלי</item>
-        <item quantity="two">%s טלאים אוניברסליים</item>
+        <item quantity="one">%s תיקון אוניברסלי</item>
+        <item quantity="two">%s תיקונים אוניברסליים</item>
         <item quantity="other">%s טלאים אוניברסליים</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
-        <item quantity="one">ספרייה אחת של %s</item>
+        <item quantity="one">%s ספרייה</item>
         <item quantity="two">%s ספריות</item>
         <item quantity="other">%s ספריות</item>
     </plurals>
@@ -52,6 +52,11 @@
         <item quantity="other">הוסף %s מקורות</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">לא ניתן היה לעדכן את המקור %s</item>
+        <item quantity="two">לא ניתן היה לעדכן את %s המקורות</item>
+        <item quantity="other">לא ניתן היה לעדכן את %s המקורות</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">מקורות תיקון עבור %s אפליקציה</item>
         <item quantity="two">מקורות תיקון עבור %s אפליקציות</item>
@@ -98,7 +103,7 @@
         <item quantity="other">%s קבצי APK</item>
     </plurals>
     <plurals name="batch_install_summary">
-        <item quantity="one">הותקנו %s אפליקציות</item>
+        <item quantity="one">הותקנה %s אפליקציה</item>
         <item quantity="two">הותקנו %s אפליקציות</item>
         <item quantity="other">הותקנו %s אפליקציות</item>
     </plurals>
@@ -108,12 +113,12 @@
         <item quantity="other">הורכבו %s אפליקציות</item>
     </plurals>
     <plurals name="batch_reinstall_summary">
-        <item quantity="one">הותקנו מחדש %s אפליקציה</item>
+        <item quantity="one">הותקנה מחדש %s אפליקציה</item>
         <item quantity="two">הותקנו מחדש %s אפליקציות</item>
         <item quantity="other">הותקנו מחדש %s אפליקציות</item>
     </plurals>
     <plurals name="batch_uninstall_summary">
-        <item quantity="one">הוסרו %s אפליקציות</item>
+        <item quantity="one">הוסרה %s אפליקציה</item>
         <item quantity="two">הוסרו %s אפליקציות</item>
         <item quantity="other">הוסרו %s אפליקציות</item>
     </plurals>
@@ -123,12 +128,12 @@
         <item quantity="other">להסיר %s אפליקציות?</item>
     </plurals>
     <plurals name="batch_delete_summary">
-        <item quantity="one">נמחקה אפליקציה אחת %s</item>
+        <item quantity="one">נמחקה %s אפליקציה</item>
         <item quantity="two">נמחקו %s אפליקציות</item>
         <item quantity="other">נמחקו %s אפליקציות</item>
     </plurals>
     <plurals name="batch_delete_confirm_title">
-        <item quantity="one">למחוק אפליקציה אחת %s?</item>
+        <item quantity="one">למחוק %s אפליקציה?</item>
         <item quantity="two">למחוק %s אפליקציות?</item>
         <item quantity="other">למחוק %s אפליקציות?</item>
     </plurals>
@@ -221,7 +226,7 @@
         <item quantity="other">%s נבחרו</item>
     </plurals>
     <plurals name="expert_mode_copy_from_bundle_done">
-        <item quantity="one">הועתקו %s תיקונים מהחבילה הנבחרת</item>
+        <item quantity="one">הועתק %s תיקון מהחבילה הנבחרת</item>
         <item quantity="two">הועתקו %s תיקונים מהחבילה הנבחרת</item>
         <item quantity="other">הועתקו %s תיקונים מהחבילה הנבחרת</item>
     </plurals>
@@ -257,6 +262,11 @@
         <item quantity="other">%1$s · %2$d חדשים</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s גרסה חדשה מאז %2$s</item>
+        <item quantity="two">%1$s גרסאות חדשות מאז %2$s</item>
+        <item quantity="other">%1$s גרסאות חדשות מאז %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d קישור מופעל</item>
         <item quantity="two">%d קישורים מופעלים</item>

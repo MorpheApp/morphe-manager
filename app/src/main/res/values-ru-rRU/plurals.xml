@@ -61,6 +61,12 @@
         <item quantity="other">Добавить %s источника</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Источник %s не удалось обновить</item>
+        <item quantity="few">%s источника не удалось обновить</item>
+        <item quantity="many">%s источников не удалось обновить</item>
+        <item quantity="other">%s источника не удалось обновить</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Источники патчей для %s приложения</item>
         <item quantity="few">Источники патчей для %s приложений</item>
@@ -306,6 +312,12 @@
         <item quantity="other">%1$s · %2$d новых</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s новый выпуск с %2$s</item>
+        <item quantity="few">%1$s новых выпуска с %2$s</item>
+        <item quantity="many">%1$s новых выпусков с %2$s</item>
+        <item quantity="other">%1$s новых выпусков с %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d ссылка включена</item>
         <item quantity="few">%d ссылки включены</item>

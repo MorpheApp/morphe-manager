@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Installitud on paikamata versioon</string>
     <string name="home_app_status_newer_version">Uuenda versioonile %s</string>
     <string name="home_app_status_newer_patches">Uued parandused</string>
+    <string name="home_app_status_mount_hidden">Paigand on rakenduselt peidetud</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -567,6 +568,9 @@ Parandatud rakendust ei installita siia. Vali selle asemel selle seadme jaoks eh
     <string name="batch_patch_in_progress">Masspaikamine on juba käigus</string>
     <string name="batch_patch_nothing_outdated">Kõik paigatud rakendused on ajakohased</string>
     <string name="batch_queue_add_action">Lisa järjekorda</string>
+    <string name="batch_queue_app_added">%s lisatud järjekorda</string>
+    <string name="batch_queue_app_already_added">%s on juba järjekoras</string>
+    <string name="batch_queue_finished_unseen">Kontrollige esmalt lõpetatud järjekorda ja lisage seejärel uusi rakendusi</string>
     <string name="batch_queue_pending_subtitle">Puuduta ülevaatamiseks ja alustamiseks</string>
     <string name="batch_queue_clear_title">Kas tühjendada järjekord?</string>
     <string name="batch_queue_clear_description">Kõik rakendused eemaldatakse järjekorrast</string>
@@ -613,6 +617,8 @@ Parandatud rakendust ei installita siia. Vali selle asemel selle seadme jaoks eh
     <string name="home_app_info_not_patched_description">Morphe\'i parandatud versiooni asendas parandusteta versioon. Paigake see uuesti, et need tagasi tuua</string>
     <string name="home_app_info_mount_replaced_description">Haagitud rakenduse asendas teine versioon, mistõttu paik ei kehti enam. Taastamine paneb paigatud versiooni tagasi</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play uuendas paigatud rakendust, mistõttu paik ei kehti enam. Taastamine paneb paigatud versiooni tagasi. Paigatuna hoidmiseks lülita Google Play\'s selle automaatuuendused välja</string>
+    <string name="home_app_info_mount_hidden">Rakendus on paigaldatud, kuid töötab ilma paigandita, kuna see ei näe paigaldust. Taaskäivitage rakendus. Kui see püsib, lülitage oma root-hallussüsteemis rakenduse moodulite lahutamine või peitmine välja</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Rakendus on paigaldatud, kuid avaneb ilma paigandita, kuna see on NoMounti erandiloendis. Eemaldage see loendist ja taaskäivitage rakendus</string>
     <string name="app_links_title">Toetatud veebilingid</string>
     <string name="app_links_description">Android 12+ versioonides avanevad toetatud domeenide lingid vaikimisi sinu brauseris, kui neid ei ole heaks kiidetud</string>
     <string name="app_links_unverified_banner_title">Veebilingid pole kinnitatud</string>
@@ -708,13 +714,13 @@ Parandatud rakendust ei installita siia. Vali selle asemel selle seadme jaoks eh
     <string name="patcher_split_step_writing">Ühendatud APK kirjutamine</string>
     <string name="patcher_split_step_finalizing">Ühendatud APK viimistlemine</string>
     <string name="patcher_conflict_title">Paketi konflikt</string>
-    <string name="patcher_conflict_hint">Paigaldatud rakendus on allkirjastatud teise võtmeTerega, seega ei saa Android seda uuendada. Eemalda see esmalt. See kustutab rakenduse andmed</string>
+    <string name="patcher_conflict_hint">Paigaldatud rakendus on allkirjastatud teise võtmega, seega ei saa Android seda uuendada. Eemalda see esmalt. See kustutab rakenduse andmed</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
-    <string name="patcher_conflict_other_key_hint">Paigaldatud rakendus näib olevat juba patchitud, kuid teise allkirjavõtme abil. Andmete säilitamiseks importige see võtme jaotisse %1$s ja patchige uuesti. Ilma võtmetta eemaldage rakendus esmalt. See kustutab selle andmed</string>
-    <string name="patcher_conflict_newer_hint">Android ei saa asendada paigaldatud rakendust vanema versiooniga. Andmete säilitamiseks patchige sama või uuema versiooni või eemaldage rakendus esmalt</string>
+    <string name="patcher_conflict_other_key_hint">Paigaldatud rakendus näib olevat juba paigatud, kuid teise allkirjavõtme abil. Andmete säilitamiseks importige see võtme jaotisse %1$s ja paigake uuesti. Ilma võtmetta eemaldage rakendus esmalt. See kustutab selle andmed</string>
+    <string name="patcher_conflict_newer_hint">Android ei saa asendada paigaldatud rakendust vanema versiooniga. Andmete säilitamiseks paigake sama või uuema versiooni või eemaldage rakendus esmalt</string>
     <string name="patcher_conflict_key_installed">Paigaldatud võtme</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
-    <string name="patcher_built_for_other_device">Koostatud seadmele %s, seega ei prugu see siin käivituda. Salvestage see, et installida vastavale seadmele</string>
+    <string name="patcher_built_for_other_device">Koostatud seadmele %s, seega ei pruugi see siin käivituda. Salvestage see, et installida vastavale seadmele</string>
     <string name="patcher_installed_conflict_title">Vajalik on eemaldamine</string>
     <string name="patcher_installed_conflict_body">"Morphe allkirjastab paigatud rakendused oma sertifikaadiga, mis erineb algsest. Android nõuab olemasoleva versiooni eemaldamist enne, kui paigatud rakendust saab installida.
 
@@ -751,7 +757,7 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
     <string name="patcher_step_prepare_split_apk">Ühendatakse split APK-d</string>
     <string name="patcher_step_unpack">Loetakse APK-faili</string>
     <string name="patcher_step_group_saving">Salvestamine</string>
-    <string name="patcher_step_write_patched">Paigatud APK-faili lugemine</string>
+    <string name="patcher_step_write_patched">Paigatud APK-faili kirjutamine</string>
     <string name="patcher_step_sign_apk">Paigatud APK-faili allkirjastamine</string>
     <!-- Patcher Screen - Patcher Tasks -->
     <string name="patcher_task_decoding_dex">DEX-failide lugemine</string>
@@ -809,7 +815,7 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
     <string name="plugin_activity_dialog_body">Selle lisamooduliga jätkamiseks on vaja kasutaja sekkumist</string>
     <string name="patcher_process_killed_message">Süsteem katkestas paikamise enne lõppemist, tavaliselt mälu vabastamiseks. Sulge teised rakendused ja proovi uuesti</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
-    <string name="patcher_interrupted_message">Morphe suletigi enne paigutamise lõpust. Proovige uuesti</string>
+    <string name="patcher_interrupted_message">Morphe suletigi enne paikamise lõppu. Proovige uuesti</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">Paikaja jooksis enne lõpetamist kokku. Kui see kordub, lülita %1$s välja ja teata veast koos logifailiga</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
@@ -914,17 +920,16 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
     <string name="settings_appearance_outlines_description">Joonistab kaartide, paneelide ja nuppude ümber õhukese äärise</string>
     <string name="settings_appearance_glass">Klaasistiil</string>
     <string name="settings_appearance_blur">Hägu</string>
-    <string name="settings_appearance_glass_solid">Tahke</string>
+    <string name="settings_appearance_glass_solid">Läbipaistmatu</string>
     <string name="settings_appearance_glass_solid_description">Peidab päiste, ribade ja paneelide alt läbi keritava sisu</string>
     <!-- Glass that blurs what is behind it -->
-    <string name="settings_appearance_glass_frosted">Mähitud</string>
+    <string name="settings_appearance_glass_frosted">Härmatanud</string>
     <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
     <string name="settings_appearance_glass_liquid">Vedelik</string>
-    <string name="settings_appearance_glass_liquid_description">Kõverdab päiste, ribade ja paneelide alt läbi keritavat sisu nagu lens</string>
+    <string name="settings_appearance_glass_liquid_description">Kõverdab päiste, ribade ja paneelide alt läbi keritavat sisu nagu lins</string>
     <string name="settings_appearance_blur_description">Muudab päiste, ribade ja paneelide alt läbi keritava sisu hägusaks</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Rakenduse keel</string>
-    <string name="settings_appearance_app_language_current">Praegune keel</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Tõlgi sisu keelde</string>
     <string name="settings_appearance_translation_language_automatic_description">Rakenduse keel või seadme keel, kui rakendus on inglise keeles</string>
@@ -932,17 +937,31 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
     <string name="settings_appearance_translations_info_title">Mõne keele tõlked võivad puududa või olla mittäielikud</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Liidese mastaap</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Avakuva</string>
-    <string name="settings_appearance_screens">Ekranid</string>
     <string name="settings_appearance_greeting_phrases">Tervituslaused</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Kuvab tervitussõnumi</string>
     <string name="settings_appearance_repatch_notice">Uuesti paikamise teavitus</string>
     <string name="settings_appearance_repatch_notice_description">Kuvab teavituse, kui parandatud rakendusi saab uuendada</string>
+    <string name="settings_appearance_swipes">Kaardi pühkimine</string>
+    <string name="settings_appearance_swipes_description">Valige, mida rakenduskaardi pühkimine vastavalt suunale teeb, ja proovige seda siis sellel kaardil</string>
+    <string name="settings_appearance_swipes_left">Pühi vasakule</string>
+    <string name="settings_appearance_swipes_right">Pühi paremale</string>
+    <string name="home_swipe_none">Pole</string>
+    <string name="home_swipe_switch_page">Vaheta lehte</string>
+    <string name="home_swipe_patches_description">Kuvab rakenduse jaoks saadaval olevad pätšid</string>
+    <string name="home_swipe_whats_new_description">Kuvab pätšitud rakenduse pätši märkused</string>
+    <string name="home_swipe_patch_description">Alustab rakenduse pätšimist või ehitab selle uuesti, kui see on juba pätšitud</string>
+    <string name="home_swipe_queue_description">Lisab rakenduse masspaikamise järjekorda, mis ootab avakuval, kuni käivitate selle</string>
+    <string name="home_swipe_open_description">Avab rakenduse, kui see on installitud</string>
+    <string name="home_swipe_reinstall_description">Installib salvestatud pätšitud APK-faili uuesti pärast rakenduse eemaldamist</string>
+    <string name="home_swipe_sources_description">Valib, millised allikad rakendust pätšivad</string>
+    <string name="home_swipe_hide_description">Peidab kaardi avalehelt</string>
+    <string name="home_swipe_delete_description">Kustutab paigatud rakenduse seadmest ja Morphe\'st</string>
+    <string name="home_swipe_switch_page_description">Liigub järgmisele lehele, samal viisil kui pühkimine kaartide kõrvalt</string>
+    <string name="home_swipe_none_description">Hoiab kaardi paigal, et midagi ei käivitaks kogemata</string>
     <string name="settings_appearance_more_apps_card">Kaart \'Rohkem rakendusi\'</string>
     <string name="settings_appearance_more_apps_card_description">Näitab rakenduste all kaarti, mis viib kogukonna paikade juurde</string>
-    <string name="settings_appearance_games_button">Mängude nupp</string>
-    <string name="settings_appearance_games_button_description">Kuvab nupu minimängude juurde liikumiseks uuendamise ajal ja tulemuse ekraanil</string>
     <string name="settings_appearance_app_card_colors">Kaardi värvid</string>
     <string name="settings_appearance_app_card_colors_default">Vaikimisi</string>
     <string name="settings_appearance_app_card_colors_default_description">Määra igale rakendusele ja allikale oma värv</string>
@@ -1020,6 +1039,8 @@ Paiku see ei mõjuta: luba paikade eelversioonid iga allika jaoks paikade allika
     <string name="settings_advanced_update_interval_battery_warning">Taustakontrollid ei pruugi usaldusväärselt töötada seadmetel, mis piiravad taustarakendusi, näiteks Xiaomi, Huawei, Samsung ja OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Luba välised käivitajad</string>
     <string name="settings_advanced_external_batch_patch_description">Luba automatiseerimisrakendustel alustada masspaikamist</string>
+    <string name="settings_appearance_games_button">Mängude nupp</string>
+    <string name="settings_appearance_games_button_description">Kuvab nupu minimängude juurde liikumiseks uuendamise ajal ja tulemuse ekraanil</string>
     <string name="external_batch_patch_title">Kas käivitada masspaikaminet?</string>
     <string name="external_batch_patch_description">%s soovib, et Morphe paikaks ja installiks rakendusi</string>
     <string name="external_batch_patch_trust_caller">Luba sellel rakendusel alati</string>
@@ -1168,14 +1189,14 @@ Piltide mõõdud peavad olema järgmised:
     <string name="mount_stock_restore_failed_message">Android lükkas salvestatud algse APK tagasi. Paigalda sobiv algversioon ja proovi seejärel uuesti haakida</string>
     <string name="mount_stock_mismatch_message">Installitud rakendus ei ole algnel. Vali algne APK või installi uuesti tehaseversioon ja proovi uuesti haakida</string>
     <string name="mount_downgrade_title">Kas installida vanem versioon?</string>
-    <string name="mount_downgrade_message">%1$s %2$s on installitud. Selle plaastri kasutamine installib sellele vanema versiooni %3$s ja säilitab rakenduse andmed</string>
+    <string name="mount_downgrade_message">%1$s %2$s on installitud. Selle haakimine installib sellele vanema versiooni %3$s ja säilitab rakenduse andmed</string>
     <string name="mount_downgrade_notice">Uuema versiooniga salvestatud andmed ei pruugi vanemas versioonis avaneda ning rakendus võib siis käivitamisel kokku pangeda, kuni andmed tühistatakse</string>
     <string name="installer_status_shizuku_unsupported">Installitud Shizuku versioon ei ole toetatud</string>
     <string name="installer_action_open_shizuku">Ava Shizuku</string>
     <string name="installer_hint_generic">Installimine ebaõnnestus. Proovi uuesti või vali teine installija</string>
-    <string name="installer_hint_conflict_system">Selle paketi nimega on installitud süsteemirakendus ja süsteemirakendusi ei saa kustutada. Paigutage see omaenda paketi nime alla või kasutage root-õigustega ühendamist</string>
+    <string name="installer_hint_conflict_system">Selle paketi nimega on installitud süsteemirakendus ja süsteemirakendusi ei saa kustutada. Paigake see omaenda paketi nime alla või kasutage root-õigustega ühendamist</string>
     <string name="installer_hint_conflict_elsewhere">Teise digitaalse allkirjaga koopia sellest rakendusest on installitud teise seadme kasutaja või teise profiili, näiteks tööprofiili või privaatse ala, alla. See võib olla ka selline, mis on eemaldatud, kuid mille andmed on alles jäetud. Jätkamiseks eemaldage see koopia</string>
-    <string name="installer_hint_conflict_permissions">Need rakendused jagavad selle rakendusega lube ja on allkirjastatud teisiti: %s. Kustutage need või paigutage see rakendus omaenda paketi nime alla</string>
+    <string name="installer_hint_conflict_permissions">Need rakendused jagavad selle rakendusega lube ja on allkirjastatud teisiti: %s. Kustutage need või paigake see rakendus omaenda paketi nime alla</string>
     <string name="installer_hint_conflict_permissions_unremovable">Need rakendused jagavad selle rakendusega õigusi ja on allkirjastatud erinevalt: %s. Mõneid ei saa siit uninstallida, seega paigandage see rakendus omaenda paketi nime alla</string>
     <string name="installer_confirm_notification_title">Kinnita installimine</string>
     <string name="installer_confirm_notification_text">Puuduta, et lõpetada paigatud rakenduse installimine</string>
@@ -1349,7 +1370,7 @@ Piltide mõõdud peavad olema järgmised:
     <string name="settings_system_storage_temporary_description">Paikamise käigus loodud töötlusfailid</string>
     <string name="settings_system_storage_clear_all">Tühjenda kõik vahemälud</string>
     <string name="settings_system_storage_clear_all_description">Kõik ülal loetletud vahemälud</string>
-    <string name="settings_system_storage_clear_all_confirm">Kõik ülaltoodud vahemälud tühendatakse. Algsed ja paigatud APK-d jäävad alles</string>
+    <string name="settings_system_storage_clear_all_confirm">Kõik ülaltoodud vahemälud tühjendatakse. Algsed ja paigatud APK-d jäävad alles</string>
     <string name="settings_system_storage_cleared">Vabastatud %s</string>
     <string name="settings_system_storage_patch_running_warning">Paikamine on käigus ja kasutab neid faile. Nende tühjendamine põhjustab tõrke</string>
     <string name="settings_system_storage_clear_anyway">Tühjenda siiski</string>
@@ -1357,14 +1378,14 @@ Piltide mõõdud peavad olema järgmised:
     <string name="settings_system_storage_open_app_info_title">Ava Androidi rakenduse salvestusruum</string>
     <string name="settings_system_storage_open_app_info_description">Halda või tühjenda kõik Morphe andmeid süsteemi seadete kaudu</string>
     <string name="settings_system_save_original_apks_title">Säilita algsed APK-d</string>
-    <string name="settings_system_save_original_apks_description">Kasuta uuesti paigutamisel algset APK-d, ilma et peaksid faili uuesti valima</string>
+    <string name="settings_system_save_original_apks_description">Kasuta uuesti paikamisel algset APK-d, ilma et peaksid faili uuesti valima</string>
     <string name="settings_system_save_patched_apks_title">Säilita paigatud APK-d</string>
     <string name="settings_system_save_patched_apks_description">Hoidke koopia, et seda hiljem eksportida või uuesti installida</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">Paigatud APK-d</string>
     <string name="settings_system_patched_apks_empty">Paigatud APK-faile pole veel salvestatud</string>
     <string name="settings_system_patched_apks_delete_title">Kas kustutada paigatud APK?</string>
-    <string name="settings_system_patched_apks_deleted">Paigutatud APK kustutatud</string>
+    <string name="settings_system_patched_apks_deleted">Paigatud APK kustutatud</string>
     <string name="settings_system_patched_apks_delete_all_title">Kas kustutada kõik paigatud APK-d?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">Algsed APK-d</string>
@@ -1516,7 +1537,7 @@ Piltide mõõdud peavad olema järgmised:
     <string name="filter">Filter</string>
     <string name="group">Grupp</string>
     <string name="reset">Lähtesta</string>
-    <string name="reset_all">Hoiuta kõik</string>
+    <string name="reset_all">Lähtesta kõik</string>
     <string name="apply">Rakenda</string>
     <string name="confirm">Kinnita</string>
     <string name="warning">Hoiatus</string>
@@ -1691,6 +1712,7 @@ Piltide mõõdud peavad olema järgmised:
     <string name="onboarding_signing_key_desc">Varunda võti, millega sinu paigatud rakendused allkirjastatakse. Ilma selleta saab neid uuendada alles pärast nende eemaldamist</string>
     <string name="onboarding_swipe_title">Viipežestid</string>
     <string name="onboarding_swipe_desc">Saadaolevate paikade vaatamiseks nipsa rakenduse kaardil paremale. Kaardi avakuvalt peitmiseks nipsa vasakule</string>
+    <string name="onboarding_swipe_custom_desc">Pühkimine rakenduse kaardil võimaldab kiirtoiminguid. Vali seadetest jaotises \"Välimus\", mida iga suund teeb</string>
     <string name="onboarding_settings_desc">Kohanda Morphe\'i: välimus, täpsemad seaded ja süsteemitööriistad</string>
     <string name="onboarding_sources_patches_desc">Puuduta, et näha kõiki sellest allikast saadaval olevaid paiku</string>
     <string name="onboarding_sources_version_desc">Puuduta versiooni, et näha selle allika täielikku muudatuste logi</string>

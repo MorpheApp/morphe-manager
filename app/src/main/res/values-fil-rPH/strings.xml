@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Naka-install ang hindi na-patch na bersyon</string>
     <string name="home_app_status_newer_version">Mag-update sa %s</string>
     <string name="home_app_status_newer_patches">Mga bagong patch</string>
+    <string name="home_app_status_mount_hidden">Nakatagong patch mula sa app</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -149,7 +150,7 @@
     <!-- Super late night greetings (0:00–4:59) -->
     <string name="home_greeting_super_late_1">Pinakamataas na oras ng pag-patch… di umano</string>
     <string name="home_greeting_super_late_2">Hindi makatulog? Mag-patch ka na lang</string>
-    <string name="home_greeting_super_late_3">Sa puntong ito, magising na lang at mag-patch na lang</string>
+    <string name="home_greeting_super_late_3">Sa puntong ito, manatiling gising na lang at mag-patch</string>
     <string name="home_greeting_super_late_4">Ikaw at ang mga server, parehong gising</string>
     <string name="home_greeting_super_late_5">Pang-gabi at produktibo</string>
     <!-- Halloween greetings, shown instead of the ones above around October 31 -->
@@ -233,13 +234,13 @@
     <string name="sources_management_signing_key_changed_hint">Ang pinakabagong release ay hindi nilagdaan ng key na ginamit ng source na ito noon, kaya hindi ito na-install. I-tap upang suriin ito</string>
     <string name="sources_management_release_incomplete_badge">Sira na release</string>
     <string name="sources_management_release_incomplete_hint">Ang pinakabagong release ay walang mga patch na maaaring i-load ng Morphe, kaya hindi ito na-install. Kailangang mag-publish ang may-akda nito ng isang fixed na version</string>
-    <string name="sources_management_source_enabled">Pinagana ang pagkuha</string>
-    <string name="sources_management_source_disabled">Hindi pinagana ang pagkuha</string>
-    <string name="sources_management_source_updating">Inu-update ang pagkuha</string>
+    <string name="sources_management_source_enabled">Pinagana ang pinagmulan</string>
+    <string name="sources_management_source_disabled">Hindi pinagana ang pinagmulan</string>
+    <string name="sources_management_source_updating">Ina-update ang pinagmulan</string>
     <!-- Home Screen - Sources Dialogs -->
     <string name="sources_dialog_display_name">Pangalan na ipapakita</string>
     <string name="sources_dialog_rename">Baguhin ang mapagkukunan ng patch</string>
-    <string name="sources_dialog_renamed">Nibanhanan sa %s</string>
+    <string name="sources_dialog_renamed">Pinangalanang muli sa %s</string>
     <string name="sources_dialog_change_url">Baguhin kung saan i-da-download ang patch source</string>
     <string name="sources_dialog_duplicate_name_error">Mayroon na isang mapagkukunan ng patch na may ganitong pangalan</string>
     <string name="sources_dialog_missing_error">Hindi ma-update ang mapagkukunang patch na ito</string>
@@ -567,6 +568,9 @@ Hindi mai-i-install dito ang patched app. Pumili na lang ng APK na ginawa para s
     <string name="batch_patch_in_progress">Kasulukuyang tumatakbo ang batch patching</string>
     <string name="batch_patch_nothing_outdated">Ang bawat na-patch na app ay napapanahon</string>
     <string name="batch_queue_add_action">Idagdag sa pila</string>
+    <string name="batch_queue_app_added">Idinagdag ang %s sa queue</string>
+    <string name="batch_queue_app_already_added">Ang %s ay nasa queue na</string>
+    <string name="batch_queue_finished_unseen">Suriin muna ang natapos na queue, pagkatapos ay magdagdag ng mga bagong app</string>
     <string name="batch_queue_pending_subtitle">I-tap para suriin at simulan</string>
     <string name="batch_queue_clear_title">Linisin ang pila?</string>
     <string name="batch_queue_clear_description">Aalisin lahat ng app mula sa pila</string>
@@ -613,6 +617,8 @@ Hindi mai-i-install dito ang patched app. Pumili na lang ng APK na ginawa para s
     <string name="home_app_info_not_patched_description">Isang version na walang mga patch ang pumalit sa ni-patch ng Morphe. I-patch itong muli para maibalik ang mga ito</string>
     <string name="home_app_info_mount_replaced_description">Pinalitan ng ibang bersyon ang naka-mount na app, kaya hindi na naaangkop ang patch. Ibinabalik ng Restore ang na-patch na bersyon</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">In-update ng Google Play ang naka-mount na app, kaya hindi na naaangkop ang patch. Ibinabalik ng Restore ang na-patch na bersyon. I-off ang auto-update para dito sa Google Play upang manatiling naka-patch</string>
+    <string name="home_app_info_mount_hidden">Ang app ay naka-mount ngunit tumatakbo nang walang patch, dahil hindi nito nakikita ang mount. I-restart ang app. Kung mananatili ito, i-off ang module unmounting o pagtatago para dito sa iyong root manager</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Ang app ay naka-mount ngunit bumubukas nang walang patch, dahil nasa exclusion list ito ng NoMount. Alisin ito sa listahan, pagkatapos ay i-restart ang app</string>
     <string name="app_links_title">Mga sinusuportahang web link</string>
     <string name="app_links_description">Sa Android 12+, ang mga link sa mga sinusuportahang domain ay bumubukas sa iyong browser bilang default maliban kung inaprubahan</string>
     <string name="app_links_unverified_banner_title">Hindi na-verify na mga web link</string>
@@ -924,7 +930,6 @@ Ang pag-uninstall ay permanenteng bubura sa lahat ng data ng app."</string>
     <string name="settings_appearance_blur_description">Nalilipit ang nag-s-scroll sa ilalim ng mga header, bar at panel</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Wika ng aplikasyon</string>
-    <string name="settings_appearance_app_language_current">Kasalukuyang wika</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Isalin ang nilalaman sa</string>
     <string name="settings_appearance_translation_language_automatic_description">Wika ng app, o wika ng device habang ang app ay nasa Ingles</string>
@@ -932,17 +937,31 @@ Ang pag-uninstall ay permanenteng bubura sa lahat ng data ng app."</string>
     <string name="settings_appearance_translations_info_title">Maaaring nawawala o hindi kumpleto ang pagsasalin-wika para sa ibang wika</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Sukat ng interface</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Home screen</string>
-    <string name="settings_appearance_screens">Mga Screen</string>
     <string name="settings_appearance_greeting_phrases">Mga pagbati</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Nagpapakita ng mensahe ng pagbati</string>
     <string name="settings_appearance_repatch_notice">Paunawa sa muling pag-patch</string>
     <string name="settings_appearance_repatch_notice_description">Nagpapakita ng banner kapag maaaring i-update ang mga patched app</string>
+    <string name="settings_appearance_swipes">Mga swipe ng card</string>
+    <string name="settings_appearance_swipes_description">Piliin kung ano ang gagawin ng pag-swipe ng app card sa bawat direksyon, pagkatapos ay subukan ito sa card na ito</string>
+    <string name="settings_appearance_swipes_left">I-swipe pakaliwa</string>
+    <string name="settings_appearance_swipes_right">I-swipe pakanan</string>
+    <string name="home_swipe_none">Wala</string>
+    <string name="home_swipe_switch_page">Lipat page</string>
+    <string name="home_swipe_patches_description">Ipinapakita ang mga patch na magagamit para sa app</string>
+    <string name="home_swipe_whats_new_description">Ipinapakita ang mga patch note ng isang patched na app</string>
+    <string name="home_swipe_patch_description">Sisimulang i-patch ang app, o muling bubuoin ito kung ito ay patched na</string>
+    <string name="home_swipe_queue_description">Idinaragdag ang app sa batch queue, na maghihintay sa home screen hanggang sa simulan mo ito</string>
+    <string name="home_swipe_open_description">Binubuksan ang app kung ito ay nakainstall</string>
+    <string name="home_swipe_reinstall_description">Muling ini-install ang na-save na patched APK pagkatapos ma-uninstall ang app</string>
+    <string name="home_swipe_sources_description">Pinipili kung aling mga source ang magpa-patch sa app</string>
+    <string name="home_swipe_hide_description">Itinatago ang card mula sa home screen</string>
+    <string name="home_swipe_delete_description">Binubura ang patched app mula sa device at mula sa Morphe</string>
+    <string name="home_swipe_switch_page_description">Lumilipat sa susunod na pahina, katulad ng pag-swipe sa tabi ng mga card</string>
+    <string name="home_swipe_none_description">Pinananatiling hindi gumagalaw ang card, upang walang ma-trigger nang hindi sinasadya</string>
     <string name="settings_appearance_more_apps_card">Card ng higit pang mga aplikasyon</string>
     <string name="settings_appearance_more_apps_card_description">Nagpapakita ng card sa ilalim ng mga app na humahantong sa mga community patch</string>
-    <string name="settings_appearance_games_button">Button ng mga Laro</string>
-    <string name="settings_appearance_games_button_description">Nagpapakita ng button para sa mga mini-game habang nagpa-patch at sa resulta</string>
     <string name="settings_appearance_app_card_colors">Mga kulay ng card</string>
     <string name="settings_appearance_app_card_colors_default">Awtomatiko</string>
     <string name="settings_appearance_app_card_colors_default_description">Bigyan ang bawat app at source ng sarili nitong kulay</string>
@@ -1020,6 +1039,8 @@ Hindi maaapektuhan ang mga patch: paganahin ang mga patch na pre-release para sa
     <string name="settings_advanced_update_interval_battery_warning">Maaaring hindi gumana nang maayos ang mga background check sa mga device na naglilimita sa mga background app, gaya ng Xiaomi, Huawei, Samsung at OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Payagan ang mga panlabas na trigger</string>
     <string name="settings_advanced_external_batch_patch_description">Pinahihintulutan ng automation apps ang pagsisimula ng batch patching</string>
+    <string name="settings_appearance_games_button">Button ng mga Laro</string>
+    <string name="settings_appearance_games_button_description">Nagpapakita ng button para sa mga mini-game habang nagpa-patch at sa resulta</string>
     <string name="external_batch_patch_title">Magsimulang mag-batch patch?</string>
     <string name="external_batch_patch_description">%s ay gustong i-patch at i-install ang mga app ng Morphe</string>
     <string name="external_batch_patch_trust_caller">Payagan ang app na ito palagi</string>
@@ -1213,7 +1234,7 @@ Ang mga dimensyon ng imahe ay dapat na gaya ng mga sumusunod:
     <string name="settings_auto_uninstall_warning_title">Paganahin ang auto-uninstall?</string>
     <string name="settings_auto_uninstall_warning_message">Kung mag-uulat ang Android ng salungatan sa lagda sa panahon ng Shizuku auto-install, ia-uninstall ng Morphe ang kasalukuyang app bago i-install ang na-patch na APK</string>
     <string name="settings_auto_uninstall_warning_risk">Maaari nitong alisin ang data ng app. Kung mabigo ang na-patch na APK na i-install pagkatapos ng pag-uninstall, maaaring wala na ang nakaraang app</string>
-    <string name="installer_shizuku_status_action">Kapalaran</string>
+    <string name="installer_shizuku_status_action">Katayuan</string>
     <string name="installer_shizuku_status_title">Katayuan ng Shizuku</string>
     <string name="installer_shizuku_status_ready">Handa</string>
     <string name="installer_shizuku_status_issue">Kailangan ng atensyon</string>
@@ -1414,7 +1435,7 @@ Mga Detalye: %2$s"</string>
     <string name="settings_system_apk_download_helper">Helper sa pag-download ng APK</string>
     <string name="settings_system_apk_download_helper_trusted_count">Pinagkakatiwalaan: %1$d sa %2$d</string>
     <string name="settings_system_apk_download_helper_dialog_description">Maaaring i-download ng mga helper app ang mga orihinal na APK para sa iyo. Tanging ang mga pinagkakatiwalaan mo dito ang inaalok sa mga tagubilin sa pag-download.</string>
-    <string name="settings_system_apk_download_helper_trust_title">Mapagkakatiwakan ka ba ang helper na ito?</string>
+    <string name="settings_system_apk_download_helper_trust_title">Mapagkakatiwalaan mo ba ang helper na ito?</string>
     <string name="settings_system_apk_download_helper_warning">Ang APK ay nagmumula sa helper app, kaya magtiwala ka lamang sa mga app na kilala mo. Sinusuri pa rin ng Morphe ang package, bersyon, at lagda ng bawat file bago i-patch.</string>
     <string name="settings_system_apk_download_helper_installed_by">In-install ng %s</string>
     <string name="settings_system_apk_download_helper_installed_by_unknown">Hindi kilala ang installer</string>
@@ -1691,6 +1712,7 @@ Mga Detalye: %2$s"</string>
     <string name="onboarding_signing_key_desc">Mag-backup ng key na nag-sign sa iyong patched apps. Kung hindi ito magagamit, ma-update lang sila pagkatapos nilang i-uninstall</string>
     <string name="onboarding_swipe_title">Mga kilos ng pag-swipe</string>
     <string name="onboarding_swipe_desc">Mag-swipe pakanan sa isang card ng app upang makita ang mga available na patch nito. Mag-swipe pakaliwa upang itago ang card mula sa home screen</string>
+    <string name="onboarding_swipe_custom_desc">I-swipe ang app card para sa mga mabilis na aksyon. Piliin kung ano ang gagawin ng bawat direksyon sa Settings, sa ilalim ng Appearance</string>
     <string name="onboarding_settings_desc">I-customize ang Morphe: hitsura, mga advanced na opsyon, at mga tool ng sistema</string>
     <string name="onboarding_sources_patches_desc">I-tap upang makita ang lahat ng mga patch na available mula sa pinagmumulang ito</string>
     <string name="onboarding_sources_version_desc">I-tap ang bersyon upang makita ang kumpletong changelog para sa pinagmumulang ito</string>

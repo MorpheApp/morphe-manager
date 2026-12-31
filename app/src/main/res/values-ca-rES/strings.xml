@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Versió sense patxar instal·lada</string>
     <string name="home_app_status_newer_version">Actualitza a %s</string>
     <string name="home_app_status_newer_patches">Patxes noves</string>
+    <string name="home_app_status_mount_hidden">Patch ocult per a l\'aplicació</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -79,7 +80,7 @@
     <string name="list_sort_manual">Manual</string>
     <string name="list_sort_name_asc">Nom (A–Z)</string>
     <string name="list_sort_name_desc">Nom (Z–A)</string>
-    <string name="home_app_filter_all">Tots তোর</string>
+    <string name="home_app_filter_all">Tots</string>
     <string name="home_app_filter_not_patched">Sense patxes</string>
     <string name="home_app_filter_installed_not_patched">Instal·lat, no patxat</string>
     <string name="home_app_filter_clones">Clons</string>
@@ -387,7 +388,7 @@ Tria d'on vols obtenir l'APK"</string>
     <string name="expert_mode_saved_selection">Selecció desada</string>
     <string name="expert_mode_restore_saved_done">Selecció desada restaurada</string>
     <string name="expert_mode_copy_from_bundle_no_patches">No hi ha patxes corresponents en aquest paquet</string>
-    <string name="expert_mode_no_results">No s\'han trobat mosaics</string>
+    <string name="expert_mode_no_results">No s\'han trobat pegats</string>
     <string name="expert_mode_selected_only">Només els retalls seleccionats</string>
     <string name="expert_mode_selected_only_on">Mostrant només els pegats seleccionats</string>
     <string name="expert_mode_selected_only_off">Mostrant tots els patxes</string>
@@ -410,7 +411,7 @@ Tria d'on vols obtenir l'APK"</string>
     <string name="home_invalid_signature_message">L\'APK que heu seleccionat per a &lt;b&gt;%s&lt;/b&gt; no coincideix amb el certificat de signatura esperat. Pot haver estat modificat o provenir d\'una font no fiable</string>
     <string name="home_invalid_signature_badge">Aquest APK pot no ser l\'original</string>
     <string name="home_invalid_signature_broken_message">L\'APK que heu seleccionat per a &lt;b&gt;%s&lt;/b&gt; no ha passat la comprovació de la signatura. Probablement estigui danyat o no s\'hagi descarregat completament; torneu-lo a descarregar o trieu un altre fitxer</string>
-    <string name="home_invalid_signature_broken_badge">Aquest APK pot estar danyat o incomplete</string>
+    <string name="home_invalid_signature_broken_badge">Aquest APK pot estar danyat o incomplet</string>
     <string name="home_invalid_signature_expected">Certificat esperat</string>
     <string name="home_invalid_signature_actual">Certificat de l\'APK</string>
     <string name="home_invalid_signature_none">No hi ha cap signatura vàlida</string>
@@ -483,7 +484,7 @@ L'aplicació amb el petxe no s'instal·larà aquí. Tria un APK construit per a 
     <string name="image_load_failed">No s\'ha pogut carregar aquesta imatge</string>
     <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
     <string name="adaptive_icon_launcher">Icona del llançador</string>
-    <string name="adaptive_icon_gesture_hint">Arrossega per moure, polsa per redimensionar</string>
+    <string name="adaptive_icon_gesture_hint">Arrossega per moure, pessiga per redimensionar</string>
     <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
     <string name="adaptive_icon_preview">Previsualització</string>
     <!-- Caption under the launcher icon in its own colors -->
@@ -503,7 +504,7 @@ L'aplicació amb el petxe no s'instal·larà aquí. Tria un APK construit per a 
     <string name="adaptive_icon_guide_notification_title">Icona de notificació</string>
     <string name="adaptive_icon_guide_notification_body">Tallat de la part visible de la imatge i amb una mida similar a la de les altres icones de la barra d\'estat, independentment del marge que tingui el fitxer. Ajusteu-lo amb el lliscator sota la previsualització. Android el mostra en un únic color.</string>
     <string name="adaptive_icon_guide_monochrome_title">Icona tematitzada</string>
-    <string name="adaptive_icon_guide_monochrome_body">Recalca de la imatge amb la mateixa posició i mida que la icona del llançador. A Android 13 i versions posteriors, els llançadors amb icones tematitzades activades n\'extreuen el color del fons de pantalla.</string>
+    <string name="adaptive_icon_guide_monochrome_body">Tallada de la imatge amb la mateixa posició i mida que la icona del llançador. A Android 13 i versions posteriors, els llançadors amb icones tematitzades activades n\'extreuen el color del fons de pantalla.</string>
     <string name="notification_icon_preview">Notificació</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Crea una capçalera personalitzada</string>
@@ -517,7 +518,7 @@ L'aplicació amb el petxe no s'instal·larà aquí. Tria un APK construit per a 
     <string name="header_creator_guide_themes_title">Temes clar i fosc</string>
     <string name="header_creator_guide_themes_body">La majoria d\'aplicacions requereixen imatges separades per als temes clar i fosc. Algunes aplicacions (com YouTube Music) només utilitzen el tema fosc, per la qual cosa només es mostra aquesta secció.</string>
     <string name="header_creator_guide_positioning_title">Posicionament i escala</string>
-    <string name="header_creator_guide_positioning_body">Arrossega i pellpica la imatge a l\'editor, o ajusta la mida amb el lliscador. El quadre discontinu marca on es troba el logotip original, i apareixen guies quan la imatge s\'alinea amb ell.</string>
+    <string name="header_creator_guide_positioning_body">Arrossega i pessiga la imatge a l\'editor, o ajusta la mida amb el lliscador. El quadre discontinu marca on es troba el logotip original, i apareixen guies quan la imatge s\'alinea amb ell.</string>
     <!-- Batch patching -->
     <string name="batch_patch_action">Pegat seleccionat</string>
     <string name="batch_patch_title">Pegat per lots</string>
@@ -527,7 +528,7 @@ L'aplicació amb el petxe no s'instal·larà aquí. Tria un APK construit per a 
     <string name="batch_patch_summary">%1$s pedaçat, %2$s fallit, %3$s ometut</string>
     <string name="batch_patch_saved_hint">Els APK amb mosaics s\'han desat. Instal·la-les ara o més tard des de la pantalla d\'inici</string>
     <string name="batch_patch_not_kept_hint">Els APK amb mosaics no es conserven. Instal·la-les o exporta-les abans de tancar aquesta pantalla</string>
-    <string name="batch_patch_multiple_sources">Algunes aplicacions combinen mosaics de més d\'una font, cosa que pot causar conflictes</string>
+    <string name="batch_patch_multiple_sources">Algunes aplicacions combinen pegats de més d\'una font, cosa que pot causar conflictes</string>
     <string name="batch_patch_needs_apk">No hi ha cap APK disponible, adjunta un arxiu</string>
     <string name="batch_patch_wrong_package">L\'arxiu adjunt pertany a %s</string>
     <string name="batch_patch_version_mismatch">La versió %s no és compatible amb els pegats</string>
@@ -559,7 +560,7 @@ L'aplicació amb el petxe no s'instal·larà aquí. Tria un APK construit per a 
     <string name="batch_patch_policy_install_mount_description">Instal·la o monta cada aplicació patxada un cop s\'acaba la cua. Si està desactivat, els APKs es queden en aquesta pantalla</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">Inicia</string>
-    <string name="batch_patch_stop_title">Aturar l\'aplicació de mosaics en lot?</string>
+    <string name="batch_patch_stop_title">Aturar l\'aplicació de pegats en lot?</string>
     <string name="batch_patch_stop_description">L\'aplicació actual i la resta de la cua s\'annularan</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">Instal·lar-ho tot</string>
@@ -567,6 +568,9 @@ L'aplicació amb el petxe no s'instal·larà aquí. Tria un APK construit per a 
     <string name="batch_patch_in_progress">L\'aplicació de mosaics en lot ja s\'està executant</string>
     <string name="batch_patch_nothing_outdated">Totes les aplicacions amb mosaics estan al dia</string>
     <string name="batch_queue_add_action">Afegir a la cua</string>
+    <string name="batch_queue_app_added">%s afegit a la cua</string>
+    <string name="batch_queue_app_already_added">%s ja és a la cua</string>
+    <string name="batch_queue_finished_unseen">Comprova primer la cua finalitzada i després afegeix noves aplicacions</string>
     <string name="batch_queue_pending_subtitle">Toca per revisar i començar</string>
     <string name="batch_queue_clear_title">Netejar la cua?</string>
     <string name="batch_queue_clear_description">Totes les aplicacions seran eliminades de la cua</string>
@@ -581,7 +585,7 @@ L'aplicació amb el petxe no s'instal·larà aquí. Tria un APK construit per a 
     <string name="home_app_info_uninstall_title">Desinstal·lar aquesta aplicació?</string>
     <string name="home_app_info_uninstall_removes_data">L\'aplicació i les seves dades s\'eliminen d\'aquest dispositiu</string>
     <string name="batch_uninstall_confirm_body">Les aplicacions seleccionades s\'eliminaran permanentment del vostre dispositiu</string>
-    <string name="batch_delete_confirm_body">Les aplicacions que encara siguin en aquest dispositiu s\'desinstal·laran juntament amb les seves dades. També s\'eliminaran els APK originals i els patxats desats</string>
+    <string name="batch_delete_confirm_body">Les aplicacions que encara siguin en aquest dispositiu es desinstal·laran juntament amb les seves dades. També s\'eliminaran els APK originals i els patxats desats</string>
     <string name="home_app_info_remove_app_warning">Això eliminarà permanentment:</string>
     <string name="home_app_info_delete_item_database">Entrada de la base de dades</string>
     <string name="home_app_info_delete_item_patched_apk">Arxiu APK patxat</string>
@@ -613,6 +617,8 @@ L'aplicació amb el petxe no s'instal·larà aquí. Tria un APK construit per a 
     <string name="home_app_info_not_patched_description">Una versió sense els pegats ha substituït la que Morphe ha patxat. Torneu a aplicar el pegat per restaurar-los</string>
     <string name="home_app_info_mount_replaced_description">Una altra versió ha substituït l\'aplicació muntada, per la qual cosa el patch ja no s\'aplica. Restaurar torna a posar la versió patxada</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play ha actualitzat l\'aplicació muntada, per la qual cosa el patch ja no s\'aplica. Restaurar torna a posar la versió patxada. Desactiva l\'actualització automàtica a Google Play per mantenir-la patxada</string>
+    <string name="home_app_info_mount_hidden">L\'aplicació està muntada però s\'executa sense el patch, ja que no detecta el muntatge. Reinicia l\'aplicació. Si això persisteix, desactiva el desmuntatge del mòdul o l\'opció d\'ocultar per a ella al teu gestor de root</string>
+    <string name="home_app_info_mount_hidden_by_nomount">L\'aplicació està muntada però s\'obre sense el patch, ja que està a la llista d\'exclusions de NoMount. Treu-la de la llista i després reinicia l\'aplicació</string>
     <string name="app_links_title">Enllaços web compatibles</string>
     <string name="app_links_description">A partir d\'Android 12, els enllaços a dominis compatibles s\'obrin al navegador per defecte, a menys que s\'aprovin</string>
     <string name="app_links_unverified_banner_title">Enllaços web no verificats</string>
@@ -690,7 +696,7 @@ L'aplicació amb el petxe no s'instal·larà aquí. Tria un APK construit per a 
     <string name="patcher_logs_lost">La sortida del registre no es manté després de reiniciar l\'aplicació</string>
     <string name="patcher_long_step_warning">Aquest pas pot trigar una mica. Si us plau, espereu…</string>
     <string name="patcher_installing_subtitle">Gairebé llest per començar! 🎸</string>
-    <string name="patcher_awaiting_installer_subtitle">Esperant el instal·lador del sistema</string>
+    <string name="patcher_awaiting_installer_subtitle">Esperant l\'instal·lador del sistema</string>
     <string name="patcher_success_title">Tot fet! 🎉</string>
     <string name="patcher_success_subtitle">La teva aplicació està apedaçada i instal·lada!</string>
     <string name="patcher_mounted_subtitle">La teva aplicació està apedaçada i muntada!</string>
@@ -783,7 +789,7 @@ Desinstal·lar-la esborrarà permanentment totes les dades de l'aplicació"</str
     <string name="patcher_message_8">Desenredant espaguetis digitals… 🍝</string>
     <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
     <string name="patcher_message_9">Corregint errors a l\'app sense patxar… 🪲</string>
-    <string name="patcher_message_10">Els millors mosaics valen la pena l\'espera… ⏳</string>
+    <string name="patcher_message_10">Els bons pegats valen la pena l\'espera… ⏳</string>
     <string name="patcher_message_11">Polint píxels fins que brillin… 💎</string>
     <string name="patcher_message_12">Si us plau, romaniu asseguts fins que el capità apagi el senyal \"Patxatge en curs\"… 💺✈️</string>
     <string name="patcher_message_13">Cuinant la vostra aplicació patxada, calenta i fresca… 🍳</string>
@@ -924,7 +930,6 @@ Desinstal·lar-la esborrarà permanentment totes les dades de l'aplicació"</str
     <string name="settings_appearance_blur_description">Desenfoca el que es desplaça sota els encapçalaments, barres i panells</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Idioma de l\'aplicació</string>
-    <string name="settings_appearance_app_language_current">Idioma actual</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Tradueix el contingut a</string>
     <string name="settings_appearance_translation_language_automatic_description">Idioma de l\'app, o l\'idioma del dispositiu mentre l\'app estigui en anglès</string>
@@ -932,17 +937,31 @@ Desinstal·lar-la esborrarà permanentment totes les dades de l'aplicació"</str
     <string name="settings_appearance_translations_info_title">És possible que faltin traduccions o que aquestes estiguin incompletes per a alguns idiomes</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Escala de la interfície</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Pantalla d\'inici</string>
-    <string name="settings_appearance_screens">Pantalles</string>
     <string name="settings_appearance_greeting_phrases">Frases de salutació</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Mostra un missatge de salutació</string>
     <string name="settings_appearance_repatch_notice">Avís de re-patch</string>
     <string name="settings_appearance_repatch_notice_description">Mostra un bàner quan les apps retallades es puguin actualitzar</string>
+    <string name="settings_appearance_swipes">Desllisigments de la targeta</string>
+    <string name="settings_appearance_swipes_description">Tria què fa el desllisigment d\'una targeta d\'aplicació en cada sentit i després prova-ho en aquesta targeta</string>
+    <string name="settings_appearance_swipes_left">Desllisa a l\'esquerra</string>
+    <string name="settings_appearance_swipes_right">Desllisa a la dreta</string>
+    <string name="home_swipe_none">Cap</string>
+    <string name="home_swipe_switch_page">Canvia de pàgina</string>
+    <string name="home_swipe_patches_description">Mostra els retalls disponibles per a l\'aplicació</string>
+    <string name="home_swipe_whats_new_description">Mostra les notes de versions d\'una aplicació retallada</string>
+    <string name="home_swipe_patch_description">Comença a retallar l\'aplicació, o la torna a construir si ja està retallada</string>
+    <string name="home_swipe_queue_description">Afegeix l\'aplicació a la cua de processament, que espera a la pantalla d\'inici fins que la iniciis</string>
+    <string name="home_swipe_open_description">Obre l\'aplicació si està instal·lada</string>
+    <string name="home_swipe_reinstall_description">Instal·la novament l\'APK retallat desat després que l\'aplicació hagi estat desinstal·lada</string>
+    <string name="home_swipe_sources_description">Tria quines fonts retallen l\'aplicació</string>
+    <string name="home_swipe_hide_description">Amaga la targeta de la pantalla d\'inici</string>
+    <string name="home_swipe_delete_description">Elimina l\'aplicació modificada del dispositiu i de Morphe</string>
+    <string name="home_swipe_switch_page_description">Passa a la pàgina següent, com faria un desllisement al costat de les targetes</string>
+    <string name="home_swipe_none_description">Manté la targeta immobile, perquè no s\'activi res per accident</string>
     <string name="settings_appearance_more_apps_card">Targeta de més aplicacions</string>
     <string name="settings_appearance_more_apps_card_description">Mostra una targeta sota les aplicacions que porta als patxes de la comunitat</string>
-    <string name="settings_appearance_games_button">Botó de jocs</string>
-    <string name="settings_appearance_games_button_description">Mostra un botó per als mini-jocs mentre es patcha i al resultat</string>
     <string name="settings_appearance_app_card_colors">Colors de la targeta</string>
     <string name="settings_appearance_app_card_colors_default">Per defecte</string>
     <string name="settings_appearance_app_card_colors_default_description">Assigna a cada aplicació i font un color propi</string>
@@ -1020,6 +1039,8 @@ Els pegats no s'en veuen afectats: activa els pegats de pre-llançament per a ca
     <string name="settings_advanced_update_interval_battery_warning">Les comprovacions en segon pla podrien no funcionar correctament en dispositius que restringeixen les aplicacions en segon pla, com Xiaomi, Huawei, Samsung i OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Permet detonadors externs</string>
     <string name="settings_advanced_external_batch_patch_description">Permet que les aplicacions d\'automatització iniciïn el patxat per lots</string>
+    <string name="settings_appearance_games_button">Botó de jocs</string>
+    <string name="settings_appearance_games_button_description">Mostra un botó per als mini-jocs mentre es patcha i al resultat</string>
     <string name="external_batch_patch_title">Inicia el patxatge per lots?</string>
     <string name="external_batch_patch_description">%s vol que Morphe patchi i instal·li aplicacions</string>
     <string name="external_batch_patch_trust_caller">Permet sempre aquesta aplicació</string>
@@ -1125,7 +1146,7 @@ Opcionalment, la ruta conté una icona de notificació en un dels formats següe
     <string name="settings_advanced_patch_options_custom_header_description">Canvia el logotip de la capçalera</string>
     <string name="settings_advanced_patch_options_custom_header_instruction">"Carpeta amb imatges per utilitzar com a logotip de capçalera personalitzat.
 
-La carpeta ha de contenir una o més de les following carpetes, depenent del DPI del dispositiu:
+La carpeta ha de contenir una o més de les carpetes següents, depenent del DPI del dispositiu:
 - drawable-hdpi
 - drawable-xhdpi
 - drawable-xxhdpi
@@ -1190,7 +1211,7 @@ Les dimensions de la imatge han de ser les següents:
     <string name="installer_choose_another">Tria un altre instal·lador</string>
     <string name="installer_play_store_warning_title">Instal·lar com a Play Store?</string>
     <string name="installer_play_store_warning_message">L\'aplicació modificada quedarà enregistrada com a instal·lada des de Google Play Store. Això pot ajudar serveis com Android Auto a reconèixer-la com una aplicació de Play Store, però no està garantit per a totes les aplicacions o dispositius. El comportament pot variar segons la versió d\'Android, la ROM, la marca del dispositiu i les comprovacions específiques de l\'aplicació</string>
-    <string name="installer_play_store_warning_risk">És possible que la Play Store ofereixi actualitzacions per a l\'aplicació modificada. Instal·lar aquesta actualització sobrescrivirà l\'APK modificat amb la versió original i eliminarà els mosaics. Si se sol·licita l\'actualització, toqueu el menú de tres punts a la pàgina de l\'aplicació a la Play Store i trieu \"Desactivar actualitzacions\"</string>
+    <string name="installer_play_store_warning_risk">És possible que la Play Store ofereixi actualitzacions per a l\'aplicació modificada. Instal·lar aquesta actualització sobrescrivirà l\'APK modificat amb la versió original i eliminarà els pegats. Si se sol·licita l\'actualització, toqueu el menú de tres punts a la pàgina de l\'aplicació a la Play Store i trieu \"Desactivar actualitzacions\"</string>
     <string name="installer_play_store_warning_continue">Ho entenc, continuar</string>
     <string name="installer_play_store_mode">Instal·lar com a Play Store</string>
     <string name="installer_play_store_mode_description">Marca la Google Play Store com a origen d\'instal·lació</string>
@@ -1349,7 +1370,7 @@ Detalls: %2$s"</string>
     <string name="settings_system_storage_temporary_description">Fitxers de treball creats durant el patxat</string>
     <string name="settings_system_storage_clear_all">Netejar totes les memòries cau</string>
     <string name="settings_system_storage_clear_all_description">Tots els caches llistats a dalt</string>
-    <string name="settings_system_storage_clear_all_confirm">Es netejaran tots els caches d\'aunt. Els APKs originals i els patxats es conserven</string>
+    <string name="settings_system_storage_clear_all_confirm">Es netejaran totes les memòries cau de dalt. Els APKs originals i els patxats es conserven</string>
     <string name="settings_system_storage_cleared">S\'han alliberat %s</string>
     <string name="settings_system_storage_patch_running_warning">Hi ha un patxat en curs que utilitza aquests fitxers. Si els esborres ara, fallarà</string>
     <string name="settings_system_storage_clear_anyway">Esborra igualment</string>
@@ -1385,9 +1406,9 @@ Detalls: %2$s"</string>
     <string name="settings_system_patch_selection_reset_source_warning">Això eliminarà permanentment les seleccions de patch desades per a &lt;b&gt;%1$s&lt;/b&gt; a &lt;b&gt;%2$s&lt;/b&gt;</string>
     <string name="settings_system_patch_selection_reset_selected_warning">Això eliminarà permanentment totes les seleccions de patch desades per als paquets seleccionats</string>
     <string name="settings_system_export_source_data_fail">Ha fallat l\'exportació de les dades de la font</string>
-    <string name="settings_system_export_source_data_success">Les dades de origen s\'han exportat correctament</string>
-    <string name="settings_system_import_source_data_fail">Error en importar les dades de origen</string>
-    <string name="settings_system_import_source_data_success">Les dades de origen s\'han importat correctament</string>
+    <string name="settings_system_export_source_data_success">Les dades d\'origen s\'han exportat correctament</string>
+    <string name="settings_system_import_source_data_fail">Error en importar les dades d\'origen</string>
+    <string name="settings_system_import_source_data_success">Les dades d\'origen s\'han importat correctament</string>
     <string name="settings_system_selected_patches_section">Patxes seleccionats</string>
     <string name="settings_system_no_patches_or_options">No s\'han desat pegats ni opcions</string>
     <!-- Selection panel: saved selection, sets and copies -->
@@ -1451,7 +1472,7 @@ Detalls: %2$s"</string>
     <string name="settings_about_section_help">Ajuda</string>
     <string name="credits_prior_development">Desenvolupament previ</string>
     <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The patched apps say "Patches" in the same place -->
-    <string name="about_component">Gestor তোর</string>
+    <string name="about_component">Gestor</string>
     <string name="about_update_available">Actualització disponible: %s</string>
     <string name="about_up_to_date">Actualitzat</string>
     <string name="about_links">Enllaços oficials</string>
@@ -1468,7 +1489,7 @@ Detalls: %2$s"</string>
     <!-- Read out by screen readers for the number of commits on the card, which opens a search of those commits on GitHub -->
     <string name="contributor_commits_search">Cerca els seus commits a GitHub</string>
     <!-- People who donate to Morphe -->
-    <string name="supporters">Supports</string>
+    <string name="supporters">Suports</string>
     <string name="supporters_description">Patrocinadors a Open Collective</string>
     <string name="supporters_become">Convertiu-vos en un suport</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
@@ -1691,6 +1712,7 @@ Detalls: %2$s"</string>
     <string name="onboarding_signing_key_desc">Fes una còpia de seguretat de la clau que signa les teves aplicacions patxades. Sense ella, només es poden actualitzar després de desinstal·lar-les</string>
     <string name="onboarding_swipe_title">Gestos de lliscar</string>
     <string name="onboarding_swipe_desc">Desllisa a la dreta en una targeta d\'aplicació per veure els seus paquets de correcció disponibles. Desllisa a l\'esquerra per ocultar la targeta de la pantalla d\'inici</string>
+    <string name="onboarding_swipe_custom_desc">Desllisa una targeta d\'aplicació per a accions ràpides. Tria què fa cada direcció a l\'Apartat de Configuració, sota Aparença</string>
     <string name="onboarding_settings_desc">Personalitza Morphe: aparença, opcions avançades i eines del sistema</string>
     <string name="onboarding_sources_patches_desc">Toca per veure tots els patxes disponibles d\'aquesta font</string>
     <string name="onboarding_sources_version_desc">Toca la versió per veure el registre de canvis complet d\'aquesta font</string>

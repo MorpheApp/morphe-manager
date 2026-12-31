@@ -7,7 +7,7 @@
     </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
-        <item quantity="one">+%s коммит</item>
+        <item quantity="one">+%s комит</item>
         <item quantity="other">+%s комита</item>
     </plurals>
     <plurals name="patch_count">
@@ -20,8 +20,8 @@
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
-        <item quantity="one">Библиотеката <b>%s</b></item>
-        <item quantity="other">Библиотеки <b>%s</b></item>
+        <item quantity="one">Библиотеката %s</item>
+        <item quantity="other">Библиотеки %s</item>
     </plurals>
     <plurals name="option_count">
         <item quantity="one">%s пач опция</item>
@@ -43,16 +43,20 @@
         <item quantity="other">Добавете %s източника</item>
     </plurals>
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Източникът %s не можа да бъде актуализиран</item>
+        <item quantity="other">Източниците %s не можаха да бъдат актуализирани</item>
+    </plurals>
     <plurals name="home_app_patch_sources_title">
         <item quantity="one">Източници на кръпки за %s приложение</item>
         <item quantity="other">Източници на кръпки за %s приложения</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">Източникът %s е скрит за това приложение. Изберете приложението на раздела \"Приложения\" и отворете \"Поправяне на източници\", за да го върнете</item>
-        <item quantity="other">Източниците %s са скрити за това приложение. Изберете приложението на раздела \"Приложения\" и отворете \"Поправяне на източници\", за да ги върнете</item>
+        <item quantity="one">Източникът %s е скрит за това приложение. Изберете приложението на раздела \"Приложения\" и отворете \"Източници на кръпки\", за да го върнете</item>
+        <item quantity="other">Източниците %s са скрити за това приложение. Изберете приложението на раздела \"Приложения\" и отворете \"Източници на кръпки\", за да ги върнете</item>
     </plurals>
     <plurals name="expert_mode_other_versions_notice">
-        <item quantity="one">%s избрани патч е създаден за други версии на приложението и може да не работи</item>
+        <item quantity="one">%s избран патч е създаден за други версии на приложението и може да не работи</item>
         <item quantity="other">%s избрани патча са създадени за други версии на приложението и могат да не работят</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
@@ -100,8 +104,8 @@
         <item quantity="other">Деинсталиране на %s приложения?</item>
     </plurals>
     <plurals name="batch_delete_summary">
-        <item quantity="one">Изтриено %s приложение</item>
-        <item quantity="other">Изтринати %s приложения</item>
+        <item quantity="one">Изтрито %s приложение</item>
+        <item quantity="other">Изтрити %s приложения</item>
     </plurals>
     <plurals name="batch_delete_confirm_title">
         <item quantity="one">Да се изтрие ли %s приложение?</item>
@@ -130,7 +134,7 @@
         <item quantity="other">%s приложения в опашката</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
-        <item quantity="one">%s скрита известие, докоснете, за да я покажете</item>
+        <item quantity="one">%s скрито известие, докоснете, за да го покажете</item>
         <item quantity="other">%s скрити известия, докоснете, за да ги покажете</item>
     </plurals>
     <plurals name="repatch_available_count">
@@ -155,12 +159,12 @@
         <item quantity="other">%s инсталирани източници</item>
     </plurals>
     <plurals name="home_apps_hidden_count">
-        <item quantity="one">%s скриин</item>
-        <item quantity="other">%s скриине</item>
+        <item quantity="one">%s скрито приложение</item>
+        <item quantity="other">%s скрити приложения</item>
     </plurals>
     <plurals name="home_apps_shown_count">
-        <item quantity="one">%s скриен</item>
-        <item quantity="other">%s скриени</item>
+        <item quantity="one">%s показано приложение</item>
+        <item quantity="other">%s показани приложения</item>
     </plurals>
     <plurals name="home_apps_unhide_title">
         <item quantity="one">Покажи пак %s приложение?</item>
@@ -176,7 +180,7 @@
     </plurals>
     <plurals name="expert_mode_selected_count">
         <item quantity="one">%s избран</item>
-        <item quantity="other">%s избран</item>
+        <item quantity="other">%s избрани</item>
     </plurals>
     <plurals name="expert_mode_copy_from_bundle_done">
         <item quantity="one">Копиран е %s пач от избрания пакет</item>
@@ -208,6 +212,10 @@
         <item quantity="other">%1$s · %2$d нови</item>
     </plurals>
     <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s нова версия от %2$s</item>
+        <item quantity="other">%1$s нови версии от %2$s</item>
+    </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d връзка е активирана</item>
         <item quantity="other">%d връзки са активирани</item>
