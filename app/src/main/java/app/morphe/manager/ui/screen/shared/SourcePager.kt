@@ -19,7 +19,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 /**
- * The sources a dialog has a page for, turned to by a [SourceTabRow] or a swipe across the
+ * The sources a screen has a page for, turned to by a [SourceTabRow] or a swipe across the
  * [SourcePager]. Each source keeps its own scroll, whichever page a search leaves it on.
  */
 @Stable
@@ -97,8 +97,8 @@ private val ListStatesSaver = listSaver<MutableMap<Int, LazyListState>, Int>(
 
 /**
  * The pages of [state], each a lazy list scrolled by the state it is handed, such as a
- * [DialogLazyList] without its indicators. The pager clips a page to its own bounds, so one set of
- * indicators is drawn over all of them, out at the dialog's edge.
+ * [PageLazyList] without its indicators. The pager clips a page to its own bounds, so one set of
+ * indicators is drawn over all of them, out at the screen's edge.
  */
 @Composable
 fun SourcePager(
@@ -115,7 +115,7 @@ fun SourcePager(
             page(index, state.listStateOf(uid), pageFocus.fillMaxSize())
         }
         state.uids.getOrNull(state.openIndex)?.let {
-            DialogScrollIndicators(listState = state.listStateOf(it), backdrop = backdrop)
+            PageScrollIndicators(listState = state.listStateOf(it), backdrop = backdrop)
         }
     }
 }

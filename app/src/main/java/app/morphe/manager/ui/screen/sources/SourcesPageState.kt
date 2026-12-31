@@ -8,6 +8,7 @@ package app.morphe.manager.ui.screen.sources
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import app.morphe.manager.domain.bundles.PatchBundleSource
 import app.morphe.manager.domain.manager.Category
 import app.morphe.manager.ui.model.CategoryGroup
@@ -36,7 +37,8 @@ sealed interface SourceReorder {
 class SourcesPageState internal constructor(
     /** The sources picked, by uid. */
     val selection: SelectionState<Int>,
-    val listState: LazyListState
+    val listState: LazyListState,
+    showingIssues: MutableState<Boolean>
 ) {
     var isAddingSource by mutableStateOf(false)
         private set
@@ -60,9 +62,10 @@ class SourcesPageState internal constructor(
 
     /**
      * Whether the list shows only the sources needing attention, for the one visit an alert opened
-     * the page for. Not saved, and dropped once the user leaves the page or picks a filter.
+     * the page for. Kept while a screen the page opened covers it, and dropped once the user turns to
+     * another page or picks a filter.
      */
-    var isShowingIssues by mutableStateOf(false)
+    var isShowingIssues by showingIssues
         private set
 
     /** True while a panel owns the page's lower edge, which the navigation then gives way to. */
@@ -151,5 +154,6 @@ class SourcesPageState internal constructor(
 fun rememberSourcesPageState(): SourcesPageState {
     val selection = rememberSelectionState<Int>()
     val listState = rememberLazyListState()
-    return remember(selection, listState) { SourcesPageState(selection, listState) }
+    val showingIssues = rememberSaveable { mutableStateOf(false) }
+    return remember(selection, listState, showingIssues) { SourcesPageState(selection, listState, showingIssues) }
 }

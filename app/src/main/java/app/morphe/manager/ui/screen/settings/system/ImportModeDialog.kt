@@ -47,7 +47,7 @@ fun DialogHostScope.ImportModeDialog(
                 title = stringResource(R.string.import_mode_replace_title),
                 subtitle = stringResource(R.string.import_mode_replace_description),
                 leadingContent = {
-                    ThemedIcon(icon = MaterialSymbols.Rounded.Swap_vert, tint = dialogDestructiveColor())
+                    ThemedIcon(icon = MaterialSymbols.Rounded.Swap_vert, tint = destructiveColor())
                 }
             )
         }

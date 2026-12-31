@@ -11,7 +11,6 @@ import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.rememberTransition
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -22,45 +21,17 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import app.morphe.manager.ui.theme.isDarkTheme
-import kotlinx.coroutines.flow.first
-
-/** The primary text color of dialog content, read through [dialogTextColor]. */
-val LocalDialogTextColor = compositionLocalOf { Color.Unspecified }
-
-/** The secondary/hint text color of dialog content, read through [dialogSecondaryTextColor]. */
-val LocalDialogSecondaryTextColor = compositionLocalOf { Color.Unspecified }
 
 /**
- * Text color of the dialog or sheet this is drawn in, or of the theme's surfaces anywhere else,
- * since the components dialogs use are shared with plain screens.
- */
-@Composable
-@ReadOnlyComposable
-fun dialogTextColor(): Color =
-    LocalDialogTextColor.current.takeOrElse { MaterialTheme.colorScheme.onSurface }
-
-/** Secondary counterpart of [dialogTextColor], dimmed the way a dialog dims its own. */
-@Composable
-@ReadOnlyComposable
-fun dialogSecondaryTextColor(): Color =
-    LocalDialogSecondaryTextColor.current.takeOrElse { MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f) }
-
-/** Horizontal inset of the dialog's content, for offsetting a caller-managed [ListScrollbar] out to the true dialog edge. */
-val LocalDialogHorizontalInset = compositionLocalOf { 0.dp }
-
-/**
- * Shows the dialog in [content], such as an [AppDialog] or a [ListDialog], over the screen it is
- * raised from while [visible], see [ModalLayer]. It comes in and is kept until it has animated out,
- * so the dialog never drops out from under the screen at once. Being part of that screen, it moves
- * with it as another opens over it or as the user goes back to it.
+ * Shows the dialog in [content], such as an [AppDialog], over the screen it is raised from while
+ * [visible], see [ModalLayer]. It comes in and is kept until it has animated out, so the dialog
+ * never drops out from under the screen at once. Being part of that screen, it moves with it as
+ * another opens over it or as the user goes back to it.
  *
  * @param content Reads what goes away with the dialog through [DialogHostScope.held].
  */
@@ -83,7 +54,7 @@ private fun DialogHost(
     content: @Composable DialogHostScope.() -> Unit
 ) {
     AnimatedModal(visible, onGone) { state ->
-        val scope = remember(visible) { DialogHostScope(visible, state) }
+        val scope = remember(visible) { DialogHostScope(visible) }
         DialogSurface(state) { scope.content() }
     }
 }
@@ -154,13 +125,7 @@ fun <T : Any> DialogHost(
  * animates out.
  */
 @Immutable
-class DialogHostScope internal constructor(
-    private val visible: Boolean,
-    private val state: MutableTransitionState<Boolean>
-) {
-    /** Whether the dialog has finished coming in, its animation settled on it. */
-    internal val entered: Boolean
-        get() = state.currentState
+class DialogHostScope internal constructor(private val visible: Boolean) {
     /**
      * [value] while the dialog is visible, and the last of it as the dialog animates out, so the
      * dialog leaves as it stood even when what it shows is cleared as it closes.
@@ -176,20 +141,16 @@ class DialogHostScope internal constructor(
 /** A value a [DialogHostScope] holds, read only as the dialog recomposes anyway. */
 private class HeldValue<T>(var value: T)
 
-/** Whether this is drawn in a dialog, see [isInDialog]. */
-private val LocalInDialog = staticCompositionLocalOf { false }
-
 /**
- * The surface of a [DialogHost]: the theme's background, the entrance and exit, and the text colors
- * of what it holds. The dialog on it takes back presses and taps itself, and no touch passes through
- * it to the screen under it, not even as it leaves.
+ * The surface of a [DialogHost]: the theme's background, and the entrance and exit. The dialog on it
+ * takes back presses itself, and no touch passes through it to the screen under it, not even as it
+ * leaves.
  */
 @Composable
 private fun DialogSurface(
     state: MutableTransitionState<Boolean>,
     content: @Composable () -> Unit
 ) {
-    val isDarkTheme = isDarkTheme()
     // Run where the dialog is drawn, so its animations are part of it from the frame it first shows
     val transition = rememberTransition(state, label = "dialog")
 
@@ -215,17 +176,13 @@ private fun DialogSurface(
             exit = Animations.dialogExit,
             modifier = Modifier.fillMaxSize()
         ) {
-            val textColor = if (isDarkTheme) Color.White else Color.Black
             CompositionLocalProvider(
                 // Over the page rather than part of it, so it neither blurs what the page does nor
                 // joins the page's search and groups
                 LocalGlassBackdrop provides null,
                 LocalSettingsSearch provides null,
                 LocalSegmentRegistry provides null,
-                LocalInDialog provides true,
-                LocalDialogTextColor provides textColor,
-                LocalDialogSecondaryTextColor provides textColor.copy(alpha = 0.7f),
-                LocalContentColor provides textColor,
+                LocalContentColor provides MaterialTheme.colorScheme.onSurface,
                 content = content
             )
         }
@@ -233,21 +190,15 @@ private fun DialogSurface(
 }
 
 /**
- * Fullscreen dialog whose title, description, content and footer stand together as one centered
- * block. A dialog built around a list it scrolls through is a [ListDialog] instead.
+ * Dialog whose title, description, content and footer stand together as one centered block, for a
+ * single question. What scrolls, holds a list or leads further is a page on a [PageScaffold] instead.
  *
- * @param onDismissRequest Called when user dismisses the dialog.
+ * @param onDismissRequest Called on back.
  * @param title Optional title displayed at the top.
  * @param description What the dialog asks or explains, leading its content in one style for every
  *   dialog. Plain text or an [AnnotatedString] for one with emphasis.
- * @param titleTrailingContent Optional actions displayed after the title, laid out in a row.
  * @param footer Optional footer content, under the content.
- * @param accentColor Color of the app or source the dialog is about, see [DialogShell].
- * @param dismissOnClickOutside Whether clicking outside dismisses the dialog.
- * @param scrollable Whether to wrap content in verticalScroll and draw a [ListScrollbar] and [ScrollToTopButton] over it.
- * Set to false for content that scrolls on its own, such as a lazy list. Default is true.
- * @param backdrop Drawn over the dialog's own background and under its content, for a dialog
- * that previews something full screen, such as the background picker.
+ * @param accentColor Color of the app or source the dialog is about, see [ProvideAccent].
  * @param content Dialog content, left out by a dialog its [description] says everything for.
  */
 @Composable
@@ -255,88 +206,33 @@ fun DialogHostScope.AppDialog(
     onDismissRequest: () -> Unit,
     title: String? = null,
     description: CharSequence? = null,
-    titleTrailingContent: (@Composable RowScope.() -> Unit)? = null,
     footer: (@Composable () -> Unit)? = null,
     accentColor: Color? = null,
-    dismissOnClickOutside: Boolean = false,
-    scrollable: Boolean = true,
-    backdrop: (@Composable BoxScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit = {}
 ) {
-    DialogShell(
-        onDismissRequest = onDismissRequest,
-        accentColor = accentColor,
-        dismissOnClickOutside = dismissOnClickOutside,
-        backdrop = backdrop
-    ) {
-        CompactDialogContent(
-            title = title,
-            description = description,
-            titleTrailingContent = titleTrailingContent,
-            footer = footer,
-            scrollable = scrollable,
-            content = content
-        )
+    ProvideAccent(accentColor) {
+        DialogShell(onDismissRequest) {
+            CompactDialogContent(title, description, footer, content)
+        }
     }
 }
 
 /**
- * What every fullscreen dialog shares within its [DialogHost]'s window: dismissal by back press,
- * and by a tap outside where it asks for that, and the [accentColor] of its content.
- *
- * @param accentColor Color of the app or source the dialog is about. Its header, content and
- *   buttons all take it on through [LocalAccent], so the dialog reads as one surface in that color.
- *   Null leaves them in the theme's palette, or in whatever color surrounds the dialog.
- * @param backdrop Drawn over the window's background and under the dialog, see [AppDialog].
- * @param overlay Drawn over the whole dialog, header, footer and system bars included, such as a
- *   [ContentOverlay] covering it while it is busy.
- * @param onEntered Called once the dialog has finished coming in.
+ * The room a dialog is laid out in, all of its [DialogHost]'s, and its dismissal by back. Holds the
+ * [PageScaffold] of a page opened over the one under it, or the block of an [AppDialog].
  */
 @Composable
-internal fun DialogHostScope.DialogShell(
+fun DialogHostScope.DialogShell(
     onDismissRequest: () -> Unit,
-    accentColor: Color?,
-    dismissOnClickOutside: Boolean,
-    backdrop: (@Composable BoxScope.() -> Unit)? = null,
-    overlay: (@Composable BoxScope.() -> Unit)? = null,
-    onEntered: (() -> Unit)? = null,
-    content: @Composable () -> Unit
+    content: @Composable BoxScope.() -> Unit
 ) {
     BackHandler(onBack = onDismissRequest)
 
-    // Notify caller once the enter animation has completed
-    if (onEntered != null) {
-        val currentOnEntered by rememberUpdatedState(onEntered)
-        LaunchedEffect(Unit) {
-            snapshotFlow { entered }.first { it }
-            currentOnEntered()
-        }
+    // Over the page rather than in its list, so the list's insets stay behind
+    WithoutBringIntoViewInsets {
+        Box(modifier = Modifier.fillMaxSize(), content = content)
     }
-
-    val dialogContent = @Composable {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .then(
-                    if (dismissOnClickOutside) {
-                        Modifier.pointerInput(Unit) {
-                            detectTapGestures { onDismissRequest() }
-                        }
-                    } else Modifier
-                )
-        ) {
-            backdrop?.invoke(this)
-            // Over the page rather than in its list, so the list's insets stay behind
-            WithoutBringIntoViewInsets(content)
-            overlay?.invoke(this)
-        }
-    }
-    // Provided only when there is one, so a dialog opened from a colored one keeps its color
-    if (accentColor != null) ProvideAccent(accentColor, dialogContent) else dialogContent()
 }
-
-/** Takes in taps on a dialog's content, so they do not reach a tap outside that dismisses it. */
-internal fun Modifier.consumesTaps(): Modifier = pointerInput(Unit) { detectTapGestures { } }
 
 /**
  * Takes in every pointer event before the content under it sees one, leaving it shown but out of
@@ -349,11 +245,6 @@ internal fun Modifier.consumesPointerInput(): Modifier = pointerInput(Unit) {
         }
     }
 }
-
-/** Whether this is drawn in a dialog rather than on the screen under it. */
-@Composable
-@ReadOnlyComposable
-internal fun isInDialog(): Boolean = LocalInDialog.current
 
 /**
  * Fullscreen semi-transparent overlay over the screen it is raised from, see [ModalLayer]. Blocks
@@ -418,86 +309,89 @@ fun BoxScope.ContentOverlay(
 
 /**
  * The title, description, content and footer of an [AppDialog], centered together on the screen,
- * or above the keyboard while it is up. Laid out as a list dialog are, so content too long for
- * the screen scrolls on under the title and footer, edge to edge.
+ * or above the keyboard while it is up. Content too long for the screen scrolls on under the title
+ * and footer, edge to edge, as a page's does under its bars.
  */
 @Composable
 private fun CompactDialogContent(
     title: String?,
     description: CharSequence?,
-    titleTrailingContent: (@Composable RowScope.() -> Unit)?,
     footer: (@Composable () -> Unit)?,
-    scrollable: Boolean,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    val backdrop = rememberGlassBackdrop()
     // Scrolling is also what carries a focused field up into the room the keyboard leaves above it
-    val scrollState = if (scrollable) rememberScrollState() else null
+    val scrollState = rememberScrollState()
+    val folds = buttonsFoldOnScroll()
+    val collapse = rememberScrollCollapse { folds && scrollState.isMidway }
 
-    // Horizontal inset is applied per-section below rather than to the whole, so the content stays
-    // full width and its ListScrollbar can sit flush with the dialog edge
-    CompositionLocalProvider(LocalDialogHorizontalInset provides DialogInset) {
-        DialogLayout(
-            header = {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .windowInsetsPadding(WindowInsets.ime.only(WindowInsetsSides.Bottom)),
+        contentAlignment = Alignment.Center
+    ) {
+        FloatingBarsLayout(
+            modifier = Modifier.fillMaxWidth(),
+            wrapContentHeight = true,
+            topBar = {
                 Box(modifier = Modifier.fillMaxWidth()) {
                     // Bare while the dialog fits, the band laid down under the status bar too once
                     // its content scrolls on under the title
                     HeaderBand(
                         glass = appAccentFill(LocalAccent.current),
                         shape = HeaderBandShape,
-                        scrolledPast = { scrollState?.hiddenAtStart() ?: 0f }
+                        scrolledPast = { scrollState.hiddenAtStart() },
+                        backdrop = backdrop
                     )
-                    Column(
+                    Box(
                         modifier = Modifier
                             .align(Alignment.TopCenter)
                             .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
                             .contentColumn()
                             .padding(top = Defaults.SpaceLarge)
                     ) {
-                        if (title != null) {
-                            DialogTitle(
-                                title = title,
-                                titleTrailingContent = titleTrailingContent
-                            )
-                        }
+                        if (title != null) DialogTitle(title)
                     }
                 }
             },
-            footer = footer,
-            wrapContentHeight = true,
-            isMidway = { scrollState?.isMidway == true }
+            bottomBar = {
+                // Blurs the content as the title does, the footer's buttons included
+                CompositionLocalProvider(
+                    LocalGlassBackdrop provides backdrop,
+                    LocalFooterCollapse provides collapse
+                ) {
+                    DialogFooter(footer)
+                }
+            }
         ) { titleHeight, footerHeight ->
             // Without buttons under it the content still ends a step above the navigation bar
             val bottomInset = if (footer != null) footerHeight else footerHeight + Defaults.SpaceLarge
-            val inset = Modifier.padding(
-                start = DialogInset,
-                top = titleHeight,
-                end = DialogInset,
-                bottom = bottomInset
-            )
             val scrollBackdrop = rememberGlassBackdrop()
-            Box(modifier = Modifier.contentColumn()) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .backdropSource(scrollBackdrop)
-                        .then(
-                            if (scrollState != null) {
-                                // Ahead of the padding, so the fade spans the dialog's full
-                                // width and clips nothing that reaches into the padding
-                                Modifier
-                                    .verticalScrollFade(scrollState)
-                                    .verticalScroll(scrollState)
-                                    .then(inset)
-                            } else {
-                                inset
-                            }
-                        )
-                ) {
-                    if (description != null) DialogDescription(description, centered = titleTrailingContent == null)
-                    content()
-                }
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    // What the bars blur, laid from the screen's edges
+                    .backdropSource(backdrop)
+                    .drivesCollapse(collapse)
+                    .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Horizontal)),
+                contentAlignment = Alignment.TopCenter
+            ) {
+                Box(modifier = Modifier.contentColumn()) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .backdropSource(scrollBackdrop)
+                            // Ahead of the padding, so the fade spans the dialog's full width and
+                            // clips nothing that reaches into the padding
+                            .verticalScrollFade(scrollState)
+                            .verticalScroll(scrollState)
+                            .padding(start = DialogInset, top = titleHeight, end = DialogInset, bottom = bottomInset)
+                    ) {
+                        if (description != null) DialogDescription(description)
+                        content()
+                    }
 
-                if (scrollState != null) {
                     ListScrollbar(scrollState = scrollState, modifier = Modifier.padding(top = titleHeight, bottom = bottomInset))
                     ScrollToTopButton(scrollState = scrollState, backdrop = scrollBackdrop, extraBottomPadding = bottomInset)
                 }
@@ -506,51 +400,62 @@ private fun CompactDialogContent(
     }
 }
 
-/** Gap between a dialog's content and the edges of the screen, an [AppDialog]'s and a [ListDialog]'s alike. */
-internal val DialogInset = Defaults.SpaceLarge
+/** Gap between an [AppDialog]'s content and the edges of the screen. */
+private val DialogInset = Defaults.SpaceLarge
 
-/** The title an [AppDialog] opens with, and the actions beside it where it has any. */
+/**
+ * The title an [AppDialog] opens with. One that tracks a state, such as a download or an install,
+ * swaps it in step with its content instead of snapping a new string in.
+ */
 @Composable
-private fun DialogTitle(
-    title: String,
-    titleTrailingContent: (@Composable RowScope.() -> Unit)?
-) {
-    Row(
+private fun DialogTitle(title: String) {
+    CrossfadeText(
+        text = title,
+        style = MaterialTheme.typography.headlineSmall,
+        fontWeight = FontWeight.Bold,
+        textAlign = TextAlign.Center,
+        color = MaterialTheme.colorScheme.onSurface,
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = DialogInset, end = DialogInset, bottom = Defaults.SpaceSmall),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        // Dialogs whose title tracks a state (download, install, result) swap it in step with
-        // their content instead of snapping a new string in
-        CrossfadeText(
-            text = title,
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold,
-            textAlign = if (titleTrailingContent != null) TextAlign.Start else TextAlign.Center,
-            color = dialogTextColor(),
-            modifier = Modifier.weight(1f),
-            label = "dialogTitle"
-        )
-        if (titleTrailingContent != null) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
-                verticalAlignment = Alignment.CenterVertically,
-                content = titleTrailingContent
+        label = "dialogTitle"
+    )
+}
+
+/**
+ * The buttons of an [AppDialog], clear of the navigation bar, which the keyboard covers while it is
+ * up. Without any the room of that bar is still kept.
+ */
+@Composable
+private fun DialogFooter(footer: (@Composable () -> Unit)?) {
+    if (footer == null) {
+        Spacer(Modifier.fillMaxWidth().windowInsetsBottomHeight(WindowInsets.navigationBars))
+        return
+    }
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .windowInsetsPadding(
+                WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)
+                    .union(WindowInsets.systemBars.only(WindowInsetsSides.Horizontal))
             )
+            .padding(vertical = Defaults.SpaceLarge),
+        contentAlignment = Alignment.Center
+    ) {
+        Box(modifier = Modifier.contentColumn().padding(horizontal = DialogInset)) {
+            footer()
         }
     }
 }
 
 /** What an [AppDialog] asks or explains, leading its content in one style for every dialog. */
 @Composable
-private fun DialogDescription(description: CharSequence, centered: Boolean) {
+private fun DialogDescription(description: CharSequence) {
     Text(
         text = description as? AnnotatedString ?: AnnotatedString(description.toString()),
         style = MaterialTheme.typography.bodyLarge,
-        color = dialogSecondaryTextColor(),
-        textAlign = if (centered) TextAlign.Center else TextAlign.Start,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
         modifier = Modifier
             .fillMaxWidth()
             .padding(bottom = Defaults.SpaceLarge)

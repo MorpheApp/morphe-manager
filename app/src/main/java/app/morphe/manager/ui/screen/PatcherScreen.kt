@@ -5,7 +5,6 @@
 
 package app.morphe.manager.ui.screen
 
-import android.view.HapticFeedbackConstants
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -19,16 +18,18 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.installer.shareApks
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.ui.model.InstallConflictReason
+import app.morphe.manager.ui.model.PatchedApp
 import app.morphe.manager.ui.model.PatcherErrorInfo
-import app.morphe.manager.ui.screen.home.AppLinksDialog
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.screen.patcher.*
 import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
 import app.morphe.manager.ui.screen.shared.*
@@ -45,19 +46,23 @@ import kotlin.time.Duration.Companion.milliseconds
  * Shows patching progress, handles installation with pre-conflict detection, and provides export functionality.
  *
  * @param background The background of the app, which moves along with the run.
+ * @param onOpen Opens a screen the result leads to.
  * @param onChangePatches Goes back to the selection a failed run was started from.
  * @param onOpenGames Opens the mini-games, null where they are turned off.
+ * @param onUpdateManager Leaves for the manager's update, which a run with a newer source waits for.
  */
 @Composable
 fun PatcherScreen(
     patcherViewModel: PatcherViewModel,
     installViewModel: InstallViewModel,
     background: PatchingBackground,
+    onOpen: (Screen) -> Unit,
     onBack: () -> Unit,
     onChangePatches: () -> Unit,
     onStartTour: () -> Unit,
     onDeclineTour: () -> Unit,
     onOpenGames: (() -> Unit)?,
+    onUpdateManager: () -> Unit,
     prefs: PreferencesManager = koinInject()
 ) {
     // Worn by everything the screen shows, its dialogs included, down to the install button
@@ -66,11 +71,13 @@ fun PatcherScreen(
             patcherViewModel = patcherViewModel,
             installViewModel = installViewModel,
             background = background,
+            onOpen = onOpen,
             onBack = onBack,
             onChangePatches = onChangePatches,
             onStartTour = onStartTour,
             onDeclineTour = onDeclineTour,
             onOpenGames = onOpenGames,
+            onUpdateManager = onUpdateManager,
             prefs = prefs
         )
     }
@@ -81,14 +88,16 @@ private fun PatcherScreenContent(
     patcherViewModel: PatcherViewModel,
     installViewModel: InstallViewModel,
     background: PatchingBackground,
+    onOpen: (Screen) -> Unit,
     onBack: () -> Unit,
     onChangePatches: () -> Unit,
     onStartTour: () -> Unit,
     onDeclineTour: () -> Unit,
     onOpenGames: (() -> Unit)?,
+    onUpdateManager: () -> Unit,
     prefs: PreferencesManager
 ) {
-    val view = LocalView.current
+    val haptics = LocalHapticFeedback.current
     val context = LocalContext.current
     val usingMountInstall = patcherViewModel.usingMountInstall
 
@@ -133,7 +142,7 @@ private fun PatcherScreenContent(
             // Haptic feedback
             if (!completionFelt) {
                 completionFelt = true
-                view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
             }
         }
     }
@@ -176,10 +185,10 @@ private fun PatcherScreenContent(
     // The installer reports the app it installed even after the state has moved on
     val installedPackageName by remember { derivedStateOf { installViewModel.installedPackageName } }
     val targetInstalledPackage = installedPackageName ?: patcherViewModel.packageName
+    val appName = patcherViewModel.exportMetadata?.appName ?: targetInstalledPackage
 
     // Re-signing drops the verified web links of the original publisher, worth a word once installed
     val appLinksStatus = patcherViewModel.appLinksStatus
-    var showAppLinksDialog by remember { mutableStateOf(false) }
     val ignoredAppLinksPackages by prefs.ignoredAppLinksPackages.getAsState()
     val linksOpenInBrowser = appLinksStatus?.opensInBrowser == true &&
             targetInstalledPackage !in ignoredAppLinksPackages
@@ -200,16 +209,13 @@ private fun PatcherScreenContent(
         }
     }
 
-    DialogHost(target = appLinksStatus?.takeIf { showAppLinksDialog && it.hasSupportedLinks }) { shownAppLinksStatus ->
-        AppLinksDialog(
-            appLabel = patcherViewModel.exportMetadata?.appName ?: targetInstalledPackage,
-            appInfo = null,
-            accentColor = LocalAccent.current,
+    val openAppLinks = {
+        val app = PatchedApp(
             packageName = targetInstalledPackage,
-            status = shownAppLinksStatus,
-            onRefresh = { patcherViewModel.refreshAppLinks(targetInstalledPackage) },
-            onDismiss = { showAppLinksDialog = false }
+            originalPackageName = patcherViewModel.packageName,
+            name = appName
         )
+        onOpen(Screen.AppLinks(app))
     }
 
     DialogHost(visible = showInstalledSourceConflictDialog.value && installPromptsShown) {
@@ -217,7 +223,7 @@ private fun PatcherScreenContent(
 
         SignatureConflictDialog(
             title = stringResource(R.string.patcher_installed_conflict_title),
-            name = patcherViewModel.exportMetadata?.appName ?: targetInstalledPackage,
+            name = appName,
             message = stringResource(R.string.patcher_installed_conflict_body),
             icon = {
                 AppIcon(
@@ -285,7 +291,7 @@ private fun PatcherScreenContent(
     DialogHost(visible = showReport && runReport != null) {
         runReport?.let { report ->
             PatchRunReportDialog(
-                title = stringResource(R.string.patcher_report_title),
+                appName = appName,
                 packageName = patcherViewModel.packageName,
                 report = report,
                 onDismiss = { showReport = false }
@@ -344,6 +350,7 @@ private fun PatcherScreenContent(
             bundleUid = state.bundleUid,
             bundleName = state.bundleName,
             requiredVersion = state.requiredVersion,
+            onUpdate = onUpdateManager,
             onDismiss = {
                 patcherViewModel.dismissIncompatiblePatcherVersion()
                 onBack()
@@ -383,6 +390,7 @@ private fun PatcherScreenContent(
                     PatcherFailure.INSTALL -> R.string.patcher_install_error_title
                 }
             ),
+            packageName = patcherViewModel.packageName,
             errorMessage = errorMessage.ifBlank { unknownErrorText },
             errorInfo = errorInfo,
             onDismiss = { shownFailure = null }
@@ -483,7 +491,7 @@ private fun PatcherScreenContent(
                         warningCount = runReport?.warnings?.size,
                         onReportClick = { showReport = true },
                         foreignFormFactor = foreignFormFactor,
-                        onConfigureAppLinks = { showAppLinksDialog = true }.takeIf { linksOpenInBrowser },
+                        onConfigureAppLinks = openAppLinks.takeIf { linksOpenInBrowser },
                         onHomeClick = onBack,
                         onSaveClick = {
                             if (!isSaving) {

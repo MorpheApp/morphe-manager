@@ -195,7 +195,7 @@ internal fun DialogHostScope.ApkAvailabilityDialog(
                     appName
                 ),
                 style = MaterialTheme.typography.bodyLarge,
-                color = dialogSecondaryTextColor(),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
             )
 
@@ -372,68 +372,69 @@ private fun DialogHostScope.ApkProblemDialog(
     onProceed: (() -> Unit)? = null,
     details: (@Composable () -> Unit)? = null
 ) {
-    ListDialog(
-        onDismissRequest = onDismiss,
-        accentColor = rememberAppColor(packageName),
-        header = null,
-        footer = {
-            Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
-                AppDialogActions(
-                    actions = listOfNotNull(
-                        onPickAnother?.let {
+    DialogShell(onDismissRequest = onDismiss) {
+        PageScaffold(
+            header = null,
+            accentColor = rememberAppColor(packageName),
+            footer = {
+                Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
+                    AppDialogActions(
+                        actions = listOfNotNull(
+                            onPickAnother?.let {
+                                DialogAction(
+                                    text = stringResource(R.string.home_split_apk_warning_pick_another),
+                                    onClick = it,
+                                    icon = MaterialSymbols.Rounded.Folder_open
+                                )
+                            },
+                            onDownloadAnother?.let {
+                                DialogAction(
+                                    text = stringResource(R.string.home_apk_download_another),
+                                    onClick = it,
+                                    icon = MaterialSymbols.Rounded.Download,
+                                    emphasis = DialogActionEmphasis.Outlined
+                                )
+                            }
+                        ),
+                        layout = DialogButtonLayout.Vertical
+                    )
+                    AppDialogActions(
+                        actions = listOfNotNull(
+                            onProceed?.let {
+                                DialogAction(
+                                    text = stringResource(R.string.home_dialog_unsupported_version_dialog_proceed),
+                                    onClick = it,
+                                    emphasis = DialogActionEmphasis.Outlined
+                                )
+                            },
                             DialogAction(
-                                text = stringResource(R.string.home_split_apk_warning_pick_another),
-                                onClick = it,
-                                icon = MaterialSymbols.Rounded.Folder_open
-                            )
-                        },
-                        onDownloadAnother?.let {
-                            DialogAction(
-                                text = stringResource(R.string.home_apk_download_another),
-                                onClick = it,
-                                icon = MaterialSymbols.Rounded.Download,
+                                text = stringResource(if (onPickAnother != null) android.R.string.cancel else R.string.close),
+                                onClick = onDismiss,
                                 emphasis = DialogActionEmphasis.Outlined
                             )
-                        }
-                    ),
-                    layout = DialogButtonLayout.Vertical
-                )
-                AppDialogActions(
-                    actions = listOfNotNull(
-                        onProceed?.let {
-                            DialogAction(
-                                text = stringResource(R.string.home_dialog_unsupported_version_dialog_proceed),
-                                onClick = it,
-                                emphasis = DialogActionEmphasis.Outlined
-                            )
-                        },
-                        DialogAction(
-                            text = stringResource(if (onPickAnother != null) android.R.string.cancel else R.string.close),
-                            onClick = onDismiss,
-                            emphasis = DialogActionEmphasis.Outlined
                         )
                     )
-                )
+                }
             }
+        ) {
+            val gradientColors = rememberAppMetadata()[packageName]?.gradientColors
+            FailureDetails(
+                status = status,
+                name = appName,
+                message = message,
+                icon = {
+                    AppIcon(
+                        packageName = packageName,
+                        contentDescription = null,
+                        modifier = Modifier.fillMaxSize(),
+                        placeholderGradientColors = gradientColors ?: AppCardColorDefaults.defaultGradientColors
+                    )
+                },
+                tone = if (onProceed != null) SemanticTone.Warning else SemanticTone.Error,
+                iconFraction = AppIconContentFraction,
+                details = details
+            )
         }
-    ) {
-        val gradientColors = rememberAppMetadata()[packageName]?.gradientColors
-        FailureDetails(
-            status = status,
-            name = appName,
-            message = message,
-            icon = {
-                AppIcon(
-                    packageName = packageName,
-                    contentDescription = null,
-                    modifier = Modifier.fillMaxSize(),
-                    placeholderGradientColors = gradientColors ?: AppCardColorDefaults.defaultGradientColors
-                )
-            },
-            tone = if (onProceed != null) SemanticTone.Warning else SemanticTone.Error,
-            iconFraction = AppIconContentFraction,
-            details = details
-        )
     }
 }
 
@@ -920,7 +921,7 @@ private fun VersionRow(
                     style = MaterialTheme.typography.bodyLarge,
                     fontFamily = FontFamily.Monospace,
                     fontWeight = if (emphasized) FontWeight.Bold else FontWeight.Normal,
-                    color = dialogTextColor(),
+                    color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     modifier = Modifier
                         .weight(1f)
@@ -943,7 +944,7 @@ private fun VersionRow(
                 Text(
                     text = description,
                     style = MaterialTheme.typography.bodySmall,
-                    color = dialogSecondaryTextColor()
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -956,7 +957,7 @@ private fun VersionRow(
  */
 @Composable
 private fun VersionDetailsLine(buildCode: Long?, onHandTags: List<VersionTag>) {
-    val color = dialogSecondaryTextColor()
+    val color = MaterialTheme.colorScheme.onSurfaceVariant
     val buildText = buildCode?.let { stringResource(R.string.home_dialog_unsupported_version_build, it) }
     val buildLabel = remember(buildText, buildCode) {
         buildText?.let { text ->

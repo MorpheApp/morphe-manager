@@ -8,6 +8,8 @@ package app.morphe.manager.ui.screen.settings.appearance
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
@@ -18,13 +20,13 @@ import app.morphe.manager.domain.manager.RandomInterval
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.theme.SeasonalEvent
 import app.morphe.manager.ui.theme.backgroundOver
+import app.morphe.manager.ui.viewmodel.ThemeSettingsViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
+import org.koin.androidx.compose.koinViewModel
 import java.time.format.DateTimeFormatter
 
-/**
- * Settings row naming the current background, opening [BackgroundPickerDialog] on tap.
- */
+/** Settings row naming the current background, opening [BackgroundsScreen]. */
 @Composable
 fun BackgroundSettingsItem(
     selectedBackground: BackgroundType,
@@ -43,32 +45,22 @@ fun BackgroundSettingsItem(
 }
 
 /**
- * Background animation picker. A pick applies at once and plays behind the dialog, so the dialog
- * stays open to try another.
+ * Background animation picker. A pick applies at once and plays behind the screen, which stays
+ * open to try another.
  * RANDOM is one more tile. Below a divider sit the settings of the pick: how often RANDOM changes,
  * and the parallax every background but NONE can take. Last comes the switch for seasonal themes,
- * which put an event's own background over the pick while the event runs.
- *
- * @param resolvedRandomBackground The background RANDOM currently stands for, previewed while it
- *        is the pick.
- * @param seasonalEvent The event running today, whose background the dialog shows over the pick,
- *        as the app does, with a notice of how long it stays.
+ * which put an event's own background over the pick while the event runs, with a notice of how
+ * long it stays.
  */
 @Composable
-fun DialogHostScope.BackgroundPickerDialog(
-    selectedBackground: BackgroundType,
-    onBackgroundSelected: (BackgroundType) -> Unit,
-    selectedInterval: RandomInterval,
-    onIntervalSelected: (RandomInterval) -> Unit,
-    onDismiss: () -> Unit,
-    resolvedRandomBackground: BackgroundType?,
-    enableParallax: Boolean,
-    onParallaxToggle: () -> Unit,
-    seasonalThemes: Boolean,
-    seasonalEvent: SeasonalEvent?,
-    onSeasonalThemesToggle: () -> Unit,
-    matrixUnlocked: Boolean = false
-) {
+fun BackgroundsScreen(onBack: () -> Unit, viewModel: ThemeSettingsViewModel = koinViewModel()) {
+    val selectedBackground by viewModel.prefs.backgroundType.getAsState()
+    val selectedInterval by viewModel.prefs.randomBackgroundInterval.getAsState()
+    val enableParallax by viewModel.prefs.enableBackgroundParallax.getAsState()
+    val seasonalThemes by viewModel.prefs.seasonalThemes.getAsState()
+    val matrixUnlocked by viewModel.prefs.matrixBackgroundUnlocked.getAsState()
+    val seasonalEvent = remember { SeasonalEvent.on() }
+
     val windowSize = rememberWindowSize()
     val columns = when (windowSize.widthSizeClass) {
         WindowWidthSizeClass.Compact -> 3
@@ -92,25 +84,15 @@ fun DialogHostScope.BackgroundPickerDialog(
         it !in BackgroundType.SEASONAL && (matrixUnlocked || it !in BackgroundType.HIDDEN)
     }
 
-    AppDialog(
-        onDismissRequest = onDismiss,
+    SubpageScaffold(
         title = stringResource(R.string.settings_appearance_background),
-        description = stringResource(R.string.settings_appearance_background_description),
-        footer = {
-            DismissFooter(onDismiss = onDismiss)
-        },
-        backdrop = {
-            AnimatedBackground(
-                type = shownBackground,
-                resolvedType = resolvedRandomBackground,
-                enableParallax = enableParallax
-            )
-        }
+        subtitle = stringResource(R.string.settings_appearance_background_description),
+        onBack = onBack
     ) {
         // Spacing lives inside the blocks that come and go rather than between them, where a
         // spacedBy gap would vanish in one frame while the surrounding block is still shrinking
         Column {
-            // The dialog shows what the app shows, so a running event explains why that is not the pick
+            // A running event explains why what plays is not the pick
             FoldingContent(value = seasonalNotice.takeIf { shownBackground != selectedBackground }) {
                 Notice(
                     text = it,
@@ -124,7 +106,7 @@ fun DialogHostScope.BackgroundPickerDialog(
             OptionGrid(items = gridTypes, columns = columns) { bgType, itemModifier ->
                 ModernIconOptionCard(
                     selected = selectedBackground == bgType,
-                    onClick = { onBackgroundSelected(bgType) },
+                    onClick = { viewModel.setBackgroundType(bgType) },
                     icon = backgroundIcon(bgType),
                     label = stringResource(bgType.displayNameResId),
                     modifier = itemModifier,
@@ -149,7 +131,7 @@ fun DialogHostScope.BackgroundPickerDialog(
                         ) { interval, shape, interactionSource, itemModifier ->
                             ModernIconOptionCard(
                                 selected = selectedInterval == interval,
-                                onClick = { onIntervalSelected(interval) },
+                                onClick = { viewModel.setRandomInterval(interval) },
                                 icon = intervalIcon(interval),
                                 label = stringResource(interval.labelResId),
                                 modifier = itemModifier,
@@ -166,7 +148,7 @@ fun DialogHostScope.BackgroundPickerDialog(
                             subtitle = stringResource(R.string.settings_appearance_parallax_effect_description),
                             icon = MaterialSymbols.Rounded.Screen_rotation,
                             checked = enableParallax,
-                            onToggle = onParallaxToggle
+                            onToggle = { viewModel.toggleBackgroundParallax(enableParallax) }
                         )
                     }
                 }
@@ -180,7 +162,7 @@ fun DialogHostScope.BackgroundPickerDialog(
                     subtitle = stringResource(R.string.settings_appearance_seasonal_themes_description),
                     icon = MaterialSymbols.Rounded.Celebration,
                     checked = seasonalThemes,
-                    onToggle = onSeasonalThemesToggle
+                    onToggle = { viewModel.toggleSeasonalThemes(seasonalThemes) }
                 )
             }
         }

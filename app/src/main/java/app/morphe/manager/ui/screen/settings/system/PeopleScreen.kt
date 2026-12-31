@@ -19,10 +19,8 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.CircleShape
@@ -54,8 +52,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -67,6 +63,7 @@ import app.morphe.manager.domain.repository.PeopleRepository
 import app.morphe.manager.domain.repository.PeopleRepository.Contribution
 import app.morphe.manager.domain.repository.PeopleRepository.People
 import app.morphe.manager.domain.repository.PeopleRepository.Person
+import app.morphe.manager.ui.model.PeopleList
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.AboutViewModel
 import app.morphe.manager.util.GITHUB_HOST
@@ -75,15 +72,6 @@ import app.morphe.manager.util.MORPHE_GITHUB_ORG
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import org.koin.androidx.compose.koinViewModel
-
-/** Which of the people behind Morphe a [PeopleDialog] lists. */
-enum class PeopleList {
-    /** Everyone who committed to the project, for one of the [ContributorPeriod]s. */
-    CONTRIBUTORS,
-
-    /** Everyone who backs it with a donation. */
-    SUPPORTERS
-}
 
 /**
  * A period the contributors are listed for, picked from a menu in the header.
@@ -113,7 +101,7 @@ private data class Project(
     val url: String,
     val ownPicture: Boolean = false,
 ) {
-    /** The project as one of the people the dialog lists, for the round picture they go by. */
+    /** The project as one of the people listed, for the round picture they go by. */
     val person = Person(
         name = name,
         url = url,
@@ -144,6 +132,7 @@ private val priorProjects = listOf(
 // Least width a person takes, their picture and enough of a name to tell them by
 private val PersonCellWidth = 84.dp
 private const val MIN_PERSON_COLUMNS = 3
+private val PersonCellShape = RoundedCornerShape(Defaults.CornerMedium)
 
 private val AvatarSize = 56.dp
 
@@ -190,20 +179,20 @@ private const val PERIOD_MOVE_MAX_ROWS = 6
  * show, and both are laid out as a grid of pictures.
  */
 @Composable
-fun DialogHostScope.PeopleDialog(
+fun PeopleScreen(
     list: PeopleList,
-    onDismiss: () -> Unit,
+    onBack: () -> Unit,
     viewModel: AboutViewModel = koinViewModel()
 ) {
     val openUrl = rememberOpenUrl()
     val people by viewModel.people.collectAsStateWithLifecycle()
     val unavailable = viewModel.peopleUnavailable
+    val loading = people == null && !unavailable
 
     val configuration = LocalConfiguration.current
     val locale = configuration.locales[0]
     LaunchedEffect(locale) { viewModel.loadPeople(locale) }
 
-    val accent = MaterialTheme.colorScheme.primary
     // A period with no one in it, or that the API does not serve yet, is not offered
     val periods = people?.takeIf { list == PeopleList.CONTRIBUTORS }
         ?.let { loaded -> ContributorPeriod.entries.filter { it.contributors(loaded).isNotEmpty() } }
@@ -211,7 +200,6 @@ fun DialogHostScope.PeopleDialog(
     var pickedPeriod by rememberSaveable { mutableStateOf(ContributorPeriod.ALL_TIME) }
     val period = pickedPeriod.takeIf { it in periods } ?: ContributorPeriod.ALL_TIME
     val periodOptions = periods.map { SortModeOption(it, stringResource(it.label)) }
-    var periodMenuOpen by remember { mutableStateOf(false) }
     val persons = when (list) {
         PeopleList.CONTRIBUTORS -> people?.let(period.contributors)
         PeopleList.SUPPORTERS -> people?.supporters
@@ -260,21 +248,9 @@ fun DialogHostScope.PeopleDialog(
             .joinToString(" · ")
     }
 
-    ListDialog(
-        onDismissRequest = onDismiss,
+    PageScaffold(
         header = {
-            ListDialogHeader(
-                decorativeIcon = true,
-                icon = { modifier ->
-                    ListDialogHeaderIcon(
-                        icon = when (list) {
-                            PeopleList.CONTRIBUTORS -> MaterialSymbols.Rounded.Group
-                            PeopleList.SUPPORTERS -> MaterialSymbols.Rounded.Volunteer_activism
-                        },
-                        color = accent,
-                        modifier = modifier
-                    )
-                },
+            PageHeader(
                 title = stringResource(
                     when (list) {
                         PeopleList.CONTRIBUTORS -> R.string.contributors
@@ -282,91 +258,64 @@ fun DialogHostScope.PeopleDialog(
                     }
                 ),
                 subtitle = subtitle,
-                subtitleLoading = people == null && !unavailable,
-                accentColor = accent,
+                subtitleLoading = loading,
+                onBack = onBack,
                 actions = if (periodOptions.size > 1) {
                     {
-                        // The menu hangs off the button, so it opens under the header's end
-                        Box {
-                            TitleAction(
-                                icon = MaterialSymbols.Rounded.Date_range,
-                                contentDescription = stringResource(R.string.filter),
-                                onClick = { periodMenuOpen = true },
-                                style = TitleActionStyle.Toggle,
-                                // Engaged while its menu is open, and marked once the list is off
-                                // the all-time one it starts on
-                                active = periodMenuOpen,
-                                marked = period != ContributorPeriod.ALL_TIME,
-                                modifier = Modifier.semantics { stateDescription = periodOptions.first { it.value == period }.title }
-                            )
-                            SortModeMenu(
-                                expanded = periodMenuOpen,
-                                onDismissRequest = { periodMenuOpen = false },
-                                current = period,
-                                options = periodOptions,
-                                onSelect = { pickedPeriod = it }
-                            )
-                        }
+                        SortModeAction(
+                            icon = MaterialSymbols.Rounded.Date_range,
+                            contentDescription = stringResource(R.string.filter),
+                            current = period,
+                            default = ContributorPeriod.ALL_TIME,
+                            options = periodOptions,
+                            onSelect = { pickedPeriod = it }
+                        )
                     }
                 } else null
             )
         },
-        footer = {
-            if (list == PeopleList.SUPPORTERS) {
-                Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
-                    AppDialogButton(
-                        text = stringResource(R.string.supporters_become),
-                        icon = MaterialSymbols.Rounded.Favorite,
-                        onClick = { openUrl(AboutViewModel.donateLink.url) },
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    AppDialogOutlinedButton(
-                        text = stringResource(R.string.close),
-                        onClick = onDismiss,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-            } else {
-                DismissFooter(onDismiss = onDismiss)
+        footer = if (list == PeopleList.SUPPORTERS) {
+            {
+                AppDialogButton(
+                    text = stringResource(R.string.supporters_become),
+                    icon = MaterialSymbols.Rounded.Favorite,
+                    onClick = { openUrl(AboutViewModel.donateLink.url) },
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
-        }
+        } else null
     ) {
-        // Inside the dialog, so back closes the card before it closes the dialog
+        // Inside the page, so back closes the card before it leaves the page
         BackHandler(enabled = openName != null) { focusedName = null }
-        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-            val columns = (maxWidth / PersonCellWidth).toInt().coerceAtLeast(MIN_PERSON_COLUMNS)
-            val listState = rememberLazyListState()
 
-            DialogLazyList(
-                state = listState,
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(SegmentGap)
-            ) {
-                if (persons.isNullOrEmpty() && unavailable) {
-                    item(key = "unavailable") {
-                        EmptyState(
-                            message = stringResource(R.string.people_unavailable),
-                            icon = MaterialSymbols.Rounded.Cloud_off,
-                            action = CardAction(
-                                icon = MaterialSymbols.Rounded.Refresh,
-                                label = stringResource(R.string.retry),
-                                onClick = { viewModel.loadPeople(locale) }
-                            ),
-                            modifier = Modifier
-                                .animatedListItem(this)
-                                .endsBlock()
-                        )
+        PageBody(loading) {
+            BoxWithConstraints {
+                val room = maxWidth - LocalPageInsets.current.horizontal * 2
+                val columns = (room / PersonCellWidth).toInt().coerceAtLeast(MIN_PERSON_COLUMNS)
+
+                PageLazyList(verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
+                    if (persons.isNullOrEmpty() && unavailable) {
+                        item(key = "unavailable") {
+                            EmptyState(
+                                message = stringResource(R.string.people_unavailable),
+                                icon = MaterialSymbols.Rounded.Cloud_off,
+                                action = CardAction(
+                                    icon = MaterialSymbols.Rounded.Refresh,
+                                    label = stringResource(R.string.retry),
+                                    onClick = { viewModel.loadPeople(locale) }
+                                ),
+                                modifier = Modifier
+                                    .animatedListItem(this)
+                                    .endsBlock()
+                            )
+                        }
                     }
-                }
 
-                people(persons.orEmpty(), columns, openUrl, periodChange, focus)
+                    people(persons.orEmpty(), columns, openUrl, periodChange, focus)
 
-                when (list) {
-                    // Shown with the list or without it, as the manager stands on these either
-                    // way, though not ahead of it: a list keeps its place by the row it already
-                    // shows, so people arriving above this would open the dialog scrolled past them
-                    PeopleList.CONTRIBUTORS -> if (people != null || unavailable) {
-                        item(key = "prior") {
+                    when (list) {
+                        // Shown with the list or without it, as the manager stands on these either way
+                        PeopleList.CONTRIBUTORS -> item(key = "prior") {
                             PriorDevelopment(
                                 // The people of the project itself, where the list cannot name them
                                 showCurrent = persons.isNullOrEmpty() && unavailable,
@@ -377,25 +326,25 @@ fun DialogHostScope.PeopleDialog(
                                     .endsBlock()
                             )
                         }
-                    }
 
-                    PeopleList.SUPPORTERS -> {
-                        val unlisted = (count ?: 0) - persons.orEmpty().size
-                        if (!persons.isNullOrEmpty() && unlisted > 0) {
-                            item(key = "unlisted") {
-                                SettingsItem(
-                                    onClick = { openUrl(AboutViewModel.SUPPORTERS_URL) },
-                                    showBorder = true,
-                                    icon = MaterialSymbols.Rounded.Volunteer_activism,
-                                    title = stringResource(R.string.people_more, unlisted.toString()),
-                                    // Leaves for the browser rather than going on within the dialog
-                                    trailingContent = {
-                                        ThemedIcon(icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored)
-                                    },
-                                    modifier = Modifier
-                                        .animatedListItem(this)
-                                        .endsBlock()
-                                )
+                        PeopleList.SUPPORTERS -> {
+                            val unlisted = (count ?: 0) - persons.orEmpty().size
+                            if (!persons.isNullOrEmpty() && unlisted > 0) {
+                                item(key = "unlisted") {
+                                    SettingsItem(
+                                        onClick = { openUrl(AboutViewModel.SUPPORTERS_URL) },
+                                        showBorder = true,
+                                        icon = MaterialSymbols.Rounded.Volunteer_activism,
+                                        title = stringResource(R.string.people_more, unlisted.toString()),
+                                        // Leaves for the browser rather than going on within the manager
+                                        trailingContent = {
+                                            ThemedIcon(icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored)
+                                        },
+                                        modifier = Modifier
+                                            .animatedListItem(this)
+                                            .endsBlock()
+                                    )
+                                }
                             }
                         }
                     }
@@ -483,7 +432,7 @@ private fun LazyListScope.people(
                 val mirrored = LocalLayoutDirection.current == LayoutDirection.Rtl
                 val middle = (focusedColumn + 0.5f) / columns
                 val requester = remember { BringIntoViewRequester() }
-                // Scrolled into view once laid out, the bars of the dialog counted
+                // Scrolled into view once laid out, the bars of the page counted
                 LaunchedEffect(person.name) {
                     withFrameNanos { }
                     requester.bringIntoView()
@@ -514,7 +463,7 @@ private class ShownPlaces {
 /**
  * A change of the period the contributors are listed for: where everyone stood in the list shown
  * before it, by the page they open, and when it happened. The first has no places, so nobody
- * moves as the dialog opens.
+ * moves as the screen opens.
  */
 private class PeriodChange(val places: Map<String, Int>) {
     val atMillis = SystemClock.uptimeMillis()
@@ -582,8 +531,7 @@ private fun PersonCell(
     Column(
         modifier = modifier
             .graphicsLayer { this.alpha = alpha }
-            .clip(RoundedCornerShape(Defaults.CornerMedium))
-            .clickable(onClick = onClick)
+            .shapedClickable(shape = PersonCellShape, onClick = onClick)
             .padding(vertical = Defaults.SpaceSmall, horizontal = Defaults.SpaceExtraSmall),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall)
@@ -592,7 +540,7 @@ private fun PersonCell(
         Text(
             text = person.name,
             style = MaterialTheme.typography.labelMedium,
-            color = dialogTextColor(),
+            color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -671,7 +619,7 @@ internal fun PersonAvatar(
                 } else Modifier
             )
             .clip(CircleShape)
-            .background(neutralVeil(dialogTextColor())),
+            .background(neutralVeil(MaterialTheme.colorScheme.onSurface)),
         contentAlignment = Alignment.Center
     ) {
         // Gone once the picture is there, or it would show through one with a clear background
@@ -760,7 +708,7 @@ private fun PriorDevelopment(
     }
 }
 
-/** A project as a row as wide as the dialog, led by the round picture the people above go by. */
+/** A project as a row of its own, led by the round picture the people above go by. */
 @Composable
 private fun ProjectItem(project: Project, entranceOrder: Int, onOpen: (String) -> Unit) {
     SettingsItem(
@@ -770,7 +718,7 @@ private fun ProjectItem(project: Project, entranceOrder: Int, onOpen: (String) -
         },
         title = project.name,
         subtitle = "$GITHUB_HOST/${project.organization}",
-        // Leaves for the browser rather than going on within the dialog
+        // Leaves for the browser rather than going on within the manager
         trailingContent = { ThemedIcon(icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored) }
     )
 }

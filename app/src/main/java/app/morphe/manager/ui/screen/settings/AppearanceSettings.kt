@@ -26,12 +26,12 @@ import app.morphe.manager.domain.manager.HomeSwipeAction
 import app.morphe.manager.domain.manager.RandomInterval
 import app.morphe.manager.domain.manager.Theme
 import app.morphe.manager.domain.manager.ThemeStyle
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.screen.settings.appearance.*
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.theme.AppCardColorDefaults
 import app.morphe.manager.ui.theme.AppCardColorStop
 import app.morphe.manager.ui.theme.AppCardColorValues
-import app.morphe.manager.ui.theme.SeasonalEvent
 import app.morphe.manager.ui.theme.resolveThemeStyle
 import app.morphe.manager.ui.viewmodel.ThemeSettingsViewModel
 import app.morphe.manager.util.AppLocale
@@ -42,9 +42,14 @@ import org.koin.androidx.compose.koinViewModel
 
 /**
  * The appearance section of the settings: language and scale, theme, colors and the home screen.
+ *
+ * @param onOpen Opens what is picked from a list too long for the page, such as the language.
  */
 @Composable
-fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel()) {
+fun AppearanceSettings(
+    onOpen: (Screen) -> Unit,
+    themeViewModel: ThemeSettingsViewModel = koinViewModel()
+) {
     val scope = rememberCoroutineScope()
     val theme by themeViewModel.prefs.theme.getAsState()
     val themeStyle by themeViewModel.prefs.themeStyle.getAsState()
@@ -64,13 +69,7 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
     val appCardColorMode by themeViewModel.prefs.appCardColorMode.getAsState()
     val customAppCardColors by themeViewModel.prefs.customAppCardColors.getAsState()
     val backgroundType by themeViewModel.prefs.backgroundType.getAsState()
-    val enableParallax by themeViewModel.prefs.enableBackgroundParallax.getAsState()
     val randomInterval by themeViewModel.prefs.randomBackgroundInterval.getAsState()
-    val matrixUnlocked by themeViewModel.prefs.matrixBackgroundUnlocked.getAsState()
-    val seasonalThemes by themeViewModel.prefs.seasonalThemes.getAsState()
-    val seasonalEvent = remember { SeasonalEvent.on() }
-    val resolvedRandomBackground =
-        if (backgroundType == BackgroundType.RANDOM) rememberRandomBackground(themeViewModel.prefs) else null
     val effectiveThemeStyle = resolveThemeStyle(themeStyle, supportsDynamicColor)
 
     val uiScale by themeViewModel.prefs.uiScale.getAsState()
@@ -84,10 +83,6 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
     val swipeTowardStart by themeViewModel.prefs.swipeTowardStart.getAsState()
     val swipeTowardEnd by themeViewModel.prefs.swipeTowardEnd.getAsState()
 
-    val showSwipesDialog = remember { mutableStateOf(false) }
-    val showLanguageDialog = remember { mutableStateOf(false) }
-    val showTranslationLanguageDialog = remember { mutableStateOf(false) }
-    val showBackgroundDialog = remember { mutableStateOf(false) }
     val appCardColorValues = remember(customAppCardColors) {
         AppCardColorDefaults.decodeColorValues(customAppCardColors)
     }
@@ -104,8 +99,8 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
             language = currentLanguage,
             translationLanguage = currentTranslationLanguage,
             uiScale = uiScale,
-            onLanguageClick = { showLanguageDialog.value = true },
-            onTranslationLanguageClick = { showTranslationLanguageDialog.value = true },
+            onLanguageClick = { onOpen(Screen.AppLanguage) },
+            onTranslationLanguageClick = { onOpen(Screen.TranslationLanguage) },
             // The scale lives on the activity context, so it takes effect on the next attach.
             // To write has to land first, or that attach would read the previous value
             onUiScaleApply = { scale ->
@@ -115,7 +110,7 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
                 }
             },
             appIcon = themeViewModel.appIcon,
-            onAppIconApply = themeViewModel::applyAppIcon
+            onAppIconClick = { onOpen(Screen.LauncherIcon) }
         )
 
         ThemeSection(
@@ -148,7 +143,7 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
             onHideButtonsOnScrollToggle = { themeViewModel.toggleHideButtonsOnScroll(hideButtonsOnScroll) },
             backgroundType = backgroundType,
             randomInterval = randomInterval,
-            onBackgroundClick = { showBackgroundDialog.value = true }
+            onBackgroundClick = { onOpen(Screen.Backgrounds) }
         )
 
         HomeScreenSection(
@@ -158,65 +153,9 @@ fun AppearanceSettings(themeViewModel: ThemeSettingsViewModel = koinViewModel())
             onRepatchNoticeToggle = { themeViewModel.toggleShowRepatchNotice(showRepatchNotice) },
             swipeTowardStart = swipeTowardStart,
             swipeTowardEnd = swipeTowardEnd,
-            onSwipesClick = { showSwipesDialog.value = true },
+            onSwipesClick = { onOpen(Screen.CardSwipes) },
             showMoreAppsCard = showMoreAppsCard,
             onMoreAppsCardToggle = { themeViewModel.toggleShowMoreAppsCard(showMoreAppsCard) }
-        )
-    }
-
-    DialogHost(visible = showBackgroundDialog.value) {
-        BackgroundPickerDialog(
-            selectedBackground = backgroundType,
-            onBackgroundSelected = themeViewModel::setBackgroundType,
-            selectedInterval = randomInterval,
-            onIntervalSelected = themeViewModel::setRandomInterval,
-            onDismiss = { showBackgroundDialog.value = false },
-            resolvedRandomBackground = resolvedRandomBackground,
-            enableParallax = enableParallax,
-            onParallaxToggle = { themeViewModel.toggleBackgroundParallax(enableParallax) },
-            seasonalThemes = seasonalThemes,
-            seasonalEvent = seasonalEvent,
-            onSeasonalThemesToggle = { themeViewModel.toggleSeasonalThemes(seasonalThemes) },
-            matrixUnlocked = matrixUnlocked
-        )
-    }
-
-    DialogHost(visible = showSwipesDialog.value) {
-        SwipesDialog(
-            towardStart = swipeTowardStart,
-            towardEnd = swipeTowardEnd,
-            onTowardStartSelected = themeViewModel::setSwipeTowardStart,
-            onTowardEndSelected = themeViewModel::setSwipeTowardEnd,
-            onDismiss = { showSwipesDialog.value = false }
-        )
-    }
-
-    // Language picker dialog
-    DialogHost(visible = showLanguageDialog.value) {
-        LanguagePickerDialog(
-            title = stringResource(R.string.settings_appearance_app_language),
-            languages = remember(context) { LanguageRepository.getSupportedLanguages(context) },
-            current = currentLanguage,
-            offersTranslating = true,
-            onLanguageSelected = { languageCode ->
-                themeViewModel.setAppLanguage(languageCode)
-                showLanguageDialog.value = false
-            },
-            onDismiss = { showLanguageDialog.value = false }
-        )
-    }
-
-    DialogHost(visible = showTranslationLanguageDialog.value) {
-        LanguagePickerDialog(
-            title = stringResource(R.string.settings_appearance_translation_language),
-            languages = translationLanguages,
-            current = currentTranslationLanguage,
-            offersTranslating = false,
-            onLanguageSelected = { languageCode ->
-                themeViewModel.setTranslationLanguage(languageCode)
-                showTranslationLanguageDialog.value = false
-            },
-            onDismiss = { showTranslationLanguageDialog.value = false }
         )
     }
 }
@@ -234,7 +173,7 @@ private fun DisplaySection(
     onTranslationLanguageClick: () -> Unit,
     onUiScaleApply: (Float) -> Unit,
     appIcon: AppIcon,
-    onAppIconApply: (AppIcon) -> Unit
+    onAppIconClick: () -> Unit
 ) {
     SettingsSection(
         title = stringResource(R.string.settings_appearance_display),
@@ -253,7 +192,7 @@ private fun DisplaySection(
             )
             UiScaleSetting(currentScale = uiScale, onApply = onUiScaleApply)
             // How the manager shows on the launcher, as the language and scale say how it reads
-            AppIconSettingsItem(currentIcon = appIcon, onApply = onAppIconApply)
+            LauncherIconSettingsItem(currentIcon = appIcon, onClick = onAppIconClick)
         }
     }
 }

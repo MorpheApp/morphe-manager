@@ -36,7 +36,7 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.Public
 
 /**
- * The row of [SourceTab]s a dialog moves between the pages of [state] by, each drawn by [tab] with
+ * The row of [SourceTab]s a screen moves between the pages of [state] by, each drawn by [tab] with
  * whether it is open and what opens it. The open tab is marked by a fill of its own rather than a
  * line under it, and the row fades out at an end it runs past, so there is plainly more to scroll to.
  */
@@ -65,13 +65,13 @@ fun SourceTabRow(
 
 /**
  * One source's tab: the icon the source wears everywhere else, beside its name over [detail], what
- * the dialog tells its sources apart by. Stacked rather than in a line, so the row fits more
+ * the screen tells its sources apart by. Stacked rather than in a line, so the row fits more
  * sources before it scrolls. Each sits on a pill, the open one filled with the accent.
  *
  * @param universalOnly Whether the source has nothing for the app beyond its universal patches,
  *   marked next to the detail so such tabs need not be opened to tell.
- * @param accentColor Color of the app the dialog is about, which the open tab fills with as the
- *   header's actions do. The dialog's own by default, or null for the theme's palette.
+ * @param accentColor Color of the app the screen is about, which the open tab fills with as the
+ *   header's actions do. The screen's own by default, or null for the theme's palette.
  */
 @Composable
 fun SourceTab(

@@ -42,8 +42,8 @@ import app.morphe.manager.R
 import kotlin.math.roundToInt
 
 /**
- * The top line every header shares, of a dialog or a page alike: a way back where there is one,
- * the [title], its [actions] and the toggle of its [search] last.
+ * The top line every header shares: a way back where there is one, the [title], its [actions] and
+ * the toggle of its [search] last.
  *
  * Opening the search draws the toggle out into the field along the same line, covering the title
  * and pushing everything ahead of it off the screen, so only the toggle stays to close it again.
@@ -51,7 +51,6 @@ import kotlin.math.roundToInt
  * @param searchLabel What the field searches, as its placeholder and the toggle's description.
  * @param searchEnabled Whether there is anything to search yet. The toggle stays in place while
  *   there is not, so the title does not reflow when a loading list fills in.
- * @param controlsModifier Applied to the actions and the toggle, such as an entrance of their own.
  */
 @Composable
 fun HeaderBar(
@@ -61,8 +60,7 @@ fun HeaderBar(
     actions: (@Composable RowScope.() -> Unit)? = null,
     search: SearchFieldState? = null,
     searchLabel: String? = null,
-    searchEnabled: Boolean = true,
-    controlsModifier: Modifier = Modifier
+    searchEnabled: Boolean = true
 ) {
     val label = searchLabel ?: stringResource(R.string.search)
     val open = search?.visible == true
@@ -96,7 +94,7 @@ fun HeaderBar(
             {
                 if (actions != null) {
                     Row(
-                        modifier = controlsModifier.then(covered),
+                        modifier = covered,
                         horizontalArrangement = Arrangement.spacedBy(ControlGap),
                         verticalAlignment = Alignment.CenterVertically,
                         content = actions
@@ -125,11 +123,7 @@ fun HeaderBar(
                     )
                 }
             },
-            {
-                if (search != null) {
-                    Row(modifier = controlsModifier) { SearchToggleAction(search, label, enabled = searchEnabled) }
-                }
-            }
+            { if (search != null) Box { SearchToggleAction(search, label, enabled = searchEnabled) } }
         ),
         modifier = modifier
     ) { [navigationM, titleM, actionsM, fieldM, toggleM], constraints ->

@@ -159,7 +159,7 @@ internal fun HomeCategoryHeader(
         leading = if (isSourceGroup) {
             { SourceCategoryIcon(group = group, modifier = Modifier.size(24.dp)) }
         } else null,
-        // A source's group takes on the color of its icon, as the source's own dialogs do
+        // A source's group takes on the color of its icon, as the source's own screens do
         accent = if (isSourceGroup) {
             rememberSourceAccent(group.sourceIsDefault, group.sourceAvatarUrl, group.sourceFallbackAvatarUrl)
         } else null,

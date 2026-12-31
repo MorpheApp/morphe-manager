@@ -11,6 +11,9 @@ import android.os.Parcel
 import androidx.lifecycle.SavedStateHandle
 import app.morphe.manager.domain.apk.SelectedApp
 import app.morphe.manager.domain.batch.BatchTarget
+import app.morphe.manager.ui.model.ChangelogRequest
+import app.morphe.manager.ui.model.PatchedApp
+import app.morphe.manager.ui.model.SourceNotes
 import app.morphe.manager.ui.model.navigation.PatcherInput
 import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.model.navigation.SettingsSubpage
@@ -29,6 +32,7 @@ class NavigatorTest {
     private val navigator = Navigator(savedState)
 
     private val about = Screen.Settings(SettingsSubpage.ABOUT)
+    private val appInfo = Screen.InstalledAppInfo("com.example.patched")
 
     private val input = PatcherInput(
         selectedApp = SelectedApp.Local("com.example", "1.2.3", file = File("/data/base.apk"), temporary = true),
@@ -88,6 +92,32 @@ class NavigatorTest {
     }
 
     @Test
+    fun `a screen open already comes to the front as it is`() {
+        navigator.open(about)
+        navigator.open(Screen.MiniGames)
+        navigator.open(about)
+        assertOpen(Screen.Home, Screen.MiniGames, about)
+    }
+
+    @Test
+    fun `a screen opened over the main one waits under those open`() {
+        navigator.open(about)
+        navigator.openOverHome(Screen.SourceApps(1))
+        assertOpen(Screen.Home, Screen.SourceApps(1), about)
+    }
+
+    @Test
+    fun `closing the screens picked leaves the main one open whatever is picked`() {
+        navigator.open(appInfo)
+        navigator.open(about)
+        navigator.closeAll { it is Screen.InstalledAppInfo }
+        assertOpen(Screen.Home, about)
+
+        navigator.closeAll { true }
+        assertOpen(Screen.Home)
+    }
+
+    @Test
     fun `a run started again with the same input is another run`() =
         assertNotEquals(Screen.Patcher(input), Screen.Patcher(input))
 
@@ -103,6 +133,22 @@ class NavigatorTest {
             Screen.Home, about, Screen.PatchSelections, Screen.Licenses, queue, run, Screen.MiniGames,
             on = restored
         )
+    }
+
+    @Test
+    fun `what the screens were opened for is back once the system has ended the app`() {
+        val app = PatchedApp("com.example.patched", "com.example", "Example")
+        val screens = arrayOf(
+            appInfo,
+            Screen.AppliedPatches(app),
+            Screen.AppLinks(app),
+            Screen.AppPatchSources(setOf("com.example", "com.other")),
+            Screen.SourcePatches(1, query = "ads", packageName = "com.example"),
+            Screen.Changelog(ChangelogRequest(listOf(SourceNotes(1, sinceVersion = "1.0"), SourceNotes(2)), "com.example"))
+        )
+        screens.forEach(navigator::open)
+
+        assertOpen(Screen.Home, *screens, on = startedOver(savedState.savedStateProvider().saveState()))
     }
 
     @Test

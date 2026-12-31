@@ -25,7 +25,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import java.util.Locale
 
-/** One of the project's own pages, as the About dialog links to it. */
+/** One of the project's own pages, as the About screen links to it. */
 data class AboutLink(
     @StringRes val title: Int,
     val icon: ImageVector,
@@ -41,7 +41,7 @@ class AboutViewModel(
     val updateCheck: StateFlow<AppUpdateCheck?> = managerUpdateRepository.lastCheck
 
     /**
-     * Checks for a newer manager, so the About dialog can say the installed one is up to date.
+     * Checks for a newer manager, so the About screen can say the installed one is up to date.
      * Left to the checks the user starts themselves where they turned the automatic ones off.
      */
     fun checkForUpdate() {
@@ -72,7 +72,7 @@ class AboutViewModel(
         )
 
         // Glyphs for what each page is rather than the marks of the services hosting them, which
-        // the patched apps cannot ship and the two dialogs are meant to share
+        // the patched apps cannot ship and their About dialog is meant to share
         val links: List<AboutLink> = listOf(
             AboutLink(
                 title = R.string.about_link_website,

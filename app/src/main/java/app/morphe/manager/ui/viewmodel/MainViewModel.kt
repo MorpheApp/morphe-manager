@@ -42,12 +42,6 @@ class MainViewModel(
     var tourRunning by savedState.saveable { mutableStateOf(false) }
         private set
 
-    /** Source whose changelog an update notification asked for, null while none is shown. */
-    var changelogSourceUid: Int? by mutableStateOf(null)
-
-    /** Whether the changelog a manager update notification asked for is shown. */
-    var showManagerChangelog by mutableStateOf(false)
-
     /** Request currently shown in the confirmation dialog. */
     var batchPatchConfirmation: BatchPatchRequest? by mutableStateOf(null)
         private set

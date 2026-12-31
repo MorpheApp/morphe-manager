@@ -25,7 +25,6 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
-import app.morphe.manager.ui.screen.shared.isInDialog
 import app.morphe.manager.ui.screen.shared.opaqueModalOpen
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.awaitCancellation
@@ -60,8 +59,7 @@ internal const val BACKGROUND_STEP_INTERVAL_MS = 16f
 @Composable
 fun AnimationFrameEffect(frameLoop: suspend CoroutineScope.() -> Unit) {
     val lifecycleOwner = LocalLifecycleOwner.current
-    // A dialog's own backdrop, such as the background picker's preview, is what the dialog shows
-    val covered = opaqueModalOpen() && !isInDialog()
+    val covered = opaqueModalOpen()
 
     LaunchedEffect(lifecycleOwner, covered) {
         if (covered) return@LaunchedEffect

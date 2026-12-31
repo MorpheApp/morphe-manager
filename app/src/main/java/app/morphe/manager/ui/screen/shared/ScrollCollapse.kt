@@ -127,11 +127,11 @@ internal fun buttonsFoldOnScroll(): Boolean {
             LocalInputModeManager.current.inputMode != InputMode.Keyboard
 }
 
-/** The collapse of the [ListDialog] header this is drawn in, null where nothing folds. */
-val LocalDialogHeaderCollapse = staticCompositionLocalOf<ScrollCollapse?> { null }
+/** The collapse of the page header this is drawn in, see [HeaderBadges], null where nothing folds. */
+val LocalHeaderCollapse = staticCompositionLocalOf<ScrollCollapse?> { null }
 
-/** The collapse of the dialog footer this is drawn in, see [DialogLayout], null where nothing folds. */
-val LocalDialogFooterCollapse = staticCompositionLocalOf<ScrollCollapse?> { null }
+/** The collapse of the footer this is drawn in, see [FoldsOnScroll], null where nothing folds. */
+val LocalFooterCollapse = staticCompositionLocalOf<ScrollCollapse?> { null }
 
 /** Whether this stands at neither end, where one that fits without scrolling always is. */
 internal val ScrollableState.isMidway: Boolean get() = canScrollBackward && canScrollForward
@@ -177,17 +177,16 @@ internal fun Modifier.slidesAwayWith(collapse: ScrollCollapse): Modifier = layou
 }
 
 /**
- * The part of a dialog's footer that folds away as the list scrolls on: what the dialog can do
- * without for a while, such as closing it. What the dialog was opened for stays out of it. One within
- * another moves as part of it.
+ * The part of a footer that folds away as the list scrolls on: what the page can do without for a
+ * while. What the page was opened for stays out of it. One within another moves as part of it.
  *
  * @param enabled False keeps the [content] in place, for a footer whose buttons change.
  */
 @Composable
 fun FoldsOnScroll(enabled: Boolean = true, content: @Composable () -> Unit) {
-    val outer = LocalDialogFooterCollapse.current
+    val outer = LocalFooterCollapse.current
     val collapse = outer.takeIf { enabled }
     Box(modifier = Modifier.fillMaxWidth().then(if (collapse != null) Modifier.slidesAwayWith(collapse) else Modifier)) {
-        CompositionLocalProvider(LocalDialogFooterCollapse provides outer.takeIf { !enabled }, content = content)
+        CompositionLocalProvider(LocalFooterCollapse provides outer.takeIf { !enabled }, content = content)
     }
 }

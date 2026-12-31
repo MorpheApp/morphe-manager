@@ -5,18 +5,18 @@
 
 package app.morphe.manager.ui.screen.home
 
-import android.content.pm.PackageInfo
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -27,80 +27,81 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.links.AppLinksStatus
 import app.morphe.manager.domain.links.LinkSelectionAccess
+import app.morphe.manager.ui.model.PatchedApp
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.AppLinksViewModel
 import app.morphe.manager.util.openAppOpenByDefaultSettings
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 /**
- * Lists the web links [packageName] declares and where each one opens. [onRefresh] reads the
- * status again, which also happens on every return to the app, since the system screen is where
- * the user changes it without the manager's help.
+ * The web links [app] declares and which of them open in it. Where Shizuku or root lets the manager
+ * change that, each link is switched in place. The system screen the user picks them on is offered
+ * either way.
  */
 @Composable
-fun DialogHostScope.AppLinksDialog(
-    appLabel: String,
-    appInfo: PackageInfo?,
-    accentColor: Color?,
-    packageName: String,
-    status: AppLinksStatus,
-    onRefresh: () -> Unit,
-    onDismiss: () -> Unit
+fun AppLinksScreen(
+    app: PatchedApp,
+    onBack: () -> Unit,
+    viewModel: AppLinksViewModel = koinViewModel { parametersOf(app.packageName) }
 ) {
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        onRefresh()
-    }
-    val controls = rememberAppLinksControls(packageName, status, onRefresh)
+    // The system screen is left by coming back here
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
 
-    DetailsDialog(
-        onDismissRequest = onDismiss,
-        icon = { modifier ->
-            AppIcon(packageInfo = appInfo, packageName = packageName, contentDescription = null, modifier = modifier)
+    val read by viewModel.status.collectAsStateWithLifecycle()
+    val access by viewModel.access.collectAsStateWithLifecycle()
+    val status = rememberSubject(read, onMissing = onBack) { links -> links.takeIf { it.hasSupportedLinks } }
+
+    PageScaffold(
+        header = {
+            PageHeader(
+                title = app.name,
+                subtitle = stringResource(R.string.app_links_title),
+                icon = { modifier -> PatchedAppIcon(app, modifier) },
+                onBack = onBack
+            )
         },
-        title = appLabel,
-        subtitle = stringResource(R.string.app_links_title),
-        accentColor = accentColor,
-        actions = controls.actions
+        accentColor = rememberAppColor(app.originalPackageName),
+        alwaysShowBand = true,
+        footer = status?.let { links ->
+            { AppDialogActions(actions = appLinksActions(app.packageName, links, access, viewModel)) }
+        }
     ) {
-        AppLinksContent(status = status, controls = controls)
+        PageBody(loading = status == null) {
+            val links = status ?: return@PageBody
+            PageScrollColumn(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)) {
+                AppLinksCard(
+                    status = links,
+                    pendingDomains = viewModel.pendingDomains,
+                    onToggleDomain = viewModel::setSelected.takeIf { access.canChange }
+                )
+                AppLinksNotes(status = links, access = access)
+            }
+        }
     }
 }
 
 /**
- * What can be done about an app's web links from the manager: [actions] for all of them at once,
- * and [onToggleDomain] for one, null where the device does not let the manager change them.
- * [pendingDomains] are the ones whose change is still being applied. [accessHint] says what would
- * let Shizuku change them, while that is all that stands in the way.
- */
-@Immutable
-class AppLinksControls(
-    val actions: List<DialogAction>,
-    val onToggleDomain: ((domain: String, selected: Boolean) -> Unit)?,
-    val pendingDomains: Set<String>,
-    @param:StringRes val accessHint: Int?
-)
-
-/**
- * The [AppLinksControls] of [packageName]: selecting every link or one at a time where Shizuku or
- * root lets the manager do it, a way to grant Shizuku access or start it when nothing else is
- * missing, and opening the system screen where the user picks them either way.
+ * What can be done about all links of an app at once: selecting or deselecting them where the
+ * manager can, a way to let Shizuku do it while that is all that stands in the way, and the system
+ * screen last.
  */
 @Composable
-fun rememberAppLinksControls(
+private fun appLinksActions(
     packageName: String,
     status: AppLinksStatus,
-    onRefresh: () -> Unit,
-    viewModel: AppLinksViewModel = koinViewModel()
-): AppLinksControls {
+    access: LinkSelectionAccess,
+    viewModel: AppLinksViewModel
+): List<DialogAction> {
     val context = LocalContext.current
-    val access by viewModel.access.collectAsStateWithLifecycle()
-    val canChange = access.canChange
-    val pendingDomains = viewModel.pendingDomains(packageName)
+    val pendingDomains = viewModel.pendingDomains
+    // The first one stands out only while no link reaches the app, as a few left out can be on purpose
+    val emphasis = if (status.opensInBrowser) DialogActionEmphasis.Auto else DialogActionEmphasis.Outlined
 
-    val actions = buildList {
-        if (canChange) {
+    return buildList {
+        if (access.canChange) {
             BulkLinkChange.entries.forEach { bulk ->
                 // Offered only while some link would change, and those links are what it marks pending
                 val domains = if (bulk.selected) status.unhandledDomains else status.handledDomains
@@ -112,34 +113,25 @@ fun rememberAppLinksControls(
                         icon = bulk.icon,
                         onClick = {
                             viewModel.setAllSelected(
-                                packageName = packageName,
                                 domains = domains.toSet(),
                                 selected = bulk.selected,
                                 successMessage = bulk.successMessage,
-                                failureMessage = bulk.failureMessage,
-                                onChanged = onRefresh
+                                failureMessage = bulk.failureMessage
                             )
                         },
                         enabled = pendingDomains.isEmpty(),
-                        // Pressed for only while no link reaches the app, as a few left out can be on purpose
-                        emphasis = if (bulk.selected && status.opensInBrowser) {
-                            DialogActionEmphasis.Filled
-                        } else {
-                            DialogActionEmphasis.Outlined
-                        }
+                        emphasis = emphasis
                     )
                 )
             }
         }
-        // Pressed for while no link reaches the app, as the enable action it unlocks would be
-        val shizukuEmphasis = if (status.opensInBrowser) DialogActionEmphasis.Filled else DialogActionEmphasis.Outlined
         when (access) {
             LinkSelectionAccess.SHIZUKU_PERMISSION_MISSING -> add(
                 DialogAction(
                     text = stringResource(R.string.app_links_allow_shizuku),
                     icon = MaterialSymbols.Rounded.Key,
                     onClick = viewModel::requestShizukuPermission,
-                    emphasis = shizukuEmphasis
+                    emphasis = emphasis
                 )
             )
             LinkSelectionAccess.SHIZUKU_NOT_RUNNING -> add(
@@ -147,7 +139,7 @@ fun rememberAppLinksControls(
                     text = stringResource(R.string.installer_action_open_shizuku),
                     icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored,
                     onClick = viewModel::openShizuku,
-                    emphasis = shizukuEmphasis
+                    emphasis = emphasis
                 )
             )
             else -> Unit
@@ -156,26 +148,14 @@ fun rememberAppLinksControls(
             DialogAction(
                 text = stringResource(R.string.app_links_open_settings),
                 icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored,
-                onClick = { context.openAppOpenByDefaultSettings(packageName) }
+                onClick = { context.openAppOpenByDefaultSettings(packageName) },
+                emphasis = emphasis
             )
         )
     }
-
-    return AppLinksControls(
-        actions = actions,
-        onToggleDomain = if (canChange) {
-            { domain, selected -> viewModel.setSelected(packageName, domain, selected, onChanged = onRefresh) }
-        } else null,
-        pendingDomains = pendingDomains,
-        accessHint = when (access) {
-            LinkSelectionAccess.SHIZUKU_PERMISSION_MISSING -> R.string.app_links_shizuku_permission_hint
-            LinkSelectionAccess.SHIZUKU_NOT_RUNNING -> R.string.app_links_shizuku_not_running_hint
-            else -> null
-        }
-    )
 }
 
-/** Selecting or deselecting every web link of an app at once, in the order the dialog offers them. */
+/** Selecting or deselecting every web link of an app at once, in the order the page offers them. */
 private enum class BulkLinkChange(
     val selected: Boolean,
     @param:StringRes val label: Int,
@@ -203,14 +183,18 @@ private enum class BulkLinkChange(
 }
 
 /**
- * Each link the app declares and whether it opens in the app, then what that adds up to, in the
- * color of the dialog it is shown in, see [LocalAccent].
+ * Each link the app declares and whether it opens in the app.
+ *
+ * @param onToggleDomain Selects or deselects one, null where the manager cannot.
  */
 @Composable
-fun AppLinksContent(status: AppLinksStatus, controls: AppLinksControls) {
+private fun AppLinksCard(
+    status: AppLinksStatus,
+    pendingDomains: Set<String>,
+    onToggleDomain: ((domain: String, selected: Boolean) -> Unit)?
+) {
     // Looked up once per status rather than per row, as an app can declare hundreds of domains
     val unhandled = remember(status) { status.unhandledDomains.toSet() }
-    val onToggleDomain = controls.onToggleDomain
     SurfaceCard(
         cornerRadius = Defaults.CornerLarge,
         showBorder = true,
@@ -223,7 +207,7 @@ fun AppLinksContent(status: AppLinksStatus, controls: AppLinksControls) {
                 if (index > 0) SettingsDivider()
                 val opensInApp = domain !in unhandled
                 if (onToggleDomain != null) {
-                    val pending = domain in controls.pendingDomains
+                    val pending = domain in pendingDomains
                     ToggleRow(
                         title = domain,
                         checked = opensInApp,
@@ -240,7 +224,11 @@ fun AppLinksContent(status: AppLinksStatus, controls: AppLinksControls) {
             }
         }
     }
+}
 
+/** What the links add up to, and what would let Shizuku change them while that is all that stands in the way. */
+@Composable
+private fun AppLinksNotes(status: AppLinksStatus, access: LinkSelectionAccess) {
     when {
         status.isFullyConfigured -> Footnote(
             text = stringResource(R.string.app_links_all_verified),
@@ -260,9 +248,14 @@ fun AppLinksContent(status: AppLinksStatus, controls: AppLinksControls) {
         )
     }
 
+    val accessHint = when (access) {
+        LinkSelectionAccess.SHIZUKU_PERMISSION_MISSING -> R.string.app_links_shizuku_permission_hint
+        LinkSelectionAccess.SHIZUKU_NOT_RUNNING -> R.string.app_links_shizuku_not_running_hint
+        else -> null
+    }
     // Only worth saying while some link still opens in the browser
-    controls.accessHint?.takeIf { status.needsAttention }?.let { hint ->
-        Footnote(text = stringResource(hint), icon = MaterialSymbols.Rounded.Key)
+    if (accessHint != null && status.needsAttention) {
+        Footnote(text = stringResource(accessHint), icon = MaterialSymbols.Rounded.Key)
     }
 }
 

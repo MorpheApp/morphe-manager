@@ -31,6 +31,7 @@ import app.morphe.manager.ui.theme.downloadColor
 import app.morphe.manager.ui.theme.isDarkBackground
 import app.morphe.manager.ui.theme.isExtremeAccent
 import app.morphe.manager.ui.theme.raisedOn
+import app.morphe.manager.util.KnownApps
 import org.koin.compose.koinInject
 
 /**
@@ -38,7 +39,7 @@ import org.koin.compose.koinInject
  * is one of these, so a card, a panel on it and a pill on that step up in the same order anywhere.
  */
 object AccentAlpha {
-    /** A header band, which spans the dialog and only has to hint at the color. */
+    /** A header band, which spans the screen and only has to hint at the color. */
     const val BAND = 0.15f
 
     /** A group header, over [BAND] since at that alpha a larger area reads as a shade. */
@@ -81,12 +82,14 @@ fun appAccentBorder(accentColor: Color?): Color {
 private const val BORDER_CONTRAST = 2.5f
 
 /**
- * Hands [accentColor] to everything drawn inside, see [LocalAccent], for a dialog or a header that
- * wears it without a card of its own.
+ * Hands [accentColor], the color of the app or source a page or a dialog is about, to everything
+ * drawn inside, so it reads as one surface in that color, see [LocalAccent]. Null keeps whatever
+ * color surrounds it, and a color that cannot be shown leaves the theme's palette.
  */
 @Composable
 fun ProvideAccent(accentColor: Color?, content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalAccent provides usableAppAccent(accentColor), content = content)
+    val accent = if (accentColor == null) LocalAccent.current else usableAppAccent(accentColor)
+    CompositionLocalProvider(LocalAccent provides accent, content = content)
 }
 
 /**
@@ -181,6 +184,14 @@ fun rememberAppMetadata(): Map<String, BundleAppMetadata> {
 fun rememberAppColor(packageName: String?): Color? {
     val metadata = rememberAppMetadata()
     return packageName?.let { ThemeTraitsDefaults.accentColorOrNull(metadata[it]?.downloadColor) }
+}
+
+/** What the sources call the app of [packageName], or its known name where none of them lists it. */
+@Composable
+fun rememberAppName(packageName: String): String {
+    val patchBundleRepository: PatchBundleRepository = koinInject()
+    val names by patchBundleRepository.appDisplayNames.collectAsStateWithLifecycle()
+    return names[packageName] ?: KnownApps.getAppName(packageName)
 }
 
 /**

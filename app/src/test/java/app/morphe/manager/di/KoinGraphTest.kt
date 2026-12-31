@@ -11,7 +11,12 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.work.WorkerParameters
 import app.morphe.manager.patcher.runtime.PatcherProcesses
 import app.morphe.manager.service.ForegroundHost
+import app.morphe.manager.ui.model.ChangelogRequest
 import app.morphe.manager.ui.model.navigation.PatcherInput
+import app.morphe.manager.ui.viewmodel.AppLinksViewModel
+import app.morphe.manager.ui.viewmodel.AppPatchSourcesViewModel
+import app.morphe.manager.ui.viewmodel.AppliedPatchesViewModel
+import app.morphe.manager.ui.viewmodel.ChangelogViewModel
 import app.morphe.manager.ui.viewmodel.HomeApps
 import app.morphe.manager.ui.viewmodel.HomeSourceList
 import app.morphe.manager.ui.viewmodel.HomeSources
@@ -20,6 +25,8 @@ import app.morphe.manager.ui.viewmodel.InstalledAppInfoViewModel
 import app.morphe.manager.ui.viewmodel.Navigator
 import app.morphe.manager.ui.viewmodel.PatchFlow
 import app.morphe.manager.ui.viewmodel.PatcherViewModel
+import app.morphe.manager.ui.viewmodel.SourceAppsViewModel
+import app.morphe.manager.ui.viewmodel.SourcePatchesViewModel
 import kotlinx.coroutines.CoroutineScope
 import io.ktor.client.HttpClientConfig
 import io.ktor.client.engine.HttpClientEngine
@@ -74,11 +81,17 @@ class KoinGraphTest {
             injections = injectedParameters(
                 definition<HomeViewModel>(CoroutineScope::class, Navigator::class),
                 definition<HomeApps>(CoroutineScope::class),
-                definition<HomeSources>(CoroutineScope::class),
+                definition<HomeSources>(CoroutineScope::class, Navigator::class),
                 definition<HomeSourceList>(CoroutineScope::class),
                 definition<PatchFlow>(CoroutineScope::class, Navigator::class, StateFlow::class),
                 definition<PatcherViewModel>(PatcherInput::class),
                 definition<InstalledAppInfoViewModel>(String::class),
+                definition<AppliedPatchesViewModel>(String::class),
+                definition<AppLinksViewModel>(String::class),
+                definition<ChangelogViewModel>(ChangelogRequest::class),
+                definition<SourceAppsViewModel>(Int::class),
+                definition<SourcePatchesViewModel>(Int::class),
+                definition<AppPatchSourcesViewModel>(Set::class),
                 definition<PatcherProcesses>(Function1::class)
             )
         )

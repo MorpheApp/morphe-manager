@@ -100,7 +100,7 @@ fun ExposedDropdownMenuBoxScope.AppExposedDropdownMenu(
  *
  * @param selected Whether this entry is the one in effect.
  * @param trailing Takes the place of the check, for an entry that shows its state another way.
- * @param destructive Whether the entry removes something, which it says in the error color.
+ * @param destructive Whether the entry removes something, which it says in [destructiveColor].
  */
 @Composable
 fun AppDropdownMenuItem(
@@ -113,7 +113,7 @@ fun AppDropdownMenuItem(
     destructive: Boolean = false
 ) {
     val accent = LocalAccent.current ?: MaterialTheme.colorScheme.primary
-    val contentColor = if (destructive) MaterialTheme.colorScheme.error else dialogTextColor()
+    val contentColor = if (destructive) destructiveColor() else MaterialTheme.colorScheme.onSurface
     val interactionSource = remember { MutableInteractionSource() }
 
     DropdownMenuItem(
@@ -141,7 +141,7 @@ fun AppDropdownMenuItem(
  * Button opening what can be done with one row of a list, besides what a tap on the row does, as
  * a menu of [actions] under their full names. One button rather than one per action, so the row
  * keeps its room for what it shows in any language, and a removal takes a step more than a slip of
- * the finger. An action toned [ActionTone.Destructive] is listed in the error color.
+ * the finger. An action toned [ActionTone.Destructive] is listed in [destructiveColor].
  */
 @Composable
 fun RowActionsMenu(actions: List<SelectionAction>, modifier: Modifier = Modifier) {

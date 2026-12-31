@@ -49,7 +49,7 @@ import kotlin.math.roundToInt
 
 /**
  * Slider colors in [accentColor], as a switch that is on takes it, so the theme's blue does not sit
- * in a dialog of another hue. The theme's own where there is none.
+ * on a page of another hue. The theme's own where there is none.
  */
 @Composable
 fun accentSliderColors(accentColor: Color? = LocalAccent.current): SliderColors {
@@ -150,10 +150,10 @@ fun SliderValuePill(
     val accent = LocalAccent.current ?: MaterialTheme.colorScheme.primary
     val container by animateColorAsState(
         targetValue = if (active) accent.copy(alpha = AccentAlpha.STEP)
-        else dialogTextColor().copy(alpha = 0.06f),
+        else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f),
         label = "pillContainer"
     )
-    val content = dialogTextColor()
+    val content = MaterialTheme.colorScheme.onSurface
 
     Surface(
         shape = Defaults.PillShape,
@@ -224,7 +224,7 @@ fun ScaleSliderRow(
             imageVector = icon,
             contentDescription = null,
             modifier = Modifier.size(16.dp),
-            tint = dialogSecondaryTextColor()
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(Modifier.width(Defaults.SpaceSmall))
         val sliderState = remember(valueRange) { SliderState(value = value, trackRange = valueRange) }
@@ -240,7 +240,7 @@ fun ScaleSliderRow(
             imageVector = icon,
             contentDescription = null,
             modifier = Modifier.size(22.dp),
-            tint = dialogSecondaryTextColor()
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
         )
         trailing()
     }
@@ -264,7 +264,7 @@ fun RowScope.SliderResetAction(
                 icon = MaterialSymbols.Rounded.Restart_alt,
                 contentDescription = contentDescription,
                 modifier = Modifier.size(40.dp),
-                tint = dialogTextColor()
+                tint = MaterialTheme.colorScheme.onSurface
             )
         }
     }
@@ -276,7 +276,7 @@ fun SliderScaleLabel(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.labelSmall,
-        color = dialogSecondaryTextColor()
+        color = MaterialTheme.colorScheme.onSurfaceVariant
     )
 }
 

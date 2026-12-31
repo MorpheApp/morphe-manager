@@ -9,7 +9,7 @@ import androidx.compose.runtime.Immutable
 
 /**
  * What a home screen card says about its app. A card has room for one line of it, so an app is
- * described by the state that matters most, see [HomeAppItem.status], and its dialog tells the rest.
+ * described by the state that matters most, see [HomeAppItem.status], and its screen tells the rest.
  */
 @Immutable
 sealed interface HomeAppStatus {

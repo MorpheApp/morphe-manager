@@ -6,10 +6,9 @@
 package app.morphe.manager.ui.screen.settings.system
 
 import android.content.res.AssetManager
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -26,7 +25,6 @@ import app.morphe.manager.R
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.util.isolateLtr
 import com.composables.icons.materialsymbols.MaterialSymbols
-import com.composables.icons.materialsymbols.rounded.Gavel
 import com.composables.icons.materialsymbols.rounded.Search_off
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -39,7 +37,9 @@ private const val LICENSES_DIR = "licenses"
 private val urlRegex = Regex("(https?://[\\w./?=&%+-]+)")
 
 @Serializable
-private class LicensesIndex(val licenses: Map<String, License>, val libraries: List<Library>)
+private class LicensesIndex(val licenses: Map<String, License>, val libraries: List<Library>) {
+    fun licensesOf(library: Library) = library.licenses.mapNotNull(licenses::get)
+}
 
 /** @param text The asset holding its text, or null for a license known by its URL alone. */
 @Serializable
@@ -56,128 +56,92 @@ private class Library(
     val text: String? = null
 )
 
+/** What a library comes under: its [licenses] by name, and the [text] of them in full. */
+private class LibraryTerms(val licenses: String, val text: String)
+
+private fun AssetManager.readText(name: String) = open("$LICENSES_DIR/$name").bufferedReader().use { it.readText() }
+
+private fun AssetManager.readLicenses(): LicensesIndex = Json.decodeFromString(readText("licenses.json"))
+
 /**
- * [index] with every text it names, read up front with it, so a license opens with its text in
- * place rather than filling in once open.
+ * The licenses of the library called [name] under its website and description, each license after
+ * its URL, or the text it shows in their place.
  */
-private class LoadedLicenses(val index: LicensesIndex, private val texts: Map<String, String>) {
-    fun licensesOf(library: Library) = library.licenses.mapNotNull(index.licenses::get)
-
-    /**
-     * The licenses of [library] under its website and description, each license after its URL, or
-     * the text it shows in their place.
-     */
-    fun textOf(library: Library): String =
-        library.text?.let(texts::getValue) ?: buildString {
-            listOfNotNull(library.website, library.description).forEach { append(it).append("\n\n") }
-            append(
-                licensesOf(library).joinToString(separator = "\n\n\n\n") { license ->
-                    listOfNotNull(license.url, license.text?.let(texts::getValue)).joinToString("\n\n")
-                }
-            )
-        }
-}
-
-private fun AssetManager.readLicenses(): LoadedLicenses {
-    val index = Json.decodeFromString<LicensesIndex>(readText("licenses.json"))
-    val names = index.licenses.values.mapNotNull { it.text } + index.libraries.mapNotNull { it.text }
-    return LoadedLicenses(index, names.distinct().associateWith(::readText))
+private fun AssetManager.readTerms(name: String): LibraryTerms {
+    val index = readLicenses()
+    val library = index.libraries.first { it.name == name }
+    val licenses = index.licensesOf(library)
+    val text = library.text?.let(::readText) ?: buildString {
+        listOfNotNull(library.website, library.description).forEach { append(it).append("\n\n") }
+        append(
+            licenses.joinToString(separator = "\n\n\n\n") { license ->
+                listOfNotNull(license.url, license.text?.let(::readText)).joinToString("\n\n")
+            }
+        )
+    }
+    return LibraryTerms(licenses.joinToString { it.name }, text)
 }
 
 /**
- * The open-source libraries the manager is built on, with their licenses, on a page of their own.
- * A library's license opens over the list.
+ * The open-source libraries the manager is built on, with their licenses, each opening on a screen
+ * of its own, see [LicenseScreen].
  *
- * @param onBack Leaves the screen for the one it was opened from.
+ * @param onOpen Opens the library of that name.
  */
 @Composable
-fun LicensesScreen(onBack: () -> Unit) {
+fun LicensesScreen(onOpen: (library: String) -> Unit, onBack: () -> Unit) {
     val assets = LocalContext.current.assets
-    val licenses by produceState<LoadedLicenses?>(null) {
+    val index by produceState<LicensesIndex?>(null) {
         value = withContext(Dispatchers.IO) { assets.readLicenses() }
     }
-    val index = licenses?.index
-    val openLibrary = remember { mutableStateOf<Library?>(null) }
-    val navigationBar = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    val lazyListState = rememberLazyListState()
-
-    val isSearchable = (index?.libraries?.size ?: 0) > 1
-    val search = rememberSearchFieldState(searchable = isSearchable)
+    val libraryCount = index?.libraries?.size ?: 0
+    val search = rememberSearchFieldState()
     // Registered inside the page so it outranks the way back out of it
     SearchFieldBackHandler(search)
-    val shown = remember(licenses, search.query) {
-        val loaded = licenses ?: return@remember emptyList()
+    val shown = remember(index, search.query) {
+        val loaded = index ?: return@remember emptyList()
         val query = search.query
-        if (query.isEmpty()) loaded.index.libraries
-        else loaded.index.libraries.filter { library ->
+        if (query.isEmpty()) loaded.libraries
+        else loaded.libraries.filter { library ->
             library.name.contains(query, ignoreCase = true) ||
                     loaded.licensesOf(library).any { it.name.contains(query, ignoreCase = true) }
         }
     }
 
-    PinnedHeaderPage(
+    PageScaffold(
         header = {
             PageHeader(
                 title = stringResource(R.string.opensource_licenses),
-                subtitle = index?.libraries?.size?.let { pluralStringResource(R.plurals.library_count, it, it.toString()) },
+                subtitle = pluralStringResource(R.plurals.library_count, libraryCount, libraryCount.toString()),
+                subtitleLoading = index == null,
                 onBack = onBack,
                 search = search,
                 searchLabel = stringResource(R.string.opensource_licenses_search),
-                searchEnabled = isSearchable
+                searchEnabled = index != null
             )
-        },
-        scrollState = lazyListState
-    ) { insets ->
-        val loaded = licenses ?: return@PinnedHeaderPage
-        val listBackdrop = rememberGlassBackdrop()
-        LazyColumn(
-            state = lazyListState,
-            modifier = Modifier
-                .fillMaxSize()
-                .backdropSource(listBackdrop)
-                .verticalScrollFade(lazyListState),
-            verticalArrangement = Arrangement.spacedBy(SegmentGap),
-            contentPadding = PaddingValues(
-                start = insets.horizontal,
-                top = insets.top + Defaults.SpaceMedium,
-                end = insets.horizontal,
-                bottom = navigationBar + Defaults.SpaceLarge
-            )
-        ) {
-            if (shown.isEmpty()) {
-                item(key = "search_empty") {
-                    EmptyState(
-                        message = stringResource(R.string.search_no_results),
-                        icon = MaterialSymbols.Rounded.Search_off
+        }
+    ) {
+        PageBody(loading = index == null) {
+            val loaded = index ?: return@PageBody
+            PageLazyList(verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
+                if (shown.isEmpty()) {
+                    item(key = "search_empty") {
+                        EmptyState(
+                            message = stringResource(R.string.search_no_results),
+                            icon = MaterialSymbols.Rounded.Search_off
+                        )
+                    }
+                }
+
+                itemsIndexed(shown, key = { _, library -> library.name }) { position, library ->
+                    LibraryRow(
+                        library = library,
+                        licenses = loaded.licensesOf(library),
+                        segment = ListSegment.of(position, shown.size),
+                        onClick = { onOpen(library.name) }
                     )
                 }
             }
-
-            itemsIndexed(shown, key = { _, library -> library.name + library.licenses }) { position, library ->
-                LibraryRow(
-                    library = library,
-                    licenses = loaded.licensesOf(library),
-                    segment = ListSegment.of(position, shown.size),
-                    onClick = { openLibrary.value = library }
-                )
-            }
-        }
-
-        ListScrollbar(
-            listState = lazyListState,
-            modifier = Modifier.padding(insets.scrollbarPadding(bottom = navigationBar))
-        )
-        ScrollToTopButton(listState = lazyListState, backdrop = listBackdrop, extraBottomPadding = navigationBar)
-    }
-
-    DialogHost(target = openLibrary.value) { library ->
-        licenses?.let { loaded ->
-            LicenseDialog(
-                library = library,
-                licenses = loaded.licensesOf(library),
-                text = remember(loaded, library) { loaded.textOf(library) },
-                onDismiss = { openLibrary.value = null }
-            )
         }
     }
 }
@@ -209,28 +173,24 @@ private fun LibraryRow(
     }
 }
 
-/** What a library comes under, [text] being its licenses in full, see [LoadedLicenses.textOf]. */
+/** What the [library] of that name comes under, its licenses in full. */
 @Composable
-private fun DialogHostScope.LicenseDialog(
-    library: Library,
-    licenses: List<License>,
-    text: String,
-    onDismiss: () -> Unit
-) {
-    val accent = MaterialTheme.colorScheme.primary
+fun LicenseScreen(library: String, onBack: () -> Unit) {
+    val assets = LocalContext.current.assets
+    val terms by produceState<LibraryTerms?>(null, library) {
+        value = withContext(Dispatchers.IO) { assets.readTerms(library) }
+    }
 
-    DetailsDialog(
-        onDismissRequest = onDismiss,
-        icon = { modifier -> ListDialogHeaderIcon(icon = MaterialSymbols.Rounded.Gavel, color = accent, modifier = modifier) },
-        title = library.name,
-        subtitle = licenses.joinToString { it.name },
-        accentColor = accent
+    SubpageScaffold(
+        title = library,
+        onBack = onBack,
+        subtitle = terms?.licenses,
+        subtitleLoading = terms == null,
+        loading = terms == null
     ) {
-        AutoLinkText(text)
+        terms?.let { AutoLinkText(it.text) }
     }
 }
-
-private fun AssetManager.readText(name: String) = open("$LICENSES_DIR/$name").bufferedReader().use { it.readText() }
 
 /** [text] with every URL in it a link that opens when tapped. */
 @Composable

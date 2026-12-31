@@ -5,7 +5,6 @@
 
 package app.morphe.manager.ui.screen.home
 
-import android.view.HapticFeedbackConstants
 import androidx.compose.animation.core.Animatable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
@@ -13,7 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.unit.dp
@@ -54,7 +52,7 @@ internal val HomeSwipeAction.icon: ImageVector
 
 /**
  * How the action looks under the card of [packageName]. One about the app's patches wears the app's own
- * color where its sources declare one, as its card and dialogs do.
+ * color where its sources declare one, as its card and screens do.
  */
 @Composable
 private fun HomeSwipeAction.config(packageName: String): SwipeActionConfig {
@@ -116,7 +114,7 @@ internal fun HomeAppsSectionState.runSwipe(action: HomeSwipeAction, item: HomeAp
         HomeSwipeAction.QUEUE -> appActions.onAddToQueue(item)
         HomeSwipeAction.OPEN -> appActions.onOpenApp(item)
         HomeSwipeAction.REINSTALL -> appActions.onReinstallMultiple(listOf(item))
-        HomeSwipeAction.SOURCES -> patchSourcesFor = setOf(item.packageName)
+        HomeSwipeAction.SOURCES -> appActions.onShowPatchSources(setOf(item.packageName))
         HomeSwipeAction.HIDE -> pendingHideItem = item
         HomeSwipeAction.DELETE -> pendingDeleteItems = listOf(item)
         HomeSwipeAction.SWITCH_PAGE, HomeSwipeAction.NONE -> Unit
@@ -147,7 +145,6 @@ internal fun DynamicAppCard(
     onMoveDown: (() -> Unit)? = null
 ) {
     val density = LocalDensity.current
-    val view = LocalView.current
     val offsetX = remember { Animatable(0f) }
 
     @Composable
@@ -210,10 +207,7 @@ internal fun DynamicAppCard(
                 onUpdate = onUpdate,
                 // The drag handle takes the end of the card over while reordering
                 selected = isSelected.takeIf { isMultiSelectMode && dragHandleModifier == null },
-                onLongClick = {
-                    view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-                    onLongPress()
-                },
+                onLongClick = onLongPress,
                 dragHandleModifier = dragHandleModifier
             )
         }
@@ -227,7 +221,7 @@ internal const val OFF_HOME_CARD_ALPHA = 0.6f
  * App card for hidden apps shown in search results. Swiped the same whatever the home cards are
  * set to, as bringing it back is what such a card is for:
  * - Swipe toward the start → unhide
- * - Swipe toward the end   → patches dialog
+ * - Swipe toward the end   → its patches
  *
  * Rendered at reduced opacity to signal the hidden state.
  */

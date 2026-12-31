@@ -5,8 +5,6 @@
 
 package app.morphe.manager.ui.screen.settings
 
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -23,10 +21,8 @@ import app.morphe.manager.ui.screen.settings.system.StorageSettings
 import app.morphe.manager.ui.screen.shared.SubpageScaffold
 import app.morphe.manager.ui.screen.shared.autoMirrored
 import app.morphe.manager.ui.viewmodel.HomeViewModel
-import app.morphe.manager.ui.viewmodel.PatchOptionsViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
-import org.koin.androidx.compose.koinViewModel
 
 /**
  * One [subpage] of the settings, opened from its row on the settings page.
@@ -56,12 +52,12 @@ internal fun SettingsSubpageContent(
     onStartTour: () -> Unit
 ) {
     when (subpage) {
-        SettingsSubpage.PATCH_OPTIONS -> PatchOptionsSettings(homeViewModel)
-        SettingsSubpage.APPEARANCE -> AppearanceSettings()
+        SettingsSubpage.PATCH_OPTIONS -> PatchOptionsSection(homeViewModel, onOpen)
+        SettingsSubpage.APPEARANCE -> AppearanceSettings(onOpen)
         SettingsSubpage.NOTIFICATIONS -> NotificationsSettings()
         SettingsSubpage.INSTALLER -> InstallerSettings()
         SettingsSubpage.PATCHER -> PatcherSettings()
-        SettingsSubpage.STORAGE -> StorageSettings()
+        SettingsSubpage.STORAGE -> StorageSettings(onOpen)
         SettingsSubpage.SETTINGS_BACKUP -> SettingsBackupSettings()
         SettingsSubpage.APK_DOWNLOAD_HELPERS -> ApkDownloadHelpersSettings()
         SettingsSubpage.ABOUT -> AboutSettings(onOpen = onOpen, onStartTour = onStartTour)
@@ -81,18 +77,3 @@ internal val SettingsSubpage.icon: ImageVector
         SettingsSubpage.APK_DOWNLOAD_HELPERS -> MaterialSymbols.Rounded.Download
         SettingsSubpage.ABOUT -> MaterialSymbols.Rounded.Help.autoMirrored
     }
-
-/** The options simple mode patches apps with, which expert mode picks patch by patch instead. */
-@Composable
-private fun PatchOptionsSettings(
-    homeViewModel: HomeViewModel,
-    patchOptionsViewModel: PatchOptionsViewModel = koinViewModel(
-        viewModelStoreOwner = LocalActivity.current as ComponentActivity
-    )
-) {
-    PatchOptionsSection(
-        patchOptionsPrefs = patchOptionsViewModel.patchOptionsPrefs,
-        patchOptionsViewModel = patchOptionsViewModel,
-        homeViewModel = homeViewModel
-    )
-}

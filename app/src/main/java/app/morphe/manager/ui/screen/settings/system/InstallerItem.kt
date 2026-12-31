@@ -614,65 +614,66 @@ fun DialogHostScope.InstallerUnavailableDialog(
     // Its app starts the server and grants access, but can't replace a version too old
     val opensApp = state.canOpenApp && !isReady && status?.supported != false
 
-    ListDialog(
-        onDismissRequest = onDismiss,
-        header = null,
-        footer = {
-            AppDialogActions(
-                actions = listOfNotNull(
-                    // Leads where it can be opened, since retrying helps only once it is running
-                    if (opensApp) {
+    DialogShell(onDismissRequest = onDismiss) {
+        PageScaffold(
+            header = null,
+            footer = {
+                AppDialogActions(
+                    actions = listOfNotNull(
+                        // Leads where it can be opened, since retrying helps only once it is running
+                        if (opensApp) {
+                            DialogAction(
+                                text = stringResource(R.string.installer_action_open_shizuku),
+                                onClick = onOpenApp,
+                                icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored
+                            )
+                        } else null,
                         DialogAction(
-                            text = stringResource(R.string.installer_action_open_shizuku),
-                            onClick = onOpenApp,
-                            icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored
+                            text = stringResource(R.string.retry),
+                            onClick = onRetry,
+                            icon = MaterialSymbols.Rounded.Refresh
+                        ),
+                        DialogAction(
+                            text = stringResource(R.string.installer_choose_another),
+                            onClick = onChooseAnother
+                        ),
+                        DialogAction(
+                            text = stringResource(android.R.string.cancel),
+                            onClick = onDismiss
                         )
-                    } else null,
-                    DialogAction(
-                        text = stringResource(R.string.retry),
-                        onClick = onRetry,
-                        icon = MaterialSymbols.Rounded.Refresh
                     ),
-                    DialogAction(
-                        text = stringResource(R.string.installer_choose_another),
-                        onClick = onChooseAnother
-                    ),
-                    DialogAction(
-                        text = stringResource(android.R.string.cancel),
-                        onClick = onDismiss
-                    )
+                    layout = DialogButtonLayout.Vertical
+                )
+            }
+        ) {
+            val iconPackageName = installer.iconPackageName
+            FailureDetails(
+                status = stringResource(
+                    if (isReady) R.string.installer_shizuku_status_ready else R.string.installer_unavailable_badge
                 ),
-                layout = DialogButtonLayout.Vertical
+                name = installer.label,
+                message = if (isReady) {
+                    stringResource(R.string.installer_unavailable_ready)
+                } else {
+                    (status?.availability?.reason ?: state.reason)?.let { stringResource(it) }
+                        ?: stringResource(R.string.installer_unavailable_message, installer.label)
+                },
+                tone = if (isReady) SemanticTone.Success else SemanticTone.Error,
+                mark = if (isReady) MaterialSymbols.RoundedFilled.Check else MaterialSymbols.RoundedFilled.Priority_high,
+                icon = {
+                    if (iconPackageName != null) {
+                        AppIcon(
+                            packageName = iconPackageName,
+                            contentDescription = null,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    } else {
+                        IconDisc(MaterialSymbols.Rounded.Android)
+                    }
+                },
+                iconFraction = if (iconPackageName != null) AppIconContentFraction else 1f
             )
         }
-    ) {
-        val iconPackageName = installer.iconPackageName
-        FailureDetails(
-            status = stringResource(
-                if (isReady) R.string.installer_shizuku_status_ready else R.string.installer_unavailable_badge
-            ),
-            name = installer.label,
-            message = if (isReady) {
-                stringResource(R.string.installer_unavailable_ready)
-            } else {
-                (status?.availability?.reason ?: state.reason)?.let { stringResource(it) }
-                    ?: stringResource(R.string.installer_unavailable_message, installer.label)
-            },
-            tone = if (isReady) SemanticTone.Success else SemanticTone.Error,
-            mark = if (isReady) MaterialSymbols.RoundedFilled.Check else MaterialSymbols.RoundedFilled.Priority_high,
-            icon = {
-                if (iconPackageName != null) {
-                    AppIcon(
-                        packageName = iconPackageName,
-                        contentDescription = null,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                } else {
-                    IconDisc(MaterialSymbols.Rounded.Android)
-                }
-            },
-            iconFraction = if (iconPackageName != null) AppIconContentFraction else 1f
-        )
     }
 }
 

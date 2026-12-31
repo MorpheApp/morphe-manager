@@ -77,24 +77,24 @@ class UpdateViewModel(
     var failure by mutableStateOf<UpdateFailure?>(null)
         private set
 
-    // The dialog shows how an update ended by itself, and a message would only cover its buttons
-    private var isDialogShown = false
+    // The screen shows how an update ended by itself, and a message would only cover its buttons
+    private var isScreenShown = false
 
-    // Release info for update dialog
+    // Release info for the changelog screen
     var releaseInfo: ReleaseAsset? by mutableStateOf(null)
         private set
 
-    // True while an update check is in flight, so the dialog can tell a check that is still
+    // True while an update check is in flight, so the screen can tell a check that is still
     // resolving apart from one that resolved to nothing
     var isCheckingForUpdate by mutableStateOf(true)
         private set
 
-    // Releases the changelog dialog opens with, newest first: those an available update brings,
+    // Releases the changelog opens with, newest first: those an available update brings,
     // then the installed version with the rest of its pre-release cycle. Null until loaded
     var changelogEntries: List<ChangelogEntry>? by mutableStateOf(null)
         private set
 
-    // Why the releases above could not be loaded, shown by the dialog in their place
+    // Why the releases above could not be loaded, shown by the screen in their place
     var changelogError: Throwable? by mutableStateOf(null)
         private set
 
@@ -104,7 +104,7 @@ class UpdateViewModel(
     private var changelogJob: Job? = null
 
     // Older changelog entries, loaded once a changelog is scrolled to its end. Reset on
-    // dialog dismiss so the next opening starts from the releases it was opened for
+    // leaving the screen so the next opening starts from the releases it was opened for
     var olderManagerEntries: List<ChangelogEntry>? by mutableStateOf(null)
         private set
     var isLoadingOlderEntries by mutableStateOf(false)
@@ -139,24 +139,24 @@ class UpdateViewModel(
         failure = null
         // Whatever was downloaded is of the release before it
         state = State.CAN_DOWNLOAD
-        if (isDialogShown) loadChangelog()
+        if (isScreenShown) loadChangelog()
     }
 
-    /** Looks for the update when a dialog first opens, so a screen only watching the state costs no request. */
-    fun onDialogShown() {
-        isDialogShown = true
+    /** Looks for the update when its screen first opens, so one only watching the state costs no request. */
+    fun onScreenShown() {
+        isScreenShown = true
         if (job == null) job = resolveUpdate()
         loadChangelog()
     }
 
-    /** Drops the older releases, so the dialog reopens on the ones it starts with. */
-    fun onDialogHidden() {
-        isDialogShown = false
+    /** Drops the older releases, so the screen reopens on the ones it starts with. */
+    fun onScreenHidden() {
+        isScreenShown = false
         resetOlderManagerEntries()
     }
 
     /**
-     * Resolves the available update through [ManagerUpdateRepository] so the dialog shows the
+     * Resolves the available update through [ManagerUpdateRepository] so the screen shows the
      * same release the home banner announced.
      */
     private fun resolveUpdate() = viewModelScope.launch {
@@ -221,7 +221,7 @@ class UpdateViewModel(
         failure = null
 
         // The download is staged in a directory that is wiped on every process start, so an
-        // install started from a dialog that outlived it has nothing left to hand over
+        // install started from a screen that outlived it has nothing left to hand over
         if (!managerUpdateRepository.hasDownloadedApk()) {
             failDownload(app.getString(R.string.update_download_missing))
             return@launch
@@ -250,7 +250,7 @@ class UpdateViewModel(
         }
     }
 
-    /** Ends the attempt in [State.FAILED], telling [userMessage] in place of [message] outside the dialog. */
+    /** Ends the attempt in [State.FAILED], telling [userMessage] in place of [message] outside its screen. */
     private fun failInstall(
         message: String,
         keys: KeyConflict? = null,
@@ -258,7 +258,7 @@ class UpdateViewModel(
     ) {
         failure = UpdateFailure(message, keys)
         state = State.FAILED
-        showOutsideDialog(userMessage)
+        showOutsideScreen(userMessage)
     }
 
     /** Offers to start a download over that has left nothing to install. */
@@ -266,11 +266,11 @@ class UpdateViewModel(
         failure = UpdateFailure(message)
         download = UpdateDownload()
         state = State.CAN_DOWNLOAD
-        showOutsideDialog(message)
+        showOutsideScreen(message)
     }
 
-    private fun showOutsideDialog(message: String) {
-        if (!isDialogShown) messages.show(message)
+    private fun showOutsideScreen(message: String) {
+        if (!isScreenShown) messages.show(message)
     }
 
     private suspend fun handleInstallResult(result: InstallResult, apk: File) {
@@ -294,7 +294,7 @@ class UpdateViewModel(
         when (result) {
             InstallResult.Success -> {
                 state = State.SUCCESS
-                showOutsideDialog(app.getString(R.string.install_app_success))
+                showOutsideScreen(app.getString(R.string.install_app_success))
             }
             is InstallResult.Conflict -> failInstall(result.message ?: app.getString(R.string.installer_hint_generic))
             is InstallResult.Failure -> failInstall(result.message ?: app.getString(R.string.patcher_unknown_error))
@@ -312,12 +312,12 @@ class UpdateViewModel(
     }
 
     /**
-     * Loads the releases the changelog dialog opens with: those newer than the installed version
+     * Loads the releases the changelog opens with: those newer than the installed version
      * when an update is available, then the installed version itself. On a pre-release build the
      * installed version brings along every dev entry down to the last stable release, which ends
      * the list as the one they build on, the way the patches changelog ends its dev releases.
      *
-     * Runs again once the update check resolves, so a dialog opened before then catches up.
+     * Runs again once the update check resolves, so a screen opened before then catches up.
      */
     fun loadChangelog() {
         changelogJob?.cancel()
@@ -369,7 +369,7 @@ class UpdateViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                // The dialog shows the failure in place of the list, next to its retry
+                // The screen shows the failure in place of the list, with its retry
                 Log.e(LOG_TAG, "Failed to load changelog", e)
                 changelogError = e
             }
@@ -400,7 +400,7 @@ class UpdateViewModel(
      * the list gains new content only.
      * Idempotent: repeat calls while loading or after a successful load are a no-op.
      */
-    // Canceled when the dialog closes, so a load finishing late never fills the next opening
+    // Canceled when the screen closes, so a load finishing late never fills the next opening
     private var olderEntriesJob: Job? = null
 
     fun loadOlderManagerEntries() {

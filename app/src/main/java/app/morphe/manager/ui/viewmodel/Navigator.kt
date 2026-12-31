@@ -28,14 +28,32 @@ class Navigator(savedState: SavedStateHandle) {
         savedState.setSavedStateProvider(KEY_SCREENS) { encodeToSavedState(ScreensSerializer, screens) }
     }
 
-    /** Opens [screen] over the others. One already shown stays, so a double tap opens it once. */
+    /**
+     * Opens [screen] over the others. One already open comes to the front as it is, so a double tap
+     * opens it once and a notification stacks no second one over it.
+     */
     fun open(screen: Screen) {
-        if (screens.last() != screen) screens += screen
+        if (screens.last() == screen) return
+        screens -= screen
+        screens += screen
+    }
+
+    /**
+     * Opens [screen] right over the main one, under any other open. It comes up once the user is back
+     * there, as what loads in the background is not to break into what they are doing.
+     */
+    fun openOverHome(screen: Screen) {
+        if (screen !in screens) screens.add(1, screen)
     }
 
     /** Closes [screen] while it is the one shown, so a second tap on it as it leaves closes no other. */
     fun close(screen: Screen) {
         if (screens.last() == screen) back()
+    }
+
+    /** Closes every screen [predicate] picks, wherever it stands over the main one. */
+    fun closeAll(predicate: (Screen) -> Boolean) {
+        screens.removeAll { it != Screen.Home && predicate(it) }
     }
 
     /** Closes the screen shown, down to the main one. */

@@ -240,7 +240,10 @@ private fun HomeAppsFooterBars(
                 icon = MaterialSymbols.Rounded.Folder_code,
                 label = patchSourcesLabel,
                 // By the app rather than the card, as sources know a clone by the app it was copied from
-                onClick = { state.patchSourcesFor = selectedAppItems.mapTo(mutableSetOf()) { it.packageName } },
+                onClick = {
+                    appActions.onShowPatchSources(selectedAppItems.mapTo(mutableSetOf()) { it.packageName })
+                    state.exitMultiSelect()
+                },
                 tone = ActionTone.Secondary
             )
         )

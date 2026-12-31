@@ -37,6 +37,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -60,64 +61,64 @@ import app.morphe.manager.domain.manager.IconBackground
 import app.morphe.manager.domain.manager.IconMark
 import app.morphe.manager.domain.manager.of
 import app.morphe.manager.ui.screen.shared.*
+import app.morphe.manager.ui.viewmodel.ThemeSettingsViewModel
 import kotlinx.coroutines.launch
+import org.koin.androidx.compose.koinViewModel
 import kotlin.math.abs
 
-/**
- * Settings row showing the launcher icon in use, opening a picker on tap where the icon is built
- * from a background and a logo. The result is confirmed before the launcher icon is swapped.
- */
+/** Settings row showing the launcher icon in use, opening [LauncherIconScreen]. */
 @Composable
-fun AppIconSettingsItem(currentIcon: AppIcon, onApply: (AppIcon) -> Unit) {
-    val showPicker = remember { mutableStateOf(false) }
-    val showConfirmDialog = remember { mutableStateOf<AppIcon?>(null) }
-
+fun LauncherIconSettingsItem(currentIcon: AppIcon, onClick: () -> Unit) {
     SettingsItem(
-        onClick = { showPicker.value = true },
+        onClick = onClick,
         title = stringResource(R.string.settings_appearance_app_icon_selector_title),
         subtitle = appIconName(currentIcon),
         leadingContent = { AppIconPreview(icon = currentIcon, size = Defaults.IconSize) }
     )
+}
 
-    DialogHost(visible = showPicker.value) {
-        // The icon being built, only applied once confirmed
-        var pending by remember { mutableStateOf(currentIcon) }
+/**
+ * Builds the launcher icon from a background and a logo. The result is confirmed before the
+ * launcher icon is swapped.
+ */
+@Composable
+fun LauncherIconScreen(onBack: () -> Unit, viewModel: ThemeSettingsViewModel = koinViewModel()) {
+    val currentIcon = viewModel.appIcon
+    // The icon being built, only applied once confirmed
+    var pending by rememberSaveable { mutableStateOf(currentIcon) }
+    var confirming by remember { mutableStateOf(false) }
 
-        AppDialog(
-            onDismissRequest = { showPicker.value = false },
-            title = stringResource(R.string.settings_appearance_app_icon_selector_title),
-            description = stringResource(R.string.settings_appearance_app_icon_selector_description),
-            footer = {
-                AppDialogButtonRow(
-                    primaryText = stringResource(R.string.apply),
-                    onPrimaryClick = { showConfirmDialog.value = pending },
-                    primaryEnabled = pending != currentIcon,
-                    secondaryText = stringResource(R.string.close),
-                    onSecondaryClick = { showPicker.value = false }
-                )
-            }
-        ) {
-            IconBuilder(pending = pending, onPick = { pending = it })
-        }
-    }
-
-    // Confirmation dialog
-    DialogHost(target = showConfirmDialog.value) { selectedIcon ->
+    DialogHost(visible = confirming) {
         ConfirmDialog(
             title = stringResource(R.string.settings_appearance_app_icon_change_dialog_title),
             message = htmlStringResource(
                 R.string.settings_appearance_app_icon_change_restarts,
-                appIconName(selectedIcon)
+                appIconName(pending)
             ),
             primaryText = stringResource(R.string.settings_appearance_app_icon_change_dialog_confirm),
             isPrimaryDestructive = false,
             onConfirm = {
-                onApply(selectedIcon)
-                showConfirmDialog.value = null
-                showPicker.value = false
+                viewModel.applyAppIcon(pending)
+                onBack()
             },
-            onDismiss = { showConfirmDialog.value = null }
+            onDismiss = { confirming = false }
         )
+    }
+
+    SubpageScaffold(
+        title = stringResource(R.string.settings_appearance_app_icon_selector_title),
+        subtitle = stringResource(R.string.settings_appearance_app_icon_selector_description),
+        onBack = onBack,
+        footer = {
+            AppDialogButton(
+                text = stringResource(R.string.apply),
+                onClick = { confirming = true },
+                enabled = pending != currentIcon,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+    ) {
+        IconBuilder(pending = pending, onPick = { pending = it })
     }
 }
 

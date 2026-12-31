@@ -15,8 +15,7 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
 /**
- * Toggle and query behind the search fields in dialog and sheet lists. Collapsing always
- * clears the query, so a field the user can no longer reach cannot leave a list filtered.
+ * Toggle and query behind the search field over a list. Collapsing always clears the query, so a field the user can no longer reach cannot leave a list filtered.
  */
 @Stable
 class SearchFieldState internal constructor(initialQuery: String = "") {
@@ -59,8 +58,8 @@ class SearchFieldState internal constructor(initialQuery: String = "") {
 }
 
 /**
- * Remembers a [SearchFieldState]. Pair it with [SearchFieldBackHandler] inside the dialog
- * or sheet content to make the back gesture close the field.
+ * Remembers a [SearchFieldState]. Pair it with [SearchFieldBackHandler] inside the
+ * content of the page to make the back gesture close the field.
  *
  * @param searchable Whether the caller still offers the toggle. Turning it off collapses the field.
  * @param initialQuery Query the field opens with, carried over from a search that led here. Read
@@ -78,10 +77,10 @@ fun rememberSearchFieldState(searchable: Boolean = true, initialQuery: String = 
 }
 
 /**
- * Routes the back gesture to close [state] before the surrounding dialog or sheet reacts to it.
+ * Routes the back gesture to close [state] before the page around it reacts to it.
  *
- * Compose it inside the dialog or sheet content, not next to [rememberSearchFieldState]: the
- * screen under a dialog takes no back while the dialog is open, see [ModalLayer].
+ * On a page raised from a [DialogHost] it belongs inside that page rather than next to
+ * [rememberSearchFieldState]: the screen under it takes no back while it is open, see [ModalLayer].
  */
 @Composable
 fun SearchFieldBackHandler(state: SearchFieldState) {

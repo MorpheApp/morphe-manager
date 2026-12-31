@@ -31,7 +31,6 @@ import androidx.compose.ui.Modifier
 import androidx.core.content.IntentCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import app.morphe.manager.domain.manager.BackgroundType
 import app.morphe.manager.domain.manager.PreferencesManager
@@ -41,10 +40,10 @@ import app.morphe.manager.domain.manager.UI_SCALE_DEFAULT
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.notification.UpdateNotifications
 import app.morphe.manager.service.ForegroundWork
-import app.morphe.manager.ui.model.BundleChangelogRequest
+import app.morphe.manager.ui.model.ChangelogRequest
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.screen.AppNavigation
 import app.morphe.manager.ui.screen.home.ExternalBatchPatchDialog
-import app.morphe.manager.ui.screen.home.ManagerChangelogDialog
 import app.morphe.manager.ui.screen.home.OnboardingState
 import app.morphe.manager.ui.screen.home.OnboardingTour
 import app.morphe.manager.ui.screen.patcher.PatchingBackground
@@ -58,7 +57,6 @@ import app.morphe.manager.ui.screen.shared.backdropSource
 import app.morphe.manager.ui.screen.shared.getAsState
 import app.morphe.manager.ui.screen.shared.rememberGlassBackdrop
 import app.morphe.manager.ui.screen.shared.rememberRandomBackground
-import app.morphe.manager.ui.screen.sources.BundleChangelogHost
 import app.morphe.manager.ui.theme.*
 import app.morphe.manager.ui.viewmodel.HomeSources
 import app.morphe.manager.ui.viewmodel.HomeViewModel
@@ -194,7 +192,7 @@ class MainActivity : ComponentActivity() {
             ) {
                 CompositionLocalProvider(LocalUiScale provides attachedScale) {
                     MessageHost(modifier = Modifier.fillMaxSize()) {
-                        // Dialogs raised over whichever screen is open, such as an update's changelog
+                        // Dialogs raised over whichever screen is open, such as a batch run another app asks for
                         ModalLayer {
                             MorpheManager(mainViewModel, homeViewModel)
                         }
@@ -242,17 +240,23 @@ class MainActivity : ComponentActivity() {
         when (intent.action) {
             // Changelog action of an update notification: checks for nothing on the way in, so the
             // notes are read against the installed version
-            ACTION_SHOW_BUNDLE_CHANGELOG -> mainViewModel.changelogSourceUid =
-                intent.getIntExtra(EXTRA_CHANGELOG_BUNDLE_UID, PatchBundleRepository.DEFAULT_SOURCE_UID)
+            ACTION_SHOW_BUNDLE_CHANGELOG -> mainViewModel.navigator.open(
+                Screen.Changelog(
+                    ChangelogRequest(
+                        intent.getIntExtra(EXTRA_CHANGELOG_BUNDLE_UID, PatchBundleRepository.DEFAULT_SOURCE_UID)
+                    )
+                )
+            )
 
             // Same action on a manager update notification. This one does resolve the release on
             // the way in, because the notes it shows belong to a version that is not installed yet
-            ACTION_SHOW_MANAGER_CHANGELOG -> mainViewModel.showManagerChangelog = true
+            ACTION_SHOW_MANAGER_CHANGELOG ->
+                mainViewModel.navigator.open(Screen.ManagerChangelog(expectsUpdate = true))
 
             // Batch result notification: reopens the queue it reports about
             ACTION_SHOW_BATCH_RESULT -> mainViewModel.openBatchResult()
 
-            // Notification opening an app's info dialog (e.g. mount replaced)
+            // Notification opening an app's information (e.g. mount replaced)
             ACTION_SHOW_APP_INFO -> intent.getStringExtra(EXTRA_APP_INFO_PACKAGE)
                 ?.takeIf { it.isNotBlank() }
                 ?.let(homeViewModel::openAppInfo)
@@ -336,10 +340,10 @@ class MainActivity : ComponentActivity() {
         /** Action behind the changelog button of a manager update notification. */
         const val ACTION_SHOW_MANAGER_CHANGELOG = "app.morphe.manager.action.SHOW_MANAGER_CHANGELOG"
 
-        /** Action behind a notification opening an app's info dialog. */
+        /** Action behind a notification opening an app's information. */
         const val ACTION_SHOW_APP_INFO = "app.morphe.manager.action.SHOW_APP_INFO"
 
-        /** Package the notification opens the info dialog for. */
+        /** Package the notification opens the information of. */
         const val EXTRA_APP_INFO_PACKAGE = "app_info_package"
     }
 }
@@ -355,23 +359,6 @@ private fun MorpheManager(mainViewModel: MainViewModel, homeViewModel: HomeViewM
     val seasonalThemes by prefs.seasonalThemes.getAsState()
     // Read once per launch, so an event that begins while the app is open waits for the next one
     val seasonalEvent = remember { SeasonalEvent.on() }
-
-    // Changelog asked for from an update notification, shown over whichever screen is open
-    val patchSources by homeViewModel.patchBundleRepository.sources.collectAsStateWithLifecycle()
-    BundleChangelogHost(
-        request = mainViewModel.changelogSourceUid?.let { BundleChangelogRequest(it) },
-        sources = patchSources,
-        onDismissRequest = { mainViewModel.changelogSourceUid = null }
-    )
-
-    // The manager has no changelog view of its own for a release it has not installed, so the
-    // update dialog is the answer to "what's new": it lists exactly the entries being offered
-    DialogHost(visible = mainViewModel.showManagerChangelog) {
-        ManagerChangelogDialog(
-            onDismiss = { mainViewModel.showManagerChangelog = false },
-            expectsUpdate = true
-        )
-    }
 
     DialogHost(target = mainViewModel.batchPatchConfirmation) { request ->
         ExternalBatchPatchDialog(

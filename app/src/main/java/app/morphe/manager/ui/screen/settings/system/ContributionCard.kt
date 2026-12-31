@@ -55,8 +55,6 @@ import app.morphe.manager.ui.screen.shared.Defaults
 import app.morphe.manager.ui.screen.shared.FooterAction
 import app.morphe.manager.ui.screen.shared.MenuShadowElevation
 import app.morphe.manager.ui.screen.shared.ThemedIcon
-import app.morphe.manager.ui.screen.shared.dialogSecondaryTextColor
-import app.morphe.manager.ui.screen.shared.dialogTextColor
 import app.morphe.manager.ui.screen.shared.icon
 import app.morphe.manager.ui.screen.shared.menuBorder
 import app.morphe.manager.ui.screen.shared.menuContainerColor
@@ -101,7 +99,7 @@ internal fun ContributionCard(
 ) {
     val locale = LocalConfiguration.current.locales[0]
     val accent = MaterialTheme.colorScheme.primary
-    val textColor = dialogTextColor()
+    val textColor = MaterialTheme.colorScheme.onSurface
     val range = remember(contribution, locale) { monthRange(contribution, locale) }
     val commits = pluralStringResource(
         R.plurals.contributor_commits,
@@ -152,7 +150,7 @@ internal fun ContributionCard(
                         Text(
                             text = it,
                             style = MaterialTheme.typography.bodySmall,
-                            color = dialogSecondaryTextColor()
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }

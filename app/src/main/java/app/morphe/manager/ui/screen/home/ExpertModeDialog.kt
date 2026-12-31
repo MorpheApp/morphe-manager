@@ -131,11 +131,11 @@ fun expertSelectionPanel(host: SelectionPanelHost): ExpertSelectionPanel {
 }
 
 /**
- * Advanced patch selection and configuration dialog.
- * Shown before patching when expert mode is enabled.
+ * Page to choose the patches of a run on and configure them, shown before patching when expert mode
+ * is enabled.
  *
  * @param packageName App being patched, which the header names and takes its color from.
- * @param appName Name to head the dialog with, as the rest of the run names the app.
+ * @param appName Name to head the page with, as the rest of the run names the app.
  * @param appIcon Icon for the header where no source has one, as for a file picked from storage.
  */
 @Composable
@@ -168,9 +168,9 @@ fun DialogHostScope.ExpertModeDialog(
     val unstableBundleUids = allPatchesInfo.mapNotNullTo(mutableSetOf()) { [bundle, _] ->
         bundle.uid.takeIf { usesPrerelease(it) || bundle.isVersionExperimental }
     }
-    val selectedPatchForOptions = remember { mutableStateOf<Pair<Int, PatchInfo>?>(null) }
+    var selectedPatchForOptions by remember { mutableStateOf<Pair<Int, PatchInfo>?>(null) }
     val search = rememberSearchFieldState()
-    val showMultipleSourcesWarning = remember { mutableStateOf(false) }
+    var showMultipleSourcesWarning by remember { mutableStateOf(false) }
     val messages = koinInject<UserMessages>()
 
     // Both markers are keyed by bundle, since the same patch name can come from several sources
@@ -203,14 +203,14 @@ fun DialogHostScope.ExpertModeDialog(
     // The unstable warning is worth a glance, not a permanent strip on top of the list. It retires
     // per source, so a source the user has not opened yet still gets its turn, and the state lives
     // for this dialog only: the next open warns again
-    val retiredNotices = remember { mutableStateOf(emptySet<Int>()) }
+    var retiredNotices by remember { mutableStateOf(emptySet<Int>()) }
 
     // Names the filter holds on to, or null while it is off. A snapshot rather than a live read,
     // so a patch unticked under the filter keeps its place instead of vanishing mid-edit
-    val selectedOnly = remember { mutableStateOf<Map<Int, Set<String>>?>(null) }
-    val isSelectedOnly = selectedOnly.value != null
+    var selectedOnly by remember { mutableStateOf<Map<Int, Set<String>>?>(null) }
+    val isSelectedOnly = selectedOnly != null
     fun toggleSelectedOnly() {
-        selectedOnly.value = if (isSelectedOnly) {
+        selectedOnly = if (isSelectedOnly) {
             null
         } else {
             allPatchesInfo.patchNamesWhere { _, _, isEnabled -> isEnabled }
@@ -225,9 +225,9 @@ fun DialogHostScope.ExpertModeDialog(
     // The two filters stack: either can narrow what the other left. Keyed by bundle and in bundle
     // order, since every reader below already holds a bundle and asks only what it kept
     val filteredPatchesByUid: Map<Int, List<Pair<PatchInfo, Boolean>>> =
-        remember(allPatchesInfo, search.query, matchesPatch, selectedOnly.value) {
+        remember(allPatchesInfo, search.query, matchesPatch, selectedOnly) {
             val query = search.query.takeIf { it.isNotBlank() }
-            val onlySelected = selectedOnly.value
+            val onlySelected = selectedOnly
             if (query == null && onlySelected == null) {
                 return@remember allPatchesInfo.associate { [bundle, patches] -> bundle.uid to patches }
             }
@@ -245,10 +245,15 @@ fun DialogHostScope.ExpertModeDialog(
     // Both narrow the list far enough that a folded universal section would only hide results
     val isFiltering = search.isFiltering || isSelectedOnly
 
+    // Tabs wherever the app has more sources than the one in view, the ones held back included,
+    // as their row is where those are offered back
+    val hasTabs = allPatchesInfo.size > 1 || hiddenSourceCount > 0
+
     // A source the filter left without rows is only an empty page to swipe past. Order is kept,
-    // since a tab that moved mid-keystroke carries off the one thing the user navigates by
-    val displayedBundles = remember(filteredPatchesByUid) {
-        allPatchesInfo.filter { [bundle, _] -> bundle.uid in filteredPatchesByUid }
+    // since a tab that moved mid-keystroke carries off the one thing the user navigates by. A lone
+    // source stays, so its rows fade out under the empty state rather than the two swapping at once
+    val displayedBundles = remember(filteredPatchesByUid, hasTabs) {
+        allPatchesInfo.filter { [bundle, _] -> !hasTabs || bundle.uid in filteredPatchesByUid }
     }
 
     val markers = remember(
@@ -258,7 +263,7 @@ fun DialogHostScope.ExpertModeDialog(
         requiredUnselected,
         otherVersionPatches,
         unstableBundleUids,
-        retiredNotices.value
+        retiredNotices
     ) {
         PatchMarkers(
             changes = changes,
@@ -266,232 +271,195 @@ fun DialogHostScope.ExpertModeDialog(
             customOptions = patchesWithCustomOptions,
             requiredUnselected = requiredUnselected,
             otherVersionPatches = otherVersionPatches,
-            unstableNotices = unstableBundleUids - retiredNotices.value
+            unstableNotices = unstableBundleUids - retiredNotices
         )
     }
 
-    // Tabs wherever the app has more sources than the one in view, the ones held back included,
-    // as their row is where those are offered back
-    val hasMultipleBundleLayout = allPatchesInfo.size > 1 || hiddenSourceCount > 0
     val pagerState = rememberSourcePagerState(displayedBundles.map { [bundle, _] -> bundle.uid })
-    // The source whose controls head the list: the lone one, or the one whose tab is open
-    val headBundle = if (hasMultipleBundleLayout) {
-        displayedBundles.getOrNull(pagerState.openIndex)?.first
-    } else {
-        allPatchesInfo.firstOrNull()?.first
-    }
+    // The source whose controls head the selection panel: the lone one, or the one whose tab is open
+    val openBundle = displayedBundles.getOrNull(pagerState.openIndex)?.first
 
-    ListDialog(
-        onDismissRequest = onDismiss,
-        accentColor = appColor,
-        header = {
-            // Headed by the app, as its other dialogs are. An app's only source takes the subtitle's
-            // second line rather than a row of its own, while several get their tabs below
-            ListDialogHeader(
-                icon = { modifier ->
-                    AppIcon(packageName = packageName, icon = appIcon, contentDescription = null, modifier = modifier)
-                },
-                title = appName,
-                // How much of the app is selected, every source counted, while the tabs count each
-                subtitle = listOfNotNull(
-                    stringResource(R.string.expert_mode_selected_count, totalSelectedCount, totalPatchesCount),
-                    // Named only where the app has builds for several devices, so a list shorter
-                    // than the one another build gets is not taken for missing patches
-                    narrowedTo?.buildText(
-                        LocalResources.current,
-                        phone = R.string.expert_mode_form_factor_mobile,
-                        other = R.string.expert_mode_form_factor
-                    ),
-                    headBundle?.name.takeIf { !hasMultipleBundleLayout }
-                ).joinToString("\n"),
-                search = search,
-                searchLabel = stringResource(R.string.expert_mode_search),
-                // The tabs between the sources stay put while the patches scroll
-                content = if (hasMultipleBundleLayout && displayedBundles.isNotEmpty()) {
-                    {
-                        Row(
-                            modifier = Modifier.padding(top = Defaults.SpaceSmall),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            SourceTabRow(pagerState, modifier = Modifier.weight(1f)) { index, selected, onClick ->
-                                val [bundle, patches] = displayedBundles.getOrNull(index) ?: return@SourceTabRow
-                                SourceTab(
-                                    source = sourcesByUid[bundle.uid],
-                                    name = bundle.name,
-                                    // How much of the source is picked
-                                    detail = "${patches.count { it.second }}/${patches.size}",
-                                    selected = selected,
-                                    onClick = onClick,
-                                    universalOnly = patches.all { [patch, _] -> patch.isUniversal }
-                                )
-                            }
-                            // Outside the scrolling tabs, so it stays in reach however many there are
-                            if (hiddenSourceCount > 0) {
-                                HiddenSourcesButton(count = hiddenSourceCount, onClick = onShowHiddenSources)
-                            }
+    DialogShell(onDismissRequest = onDismiss) {
+        PageScaffold(
+            header = {
+                // Headed by the app, as its other pages are
+                PageHeader(
+                    title = appName,
+                    // How much of the app is selected, every source counted, while the tabs count each
+                    subtitle = listOfNotNull(
+                        stringResource(R.string.expert_mode_selected_count, totalSelectedCount, totalPatchesCount),
+                        // Named only where the app has builds for several devices, so a list shorter
+                        // than the one another build gets is not taken for missing patches
+                        narrowedTo?.buildText(
+                            LocalResources.current,
+                            phone = R.string.expert_mode_form_factor_mobile,
+                            other = R.string.expert_mode_form_factor
+                        ),
+                        // An app's only source has no tab to be named on
+                        openBundle?.name.takeIf { !hasTabs }
+                    ).joinToString(" · "),
+                    icon = { modifier ->
+                        AppIcon(packageName = packageName, icon = appIcon, contentDescription = null, modifier = modifier)
+                    },
+                    onBack = onDismiss,
+                    search = search,
+                    searchLabel = stringResource(R.string.expert_mode_search)
+                ) {
+                    // Narrows how the list is shown rather than what is selected, so it stays in view
+                    // while it is on rather than in the panel, which closes
+                    val filterState = stringResource(
+                        if (isSelectedOnly) {
+                            R.string.expert_mode_selected_only_on
+                        } else {
+                            R.string.expert_mode_selected_only_off
                         }
-                    }
-                } else null
-            ) {
-                // Narrows how the list is shown rather than what is selected, so it stays in view
-                // while it is on rather than in the panel, which closes
-                val filterState = stringResource(
-                    if (isSelectedOnly) {
-                        R.string.expert_mode_selected_only_on
-                    } else {
-                        R.string.expert_mode_selected_only_off
-                    }
-                )
-                TitleAction(
-                    icon = MaterialSymbols.Rounded.Filter_alt,
-                    contentDescription = stringResource(R.string.expert_mode_selected_only),
-                    onClick = ::toggleSelectedOnly,
-                    style = TitleActionStyle.Toggle,
-                    active = isSelectedOnly,
-                    // Still switchable off after the last patch is unticked under the filter
-                    enabled = totalSelectedCount > 0 || isSelectedOnly,
-                    modifier = Modifier.semantics { stateDescription = filterState }
-                )
-                if (selectionPanel != null) {
-                    TitleAction(
-                        icon = MaterialSymbols.Rounded.Bookmarks,
-                        contentDescription = stringResource(R.string.selection_panel_title),
-                        onClick = selectionPanel.onToggle,
-                        style = TitleActionStyle.Toggle,
-                        active = selectionPanel.isOpen
                     )
+                    TitleAction(
+                        icon = MaterialSymbols.Rounded.Filter_alt,
+                        contentDescription = stringResource(R.string.expert_mode_selected_only),
+                        onClick = ::toggleSelectedOnly,
+                        style = TitleActionStyle.Toggle,
+                        active = isSelectedOnly,
+                        // Still switchable off after the last patch is unticked under the filter
+                        enabled = totalSelectedCount > 0 || isSelectedOnly,
+                        modifier = Modifier.semantics { stateDescription = filterState }
+                    )
+                    if (selectionPanel != null) {
+                        TitleAction(
+                            icon = MaterialSymbols.Rounded.Bookmarks,
+                            contentDescription = stringResource(R.string.selection_panel_title),
+                            onClick = selectionPanel.onToggle,
+                            style = TitleActionStyle.Toggle,
+                            active = selectionPanel.isOpen
+                        )
+                    }
                 }
-            }
-        },
-        footer = {
-            AppDialogActions(
-                // A row lays its actions out from the right, so patching ends up there
-                actions = listOfNotNull(
-                    DialogAction(
-                        text = proceedText,
-                        onClick = {
-                            // Check if multiple bundles are selected
-                            if (hasMultipleBundles && warnOnMultipleBundles) {
-                                showMultipleSourcesWarning.value = true
-                            } else {
-                                onProceed()
-                            }
-                        },
-                        icon = MaterialSymbols.Rounded.Auto_fix_high,
-                        enabled = totalSelectedCount > 0
-                    ),
-                    translateAction()
-                )
-            )
-        },
-        // Docked under the list rather than over it, so a set applied or a copy made shows in the
-        // list above the panel at once
-        bottomBar = if (selectionPanel?.isOpen == true) {
-            {
-                // Kept on a tab the filters emptied, so its buttons gray out rather than the
-                // panel's head changing under the user
-                val openSource = headBundle?.let { bundle ->
-                    val patches = filteredPatchesByUid[bundle.uid].orEmpty()
-                    OpenSource(
-                        bundle = bundle,
-                        summary = "${bundle.name} · ${patches.count { [_, isEnabled] -> isEnabled }}/${patches.size}",
-                        actions = {
-                            BundleControls(
-                                bundle = bundle,
-                                patches = patches,
-                                patchActions = patchActions,
-                                lockStateOf = lockStateOf,
-                                holdsUniversalPatches = holdsUniversalPatches,
-                                onExpandUniversal = { patchSections.setExpanded(it, UNIVERSAL_GROUP_KEY, true) }
+                // The tabs between the sources stay put while the patches scroll
+                if (hasTabs && displayedBundles.isNotEmpty()) {
+                    Row(
+                        modifier = Modifier.padding(top = Defaults.SpaceSmall),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        SourceTabRow(pagerState, modifier = Modifier.weight(1f)) { index, selected, onClick ->
+                            val [bundle, patches] = displayedBundles.getOrNull(index) ?: return@SourceTabRow
+                            SourceTab(
+                                source = sourcesByUid[bundle.uid],
+                                name = bundle.name,
+                                // How much of the source is picked
+                                detail = "${patches.count { it.second }}/${patches.size}",
+                                selected = selected,
+                                onClick = onClick,
+                                universalOnly = patches.all { [patch, _] -> patch.isUniversal }
                             )
                         }
-                    )
+                        // Outside the scrolling tabs, so it stays in reach however many there are
+                        if (hiddenSourceCount > 0) {
+                            HiddenSourcesButton(count = hiddenSourceCount, onClick = onShowHiddenSources)
+                        }
+                    }
                 }
-                selectionPanel.content(openSource)
-            }
-        } else null,
-        hideFooterWhileTyping = true
-    ) {
-        SearchFieldBackHandler(search)
-        // Back unwinds the filter before the dialog itself, the way the search field does
-        BackHandler(enabled = isSelectedOnly) { selectedOnly.value = null }
-
-        RetireUnstableNotice(
-            bundleUid = headBundle?.uid?.takeIf { it in markers.unstableNotices },
-            onRetire = { retiredNotices.value += it }
-        )
-
-        val barInsets = LocalDialogBarInsets.current
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
+            },
+            accentColor = appColor,
+            footer = {
+                AppDialogActions(
+                    // A row lays its actions out from the right, so patching ends up there
+                    actions = listOfNotNull(
+                        DialogAction(
+                            text = proceedText,
+                            onClick = {
+                                // Check if multiple bundles are selected
+                                if (hasMultipleBundles && warnOnMultipleBundles) {
+                                    showMultipleSourcesWarning = true
+                                } else {
+                                    onProceed()
+                                }
+                            },
+                            icon = MaterialSymbols.Rounded.Auto_fix_high,
+                            enabled = totalSelectedCount > 0
+                        ),
+                        translateAction()
+                    )
+                )
+            },
+            // Docked under the list rather than over it, so a set applied or a copy made shows in the
+            // list above the panel at once
+            bottomBar = if (selectionPanel?.isOpen == true) {
+                {
+                    // Kept on a tab the filters emptied, so its buttons gray out rather than the
+                    // panel's head changing under the user
+                    val openSource = openBundle?.let { bundle ->
+                        val patches = filteredPatchesByUid[bundle.uid].orEmpty()
+                        OpenSource(
+                            bundle = bundle,
+                            summary = "${bundle.name} · ${patches.count { [_, isEnabled] -> isEnabled }}/${patches.size}",
+                            actions = {
+                                BundleControls(
+                                    bundle = bundle,
+                                    patches = patches,
+                                    patchActions = patchActions,
+                                    lockStateOf = lockStateOf,
+                                    holdsUniversalPatches = holdsUniversalPatches,
+                                    onExpandUniversal = { patchSections.setExpanded(it, UNIVERSAL_GROUP_KEY, true) }
+                                )
+                            }
+                        )
+                    }
+                    selectionPanel.content(openSource)
+                }
+            } else null,
+            hideFooterWhileTyping = true
         ) {
-            if (!hasMultipleBundleLayout) {
-                val bundle = headBundle ?: return@Box
-                val filteredPatches = filteredPatchesByUid[bundle.uid]
-                val singleBundleList = rememberLazyListState()
-                val listBackdrop = rememberGlassBackdrop()
+            SearchFieldBackHandler(search)
+            // Back unwinds the filter before the page itself, the way the search field does
+            BackHandler(enabled = isSelectedOnly) { selectedOnly = null }
 
-                // The list keeps its place while empty, so its rows fade out under the
-                // empty state rather than the two swapping in a single frame
+            RetireUnstableNotice(
+                bundleUid = openBundle?.uid?.takeIf { it in markers.unstableNotices },
+                onRetire = { retiredNotices += it }
+            )
+
+            // Nothing matched anywhere, so there is no tab to draw. The pager state outlives this,
+            // so clearing the filter hands the open source back
+            if (displayedBundles.isEmpty()) {
+                PatchesListEmptyState(modifier = Modifier.padding(LocalPageInsets.current.contentPadding))
+                return@PageScaffold
+            }
+
+            SourcePager(state = pagerState, modifier = Modifier.fillMaxSize()) { index, listState, modifier ->
+                val [bundle, _] = displayedBundles.getOrNull(index) ?: return@SourcePager
                 BundlePatchList(
                     bundle = bundle,
-                    patches = filteredPatches.orEmpty(),
-                    listState = singleBundleList,
+                    patches = filteredPatchesByUid[bundle.uid].orEmpty(),
+                    listState = listState,
                     markers = markers,
                     isFiltering = isFiltering,
                     sectionState = patchSections,
                     lockStateOf = lockStateOf,
                     patchActions = patchActions,
-                    onConfigureOptions = { selectedPatchForOptions.value = bundle.uid to it },
-                    modifier = Modifier.backdropSource(listBackdrop)
+                    onConfigureOptions = { selectedPatchForOptions = bundle.uid to it },
+                    modifier = modifier
                 )
-
-                if (filteredPatches != null) {
-                    DialogScrollIndicators(listState = singleBundleList, backdrop = listBackdrop)
-                }
-            } else if (displayedBundles.isEmpty()) {
-                // Nothing matched anywhere, so there is no tab to draw. The pager state
-                // outlives this, so clearing the filter hands the open source back
-                PatchesListEmptyState(modifier = Modifier.padding(barInsets))
-            } else {
-                SourcePager(state = pagerState, modifier = Modifier.fillMaxSize()) { index, listState, modifier ->
-                    val [bundle, _] = displayedBundles.getOrNull(index) ?: return@SourcePager
-                    BundlePatchList(
-                        bundle = bundle,
-                        patches = filteredPatchesByUid[bundle.uid].orEmpty(),
-                        listState = listState,
-                        markers = markers,
-                        isFiltering = isFiltering,
-                        sectionState = patchSections,
-                        lockStateOf = lockStateOf,
-                        patchActions = patchActions,
-                        modifier = modifier,
-                        onConfigureOptions = { selectedPatchForOptions.value = bundle.uid to it }
-                    )
-                }
             }
         }
     }
 
     // Multiple bundles warning dialog
-    DialogHost(visible = showMultipleSourcesWarning.value) {
+    DialogHost(visible = showMultipleSourcesWarning) {
         ConfirmDialog(
             title = stringResource(R.string.expert_mode_multiple_sources_warning_title),
             message = stringResource(R.string.expert_mode_multiple_sources_warning_conflict),
             primaryText = stringResource(R.string.home_dialog_unsupported_version_dialog_proceed),
             isPrimaryDestructive = false,
             onConfirm = {
-                showMultipleSourcesWarning.value = false
+                showMultipleSourcesWarning = false
                 onProceed()
             },
-            onDismiss = { showMultipleSourcesWarning.value = false }
+            onDismiss = { showMultipleSourcesWarning = false }
         )
     }
 
     // Options dialog
-    DialogHost(target = selectedPatchForOptions.value) { [bundleUid, patch] ->
+    DialogHost(target = selectedPatchForOptions) { [bundleUid, patch] ->
         val missingOptionsMessage = stringResource(R.string.patch_option_required_missing, patch.displayName)
         PatchOptionsDialog(
             patch = patch,
@@ -512,7 +480,7 @@ fun DialogHostScope.ExpertModeDialog(
                 if (patch.name in patchesWithMissingRequired[bundleUid].orEmpty()) {
                     messages.show(missingOptionsMessage)
                 }
-                selectedPatchForOptions.value = null
+                selectedPatchForOptions = null
             }
         )
     }
@@ -696,12 +664,12 @@ private fun BundleControls(
 }
 
 /**
- * One bundle's scrolling list: its warnings, the patches it no longer offers, then the
- * ones it does block by block, each behind a collapsible header of its own. Every row animates its own placement, so search results and the
- * fold settle instead of jumping.
+ * One bundle's scrolling list: its warnings, the patches it no longer offers, then the ones it does
+ * block by block, each behind a collapsible header of its own. Every row animates its own placement,
+ * so search results and the fold settle instead of jumping.
  *
- * The scrollbar stays with the caller, since the tabbed layout draws a single overlay for the
- * whole pager rather than one per page. The block headers take the dialog's color, the app's.
+ * The scrollbar stays with the pager, which draws one over all its pages. The block headers take the
+ * page's color, the app's.
  */
 @Composable
 private fun BundlePatchList(
@@ -714,7 +682,7 @@ private fun BundlePatchList(
     lockStateOf: (PatchInfo) -> PatchLockState,
     patchActions: ExpertPatchActions,
     onConfigureOptions: (PatchInfo) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier
 ) {
     val newPatchNames = markers.changes.added[bundle.uid].orEmpty()
     val missingRequiredOptions = markers.missingRequiredOptions[bundle.uid].orEmpty()
@@ -749,8 +717,8 @@ private fun BundlePatchList(
     // Read here, as the rows are laid out by a builder that cannot read it
     val accentColor = LocalAccent.current
 
-    DialogLazyList(
-        modifier = modifier.fillMaxSize(),
+    PageLazyList(
+        modifier = modifier,
         state = listState,
         verticalArrangement = Arrangement.spacedBy(SegmentGap),
         showIndicators = false

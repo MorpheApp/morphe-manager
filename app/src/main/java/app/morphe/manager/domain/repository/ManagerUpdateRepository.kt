@@ -22,7 +22,7 @@ import java.io.File
 /**
  * Single source of truth for the available Morphe Manager update.
  *
- * The home banner, the update dialog and the background worker resolve the same asset here,
+ * The home banner, the update screen and the background worker resolve the same asset here,
  * so every surface announces and downloads exactly the release the others resolved.
  */
 class ManagerUpdateRepository(
@@ -48,7 +48,7 @@ class ManagerUpdateRepository(
     // a request canceled by whichever of them went away first
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    // Guards the in-flight checks so a pull-to-refresh and an opening dialog share one network
+    // Guards the in-flight checks so a pull-to-refresh and an opening screen share one network
     // round trip instead of racing each other. Keyed by channel: a check for the channel the
     // user just left cannot answer for the new one
     private val refreshMutex = Mutex()

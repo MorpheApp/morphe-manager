@@ -47,12 +47,12 @@ import com.composables.icons.materialsymbols.rounded.*
  * edge of the screen like a sheet, its content clear of the navigation bar and of the keyboard.
  * Unlike a sheet it leaves the list above it live.
  *
- * Meant for the home screen's footer dock and the [ListDialog] bottom bar, so the surface, blur and
- * enter/exit animations stay the same everywhere one is docked.
+ * Meant for the home screen's footer dock and the bottom bar of a [PageScaffold], so the surface,
+ * blur and enter/exit animations stay the same everywhere one is docked.
  *
  * @param onBack Closes the panel on back or once it is drawn down, which it follows down as it
- * goes. Required so no panel is left to a back handler that cannot animate it, such as the
- * dismissal of the [ListDialog] it is docked to.
+ * goes. Required so no panel is left to a back handler that cannot animate it, such as that of
+ * the page it is docked to.
  */
 @Composable
 fun DockedPanel(
@@ -200,9 +200,8 @@ fun <T> rememberWhileVisible(visible: Boolean, value: T): T {
 }
 
 /**
- * Top line of a panel in a [DockedPanel]: what it is about at the
- * start, and its controls, if any, at the end, which are [TitleAction]s so they read like the
- * ones in a dialog's title row.
+ * Top line of a panel in a [DockedPanel]: what it is about at the start, and its controls, if any,
+ * at the end, which are [TitleAction]s so they read like the ones in a page's header.
  */
 @Composable
 fun PanelHeader(
@@ -217,15 +216,11 @@ fun PanelHeader(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(modifier = Modifier.weight(1f)) { title() }
-        // Outside a dialog nothing sets the text color title actions tint with, so they take the
-        // panel's own
-        CompositionLocalProvider(LocalDialogTextColor provides LocalContentColor.current) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
-                verticalAlignment = Alignment.CenterVertically,
-                content = actions
-            )
-        }
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
+            verticalAlignment = Alignment.CenterVertically,
+            content = actions
+        )
     }
 }
 

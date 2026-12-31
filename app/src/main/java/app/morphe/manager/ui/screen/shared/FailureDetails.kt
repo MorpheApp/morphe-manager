@@ -5,7 +5,8 @@
 
 package app.morphe.manager.ui.screen.shared
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,9 +26,9 @@ import com.composables.icons.materialsymbols.roundedfilled.Priority_high
 private val FailureIconSize = 112.dp
 
 /**
- * Content of a [ListDialog] about something that went wrong with one app, set the way the result
- * of a patching run is: its [icon] marked in [tone] over the [status], its [name] and what to do
- * about it, plain or an [AnnotatedString], then the [details]. Centered between the dialog's bars,
+ * Content of a page about something that went wrong with one app, set the way the result of a
+ * patching run is: its [icon] marked in [tone] over the [status], its [name] and what to do
+ * about it, plain or an [AnnotatedString], then the [details]. Centered between the page's bars,
  * and scrolled once it outgrows them.
  *
  * @param mark What marks the [icon], for a problem solved while it is on screen.
@@ -45,38 +46,34 @@ fun FailureDetails(
     iconFraction: Float = 1f,
     details: (@Composable () -> Unit)? = null
 ) {
-    Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        DialogScrollColumn {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
-            ) {
-                MarkedIcon(
-                    mark = mark,
-                    markColor = tone.accent,
-                    iconSize = FailureIconSize,
-                    contentFraction = iconFraction,
-                    modifier = Modifier.padding(bottom = IconMarkOverhang),
-                    content = icon
-                )
-                StatusBadge(text = status, tone = tone)
-                Text(
-                    text = name,
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = dialogTextColor(),
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.semantics { heading() }
-                )
-                Text(
-                    text = message as? AnnotatedString ?: AnnotatedString(message.toString()),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = dialogSecondaryTextColor(),
-                    textAlign = TextAlign.Center
-                )
-                details?.invoke()
-            }
-        }
+    PageScrollColumn(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        MarkedIcon(
+            mark = mark,
+            markColor = tone.accent,
+            iconSize = FailureIconSize,
+            contentFraction = iconFraction,
+            modifier = Modifier.padding(bottom = IconMarkOverhang),
+            content = icon
+        )
+        StatusBadge(text = status, tone = tone)
+        Text(
+            text = name,
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurface,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.semantics { heading() }
+        )
+        Text(
+            text = message as? AnnotatedString ?: AnnotatedString(message.toString()),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center
+        )
+        details?.invoke()
     }
 }

@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import app.morphe.manager.R
 import app.morphe.manager.ui.theme.ThemeTraitsDefaults
-import app.morphe.manager.ui.theme.isDarkBackground
+import app.morphe.manager.ui.theme.isDarkTheme
 
 private val DialogButtonHorizontalPadding = 16.dp
 private val DialogButtonIconSpacing = 8.dp
@@ -55,15 +55,15 @@ private data class DialogButtonColors(
 private fun resolveButtonColors(isDestructive: Boolean, filled: Boolean): DialogButtonColors {
     // A dialog in an app's own color hands it to its buttons, see [LocalAccent]
     val primaryColor = LocalAccent.current ?: MaterialTheme.colorScheme.primary
-    val textColor = dialogTextColor()
-    val isDark = !textColor.isDarkBackground()
+    val textColor = MaterialTheme.colorScheme.onSurface
+    val isDark = isDarkTheme()
 
     return if (isDestructive) {
         // A veil, with the red on the label and edge alone, see Destructive.kt
         DialogButtonColors(
-            containerColor = if (filled) neutralVeil(textColor) else Color.Transparent,
-            contentColor = dialogDestructiveColor(),
-            borderColor = destructiveEdgeColor(dialogDestructiveColor())
+            containerColor = if (filled) neutralVeil() else Color.Transparent,
+            contentColor = destructiveColor(),
+            borderColor = destructiveEdgeColor()
         )
     } else {
         DialogButtonColors(

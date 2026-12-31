@@ -341,7 +341,7 @@ internal fun DialogHostScope.DownloadInstructionsDialog(
                                 Text(
                                     text = step.text,
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = dialogTextColor()
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
 
                                 step.button?.let { button ->

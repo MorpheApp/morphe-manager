@@ -28,7 +28,7 @@ fun ExpandableSurface(
     modifier: Modifier = Modifier,
     icon: ImageVector = MaterialSymbols.Rounded.Info,
     initialExpanded: Boolean = false,
-    headerTint: Color = dialogTextColor()
+    headerTint: Color = MaterialTheme.colorScheme.onSurface
 ) {
     var expanded by remember { mutableStateOf(initialExpanded) }
     // The header is pressed and focused on the surface's own shape, so either fits its corners

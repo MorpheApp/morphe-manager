@@ -43,7 +43,7 @@ data class PatchBundleDownloadResult(
 
 typealias PatchBundleDownloadProgress = (bytesRead: Long, bytesTotal: Long?) -> Unit
 
-/** A source's changelog as its dialog shows it, see [RemotePatchBundle.fetchChangelog]. */
+/** A source's changelog as its page shows it, see [RemotePatchBundle.fetchChangelog]. */
 data class BundleChangelog(
     /** Newest first. */
     val entries: List<ChangelogEntry>,

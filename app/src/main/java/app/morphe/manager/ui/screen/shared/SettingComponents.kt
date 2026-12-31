@@ -45,7 +45,7 @@ import com.composables.icons.materialsymbols.roundedfilled.*
 
 /**
  * Fill of a plain card, which cards standing for an app or a source take too, leaving their color to
- * the edge and controls, since filled ones read as a wash of color on a colored dialog.
+ * the edge and controls, since filled ones read as a wash of color on a colored page.
  */
 @Composable
 fun cardFill(): Color = ThemeTraitsDefaults.surfaceColor(MaterialTheme.colorScheme.surfaceColorAtElevation(3.dp))
@@ -419,7 +419,7 @@ fun SettingsItemCard(
 fun ExpandChevron(
     expanded: Boolean,
     modifier: Modifier = Modifier,
-    tint: Color = dialogSecondaryTextColor(),
+    tint: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     announced: Boolean = false
 ) {
     val rotation by animateFloatAsState(
@@ -724,7 +724,6 @@ fun InfoStatBox(
  * What a list or a screen shows while it has nothing in it: an [icon], the [message] and an
  * optional [subtitle] under it, and an [action] that gets the user out of it.
  *
- * @param contentColor Ink of the surface below. Dialogs hand theirs down, a screen passes its own.
  * @param contentPadding Room around it, smaller where it stands in a card beside other cards.
  * @param iconSize Size of [icon], smaller along with [contentPadding] to keep the card in step.
  */
@@ -735,10 +734,10 @@ fun EmptyState(
     icon: ImageVector? = MaterialSymbols.Rounded.Folder_off,
     subtitle: String? = null,
     action: CardAction? = null,
-    contentColor: Color = dialogSecondaryTextColor(),
     contentPadding: PaddingValues = PaddingValues(Defaults.SpaceExtraExtraLarge),
     iconSize: Dp = 56.dp
 ) {
+    val contentColor = MaterialTheme.colorScheme.onSurfaceVariant
     Column(
         modifier = modifier
             .fillMaxWidth()

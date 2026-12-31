@@ -8,7 +8,6 @@ package app.morphe.manager.ui.screen.settings
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -59,34 +58,20 @@ fun SettingsPage(
     // Registered inside the page so it outranks the main screen's own back handling
     SearchFieldBackHandler(search)
 
-    PinnedHeaderPage(
+    PageScaffold(
         header = {
             PageHeader(title = stringResource(R.string.settings), search = search, searchLabel = searchLabel)
         },
-        scrollState = scrollState,
         modifier = modifier,
+        bottomInsets = WindowInsets(bottom = bottomBarHeight),
         onHeaderHeightChange = onHeaderHeightChange
-    ) { insets ->
-        val scrollBackdrop = rememberGlassBackdrop()
+    ) {
         CompositionLocalProvider(LocalSettingsSearch provides settingsSearch) {
-            // A row the tour turns to comes out from under the header and the navigation
-            ProvideBringIntoViewInsets(top = insets.top, bottom = bottomBarHeight) {
-                SettingsColumn(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .backdropSource(scrollBackdrop)
-                        .verticalScrollFade(scrollState)
-                        .verticalScroll(scrollState)
-                        .padding(
-                            start = insets.horizontal,
-                            top = insets.top + Defaults.SpaceMedium,
-                            end = insets.horizontal,
-                            bottom = bottomBarHeight + Defaults.SpaceLarge
-                        )
-                ) {
+            PageScrollColumn(state = scrollState) {
+                SettingsColumn {
                     GeneralSection(onOpen, onboardingState)
                     PatchingSection(settingsViewModel, onOpen, onboardingState)
-                    UpdatesSection(settingsViewModel, homeViewModel)
+                    UpdatesSection(settingsViewModel, homeViewModel, onOpen)
                     FilesSection(settingsViewModel, onboardingState, onOpen)
                     AboutGroup(onOpen)
                     if (settingsSearch.isActive) {
@@ -105,12 +90,6 @@ fun SettingsPage(
                 }
             }
         }
-
-        ListScrollbar(
-            scrollState = scrollState,
-            modifier = Modifier.padding(insets.scrollbarPadding(bottom = bottomBarHeight))
-        )
-        ScrollToTopButton(scrollState = scrollState, backdrop = scrollBackdrop, extraBottomPadding = bottomBarHeight)
     }
 }
 
@@ -195,7 +174,11 @@ private fun GeneralSection(onOpen: (Screen) -> Unit, tour: OnboardingState?) {
 
 /** How the manager and its sources update, and the token they reach GitHub with. */
 @Composable
-private fun UpdatesSection(settingsViewModel: SettingsViewModel, homeViewModel: HomeViewModel) {
+private fun UpdatesSection(
+    settingsViewModel: SettingsViewModel,
+    homeViewModel: HomeViewModel,
+    onOpen: (Screen) -> Unit
+) {
     SettingsSection(
         title = stringResource(R.string.settings_section_updates),
         icon = MaterialSymbols.Rounded.System_update
@@ -203,7 +186,8 @@ private fun UpdatesSection(settingsViewModel: SettingsViewModel, homeViewModel: 
         SettingsGroup {
             UpdatesItems(
                 settingsViewModel = settingsViewModel,
-                onManagerPrereleasesToggle = homeViewModel::checkForManagerUpdates
+                onManagerPrereleasesToggle = homeViewModel::checkForManagerUpdates,
+                onOpen = onOpen
             )
         }
     }

@@ -11,35 +11,37 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.patcher.patch.CompatiblePackage
-import app.morphe.manager.ui.model.AppPatchSource
-import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.theme.appColorFor
+import app.morphe.manager.ui.viewmodel.AppPatchesPreview
+import app.morphe.manager.ui.viewmodel.HomeViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.Open_in_new
 
 /**
- * Dialog that shows available patches for a specific app, a tab and a page for each source they
- * come from. Shown when the user swipes right on a home app card.
- *
- * @param sources The sources in the order of their tabs, null until they are read.
- * @param onOpenApp Opens the app on the device, null when it is not installed or has no launcher.
+ * The patches available for the app of the card [cardId], a tab and a page for each source they
+ * come from. Opened by a swipe across the card.
  */
 @Composable
-internal fun DialogHostScope.AppPatchesDialog(
-    item: HomeAppItem,
-    sources: List<AppPatchSource>?,
-    onDismiss: () -> Unit,
-    onOpenApp: (() -> Unit)? = null
-) {
+fun AppPatchesScreen(cardId: String, homeViewModel: HomeViewModel, onBack: () -> Unit) {
+    val homeApps by homeViewModel.apps.homeAppState.collectAsStateWithLifecycle()
+    val item = rememberSubject(homeApps, onMissing = onBack) { it.card(cardId) } ?: return PendingPage(onBack)
     val packageName = item.packageName
-    val saveStateKey = "app_patches_${item.id}"
+    // Null until read, which shows as loading rather than as a list that happens to be empty
+    val preview by produceState<AppPatchesPreview?>(initialValue = null, item) {
+        value = homeViewModel.patchesPreview(item)
+    }
+    val sources = preview?.sources
+    val saveStateKey = "app_patches_$cardId"
     val search = rememberSearchFieldState()
     val patchSections = rememberPatchSectionState()
     val sourcesByUid = rememberSourcesByUid()
@@ -61,11 +63,12 @@ internal fun DialogHostScope.AppPatchesDialog(
     }
     val pagerState = rememberSourcePagerState(shownSources.map { [source, _] -> source.uid })
 
-    ListDialog(
-        onDismissRequest = onDismiss,
-        accentColor = brandColor,
+    PageScaffold(
         header = {
-            ListDialogHeader(
+            PageHeader(
+                title = item.displayName,
+                subtitle = pluralStringResource(R.plurals.patch_count, allPatches.size, allPatches.size.toString()),
+                subtitleLoading = sources == null,
                 icon = { modifier ->
                     AppIcon(
                         packageInfo = item.packageInfo,
@@ -75,46 +78,43 @@ internal fun DialogHostScope.AppPatchesDialog(
                         modifier = modifier
                     )
                 },
-                title = item.displayName,
-                subtitle = pluralStringResource(R.plurals.patch_count, allPatches.size, allPatches.size.toString()),
-                subtitleLoading = sources == null,
+                onBack = onBack,
                 search = search,
-                searchLabel = stringResource(R.string.expert_mode_search),
-                content = if (shownSources.isNotEmpty() && sources.orEmpty().size > 1) {
-                    {
-                        SourceTabRow(pagerState, modifier = Modifier.padding(top = Defaults.SpaceSmall)) { index, selected, onClick ->
-                            val [source, matches] = shownSources.getOrNull(index) ?: return@SourceTabRow
-                            SourceTab(
-                                source = sourcesByUid[source.uid],
-                                name = source.name,
-                                detail = pluralStringResource(R.plurals.patch_count, matches.size, matches.size.toString()),
-                                selected = selected,
-                                onClick = onClick,
-                                universalOnly = source.specificCount == 0
-                            )
-                        }
-                    }
-                } else null
+                searchLabel = stringResource(R.string.expert_mode_search)
             ) {
-                if (onOpenApp != null) {
+                preview?.launchPackage?.let { launchPackage ->
                     TitleAction(
                         icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored,
                         contentDescription = stringResource(R.string.open),
-                        onClick = onOpenApp,
+                        onClick = { homeViewModel.openApp(launchPackage) },
                         style = TitleActionStyle.Neutral
                     )
                 }
             }
+            if (shownSources.isNotEmpty() && sources.orEmpty().size > 1) {
+                SourceTabRow(pagerState, modifier = Modifier.padding(top = Defaults.SpaceSmall)) { index, selected, onClick ->
+                    val [source, matches] = shownSources.getOrNull(index) ?: return@SourceTabRow
+                    SourceTab(
+                        source = sourcesByUid[source.uid],
+                        name = source.name,
+                        detail = pluralStringResource(R.plurals.patch_count, matches.size, matches.size.toString()),
+                        selected = selected,
+                        onClick = onClick,
+                        universalOnly = source.specificCount == 0
+                    )
+                }
+            }
         },
-        footer = { PatchListFooter(onClose = onDismiss) },
+        accentColor = brandColor,
+        footer = translateFooter(),
         hideFooterWhileTyping = true
     ) {
         SearchFieldBackHandler(search)
 
-        PatchListBody(isLoading = sources == null) {
+        PageBody(loading = sources == null) {
             if (shownSources.isEmpty()) {
-                PatchesListEmptyState(modifier = Modifier.padding(LocalDialogBarInsets.current))
-                return@PatchListBody
+                PatchesListEmptyState(modifier = Modifier.padding(LocalPageInsets.current.contentPadding))
+                return@PageBody
             }
 
             SourcePager(state = pagerState, modifier = Modifier.fillMaxSize()) { index, listState, modifier ->
@@ -124,7 +124,7 @@ internal fun DialogHostScope.AppPatchesDialog(
                 val target = commonTargets[source.uid]
                 val sectionKey = source.uid.toString()
 
-                DialogLazyList(
+                PageLazyList(
                     modifier = modifier,
                     state = listState,
                     verticalArrangement = Arrangement.spacedBy(SegmentGap),

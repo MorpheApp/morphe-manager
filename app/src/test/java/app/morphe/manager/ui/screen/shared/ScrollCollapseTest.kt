@@ -128,7 +128,7 @@ class ScrollCollapseTest {
                 LazyColumn(modifier = Modifier.fillMaxSize().testTag(LIST).drivesCollapse(collapse)) {
                     items(100) { Spacer(modifier = Modifier.fillMaxWidth().height(50.dp)) }
                 }
-                CompositionLocalProvider(LocalDialogFooterCollapse provides collapse) {
+                CompositionLocalProvider(LocalFooterCollapse provides collapse) {
                     FoldsOnScroll {
                         Column {
                             FoldsOnScroll { Text(text = "Translate", modifier = Modifier.height(100.dp)) }

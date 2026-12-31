@@ -12,28 +12,77 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.ui.screen.shared.*
+import app.morphe.manager.ui.viewmodel.ThemeSettingsViewModel
+import app.morphe.manager.util.AppLocale
 import app.morphe.manager.util.MORPHE_WEBSITE_URL
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
+import kotlinx.coroutines.launch
+import org.koin.androidx.compose.koinViewModel
+
+/** The languages the app can be shown in. A pick leaves the screen. */
+@Composable
+fun AppLanguageScreen(onBack: () -> Unit, viewModel: ThemeSettingsViewModel = koinViewModel()) {
+    val context = LocalContext.current
+    val selected by AppLocale.selected.collectAsStateWithLifecycle()
+
+    LanguageList(
+        title = stringResource(R.string.settings_appearance_app_language),
+        languages = remember(context) { LanguageRepository.getSupportedLanguages(context) },
+        current = remember(selected, context) { LanguageRepository.getLanguage(selected, context) },
+        offersTranslating = true,
+        onPick = { code ->
+            viewModel.setAppLanguage(code)
+            onBack()
+        },
+        onBack = onBack
+    )
+}
+
+/** The languages what sources write in English can be translated into. A pick leaves the screen. */
+@Composable
+fun TranslationLanguageScreen(onBack: () -> Unit, viewModel: ThemeSettingsViewModel = koinViewModel()) {
+    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+    val selected by viewModel.prefs.translationLanguage.getAsState()
+    val languages = remember(context) { LanguageRepository.getTranslationLanguages(context) }
+
+    LanguageList(
+        title = stringResource(R.string.settings_appearance_translation_language),
+        languages = languages,
+        current = languages.find { it.code == selected } ?: languages.first(),
+        offersTranslating = false,
+        // Left once the pick is saved, which leaving would cut short
+        onPick = { code ->
+            scope.launch {
+                viewModel.setTranslationLanguage(code).join()
+                onBack()
+            }
+        },
+        onBack = onBack
+    )
+}
 
 /**
- * Language picker dialog with searchable list.
+ * A page of [languages] to pick from, with a search.
  *
  * @param current The language in effect, which the header names.
  * @param offersTranslating Whether the list opens with a way to help translate Morphe.
  */
 @Composable
-fun DialogHostScope.LanguagePickerDialog(
+private fun LanguageList(
     title: String,
     languages: List<LanguageOption>,
     current: LanguageOption,
     offersTranslating: Boolean,
-    onLanguageSelected: (String) -> Unit,
-    onDismiss: () -> Unit
+    onPick: (code: String) -> Unit,
+    onBack: () -> Unit
 ) {
     val openUrl = rememberOpenUrl()
     val search = rememberSearchFieldState()
@@ -50,34 +99,21 @@ fun DialogHostScope.LanguagePickerDialog(
         }
     }
 
-    val accent = MaterialTheme.colorScheme.primary
-    ListDialog(
-        onDismissRequest = onDismiss,
+    PageScaffold(
         header = {
-            ListDialogHeader(
-                decorativeIcon = true,
-                icon = { modifier ->
-                    ListDialogHeaderIcon(icon = MaterialSymbols.Rounded.Language, color = accent, modifier = modifier)
-                },
+            PageHeader(
                 title = title,
                 // The language in effect, so the choice reads before the list is scrolled to it
                 subtitle = current.displayName,
-                search = search,
-                accentColor = accent
+                onBack = onBack,
+                search = search
             )
-        },
-        footer = {
-            DismissFooter(onDismiss = onDismiss, text = stringResource(android.R.string.cancel))
-        },
-        hideFooterWhileTyping = true
+        }
     ) {
         SearchFieldBackHandler(search)
 
-        DialogLazyList(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(SegmentGap)
-        ) {
-            // Offered ahead of the languages rather than in a dialog of its own before them, and
+        PageLazyList(verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
+            // Offered ahead of the languages rather than on a page of its own before them, and
             // left out of a search, which looks for a language rather than how to add one
             if (offersTranslating && search.query.isBlank()) {
                 item(key = "translate") {
@@ -87,7 +123,7 @@ fun DialogHostScope.LanguagePickerDialog(
                         icon = MaterialSymbols.Rounded.Translate,
                         title = stringResource(R.string.settings_appearance_translate),
                         subtitle = stringResource(R.string.settings_appearance_translations_info_title),
-                        // Leaves for the browser rather than going on within the dialog
+                        // Leaves for the browser rather than going on within the manager
                         trailingContent = { ThemedIcon(icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored) },
                         modifier = Modifier
                             .animatedListItem(this)
@@ -111,7 +147,7 @@ fun DialogHostScope.LanguagePickerDialog(
                 LanguageItem(
                     language = language,
                     isSelected = current.code == language.code,
-                    onClick = { onLanguageSelected(language.code) },
+                    onClick = { onPick(language.code) },
                     segment = ListSegment.of(index, filteredLanguages.size),
                     modifier = Modifier.animatedListItem(this)
                 )

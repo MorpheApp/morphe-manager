@@ -63,7 +63,7 @@ class PeopleRepository(
     // Translated summaries for the language last asked for, null until read or fetched
     private var summaries: Summaries? = null
 
-    // Both lists open off the same answer, so two dialogs opened in a row share one request
+    // Both lists open off the same answer, so two screens opened in a row share one request
     private val refreshMutex = Mutex()
 
     /**
@@ -276,7 +276,7 @@ class PeopleRepository(
     )
 
     companion object {
-        // The lists change a few times a day at most, far less often than the dialogs are opened
+        // The lists change a few times a day at most, far less often than the screens are opened
         private const val FETCH_INTERVAL_MILLIS = 60 * 60 * 1000L
 
         // Keys of the periods in the API, which key the contributor details and their translations

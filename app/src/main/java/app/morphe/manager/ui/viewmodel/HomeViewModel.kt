@@ -47,7 +47,7 @@ enum class BundleUpdateStatus {
     Error       // Error occurred
 }
 
-/** What the patches dialog of an app shows: its sources in the order of their tabs. */
+/** What the patches screen of an app shows: its sources in the order of their tabs. */
 class AppPatchesPreview(
     val sources: List<AppPatchSource>,
     /**
@@ -337,7 +337,8 @@ class HomeViewModel(
     /** Opens the information of the app installed as [packageName], when a notification asks for it. */
     fun openAppInfo(packageName: String) {
         navigator.backHome()
-        patchFlow.openInstalledAppInfo(packageName)
+        dismissOpenDialogs()
+        navigator.open(Screen.InstalledAppInfo(packageName))
     }
 
     /**
@@ -351,13 +352,13 @@ class HomeViewModel(
     }
 
     /**
-     * Closes every open dialog and sheet so an incoming source confirmation is not stacked behind
-     * one, and so the flow the user resumes afterward is rebuilt from the new set of sources.
+     * Closes every open dialog and sheet so what is asked for from outside the app is not stacked
+     * behind one, and so the flow the user resumes afterward is rebuilt from the new set of sources.
      */
     private fun dismissOpenDialogs() {
         patchFlow.cancel()
         showAndroid11Dialog = false
-        sources.dismissDialogs()
+        sources.dismissRenameBundle()
     }
 
     /**
@@ -379,7 +380,7 @@ class HomeViewModel(
     fun getPatchSource(uid: Int): PatchBundleSource? = patchSourcesState.value[uid]
 
     /**
-     * What the patches dialog of [item] lists: the patches every enabled source has for it. A card
+     * What the patches screen of [item] lists: the patches every enabled source has for it. A card
      * without bundle metadata was patched via "Other apps" with universal patches, which no source
      * names the app for, so it shows what was actually applied instead of an empty list. Applied
      * names that reference bundles no longer available are dropped.
@@ -469,7 +470,7 @@ class HomeViewModel(
     fun handleAppClick(item: HomeAppItem) {
         val installedApp = item.installedApp
         when {
-            installedApp != null -> patchFlow.openInstalledAppInfo(installedApp.currentPackageName)
+            installedApp != null -> navigator.open(Screen.InstalledAppInfo(installedApp.currentPackageName))
             else -> patchApp(item)
         }
     }

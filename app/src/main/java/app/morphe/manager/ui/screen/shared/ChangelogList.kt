@@ -47,10 +47,9 @@ data class OlderReleases(
 }
 
 /**
- * Changelog list of a dialog: [entries] on a timeline, then the [older] releases, which load by
- * themselves as the list nears its end. The dialog's scrollbar and scroll-to-top button sit over
- * it. The newest release opens unfolded and the rest wait for a tap, so a long history reads as
- * a list of versions.
+ * Changelog list of a page: [entries] on a timeline, then the [older] releases, which load by
+ * themselves as the list nears its end. The newest release opens unfolded and the rest wait for a
+ * tap, so a long history reads as a list of versions.
  *
  * @param badges Versions to single out wherever they turn up, with what each one is: the manager
  *   on the device, the patches a source holds, or the ones an app on the device was patched with.
@@ -80,11 +79,7 @@ fun ChangelogList(
         }.filter { it }.collect { currentOlder?.onLoad?.invoke() }
     }
 
-    DialogLazyList(
-        modifier = Modifier.fillMaxWidth(),
-        state = listState,
-        showIndicators = showIndicators
-    ) {
+    PageLazyList(state = listState, showIndicators = showIndicators) {
         if (header != null) {
             item("changelog_header") {
                 Box(modifier = Modifier.padding(bottom = Defaults.SpaceExtraLarge)) {
@@ -124,7 +119,7 @@ fun ChangelogList(
             }
 
             else -> {
-                // Sets the history apart from the releases the dialog was opened for
+                // Sets the history apart from the releases the screen was opened for
                 item("changelog_older_label") {
                     ChangelogTimelineLabel(text = olderLabel ?: stringResource(R.string.changelog_earlier_releases))
                 }
@@ -142,20 +137,18 @@ fun ChangelogList(
 }
 
 /**
- * Footer of a changelog dialog: a row of actions on the changelog itself, translating it and
- * opening its release page, above the dialog's own [actions]. The row folds away as the list scrolls
- * on, and the [actions] stay.
+ * Footer of a changelog: a row of actions on the changelog itself, translating it and opening its
+ * release page, above the [actions] of its page. The row folds away as the list scrolls on, and
+ * the [actions] stay.
  *
  * @param hasChangelog Whether a changelog is on screen, without which those actions are left out.
  * @param pageUrl Release page to open, or null when there is none.
- * @param onlyDismisses Whether the [actions] do no more than close the dialog, and so fold away too.
  */
 @Composable
 fun ChangelogFooter(
-    actions: List<DialogAction>,
+    actions: List<DialogAction> = emptyList(),
     hasChangelog: Boolean = false,
-    pageUrl: String? = null,
-    onlyDismisses: Boolean = false
+    pageUrl: String? = null
 ) {
     // A row lays its actions out from the right, so translation ends up on the left
     val changelogActions = listOfNotNull(
@@ -163,26 +156,24 @@ fun ChangelogFooter(
         translateAction().takeIf { hasChangelog }
     )
 
-    FoldsOnScroll(enabled = onlyDismisses) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            FoldsOnScroll {
-                AnimatedContent(
-                    targetState = changelogActions,
-                    transitionSpec = Animations.fadeCrossfade(),
-                    // Labels follow the translation toggle, while the icons tell which actions are shown
-                    contentKey = { shown -> shown.map(DialogAction::icon) },
-                    modifier = Modifier.fillMaxWidth(),
-                    label = "changelogActions"
-                ) { shown ->
-                    AppDialogActions(
-                        actions = shown,
-                        modifier = Modifier.padding(bottom = Defaults.SpaceLarge / 2)
-                    )
-                }
+    Column(modifier = Modifier.fillMaxWidth()) {
+        FoldsOnScroll {
+            AnimatedContent(
+                targetState = changelogActions,
+                transitionSpec = Animations.fadeCrossfade(),
+                // Labels follow the translation toggle, while the icons tell which actions are shown
+                contentKey = { shown -> shown.map(DialogAction::icon) },
+                modifier = Modifier.fillMaxWidth(),
+                label = "changelogActions"
+            ) { shown ->
+                AppDialogActions(
+                    actions = shown,
+                    modifier = if (actions.isEmpty()) Modifier else Modifier.padding(bottom = Defaults.SpaceLarge / 2)
+                )
             }
-
-            AppDialogActions(actions = actions, layout = DialogButtonLayout.Vertical)
         }
+
+        AppDialogActions(actions = actions, layout = DialogButtonLayout.Vertical)
     }
 }
 

@@ -207,10 +207,10 @@ private fun optionValueEquals(a: Any?, b: Any?): Boolean = when {
 }
 
 /**
- * Options dialog for configuring patch options. Headed by the app the patch is for, as the patch
+ * Page to configure the options of [patch] on. Headed by the app the patch is for, as the patch
  * list it opens from is, with each option on a card of its own that says where it stands.
  *
- * @param packageName App being patched, whose icon heads the dialog.
+ * @param packageName App being patched, whose icon heads the page.
  * @param appName Name of that app, shown with the option count under the patch name.
  * @param appIcon Icon of that app where no source has one.
  * @param accentColor Color of that app, which tints the header band.
@@ -242,104 +242,94 @@ internal fun DialogHostScope.PatchOptionsDialog(
     )
     val shownOptions = remember(options, matchesOption) { options.filter(matchesOption) }
 
-    val showColorPicker = remember { mutableStateOf<Pair<String, String>?>(null) }
-    ListDialog(
-        onDismissRequest = onDismiss,
-        accentColor = accentColor,
-        header = {
-            ListDialogHeader(
-                icon = { modifier ->
-                    AppIcon(packageName = packageName, icon = appIcon, contentDescription = null, modifier = modifier)
-                },
-                title = patch.displayName,
-                subtitle = listOf(
-                    appName,
-                    pluralStringResource(R.plurals.option_count, options.size, options.size.toString())
-                ).joinToString(" · "),
-                search = search,
-                alwaysShowBand = true
-            ) {
-                TitleAction(
-                    icon = MaterialSymbols.Rounded.History,
-                    contentDescription = stringResource(R.string.reset),
-                    onClick = onReset,
-                    style = TitleActionStyle.Accent,
-                    enabled = anyChanged
-                )
-            }
-        },
-        footer = {
-            DismissFooter(onDismiss = onDismiss)
-        },
-        hideFooterWhileTyping = true
-    ) {
-        SearchFieldBackHandler(search)
-
-        DialogScrollColumn(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            // Spaced as the patch list the dialog opens from
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
+    // The option the color picker is open for and the color it holds
+    var pickedColor by remember { mutableStateOf<Pair<String, String>?>(null) }
+    DialogShell(onDismissRequest = onDismiss) {
+        PageScaffold(
+            header = {
+                PageHeader(
+                    title = patch.displayName,
+                    subtitle = listOf(
+                        appName,
+                        pluralStringResource(R.plurals.option_count, options.size, options.size.toString())
+                    ).joinToString(" · "),
+                    icon = { modifier ->
+                        AppIcon(packageName = packageName, icon = appIcon, contentDescription = null, modifier = modifier)
+                    },
+                    onBack = onDismiss,
+                    search = search
+                ) {
+                    TitleAction(
+                        icon = MaterialSymbols.Rounded.History,
+                        contentDescription = stringResource(R.string.reset),
+                        onClick = onReset,
+                        style = TitleActionStyle.Accent,
+                        enabled = anyChanged
+                    )
+                }
+            },
+            accentColor = accentColor,
+            alwaysShowBand = true
         ) {
-            // What the patch does leads into its options, and a search looks for an option instead
-            if (!search.isFiltering && !patch.description.isNullOrBlank()) {
-                Text(
-                    text = rememberTranslated(patch.description),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = dialogSecondaryTextColor()
-                )
-            }
+            SearchFieldBackHandler(search)
 
-            val editor: @Composable (Option<*>) -> Unit = { option ->
-                val value = valueOf(option)
-                PatchOptionEditor(
-                    option = option,
-                    value = value,
-                    heading = OptionHeading(
-                        title = option.title,
-                        // Only shown translated, the option kind is still told from the original
-                        description = rememberTranslated(option.description),
-                        required = option.required,
-                        missing = option.required && value.isUnsetOptionValue(),
-                        changed = !optionValueEquals(value, option.default),
-                        // Dropping the stored value puts the option back on the patch's own
-                        onReset = { onValueChange(option.key, null) }
-                    ),
-                    packageName = packageName,
-                    isDefaultBundle = isDefaultBundle,
-                    onValueChange = { onValueChange(option.key, it) },
-                    onCustomColorClick = { showColorPicker.value = option.key to it }
-                )
-            }
-            // Switches stand together as one segmented group, as the settings keep theirs, while
-            // every other option keeps a card of its own
-            if (shownOptions.isEmpty()) {
-                EmptyState(
-                    message = stringResource(R.string.search_no_results),
-                    icon = MaterialSymbols.Rounded.Search_off
-                )
-            }
-            shownOptions.runsBy { resolveOptionKind(it, valueOf(it)) == OptionKind.BooleanToggle }.forEach { [toggles, run] ->
-                if (toggles && run.size > 1) {
-                    SettingsGroup { run.forEach { editor(it) } }
-                } else {
-                    run.forEach { editor(it) }
+            // Spaced as the patch list the page opens from
+            PageScrollColumn(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
+                // What the patch does leads into its options, and a search looks for an option instead
+                if (!search.isFiltering && !patch.description.isNullOrBlank()) {
+                    PageDescription(rememberTranslated(patch.description))
+                }
+
+                val editor: @Composable (Option<*>) -> Unit = { option ->
+                    val value = valueOf(option)
+                    PatchOptionEditor(
+                        option = option,
+                        value = value,
+                        heading = OptionHeading(
+                            title = option.title,
+                            // Only shown translated, the option kind is still told from the original
+                            description = rememberTranslated(option.description),
+                            required = option.required,
+                            missing = option.required && value.isUnsetOptionValue(),
+                            changed = !optionValueEquals(value, option.default),
+                            // Dropping the stored value puts the option back on the patch's own
+                            onReset = { onValueChange(option.key, null) }
+                        ),
+                        packageName = packageName,
+                        isDefaultBundle = isDefaultBundle,
+                        onValueChange = { onValueChange(option.key, it) },
+                        onCustomColorClick = { pickedColor = option.key to it }
+                    )
+                }
+                if (shownOptions.isEmpty()) {
+                    EmptyState(
+                        message = stringResource(R.string.search_no_results),
+                        icon = MaterialSymbols.Rounded.Search_off
+                    )
+                }
+                // Switches stand together as one segmented group, as the settings keep theirs, while
+                // every other option keeps a card of its own
+                shownOptions.runsBy { resolveOptionKind(it, valueOf(it)) == OptionKind.BooleanToggle }.forEach { [toggles, run] ->
+                    if (toggles && run.size > 1) {
+                        SettingsGroup { run.forEach { editor(it) } }
+                    } else {
+                        run.forEach { editor(it) }
+                    }
                 }
             }
         }
     }
 
     // Color picker dialog
-    DialogHost(target = showColorPicker.value) { [key, currentColor] ->
+    DialogHost(target = pickedColor) { [key, currentColor] ->
         ColorPickerDialog(
             title = options.find { it.key == key }?.title ?: key,
             currentColor = currentColor,
             onColorSelected = { newColor ->
                 onValueChange(key, newColor)
-                showColorPicker.value = null
+                pickedColor = null
             },
-            onDismiss = { showColorPicker.value = null }
+            onDismiss = { pickedColor = null }
         )
     }
 }
@@ -628,7 +618,7 @@ private fun ColorOptionWithPresets(
                     text = it,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
-                    color = dialogTextColor(),
+                    color = MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth(),
                     label = "colorOptionSwatchName"
@@ -923,7 +913,7 @@ private fun ImageInputOption(
                     recommendedSize.height.toString()
                 ),
                 style = MaterialTheme.typography.bodySmall,
-                color = dialogSecondaryTextColor()
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }

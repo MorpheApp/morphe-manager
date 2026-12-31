@@ -16,6 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.morphe.manager.R
 import app.morphe.manager.domain.apk.AppDataResolver
 import app.morphe.manager.domain.apk.AppDataSource
 import app.morphe.manager.domain.apk.PM
@@ -37,11 +38,11 @@ import app.morphe.manager.domain.repository.displayedOptionValues
 import app.morphe.manager.domain.selection.CopySelectionCandidate
 import app.morphe.manager.patcher.runtime.jvm.JvmInstallation
 import app.morphe.manager.network.api.AccessTokens
-import app.morphe.manager.network.api.TokenHost
 import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.ui.model.CopyTarget
-import app.morphe.manager.ui.model.PatchEntry
+import app.morphe.manager.ui.model.SavedSelection
+import app.morphe.manager.ui.model.SourcePatchEntries
 import app.morphe.manager.ui.model.patchEntries
 import app.morphe.manager.util.ApkDownloadHelperContract
 import kotlinx.coroutines.Dispatchers
@@ -88,7 +89,7 @@ class SettingsViewModel(
     private val patchBundleRepository: PatchBundleRepository,
     private val appDataResolver: AppDataResolver,
     private val pm: PM,
-    private val tokens: AccessTokens,
+    tokens: AccessTokens,
     private val appContext: Context,
     private val updateDelivery: UpdateNotificationDelivery,
     jvmInstallation: JvmInstallation,
@@ -191,28 +192,6 @@ class SettingsViewModel(
     val accessTokens = tokens.savedTokens
 
     val rejectedTokenHosts = tokens.rejectedHosts
-
-    /** The access tokens dialog while it is open, see [openAccessTokens]. */
-    var accessTokensEditor by mutableStateOf<AccessTokensEditor?>(null)
-        private set
-
-    /** Opens the access tokens dialog on the saved tokens. */
-    fun openAccessTokens() = viewModelScope.launch {
-        accessTokensEditor = AccessTokensEditor(
-            tokens = tokens,
-            prefs = prefs,
-            scope = viewModelScope,
-            saved = tokens.savedTokens.first(),
-            // The token that needs a look is the one to open on
-            initialHost = tokens.rejectedHosts.first().firstOrNull() ?: TokenHost.entries.first(),
-            includeInExport = prefs.includeGitHubPatInExports.get(),
-            onDone = ::closeAccessTokens
-        )
-    }
-
-    fun closeAccessTokens() {
-        accessTokensEditor = null
-    }
 
     fun setAfterPatching(action: AfterPatching) = viewModelScope.launch {
         prefs.afterPatching.update(action)
@@ -431,41 +410,30 @@ class SettingsViewModel(
             optionsRepository.getOptionsCountForBundle(packageName, bundleUid)
         }
 
-    /** What is saved for an app from one source, as a list of it shows it. */
-    class SavedPatches(
-        val bundleUid: Int,
-        /** How many patches are selected, which [entries] can outnumber. */
-        val patchCount: Int,
-        /** The selected patches, then the ones only options are still kept for, dimmed. */
-        val entries: List<PatchEntry>
-    )
-
-    /** What is saved for [packageName] from [bundleUid], empty where nothing is. */
-    suspend fun loadSavedPatches(packageName: String, bundleUid: Int): List<SavedPatches> =
-        withContext(Dispatchers.IO) {
-            listOfNotNull(
+    /** What [selection] holds, source by source, those it holds nothing from left out. */
+    suspend fun loadSavedPatches(selection: SavedSelection): List<SourcePatchEntries> = withContext(Dispatchers.IO) {
+        when (selection) {
+            is SavedSelection.Source -> listOfNotNull(
                 savedPatches(
-                    packageName = packageName,
-                    bundleUid = bundleUid,
-                    patchList = selectionRepository.exportForPackageAndBundle(packageName, bundleUid),
-                    rawOptions = optionsRepository.exportOptionsForBundle(packageName, bundleUid)
+                    packageName = selection.packageName,
+                    bundleUid = selection.bundleUid,
+                    patchList = selectionRepository.exportForPackageAndBundle(selection.packageName, selection.bundleUid),
+                    rawOptions = optionsRepository.exportOptionsForBundle(selection.packageName, selection.bundleUid)
                 )
             )
-        }
 
-    /** What [set] holds, source by source, those it holds nothing from left out. */
-    suspend fun loadSavedPatches(set: SelectionSetSummary): List<SavedPatches> =
-        withContext(Dispatchers.IO) {
-            val stored = setRepository.stored(set.uid) ?: return@withContext emptyList()
-            (stored.patches.keys + stored.options.keys).mapNotNull { bundleUid ->
-                savedPatches(
-                    packageName = stored.packageName,
-                    bundleUid = bundleUid,
-                    patchList = stored.patches[bundleUid].orEmpty(),
-                    rawOptions = stored.options[bundleUid].orEmpty()
-                )
-            }
+            is SavedSelection.Set -> setRepository.stored(selection.uid)?.let { stored ->
+                (stored.patches.keys + stored.options.keys).mapNotNull { bundleUid ->
+                    savedPatches(
+                        packageName = stored.packageName,
+                        bundleUid = bundleUid,
+                        patchList = stored.patches[bundleUid].orEmpty(),
+                        rawOptions = stored.options[bundleUid].orEmpty()
+                    )
+                }
+            }.orEmpty()
         }
+    }
 
     /**
      * [patchList] and [rawOptions] saved from [bundleUid], named as the bundle names them today,
@@ -476,14 +444,17 @@ class SettingsViewModel(
         bundleUid: Int,
         patchList: List<String>,
         rawOptions: Map<String, Map<String, String>>
-    ): SavedPatches? {
+    ): SourcePatchEntries? {
         // Options outlive their patch being deselected, so those are listed too, dimmed as not in effect
         val keys = (patchList + rawOptions.keys).distinct()
         if (keys.isEmpty()) return null
         val selected = patchList.toSet()
         val patchInfos = targetBundlePatchInfos(packageName, bundleUid)
-        return SavedPatches(
-            bundleUid = bundleUid,
+        val source = patchBundleRepository.awaitSnapshot().sources.find { it.uid == bundleUid }
+        return SourcePatchEntries(
+            uid = bundleUid,
+            name = source?.name
+                ?: appContext.getString(R.string.settings_system_patch_selection_source_format, bundleUid.toString()),
             patchCount = patchList.size,
             entries = patchEntries(
                 keys = keys,
@@ -494,8 +465,13 @@ class SettingsViewModel(
         )
     }
 
+    /** What the open [selectionPanel] copies into, see [openCopy]. */
+    var copyTarget by mutableStateOf<CopyTarget?>(null)
+        private set
+
     /** Opens the panel [target] is copied into from, with what it can copy loading. */
     fun openCopy(target: CopyTarget) = viewModelScope.launch {
+        copyTarget = target
         val targetPatchNames = withContext(Dispatchers.IO) {
             targetBundlePatchNames(target.packageName, target.bundleUid)
         }

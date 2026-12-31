@@ -19,6 +19,21 @@ data class PatchEntry(
 )
 
 /**
+ * The patches of one source in a list, with their options.
+ *
+ * @param version The version of the source they come from, where the list tells it.
+ * @param patchCount How many of them are in effect, which the [entries] can outnumber.
+ */
+@Immutable
+data class SourcePatchEntries(
+    val uid: Int,
+    val name: String,
+    val entries: List<PatchEntry>,
+    val version: String? = null,
+    val patchCount: Int = entries.size
+)
+
+/**
  * Entries for stored [keys] with their [options]. Keys are suffixed on duplicate patch names, so each
  * is shown under [displayName] where the source still knows it.
  */

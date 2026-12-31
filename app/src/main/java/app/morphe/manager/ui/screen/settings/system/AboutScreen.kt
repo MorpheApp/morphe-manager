@@ -5,7 +5,6 @@
 
 package app.morphe.manager.ui.screen.settings.system
 
-import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
@@ -13,14 +12,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -30,7 +29,8 @@ import app.morphe.manager.BuildConfig
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.network.dto.AppUpdateCheck
-import app.morphe.manager.ui.screen.home.ManagerChangelogDialog
+import app.morphe.manager.ui.model.PeopleList
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.AboutLink
 import app.morphe.manager.ui.viewmodel.AboutViewModel
@@ -57,10 +57,13 @@ private const val TILE_COLUMNS = 2
  * The manager itself: what it is, its version with the update there is for it, the project's
  * links and the people behind it. Laid out as the About dialog of the patched apps is, so the two
  * read as one.
+ *
+ * @param onOpen Opens another screen from this one, such as the update.
  */
 @Composable
-fun DialogHostScope.AboutDialog(
-    onDismiss: () -> Unit,
+fun AboutScreen(
+    onOpen: (Screen) -> Unit,
+    onBack: () -> Unit,
     themeViewModel: ThemeSettingsViewModel = koinViewModel(),
     aboutViewModel: AboutViewModel = koinViewModel()
 ) {
@@ -70,8 +73,6 @@ fun DialogHostScope.AboutDialog(
 
     LaunchedEffect(Unit) { aboutViewModel.checkForUpdate() }
     var showPillDialog by remember { mutableStateOf(false) }
-    var showUpdateDialog by rememberSaveable { mutableStateOf(false) }
-    var peopleList by rememberSaveable { mutableStateOf<PeopleList?>(null) }
 
     DialogHost(visible = showPillDialog) {
         RedPillDialog(
@@ -83,76 +84,55 @@ fun DialogHostScope.AboutDialog(
         )
     }
 
-    DialogHost(visible = showUpdateDialog) {
-        ManagerChangelogDialog(
-            onDismiss = { showUpdateDialog = false },
-            expectsUpdate = true
+    SubpageScaffold(title = stringResource(R.string.settings_system_about), onBack = onBack) {
+        AboutHeader()
+
+        VersionCard(
+            updateCheck = updateCheck,
+            onUpdateClick = { onOpen(Screen.ManagerChangelog(expectsUpdate = true)) },
+            onPillsFound = { showPillDialog = true }
         )
-    }
 
-    DialogHost(target = peopleList) { list ->
-        PeopleDialog(list = list, onDismiss = { peopleList = null })
-    }
-
-    AppDialog(
-        onDismissRequest = onDismiss,
-        footer = {
-            DismissFooter(onDismiss = onDismiss)
-        }
-    ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
-        ) {
-            AboutHeader()
-
-            VersionCard(
-                updateCheck = updateCheck,
-                onUpdateClick = { showUpdateDialog = true },
-                onPillsFound = { showPillDialog = true }
+        Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
+            Text(
+                text = stringResource(R.string.about_links),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = Defaults.SpaceExtraSmall)
             )
-
-            Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
-                Text(
-                    text = stringResource(R.string.about_links),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = dialogSecondaryTextColor(),
-                    modifier = Modifier.padding(horizontal = Defaults.SpaceExtraSmall)
-                )
-                // Leads the links on a row of its own, as what keeps the project going
-                AboutTile(
-                    link = AboutViewModel.donateLink,
-                    onClick = { openUrl(AboutViewModel.donateLink.url) },
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
-                )
-                AboutViewModel.links.chunked(TILE_COLUMNS).forEach { row ->
-                    TileRow {
-                        row.forEach { link ->
-                            AboutTile(
-                                link = link,
-                                onClick = { openUrl(link.url) },
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                        // Keeps the last tile of an odd count as wide as the ones above it
-                        repeat(TILE_COLUMNS - row.size) { Spacer(modifier = Modifier.weight(1f)) }
-                    }
-                }
-                // The people behind the project close the same block the links are in
+            // Leads the links on a row of its own, as what keeps the project going
+            AboutTile(
+                link = AboutViewModel.donateLink,
+                onClick = { openUrl(AboutViewModel.donateLink.url) },
+                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
+            )
+            AboutViewModel.links.chunked(TILE_COLUMNS).forEach { row ->
                 TileRow {
-                    AboutTile(
-                        title = stringResource(R.string.contributors),
-                        icon = MaterialSymbols.Rounded.Group,
-                        onClick = { peopleList = PeopleList.CONTRIBUTORS },
-                        modifier = Modifier.weight(1f)
-                    )
-                    AboutTile(
-                        title = stringResource(R.string.supporters),
-                        icon = MaterialSymbols.Rounded.Volunteer_activism,
-                        onClick = { peopleList = PeopleList.SUPPORTERS },
-                        modifier = Modifier.weight(1f)
-                    )
+                    row.forEach { link ->
+                        AboutTile(
+                            link = link,
+                            onClick = { openUrl(link.url) },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                    // Keeps the last tile of an odd count as wide as the ones above it
+                    repeat(TILE_COLUMNS - row.size) { Spacer(modifier = Modifier.weight(1f)) }
                 }
+            }
+            // The people behind the project close the same block the links are in
+            TileRow {
+                AboutTile(
+                    title = stringResource(R.string.contributors),
+                    icon = MaterialSymbols.Rounded.Group,
+                    onClick = { onOpen(Screen.People(PeopleList.CONTRIBUTORS)) },
+                    modifier = Modifier.weight(1f)
+                )
+                AboutTile(
+                    title = stringResource(R.string.supporters),
+                    icon = MaterialSymbols.Rounded.Volunteer_activism,
+                    onClick = { onOpen(Screen.People(PeopleList.SUPPORTERS)) },
+                    modifier = Modifier.weight(1f)
+                )
             }
         }
     }
@@ -161,7 +141,7 @@ fun DialogHostScope.AboutDialog(
 /** The logo beside the name, on a plain tile as the manager sets off every other object it shows. */
 @Composable
 private fun AboutHeader() {
-    val textColor = dialogTextColor()
+    val textColor = MaterialTheme.colorScheme.onSurface
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -189,7 +169,7 @@ private fun AboutHeader() {
             Text(
                 text = stringResource(R.string.about_component),
                 style = MaterialTheme.typography.bodyMedium,
-                color = dialogSecondaryTextColor()
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }
@@ -207,7 +187,7 @@ private fun VersionCard(
     onUpdateClick: () -> Unit,
     onPillsFound: () -> Unit
 ) {
-    val view = LocalView.current
+    val haptics = LocalHapticFeedback.current
     val currentOnPillsFound by rememberUpdatedState(onPillsFound)
     var versionTaps by remember { mutableIntStateOf(0) }
 
@@ -220,6 +200,7 @@ private fun VersionCard(
 
     SurfaceCard(
         cornerRadius = Defaults.CornerLargeIncreased,
+        showBorder = true,
         // The whole card counts the taps, silently: nothing about it says there is anything to find.
         // A touch gesture alone, so neither a remote nor a screen reader stops on it on the way to the update
         modifier = Modifier.pointerInput(Unit) {
@@ -228,13 +209,13 @@ private fun VersionCard(
                 when {
                     versionTaps >= PILL_TAP_COUNT -> {
                         versionTaps = 0
-                        view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                         currentOnPillsFound()
                     }
                     // The halfway point is where the taps start answering back,
                     // enough of a hint to keep going without naming what is coming
                     versionTaps > PILL_TAP_COUNT / 2 ->
-                        view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                        haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
                 }
             }
         }
@@ -331,7 +312,7 @@ private fun AboutTile(
 )
 
 /**
- * One thing the About dialog leads to, a link or a list of people, named in words so that no tile
+ * One thing the About screen leads to, a link or a list of people, named in words so that no tile
  * has to be guessed from its icon.
  */
 @Composable
@@ -345,6 +326,7 @@ private fun AboutTile(
     SurfaceCard(
         onClick = onClick,
         color = color,
+        showBorder = true,
         modifier = modifier
     ) {
         Row(

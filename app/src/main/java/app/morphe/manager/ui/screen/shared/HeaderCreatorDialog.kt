@@ -207,7 +207,7 @@ private fun HeaderVariantCard(layout: HeaderLayout, variant: HeaderVariant) {
             Text(
                 text = stringResource(R.string.adaptive_icon_gesture_hint),
                 style = MaterialTheme.typography.bodySmall,
-                color = dialogSecondaryTextColor(),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             )
         }
@@ -215,7 +215,7 @@ private fun HeaderVariantCard(layout: HeaderLayout, variant: HeaderVariant) {
         Text(
             text = stringResource(R.string.adaptive_icon_preview),
             style = MaterialTheme.typography.labelLarge,
-            color = dialogSecondaryTextColor()
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         AppBarPreview(layout, variant.theme, variant.picture, variant.transform)
 

@@ -116,7 +116,7 @@ fun ConfirmSubject(
             text = name,
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.SemiBold,
-            color = dialogTextColor(),
+            color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center
         )
     }

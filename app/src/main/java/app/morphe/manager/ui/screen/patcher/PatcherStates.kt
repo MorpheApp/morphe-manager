@@ -415,7 +415,7 @@ private fun ResultLayout(
             .navigationBarsPadding()
     ) {
         if (isLandscape()) {
-            // Each column as wide as a dialog's pane
+            // Each column as wide as a page's pane
             Row(
                 modifier = Modifier
                     .weight(1f)

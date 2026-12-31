@@ -5,15 +5,10 @@
 
 package app.morphe.manager.ui.screen.home
 
-import android.content.pm.PackageInfo
-import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.*
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
@@ -21,13 +16,11 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
@@ -44,7 +37,6 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.util.lerp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -56,13 +48,11 @@ import app.morphe.manager.domain.bundles.versionStatus
 import app.morphe.manager.domain.installer.HiddenMountCause
 import app.morphe.manager.domain.installer.shareApks
 import app.morphe.manager.domain.links.AppLinksStatus
-import app.morphe.manager.notification.UserMessages
-import app.morphe.manager.ui.model.AppChangelogRequest
-import app.morphe.manager.ui.model.AppliedPatchBundleUi
+import app.morphe.manager.ui.model.PatchedApp
 import app.morphe.manager.ui.model.installOffers
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.ui.screen.sources.*
 import app.morphe.manager.ui.screen.shared.Animations
 import app.morphe.manager.ui.theme.AppCardColorDefaults
 import app.morphe.manager.ui.viewmodel.HomeViewModel
@@ -75,32 +65,37 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
-import org.koin.compose.koinInject
+import org.koin.core.parameter.parametersOf
 
 /**
- * Dialog for installed app info and actions.
+ * What is known of the app patched here that is installed as [packageName]: its state, what went
+ * into it and what its sources have for it since, over what can be done with it. A window with the
+ * room sets the actions beside the information rather than under it.
+ *
+ * @param onOpen Opens a screen this one leads to, such as the patches that went into the app.
  */
 @Composable
-fun DialogHostScope.InstalledAppInfoDialog(
+fun InstalledAppInfoScreen(
     packageName: String,
-    onDismiss: () -> Unit,
-    onRepatch: (InstalledApp) -> Unit,
     homeViewModel: HomeViewModel,
-    viewModel: InstalledAppInfoViewModel,
-    installViewModel: InstallViewModel = koinViewModel()
+    onOpen: (Screen) -> Unit,
+    onBack: () -> Unit,
+    installViewModel: InstallViewModel = sharedViewModel(),
+    viewModel: InstalledAppInfoViewModel = koinViewModel { parametersOf(packageName, installViewModel) }
 ) {
     val context = LocalContext.current
-    val messages = koinInject<UserMessages>()
-    val installedApp = viewModel.installedApp
     val appInfo = viewModel.appInfo
-    val appliedPatches = viewModel.appliedPatches
-    val isLoading = viewModel.isLoading
+    val appliedPatches by viewModel.appliedPatches.collectAsStateWithLifecycle()
+    // Kept once the app is removed, so the page leaves as it stood
+    val installedApp = rememberLatest(viewModel.installedApp)
+    val loadedApp = installedApp?.takeUnless { viewModel.isLoading }
 
-    // Get installation state
+    val isRemoved = viewModel.isRemoved
+    LaunchedEffect(isRemoved) {
+        if (isRemoved) onBack()
+    }
+
     val installState = installViewModel.installState
-    val isInstalling = installState is InstallViewModel.InstallState.Installing
-    val mountOperation = installViewModel.mountOperation
-    val mountStageLabel = installState.stageLabel()
 
     // Get update status from the shared HomeViewModel instance
     val appUpdates by homeViewModel.apps.appUpdatesAvailable.collectAsStateWithLifecycle()
@@ -147,36 +142,23 @@ fun DialogHostScope.InstalledAppInfoDialog(
     // Accent color resolution order: bundle metadata (appIconColor) -> default. Read from every
     // source, a disabled one included, so the app keeps its color with nothing left to patch it.
     // originalPackageName needed because metadata is keyed by original pkg, not patched.
-    val infoAccentColor = rememberAppColor(viewModel.installedApp?.originalPackageName ?: packageName)
-        ?: AppCardColorDefaults.defaultDownloadColor
+    val infoAccentColor = rememberAppColor(catalogPackageName) ?: AppCardColorDefaults.defaultDownloadColor
 
-    // Dialog states
-    val showUninstallConfirm = remember { mutableStateOf(false) }
-    val showDeleteDialog = remember { mutableStateOf(false) }
-    // The applied patches and the web links open in place of the information, under its header
-    var page by rememberSaveable { mutableStateOf(InfoPage.Main) }
+    var showUninstallConfirm by remember { mutableStateOf(false) }
+    var showDeleteDialog by remember { mutableStateOf(false) }
+    var showMountWarning by remember { mutableStateOf(false) }
 
     // The link selection can also change on a system screen, which is left by coming back here
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         viewModel.refreshAppLinks()
     }
-    val changelogRequest = remember { mutableStateOf<AppChangelogRequest?>(null) }
-    val showMountWarningDialog = remember { mutableStateOf(false) }
-    val signatureConflict = remember { mutableStateOf<InstallViewModel.InstallState.Conflict?>(null) }
-    val pendingMountWarningAction = remember { mutableStateOf<(() -> Unit)?>(null) }
-
-    // Content entrance animation
-    val entered = remember { mutableStateOf(false) }
 
     val scope = rememberCoroutineScope()
 
-    // Bundle data
-    val sources by homeViewModel.patchBundleRepository.sources.collectAsStateWithLifecycle()
-    val appliedBundles by viewModel.appliedBundles.collectAsStateWithLifecycle()
     val appChangelogs by homeViewModel.apps.appChangelogs.collectAsStateWithLifecycle()
     val appChangelog = appChangelogs[packageName]
     val onShowChangelog: (() -> Unit)? = appChangelog?.let { changelog ->
-        { scope.launch { changelogRequest.value = homeViewModel.apps.changelogRequest(changelog) } }
+        { onOpen(Screen.Changelog(changelog.request)) }
     }
     // The rebuild banner reads out the notes of the update it offers, so the info row leaves them to it
     val updateChangelog = onShowChangelog?.takeIf { showsRebuildBanner && appChangelog.updates.isNotEmpty() }
@@ -198,44 +180,11 @@ fun DialogHostScope.InstalledAppInfoDialog(
 
     val exporter = rememberApkExporter()
 
-    // Refresh app state on every launch
-    LaunchedEffect(Unit) {
-        viewModel.refreshCurrentAppState()
-    }
-
-    var hadMountOperation by remember { mutableStateOf(false) }
-    LaunchedEffect(mountOperation) {
-        if (mountOperation != null) {
-            hadMountOperation = true
-        } else if (hadMountOperation) {
-            hadMountOperation = false
-            viewModel.refreshCurrentAppState()
-        }
-    }
-
-    EventEffect(flow = viewModel.closeRequests) { onDismiss() }
-
-    // Handle install result. The installer outlives the dialog, so whatever it last ended with is
-    // left for its own screen and only a result reached while this dialog is open is handled here
-    val installStateAtOpen = remember { installState }
-    LaunchedEffect(installState) {
-        if (installState === installStateAtOpen) return@LaunchedEffect
-        when (installState) {
-            is InstallViewModel.InstallState.Installed ->
-                viewModel.onInstalled(installState.packageName, installViewModel.currentInstallType)
-            is InstallViewModel.InstallState.Conflict -> {
-                signatureConflict.value = installState
-            }
-            is InstallViewModel.InstallState.Error -> {
-                // Show the error
-                messages.show(installState.message)
-            }
-            else -> {}
-        }
-    }
-
     @Composable
-    fun DialogAppIcon(modifier: Modifier) {
+    fun InstalledAppIcon(modifier: Modifier) {
+        // Resolved by name when the record has no metadata to show. A record whose artifacts are
+        // gone carries no icon either, and the glass placeholder tinted to the app's accent is what
+        // the home card shows for it
         AppIcon(
             packageInfo = viewModel.appInfo,
             packageName = packageName,
@@ -249,40 +198,28 @@ fun DialogHostScope.InstalledAppInfoDialog(
     // Head of the delete and uninstall confirmations
     @Composable
     fun AppConfirmSubject() {
-        ConfirmSubject(name = appLabel) { modifier -> DialogAppIcon(modifier) }
+        ConfirmSubject(name = appLabel) { modifier -> InstalledAppIcon(modifier) }
     }
 
-    // Everything this dialog opens wears the app's color, as the dialog itself does
+    // Every question raised over the page wears the app's color, as the page itself does
     ProvideAccent(infoAccentColor) {
         InstallerFlowDialogs(installViewModel)
 
-        // What the sources this app was patched from changed for it
-        AppChangelogHost(
-            request = changelogRequest.value,
-            sources = sources,
-            onDismissRequest = { changelogRequest.value = null }
-        )
-
-        // Mount warning dialog
-        DialogHost(visible = showMountWarningDialog.value) {
+        DialogHost(visible = showMountWarning) {
             ConfirmDialog(
                 title = stringResource(R.string.warning),
                 message = stringResource(R.string.installer_mount_warning_install),
                 primaryText = stringResource(android.R.string.ok),
                 isPrimaryDestructive = false,
                 onConfirm = {
-                    showMountWarningDialog.value = false
-                    pendingMountWarningAction.value?.invoke()
-                    pendingMountWarningAction.value = null
+                    showMountWarning = false
+                    viewModel.installSavedCopy()
                 },
-                onDismiss = {
-                    showMountWarningDialog.value = false
-                    pendingMountWarningAction.value = null
-                }
+                onDismiss = { showMountWarning = false }
             )
         }
 
-        DialogHost(visible = showUninstallConfirm.value) {
+        DialogHost(visible = showUninstallConfirm) {
             ConfirmDialog(
                 title = stringResource(R.string.home_app_info_uninstall_title),
                 message = stringResource(R.string.home_app_info_uninstall_removes_data),
@@ -290,43 +227,34 @@ fun DialogHostScope.InstalledAppInfoDialog(
                 subject = { AppConfirmSubject() },
                 onConfirm = {
                     viewModel.uninstall()
-                    showUninstallConfirm.value = false
+                    showUninstallConfirm = false
                 },
-                onDismiss = { showUninstallConfirm.value = false }
+                onDismiss = { showUninstallConfirm = false }
             )
         }
 
-        DialogHost(target = signatureConflict.value) { conflict ->
+        DialogHost(target = viewModel.installConflict) { conflict ->
             SignatureConflictDialog(
                 title = stringResource(R.string.patcher_conflict_title),
                 name = appLabel,
                 message = conflict.hint.text(LocalResources.current),
-                icon = { DialogAppIcon(Modifier.fillMaxSize()) },
+                icon = { InstalledAppIcon(Modifier.fillMaxSize()) },
                 keys = conflict.keys,
                 onUninstall = if (conflict.canUninstall) {
-                    {
-                        signatureConflict.value = null
-                        installViewModel.requestUninstall(conflict.packageName, installAfterUninstall = true)
-                    }
+                    { installViewModel.requestUninstall(conflict.packageName, installAfterUninstall = true) }
                 } else {
                     null
                 },
-                onDismiss = {
-                    signatureConflict.value = null
-                    installViewModel.resetInstallState()
-                },
+                onDismiss = installViewModel::resetInstallState,
                 onIgnore = if (conflict.canIgnoreSignatureMismatch) {
-                    {
-                        signatureConflict.value = null
-                        installViewModel.installIgnoringSignatureMismatch()
-                    }
+                    installViewModel::installIgnoringSignatureMismatch
                 } else {
                     null
                 }
             )
         }
 
-        DialogHost(visible = showDeleteDialog.value) {
+        DialogHost(visible = showDeleteDialog) {
             val isSavedOnly = installedApp?.installType == InstallType.SAVED
             val items = buildList {
                 if (isSavedOnly) {
@@ -347,9 +275,9 @@ fun DialogHostScope.InstalledAppInfoDialog(
                 primaryText = stringResource(R.string.delete),
                 onConfirm = {
                     viewModel.removeAppCompletely()
-                    showDeleteDialog.value = false
+                    showDeleteDialog = false
                 },
-                onDismiss = { showDeleteDialog.value = false },
+                onDismiss = { showDeleteDialog = false },
                 subject = { AppConfirmSubject() },
                 items = items,
                 itemsTitle = stringResource(R.string.home_app_info_remove_app_warning),
@@ -358,113 +286,37 @@ fun DialogHostScope.InstalledAppInfoDialog(
         }
     }
 
-    // The flow opens over this dialog rather than in its place, so backing out of it lands here,
-    // and patching closes the two together as the patcher opens
-    fun handlePatchClick() {
-        val app = viewModel.installedApp ?: return
-        onRepatch(app)
-    }
+    // Opened over this page, so backing out of it lands here
+    PatchFlowDialogs(homeViewModel = homeViewModel, onOpen = onOpen)
 
-    val subpage = when (page) {
-        InfoPage.Main -> null
-        InfoPage.AppliedPatches -> rememberAppliedPatchesPage(appLabel = appLabel, bundles = appliedBundles)
-        // Gone with the links, should the app drop them while the page is open
-        InfoPage.AppLinks -> viewModel.appLinksStatus?.takeIf { it.hasSupportedLinks }?.let { status ->
-            val controls = rememberAppLinksControls(
-                packageName = installedApp?.currentPackageName ?: packageName,
-                status = status,
-                onRefresh = viewModel::refreshAppLinks
-            )
-            InfoSubpage(
-                page = page,
-                subtitle = stringResource(R.string.app_links_title),
-                actions = controls.actions
-            ) {
-                DetailsBody(modifier = Modifier.fillMaxSize()) {
-                    AppLinksContent(status = status, controls = controls)
-                }
-            }
-        }
-    }
-
-    val loadedApp = installedApp?.takeUnless { isLoading }
-    // A window with the room sets the actions, or the page opened in their place, beside the
-    // information rather than under it
     val split = hasRoomForPanes()
 
-    // Writes the module again from the saved builds and mounts it, reinstalling the matching
-    // original first when another version replaced it
-    fun reinstallSavedMount(app: InstalledApp) {
-        viewModel.savedApkFile()?.let { savedFile ->
-            installViewModel.installSavedMount(
-                outputFile = savedFile,
-                packageName = app.currentPackageName,
-                onPersistApp = { _, _ ->
-                    viewModel.updateInstallType(
-                        packageName = app.currentPackageName,
-                        newInstallType = InstallType.MOUNT
-                    )
-                    true
-                }
-            )
-        }
-    }
-
-    // Installs the saved patched build. A Mount build is always mounted, while any other one warns
-    // first when apps are mounted by default
-    fun installSavedCopy(app: InstalledApp) {
-        viewModel.savedApkFile()?.let { savedFile ->
-            val installAction = {
-                if (app.reinstallsByMount(viewModel.mountsByDefault)) {
-                    reinstallSavedMount(app)
-                } else {
-                    // The install result handler records the install type once it lands
-                    installViewModel.install(
-                        outputFile = savedFile,
-                        originalPackageName = app.originalPackageName,
-                        onPersistApp = { _, _ -> true }
-                    )
-                }
-            }
-            if (viewModel.mountsByDefault && app.installType != InstallType.MOUNT) {
-                pendingMountWarningAction.value = installAction
-                showMountWarningDialog.value = true
-            } else {
-                installAction()
-            }
-        }
-    }
-
     // Offered only once another version, usually a store update, replaced the mount. An unmounted
-    // app still at its patched version is mounted again instead. The builds Morphe saved come
-    // first, and the copies the root module keeps stand in where they are gone
+    // app still at its patched version is mounted again instead
     val installedVersion = appInfo?.versionName
-    val restoresSavedBuilds = viewModel.hasSavedCopy && viewModel.hasOriginalApk
     val mountRestore = if (
         loadedApp != null &&
         viewModel.isInstallStateNotPatched &&
         loadedApp.installType == InstallType.MOUNT &&
-        (restoresSavedBuilds || viewModel.canRestoreFromModule) &&
+        viewModel.canRestoreMount &&
         installedVersion != null && installedVersion != loadedApp.version
     ) {
         MountRestore(
             versions = installedVersion.withVersionPrefix() to loadedApp.version.withVersionPrefix(),
-            label = mountStageLabel,
-            isRunning = isInstalling,
-            onRestore = {
-                if (restoresSavedBuilds) reinstallSavedMount(loadedApp)
-                else installViewModel.restoreMountFromModule(loadedApp.currentPackageName, loadedApp.version)
-            },
+            label = installState.stageLabel(),
+            isRunning = installState is InstallViewModel.InstallState.Installing,
+            onRestore = viewModel::restoreMount,
             onOpenPlayStore = if (viewModel.isReplacedByPlayStore) {
                 { context.openPlayStorePage(loadedApp.currentPackageName) }
             } else null
         )
     } else null
 
-    // Stagger index counter: hero header is index 0, the banners always 1, so later indices hold
-    // whatever banners show. They share the info's row, since an empty row of their own counts as
-    // scrolled past and fades the list's top while it rests there
-    val infoItems: LazyListScope.(InstalledApp) -> Unit = { app ->
+    val infoItem: LazyListScope.(InstalledApp) -> Unit = { app ->
+        val subject = PatchedApp(app.currentPackageName, app.originalPackageName, appLabel)
+        val onOpenAppLinks = { onOpen(Screen.AppLinks(subject)) }
+        // The banners share the info's row, since an empty row of their own counts as scrolled past
+        // and fades the list's top while it rests there
         item(key = "info") {
             Column {
                 InstalledAppBanners(
@@ -472,32 +324,28 @@ fun DialogHostScope.InstalledAppInfoDialog(
                     showsRebuildBanner = showsRebuildBanner,
                     versionBehind = offers.versionBehind,
                     versionAhead = offers.versionAhead,
-                    entered = entered.value,
-                    staggerIndex = 1,
                     mountRestore = mountRestore,
                     hiddenMountCause = hiddenMountCauses[app.currentPackageName]
                         .takeIf { viewModel.isMounted },
-                    onPatch = { onRepatch(app) },
+                    onPatch = { homeViewModel.repatch(app) },
                     onShowUpdateChangelog = updateChangelog,
                     onIgnoreVersion = onIgnoreVersion,
-                    onOpenAppLinks = { page = InfoPage.AppLinks }
+                    onOpenAppLinks = onOpenAppLinks
                 )
-                StaggeredItem(entered = entered.value, index = 2) {
-                    InfoSection(
-                        installedApp = app,
-                        supportedVersion = supportedVersion?.version,
-                        onStopIgnoringVersion = onStopIgnoringVersion,
-                        onStopIgnoringPatchUpdate = onStopIgnoringPatchUpdate,
-                        appliedPatches = appliedPatches,
-                        bundlesUsedSummary = bundlesUsedSummary,
-                        appLinksStatus = viewModel.appLinksStatus,
-                        installedApkSize = viewModel.installedApkSize,
-                        installedApkAbis = viewModel.installedApkAbis,
-                        onShowPatches = { page = InfoPage.AppliedPatches },
-                        onShowChangelog = onShowChangelog.takeIf { updateChangelog == null },
-                        onOpenAppLinks = { page = InfoPage.AppLinks }
-                    )
-                }
+                InfoSection(
+                    installedApp = app,
+                    supportedVersion = supportedVersion?.version,
+                    onStopIgnoringVersion = onStopIgnoringVersion,
+                    onStopIgnoringPatchUpdate = onStopIgnoringPatchUpdate,
+                    appliedPatches = appliedPatches,
+                    bundlesUsedSummary = bundlesUsedSummary,
+                    appLinksStatus = viewModel.appLinksStatus,
+                    installedApkSize = viewModel.installedApkSize,
+                    installedApkAbis = viewModel.installedApkAbis,
+                    onShowPatches = { onOpen(Screen.AppliedPatches(subject)) },
+                    onShowChangelog = onShowChangelog.takeIf { updateChangelog == null },
+                    onOpenAppLinks = onOpenAppLinks
+                )
             }
         }
     }
@@ -505,211 +353,101 @@ fun DialogHostScope.InstalledAppInfoDialog(
     val actionsTop = if (split) 0.dp else Defaults.SpaceMedium
     val actionItems: LazyListScope.(InstalledApp) -> Unit = { app ->
         item(key = "actions") {
-            StaggeredItem(entered = entered.value, index = 3) {
-                ActionsSection(
-                    // Left out where a banner above already carries it
-                    primary = ActionItem(
-                        text = stringResource(R.string.patch),
-                        icon = MaterialSymbols.Rounded.Auto_fix_high,
-                        onClick = ::handlePatchClick,
-                        enabled = availablePatches > 0
-                    ).takeIf { !offers.bannerOffersPatch },
-                    groups = installedAppActionGroups(
-                        viewModel = viewModel,
-                        installViewModel = installViewModel,
-                        installedApp = app,
-                        restoreOfferedAbove = mountRestore != null,
-                        onInstallSavedCopy = { installSavedCopy(app) },
-                        onExport = { viewModel.savedApkFile()?.let { exporter.export(it, exportFileName) } },
-                        onShare = shareSaved,
-                        onUninstall = { showUninstallConfirm.value = true },
-                        onDelete = { showDeleteDialog.value = true }
-                    ),
-                    modifier = Modifier.padding(top = actionsTop)
-                )
-            }
+            ActionsSection(
+                // Left out where a banner above already carries it
+                primary = ActionItem(
+                    text = stringResource(R.string.patch),
+                    icon = MaterialSymbols.Rounded.Auto_fix_high,
+                    onClick = { homeViewModel.repatch(app) },
+                    enabled = availablePatches > 0
+                ).takeIf { !offers.bannerOffersPatch },
+                groups = installedAppActionGroups(
+                    viewModel = viewModel,
+                    installViewModel = installViewModel,
+                    installedApp = app,
+                    restoreOfferedAbove = mountRestore != null,
+                    onInstallSavedCopy = {
+                        if (viewModel.installSwitchesToMount) showMountWarning = true else viewModel.installSavedCopy()
+                    },
+                    onExport = { viewModel.savedApkFile()?.let { exporter.export(it, exportFileName) } },
+                    onShare = shareSaved,
+                    onUninstall = { showUninstallConfirm = true },
+                    onDelete = { showDeleteDialog = true }
+                ),
+                modifier = Modifier.padding(top = actionsTop)
+            )
         }
 
         if (!viewModel.hasOriginalApk) {
             item(key = "no_saved_apk") {
-                StaggeredItem(entered = entered.value, index = 4) {
-                    Footnote(
-                        text = stringResource(R.string.home_app_info_no_saved_apk),
-                        tone = SemanticTone.Warning,
-                        icon = MaterialSymbols.Rounded.Info,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = Defaults.SpaceMedium)
-                    )
-                }
-            }
-        }
-    }
-
-    // The first page holds the items it is handed, and the applied patches or web links open in its place
-    val infoPages = @Composable { items: LazyListScope.() -> Unit ->
-        DialogPages(
-            page = subpage,
-            key = { it?.page ?: InfoPage.Main },
-            modifier = Modifier.fillMaxSize()
-        ) { shown ->
-            if (shown != null) {
-                shown.content()
-            } else {
-                DialogLazyList(modifier = Modifier.fillMaxSize(), content = items)
-            }
-        }
-    }
-
-    // Main Dialog
-    ListDialog(
-        onDismissRequest = onDismiss,
-        dismissOnClickOutside = true,
-        accentColor = infoAccentColor,
-        // Only once the app is known, so a slow load does not head an empty dialog
-        header = loadedApp?.let { app ->
-            {
-                InstalledAppHeader(
-                    installedApp = app,
-                    appInfo = appInfo,
-                    packageName = packageName,
-                    appLabel = appLabel,
-                    accentColor = infoAccentColor,
-                    subpage = subpage,
-                    installedFormFactor = installedFormFactor
+                Footnote(
+                    text = stringResource(R.string.home_app_info_no_saved_apk),
+                    tone = SemanticTone.Warning,
+                    icon = MaterialSymbols.Rounded.Info,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = Defaults.SpaceMedium)
                 )
             }
+        }
+    }
+
+    PageScaffold(
+        header = {
+            PageHeader(
+                title = appLabel,
+                subtitle = loadedApp?.let { (appInfo?.versionName ?: it.version).withVersionPrefix() },
+                subtitleLoading = loadedApp == null,
+                icon = { modifier -> InstalledAppIcon(modifier) },
+                onBack = onBack
+            )
+            HeaderBadges(loadedApp?.let { app -> { InstalledAppBadges(app, installedFormFactor) } })
         },
-        footer = {
-            val awaitingConfirmation = installViewModel.installState.awaitsHiddenConfirmation()
-            // A page's own actions, and the way back to the information, take the place of Close.
-            // An install left waiting on a system dialog takes it on any page
-            AnimatedContent(
-                targetState = subpage to awaitingConfirmation,
-                contentKey = { [shown, awaiting] -> shown?.page to awaiting },
-                transitionSpec = Animations.fadeCrossfade(),
-                label = "installedAppInfoFooter"
-            ) { [shown, awaiting] ->
-                when {
-                    awaiting -> InstallConfirmationActions(
-                        onReopen = installViewModel::reopenInstaller,
-                        onCancel = installViewModel::cancelAwaitingInstall
-                    )
-                    shown == null -> DismissFooter(onDismiss = onDismiss)
-                    else -> DetailsFooter(
-                        dismissText = stringResource(R.string.back),
-                        onDismiss = { page = InfoPage.Main },
-                        actions = shown.actions
-                    )
+        accentColor = infoAccentColor,
+        alwaysShowBand = true,
+        footer = if (installState.awaitsHiddenConfirmation()) {
+            {
+                InstallConfirmationActions(
+                    onReopen = installViewModel::reopenInstaller,
+                    onCancel = installViewModel::cancelAwaitingInstall
+                )
+            }
+        } else null,
+        sidePane = if (split) {
+            {
+                AnimatedVisibility(visible = loadedApp != null, enter = Animations.fadeIn, exit = Animations.fadeOut) {
+                    PageLazyList { loadedApp?.let { actionItems(it) } }
                 }
             }
-        },
-        sidePane = if (split && loadedApp != null) {
-            { infoPages { actionItems(loadedApp) } }
         } else null
     ) {
-        // Back leaves a page for the information rather than closing the dialog. Registered within
-        // the dialog, after its own handler, since the last one registered is the first one asked
-        BackHandler(enabled = subpage != null) { page = InfoPage.Main }
-
-        AnimatedContent(
-            targetState = loadedApp,
-            contentKey = { it == null },
-            // Content brings its own entrance through the header and the staggered items, so a
-            // fade here would only stack on theirs and hold it back
-            transitionSpec = {
-                val enter = if (targetState == null) Animations.fadeIn else EnterTransition.None
-                enter togetherWith Animations.fadeOut
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            label = "installedAppInfo"
-        ) { app ->
-            if (app == null) {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    PulsingLogoIndicator(delayed = true)
-                }
-
-                return@AnimatedContent
-            }
-
-            // Starts together with the dialog's own enter, and only once content is here to
-            // animate, so a slow load does not skip the cascade
-            LaunchedEffect(Unit) { entered.value = true }
-
-            if (split) {
-                DialogLazyList(modifier = Modifier.fillMaxSize()) { infoItems(app) }
-            } else {
-                infoPages {
-                    infoItems(app)
-                    actionItems(app)
-                }
+        PageBody(loading = loadedApp == null) {
+            val app = loadedApp ?: return@PageBody
+            PageLazyList {
+                infoItem(app)
+                if (!split) actionItems(app)
             }
         }
     }
 }
 
 /**
- * The head of an installed app's information: its icon, name and version over chips saying what
- * the install is and when it was made. A [subpage] opened in place of the information names itself
- * instead, over its tabs.
+ * What an install is and when it was made. The clone and device chips sit between the two: they
+ * qualify the install the same way its type does, rather than dating it.
  */
 @Composable
-private fun InstalledAppHeader(
-    installedApp: InstalledApp,
-    appInfo: PackageInfo?,
-    packageName: String,
-    appLabel: String,
-    accentColor: Color,
-    subpage: InfoSubpage?,
-    installedFormFactor: FormFactor?
-) {
-    val relativeTime = remember(installedApp.patchedAt) { installedApp.patchedAt?.let { getRelativeTimeString(it) } }
+private fun InstalledAppBadges(installedApp: InstalledApp, installedFormFactor: FormFactor?) {
+    val [typeIcon, typeLabel] = installedApp.installType.badge
+    AppAccentBadge(text = stringResource(typeLabel), icon = typeIcon)
+    if (installedApp.isClone) {
+        AppAccentBadge(text = stringResource(R.string.clone), icon = AppStateIcons.Clone)
+    }
     // The home card marks it by its glyph alone, so the details name it in full
-    val formFactorMarks = rememberAppMetadata()[installedApp.originalPackageName]?.formFactors.orEmpty()
+    rememberAppMetadata()[installedApp.originalPackageName]?.formFactors.orEmpty()
         .marks(installedFormFactor)
-
-    // What the install is, then when it was made. The clone and device chips sit between them:
-    // they qualify the install the same way its type does, rather than dating it
-    val installBadges = buildList {
-        add(installedApp.installType.badge.let { [icon, label] -> icon to stringResource(label) })
-        if (installedApp.isClone) {
-            add(AppStateIcons.Clone to stringResource(R.string.clone))
-        }
-        formFactorMarks.forEach { add(it.icon to stringResource(it.label)) }
-        relativeTime?.let { add(MaterialSymbols.Rounded.Schedule to it) }
-    }
-    val badges = @Composable {
-        installBadges.forEach { [icon, label] ->
-            AppAccentBadge(text = label, icon = icon)
-        }
-    }
-
-    ListDialogHeader(
-        icon = { iconModifier ->
-            // Resolved by name when the record has no metadata to show. A record whose artifacts
-            // are gone carries no icon either, and the glass placeholder tinted to the app's accent
-            // is what the home card shows for it
-            AppIcon(
-                packageInfo = appInfo,
-                packageName = packageName,
-                storePackageName = installedApp.originalPackageName,
-                contentDescription = null,
-                placeholderGradientColors = listOf(accentColor),
-                modifier = iconModifier.clip(RoundedCornerShape(DialogHeaderDefaults.IconCornerRadius))
-            )
-        },
-        title = appLabel,
-        subtitle = subpage?.subtitle ?: (appInfo?.versionName ?: installedApp.version).withVersionPrefix(),
-        // Wraps rather than clips: a clone carries a chip more than other installs do
-        badges = if (subpage != null) null else { { badges() } },
-        content = subpage?.tabs,
-        alwaysShowBand = true
-    )
+        .forEach { AppAccentBadge(text = stringResource(it.label), icon = it.icon) }
+    val relativeTime = remember(installedApp.patchedAt) { installedApp.patchedAt?.let { getRelativeTimeString(it) } }
+    relativeTime?.let { AppAccentBadge(text = it, icon = MaterialSymbols.Rounded.Schedule) }
 }
 
 /**
@@ -722,8 +460,6 @@ private fun InstalledAppBanners(
     showsRebuildBanner: Boolean,
     versionBehind: AppVersionStatus?,
     versionAhead: AppVersionStatus?,
-    entered: Boolean,
-    staggerIndex: Int,
     mountRestore: MountRestore?,
     hiddenMountCause: HiddenMountCause?,
     onPatch: () -> Unit,
@@ -742,11 +478,7 @@ private fun InstalledAppBanners(
     )
 
     Column(modifier = modifier) {
-        BannerSlot(
-            visible = viewModel.isAppDeleted && !viewModel.isInstallStateNotPatched,
-            entered = entered,
-            staggerIndex = staggerIndex
-        ) {
+        BannerSlot(visible = viewModel.isAppDeleted && !viewModel.isInstallStateNotPatched) {
             WarningBanner(
                 icon = AppStateIcons.Uninstalled,
                 title = stringResource(R.string.home_app_info_app_deleted_warning),
@@ -755,11 +487,7 @@ private fun InstalledAppBanners(
                 isError = true
             )
         }
-        BannerSlot(
-            visible = viewModel.isInstallStateNotPatched,
-            entered = entered,
-            staggerIndex = staggerIndex
-        ) {
+        BannerSlot(visible = viewModel.isInstallStateNotPatched) {
             WarningBanner(
                 icon = AppStateIcons.NotPatched,
                 title = stringResource(R.string.home_unpatched_version_installed),
@@ -799,11 +527,7 @@ private fun InstalledAppBanners(
                 }
             )
         }
-        BannerSlot(
-            visible = viewModel.isInstallStateUnknown,
-            entered = entered,
-            staggerIndex = staggerIndex
-        ) {
+        BannerSlot(visible = viewModel.isInstallStateUnknown) {
             Notice(
                 text = stringResource(R.string.home_app_info_install_unverified),
                 tone = SemanticTone.Warning,
@@ -811,11 +535,7 @@ private fun InstalledAppBanners(
             )
         }
         val shownHiddenMountCause = rememberLatest(hiddenMountCause)
-        BannerSlot(
-            visible = hiddenMountCause != null,
-            entered = entered,
-            staggerIndex = staggerIndex
-        ) {
+        BannerSlot(visible = hiddenMountCause != null) {
             Notice(
                 text = stringResource(
                     if (shownHiddenMountCause == HiddenMountCause.NO_MOUNT_EXCLUSION) {
@@ -830,11 +550,7 @@ private fun InstalledAppBanners(
         }
         // Newer patches and a newer supported app version are both answered by rebuilding the
         // app, so they share a banner rather than stacking two with the same button
-        BannerSlot(
-            visible = showsRebuildBanner,
-            entered = entered,
-            staggerIndex = staggerIndex
-        ) {
+        BannerSlot(visible = showsRebuildBanner) {
             WarningBanner(
                 icon = if (versionBehind != null) {
                     AppStateIcons.NewerVersion
@@ -871,11 +587,7 @@ private fun InstalledAppBanners(
             )
         }
         // Last, since links opening in the browser is an inconvenience the app works fine with
-        BannerSlot(
-            visible = showsAppLinksBanner,
-            entered = entered,
-            staggerIndex = staggerIndex
-        ) {
+        BannerSlot(visible = showsAppLinksBanner) {
             WarningBanner(
                 icon = MaterialSymbols.Rounded.Link_off,
                 title = stringResource(R.string.app_links_unverified_banner_title),
@@ -912,15 +624,10 @@ private class MountRestore(
 
 /** One banner's place in the group, animated in and out of it. */
 @Composable
-private fun BannerSlot(
-    visible: Boolean,
-    entered: Boolean,
-    staggerIndex: Int,
-    content: @Composable () -> Unit
-) {
+private fun BannerSlot(visible: Boolean, content: @Composable () -> Unit) {
     FoldingVisibility(visible = visible) {
         Column {
-            StaggeredItem(entered = entered, index = staggerIndex, content = content)
+            content()
             Spacer(Modifier.height(Defaults.SpaceMedium))
         }
     }
@@ -1038,7 +745,7 @@ private fun WarningBanner(
                 VersionTransition(versions = it, contentColor = contentColor, readOutRes = versionsReadOutRes)
             }
 
-            // Buttons sit as far apart as the dialog's own, only the text over them sits closer
+            // Buttons sit as far apart as the page's own, only the text over them sits closer
             FoldingColumn(spacing = Defaults.SpaceMedium, modifier = Modifier.fillMaxWidth()) {
                 // Action button
                 PrimaryActionButton(
@@ -1068,40 +775,7 @@ private val InstallType.badge: Pair<ImageVector, Int>
         InstallType.DEFAULT -> MaterialSymbols.Rounded.Install_mobile to R.string.home_app_info_install_type_system_installer
     }
 
-/**
- * Wraps content with a staggered entrance animation.
- * Uses a single progress float (0 to 1); alpha, offsetY and scale are
- * derived via [lerp] - one Recomposition subscriber instead of three.
- * Each item appears [index] * [Animations.STAGGER_STEP] ms after [entered] becomes true.
- */
-@Composable
-private fun StaggeredItem(
-    entered: Boolean,
-    index: Int,
-    content: @Composable () -> Unit
-) {
-    val progress by animateFloatAsState(
-        targetValue = if (entered) 1f else 0f,
-        animationSpec = tween(
-            durationMillis = Defaults.ANIMATION_DURATION,
-            delayMillis = index * Animations.STAGGER_STEP,
-            easing = EaseOutCubic
-        ),
-        label = "itemProgress$index"
-    )
-    Box(
-        modifier = Modifier.graphicsLayer {
-            alpha = progress
-            translationY = lerp(28f, 0f, progress)
-            val s = lerp(0.97f, 1f, progress)
-            scaleX = s
-            scaleY = s
-        }
-    ) {
-        content()
-    }
-}
-
+/** What is known of the install, a row for each fact and a way on from those that lead further. */
 @Composable
 private fun InfoSection(
     installedApp: InstalledApp,
@@ -1123,7 +797,7 @@ private fun InfoSection(
 
     val apkSize = remember(installedApkSize) { installedApkSize?.let(context::formatBytes) }
 
-    // Edged like the app's cards elsewhere, so the panel reads as part of the app's dialog
+    // Edged like the app's cards elsewhere, so the panel reads as part of the app's page
     SurfaceCard(
         cornerRadius = Defaults.CornerLarge,
         showBorder = true,
@@ -1263,8 +937,8 @@ private fun IgnorableInfoRow(
 }
 
 /**
- * A row of the info card shown while [value] is there. Most of what the card lists is read after
- * the dialog opens, so rows slide in as it arrives instead of pushing the card apart.
+ * A row of the info card shown while [value] is there. Some of what the card lists is read after
+ * the page opens, so rows slide in as it arrives instead of pushing the card apart.
  */
 @Composable
 private fun <T : Any> InfoSlot(value: T?, content: @Composable (T) -> Unit) {
@@ -1296,7 +970,7 @@ private fun InfoRowWithActions(
         trailing = actions.takeIf { it.isNotEmpty() }?.let { shown ->
             {
                 Row(horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
-                    // A plain pill takes the app's color the dialog hands it, as the pills on its cards do
+                    // A plain pill takes the app's color the page hands it, as the pills on its cards do
                     shown.forEach { action ->
                         ActionPillButton(
                             onClick = action.onClick,
@@ -1711,78 +1385,4 @@ private fun TileActionButton(
         iconOnly = iconOnly,
         interactionSource = interactionSource
     )
-}
-
-/** The pages of an installed app's information, each opened in place of the first under the same header. */
-private enum class InfoPage { Main, AppliedPatches, AppLinks }
-
-/** A page of an installed app's information besides the first: what the header holds for it, what it offers and holds. */
-private class InfoSubpage(
-    val page: InfoPage,
-    val subtitle: String,
-    val actions: List<DialogAction>,
-    val tabs: (@Composable ColumnScope.() -> Unit)? = null,
-    val content: @Composable () -> Unit
-)
-
-/** What went into an installed app: its patches and their options, a tab and a page for each source. */
-@Composable
-private fun rememberAppliedPatchesPage(appLabel: String, bundles: List<AppliedPatchBundleUi>): InfoSubpage {
-    val patchCount = bundles.sumOf { it.entries.size }
-    val copyToClipboard = rememberCopyToClipboard()
-    val sourcesByUid = rememberSourcesByUid()
-    val pagerState = rememberSourcePagerState(bundles.map { it.uid })
-
-    return InfoSubpage(
-        page = InfoPage.AppliedPatches,
-        subtitle = listOf(
-            pluralStringResource(R.plurals.patch_count, patchCount, patchCount.toString()),
-            bundles.singleOrNull()?.title
-                ?: pluralStringResource(R.plurals.source_count, bundles.size, bundles.size.toString())
-        ).joinToString(" · "),
-        actions = listOf(
-            DialogAction(
-                text = stringResource(R.string.copy),
-                icon = MaterialSymbols.Rounded.Content_copy,
-                onClick = {
-                    copyToClipboard(
-                        patchListText(
-                            title = appLabel,
-                            lists = bundles.map { bundle ->
-                                listOfNotNull(bundle.title, bundle.version).joinToString(" ") to bundle.entries
-                            }
-                        )
-                    )
-                }
-            )
-        ),
-        tabs = if (bundles.size > 1) {
-            {
-                SourceTabRow(pagerState, modifier = Modifier.padding(top = Defaults.SpaceSmall)) { index, selected, onClick ->
-                    val bundle = bundles.getOrNull(index) ?: return@SourceTabRow
-                    SourceTab(
-                        source = sourcesByUid[bundle.uid],
-                        name = bundle.title,
-                        detail = pluralStringResource(R.plurals.patch_count, bundle.entries.size, bundle.entries.size.toString()),
-                        selected = selected,
-                        onClick = onClick
-                    )
-                }
-            }
-        } else null
-    ) {
-        SourcePager(state = pagerState, modifier = Modifier.fillMaxSize()) { index, listState, modifier ->
-            val bundle = bundles.getOrNull(index) ?: return@SourcePager
-            DialogLazyList(modifier = modifier, state = listState, showIndicators = false) {
-                item(key = "patches") {
-                    LabeledSection(
-                        title = stringResource(R.string.home_app_info_applied_patches),
-                        icon = MaterialSymbols.Rounded.Done_all
-                    ) {
-                        PatchEntryList(bundle.entries)
-                    }
-                }
-            }
-        }
-    }
 }

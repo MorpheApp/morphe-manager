@@ -18,7 +18,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -35,13 +34,11 @@ import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.domain.selection.RenameWarning
 import app.morphe.manager.patcher.patch.PathValidationResult
 import app.morphe.manager.ui.model.PatcherErrorInfo
-import app.morphe.manager.ui.screen.home.ManagerChangelogDialog
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.util.*
 import app.morphe.patcher.currentPatcherVersion
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
-import com.composables.icons.materialsymbols.roundedfilled.Content_copy
 import org.koin.compose.koinInject
 
 /**
@@ -50,71 +47,59 @@ import org.koin.compose.koinInject
  */
 private const val ErrorInfoLabelMaxFraction = 0.45f
 
-/** Share of the error dialog's height the diagnostics may take before they scroll. */
-private const val DiagnosticsMaxHeightFraction = 0.5f
-
 /**
  * Shown when a patch bundle requires a newer version of morphe-patcher than the one
- * bundled in this version of the manager. The update button hands over to the in-app
- * update dialog, the same one the home banner opens.
+ * bundled in this version of the manager.
+ *
+ * @param onUpdate Hands over to the manager's update, which patching with this bundle waits for.
  */
 @Composable
 fun DialogHostScope.IncompatiblePatcherVersionDialog(
     bundleUid: Int,
     bundleName: String,
     requiredVersion: String,
+    onUpdate: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val showManagerUpdate = rememberSaveable { mutableStateOf(false) }
-
-    if (showManagerUpdate.value) {
-        // Takes this dialog's place rather than stacking on it, and closing it closes both,
-        // since patching with this bundle stays blocked until the update is installed
-        ManagerChangelogDialog(
-            onDismiss = onDismiss,
-            expectsUpdate = true
-        )
-        return
-    }
-
     val source = rememberSourcesByUid()[bundleUid]
-    ListDialog(
-        onDismissRequest = onDismiss,
-        accentColor = source?.let { rememberBundleAccent(it) },
-        header = null,
-        footer = {
-            AppDialogActions(
-                actions = listOf(
-                    DialogAction(
-                        text = stringResource(R.string.sources_management_outdated_manager_badge),
-                        onClick = { showManagerUpdate.value = true },
-                        icon = MaterialSymbols.Rounded.System_update
+    DialogShell(onDismissRequest = onDismiss) {
+        PageScaffold(
+            header = null,
+            accentColor = source?.let { rememberBundleAccent(it) },
+            footer = {
+                AppDialogActions(
+                    actions = listOf(
+                        DialogAction(
+                            text = stringResource(R.string.sources_management_outdated_manager_badge),
+                            onClick = onUpdate,
+                            icon = MaterialSymbols.Rounded.System_update
+                        ),
+                        DialogAction(
+                            text = stringResource(R.string.close),
+                            onClick = onDismiss
+                        )
                     ),
-                    DialogAction(
-                        text = stringResource(R.string.close),
-                        onClick = onDismiss
-                    )
+                    layout = DialogButtonLayout.Vertical
+                )
+            }
+        ) {
+            FailureDetails(
+                status = stringResource(R.string.patcher_incompatible_patcher_title),
+                name = bundleName,
+                message = htmlStringResource(
+                    R.string.patcher_incompatible_patcher_description,
+                    bundleName,
+                    requiredVersion
                 ),
-                layout = DialogButtonLayout.Vertical
+                icon = {
+                    if (source != null) {
+                        BundleIcon(bundle = source, modifier = Modifier.fillMaxSize())
+                    } else {
+                        IconDisc(MaterialSymbols.Rounded.Extension)
+                    }
+                }
             )
         }
-    ) {
-        FailureDetails(
-            status = stringResource(R.string.patcher_incompatible_patcher_title),
-            name = bundleName,
-            message = htmlStringResource(
-                R.string.patcher_incompatible_patcher_description,
-                bundleName,
-                requiredVersion
-            ),
-            icon = {
-                if (source != null) {
-                    BundleIcon(bundle = source, modifier = Modifier.fillMaxSize())
-                } else {
-                    IconDisc(MaterialSymbols.Rounded.Extension)
-                }
-            }
-        )
     }
 }
 
@@ -402,11 +387,15 @@ fun DialogHostScope.BatteryOptimizationDialog(
 }
 
 /**
- * Full-screen error dialog shown when patching or installing the patched app fails.
+ * Page shown when patching or installing the patched app fails: what the run was made of over the
+ * log it left.
+ *
+ * @param title What failed.
  */
 @Composable
 fun DialogHostScope.PatcherErrorDialog(
     title: String,
+    packageName: String,
     errorMessage: String,
     errorInfo: PatcherErrorInfo?,
     onDismiss: () -> Unit
@@ -429,71 +418,57 @@ fun DialogHostScope.PatcherErrorDialog(
     val diagnosticsScrollState = rememberScrollState()
     val errorScrollState = rememberScrollState()
 
-    AppDialog(
-        onDismissRequest = onDismiss,
-        accentColor = rememberAppColor(errorInfo?.packageName),
-        title = title,
-        scrollable = false,
-        footer = {
-            AppDialogButtonRow(
-                primaryText = stringResource(android.R.string.copy),
-                onPrimaryClick = { copyToClipboard(report) },
-                primaryIcon = MaterialSymbols.RoundedFilled.Content_copy,
-                secondaryText = stringResource(R.string.close),
-                onSecondaryClick = onDismiss
-            )
-        }
+    PatchRunPage(
+        appName = errorInfo?.appName ?: rememberAppName(packageName),
+        packageName = packageName,
+        subtitle = title,
+        logExpanded = errorExpanded,
+        onCopy = { copyToClipboard(report) },
+        onDismiss = onDismiss
     ) {
-        FoldingCardStack(
-            fillExpanded = errorExpanded,
-            upperShare = DiagnosticsMaxHeightFraction,
-            modifier = Modifier.fillMaxSize()
+        // Held to part of the room and scrolled within it while the log is open, so a large font
+        // cannot leave the log, which is what the page is opened for, a line or two under it
+        FoldingSectionCard(
+            title = stringResource(R.string.patcher_error_dialog_diagnostics),
+            icon = MaterialSymbols.Rounded.Info,
+            expandedState = diagnosticsExpanded
         ) {
-            // Held to part of the room and scrolled within it while the log is open, so a
-            // large font cannot leave the log, which is what the dialog is opened for, a line
-            // or two under it
-            FoldingSectionCard(
-                title = stringResource(R.string.patcher_error_dialog_diagnostics),
-                icon = MaterialSymbols.Rounded.Info,
-                expandedState = diagnosticsExpanded
+            Box(
+                modifier = Modifier
+                    .verticalScrollFade(diagnosticsScrollState)
+                    .verticalScroll(diagnosticsScrollState)
             ) {
-                Box(
-                    modifier = Modifier
-                        .verticalScrollFade(diagnosticsScrollState)
-                        .verticalScroll(diagnosticsScrollState)
-                ) {
-                    DiagnosticsContent(diagnostics)
-                }
+                DiagnosticsContent(diagnostics)
             }
+        }
 
-            // Error log card
-            FoldingSectionCard(
-                title = stringResource(R.string.patcher_error_log),
-                icon = MaterialSymbols.Rounded.Bug_report,
-                expandedState = errorExpanded,
-                trailing = {
-                    StatusBadge(
-                        text = stringResource(R.string.patcher_error_technical),
-                        tone = SemanticTone.Error
-                    )
-                },
-                wrapTrailing = true
+        // Error log card
+        FoldingSectionCard(
+            title = stringResource(R.string.patcher_error_log),
+            icon = MaterialSymbols.Rounded.Bug_report,
+            expandedState = errorExpanded,
+            trailing = {
+                StatusBadge(
+                    text = stringResource(R.string.patcher_error_technical),
+                    tone = SemanticTone.Error
+                )
+            },
+            wrapTrailing = true
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScrollFade(errorScrollState)
+                    .verticalScroll(errorScrollState)
+                    .padding(horizontal = Defaults.SpaceLarge, vertical = Defaults.SpaceExtraSmall),
             ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScrollFade(errorScrollState)
-                        .verticalScroll(errorScrollState)
-                        .padding(horizontal = Defaults.SpaceLarge, vertical = Defaults.SpaceExtraSmall),
-                ) {
-                    Text(
-                        text = errorMessage,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontFamily = FontFamily.Monospace,
-                        lineHeight = 16.sp
-                    )
-                }
+                Text(
+                    text = errorMessage,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontFamily = FontFamily.Monospace,
+                    lineHeight = 16.sp
+                )
             }
         }
     }
@@ -548,7 +523,7 @@ private fun ErrorInfoRow(
         Text(
             text = label,
             style = textStyle,
-            color = dialogSecondaryTextColor(),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.width(labelWidth)
@@ -565,7 +540,7 @@ private fun ErrorInfoRow(
 }
 
 /**
- * The diagnostics the dialog lists and the copy button carries, grouped into the sections the
+ * The diagnostics the page lists and the copy button carries, grouped into the sections the
  * card separates: what was patched, what patched it, and what it ran on.
  */
 @Composable

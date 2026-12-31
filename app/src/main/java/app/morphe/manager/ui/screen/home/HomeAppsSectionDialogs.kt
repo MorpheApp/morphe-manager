@@ -29,18 +29,6 @@ internal fun HomeAppsSectionDialogs(
     appActions: HomeAppActions,
     searchQuery: String,
 ) {
-    DialogHost(visible = state.showHiddenAppsDialog) {
-        HiddenAppsDialog(
-            hiddenAppItems = apps.hidden,
-            onUnhide = appActions.onUnhideApp,
-            onUnhideMultiple = { packages ->
-                packages.forEach { appActions.onUnhideApp(it) }
-            },
-            onShowPatches = appActions.onShowPatches,
-            onDismiss = { state.showHiddenAppsDialog = false }
-        )
-    }
-
     DialogHost(visible = state.showCommunityNotice) {
         // The search that found nothing goes along, as it does once the notice is agreed to
         CommunityPatchesNoticeDialog(onDismiss = { state.showCommunityNotice = false }, search = searchQuery)
@@ -63,18 +51,6 @@ internal fun HomeAppsSectionDialogs(
             onHide = {
                 appActions.onHideApp(item.id)
                 state.pendingHideItem = null
-            }
-        )
-    }
-
-    DialogHost(target = state.patchSourcesFor) { packages ->
-        AppPatchSourcesDialog(
-            packages = packages,
-            // Every tap inside has already been applied, so closing is the end of the task rather
-            // than a step back into picking apps for it
-            onDismiss = {
-                state.patchSourcesFor = null
-                state.exitMultiSelect()
             }
         )
     }

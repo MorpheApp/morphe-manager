@@ -22,6 +22,7 @@ import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.ui.model.NewSourceOptions
 import app.morphe.manager.ui.model.SourceScope
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.util.*
 import androidx.compose.ui.graphics.Color
 import app.morphe.manager.notification.UserMessages
@@ -58,6 +59,8 @@ private val NEW_SOURCE_LOAD_TIMEOUT = 10.minutes
  */
 class HomeSources(
     private val coroutineScope: CoroutineScope,
+    /** Opens the app list of a source added with its apps to be chosen. */
+    private val navigator: Navigator,
     /** The app list, which hints at the swipe gestures once a source is added. */
     private val apps: HomeApps,
     app: Application,
@@ -70,17 +73,6 @@ class HomeSources(
     // Dialog visibility states
     var bundleToRename by mutableStateOf<PatchBundleSource?>(null)
     var showRenameBundleDialog by mutableStateOf(false)
-
-    /** Sources added with their apps to be chosen, whose app lists open one after another. */
-    private var sourceAppsQueue by mutableStateOf<List<Int>>(emptyList())
-
-    /** Source whose app list is open, the first of [sourceAppsQueue]. */
-    val sourceAppsDialogUid: Int? get() = sourceAppsQueue.firstOrNull()
-
-    /** Closes the open app list, which brings up the next queued one. */
-    fun dismissSourceApps() {
-        sourceAppsQueue = sourceAppsQueue.drop(1)
-    }
 
     /** A source a link asks to add, as much of it as [scope] says. */
     data class DeepLinkSource(
@@ -342,8 +334,9 @@ class HomeSources(
     }
 
     /**
-     * With [NewSourceOptions.chooseApps] queues the app list of each of [uids] that has apps to list
-     * as its patches load, then hints at the swipe gestures of the source cards.
+     * With [NewSourceOptions.chooseApps] opens the app list of each of [uids] that has apps to list
+     * as its patches load, then hints at the swipe gestures of the source cards. The lists come up
+     * one after another once the user is back on the main screen.
      *
      * A source only appears among the loaded ones once its patches are in, which is also what the
      * list is built from. The sources load together, so they are taken as each one arrives rather
@@ -364,7 +357,9 @@ class HomeSources(
                     val bundle = info[uid] ?: return@removeAll false
                     loaded[uid] = bundle
                     // Universal patches put no app on the home screen, so there would be nothing to list
-                    if (options.chooseApps && bundle.listedApps.isNotEmpty()) sourceAppsQueue += uid
+                    if (options.chooseApps && bundle.listedApps.isNotEmpty()) {
+                        navigator.openOverHome(Screen.SourceApps(uid))
+                    }
                     true
                 }
                 pending.isEmpty()
@@ -513,11 +508,5 @@ class HomeSources(
     fun dismissRenameBundle() {
         showRenameBundleDialog = false
         bundleToRename = null
-    }
-
-    /** Closes the dialogs about sources, for an incoming one not to be stacked behind them. */
-    fun dismissDialogs() {
-        dismissRenameBundle()
-        sourceAppsQueue = emptyList()
     }
 }

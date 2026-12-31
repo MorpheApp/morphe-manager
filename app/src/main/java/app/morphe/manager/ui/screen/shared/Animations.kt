@@ -120,9 +120,8 @@ fun sharedAxisZExit(forward: Boolean): ExitTransition =
     scaleOut(SharedAxisScale, targetScale = if (forward) SHARED_AXIS_Z_ABOVE else SHARED_AXIS_Z_BELOW) + SharedAxisFadeOut
 
 /**
- * Shared [EnterTransition] and [ExitTransition] for all AppDialog and ListDialog instances and
- * dialog-level AnimatedVisibility wrappers. Changing these values updates every dialog
- * animation in the app at once.
+ * The [EnterTransition]s and [ExitTransition]s of dialogs, overlays and whatever comes and goes
+ * within a page, kept in one place so each kind of them moves alike across the app.
  */
 object Animations {
     // Helper to avoid repeating tween specifications, also for motion that has to keep pace with these
@@ -183,7 +182,7 @@ object Animations {
     val headerActionEnter = expandHorizontally(spring(stiffness = Spring.StiffnessMediumLow), clip = false) + popEnter
     val headerActionExit = popExit + shrinkHorizontally(defaultTween(), clip = false)
 
-    const val STAGGER_STEP = 40
+    private const val STAGGER_STEP = 40
     private const val STAGGER_MAX_STEPS = 8
 
     /**

@@ -29,7 +29,7 @@ import app.morphe.manager.R
 
 /**
  * A [SectionCard] under a [CardHeader] that folds its [content] away on a tap of the header, for
- * cards sharing the height of a dialog in a [FoldingCardStack]: one folded leaves its room to the other.
+ * cards sharing the height of a page in a [FoldingCardStack]: one folded leaves its room to the other.
  *
  * @param expandedState Whether the card is open, and how far it is on its way there.
  * @param foldable False for a card with no other to leave its room to, which stays open under a
@@ -97,7 +97,7 @@ private object FoldsToNothing : LayoutModifier {
 }
 
 /**
- * One or two [FoldingSectionCard]s sharing a height, such as a dialog's. The last card takes what
+ * One or two [FoldingSectionCard]s sharing a height, such as a page's. The last card takes what
  * is left of it while open, such as a log, and is its header alone once folded.
  *
  * The card above it is as tall as its content. While the last card is open it stops at

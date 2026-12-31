@@ -5,6 +5,7 @@
 
 package app.morphe.manager.ui.screen.home
 
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectableGroup
@@ -17,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -36,7 +38,6 @@ import app.morphe.manager.domain.bundles.recommended
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository.LocalFileCheck
 import app.morphe.manager.patcher.patch.PatchBundleInfo
-import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.model.NewSourceOptions
 import app.morphe.manager.ui.model.SourceScope
 import app.morphe.manager.ui.model.navigation.Screen
@@ -51,8 +52,6 @@ import app.morphe.manager.ui.viewmodel.*
 import app.morphe.manager.util.*
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
-import org.koin.androidx.compose.koinViewModel
-import org.koin.core.parameter.parametersOf
 
 /**
  * Container for all home screen dialogs.
@@ -61,36 +60,8 @@ import org.koin.core.parameter.parametersOf
  *   come back as they stood once it closes.
  */
 @Composable
-fun HomeDialogs(
-    homeViewModel: HomeViewModel,
-    storagePickerLauncher: () -> Unit,
-    patchesItem: MutableState<HomeAppItem?>,
-    onOpen: (Screen) -> Unit
-) {
-    val flow = homeViewModel.patchFlow
-
-    // APK selection processing overlay - blocks interaction while APK is loaded/validated in background
-    Overlay(visible = flow.processingApkSelection) {
-        PulsingLogoWithCaption(caption = stringResource(R.string.processing_apk))
-    }
-
-    // Kept outside the dialogs so the picker state survives the download dialog's exit animation
-    WithApkDownloadHelpers(
-        host = flow,
-        enabled = flow.dialogs.top.let { it == HomeDialog.ApkAvailability || it == HomeDialog.DownloadInstructions }
-    ) { apkDownloadHelpers ->
-        // The patch flow over the app information it may have started from, in the order they opened
-        DialogStack(flow.dialogs.entries) { dialog ->
-            PatchFlowDialog(
-                dialog = dialog,
-                flow = flow,
-                homeViewModel = homeViewModel,
-                storagePickerLauncher = storagePickerLauncher,
-                apkDownloadHelpers = apkDownloadHelpers,
-                onTrustApkDownloadHelpers = { onOpen(Screen.Settings(SettingsSubpage.APK_DOWNLOAD_HELPERS)) }
-            )
-        }
-    }
+fun HomeDialogs(homeViewModel: HomeViewModel, onOpen: (Screen) -> Unit) {
+    PatchFlowDialogs(homeViewModel, onOpen)
 
     // Deep link: Add source confirmation dialog
     val deepLinkOffer by homeViewModel.sources.deepLinkOffer.collectAsStateWithLifecycle()
@@ -119,8 +90,6 @@ fun HomeDialogs(
         )
     }
 
-    AddedSourceAppsDialog(homeViewModel)
-
     // Rename bundle dialog
     DialogHost(target = homeViewModel.sources.bundleToRename?.takeIf { homeViewModel.sources.showRenameBundleDialog }) { bundle ->
         RenameBundleDialog(
@@ -129,36 +98,71 @@ fun HomeDialogs(
             onConfirm = homeViewModel.sources::renameBundle
         )
     }
-
-    // Patches preview dialog (swipe-right on home app card)
-    DialogHost(target = patchesItem.value) { item ->
-        // Null until read, which the dialog shows as loading rather than as a list that happens
-        // to be empty
-        val preview by produceState<AppPatchesPreview?>(initialValue = null, item.packageName) {
-            value = homeViewModel.patchesPreview(item)
-        }
-        AppPatchesDialog(
-            item = item,
-            sources = preview?.sources,
-            onDismiss = { patchesItem.value = null },
-            onOpenApp = preview?.launchPackage?.let { { homeViewModel.openApp(it) } }
-        )
-    }
 }
 
 /**
- * The [dialog] of the patch flow, or the app information it may have started from.
+ * The dialogs a run of the patcher is set up through, over the screen it was started from, see [PatchFlow].
  *
- * @param onTrustApkDownloadHelpers Opens the settings where an installed helper is trusted.
+ * @param onOpen Opens a screen a dialog leads to, as in [HomeDialogs].
  */
+@Composable
+fun PatchFlowDialogs(homeViewModel: HomeViewModel, onOpen: (Screen) -> Unit) {
+    val flow = homeViewModel.patchFlow
+    val context = LocalContext.current
+
+    val installAppsPermissionLauncher = rememberLauncherForActivityResult(
+        contract = RequestInstallAppsContract
+    ) { homeViewModel.showAndroid11Dialog = false }
+
+    // Android 11 Dialog
+    DialogHost(visible = homeViewModel.showAndroid11Dialog) {
+        ConfirmDialog(
+            title = stringResource(R.string.android_11_bug_dialog_title),
+            message = stringResource(R.string.android_11_bug_dialog_description),
+            primaryText = stringResource(R.string.continue_),
+            onConfirm = { installAppsPermissionLauncher.launch(context.packageName) },
+            onDismiss = { homeViewModel.showAndroid11Dialog = false },
+            isPrimaryDestructive = false
+        )
+    }
+
+    // APK selection processing overlay - blocks interaction while APK is loaded/validated in background
+    Overlay(visible = flow.processingApkSelection) {
+        PulsingLogoWithCaption(caption = stringResource(R.string.processing_apk))
+    }
+
+    val openApkPicker = rememberAdaptiveFilePicker(
+        mimeTypes = APK_FILE_MIME_TYPES,
+        onResult = flow::handleApkSelection
+    )
+
+    // Kept outside the dialogs so the picker state survives the download dialog's exit animation
+    WithApkDownloadHelpers(
+        host = flow,
+        enabled = flow.dialogs.top.let { it == HomeDialog.ApkAvailability || it == HomeDialog.DownloadInstructions }
+    ) { apkDownloadHelpers ->
+        DialogStack(flow.dialogs.entries) { dialog ->
+            PatchFlowDialog(
+                dialog = dialog,
+                flow = flow,
+                homeViewModel = homeViewModel,
+                openApkPicker = openApkPicker,
+                apkDownloadHelpers = apkDownloadHelpers,
+                onOpen = onOpen
+            )
+        }
+    }
+}
+
+/** The [dialog] of the patch flow. */
 @Composable
 private fun DialogHostScope.PatchFlowDialog(
     dialog: HomeDialog,
     flow: PatchFlow,
     homeViewModel: HomeViewModel,
-    storagePickerLauncher: () -> Unit,
+    openApkPicker: () -> Unit,
     apkDownloadHelpers: ApkDownloadHelperOffer,
-    onTrustApkDownloadHelpers: () -> Unit
+    onOpen: (Screen) -> Unit
 ) {
     // Held so a dialog leaves as it stood, color included, as the run is let go of while it closes
     val session = held(flow.session)
@@ -171,20 +175,6 @@ private fun DialogHostScope.PatchFlowDialog(
     val downloadAnother = flow::showDownloadInstructions.takeIf { session?.packageName != null }
 
     when (dialog) {
-        is HomeDialog.AppInfo -> {
-            val installedAppInfoViewModel: InstalledAppInfoViewModel = koinViewModel(
-                key = "${dialog.packageName}_${dialog.token}",
-                parameters = { parametersOf(dialog.packageName) }
-            )
-            InstalledAppInfoDialog(
-                packageName = dialog.packageName,
-                onDismiss = flow::dismissInstalledAppInfo,
-                onRepatch = homeViewModel::repatch,
-                homeViewModel = homeViewModel,
-                viewModel = installedAppInfoViewModel
-            )
-        }
-
         // Dialog 1: APK availability
         HomeDialog.ApkAvailability -> ApkAvailabilityDialog(
             appName = (session ?: return).appName,
@@ -201,7 +191,7 @@ private fun DialogHostScope.PatchFlowDialog(
             installedAppVersion = session.installedVersion,
             hiddenSourceCount = session.hiddenSources,
             onDismiss = flow::backFromApkSource,
-            onHaveApk = storagePickerLauncher,
+            onHaveApk = openApkPicker,
             onNeedApk = { apkDownloadHelpers.showInstructions(flow::showDownloadInstructions) },
             onUseSaved = flow::handleSavedApkSelection,
             onUseInstalled = flow::handleInstalledApkSelection
@@ -226,7 +216,8 @@ private fun DialogHostScope.PatchFlowDialog(
                 apkFileType = metadata?.apkFileType,
                 onDismiss = flow::backFromApkSource,
                 onOpenApkDownloadHelper = apkDownloadHelpers.open,
-                onTrustApkDownloadHelpers = onTrustApkDownloadHelpers.takeIf { apkDownloadHelpers.hasUntrusted },
+                onTrustApkDownloadHelpers = { onOpen(Screen.Settings(SettingsSubpage.APK_DOWNLOAD_HELPERS)) }
+                    .takeIf { apkDownloadHelpers.hasUntrusted },
                 onContinue = flow::handleDownloadInstructionsContinue
             )
         }
@@ -240,7 +231,7 @@ private fun DialogHostScope.PatchFlowDialog(
                 packageName = session.packageName,
                 isLoadingInstalledApps = flow.loadingInstalledApps,
                 onDismiss = flow::backFromApkSource,
-                onOpenFilePicker = storagePickerLauncher,
+                onOpenFilePicker = openApkPicker,
                 // Only universal patches, with no package of their own, can take any installed app
                 onUseInstalledApp = if (session.packageName == null) flow::loadInstalledAppsForPicker else null,
                 downloadedApk = flow.downloadedApk
@@ -267,7 +258,7 @@ private fun DialogHostScope.PatchFlowDialog(
                 isExperimental = dialogState.isExperimental,
                 isExpertMode = homeViewModel.prefs.useExpertMode.getBlocking(),
                 onDismiss = dismiss,
-                onPickAnother = storagePickerLauncher,
+                onPickAnother = openApkPicker,
                 onDownloadAnother = downloadAnother,
                 onProceed = { flow.proceedDespiteVersion(dialog) }
             )
@@ -277,7 +268,7 @@ private fun DialogHostScope.PatchFlowDialog(
             appName = appName(dialog.state.packageName),
             packageName = dialog.state.packageName,
             onDismiss = dismiss,
-            onPickAnother = storagePickerLauncher,
+            onPickAnother = openApkPicker,
             onProceed = { flow.proceedDespiteVersion(dialog) }
         )
 
@@ -285,7 +276,7 @@ private fun DialogHostScope.PatchFlowDialog(
             appName = appName(dialog.state.expectedPackage),
             expectedPackage = dialog.state.expectedPackage,
             actualPackage = dialog.state.actualPackage,
-            onPickAnother = storagePickerLauncher,
+            onPickAnother = openApkPicker,
             onDownloadAnother = downloadAnother,
             onDismiss = dismiss
         )
@@ -304,7 +295,7 @@ private fun DialogHostScope.PatchFlowDialog(
             title = stringResource(R.string.home_split_apk_warning_title),
             message = htmlStringResource(R.string.home_split_apk_warning_message),
             onProceed = flow::proceedWithSplitApk,
-            onPickAnother = storagePickerLauncher,
+            onPickAnother = openApkPicker,
             onDownloadAnother = downloadAnother,
             onDismiss = dismiss
         )
@@ -320,7 +311,7 @@ private fun DialogHostScope.PatchFlowDialog(
                 dialog.deviceAbis.joinToString()
             ),
             onProceed = flow::proceedWithForeignAbi,
-            onPickAnother = storagePickerLauncher,
+            onPickAnother = openApkPicker,
             onDownloadAnother = downloadAnother,
             onDismiss = dismiss
         )
@@ -328,7 +319,7 @@ private fun DialogHostScope.PatchFlowDialog(
         // Shown when the APK is not signed by the expected certificate
         is HomeDialog.InvalidSignature -> InvalidSignatureDialog(
             state = dialog.state,
-            onPickAnother = storagePickerLauncher,
+            onPickAnother = openApkPicker,
             onDownloadAnother = downloadAnother,
             onProceed = flow::proceedIgnoringSignature,
             onDismiss = dismiss
@@ -567,14 +558,14 @@ private fun DialogHostScope.AddSourceConfirmDialog(
                     text = heading,
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
-                    color = dialogTextColor(),
+                    color = MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Center
                 )
                 subheading?.let {
                     Text(
                         text = it,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = dialogSecondaryTextColor(),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
@@ -583,7 +574,7 @@ private fun DialogHostScope.AddSourceConfirmDialog(
                 Text(
                     text = question,
                     style = MaterialTheme.typography.bodyLarge,
-                    color = dialogSecondaryTextColor(),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(top = Defaults.SpaceSmall)
                 )
@@ -663,21 +654,6 @@ private fun SourceIcon(
                 )
             }
         }
-    }
-}
-
-/**
- * App list of a source just added with "Choose apps" on. Kept apart from the other dialogs, so the
- * sources changing as they update recompose this alone rather than every dialog of the home screen.
- */
-@Composable
-private fun AddedSourceAppsDialog(homeViewModel: HomeViewModel) {
-    val sources by homeViewModel.patchBundleRepository.sources.collectAsStateWithLifecycle()
-    DialogHost(target = sources.firstOrNull { it.uid == homeViewModel.sources.sourceAppsDialogUid }) { source ->
-        SourceAppsDialog(
-            onDismissRequest = homeViewModel.sources::dismissSourceApps,
-            src = source
-        )
     }
 }
 
@@ -984,7 +960,7 @@ fun DialogHostScope.SimpleBundleSelectDialog(
                             Text(
                                 text = displayTitle,
                                 style = MaterialTheme.typography.bodyLarge,
-                                color = dialogTextColor(),
+                                color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.weight(1f, fill = false)
                             )
                             sourceType?.let { type ->
@@ -994,20 +970,20 @@ fun DialogHostScope.SimpleBundleSelectDialog(
                         Text(
                             text = patchCountText,
                             style = MaterialTheme.typography.bodySmall,
-                            color = dialogSecondaryTextColor()
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         if (patchVersionText != null) {
                             Text(
                                 text = patchVersionText,
                                 style = MaterialTheme.typography.bodySmall,
-                                color = dialogSecondaryTextColor()
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                         if (recommendedVersionText != null) {
                             Text(
                                 text = recommendedVersionText,
                                 style = MaterialTheme.typography.bodySmall,
-                                color = dialogSecondaryTextColor()
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }

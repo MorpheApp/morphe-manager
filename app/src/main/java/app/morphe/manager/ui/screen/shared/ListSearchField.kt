@@ -62,7 +62,7 @@ fun ListSearchField(
         }
     }
 
-    val textColor = dialogTextColor()
+    val textColor = MaterialTheme.colorScheme.onSurface
     val iconColor = textColor.copy(alpha = 0.7f)
     val textStyle = MaterialTheme.typography.bodyLarge.copy(color = textColor)
 

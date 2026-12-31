@@ -49,6 +49,7 @@ import androidx.core.graphics.drawable.toDrawable
 import app.morphe.manager.data.images.PlayStoreIcons
 import app.morphe.manager.domain.apk.AppDataResolver
 import app.morphe.manager.domain.apk.AppDataSource
+import app.morphe.manager.ui.model.PatchedApp
 import coil3.annotation.ExperimentalCoilApi
 import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePainter
@@ -156,6 +157,18 @@ private fun rememberResolvedIcon(packageName: String?, preferredSource: AppDataS
             )
         }
     }.value
+}
+
+/** The icon of an [app] patched here, which the Play Store knows by the name it had before. */
+@Composable
+fun PatchedAppIcon(app: PatchedApp, modifier: Modifier = Modifier) {
+    AppIcon(
+        packageName = app.packageName,
+        storePackageName = app.originalPackageName,
+        contentDescription = null,
+        placeholderGradientColors = LocalAccent.current?.let { listOf(it) },
+        modifier = modifier
+    )
 }
 
 /**

@@ -9,7 +9,7 @@ import android.content.Context
 import android.content.pm.PackageInfo
 import android.graphics.BitmapFactory
 import android.os.Environment
-import android.text.format.DateFormat
+import android.text.format.DateUtils
 import android.util.LruCache
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
@@ -71,9 +71,6 @@ import kotlinx.coroutines.withContext
 import org.koin.compose.koinInject
 import java.io.File
 import java.io.InputStream
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import kotlin.time.Duration.Companion.milliseconds
 
 // Exact MIME type → extensions
@@ -211,15 +208,12 @@ private fun applySort(files: List<File>, mode: SortMode): List<File> {
 }
 
 /** How a file's modification time reads, the time as the device's 12 or 24-hour clock shows it. */
-private fun modDateFormat(context: Context): SimpleDateFormat {
-    val locale = Locale.getDefault()
-    val skeleton = if (DateFormat.is24HourFormat(context)) "Hm" else "hm"
-    return SimpleDateFormat("dd.MM.yyyy, ${DateFormat.getBestDateTimePattern(locale, skeleton)}", locale)
-}
+private const val MOD_TIME_FORMAT = DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR or
+        DateUtils.FORMAT_NUMERIC_DATE or DateUtils.FORMAT_SHOW_TIME
 
 /**
- * Fullscreen file browser dialog, headed and laid out like the app's other list dialogs.
- * Navigates storage roots and subdirectories, shown as a trail of the folders above the open one;
+ * Page to browse the files on the device and pick from them, headed and laid out like the app's other
+ * lists. Navigates storage roots and subdirectories, shown as a trail of the folders above the open one;
  * files show their size and modification time, folders how much they hold.
  * Filters visible files to [mimeTypes] when a precise mapping exists.
  *
@@ -242,7 +236,6 @@ fun DialogHostScope.FilePicker(
     val coroutineScope = rememberCoroutineScope()
     val allowedExtensions = remember(mimeTypes) { resolveAllowedExtensions(mimeTypes) }
     val mppIcon = rememberMorpheLogoBitmap()
-    val modDateFormat = remember { modDateFormat(context) }
     val hasRoot = remember { Shell.isAppGrantedRoot() == true }
     var refreshKey by remember { mutableIntStateOf(0) }
     // Read again on a refresh, as a card can come and go while the picker is open
@@ -264,6 +257,8 @@ fun DialogHostScope.FilePicker(
     var showNewFolder by remember { mutableStateOf(false) }
     val search = rememberSearchFieldState(searchable = currentDir != null)
     val checkedFiles = remember { mutableStateListOf<File>() }
+    // Held by the button as it folds away, so it leaves with the count it last had
+    val checkedCount = checkedFiles.size
 
     val breadcrumbs = remember(currentDir, roots) {
         val dir = currentDir ?: return@remember emptyList()
@@ -315,193 +310,184 @@ fun DialogHostScope.FilePicker(
         )
     }
 
-    ListDialog(
+    DialogShell(
+        // Back goes up through the folders first, while the arrow in the header leaves the picker
         onDismissRequest = {
             when {
                 search.visible -> search.collapse()
                 currentDir != null -> navigateBack()
                 else -> onDismiss()
             }
-        },
-        footer = {
-            if (allowFolderSelection) {
-                AppDialogButtonRow(
-                    primaryText = stringResource(R.string.select_folder),
-                    onPrimaryClick = { currentDir?.let { onPicked(listOf(it)) } },
-                    primaryEnabled = currentDir != null,
-                    secondaryText = stringResource(R.string.close),
-                    onSecondaryClick = onDismiss
-                )
-            } else if (multiple) {
-                AppDialogButtonRow(
-                    primaryText = if (checkedFiles.isEmpty()) {
-                        stringResource(R.string.select_files)
-                    } else {
-                        pluralStringResource(R.plurals.file_picker_select_count, checkedFiles.size, checkedFiles.size.toString())
-                    },
-                    onPrimaryClick = { onPicked(checkedFiles.toList()) },
-                    primaryEnabled = checkedFiles.isNotEmpty(),
-                    secondaryText = stringResource(R.string.close),
-                    onSecondaryClick = onDismiss
-                )
-            } else {
-                DismissFooter(onDismiss = onDismiss)
-            }
-        },
-        header = {
-            val accent = MaterialTheme.colorScheme.primary
-            // With a single storage its list holds nothing the trail does not already lead to
-            val showStorages = roots.size > 1
-            ListDialogHeader(
-                decorativeIcon = true,
-                icon = { modifier ->
-                    ListDialogHeaderIcon(
-                        icon = if (allowFolderSelection) MaterialSymbols.Rounded.Folder else MaterialSymbols.Rounded.Draft.autoMirrored,
-                        color = accent,
-                        modifier = modifier
-                    )
-                },
-                title = stringResource(
-                    when {
-                        allowFolderSelection -> R.string.select_folder
-                        multiple -> R.string.select_files
-                        else -> R.string.select_file
-                    }
-                ),
-                // What the picker takes where it narrows the files down, else where it is
-                subtitle = allowedExtensions?.sorted()?.joinToString(" · ") { ".$it" }
-                    ?: breadcrumbs.lastOrNull()?.first.orEmpty(),
-                search = search,
-                searchLabel = stringResource(R.string.search),
-                searchEnabled = currentDir != null,
-                accentColor = accent,
-                content = if (showStorages || breadcrumbs.isNotEmpty()) {
-                    {
-                        FolderTrail(
-                            breadcrumbs = breadcrumbs,
-                            showStorages = showStorages,
-                            onOpen = location::open,
-                            modifier = Modifier.padding(top = Defaults.SpaceMedium)
+        }
+    ) {
+        PageScaffold(
+            header = {
+                PageHeader(
+                    title = stringResource(
+                        when {
+                            allowFolderSelection -> R.string.select_folder
+                            multiple -> R.string.select_files
+                            else -> R.string.select_file
+                        }
+                    ),
+                    // What the picker takes where it narrows the files down, else where it is
+                    subtitle = allowedExtensions?.sorted()?.joinToString(" · ") { ".$it" }
+                        ?: breadcrumbs.lastOrNull()?.first,
+                    onBack = onDismiss,
+                    search = search,
+                    searchLabel = stringResource(R.string.search),
+                    searchEnabled = currentDir != null
+                ) {
+                    if (allowFolderSelection) {
+                        TitleAction(
+                            icon = MaterialSymbols.Rounded.Create_new_folder,
+                            contentDescription = stringResource(R.string.file_picker_new_folder),
+                            onClick = { showNewFolder = true },
+                            style = TitleActionStyle.Accent,
+                            enabled = currentDir != null
                         )
                     }
-                } else null
-            ) {
-                if (allowFolderSelection) {
-                    TitleAction(
-                        icon = MaterialSymbols.Rounded.Create_new_folder,
-                        contentDescription = stringResource(R.string.file_picker_new_folder),
-                        onClick = { showNewFolder = true },
-                        style = TitleActionStyle.Accent,
-                        enabled = currentDir != null
-                    )
-                }
-                Box {
-                    TitleAction(
-                        icon = MaterialSymbols.Rounded.Sort.autoMirrored,
-                        contentDescription = stringResource(R.string.sort),
-                        onClick = { showViewMenu = true },
-                        style = TitleActionStyle.Toggle,
-                        active = showViewMenu
-                    )
-                    AppDropdownMenu(
-                        expanded = showViewMenu,
-                        onDismissRequest = { showViewMenu = false }
-                    ) {
-                        SortMode.entries.forEach { mode ->
+                    Box {
+                        TitleAction(
+                            icon = MaterialSymbols.Rounded.Sort.autoMirrored,
+                            contentDescription = stringResource(R.string.sort),
+                            onClick = { showViewMenu = true },
+                            style = TitleActionStyle.Toggle,
+                            active = showViewMenu
+                        )
+                        AppDropdownMenu(
+                            expanded = showViewMenu,
+                            onDismissRequest = { showViewMenu = false }
+                        ) {
+                            SortMode.entries.forEach { mode ->
+                                AppDropdownMenuItem(
+                                    text = stringResource(mode.labelRes()),
+                                    selected = sortMode == mode,
+                                    onClick = {
+                                        sortMode = mode
+                                        showViewMenu = false
+                                        coroutineScope.launch { prefs.filePickerSortMode.update(mode.name) }
+                                    }
+                                )
+                            }
+                            SettingsDivider(fullWidth = true)
                             AppDropdownMenuItem(
-                                text = stringResource(mode.labelRes()),
-                                selected = sortMode == mode,
+                                text = stringResource(R.string.file_picker_show_hidden_files),
+                                trailing = {
+                                    SelectionCheckIndicator(
+                                        ToggleableState(showHiddenFiles)
+                                    )
+                                },
+                                modifier = Modifier.semantics { role = Role.Checkbox },
                                 onClick = {
-                                    sortMode = mode
+                                    val next = !showHiddenFiles
+                                    showHiddenFiles = next
+                                    coroutineScope.launch { prefs.filePickerShowHiddenFiles.update(next) }
+                                }
+                            )
+                            // Pulling the list down does the same, but a gesture is out of reach on a
+                            // D-pad and for screen readers
+                            AppDropdownMenuItem(
+                                text = stringResource(R.string.refresh),
+                                onClick = {
+                                    refresh()
                                     showViewMenu = false
-                                    coroutineScope.launch { prefs.filePickerSortMode.update(mode.name) }
                                 }
                             )
                         }
-                        SettingsDivider(fullWidth = true)
-                        AppDropdownMenuItem(
-                            text = stringResource(R.string.file_picker_show_hidden_files),
-                            trailing = {
-                                SelectionCheckIndicator(
-                                    ToggleableState(showHiddenFiles)
-                                )
-                            },
-                            modifier = Modifier.semantics { role = Role.Checkbox },
-                            onClick = {
-                                val next = !showHiddenFiles
-                                showHiddenFiles = next
-                                coroutineScope.launch { prefs.filePickerShowHiddenFiles.update(next) }
-                            }
-                        )
-                        // Pulling the list down does the same, but a gesture is out of reach on a
-                        // D-pad and for screen readers
-                        AppDropdownMenuItem(
-                            text = stringResource(R.string.refresh),
-                            onClick = {
-                                refresh()
-                                showViewMenu = false
-                            }
+                    }
+                }
+                // With a single storage its list holds nothing the trail does not already lead to
+                val showStorages = roots.size > 1
+                if (showStorages || breadcrumbs.isNotEmpty()) {
+                    FolderTrail(
+                        breadcrumbs = breadcrumbs,
+                        showStorages = showStorages,
+                        onOpen = location::open,
+                        modifier = Modifier.padding(top = Defaults.SpaceMedium)
+                    )
+                }
+            },
+            footer = when {
+                allowFolderSelection -> {
+                    {
+                        AppDialogButton(
+                            text = stringResource(R.string.select_folder),
+                            onClick = { currentDir?.let { onPicked(listOf(it)) } },
+                            enabled = currentDir != null,
+                            modifier = Modifier.fillMaxWidth()
                         )
                     }
                 }
-            }
-        },
-        hideFooterWhileTyping = true
-    ) {
-        val barInsets = LocalDialogBarInsets.current
-        AppPullToRefreshBox(
-            // The listing shows its placeholders while it reads the folder again
-            isRefreshing = false,
-            onRefresh = refresh,
-            // Out from under the header, which floats over the list
-            indicatorTop = { barInsets.calculateTopPadding() },
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
-        ) {
-            // A folder slides in from the side it lies on, deeper ones from the end and the ones
-            // above from the start, so moving about the tree reads as moving along it
-            AnimatedContent(
-                targetState = currentDir,
-                transitionSpec = {
-                    val from = initialState
-                    val deeper = from == null ||
-                        targetState?.absolutePath?.startsWith(from.absolutePath + File.separator) == true
-                    val direction = if (deeper) 1 else -1
-                    (slideInHorizontally(tween(Defaults.ANIMATION_DURATION)) { it / 4 * direction } +
-                        fadeIn(tween(Defaults.ANIMATION_DURATION))) togetherWith
-                        (slideOutHorizontally(tween(Defaults.ANIMATION_DURATION)) { -it / 4 * direction } +
-                            fadeOut(tween(Defaults.ANIMATION_DURATION_SHORT)))
-                },
-                modifier = Modifier.fillMaxSize(),
-                label = "filePickerFolder"
-            ) { dir ->
-                FolderListing(
-                    dir = dir,
-                    roots = roots,
-                    allowedExtensions = allowedExtensions,
-                    sortMode = sortMode,
-                    showHiddenFiles = showHiddenFiles,
-                    // Only the folder on screen answers the search and the refresh
-                    query = if (dir == currentDir) search.query else "",
-                    refreshKey = refreshKey,
-                    pm = pm,
-                    mppIcon = mppIcon,
-                    modDateFormat = modDateFormat,
-                    checkedFiles = if (multiple) checkedFiles else null,
-                    onOpen = location::open,
-                    onFilePicked = { file ->
-                        when {
-                            allowFolderSelection -> Unit
-                            multiple -> if (!checkedFiles.remove(file)) checkedFiles += file
-                            else -> onPicked(listOf(file))
-                        }
-                    },
-                    onRetry = refresh,
-                    onListed = { listed ->
-                        if (location.isChosen(listed)) prefs.lastFilePickerPath.update(listed.absolutePath)
+
+                checkedCount > 0 -> {
+                    {
+                        AppDialogButton(
+                            text = pluralStringResource(
+                                R.plurals.file_picker_select_count, checkedCount, checkedCount.toString()
+                            ),
+                            onClick = { onPicked(checkedFiles.toList()) },
+                            modifier = Modifier.fillMaxWidth()
+                        )
                     }
-                )
+                }
+
+                else -> null
+            },
+            hideFooterWhileTyping = true
+        ) {
+            val insets = LocalPageInsets.current
+            AppPullToRefreshBox(
+                // The listing shows its placeholders while it reads the folder again
+                isRefreshing = false,
+                onRefresh = refresh,
+                // Out from under the header, which floats over the list
+                indicatorTop = { insets.top },
+                modifier = Modifier.fillMaxSize()
+            ) {
+                // A folder slides in from the side it lies on, deeper ones from the end and the ones
+                // above from the start, so moving about the tree reads as moving along it
+                AnimatedContent(
+                    targetState = currentDir,
+                    transitionSpec = {
+                        val from = initialState
+                        val deeper = from == null ||
+                            targetState?.absolutePath?.startsWith(from.absolutePath + File.separator) == true
+                        val direction = if (deeper) 1 else -1
+                        (slideInHorizontally(tween(Defaults.ANIMATION_DURATION)) { it / 4 * direction } +
+                            fadeIn(tween(Defaults.ANIMATION_DURATION))) togetherWith
+                            (slideOutHorizontally(tween(Defaults.ANIMATION_DURATION)) { -it / 4 * direction } +
+                                fadeOut(tween(Defaults.ANIMATION_DURATION_SHORT)))
+                    },
+                    modifier = Modifier.fillMaxSize(),
+                    label = "filePickerFolder"
+                ) { dir ->
+                    FolderListing(
+                        dir = dir,
+                        roots = roots,
+                        allowedExtensions = allowedExtensions,
+                        sortMode = sortMode,
+                        showHiddenFiles = showHiddenFiles,
+                        // Only the folder on screen answers the search and the refresh
+                        query = if (dir == currentDir) search.query else "",
+                        refreshKey = refreshKey,
+                        pm = pm,
+                        mppIcon = mppIcon,
+                        checkedFiles = if (multiple) checkedFiles else null,
+                        onOpen = location::open,
+                        onFilePicked = { file ->
+                            when {
+                                allowFolderSelection -> Unit
+                                multiple -> if (!checkedFiles.remove(file)) checkedFiles += file
+                                else -> onPicked(listOf(file))
+                            }
+                        },
+                        onRetry = refresh,
+                        onListed = { listed ->
+                            if (location.isChosen(listed)) prefs.lastFilePickerPath.update(listed.absolutePath)
+                        }
+                    )
+                }
             }
         }
     }
@@ -618,7 +604,7 @@ private fun FolderTrail(
         }
         breadcrumbs.forEachIndexed { index, [label, dir] ->
             if (index > 0 || showStorages) {
-                ForwardChevronIcon(size = 16.dp, tint = dialogSecondaryTextColor())
+                ForwardChevronIcon(size = 16.dp, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             val isOpen = index == breadcrumbs.lastIndex
             AppFilterChip(
@@ -659,7 +645,6 @@ private fun FolderListing(
     refreshKey: Int,
     pm: PM,
     mppIcon: ImageBitmap?,
-    modDateFormat: SimpleDateFormat,
     /** Files checked so far where several can be picked, else null. */
     checkedFiles: List<File>?,
     onOpen: (File) -> Unit,
@@ -700,10 +685,7 @@ private fun FolderListing(
         else sortedContents.filter { it.name.contains(query, ignoreCase = true) }
     }
 
-    DialogLazyList(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(CompactCardSpacing)
-    ) {
+    PageLazyList(verticalArrangement = Arrangement.spacedBy(CompactCardSpacing)) {
         val contents = dirContents
         when {
             dir == null -> items(roots, key = { it.second.absolutePath }) { [label, root] ->
@@ -749,7 +731,6 @@ private fun FolderListing(
                     file = file,
                     pm = pm,
                     mppIcon = mppIcon,
-                    modDateFormat = modDateFormat,
                     refreshKey = refreshKey,
                     checked = checkedFiles?.takeUnless { file.isDirectory }?.let { file in it },
                     onClick = { if (file.isDirectory) onOpen(file) else onFilePicked(file) },
@@ -772,7 +753,6 @@ private fun FileEntryRow(
     file: File,
     pm: PM,
     mppIcon: ImageBitmap?,
-    modDateFormat: SimpleDateFormat,
     /** Bumped by a refresh, which reads what the row shows afresh. */
     refreshKey: Int,
     /** Whether the file is checked, or null where files are picked outright rather than checked. */
@@ -833,7 +813,10 @@ private fun FileEntryRow(
     val detail = if (isDir) {
         itemCount?.let { pluralStringResource(R.plurals.file_picker_item_count, it, it.toString()) }
     } else {
-        "${context.formatBytes(file.length())} · ${modDateFormat.format(Date(file.lastModified()))}"
+        // Asked of the file system, so not on every recomposition of the row
+        remember(file, refreshKey, context) {
+            "${context.formatBytes(file.length())} · ${DateUtils.formatDateTime(context, file.lastModified(), MOD_TIME_FORMAT)}"
+        }
     }
 
     FilePickerRow(

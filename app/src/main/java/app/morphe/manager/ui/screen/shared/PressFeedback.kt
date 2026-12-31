@@ -5,7 +5,6 @@
 
 package app.morphe.manager.ui.screen.shared
 
-import android.view.HapticFeedbackConstants
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -21,7 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.util.lerp
 
@@ -123,16 +123,16 @@ private data class ScaledCornerSize(val base: CornerSize, val scale: Float) : Co
 }
 
 /**
- * Wraps [onClick] so it fires a [HapticFeedbackConstants.VIRTUAL_KEY] pulse first. The
+ * Wraps [onClick] so it fires a [HapticFeedbackType.VirtualKey] pulse first. The
  * returned lambda is remembered against [onClick] so repeated recompositions keep the
  * same reference.
  */
 @Composable
 fun rememberHapticClick(onClick: () -> Unit): () -> Unit {
-    val view = LocalView.current
-    return remember(view, onClick) {
+    val haptics = LocalHapticFeedback.current
+    return remember(haptics, onClick) {
         {
-            view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
             onClick()
         }
     }

@@ -47,10 +47,6 @@
         <item quantity="one">%s source could not be updated</item>
         <item quantity="other">%s sources could not be updated</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Patch sources for %s app</item>
-        <item quantity="other">Patch sources for %s apps</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s source is hidden for this app. Select the app on the Apps tab and open Patch sources to bring it back</item>
         <item quantity="other">%s sources are hidden for this app. Select the app on the Apps tab and open Patch sources to bring them back</item>

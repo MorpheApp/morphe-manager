@@ -16,10 +16,9 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import app.morphe.manager.R
-import app.morphe.manager.ui.screen.shared.Defaults
-import app.morphe.manager.ui.screen.shared.dialogSecondaryTextColor
 import app.morphe.manager.ui.screen.shared.AppDialog
 import app.morphe.manager.ui.screen.shared.AppDialogButtonRow
+import app.morphe.manager.ui.screen.shared.Defaults
 import app.morphe.manager.ui.screen.shared.DialogHostScope
 import app.morphe.manager.ui.screen.shared.SelectionCheckRow
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -67,7 +66,7 @@ fun DialogHostScope.ExternalBatchPatchDialog(
                     packageCount.toString()
                 ),
                 style = MaterialTheme.typography.bodyMedium,
-                color = dialogSecondaryTextColor(),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )

@@ -138,8 +138,7 @@ data class PatchFlowSession(
 
 /**
  * Sets up a run of the patcher for one app: finds the APK through the dialogs in [dialogs], checks
- * it, settles the patches, and opens the patcher on the run. Also opens the information on
- * an installed app, which a run can be started from.
+ * it, settles the patches, and opens the patcher on the run.
  */
 class PatchFlow(
     private val scope: CoroutineScope,
@@ -213,21 +212,9 @@ class PatchFlow(
             ?.takeIf { it.app.file == (expertMode.app as? SelectedApp.Local)?.file }
             ?.icon
 
-    // Counts the openings of the app information, so each one starts afresh
-    private var appInfoOpenings = 0
-
     private val appMetadata get() = patchBundleRepository.appMetadata.value
 
     private suspend fun isExpertMode() = prefs.useExpertMode.get()
-
-    fun openInstalledAppInfo(packageName: String) {
-        dismissInstalledAppInfo()
-        dialogs.open(HomeDialog.AppInfo(packageName, ++appInfoOpenings))
-    }
-
-    fun dismissInstalledAppInfo() {
-        dialogs.closeAll { it is HomeDialog.AppInfo }
-    }
 
     /**
      * Show patch dialog.
@@ -621,7 +608,7 @@ class PatchFlow(
     fun handleApkSelection(uri: Uri?) {
         // Nothing picked leaves the run at the dialog the picker was opened from, if any is left
         if (uri == null) {
-            if (!dialogs.hasRunDialog) endRun()
+            if (dialogs.entries.isEmpty()) endRun()
             return
         }
         scope.launch {
@@ -1040,6 +1027,8 @@ class PatchFlow(
         allowIncompatible: Boolean,
         scope: Set<Int>
     ) {
+        // A run started from an app's information ends back on the app list, where its card tells how it went
+        navigator.closeAll { it is Screen.InstalledAppInfo }
         navigator.open(
             Screen.Patcher(
                 PatcherInput(
@@ -1057,9 +1046,7 @@ class PatchFlow(
             )
         )
 
-        // Closed as the patcher opens over them, the app information the flow may have started from
-        // included, so they leave along with the home screen
-        dialogs.closeAll()
+        // Closed as the patcher opens over them, so they leave along with the screen they are over
         endRun()
     }
 
@@ -1346,7 +1333,7 @@ class PatchFlow(
      */
     fun backFromApkSource() {
         (dialogs.top as? HomeDialog.ApkSource)?.let(dialogs::close)
-        if (!dialogs.hasRunDialog) endRun()
+        if (dialogs.entries.isEmpty()) endRun()
     }
 
     /** Gives up the run being set up, the APK held for it and the dialogs it went through included. */
@@ -1356,7 +1343,7 @@ class PatchFlow(
         heldApp?.discard()
         heldApp = null
         session = null
-        dialogs.closeAll { it !is HomeDialog.AppInfo }
+        dialogs.closeAll()
     }
 
     /** Closes every dialog of the flow and gives up the run, for the user to start afresh. */
@@ -1365,7 +1352,6 @@ class PatchFlow(
         expertMode.app?.discard()
         expertMode.clear()
         pendingPatchAction = null
-        dialogs.closeAll()
         endRun()
     }
 

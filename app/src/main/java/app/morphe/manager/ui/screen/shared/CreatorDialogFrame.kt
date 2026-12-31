@@ -18,13 +18,13 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
 /**
- * Dialog of a creator that makes a picture for an app to be patched with, such as its icon or its
+ * Page of a creator that makes a picture for an app to be patched with, such as its icon or its
  * header. Headed by the app as the options that open it are, with the steps below as cards and the
  * guide to them a tap away.
  *
  * @param guideTitle Heads the guide and names the action that opens it.
  * @param guide The guide's sections, each a title over what it explains.
- * @param isCreating Covers the dialog while the files are written, and keeps it from closing.
+ * @param isCreating Covers the page while the files are written, and keeps it from closing.
  */
 @Composable
 fun DialogHostScope.CreatorDialogFrame(
@@ -40,49 +40,45 @@ fun DialogHostScope.CreatorDialogFrame(
 ) {
     var showGuide by remember { mutableStateOf(false) }
 
-    ListDialog(
-        onDismissRequest = { if (!isCreating) onDismiss() },
-        accentColor = rememberAppColor(packageName),
-        header = {
-            ListDialogHeader(
-                icon = { modifier ->
-                    AppIcon(packageName = packageName, contentDescription = null, modifier = modifier)
-                },
-                title = title,
-                subtitle = KnownApps.getAppName(packageName),
-                alwaysShowBand = true
-            ) {
-                TitleAction(
-                    icon = MaterialSymbols.Rounded.Info,
-                    contentDescription = guideTitle,
-                    onClick = { showGuide = true },
-                    style = TitleActionStyle.Accent
+    val leave = { if (!isCreating) onDismiss() }
+    DialogShell(onDismissRequest = leave) {
+        PageScaffold(
+            header = {
+                PageHeader(
+                    title = title,
+                    subtitle = KnownApps.getAppName(packageName),
+                    icon = { modifier ->
+                        AppIcon(packageName = packageName, contentDescription = null, modifier = modifier)
+                    },
+                    onBack = leave
+                ) {
+                    TitleAction(
+                        icon = MaterialSymbols.Rounded.Info,
+                        contentDescription = guideTitle,
+                        onClick = { showGuide = true },
+                        style = TitleActionStyle.Accent
+                    )
+                }
+            },
+            accentColor = rememberAppColor(packageName),
+            alwaysShowBand = true,
+            footer = {
+                AppDialogButton(
+                    text = title,
+                    onClick = onCreate,
+                    enabled = createEnabled && !isCreating,
+                    icon = MaterialSymbols.Rounded.Save,
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
-        },
-        footer = {
-            AppDialogButton(
-                text = title,
-                onClick = onCreate,
-                enabled = createEnabled && !isCreating,
-                icon = MaterialSymbols.Rounded.Save,
-                modifier = Modifier.fillMaxWidth()
-            )
-        },
-        overlay = {
-            ContentOverlay(visible = isCreating) {
-                PulsingLogoWithCaption(caption = stringResource(R.string.creating))
-            }
-        }
-    ) {
-        DialogScrollColumn(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
+        ) {
             // Spaced as the option cards that open the creator
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
-            content = content
-        )
+            PageScrollColumn(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall), content = content)
+        }
+
+        ContentOverlay(visible = isCreating) {
+            PulsingLogoWithCaption(caption = stringResource(R.string.creating))
+        }
     }
 
     DialogHost(visible = showGuide) {
@@ -120,12 +116,12 @@ private fun DialogHostScope.CreatorGuideDialog(
                         text = sectionTitle,
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
-                        color = dialogTextColor()
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
                         text = body,
                         style = MaterialTheme.typography.bodySmall,
-                        color = dialogSecondaryTextColor()
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }

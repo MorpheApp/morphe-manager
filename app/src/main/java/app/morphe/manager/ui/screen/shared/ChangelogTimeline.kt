@@ -83,7 +83,7 @@ private val ItemPadding = PaddingValues(horizontal = Defaults.SpaceLarge, vertic
 private const val SECTION_PREVIEW_LIMIT = 6
 private const val SECTION_PREVIEW_SIZE = 5
 
-/** Placeholders the loading state lays out, sized to fill a dialog without scrolling. */
+/** Placeholders the loading state lays out, sized to fill a screen without scrolling. */
 private const val FOLDED_RELEASE_PLACEHOLDERS = 2
 private const val SECTION_ITEM_PLACEHOLDERS = 3
 
@@ -114,7 +114,7 @@ enum class ChangelogBadge(@param:StringRes val label: Int, val tone: SemanticTon
  * Loading state of the changelog timeline, laid out like the list it stands in for: the newest
  * release open on a section of changes, older ones folded below, so nothing moves once it loads.
  *
- * @param withSummary Whether the list opens on the update summary, as in the update dialog.
+ * @param withSummary Whether the list opens on the update summary, as on the update screen.
  */
 @Composable
 fun ChangelogListLoading(
@@ -352,8 +352,8 @@ private fun TimelineRow(
 }
 
 /**
- * Head of the update dialog: how far the update is ahead of the installed version, and what the
- * releases in between bring together. The new version itself is named by the dialog's header.
+ * Head of the update screen: how far the update is ahead of the installed version, and what the
+ * releases in between bring together. The new version itself is named by the screen's header.
  */
 @Composable
 fun ChangelogUpdateSummary(
@@ -383,7 +383,7 @@ fun ChangelogUpdateSummary(
                 ),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = dialogTextColor(),
+                color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center
             )
 
@@ -441,7 +441,7 @@ private fun ReleaseHeader(
                     text = entry.version.withVersionPrefix(),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = dialogTextColor()
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 if (badge != null) {
                     StatusBadge(text = stringResource(badge.label), tone = badge.tone)

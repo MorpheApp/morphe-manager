@@ -8,19 +8,19 @@ package app.morphe.manager.ui.screen.settings.system
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.repeatOnLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.repository.StorageStats
 import app.morphe.manager.notification.UserMessages
+import app.morphe.manager.ui.model.SavedApkType
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.model.navigation.SettingsSubpage
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.StorageManagementViewModel
@@ -33,27 +33,20 @@ import org.koin.compose.koinInject
 
 /**
  * Where the manager's storage goes and what clears it, on a page of its own, see
- * [SettingsSubpage.STORAGE]. The saved APKs of each kind open over it, see [ApkManagementPage].
- * A search of the settings only goes through whether APKs are kept, the rest being no setting.
+ * [SettingsSubpage.STORAGE]. A search of the settings only goes through whether APKs are kept, the
+ * rest being no setting.
+ *
+ * @param onOpen Opens the saved APKs of one kind, see [SavedApksScreen].
  */
 @Composable
-fun StorageSettings(viewModel: StorageManagementViewModel = koinViewModel()) {
+fun StorageSettings(onOpen: (Screen) -> Unit, viewModel: StorageManagementViewModel = koinViewModel()) {
     val stats by viewModel.stats.collectAsStateWithLifecycle()
-    var apkType by rememberSaveable { mutableStateOf<ApkManagementType?>(null) }
-
-    DialogHost(target = apkType) { type ->
-        ApkManagementPage(type = type, onDismiss = { apkType = null })
-    }
+    val openApks = { type: SavedApkType -> onOpen(Screen.SavedApks(type)) }
 
     if (LocalSettingsSearch.current != null) {
-        SavedApksSection(viewModel = viewModel, stats = stats, onOpen = { apkType = it })
+        SavedApksSection(viewModel = viewModel, stats = stats, onOpen = openApks)
     } else {
-        StorageOverview(
-            viewModel = viewModel,
-            stats = stats,
-            apksOpen = apkType != null,
-            onOpenApks = { apkType = it }
-        )
+        StorageOverview(viewModel = viewModel, stats = stats, onOpenApks = openApks)
     }
 }
 
@@ -62,11 +55,9 @@ fun StorageSettings(viewModel: StorageManagementViewModel = koinViewModel()) {
 private fun StorageOverview(
     viewModel: StorageManagementViewModel,
     stats: StorageStats,
-    apksOpen: Boolean,
-    onOpenApks: (ApkManagementType) -> Unit
+    onOpenApks: (SavedApkType) -> Unit
 ) {
     val context = LocalContext.current
-    val lifecycleOwner = LocalLifecycleOwner.current
     val messages = koinInject<UserMessages>()
     var showClearAllConfirm by remember { mutableStateOf(false) }
     val patchInProgress by viewModel.patchInProgress.collectAsStateWithLifecycle()
@@ -91,10 +82,7 @@ private fun StorageOverview(
 
     // Read again whenever the page comes back into view, from the saved APKs as from elsewhere,
     // as either may have freed or taken up room meanwhile
-    LaunchedEffect(lifecycleOwner, apksOpen) {
-        if (apksOpen) return@LaunchedEffect
-        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) { viewModel.refresh() }
-    }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
 
     DialogHost(target = guardedClear) { [title, clear] ->
         ConfirmDialog(
@@ -236,7 +224,7 @@ private fun StorageOverview(
 private fun SavedApksSection(
     viewModel: StorageManagementViewModel,
     stats: StorageStats,
-    onOpen: (ApkManagementType) -> Unit
+    onOpen: (SavedApkType) -> Unit
 ) {
     val context = LocalContext.current
     val saveOriginalApks by viewModel.prefs.saveOriginalApks.getAsState()
@@ -257,7 +245,7 @@ private fun SavedApksSection(
             onToggleSave = { viewModel.setSaveOriginalApks(!saveOriginalApks) },
             title = stringResource(R.string.settings_system_original_apks_title),
             size = context.formatBytes(stats.originalApksBytes).takeUnless { loading },
-            onOpen = { onOpen(ApkManagementType.ORIGINAL) }
+            onOpen = { onOpen(SavedApkType.ORIGINAL) }
         )
         SavedApksGroup(
             icon = MaterialSymbols.Rounded.Apps,
@@ -268,7 +256,7 @@ private fun SavedApksSection(
             onToggleSave = { viewModel.setSavePatchedApks(!savePatchedApks) },
             title = stringResource(R.string.settings_system_patched_apks_title),
             size = context.formatBytes(stats.patchedApksBytes).takeUnless { loading },
-            onOpen = { onOpen(ApkManagementType.PATCHED) }
+            onOpen = { onOpen(SavedApkType.PATCHED) }
         )
     }
 }

@@ -407,7 +407,7 @@ internal fun RemoteUrlCheckHint(check: RemoteUrlCheck?, showHint: Boolean) {
         showHint -> LinkHint(
             stringResource(R.string.sources_dialog_remote_url_hint),
             MaterialSymbols.Rounded.Info,
-            dialogSecondaryTextColor()
+            MaterialTheme.colorScheme.onSurfaceVariant
         )
         else -> null
     }
@@ -492,7 +492,7 @@ private fun PendingSourceRow(
             onClick = onRemove,
             icon = MaterialSymbols.Rounded.Close,
             contentDescription = stringResource(R.string.remove),
-            tint = dialogSecondaryTextColor()
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }

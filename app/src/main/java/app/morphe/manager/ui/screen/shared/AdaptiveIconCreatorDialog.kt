@@ -242,7 +242,7 @@ fun DialogHostScope.AdaptiveIconCreatorDialog(
                 Text(
                     text = stringResource(R.string.adaptive_icon_gesture_hint),
                     style = MaterialTheme.typography.bodySmall,
-                    color = dialogSecondaryTextColor(),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.align(Alignment.CenterHorizontally)
                 )
 
@@ -302,7 +302,7 @@ fun DialogHostScope.AdaptiveIconCreatorDialog(
             Text(
                 text = stringResource(R.string.notification_icon_preview),
                 style = MaterialTheme.typography.labelLarge,
-                color = dialogSecondaryTextColor()
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             StatusBarPreview(
                 picture = foreground.value,

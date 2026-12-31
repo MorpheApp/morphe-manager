@@ -30,8 +30,6 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.ui.screen.shared.Defaults
-import app.morphe.manager.ui.screen.shared.dialogSecondaryTextColor
-import app.morphe.manager.ui.screen.shared.dialogTextColor
 import app.morphe.manager.ui.screen.shared.ShimmerText
 import app.morphe.manager.util.formatBytes
 
@@ -147,7 +145,7 @@ private fun HistogramBar(
     Box(
         modifier = modifier
             .clip(Defaults.PillShape)
-            .background(dialogSecondaryTextColor().copy(alpha = 0.12f))
+            .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.12f))
             .onSizeChanged { barHeightPx = it.height }
     ) {
         Column(
@@ -229,7 +227,7 @@ private fun LegendItem(segment: StorageSegment, loading: Boolean) {
             Text(
                 text = segment.label,
                 style = MaterialTheme.typography.bodyMedium,
-                color = dialogTextColor(),
+                color = MaterialTheme.colorScheme.onSurface,
                 fontWeight = FontWeight.Medium
             )
             val sizeStyle = MaterialTheme.typography.bodySmall
@@ -243,7 +241,7 @@ private fun LegendItem(segment: StorageSegment, loading: Boolean) {
                 Text(
                     text = LocalContext.current.formatBytes(segment.bytes),
                     style = sizeStyle,
-                    color = dialogSecondaryTextColor()
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }

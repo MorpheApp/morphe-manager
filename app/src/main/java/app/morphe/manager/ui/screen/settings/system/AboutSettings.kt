@@ -8,15 +8,13 @@ package app.morphe.manager.ui.screen.settings.system
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.BuildConfig
 import app.morphe.manager.R
 import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.model.navigation.SettingsSubpage
-import app.morphe.manager.ui.screen.home.ManagerChangelogDialog
 import app.morphe.manager.ui.screen.settings.SubpageItem
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.ImportExportViewModel
@@ -28,16 +26,11 @@ import org.koin.androidx.compose.koinViewModel
 
 /**
  * The manager itself, closing the settings page as a section of its own: its version, which opens
- * [AboutDialog], over the row opening its changelog, licenses and help, see [AboutSettings].
+ * [AboutScreen], over the row opening its changelog, licenses and help, see [AboutSettings].
  */
 @Composable
 fun AboutGroup(onOpen: (Screen) -> Unit) {
     val logo = rememberMorpheLogoBitmap()
-    var showAboutDialog by rememberSaveable { mutableStateOf(false) }
-
-    DialogHost(visible = showAboutDialog) {
-        AboutDialog(onDismiss = { showAboutDialog = false })
-    }
 
     SettingsSection(
         title = stringResource(R.string.settings_system_about),
@@ -45,7 +38,7 @@ fun AboutGroup(onOpen: (Screen) -> Unit) {
     ) {
         SettingsGroup {
             SettingsItem(
-                onClick = { showAboutDialog = true },
+                onClick = { onOpen(Screen.About) },
                 title = stringResource(R.string.app_name),
                 subtitle = stringResource(R.string.version) + " " + BuildConfig.VERSION_NAME.isolateLtr(),
                 leadingContent = {
@@ -69,7 +62,7 @@ fun AboutGroup(onOpen: (Screen) -> Unit) {
  * own, see [SettingsSubpage.ABOUT]: its changelog and licenses, the logs a bug report
  * asks for, the tour and the mini-games.
  *
- * @param onOpen Opens another screen, the licenses or the mini-games.
+ * @param onOpen Opens another screen, such as the licenses.
  * @param onStartTour Restarts the onboarding tour.
  */
 @Composable
@@ -78,13 +71,7 @@ fun AboutSettings(
     onStartTour: () -> Unit,
     importExportViewModel: ImportExportViewModel = koinViewModel()
 ) {
-    var showChangelogDialog by remember { mutableStateOf(false) }
-
     val exportDebugLogs = rememberDocumentSaver(TEXT_MIMETYPE, importExportViewModel::exportDebugLogs)
-
-    DialogHost(visible = showChangelogDialog) {
-        ManagerChangelogDialog(onDismiss = { showChangelogDialog = false })
-    }
 
     SettingsColumn {
         SettingsSection(
@@ -96,7 +83,7 @@ fun AboutSettings(
                     icon = MaterialSymbols.Rounded.Article.autoMirrored,
                     title = stringResource(R.string.changelog),
                     subtitle = stringResource(R.string.changelog_description),
-                    onClick = { showChangelogDialog = true }
+                    onClick = { onOpen(Screen.ManagerChangelog()) }
                 )
                 SettingsItem(
                     icon = MaterialSymbols.Rounded.Gavel,

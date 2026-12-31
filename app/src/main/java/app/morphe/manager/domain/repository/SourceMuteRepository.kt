@@ -9,9 +9,11 @@ import app.morphe.manager.data.room.AppDatabase
 import app.morphe.manager.data.room.selection.SourceAppList
 import app.morphe.manager.data.room.selection.SourceMuteDao
 import app.morphe.manager.patcher.patch.PatchBundleInfo
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 
 private const val SQLITE_BIND_LIMIT = 900
 
@@ -55,11 +57,14 @@ class SourceMuteRepository(db: AppDatabase) {
         dao.clearForPackageAndBundle(packageName, bundleUid)
 
     /**
-     * Keeps every one of [packageNames] from [bundleUid], on top of what is already ruled out. A
-     * source's app list answers this way.
+     * Offers [bundleUid] to every one of [packageNames] again, or keeps it from all of them on top
+     * of what is already ruled out. Finished even when the page asking is left meanwhile, which
+     * would cut a list off half applied.
      */
-    suspend fun muteApps(bundleUid: Int, packageNames: Collection<String>) =
-        dao.addForBundle(bundleUid, packageNames)
+    suspend fun setOffered(bundleUid: Int, packageNames: Collection<String>, offered: Boolean) =
+        withContext(NonCancellable) {
+            if (offered) unmuteApps(bundleUid, packageNames) else dao.addForBundle(bundleUid, packageNames)
+        }
 
     /** Offers [bundleUid] to every one of [packageNames] again. */
     suspend fun unmuteApps(bundleUid: Int, packageNames: Collection<String>) {

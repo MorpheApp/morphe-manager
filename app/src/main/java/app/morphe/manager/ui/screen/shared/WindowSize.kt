@@ -123,7 +123,7 @@ fun Modifier.contentColumn(maxWidth: Dp = Defaults.ContentMaxWidth): Modifier =
 fun centeredGutter(width: Dp, gutter: Dp): Dp =
     maxOf(gutter, (width - Defaults.ContentMaxWidth) / 2 + gutter)
 
-/** Whether the window is wide enough for a dialog to set its panes side by side, see [ListDialog]. */
+/** Whether the window is wide enough for a page to set two panes side by side, see [PageScaffold]. */
 @Composable
 fun hasRoomForPanes(): Boolean = rememberWindowSize().widthSizeClass == WindowWidthSizeClass.Expanded
 

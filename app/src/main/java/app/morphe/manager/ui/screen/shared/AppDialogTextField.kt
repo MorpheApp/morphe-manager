@@ -18,7 +18,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
@@ -31,24 +30,27 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
 @Composable
-private fun morpheDialogTextFieldColors(textColor: Color) = OutlinedTextFieldDefaults.colors(
-    focusedTextColor = textColor,
-    unfocusedTextColor = textColor,
-    disabledTextColor = textColor.copy(alpha = 0.6f),
-    focusedBorderColor = textColor.copy(alpha = 0.5f),
-    unfocusedBorderColor = textColor.copy(alpha = 0.2f),
-    disabledBorderColor = textColor.copy(alpha = 0.1f),
-    cursorColor = textColor,
-    errorBorderColor = MaterialTheme.colorScheme.error,
-    focusedLeadingIconColor = textColor.copy(alpha = 0.7f),
-    unfocusedLeadingIconColor = textColor.copy(alpha = 0.5f),
-    focusedTrailingIconColor = textColor.copy(alpha = 0.7f),
-    unfocusedTrailingIconColor = textColor.copy(alpha = 0.5f),
-    focusedLabelColor = textColor.copy(alpha = 0.7f),
-    unfocusedLabelColor = textColor.copy(alpha = 0.5f),
-    focusedPlaceholderColor = textColor.copy(alpha = 0.4f),
-    unfocusedPlaceholderColor = textColor.copy(alpha = 0.4f)
-)
+private fun dialogTextFieldColors(): TextFieldColors {
+    val textColor = MaterialTheme.colorScheme.onSurface
+    return OutlinedTextFieldDefaults.colors(
+        focusedTextColor = textColor,
+        unfocusedTextColor = textColor,
+        disabledTextColor = textColor.copy(alpha = 0.6f),
+        focusedBorderColor = textColor.copy(alpha = 0.5f),
+        unfocusedBorderColor = textColor.copy(alpha = 0.2f),
+        disabledBorderColor = textColor.copy(alpha = 0.1f),
+        cursorColor = textColor,
+        errorBorderColor = MaterialTheme.colorScheme.error,
+        focusedLeadingIconColor = textColor.copy(alpha = 0.7f),
+        unfocusedLeadingIconColor = textColor.copy(alpha = 0.5f),
+        focusedTrailingIconColor = textColor.copy(alpha = 0.7f),
+        unfocusedTrailingIconColor = textColor.copy(alpha = 0.5f),
+        focusedLabelColor = textColor.copy(alpha = 0.7f),
+        unfocusedLabelColor = textColor.copy(alpha = 0.5f),
+        focusedPlaceholderColor = textColor.copy(alpha = 0.4f),
+        unfocusedPlaceholderColor = textColor.copy(alpha = 0.4f)
+    )
+}
 
 /** The buttons at the end of a dialog field, kept clear of its border. */
 @Composable
@@ -148,7 +150,7 @@ fun AppDialogTextField(
             keyboardActions = keyboardActions,
             modifier = modifier.fillMaxWidth(),
             shape = RoundedCornerShape(Defaults.CornerMedium),
-            colors = morpheDialogTextFieldColors(dialogTextColor())
+            colors = dialogTextFieldColors()
         )
     }
 }
@@ -208,7 +210,7 @@ fun AppDialogPasswordField(
             textObfuscationMode = if (passwordVisible) TextObfuscationMode.Visible else TextObfuscationMode.Hidden,
             modifier = modifier.fillMaxWidth(),
             shape = RoundedCornerShape(Defaults.CornerMedium),
-            colors = morpheDialogTextFieldColors(dialogTextColor())
+            colors = dialogTextFieldColors()
         )
     }
 }
@@ -347,7 +349,7 @@ fun AppDialogDropdownTextField(
                         }
                     ),
                 shape = RoundedCornerShape(Defaults.CornerMedium),
-                colors = morpheDialogTextFieldColors(dialogTextColor())
+                colors = dialogTextFieldColors()
             )
         }
 

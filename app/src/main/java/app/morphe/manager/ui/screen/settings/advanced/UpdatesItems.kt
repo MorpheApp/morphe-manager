@@ -9,6 +9,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.AutoUpdates
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.SettingsViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -21,7 +22,8 @@ import com.composables.icons.materialsymbols.rounded.*
 @Composable
 fun UpdatesItems(
     settingsViewModel: SettingsViewModel,
-    onManagerPrereleasesToggle: () -> Unit
+    onManagerPrereleasesToggle: () -> Unit,
+    onOpen: (Screen) -> Unit
 ) {
     val prefs = settingsViewModel.prefs
     val useManagerPrereleases by prefs.useManagerPrereleases.getAsState()
@@ -80,7 +82,7 @@ fun UpdatesItems(
     )
 
     if (useExpertMode) {
-        AccessTokensSettingsItem(settingsViewModel)
+        AccessTokensSettingsItem(settingsViewModel, onClick = { onOpen(Screen.AccessTokens) })
     }
 }
 

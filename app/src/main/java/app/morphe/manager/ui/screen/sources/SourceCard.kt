@@ -848,8 +848,8 @@ private fun CardNotice(
 }
 
 /**
- * Color a source's own dialogs head themselves with: its icon's, or the theme's accent where the
- * icon has none. A source that is off keeps it, since its dialogs say so in words of their own.
+ * Color a source's own screens head themselves with: its icon's, or the theme's accent where the
+ * icon has none. A source that is off keeps it, since its screens say so in words of their own.
  */
 @Composable
 internal fun rememberSourceHeaderColor(bundle: PatchBundleSource): Color =

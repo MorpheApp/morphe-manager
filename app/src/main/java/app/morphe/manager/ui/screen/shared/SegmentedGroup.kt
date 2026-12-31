@@ -26,7 +26,7 @@ val SegmentGap = ButtonGroupDefaults.ConnectedSpaceBetween
  * Gap between the blocks of a lazy segmented list. Its rows stand [SegmentGap] apart, so the list
  * is spaced by that and each block keeps the rest below it, see [Modifier.endsBlock].
  */
-private val SegmentBlockGap = DialogListSpacing
+private val SegmentBlockGap = CardSpacing
 
 /**
  * Where a row of a lazy list stands in its block, the place a [SettingsGroup] works out for its

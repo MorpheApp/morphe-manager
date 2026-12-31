@@ -195,7 +195,7 @@ internal fun RingIcon(icon: ImageVector) {
     )
 }
 
-/** The card of an available manager update, which follows the update while the dialog is closed. */
+/** The card of an available manager update, which follows the update while its screen is closed. */
 @Composable
 internal fun ManagerUpdateCard(update: ManagerUpdateAlertState) {
     val download = update.download().takeIf { update.stage == UpdateViewModel.State.DOWNLOADING }

@@ -6,16 +6,12 @@
 package app.morphe.manager.ui.screen.settings.system
 
 import android.net.Uri
-import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
@@ -28,6 +24,7 @@ import app.morphe.manager.R
 import app.morphe.manager.domain.apk.AppDataSource
 import app.morphe.manager.domain.repository.SelectionSetSummary
 import app.morphe.manager.ui.model.CopyTarget
+import app.morphe.manager.ui.model.SavedSelection
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.ImportExportViewModel
 import app.morphe.manager.ui.viewmodel.SelectionApp
@@ -44,9 +41,7 @@ data class PatchSelectionData(
     val totalSelections: Int,
     val bundleNames: Map<Int, String>,
     /** The apps of [selections] and of the sets named and in order, null while being resolved. */
-    val apps: List<SelectionApp>?,
-    /** Whether any app has a set kept for it, which keeps the page from reading as empty. */
-    val hasSets: Boolean
+    val apps: List<SelectionApp>?
 )
 
 /** Multi-select state and its mutation callbacks. */
@@ -74,13 +69,14 @@ fun PatchSelectionsItem(onClick: () -> Unit) {
 
 /**
  * The patch selections expert mode saves, each app a block of the sources it has one from, on a
- * page of their own. A selection made of the apps resets them together, and one source's
- * selection opens over the page, see [PatchDetailsDialog].
+ * page of their own. A selection made of the apps resets them together.
  *
+ * @param onOpen Opens what one of the selections holds, see [SavedPatchesScreen].
  * @param onBack Leaves the screen for the settings it was opened from.
  */
 @Composable
 fun PatchSelectionsScreen(
+    onOpen: (SavedSelection) -> Unit,
     onBack: () -> Unit,
     settingsViewModel: SettingsViewModel = koinViewModel(),
     importExportViewModel: ImportExportViewModel = koinViewModel()
@@ -88,8 +84,6 @@ fun PatchSelectionsScreen(
     val showResetAllConfirmation = remember { mutableStateOf(false) }
     val showResetSelectedConfirmation = remember { mutableStateOf(false) }
     val resetTarget = remember { mutableStateOf<ResetTarget?>(null) }
-    val showPatchDetailsTarget = remember { mutableStateOf<PatchDetailsTarget?>(null) }
-    val copyTarget = remember { mutableStateOf<CopyTarget?>(null) }
     val pendingSetDelete = remember { mutableStateOf<SelectionSetSummary?>(null) }
     val pendingSetRename = remember { mutableStateOf<SelectionSetSummary?>(null) }
     var pendingImportUri by remember { mutableStateOf<Uri?>(null) }
@@ -122,8 +116,7 @@ fun PatchSelectionsScreen(
             selections = selections,
             totalSelections = totalSelections,
             bundleNames = bundleNames,
-            apps = selectionApps,
-            hasSets = sets.isNotEmpty()
+            apps = selectionApps
         ),
         multiSelect = PatchSelectionMultiSelect(
             selectedPackages = selectedPackages,
@@ -138,16 +131,13 @@ fun PatchSelectionsScreen(
         onBack = onBack,
         onShowResetAllConfirmation = { showResetAllConfirmation.value = true },
         onSetResetTarget = { resetTarget.value = it },
-        onShowPatchDetails = { showPatchDetailsTarget.value = it },
-        onOpenCopyFromBundle = { target ->
-            copyTarget.value = target
-            settingsViewModel.openCopy(target)
-        },
+        onOpen = onOpen,
+        onOpenCopyFromBundle = { target -> settingsViewModel.openCopy(target) },
         onDeleteSet = { pendingSetDelete.value = it },
         onRenameSet = { pendingSetRename.value = it },
         // Written to the database at once here, unlike the expert-mode panel, which stages its
         // changes until the user proceeds to patching
-        selectionPanel = copyTarget.value?.takeIf { settingsViewModel.selectionPanel.isOpen }?.let { target ->
+        selectionPanel = settingsViewModel.copyTarget?.takeIf { settingsViewModel.selectionPanel.isOpen }?.let { target ->
             {
                 val panel = settingsViewModel.selectionPanel
                 SelectionPanel(
@@ -166,15 +156,6 @@ fun PatchSelectionsScreen(
         onSelectAll = { selectedPackages.setAll(selections.keys) },
         onShowResetSelectedConfirmation = { showResetSelectedConfirmation.value = true }
     )
-
-    DialogHost(target = showPatchDetailsTarget.value) { target ->
-        PatchDetailsDialog(
-            target = target,
-            bundleNames = bundleNames,
-            settingsViewModel = settingsViewModel,
-            onDismiss = { showPatchDetailsTarget.value = null }
-        )
-    }
 
     DialogHost(target = pendingSetDelete.value) { set ->
         DeleteSelectionSetDialog(
@@ -276,7 +257,7 @@ private fun PatchSelectionsContent(
     onBack: () -> Unit,
     onShowResetAllConfirmation: () -> Unit,
     onSetResetTarget: (ResetTarget) -> Unit,
-    onShowPatchDetails: (PatchDetailsTarget) -> Unit,
+    onOpen: (SavedSelection) -> Unit,
     onOpenCopyFromBundle: (CopyTarget) -> Unit,
     onDeleteSet: (SelectionSetSummary) -> Unit,
     onRenameSet: (SelectionSetSummary) -> Unit,
@@ -287,8 +268,7 @@ private fun PatchSelectionsContent(
     onShowResetSelectedConfirmation: () -> Unit
 ) {
     val selections = data.selections
-    val gutter = rememberWindowSize().contentPadding
-    val listState = rememberLazyListState()
+    val apps = data.apps
     val openImportAllSelectionsPicker = rememberAdaptiveFilePicker(
         mimeTypes = arrayOf(JSON_MIMETYPE, TEXT_MIMETYPE),
         customPickerMimeTypes = arrayOf(JSON_MIMETYPE),
@@ -305,7 +285,7 @@ private fun PatchSelectionsContent(
     // Registered inside the page so it outranks the way back out of it
     SearchFieldBackHandler(search)
 
-    PinnedHeaderPage(
+    PageScaffold(
         header = {
             PageHeader(
                 title = stringResource(R.string.settings_system_patch_selections_title),
@@ -313,6 +293,7 @@ private fun PatchSelectionsContent(
                     pluralStringResource(R.plurals.package_count, selections.size, selections.size.toString()),
                     pluralStringResource(R.plurals.patch_count, data.totalSelections, data.totalSelections.toString())
                 ).joinToString(" · "),
+                subtitleLoading = apps == null,
                 onBack = onBack,
                 search = search,
                 searchLabel = stringResource(R.string.home_search_apps),
@@ -327,12 +308,19 @@ private fun PatchSelectionsContent(
                 )
             }
         },
-        scrollState = listState,
-        bottomBar = {
-            when {
-                selectionPanel != null -> selectionPanel()
-
-                multiSelect.isSelectionMode -> DockedPanel(visible = true, onBack = onExitSelection) {
+        footer = {
+            ImportExportFooter(
+                onImport = { openImportAllSelectionsPicker() },
+                onExport = if (apps.isNullOrEmpty()) {
+                    null
+                } else {
+                    { exportAllSelections(importExportViewModel.getAllSelectionsExportFileName()) }
+                }
+            )
+        },
+        bottomBar = selectionPanel ?: if (multiSelect.isSelectionMode) {
+            {
+                DockedPanel(visible = true, onBack = onExitSelection) {
                     SelectionActionBar(
                         selectedCount = multiSelect.selectedPackages.size,
                         totalCount = selections.size,
@@ -349,64 +337,33 @@ private fun PatchSelectionsContent(
                         )
                     )
                 }
-
-                // Out of the search's way while the keyboard is up, which wants every row of room
-                !WindowInsets.isImeVisible -> Box(
-                    modifier = Modifier
-                        .navigationBarsPadding()
-                        .fillMaxWidth()
-                        .padding(start = gutter, end = gutter, bottom = Defaults.SpaceLarge)
-                ) {
-                    ImportExportFooter(
-                        onImport = { openImportAllSelectionsPicker() },
-                        onExport = if (selections.isNotEmpty() || data.hasSets) {
-                            { exportAllSelections(importExportViewModel.getAllSelectionsExportFileName()) }
-                        } else null
-                    )
-                }
             }
-        }
-    ) { insets ->
-        val apps = data.apps
-        val listBackdrop = rememberGlassBackdrop()
-        if (selections.isEmpty() && !data.hasSets) {
-            EmptyState(
-                message = stringResource(R.string.settings_system_no_patches_or_options),
-                modifier = Modifier.padding(
-                    start = insets.horizontal,
-                    top = insets.top + Defaults.SpaceMedium,
-                    end = insets.horizontal
+        } else null,
+        hideFooterWhileTyping = true
+    ) {
+        PageBody(loading = apps == null) {
+            if (apps.isNullOrEmpty()) {
+                EmptyState(
+                    message = stringResource(R.string.settings_system_no_patches_or_options),
+                    icon = MaterialSymbols.Rounded.Tune,
+                    modifier = Modifier.padding(LocalPageInsets.current.contentPadding)
                 )
-            )
-        } else if (apps != null) {
+                return@PageBody
+            }
             SelectionList(
                 apps = apps,
                 bundleNames = data.bundleNames,
                 multiSelect = multiSelect,
                 importExportViewModel = importExportViewModel,
                 search = search,
-                listState = listState,
-                contentPadding = PaddingValues(
-                    start = insets.horizontal,
-                    top = insets.top + Defaults.SpaceMedium,
-                    end = insets.horizontal,
-                    bottom = insets.bottom + Defaults.SpaceLarge
-                ),
                 onSetResetTarget = onSetResetTarget,
-                onShowPatchDetails = onShowPatchDetails,
+                onOpen = onOpen,
                 onOpenCopyFromBundle = onOpenCopyFromBundle,
                 onDeleteSet = onDeleteSet,
                 onRenameSet = onRenameSet,
-                onImport = openImportAllSelectionsPicker,
-                modifier = Modifier.backdropSource(listBackdrop)
+                onImport = openImportAllSelectionsPicker
             )
         }
-
-        ListScrollbar(
-            listState = listState,
-            modifier = Modifier.padding(insets.scrollbarPadding())
-        )
-        ScrollToTopButton(listState = listState, backdrop = listBackdrop, extraBottomPadding = insets.bottom)
     }
 }
 
@@ -421,17 +378,14 @@ private fun SelectionList(
     multiSelect: PatchSelectionMultiSelect,
     importExportViewModel: ImportExportViewModel,
     search: SearchFieldState,
-    listState: LazyListState,
-    contentPadding: PaddingValues,
     onSetResetTarget: (ResetTarget) -> Unit,
-    onShowPatchDetails: (PatchDetailsTarget) -> Unit,
+    onOpen: (SavedSelection) -> Unit,
     onOpenCopyFromBundle: (CopyTarget) -> Unit,
     onDeleteSet: (SelectionSetSummary) -> Unit,
     onRenameSet: (SelectionSetSummary) -> Unit,
-    onImport: () -> Unit,
-    modifier: Modifier = Modifier
+    onImport: () -> Unit
 ) {
-    val expandedPackages = remember { mutableStateOf<Set<String>>(emptySet()) }
+    var expandedPackages by rememberSaveable { mutableStateOf(emptySet<String>()) }
     // Named and in order already, so the search only narrows them down
     val shownApps = remember(apps, search.query) {
         val query = search.query
@@ -442,21 +396,14 @@ private fun SelectionList(
     }
 
     val toggleExpanded = { packageName: String ->
-        expandedPackages.value = if (packageName in expandedPackages.value) {
-            expandedPackages.value - packageName
+        expandedPackages = if (packageName in expandedPackages) {
+            expandedPackages - packageName
         } else {
-            expandedPackages.value + packageName
+            expandedPackages + packageName
         }
     }
 
-    LazyColumn(
-        state = listState,
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScrollFade(listState),
-        verticalArrangement = Arrangement.spacedBy(SegmentGap),
-        contentPadding = contentPadding
-    ) {
+    PageLazyList(verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
         if (shownApps.isEmpty()) {
             // No matches for the current search query
             item(key = "search_empty") {
@@ -473,7 +420,7 @@ private fun SelectionList(
             val packageName = app.packageName
             val bundleMap = app.bundles
             // Folded in selection mode, so a tap on the header always selects the app
-            val expanded = packageName in expandedPackages.value && !multiSelect.isSelectionMode
+            val expanded = packageName in expandedPackages && !multiSelect.isSelectionMode
             val rows = if (expanded) bundleMap.size + app.sets.size + 1 else 1
 
             item(key = packageName) {
@@ -502,7 +449,7 @@ private fun SelectionList(
                             importExportViewModel = importExportViewModel,
                             onReset = { onSetResetTarget(ResetTarget(packageName, app.displayName, bundleUid)) },
                             onShowDetails = {
-                                onShowPatchDetails(PatchDetailsTarget.Source(packageName, app.displayName, bundleUid))
+                                onOpen(SavedSelection.Source(packageName, app.displayName, bundleUid))
                             },
                             onCopyFromBundle = {
                                 onOpenCopyFromBundle(CopyTarget(packageName, bundleUid, app.displayName))
@@ -518,7 +465,9 @@ private fun SelectionList(
                         SelectionSetItem(
                             packageName = packageName,
                             set = set,
-                            onShowDetails = { onShowPatchDetails(PatchDetailsTarget.Set(app.displayName, set)) },
+                            onShowDetails = {
+                                onOpen(SavedSelection.Set(packageName, app.displayName, set.uid, set.name))
+                            },
                             onDelete = { onDeleteSet(set) },
                             onRename = { onRenameSet(set) },
                             segment = ListSegment.of(bundleMap.size + index + 1, rows),
@@ -595,7 +544,6 @@ private fun PackageSelectionHeader(
     segment: ListSegment,
     modifier: Modifier = Modifier
 ) {
-    val view = LocalView.current
     val isSelected = multiSelect.selectedPackages.contains(packageName)
     val isSelectionMode = multiSelect.isSelectionMode
     val totalPatches = remember(bundleMap) { bundleMap.values.sum() }
@@ -617,10 +565,7 @@ private fun PackageSelectionHeader(
                             if (isSelectionMode) multiSelect.onToggleSelection(packageName) else onToggleExpanded()
                         },
                         onLongClickLabel = selectLabel.takeIf { !isSelectionMode },
-                        onLongClick = {
-                            view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-                            multiSelect.onEnterSelection(packageName)
-                        }
+                        onLongClick = { multiSelect.onEnterSelection(packageName) }
                     )
                     .semantics { if (isSelectionMode) selected = isSelected }
                     .padding(Defaults.SpaceLarge),
@@ -723,7 +668,6 @@ private fun BundleSelectionItem(
     segment: ListSegment,
     modifier: Modifier = Modifier
 ) {
-
     // Display bundle name or fallback to "Bundle #N"
     val displayName = bundleName
         ?: stringResource(R.string.settings_system_patch_selection_source_format, bundleUid)
@@ -866,90 +810,6 @@ private fun DialogHostScope.ConfirmResetPackageBundleDialog(
     )
 }
 
-/**
- * The patches and options saved for one app, over the selections page: what a source's selection
- * holds, or a set's, source by source.
- */
-@Composable
-private fun DialogHostScope.PatchDetailsDialog(
-    target: PatchDetailsTarget,
-    bundleNames: Map<Int, String>,
-    settingsViewModel: SettingsViewModel,
-    onDismiss: () -> Unit
-) {
-    // Null until read, which the dialog shows as loading rather than as nothing saved
-    val saved by produceState<List<SettingsViewModel.SavedPatches>?>(null, target) {
-        value = null
-        value = when (target) {
-            is PatchDetailsTarget.Source -> settingsViewModel.loadSavedPatches(target.packageName, target.bundleUid)
-            is PatchDetailsTarget.Set -> settingsViewModel.loadSavedPatches(target.set)
-        }
-    }
-
-    val sourceFormat = stringResource(R.string.settings_system_patch_selection_source_format)
-    fun sourceName(bundleUid: Int) = bundleNames[bundleUid] ?: sourceFormat.format(bundleUid)
-    // A source's own selection is headed as such, a set's by the source each part comes from
-    val selectedTitle = stringResource(R.string.settings_system_selected_patches_section)
-    val sections = saved.orEmpty().map { part ->
-        (if (target is PatchDetailsTarget.Set) sourceName(part.bundleUid) else selectedTitle) to part
-    }
-    val subtitle = when (target) {
-        is PatchDetailsTarget.Source -> sourceName(target.bundleUid)
-        is PatchDetailsTarget.Set -> target.set.name
-    }
-    val copyToClipboard = rememberCopyToClipboard()
-
-    DetailsDialog(
-        onDismissRequest = onDismiss,
-        icon = { modifier ->
-            AppIcon(packageName = target.packageName, contentDescription = null, modifier = modifier)
-        },
-        title = target.appDisplayName,
-        subtitle = subtitle,
-        accentColor = rememberAppColor(target.packageName),
-        actions = listOf(
-            DialogAction(
-                text = stringResource(R.string.copy),
-                icon = MaterialSymbols.Rounded.Content_copy,
-                enabled = sections.isNotEmpty(),
-                onClick = {
-                    val lists = sections.map { [title, part] ->
-                        (if (target is PatchDetailsTarget.Set) title else subtitle) to part.entries
-                    }
-                    copyToClipboard(patchListText(title = target.appDisplayName, lists = lists))
-                }
-            )
-        )
-    ) {
-        if (saved == null) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(Defaults.SpaceExtraExtraLarge),
-                contentAlignment = Alignment.Center
-            ) {
-                PulsingLogoIndicator(delayed = true)
-            }
-        } else if (sections.isEmpty()) {
-            Notice(
-                text = stringResource(R.string.settings_system_no_patches_or_options),
-                tone = SemanticTone.Neutral,
-                isCentered = true
-            )
-        } else {
-            sections.forEach { [title, part] ->
-                LabeledSection(
-                    title = title,
-                    count = part.patchCount,
-                    icon = MaterialSymbols.Rounded.Checklist
-                ) {
-                    PatchEntryList(part.entries)
-                }
-            }
-        }
-    }
-}
-
 /** How far the header's chevron sits in from its end, centered in the slot of its selection mark. */
 private val HeaderMarkInset = (SelectionMarkSize - Defaults.IconSize) / 2
 
@@ -965,22 +825,5 @@ private val SegmentRowPadding = PaddingValues(
     bottom = Defaults.SpaceLarge
 )
 
-
 /** The selections of one app from one source, which a reset waits on a confirmation for. */
 private data class ResetTarget(val packageName: String, val appDisplayName: String, val bundleUid: Int)
-
-/** What a [PatchDetailsDialog] lists: the selection saved from one source, or a set. */
-private sealed interface PatchDetailsTarget {
-    val packageName: String
-    val appDisplayName: String
-
-    data class Source(
-        override val packageName: String,
-        override val appDisplayName: String,
-        val bundleUid: Int
-    ) : PatchDetailsTarget
-
-    data class Set(override val appDisplayName: String, val set: SelectionSetSummary) : PatchDetailsTarget {
-        override val packageName get() = set.packageName
-    }
-}

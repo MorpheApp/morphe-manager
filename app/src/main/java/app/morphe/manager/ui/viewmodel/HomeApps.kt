@@ -48,7 +48,20 @@ data class AppChangelog(
     val app: InstalledApp,
     val bundleUids: List<Int>,
     val updates: List<AppPatchUpdate>
-)
+) {
+    /**
+     * The notes as their page opens on them. A source with a pending update is read from the version
+     * the app was patched with, any other from its current release.
+     */
+    val request: ChangelogRequest
+        get() {
+            val patchedWith = updates.associate { it.bundleUid to it.patchedWithVersion }
+            return ChangelogRequest(
+                sources = bundleUids.map { SourceNotes(it, sinceVersion = patchedWith[it]) },
+                packageName = app.currentPackageName
+            )
+        }
+}
 
 /**
  * Combined home screen app state - emitted atomically so visible and hidden lists
@@ -60,7 +73,10 @@ data class HomeAppState(
     val categoryState: CategoryState,
     val categoryViewMode: HomeAppCategoryViewMode,
     val sourceGroups: List<HomeAppSourceGroup>
-)
+) {
+    /** The card of that [id], a hidden one as well. */
+    fun card(id: String): HomeAppItem? = visible.find { it.id == id } ?: hidden.find { it.id == id }
+}
 
 /**
  * Apps grouped by the enabled patch source that declares them. A package can appear in
@@ -1004,31 +1020,5 @@ class HomeApps(
                     _appUpdatesAvailable.value = appPatchUpdates.check(installedApps)
                 }
         }
-    }
-
-    /**
-     * The changelog dialog for [changelog], with the notes of each of its sources. A source with a
-     * pending update is read from the version the app was patched with, any other from its current
-     * release.
-     */
-    suspend fun changelogRequest(changelog: AppChangelog): AppChangelogRequest = withContext(Dispatchers.IO) {
-        val app = changelog.app
-        val patchedWith = changelog.updates.associate { it.bundleUid to it.patchedWithVersion }
-        // Read once for every source, as the names take a trip to the package manager
-        val bundlesInfo = patchBundleRepository.awaitSnapshot().info
-        val appNames = appPatchUpdates.changelogNames(app.originalPackageName)
-        AppChangelogRequest(
-            packageName = app.currentPackageName,
-            storePackageName = app.originalPackageName,
-            // The name it was patched under, which a record of an older build lacks
-            appName = app.appLabel ?: appNames.firstOrNull() ?: app.originalPackageName,
-            sources = changelog.bundleUids.map { bundleUid ->
-                BundleChangelogRequest(
-                    bundleUid = bundleUid,
-                    sinceVersion = patchedWith[bundleUid],
-                    subject = appPatchUpdates.changelogSubject(app, bundleUid, appNames, bundlesInfo)
-                )
-            }
-        )
     }
 }

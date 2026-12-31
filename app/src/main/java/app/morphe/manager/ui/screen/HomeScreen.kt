@@ -5,7 +5,6 @@
 
 package app.morphe.manager.ui.screen
 
-import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -25,7 +24,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.*
 import app.morphe.manager.notification.UserMessages
-import app.morphe.manager.ui.model.AppChangelogRequest
 import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.model.HomeAppStatus
 import app.morphe.manager.ui.model.HomeSwipes
@@ -35,17 +33,14 @@ import app.morphe.manager.ui.screen.home.*
 import app.morphe.manager.ui.screen.settings.SettingsPage
 import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
 import app.morphe.manager.ui.screen.shared.AppPullToRefreshBox
-import app.morphe.manager.ui.screen.shared.ConfirmDialog
 import app.morphe.manager.ui.screen.shared.Defaults
-import app.morphe.manager.ui.screen.shared.DialogHost
 import app.morphe.manager.ui.screen.shared.MainPage
 import app.morphe.manager.ui.screen.shared.MainPagerScaffold
 import app.morphe.manager.ui.screen.shared.getAsState
-import app.morphe.manager.ui.screen.shared.rememberAdaptiveFilePicker
 import app.morphe.manager.ui.screen.shared.rememberFloatingBarsRegion
 import app.morphe.manager.ui.screen.shared.rememberInstallQueue
+import app.morphe.manager.ui.screen.shared.sharedViewModel
 import app.morphe.manager.ui.screen.shared.turnTo
-import app.morphe.manager.ui.screen.sources.AppChangelogHost
 import app.morphe.manager.ui.screen.sources.LocalNetworkSourceAccess
 import app.morphe.manager.ui.screen.sources.SourcesPage
 import app.morphe.manager.ui.screen.sources.rememberSourcesPageState
@@ -56,7 +51,6 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -76,7 +70,7 @@ fun HomeScreen(
     onboardingState: OnboardingState?,
     prefs: PreferencesManager = koinInject(),
     homeAppButtonPrefs: HomeAppButtonPreferences = koinInject(),
-    installViewModel: InstallViewModel = koinViewModel()
+    installViewModel: InstallViewModel = sharedViewModel()
 ) {
     val context = LocalContext.current
     val messages = koinInject<UserMessages>()
@@ -116,20 +110,13 @@ fun HomeScreen(
         }
     }
 
-    // Dialog states
-    val showUpdateDetailsDialog = remember { mutableStateOf(false) }
-
-    // Patches dialog state (swipe-right on app card)
-    val patchesSheetItem = remember { mutableStateOf<HomeAppItem?>(null) }
-
-    // What the cards are swiped for, and the notes a swipe for "What's new" opened
+    // What the cards are swiped for, and the notes a swipe for "What's new" opens
     val swipeTowardStart by prefs.swipeTowardStart.getAsState()
     val swipeTowardEnd by prefs.swipeTowardEnd.getAsState()
     val appChangelogs by homeViewModel.apps.appChangelogs.collectAsStateWithLifecycle()
     val swipes = remember(swipeTowardStart, swipeTowardEnd, appChangelogs) {
         HomeSwipes(swipeTowardStart, swipeTowardEnd, withChangelog = appChangelogs.keys)
     }
-    var changelogRequest by remember { mutableStateOf<AppChangelogRequest?>(null) }
 
     // Pull to refresh state
     val isRefreshing by homeViewModel.isRefreshing.collectAsStateWithLifecycle()
@@ -201,15 +188,6 @@ fun HomeScreen(
     // Gesture hint: shown once per bundle addition, in-memory
     val showGestureHint by homeViewModel.apps.showSwipeGestureHint.collectAsStateWithLifecycle()
 
-    val openApkPicker = rememberAdaptiveFilePicker(
-        mimeTypes = APK_FILE_MIME_TYPES,
-        onResult = homeViewModel.patchFlow::handleApkSelection
-    )
-
-    val installAppsPermissionLauncher = rememberLauncherForActivityResult(
-        contract = RequestInstallAppsContract
-    ) { homeViewModel.showAndroid11Dialog = false }
-
     val startInstallQueue = rememberInstallQueue(
         installViewModel = installViewModel,
         completedPluralRes = R.plurals.batch_reinstall_summary
@@ -234,43 +212,11 @@ fun HomeScreen(
     // Kept as a state for the update card to read, so the screen does not recompose with each chunk
     val bundleUpdateProgress = homeViewModel.bundleUpdateProgress.collectAsStateWithLifecycle()
 
-    val updateViewModel = sharedUpdateViewModel()
+    val updateViewModel = sharedViewModel<UpdateViewModel>()
     val managerDownloadWaiting by updateViewModel.waitingForNetwork.collectAsStateWithLifecycle()
 
-    // Manager update details dialog
-    DialogHost(visible = showUpdateDetailsDialog.value) {
-        ManagerChangelogDialog(
-            onDismiss = { showUpdateDetailsDialog.value = false },
-            expectsUpdate = true
-        )
-    }
-
-    val sources by homeViewModel.patchBundleRepository.sources.collectAsStateWithLifecycle()
-    AppChangelogHost(
-        request = changelogRequest,
-        sources = sources,
-        onDismissRequest = { changelogRequest = null }
-    )
-
-    // Android 11 Dialog
-    DialogHost(visible = homeViewModel.showAndroid11Dialog) {
-        ConfirmDialog(
-            title = stringResource(R.string.android_11_bug_dialog_title),
-            message = stringResource(R.string.android_11_bug_dialog_description),
-            primaryText = stringResource(R.string.continue_),
-            onConfirm = { installAppsPermissionLauncher.launch(context.packageName) },
-            onDismiss = { homeViewModel.showAndroid11Dialog = false },
-            isPrimaryDestructive = false
-        )
-    }
-
     // All dialogs
-    HomeDialogs(
-        homeViewModel = homeViewModel,
-        storagePickerLauncher = { openApkPicker() },
-        patchesItem = patchesSheetItem,
-        onOpen = onOpen
-    )
+    HomeDialogs(homeViewModel = homeViewModel, onOpen = onOpen)
 
     InstallerFlowDialogs(installViewModel = installViewModel)
 
@@ -279,7 +225,7 @@ fun HomeScreen(
             // By the version found, so a newer release brings a swiped one back
             alert = AlertState.about(
                 listOfNotNull(homeViewModel.updatedManagerVersion?.takeIf(String::isNotEmpty))
-            ) { showUpdateDetailsDialog.value = true },
+            ) { onOpen(Screen.ManagerChangelog(expectsUpdate = true)) },
             stage = updateViewModel.state,
             failed = updateViewModel.failure != null,
             download = updateViewModel::download,
@@ -372,6 +318,7 @@ fun HomeScreen(
                 onboardingState = onboardingState,
                 alertsHeight = { alertsHeight.value },
                 onHeaderHeightChange = { pageHeaderHeights[MainPage.SOURCES] = it },
+                onOpen = onOpen,
                 // The new source's apps come up on the list, so that is where adding one ends
                 onSourceAdded = { openPage(MainPage.APPS) }
             )
@@ -417,7 +364,7 @@ fun HomeScreen(
                         onAddToQueue = homeViewModel::addToBatchQueue,
                         onShowChangelog = { item ->
                             appChangelogs[item.installedApp?.currentPackageName]?.let { changelog ->
-                                scope.launch { changelogRequest = homeViewModel.apps.changelogRequest(changelog) }
+                                onOpen(Screen.Changelog(changelog.request))
                             }
                         },
                         onHideApp = { packageName -> homeViewModel.apps.hideApp(packageName) },
@@ -426,8 +373,10 @@ fun HomeScreen(
                         onReinstallMultiple = { items -> startBatchReinstall(items) },
                         onPatchMultiple = { items -> startBatchPatch(items) },
                         onUnhideApp = { packageName -> homeViewModel.apps.unhideApp(packageName) },
+                        onShowHiddenApps = { onOpen(Screen.HiddenApps) },
                         onBringLeftOutApp = homeViewModel.apps::bringLeftOutApp,
-                        onShowPatches = { item -> patchesSheetItem.value = item },
+                        onShowPatches = { item -> onOpen(Screen.AppPatches(item.id)) },
+                        onShowPatchSources = { packages -> onOpen(Screen.AppPatchSources(packages)) },
                         onGestureHintShown = {
                             homeViewModel.apps.markSwipeGestureHintShown()
                             if (onboardingState != null && onboardingState.swipeActive) {

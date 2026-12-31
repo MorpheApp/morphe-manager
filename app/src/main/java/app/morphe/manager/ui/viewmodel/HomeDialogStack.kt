@@ -10,14 +10,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 
-/**
- * A dialog of the patch flow, or the information on an installed app the flow can start from.
- * Each one opened goes over those already open, see [HomeDialogStack].
- */
+/** A dialog of the patch flow. Each one opened goes over those already open, see [HomeDialogStack]. */
 sealed interface HomeDialog {
-    /** [token] tells one opening of the app apart from the next, which starts afresh. */
-    data class AppInfo(val packageName: String, val token: Int) : HomeDialog
-
     data class NoCompatibleVersions(val packageName: String) : HomeDialog
 
     /** Asks which of [candidates], each with the patches it would apply, to patch [packageName] from. */
@@ -62,29 +56,24 @@ class HomeDialogStack {
 
     val top: HomeDialog? get() = entries.lastOrNull()
 
-    /** Whether a run still has a dialog open to go on from, which the app information is not. */
-    val hasRunDialog: Boolean get() = entries.any { it !is HomeDialog.AppInfo }
-
     /** Opens [dialog] over the others, or brings it up there if it is open already. */
     fun open(dialog: HomeDialog) {
         entries = entries - dialog + dialog
     }
 
     /**
-     * Opens [dialog] as the run's next step, in place of the flow's dialogs over the app
-     * information. They leave under it, which covers them from its first frame, so nothing behind
-     * shows between them.
+     * Opens [dialog] as the run's next step, in place of those before it. They leave under it,
+     * which covers them from its first frame, so nothing behind shows between them.
      */
     fun advanceTo(dialog: HomeDialog) {
-        entries = entries.filterIsInstance<HomeDialog.AppInfo>() + dialog
+        entries = listOf(dialog)
     }
 
     fun close(dialog: HomeDialog) {
         entries = entries - dialog
     }
 
-    /** Closes every dialog [predicate] picks, all of them unless told otherwise. */
-    fun closeAll(predicate: (HomeDialog) -> Boolean = { true }) {
-        entries = entries.filterNot(predicate)
+    fun closeAll() {
+        entries = emptyList()
     }
 }

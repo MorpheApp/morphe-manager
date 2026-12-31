@@ -33,7 +33,7 @@ val viewModelModule = module {
             scope = scope,
             navigator = navigator,
             apps = apps,
-            sources = get { parametersOf(scope, apps) },
+            sources = get { parametersOf(scope, navigator, apps) },
             sourceList = get { parametersOf(scope) },
             patchFlow = get { parametersOf(scope, navigator, versionCatalog.loadedVersions) },
             app = androidApplication(),
@@ -51,6 +51,7 @@ val viewModelModule = module {
     }
     viewModelOf(::ThemeSettingsViewModel)
     viewModelOf(::SettingsViewModel)
+    viewModelOf(::AccessTokensViewModel)
     viewModelOf(::PatcherViewModel)
     viewModelOf(::BatchPatcherViewModel)
     viewModelOf(::InstallViewModel)
@@ -61,6 +62,10 @@ val viewModelModule = module {
     viewModelOf(::PatchOptionsViewModel)
     viewModelOf(::StorageManagementViewModel)
     viewModelOf(::SourceAppsViewModel)
+    viewModelOf(::SourcePatchesViewModel)
+    viewModelOf(::AppPatchSourcesViewModel)
+    viewModelOf(::AppliedPatchesViewModel)
+    viewModelOf(::ChangelogViewModel)
     viewModelOf(::AppLinksViewModel)
     viewModelOf(::PatchedApksViewModel)
     viewModelOf(::OriginalApksViewModel)

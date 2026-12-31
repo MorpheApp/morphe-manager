@@ -199,7 +199,7 @@ fun DialogHostScope.ColorPickerDialog(
                         Text(
                             text = followed.description,
                             style = MaterialTheme.typography.bodyMedium,
-                            color = dialogSecondaryTextColor()
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }

@@ -5,17 +5,20 @@
 
 package app.morphe.manager.ui.screen.settings.advanced
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.PatchOptionKeys
-import app.morphe.manager.domain.manager.PatchOptionsPreferencesManager
 import app.morphe.manager.domain.manager.PatchOptionsPreferencesManager.Companion.CUSTOM_HEADER_INSTRUCTION
 import app.morphe.manager.domain.manager.PatchOptionsPreferencesManager.Companion.CUSTOM_ICON_INSTRUCTION
 import app.morphe.manager.domain.manager.getLocalizedOrCustomText
@@ -23,57 +26,53 @@ import app.morphe.manager.patcher.patch.ExplicitOptionKind
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.OptionInfo
 import app.morphe.manager.ui.viewmodel.PatchOptionsViewModel
+import app.morphe.manager.ui.viewmodel.option
 import app.morphe.manager.util.KnownApps
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
 /**
- * Custom branding dialog: the name and icon the patched app is built with, with the adaptive icon
- * creator for an icon of one's own.
+ * The name and icon the app of [packageName] is built with, with the adaptive icon creator for an
+ * icon of one's own.
  */
 @Composable
-fun DialogHostScope.CustomBrandingDialog(
-    patchOptionsPrefs: PatchOptionsPreferencesManager,
-    patchOptionsViewModel: PatchOptionsViewModel,
+fun CustomBrandingScreen(
     packageName: String,
-    onDismiss: () -> Unit
+    onBack: () -> Unit,
+    viewModel: PatchOptionsViewModel = sharedViewModel()
 ) {
     val context = LocalContext.current
+    val prefs = viewModel.patchOptionsPrefs
 
-    // Get current values from preferences, read again for another app
-    val appName = remember(packageName) { mutableStateOf(patchOptionsPrefs.customAppName(packageName).getBlocking()) }
-    val iconPath = remember(packageName) { mutableStateOf(patchOptionsPrefs.customIconPath(packageName).getBlocking()) }
-    val appIconStyle = remember(packageName) { mutableStateOf(patchOptionsPrefs.appIconStyle(packageName).getBlocking()) }
+    var appName by rememberSaveable { mutableStateOf(prefs.customAppName(packageName).getBlocking()) }
+    var iconPath by rememberSaveable { mutableStateOf(prefs.customIconPath(packageName).getBlocking()) }
+    var appIconStyle by rememberSaveable { mutableStateOf(prefs.appIconStyle(packageName).getBlocking()) }
 
-    // Get branding options from bundle
-    val brandingOptions = patchOptionsViewModel.getBrandingOptions(packageName)
-    val appNameOption = patchOptionsViewModel.getOption(brandingOptions, PatchOptionKeys.CUSTOM_NAME)
-    val iconOption = patchOptionsViewModel.getOption(brandingOptions, PatchOptionKeys.CUSTOM_ICON)
-    val appIconStyles = patchOptionsViewModel
-        .getOption(brandingOptions, PatchOptionKeys.APP_ICON)
-        ?.presets
-        .orEmpty()
+    val options by viewModel.options.collectAsStateWithLifecycle()
+    val branding = options?.get(packageName)?.branding
+    val appNameOption = branding.option(PatchOptionKeys.CUSTOM_NAME)
+    val iconOption = branding.option(PatchOptionKeys.CUSTOM_ICON)
+    val appIconStyles = branding.option(PatchOptionKeys.APP_ICON)?.presets.orEmpty()
 
     // The custom icon style has no images of its own, so the patch fails the run without a folder
-    val missingCustomIcon = appIconStyle.value == PatchOptionKeys.APP_ICON_CUSTOM &&
-            iconPath.value.isBlank()
+    val missingCustomIcon = appIconStyle == PatchOptionKeys.APP_ICON_CUSTOM && iconPath.isBlank()
 
-    SettingsOptionsDialog(
+    AppOptionsScaffold(
         packageName = packageName,
         title = stringResource(R.string.settings_advanced_patch_options_custom_branding),
+        loading = options == null,
         hasOptions = appNameOption != null || iconOption != null || appIconStyles.isNotEmpty(),
         saveEnabled = !missingCustomIcon,
         onSave = {
-            patchOptionsViewModel.saveCustomBranding(
-                prefs = patchOptionsPrefs,
+            viewModel.saveCustomBranding(
                 packageName = packageName,
-                appName = appName.value,
-                iconPath = iconPath.value,
-                appIconStyle = appIconStyle.value,
-                onDone = onDismiss
+                appName = appName,
+                iconPath = iconPath,
+                appIconStyle = appIconStyle,
+                onDone = onBack
             )
         },
-        onDismiss = onDismiss
+        onBack = onBack
     ) {
         // App name field
         if (appNameOption != null) {
@@ -82,12 +81,12 @@ fun DialogHostScope.CustomBrandingDialog(
                     title = stringResource(R.string.settings_advanced_patch_options_custom_branding_app_name),
                     description = rememberTranslated(appNameOption.description),
                     required = appNameOption.required,
-                    missing = appNameOption.required && appName.value.isBlank()
+                    missing = appNameOption.required && appName.isBlank()
                 )
             ) {
                 AppDialogTextField(
-                    value = appName.value,
-                    onValueChange = { appName.value = it },
+                    value = appName,
+                    onValueChange = { appName = it },
                     placeholder = { Text(stringResource(R.string.settings_advanced_patch_options_custom_branding_app_name_hint)) },
                     showClearButton = true
                 )
@@ -106,11 +105,11 @@ fun DialogHostScope.CustomBrandingDialog(
             ) {
                 FoldingColumn(spacing = Defaults.SpaceMedium) {
                     DropdownOptionField(
-                        value = appIconStyle.value,
+                        value = appIconStyle,
                         presets = appIconStyles,
                         // The patch builds only the icon styles it ships
                         allowCustomValue = false,
-                        onValueChange = { appIconStyle.value = it?.toString().orEmpty() }
+                        onValueChange = { appIconStyle = it?.toString().orEmpty() }
                     )
 
                     FoldingVisibility(visible = missingCustomIcon) {
@@ -129,14 +128,14 @@ fun DialogHostScope.CustomBrandingDialog(
                 heading = folderHeading(
                     option = iconOption,
                     title = stringResource(R.string.settings_advanced_patch_options_custom_branding_custom_icon),
-                    value = iconPath.value,
+                    value = iconPath,
                     missing = missingCustomIcon
                 ),
-                value = iconPath.value,
+                value = iconPath,
                 typed = iconOption.explicitKind == ExplicitOptionKind.Folder,
                 asset = OptionAsset.Icon,
                 packageName = packageName,
-                onValueChange = { iconPath.value = it },
+                onValueChange = { iconPath = it },
                 placeholder = "/storage/emulated/0/icons",
                 instructions = getLocalizedOrCustomText(
                     context,
@@ -149,53 +148,42 @@ fun DialogHostScope.CustomBrandingDialog(
     }
 }
 
-/**
- * Custom header dialog: the header the patched app shows, with the header creator for one of
- * one's own.
- */
+/** The header the app of [packageName] is built with, with the header creator for one of one's own. */
 @Composable
-fun DialogHostScope.CustomHeaderDialog(
-    patchOptionsPrefs: PatchOptionsPreferencesManager,
-    patchOptionsViewModel: PatchOptionsViewModel,
+fun CustomHeaderScreen(
     packageName: String,
-    onDismiss: () -> Unit
+    onBack: () -> Unit,
+    viewModel: PatchOptionsViewModel = sharedViewModel()
 ) {
     val context = LocalContext.current
 
-    val headerPath = remember(packageName) {
-        mutableStateOf(patchOptionsPrefs.customHeaderPath(packageName).getBlocking())
+    var headerPath by rememberSaveable {
+        mutableStateOf(viewModel.patchOptionsPrefs.customHeaderPath(packageName).getBlocking())
     }
 
-    // Get header options from bundle
-    val headerOptions = patchOptionsViewModel.getHeaderOptions(packageName)
-    val customOption = patchOptionsViewModel.getOption(headerOptions, PatchOptionKeys.CUSTOM_HEADER)
+    val options by viewModel.options.collectAsStateWithLifecycle()
+    val customOption = options?.get(packageName)?.header.option(PatchOptionKeys.CUSTOM_HEADER)
 
-    SettingsOptionsDialog(
+    AppOptionsScaffold(
         packageName = packageName,
         title = stringResource(R.string.settings_advanced_patch_options_custom_header),
+        loading = options == null,
         hasOptions = customOption != null,
-        onSave = {
-            patchOptionsViewModel.saveCustomHeader(
-                prefs = patchOptionsPrefs,
-                packageName = packageName,
-                headerPath = headerPath.value,
-                onDone = onDismiss
-            )
-        },
-        onDismiss = onDismiss
+        onSave = { viewModel.saveCustomHeader(packageName, headerPath, onDone = onBack) },
+        onBack = onBack
     ) {
         if (customOption != null) {
             FolderOptionCard(
                 heading = folderHeading(
                     option = customOption,
                     title = stringResource(R.string.settings_advanced_patch_options_custom_header),
-                    value = headerPath.value
+                    value = headerPath
                 ),
-                value = headerPath.value,
+                value = headerPath,
                 typed = customOption.explicitKind == ExplicitOptionKind.Folder,
                 asset = OptionAsset.Header,
                 packageName = packageName,
-                onValueChange = { headerPath.value = it },
+                onValueChange = { headerPath = it },
                 placeholder = "/storage/emulated/0/header",
                 instructions = getLocalizedOrCustomText(
                     context,
@@ -222,61 +210,52 @@ private fun folderHeading(option: OptionInfo, title: String, value: String, miss
     )
 
 /**
- * Dialog of the options kept in settings for one app, headed by the app as the options edited
- * while patching are, with its options as cards. Saved as a whole rather than one edit at a time,
- * as they are settings the next patch run reads.
+ * Page of the options kept in settings for one app, headed by the app as the options edited while
+ * patching are, with its options as cards. Saved as a whole rather than one edit at a time, as they
+ * are settings the next patch run reads.
  *
  * @param hasOptions Whether the app's patches offer any of the options, which it says instead.
  */
 @Composable
-private fun DialogHostScope.SettingsOptionsDialog(
+private fun AppOptionsScaffold(
     packageName: String,
     title: String,
+    loading: Boolean,
     hasOptions: Boolean,
     onSave: () -> Unit,
-    onDismiss: () -> Unit,
+    onBack: () -> Unit,
     saveEnabled: Boolean = true,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    ListDialog(
-        onDismissRequest = onDismiss,
+    SubpageScaffold(
+        title = title,
+        subtitle = KnownApps.getAppName(packageName),
+        icon = { modifier ->
+            AppIcon(packageName = packageName, contentDescription = null, modifier = modifier)
+        },
         accentColor = rememberAppColor(packageName),
-        header = {
-            ListDialogHeader(
-                icon = { modifier ->
-                    AppIcon(packageName = packageName, contentDescription = null, modifier = modifier)
-                },
-                title = title,
-                subtitle = KnownApps.getAppName(packageName),
-                alwaysShowBand = true
-            )
-        },
+        onBack = onBack,
+        loading = loading,
         footer = {
-            AppDialogButtonRow(
-                primaryText = stringResource(R.string.save),
-                onPrimaryClick = onSave,
-                primaryEnabled = saveEnabled && hasOptions,
-                secondaryText = stringResource(android.R.string.cancel),
-                onSecondaryClick = onDismiss
+            AppDialogButton(
+                text = stringResource(R.string.save),
+                icon = MaterialSymbols.Rounded.Save,
+                onClick = onSave,
+                enabled = saveEnabled && hasOptions,
+                modifier = Modifier.fillMaxWidth()
             )
         },
-        hideFooterWhileTyping = true
+        hideFooterWhileTyping = true,
+        // Spaced as the options edited while patching
+        spacing = Defaults.SpaceSmall
     ) {
-        DialogScrollColumn(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            // Spaced as the options edited while patching
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
-        ) {
-            if (hasOptions) {
-                content()
-            } else {
-                EmptyState(
-                    message = stringResource(R.string.settings_advanced_patch_options_no_available),
-                    icon = MaterialSymbols.Rounded.Tune
-                )
-            }
+        if (hasOptions) {
+            content()
+        } else {
+            EmptyState(
+                message = stringResource(R.string.settings_advanced_patch_options_no_available),
+                icon = MaterialSymbols.Rounded.Tune
+            )
         }
     }
 }

@@ -32,7 +32,7 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
 /**
- * Category-style row that opens the hidden-apps dialog.
+ * Category-style row that opens the hidden apps.
  */
 @Composable
 private fun ShowHiddenAppsButton(
@@ -121,7 +121,6 @@ internal fun LazyListScope.hiddenSearchAndShowHiddenItems(
     searchQuery: String,
     isSearchEmpty: Boolean,
     appActions: HomeAppActions,
-    onShowHiddenApps: () -> Unit,
     onOpenCommunityPatches: () -> Unit,
     keyPrefix: String = ""
 ) {
@@ -171,7 +170,6 @@ internal fun LazyListScope.hiddenSearchAndShowHiddenItems(
                     label = stringResource(R.string.sources_dialog_community),
                     onClick = onOpenCommunityPatches
                 ),
-                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.animateItem()
             )
         }
@@ -181,7 +179,7 @@ internal fun LazyListScope.hiddenSearchAndShowHiddenItems(
         item(key = "${keyPrefix}show_hidden") {
             ShowHiddenAppsButton(
                 count = hiddenAppItems.size,
-                onClick = onShowHiddenApps,
+                onClick = appActions.onShowHiddenApps,
                 modifier = Modifier.animateItem(
                     fadeInSpec = tween(Defaults.ANIMATION_DURATION),
                     fadeOutSpec = tween(Defaults.ANIMATION_DURATION),

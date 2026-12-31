@@ -19,7 +19,6 @@ import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
@@ -72,9 +71,6 @@ fun MiniGamesScreen(
 ) {
     val selected = state.selectedGame
     val gridState = rememberLazyGridState()
-    // A game holds still, so only the picker's scroll lays the header's band down
-    val gameScrollState = rememberScrollState()
-    val navigationBar = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
     // Registered inside the page so it outranks the way back out of it
     BackHandler(enabled = selected != null) { state.closeGame() }
@@ -87,7 +83,7 @@ fun MiniGamesScreen(
         onDispose { state.pauseActiveGame() }
     }
 
-    PinnedHeaderPage(
+    PageScaffold(
         header = {
             PageHeader(
                 // The game's own name while one is open, which keeps the header as tall as the
@@ -95,16 +91,8 @@ fun MiniGamesScreen(
                 title = stringResource(selected?.titleRes ?: R.string.mini_games),
                 onBack = { if (selected != null) state.closeGame() else onBack() }
             )
-        },
-        scrollState = if (selected == null) gridState else gameScrollState
-    ) { insets ->
-        val contentPadding = PaddingValues(
-            start = insets.horizontal,
-            top = insets.top + Defaults.SpaceMedium,
-            end = insets.horizontal,
-            bottom = navigationBar + Defaults.SpaceLarge
-        )
-
+        }
+    ) {
         AnimatedContent(
             targetState = selected,
             transitionSpec = Animations.fadeCrossfade(200),
@@ -112,11 +100,9 @@ fun MiniGamesScreen(
             label = "mini_game"
         ) { game ->
             if (game == null) {
-                GamePicker(
-                    gridState = gridState,
-                    contentPadding = contentPadding,
-                    onSelect = state::selectGame
-                )
+                // A game holds still, so only the picker's scroll lays the header's band down
+                TrackPageScroll(gridState)
+                GamePicker(gridState = gridState, onSelect = state::selectGame)
             } else {
                 GameView(
                     game = game,
@@ -124,7 +110,7 @@ fun MiniGamesScreen(
                     canvas = { GameCanvasSlot(selected = game, state = state) },
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(contentPadding)
+                        .padding(LocalPageInsets.current.contentPadding)
                 )
             }
         }
@@ -133,18 +119,14 @@ fun MiniGamesScreen(
 
 /** The games to pick from, in a grid running on under the page's header. */
 @Composable
-private fun GamePicker(
-    gridState: LazyGridState,
-    contentPadding: PaddingValues,
-    onSelect: (MiniGame) -> Unit
-) {
+private fun GamePicker(gridState: LazyGridState, onSelect: (MiniGame) -> Unit) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(GamePickerMinCardWidth),
         state = gridState,
         modifier = Modifier
             .fillMaxSize()
             .verticalScrollFade(gridState),
-        contentPadding = contentPadding,
+        contentPadding = LocalPageInsets.current.contentPadding,
         horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium),
         verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
     ) {

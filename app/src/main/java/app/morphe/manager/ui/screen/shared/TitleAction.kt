@@ -89,7 +89,7 @@ fun TitleAction(
             contentDescription = contentDescription,
             modifier = sizedModifier,
             enabled = enabled,
-            tint = dialogTextColor()
+            tint = MaterialTheme.colorScheme.onSurface
         )
     } else {
         val interactionSource = remember { MutableInteractionSource() }
@@ -125,7 +125,7 @@ fun TitleAction(
                     contentColor = contentColor,
                     // Scaled rather than set, so a tint that is already see-through fades further
                     disabledContainerColor = container.copy(alpha = container.alpha * Defaults.DISABLED_ALPHA),
-                    disabledContentColor = dialogTextColor().copy(alpha = Defaults.DISABLED_ALPHA)
+                    disabledContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = Defaults.DISABLED_ALPHA)
                 )
             ) {
                 val markColor = LocalAccent.current ?: MaterialTheme.colorScheme.primary

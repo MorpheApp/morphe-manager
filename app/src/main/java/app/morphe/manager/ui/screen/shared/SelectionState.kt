@@ -12,7 +12,7 @@ import androidx.compose.runtime.remember
 
 /**
  * Snapshot-backed set of selection keys shared by the home multi-select bar
- * and the saved-APK dialog. Holds only the keys - a separate explicit
+ * and the saved APKs. Holds only the keys - a separate explicit
  * "selection mode" flag can live alongside if a caller needs one.
  */
 @Stable

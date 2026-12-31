@@ -5,6 +5,7 @@
 
 package app.morphe.manager.ui.screen.settings.system
 
+import android.text.format.DateUtils
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -15,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -38,14 +40,16 @@ import app.morphe.manager.util.KEYSTORE_MIME_TYPES
 import app.morphe.manager.util.WILDCARD_MIMETYPE
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
-import java.text.DateFormat
-import java.util.Date
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
 /** Bytes per line of the full fingerprint, which keeps it to four even lines of an SHA-256. */
 private const val FINGERPRINT_BYTES_PER_LINE = 8
+
+/** How the day the key was made is written, always with its year. */
+private const val CREATED_DATE_FORMAT = DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR or
+        DateUtils.FORMAT_ABBREV_MONTH
 
 /**
  * The files the manager works with: where the APKs it patches come from and what it keeps on the
@@ -145,7 +149,7 @@ private fun SigningKeyItem(
                 Text(
                     text = stringResource(R.string.settings_system_signing_key_missing),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = dialogSecondaryTextColor(),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -207,8 +211,9 @@ internal fun DialogHostScope.ImportExportDialog(
  */
 @Composable
 private fun SigningKeyPreview(key: SigningKeyInfo) {
-    val createdAt = remember(key.createdAt) {
-        key.createdAt?.let { DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(it)) }
+    val context = LocalContext.current
+    val createdAt = remember(context, key.createdAt) {
+        key.createdAt?.let { DateUtils.formatDateTime(context, it, CREATED_DATE_FORMAT) }
     }
     // Colon-separated uppercase bytes, the form other tools print a certificate fingerprint in
     val fingerprintBytes = remember(key.sha256) { key.sha256.uppercase().chunked(2) }

@@ -5,19 +5,15 @@
 
 package app.morphe.manager.ui.screen
 
-import android.view.HapticFeedbackConstants
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -25,8 +21,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -41,8 +38,8 @@ import app.morphe.manager.data.room.apps.installed.trackingKey
 import app.morphe.manager.domain.batch.*
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.usesPrerelease
 import app.morphe.manager.domain.installer.shareApks
-import app.morphe.manager.ui.model.AppChangelogRequest
 import app.morphe.manager.ui.model.PatcherErrorInfo
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.screen.home.*
 import app.morphe.manager.ui.screen.patcher.ExpertPatchingInProgress
 import app.morphe.manager.ui.screen.patcher.PatchRunReportDialog
@@ -55,7 +52,6 @@ import app.morphe.manager.ui.screen.patcher.rememberDisplayedPatchProgress
 import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
 import app.morphe.manager.ui.screen.settings.system.PrePatchInstallerDialog
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.ui.screen.sources.AppChangelogHost
 import app.morphe.manager.ui.theme.AppCardColorDefaults
 import app.morphe.manager.ui.theme.downloadColor
 import app.morphe.manager.ui.viewmodel.BatchPatcherViewModel
@@ -87,6 +83,7 @@ fun BatchPatcherScreen(
     targets: List<BatchTarget>,
     homeApps: HomeApps,
     background: PatchingBackground,
+    onOpen: (Screen) -> Unit,
     onBack: () -> Unit,
     onStartTour: () -> Unit,
     onDeclineTour: () -> Unit,
@@ -121,7 +118,9 @@ fun BatchPatcherScreen(
         onLeave = onBack
     )
 
-    val current = state
+    // Clearing the queue empties the state, while the page leaves as it stood
+    var closing by remember { mutableStateOf(false) }
+    val current = rememberWhileVisible(visible = !closing, value = state)
     // One list drives both "Install all" and the button of each card
     val installRequestsByItem = remember(current?.items) { viewModel.installRequests(current) }
     val installRequests: List<InstallQueueRequest> = installRequestsByItem.values.toList()
@@ -131,7 +130,7 @@ fun BatchPatcherScreen(
 
     // The queue's end gets the same finish as a single run, once per queue and only for one the
     // user watched run out. Opening the summary of a queue that ended earlier stays quiet
-    val view = LocalView.current
+    val haptics = LocalHapticFeedback.current
     var watchedRunning by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(current?.phase) {
         if (current?.phase == BatchPhase.RUNNING) watchedRunning = true
@@ -141,7 +140,7 @@ fun BatchPatcherScreen(
             if (current.finishedInForeground && current.succeeded > 0 && !current.wasStopped) {
                 delay(300.milliseconds) // small pause so speed resets before effect fires
                 background.completed = true
-                view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
             }
         }
     }
@@ -162,9 +161,6 @@ fun BatchPatcherScreen(
     var showClearDialog by remember { mutableStateOf(false) }
     var showKeepDialog by remember { mutableStateOf(false) }
 
-    // Clearing empties the state, which would otherwise put the planning overlay back on
-    // screen for the length of the exit animation
-    var closing by remember { mutableStateOf(false) }
     val leave: (clear: Boolean) -> Unit = { clear ->
         closing = true
         if (clear) viewModel.clear()
@@ -432,25 +428,19 @@ fun BatchPatcherScreen(
         )
     }
 
-    // The notes of the patch update a queued app is rebuilt for, the same its info dialog opens
+    // The notes of the patch update a queued app is rebuilt for, the same its own screen opens
     val appChangelogs by homeApps.appChangelogs.collectAsStateWithLifecycle()
     // Keyed the way queued items are, which tells a clone apart from the app it was made from
     val updateChangelogs = remember(appChangelogs) {
         appChangelogs.values.filter { it.updates.isNotEmpty() }.associateBy { it.app.trackingKey }
     }
-    var changelogRequest by remember { mutableStateOf<AppChangelogRequest?>(null) }
-    val changelogSources by viewModel.sources.collectAsStateWithLifecycle()
-    AppChangelogHost(
-        request = changelogRequest,
-        sources = changelogSources,
-        onDismissRequest = { changelogRequest = null }
-    )
 
     // Cards clamp the failure text, so the full reason lives in the patcher's own error dialog
     var errorItem by remember { mutableStateOf<BatchPatchItem?>(null) }
     DialogHost(target = errorItem) { item ->
         PatcherErrorDialog(
             title = stringResource(R.string.patcher_failed_dialog_title),
+            packageName = item.packageName,
             errorMessage = item.message ?: stringResource(R.string.patcher_unknown_error),
             errorInfo = PatcherErrorInfo(
                 appName = item.appName,
@@ -470,7 +460,7 @@ fun BatchPatcherScreen(
     DialogHost(target = reportItem) { item ->
         item.report?.let { report ->
             PatchRunReportDialog(
-                title = item.shownName,
+                appName = item.shownName,
                 packageName = item.packageName,
                 report = report,
                 onDismiss = { reportItem = null }
@@ -478,214 +468,138 @@ fun BatchPatcherScreen(
         }
     }
 
-    val listState = rememberLazyListState()
-
-    // Patching an app looks exactly like a single run, with a queue counter on top
-    if (current != null && current.phase == BatchPhase.RUNNING) {
-        // The preflight dialog is a surface of its own and cannot animate into the patcher, so the
-        // patcher fades in on its own to soften the switch
-        val appear = remember { MutableTransitionState(false).apply { targetState = true } }
-
-        // The progress takes the app's color from here, as it does from a single run's screen. The
-        // next app's color eases in, though not on a device with no CPU time to spare for it
-        val shownPackageName = current.activeItem?.packageName
-        val appAccent = usableAppAccent(rememberAppColor(shownPackageName))
-        val shownAccent = appAccent?.let {
-            animateColorAsState(
-                targetValue = it,
-                animationSpec = if (isSlowPatchingDevice) snap() else tween(Defaults.ANIMATION_DURATION * 2),
-                label = "batch_run_accent"
-            ).value
+    val isRunning = current?.phase == BatchPhase.RUNNING
+    AnimatedContent(
+        targetState = isRunning,
+        modifier = Modifier.fillMaxSize(),
+        transitionSpec = Animations.fadeCrossfade(),
+        label = "batch_face"
+    ) { runs ->
+        // Each face leaves as it stood, as the queue has moved on to the other by then
+        val queue = rememberWhileVisible(visible = runs == isRunning, value = current)
+        if (runs) {
+            if (queue == null) return@AnimatedContent
+            BatchRun(
+                queue = queue,
+                background = background,
+                useExpertMode = useExpertMode,
+                onCancelClick = { showCancelDialog = true },
+                onOpenGames = onOpenGames
+            )
+            return@AnimatedContent
         }
-        val shownRun = current.activeRun
-        // What the queue is busy with once the run on screen is over, which its steps cannot say
-        val stepLabel = stringResource(R.string.batch_patch_preparing_next).takeIf { current.preparingNext }
 
-        AnimatedVisibility(visibleState = appear, enter = Animations.fadeIn) {
-            CompositionLocalProvider(LocalAccent provides shownAccent) {
-                // The run changes from one app to the next while the screen stays as it is. Only
-                // the first app has it come in, over the wait for a run to show
-                AnimatedContent(
-                    targetState = shownRun == null,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .statusBarsPadding(),
-                    transitionSpec = Animations.fadeCrossfade(),
-                    label = "batch_run"
-                ) { waiting ->
-                    if (waiting || shownRun == null) {
-                        Column(modifier = Modifier.fillMaxSize()) {
-                            BatchRunHeader(state = current)
+        val isPlanning = queue == null || queue.phase == BatchPhase.PLANNING
+        val isPreflight = queue?.phase == BatchPhase.PREFLIGHT
+        val isFinished = queue?.phase == BatchPhase.FINISHED
+        val patchedItems = if (isFinished) queue.patchedItems else emptyList()
+        val hasUnfinished = isFinished && queue.items.any {
+            it.state == BatchItemState.FAILED || it.state == BatchItemState.CANCELLED
+        }
 
-                            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                PulsingLogoWithCaption(
-                                    caption = stringResource(R.string.batch_patch_preparing_next)
-                                )
-                            }
-                        }
+        PageScaffold(
+            header = {
+                PageHeader(
+                    title = stringResource(R.string.batch_patch_title),
+                    subtitle = if (queue == null || isPlanning) {
+                        stringResource(R.string.batch_patch_planning)
                     } else {
-                        // Paced as that of a single run is
-                        val displayProgress = rememberDisplayedPatchProgress(run = shownRun, succeeded = null)
-                        // Each app ramps the background up from rest
-                        PatchingBackgroundSpeedEffect(
-                            background = background,
-                            active = true,
-                            progress = { displayProgress.target },
-                            run = shownRun
+                        batchSummary(queue)
+                    },
+                    onBack = close
+                ) {
+                    if (isPreflight) {
+                        TitleAction(
+                            icon = MaterialSymbols.Rounded.Delete,
+                            contentDescription = stringResource(R.string.clear),
+                            onClick = {
+                                viewModel.stopAutoDownload()
+                                showClearDialog = true
+                            },
+                            style = TitleActionStyle.Destructive
                         )
-
-                        if (useExpertMode) {
-                            ExpertPatchingInProgress(
-                                progress = { displayProgress.value },
-                                patchProgress = shownRun,
-                                packageName = shownPackageName,
-                                queueHeader = { BatchRunHeader(state = current) },
-                                stepLabel = stepLabel,
-                                onCancelClick = { showCancelDialog = true },
-                                onGamesClick = onOpenGames
-                            )
-                        } else {
-                            val longStepWarning by shownRun.showLongStepWarning.collectAsStateWithLifecycle()
-                            SimplePatchingInProgress(
-                                progress = { displayProgress.value },
-                                patchProgress = shownRun,
-                                showLongStepWarning = longStepWarning,
-                                queueHeader = { BatchRunHeader(state = current) },
-                                stepLabel = stepLabel,
-                                onCancelClick = { showCancelDialog = true },
-                                onGamesClick = onOpenGames
-                            )
-                        }
+                    }
+                    // Every APK the run made in one go, for sending them on together
+                    if (patchedItems.isNotEmpty()) {
+                        TitleAction(
+                            icon = MaterialSymbols.Rounded.Share,
+                            contentDescription = stringResource(R.string.share),
+                            onClick = { share(patchedItems) },
+                            style = TitleActionStyle.Accent
+                        )
+                    }
+                    if (hasUnfinished) {
+                        TitleAction(
+                            icon = MaterialSymbols.Rounded.Refresh,
+                            contentDescription = stringResource(R.string.retry),
+                            onClick = viewModel::retryUnfinished,
+                            style = TitleActionStyle.Accent
+                        )
                     }
                 }
-            }
-        }
-        return
-    }
-
-    val isPreflight = current?.phase == BatchPhase.PREFLIGHT
-    val isFinished = current?.phase == BatchPhase.FINISHED
-    val patchedItems = if (isFinished) current.patchedItems else emptyList()
-    val hasPatched = patchedItems.isNotEmpty()
-    val hasUnfinished = isFinished && current.items.any {
-        it.state == BatchItemState.FAILED || it.state == BatchItemState.CANCELLED
-    }
-
-    val accent = MaterialTheme.colorScheme.primary
-    DialogHost(visible = !closing) {
-        ListDialog(
-            onDismissRequest = close,
-            header = {
-                // Headed like the other lists, with how the run stands where the subtitle goes
-                ListDialogHeader(
-                    decorativeIcon = true,
-                    icon = { modifier ->
-                        ListDialogHeaderIcon(icon = MaterialSymbols.Rounded.Auto_fix_high, color = accent, modifier = modifier)
-                    },
-                    title = stringResource(R.string.batch_patch_title),
-                    subtitle = current?.let { batchSummary(it) }.orEmpty(),
-                    subtitleLoading = current == null,
-                    accentColor = accent,
-                    actions = if (isPreflight || hasPatched || hasUnfinished) {
-                        {
-                            // Kept out of the footer, where the button beside Start only closes the screen
-                            if (isPreflight) {
-                                TitleAction(
-                                    icon = MaterialSymbols.Rounded.Delete,
-                                    contentDescription = stringResource(R.string.clear),
-                                    onClick = {
-                                        viewModel.stopAutoDownload()
-                                        showClearDialog = true
-                                    },
-                                    style = TitleActionStyle.Destructive
-                                )
-                            }
-                            // Every APK the run made in one go, for sending them on together
-                            if (hasPatched) {
-                                TitleAction(
-                                    icon = MaterialSymbols.Rounded.Share,
-                                    contentDescription = stringResource(R.string.share),
-                                    onClick = { share(patchedItems) },
-                                    style = TitleActionStyle.Accent
-                                )
-                            }
-                            if (hasUnfinished) {
-                                TitleAction(
-                                    icon = MaterialSymbols.Rounded.Refresh,
-                                    contentDescription = stringResource(R.string.retry),
-                                    onClick = viewModel::retryUnfinished,
-                                    style = TitleActionStyle.Accent
-                                )
-                            }
-                        }
-                    } else {
-                        null
-                    }
-                )
             },
-            footer = {
-                BatchDialogButtons(
-                    state = current,
-                    canInstall = installRequests.isNotEmpty(),
-                    canStart = current != null && viewModel.canStart(current),
-                    autoStartPending = viewModel.autoStartPending,
-                    onStart = viewModel::start,
-                    onStopAutoDownload = viewModel::stopAutoDownload,
-                    onInstallAll = { startInstallQueue(installRequests) },
-                    onClose = close
-                )
+            footer = when {
+                // Start turns into a way out while it waits on the automatic downloads
+                isPreflight && viewModel.autoStartPending -> {
+                    {
+                        AppDialogButton(
+                            text = stringResource(R.string.batch_patch_auto_download_stop),
+                            onClick = viewModel::stopAutoDownload,
+                            icon = MaterialSymbols.Rounded.Stop,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                }
+
+                isPreflight -> {
+                    {
+                        AppDialogButton(
+                            text = stringResource(R.string.batch_patch_start),
+                            onClick = viewModel::start,
+                            enabled = viewModel.canStart(queue),
+                            icon = MaterialSymbols.Rounded.Play_arrow,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                }
+
+                isFinished && installRequests.isNotEmpty() -> {
+                    {
+                        AppDialogButton(
+                            text = stringResource(R.string.batch_patch_install_all),
+                            onClick = { startInstallQueue(installRequests) },
+                            icon = MaterialSymbols.Rounded.Install_mobile,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                }
+
+                else -> null
             }
         ) {
-            DialogLazyList(
-                modifier = Modifier.fillMaxWidth(),
-                state = listState,
-                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
-            ) {
-                if (current == null) return@DialogLazyList
+            PageBody(loading = isPlanning) {
+                if (queue == null) return@PageBody
 
-                // Heads the queue while it is planned too and stays first, as the list holds on to
-                // its first row: a row coming in above it would open the list scrolled past that row
-                if (current.phase == BatchPhase.PLANNING || current.phase == BatchPhase.PREFLIGHT) {
-                    item(key = "policy") {
-                        BatchPolicyCard(
-                            policy = current.policy,
-                            mountCount = current.runnable.count { it.useMount },
-                            runnableCount = current.runnable.size,
-                            onPolicyChange = viewModel::setPolicy
-                        )
+                PageLazyList(verticalArrangement = Arrangement.spacedBy(CardSpacing)) {
+                    if (queue.phase == BatchPhase.PREFLIGHT) {
+                        item(key = "policy") {
+                            BatchPolicyCard(
+                                policy = queue.policy,
+                                mountCount = queue.runnable.count { it.useMount },
+                                runnableCount = queue.runnable.size,
+                                onPolicyChange = viewModel::setPolicy
+                            )
+                        }
                     }
-                }
 
-                // Mixing sources is decided by the plan, not by the user, so this is the one place
-                // it can be pointed out. Said once for the run rather than blocking the queue
-                if (current.phase == BatchPhase.PREFLIGHT &&
-                    current.runnable.any { it.selection.keys.size > 1 }
-                ) {
-                    item(key = "multiple_sources") {
-                        Notice(
-                            text = stringResource(R.string.batch_patch_multiple_sources),
-                            icon = MaterialSymbols.Rounded.Info,
-                            tone = SemanticTone.Warning,
-                            density = NoticeDensity.Compact,
-                            modifier = Modifier.animateItem()
-                        )
-                    }
-                }
-
-                // Start runs what it can, so the apps it would leave behind are counted up front
-                // rather than found unpatched afterward. Moot while nothing would run at all
-                if (current.phase == BatchPhase.PREFLIGHT &&
-                    (viewModel.canStart(current) || viewModel.autoStartPending)
-                ) {
-                    val leftOut = viewModel.leftOut(current).size
-                    if (leftOut > 0) {
-                        item(key = "left_out") {
+                    // Mixing sources is decided by the plan, not by the user, so this is the one place
+                    // it can be pointed out. Said once for the run rather than blocking the queue
+                    if (queue.phase == BatchPhase.PREFLIGHT &&
+                        queue.runnable.any { it.selection.keys.size > 1 }
+                    ) {
+                        item(key = "multiple_sources") {
                             Notice(
-                                text = pluralStringResource(
-                                    R.plurals.batch_patch_left_out_count,
-                                    leftOut,
-                                    leftOut.toString()
-                                ),
+                                text = stringResource(R.string.batch_patch_multiple_sources),
                                 icon = MaterialSymbols.Rounded.Info,
                                 tone = SemanticTone.Warning,
                                 density = NoticeDensity.Compact,
@@ -693,142 +607,190 @@ fun BatchPatcherScreen(
                             )
                         }
                     }
-                }
 
-                // Counted as patched all the same, so the apps whose patches warned are pointed at
-                if (current.phase == BatchPhase.FINISHED && current.warned > 0) {
-                    item(key = "warned") {
-                        Notice(
-                            text = pluralStringResource(
-                                R.plurals.batch_patch_warned_count,
-                                current.warned,
-                                current.warned.toString()
-                            ),
-                            icon = MaterialSymbols.Rounded.Info,
-                            tone = SemanticTone.Neutral,
-                            density = NoticeDensity.Compact,
-                            modifier = Modifier.animateItem()
+                    // Start runs what it can, so the apps it would leave behind are counted up front
+                    // rather than found unpatched afterward. Moot while nothing would run at all
+                    if (queue.phase == BatchPhase.PREFLIGHT &&
+                        (viewModel.canStart(queue) || viewModel.autoStartPending)
+                    ) {
+                        val leftOut = viewModel.leftOut(queue).size
+                        if (leftOut > 0) {
+                            item(key = "left_out") {
+                                Notice(
+                                    text = pluralStringResource(
+                                        R.plurals.batch_patch_left_out_count,
+                                        leftOut,
+                                        leftOut.toString()
+                                    ),
+                                    icon = MaterialSymbols.Rounded.Info,
+                                    tone = SemanticTone.Warning,
+                                    density = NoticeDensity.Compact,
+                                    modifier = Modifier.animateItem()
+                                )
+                            }
+                        }
+                    }
+
+                    // Counted as patched all the same, so the apps whose patches warned are pointed at
+                    if (queue.phase == BatchPhase.FINISHED && queue.warned > 0) {
+                        item(key = "warned") {
+                            Notice(
+                                text = pluralStringResource(
+                                    R.plurals.batch_patch_warned_count,
+                                    queue.warned,
+                                    queue.warned.toString()
+                                ),
+                                icon = MaterialSymbols.Rounded.Info,
+                                tone = SemanticTone.Neutral,
+                                density = NoticeDensity.Compact,
+                                modifier = Modifier.animateItem()
+                            )
+                        }
+                    }
+
+                    // Says where the APKs still to install went, which is nowhere once the run is
+                    // left when retention is off
+                    if (queue.phase == BatchPhase.FINISHED && installRequests.isNotEmpty()) {
+                        val allKept = queue.patchedItems.all {
+                            it.installOutcome == BatchInstallOutcome.INSTALLED || it.patchedBuild?.kept == true
+                        }
+                        item(key = "saved_hint") {
+                            Footnote(
+                                text = stringResource(
+                                    if (allKept) R.string.batch_patch_saved_hint else R.string.batch_patch_not_kept_hint
+                                ),
+                                icon = if (allKept) MaterialSymbols.Rounded.Save else MaterialSymbols.Rounded.Info,
+                                modifier = Modifier.animateItem()
+                            )
+                        }
+                    }
+
+                    items(queue.items, key = { it.id }) { item ->
+                        val request = installRequestsByItem[item.id]
+                        BatchItemCard(
+                            item = item,
+                            editable = queue.phase == BatchPhase.PREFLIGHT,
+                            autoDownloadSkip = viewModel.autoDownloadSkip(item),
+                            onSelectApk = { viewModel.beginApkChoice(item) },
+                            onToggleExcluded = { viewModel.toggleExcluded(item.id) },
+                            onForceVersion = { viewModel.forceVersion(item.id) },
+                            onAcceptSignature = { viewModel.acceptUnverifiedSignature(item.id) },
+                            onDeselectOtherVersions = { viewModel.deselectOtherVersions(item) },
+                            // Asked only where mounting is possible at all, since nothing else has a choice
+                            onChooseTarget = { targetItem = item }.takeIf { viewModel.canMount },
+                            // Simple mode exposes individual patches only where the source defaults
+                            // leave them to be picked by hand, as the single-app flow does. Nothing
+                            // to choose from until an APK resolves either, the patch list is scoped
+                            // to its exact version
+                            onEditPatches = item.source
+                                ?.takeIf { useExpertMode || item.selectedByHand }
+                                ?.let { { viewModel.beginEdit(item) } },
+                            onShowChangelog = updateChangelogs[item.id]?.let {
+                                { onOpen(Screen.Changelog(it.request)) }
+                            },
+                            onInstall = request?.let { { startInstallQueue(listOf(it)) } },
+                            onExport = item.patchedBuild?.let { build -> { exporter.export(build.file, build.exportFileName) } },
+                            onShare = item.patchedBuild?.let { { share(listOf(item)) } },
+                            onOpen = item.installedPackageName
+                                ?.takeIf { item.installOutcome == BatchInstallOutcome.INSTALLED }
+                                ?.let { { viewModel.openApp(it) } },
+                            onShowReport = item.report?.let { { reportItem = item } },
+                            onShowError = { errorItem = item }
                         )
                     }
                 }
+            }
+        }
+    }
+}
 
-                // Says where the APKs still to install went, which is nowhere once the run is
-                // left when retention is off
-                if (current.phase == BatchPhase.FINISHED && installRequests.isNotEmpty()) {
-                    val allKept = current.patchedItems.all {
-                        it.installOutcome == BatchInstallOutcome.INSTALLED || it.patchedBuild?.kept == true
-                    }
-                    item(key = "saved_hint") {
-                        Footnote(
-                            text = stringResource(
-                                if (allKept) R.string.batch_patch_saved_hint else R.string.batch_patch_not_kept_hint
-                            ),
-                            icon = if (allKept) MaterialSymbols.Rounded.Save else MaterialSymbols.Rounded.Info,
-                            modifier = Modifier.animateItem()
+/**
+ * The queue while it patches. An app looks exactly as in a single run, with a queue counter on top.
+ */
+@Composable
+private fun BatchRun(
+    queue: BatchRunState,
+    background: PatchingBackground,
+    useExpertMode: Boolean,
+    onCancelClick: () -> Unit,
+    onOpenGames: (() -> Unit)?
+) {
+    // The progress takes the app's color from here, as it does from a single run's screen. The
+    // next app's color eases in, though not on a device with no CPU time to spare for it
+    val shownPackageName = queue.activeItem?.packageName
+    val appAccent = usableAppAccent(rememberAppColor(shownPackageName))
+    val shownAccent = appAccent?.let {
+        animateColorAsState(
+            targetValue = it,
+            animationSpec = if (isSlowPatchingDevice) snap() else tween(Defaults.ANIMATION_DURATION * 2),
+            label = "batch_run_accent"
+        ).value
+    }
+    val shownRun = queue.activeRun
+    // What the queue is busy with once the run on screen is over, which its steps cannot say
+    val stepLabel = stringResource(R.string.batch_patch_preparing_next).takeIf { queue.preparingNext }
+
+    CompositionLocalProvider(LocalAccent provides shownAccent) {
+        // The run changes from one app to the next while the screen stays as it is. Only
+        // the first app has it come in, over the wait for a run to show
+        AnimatedContent(
+            targetState = shownRun == null,
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding(),
+            transitionSpec = Animations.fadeCrossfade(),
+            label = "batch_run"
+        ) { waiting ->
+            if (waiting || shownRun == null) {
+                Column(modifier = Modifier.fillMaxSize()) {
+                    BatchRunHeader(state = queue)
+
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        PulsingLogoWithCaption(
+                            caption = stringResource(R.string.batch_patch_preparing_next)
                         )
                     }
                 }
+            } else {
+                // Paced as that of a single run is
+                val displayProgress = rememberDisplayedPatchProgress(run = shownRun, succeeded = null)
+                // Each app ramps the background up from rest
+                PatchingBackgroundSpeedEffect(
+                    background = background,
+                    active = true,
+                    progress = { displayProgress.target },
+                    run = shownRun
+                )
 
-                items(current.items, key = { it.id }) { item ->
-                    val request = installRequestsByItem[item.id]
-                    BatchItemCard(
-                        item = item,
-                        editable = current.phase == BatchPhase.PREFLIGHT,
-                        autoDownloadSkip = viewModel.autoDownloadSkip(item),
-                        onSelectApk = { viewModel.beginApkChoice(item) },
-                        onToggleExcluded = { viewModel.toggleExcluded(item.id) },
-                        onForceVersion = { viewModel.forceVersion(item.id) },
-                        onAcceptSignature = { viewModel.acceptUnverifiedSignature(item.id) },
-                        onDeselectOtherVersions = { viewModel.deselectOtherVersions(item) },
-                        // Asked only where mounting is possible at all, since nothing else has a choice
-                        onChooseTarget = { targetItem = item }.takeIf { viewModel.canMount },
-                        // Simple mode exposes individual patches only where the source defaults
-                        // leave them to be picked by hand, as the single-app flow does. Nothing
-                        // to choose from until an APK resolves either, the patch list is scoped
-                        // to its exact version
-                        onEditPatches = item.source
-                            ?.takeIf { useExpertMode || item.selectedByHand }
-                            ?.let { { viewModel.beginEdit(item) } },
-                        onShowChangelog = updateChangelogs[item.id]?.let {
-                            { scope.launch { changelogRequest = homeApps.changelogRequest(it) } }
-                        },
-                        onInstall = request?.let { { startInstallQueue(listOf(it)) } },
-                        onExport = item.patchedBuild?.let { build -> { exporter.export(build.file, build.exportFileName) } },
-                        onShare = item.patchedBuild?.let { { share(listOf(item)) } },
-                        onOpen = item.installedPackageName
-                            ?.takeIf { item.installOutcome == BatchInstallOutcome.INSTALLED }
-                            ?.let { { viewModel.openApp(it) } },
-                        onShowReport = item.report?.let { { reportItem = item } },
-                        onShowError = { errorItem = item }
+                if (useExpertMode) {
+                    ExpertPatchingInProgress(
+                        progress = { displayProgress.value },
+                        patchProgress = shownRun,
+                        packageName = shownPackageName,
+                        queueHeader = { BatchRunHeader(state = queue) },
+                        stepLabel = stepLabel,
+                        onCancelClick = onCancelClick,
+                        onGamesClick = onOpenGames
+                    )
+                } else {
+                    val longStepWarning by shownRun.showLongStepWarning.collectAsStateWithLifecycle()
+                    SimplePatchingInProgress(
+                        progress = { displayProgress.value },
+                        patchProgress = shownRun,
+                        showLongStepWarning = longStepWarning,
+                        queueHeader = { BatchRunHeader(state = queue) },
+                        stepLabel = stepLabel,
+                        onCancelClick = onCancelClick,
+                        onGamesClick = onOpenGames
                     )
                 }
             }
         }
     }
-
-    Overlay(visible = !closing && (current == null || current.phase == BatchPhase.PLANNING)) {
-        PulsingLogoWithCaption(caption = stringResource(R.string.batch_patch_planning))
-    }
 }
 
 /** The dialogs of the queue that hand over to one another, see [DialogStack]. */
 private enum class QueueDialog { SourcePick, ApkChoice, ApkSearch, AttachPrompt, Edit }
-
-/** Footer buttons of the batch dialog, one pair per phase. */
-@Composable
-private fun BatchDialogButtons(
-    state: BatchRunState?,
-    canInstall: Boolean,
-    canStart: Boolean,
-    autoStartPending: Boolean,
-    onStart: () -> Unit,
-    onStopAutoDownload: () -> Unit,
-    onInstallAll: () -> Unit,
-    onClose: () -> Unit
-) {
-    when (state?.phase) {
-        // Closing keeps the queue for apps added later, once the user chose to keep it
-        // Start turns into a way out while it waits on the automatic downloads
-        BatchPhase.PREFLIGHT -> if (autoStartPending) {
-            AppDialogButtonRow(
-                primaryText = stringResource(R.string.batch_patch_auto_download_stop),
-                primaryIcon = MaterialSymbols.Rounded.Stop,
-                onPrimaryClick = onStopAutoDownload,
-                secondaryText = stringResource(R.string.close),
-                onSecondaryClick = onClose
-            )
-        } else {
-            AppDialogButtonRow(
-                primaryText = stringResource(R.string.batch_patch_start),
-                primaryIcon = MaterialSymbols.Rounded.Play_arrow,
-                onPrimaryClick = onStart,
-                primaryEnabled = canStart,
-                secondaryText = stringResource(R.string.close),
-                onSecondaryClick = onClose
-            )
-        }
-
-        BatchPhase.FINISHED -> if (canInstall) {
-            AppDialogButtonRow(
-                primaryText = stringResource(R.string.batch_patch_install_all),
-                primaryIcon = MaterialSymbols.Rounded.Install_mobile,
-                onPrimaryClick = onInstallAll,
-                secondaryText = stringResource(R.string.done),
-                onSecondaryClick = onClose
-            )
-        } else {
-            AppDialogButtonRow(
-                primaryText = stringResource(R.string.done),
-                onPrimaryClick = onClose
-            )
-        }
-
-        else -> AppDialogButtonRow(
-            primaryText = stringResource(android.R.string.cancel),
-            onPrimaryClick = onClose
-        )
-    }
-}
 
 /** Queue counter shown above the patching screen while an app is being worked on. */
 @Composable
@@ -979,7 +941,7 @@ private fun BatchItemCard(
                         text = item.shownName,
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.Medium,
-                        color = dialogTextColor(),
+                        color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -993,7 +955,7 @@ private fun BatchItemCard(
                         Text(
                             text = item.id,
                             style = MaterialTheme.typography.bodySmall,
-                            color = dialogSecondaryTextColor(),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -1147,7 +1109,7 @@ private fun DetailText(details: List<String>) {
     Text(
         text = details.joinToString(" • "),
         style = MaterialTheme.typography.bodySmall,
-        color = dialogSecondaryTextColor(),
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
         maxLines = 3,
         overflow = TextOverflow.Ellipsis
     )
@@ -1176,7 +1138,7 @@ private fun QueuedDetails(item: BatchPatchItem, autoDownloadSkip: AutoDownload?)
         Text(
             text = stringResource(reason),
             style = MaterialTheme.typography.bodySmall,
-            color = dialogSecondaryTextColor()
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }

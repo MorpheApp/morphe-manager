@@ -153,7 +153,7 @@ fun ExpertPatchingInProgress(
     ) {
         // Content area
         if (landscape) {
-            // Landscape: header + action bar left, log right, together as wide as a dialog's two panes
+            // Landscape: header + action bar left, log right, together as wide as a page's two panes
             Row(
                 modifier = Modifier
                     .weight(1f)

@@ -10,7 +10,7 @@ import android.util.Log
 import app.morphe.manager.R
 import app.morphe.manager.ui.theme.SeasonalEvent
 import app.morphe.manager.util.LOG_TAG
-import java.util.Calendar
+import java.time.LocalTime
 import kotlin.random.Random
 
 /**
@@ -81,7 +81,7 @@ object HomeAndPatcherMessages {
         return homeGreetingMessage?.takeIf { homeGreetingEvent == event } ?: run {
             // home_greeting_1 is always shown first on a new installation.
             // All other strings in the active time bucket are randomly shown
-            val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+            val hour = LocalTime.now().hour
             val messages = event?.greetings ?: (listOf(R.string.home_greeting_1) + when (hour) {
                 in 5..11 -> listOf(
                     R.string.home_greeting_4,

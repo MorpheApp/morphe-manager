@@ -5,8 +5,6 @@
 
 package app.morphe.manager.ui.screen.home
 
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.*
@@ -31,48 +29,41 @@ import app.morphe.manager.util.releasePageUrl
 import app.morphe.manager.util.withVersionPrefix
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
-import org.koin.androidx.compose.koinViewModel
 import java.text.NumberFormat
 
-/** The bodies the update dialog can show. The changelog stays in place until an update fails. */
-private enum class UpdateDialogContent {
+/** The bodies the screen can show. The changelog stays in place until an update fails. */
+private enum class UpdateContent {
     Loading,
     Changelog,
     ChangelogFailed,
     UpdateFailed
 }
 
-private fun updateDialogContentOf(updateViewModel: UpdateViewModel): UpdateDialogContent = when {
-    updateViewModel.failure != null -> UpdateDialogContent.UpdateFailed
-    updateViewModel.changelogEntries != null -> UpdateDialogContent.Changelog
-    updateViewModel.changelogError != null -> UpdateDialogContent.ChangelogFailed
-    else -> UpdateDialogContent.Loading
+private fun updateContentOf(updateViewModel: UpdateViewModel): UpdateContent = when {
+    updateViewModel.failure != null -> UpdateContent.UpdateFailed
+    updateViewModel.changelogEntries != null -> UpdateContent.Changelog
+    updateViewModel.changelogError != null -> UpdateContent.ChangelogFailed
+    else -> UpdateContent.Loading
 }
 
-/** The one view model behind every place that shows the update, and so one check and one staged download. */
-@Composable
-fun sharedUpdateViewModel(): UpdateViewModel = koinViewModel(
-    viewModelStoreOwner = LocalActivity.current as ComponentActivity
-)
-
 /**
- * Changelog of the manager, which doubles as its update dialog. The timeline runs from the
- * releases an available update brings, summed up above them, through the installed version to
+ * Changelog of the manager, which its updates are installed from as well. The timeline runs from
+ * the releases an available update brings, summed up above them, through the installed version to
  * the history below. An update runs in the footer's button, and what ended one
  * takes the place of the list.
  *
- * @param expectsUpdate Whether the dialog was opened for an update, from the banner or its
+ * @param expectsUpdate Whether the screen was opened for an update, from the banner or its
  *   notification. It then keeps to the update even when the check comes back empty, saying the
  *   release is not ready yet and offering to check again.
  */
 @Composable
-fun DialogHostScope.ManagerChangelogDialog(
-    onDismiss: () -> Unit,
-    updateViewModel: UpdateViewModel = sharedUpdateViewModel(),
-    expectsUpdate: Boolean = false
+fun ManagerChangelogScreen(
+    expectsUpdate: Boolean,
+    onBack: () -> Unit,
+    updateViewModel: UpdateViewModel = sharedViewModel()
 ) {
     val state = updateViewModel.state
-    val content = updateDialogContentOf(updateViewModel)
+    val content = updateContentOf(updateViewModel)
     val hasUpdate = updateViewModel.releaseInfo != null
     // A banner can outlive the release it points at, and a check can fail outright, so name the
     // situation rather than wait on data that is not coming
@@ -89,42 +80,37 @@ fun DialogHostScope.ManagerChangelogDialog(
     val shownFailure = rememberLatest(updateViewModel.failure)
 
     DisposableEffect(Unit) {
-        updateViewModel.onDialogShown()
-        onDispose { updateViewModel.onDialogHidden() }
+        updateViewModel.onScreenShown()
+        onDispose { updateViewModel.onScreenHidden() }
     }
 
-    ListDialog(
-        onDismissRequest = onDismiss,
-        // Worn by the whole dialog, as a source's changelog wears the source's color
-        accentColor = morpheAccent,
-        // A failure is headed by its own content
-        header = if (content == UpdateDialogContent.UpdateFailed) null else ({
+    PageScaffold(
+        header = {
             // Headed by Morphe itself, as a source's changelog is by the source. The version is the
             // one on its way where there is one, so a download names what it fetches
-            ListDialogHeader(
-                icon = { modifier -> MorpheDisc(modifier) },
+            PageHeader(
                 title = stringResource(
-                    when {
-                        state != UpdateViewModel.State.CAN_DOWNLOAD -> state.title
-                        // With no update on the way, this is just the changelog
-                        !hasUpdate && !expectsUpdate -> R.string.changelog
-                        else -> state.title
-                    }
+                    // With no update on the way, this is just the changelog
+                    if (state == UpdateViewModel.State.CAN_DOWNLOAD && !hasUpdate && !expectsUpdate) R.string.changelog
+                    else state.title
                 ),
                 subtitle = listOf(
                     stringResource(R.string.app_name),
                     (updateViewModel.releaseInfo?.version ?: BuildConfig.VERSION_NAME).withVersionPrefix().isolateLtr()
-                ).joinToString(" · ")
+                ).joinToString(" · "),
+                icon = { modifier -> MorpheDisc(modifier) },
+                onBack = onBack
             )
-        }),
+        },
+        // Worn by the whole screen, as a source's changelog wears the source's color
+        accentColor = morpheAccent,
         footer = {
             // The buttons an update brings along ease the footer open rather than jolt the list
             Box(modifier = Modifier.animateContentSize(Animations.defaultTween())) {
-                UpdateDialogFooter(
+                UpdateFooter(
                     updateViewModel = updateViewModel,
                     expectsUpdate = expectsUpdate,
-                    onDismiss = onDismiss,
-                    hasChangelog = content == UpdateDialogContent.Changelog
+                    hasChangelog = content == UpdateContent.Changelog
                 )
             }
         }
@@ -132,20 +118,20 @@ fun DialogHostScope.ManagerChangelogDialog(
         AnimatedContent(
             targetState = content,
             transitionSpec = Animations.fadeCrossfade(),
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
+            modifier = Modifier.fillMaxSize(),
             label = "updateContent"
         ) { content ->
             when (content) {
-                UpdateDialogContent.Loading -> ChangelogListLoading(
+                UpdateContent.Loading -> ChangelogListLoading(
                     withSummary = hasUpdate || expectsUpdate,
-                    modifier = Modifier.padding(LocalDialogBarInsets.current)
+                    modifier = Modifier.padding(LocalPageInsets.current.contentPadding)
                 )
 
-                UpdateDialogContent.ChangelogFailed -> updateViewModel.changelogError?.let { ChangelogError(it) }
+                UpdateContent.ChangelogFailed -> updateViewModel.changelogError?.let { error ->
+                    ChangelogError(error, onRetry = updateViewModel::loadChangelog)
+                }
 
-                UpdateDialogContent.UpdateFailed -> shownFailure?.let { failure ->
+                UpdateContent.UpdateFailed -> shownFailure?.let { failure ->
                     FailureDetails(
                         status = stringResource(R.string.home_update_error),
                         name = listOfNotNull(
@@ -158,7 +144,7 @@ fun DialogHostScope.ManagerChangelogDialog(
                     )
                 }
 
-                UpdateDialogContent.Changelog -> {
+                UpdateContent.Changelog -> {
                     val entries = updateViewModel.changelogEntries.orEmpty()
                     ChangelogList(
                         entries = entries,
@@ -231,20 +217,14 @@ private fun MorpheDisc(modifier: Modifier) = Surface(modifier = modifier, shape 
     MorpheLauncherLogo(modifier = Modifier.fillMaxSize())
 }
 
-/** Dialog actions. The first one carries the update from the download to its end, and stays the same button. */
+/** The actions of the screen. The first one carries the update from the download to its end, and stays the same button. */
 @Composable
-private fun UpdateDialogFooter(
+private fun UpdateFooter(
     updateViewModel: UpdateViewModel,
     expectsUpdate: Boolean,
-    onDismiss: () -> Unit,
     hasChangelog: Boolean
 ) {
     val releaseInfo = updateViewModel.releaseInfo
-    val close = DialogAction(
-        text = stringResource(R.string.close),
-        onClick = onDismiss,
-        emphasis = DialogActionEmphasis.Outlined
-    )
 
     // Different keys fail every retry, so only a new install gets past them
     val afterFailure = listOfNotNull(
@@ -252,21 +232,15 @@ private fun UpdateDialogFooter(
             text = stringResource(R.string.retry),
             onClick = { updateViewModel.retryUpdate() },
             icon = MaterialSymbols.Rounded.Refresh
-        ).takeIf { updateViewModel.failure?.keys == null },
-        close
+        ).takeIf { updateViewModel.failure?.keys == null }
     )
 
     val actions: List<DialogAction> = when (updateViewModel.state) {
         UpdateViewModel.State.CAN_DOWNLOAD -> if (updateViewModel.failure != null) {
             afterFailure
         } else if (releaseInfo == null && !expectsUpdate) {
-            // Opened for the changelog alone, the dialog offers the download only once an update turns up
-            val retry = DialogAction(
-                text = stringResource(R.string.retry),
-                onClick = { updateViewModel.loadChangelog() },
-                icon = MaterialSymbols.Rounded.Refresh
-            )
-            listOfNotNull(retry.takeIf { updateViewModel.changelogError != null }, close)
+            // Opened for the changelog alone, the screen offers the download only once an update turns up
+            emptyList()
         } else {
             val download = DialogAction(
                 text = stringResource(R.string.download),
@@ -290,7 +264,7 @@ private fun UpdateDialogFooter(
 
         UpdateViewModel.State.DOWNLOADING -> {
             val waitingForNetwork by updateViewModel.waitingForNetwork.collectAsStateWithLifecycle()
-            listOf(downloadingAction(updateViewModel.download, waitingForNetwork), close)
+            listOf(downloadingAction(updateViewModel.download, waitingForNetwork))
         }
 
         UpdateViewModel.State.CAN_INSTALL -> listOf(
@@ -301,15 +275,14 @@ private fun UpdateDialogFooter(
             )
         )
 
-        // The install itself runs in Android's hands, so there is only the dialog to close
+        // The install itself runs in Android's hands, so there is only its progress to show
         UpdateViewModel.State.INSTALLING -> listOf(
             DialogAction(
                 text = stringResource(R.string.installing_ellipsis),
                 onClick = {},
                 icon = MaterialSymbols.Rounded.Install_mobile,
                 progress = ButtonProgress(fraction = null)
-            ),
-            close
+            )
         )
 
         UpdateViewModel.State.FAILED -> afterFailure
@@ -320,8 +293,7 @@ private fun UpdateDialogFooter(
                 onClick = {},
                 icon = MaterialSymbols.Rounded.Check,
                 progress = ButtonProgress(fraction = 1f)
-            ),
-            close
+            )
         )
     }
 
@@ -329,12 +301,7 @@ private fun UpdateDialogFooter(
     val pageUrl = releaseInfo?.pageUrl
         ?: updateViewModel.changelogEntries?.firstOrNull()?.version?.let { releasePageUrl(MANAGER_REPO_URL, it) }
 
-    ChangelogFooter(
-        actions = actions,
-        hasChangelog = hasChangelog,
-        pageUrl = pageUrl,
-        onlyDismisses = actions.singleOrNull() === close
-    )
+    ChangelogFooter(actions = actions, hasChangelog = hasChangelog, pageUrl = pageUrl)
 }
 
 /** The download button while it fills up, labeled with how much has arrived. */

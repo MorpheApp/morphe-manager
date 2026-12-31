@@ -31,8 +31,8 @@ import org.koin.compose.koinInject
 private const val PREFETCH_BATCH = 50
 
 /**
- * Translation of changelogs and patch descriptions. One for the whole app, so the choice holds in
- * every dialog and across launches.
+ * Translation of changelogs and patch descriptions. One for the whole app, so the choice holds on
+ * every screen and across launches.
  */
 @Stable
 class ContentTranslation(
@@ -206,4 +206,14 @@ fun translateAction(): DialogAction? {
         icon = MaterialSymbols.Rounded.Translate,
         emphasis = DialogActionEmphasis.Outlined
     )
+}
+
+/**
+ * Footer of a list with [translateAction] as all it offers, or null where there is nothing to
+ * translate into, which leaves the whole page to the list.
+ */
+@Composable
+fun translateFooter(): (@Composable () -> Unit)? {
+    val action = translateAction() ?: return null
+    return { FoldsOnScroll { AppDialogActions(actions = listOf(action)) } }
 }

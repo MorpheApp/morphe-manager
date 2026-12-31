@@ -61,7 +61,7 @@ fun BundleTypeBadge(
     AppAccentBadge(text = text, modifier = modifier, accentColor = accentColor)
 }
 
-/** Icon a source's origin goes by, shared by the dialog adding a source and the card listing it. */
+/** Icon a source's origin goes by, shared by the panel adding a source and the card listing it. */
 val BundleSourceType.icon: ImageVector
     get() = when (this) {
         BundleSourceType.PreInstalled -> MaterialSymbols.Rounded.Verified
