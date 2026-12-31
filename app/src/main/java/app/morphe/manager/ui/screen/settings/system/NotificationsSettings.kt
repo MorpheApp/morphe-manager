@@ -26,8 +26,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.ScheduleInterval
+import app.morphe.manager.ui.model.navigation.SettingsSubpage
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.ui.screen.settings.SettingsSubpage
 import app.morphe.manager.ui.viewmodel.SettingsViewModel
 import app.morphe.manager.util.displayName
 import app.morphe.manager.util.openAppNotificationSettings

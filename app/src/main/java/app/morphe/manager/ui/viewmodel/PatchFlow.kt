@@ -45,7 +45,8 @@ import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchNamesByU
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesLeftOutByUid
 import app.morphe.manager.patcher.runtime.PatcherProcesses
 import app.morphe.manager.ui.model.*
-import app.morphe.manager.ui.model.navigation.Patcher
+import app.morphe.manager.ui.model.navigation.PatcherInput
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.util.*
 import app.morphe.patcher.apk.SplitArchive
 import app.morphe.patcher.patch.AppTarget
@@ -137,11 +138,12 @@ data class PatchFlowSession(
 
 /**
  * Sets up a run of the patcher for one app: finds the APK through the dialogs in [dialogs], checks
- * it, settles the patches, and hands the run to [onStartQuickPatch]. Also opens the information on
+ * it, settles the patches, and opens the patcher on the run. Also opens the information on
  * an installed app, which a run can be started from.
  */
 class PatchFlow(
     private val scope: CoroutineScope,
+    private val navigator: Navigator,
     private val app: Application,
     private val messages: UserMessages,
     private val patchBundleRepository: PatchBundleRepository,
@@ -173,9 +175,6 @@ class PatchFlow(
     val downloadedApk = DownloadedApkLookup(downloadedApkFinder) { apk ->
         handleApkSelection(Uri.fromFile(apk.file))
     }
-
-    /** Starts the patcher on a run once it is set up. */
-    var onStartQuickPatch: ((Patcher.ViewModelParams) -> Unit)? = null
 
     /** True while a picked APK is loaded and checked in the background. */
     var processingApkSelection by mutableStateOf(false)
@@ -1031,7 +1030,7 @@ class PatchFlow(
     /**
      * Hands the run to the patcher, which takes it from here.
      *
-     * @param scope The sources the run was offered, see [Patcher.ViewModelParams.sourceScope].
+     * @param scope The sources the run was offered, see [PatcherInput.sourceScope].
      */
     private fun proceedWithPatching(
         selectedApp: SelectedApp,
@@ -1041,18 +1040,20 @@ class PatchFlow(
         allowIncompatible: Boolean,
         scope: Set<Int>
     ) {
-        onStartQuickPatch?.invoke(
-            Patcher.ViewModelParams(
-                selectedApp = selectedApp,
-                selectedPatches = patches,
-                options = options,
-                selectedByHand = selectedByHand,
-                sourceScope = scope,
-                // Handed over before the run is let go of below, since the patcher has no other
-                // way to learn which install it was started for
-                targetPackageName = session?.repatchPackageName,
-                allowIncompatible = allowIncompatible,
-                useMount = usingMountInstall
+        navigator.open(
+            Screen.Patcher(
+                PatcherInput(
+                    selectedApp = selectedApp,
+                    selectedPatches = patches,
+                    options = options,
+                    selectedByHand = selectedByHand,
+                    sourceScope = scope,
+                    // Handed over before the run is let go of below, since the patcher has no other
+                    // way to learn which install it was started for
+                    targetPackageName = session?.repatchPackageName,
+                    allowIncompatible = allowIncompatible,
+                    useMount = usingMountInstall
+                )
             )
         )
 
@@ -1067,7 +1068,7 @@ class PatchFlow(
      * dropped without picking the APK again. A selection picked by hand comes back as the run
      * had it, saved or not.
      */
-    fun reopenPatchSelection(run: Patcher.ViewModelParams) {
+    fun reopenPatchSelection(run: PatcherInput) {
         // A failed run leaves its input in place, but storage cleanup may have taken it since
         if ((run.selectedApp as? SelectedApp.Local)?.file?.exists() == false) {
             messages.show(R.string.home_invalid_apk_io_error)

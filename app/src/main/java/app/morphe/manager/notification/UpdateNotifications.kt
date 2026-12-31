@@ -162,8 +162,7 @@ class UpdateNotifications(private val context: Context) {
 
     /**
      * Creates a [PendingIntent] that opens [MainActivity] and triggers an update check.
-     * The [EXTRA_TRIGGER_UPDATE_CHECK] extra is picked up by [MainActivity] via
-     * [app.morphe.manager.ui.viewmodel.MainViewModel.pendingUpdateCheck].
+     * Picked up by [MainActivity] through the [EXTRA_TRIGGER_UPDATE_CHECK] extra.
      */
     private fun buildOpenAppIntent() =
         NotificationIntents.activity(context, NotificationIntents.REQUEST_CODE_UPDATE_CHECK) {

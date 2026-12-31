@@ -11,7 +11,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
-import app.morphe.manager.ui.screen.settings.SettingsSubpage
+import app.morphe.manager.ui.model.navigation.SettingsSubpage
 import app.morphe.manager.ui.screen.settings.system.BatteryOptimizationItem
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.SettingsViewModel

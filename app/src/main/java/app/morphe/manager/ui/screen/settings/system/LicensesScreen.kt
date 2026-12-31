@@ -88,10 +88,10 @@ private fun AssetManager.readLicenses(): LoadedLicenses {
  * The open-source libraries the manager is built on, with their licenses, on a page of their own.
  * A library's license opens over the list.
  *
- * @param onBack Leaves the page for the one it was opened from.
+ * @param onBack Leaves the screen for the one it was opened from.
  */
 @Composable
-fun LicensesPage(onBack: () -> Unit) {
+fun LicensesScreen(onBack: () -> Unit) {
     val assets = LocalContext.current.assets
     val licenses by produceState<LoadedLicenses?>(null) {
         value = withContext(Dispatchers.IO) { assets.readLicenses() }

@@ -47,6 +47,7 @@ import app.morphe.manager.ui.screen.home.*
 import app.morphe.manager.ui.screen.patcher.ExpertPatchingInProgress
 import app.morphe.manager.ui.screen.patcher.PatchRunReportDialog
 import app.morphe.manager.ui.screen.patcher.PatcherErrorDialog
+import app.morphe.manager.ui.screen.patcher.PatchingBackground
 import app.morphe.manager.ui.screen.patcher.PatchingBackgroundSpeedEffect
 import app.morphe.manager.ui.screen.patcher.PostPatchPromptDialogs
 import app.morphe.manager.ui.screen.patcher.SimplePatchingInProgress
@@ -75,20 +76,23 @@ import kotlin.time.Duration.Companion.milliseconds
  * The screen has three faces driven by [BatchPhase]: a preflight list where blocked apps can
  * be fixed or dropped, a running view with the active app's progress, and a summary that
  * installs what was produced.
+ *
+ * @param homeApps Home app list, the one place that knows which patch update each queued install
+ *   is waiting on.
+ * @param background The background of the app, which moves along with the run on screen.
+ * @param onOpenGames Opens the mini-games, null where they are turned off.
  */
 @Composable
 fun BatchPatcherScreen(
     targets: List<BatchTarget>,
-    onBackClick: () -> Unit,
-    /** Home app list, the one place that knows which patch update each queued install is waiting on. */
     homeApps: HomeApps,
-    onStartTour: () -> Unit = {},
-    onDeclineTour: () -> Unit = {},
+    background: PatchingBackground,
+    onBack: () -> Unit,
+    onStartTour: () -> Unit,
+    onDeclineTour: () -> Unit,
+    onOpenGames: (() -> Unit)?,
     viewModel: BatchPatcherViewModel = koinViewModel(),
-    installViewModel: InstallViewModel = koinViewModel(),
-    onBackgroundSpeedChange: (Float) -> Unit = {},
-    onPatchingCompleted: () -> Unit = {},
-    onOpenGames: (() -> Unit)? = null
+    installViewModel: InstallViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -114,7 +118,7 @@ fun BatchPatcherScreen(
         prompts = viewModel.postPatchPrompts,
         onStartTour = onStartTour,
         onDeclineTour = onDeclineTour,
-        onLeave = onBackClick
+        onLeave = onBack
     )
 
     val current = state
@@ -136,7 +140,7 @@ fun BatchPatcherScreen(
             // A queue stopped before its end is nothing to celebrate, whatever it got through
             if (current.finishedInForeground && current.succeeded > 0 && !current.wasStopped) {
                 delay(300.milliseconds) // small pause so speed resets before effect fires
-                onPatchingCompleted()
+                background.completed = true
                 view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
             }
         }
@@ -164,7 +168,7 @@ fun BatchPatcherScreen(
     val leave: (clear: Boolean) -> Unit = { clear ->
         closing = true
         if (clear) viewModel.clear()
-        onBackClick()
+        onBack()
     }
     // A queue nobody chose to keep would stay behind unnoticed, so leaving it asks what to do
     val close: () -> Unit = {
@@ -524,9 +528,9 @@ fun BatchPatcherScreen(
                         val displayProgress = rememberDisplayedPatchProgress(run = shownRun, succeeded = null)
                         // Each app ramps the background up from rest
                         PatchingBackgroundSpeedEffect(
+                            background = background,
                             active = true,
                             progress = { displayProgress.target },
-                            onSpeedChange = onBackgroundSpeedChange,
                             run = shownRun
                         )
 

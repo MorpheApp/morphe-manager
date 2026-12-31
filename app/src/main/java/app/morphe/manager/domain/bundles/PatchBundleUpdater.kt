@@ -139,7 +139,7 @@ class PatchBundleUpdater(
         jobMutex.withLock {
             if (job?.isActive == true) {
                 // Opening the manager checks for updates from the application scope, and again
-                // from HomeScreen when it was launched from an update notification. Both ask for
+                // from HomeViewModel when it was launched from an update notification. Both ask for
                 // the same bundles, so running the second one would download them twice and raise
                 // a duplicate progress snackbar
                 // A source dropped from the running one, as its link changed, is not covered by it

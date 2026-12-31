@@ -23,7 +23,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
-import app.morphe.manager.domain.batch.BatchTarget
 import app.morphe.manager.domain.manager.*
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.AppChangelogRequest
@@ -31,9 +30,8 @@ import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.model.HomeAppStatus
 import app.morphe.manager.ui.model.HomeSwipes
 import app.morphe.manager.ui.model.batchTarget
-import app.morphe.manager.ui.model.navigation.Patcher
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.screen.home.*
-import app.morphe.manager.ui.screen.settings.SettingsNavigation
 import app.morphe.manager.ui.screen.settings.SettingsPage
 import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
 import app.morphe.manager.ui.screen.shared.AppPullToRefreshBox
@@ -66,19 +64,18 @@ import kotlin.time.Duration.Companion.milliseconds
  * The main screen: the sources, the apps and the settings as pages side by side, see
  * [MainPagerScaffold], with the dialogs any of them can raise.
  *
- * @param settingsNavigation Where the settings page leads out to.
+ * @param onOpen Opens another screen, such as a part of the settings.
+ * @param onStartTour Restarts the onboarding tour.
+ * @param onboardingState What the tour is shown by, null while none runs.
  */
 @Composable
 fun HomeScreen(
-    settingsNavigation: SettingsNavigation,
-    onStartQuickPatch: (Patcher.ViewModelParams) -> Unit,
-    onStartBatchPatch: (List<BatchTarget>) -> Unit,
-    homeViewModel: HomeViewModel = koinViewModel(),
+    homeViewModel: HomeViewModel,
+    onOpen: (Screen) -> Unit,
+    onStartTour: () -> Unit,
+    onboardingState: OnboardingState?,
     prefs: PreferencesManager = koinInject(),
     homeAppButtonPrefs: HomeAppButtonPreferences = koinInject(),
-    onboardingState: OnboardingState? = null,
-    appInfoTriggerPackage: String? = null,
-    onAppInfoTriggerHandled: () -> Unit = {},
     installViewModel: InstallViewModel = koinViewModel()
 ) {
     val context = LocalContext.current
@@ -204,11 +201,6 @@ fun HomeScreen(
     // Gesture hint: shown once per bundle addition, in-memory
     val showGestureHint by homeViewModel.apps.showSwipeGestureHint.collectAsStateWithLifecycle()
 
-    // Set up HomeViewModel
-    LaunchedEffect(Unit) {
-        homeViewModel.patchFlow.onStartQuickPatch = onStartQuickPatch
-    }
-
     val openApkPicker = rememberAdaptiveFilePicker(
         mimeTypes = APK_FILE_MIME_TYPES,
         onResult = homeViewModel.patchFlow::handleApkSelection
@@ -229,19 +221,8 @@ fun HomeScreen(
 
     val repatchableApps by homeViewModel.repatchableApps.collectAsStateWithLifecycle()
 
-    val openBatchQueue: (List<BatchTarget>) -> Unit = { targets ->
-        if (homeViewModel.canOpenBatchQueue(targets)) onStartBatchPatch(targets)
-    }
     val startBatchPatch: (List<HomeAppItem>) -> Unit = { items ->
-        openBatchQueue(items.map { it.batchTarget() })
-    }
-
-    // Handle app info trigger (e.g. from mount replaced notification)
-    LaunchedEffect(appInfoTriggerPackage) {
-        appInfoTriggerPackage?.let { packageName ->
-            homeViewModel.patchFlow.openInstalledAppInfo(packageName)
-            onAppInfoTriggerHandled()
-        }
+        homeViewModel.openBatchQueue(items.map { it.batchTarget() })
     }
 
     val sourceSummary by homeViewModel.sourceList.summary.collectAsStateWithLifecycle()
@@ -288,7 +269,7 @@ fun HomeScreen(
         homeViewModel = homeViewModel,
         storagePickerLauncher = { openApkPicker() },
         patchesItem = patchesSheetItem,
-        settingsNavigation = settingsNavigation
+        onOpen = onOpen
     )
 
     InstallerFlowDialogs(installViewModel = installViewModel)
@@ -324,16 +305,7 @@ fun HomeScreen(
             ) { startBatchPatch(repatchableApps) },
             patchesOnly = repatchableApps.all { it.status.rebuild == HomeAppStatus.NewerPatches }
         ),
-        // Reopened on its own apps, so the batch screen keeps the run instead of
-        // planning a new one. A queue left by an earlier process is only stored
-        batchQueue = BatchQueueAlertState(batchRun, savedBatchQueue) {
-            val run = batchRun
-            val saved = savedBatchQueue
-            when {
-                run != null -> onStartBatchPatch(run.targets)
-                saved != null -> openBatchQueue(saved.targets)
-            }
-        },
+        batchQueue = BatchQueueAlertState(batchRun, savedBatchQueue, homeViewModel::resumeBatchQueue),
         bundleUpdate = BundleUpdateState(
             visible = homeViewModel.showBundleUpdateSnackbar,
             status = homeViewModel.snackbarStatus,
@@ -406,7 +378,8 @@ fun HomeScreen(
 
             MainPage.SETTINGS -> SettingsPage(
                 homeViewModel = homeViewModel,
-                navigation = settingsNavigation,
+                onOpen = onOpen,
+                onStartTour = onStartTour,
                 scrollState = settingsScroll,
                 bottomBarHeight = bottomBarHeight,
                 onboardingState = onboardingState,

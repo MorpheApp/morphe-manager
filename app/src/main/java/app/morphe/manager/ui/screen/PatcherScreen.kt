@@ -43,49 +43,50 @@ import kotlin.time.Duration.Companion.milliseconds
 /**
  * Patcher screen with progress tracking.
  * Shows patching progress, handles installation with pre-conflict detection, and provides export functionality.
+ *
+ * @param background The background of the app, which moves along with the run.
+ * @param onChangePatches Goes back to the selection a failed run was started from.
+ * @param onOpenGames Opens the mini-games, null where they are turned off.
  */
 @Composable
 fun PatcherScreen(
-    onBackClick: () -> Unit,
     patcherViewModel: PatcherViewModel,
     installViewModel: InstallViewModel,
-    prefs: PreferencesManager = koinInject(),
-    onBackgroundSpeedChange: (Float) -> Unit = {},
-    onPatchingCompleted: () -> Unit = {},
-    onStartTour: () -> Unit = {},
-    onDeclineTour: () -> Unit = {},
-    onChangePatches: () -> Unit = {},
-    onOpenGames: (() -> Unit)? = null
+    background: PatchingBackground,
+    onBack: () -> Unit,
+    onChangePatches: () -> Unit,
+    onStartTour: () -> Unit,
+    onDeclineTour: () -> Unit,
+    onOpenGames: (() -> Unit)?,
+    prefs: PreferencesManager = koinInject()
 ) {
     // Worn by everything the screen shows, its dialogs included, down to the install button
     ProvideAccent(rememberAppColor(patcherViewModel.packageName)) {
         PatcherScreenContent(
-            onBackClick = onBackClick,
             patcherViewModel = patcherViewModel,
             installViewModel = installViewModel,
-            prefs = prefs,
-            onBackgroundSpeedChange = onBackgroundSpeedChange,
-            onPatchingCompleted = onPatchingCompleted,
+            background = background,
+            onBack = onBack,
+            onChangePatches = onChangePatches,
             onStartTour = onStartTour,
             onDeclineTour = onDeclineTour,
-            onChangePatches = onChangePatches,
-            onOpenGames = onOpenGames
+            onOpenGames = onOpenGames,
+            prefs = prefs
         )
     }
 }
 
 @Composable
 private fun PatcherScreenContent(
-    onBackClick: () -> Unit,
     patcherViewModel: PatcherViewModel,
     installViewModel: InstallViewModel,
-    prefs: PreferencesManager,
-    onBackgroundSpeedChange: (Float) -> Unit,
-    onPatchingCompleted: () -> Unit,
+    background: PatchingBackground,
+    onBack: () -> Unit,
+    onChangePatches: () -> Unit,
     onStartTour: () -> Unit,
     onDeclineTour: () -> Unit,
-    onChangePatches: () -> Unit,
-    onOpenGames: (() -> Unit)?
+    onOpenGames: (() -> Unit)?,
+    prefs: PreferencesManager
 ) {
     val view = LocalView.current
     val context = LocalContext.current
@@ -115,9 +116,9 @@ private fun PatcherScreenContent(
     )
 
     PatchingBackgroundSpeedEffect(
+        background = background,
         active = patcherSucceeded == null,
-        progress = { displayProgress.target },
-        onSpeedChange = onBackgroundSpeedChange
+        progress = { displayProgress.target }
     )
 
     // The buzz marks the moment the run ends, so a screen composed again after it, by a rotation
@@ -128,7 +129,7 @@ private fun PatcherScreenContent(
     LaunchedEffect(patcherSucceeded) {
         if (patcherSucceeded == true && patcherViewModel.patchingCompletedInForeground) {
             delay(300.milliseconds) // small pause so speed resets before effect fires
-            onPatchingCompleted()
+            background.completed = true
             // Haptic feedback
             if (!completionFelt) {
                 completionFelt = true
@@ -157,7 +158,7 @@ private fun PatcherScreenContent(
             showCancelDialog = true
         } else {
             // Allow normal back navigation if patching is complete or failed
-            onBackClick()
+            onBack()
         }
     }
 
@@ -253,7 +254,7 @@ private fun PatcherScreenContent(
             prompts = patcherViewModel.postPatchPrompts,
             onStartTour = onStartTour,
             onDeclineTour = onDeclineTour,
-            onLeave = onBackClick
+            onLeave = onBack
         )
     }
 
@@ -303,7 +304,7 @@ private fun PatcherScreenContent(
             onConfirm = {
                 showCancelDialog = false
                 patcherViewModel.cancelPatching()
-                onBackClick()
+                onBack()
             },
             onDismiss = { showCancelDialog = false }
         )
@@ -317,7 +318,7 @@ private fun PatcherScreenContent(
             onContinue = patcherViewModel::continueWithoutMissingPatches,
             onDismiss = {
                 patcherViewModel.dismissMissingPatchWarning()
-                onBackClick()
+                onBack()
             }
         )
     }
@@ -331,7 +332,7 @@ private fun PatcherScreenContent(
             onClearPaths = patcherViewModel::clearInaccessibleOptionPaths,
             onDismiss = {
                 patcherViewModel.dismissInaccessibleOptionPathsError()
-                onBackClick()
+                onBack()
             }
         )
     }
@@ -345,7 +346,7 @@ private fun PatcherScreenContent(
             requiredVersion = state.requiredVersion,
             onDismiss = {
                 patcherViewModel.dismissIncompatiblePatcherVersion()
-                onBackClick()
+                onBack()
             }
         )
     }
@@ -483,7 +484,7 @@ private fun PatcherScreenContent(
                         onReportClick = { showReport = true },
                         foreignFormFactor = foreignFormFactor,
                         onConfigureAppLinks = { showAppLinksDialog = true }.takeIf { linksOpenInBrowser },
-                        onHomeClick = onBackClick,
+                        onHomeClick = onBack,
                         onSaveClick = {
                             if (!isSaving) {
                                 exportApk(patcherViewModel.exportFileName)
@@ -506,7 +507,7 @@ private fun PatcherScreenContent(
                         summary = patchedAppSummary,
                         errorMessage = patcherViewModel.failureMessage,
                         failedPatch = patcherViewModel.failedPatch,
-                        onHomeClick = onBackClick,
+                        onHomeClick = onBack,
                         onErrorClick = { shownFailure = PatcherFailure.PATCHING },
                         warningCount = runReport?.warnings?.size,
                         onReportClick = { showReport = true },

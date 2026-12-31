@@ -82,7 +82,7 @@ import app.morphe.manager.patcher.progress.StepProgressProvider
 import app.morphe.manager.patcher.progress.toLogText
 import app.morphe.manager.service.ForegroundWork
 import app.morphe.manager.ui.model.*
-import app.morphe.manager.ui.model.navigation.Patcher
+import app.morphe.manager.ui.model.navigation.PatcherInput
 import app.morphe.manager.util.*
 import app.morphe.patcher.apk.ApkManifest
 import app.morphe.patcher.apk.SplitArchive
@@ -116,7 +116,7 @@ private val SummarisedLogPrefixes = listOf(
  */
 @OptIn(SavedStateHandleSaveableApi::class)
 class PatcherViewModel(
-    private val input: Patcher.ViewModelParams,
+    private val input: PatcherInput,
     private val installer: InstallViewModel,
     private val app: Application,
     private val messages: UserMessages,

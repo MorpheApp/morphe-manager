@@ -11,7 +11,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.AfterPatching
 import app.morphe.manager.domain.manager.RootPatchMode
-import app.morphe.manager.ui.screen.settings.SettingsSubpage
+import app.morphe.manager.ui.model.navigation.SettingsSubpage
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.SettingsViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols

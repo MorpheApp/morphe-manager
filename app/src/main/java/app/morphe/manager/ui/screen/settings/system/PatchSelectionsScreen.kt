@@ -60,7 +60,7 @@ class PatchSelectionMultiSelect(
 
 /**
  * Entry into the patch selections expert mode saves per app and source, a row of the group it
- * is placed in, opening [PatchSelectionsPage].
+ * is placed in, opening [PatchSelectionsScreen].
  */
 @Composable
 fun PatchSelectionsItem(onClick: () -> Unit) {
@@ -77,10 +77,10 @@ fun PatchSelectionsItem(onClick: () -> Unit) {
  * page of their own. A selection made of the apps resets them together, and one source's
  * selection opens over the page, see [PatchDetailsDialog].
  *
- * @param onBack Leaves the page for the settings it was opened from.
+ * @param onBack Leaves the screen for the settings it was opened from.
  */
 @Composable
-fun PatchSelectionsPage(
+fun PatchSelectionsScreen(
     onBack: () -> Unit,
     settingsViewModel: SettingsViewModel = koinViewModel(),
     importExportViewModel: ImportExportViewModel = koinViewModel()

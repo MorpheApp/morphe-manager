@@ -39,9 +39,9 @@ import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.model.NewSourceOptions
 import app.morphe.manager.ui.model.SourceScope
+import app.morphe.manager.ui.model.navigation.Screen
+import app.morphe.manager.ui.model.navigation.SettingsSubpage
 import app.morphe.manager.ui.screen.patcher.UnusableOptionPathsDialog
-import app.morphe.manager.ui.screen.settings.SettingsNavigation
-import app.morphe.manager.ui.screen.settings.SettingsSubpage
 import app.morphe.manager.ui.screen.settings.system.PrePatchInstallerDialog
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.screen.sources.*
@@ -57,15 +57,15 @@ import org.koin.core.parameter.parametersOf
 /**
  * Container for all home screen dialogs.
  *
- * @param settingsNavigation Where a dialog leads out to the settings. The dialogs are put away
- *   while the settings are open and come back as they stood once they close.
+ * @param onOpen Opens a screen a dialog leads to. The dialogs are put away while it is open and
+ *   come back as they stood once it closes.
  */
 @Composable
 fun HomeDialogs(
     homeViewModel: HomeViewModel,
     storagePickerLauncher: () -> Unit,
     patchesItem: MutableState<HomeAppItem?>,
-    settingsNavigation: SettingsNavigation
+    onOpen: (Screen) -> Unit
 ) {
     val flow = homeViewModel.patchFlow
 
@@ -87,7 +87,7 @@ fun HomeDialogs(
                 homeViewModel = homeViewModel,
                 storagePickerLauncher = storagePickerLauncher,
                 apkDownloadHelpers = apkDownloadHelpers,
-                onTrustApkDownloadHelpers = { settingsNavigation.openSubpage(SettingsSubpage.APK_DOWNLOAD_HELPERS) }
+                onTrustApkDownloadHelpers = { onOpen(Screen.Settings(SettingsSubpage.APK_DOWNLOAD_HELPERS)) }
             )
         }
     }

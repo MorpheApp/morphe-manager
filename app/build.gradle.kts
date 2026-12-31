@@ -24,6 +24,7 @@ dependencies {
     implementation(libs.androidx.ktx)
     implementation(libs.runtime.ktx)
     implementation(libs.runtime.compose)
+    implementation(libs.viewmodel.navigation3)
     implementation(libs.splash.screen)
     implementation(libs.activity.compose)
     implementation(libs.work.runtime.ktx)
@@ -35,7 +36,8 @@ dependencies {
     implementation(libs.compose.ui.preview)
     debugImplementation(libs.compose.ui.tooling)
     implementation(libs.compose.material3)
-    implementation(libs.navigation.compose)
+    implementation(libs.navigation3.runtime)
+    implementation(libs.navigation3.ui)
 
     // Coil (async image loading, network image)
     implementation(libs.coil.compose)

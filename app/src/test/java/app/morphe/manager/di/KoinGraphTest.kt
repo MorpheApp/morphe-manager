@@ -11,12 +11,13 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.work.WorkerParameters
 import app.morphe.manager.patcher.runtime.PatcherProcesses
 import app.morphe.manager.service.ForegroundHost
-import app.morphe.manager.ui.model.navigation.Patcher
+import app.morphe.manager.ui.model.navigation.PatcherInput
 import app.morphe.manager.ui.viewmodel.HomeApps
 import app.morphe.manager.ui.viewmodel.HomeSourceList
 import app.morphe.manager.ui.viewmodel.HomeSources
 import app.morphe.manager.ui.viewmodel.HomeViewModel
 import app.morphe.manager.ui.viewmodel.InstalledAppInfoViewModel
+import app.morphe.manager.ui.viewmodel.Navigator
 import app.morphe.manager.ui.viewmodel.PatchFlow
 import app.morphe.manager.ui.viewmodel.PatcherViewModel
 import kotlinx.coroutines.CoroutineScope
@@ -71,12 +72,12 @@ class KoinGraphTest {
             ),
             // What the places creating these hand in with parametersOf
             injections = injectedParameters(
-                definition<HomeViewModel>(CoroutineScope::class),
+                definition<HomeViewModel>(CoroutineScope::class, Navigator::class),
                 definition<HomeApps>(CoroutineScope::class),
                 definition<HomeSources>(CoroutineScope::class),
                 definition<HomeSourceList>(CoroutineScope::class),
-                definition<PatchFlow>(CoroutineScope::class, StateFlow::class),
-                definition<PatcherViewModel>(Patcher.ViewModelParams::class),
+                definition<PatchFlow>(CoroutineScope::class, Navigator::class, StateFlow::class),
+                definition<PatcherViewModel>(PatcherInput::class),
                 definition<InstalledAppInfoViewModel>(String::class),
                 definition<PatcherProcesses>(Function1::class)
             )

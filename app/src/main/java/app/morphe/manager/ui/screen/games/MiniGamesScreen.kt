@@ -63,10 +63,10 @@ private val GamePickerIconTileShape = RoundedCornerShape(Defaults.CornerMedium)
  * [MiniGame.entries], and the game picked from it in its place, which the way back leaves for the
  * picker again. A game left open is still there, paused, the next time the page is opened.
  *
- * @param onBack Leaves the page for the one it was opened from.
+ * @param onBack Leaves the screen for the one it was opened from.
  */
 @Composable
-fun MiniGamesPage(
+fun MiniGamesScreen(
     onBack: () -> Unit,
     state: MiniGameState = koinInject()
 ) {

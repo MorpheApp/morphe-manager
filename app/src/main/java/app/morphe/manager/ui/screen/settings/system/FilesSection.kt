@@ -23,10 +23,11 @@ import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.SigningKeyInfo
 import app.morphe.manager.notification.UserMessages
+import app.morphe.manager.ui.model.navigation.Screen
+import app.morphe.manager.ui.model.navigation.SettingsSubpage
 import app.morphe.manager.ui.screen.home.OnboardingState
 import app.morphe.manager.ui.screen.home.TourTarget
 import app.morphe.manager.ui.screen.home.tourTarget
-import app.morphe.manager.ui.screen.settings.SettingsSubpage
 import app.morphe.manager.ui.screen.settings.SubpageItem
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.theme.ThemeTraitsDefaults
@@ -55,7 +56,7 @@ private const val FINGERPRINT_BYTES_PER_LINE = 8
 fun FilesSection(
     settingsViewModel: SettingsViewModel,
     tour: OnboardingState?,
-    onOpenSubpage: (SettingsSubpage) -> Unit,
+    onOpen: (Screen) -> Unit,
     importExportViewModel: ImportExportViewModel = koinViewModel()
 ) {
     val messages = koinInject<UserMessages>()
@@ -88,8 +89,8 @@ fun FilesSection(
         icon = MaterialSymbols.Rounded.Folder
     ) {
         SettingsGroup {
-            OriginalApkItems(settingsViewModel, tour, onOpenSubpage)
-            SubpageItem(SettingsSubpage.STORAGE, onOpenSubpage)
+            OriginalApkItems(settingsViewModel, tour, onOpen)
+            SubpageItem(SettingsSubpage.STORAGE, onOpen)
         }
     }
 
@@ -106,7 +107,7 @@ fun FilesSection(
             )
             SubpageItem(
                 subpage = SettingsSubpage.SETTINGS_BACKUP,
-                onOpen = onOpenSubpage,
+                onOpen = onOpen,
                 subtitle = settingsBackupSummary(settingsViewModel.prefs)
             )
         }
@@ -312,7 +313,7 @@ private fun fingerprintColors(sha256: String): List<Color> {
 private fun OriginalApkItems(
     settingsViewModel: SettingsViewModel,
     tour: OnboardingState?,
-    onOpenSubpage: (SettingsSubpage) -> Unit
+    onOpen: (Screen) -> Unit
 ) {
     val isTV = rememberIsAndroidTv()
     val useCustomFilePicker by settingsViewModel.prefs.useCustomFilePicker.getAsState()
@@ -334,7 +335,7 @@ private fun OriginalApkItems(
 
     if (apkDownloadHelpers.isNotEmpty()) {
         SettingsItem(
-            onClick = { onOpenSubpage(SettingsSubpage.APK_DOWNLOAD_HELPERS) },
+            onClick = { onOpen(Screen.Settings(SettingsSubpage.APK_DOWNLOAD_HELPERS)) },
             title = stringResource(R.string.settings_system_apk_download_helper),
             subtitle = stringResource(
                 R.string.settings_system_apk_download_helper_trusted_count,

@@ -24,17 +24,18 @@ import org.koin.dsl.module
 
 val viewModelModule = module {
     viewModelOf(::MainViewModel)
-    viewModel {
+    viewModel { [navigator: Navigator] ->
         // The parts of the home screen live as long as its view model, which closes their scope
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
         val apps = get<HomeApps> { parametersOf(scope) }
         val versionCatalog = get<AppVersionCatalog>()
         HomeViewModel(
             scope = scope,
+            navigator = navigator,
             apps = apps,
             sources = get { parametersOf(scope, apps) },
             sourceList = get { parametersOf(scope) },
-            patchFlow = get { parametersOf(scope, versionCatalog.loadedVersions) },
+            patchFlow = get { parametersOf(scope, navigator, versionCatalog.loadedVersions) },
             app = androidApplication(),
             messages = get(),
             patchBundleRepository = get(),

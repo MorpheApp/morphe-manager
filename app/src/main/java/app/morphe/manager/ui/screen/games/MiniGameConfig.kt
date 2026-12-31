@@ -25,9 +25,9 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 
 /**
- * The mini-games of [MiniGamesPage].
+ * The mini-games of [MiniGamesScreen].
  * Each entry carries what the picker needs to present it, so a new game is one entry
- * here plus its state in [MiniGameState] and its canvas on [MiniGamesPage].
+ * here plus its state in [MiniGameState] and its canvas on [MiniGamesScreen].
  *
  * @param accent The color the game is known by, taken from its own palette, which its picker
  *   card wears the way an app card wears the app's.
@@ -114,7 +114,7 @@ interface MiniGameStateBase {
     /** What the game counts besides its score, shown beside it while the round runs. */
     val stats: List<GameStat> get() = emptyList()
 
-    /** Moments of a round the player feels, played by [MiniGamesPage]. */
+    /** Moments of a round the player feels, played by [MiniGamesScreen]. */
     val haptics: GameHaptics
 
     fun restart()

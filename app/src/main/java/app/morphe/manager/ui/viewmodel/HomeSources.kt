@@ -82,9 +82,43 @@ class HomeSources(
         sourceAppsQueue = sourceAppsQueue.drop(1)
     }
 
+    /** A source a link asks to add, as much of it as [scope] says. */
+    data class DeepLinkSource(
+        val url: String,
+        val name: String?,
+        val scope: SourceScope = SourceScope.Whole
+    ) {
+        companion object {
+            /**
+             * The source an add-source link asks for, null for any other link. The website fires one as
+             * an explicit-package `intent://`.
+             * Format: `https://morphe.software/add-source?<host>=owner/repo(&name=…)(&app=package&appName=…)`,
+             * where the host is the [CodeHost.key] of the repository's host. Other hosts are not accepted.
+             */
+            fun from(link: Uri): DeepLinkSource? {
+                val isAddSource = link.scheme == "https" &&
+                        link.host == MORPHE_WEBSITE_HOST &&
+                        link.path?.startsWith(ADD_SOURCE_PATH) == true
+                if (!isAddSource) return null
+
+                fun param(key: String) = link.getQueryParameter(key)?.takeIf { it.isNotBlank() }
+
+                // The website names the host by the same key the manager builds these links with
+                val url = CodeHost.entries.firstNotNullOfOrNull { host ->
+                    param(host.key)?.let { "https://${host.host}/$it" }
+                } ?: return null
+                return DeepLinkSource(
+                    url = url,
+                    name = param("name"),
+                    scope = SourceScope.fromLink(app = param("app"), appName = param("appName"))
+                )
+            }
+        }
+    }
+
     /** A source a deep link named, with what its confirmation shows beside the link itself. */
     data class DeepLinkOffer(
-        val source: MainViewModel.DeepLinkSource,
+        val source: DeepLinkSource,
         /** The app a link for one app names. */
         val appName: String?,
         val appGradientColors: List<Color>?,
@@ -93,7 +127,7 @@ class HomeSources(
         val isAppLeftOut: Boolean
     )
 
-    private val pendingDeepLink = MutableStateFlow<MainViewModel.DeepLinkSource?>(null)
+    private val pendingDeepLink = MutableStateFlow<DeepLinkSource?>(null)
 
     /**
      * The source a deep link named, waiting on confirmation. Read again as the sources load, since a
@@ -122,7 +156,7 @@ class HomeSources(
     }.stateIn(coroutineScope, SharingStarted.Eagerly, null)
 
     /** Asks whether to add the source a deep link named, instead of adding it silently. */
-    fun offerDeepLinkSource(source: MainViewModel.DeepLinkSource) {
+    fun offerDeepLinkSource(source: DeepLinkSource) {
         pendingDeepLink.value = source
     }
 

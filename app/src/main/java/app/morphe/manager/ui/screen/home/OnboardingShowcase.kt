@@ -15,6 +15,7 @@ import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -27,6 +28,7 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
@@ -119,7 +121,7 @@ fun OnboardingShowcase(
     if (steps.isEmpty()) return
     // Raised over the whole app, which it keeps out of reach of focus, back and touch while it runs
     Modal(covering = true) {
-        var step by remember { mutableIntStateOf(0) }
+        var step by rememberSaveable { mutableIntStateOf(0) }
 
         BackHandler {
             if (step > 0) step -= 1 else onSkip()
@@ -240,7 +242,7 @@ fun OnboardingShowcase(
                         .align(Alignment.TopStart)
                         .offset { IntOffset(cardOffsetX, cardOffsetY) }
                         .widthIn(max = with(density) { maxCardWidth.toDp() })
-                        .onGloballyPositioned { cardSize = it.size }
+                        .onSizeChanged { cardSize = it }
                 )
             }
         }

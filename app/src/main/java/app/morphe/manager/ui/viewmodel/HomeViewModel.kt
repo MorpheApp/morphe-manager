@@ -31,6 +31,7 @@ import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.notification.reportingFailure
 import app.morphe.manager.patcher.patch.*
 import app.morphe.manager.ui.model.*
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.util.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
@@ -61,9 +62,12 @@ class AppPatchesPreview(
  * patched through, see [PatchFlow].
  *
  * @param scope Scope the parts of the screen run in too, closed along with the view model.
+ * @param navigator Opens the screens the home screen leads to, and returns to it for what is asked
+ *   for from outside the app.
  */
 class HomeViewModel(
     scope: CoroutineScope,
+    private val navigator: Navigator,
     /** The app list on the home screen. */
     val apps: HomeApps,
     /** The patch sources: adding, importing and changing them, and the dialogs that go with it. */
@@ -107,6 +111,7 @@ class HomeViewModel(
      * told by its contents; anything else shared goes on as an APK, and anything else opened is refused.
      */
     fun openIncomingFile(uri: Uri, shared: Boolean) {
+        navigator.backHome()
         viewModelScope.launch {
             when {
                 withContext(Dispatchers.IO) { uri.isPatchBundle(contentResolver) } -> {
@@ -220,7 +225,7 @@ class HomeViewModel(
     fun refresh() {
         if (_isRefreshing.value) return
         // Reported by its own banner, so offline its timeout does not hold the indicator up
-        triggerUpdateCheck()
+        checkForManagerUpdates()
         viewModelScope.launch {
             _isRefreshing.value = true
             try {
@@ -234,9 +239,6 @@ class HomeViewModel(
             apps.reload()
         }
     }
-
-    /** True while a batch queue is patching, so callers can explain why a start was ignored. */
-    val batchPatchRunning: Boolean get() = batchPatchCoordinator.isRunning
 
     /**
      * The batch queue, which outlives its screen: a deep link or shortcut returns to home while
@@ -258,13 +260,25 @@ class HomeViewModel(
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     /**
-     * Whether the batch queue can open on [targets], saying why where it cannot. A live queue
-     * keeps its own selection, so it opens as it is and says so instead of swapping the apps.
+     * Opens the batch queue on [targets], or says why it cannot. A live queue keeps its own
+     * selection, so it opens as it is and says so instead of swapping the apps.
      */
-    fun canOpenBatchQueue(targets: List<BatchTarget>): Boolean {
-        if (!canStartPatching() || targets.isEmpty()) return false
-        if (batchPatchRunning) messages.show(R.string.batch_patch_in_progress)
-        return true
+    fun openBatchQueue(targets: List<BatchTarget>) {
+        if (!canStartPatching() || targets.isEmpty()) return
+        if (batchPatchCoordinator.isRunning) messages.show(R.string.batch_patch_in_progress)
+        navigator.open(Screen.BatchPatcher(targets))
+    }
+
+    /**
+     * Opens the queue the home screen tells about. A run opens on its own apps, so the batch screen
+     * keeps it instead of planning a new one. A queue left by an earlier process is only stored.
+     */
+    fun resumeBatchQueue() {
+        val run = batchRun.value
+        when {
+            run != null -> navigator.open(Screen.BatchPatcher(run.targets))
+            else -> savedBatchQueue.value?.let { openBatchQueue(it.targets) }
+        }
     }
 
     /**
@@ -306,33 +320,32 @@ class HomeViewModel(
      * Checks for a manager update. The repository only reports releases whose APK is already
      * downloadable, so the banner can never point at an asset that is still uploading.
      */
-    suspend fun checkForManagerUpdates() {
-        messages.reportingFailure(R.string.failed_to_check_updates, "Failed to check for updates") {
-            managerUpdateRepository.refresh()
-        }
-    }
-
-    /**
-     * Launches [checkForManagerUpdates] on [viewModelScope] so it survives composition changes.
-     * Safe to call from UI without a coroutine scope.
-     */
-    fun triggerUpdateCheck() {
+    fun checkForManagerUpdates() {
         viewModelScope.launch {
-            checkForManagerUpdates()
+            messages.reportingFailure(R.string.failed_to_check_updates, "Failed to check for updates") {
+                managerUpdateRepository.refresh()
+            }
         }
     }
 
     /** Checks the sources and the manager for updates, when a notification asks for it. */
-    suspend fun checkForUpdates() {
-        patchBundleRepository.updateCheck()
+    fun checkForUpdates() {
+        viewModelScope.launch { patchBundleRepository.updateCheck() }
         checkForManagerUpdates()
+    }
+
+    /** Opens the information of the app installed as [packageName], when a notification asks for it. */
+    fun openAppInfo(packageName: String) {
+        navigator.backHome()
+        patchFlow.openInstalledAppInfo(packageName)
     }
 
     /**
      * Called when the app is opened via a deep link containing a source URL.
      * Shows a confirmation dialog instead of adding silently.
      */
-    fun handleDeepLinkAddSource(source: MainViewModel.DeepLinkSource) {
+    fun handleDeepLinkAddSource(source: HomeSources.DeepLinkSource) {
+        navigator.backHome()
         dismissOpenDialogs()
         sources.offerDeepLinkSource(source)
     }
