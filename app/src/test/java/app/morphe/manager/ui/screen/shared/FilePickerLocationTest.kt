@@ -73,9 +73,40 @@ class FilePickerLocationTest {
     }
 
     @Test
-    fun `stays in the fallback when the saved folder is gone`() = runBlocking {
+    fun `a refresh can restore the saved folder after the initial checks run out`() = runBlocking {
         val location = FilePickerLocation(card, downloads)
         assertFalse(location.awaitSaved())
         assertEquals(downloads, location.current)
+        assertFalse(location.isChosen(downloads))
+
+        card.mkdir()
+        assertTrue(location.awaitSaved())
+        assertEquals(card, location.current)
+        assertFalse(location.isChosen(card))
+        assertFalse(location.awaitSaved())
+    }
+
+    @Test
+    fun `a refresh never leaves the storage list the user opened`() = runBlocking {
+        val location = FilePickerLocation(card, downloads)
+        location.open(null)
+        card.mkdir()
+
+        assertFalse(location.awaitSaved())
+        assertEquals(null, location.current)
+    }
+
+    @Test
+    fun `stays in the fallback if the user starts a search while waiting`() = runBlocking {
+        val location = FilePickerLocation(card, downloads)
+        var searching = false
+        launch {
+            searching = true
+            card.mkdir()
+        }
+
+        assertFalse(location.awaitSaved { !searching })
+        assertEquals(downloads, location.current)
+        assertFalse(location.isChosen(downloads))
     }
 }

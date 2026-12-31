@@ -292,8 +292,13 @@ fun DialogHostScope.FilePicker(
         refreshKey++
     }
 
-    LaunchedEffect(location) {
-        if (location.awaitSaved()) refresh()
+    // A card can return after the initial retries. Check again on refresh, without moving
+    // a search, a selection or a new folder to another directory.
+    LaunchedEffect(location, refreshKey) {
+        val restored = location.awaitSaved {
+            !search.visible && checkedFiles.isEmpty() && !showNewFolder
+        }
+        if (restored) refresh()
     }
 
     val navigateBack = {

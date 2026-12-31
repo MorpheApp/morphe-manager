@@ -33,16 +33,17 @@ internal class FilePickerLocation(private val saved: File?, fallback: File?) {
     }
 
     /**
-     * Moves to the saved folder if it turns up shortly after opening, unless the user went elsewhere.
+     * Moves to the saved folder shortly after opening or refreshing, unless the user went elsewhere
+     * or [canRestore] says they are busy in the fallback.
      * Storages drop out for a moment when the system restarts the process that serves them.
      *
      * @return Whether it moved.
      */
-    suspend fun awaitSaved(): Boolean {
-        if (saved == null || current == saved) return false
+    suspend fun awaitSaved(canRestore: () -> Boolean = { true }): Boolean {
+        if (saved == null || current == saved || openedByUser) return false
         repeat(SAVED_FOLDER_CHECKS) {
             delay(SAVED_FOLDER_CHECK_INTERVAL)
-            if (openedByUser) return false
+            if (openedByUser || !canRestore()) return false
             if (saved.isDirectory) {
                 current = saved
                 return true
