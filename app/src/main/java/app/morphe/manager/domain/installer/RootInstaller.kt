@@ -568,12 +568,12 @@ class RootInstaller(
 
     /**
      * Starts ("watch") or stops ("stop") the module's watcher for a framework restart, see service.sh,
-     * in init's mount namespace where the framework starts. It gets its own session, as the root shell
-     * is in zygote's process group, which init kills before it starts zygote again. An older module's
-     * script has no watcher and would mount the app all over again instead, so it is left alone.
+     * in init's mount namespace where the framework starts. An older module's script has no watcher
+     * and would mount the app all over again instead, so it is left alone.
      */
     private fun frameworkWatcherCommand(packageName: String, action: String): String {
         val script = "$MODULES_PATH/${moduleId(packageName)}/service.sh".shellQuote()
+        // KernelSU and APatch leave the root shell in zygote's process group, which init kills on a restart
         return "if grep -q watch_framework_restarts $script; then " +
                 "(setsid nsenter -t 1 -m -- sh $script $action </dev/null >/dev/null 2>&1 &); fi"
     }
