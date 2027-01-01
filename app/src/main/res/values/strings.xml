@@ -932,6 +932,7 @@ Uninstalling will permanently erase all app data"</string>
     <string name="settings_appearance_background_circles">Circles</string>
     <string name="settings_appearance_background_rings">Rings</string>
     <string name="settings_appearance_background_mesh">Mesh</string>
+    <string name="settings_appearance_background_spider_web">Spider Web</string>
     <string name="settings_appearance_background_space">Space</string>
     <string name="settings_appearance_background_shapes">Shapes</string>
     <string name="settings_appearance_background_snow">Snow</string>
