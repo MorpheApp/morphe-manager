@@ -44,7 +44,6 @@ import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.selection.appliedPatches
 import app.morphe.manager.notification.UserMessages
-import app.morphe.manager.patcher.util.NativeLibs
 import app.morphe.manager.ui.model.InstallState
 import app.morphe.manager.ui.model.appliedBundles
 import app.morphe.manager.ui.model.displayedPackageInfo
@@ -119,7 +118,6 @@ class InstalledAppInfoViewModel(
     /** The ABIs the installed APK ships native libraries for, empty until read or when it ships none. */
     var installedApkAbis: List<String> by mutableStateOf(emptyList())
         private set
-    private var installedApkAbisJob: Job? = null
     private var usableSavedApk: File? = null
 
     /** Build of the install where its sources declare more than one, see [ApkFormFactorResolver.installedBuild]. */
@@ -397,6 +395,7 @@ class InstalledAppInfoViewModel(
         val installedInfo = snapshot.installedPackageInfo
         val installedApk = installedInfo?.applicationInfo?.sourceDir?.let(::File)
         installedApkSize = installedApk?.length()
+        installedApkAbis = snapshot.installedAbis
         usableSavedApk = snapshot.savedPatchedApk
         hasSavedCopy = usableSavedApk != null
         val trackedPatchState = snapshot.patchState
@@ -421,7 +420,6 @@ class InstalledAppInfoViewModel(
         showInstall(app, snapshot)
         val installedInfo = snapshot.installedPackageInfo
         val installedApk = installedInfo?.applicationInfo?.sourceDir?.let(::File)
-        readInstalledApkAbis(installedApk)
         readInstalledFormFactor(app, installedApk ?: usableSavedApk)
         deviceLabel = appInfo?.let { info ->
             withContext(Dispatchers.IO) { info.readableLabel(context.packageManager) }
@@ -437,15 +435,6 @@ class InstalledAppInfoViewModel(
             ?: (rootInstaller.isDeviceRooted() && rootInstaller.isAppMounted(app.currentPackageName))
 
         appLinksStatus = installedInfo?.let { appLinksManager.getStatus(app.currentPackageName) }
-    }
-
-    // Listing the native libraries walks the whole APK, which for the largest apps would hold the
-    // rest of the state back, so they are read on their own and the row comes in once they are
-    private fun readInstalledApkAbis(apk: File?) {
-        installedApkAbisJob?.cancel()
-        installedApkAbisJob = viewModelScope.launch {
-            installedApkAbis = apk?.let { withContext(Dispatchers.IO) { NativeLibs.abisOf(it) } }.orEmpty()
-        }
     }
 
     // Needs the sources, which details opened from a notification can be ahead of, so it is read on

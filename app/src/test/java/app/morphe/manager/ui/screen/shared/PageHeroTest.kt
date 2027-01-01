@@ -94,19 +94,18 @@ class PageHeroTest {
     }
 
     @Test
-    fun `a header is as tall with an icon or without a title, so its controls stay where they were`() {
+    fun `a header is as tall without a subtitle or a title, so its controls stay where they were`() {
         rule.setContent {
             MaterialTheme {
                 Column {
                     PageHeader(title = TITLE, subtitle = SUBJECT, modifier = Modifier.testTag("full"), onBack = {})
-                    PageHeader(title = TITLE, icon = { Spacer(it) }, modifier = Modifier.testTag("icon"), onBack = {})
                     PageHeader(title = TITLE, modifier = Modifier.testTag("title"), onBack = {})
                     PageHeader(title = null, modifier = Modifier.testTag("bare"), onBack = {})
                 }
             }
         }
 
-        val heights = listOf("full", "icon", "title", "bare").map { rule.onNodeWithTag(it).getUnclippedBoundsInRoot().height }
+        val heights = listOf("full", "title", "bare").map { rule.onNodeWithTag(it).getUnclippedBoundsInRoot().height }
         assertEquals(1, heights.distinct().size, "$heights")
     }
 }

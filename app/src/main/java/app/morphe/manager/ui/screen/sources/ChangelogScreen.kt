@@ -122,7 +122,7 @@ private fun SourceNotesPage(
 ) {
     AnimatedContent(
         targetState = changelog.notes,
-        transitionSpec = Animations.fadeCrossfade(),
+        transitionSpec = rememberLoadedTransition(),
         modifier = modifier,
         label = "sourceNotes"
     ) { notes ->

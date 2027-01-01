@@ -47,7 +47,6 @@ fun SourceChoiceScreen(setup: RunSetup, onBack: () -> Unit) {
     HeroScaffold(
         title = stringResource(R.string.home_simple_bundle_select_title),
         subject = question.appName,
-        subjectPackage = question.packageName,
         onBack = onBack,
         accentColor = rememberAppColor(question.packageName),
         footer = {

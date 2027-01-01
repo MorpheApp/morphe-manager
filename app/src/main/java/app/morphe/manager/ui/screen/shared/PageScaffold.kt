@@ -183,7 +183,7 @@ fun PageScaffold(
                             // last one kept on screen until it has gone
                             val typing = hideFooterWhileTyping && WindowInsets.isImeVisible
                             val shownFooter = rememberLatest(footer)
-                            FoldingVisibility(visible = footer != null && bottomBar == null && !typing) {
+                            LoadedVisibility(visible = footer != null && bottomBar == null && !typing) {
                                 CompositionLocalProvider(LocalFooterCollapse provides footerCollapse) {
                                     shownFooter?.let { PageFooter(bottomInsets, split, gutter, it) }
                                 }

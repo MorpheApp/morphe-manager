@@ -90,7 +90,6 @@ fun PageHero(
  * header names the [subject].
  *
  * @param subject What the [title] is asked of, such as the app a run is for.
- * @param subjectPackage The app the [subject] names, whose icon stands beside it. Null where it is no one app.
  * @param loading Holds the [content] back until what it shows is read, see [PageBody].
  * @param footer The page's actions, see [PageScaffold].
  */
@@ -100,7 +99,6 @@ fun HeroScaffold(
     subject: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    subjectPackage: String? = null,
     message: CharSequence? = null,
     accentColor: Color? = null,
     loading: Boolean = false,
@@ -108,22 +106,7 @@ fun HeroScaffold(
     content: @Composable ColumnScope.() -> Unit
 ) {
     PageScaffold(
-        header = {
-            PageHeader(
-                title = subject,
-                icon = subjectPackage?.let { packageName ->
-                    { modifier ->
-                        AppIcon(
-                            packageName = packageName,
-                            contentDescription = null,
-                            placeholderGradientColors = rememberAppGradient(packageName),
-                            modifier = modifier
-                        )
-                    }
-                },
-                onBack = onBack
-            )
-        },
+        header = { PageHeader(title = subject, onBack = onBack) },
         modifier = modifier,
         accentColor = accentColor,
         footer = footer

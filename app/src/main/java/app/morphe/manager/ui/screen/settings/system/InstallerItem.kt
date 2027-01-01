@@ -175,7 +175,7 @@ internal fun InstallerChoice(
     val showPlayStoreToggle = selectedToken.playStoreVariant.let { variant ->
         variant != null && options.any { it.token == variant }
     }
-    FoldingVisibility(visible = showPlayStoreToggle) {
+    LoadedVisibility(visible = showPlayStoreToggle) {
         SettingsGroup {
             SettingsSwitchItem(
                 checked = installAsPlayStore,
@@ -218,7 +218,7 @@ internal fun rememberModuleUnmountRisk(): Boolean {
 /** The warning of [rememberModuleUnmountRisk], under a mount offered in a dialog. */
 @Composable
 private fun ModuleUnmountNotice() {
-    FoldingVisibility(visible = rememberModuleUnmountRisk()) {
+    LoadedVisibility(visible = rememberModuleUnmountRisk()) {
         Footnote(
             text = stringResource(R.string.root_mount_module_unmount_warning),
             tone = SemanticTone.Warning

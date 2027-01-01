@@ -96,11 +96,14 @@ fun AppIcon(
     val resolving = packageInfo == null && packageName != null && resolved == null
     val shownInfo = packageInfo ?: resolved?.packageInfo
     val shownDrawable = resolved?.drawable
+    // An icon that came along with its page is there soon after it, and would only flash a placeholder
+    val settled = LocalPageSettled.current
+    val cameWithPage = remember { !settled }
     // The glass icon is that of an app without one, so it never stands in for an icon still loading:
     // a card coming in for its shimmer would flash it on the way to the icon
     val placeholder: @Composable (loading: Boolean) -> Unit = { loading ->
         when {
-            loading -> AppIconShimmer()
+            loading -> AppIconShimmer(delayed = cameWithPage)
             placeholderGradientColors != null -> GlassPlaceholderIcon(
                 gradientColors = placeholderGradientColors,
                 modifier = Modifier.fillMaxSize()
@@ -143,10 +146,14 @@ private class ResolvedIcon(val packageInfo: PackageInfo?, val drawable: Drawable
 @Composable
 private fun rememberResolvedIcon(packageName: String?, preferredSource: AppDataSource): ResolvedIcon? {
     val appDataResolver: AppDataResolver = koinInject()
-    return produceState<ResolvedIcon?>(null, packageName, preferredSource) {
-        // Cleared first, so another package never shows the icon of the one before it
-        value = null
-        if (packageName == null) return@produceState
+    // An app looked up before has its icon from the first frame
+    val known = remember(packageName, preferredSource) {
+        packageName?.let { appDataResolver.known(it, preferredSource) }?.packageInfo?.let { ResolvedIcon(it, null) }
+    }
+    return produceState(known, packageName, preferredSource) {
+        // Set first, so another package never shows the icon of the one before it
+        value = known
+        if (packageName == null || known != null) return@produceState
         value = withContext(Dispatchers.IO) {
             val resolvedData = appDataResolver.resolveAppData(packageName, preferredSource)
             // Decoded only without packageInfo, which Coil loads on its own
@@ -161,11 +168,15 @@ private fun rememberResolvedIcon(packageName: String?, preferredSource: AppDataS
 /**
  * Placeholder of an icon still loading. Adaptive icons only paint their inner square, so one
  * filling the whole slot reads as the larger of the two while a fast scroll waits for the real one.
+ *
+ * @param delayed Holds it back until the load lasts, see [rememberLoadLasts].
  */
 @Composable
-private fun AppIconShimmer() {
+private fun AppIconShimmer(delayed: Boolean) {
     ShimmerBox(
-        modifier = Modifier.fillMaxSize(AppIconContentFraction),
+        modifier = Modifier
+            .fillMaxSize(AppIconContentFraction)
+            .then(if (delayed) Modifier.shownOnceLoadLasts() else Modifier),
         shape = AppIconShape
     )
 }

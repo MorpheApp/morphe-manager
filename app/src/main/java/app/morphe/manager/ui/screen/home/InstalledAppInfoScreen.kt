@@ -8,6 +8,7 @@ package app.morphe.manager.ui.screen.home
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
@@ -181,25 +182,22 @@ fun InstalledAppInfoScreen(
 
     val exporter = rememberApkExporter()
 
-    @Composable
-    fun InstalledAppIcon(modifier: Modifier) {
-        // Resolved by name when the record has no metadata to show. A record whose artifacts are
-        // gone carries no icon either, and the glass placeholder tinted to the app's accent is what
-        // the home card shows for it
-        AppIcon(
-            packageInfo = viewModel.appInfo,
-            packageName = packageName,
-            storePackageName = catalogPackageName,
-            contentDescription = null,
-            placeholderGradientColors = listOf(infoAccentColor),
-            modifier = modifier
-        )
-    }
-
     // Head of the delete and uninstall confirmations
     @Composable
     fun AppConfirmSubject() {
-        ConfirmSubject(name = appLabel) { modifier -> InstalledAppIcon(modifier) }
+        ConfirmSubject(name = appLabel) { modifier ->
+            // Resolved by name when the record has no metadata to show. A record whose artifacts are
+            // gone carries no icon either, and the glass placeholder tinted to the app's accent is what
+            // the home card shows for it
+            AppIcon(
+                packageInfo = appInfo,
+                packageName = packageName,
+                storePackageName = catalogPackageName,
+                contentDescription = null,
+                placeholderGradientColors = listOf(infoAccentColor),
+                modifier = modifier
+            )
+        }
     }
 
     AskOnScreen(
@@ -379,7 +377,6 @@ fun InstalledAppInfoScreen(
         header = {
             PageHeader(
                 title = appLabel,
-                icon = { modifier -> InstalledAppIcon(modifier) },
                 subtitle = installedApp?.let { (appInfo?.versionName ?: it.version).withVersionPrefix() },
                 subtitleLoading = installedApp == null,
                 onBack = onBack
@@ -398,7 +395,12 @@ fun InstalledAppInfoScreen(
         } else null,
         sidePane = if (split) {
             {
-                AnimatedVisibility(visible = loadedApp != null, enter = Animations.fadeIn, exit = Animations.fadeOut) {
+                AnimatedVisibility(
+                    visible = loadedApp != null,
+                    // Along with the app beside it, which a page only just opened has at once
+                    enter = if (rememberLoadLasts()) Animations.fadeIn else EnterTransition.None,
+                    exit = Animations.fadeOut
+                ) {
                     PageLazyList { loadedApp?.let { actionItems(it) } }
                 }
             }

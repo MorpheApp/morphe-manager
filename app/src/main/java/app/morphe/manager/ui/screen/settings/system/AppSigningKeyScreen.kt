@@ -83,12 +83,14 @@ fun AppSigningKeyScreen(
         // The key alone stands in the middle, its apps make the page a list to go through
         contentAlignment = if (apps.isEmpty() && otherApps.isEmpty()) Alignment.CenterVertically else Alignment.Top,
         loading = state == null,
-        footer = {
-            ImportExportFooter(
-                onImport = import,
-                onExport = { export("Morphe.p12") }.takeIf { key != null },
-                exportLeads = true
-            )
+        footer = state?.let {
+            {
+                ImportExportFooter(
+                    onImport = import,
+                    onExport = { export("Morphe.p12") }.takeIf { key != null },
+                    exportLeads = true
+                )
+            }
         }
     ) {
         PageDescription(stringResource(R.string.settings_system_signing_key_dialog_description))

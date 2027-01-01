@@ -106,7 +106,7 @@ fun InstalledAppsScreen(
                 items(filtered, key = { it.packageName }) { item ->
                     CompactListCard(
                         onClick = { onSelect(item) },
-                        modifier = Modifier.animateItem()
+                        modifier = Modifier.animatedListItem(this)
                     ) {
                         AppIcon(
                             packageInfo = item.packageInfo,

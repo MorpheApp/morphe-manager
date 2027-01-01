@@ -104,8 +104,10 @@ fun ManagerChangelogScreen(
         // Worn by the whole screen, as a source's changelog wears the source's color
         accentColor = morpheAccent,
         footer = {
-            // The buttons an update brings along ease the footer open rather than jolt the list
-            Box(modifier = Modifier.animateContentSize(Animations.defaultTween())) {
+            // The buttons an update brings along ease the footer open rather than jolt the list, once
+            // the page has come in
+            val eases = rememberLoadLasts()
+            Box(modifier = if (eases) Modifier.animateContentSize(Animations.defaultTween()) else Modifier) {
                 UpdateFooter(
                     updateViewModel = updateViewModel,
                     expectsUpdate = expectsUpdate,
@@ -116,7 +118,7 @@ fun ManagerChangelogScreen(
     ) {
         AnimatedContent(
             targetState = content,
-            transitionSpec = Animations.fadeCrossfade(),
+            transitionSpec = rememberLoadedTransition(),
             modifier = Modifier.fillMaxSize(),
             label = "updateContent"
         ) { content ->

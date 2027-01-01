@@ -158,6 +158,10 @@ class AppDataResolver(
         sourceCache.clear()
     }
 
+    /** What [resolveAppData] found for [packageName] before, at hand without asking again, else null. */
+    fun known(packageName: String, preferredSource: AppDataSource = AppDataSource.INSTALLED): ResolvedAppData? =
+        cache[packageName to preferredSource]
+
     /**
      * Resolve app data from any available source.
      *

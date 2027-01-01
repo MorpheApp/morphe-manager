@@ -276,15 +276,15 @@ private fun PatchSelectionsContent(
                 )
             }
         },
-        footer = {
-            ImportExportFooter(
-                onImport = { openImportAllSelectionsPicker() },
-                onExport = if (apps.isNullOrEmpty()) {
-                    null
-                } else {
-                    { exportAllSelections(importExportViewModel.getAllSelectionsExportFileName()) }
-                }
-            )
+        footer = apps?.let { saved ->
+            {
+                ImportExportFooter(
+                    onImport = { openImportAllSelectionsPicker() },
+                    onExport = {
+                        exportAllSelections(importExportViewModel.getAllSelectionsExportFileName())
+                    }.takeIf { saved.isNotEmpty() }
+                )
+            }
         },
         bottomBar = selectionPanel ?: if (selectedPackages.isActive) {
             {

@@ -42,7 +42,6 @@ fun InstallerChoiceScreen(
     HeroScaffold(
         title = stringResource(R.string.installer_title),
         subject = rememberAppName(packageName),
-        subjectPackage = packageName,
         onBack = onBack,
         accentColor = rememberAppColor(packageName),
         loading = state == null,

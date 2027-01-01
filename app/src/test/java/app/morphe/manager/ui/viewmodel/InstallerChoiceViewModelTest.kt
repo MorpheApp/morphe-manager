@@ -48,6 +48,15 @@ class InstallerChoiceViewModelTest {
     }
 
     @Test
+    fun `the installation settings open with the installers read before`() = runBlocking {
+        // Robolectric names none, and the settings ask what ABI the app runs as
+        RuntimeEnvironment.getApplication().applicationInfo.nativeLibraryDir = "lib/arm64"
+        val installers = installerManager.preferredEntries.first()
+
+        assertEquals(installers, koin.get<SettingsViewModel>().installerEntries.value)
+    }
+
+    @Test
     fun `an install asks for an installer with the installers read`() {
         // Robolectric connects a service without its name, which the real host needs
         koin.declare(ForegroundWork(object : ForegroundHost {

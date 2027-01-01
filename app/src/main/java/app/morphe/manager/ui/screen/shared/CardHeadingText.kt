@@ -20,17 +20,22 @@ import androidx.compose.ui.unit.TextUnit
  * Name and description as patch cards set them, for any card that should read as one of them, such
  * as the options of a patch or the files of the file picker. The [description] is shown as given,
  * already translated where it needs to be.
+ *
+ * @param descriptionLoading Whether the [description] is still being read, which keeps a line for it,
+ *   so the card does not grow once it is there.
  */
 @Composable
 fun CardHeadingText(
     name: String,
     description: String?,
     modifier: Modifier = Modifier,
+    descriptionLoading: Boolean = false,
     dimmed: Boolean = false,
     badges: @Composable RowScope.() -> Unit = {}
 ) {
     val secondaryColor = MaterialTheme.colorScheme.onSurfaceVariant
     val nameStyle = MaterialTheme.typography.titleSmall
+    val descriptionStyle = MaterialTheme.typography.bodySmall
 
     Column(
         modifier = modifier,
@@ -54,9 +59,12 @@ fun CardHeadingText(
         if (!description.isNullOrBlank()) {
             Text(
                 text = description,
-                style = MaterialTheme.typography.bodySmall,
+                style = descriptionStyle,
                 color = if (dimmed) secondaryColor.copy(alpha = 0.4f) else secondaryColor
             )
+        } else if (descriptionLoading) {
+            val lineHeight = with(LocalDensity.current) { descriptionStyle.lineHeight.toDp() }
+            ShimmerText(modifier = Modifier.shownOnceLoadLasts(), widthFraction = 0.3f, height = lineHeight)
         }
     }
 }

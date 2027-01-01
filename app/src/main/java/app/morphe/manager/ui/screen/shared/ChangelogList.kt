@@ -160,7 +160,7 @@ fun ChangelogFooter(
         FoldsOnScroll {
             AnimatedContent(
                 targetState = changelogActions,
-                transitionSpec = Animations.fadeCrossfade(),
+                transitionSpec = rememberLoadedTransition(),
                 // Labels follow the translation toggle, while the icons tell which actions are shown
                 contentKey = { shown -> shown.map(ButtonAction::icon) },
                 modifier = Modifier.fillMaxWidth(),

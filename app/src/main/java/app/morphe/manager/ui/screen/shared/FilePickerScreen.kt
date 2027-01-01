@@ -789,11 +789,13 @@ private fun FileEntryRow(
     }
 
     // A folder says how much it holds, which takes a read of its own
+    var counting by remember(file, refreshKey) { mutableStateOf(isDir) }
     val itemCount by produceState<Int?>(null, file, refreshKey) {
         if (isDir) {
             value = folderItemCountCache.get(file.absolutePath)
                 ?: withContext(iconLoadDispatcher) { file.list()?.size }
                     ?.also { folderItemCountCache.put(file.absolutePath, it) }
+            counting = false
         }
     }
 
@@ -824,6 +826,7 @@ private fun FileEntryRow(
         packageInfo = packageInfo,
         name = file.name,
         detail = detail,
+        detailLoading = counting,
         onClick = onClick,
         modifier = modifier,
         trailing = checked?.let { isChecked ->
@@ -845,6 +848,7 @@ private fun FilePickerRow(
     detail: String?,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    detailLoading: Boolean = false,
     packageInfo: PackageInfo? = null,
     iconBitmap: ImageBitmap? = null,
     thumbnail: ImageBitmap? = null,
@@ -876,7 +880,12 @@ private fun FilePickerRow(
             }
         }
 
-        CardHeadingText(name = name, description = detail, modifier = Modifier.weight(1f))
+        CardHeadingText(
+            name = name,
+            description = detail,
+            descriptionLoading = detailLoading,
+            modifier = Modifier.weight(1f)
+        )
         trailing?.invoke()
     }
 }

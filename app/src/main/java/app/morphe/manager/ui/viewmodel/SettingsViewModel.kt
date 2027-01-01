@@ -288,7 +288,7 @@ class SettingsViewModel(
      * read. Followed only while something shows them.
      */
     val installerEntries: StateFlow<List<InstallerManager.Entry>> = installerManager.preferredEntries
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), installerManager.knownEntries.orEmpty())
 
     init {
         // Read once ahead of the page listing them, so it opens with its list rather than

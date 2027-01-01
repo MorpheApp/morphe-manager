@@ -5,6 +5,9 @@
 
 package app.morphe.manager.ui.screen.shared
 
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -52,6 +55,23 @@ fun Modifier.shownOnceLoadLasts(): Modifier {
     )
     return graphicsLayer { this.alpha = alpha }
 }
+
+/**
+ * How what was read takes the place of its placeholder. It fades in where the placeholder had come
+ * up, see [rememberLoadLasts]. Before that it is there at once, as a page that has only just opened
+ * would otherwise go on filling in after it has come to rest.
+ */
+@Composable
+fun rememberLoadedTransition(): AnimatedContentTransitionScope<*>.() -> ContentTransform =
+    if (rememberLoadLasts()) Animations.fadeCrossfade() else Animations.swapAtOnce
+
+/**
+ * [FoldingVisibility] for what depends on something the page reads, such as the actions for it. As
+ * the page opens it comes and goes at once, see [rememberLoadedTransition].
+ */
+@Composable
+fun LoadedVisibility(visible: Boolean, content: @Composable AnimatedVisibilityScope.() -> Unit) =
+    FoldingVisibility(visible = visible, eased = rememberLoadLasts(), content = content)
 
 // progress in [0, 1]: 0 = band fully off top-left, 1 = band fully off bottom-right
 internal fun DrawScope.drawDiagonalShimmer(progress: Float, color: Color) {

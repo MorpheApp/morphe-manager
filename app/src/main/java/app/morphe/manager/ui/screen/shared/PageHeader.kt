@@ -6,6 +6,8 @@
 package app.morphe.manager.ui.screen.shared
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Spring
 import androidx.compose.foundation.layout.*
@@ -33,8 +35,6 @@ import com.composables.icons.materialsymbols.rounded.Arrow_back
  * opened from another and before its own [actions] and the toggle of its [search], see [HeaderBar].
  *
  * @param title Null until what the page is about is read, see [PendingPage].
- * @param icon What the page is about, such as an app. Only for a header with the way back alone, as a
- *   picture among more controls would take the room of the title.
  * @param subtitle A fact in a few words. What takes a sentence goes ahead of the content, see
  *   [PageDescription].
  * @param subtitleLoading Shows a shimmer in place of the [subtitle] once what it sums up is slow to load.
@@ -46,7 +46,6 @@ import com.composables.icons.materialsymbols.rounded.Arrow_back
 fun PageHeader(
     title: String?,
     modifier: Modifier = Modifier,
-    icon: (@Composable (Modifier) -> Unit)? = null,
     subtitle: String? = null,
     subtitleLoading: Boolean = false,
     onBack: (() -> Unit)? = null,
@@ -57,27 +56,26 @@ fun PageHeader(
 ) {
     HeaderBar(
         title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                icon?.invoke(Modifier.padding(end = Defaults.SpaceMedium).size(HeaderControlDefaults.Size))
-                Column {
-                    // One line, so every page's header stands as tall beside its controls. A title
-                    // too long for it scrolls through and settles at its start
-                    CrossfadeText(
-                        text = title,
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        // Faded alone, as easing the size too would unfold a title out of its corner where
-                        // there was none
-                        transitionSpec = { Animations.fadeCrossfade()(this) using null },
-                        modifier = Modifier
-                            .semantics { if (title != null) heading() }
-                            .marquee()
-                    )
-                    if (subtitle != null || subtitleLoading) {
-                        LoadedSubtitle(subtitle.takeUnless { subtitleLoading })
-                    }
+            val loaded = rememberLoadedTransition()
+            // Faded alone, as easing the size too would unfold a text out of its corner where there
+            // was none
+            val transition: AnimatedContentTransitionScope<*>.() -> ContentTransform = { loaded(this) using null }
+            Column {
+                // One line, so every page's header stands as tall beside its controls. A title
+                // too long for it scrolls through and settles at its start
+                CrossfadeText(
+                    text = title,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    transitionSpec = transition,
+                    modifier = Modifier
+                        .semantics { if (title != null) heading() }
+                        .marquee()
+                )
+                if (subtitle != null || subtitleLoading) {
+                    LoadedSubtitle(subtitle.takeUnless { subtitleLoading }, transition)
                 }
             }
         },
@@ -99,12 +97,15 @@ fun PageHeader(
     )
 }
 
-/** [PageSubtitle] easing from one text to the next as what it sums up changes, and from a shimmer while it is null. */
+/**
+ * [PageSubtitle] easing from one text to the next as what it sums up changes, and from a shimmer
+ * while it is null, by the [transition] of the title over it.
+ */
 @Composable
-private fun LoadedSubtitle(text: String?) {
+private fun LoadedSubtitle(text: String?, transition: AnimatedContentTransitionScope<*>.() -> ContentTransform) {
     AnimatedContent(
         targetState = text,
-        transitionSpec = Animations.fadeCrossfade(),
+        transitionSpec = transition,
         contentAlignment = Alignment.TopStart,
         label = "header_subtitle"
     ) { shown ->
@@ -149,7 +150,7 @@ fun HeaderBadges(badges: (@Composable FlowRowScope.() -> Unit)?) {
         DisposableEffect(collapse) { onDispose { collapse.measured(0) } }
     }
     Column(modifier = if (collapse != null) Modifier.foldsWith(collapse) else Modifier) {
-        FoldingVisibility(visible = badges != null) {
+        LoadedVisibility(visible = badges != null) {
             // A row that folds its chips out resizes on the list's own spring, as the list's rows do,
             // without the settle, which would dip below the chips and clip them
             shown?.let {

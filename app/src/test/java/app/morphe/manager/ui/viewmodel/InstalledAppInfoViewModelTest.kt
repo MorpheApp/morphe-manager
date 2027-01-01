@@ -6,6 +6,8 @@
 package app.morphe.manager.ui.viewmodel
 
 import android.app.Application
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageInfo
 import app.morphe.manager.data.room.AppDatabase
 import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.data.room.apps.installed.SelectionPayload
@@ -20,7 +22,10 @@ import org.junit.runner.RunWith
 import org.koin.core.parameter.parametersOf
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -34,7 +39,8 @@ import kotlin.time.Duration.Companion.seconds
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class)
 class InstalledAppInfoViewModelTest {
-    private val koin = appDependencies(RuntimeEnvironment.getApplication())
+    private val context = RuntimeEnvironment.getApplication()
+    private val koin = appDependencies(context)
     private val homeScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val homeApps = koin.get<HomeApps> { parametersOf(homeScope) }
 
@@ -52,6 +58,22 @@ class InstalledAppInfoViewModelTest {
 
     private fun openPage() = koin.get<InstalledAppInfoViewModel> {
         parametersOf(app.currentPackageName, homeApps, koin.get<InstallViewModel>())
+    }
+
+    /** Puts [app] on the device as an APK holding the native [libraries]. */
+    private fun install(vararg libraries: String) {
+        val apk = context.cacheDir.resolve("base.apk")
+        ZipOutputStream(apk.outputStream()).use { zip -> libraries.forEach { zip.putNextEntry(ZipEntry(it)) } }
+        shadowOf(context.packageManager).installPackage(
+            PackageInfo().apply {
+                packageName = app.currentPackageName
+                versionName = app.version
+                applicationInfo = ApplicationInfo().apply {
+                    packageName = app.currentPackageName
+                    sourceDir = apk.path
+                }
+            }
+        )
     }
 
     @BeforeTest
@@ -81,6 +103,17 @@ class InstalledAppInfoViewModelTest {
         assertTrue(page.isAppDeleted)
         assertTrue(page.canRemoveRecord)
         assertFalse(page.hasOriginalApk)
+    }
+
+    @Test
+    fun `the architectures of an installed app are there as its page opens`() = runBlocking {
+        install("lib/arm64-v8a/libapp.so", "lib/x86_64/libapp.so")
+        koin.get<PatchBundleRepository>().reload()
+        runMain(10.seconds) {
+            homeApps.homeAppState.value?.installedCard(app.currentPackageName) != null && homeApps.inspected(app) != null
+        }
+
+        assertEquals(listOf("arm64-v8a", "x86_64"), openPage().installedApkAbis)
     }
 
     @Test

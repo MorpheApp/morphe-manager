@@ -101,7 +101,10 @@ fun PageLazyList(
     RepositionOnNewRows(state, query, order)
 
     Box(modifier = modifier.fillMaxSize()) {
-        CompositionLocalProvider(LocalListRowResizing provides rowResizing) {
+        CompositionLocalProvider(
+            LocalListRowResizing provides rowResizing,
+            LocalRowsFadeIn provides rememberLoadLasts()
+        ) {
             LazyColumn(
                 state = state,
                 modifier = Modifier
@@ -209,14 +212,14 @@ fun BoxScope.PageScrollIndicators(scrollState: ScrollState, backdrop: GlassBackd
 }
 
 /**
- * The [content] of a page easing in from [PageLoading] once it is read. What it shows can arrive a
- * frame or two late, and a list drawn before that reads as an empty one.
+ * The [content] of a page in place of [PageLoading] once it is read, see [rememberLoadedTransition].
+ * What it shows can arrive a frame or two late, and a list drawn before that reads as an empty one.
  */
 @Composable
 fun PageBody(loading: Boolean, content: @Composable () -> Unit) {
     AnimatedContent(
         targetState = loading,
-        transitionSpec = Animations.fadeCrossfade(),
+        transitionSpec = rememberLoadedTransition(),
         modifier = Modifier.fillMaxSize(),
         label = "pageBody"
     ) { isLoading ->

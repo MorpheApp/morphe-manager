@@ -15,6 +15,7 @@ import app.morphe.manager.domain.manager.KeystoreManager
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
+import app.morphe.manager.patcher.util.NativeLibs
 import app.morphe.manager.util.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -114,14 +115,16 @@ enum class InstalledPatchState {
  * [patchState] is null exactly when nothing is installed under the tracked package name, and
  * [savedPatchedApkInfo] is the archive parse behind [savedPatchedApk] so callers can read the
  * label or version without opening the file again. [mounted] is only known for a mount install
- * whose mount table could be read.
+ * whose mount table could be read. [installedAbis] are those the installed APK ships native
+ * libraries for.
  */
 data class TrackedAppSnapshot(
     val installedPackageInfo: PackageInfo?,
     val savedPatchedApk: File?,
     val savedPatchedApkInfo: PackageInfo?,
     val patchState: InstalledPatchState?,
-    val mounted: Boolean? = null
+    val mounted: Boolean? = null,
+    val installedAbis: List<String> = emptyList()
 )
 
 /**
@@ -452,7 +455,10 @@ class LocalApkSources(
             savedPatchedApk = savedPatchedApk,
             savedPatchedApkInfo = savedPatchedInfo,
             patchState = patchState,
-            mounted = mounted
+            mounted = mounted,
+            installedAbis = installedPackageInfo.applicationInfo?.sourceDir
+                ?.let { NativeLibs.abisOf(File(it)) }
+                .orEmpty()
         )
     }
 

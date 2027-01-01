@@ -234,7 +234,6 @@ fun ApkDownloadScreen(
     HeroScaffold(
         title = stringResource(R.string.home_download_instructions_title),
         subject = request.appName,
-        subjectPackage = request.packageName,
         onBack = onBack,
         accentColor = rememberAppColor(request.packageName),
         footer = {

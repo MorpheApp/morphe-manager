@@ -90,22 +90,25 @@ fun AccessTokensScreen(onBack: () -> Unit, viewModel: AccessTokensViewModel = ko
     SubpageScaffold(
         title = stringResource(R.string.settings_advanced_access_tokens),
         onBack = onBack,
-        footer = {
-            AppButtons(
-                listOfNotNull(
-                    ButtonAction(
-                        text = stringResource(R.string.save),
-                        icon = MaterialSymbols.Rounded.Save,
-                        enabled = form != null && !viewModel.checking,
-                        onClick = { viewModel.save(onSaved = onBack) }
-                    ),
-                    ButtonAction(
-                        text = stringResource(R.string.remove),
-                        icon = MaterialSymbols.Rounded.Delete,
-                        onClick = { viewModel.removeShown(onRemoved = onBack) }
-                    ).takeIf { form?.saved?.isNotBlank() == true }
+        loading = form == null,
+        footer = form?.let {
+            {
+                AppButtons(
+                    listOfNotNull(
+                        ButtonAction(
+                            text = stringResource(R.string.save),
+                            icon = MaterialSymbols.Rounded.Save,
+                            enabled = !viewModel.checking,
+                            onClick = { viewModel.save(onSaved = onBack) }
+                        ),
+                        ButtonAction(
+                            text = stringResource(R.string.remove),
+                            icon = MaterialSymbols.Rounded.Delete,
+                            onClick = { viewModel.removeShown(onRemoved = onBack) }
+                        ).takeIf { form.saved.isNotBlank() }
+                    )
                 )
-            )
+            }
         }
     ) {
         OptionGroup(items = TokenHost.entries) { host, shape, interactionSource, itemModifier ->
@@ -205,7 +208,8 @@ private fun TokenCheckFooter(hostName: String, check: TokenCheck?, checking: Boo
         else -> null
     }
 
-    FoldingCrossfade(value = footer) { shown ->
+    // A saved token is asked about as the page opens, which is no news to fold in
+    FoldingCrossfade(value = footer, eased = rememberLoadLasts()) { shown ->
         SettingsFooter(
             text = shown.text,
             modifier = Modifier.padding(top = Defaults.SpaceSmall),

@@ -112,16 +112,16 @@ fun InstallerSettings(onOpen: (Screen) -> Unit, settingsViewModel: SettingsViewM
                     titleRes = RootPatchMode::titleRes,
                     descriptionRes = RootPatchMode::descriptionRes
                 )
-                FoldingVisibility(visible = rootPatchMode != RootPatchMode.STANDARD && moduleUnmountRisk) {
+                LoadedVisibility(visible = rootPatchMode != RootPatchMode.STANDARD && moduleUnmountRisk) {
                     SettingsFooter(
                         text = stringResource(R.string.root_mount_module_unmount_warning),
                         tone = SemanticTone.Warning
                     )
                 }
                 // The rules are only ignored where an expert run shows the patches
-                FoldingVisibility(visible = !magisk || useExpertMode) {
+                LoadedVisibility(visible = !magisk || useExpertMode) {
                     SettingsGroup {
-                        FoldingVisibility(visible = !magisk) {
+                        LoadedVisibility(visible = !magisk) {
                             SettingsSwitchItem(
                                 checked = noMountOnly,
                                 onToggle = { settingsViewModel.setNoMountOnly(!noMountOnly) },
