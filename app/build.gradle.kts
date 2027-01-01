@@ -354,6 +354,7 @@ android {
                 // Specific META-INF junk
                 "/META-INF/DEPENDENCIES",
                 "/META-INF/INDEX.LIST",
+                "/META-INF/LICENSE.md",
 
                 // Crypto optional metadata
                 "/org/bouncycastle/pqc/**.properties",
