@@ -62,7 +62,6 @@ fun ManagerChangelogScreen(
     onBack: () -> Unit,
     updateViewModel: UpdateViewModel = sharedViewModel()
 ) {
-    val state = updateViewModel.state
     val content = updateContentOf(updateViewModel)
     val hasUpdate = updateViewModel.releaseInfo != null
     // A banner can outlive the release it points at, and a check can fail outright, so name the
@@ -89,13 +88,9 @@ fun ManagerChangelogScreen(
             // Headed by Morphe itself, as a source's changelog is by the source. The version is the
             // one on its way where there is one, so a download names what it fetches
             PageHeader(
-                title = stringResource(
-                    // With no update on the way, this is just the changelog
-                    if (state == UpdateViewModel.State.CAN_DOWNLOAD && !hasUpdate && !expectsUpdate) R.string.changelog
-                    else state.title
-                ),
+                title = stringResource(R.string.app_name),
                 subtitle = listOf(
-                    stringResource(R.string.app_name),
+                    stringResource(R.string.whats_new),
                     (updateViewModel.releaseInfo?.version ?: BuildConfig.VERSION_NAME).withVersionPrefix().isolateLtr()
                 ).joinToString(" · "),
                 onBack = onBack

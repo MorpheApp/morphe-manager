@@ -25,18 +25,17 @@ import com.composables.icons.materialsymbols.rounded.Tune
  * the [sources] they come from, which can be copied as text.
  *
  * @param sources Null until read.
- * @param listTitle What the patches of a source are, heading them under [listIcon].
- * @param subtitle Names the list ahead of what it adds up to, such as the set it is saved as.
+ * @param listName What the patches are, such as the applied ones or the set they are saved as, told
+ *   under the name of the app.
  */
 @Composable
 fun PatchListScaffold(
     appName: String,
     accentColor: Color?,
     sources: List<SourcePatchEntries>?,
-    listTitle: String,
+    listName: String,
     listIcon: ImageVector,
-    onBack: () -> Unit,
-    subtitle: String? = null
+    onBack: () -> Unit
 ) {
     val copyToClipboard = rememberCopyToClipboard()
     val sourcesByUid = rememberSourcesByUid()
@@ -47,9 +46,14 @@ fun PatchListScaffold(
         header = {
             PageHeader(
                 title = appName,
-                subtitle = listOfNotNull(subtitle, if (shown.isEmpty()) null else patchesSummary(shown))
-                    .takeIf { it.isNotEmpty() }
-                    ?.joinToString(" · "),
+                subtitle = listOfNotNull(
+                    listName,
+                    when (shown.size) {
+                        0 -> null
+                        1 -> shown.single().name
+                        else -> pluralStringResource(R.plurals.source_count, shown.size, shown.size.toString())
+                    }
+                ).joinToString(" · "),
                 subtitleLoading = sources == null,
                 onBack = onBack
             )
@@ -94,23 +98,18 @@ fun PatchListScaffold(
                 val source = shown.getOrNull(index) ?: return@SourcePager
                 PageLazyList(modifier = modifier, state = listState, showIndicators = false) {
                     item(key = "patches") {
-                        LabeledSection(title = listTitle, icon = listIcon) { PatchEntryList(source.entries) }
+                        LabeledSection(
+                            // Its tab says it already where there are several
+                            title = pluralStringResource(
+                                R.plurals.patch_count, source.patchCount, source.patchCount.toString()
+                            ).takeIf { shown.size == 1 },
+                            icon = listIcon
+                        ) { PatchEntryList(source.entries) }
                     }
                 }
             }
         }
     }
-}
-
-/** How many patches the [sources] add up to, and which source or how many they come from. */
-@Composable
-private fun patchesSummary(sources: List<SourcePatchEntries>): String {
-    val patchCount = sources.sumOf { it.patchCount }
-    return listOf(
-        pluralStringResource(R.plurals.patch_count, patchCount, patchCount.toString()),
-        sources.singleOrNull()?.name
-            ?: pluralStringResource(R.plurals.source_count, sources.size, sources.size.toString())
-    ).joinToString(" · ")
 }
 
 /**

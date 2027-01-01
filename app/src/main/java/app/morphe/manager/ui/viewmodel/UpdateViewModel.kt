@@ -12,7 +12,6 @@ package app.morphe.manager.ui.viewmodel
 
 import android.app.Application
 import android.util.Log
-import androidx.annotation.StringRes
 import androidx.compose.runtime.*
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -438,12 +437,12 @@ class UpdateViewModel(
         olderEntriesFailed = false
     }
 
-    enum class State(@param:StringRes val title: Int) {
-        CAN_DOWNLOAD(R.string.update_available),
-        DOWNLOADING(R.string.downloading_manager_update),
-        CAN_INSTALL(R.string.ready_to_install_update),
-        INSTALLING(R.string.installing_manager_update),
-        FAILED(R.string.install_update_manager_failed),
-        SUCCESS(R.string.update_completed)
+    enum class State {
+        CAN_DOWNLOAD,
+        DOWNLOADING,
+        CAN_INSTALL,
+        INSTALLING,
+        FAILED,
+        SUCCESS
     }
 }

@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.model.navigation.SettingsSubpage
+import app.morphe.manager.ui.screen.settings.advanced.AutoUpdatesSettings
 import app.morphe.manager.ui.screen.settings.advanced.PatchOptionsSection
 import app.morphe.manager.ui.screen.settings.advanced.PatcherSettings
 import app.morphe.manager.ui.screen.settings.system.AboutSettings
@@ -60,6 +61,7 @@ internal fun SettingsSubpageContent(
         SettingsSubpage.NOTIFICATIONS -> NotificationsSettings()
         SettingsSubpage.INSTALLER -> InstallerSettings(onOpen)
         SettingsSubpage.PATCHER -> PatcherSettings()
+        SettingsSubpage.AUTO_UPDATES -> AutoUpdatesSettings()
         SettingsSubpage.STORAGE -> StorageSettings(onOpen)
         SettingsSubpage.SETTINGS_BACKUP -> SettingsBackupSettings(onOpen)
         SettingsSubpage.APK_DOWNLOAD_HELPERS -> ApkDownloadHelpersSettings()
@@ -75,6 +77,7 @@ internal val SettingsSubpage.icon: ImageVector
         SettingsSubpage.NOTIFICATIONS -> MaterialSymbols.Rounded.Notifications_active
         SettingsSubpage.INSTALLER -> MaterialSymbols.Rounded.Install_mobile
         SettingsSubpage.PATCHER -> MaterialSymbols.Rounded.Memory
+        SettingsSubpage.AUTO_UPDATES -> MaterialSymbols.Rounded.Sync
         SettingsSubpage.STORAGE -> MaterialSymbols.Rounded.Storage
         SettingsSubpage.SETTINGS_BACKUP -> MaterialSymbols.Rounded.Settings
         SettingsSubpage.APK_DOWNLOAD_HELPERS -> MaterialSymbols.Rounded.Download

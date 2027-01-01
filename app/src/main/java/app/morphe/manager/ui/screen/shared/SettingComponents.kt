@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -220,11 +221,12 @@ fun ThemedIcon(
     icon: ImageVector,
     modifier: Modifier = Modifier,
     size: Dp = Defaults.IconSize,
-    tint: Color = MaterialTheme.colorScheme.primary
+    tint: Color = MaterialTheme.colorScheme.primary,
+    contentDescription: String? = null
 ) {
     Icon(
         imageVector = icon,
-        contentDescription = null,
+        contentDescription = contentDescription,
         tint = tint,
         modifier = modifier.size(size)
     )
@@ -323,6 +325,7 @@ fun IconTextRow(
     description: String? = null,
     titleColor: Color = MaterialTheme.colorScheme.onSurface,
     descriptionColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    descriptionStyle: TextStyle = MaterialTheme.typography.bodyMedium,
     trailingContent: @Composable (() -> Unit)? = null
 ) {
     Row(
@@ -345,7 +348,7 @@ fun IconTextRow(
             description?.let {
                 Text(
                     text = it,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = descriptionStyle,
                     color = descriptionColor
                 )
             }

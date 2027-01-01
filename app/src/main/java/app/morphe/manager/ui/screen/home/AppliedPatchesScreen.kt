@@ -32,7 +32,7 @@ fun AppliedPatchesScreen(
         appName = app.name,
         accentColor = rememberAppColor(app.originalPackageName),
         sources = sources,
-        listTitle = stringResource(R.string.home_app_info_applied_patches),
+        listName = stringResource(R.string.home_app_info_applied_patches),
         listIcon = MaterialSymbols.Rounded.Done_all,
         onBack = onBack
     )

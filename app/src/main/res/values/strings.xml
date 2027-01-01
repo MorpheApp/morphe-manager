@@ -1382,7 +1382,7 @@ Details: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Failed to export keystore</string>
     <string name="settings_system_show_password_field">Show password</string>
     <string name="settings_system_hide_password_field">Hide password</string>
-    <string name="settings_system_morphe_settings">Morphe settings</string>
+    <string name="settings_system_settings_backup">Settings backup</string>
     <string name="settings_system_import_manager_settings_description">Backs up and restores your Morphe settings</string>
     <string name="settings_system_export_manager_settings_title">Export Morphe settings</string>
     <string name="settings_system_export_manager_settings_description">Saves the settings you pick to a file</string>
@@ -1585,7 +1585,6 @@ Details: %2$s"</string>
     <string name="contributor_commits_search">Search their commits on GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Supporters</string>
-    <string name="supporters_description">Backers on Open Collective</string>
     <string name="supporters_become">Become a supporter</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">And %s more</string>
@@ -1785,8 +1784,6 @@ Details: %2$s"</string>
     <string name="no_network_toast">No internet connection available</string>
     <string name="download_waiting_for_network">Waiting for network</string>
 
-    <string name="update_available">An update is available</string>
-    <string name="ready_to_install_update">Ready to install update</string>
     <string name="update_completed">Update installed</string>
     <string name="install_update_manager_failed">Failed to install update</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

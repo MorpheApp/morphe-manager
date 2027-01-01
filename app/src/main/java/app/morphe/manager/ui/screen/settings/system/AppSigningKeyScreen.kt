@@ -6,36 +6,23 @@
 package app.morphe.manager.ui.screen.settings.system
 
 import android.text.format.DateUtils
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.apk.SignedInstall
 import app.morphe.manager.domain.manager.SigningKeyInfo
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.ui.theme.ThemeTraitsDefaults
 import app.morphe.manager.ui.viewmodel.AppSigningKeyViewModel
 import app.morphe.manager.util.KEYSTORE_MIMETYPE
 import app.morphe.manager.util.KEYSTORE_MIME_TYPES
@@ -80,8 +67,8 @@ fun AppSigningKeyScreen(
     SubpageScaffold(
         title = stringResource(R.string.settings_system_signing_key),
         onBack = onBack,
-        // The key alone stands in the middle, its apps make the page a list to go through
-        contentAlignment = if (apps.isEmpty() && otherApps.isEmpty()) Alignment.CenterVertically else Alignment.Top,
+        // Without a key there is nothing to go through, only that the first patch brings one
+        contentAlignment = if (key == null && otherApps.isEmpty()) Alignment.CenterVertically else Alignment.Top,
         loading = state == null,
         footer = state?.let {
             {
@@ -95,8 +82,8 @@ fun AppSigningKeyScreen(
     ) {
         PageDescription(stringResource(R.string.settings_system_signing_key_dialog_description))
         if (key != null) {
-            SigningKeyCard(key)
-            FoldingCrossfade(value = key) { CopyNotice(it.copiedAt) }
+            SigningKeyFacts(key)
+            FoldingCrossfade(value = key) { CopyFooter(it.copiedAt) }
         } else {
             Notice(
                 text = stringResource(R.string.settings_system_signing_key_missing),
@@ -147,92 +134,62 @@ fun AppSigningKeyScreen(
     }
 }
 
-/**
- * Card identifying the signing key: its alias and creation date beside a badge tinted from the
- * fingerprint, so two different keys look different before a single hex digit is read.
- */
+/** What tells the key from another: what it is called, its age and the fingerprint other tools show. */
 @Composable
-private fun SigningKeyCard(key: SigningKeyInfo) {
+private fun SigningKeyFacts(key: SigningKeyInfo) {
     // Colon-separated uppercase bytes, the form other tools print a certificate fingerprint in
     val fingerprintBytes = remember(key.sha256) { key.sha256.uppercase().chunked(2) }
     val copyToClipboard = rememberCopyToClipboard()
 
-    SettingsItemCard(onClick = null, showBorder = true) {
-        Column(
-            modifier = Modifier.padding(Defaults.SpaceLarge),
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
-        ) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                FingerprintBadge(key.sha256)
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = key.alias,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    key.createdAt?.let {
-                        Text(
-                            text = stringResource(R.string.settings_system_signing_key_created, keyDate(it)),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+    SettingsGroup {
+        SettingsItemCard(onClick = null) {
+            IconTextRow(
+                modifier = Modifier.padding(Defaults.SpaceLarge),
+                leadingContent = { ThemedIcon(icon = MaterialSymbols.Rounded.Key) },
+                title = key.alias,
+                description = key.createdAt?.let {
+                    stringResource(R.string.settings_system_signing_key_created, keyDate(it))
                 }
-                TitleAction(
-                    icon = MaterialSymbols.Rounded.Content_copy,
-                    contentDescription = stringResource(R.string.copy),
-                    // Copied on one line, as other tools expect to be handed a fingerprint
-                    onClick = { copyToClipboard(fingerprintBytes.joinToString(":")) },
-                    style = TitleActionStyle.Neutral
-                )
-            }
-
-            FingerprintPanel(fingerprintBytes)
+            )
         }
-    }
-}
-
-/** The full fingerprint in even lines, monospace so that it can be compared character by character. */
-@Composable
-private fun FingerprintPanel(bytes: List<String>) {
-    Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
-        Text(
-            text = stringResource(R.string.settings_system_signing_key_fingerprint),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        InfoPanel {
-            Text(
-                text = bytes.chunked(FINGERPRINT_BYTES_PER_LINE).joinToString("\n") { it.joinToString(":") },
-                style = MaterialTheme.typography.bodyMedium,
-                fontFamily = FontFamily.Monospace,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(Defaults.SpaceLarge)
+        // Copied on one line, as other tools expect to be handed a fingerprint
+        SettingsItemCard(onClick = { copyToClipboard(fingerprintBytes.joinToString(":")) }) {
+            IconTextRow(
+                modifier = Modifier.padding(Defaults.SpaceLarge),
+                leadingContent = { ThemedIcon(icon = MaterialSymbols.Rounded.Fingerprint) },
+                title = stringResource(R.string.settings_system_signing_key_fingerprint),
+                description = remember(fingerprintBytes) { fingerprintLines(fingerprintBytes) },
+                // Monospace, so two of them can be compared byte by byte
+                descriptionStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+                trailingContent = {
+                    ThemedIcon(
+                        icon = MaterialSymbols.Rounded.Content_copy,
+                        contentDescription = stringResource(R.string.copy)
+                    )
+                }
             )
         }
     }
 }
 
+/** The [bytes] in even lines, which a font too large for them breaks in halves. */
+private fun fingerprintLines(bytes: List<String>): String =
+    bytes.chunked(FINGERPRINT_BYTES_PER_LINE).joinToString("\n") { line ->
+        line.chunked(FINGERPRINT_BYTES_PER_LINE / 2).joinToString(":\u200B") { it.joinToString(":") }
+    }
+
 /** Whether a file holds a copy of the key, the only way to bring it back once Morphe loses its own. */
 @Composable
-private fun CopyNotice(copiedAt: Long?) {
+private fun CopyFooter(copiedAt: Long?) {
     if (copiedAt != null) {
-        Notice(
+        SettingsFooter(
             text = stringResource(R.string.settings_system_signing_key_copied, keyDate(copiedAt)),
-            icon = MaterialSymbols.Rounded.Check_circle,
-            tone = SemanticTone.Success
+            tone = SemanticTone.Success,
+            icon = MaterialSymbols.Rounded.Check_circle
         )
     } else {
-        Notice(
+        SettingsFooter(
             text = stringResource(R.string.settings_system_signing_key_not_copied),
-            icon = MaterialSymbols.Rounded.Warning,
             tone = SemanticTone.Warning
         )
     }
@@ -271,32 +228,4 @@ private fun SignedApps(apps: List<SignedInstall>, onOpenApp: (String) -> Unit) {
             )
         }
     }
-}
-
-/** Key icon on a gradient of two hues read off [sha256], see [fingerprintColors]. */
-@Composable
-private fun FingerprintBadge(sha256: String) {
-    val colors = remember(sha256) { fingerprintColors(sha256) }
-    Box(
-        modifier = Modifier
-            .size(48.dp)
-            .clip(CircleShape)
-            .background(brush = ThemeTraitsDefaults.iconBackground(colors)),
-        contentAlignment = Alignment.Center
-    ) {
-        ThemedIcon(
-            icon = MaterialSymbols.Rounded.Key,
-            tint = ThemeTraitsDefaults.iconTint(Color.White)
-        )
-    }
-}
-
-/** Two hues read off the fingerprint: always the same for one key, and rarely alike for two. */
-private fun fingerprintColors(sha256: String): List<Color> {
-    val first = sha256.take(4).toInt(16) / 65535f * 360f
-    val second = sha256.substring(4, 8).toInt(16) / 65535f * 360f
-    return listOf(
-        Color.hsv(first, 0.65f, 0.75f),
-        Color.hsv(second, 0.65f, 0.75f)
-    )
 }

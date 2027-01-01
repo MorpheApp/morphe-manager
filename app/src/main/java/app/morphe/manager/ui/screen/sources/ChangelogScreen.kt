@@ -84,7 +84,10 @@ fun ChangelogScreen(
                 PageHeader(
                     title = source.displayTitle,
                     subtitle = changelog.narrowedTo?.let { stringResource(R.string.changelog_for_app, it) }
-                        ?: source.installedVersionSignature?.withVersionPrefix()?.isolateLtr(),
+                        ?: listOfNotNull(
+                            stringResource(R.string.whats_new),
+                            source.installedVersionSignature?.withVersionPrefix()?.isolateLtr()
+                        ).joinToString(" · "),
                     onBack = onBack
                 )
             }

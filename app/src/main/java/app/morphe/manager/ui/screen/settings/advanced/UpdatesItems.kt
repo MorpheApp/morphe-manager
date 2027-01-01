@@ -10,10 +10,13 @@ import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.AutoUpdates
 import app.morphe.manager.ui.model.navigation.Screen
+import app.morphe.manager.ui.model.navigation.SettingsSubpage
+import app.morphe.manager.ui.screen.settings.SubpageItem
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.SettingsViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
+import org.koin.androidx.compose.koinViewModel
 
 /**
  * Rows of a settings group for updates of the manager and its sources: pre-releases, how far
@@ -28,7 +31,6 @@ fun UpdatesItems(
     val prefs = settingsViewModel.prefs
     val useManagerPrereleases by prefs.useManagerPrereleases.getAsState()
     val autoUpdates by prefs.autoUpdates.getAsState()
-    val showAutoUpdates = remember { mutableStateOf(false) }
     val useExpertMode by prefs.useExpertMode.getAsState()
     val showPrereleaseWarning = remember { mutableStateOf(false) }
 
@@ -66,18 +68,9 @@ fun UpdatesItems(
         subtitle = stringResource(R.string.settings_advanced_updates_manager_prereleases_description)
     )
 
-    if (showAutoUpdates.value) {
-        AutoUpdatesDialog(
-            selected = autoUpdates,
-            onSelect = settingsViewModel::setAutoUpdates,
-            onDismiss = { showAutoUpdates.value = false }
-        )
-    }
-
-    SettingsItem(
-        onClick = { showAutoUpdates.value = true },
-        icon = MaterialSymbols.Rounded.Sync,
-        title = stringResource(R.string.settings_auto_updates),
+    SubpageItem(
+        subpage = SettingsSubpage.AUTO_UPDATES,
+        onOpen = onOpen,
         subtitle = stringResource(autoUpdates.titleRes)
     )
 
@@ -86,28 +79,20 @@ fun UpdatesItems(
     }
 }
 
-/** Picks how far the manager and its sources update on their own, see [AutoUpdates]. */
+/**
+ * How far the manager and its sources update on their own, on a page of its own, see
+ * [SettingsSubpage.AUTO_UPDATES].
+ */
 @Composable
-private fun AutoUpdatesDialog(
-    selected: AutoUpdates,
-    onSelect: (AutoUpdates) -> Unit,
-    onDismiss: () -> Unit
-) {
-    AppDialog(
-        onDismissRequest = onDismiss,
-        title = stringResource(R.string.settings_auto_updates),
-        description = stringResource(R.string.settings_auto_updates_description),
-        footer = {
-            DismissFooter(onDismiss = onDismiss, text = stringResource(android.R.string.cancel))
-        }
-    ) {
+fun AutoUpdatesSettings(settingsViewModel: SettingsViewModel = koinViewModel()) {
+    val autoUpdates by settingsViewModel.prefs.autoUpdates.getAsState()
+
+    SettingsColumn {
+        PageDescription(stringResource(R.string.settings_auto_updates_description))
         ModeChoice(
             modes = AutoUpdates.entries,
-            selected = selected,
-            onSelect = { mode ->
-                onSelect(mode)
-                onDismiss()
-            },
+            selected = autoUpdates,
+            onSelect = settingsViewModel::setAutoUpdates,
             titleRes = AutoUpdates::titleRes,
             descriptionRes = AutoUpdates::descriptionRes
         )

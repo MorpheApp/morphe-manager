@@ -11,10 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -136,24 +134,4 @@ object ThemeTraitsDefaults {
      */
     @Composable
     fun textShadow(base: Shadow): Shadow? = if (traits.monochrome) null else base
-
-    /**
-     * Solid neutral fill in monochrome mode, gradient fill otherwise. Used by
-     * decorative circular icons that would otherwise carry a colored gradient.
-     */
-    @Composable
-    fun iconBackground(gradient: List<Color>): Brush =
-        if (traits.monochrome) {
-            SolidColor(MaterialTheme.colorScheme.primaryContainer)
-        } else {
-            Brush.linearGradient(gradient)
-        }
-
-    /**
-     * Paired with [iconBackground], which fills these icons with the primary container. Primary
-     * itself sits too close to that fill once a custom accent derives both from one color.
-     */
-    @Composable
-    fun iconTint(base: Color): Color =
-        if (traits.monochrome) MaterialTheme.colorScheme.onPrimaryContainer else base
 }

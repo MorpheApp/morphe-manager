@@ -307,6 +307,8 @@ fun SubpageScaffold(
 /** What a page is for, read above its content and gone with it as it scrolls. */
 @Composable
 fun PageDescription(text: String, modifier: Modifier = Modifier) {
+    // About the page rather than one of its settings, so a search of them leaves it out
+    if (LocalSettingsSearch.current?.isActive == true) return
     Text(
         text = text,
         // Breaks into lines of even length, which a centered text of a few lines reads best in

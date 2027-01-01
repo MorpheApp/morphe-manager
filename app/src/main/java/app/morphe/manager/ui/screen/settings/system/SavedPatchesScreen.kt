@@ -35,9 +35,9 @@ fun SavedPatchesScreen(
         appName = selection.appName,
         accentColor = rememberAppColor(selection.packageName),
         sources = sources,
-        listTitle = stringResource(R.string.settings_system_selected_patches_section),
+        listName = (selection as? SavedSelection.Set)?.name
+            ?: stringResource(R.string.settings_system_selected_patches_section),
         listIcon = MaterialSymbols.Rounded.Checklist,
-        onBack = onBack,
-        subtitle = (selection as? SavedSelection.Set)?.name
+        onBack = onBack
     )
 }

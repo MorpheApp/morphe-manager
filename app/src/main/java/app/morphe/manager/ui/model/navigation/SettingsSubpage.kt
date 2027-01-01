@@ -41,12 +41,16 @@ enum class SettingsSubpage(
         R.string.settings_section_patcher,
         R.string.settings_section_patcher_summary
     ),
+    AUTO_UPDATES(
+        R.string.settings_auto_updates,
+        R.string.settings_auto_updates_description
+    ),
     STORAGE(
         R.string.settings_system_storage_management_title,
         R.string.settings_system_storage_management_description
     ),
     SETTINGS_BACKUP(
-        R.string.settings_system_morphe_settings,
+        R.string.settings_system_settings_backup,
         R.string.settings_system_import_manager_settings_description
     ),
     APK_DOWNLOAD_HELPERS(

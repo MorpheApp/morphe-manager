@@ -238,14 +238,15 @@ fun PeopleScreen(
         PeopleList.SUPPORTERS -> people?.supportersTotal
     }
     val shownCount = count?.takeIf { it > 0 }
-    val subtitle = when (list) {
-        // The period names itself here, so switching it says what the list now holds
-        PeopleList.CONTRIBUTORS -> shownCount
-            ?.let { listOf(pluralStringResource(R.plurals.contributor_count, it, it.toString()), stringResource(period.label)) }
-            ?.joinToString(" · ")
-            ?: stringResource(R.string.people_unavailable)
-        PeopleList.SUPPORTERS -> listOfNotNull(stringResource(R.string.supporters_description), shownCount?.toString())
-            .joinToString(" · ")
+    val subtitle = shownCount?.let {
+        when (list) {
+            // The period names itself here, so switching it says what the list now holds
+            PeopleList.CONTRIBUTORS -> listOf(
+                pluralStringResource(R.plurals.contributor_count, it, it.toString()),
+                stringResource(period.label)
+            ).joinToString(" · ")
+            PeopleList.SUPPORTERS -> pluralStringResource(R.plurals.supporter_count, it, it.toString())
+        }
     }
 
     PageScaffold(

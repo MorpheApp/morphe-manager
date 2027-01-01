@@ -258,7 +258,7 @@ private fun PatchSelectionsContent(
             PageHeader(
                 title = stringResource(R.string.settings_system_patch_selections_title),
                 subtitle = listOf(
-                    pluralStringResource(R.plurals.package_count, selections.size, selections.size.toString()),
+                    pluralStringResource(R.plurals.home_category_app_count, selections.size, selections.size.toString()),
                     pluralStringResource(R.plurals.patch_count, data.totalSelections, data.totalSelections.toString())
                 ).joinToString(" · "),
                 subtitleLoading = apps == null,
@@ -696,7 +696,7 @@ private fun ConfirmResetSelectedDialog(
     onDismiss: () -> Unit
 ) {
     val patchesText = pluralStringResource(R.plurals.patch_count, totalPatches, totalPatches.toString())
-    val packagesText = pluralStringResource(R.plurals.package_count, packageCount, packageCount.toString())
+    val appsText = pluralStringResource(R.plurals.home_category_app_count, packageCount, packageCount.toString())
     ConfirmDialog(
         title = stringResource(R.string.settings_system_patch_selection_reset_selected_confirm_title),
         message = stringResource(R.string.settings_system_patch_selection_reset_selected_warning),
@@ -704,7 +704,7 @@ private fun ConfirmResetSelectedDialog(
         onConfirm = onConfirm,
         onDismiss = onDismiss,
         items = listOfNotNull(
-            ConfirmItem(MaterialSymbols.Rounded.Delete, stringResource(R.string.settings_system_patch_selection_total_summary_format, patchesText, packagesText))
+            ConfirmItem(MaterialSymbols.Rounded.Delete, stringResource(R.string.settings_system_patch_selection_total_summary_format, patchesText, appsText))
         )
     )
 }
@@ -724,7 +724,7 @@ private fun ConfirmResetAllDialog(
     val totalOptions by produceState(0) { value = settingsViewModel.loadTotalOptionsCount() }
 
     val patchesText = pluralStringResource(R.plurals.patch_count, totalSelections, totalSelections.toString())
-    val packagesText = pluralStringResource(R.plurals.package_count, packageCount, packageCount.toString())
+    val appsText = pluralStringResource(R.plurals.home_category_app_count, packageCount, packageCount.toString())
     ConfirmDialog(
         title = stringResource(R.string.settings_system_patch_selection_reset_all_confirm_title),
         message = stringResource(R.string.settings_system_patch_selection_reset_all_warning),
@@ -732,7 +732,7 @@ private fun ConfirmResetAllDialog(
         onConfirm = onConfirm,
         onDismiss = onDismiss,
         items = listOfNotNull(
-            ConfirmItem(MaterialSymbols.Rounded.Delete, stringResource(R.string.settings_system_patch_selection_total_summary_format, patchesText, packagesText)),
+            ConfirmItem(MaterialSymbols.Rounded.Delete, stringResource(R.string.settings_system_patch_selection_total_summary_format, patchesText, appsText)),
             ConfirmItem(MaterialSymbols.Rounded.Tune, pluralStringResource(R.plurals.option_count, totalOptions, totalOptions.toString())).takeIf { totalOptions > 0 }
         )
     )
