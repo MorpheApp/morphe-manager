@@ -24,7 +24,7 @@ import org.koin.compose.koinInject
  * Confirmation dialog asking user whether to hide the app.
  */
 @Composable
-internal fun DialogHostScope.HideAppDialog(
+internal fun HideAppDialog(
     item: HomeAppItem,
     onDismiss: () -> Unit,
     onHide: () -> Unit

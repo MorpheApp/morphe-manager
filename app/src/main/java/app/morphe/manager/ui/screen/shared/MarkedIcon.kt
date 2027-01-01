@@ -33,6 +33,9 @@ import app.morphe.manager.ui.theme.contrastingContent
 /** The most a mark hangs past the corner of its icon, room a caller may need to leave for it. */
 val IconMarkOverhang = 6.dp
 
+/** Size of the icon a page about one app or source is headed by, such as the result of a patching run. */
+val ResultIconSize = 112.dp
+
 /** Width of the gap cut out of the icon around a mark. */
 private val IconMarkGap = 3.dp
 

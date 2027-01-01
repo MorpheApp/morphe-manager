@@ -13,7 +13,9 @@ import app.morphe.manager.domain.apk.SelectedApp
 import app.morphe.manager.domain.batch.BatchTarget
 import app.morphe.manager.ui.model.ChangelogRequest
 import app.morphe.manager.ui.model.PatchedApp
+import app.morphe.manager.ui.model.SourceLink
 import app.morphe.manager.ui.model.SourceNotes
+import app.morphe.manager.ui.model.SourceScope
 import app.morphe.manager.ui.model.navigation.PatcherInput
 import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.model.navigation.SettingsSubpage
@@ -216,7 +218,8 @@ class NavigatorTest {
             Screen.ManagerOutdated(1, "Source", "2.0"),
             Screen.AppPatchSources(setOf("com.example", "com.other")),
             Screen.SourcePatches(1, query = "ads", packageName = "com.example"),
-            Screen.Changelog(ChangelogRequest(listOf(SourceNotes(1, sinceVersion = "1.0"), SourceNotes(2)), "com.example"))
+            Screen.Changelog(ChangelogRequest(listOf(SourceNotes(1, sinceVersion = "1.0"), SourceNotes(2)), "com.example")),
+            Screen.LinkedSource(SourceLink("https://github.com/owner/repo", "Source", SourceScope.App("com.example", "Example")))
         )
         screens.forEach(navigator::open)
 

@@ -20,6 +20,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.listSaver
@@ -44,7 +46,6 @@ import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.manager.PreferencesManager
-import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.util.APK_EXTENSIONS
 import app.morphe.manager.util.APK_MIMETYPE
 import app.morphe.manager.util.APPLICATION_MIMETYPE
@@ -301,10 +302,10 @@ fun FilePickerScreen(
         location.open(if (atStorageRoot) null else currentDir?.parentFile)
     }
 
-    DialogHost(target = currentDir.takeIf { showNewFolder }) { parent ->
+    currentDir.takeIf { showNewFolder }?.let { parent ->
         NewFolderDialog(
             parent = parent,
-            parentLabel = held(breadcrumbs.lastOrNull()?.first.orEmpty()),
+            parentLabel = breadcrumbs.lastOrNull()?.first.orEmpty(),
             suggestedName = suggestedFolderName,
             onDismiss = { showNewFolder = false },
             onCreated = { folder ->
@@ -507,25 +508,25 @@ private fun freeChildName(dir: File, name: String): String {
  * where there is one, numbered past the folders already called so. Hands the folder made to [onCreated].
  */
 @Composable
-private fun DialogHostScope.NewFolderDialog(
+private fun NewFolderDialog(
     parent: File,
     parentLabel: String,
     suggestedName: String?,
     onDismiss: () -> Unit,
     onCreated: (File) -> Unit
 ) {
-    val messages: UserMessages = koinInject()
     val coroutineScope = rememberCoroutineScope()
-    val failedMessage = stringResource(R.string.file_picker_new_folder_failed)
-    var name by remember { mutableStateOf("") }
+    val name = rememberTextFieldState()
     var isCreating by remember { mutableStateOf(false) }
-    val trimmed = name.trim()
+    // The name no folder could be made under, told for as long as it is the one typed
+    var refused by remember { mutableStateOf<String?>(null) }
+    val trimmed = name.text.trim().toString()
 
     LaunchedEffect(parent, suggestedName) {
         if (suggestedName == null) return@LaunchedEffect
         val freeName = withContext(Dispatchers.IO) { freeChildName(parent, suggestedName) }
         // A name the user has started typing stays
-        if (name.isEmpty()) name = freeName
+        if (name.text.isEmpty()) name.setTextAndPlaceCursorAtEnd(freeName)
     }
 
     // Also catches the entries for the folder itself and its parent, which every folder holds
@@ -536,6 +537,7 @@ private fun DialogHostScope.NewFolderDialog(
     val nameError = when {
         hasForbiddenChar -> R.string.file_picker_folder_name_invalid
         isTaken -> R.string.file_picker_folder_name_taken
+        trimmed == refused -> R.string.file_picker_new_folder_failed
         else -> null
     }
     val canCreate = trimmed.isNotEmpty() && nameError == null && !isCreating
@@ -546,23 +548,21 @@ private fun DialogHostScope.NewFolderDialog(
             val folder = File(parent, trimmed)
             val made = withContext(Dispatchers.IO) { folder.mkdir() }
             isCreating = false
-            if (made) onCreated(folder) else messages.show(failedMessage)
+            if (made) onCreated(folder) else refused = trimmed
         }
     }
 
     TextInputDialog(
         title = stringResource(R.string.file_picker_new_folder),
         description = stringResource(R.string.file_picker_new_folder_description, parentLabel),
-        value = name,
-        onValueChange = { name = it },
+        text = name,
         label = stringResource(R.string.file_picker_folder_name),
         leadingIcon = MaterialSymbols.Rounded.Folder,
-        isError = nameError != null,
+        error = nameError?.let { stringResource(it) },
         confirmText = stringResource(R.string.create),
         confirmEnabled = canCreate,
         onConfirm = create,
-        onDismiss = onDismiss,
-        supporting = nameError?.let { { Footnote(text = stringResource(it), tone = SemanticTone.Error) } }
+        onDismiss = onDismiss
     )
 }
 

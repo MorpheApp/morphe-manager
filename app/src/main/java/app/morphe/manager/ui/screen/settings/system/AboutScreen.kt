@@ -74,7 +74,7 @@ fun AboutScreen(
     LaunchedEffect(Unit) { aboutViewModel.checkForUpdate() }
     var showPillDialog by remember { mutableStateOf(false) }
 
-    DialogHost(visible = showPillDialog) {
+    if (showPillDialog) {
         RedPillDialog(
             alreadyUnlocked = matrixUnlocked,
             onRedPill = { themeViewModel.unlockMatrixBackground() },

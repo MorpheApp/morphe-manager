@@ -153,7 +153,7 @@ private fun DialogButton(
     val clickable = enabled && progress == null
     val shape = rememberPressShape(interactionSource, Defaults.PillShape, clickable)
     val fill = colors.containerColor.let { if (enabled) it else it.copy(alpha = it.alpha * 0.5f) }
-    // Over content scrolling on beneath it, such as a list dialog's footer, the fill blurs what
+    // Over content scrolling on beneath it, such as the footer over a list, the fill blurs what
     // passes under it, so nothing shows through and an outlined button is frosted rather than empty
     val backdrop = LocalGlassBackdrop.current
     val container = if (backdrop != null) Color.Transparent else fill
@@ -380,7 +380,7 @@ data class DialogAction(
 )
 
 /**
- * Footer of a dialog whose only button leaves it, which folds away as the content scrolls on.
+ * Footer of a dialog whose only button leaves it.
  *
  * @param text That button's text, such as Cancel for a dialog something is picked in.
  */
@@ -390,14 +390,12 @@ fun DismissFooter(
     text: String = stringResource(R.string.close),
     enabled: Boolean = true
 ) {
-    FoldsOnScroll {
-        AppDialogOutlinedButton(
-            text = text,
-            onClick = onDismiss,
-            modifier = Modifier.fillMaxWidth(),
-            enabled = enabled
-        )
-    }
+    AppDialogOutlinedButton(
+        text = text,
+        onClick = onDismiss,
+        modifier = Modifier.fillMaxWidth(),
+        enabled = enabled
+    )
 }
 
 /**

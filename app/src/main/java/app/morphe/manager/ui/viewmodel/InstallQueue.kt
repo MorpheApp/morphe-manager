@@ -26,7 +26,7 @@ import java.io.File
 /**
  * A single install request queued on an [InstallQueue].
  *
- * @param appName the name the install overlay shows while this request runs.
+ * @param appName the name shown while this request runs.
  * @param installedApp the tracked app a saved patched APK belongs to, which decides with the
  *        preferred installer whether it is mounted. Null for an APK that belongs to no record.
  * @param builtForMount whether [file] was patched for a root mount, which only works mounted
@@ -71,7 +71,7 @@ class InstallQueue internal constructor(
     var active by mutableStateOf<InstallQueueRequest?>(null)
         private set
 
-    /** Size of the queue as it started, so the overlay can say which item of how many is running. */
+    /** Size of the queue as it started, to say which item of how many is running. */
     var total by mutableIntStateOf(0)
         private set
 
@@ -79,7 +79,7 @@ class InstallQueue internal constructor(
     var position by mutableIntStateOf(0)
         private set
 
-    /** Whether [active] is mounted rather than installed, which the overlay says. */
+    /** Whether [active] is mounted rather than installed. */
     var activeMounts by mutableStateOf(false)
         private set
 
@@ -94,11 +94,11 @@ class InstallQueue internal constructor(
     private var skipped = 0
 
     /**
-     * Whether the overlay standing for the queue is up. Up for the whole queue, also while the next
+     * Whether the page is held back for the queue. It is for the whole of it, also while the next
      * item starts and is not Installing yet, so it does not dip between apps. Only what the
-     * installer asks takes its place.
+     * installer asks goes before it.
      */
-    val overlayShowing: Boolean
+    val isBusy: Boolean
         get() = active != null &&
                 (installer.installState is InstallState.Installing || !installer.asksUser)
 

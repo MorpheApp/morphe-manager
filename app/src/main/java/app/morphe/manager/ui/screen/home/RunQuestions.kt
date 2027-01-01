@@ -41,7 +41,7 @@ fun RunQuestions(homeViewModel: HomeViewModel) {
     ) { homeViewModel.showAndroid11Dialog = false }
 
     // Android 11 Dialog
-    DialogHost(visible = homeViewModel.showAndroid11Dialog) {
+    if (homeViewModel.showAndroid11Dialog) {
         ConfirmDialog(
             title = stringResource(R.string.android_11_bug_dialog_title),
             message = stringResource(R.string.android_11_bug_dialog_description),
@@ -52,9 +52,8 @@ fun RunQuestions(homeViewModel: HomeViewModel) {
         )
     }
 
-    DialogHost(target = flow.question) { question ->
-        // Held, as the run is let go of while the question leaves
-        val packageName = held(flow.session)?.packageName
+    flow.question?.let { question ->
+        val packageName = flow.session?.packageName
         when (question) {
             is PatchFlowQuestion.LowDiskSpace -> LowDiskSpaceDialog(
                 packageName = packageName,
@@ -85,23 +84,19 @@ fun RunQuestions(homeViewModel: HomeViewModel) {
         }
     }
 
-    ProcessingApkOverlay(visible = flow.isProcessingApk)
+    if (flow.isProcessingApk) ProcessingApkDialog()
 }
 
-/** Blocks the screen while an APK given to a run is read and checked in the background. */
+/** Holds the app while an APK given to a run is read and checked in the background. */
 @Composable
-fun ProcessingApkOverlay(visible: Boolean) {
-    Overlay(visible = visible) {
-        PulsingLogoWithCaption(caption = stringResource(R.string.processing_apk))
-    }
-}
+fun ProcessingApkDialog() = BusyDialog(caption = stringResource(R.string.processing_apk))
 
 /**
  * Warning dialog shown before patching starts when the device has less free storage than
  * [thresholdBytes].
  */
 @Composable
-fun DialogHostScope.LowDiskSpaceDialog(
+fun LowDiskSpaceDialog(
     packageName: String?,
     freeBytes: Long,
     thresholdBytes: Long,
@@ -130,7 +125,7 @@ fun DialogHostScope.LowDiskSpaceDialog(
  * @param updates The version waiting for each source, see [PatchBundleRepository.pendingUpdates].
  */
 @Composable
-fun DialogHostScope.OutdatedPatchesDialog(
+fun OutdatedPatchesDialog(
     packageName: String?,
     updates: Map<Int, String>,
     onDismiss: () -> Unit,
@@ -166,27 +161,22 @@ fun DialogHostScope.OutdatedPatchesDialog(
             )
         }
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
-        ) {
-            InfoPanel {
-                updates.forEach { [uid, latest] ->
-                    // Drawn the way the source list draws it, so a source is recognized at a glance
-                    val source = sourcesByUid[uid] ?: return@forEach
-                    IconTextRow(
-                        modifier = Modifier.padding(horizontal = Defaults.SpaceMedium, vertical = Defaults.SpaceSmall),
-                        leadingContent = { BundleIcon(bundle = source, modifier = Modifier.size(32.dp)) },
-                        title = source.displayTitle,
-                        description = listOfNotNull(source.version?.withVersionPrefix(), latest.withVersionPrefix())
-                            .joinToString(" → ")
-                    )
-                }
+        InfoPanel {
+            updates.forEach { [uid, latest] ->
+                // Drawn the way the source list draws it, so a source is recognized at a glance
+                val source = sourcesByUid[uid] ?: return@forEach
+                IconTextRow(
+                    modifier = Modifier.padding(horizontal = Defaults.SpaceMedium, vertical = Defaults.SpaceSmall),
+                    leadingContent = { BundleIcon(bundle = source, modifier = Modifier.size(32.dp)) },
+                    title = source.displayTitle,
+                    description = listOfNotNull(source.version?.withVersionPrefix(), latest.withVersionPrefix())
+                        .joinToString(" → ")
+                )
             }
-            Footnote(
-                text = stringResource(R.string.home_outdated_patches_dialog_warning),
-                tone = SemanticTone.Warning
-            )
         }
+        Footnote(
+            text = stringResource(R.string.home_outdated_patches_dialog_warning),
+            tone = SemanticTone.Warning
+        )
     }
 }

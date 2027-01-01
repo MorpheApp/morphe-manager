@@ -5,15 +5,15 @@
 
 package app.morphe.manager.ui.screen.shared
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import app.morphe.manager.R
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.util.KnownApps
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
@@ -23,23 +23,21 @@ import com.composables.icons.materialsymbols.rounded.*
  * header. Headed by the app as the options that open it are, with the steps below as cards and the
  * guide to them a tap away.
  *
- * @param guideTitle Heads the guide and names the action that opens it.
- * @param guide The guide's sections, each a title over what it explains.
+ * @param guide The page explaining the steps.
  * @param isCreating Covers the page while the files are written, and keeps it from closing.
  */
 @Composable
 fun CreatorScaffold(
     packageName: String,
     title: String,
-    guideTitle: String,
-    guide: List<Pair<String, String>>,
+    guide: Screen.CreatorGuide,
     createEnabled: Boolean,
     isCreating: Boolean,
     onCreate: () -> Unit,
     onBack: () -> Unit,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    var showGuide by rememberSaveable { mutableStateOf(false) }
+    val navigator = LocalNavigator.current
 
     PageScaffold(
         header = {
@@ -53,8 +51,8 @@ fun CreatorScaffold(
             ) {
                 TitleAction(
                     icon = MaterialSymbols.Rounded.Info,
-                    contentDescription = guideTitle,
-                    onClick = { showGuide = true },
+                    contentDescription = stringResource(guide.titleRes),
+                    onClick = { navigator.open(guide) },
                     style = TitleActionStyle.Accent
                 )
             }
@@ -75,13 +73,7 @@ fun CreatorScaffold(
         PageScrollColumn(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall), content = content)
     }
 
-    Overlay(visible = isCreating) {
-        PulsingLogoWithCaption(caption = stringResource(R.string.creating))
-    }
-
-    DialogHost(visible = showGuide) {
-        CreatorGuideDialog(title = guideTitle, sections = guide, onDismiss = { showGuide = false })
-    }
+    if (isCreating) BusyDialog(caption = stringResource(R.string.creating))
 }
 
 /** One step of a creator, headed as the option cards that open it are. */
@@ -90,38 +82,17 @@ fun CreatorCard(title: String, content: @Composable ColumnScope.() -> Unit) {
     OptionCard(OptionHeading(title = title, description = "", required = false, missing = false), content = content)
 }
 
-/** A creator's guide, each section a title over what it explains. */
+/** A creator's guide, each of its [sections] a title over what it explains, set as the steps are. */
 @Composable
-private fun DialogHostScope.CreatorGuideDialog(
-    title: String,
-    sections: List<Pair<String, String>>,
-    onDismiss: () -> Unit
-) {
-    AppDialog(
-        onDismissRequest = onDismiss,
-        title = title,
-        footer = {
-            DismissFooter(onDismiss = onDismiss)
-        }
-    ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
-        ) {
-            sections.forEach { [sectionTitle, body] ->
-                Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall)) {
-                    Text(
-                        text = sectionTitle,
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Text(
-                        text = body,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+fun CreatorGuideScreen(@StringRes titleRes: Int, sections: List<Pair<Int, Int>>, onBack: () -> Unit) {
+    SubpageScaffold(title = stringResource(titleRes), onBack = onBack, spacing = Defaults.SpaceSmall) {
+        sections.forEach { [title, body] ->
+            CreatorCard(title = stringResource(title)) {
+                Text(
+                    text = stringResource(body),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
     }

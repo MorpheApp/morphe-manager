@@ -98,8 +98,8 @@ fun PulsingLogoIndicator(
 }
 
 /**
- * [PulsingLogoIndicator] with a centered caption below the logo, describing the operation running
- * behind a full-screen overlay. [subtitle] names what it runs on and [counter] how far along it is.
+ * [PulsingLogoIndicator] with a centered caption below the logo, describing the operation under way.
+ * [subtitle] names what it runs on and [counter] how far along it is.
  */
 @Composable
 fun PulsingLogoWithCaption(

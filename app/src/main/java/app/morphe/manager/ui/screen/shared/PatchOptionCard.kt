@@ -237,8 +237,7 @@ fun FolderOptionCard(
                 )
             } else {
                 AppDialogTextField(
-                    value = value,
-                    onValueChange = onValueChange,
+                    state = rememberSyncedTextFieldState(value, onValueChange),
                     placeholder = { Text(placeholder, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     isError = heading.missing || isGone,
                     showClearButton = true,

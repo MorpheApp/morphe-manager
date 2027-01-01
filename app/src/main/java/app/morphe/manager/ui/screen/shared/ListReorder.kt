@@ -83,14 +83,14 @@ internal fun ReorderHeaderActions(reorder: ListReorder) {
     BackHandler(onBack = reorder.onCancel ?: onDone)
 
     // An order dragged by hand is lost to a stray tap, so going back to the default one is asked first
-    DialogHost(visible = confirmReset && onReset != null) {
+    if (confirmReset && onReset != null) {
         ConfirmDialog(
             title = stringResource(R.string.reset_order_confirm_title),
             message = stringResource(R.string.reset_order_confirm_message),
             primaryText = stringResource(R.string.reset_order),
             onConfirm = {
                 confirmReset = false
-                onReset?.invoke()
+                onReset()
             },
             onDismiss = { confirmReset = false }
         )

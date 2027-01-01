@@ -120,7 +120,7 @@ fun AppCardColorSelector(
         }
     }
 
-    DialogHost(target = editingStop) { stop ->
+    editingStop?.let { stop ->
         ColorPickerDialog(
             title = stringResource(stop.titleResId),
             // A stop never set stands for the default color it is drawn in

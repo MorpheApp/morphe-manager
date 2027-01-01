@@ -5,12 +5,12 @@
 
 package app.morphe.manager.ui.screen
 
+import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.ViewModelStoreProvider
 import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner
@@ -20,6 +20,7 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import androidx.navigation3.ui.NavDisplay
 import app.morphe.manager.R
 import app.morphe.manager.ui.model.navigation.Screen
@@ -37,25 +38,34 @@ import app.morphe.manager.ui.screen.settings.appearance.CardSwipesScreen
 import app.morphe.manager.ui.screen.settings.appearance.LauncherIconScreen
 import app.morphe.manager.ui.screen.settings.appearance.TranslationLanguageScreen
 import app.morphe.manager.ui.screen.settings.system.AboutScreen
+import app.morphe.manager.ui.screen.settings.system.AppSigningKeyScreen
+import app.morphe.manager.ui.screen.settings.system.InstallerChoiceScreen
 import app.morphe.manager.ui.screen.settings.system.LicenseScreen
 import app.morphe.manager.ui.screen.settings.system.LicensesScreen
 import app.morphe.manager.ui.screen.settings.system.PatchSelectionsScreen
 import app.morphe.manager.ui.screen.settings.system.PeopleScreen
 import app.morphe.manager.ui.screen.settings.system.SavedApksScreen
 import app.morphe.manager.ui.screen.settings.system.SavedPatchesScreen
+import app.morphe.manager.ui.screen.settings.system.SettingsExportScreen
+import app.morphe.manager.ui.screen.settings.system.SettingsImportScreen
+import app.morphe.manager.ui.screen.settings.system.ShizukuStatusScreen
 import app.morphe.manager.ui.screen.shared.Animations
+import app.morphe.manager.ui.screen.shared.CreatorGuideScreen
 import app.morphe.manager.ui.screen.shared.FilePickerScreen
 import app.morphe.manager.ui.screen.shared.HeaderCreatorScreen
 import app.morphe.manager.ui.screen.shared.IconCreatorScreen
 import app.morphe.manager.ui.screen.shared.LocalNavigator
-import app.morphe.manager.ui.screen.shared.ModalLayer
+import app.morphe.manager.ui.screen.shared.LocalPageSettled
+import app.morphe.manager.ui.screen.shared.MoveToCategoryScreen
 import app.morphe.manager.ui.screen.shared.getAsState
 import app.morphe.manager.ui.screen.shared.rememberLatest
 import app.morphe.manager.ui.screen.shared.sharedAxisZEnter
 import app.morphe.manager.ui.screen.shared.sharedAxisZExit
 import app.morphe.manager.ui.screen.sources.ChangelogScreen
+import app.morphe.manager.ui.screen.sources.LinkedSourceScreen
 import app.morphe.manager.ui.screen.sources.SigningKeyScreen
 import app.morphe.manager.ui.screen.sources.SourceAppsScreen
+import app.morphe.manager.ui.screen.sources.SourceFileScreen
 import app.morphe.manager.ui.screen.sources.SourcePatchesScreen
 import app.morphe.manager.ui.viewmodel.BatchPatcherViewModel
 import app.morphe.manager.ui.viewmodel.HomeViewModel
@@ -68,8 +78,12 @@ import app.morphe.manager.ui.viewmodel.RunSetup
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 
-/** Lays the dialogs raised on a screen out over it, so they move with it as navigation does, see [ModalLayer]. */
-private val ModalLayerDecorator = NavEntryDecorator<Screen> { entry -> ModalLayer { entry.Content() } }
+/** Tells what a screen raises over itself whether that screen stands still, see [LocalPageSettled]. */
+internal val PageSettledDecorator = NavEntryDecorator<Screen> { entry ->
+    val transition = LocalNavAnimatedContentScope.current.transition
+    val settled = transition.currentState == EnterExitState.Visible && transition.targetState == EnterExitState.Visible
+    CompositionLocalProvider(LocalPageSettled provides settled) { entry.Content() }
+}
 
 /**
  * The screens the [Navigator] of [mainViewModel] has open, the last one on display.
@@ -82,8 +96,7 @@ fun AppNavigation(
     mainViewModel: MainViewModel,
     homeViewModel: HomeViewModel,
     tour: OnboardingState,
-    background: PatchingBackground,
-    modifier: Modifier = Modifier
+    background: PatchingBackground
 ) {
     val navigator = mainViewModel.navigator
     val showGamesButton by mainViewModel.prefs.showGamesButton.getAsState()
@@ -104,12 +117,11 @@ fun AppNavigation(
 
         NavDisplay(
             backStack = navigator.screens,
-            modifier = modifier,
             onBack = navigator::back,
             entryDecorators = listOf(
                 rememberSaveableStateHolderNavEntryDecorator(),
                 rememberViewModelStoreNavEntryDecorator(stores),
-                ModalLayerDecorator
+                PageSettledDecorator
             ),
             // Every screen opens deeper than the main one along Material's shared Z axis, rather than
             // sideways, which the main screen's own pages already move. Back runs it in reverse, and
@@ -226,7 +238,7 @@ private fun EntryProviderScope<Screen>.runSteps(
         val queue = step.queue ?: return content(flow)
         val batchViewModel = batchPatcherViewModel(queue, stores)
         content(batchViewModel)
-        ProcessingApkOverlay(visible = batchViewModel.isProcessingApk)
+        if (batchViewModel.isProcessingApk) ProcessingApkDialog()
     }
 
     entry<Screen.SourceChoice> { step ->
@@ -357,6 +369,14 @@ private fun EntryProviderScope<Screen>.runOutcomeScreens(navigator: Navigator) {
         )
     }
 
+    entry<Screen.InstallerChoice> { screen ->
+        InstallerChoiceScreen(
+            onInstall = { navigator.closeWith(screen, it) },
+            onOpenShizukuStatus = { navigator.open(Screen.ShizukuStatus) },
+            onBack = { navigator.close(screen) }
+        )
+    }
+
     entry<Screen.ManagerOutdated> { screen ->
         ManagerOutdatedScreen(
             uid = screen.uid,
@@ -370,6 +390,15 @@ private fun EntryProviderScope<Screen>.runOutcomeScreens(navigator: Navigator) {
 
 /** The screens a page picks or makes something on, see [Screen.ForResult]. */
 private fun EntryProviderScope<Screen>.pickerScreens(navigator: Navigator) {
+    entry<Screen.MoveToCategory> { screen ->
+        MoveToCategoryScreen(
+            categories = screen.categories,
+            nameDescription = screen.nameDescription,
+            onMove = { navigator.closeWith(screen, it) },
+            onBack = { navigator.close(screen) }
+        )
+    }
+
     entry<Screen.FilePicker> { screen ->
         FilePickerScreen(
             mimeTypes = screen.mimeTypes,
@@ -387,6 +416,10 @@ private fun EntryProviderScope<Screen>.pickerScreens(navigator: Navigator) {
             onCreated = { navigator.closeWith(screen, it) },
             onBack = { navigator.close(screen) }
         )
+    }
+
+    entry<Screen.CreatorGuide> { screen ->
+        CreatorGuideScreen(titleRes = screen.titleRes, sections = screen.sections, onBack = { navigator.close(screen) })
     }
 
     entry<Screen.HeaderCreator> { screen ->
@@ -461,6 +494,28 @@ private fun EntryProviderScope<Screen>.sourceScreens(navigator: Navigator, homeV
         )
     }
 
+    entry<Screen.LinkedSource> { screen ->
+        LinkedSourceScreen(
+            link = screen.link,
+            onAdd = { options ->
+                homeViewModel.sources.addLinked(screen.link, options)
+                navigator.close(screen)
+            },
+            onBack = { navigator.close(screen) }
+        )
+    }
+
+    entry<Screen.SourceFile> { screen ->
+        SourceFileScreen(
+            uri = screen.uri,
+            onImport = { check, options ->
+                homeViewModel.sources.importFile(screen.uri, check, options)
+                navigator.close(screen)
+            },
+            onBack = { navigator.close(screen) }
+        )
+    }
+
     entry<Screen.SigningKey> { screen ->
         SigningKeyScreen(
             uid = screen.uid,
@@ -508,6 +563,22 @@ private fun EntryProviderScope<Screen>.settingsScreens(
 
     entry<Screen.LauncherIcon> { screen ->
         LauncherIconScreen(onBack = { navigator.close(screen) })
+    }
+
+    entry<Screen.ShizukuStatus> { screen ->
+        ShizukuStatusScreen(onBack = { navigator.close(screen) })
+    }
+
+    entry<Screen.AppSigningKey> { screen ->
+        AppSigningKeyScreen(onBack = { navigator.close(screen) })
+    }
+
+    entry<Screen.SettingsExport> { screen ->
+        SettingsExportScreen(onBack = { navigator.close(screen) })
+    }
+
+    entry<Screen.SettingsImport> { screen ->
+        SettingsImportScreen(onBack = { navigator.close(screen) })
     }
 
     entry<Screen.AccessTokens> { screen ->

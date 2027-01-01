@@ -166,7 +166,7 @@ fun BatchPatcherScreen(
         if (current?.isActive == true) showCancelDialog = true else close()
     }
 
-    DialogHost(visible = showCancelDialog) {
+    if (showCancelDialog) {
         ConfirmDialog(
             title = stringResource(R.string.batch_patch_stop_title),
             message = stringResource(R.string.batch_patch_stop_description),
@@ -181,7 +181,7 @@ fun BatchPatcherScreen(
         )
     }
 
-    DialogHost(visible = showClearDialog) {
+    if (showClearDialog) {
         ConfirmDialog(
             title = stringResource(R.string.batch_queue_clear_title),
             message = stringResource(R.string.batch_queue_clear_description),
@@ -195,7 +195,7 @@ fun BatchPatcherScreen(
     }
 
     // Dismissing stays on the queue, so neither answer is taken for the user
-    DialogHost(visible = showKeepDialog) {
+    if (showKeepDialog) {
         AppDialog(
             onDismissRequest = { showKeepDialog = false },
             title = stringResource(R.string.batch_queue_keep_title),
@@ -219,7 +219,7 @@ fun BatchPatcherScreen(
     }
 
     // While an APK given to an app is read and the app planned again against it
-    ProcessingApkOverlay(visible = viewModel.isProcessingApk)
+    if (viewModel.isProcessingApk) ProcessingApkDialog()
 
     // Helpers are found and started here, while the view model decides when one is asked for
     val helpers = rememberApkDownloadHelpers(
@@ -255,7 +255,7 @@ fun BatchPatcherScreen(
 
     // The question a rooted device asks before a single-app patch, asked here per queued app
     var targetItem by remember { mutableStateOf<BatchPatchItem?>(null) }
-    DialogHost(target = targetItem) { item ->
+    targetItem?.let { item ->
         fun choose(useMount: Boolean) {
             targetItem = null
             viewModel.setInstallTarget(item.id, useMount)
@@ -1119,7 +1119,7 @@ private fun blockerText(item: BatchPatchItem): String? = when (item.state) {
     else -> null
 }
 
-/** The patch is what the user can deselect, while the error itself is left to the dialog. */
+/** The patch is what the user can deselect, while the error itself is left to its own page. */
 @Composable
 private fun failureText(item: BatchPatchItem): String? = if (item.state != BatchItemState.FAILED) null else {
     item.failedPatch?.let { stringResource(R.string.failed_to_execute_patch, it) }

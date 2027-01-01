@@ -215,9 +215,6 @@ fun HomeScreen(
     val updateViewModel = sharedViewModel<UpdateViewModel>()
     val managerDownloadWaiting by updateViewModel.waitingForNetwork.collectAsStateWithLifecycle()
 
-    // All dialogs
-    HomeDialogs(homeViewModel)
-
     InstallerFlowDialogs(installViewModel = installViewModel)
 
     val notifications = HomeNotificationsUi(

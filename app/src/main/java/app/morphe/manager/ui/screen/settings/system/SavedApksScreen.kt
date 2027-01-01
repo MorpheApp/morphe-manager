@@ -150,13 +150,8 @@ fun SavedApksScreen(type: SavedApkType, onBack: () -> Unit) {
     }
 
     var question by remember { mutableStateOf<ApkQuestion?>(null) }
-    var isSelecting by remember { mutableStateOf(false) }
     val selection = rememberSelectionState<String>()
     val selectedItems = items.filter { selection.contains(it.selectionKey) }
-    fun endSelection() {
-        selection.clear()
-        isSelecting = false
-    }
     LaunchedEffect(items) {
         val currentKeys = items.map { it.selectionKey }.toSet()
         selection.retain { it in currentKeys }
@@ -171,7 +166,7 @@ fun SavedApksScreen(type: SavedApkType, onBack: () -> Unit) {
     val zipSaver = rememberDocumentSaver("application/zip") { uri ->
         val exports = zipExports
         zipExports = emptyMap()
-        viewModel.exportZip(uri, exports, onExported = ::endSelection)
+        viewModel.exportZip(uri, exports, onExported = selection::end)
     }
     val zipName = stringResource(texts.zipName)
 
@@ -218,13 +213,13 @@ fun SavedApksScreen(type: SavedApkType, onBack: () -> Unit) {
                     contentDescription = stringResource(R.string.delete_all),
                     onClick = { question = ApkQuestion.DeleteAll },
                     style = TitleActionStyle.Destructive,
-                    enabled = items.isNotEmpty() && !isSelecting
+                    enabled = items.isNotEmpty() && !selection.isActive
                 )
             }
         },
-        bottomBar = if (isSelecting) {
+        bottomBar = if (selection.isActive) {
             {
-                DockedPanel(visible = true, onBack = ::endSelection) {
+                DockedPanel(visible = true, onBack = selection::end) {
                     SelectionActionBar(
                         selectedCount = selectedItems.size,
                         // Scoped to the filtered list so "select all" never reaches hidden entries
@@ -234,13 +229,13 @@ fun SavedApksScreen(type: SavedApkType, onBack: () -> Unit) {
                             context.formatBytes(selectedItems.sumOf { it.fileSize })
                         ),
                         onSelectAll = { selection.setAll(shownItems.map { it.selectionKey }) },
-                        onDeselectAll = { selection.clear() },
-                        onCancel = ::endSelection,
+                        onDeselectAll = selection::clear,
+                        onCancel = selection::end,
                         actions = selectionActions(
                             items = selectedItems,
                             onInstall = { installable ->
                                 startInstallQueue(viewModel.installRequests(installable))
-                                endSelection()
+                                selection.end()
                             },
                             onShare = ::share,
                             onExport = { exports ->
@@ -281,11 +276,8 @@ fun SavedApksScreen(type: SavedApkType, onBack: () -> Unit) {
                     ApkItemCard(
                         data = item,
                         selected = selection.contains(item.selectionKey),
-                        selectionMode = isSelecting,
-                        onToggleSelection = {
-                            isSelecting = true
-                            selection.toggle(item.selectionKey)
-                        },
+                        selectionMode = selection.isActive,
+                        onToggleSelection = { selection.pick(item.selectionKey) },
                         onShare = file?.let { { share(mapOf(it to item.exportFileName)) } },
                         onExport = file?.let { { exporter.export(it, item.exportFileName) } },
                         onInstall = { install(item) }.takeIf { !item.isInstalledOnDevice && file != null },
@@ -300,13 +292,11 @@ fun SavedApksScreen(type: SavedApkType, onBack: () -> Unit) {
         }
     }
 
-    Overlay(visible = viewModel.isExporting) {
-        PulsingLogoWithCaption(caption = stringResource(R.string.exporting_apks))
-    }
+    if (viewModel.isExporting) BusyDialog(caption = stringResource(R.string.exporting_apks))
 
     InstallerFlowDialogs(installViewModel = installViewModel)
 
-    DialogHost(target = question) { asked ->
+    question?.let { asked ->
         ApkQuestionDialog(
             question = asked,
             texts = texts,
@@ -318,7 +308,7 @@ fun SavedApksScreen(type: SavedApkType, onBack: () -> Unit) {
                     is ApkQuestion.Uninstall -> viewModel.uninstall(asked.items)
                 }
                 question = null
-                endSelection()
+                selection.end()
             },
             onDismiss = { question = null }
         )
@@ -387,7 +377,7 @@ private fun selectionActions(
 
 /** Asks [question], naming the app where it is about one APK and counting them where about more. */
 @Composable
-private fun DialogHostScope.ApkQuestionDialog(
+private fun ApkQuestionDialog(
     question: ApkQuestion,
     texts: SavedApkTexts,
     allItems: List<ApkItemData>,

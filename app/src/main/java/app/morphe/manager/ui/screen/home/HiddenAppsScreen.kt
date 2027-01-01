@@ -42,16 +42,10 @@ fun HiddenAppsScreen(
 
     // The apps bringing back several at once is asked about for
     var pendingUnhide by remember { mutableStateOf<List<HomeAppItem>?>(null) }
-    var isSelecting by remember { mutableStateOf(false) }
     val selection = rememberSelectionState<String>()
-    fun endSelection() {
-        selection.clear()
-        isSelecting = false
-    }
     LaunchedEffect(items) {
         val ids = items.mapTo(HashSet()) { it.id }
         selection.retain { it in ids }
-        if (selection.isEmpty) isSelecting = false
     }
 
     PageScaffold(
@@ -64,7 +58,7 @@ fun HiddenAppsScreen(
             ) {
                 // Gives way to the selection bar, which brings back whatever part of the list is picked
                 AnimatedVisibility(
-                    visible = items.isNotEmpty() && !isSelecting,
+                    visible = items.isNotEmpty() && !selection.isActive,
                     enter = Animations.headerActionEnter,
                     exit = Animations.headerActionExit
                 ) {
@@ -77,14 +71,14 @@ fun HiddenAppsScreen(
                 }
             }
         },
-        bottomBar = if (isSelecting) {
+        bottomBar = if (selection.isActive) {
             {
-                DockedPanel(visible = true, onBack = ::endSelection) {
+                DockedPanel(visible = true, onBack = selection::end) {
                     SelectionActionBar(
                         selectedCount = selection.size,
                         totalCount = items.size,
                         onSelectAll = { selection.setAll(items.map { it.id }) },
-                        onDeselectAll = { selection.clear() },
+                        onDeselectAll = selection::clear,
                         actions = listOf(
                             SelectionAction(
                                 icon = MaterialSymbols.Rounded.Visibility,
@@ -93,7 +87,7 @@ fun HiddenAppsScreen(
                                 tone = ActionTone.Tertiary
                             )
                         ),
-                        onCancel = ::endSelection
+                        onCancel = selection::end
                     )
                 }
             }
@@ -114,11 +108,8 @@ fun HiddenAppsScreen(
                 items(items = items, key = { it.id }) { item ->
                     HiddenAppCard(
                         item = item,
-                        selected = selection.contains(item.id).takeIf { isSelecting },
-                        onToggleSelection = {
-                            isSelecting = true
-                            selection.toggle(item.id)
-                        },
+                        selected = selection.contains(item.id).takeIf { selection.isActive },
+                        onToggleSelection = { selection.pick(item.id) },
                         onUnhide = unhideReporting(item, homeApps::unhideApp),
                         onOpenPatches = { onOpenPatches(item) },
                         modifier = Modifier.animatedListItem(this)
@@ -128,7 +119,7 @@ fun HiddenAppsScreen(
         }
     }
 
-    DialogHost(target = pendingUnhide) { apps ->
+    pendingUnhide?.let { apps ->
         ConfirmDialog(
             title = pluralStringResource(R.plurals.home_apps_unhide_title, apps.size, apps.size.toString()),
             message = stringResource(R.string.home_apps_unhide_message),
@@ -137,7 +128,7 @@ fun HiddenAppsScreen(
             onConfirm = messages.confirming(appsShownMessage(apps)) {
                 pendingUnhide = null
                 apps.forEach { homeApps.unhideApp(it.id) }
-                endSelection()
+                selection.end()
             },
             onDismiss = { pendingUnhide = null },
             items = apps.map { ConfirmItem(MaterialSymbols.Rounded.Visibility, it.displayName) }

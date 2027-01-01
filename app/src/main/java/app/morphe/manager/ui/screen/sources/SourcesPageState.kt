@@ -47,8 +47,8 @@ class SourcesPageState internal constructor(
 
     var isListOptionsOpen by mutableStateOf(false)
 
-    var isSelecting by mutableStateOf(false)
-        private set
+    val isSelecting: Boolean
+        get() = selection.isActive
 
     var reorder by mutableStateOf<SourceReorder?>(null)
         private set
@@ -101,14 +101,10 @@ class SourcesPageState internal constructor(
         isAddingSource = false
         isListOptionsOpen = false
         closeCategory()
-        isSelecting = true
-        selection.setAll(listOf(uid))
+        selection.pick(uid)
     }
 
-    fun exitSelection() {
-        isSelecting = false
-        selection.clear()
-    }
+    fun exitSelection() = selection.end()
 
     /** Opens the actions of the [category] long-pressed. */
     fun openCategory(category: Category) {

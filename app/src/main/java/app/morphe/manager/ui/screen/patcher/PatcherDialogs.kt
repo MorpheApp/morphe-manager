@@ -14,7 +14,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -34,7 +33,7 @@ import org.koin.compose.koinInject
  * intent. Offered before the install rather than the run, because only the output carries the name.
  */
 @Composable
-fun DialogHostScope.RenameWarningDialog(
+fun RenameWarningDialog(
     warning: RenameWarning,
     onContinue: () -> Unit,
     onDismiss: () -> Unit
@@ -52,25 +51,19 @@ fun DialogHostScope.RenameWarningDialog(
             )
         }
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            InfoPanel {
-                InfoRow(
-                    icon = MaterialSymbols.Rounded.Inventory_2,
-                    label = stringResource(R.string.patcher_rename_result_package),
-                    value = warning.resultPackageName
-                )
-            }
+        InfoPanel {
+            InfoRow(
+                icon = MaterialSymbols.Rounded.Inventory_2,
+                label = stringResource(R.string.patcher_rename_result_package),
+                value = warning.resultPackageName
+            )
+        }
 
-            if (warning.replacesExisting) {
-                Footnote(
-                    text = stringResource(R.string.patcher_rename_replaces),
-                    tone = SemanticTone.Warning
-                )
-            }
+        if (warning.replacesExisting) {
+            Footnote(
+                text = stringResource(R.string.patcher_rename_replaces),
+                tone = SemanticTone.Warning
+            )
         }
     }
 }
@@ -83,7 +76,7 @@ fun DialogHostScope.RenameWarningDialog(
  * the whole point of a saved selection.
  */
 @Composable
-fun DialogHostScope.MissingPatchesDialog(
+fun MissingPatchesDialog(
     patchNames: List<String>,
     onContinue: () -> Unit,
     onDismiss: () -> Unit
@@ -92,6 +85,7 @@ fun DialogHostScope.MissingPatchesDialog(
         onDismissRequest = onDismiss,
         title = stringResource(R.string.patcher_missing_patches_title),
         description = stringResource(R.string.patcher_missing_patches_description),
+        dismissOnTapBeside = false,
         footer = {
             AppDialogButtonRow(
                 primaryText = stringResource(R.string.continue_),
@@ -131,7 +125,7 @@ fun DialogHostScope.MissingPatchesDialog(
  * Then there is no permission worth asking for, and [onClearPaths] drops the paths instead.
  */
 @Composable
-fun DialogHostScope.UnusableOptionPathsDialog(
+fun UnusableOptionPathsDialog(
     failures: List<PathValidationResult>,
     onRetryAfterPermission: () -> Unit,
     onDismiss: () -> Unit,
@@ -178,6 +172,7 @@ fun DialogHostScope.UnusableOptionPathsDialog(
                 else -> R.string.patcher_storage_permission_description_legacy
             }
         ),
+        dismissOnTapBeside = false,
         footer = {
             val clearPaths = DialogAction(
                 text = stringResource(R.string.patcher_option_paths_clear),
@@ -230,54 +225,52 @@ fun DialogHostScope.UnusableOptionPathsDialog(
             )
         }
     ) {
-        FoldingColumn(spacing = Defaults.SpaceLarge, modifier = Modifier.fillMaxWidth()) {
-            // Shown on Android 10 and below after the user taps "Deny" on the
-            // WRITE_EXTERNAL_STORAGE prompt. Explains they must either grant the
-            // permission or move the files to the private app directory
-            FoldingVisibility(visible = permissionDenied.value) {
-                Notice(
-                    text = stringResource(R.string.patcher_storage_permission_denied_warning),
-                    tone = SemanticTone.Error,
-                    icon = MaterialSymbols.Rounded.Lock
-                )
-            }
+        // Shown on Android 10 and below after the user taps "Deny" on the
+        // WRITE_EXTERNAL_STORAGE prompt. Explains they must either grant the
+        // permission or move the files to the private app directory
+        FoldingVisibility(visible = permissionDenied.value) {
+            Notice(
+                text = stringResource(R.string.patcher_storage_permission_denied_warning),
+                tone = SemanticTone.Error,
+                icon = MaterialSymbols.Rounded.Lock
+            )
+        }
 
-            // One row per failing path, marked by what is wrong with it
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(CompactCardSpacing)
-            ) {
-                val colors = MaterialTheme.colorScheme
-                failures.forEach { failure ->
-                    val [icon, reasonRes] = when (failure.reason) {
-                        PathValidationResult.Reason.NotReadable ->
-                            MaterialSymbols.Rounded.Lock to R.string.patcher_storage_badge_denied
-                        PathValidationResult.Reason.Missing ->
-                            MaterialSymbols.Rounded.Folder_off to R.string.patcher_storage_badge_missing
-                        PathValidationResult.Reason.Rejected ->
-                            MaterialSymbols.Rounded.Error to R.string.patcher_storage_badge_rejected
+        // One row per failing path, marked by what is wrong with it
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(CompactCardSpacing)
+        ) {
+            val colors = MaterialTheme.colorScheme
+            failures.forEach { failure ->
+                val [icon, reasonRes] = when (failure.reason) {
+                    PathValidationResult.Reason.NotReadable ->
+                        MaterialSymbols.Rounded.Lock to R.string.patcher_storage_badge_denied
+                    PathValidationResult.Reason.Missing ->
+                        MaterialSymbols.Rounded.Folder_off to R.string.patcher_storage_badge_missing
+                    PathValidationResult.Reason.Rejected ->
+                        MaterialSymbols.Rounded.Error to R.string.patcher_storage_badge_rejected
+                }
+                CompactListCard(onClick = null) {
+                    CompactCardIconTile(containerColor = colors.errorContainer, contentColor = colors.onErrorContainer) {
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = stringResource(reasonRes),
+                            modifier = Modifier.size(CompactCardGlyphSize)
+                        )
                     }
-                    CompactListCard(onClick = null) {
-                        CompactCardIconTile(containerColor = colors.errorContainer, contentColor = colors.onErrorContainer) {
-                            Icon(
-                                imageVector = icon,
-                                contentDescription = stringResource(reasonRes),
-                                modifier = Modifier.size(CompactCardGlyphSize)
-                            )
-                        }
-                        CardHeadingText(name = failure.patchName, description = failure.path, modifier = Modifier.weight(1f))
-                    }
+                    CardHeadingText(name = failure.patchName, description = failure.path, modifier = Modifier.weight(1f))
                 }
             }
+        }
 
-            // Show hint so user knows the workaround even if they dismiss
-            if (storageAccessCanHelp) {
-                Footnote(
-                    text = stringResource(R.string.patcher_storage_permission_hint),
-                    tone = SemanticTone.Warning,
-                    icon = MaterialSymbols.Rounded.Folder_off
-                )
-            }
+        // Show hint so user knows the workaround even if they dismiss
+        if (storageAccessCanHelp) {
+            Footnote(
+                text = stringResource(R.string.patcher_storage_permission_hint),
+                tone = SemanticTone.Warning,
+                icon = MaterialSymbols.Rounded.Folder_off
+            )
         }
     }
 }
@@ -287,7 +280,7 @@ fun DialogHostScope.UnusableOptionPathsDialog(
  * Directs the user to the system dialog to grant the exclusion.
  */
 @Composable
-fun DialogHostScope.BatteryOptimizationDialog(
+fun BatteryOptimizationDialog(
     onResult: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -296,6 +289,7 @@ fun DialogHostScope.BatteryOptimizationDialog(
         onDismissRequest = onResult,
         title = stringResource(R.string.battery_optimization_dialog_title),
         description = stringResource(R.string.battery_optimization_dialog_description),
+        dismissOnTapBeside = false,
         footer = {
             AppDialogButtonRow(
                 primaryText = stringResource(R.string.allow),

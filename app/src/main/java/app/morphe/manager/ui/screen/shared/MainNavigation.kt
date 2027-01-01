@@ -20,7 +20,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -98,7 +97,7 @@ fun MainPagerScaffold(
             label = stringResource(target.titleRes),
             contentDescription = settingsDescription.takeIf { target == MainPage.SETTINGS },
             modifier = onItemPositioned?.let { onPositioned ->
-                Modifier.onGloballyPositioned { onPositioned(target, it.boundsInWindow()) }
+                Modifier.onGloballyPositioned { onPositioned(target, it.boundsOnScreen()) }
             } ?: Modifier
         )
     }

@@ -16,7 +16,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.zIndex
 import app.morphe.manager.domain.manager.HomeAppCategoryViewMode
@@ -24,6 +23,7 @@ import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.model.HomeSwipes
 import app.morphe.manager.ui.screen.shared.DragHandle
+import app.morphe.manager.ui.screen.shared.boundsOnScreen
 import app.morphe.manager.ui.screen.shared.moved
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.ReorderableLazyListState
@@ -284,7 +284,7 @@ internal fun LazyListScope.flatAppCards(
                 .then(
                     if (index == 0 && onboardingState != null)
                         Modifier.onGloballyPositioned { coords ->
-                            onboardingState.firstAppCardBounds = coords.boundsInWindow()
+                            onboardingState.firstAppCardBounds = coords.boundsOnScreen()
                         }
                     else Modifier
                 )

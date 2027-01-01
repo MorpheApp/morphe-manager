@@ -25,7 +25,6 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
-import app.morphe.manager.ui.screen.shared.opaqueModalOpen
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.coroutineScope
@@ -50,20 +49,16 @@ private const val MAX_TILT_ACCELERATION = 3f
 internal const val BACKGROUND_STEP_INTERVAL_MS = 16f
 
 /**
- * Runs [frameLoop] for as long as the host stays resumed and nothing opaque covers it, cancelling
- * the moment either stops holding. A background left ticking behind the lock screen, another
- * activity or a full-screen dialog keeps the frame clock awake and repaints the canvas for nobody.
- * Sheets are deliberately not included: the backdrop still shows around them.
+ * Runs [frameLoop] for as long as the host stays resumed, cancelling the moment it no longer is. A
+ * background left ticking behind the lock screen or another activity keeps the frame clock awake
+ * and repaints the canvas for nobody.
  * Named with uppercase as required by Compose convention for Unit-returning Composables.
  */
 @Composable
 fun AnimationFrameEffect(frameLoop: suspend CoroutineScope.() -> Unit) {
     val lifecycleOwner = LocalLifecycleOwner.current
-    val covered = opaqueModalOpen()
 
-    LaunchedEffect(lifecycleOwner, covered) {
-        if (covered) return@LaunchedEffect
-
+    LaunchedEffect(lifecycleOwner) {
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             frameLoop()
         }

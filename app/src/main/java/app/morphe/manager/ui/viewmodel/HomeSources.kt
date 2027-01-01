@@ -5,7 +5,6 @@
 
 package app.morphe.manager.ui.viewmodel
 
-import android.annotation.SuppressLint
 import android.app.Application
 import android.content.ContentResolver
 import android.content.Intent
@@ -19,31 +18,21 @@ import app.morphe.manager.domain.bundles.RemotePatchBundle
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository.LocalFileCheck
 import app.morphe.manager.domain.repository.SourceMuteRepository
+import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.ui.model.NewSourceOptions
+import app.morphe.manager.ui.model.SourceLink
 import app.morphe.manager.ui.model.SourceScope
 import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.util.*
-import androidx.compose.ui.graphics.Color
-import app.morphe.manager.notification.UserMessages
-import app.morphe.manager.ui.theme.gradientColors
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import java.io.FileNotFoundException
 import java.io.InputStream
 import java.util.Locale
 import kotlin.time.Duration.Companion.minutes
@@ -53,9 +42,8 @@ import kotlin.time.Duration.Companion.seconds
 private val NEW_SOURCE_LOAD_TIMEOUT = 10.minutes
 
 /**
- * The patch sources as the home screen manages them: adding them from links and files, importing
- * a file opened elsewhere, changing and removing them, and the dialogs all of that asks through.
- * Owned by [HomeViewModel], as the sources page and the home screen share these dialogs.
+ * The patch sources as the user manages them: adding them from links and files, changing and
+ * removing them. Owned by [HomeViewModel], so what it has begun goes on whichever screen is open.
  */
 class HomeSources(
     private val coroutineScope: CoroutineScope,
@@ -69,120 +57,6 @@ class HomeSources(
     private val sourceMuteRepository: SourceMuteRepository
 ) {
     private val contentResolver: ContentResolver = app.contentResolver
-
-    // Dialog visibility states
-    var bundleToRename by mutableStateOf<PatchBundleSource?>(null)
-    var showRenameBundleDialog by mutableStateOf(false)
-
-    /** A source a link asks to add, as much of it as [scope] says. */
-    data class DeepLinkSource(
-        val url: String,
-        val name: String?,
-        val scope: SourceScope = SourceScope.Whole
-    ) {
-        companion object {
-            /**
-             * The source an add-source link asks for, null for any other link. The website fires one as
-             * an explicit-package `intent://`.
-             * Format: `https://morphe.software/add-source?<host>=owner/repo(&name=…)(&app=package&appName=…)`,
-             * where the host is the [CodeHost.key] of the repository's host. Other hosts are not accepted.
-             */
-            fun from(link: Uri): DeepLinkSource? {
-                val isAddSource = link.scheme == "https" &&
-                        link.host == MORPHE_WEBSITE_HOST &&
-                        link.path?.startsWith(ADD_SOURCE_PATH) == true
-                if (!isAddSource) return null
-
-                fun param(key: String) = link.getQueryParameter(key)?.takeIf { it.isNotBlank() }
-
-                // The website names the host by the same key the manager builds these links with
-                val url = CodeHost.entries.firstNotNullOfOrNull { host ->
-                    param(host.key)?.let { "https://${host.host}/$it" }
-                } ?: return null
-                return DeepLinkSource(
-                    url = url,
-                    name = param("name"),
-                    scope = SourceScope.fromLink(app = param("app"), appName = param("appName"))
-                )
-            }
-        }
-    }
-
-    /** A source a deep link named, with what its confirmation shows beside the link itself. */
-    data class DeepLinkOffer(
-        val source: DeepLinkSource,
-        /** The app a link for one app names. */
-        val appName: String?,
-        val appGradientColors: List<Color>?,
-        val isAdded: Boolean,
-        /** Whether the source is here but kept from the app the link names. */
-        val isAppLeftOut: Boolean
-    )
-
-    private val pendingDeepLink = MutableStateFlow<DeepLinkSource?>(null)
-
-    /**
-     * The source a deep link named, waiting on confirmation. Read again as the sources load, since a
-     * link that starts the app arrives before they do.
-     */
-    @OptIn(ExperimentalCoroutinesApi::class)
-    val deepLinkOffer: StateFlow<DeepLinkOffer?> = pendingDeepLink.flatMapLatest { source ->
-        if (source == null) return@flatMapLatest flowOf(null)
-        combine(
-            patchBundleRepository.sources,
-            patchBundleRepository.allAppMetadata,
-            sourceMuteRepository.mutedSources
-        ) { _, appMetadata, keptFrom ->
-            val existingUid = patchBundleRepository.existingSourceUid(source.url)
-            val app = source.scope as? SourceScope.App
-            val metadata = app?.let { appMetadata[it.packageName] }
-            DeepLinkOffer(
-                source = source,
-                // The source is not read yet, so a name another source knows wins over the one the link gives
-                appName = app?.let { metadata?.displayName ?: it.appName ?: it.packageName },
-                appGradientColors = metadata?.gradientColors,
-                isAdded = existingUid != null,
-                isAppLeftOut = app != null && existingUid != null && existingUid in keptFrom[app.packageName].orEmpty()
-            )
-        }
-    }.stateIn(coroutineScope, SharingStarted.Eagerly, null)
-
-    /** Asks whether to add the source a deep link named, instead of adding it silently. */
-    fun offerDeepLinkSource(source: DeepLinkSource) {
-        pendingDeepLink.value = source
-    }
-
-    /**
-     * A .mpp file opened from a file manager, with its manifest and what importing it would do,
-     * both null while they are read.
-     */
-    data class PendingMpp(val uri: Uri, val fileName: String?, val manifest: MppManifest?, val check: LocalFileCheck?)
-
-    // .mpp file opened from file manager: pending confirmation dialog
-    var pendingMpp by mutableStateOf<PendingMpp?>(null)
-        private set
-
-    /** Asks whether to import the .mpp file at [uri], reading what importing it would do meanwhile. */
-    fun openMpp(uri: Uri) {
-        val pending = PendingMpp(uri, uri.displayName(contentResolver), manifest = null, check = null)
-        pendingMpp = pending
-        coroutineScope.launch {
-            val [manifest, check] = inspectLocalFile(uri)
-            // A file opened in the meantime, or a dismissed prompt, is not described by this one
-            if (pendingMpp == pending) pendingMpp = pending.copy(manifest = manifest, check = check)
-        }
-    }
-
-    /** Imports the opened file the way the add source panel would, updating the source it is a version of. */
-    fun confirmMppImport(options: NewSourceOptions) {
-        val pending = pendingMpp ?: return
-        pendingMpp = null
-        importOf(pending.uri, pending.check)?.let { importLocalSources(listOf(it), options) }
-    }
-
-    fun dismissMppImport() {
-        pendingMpp = null
-    }
 
     /**
      * A file picked in the add source panel, with the bundle name its manifest declares and what
@@ -224,27 +98,13 @@ class HomeSources(
         pickedBundles = pickedBundles + fresh
         fresh.filter { it.check == null }.forEach { picked ->
             coroutineScope.launch {
-                val [manifest, check] = inspectLocalFile(picked.uri)
+                val file = withContext(Dispatchers.IO) { patchBundleRepository.readBundleFile(contentResolver, picked.uri) }
                 pickedBundles = pickedBundles.map {
-                    if (it.uri == picked.uri) it.copy(bundleName = manifest?.name, check = check) else it
+                    if (it.uri == picked.uri) it.copy(bundleName = file.manifest?.name, check = file.check) else it
                 }
             }
         }
     }
-
-    /** The manifest of [uri] and what importing it would do, a file that cannot be read being no bundle. */
-    private suspend fun inspectLocalFile(uri: Uri): Pair<MppManifest?, LocalFileCheck> {
-        val manifest = withContext(Dispatchers.IO) { uri.readMppManifest(contentResolver) }
-        val check = runCatching {
-            patchBundleRepository.checkLocal(manifest?.name) { openLocalFile(uri) }
-        }.getOrElse { LocalFileCheck.NotBundle }
-        return manifest to check
-    }
-
-    /** Opens [uri] for reading, closed by whoever reads it. */
-    @SuppressLint("Recycle")
-    private fun openLocalFile(uri: Uri): InputStream =
-        contentResolver.openInputStream(uri) ?: throw FileNotFoundException("Unable to open $uri")
 
     /**
      * The import [check] calls for, as [importLocalSources] takes it: a new bundle as a source of its
@@ -254,6 +114,11 @@ class HomeSources(
         is LocalFileCheck.New -> uri to null
         is LocalFileCheck.Update -> uri to check.uid
         else -> null
+    }
+
+    /** Imports the file at [uri] the way the add source panel would, updating the source it is a version of. */
+    fun importFile(uri: Uri, check: LocalFileCheck, options: NewSourceOptions) {
+        importOf(uri, check)?.let { importLocalSources(listOf(it), options) }
     }
 
     fun unpickBundle(uri: Uri) {
@@ -439,7 +304,7 @@ class HomeSources(
             // Provider may not support persistable permissions; fall back to transient grant
         }
 
-        val openStream: suspend () -> InputStream = { openLocalFile(patchBundle) }
+        val openStream: suspend () -> InputStream = { contentResolver.openBundleFile(patchBundle) }
         return try {
             if (replacingUid != null) {
                 patchBundleRepository.replaceLocal(replacingUid, openStream)
@@ -461,52 +326,32 @@ class HomeSources(
     }
 
     /**
-     * User confirmed adding the source from the deep link confirmation dialog.
+     * Adds the source a [link] names, as much of it as the link asks for.
      *
      * A link for one app from a source that is already here only asks for that app, so it is
      * brought back to the source rather than the source being refused as a duplicate.
      */
-    fun confirmDeepLinkSource(options: NewSourceOptions) {
-        val source = pendingDeepLink.value ?: return
-        pendingDeepLink.value = null
-        val scope = source.scope
-        val existingUid = patchBundleRepository.existingSourceUid(source.url)
+    fun addLinked(link: SourceLink, options: NewSourceOptions) {
+        val scope = link.scope
+        val existingUid = patchBundleRepository.existingSourceUid(link.url)
         if (scope is SourceScope.App && existingUid != null) {
             coroutineScope.launch { sourceMuteRepository.unmuteApps(existingUid, listOf(scope.packageName)) }
         } else {
-            createRemoteSources(listOf(source.url), options, scope)
+            createRemoteSources(listOf(link.url), options, scope)
         }
     }
 
-    /** User dismissed the deep link confirmation dialog. */
-    fun dismissDeepLinkSource() {
-        pendingDeepLink.value = null
-    }
-
-    /**
-     * Names [bundleToRename] [displayName], or gives it back its own name when that is blank. The
-     * dialog stays up on a name another source already has, for the user to pick another.
-     */
-    fun renameBundle(displayName: String) {
-        val bundle = bundleToRename ?: return
+    /** Names [bundle] [displayName], or gives it back its own name when that is blank. */
+    fun renameSource(bundle: PatchBundleSource, displayName: String) = coroutineScope.launch {
         val newName = displayName.trim().ifEmpty { null }
-        coroutineScope.launch {
-            when (patchBundleRepository.setDisplayName(bundle.uid, newName)) {
-                PatchBundleRepository.DisplayNameUpdateResult.SUCCESS -> {
-                    dismissRenameBundle()
-                    messages.show(R.string.sources_dialog_renamed, newName ?: bundle.name)
-                }
-                PatchBundleRepository.DisplayNameUpdateResult.NO_CHANGE -> dismissRenameBundle()
-                PatchBundleRepository.DisplayNameUpdateResult.DUPLICATE ->
-                    messages.show(R.string.sources_dialog_duplicate_name_error)
-                PatchBundleRepository.DisplayNameUpdateResult.NOT_FOUND ->
-                    messages.show(R.string.sources_dialog_missing_error)
-            }
+        when (patchBundleRepository.setDisplayName(bundle.uid, newName)) {
+            PatchBundleRepository.DisplayNameUpdateResult.SUCCESS ->
+                messages.show(R.string.sources_dialog_renamed, newName ?: bundle.name)
+            PatchBundleRepository.DisplayNameUpdateResult.NO_CHANGE -> {}
+            PatchBundleRepository.DisplayNameUpdateResult.DUPLICATE ->
+                messages.show(R.string.sources_dialog_duplicate_name_error)
+            PatchBundleRepository.DisplayNameUpdateResult.NOT_FOUND ->
+                messages.show(R.string.sources_dialog_missing_error)
         }
-    }
-
-    fun dismissRenameBundle() {
-        showRenameBundleDialog = false
-        bundleToRename = null
     }
 }

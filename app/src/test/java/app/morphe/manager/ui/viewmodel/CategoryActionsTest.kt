@@ -8,6 +8,7 @@ package app.morphe.manager.ui.viewmodel
 import android.app.Application
 import android.content.Context
 import app.morphe.manager.domain.manager.CategoryStore
+import app.morphe.manager.ui.model.CategoryTarget
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -25,20 +26,20 @@ class CategoryActionsTest {
 
     @Test
     fun `a selection is moved into a new category and out of it`() {
-        actions.moveToNew(setOf(1, 2), "Video")
+        actions.move(setOf(1, 2), CategoryTarget.New("Video"))
         val video = store.state.value.categories.single()
         assertEquals("Video", video.name)
         assertEquals(mapOf("1" to video.id, "2" to video.id), store.state.value.assignments)
 
-        actions.move(setOf(1), null)
+        actions.move(setOf(1), CategoryTarget.Existing(null))
         assertEquals(mapOf("2" to video.id), store.state.value.assignments)
     }
 
     @Test
     fun `a blank name moves nothing`() {
-        actions.moveToNew(setOf(1), "Video")
+        actions.move(setOf(1), CategoryTarget.New("Video"))
         val before = store.state.value
-        actions.moveToNew(setOf(1), "  ")
+        actions.move(setOf(1), CategoryTarget.New("  "))
         assertEquals(before, store.state.value)
     }
 }

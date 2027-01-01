@@ -55,10 +55,10 @@ internal fun SettingsSubpageContent(
         SettingsSubpage.PATCH_OPTIONS -> PatchOptionsSection(homeViewModel, onOpen)
         SettingsSubpage.APPEARANCE -> AppearanceSettings(onOpen)
         SettingsSubpage.NOTIFICATIONS -> NotificationsSettings()
-        SettingsSubpage.INSTALLER -> InstallerSettings()
+        SettingsSubpage.INSTALLER -> InstallerSettings(onOpen)
         SettingsSubpage.PATCHER -> PatcherSettings()
         SettingsSubpage.STORAGE -> StorageSettings(onOpen)
-        SettingsSubpage.SETTINGS_BACKUP -> SettingsBackupSettings()
+        SettingsSubpage.SETTINGS_BACKUP -> SettingsBackupSettings(onOpen)
         SettingsSubpage.APK_DOWNLOAD_HELPERS -> ApkDownloadHelpersSettings()
         SettingsSubpage.ABOUT -> AboutSettings(onOpen = onOpen, onStartTour = onStartTour)
     }

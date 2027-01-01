@@ -22,7 +22,6 @@ import app.morphe.manager.domain.apk.AppDataSource
 import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.installer.RootInstaller
-import app.morphe.manager.domain.installer.SessionInstaller
 import app.morphe.manager.domain.manager.AfterPatching
 import app.morphe.manager.domain.manager.AutoUpdates
 import app.morphe.manager.domain.manager.PreferencesManager
@@ -314,15 +313,8 @@ class SettingsViewModel(
         )
     }
 
-    /** What stands between Shizuku and an install, followed while something shows it. */
-    val shizukuStatus: Flow<SessionInstaller.ShizukuStatus> = installerManager.shizukuStatusUpdates
-
     fun parseInstallerToken(preference: String): InstallerManager.Token =
         installerManager.parseToken(preference)
-
-    fun openShizukuApp(): Boolean = installerManager.openShizukuApp()
-
-    fun requestShizukuPermission(): Boolean = installerManager.requestShizukuPermission()
 
     /** Summary flow: packageName → (bundleUid → patchCount) */
     val selectionsSummary: StateFlow<Map<String, Map<Int, Int>>> =

@@ -62,7 +62,7 @@ data class ColorPickerToggle(
  *   list where a palette would only be noise.
  */
 @Composable
-fun DialogHostScope.ColorPickerDialog(
+fun ColorPickerDialog(
     title: String,
     currentColor: String,
     onColorSelected: (String) -> Unit,
@@ -108,6 +108,7 @@ fun DialogHostScope.ColorPickerDialog(
     AppDialog(
         onDismissRequest = onDismiss,
         title = title,
+        dismissOnTapBeside = false,
         footer = {
             AppDialogButtonRow(
                 primaryText = stringResource(R.string.save),
@@ -153,8 +154,7 @@ fun DialogHostScope.ColorPickerDialog(
 
         val hexField: @Composable () -> Unit = {
             AppDialogTextField(
-                value = hexInput,
-                onValueChange = { input ->
+                state = rememberSyncedTextFieldState(hexInput) { input ->
                     hexInput = input
                     val parsed = input.toColorOrNull()
                     if (parsed != null) {

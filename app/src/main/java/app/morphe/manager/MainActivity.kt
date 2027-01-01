@@ -41,6 +41,7 @@ import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.notification.UpdateNotifications
 import app.morphe.manager.service.ForegroundWork
 import app.morphe.manager.ui.model.ChangelogRequest
+import app.morphe.manager.ui.model.SourceLink
 import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.screen.AppNavigation
 import app.morphe.manager.ui.screen.home.ExternalBatchPatchDialog
@@ -48,17 +49,11 @@ import app.morphe.manager.ui.screen.home.OnboardingState
 import app.morphe.manager.ui.screen.home.OnboardingTour
 import app.morphe.manager.ui.screen.patcher.PatchingBackground
 import app.morphe.manager.ui.screen.shared.AnimatedBackground
-import app.morphe.manager.ui.screen.shared.DialogHost
-import app.morphe.manager.ui.screen.shared.LocalGlassBackdrop
 import app.morphe.manager.ui.screen.shared.MessageHost
-import app.morphe.manager.ui.screen.shared.ModalLayer
 import app.morphe.manager.ui.screen.shared.RandomBackground
-import app.morphe.manager.ui.screen.shared.backdropSource
 import app.morphe.manager.ui.screen.shared.getAsState
-import app.morphe.manager.ui.screen.shared.rememberGlassBackdrop
 import app.morphe.manager.ui.screen.shared.rememberRandomBackground
 import app.morphe.manager.ui.theme.*
-import app.morphe.manager.ui.viewmodel.HomeSources
 import app.morphe.manager.ui.viewmodel.HomeViewModel
 import app.morphe.manager.ui.viewmodel.MainViewModel
 import app.morphe.manager.util.*
@@ -192,10 +187,7 @@ class MainActivity : ComponentActivity() {
             ) {
                 CompositionLocalProvider(LocalUiScale provides attachedScale) {
                     MessageHost(modifier = Modifier.fillMaxSize()) {
-                        // Dialogs raised over whichever screen is open, such as a batch run another app asks for
-                        ModalLayer {
-                            MorpheManager(mainViewModel, homeViewModel)
-                        }
+                        MorpheManager(mainViewModel, homeViewModel)
                     }
                 }
             }
@@ -272,7 +264,7 @@ class MainActivity : ComponentActivity() {
                     // A file opened with the app, which can only be a patch source
                     homeViewModel.openIncomingFile(data, shared = false)
                 } else {
-                    HomeSources.DeepLinkSource.from(data)?.let(homeViewModel::handleDeepLinkAddSource)
+                    SourceLink.from(data)?.let(homeViewModel::openSourceLink)
                 }
             }
         }
@@ -360,7 +352,7 @@ private fun MorpheManager(mainViewModel: MainViewModel, homeViewModel: HomeViewM
     // Read once per launch, so an event that begins while the app is open waits for the next one
     val seasonalEvent = remember { SeasonalEvent.on() }
 
-    DialogHost(target = mainViewModel.batchPatchConfirmation) { request ->
+    mainViewModel.batchPatchConfirmation?.let { request ->
         ExternalBatchPatchDialog(
             callerPackage = request.callerPackage,
             packageCount = request.targets.size,
@@ -387,22 +379,16 @@ private fun MorpheManager(mainViewModel: MainViewModel, homeViewModel: HomeViewM
             patchingCompleted = { background.completed }
         )
 
-        // What the tour's card blurs
-        val tourBackdrop = rememberGlassBackdrop()
-
         // All content on top of background
         AppNavigation(
             mainViewModel = mainViewModel,
             homeViewModel = homeViewModel,
             tour = tour,
-            background = background,
-            modifier = Modifier.backdropSource(tourBackdrop)
+            background = background
         )
 
         if (mainViewModel.tourRunning) {
-            CompositionLocalProvider(LocalGlassBackdrop provides tourBackdrop) {
-                OnboardingTour(state = tour, homeApps = homeViewModel.apps, onEnd = mainViewModel::endTour)
-            }
+            OnboardingTour(state = tour, homeApps = homeViewModel.apps, onEnd = mainViewModel::endTour)
         }
     }
 }

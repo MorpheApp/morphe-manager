@@ -76,12 +76,7 @@ fun rememberSearchFieldState(searchable: Boolean = true, initialQuery: String = 
     return state
 }
 
-/**
- * Routes the back gesture to close [state] before the page around it reacts to it.
- *
- * On a page raised from a [DialogHost] it belongs inside that page rather than next to
- * [rememberSearchFieldState]: the screen under it takes no back while it is open, see [ModalLayer].
- */
+/** Routes the back gesture to close [state] before the page around it reacts to it. */
 @Composable
 fun SearchFieldBackHandler(state: SearchFieldState) {
     BackHandler(enabled = state.visible) { state.collapse() }

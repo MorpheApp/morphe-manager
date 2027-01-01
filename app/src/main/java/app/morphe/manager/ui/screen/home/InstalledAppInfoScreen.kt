@@ -212,7 +212,7 @@ fun InstalledAppInfoScreen(
     ProvideAccent(infoAccentColor) {
         InstallerFlowDialogs(installViewModel)
 
-        DialogHost(visible = showMountWarning) {
+        if (showMountWarning) {
             ConfirmDialog(
                 title = stringResource(R.string.warning),
                 message = stringResource(R.string.installer_mount_warning_install),
@@ -226,7 +226,7 @@ fun InstalledAppInfoScreen(
             )
         }
 
-        DialogHost(visible = showUninstallConfirm) {
+        if (showUninstallConfirm) {
             ConfirmDialog(
                 title = stringResource(R.string.home_app_info_uninstall_title),
                 message = stringResource(R.string.home_app_info_uninstall_removes_data),
@@ -240,7 +240,7 @@ fun InstalledAppInfoScreen(
             )
         }
 
-        DialogHost(visible = showDeleteDialog) {
+        if (showDeleteDialog) {
             val isSavedOnly = installedApp?.installType == InstallType.SAVED
             val items = buildList {
                 if (isSavedOnly) {

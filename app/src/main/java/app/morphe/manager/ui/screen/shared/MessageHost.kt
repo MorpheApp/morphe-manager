@@ -36,10 +36,12 @@ import org.koin.compose.koinInject
 private val MessageBottomInset = 64.dp
 
 /**
- * [content] with the app's messages shown over its bottom edge, over its dialogs too. The snackbar
- * keeps one place on every screen, just clear of the navigation bar or the keyboard. It sits over
- * whatever bar the screen has there rather than moving with the bars of each, and is only as wide
- * as its text needs.
+ * [content] with the app's messages shown over its bottom edge. The snackbar keeps one place on
+ * every screen, just clear of the navigation bar or the keyboard. It sits over whatever bar the
+ * screen has there rather than moving with the bars of each, and is only as wide as its text needs.
+ *
+ * An [AppDialog] stands over the messages in a window of its own, so what goes wrong while one is
+ * open is told in it.
  *
  * A message only fades as it comes up and as it goes, so it stands still while the screen under
  * it changes. It blurs that screen, which the menus opened from it do too, see [LocalAppBackdrop].

@@ -37,11 +37,6 @@ import app.morphe.manager.ui.model.UnavailableInstallerAnswer
 import app.morphe.manager.ui.model.installConflictReason
 import app.morphe.manager.util.*
 import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.stateIn
 import java.io.File
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -119,11 +114,9 @@ class InstallViewModel(
     var unavailableInstaller by mutableStateOf<UnavailableInstaller?>(null)
         private set
 
-    var showInstallerSelectionDialog by mutableStateOf(false)
+    /** Set while the user is asked which installer the install goes through, see [answerInstallerChoice]. */
+    var choosesInstaller by mutableStateOf(false)
         private set
-
-    // Set while the installers are read for the dialog, which only comes up with its list
-    private var openingInstallerSelection by mutableStateOf(false)
 
     /** A mount install stopped until the user allows the stock app it restores to be older. */
     var mountDowngradeDialog by mutableStateOf<MountDowngradeState?>(null)
@@ -131,8 +124,7 @@ class InstallViewModel(
 
     /** Whether the installer asks the user something of its own, which the install waits on. */
     val asksUser: Boolean
-        get() = unavailableInstaller != null || openingInstallerSelection || showInstallerSelectionDialog ||
-                mountDowngradeDialog != null
+        get() = unavailableInstaller != null || choosesInstaller || mountDowngradeDialog != null
 
     /** Installs one after another through this installer, see [InstallQueue]. */
     val installQueue = InstallQueue(this, viewModelScope, app, messages)
@@ -213,7 +205,7 @@ class InstallViewModel(
             // With an installer picked there is nothing to read first, so an install gone on with is
             // never Ready in between, which the queue takes for the user backing out
             if (pickedInstaller == null && prefs.afterPatching.get() == AfterPatching.ASK_INSTALLER) {
-                showInstallerSelection()
+                choosesInstaller = true
                 return@launchInstall
             }
 
@@ -678,38 +670,16 @@ class InstallViewModel(
                 oneTimeInstallerToken = unavailable.installer.token
                 retryPendingInstall()
             }
-            UnavailableInstallerAnswer.CHOOSE_ANOTHER -> viewModelScope.launch { showInstallerSelection() }
+            UnavailableInstallerAnswer.CHOOSE_ANOTHER -> choosesInstaller = true
             null -> Unit
         }
     }
 
-    // Opened once the installers are read, so the dialog comes up with its list rather than
-    // growing one a moment later
-    private suspend fun showInstallerSelection() {
-        openingInstallerSelection = true
-        try {
-            installerOptions.first { it.isNotEmpty() }
-            showInstallerSelectionDialog = true
-        } finally {
-            openingInstallerSelection = false
-        }
-    }
-
-    /**
-     * Dismiss installer selection dialog.
-     */
-    fun dismissInstallerSelectionDialog() {
-        showInstallerSelectionDialog = false
-        oneTimeInstallerToken = null
-        selectedInstallerToken = null
-    }
-
-    /**
-     * Proceed with selected installer from dialog.
-     */
-    fun proceedWithSelectedInstaller(token: InstallerManager.Token) {
-        oneTimeInstallerToken = token
-        showInstallerSelectionDialog = false
+    /** Goes on with the install through [installer], picked for it alone, or leaves it at that for null. */
+    fun answerInstallerChoice(installer: InstallerManager.Token?) {
+        choosesInstaller = false
+        if (installer == null) return
+        oneTimeInstallerToken = installer
         retryPendingInstall()
     }
 
@@ -877,24 +847,7 @@ class InstallViewModel(
         installedPackageName?.let { pm.launch(it) }
     }
 
-    fun getPreferredInstallerToken(): InstallerManager.Token =
-        installerManager.getPreferredToken()
-
-    /**
-     * Installer entries for the one-time selection dialog shown during install, empty until first
-     * read. Followed only while the dialog shows them or is about to.
-     */
-    val installerOptions: StateFlow<List<InstallerManager.Entry>> = installerManager.preferredEntries
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-
     fun mountsByDefault(): Boolean = installerManager.mountsByDefault()
-
-    fun openShizukuApp(): Boolean = installerManager.openShizukuApp()
-
-    /** What stands between Shizuku and an install, followed while the dialog shows it. */
-    val shizukuStatus: Flow<SessionInstaller.ShizukuStatus> = installerManager.shizukuStatusUpdates
-
-    fun requestShizukuPermission(): Boolean = installerManager.requestShizukuPermission()
 
     private suspend fun getInstalledStockVersion(packageName: String, expectedVersion: String): String? {
         val currentVersion = withContext(Dispatchers.IO) {

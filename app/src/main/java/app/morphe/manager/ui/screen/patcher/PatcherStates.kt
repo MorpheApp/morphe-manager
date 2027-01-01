@@ -137,7 +137,7 @@ private fun ResultStatus.color(): Color =
 /** Font scale from which the result screen condenses its header to leave room for the rest. */
 private const val CONDENSED_HEADER_FONT_SCALE = 1.3f
 
-/** Lines an error takes on the result screen before the rest of it is left to the error dialog. */
+/** Lines an error takes on the result screen before the rest of it is left to its own page. */
 private const val ERROR_NOTICE_LINES = 3
 
 /** The package a thrown error's class is qualified with, as in `app.morphe.patcher.patch.`. */
@@ -146,7 +146,7 @@ private val ExceptionPackage = Regex("""^(?:[a-z_][\w$]*\.)+(?=[A-Z][\w$]*:)""")
 /**
  * The error with its class named without the package, which would take most of the first of the
  * few lines the result screen gives it. The class itself stays, as some errors mean little
- * without it, and the error dialog still carries the whole of it.
+ * without it, and the page on the failure still carries the whole of it.
  */
 private fun String.withShortExceptionName(): String = replaceFirst(ExceptionPackage, "")
 
@@ -311,7 +311,7 @@ fun PatchingFailed(
         onReportClick = onReportClick,
         problem = {
             // The notice opens the whole error, so a long one is only cut short here. Shown even
-            // without a message, as the error dialog still has the diagnostics to offer
+            // without a message, as the page behind it still has the diagnostics to offer
             ResultNotice(
                 text = errorMessage?.rootCause()?.withShortExceptionName()?.takeIf { it.isNotBlank() }
                     ?: stringResource(R.string.patcher_unknown_error),
@@ -600,7 +600,7 @@ private fun ResultHeader(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(windowSize.itemSpacing)
     ) {
-        ResultIcon(status, app, iconSize = if (phone) 112.dp else 96.dp)
+        ResultIcon(status, app, iconSize = if (phone) ResultIconSize else 96.dp)
         ResultBadge(status)
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,

@@ -44,15 +44,6 @@ data class PatchSelectionData(
     val apps: List<SelectionApp>?
 )
 
-/** Multi-select state and its mutation callbacks. */
-@Stable
-class PatchSelectionMultiSelect(
-    val selectedPackages: SelectionState<String>,
-    val isSelectionMode: Boolean,
-    val onEnterSelection: (String) -> Unit,
-    val onToggleSelection: (String) -> Unit
-)
-
 /**
  * Entry into the patch selections expert mode saves per app and source, a row of the group it
  * is placed in, opening [PatchSelectionsScreen].
@@ -98,18 +89,7 @@ fun PatchSelectionsScreen(
     }
 
     val selectedPackages = rememberSelectionState<String>()
-    val isSelectionMode = remember { mutableStateOf(false) }
-
-    LaunchedEffect(selections) {
-        val currentPackages = selections.keys
-        selectedPackages.retain { it in currentPackages }
-        if (selectedPackages.isEmpty) isSelectionMode.value = false
-    }
-
-    val exitSelection = {
-        isSelectionMode.value = false
-        selectedPackages.clear()
-    }
+    LaunchedEffect(selections) { selectedPackages.retain { it in selections.keys } }
 
     PatchSelectionsContent(
         data = PatchSelectionData(
@@ -118,15 +98,7 @@ fun PatchSelectionsScreen(
             bundleNames = bundleNames,
             apps = selectionApps
         ),
-        multiSelect = PatchSelectionMultiSelect(
-            selectedPackages = selectedPackages,
-            isSelectionMode = isSelectionMode.value,
-            onEnterSelection = { pkg ->
-                isSelectionMode.value = true
-                selectedPackages.toggle(pkg)
-            },
-            onToggleSelection = { pkg -> selectedPackages.toggle(pkg) }
-        ),
+        selectedPackages = selectedPackages,
         importExportViewModel = importExportViewModel,
         onBack = onBack,
         onShowResetAllConfirmation = { showResetAllConfirmation.value = true },
@@ -152,12 +124,10 @@ fun PatchSelectionsScreen(
             }
         },
         onImportUriPicked = { pendingImportUri = it },
-        onExitSelection = exitSelection,
-        onSelectAll = { selectedPackages.setAll(selections.keys) },
         onShowResetSelectedConfirmation = { showResetSelectedConfirmation.value = true }
     )
 
-    DialogHost(target = pendingSetDelete.value) { set ->
+    pendingSetDelete.value?.let { set ->
         DeleteSelectionSetDialog(
             set = set,
             onConfirm = {
@@ -168,7 +138,7 @@ fun PatchSelectionsScreen(
         )
     }
 
-    DialogHost(target = pendingSetRename.value) { set ->
+    pendingSetRename.value?.let { set ->
         RenameSelectionSetDialog(
             set = set,
             takenNames = sets.filter { it.packageName == set.packageName }.mapTo(mutableSetOf()) { it.name },
@@ -180,7 +150,7 @@ fun PatchSelectionsScreen(
         )
     }
 
-    DialogHost(visible = showResetSelectedConfirmation.value) {
+    if (showResetSelectedConfirmation.value) {
         val selectedKeys = selectedPackages.keys.toList()
         val selectedTotalPatches = remember(selections, selectedKeys) {
             selectedKeys.sumOf { pkg ->
@@ -192,7 +162,7 @@ fun PatchSelectionsScreen(
             totalPatches = selectedTotalPatches,
             onConfirm = {
                 settingsViewModel.resetSelectionsForPackages(selectedKeys)
-                exitSelection()
+                selectedPackages.end()
                 showResetSelectedConfirmation.value = false
             },
             onDismiss = { showResetSelectedConfirmation.value = false }
@@ -200,7 +170,7 @@ fun PatchSelectionsScreen(
     }
 
     // Import-mode dialog: user picks Replace or Merge before selections are applied
-    DialogHost(target = pendingImportUri) { uri ->
+    pendingImportUri?.let { uri ->
         ImportModeDialog(
             titleRes = R.string.settings_system_import_selections_mode_title,
             descriptionRes = R.string.settings_system_import_selections_mode_description,
@@ -213,7 +183,7 @@ fun PatchSelectionsScreen(
     }
 
     // Reset all confirmation dialog
-    DialogHost(visible = showResetAllConfirmation.value) {
+    if (showResetAllConfirmation.value) {
         ConfirmResetAllDialog(
             totalSelections = totalSelections,
             packageCount = selections.size,
@@ -227,7 +197,7 @@ fun PatchSelectionsScreen(
     }
 
     // Reset specific target confirmation dialog
-    DialogHost(target = resetTarget.value) { target ->
+    resetTarget.value?.let { target ->
         ConfirmResetPackageBundleDialog(
             packageName = target.packageName,
             bundleUid = target.bundleUid,
@@ -252,7 +222,7 @@ fun PatchSelectionsScreen(
 @Composable
 private fun PatchSelectionsContent(
     data: PatchSelectionData,
-    multiSelect: PatchSelectionMultiSelect,
+    selectedPackages: SelectionState<String>,
     importExportViewModel: ImportExportViewModel,
     onBack: () -> Unit,
     onShowResetAllConfirmation: () -> Unit,
@@ -263,8 +233,6 @@ private fun PatchSelectionsContent(
     onRenameSet: (SelectionSetSummary) -> Unit,
     selectionPanel: (@Composable () -> Unit)?,
     onImportUriPicked: (Uri) -> Unit,
-    onExitSelection: () -> Unit,
-    onSelectAll: () -> Unit,
     onShowResetSelectedConfirmation: () -> Unit
 ) {
     val selections = data.selections
@@ -281,7 +249,7 @@ private fun PatchSelectionsContent(
     val isSearchable = selections.size >= 2
     // Hoisted out of the list so the title action can drive it
     val search = rememberSearchFieldState(searchable = isSearchable)
-    val canResetAll = !multiSelect.isSelectionMode && selections.isNotEmpty()
+    val canResetAll = !selectedPackages.isActive && selections.isNotEmpty()
     // Registered inside the page so it outranks the way back out of it
     SearchFieldBackHandler(search)
 
@@ -318,15 +286,15 @@ private fun PatchSelectionsContent(
                 }
             )
         },
-        bottomBar = selectionPanel ?: if (multiSelect.isSelectionMode) {
+        bottomBar = selectionPanel ?: if (selectedPackages.isActive) {
             {
-                DockedPanel(visible = true, onBack = onExitSelection) {
+                DockedPanel(visible = true, onBack = selectedPackages::end) {
                     SelectionActionBar(
-                        selectedCount = multiSelect.selectedPackages.size,
+                        selectedCount = selectedPackages.size,
                         totalCount = selections.size,
-                        onSelectAll = onSelectAll,
-                        onDeselectAll = { multiSelect.selectedPackages.clear() },
-                        onCancel = onExitSelection,
+                        onSelectAll = { selectedPackages.setAll(selections.keys) },
+                        onDeselectAll = selectedPackages::clear,
+                        onCancel = selectedPackages::end,
                         actions = listOf(
                             SelectionAction(
                                 icon = MaterialSymbols.Rounded.Delete,
@@ -353,7 +321,7 @@ private fun PatchSelectionsContent(
             SelectionList(
                 apps = apps,
                 bundleNames = data.bundleNames,
-                multiSelect = multiSelect,
+                selectedPackages = selectedPackages,
                 importExportViewModel = importExportViewModel,
                 search = search,
                 onSetResetTarget = onSetResetTarget,
@@ -375,7 +343,7 @@ private fun PatchSelectionsContent(
 private fun SelectionList(
     apps: List<SelectionApp>,
     bundleNames: Map<Int, String>,
-    multiSelect: PatchSelectionMultiSelect,
+    selectedPackages: SelectionState<String>,
     importExportViewModel: ImportExportViewModel,
     search: SearchFieldState,
     onSetResetTarget: (ResetTarget) -> Unit,
@@ -420,7 +388,7 @@ private fun SelectionList(
             val packageName = app.packageName
             val bundleMap = app.bundles
             // Folded in selection mode, so a tap on the header always selects the app
-            val expanded = packageName in expandedPackages && !multiSelect.isSelectionMode
+            val expanded = packageName in expandedPackages && !selectedPackages.isActive
             val rows = if (expanded) bundleMap.size + app.sets.size + 1 else 1
 
             item(key = packageName) {
@@ -430,7 +398,7 @@ private fun SelectionList(
                     appDataSource = app.dataSource,
                     bundleMap = bundleMap,
                     setCount = app.sets.size,
-                    multiSelect = multiSelect,
+                    selectedPackages = selectedPackages,
                     expanded = expanded,
                     onToggleExpanded = { toggleExpanded(packageName) },
                     segment = ListSegment.of(0, rows),
@@ -538,14 +506,14 @@ private fun PackageSelectionHeader(
     appDataSource: AppDataSource,
     bundleMap: Map<Int, Int>,
     setCount: Int,
-    multiSelect: PatchSelectionMultiSelect,
+    selectedPackages: SelectionState<String>,
     expanded: Boolean,
     onToggleExpanded: () -> Unit,
     segment: ListSegment,
     modifier: Modifier = Modifier
 ) {
-    val isSelected = multiSelect.selectedPackages.contains(packageName)
-    val isSelectionMode = multiSelect.isSelectionMode
+    val isSelected = selectedPackages.contains(packageName)
+    val isSelectionMode = selectedPackages.isActive
     val totalPatches = remember(bundleMap) { bundleMap.values.sum() }
     val selectLabel = stringResource(R.string.accessibility_select_app)
 
@@ -562,10 +530,10 @@ private fun PackageSelectionHeader(
                     .shapedCombinedClickable(
                         shape = segment.shape,
                         onClick = {
-                            if (isSelectionMode) multiSelect.onToggleSelection(packageName) else onToggleExpanded()
+                            if (isSelectionMode) selectedPackages.toggle(packageName) else onToggleExpanded()
                         },
                         onLongClickLabel = selectLabel.takeIf { !isSelectionMode },
-                        onLongClick = { multiSelect.onEnterSelection(packageName) }
+                        onLongClick = { selectedPackages.pick(packageName) }
                     )
                     .semantics { if (isSelectionMode) selected = isSelected }
                     .padding(Defaults.SpaceLarge),
@@ -724,7 +692,7 @@ private fun BundleSelectionItem(
  * Confirmation dialog for resetting selections across the currently selected packages.
  */
 @Composable
-private fun DialogHostScope.ConfirmResetSelectedDialog(
+private fun ConfirmResetSelectedDialog(
     packageCount: Int,
     totalPatches: Int,
     onConfirm: () -> Unit,
@@ -749,7 +717,7 @@ private fun DialogHostScope.ConfirmResetSelectedDialog(
  * Options count is loaded via [SettingsViewModel].
  */
 @Composable
-private fun DialogHostScope.ConfirmResetAllDialog(
+private fun ConfirmResetAllDialog(
     totalSelections: Int,
     packageCount: Int,
     settingsViewModel: SettingsViewModel,
@@ -777,7 +745,7 @@ private fun DialogHostScope.ConfirmResetAllDialog(
  * Confirmation dialog for resetting package-bundle selections.
  */
 @Composable
-private fun DialogHostScope.ConfirmResetPackageBundleDialog(
+private fun ConfirmResetPackageBundleDialog(
     packageName: String,
     bundleUid: Int,
     bundleName: String?,

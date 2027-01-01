@@ -218,10 +218,11 @@ private fun PatcherScreenContent(
     }
 
     // Activity prompt dialog
-    DialogHost(target = patcherViewModel.activityPromptDialog) { title ->
+    patcherViewModel.activityPromptDialog?.let { title ->
         ConfirmDialog(
             title = title,
             message = stringResource(R.string.plugin_activity_dialog_body),
+            dismissOnTapBeside = false,
             primaryText = stringResource(R.string.continue_),
             isPrimaryDestructive = false,
             onConfirm = patcherViewModel::allowInteraction,
@@ -236,7 +237,7 @@ private fun PatcherScreenContent(
     }
 
     // Cancel patching confirmation dialog
-    DialogHost(visible = showCancelDialog) {
+    if (showCancelDialog) {
         ConfirmDialog(
             title = stringResource(R.string.patcher_stop_title),
             message = stringResource(R.string.patcher_stop_discards),
@@ -254,7 +255,7 @@ private fun PatcherScreenContent(
 
     // Missing patches pre-flight dialog
     // Shown when the saved selection names patches the sources no longer offer
-    DialogHost(target = patcherViewModel.missingPatchWarning) { warning ->
+    patcherViewModel.missingPatchWarning?.let { warning ->
         MissingPatchesDialog(
             patchNames = warning.patchNames,
             onContinue = patcherViewModel::continueWithoutMissingPatches,
@@ -267,7 +268,7 @@ private fun PatcherScreenContent(
 
     // Option path pre-flight dialog
     // Shown when a patch option points at a path that is gone or cannot be read
-    DialogHost(target = patcherViewModel.inaccessibleOptionPaths) { failures ->
+    patcherViewModel.inaccessibleOptionPaths?.let { failures ->
         UnusableOptionPathsDialog(
             failures = failures,
             onRetryAfterPermission = patcherViewModel::retryAfterPermission,
@@ -285,7 +286,7 @@ private fun PatcherScreenContent(
 
     // Battery optimization pre-flight dialog.
     // Shown once when the app is not excluded from battery optimization
-    DialogHost(visible = patcherViewModel.batteryOptimizationDialog) {
+    if (patcherViewModel.batteryOptimizationDialog) {
         BatteryOptimizationDialog(
             onResult = patcherViewModel::onBatteryOptimizationDialogResult
         )
@@ -294,7 +295,7 @@ private fun PatcherScreenContent(
     // Where the finished APK will actually install, when that is not what the run was aimed at.
     // A build that answers to a package name of its own installs beside the app instead of
     // updating it, so every install path waits on this until the user has been told once
-    DialogHost(target = patcherViewModel.heldInstallWarning?.takeIf { installPromptsShown }) { warning ->
+    patcherViewModel.heldInstallWarning?.takeIf { installPromptsShown }?.let { warning ->
         RenameWarningDialog(
             warning = warning,
             onContinue = patcherViewModel::confirmRename,

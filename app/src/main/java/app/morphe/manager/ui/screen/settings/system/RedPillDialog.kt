@@ -20,9 +20,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.morphe.manager.R
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.screen.shared.*
@@ -38,7 +36,7 @@ private val BLUE_PILL = listOf(Color(0xFF4FA8FF), Color(0xFF0B3C7A))
  * so, and their blue pill wakes them up through [onBluePill] instead of doing nothing.
  */
 @Composable
-fun DialogHostScope.RedPillDialog(
+fun RedPillDialog(
     alreadyUnlocked: Boolean,
     onRedPill: () -> Unit,
     onBluePill: () -> Unit,
@@ -59,56 +57,33 @@ fun DialogHostScope.RedPillDialog(
     AppDialog(
         onDismissRequest = onDismiss,
         title = stringResource(R.string.easter_egg_pill_title),
-        footer = {
-            AppDialogActions(
-                actions = listOf(
-                    DialogAction(
-                        text = stringResource(R.string.close),
-                        onClick = onDismiss,
-                        emphasis = DialogActionEmphasis.Outlined
-                    )
-                )
-            )
-        }
+        description = message,
+        footer = { DismissFooter(onDismiss) }
     ) {
-        Column(
+        Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(28.dp)
+            horizontalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterHorizontally)
         ) {
-            Text(
-                text = message,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                lineHeight = 24.sp
+            Pill(
+                label = stringResource(R.string.easter_egg_pill_blue),
+                colors = BLUE_PILL,
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                    onBluePill()
+                    messages.show(bluePillMessage)
+                    onDismiss()
+                }
             )
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterHorizontally)
-            ) {
-                Pill(
-                    label = stringResource(R.string.easter_egg_pill_blue),
-                    colors = BLUE_PILL,
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
-                        onBluePill()
-                        messages.show(bluePillMessage)
-                        onDismiss()
-                    }
-                )
-                Pill(
-                    label = stringResource(R.string.easter_egg_pill_red),
-                    colors = RED_PILL,
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        onRedPill()
-                        messages.show(redPillMessage)
-                        onDismiss()
-                    }
-                )
-            }
+            Pill(
+                label = stringResource(R.string.easter_egg_pill_red),
+                colors = RED_PILL,
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onRedPill()
+                    messages.show(redPillMessage)
+                    onDismiss()
+                }
+            )
         }
     }
 }

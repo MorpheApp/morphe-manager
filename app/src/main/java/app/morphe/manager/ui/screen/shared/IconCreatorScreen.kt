@@ -49,6 +49,7 @@ import app.morphe.manager.ui.model.ImageTransform
 import app.morphe.manager.ui.model.PickedImage
 import app.morphe.manager.ui.model.centeredSquare
 import app.morphe.manager.ui.model.maxIconScale
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.model.notificationBounds
 import app.morphe.manager.ui.model.placeOnLayer
 import app.morphe.manager.ui.model.startingTransform
@@ -125,12 +126,14 @@ fun IconCreatorScreen(
     CreatorScaffold(
         packageName = packageName,
         title = stringResource(R.string.adaptive_icon_create),
-        guideTitle = stringResource(R.string.adaptive_icon_guide),
-        guide = listOf(
-            stringResource(R.string.adaptive_icon_guide_png_title) to stringResource(R.string.adaptive_icon_guide_png_body),
-            stringResource(R.string.adaptive_icon_guide_safe_zones_title) to stringResource(R.string.adaptive_icon_guide_safe_zones_body),
-            stringResource(R.string.adaptive_icon_guide_notification_title) to stringResource(R.string.adaptive_icon_guide_notification_body),
-            stringResource(R.string.adaptive_icon_guide_monochrome_title) to stringResource(R.string.adaptive_icon_guide_monochrome_body)
+        guide = Screen.CreatorGuide(
+            titleRes = R.string.adaptive_icon_guide,
+            sections = listOf(
+                R.string.adaptive_icon_guide_png_title to R.string.adaptive_icon_guide_png_body,
+                R.string.adaptive_icon_guide_safe_zones_title to R.string.adaptive_icon_guide_safe_zones_body,
+                R.string.adaptive_icon_guide_notification_title to R.string.adaptive_icon_guide_notification_body,
+                R.string.adaptive_icon_guide_monochrome_title to R.string.adaptive_icon_guide_monochrome_body
+            )
         ),
         createEnabled = picture != null,
         isCreating = viewModel.isCreating,
@@ -239,7 +242,7 @@ fun IconCreatorScreen(
     }
 
     // Color picker dialog
-    DialogHost(visible = showColorPicker) {
+    if (showColorPicker) {
         // The presets are already on the card behind the dialog, so repeating them inside it
         // would only push the panel down
         ColorPickerDialog(

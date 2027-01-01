@@ -6,15 +6,11 @@
 package app.morphe.manager.ui.screen.settings.system
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.screen.shared.AskOnScreen
 import app.morphe.manager.ui.screen.shared.ConfirmDialog
-import app.morphe.manager.ui.screen.shared.DialogHost
 import app.morphe.manager.ui.viewmodel.InstallViewModel
 
 /**
@@ -35,7 +31,13 @@ fun InstallerFlowDialogs(
         onAnswer = installViewModel::answerUnavailableInstaller
     )
 
-    DialogHost(target = installViewModel.mountDowngradeDialog) { dialogState ->
+    AskOnScreen(
+        subject = Unit.takeIf { installViewModel.choosesInstaller },
+        screen = { request, _ -> Screen.InstallerChoice(request) },
+        onAnswer = installViewModel::answerInstallerChoice
+    )
+
+    installViewModel.mountDowngradeDialog?.let { dialogState ->
         ConfirmDialog(
             title = stringResource(R.string.mount_downgrade_title),
             message = stringResource(
@@ -48,20 +50,6 @@ fun InstallerFlowDialogs(
             onConfirm = { installViewModel.answerMountDowngrade(proceed = true) },
             onDismiss = { installViewModel.answerMountDowngrade(proceed = false) },
             notice = stringResource(R.string.mount_downgrade_notice)
-        )
-    }
-
-    DialogHost(visible = installViewModel.showInstallerSelectionDialog) {
-        val selected = remember { installViewModel.getPreferredInstallerToken() }
-        val options by installViewModel.installerOptions.collectAsStateWithLifecycle()
-        InstallerSelectionDialog(
-            options = options,
-            selected = selected,
-            onDismiss = installViewModel::dismissInstallerSelectionDialog,
-            onConfirm = installViewModel::proceedWithSelectedInstaller,
-            onOpenShizuku = installViewModel::openShizukuApp,
-            shizukuStatus = installViewModel.shizukuStatus,
-            onRequestShizukuPermission = installViewModel::requestShizukuPermission
         )
     }
 }

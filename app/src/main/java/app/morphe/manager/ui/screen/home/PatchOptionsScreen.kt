@@ -6,8 +6,9 @@
 package app.morphe.manager.ui.screen.home
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -24,13 +25,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import app.morphe.manager.R
 import app.morphe.manager.patcher.patch.*
-import app.morphe.patcher.patch.coerceOptionValue
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.screen.shared.colorpicker.ColorPresetGrid
 import app.morphe.manager.ui.screen.shared.colorpicker.ColorPresetSwatch
 import app.morphe.manager.ui.theme.toColorOrNull
 import app.morphe.manager.ui.viewmodel.PatchSelectionEditor
 import app.morphe.manager.util.*
+import app.morphe.patcher.patch.coerceOptionValue
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.collections.immutable.ImmutableList
@@ -318,7 +319,7 @@ fun PatchOptionsScreen(
     }
 
     // Color picker dialog
-    DialogHost(target = pickedColor) { [key, currentColor] ->
+    pickedColor?.let { [key, currentColor] ->
         ColorPickerDialog(
             title = options.find { it.key == key }?.title ?: key,
             currentColor = currentColor,
@@ -653,8 +654,7 @@ private fun FilePathInputOption(
 
     OptionCard(heading) {
         AppDialogTextField(
-            value = value,
-            onValueChange = onValueChange,
+            state = rememberSyncedTextFieldState(value, onValueChange),
             placeholder = { Text("/storage/emulated/0/file", maxLines = 1, overflow = TextOverflow.Ellipsis) },
             isError = heading.missing,
             showClearButton = true,
@@ -724,8 +724,7 @@ private fun TextInputOption(
 ) {
     OptionCard(heading) {
         AppDialogTextField(
-            value = value,
-            onValueChange = onValueChange,
+            state = rememberSyncedTextFieldState(value, onValueChange),
             placeholder = {
                 Text(
                     stringResource(
@@ -770,20 +769,23 @@ private fun ListStringInputOption(
     value: List<String>,
     onValueChange: (List<String>) -> Unit
 ) {
-    var input by rememberSaveable { mutableStateOf("") }
-    var error by remember { mutableStateOf<Int?>(null) }
+    val input = rememberTextFieldState()
+    // Why the text was not added, told for as long as it is the one in the field
+    var refused by remember { mutableStateOf<Pair<String, Int>?>(null) }
+    val error = refused?.takeIf { [text, _] -> input.text.contentEquals(text) }?.second
     // A list of numbers is most likely added to with more numbers, so the keyboard offers digits
     val numeric = value.isNotEmpty() && value.all { it.toDoubleOrNull() != null }
 
     fun addInput() {
-        val entries = input.split(",").map { it.trim() }.filter { it.isNotEmpty() }
-        error = when {
-            entries.isEmpty() -> R.string.patch_option_list_empty
-            entries.distinct().size != entries.size || entries.any { it in value } -> R.string.patch_option_list_duplicate
+        val text = input.text.toString()
+        val entries = text.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+        when {
+            entries.isEmpty() -> refused = text to R.string.patch_option_list_empty
+            entries.distinct().size != entries.size || entries.any { it in value } ->
+                refused = text to R.string.patch_option_list_duplicate
             else -> {
                 onValueChange(value + entries)
-                input = ""
-                null
+                input.clearText()
             }
         }
     }
@@ -806,19 +808,15 @@ private fun ListStringInputOption(
             verticalAlignment = Alignment.CenterVertically
         ) {
             AppDialogTextField(
-                value = input,
-                onValueChange = {
-                    input = it
-                    error = null
-                },
+                state = input,
                 placeholder = { Text(stringResource(R.string.patch_option_enter_value)) },
                 isError = error != null,
-                showClearButton = input.isNotBlank(),
+                showClearButton = true,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = if (numeric) KeyboardType.Number else KeyboardType.Text,
                     imeAction = ImeAction.Done
                 ),
-                keyboardActions = KeyboardActions(onDone = { addInput() }),
+                onDone = ::addInput,
                 modifier = Modifier.weight(1f)
             )
             TitleAction(

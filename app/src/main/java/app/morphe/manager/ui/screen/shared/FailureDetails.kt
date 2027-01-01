@@ -18,12 +18,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.roundedfilled.Priority_high
-
-/** The size a patching run's result gives the app's icon on a phone. */
-private val FailureIconSize = 112.dp
 
 /**
  * Content of a page about something that went wrong with one app, set the way the result of a
@@ -54,7 +50,7 @@ fun FailureDetails(
         MarkedIcon(
             mark = mark,
             markColor = tone.accent,
-            iconSize = FailureIconSize,
+            iconSize = ResultIconSize,
             contentFraction = iconFraction,
             modifier = Modifier.padding(bottom = IconMarkOverhang),
             content = icon

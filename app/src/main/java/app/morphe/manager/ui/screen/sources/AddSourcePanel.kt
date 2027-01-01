@@ -10,8 +10,12 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.delete
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -71,7 +75,7 @@ fun AddSourcePanel(
     var showCommunityNotice by rememberSaveable { mutableStateOf(false) }
     val openCommunityPatches = rememberOpenCommunityPatches(onNoticeNeeded = { showCommunityNotice = true })
 
-    DialogHost(visible = showCommunityNotice) {
+    if (showCommunityNotice) {
         CommunityPatchesNoticeDialog(onDismiss = { showCommunityNotice = false })
     }
 
@@ -211,26 +215,24 @@ private class RemoteLinkEntry(val link: String, val check: RemoteUrlCheck) {
  * Links of the panel: the ones taken into the list, and the ones still in the field, which
  * count as well. A paste of several links or the keyboard's Done moves the field into the list.
  *
- * Typing is never rewritten. A field reset under the keyboard races the keys still on their way,
- * and whichever lands in between is lost, so links typed one after another simply stay in the
- * field until Done.
+ * Typing is never rewritten, so links typed one after another simply stay in the field until Done.
  */
 @Stable
 private class RemoteLinksState(
     private val check: (String) -> RemoteUrlCheck,
     linksState: MutableState<List<String>>,
-    inputState: MutableState<String>
+    /** The field's text. */
+    val input: TextFieldState
 ) {
     private var links by linksState
-    var input by inputState
-        private set
 
     val entries by derivedStateOf { links.map { RemoteLinkEntry(it, check(it)) } }
 
     /** Links in the field. Text that holds none is still checked, to say why it is not one. */
     private val inputEntries by derivedStateOf {
-        if (input.isBlank()) emptyList()
-        else extractLinks(input).ifEmpty { listOf(input.trim()) }.map { RemoteLinkEntry(it, check(it)) }
+        val text = input.text.toString()
+        if (text.isBlank()) emptyList()
+        else extractLinks(text).ifEmpty { listOf(text.trim()) }.map { RemoteLinkEntry(it, check(it)) }
     }
 
     /** What the field holds, checked: the first link it would leave out, or null while it is empty. */
@@ -253,18 +255,17 @@ private class RemoteLinksState(
         readyEntries.any { (it.check as RemoteUrlCheck.Accepted).supportsPrerelease }
     }
 
-    fun onInputChange(text: String) {
-        // Grown by more than a key at once is a paste, which leaves nothing in flight to race
-        val pastedLinks = extractLinks(text).takeIf { text.length - input.length > 1 && it.size > 1 }
-        input = if (pastedLinks != null && add(pastedLinks)) "" else text
-    }
-
-    fun clearInput() {
-        input = ""
+    /** Takes several links pasted at once straight into the list. */
+    val takesPaste = InputTransformation {
+        // Text grown by more than a key at once is a paste
+        if (length - originalText.length > 1) {
+            val pasted = extractLinks(toString())
+            if (pasted.size > 1 && add(pasted)) delete(0, length)
+        }
     }
 
     fun commitInput() {
-        if (add(extractLinks(input))) input = ""
+        if (add(extractLinks(input.text.toString()))) input.clearText()
     }
 
     /** @return Whether [text] held any link. */
@@ -287,7 +288,7 @@ private fun rememberRemoteLinksState(check: (String) -> RemoteUrlCheck): RemoteL
     val links = rememberSaveable(
         stateSaver = listSaver<List<String>, String>(save = { it }, restore = { it })
     ) { mutableStateOf(emptyList()) }
-    val input = rememberSaveable { mutableStateOf("") }
+    val input = rememberTextFieldState()
     return remember(check) { RemoteLinksState(check, links, input) }
 }
 
@@ -340,14 +341,13 @@ private fun LinkField(state: RemoteLinksState, showHint: Boolean) {
 
     FoldingColumn(spacing = Defaults.SpaceSmall, modifier = Modifier.bringIntoViewRequester(inView)) {
         AppDialogTextField(
-            value = state.input,
-            onValueChange = state::onInputChange,
+            state = state.input,
             label = { Text(stringResource(R.string.sources_dialog_remote_url)) },
             placeholder = { Text(REMOTE_URL_PLACEHOLDER) },
             trailingIcon = {
-                if (state.input.isNotEmpty()) {
+                if (state.input.text.isNotEmpty()) {
                     TooltipIconButton(
-                        onClick = state::clearInput,
+                        onClick = { state.input.clearText() },
                         icon = MaterialSymbols.Rounded.Close,
                         contentDescription = stringResource(R.string.clear)
                     )
@@ -369,8 +369,9 @@ private fun LinkField(state: RemoteLinksState, showHint: Boolean) {
                 }
             },
             isError = inputCheck is RemoteUrlCheck.Rejected,
+            inputTransformation = state.takesPaste,
             keyboardOptions = RemoteUrlKeyboardOptions,
-            keyboardActions = KeyboardActions(onDone = { state.commitInput() })
+            onDone = state::commitInput
         )
 
         // What a link can be until the first source is in the list

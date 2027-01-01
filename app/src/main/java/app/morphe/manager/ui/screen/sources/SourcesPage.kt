@@ -137,10 +137,7 @@ fun SourcesPage(
                 homeViewModel.sources.updateSources(bundles.filterIsInstance<RemotePatchBundle>())
             }
         },
-        onRename = { bundle ->
-            homeViewModel.sources.bundleToRename = bundle
-            homeViewModel.sources.showRenameBundleDialog = true
-        },
+        onRename = homeViewModel.sources::renameSource,
         onReorder = homeViewModel.sources::reorderSources,
         onSetUsePrerelease = homeViewModel.sources::setUsePrerelease,
         onSetUseExperimentalVersions = homeViewModel.sources::setUseExperimentalVersions,
@@ -166,7 +163,7 @@ private fun SourcesPageContent(
     // Flips each source, on or off
     onToggleEnabled: (List<PatchBundleSource>) -> Unit,
     onUpdate: (List<PatchBundleSource>) -> Unit,
-    onRename: (PatchBundleSource) -> Unit,
+    onRename: (PatchBundleSource, String) -> Unit,
     onReorder: (List<Int>) -> Unit,
     onSetUsePrerelease: (List<PatchBundleSource>, Boolean) -> Unit,
     onSetUseExperimentalVersions: (List<PatchBundleSource>, Boolean) -> Unit,
@@ -284,6 +281,7 @@ private fun SourcesPageContent(
     }
 
     var bundleToChangeLink by remember { mutableStateOf<RemotePatchBundle?>(null) }
+    var bundleToRename by remember { mutableStateOf<PatchBundleSource?>(null) }
 
     fun setPrerelease(bundles: List<PatchBundleSource>, usePrerelease: Boolean) {
         if (usePrerelease) bundlesToConfirmPrerelease.value = bundles else onSetUsePrerelease(bundles, false)
@@ -613,7 +611,7 @@ private fun SourcesPageContent(
                                         } else null,
                                         onDisable = { onToggleEnabled(listOf(bundle)) },
                                         onUpdate = { onUpdate(listOf(bundle)) },
-                                        onRename = { onRename(bundle) },
+                                        onRename = { bundleToRename = bundle },
                                         onDelete = { bundlesToDelete.value = listOf(bundle) }
                                     ),
                                     // Folded while reordering, so a card is dragged by its header alone
@@ -667,7 +665,7 @@ private fun SourcesPageContent(
     }
 
     // Delete confirmation dialog: one source is shown as itself, several are listed by name
-    DialogHost(target = bundlesToDelete.value.takeIf { it.isNotEmpty() }) { bundles ->
+    bundlesToDelete.value.takeIf { it.isNotEmpty() }?.let { bundles ->
         val single = bundles.singleOrNull()
         ConfirmDialog(
             title = stringResource(R.string.delete),
@@ -694,7 +692,7 @@ private fun SourcesPageContent(
     }
 
     // Pre-release enable confirmation dialog, which a selection waits on as it does when deleting
-    DialogHost(target = bundlesToConfirmPrerelease.value.takeIf { it.isNotEmpty() }) { bundles ->
+    bundlesToConfirmPrerelease.value.takeIf { it.isNotEmpty() }?.let { bundles ->
         ConfirmDialog(
             title = stringResource(R.string.sources_prerelease_warning_title),
             message = stringResource(R.string.sources_prerelease_warning_message),
@@ -719,12 +717,24 @@ private fun SourcesPageContent(
         onSelectionMoved = state::exitSelection
     )
 
+    bundleToRename?.let { bundle ->
+        RenameSourceDialog(
+            initialValue = bundle.displayTitle,
+            isTaken = { name -> sources.any { it.uid != bundle.uid && it.displayName.equals(name, ignoreCase = true) } },
+            onDismiss = { bundleToRename = null },
+            onConfirm = { name ->
+                bundleToRename = null
+                onRename(bundle, name)
+            }
+        )
+    }
+
     // Link change dialog, for a source that could not download from the link it was added with
-    DialogHost(target = bundleToChangeLink) { bundle ->
+    bundleToChangeLink?.let { bundle ->
         ChangeSourceLinkDialog(
             initialValue = bundle.typedLink.bareLink(),
             onCheckUrl = { onCheckChangedLink(it, bundle) },
-            onDismissRequest = { bundleToChangeLink = null },
+            onDismiss = { bundleToChangeLink = null },
             onConfirm = { url ->
                 bundleToChangeLink = null
                 onChangeLink(bundle, url)

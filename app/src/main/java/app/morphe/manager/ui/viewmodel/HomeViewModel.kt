@@ -70,11 +70,11 @@ class HomeViewModel(
     private val navigator: Navigator,
     /** The app list on the home screen. */
     val apps: HomeApps,
-    /** The patch sources: adding, importing and changing them, and the dialogs that go with it. */
+    /** The patch sources: adding, importing and changing them. */
     val sources: HomeSources,
     /** The sources as their page lists them, with what their cards show. */
     val sourceList: HomeSourceList,
-    /** Sets up a patching run for one app, and the dialogs it goes through. */
+    /** Sets up a patching run for one app, with the steps and questions it goes through. */
     val patchFlow: PatchFlow,
     app: Application,
     private val messages: UserMessages,
@@ -103,7 +103,7 @@ class HomeViewModel(
     var updatedManagerVersion: String? by mutableStateOf(null)
         private set
 
-    // Dialog visibility states
+    /** Set while the user is told what granting the permission costs, see [android11BugActive]. */
     var showAndroid11Dialog by mutableStateOf(false)
 
     /**
@@ -115,8 +115,7 @@ class HomeViewModel(
         viewModelScope.launch {
             when {
                 withContext(Dispatchers.IO) { uri.isPatchBundle(contentResolver) } -> {
-                    dismissOpenDialogs()
-                    sources.openMpp(uri)
+                    openFromOutside(Screen.SourceFile(uri))
                 }
                 shared -> handleExternalApkUri(uri)
                 else -> messages.show(R.string.incoming_file_not_patch_source)
@@ -335,30 +334,21 @@ class HomeViewModel(
     }
 
     /** Opens the information of the app installed as [packageName], when a notification asks for it. */
-    fun openAppInfo(packageName: String) {
-        navigator.backHome()
-        dismissOpenDialogs()
-        navigator.open(Screen.InstalledAppInfo(packageName))
-    }
+    fun openAppInfo(packageName: String) = openFromOutside(Screen.InstalledAppInfo(packageName))
+
+    /** Asks about the source a [link] from outside the app names, rather than adding it silently. */
+    fun openSourceLink(link: SourceLink) = openFromOutside(Screen.LinkedSource(link))
 
     /**
-     * Called when the app is opened via a deep link containing a source URL.
-     * Shows a confirmation dialog instead of adding silently.
+     * Opens [screen] over the main one, as asked for from outside the app. A run being set up is given
+     * up with what is asked about it, so none of it comes up over [screen], and the one the user sets
+     * up afterward is built from the new set of sources.
      */
-    fun handleDeepLinkAddSource(source: HomeSources.DeepLinkSource) {
+    private fun openFromOutside(screen: Screen) {
         navigator.backHome()
-        dismissOpenDialogs()
-        sources.offerDeepLinkSource(source)
-    }
-
-    /**
-     * Closes every open dialog and sheet so what is asked for from outside the app is not stacked
-     * behind one, and so the flow the user resumes afterward is rebuilt from the new set of sources.
-     */
-    private fun dismissOpenDialogs() {
         patchFlow.cancel()
         showAndroid11Dialog = false
-        sources.dismissRenameBundle()
+        navigator.open(screen)
     }
 
     /**

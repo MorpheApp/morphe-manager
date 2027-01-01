@@ -8,21 +8,19 @@ package app.morphe.manager.ui.screen.patcher
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.ui.model.UnavailableInstallerAnswer
+import app.morphe.manager.ui.screen.settings.system.statusFor
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.ui.viewmodel.InstallerUnavailableViewModel
+import app.morphe.manager.ui.viewmodel.ShizukuViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import com.composables.icons.materialsymbols.roundedfilled.Check
 import com.composables.icons.materialsymbols.roundedfilled.Priority_high
 import org.koin.androidx.compose.koinViewModel
-import org.koin.core.parameter.parametersOf
 
 /**
  * Page shown when user's preferred installer (Shizuku/Root) is unavailable. It follows Shizuku
@@ -37,9 +35,9 @@ fun InstallerUnavailableScreen(
     @StringRes reason: Int?,
     onAnswer: (UnavailableInstallerAnswer) -> Unit,
     onBack: () -> Unit,
-    viewModel: InstallerUnavailableViewModel = koinViewModel { parametersOf(installer.token) }
+    shizuku: ShizukuViewModel = koinViewModel()
 ) {
-    val status by viewModel.shizukuStatus.collectAsStateWithLifecycle()
+    val status = shizuku.statusFor(installer.token)
     val isReady = status?.availability?.available == true
     // Its app starts the server and grants access, but can't replace a version too old
     val opensApp = installer.token.usesShizuku && installer.iconPackageName != null &&
@@ -54,7 +52,7 @@ fun InstallerUnavailableScreen(
                     if (opensApp) {
                         DialogAction(
                             text = stringResource(R.string.installer_action_open_shizuku),
-                            onClick = viewModel::openShizuku,
+                            onClick = shizuku::openApp,
                             icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored
                         )
                     } else null,

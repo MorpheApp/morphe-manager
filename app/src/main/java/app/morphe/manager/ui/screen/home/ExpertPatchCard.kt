@@ -79,7 +79,7 @@ internal fun BulkSelectActions(
         enabled = canEnableMore
     )
 
-    DialogHost(visible = showUniversalAllWarning) {
+    if (showUniversalAllWarning) {
         ConfirmDialog(
             title = stringResource(R.string.expert_mode_universal_all_warning_title),
             message = stringResource(R.string.expert_mode_universal_all_warning_message),

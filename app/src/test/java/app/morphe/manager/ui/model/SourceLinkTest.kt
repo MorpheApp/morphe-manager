@@ -3,12 +3,10 @@
  * https://github.com/MorpheApp/morphe-manager
  */
 
-package app.morphe.manager.ui.viewmodel
+package app.morphe.manager.ui.model
 
 import android.app.Application
 import androidx.core.net.toUri
-import app.morphe.manager.ui.model.SourceScope
-import app.morphe.manager.ui.viewmodel.HomeSources.DeepLinkSource
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -18,18 +16,18 @@ import kotlin.test.assertNull
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class)
-class DeepLinkSourceTest {
-    private fun source(link: String) = DeepLinkSource.from(link.toUri())
+class SourceLinkTest {
+    private fun source(link: String) = SourceLink.from(link.toUri())
 
     @Test
     fun `a link names a whole source`() = assertEquals(
-        DeepLinkSource("https://github.com/owner/repo", name = "Patches", scope = SourceScope.Whole),
+        SourceLink("https://github.com/owner/repo", name = "Patches", scope = SourceScope.Whole),
         source("https://morphe.software/add-source?github=owner/repo&name=Patches")
     )
 
     @Test
     fun `a link can name one app of a source`() = assertEquals(
-        DeepLinkSource(
+        SourceLink(
             "https://gitlab.com/owner/repo",
             name = null,
             scope = SourceScope.fromLink(app = "com.example", appName = "Example")

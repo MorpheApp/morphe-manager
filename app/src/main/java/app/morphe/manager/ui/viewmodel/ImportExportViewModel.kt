@@ -16,7 +16,6 @@ import android.os.Build
 import android.os.Process
 import android.util.Log
 import androidx.annotation.StringRes
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -34,12 +33,10 @@ import app.morphe.manager.domain.backup.SettingsExporter.Companion.json
 import app.morphe.manager.domain.backup.SettingsExporter.Companion.settingsJson
 import app.morphe.manager.domain.manager.CategoryState
 import app.morphe.manager.domain.manager.HomeAppButtonPreferences
-import app.morphe.manager.domain.manager.KeystoreManager
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.manager.SourceCategoryStore
 import app.morphe.manager.domain.manager.ScheduleInterval
 import app.morphe.manager.domain.manager.SettingsSection
-import app.morphe.manager.domain.manager.SigningKeyInfo
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFAULT_SOURCE_UID
 import app.morphe.manager.domain.repository.PatchOptionsRepository
@@ -50,7 +47,6 @@ import app.morphe.manager.domain.repository.StoredSelectionSet
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.notification.reportingFailure
 import app.morphe.manager.util.*
-import app.morphe.patcher.apk.ApkSigner
 import com.topjohnwu.superuser.Shell
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -60,22 +56,16 @@ import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.decodeFromStream
 import kotlinx.serialization.json.encodeToStream
 import java.io.BufferedWriter
-import java.io.File
-import java.nio.file.Files
-import java.nio.file.Path
-import java.nio.file.StandardCopyOption
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
-import kotlin.io.path.deleteExisting
 
 @OptIn(ExperimentalSerializationApi::class)
 class ImportExportViewModel(
     private val app: Application,
     private val messages: UserMessages,
-    private val keystoreManager: KeystoreManager,
     private val preferencesManager: PreferencesManager,
     private val homeAppButtonPreferences: HomeAppButtonPreferences,
     private val sourceCategories: SourceCategoryStore,
@@ -89,87 +79,13 @@ class ImportExportViewModel(
 ) : ViewModel() {
     private val contentResolver = app.contentResolver
 
-    private var keystoreImportPath by mutableStateOf<Path?>(null)
-    val showCredentialsDialog by derivedStateOf { keystoreImportPath != null }
-
-    /** The key patching signs with, null until the first patch creates one. */
-    var signingKey by mutableStateOf<SigningKeyInfo?>(null)
-        private set
-
-    /**
-     * Parts of the manager settings a backup moves. One choice serves both directions, so what the
-     * user ticked before exporting is what an import on the other device offers to bring back.
-     */
+    /** Parts of the manager settings an export or an import moves, all of them until the user picks. */
     var settingsSections by mutableStateOf(SettingsSection.entries.toSet())
         private set
 
     fun toggleSettingsSection(section: SettingsSection) {
         settingsSections = if (section in settingsSections) settingsSections - section
         else settingsSections + section
-    }
-
-    /** Re-reads [signingKey], which patching and an import both change behind the screen's back. */
-    fun refreshSigningKey() = viewModelScope.launch {
-        signingKey = keystoreManager.signingKeyInfo()
-    }
-
-    fun startKeystoreImport(content: Uri) = viewModelScope.launch {
-        messages.reportingFailure(R.string.settings_system_import_keystore_failed, "Failed to import keystore") {
-            val path = withContext(Dispatchers.IO) {
-                File.createTempFile("signing", "ks", app.cacheDir).toPath().also {
-                    Files.copy(
-                        contentResolver.openInputStream(content)!!,
-                        it,
-                        StandardCopyOption.REPLACE_EXISTING
-                    )
-                }
-            }
-
-            // No credentials open a file that is no keystore, so none are asked for
-            val data = withContext(Dispatchers.IO) { Files.readAllBytes(path) }
-            if (ApkSigner.KeyStoreType.of(data) == null) {
-                withContext(Dispatchers.IO) { Files.deleteIfExists(path) }
-                throw IllegalArgumentException("Unrecognized keystore format")
-            }
-
-            for (alias in aliases) {
-                for (pass in knownPasswords) {
-                    if (tryKeystoreImport(alias, pass, path)) return@launch
-                }
-            }
-
-            // Auto-import failed - ask the user for credentials
-            keystoreImportPath = path
-        }
-    }
-
-    fun cancelKeystoreImport() {
-        keystoreImportPath?.deleteExisting()
-        keystoreImportPath = null
-    }
-
-    suspend fun tryKeystoreImport(alias: String, pass: String): Boolean =
-        tryKeystoreImport(alias, pass, keystoreImportPath!!)
-
-    private suspend fun tryKeystoreImport(alias: String, pass: String, path: Path): Boolean {
-        val imported = keystoreManager.import(alias, pass, path.toFile())
-        if (imported) {
-            messages.show(R.string.settings_system_import_keystore_success)
-            // The copy holds the private key, and an automatic import never recorded its path
-            withContext(Dispatchers.IO) { Files.deleteIfExists(path) }
-            keystoreImportPath = null
-            refreshSigningKey()
-        }
-        return imported
-    }
-
-    fun exportKeystore(target: Uri) = viewModelScope.launch {
-        messages.reportingFailure(R.string.settings_system_export_keystore_failed, "Failed to export keystore") {
-            withContext(Dispatchers.IO) {
-                keystoreManager.export(contentResolver.openOutputStream(target)!!)
-            }
-            messages.show(R.string.settings_system_export_keystore_success)
-        }
     }
 
     fun importManagerSettings(
@@ -623,14 +539,7 @@ class ImportExportViewModel(
         }
     }
 
-    override fun onCleared() {
-        cancelKeystoreImport()
-    }
-
     companion object {
-        private val knownPasswords = arrayOf("Morphe", "s3cur3p@ssw0rd")
-        private val aliases = arrayOf(KeystoreManager.DEFAULT, "alias", "Morphe Key")
-
         // Enough for the end of a run and the restart that followed it, with the run before for comparison
         private const val DEBUG_LOG_PROCESS_EXITS = 6
     }

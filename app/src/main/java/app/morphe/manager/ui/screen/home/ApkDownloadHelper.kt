@@ -8,12 +8,8 @@ package app.morphe.manager.ui.screen.home
 import android.content.ActivityNotFoundException
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
@@ -162,7 +158,7 @@ fun rememberApkDownloadHelpers(
         if (helper != null) start(helper) else showPicker = true
     }
 
-    DialogHost(visible = showPicker && helpers.isNotEmpty()) {
+    if (showPicker && helpers.isNotEmpty()) {
         ApkDownloadHelperDialog(
             helpers = helpers,
             signatureCheckAvailable = host.helperSignatureCheckAvailable,
@@ -190,7 +186,7 @@ fun rememberApkDownloadHelpers(
  * so a helper can never download on Morphe's behalf unnoticed.
  */
 @Composable
-private fun DialogHostScope.ApkDownloadHelperDialog(
+private fun ApkDownloadHelperDialog(
     helpers: List<ApkDownloadHelperContract.Helper>,
     signatureCheckAvailable: Boolean,
     onDismiss: () -> Unit,
@@ -213,31 +209,26 @@ private fun DialogHostScope.ApkDownloadHelperDialog(
             )
         }
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
-        ) {
-            SettingsGroup {
-                helpers.forEach { helper ->
-                    RadioSelectionCard(
-                        selected = selected == helper,
-                        onSelect = { selected = helper },
-                        title = helper.label,
-                        description = helper.componentName.packageName
-                    )
-                }
+        SettingsGroup {
+            helpers.forEach { helper ->
+                RadioSelectionCard(
+                    selected = selected == helper,
+                    onSelect = { selected = helper },
+                    title = helper.label,
+                    description = helper.componentName.packageName
+                )
             }
-
-            Footnote(
-                text = stringResource(
-                    if (signatureCheckAvailable) {
-                        R.string.home_apk_helper_warning
-                    } else {
-                        R.string.home_apk_helper_warning_unverified
-                    }
-                ),
-                tone = SemanticTone.Warning
-            )
         }
+
+        Footnote(
+            text = stringResource(
+                if (signatureCheckAvailable) {
+                    R.string.home_apk_helper_warning
+                } else {
+                    R.string.home_apk_helper_warning_unverified
+                }
+            ),
+            tone = SemanticTone.Warning
+        )
     }
 }

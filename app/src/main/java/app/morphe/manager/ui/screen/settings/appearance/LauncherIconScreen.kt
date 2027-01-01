@@ -88,7 +88,7 @@ fun LauncherIconScreen(onBack: () -> Unit, viewModel: ThemeSettingsViewModel = k
     var pending by rememberSaveable { mutableStateOf(currentIcon) }
     var confirming by remember { mutableStateOf(false) }
 
-    DialogHost(visible = confirming) {
+    if (confirming) {
         ConfirmDialog(
             title = stringResource(R.string.settings_appearance_app_icon_change_dialog_title),
             message = htmlStringResource(

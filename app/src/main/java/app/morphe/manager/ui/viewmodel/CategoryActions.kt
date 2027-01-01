@@ -7,6 +7,7 @@ package app.morphe.manager.ui.viewmodel
 
 import androidx.compose.runtime.Stable
 import app.morphe.manager.domain.manager.CategoryStore
+import app.morphe.manager.ui.model.CategoryTarget
 
 /**
  * What the user does to the categories of one list, kept in [store]. The screens know the items of
@@ -26,11 +27,12 @@ class CategoryActions<K> internal constructor(
     /** Folds or unfolds a category, or the uncategorized items when [categoryId] is null. */
     fun toggleCollapsed(categoryId: String?) = store.toggleCollapsed(categoryId)
 
-    /** Puts [items] in a category, or in none when [categoryId] is null. */
-    fun move(items: Set<K>, categoryId: String?) = store.assign(items.mapTo(mutableSetOf(), key), categoryId)
-
-    /** Puts [items] in a new category called [name], unless that is blank. */
-    fun moveToNew(items: Set<K>, name: String) {
-        store.create(name)?.let { move(items, it) }
+    /** Puts [items] where the [target] says, or leaves them where they are when that is a new category without a name. */
+    fun move(items: Set<K>, target: CategoryTarget) {
+        val categoryId = when (target) {
+            is CategoryTarget.Existing -> target.id
+            is CategoryTarget.New -> store.create(target.name) ?: return
+        }
+        store.assign(items.mapTo(mutableSetOf(), key), categoryId)
     }
 }

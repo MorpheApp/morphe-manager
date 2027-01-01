@@ -95,7 +95,7 @@ fun NotificationsSettings(settingsViewModel: SettingsViewModel = koinViewModel()
         }
     )
 
-    DialogHost(visible = showPermissionDialog) {
+    if (showPermissionDialog) {
         NotificationPermissionDialog(
             onDismissRequest = {
                 settingsViewModel.onNotificationPermissionDismissed()
@@ -108,7 +108,7 @@ fun NotificationsSettings(settingsViewModel: SettingsViewModel = koinViewModel()
         )
     }
 
-    DialogHost(target = showSourcePickerFor) { target ->
+    showSourcePickerFor?.let { target ->
         val currentUri = when (target) {
             SoundKind.Success -> successSoundUri
             SoundKind.Error -> errorSoundUri
@@ -252,7 +252,7 @@ private fun SoundSelectorItem(
 }
 
 @Composable
-private fun DialogHostScope.SoundSourceDialog(
+private fun SoundSourceDialog(
     onDismiss: () -> Unit,
     onPickRingtone: () -> Unit,
     onPickFile: () -> Unit,
@@ -311,7 +311,7 @@ private fun ringtoneDisplayName(context: Context, uriString: String): String? {
  * and [Manifest.permission.POST_NOTIFICATIONS] has not yet been granted.
  */
 @Composable
-fun DialogHostScope.NotificationPermissionDialog(
+fun NotificationPermissionDialog(
     onDismissRequest: () -> Unit,
     onPermissionResult: (granted: Boolean) -> Unit,
     title: String = stringResource(R.string.notification_permission_dialog_title),

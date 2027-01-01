@@ -28,8 +28,8 @@ private class LatestValue<T : Any> {
 
 /**
  * Placement and fade animation for a lazy list row, so a list that filters, folds or reorders
- * settles instead of jumping. Kept next to the transitions below so list and dialog motion
- * stay in step.
+ * settles instead of jumping. Kept next to the transitions below so list and page motion stay in
+ * step.
  */
 @Composable
 fun Modifier.animatedListItem(itemScope: LazyItemScope): Modifier = with(itemScope) {
@@ -120,8 +120,8 @@ fun sharedAxisZExit(forward: Boolean): ExitTransition =
     scaleOut(SharedAxisScale, targetScale = if (forward) SHARED_AXIS_Z_ABOVE else SHARED_AXIS_Z_BELOW) + SharedAxisFadeOut
 
 /**
- * The [EnterTransition]s and [ExitTransition]s of dialogs, overlays and whatever comes and goes
- * within a page, kept in one place so each kind of them moves alike across the app.
+ * The [EnterTransition]s and [ExitTransition]s of whatever comes and goes within a page, kept in
+ * one place so each kind of them moves alike across the app.
  */
 object Animations {
     // Helper to avoid repeating tween specifications, also for motion that has to keep pace with these
@@ -133,20 +133,6 @@ object Animations {
     // Base animations used for composition
     val fadeIn = fadeIn(animationSpec = defaultTween())
     val fadeOut = fadeOut(animationSpec = defaultTween())
-
-    // Dialog transitions
-    val dialogEnter = fadeIn + scaleIn(
-        initialScale = Defaults.DIALOG_SCALE,
-        animationSpec = defaultTween(easing = FastOutSlowInEasing)
-    )
-    val dialogExit = fadeOut + scaleOut(
-        targetScale = Defaults.DIALOG_SCALE,
-        animationSpec = defaultTween()
-    )
-
-    // Overlays (no scale needed)
-    val overlayEnter = fadeIn
-    val overlayExit = fadeOut
 
     /**
      * The spring lazy list rows move on, for anything that resizes alongside them.

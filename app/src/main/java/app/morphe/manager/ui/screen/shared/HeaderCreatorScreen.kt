@@ -31,6 +31,7 @@ import app.morphe.manager.ui.model.HeaderScaleRange
 import app.morphe.manager.ui.model.HeaderTheme
 import app.morphe.manager.ui.model.ImageTransform
 import app.morphe.manager.ui.model.PickedImage
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.model.placeInSlot
 import app.morphe.manager.ui.model.pointAt
 import app.morphe.manager.ui.viewmodel.HeaderCreatorViewModel
@@ -60,11 +61,13 @@ fun HeaderCreatorScreen(
     CreatorScaffold(
         packageName = packageName,
         title = stringResource(R.string.header_creator_create),
-        guideTitle = stringResource(R.string.header_creator_guide),
-        guide = listOf(
-            stringResource(R.string.header_creator_guide_image_title) to stringResource(R.string.header_creator_guide_image_body),
-            stringResource(R.string.header_creator_guide_themes_title) to stringResource(R.string.header_creator_guide_themes_body),
-            stringResource(R.string.header_creator_guide_positioning_title) to stringResource(R.string.header_creator_guide_positioning_body)
+        guide = Screen.CreatorGuide(
+            titleRes = R.string.header_creator_guide,
+            sections = listOf(
+                R.string.header_creator_guide_image_title to R.string.header_creator_guide_image_body,
+                R.string.header_creator_guide_themes_title to R.string.header_creator_guide_themes_body,
+                R.string.header_creator_guide_positioning_title to R.string.header_creator_guide_positioning_body
+            )
         ),
         createEnabled = viewModel.variants.all { it.picture != null },
         isCreating = viewModel.isCreating,

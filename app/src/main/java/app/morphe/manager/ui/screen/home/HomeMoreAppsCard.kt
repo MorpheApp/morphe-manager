@@ -17,7 +17,6 @@ import app.morphe.manager.R
 import app.morphe.manager.domain.manager.HomeSwipeAction
 import app.morphe.manager.ui.model.HomeSwipes
 import app.morphe.manager.ui.screen.shared.ConfirmDialog
-import app.morphe.manager.ui.screen.shared.DialogHost
 import app.morphe.manager.ui.screen.shared.GlassPlaceholderIcon
 import app.morphe.manager.ui.screen.shared.SwipeSide
 import app.morphe.manager.ui.screen.shared.SwipeableCardContainer
@@ -107,7 +106,7 @@ private fun MoreAppsCard(
         }
     }
 
-    DialogHost(visible = showHideDialog) {
+    if (showHideDialog) {
         ConfirmDialog(
             title = stringResource(R.string.home_more_apps_hide_title),
             message = stringResource(

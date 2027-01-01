@@ -5,12 +5,15 @@
 
 package app.morphe.manager.ui.model.navigation
 
+import android.net.Uri
 import androidx.annotation.StringRes
 import androidx.navigation3.runtime.NavKey
 import app.morphe.manager.domain.batch.BatchTarget
 import app.morphe.manager.domain.installer.InstallerManager
+import app.morphe.manager.domain.manager.Category
 import app.morphe.manager.patcher.progress.PatchRunReport
 import app.morphe.manager.ui.model.ApkProblem
+import app.morphe.manager.ui.model.CategoryTarget
 import app.morphe.manager.ui.model.ChangelogRequest
 import app.morphe.manager.ui.model.ConflictAnswer
 import app.morphe.manager.ui.model.InstallState
@@ -20,6 +23,7 @@ import app.morphe.manager.ui.model.PatcherFailure
 import app.morphe.manager.ui.model.PeopleList
 import app.morphe.manager.ui.model.SavedApkType
 import app.morphe.manager.ui.model.SavedSelection
+import app.morphe.manager.ui.model.SourceLink
 import app.morphe.manager.ui.model.UnavailableInstallerAnswer
 import kotlinx.serialization.Serializable
 import java.io.File
@@ -72,6 +76,10 @@ sealed interface Screen : NavKey {
     @Serializable
     data class SourceApps(val uid: Int, val query: String = "") : Screen
 
+    /** The source a [link] from outside the app asks to add, or the part of it the link names. */
+    @Serializable
+    data class LinkedSource(val link: SourceLink) : Screen
+
     /** The key a refused release of the source [uid] is signed with, against the one it trusts. */
     @Serializable
     data class SigningKey(val uid: Int) : Screen
@@ -111,6 +119,22 @@ sealed interface Screen : NavKey {
     /** The launcher icon, built from a background and a logo. */
     @Serializable
     data object LauncherIcon : Screen
+
+    /** What stands between Shizuku and an install through it. */
+    @Serializable
+    data object ShizukuStatus : Screen
+
+    /** The key patched apps are signed with, backed up and brought back. */
+    @Serializable
+    data object AppSigningKey : Screen
+
+    /** The parts of the manager's settings to save to a file. */
+    @Serializable
+    data object SettingsExport : Screen
+
+    /** The parts of the manager's settings to bring back from a file. */
+    @Serializable
+    data object SettingsImport : Screen
 
     /** The tokens the code hosts are asked with. */
     @Serializable
@@ -186,6 +210,9 @@ sealed interface Screen : NavKey {
      */
     sealed interface Unsaved : Screen
 
+    /** The file of patches at [uri] that was opened with the app, which may read it no longer than it runs. */
+    data class SourceFile(val uri: Uri) : Unsaved
+
     /**
      * A step of setting a run up, which shows what the run knows by then, see
      * [app.morphe.manager.ui.viewmodel.RunSetup]. It closes along with the run.
@@ -254,6 +281,9 @@ sealed interface Screen : NavKey {
         val suggestedFolderName: String? = null
     ) : ForResult<List<File>>
 
+    /** The guide to a creator, headed by [titleRes], its [sections] a title and what that explains each. */
+    data class CreatorGuide(@param:StringRes val titleRes: Int, val sections: List<Pair<Int, Int>>) : Unsaved
+
     /** The editor making an icon for the app of [packageName], closed with the folder it is written to. */
     data class IconCreator(override val request: String, val packageName: String) : ForResult<String>
 
@@ -278,4 +308,18 @@ sealed interface Screen : NavKey {
         val installer: InstallerManager.Entry,
         @param:StringRes val reason: Int?
     ) : ForResult<UnavailableInstallerAnswer>
+
+    /**
+     * The places the items picked in a list can be moved to, [categories] among them, closed with the one picked.
+     *
+     * @param nameDescription Says what the name of a category is for.
+     */
+    data class MoveToCategory(
+        override val request: String,
+        val categories: List<Category>,
+        @param:StringRes val nameDescription: Int
+    ) : ForResult<CategoryTarget>
+
+    /** The installers a single install can go through, closed with the one picked. */
+    data class InstallerChoice(override val request: String) : ForResult<InstallerManager.Token>
 }

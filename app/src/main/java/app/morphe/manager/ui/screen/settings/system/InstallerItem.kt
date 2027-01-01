@@ -20,14 +20,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.installer.RootInstaller
-import app.morphe.manager.domain.installer.SessionInstaller
-import app.morphe.manager.domain.installer.ShizukuEnvironment
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.SettingsViewModel
+import app.morphe.manager.ui.viewmodel.ShizukuViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOf
+import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
 /** The installer patched apps go through, as a row of a settings group opening its page. */
@@ -99,15 +97,16 @@ private fun InstallerAppIcon(packageName: String, available: Boolean, size: Dp) 
  * The installers to pick from, with Play Store mode for one that offers it. [selected] is the
  * installer in full, Play Store mode included, and so is what [onSelect] hands back. Each part
  * stands as a block of its own in what holds it, as the rows of a settings page do.
+ *
+ * @param onOpenShizukuStatus Opens what stands between Shizuku and an install, see [ShizukuStatusScreen].
  */
 @Composable
 internal fun InstallerChoice(
     options: List<InstallerManager.Entry>,
     selected: InstallerManager.Token,
     onSelect: (InstallerManager.Token) -> Unit,
-    onOpenShizuku: (() -> Boolean)?,
-    shizukuStatus: Flow<SessionInstaller.ShizukuStatus>?,
-    onRequestShizukuPermission: (() -> Boolean)?
+    onOpenShizukuStatus: () -> Unit,
+    shizuku: ShizukuViewModel = koinViewModel()
 ) {
     // One block per app, as a single app can offer several activities to install with
     val optionsByApp = remember(options) {
@@ -124,14 +123,7 @@ internal fun InstallerChoice(
             onSelect(token)
         }
     }
-    var showShizukuStatus by remember { mutableStateOf(false) }
-
-    // Followed only while Shizuku is the installer picked, the one its card and dialog speak of,
-    // and null again once it is not
-    val watchesShizuku = selectedToken.usesShizuku || showShizukuStatus
-    val inlineShizukuStatus = remember(shizukuStatus, watchesShizuku) {
-        shizukuStatus?.takeIf { watchesShizuku } ?: flowOf(null)
-    }.collectAsStateWithLifecycle(initialValue = null).value
+    val shizukuStatus = shizuku.statusFor(selectedToken)
 
     SettingsGroup {
         optionsByApp.forEach { [app, appOptions] ->
@@ -145,13 +137,12 @@ internal fun InstallerChoice(
             val isSelected = selectedToken == option.token
             val isSelectedShizuku = isSelected && option.token.usesShizuku
             // The entry only tells whether Shizuku is installed, its status tells the rest
-            val shizukuIssue = inlineShizukuStatus?.takeIf { isSelectedShizuku && !it.availability.available }
+            val shizukuIssue = shizukuStatus?.takeIf { isSelectedShizuku && !it.availability.available }
             val shizukuFooterText = shizukuIssue?.let {
                 stringResource(it.availability.reason ?: R.string.installer_shizuku_status_issue)
             }
             // Its app starts the server and grants access, but can't replace a version too old
-            val showShizukuAction = shizukuIssue?.supported == true && onOpenShizuku != null
-            val showStatusAction = isSelectedShizuku && shizukuStatus != null
+            val showShizukuAction = shizukuIssue?.supported == true
             val openLabel = stringResource(R.string.installer_action_open_shizuku)
             val statusLabel = stringResource(R.string.installer_shizuku_status_action)
 
@@ -167,14 +158,14 @@ internal fun InstallerChoice(
                         CardAction(
                             icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored,
                             label = openLabel,
-                            onClick = { runCatching { onOpenShizuku?.invoke() } },
+                            onClick = shizuku::openApp,
                             primary = true
                         ).takeIf { showShizukuAction },
                         CardAction(
                             icon = MaterialSymbols.Rounded.Info,
                             label = statusLabel,
-                            onClick = { showShizukuStatus = true }
-                        ).takeIf { showStatusAction }
+                            onClick = onOpenShizukuStatus
+                        ).takeIf { isSelectedShizuku }
                     )
                 )
             }
@@ -196,7 +187,7 @@ internal fun InstallerChoice(
         }
     }
 
-    DialogHost(target = pendingPlayStoreSelection) { token ->
+    pendingPlayStoreSelection?.let { token ->
         ConfirmDialog(
             title = stringResource(R.string.installer_play_store_warning_title),
             message = stringResource(R.string.installer_play_store_warning_message),
@@ -210,72 +201,6 @@ internal fun InstallerChoice(
             },
             onDismiss = { pendingPlayStoreSelection = null }
         )
-    }
-
-    DialogHost(visible = showShizukuStatus) {
-        ShizukuStatusDialog(
-            status = inlineShizukuStatus,
-            onOpenShizuku = onOpenShizuku,
-            onRequestPermission = onRequestShizukuPermission,
-            onDismiss = { showShizukuStatus = false }
-        )
-    }
-}
-
-/**
- * Dialog for picking the installer a single install goes through, the default one preselected.
- */
-@Composable
-fun DialogHostScope.InstallerSelectionDialog(
-    options: List<InstallerManager.Entry>,
-    selected: InstallerManager.Token,
-    onDismiss: () -> Unit,
-    onConfirm: (InstallerManager.Token) -> Unit,
-    onOpenShizuku: (() -> Boolean)?,
-    shizukuStatus: Flow<SessionInstaller.ShizukuStatus>? = null,
-    onRequestShizukuPermission: (() -> Boolean)? = null
-) {
-    var choice by remember(selected) { mutableStateOf(selected) }
-
-    // Ensure valid selection when options change
-    LaunchedEffect(options, selected) {
-        // Not yet read, which says nothing about the installer picked
-        if (options.isEmpty()) return@LaunchedEffect
-        val visibleOptions = options.filterNot { it.token.isPlayStoreVariant }
-        val tokens = visibleOptions.map { it.token }
-        if (choice.withoutPlayStore !in tokens) {
-            choice = visibleOptions.firstOrNull { it.availability.available }?.token
-                ?: tokens.firstOrNull()
-                        ?: selected.withoutPlayStore
-        }
-    }
-
-    val confirmEnabled = (options.find { it.token == choice }
-        ?: options.find { it.token == choice.withoutPlayStore })?.availability?.available != false
-
-    AppDialog(
-        onDismissRequest = onDismiss,
-        title = stringResource(R.string.installer_title),
-        footer = {
-            AppDialogButtonRow(
-                primaryText = stringResource(R.string.confirm),
-                onPrimaryClick = { onConfirm(choice) },
-                primaryEnabled = confirmEnabled,
-                secondaryText = stringResource(android.R.string.cancel),
-                onSecondaryClick = onDismiss
-            )
-        },
-    ) {
-        FoldingColumn(spacing = Defaults.SpaceMedium, modifier = Modifier.fillMaxWidth()) {
-            InstallerChoice(
-                options = options,
-                selected = choice,
-                onSelect = { choice = it },
-                onOpenShizuku = onOpenShizuku,
-                shizukuStatus = shizukuStatus,
-                onRequestShizukuPermission = onRequestShizukuPermission
-            )
-        }
     }
 }
 
@@ -300,146 +225,6 @@ private fun ModuleUnmountNotice() {
         )
     }
 }
-
-@Composable
-private fun DialogHostScope.ShizukuStatusDialog(
-    /** Null until first read. */
-    status: SessionInstaller.ShizukuStatus?,
-    onOpenShizuku: (() -> Boolean)?,
-    onRequestPermission: (() -> Boolean)?,
-    onDismiss: () -> Unit
-) {
-    val issueText = status?.availability?.reason?.let { stringResource(it) }
-
-    AppDialog(
-        onDismissRequest = onDismiss,
-        title = stringResource(R.string.installer_shizuku_status_title),
-        footer = {
-            AppDialogActions(
-                actions = buildList {
-                    if (status != null &&
-                        status.installed &&
-                        status.running &&
-                        !status.permissionGranted &&
-                        onRequestPermission != null
-                    ) {
-                        add(
-                            DialogAction(
-                                text = stringResource(R.string.installer_shizuku_request_permission),
-                                onClick = { runCatching { onRequestPermission.invoke() } },
-                                icon = MaterialSymbols.Rounded.Key
-                            )
-                        )
-                    }
-
-                    if (onOpenShizuku != null) {
-                        add(
-                            DialogAction(
-                                text = stringResource(R.string.installer_action_open_shizuku),
-                                onClick = { runCatching { onOpenShizuku.invoke() } },
-                                icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored,
-                                emphasis = DialogActionEmphasis.Outlined
-                            )
-                        )
-                    }
-
-                    add(
-                        DialogAction(
-                            text = stringResource(R.string.close),
-                            onClick = onDismiss,
-                            emphasis = DialogActionEmphasis.Outlined
-                        )
-                    )
-                },
-                layout = DialogButtonLayout.Vertical
-            )
-        }
-    ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
-        ) {
-            if (status != null) {
-                Notice(
-                    text = if (status.availability.available) {
-                        stringResource(R.string.installer_shizuku_status_ready)
-                    } else {
-                        stringResource(R.string.installer_shizuku_status_issue)
-                    },
-                    tone = if (status.availability.available) SemanticTone.Success else SemanticTone.Warning,
-                    icon = if (status.availability.available) MaterialSymbols.Rounded.Check_circle else MaterialSymbols.Rounded.Warning
-                )
-
-                if (issueText != null) {
-                    Footnote(
-                        text = issueText,
-                        tone = SemanticTone.Primary
-                    )
-                }
-
-                if (status.installed) {
-                    InfoPanel {
-                        InfoRow(
-                            icon = MaterialSymbols.Rounded.Tune,
-                            label = stringResource(R.string.installer_shizuku_status_mode),
-                            value = when (status.flavor) {
-                                ShizukuEnvironment.Flavor.Shizuku -> stringResource(R.string.home_app_info_install_type_shizuku)
-                                ShizukuEnvironment.Flavor.ShizukuPlus -> "Shizuku+"
-                                ShizukuEnvironment.Flavor.Sui -> "Sui"
-                            }
-                        )
-                        SettingsDivider()
-                        InfoRow(
-                            icon = MaterialSymbols.Rounded.Verified,
-                            label = stringResource(R.string.installer_shizuku_status_supported),
-                            value = statusYesNo(status.supported)
-                        )
-                        SettingsDivider()
-                        InfoRow(
-                            icon = MaterialSymbols.Rounded.Play_circle,
-                            label = stringResource(R.string.installer_shizuku_status_running),
-                            value = statusYesNo(status.running)
-                        )
-                        SettingsDivider()
-                        InfoRow(
-                            icon = MaterialSymbols.Rounded.Key,
-                            label = stringResource(R.string.installer_shizuku_status_permission),
-                            value = if (status.permissionGranted) {
-                                stringResource(R.string.installer_shizuku_status_granted)
-                            } else {
-                                stringResource(R.string.installer_shizuku_status_missing)
-                            }
-                        )
-                        status.packageName?.let { provider ->
-                            SettingsDivider()
-                            InfoRow(
-                                icon = MaterialSymbols.Rounded.Widgets,
-                                label = stringResource(R.string.installer_shizuku_status_provider),
-                                value = provider
-                            )
-                        }
-                    }
-                }
-            } else {
-                PulsingLogoIndicator(
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .padding(Defaults.SpaceLarge),
-                    size = CompactLogoSize,
-                    delayed = true
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun statusYesNo(value: Boolean): String =
-    if (value) {
-        stringResource(R.string.yes)
-    } else {
-        stringResource(R.string.no)
-    }
 
 /**
  * An app offering several activities to install with, as a row unfolding them. It never picks one by
@@ -508,9 +293,7 @@ private fun InstallerActivitiesItem(
     }
 }
 
-/**
- * Single installer option item in dialog.
- */
+/** One installer of an [InstallerChoice]. */
 @Composable
 private fun InstallerOptionItem(
     option: InstallerManager.Entry,
@@ -604,7 +387,7 @@ private fun InstallerOptionItem(
  * the correct set of patches is applied.
  */
 @Composable
-fun DialogHostScope.PrePatchInstallerDialog(
+fun PrePatchInstallerDialog(
     packageName: String?,
     onSelectMount: () -> Unit,
     onSelectStandard: () -> Unit,
@@ -621,35 +404,33 @@ fun DialogHostScope.PrePatchInstallerDialog(
             DismissFooter(onDismiss = onDismiss, text = stringResource(android.R.string.cancel))
         }
     ) {
-        FoldingColumn(spacing = Defaults.SpaceLarge, modifier = Modifier.fillMaxWidth()) {
-            SettingsGroup {
-                SettingsItem(
-                    onClick = onSelectMount,
-                    icon = MaterialSymbols.Rounded.Link,
-                    title = stringResource(R.string.root_pre_patch_installer_mount_title),
-                    subtitle = stringResource(R.string.root_pre_patch_installer_mount_description)
-                )
-                SettingsItem(
-                    onClick = onSelectStandard,
-                    icon = MaterialSymbols.Rounded.Install_mobile,
-                    title = stringResource(R.string.root_pre_patch_installer_standard_title),
-                    subtitle = stringResource(R.string.root_pre_patch_installer_standard_description)
-                )
-            }
+        SettingsGroup {
+            SettingsItem(
+                onClick = onSelectMount,
+                icon = MaterialSymbols.Rounded.Link,
+                title = stringResource(R.string.root_pre_patch_installer_mount_title),
+                subtitle = stringResource(R.string.root_pre_patch_installer_mount_description)
+            )
+            SettingsItem(
+                onClick = onSelectStandard,
+                icon = MaterialSymbols.Rounded.Install_mobile,
+                title = stringResource(R.string.root_pre_patch_installer_standard_title),
+                subtitle = stringResource(R.string.root_pre_patch_installer_standard_description)
+            )
+        }
 
-            ModuleUnmountNotice()
+        ModuleUnmountNotice()
 
-            // Info hint
-            if (showPromptHint) {
-                Footnote(
-                    text = stringResource(
-                        R.string.root_pre_patch_installer_hint,
-                        settingsPath(R.string.settings_installation, R.string.settings_section_patch_mode),
-                        stringResource(R.string.settings_patch_mode_ask)
-                    ),
-                    tone = SemanticTone.Primary
-                )
-            }
+        // Info hint
+        if (showPromptHint) {
+            Footnote(
+                text = stringResource(
+                    R.string.root_pre_patch_installer_hint,
+                    settingsPath(R.string.settings_installation, R.string.settings_section_patch_mode),
+                    stringResource(R.string.settings_patch_mode_ask)
+                ),
+                tone = SemanticTone.Primary
+            )
         }
     }
 }

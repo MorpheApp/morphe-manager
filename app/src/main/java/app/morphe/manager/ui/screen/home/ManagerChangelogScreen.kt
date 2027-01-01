@@ -166,7 +166,7 @@ fun ManagerChangelogScreen(
     }
 
     // Internet check dialog
-    DialogHost(visible = updateViewModel.showInternetCheckDialog) {
+    if (updateViewModel.showInternetCheckDialog) {
         ConfirmDialog(
             title = stringResource(R.string.download_update_confirmation),
             message = stringResource(R.string.download_confirmation_metered),

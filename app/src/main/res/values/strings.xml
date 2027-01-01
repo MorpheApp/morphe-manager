@@ -1363,7 +1363,7 @@ Details: %2$s"</string>
     <string name="settings_system_backup_patch_selections_description">Chosen patches for every app</string>
     <string name="settings_system_backup_signing_key_note">The signing key is backed up separately</string>
     <string name="settings_system_import_keystore_dialog_title">Enter keystore credentials</string>
-    <string name="settings_system_import_keystore_dialog_description">You\'ll need enter the keystore\'s credentials to import it</string>
+    <string name="settings_system_import_keystore_dialog_description">You\'ll need to enter the keystore\'s credentials to import it</string>
     <string name="settings_system_import_keystore_dialog_alias_field">Username (Alias)</string>
     <string name="settings_system_import_keystore_dialog_password_field">Password</string>
     <string name="settings_system_import_keystore_wrong_credentials">Incorrect keystore credentials</string>
@@ -1628,7 +1628,6 @@ Details: %2$s"</string>
     <string name="reset">Reset</string>
     <string name="reset_all">Reset all</string>
     <string name="apply">Apply</string>
-    <string name="confirm">Confirm</string>
     <string name="warning">Warning</string>
     <string name="failed">Failed</string>
     <string name="canceled">Canceled</string>

@@ -36,7 +36,7 @@ fun UpdatesItems(
         settingsViewModel.toggleManagerPrereleases(onCheckUpdate = onManagerPrereleasesToggle)
     }
 
-    DialogHost(visible = showPrereleaseWarning.value) {
+    if (showPrereleaseWarning.value) {
         ConfirmDialog(
             title = stringResource(R.string.settings_advanced_updates_prerelease_warning_title),
             message = stringResource(R.string.settings_advanced_updates_prerelease_warning_message),
@@ -66,7 +66,7 @@ fun UpdatesItems(
         subtitle = stringResource(R.string.settings_advanced_updates_manager_prereleases_description)
     )
 
-    DialogHost(visible = showAutoUpdates.value) {
+    if (showAutoUpdates.value) {
         AutoUpdatesDialog(
             selected = autoUpdates,
             onSelect = settingsViewModel::setAutoUpdates,
@@ -88,7 +88,7 @@ fun UpdatesItems(
 
 /** Picks how far the manager and its sources update on their own, see [AutoUpdates]. */
 @Composable
-private fun DialogHostScope.AutoUpdatesDialog(
+private fun AutoUpdatesDialog(
     selected: AutoUpdates,
     onSelect: (AutoUpdates) -> Unit,
     onDismiss: () -> Unit

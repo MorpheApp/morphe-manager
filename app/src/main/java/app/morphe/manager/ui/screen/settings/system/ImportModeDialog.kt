@@ -20,7 +20,7 @@ import com.composables.icons.materialsymbols.rounded.*
  * the backup exactly. The safe one leads, and the one that removes things says so with its icon.
  */
 @Composable
-fun DialogHostScope.ImportModeDialog(
+fun ImportModeDialog(
     @StringRes titleRes: Int,
     @StringRes descriptionRes: Int,
     onDismiss: () -> Unit,

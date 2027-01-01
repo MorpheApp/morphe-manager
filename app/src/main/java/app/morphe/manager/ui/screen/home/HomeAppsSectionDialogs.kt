@@ -13,7 +13,6 @@ import app.morphe.manager.ui.screen.shared.CategoryDialogs
 import app.morphe.manager.ui.screen.shared.CommunityPatchesNoticeDialog
 import app.morphe.manager.ui.screen.shared.ConfirmDialog
 import app.morphe.manager.ui.screen.shared.ConfirmItem
-import app.morphe.manager.ui.screen.shared.DialogHost
 import app.morphe.manager.util.withVersionPrefix
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.Android
@@ -29,7 +28,7 @@ internal fun HomeAppsSectionDialogs(
     appActions: HomeAppActions,
     searchQuery: String,
 ) {
-    DialogHost(visible = state.showCommunityNotice) {
+    if (state.showCommunityNotice) {
         // The search that found nothing goes along, as it does once the notice is agreed to
         CommunityPatchesNoticeDialog(onDismiss = { state.showCommunityNotice = false }, search = searchQuery)
     }
@@ -44,7 +43,7 @@ internal fun HomeAppsSectionDialogs(
         onSelectionMoved = state::exitMultiSelect
     )
 
-    DialogHost(target = state.pendingHideItem) { item ->
+    state.pendingHideItem?.let { item ->
         HideAppDialog(
             item = item,
             onDismiss = { state.pendingHideItem = null },
@@ -55,7 +54,7 @@ internal fun HomeAppsSectionDialogs(
         )
     }
 
-    DialogHost(target = state.pendingDeleteItems) { pendingItems ->
+    state.pendingDeleteItems?.let { pendingItems ->
         ConfirmDialog(
             title = pluralStringResource(
                 R.plurals.batch_delete_confirm_title,

@@ -49,7 +49,7 @@ fun ApkDownloadHelpersSettings(
     val autoUnverifiable by settingsViewModel.prefs.autoDownloadUnverifiableApkHelpers.getAsState()
     val unknownInstaller = stringResource(R.string.settings_system_apk_download_helper_installed_by_unknown)
 
-    DialogHost(target = pendingTrust) { helper ->
+    pendingTrust?.let { helper ->
         ConfirmDialog(
             title = stringResource(R.string.settings_system_apk_download_helper_trust_title),
             message = stringResource(R.string.settings_system_apk_download_helper_warning),

@@ -7,17 +7,23 @@ package app.morphe.manager.ui.screen.shared
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 
 /**
- * Snapshot-backed set of selection keys shared by the home multi-select bar
- * and the saved APKs. Holds only the keys - a separate explicit
- * "selection mode" flag can live alongside if a caller needs one.
+ * The keys of what is picked in a list, and whether the list is being picked from at all, which it
+ * can be with nothing picked. Kept while another screen covers the list.
  */
 @Stable
 class SelectionState<K : Any> internal constructor() {
     private val backing = mutableStateListOf<K>()
+
+    /** Whether the list is being picked from, so that a tap picks a row rather than opens it. */
+    var isActive by mutableStateOf(false)
 
     val keys: List<K> get() = backing
     val size: Int get() = backing.size
@@ -30,6 +36,12 @@ class SelectionState<K : Any> internal constructor() {
         if (!backing.remove(key)) backing.add(key)
     }
 
+    /** Toggles [key], which starts a selection where there is none. */
+    fun pick(key: K) {
+        isActive = true
+        toggle(key)
+    }
+
     fun setAll(keys: Collection<K>) {
         backing.clear()
         backing.addAll(keys.distinct())
@@ -39,12 +51,31 @@ class SelectionState<K : Any> internal constructor() {
         backing.clear()
     }
 
-    // Drop keys that no longer satisfy the predicate, e.g. after an external list update
+    /** Stops picking from the list, with nothing left picked. */
+    fun end() {
+        isActive = false
+        backing.clear()
+    }
+
+    /** Drops the keys the list no longer holds, which ends a selection left with none. */
     fun retain(predicate: (K) -> Boolean) {
         backing.removeAll { !predicate(it) }
+        if (backing.isEmpty()) isActive = false
     }
 }
 
+/** A [SelectionState] of keys that can be saved, such as names and ids. */
 @Composable
 fun <K : Any> rememberSelectionState(): SelectionState<K> =
-    remember { SelectionState() }
+    rememberSaveable(saver = selectionSaver()) { SelectionState() }
+
+// Saved only while the list is picked from, as the keys held on to otherwise belong to a mode that is not saved
+private fun <K : Any> selectionSaver() = listSaver<SelectionState<K>, K>(
+    save = { if (it.isActive) it.keys.toList() else emptyList() },
+    restore = { keys ->
+        SelectionState<K>().apply {
+            setAll(keys)
+            isActive = true
+        }
+    }
+)

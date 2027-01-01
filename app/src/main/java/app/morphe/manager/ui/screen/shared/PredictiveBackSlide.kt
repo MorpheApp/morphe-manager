@@ -5,17 +5,22 @@
 
 package app.morphe.manager.ui.screen.shared
 
-import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.NavigationEventTransitionState
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
+import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.launch
-import kotlin.coroutines.cancellation.CancellationException
 
 /** How far a predictive back gesture draws a bottom-anchored surface down before it lets go. */
 internal val PredictiveBackSlide = 96.dp
@@ -39,14 +44,17 @@ fun PredictiveBackSlideHandler(
     onBack: () -> Unit
 ) {
     val scope = rememberCoroutineScope()
-
-    PredictiveBackHandler(enabled = enabled) { events ->
-        try {
-            events.collect { backEvent -> progress.snapTo(backEvent.progress) }
-            onBack()
-        } catch (e: CancellationException) {
-            scope.launch { progress.animateTo(0f) }
-            throw e
-        }
+    val gesture = rememberNavigationEventState(NavigationEventInfo.None)
+    LaunchedEffect(gesture) {
+        snapshotFlow { gesture.transitionState }
+            .filterIsInstance<NavigationEventTransitionState.InProgress>()
+            .collect { progress.snapTo(it.latestEvent.progress) }
     }
+
+    NavigationBackHandler(
+        state = gesture,
+        isBackEnabled = enabled,
+        onBackCancelled = { scope.launch { progress.animateTo(0f) } },
+        onBackCompleted = onBack
+    )
 }

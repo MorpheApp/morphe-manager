@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.screen.shared.CategoryDialogsState
 import app.morphe.manager.ui.screen.shared.SelectionState
@@ -33,13 +34,14 @@ internal class HomeAppsSectionState(
     initialSourceGroupOrder: List<Int>,
     initialCategoryOrder: List<String>,
     hasContent: Boolean,
+    pickedGroup: MutableState<String?>,
 ) {
-    // Selection
-    var isMultiSelectMode by mutableStateOf(false)
+    // Selection. It is ended by a reorder, which holds on to what was picked
+    var isMultiSelectMode by selectedPackages::isActive
     /** The card the latest pick selected, which the list keeps clear of the selection panel. */
     var selectedAppRequester by mutableStateOf<BringIntoViewRequester?>(null)
     /** Group the latest card was picked in, which decides the selection's group when an app sits in several. */
-    var pickedGroupKey by mutableStateOf<String?>(null)
+    var pickedGroupKey by pickedGroup
 
     // Reorder
     var isReorderMode by mutableStateOf(false)
@@ -105,7 +107,6 @@ internal class HomeAppsSectionState(
     fun syncApps(ids: List<String>) {
         val current = ids.toSet()
         selectedPackages.retain { it in current }
-        if (selectedPackages.isEmpty) isMultiSelectMode = false
 
         if (isReorderMode) {
             scopedSourceOrder = scopedSourceOrder?.filter { it in current }
@@ -116,9 +117,8 @@ internal class HomeAppsSectionState(
     }
 
     fun exitMultiSelect() {
-        isMultiSelectMode = false
+        selectedPackages.end()
         selectedAppRequester = null
-        selectedPackages.clear()
         pickedGroupKey = null
     }
 
@@ -162,7 +162,8 @@ internal fun rememberHomeAppsSectionState(
 ): HomeAppsSectionState {
     val selectedPackages = rememberSelectionState<String>()
     val listState = rememberLazyListState()
-    return remember(selectedPackages, listState) {
+    val pickedGroup = rememberSaveable { mutableStateOf<String?>(null) }
+    return remember(selectedPackages, listState, pickedGroup) {
         HomeAppsSectionState(
             selectedPackages = selectedPackages,
             listState = listState,
@@ -170,6 +171,7 @@ internal fun rememberHomeAppsSectionState(
             initialSourceGroupOrder = initialSourceGroupOrder,
             initialCategoryOrder = initialCategoryOrder,
             hasContent = hasContent,
+            pickedGroup = pickedGroup,
         )
     }
 }

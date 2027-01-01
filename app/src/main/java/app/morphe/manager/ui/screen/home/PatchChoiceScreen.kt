@@ -399,7 +399,7 @@ fun PatchChoiceScreen(
     // Raised over the selection, so they wear its color
     ProvideAccent(appColor) {
         // Multiple bundles warning dialog
-        DialogHost(visible = showMultipleSourcesWarning) {
+        if (showMultipleSourcesWarning) {
             ConfirmDialog(
                 title = stringResource(R.string.expert_mode_multiple_sources_warning_title),
                 message = stringResource(R.string.expert_mode_multiple_sources_warning_conflict),
@@ -415,7 +415,7 @@ fun PatchChoiceScreen(
 
         // Closing it puts the user back in the selection with the offending option still there
         // rather than dropping them out of the run entirely
-        DialogHost(target = editor.unreadablePaths.takeIf { it.isNotEmpty() }) { failures ->
+        editor.unreadablePaths.takeIf { it.isNotEmpty() }?.let { failures ->
             UnusableOptionPathsDialog(
                 failures = failures,
                 onRetryAfterPermission = onProceed,

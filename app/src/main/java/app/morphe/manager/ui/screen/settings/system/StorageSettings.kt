@@ -84,7 +84,7 @@ private fun StorageOverview(
     // as either may have freed or taken up room meanwhile
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
 
-    DialogHost(target = guardedClear) { [title, clear] ->
+    guardedClear?.let { [title, clear] ->
         ConfirmDialog(
             title = title,
             message = patchRunningWarning,
@@ -97,7 +97,7 @@ private fun StorageOverview(
         )
     }
 
-    DialogHost(visible = showClearAllConfirm) {
+    if (showClearAllConfirm) {
         ConfirmDialog(
             title = stringResource(R.string.settings_system_storage_clear_all),
             message = stringResource(R.string.settings_system_storage_clear_all_confirm),

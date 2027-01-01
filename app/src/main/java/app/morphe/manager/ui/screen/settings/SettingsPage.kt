@@ -107,7 +107,7 @@ private fun PatchingSection(
     val useExpertMode by settingsViewModel.prefs.useExpertMode.getAsState()
     var showExpertModeDialog by remember { mutableStateOf(false) }
 
-    DialogHost(visible = showExpertModeDialog) {
+    if (showExpertModeDialog) {
         ConfirmDialog(
             title = stringResource(R.string.settings_advanced_expert_mode_dialog_title),
             message = stringResource(R.string.settings_advanced_expert_mode_dialog_message),

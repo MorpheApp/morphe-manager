@@ -71,14 +71,10 @@ object Defaults {
     val SpaceExtraExtraLarge = 32.dp
 
     // Animation durations
-    /** Duration used for dialog enter/exit and overlay transitions. */
+    /** Duration used for what comes and goes within a page. */
     const val ANIMATION_DURATION = 220
     /** Shorter fade duration used inside spring-based exit transitions. */
     const val ANIMATION_DURATION_SHORT = 180
-
-    // Dialog animation scale
-    /** Initial/target scale for dialog enter/exit scale animation. */
-    const val DIALOG_SCALE = 0.95f
 
     /** Material's opacity for content that is present but out of reach. */
     const val DISABLED_ALPHA = 0.38f
