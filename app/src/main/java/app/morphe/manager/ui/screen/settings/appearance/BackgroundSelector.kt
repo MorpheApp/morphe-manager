@@ -195,6 +195,7 @@ private fun backgroundIcon(type: BackgroundType): ImageVector = when (type) {
     BackgroundType.CIRCLES   -> MaterialSymbols.Rounded.Circle
     BackgroundType.RINGS     -> MaterialSymbols.Rounded.Adjust
     BackgroundType.MESH      -> MaterialSymbols.Rounded.Grid_3x3
+    BackgroundType.SPIDER_WEB -> MaterialSymbols.Rounded.Web
     BackgroundType.SPACE     -> MaterialSymbols.Rounded.Auto_awesome
     BackgroundType.SHAPES    -> MaterialSymbols.Rounded.Pentagon
     BackgroundType.SNOW      -> MaterialSymbols.Rounded.Ac_unit
