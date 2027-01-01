@@ -13,6 +13,7 @@ import com.reandroid.archive.ArchiveFile
 import com.reandroid.archive.writer.ApkFileWriter
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
+import java.util.zip.ZipFile
 
 /**
  * Which ABIs an APK ships native libraries for, and which of them a run keeps when unused
@@ -56,6 +57,20 @@ object NativeLibs {
             preferredAbi(abisOf(apkFile).toSet(), supportedAbis)
                 ?.let(CpuArchitecture::valueOfOrNull)
         )
+
+    /**
+     * Whether [apkFile] ships a native library that [patchedApk] holds changed or no longer holds.
+     * An app installed as splits loads its libraries from the split that ships them, so a patch
+     * to one only takes effect where the patched APK is read in place of that split too.
+     */
+    fun hasLibrariesChangedIn(apkFile: File, patchedApk: File): Boolean =
+        ZipFile(apkFile).use { apk ->
+            ZipFile(patchedApk).use { patched ->
+                apk.entries().asSequence()
+                    .filter { Abi.ofLibraryPath(it.name) != null }
+                    .any { patched.getEntry(it.name)?.crc != it.crc }
+            }
+        }
 
     /**
      * Whether [apkFile] carries an APK signing block. A copy without one gives patches no
