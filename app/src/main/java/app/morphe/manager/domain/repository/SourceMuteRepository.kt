@@ -50,12 +50,6 @@ class SourceMuteRepository(db: AppDatabase) {
     suspend fun keepOnly(packageName: String, keepUid: Int, candidates: Set<Int>) =
         dao.replaceForPackage(packageName, candidates - keepUid)
 
-    /** Offers every source to [packageName] again. */
-    suspend fun unmuteAll(packageName: String) = dao.replaceForPackage(packageName, emptySet())
-
-    suspend fun unmute(packageName: String, bundleUid: Int) =
-        dao.clearForPackageAndBundle(packageName, bundleUid)
-
     /**
      * Offers [bundleUid] to every one of [packageNames] again, or keeps it from all of them on top
      * of what is already ruled out. Finished even when the page asking is left meanwhile, which
@@ -139,11 +133,6 @@ class SourceMuteRepository(db: AppDatabase) {
             current?.copy(knownApps = current.knownApps + knownApps)
                 ?: SourceAppList(bundleUid, knownApps = knownApps.toSet())
         )
-    }
-
-    suspend fun reset() {
-        dao.clear()
-        dao.clearAppLists()
     }
 }
 

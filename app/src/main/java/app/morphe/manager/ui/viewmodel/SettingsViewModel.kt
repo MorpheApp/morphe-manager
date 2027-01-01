@@ -32,7 +32,6 @@ import app.morphe.manager.domain.repository.PatchOptionsRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
 import app.morphe.manager.domain.repository.SelectionSetRepository
 import app.morphe.manager.domain.repository.SelectionSetSummary
-import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.domain.repository.displayedOptionValues
 import app.morphe.manager.domain.selection.CopySelectionCandidate
 import app.morphe.manager.patcher.runtime.jvm.JvmInstallation
@@ -83,7 +82,6 @@ class SettingsViewModel(
     private val rootInstaller: RootInstaller,
     private val selectionRepository: PatchSelectionRepository,
     private val setRepository: SelectionSetRepository,
-    private val sourceMuteRepository: SourceMuteRepository,
     private val optionsRepository: PatchOptionsRepository,
     private val patchBundleRepository: PatchBundleRepository,
     private val appDataResolver: AppDataResolver,
@@ -363,20 +361,17 @@ class SettingsViewModel(
             .map { bundles -> bundles.associate { it.uid to it.name } }
             .stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
 
-    // Which sources an app is kept from is part of how it is configured, so a reset that clears
-    // its selection and options clears that too. Otherwise, an app reset back to the defaults keeps
-    // a narrowing nothing on screen still explains
+    // The apps left out of a source survive every reset here: they shape the home screen, and have
+    // pages of their own to change them on
     fun resetAllSelections() = viewModelScope.launch(Dispatchers.IO) {
         selectionRepository.reset()
         optionsRepository.reset()
-        sourceMuteRepository.reset()
     }
 
     fun resetSelectionsForPackages(packageNames: Collection<String>) = viewModelScope.launch(Dispatchers.IO) {
         packageNames.forEach { packageName ->
             selectionRepository.resetSelectionForPackage(packageName)
             optionsRepository.resetOptionsForPackage(packageName)
-            sourceMuteRepository.unmuteAll(packageName)
         }
     }
 
@@ -384,7 +379,6 @@ class SettingsViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             selectionRepository.resetSelectionForPackageAndBundle(packageName, bundleUid)
             optionsRepository.resetOptionsForPackageAndBundle(packageName, bundleUid)
-            sourceMuteRepository.unmute(packageName, bundleUid)
         }
 
     /** Counts total options across all packages (used by the "reset all" confirmation dialog). */
