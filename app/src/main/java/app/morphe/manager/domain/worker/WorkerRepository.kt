@@ -17,6 +17,7 @@ import androidx.work.OutOfQuotaPolicy
 import androidx.work.WorkManager
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
@@ -42,6 +43,9 @@ class WorkerRepository(app: Application) {
         workManager.getWorkInfosForUniqueWorkFlow(W::class.java.simpleName)
             .map { infos -> infos.any { !it.state.isFinished } }
             .distinctUntilChanged()
+
+    /** Whether a [W] is queued or running right now, which [launchExpedited] would end for the new one. */
+    suspend inline fun <reified W : Worker<*>> isActive(): Boolean = activeFlow<W>().first()
 
     inline fun <reified W : Worker<A>, A : Any> launchExpedited(input: A): UUID {
         val request =

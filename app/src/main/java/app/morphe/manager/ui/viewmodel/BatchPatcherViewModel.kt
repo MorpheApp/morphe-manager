@@ -43,6 +43,8 @@ import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.domain.selection.PatchChanges
 import app.morphe.manager.domain.selection.PatchTarget
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
+import app.morphe.manager.domain.worker.PatcherWorker
+import app.morphe.manager.domain.worker.WorkerRepository
 import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.patcher.patch.*
@@ -81,6 +83,7 @@ class BatchPatcherViewModel(
     private val fs: Filesystem,
     private val pm: PM,
     private val coordinator: BatchPatchCoordinator,
+    private val workerRepository: WorkerRepository,
     private val installedAppRepository: InstalledAppRepository,
     private val patchBundleRepository: PatchBundleRepository,
     private val savedConfiguration: SavedPatchConfiguration,
@@ -695,7 +698,16 @@ class BatchPatcherViewModel(
     /** Starts the queue, first fetching the APKs the automatic pass finds missing or behind. */
     fun start() {
         if (autoStartPending) return
-        if (hasAutoDownloadWork) autoStartPending = true else coordinator.start()
+        viewModelScope.launch {
+            // The patcher works on one app at a time, and the queue would end the run under way
+            if (workerRepository.isActive<PatcherWorker>()) {
+                messages.show(R.string.patcher_in_progress)
+                return@launch
+            }
+            // One still waiting for an answer would end the queue in turn once it gets that
+            navigator.closeAll { it is Screen.Patcher }
+            if (hasAutoDownloadWork) autoStartPending = true else coordinator.start()
+        }
     }
 
     fun cancel() {

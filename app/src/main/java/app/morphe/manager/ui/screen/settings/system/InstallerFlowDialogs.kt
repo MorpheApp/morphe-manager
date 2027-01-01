@@ -34,8 +34,8 @@ fun InstallerFlowDialogs(
     )
 
     AskOnScreen(
-        subject = Unit.takeIf { installViewModel.choosesInstaller },
-        screen = { request, _ -> Screen.InstallerChoice(request) },
+        subject = installViewModel.installerChoiceFor,
+        screen = { request, packageName -> Screen.InstallerChoice(request, packageName) },
         onAnswer = installViewModel::answerInstallerChoice
     )
 

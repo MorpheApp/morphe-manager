@@ -111,7 +111,7 @@ class HomeViewModel(
      * told by its contents; anything else shared goes on as an APK, and anything else opened is refused.
      */
     fun openIncomingFile(uri: Uri, shared: Boolean) {
-        navigator.backHome()
+        navigator.makeWay()
         viewModelScope.launch {
             when {
                 withContext(Dispatchers.IO) { uri.isPatchBundle(contentResolver) } -> {
@@ -343,12 +343,12 @@ class HomeViewModel(
     fun openSourceLink(link: SourceLink) = openFromOutside(Screen.LinkedSource(link))
 
     /**
-     * Opens [screen] over the main one, as asked for from outside the app. A run being set up is given
-     * up with what is asked about it, so none of it comes up over [screen], and the one the user sets
-     * up afterward is built from the new set of sources.
+     * Opens [screen] over the main one or a run of the patcher, as asked for from outside the app. A run
+     * being set up is given up with what is asked about it, so none of it comes up over [screen], and the
+     * one the user sets up afterward is built from the new set of sources.
      */
     private fun openFromOutside(screen: Screen) {
-        navigator.backHome()
+        navigator.makeWay()
         patchFlow.cancel()
         showAndroid11Dialog = false
         navigator.open(screen)
@@ -486,7 +486,7 @@ class HomeViewModel(
         withTimeoutOrNull(30.seconds) {
             snapshotFlow { installedAppsLoading }.first { !it }
         }
-        patchFlow.useApk(uri)
+        patchFlow.startForSharedApk(uri)
     }
 
     override fun onCleared() {

@@ -6,6 +6,7 @@
 package app.morphe.manager.ui.model.navigation
 
 import android.net.Uri
+import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.navigation3.runtime.NavKey
 import app.morphe.manager.domain.batch.BatchTarget
@@ -316,16 +317,23 @@ sealed interface Screen : NavKey {
     ) : ForResult<UnavailableInstallerAnswer>
 
     /**
-     * The places the items picked in a list can be moved to, [categories] among them, closed with the one picked.
+     * The places the [itemCount] items picked in a list can be moved to, [categories] among them, closed
+     * with the one picked.
      *
+     * @param counted Counts the items by what they are.
      * @param nameDescription Says what the name of a category is for.
      */
     data class MoveToCategory(
         override val request: String,
+        val itemCount: Int,
+        @param:PluralsRes val counted: Int,
         val categories: List<Category>,
         @param:StringRes val nameDescription: Int
     ) : ForResult<CategoryTarget>
 
-    /** The installers a single install can go through, closed with the one picked. */
-    data class InstallerChoice(override val request: String) : ForResult<InstallerManager.Token>
+    /** The installers the install of [packageName] can go through, closed with the one picked. */
+    data class InstallerChoice(
+        override val request: String,
+        val packageName: String
+    ) : ForResult<InstallerManager.Token>
 }

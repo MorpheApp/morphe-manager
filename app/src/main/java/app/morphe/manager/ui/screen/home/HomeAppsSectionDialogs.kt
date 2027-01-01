@@ -37,6 +37,7 @@ internal fun HomeAppsSectionDialogs(
         state = state.categoryDialogs,
         actions = appActions.categories,
         categories = apps.categoryState.categories,
+        counted = R.plurals.home_category_app_count,
         nameDescription = R.string.home_category_name_description,
         deleteMessage = R.string.home_category_delete_moves_apps,
         selection = { state.selectedPackages.keys.toSet() },

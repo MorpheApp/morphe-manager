@@ -674,6 +674,7 @@ The patched app will not install here. Pick an APK built for this device instead
     <string name="root_pre_patch_installer_hint">Asked while %1$s is set to %2$s. The patch mode cannot be changed after patching</string>
 
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">An app is already being patched</string>
     <string name="patcher_error_copied">Error copied to clipboard</string>
     <string name="patcher_error_log">Error log</string>
     <string name="patcher_error_technical">Technical details</string>

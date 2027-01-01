@@ -137,7 +137,7 @@ class MainViewModel(
     }
 
     private fun openBatchQueue(targets: List<BatchTarget>) {
-        navigator.backHome()
+        navigator.makeWay()
         navigator.open(Screen.BatchPatcher(targets))
     }
 

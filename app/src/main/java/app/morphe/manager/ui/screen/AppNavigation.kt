@@ -13,6 +13,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.ViewModelStoreProvider
 import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner
@@ -388,6 +389,7 @@ private fun EntryProviderScope<Screen>.runOutcomeScreens(navigator: Navigator) {
 
     entry<Screen.InstallerChoice> { screen ->
         InstallerChoiceScreen(
+            packageName = screen.packageName,
             onInstall = { navigator.closeWith(screen, it) },
             onOpenShizukuStatus = { navigator.open(Screen.ShizukuStatus) },
             onBack = { navigator.close(screen) }
@@ -409,6 +411,7 @@ private fun EntryProviderScope<Screen>.runOutcomeScreens(navigator: Navigator) {
 private fun EntryProviderScope<Screen>.pickerScreens(navigator: Navigator) {
     entry<Screen.MoveToCategory> { screen ->
         MoveToCategoryScreen(
+            picked = pluralStringResource(screen.counted, screen.itemCount, screen.itemCount.toString()),
             categories = screen.categories,
             nameDescription = screen.nameDescription,
             onMove = { navigator.closeWith(screen, it) },

@@ -97,6 +97,7 @@ fun ApkSourceScreen(
     HeroScaffold(
         title = stringResource(R.string.home_apk_availability_title),
         subject = appName,
+        subjectPackage = request.packageName,
         onBack = onBack,
         message = htmlStringResource(
             if (picksVersion) {

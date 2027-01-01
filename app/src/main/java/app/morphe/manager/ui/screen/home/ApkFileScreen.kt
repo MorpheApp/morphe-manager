@@ -43,7 +43,8 @@ fun ApkFileScreen(
 
     HeroScaffold(
         title = stringResource(R.string.home_select_apk_title),
-        subject = request.appName.takeUnless { takesAnyApp },
+        subject = request.appName,
+        subjectPackage = request.packageName,
         onBack = onBack,
         // The title already says what to pick, so this says where it is or is likely to be
         message = stringResource(

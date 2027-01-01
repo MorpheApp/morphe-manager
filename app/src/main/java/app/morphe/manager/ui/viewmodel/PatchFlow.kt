@@ -36,6 +36,8 @@ import app.morphe.manager.domain.selection.configurationKey
 import app.morphe.manager.domain.selection.patchDeclaresPackageName
 import app.morphe.manager.domain.selection.pendingConfigurationKey
 import app.morphe.manager.domain.selection.selectsRename
+import app.morphe.manager.domain.worker.PatcherWorker
+import app.morphe.manager.domain.worker.WorkerRepository
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.patcher.patch.*
 import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.otherBuildPatchesByUid
@@ -128,6 +130,7 @@ class PatchFlow(
     private val prefs: PreferencesManager,
     private val installerManager: InstallerManager,
     private val batchPatchCoordinator: BatchPatchCoordinator,
+    private val workerRepository: WorkerRepository,
     private val downloadUrlResolver: DownloadUrlResolver,
     private val localApkSources: LocalApkSources,
     private val apks: PatchFlowApks,
@@ -204,14 +207,28 @@ class PatchFlow(
         packageName: String,
         repatchedPackageName: String? = null,
         patchedFrom: Set<Int> = emptySet()
-    ) {
-        // A run still on its way to a screen gives way, or it would go on in the session of this one
-        cancel()
+    ) = startAfresh {
         session = sessionFor(packageName, repatchedPackageName, patchedFrom)
         // Started while the user picks the APK and patches, so patching does not wait for it
         patcherProcesses.startAhead()
 
         guardPatching { findApk(packageName) }
+    }
+
+    /**
+     * Starts setting a run up with [start], in place of the one being set up. The patcher works on one
+     * app at a time and a run started meanwhile would end the one under way, so it is refused instead.
+     */
+    private fun startAfresh(start: suspend () -> Unit) {
+        // A run still on its way to a screen gives way, or it would go on in the session of this one
+        cancel()
+        moveOn {
+            when {
+                batchPatchCoordinator.isRunning -> messages.show(R.string.batch_patch_in_progress)
+                workerRepository.isActive<PatcherWorker>() -> messages.show(R.string.patcher_in_progress)
+                else -> start()
+            }
+        }
     }
 
     /** Rebuilds [app] from the app it was patched from, over the install it is tracked as. */
@@ -517,6 +534,9 @@ class PatchFlow(
             processSelectedApp(app, skipFileChecks = true)
         }
     }
+
+    /** Starts a run of its own for the APK at [uri], which another app shared. */
+    fun startForSharedApk(uri: Uri) = startAfresh { useApk(uri) }
 
     override fun useApk(uri: Uri?) {
         if (uri == null) return
@@ -896,8 +916,9 @@ class PatchFlow(
         )
         // The patcher deletes the file from here on
         heldApp = null
-        // A run started from an app's information ends back on the app list, where its card tells how it went
-        navigator.replace(run) { it in steps || it is Screen.InstalledAppInfo }
+        // A run started from an app's information ends back on the app list, where its card tells how it
+        // went. One over by now leaves its screen as well, since the new one patches in the same folder
+        navigator.replace(run) { it in steps || it is Screen.InstalledAppInfo || it is Screen.Patcher }
         endRun()
     }
 
@@ -981,17 +1002,9 @@ class PatchFlow(
      * Asks first when a source has an update left to download, see
      * [PatchBundleRepository.pendingUpdates],
      * so the user can choose to update patches first or patch anyway.
-     * Otherwise, launches [action] immediately.
+     * Otherwise, runs [action] immediately.
      */
-    private fun guardPatching(action: suspend () -> Unit) {
-        // A batch run owns the patcher worker for its whole duration, so starting a single
-        // patch would replace the app the queue is currently working on
-        if (batchPatchCoordinator.isRunning) {
-            messages.show(R.string.batch_patch_in_progress)
-            endRun()
-            return
-        }
-
+    private suspend fun guardPatching(action: suspend () -> Unit) {
         // Check available storage first - low disk space is the most common cause of
         // cryptic "file not found" errors and corrupt output APKs during patching.
         val freeBytes = StatFs(app.filesDir.absolutePath).availableBytes
@@ -1004,12 +1017,12 @@ class PatchFlow(
     }
 
     // The outdated patches check of guardPatching, which the low disk space warning resumes into
-    private fun guardOutdatedPatches(action: suspend () -> Unit) {
+    private suspend fun guardOutdatedPatches(action: suspend () -> Unit) {
         if (patchBundleRepository.pendingUpdates.value.isNotEmpty()) {
             pendingPatchAction = action
             question = PatchFlowQuestion.OutdatedPatches
         } else {
-            moveOn(action)
+            action()
         }
     }
 
@@ -1045,7 +1058,7 @@ class PatchFlow(
      */
     fun patchOnLowDiskSpace() {
         val action = takePendingPatchAction() ?: return
-        guardOutdatedPatches(action)
+        moveOn { guardOutdatedPatches(action) }
     }
 
     /**
@@ -1141,8 +1154,7 @@ class PatchFlow(
     }
 
     /** Starts the flow for [appName], an app no source names, at picking its APK. */
-    fun startForAnyApp(appName: String) {
-        cancel()
+    fun startForAnyApp(appName: String) = startAfresh {
         session = sessionForAnyApp(appName)
         patcherProcesses.startAhead()
         advanceTo(Screen.ApkFile())

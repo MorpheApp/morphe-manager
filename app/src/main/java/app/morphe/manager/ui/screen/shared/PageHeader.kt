@@ -32,7 +32,7 @@ import com.composables.icons.materialsymbols.rounded.Arrow_back
  * Title a page opens on, over a [subtitle] summing the page up, after a way back where the page was
  * opened from another and before its own [actions] and the toggle of its [search], see [HeaderBar].
  *
- * @param title Null while it heads the content instead, see [HeroScaffold].
+ * @param title Null until what the page is about is read, see [PendingPage].
  * @param icon What the page is about, such as an app. Only for a header with the way back alone, as a
  *   picture among more controls would take the room of the title.
  * @param subtitle A fact in a few words. What takes a sentence goes ahead of the content, see

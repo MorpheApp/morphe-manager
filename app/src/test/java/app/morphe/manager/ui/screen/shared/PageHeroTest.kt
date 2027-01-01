@@ -22,7 +22,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -64,9 +63,9 @@ class PageHeroTest {
     @After
     fun tearDown() = stopKoin()
 
-    private fun showQuestion(contentHeight: Dp, subject: String? = null) = rule.setContent {
+    private fun showQuestion(contentHeight: Dp) = rule.setContent {
         MaterialTheme {
-            HeroScaffold(title = TITLE, onBack = {}, subject = subject) {
+            HeroScaffold(title = TITLE, subject = SUBJECT, onBack = {}) {
                 Spacer(modifier = Modifier.testTag(CONTENT).fillMaxWidth().height(contentHeight))
             }
         }
@@ -85,22 +84,8 @@ class PageHeroTest {
     }
 
     @Test
-    fun `the header takes the title over once it has scrolled under it`() {
+    fun `the header keeps to what the question is about as the title scrolls under it`() {
         showQuestion(contentHeight = 4000.dp)
-        fun titles() = rule.onAllNodesWithText(TITLE)
-        titles().assertCountEquals(1)
-
-        rule.onRoot().performTouchInput { swipeUp() }
-        titles().assertCountEquals(2)
-
-        rule.onRoot().performTouchInput { swipeDown() }
-        rule.onRoot().performTouchInput { swipeDown() }
-        titles().assertCountEquals(1)
-    }
-
-    @Test
-    fun `a header that names what the question is about keeps to it`() {
-        showQuestion(contentHeight = 4000.dp, subject = SUBJECT)
         rule.onNodeWithText(SUBJECT).assertIsDisplayed()
 
         rule.onRoot().performTouchInput { swipeUp() }

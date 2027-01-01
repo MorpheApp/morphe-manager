@@ -713,6 +713,7 @@ private fun SourcesPageContent(
         state = state.categoryDialogs,
         actions = categories,
         categories = list.categoryState.categories,
+        counted = R.plurals.source_count,
         nameDescription = R.string.sources_category_name_description,
         deleteMessage = R.string.sources_category_delete_moves_sources,
         selection = { state.selection.keys.toSet() },

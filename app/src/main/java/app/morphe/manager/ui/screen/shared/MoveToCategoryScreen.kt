@@ -22,11 +22,13 @@ import com.composables.icons.materialsymbols.rounded.*
  * Page of the places the items picked in a list can be moved to: a new category, one of the
  * [categories] or none.
  *
+ * @param picked Counts the items.
  * @param nameDescription Says what the name of a category is for.
  * @param onMove Told where the items go.
  */
 @Composable
 fun MoveToCategoryScreen(
+    picked: String,
     categories: List<Category>,
     @StringRes nameDescription: Int,
     onMove: (CategoryTarget) -> Unit,
@@ -34,7 +36,7 @@ fun MoveToCategoryScreen(
 ) {
     var isNamingCategory by rememberSaveable { mutableStateOf(false) }
 
-    HeroScaffold(title = stringResource(R.string.home_category_move_to), onBack = onBack) {
+    HeroScaffold(title = stringResource(R.string.home_category_move_to), subject = picked, onBack = onBack) {
         SettingsGroup {
             SettingsItem(
                 onClick = { isNamingCategory = true },

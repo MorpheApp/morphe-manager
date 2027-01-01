@@ -5,6 +5,7 @@
 
 package app.morphe.manager.ui.screen.shared
 
+import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.*
@@ -29,6 +30,7 @@ class CategoryDialogsState internal constructor() {
  * [actions]. Where the selection goes is picked on a page of its own, see [MoveToCategoryScreen].
  *
  * @param nameDescription Says what the name of a category is for.
+ * @param counted Counts items of the list.
  * @param deleteMessage Says where the items of a deleted category go, given the uncategorized bucket.
  * @param selection The items picked in the list, as [actions] know them.
  * @param onSelectionMoved Called once the selection is in another category.
@@ -38,6 +40,7 @@ internal fun <K> CategoryDialogs(
     state: CategoryDialogsState,
     actions: CategoryActions<K>,
     categories: List<Category>,
+    @PluralsRes counted: Int,
     @StringRes nameDescription: Int,
     @StringRes deleteMessage: Int,
     selection: () -> Set<K>,
@@ -70,7 +73,9 @@ internal fun <K> CategoryDialogs(
 
     AskOnScreen(
         subject = categories.takeIf { state.isMovingSelection },
-        screen = { request, offered -> Screen.MoveToCategory(request, offered, nameDescription) },
+        screen = { request, offered ->
+            Screen.MoveToCategory(request, selection().size, counted, offered, nameDescription)
+        },
         onAnswer = { target ->
             state.isMovingSelection = false
             if (target != null) {

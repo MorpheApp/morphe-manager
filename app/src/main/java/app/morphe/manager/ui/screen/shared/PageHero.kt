@@ -14,16 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.boundsInParent
-import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -40,7 +33,6 @@ import androidx.compose.ui.text.style.TextOverflow
  * @param caption Stands between the [picture] and the [title], such as a [StatusBadge] on what is pictured.
  * @param subtitle Places what the [title] names, such as where a source comes from.
  * @param message Plain or an [AnnotatedString].
- * @param titleModifier Applied to the [title] alone.
  */
 @Composable
 fun PageHero(
@@ -50,8 +42,7 @@ fun PageHero(
     caption: (@Composable () -> Unit)? = null,
     subtitle: String? = null,
     message: CharSequence? = null,
-    titleStyle: TextStyle = MaterialTheme.typography.headlineMedium,
-    titleModifier: Modifier = Modifier
+    titleStyle: TextStyle = MaterialTheme.typography.headlineMedium
 ) {
     val showsPicture = rememberWindowSize().heightSizeClass != WindowHeightSizeClass.Compact
 
@@ -70,7 +61,7 @@ fun PageHero(
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
-            modifier = titleModifier.semantics { heading() }
+            modifier = Modifier.semantics { heading() }
         )
         if (subtitle != null) {
             Text(
@@ -96,34 +87,42 @@ fun PageHero(
 /**
  * A page that asks or tells one thing rather than being a place to look around: its [title] heads the
  * [content] as a [PageHero], the two held in the middle while they are shorter than the page. The
- * header names the [subject], or takes the title over once that has scrolled under it.
+ * header names the [subject].
  *
  * @param subject What the [title] is asked of, such as the app a run is for.
+ * @param subjectPackage The app the [subject] names, whose icon stands beside it. Null where it is no one app.
  * @param loading Holds the [content] back until what it shows is read, see [PageBody].
  * @param footer The page's actions, see [PageScaffold].
  */
 @Composable
 fun HeroScaffold(
     title: String,
+    subject: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    subject: String? = null,
+    subjectPackage: String? = null,
     message: CharSequence? = null,
     accentColor: Color? = null,
     loading: Boolean = false,
     footer: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    // Out of reach of the scroll until the title is laid out
-    var titleEnd by remember { mutableFloatStateOf(Float.POSITIVE_INFINITY) }
-
     PageScaffold(
         header = {
-            val scroll = LocalPageScroll.current
-            val isTitlePast by remember(scroll) {
-                derivedStateOf { scroll != null && scroll.scrolledPast >= titleEnd }
-            }
-            PageHeader(title = subject ?: title.takeIf { isTitlePast }, onBack = onBack)
+            PageHeader(
+                title = subject,
+                icon = subjectPackage?.let { packageName ->
+                    { modifier ->
+                        AppIcon(
+                            packageName = packageName,
+                            contentDescription = null,
+                            placeholderGradientColors = rememberAppGradient(packageName),
+                            modifier = modifier
+                        )
+                    }
+                },
+                onBack = onBack
+            )
         },
         modifier = modifier,
         accentColor = accentColor,
@@ -136,8 +135,7 @@ fun HeroScaffold(
                 PageHero(
                     title = title,
                     message = message,
-                    titleStyle = MaterialTheme.typography.headlineSmall,
-                    titleModifier = Modifier.onPlaced { titleEnd = it.boundsInParent().bottom }
+                    titleStyle = MaterialTheme.typography.headlineSmall
                 )
                 content()
             }

@@ -96,14 +96,15 @@ fun AppIcon(
     val resolving = packageInfo == null && packageName != null && resolved == null
     val shownInfo = packageInfo ?: resolved?.packageInfo
     val shownDrawable = resolved?.drawable
-    // Same placeholder while loading and when nothing was found, where the caller gives one
+    // The glass icon is that of an app without one, so it never stands in for an icon still loading:
+    // a card coming in for its shimmer would flash it on the way to the icon
     val placeholder: @Composable (loading: Boolean) -> Unit = { loading ->
         when {
+            loading -> AppIconShimmer()
             placeholderGradientColors != null -> GlassPlaceholderIcon(
                 gradientColors = placeholderGradientColors,
                 modifier = Modifier.fillMaxSize()
             )
-            loading -> AppIconShimmer()
             else -> FallbackIcon(
                 contentDescription = contentDescription,
                 modifier = Modifier.fillMaxSize()

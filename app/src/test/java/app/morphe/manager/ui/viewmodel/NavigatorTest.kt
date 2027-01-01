@@ -97,6 +97,16 @@ class NavigatorTest {
     }
 
     @Test
+    fun `a run of the patcher stays under what is opened from outside the app`() {
+        val run = Screen.Patcher(input)
+        listOf(appInfo, run, Screen.MiniGames).forEach(navigator::open)
+
+        navigator.makeWay()
+
+        assertOpen(Screen.Home, run)
+    }
+
+    @Test
     fun `a screen open already comes to the front as it is`() {
         navigator.open(about)
         navigator.open(Screen.MiniGames)

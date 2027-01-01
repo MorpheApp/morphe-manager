@@ -136,6 +136,12 @@ class Navigator(savedState: SavedStateHandle) {
     /** Closes every screen over the main one. */
     fun backHome() = leave(screens.drop(1))
 
+    /**
+     * Closes the screens over the main one to make way for what is asked for from outside the app. A run
+     * of the patcher stays under that, as it ends along with its screen.
+     */
+    fun makeWay() = closeAll { it !is Screen.Patcher }
+
     private fun leave(left: List<Screen>) {
         screens.removeAll(left)
         backActions -= left

@@ -115,8 +115,8 @@ class InstallViewModel(
     var unavailableInstaller by mutableStateOf<UnavailableInstaller?>(null)
         private set
 
-    /** Set while the user is asked which installer the install goes through, see [answerInstallerChoice]. */
-    var choosesInstaller by mutableStateOf(false)
+    /** The app the user is asked to pick an installer for, null while they are not, see [answerInstallerChoice]. */
+    var installerChoiceFor by mutableStateOf<String?>(null)
         private set
 
     /** A mount install stopped until the user allows the stock app it restores to be older. */
@@ -125,7 +125,7 @@ class InstallViewModel(
 
     /** Whether the installer asks the user something of its own, which the install waits on. */
     val asksUser: Boolean
-        get() = unavailableInstaller != null || choosesInstaller || mountDowngradeDialog != null
+        get() = unavailableInstaller != null || installerChoiceFor != null || mountDowngradeDialog != null
 
     /** Installs one after another through this installer, see [InstallQueue]. */
     val installQueue = InstallQueue(this, viewModelScope, app, messages)
@@ -206,7 +206,7 @@ class InstallViewModel(
             // With an installer picked there is nothing to read first, so an install gone on with is
             // never Ready in between, which the queue takes for the user backing out
             if (pickedInstaller == null && prefs.afterPatching.get() == AfterPatching.ASK_INSTALLER) {
-                choosesInstaller = true
+                installerChoiceFor = originalPackageName
                 return@launchInstall
             }
 
@@ -672,14 +672,14 @@ class InstallViewModel(
                 oneTimeInstallerToken = unavailable.installer.token
                 retryPendingInstall()
             }
-            UnavailableInstallerAnswer.CHOOSE_ANOTHER -> choosesInstaller = true
+            UnavailableInstallerAnswer.CHOOSE_ANOTHER -> installerChoiceFor = pendingOriginalPackageName
             null -> Unit
         }
     }
 
     /** Goes on with the install through [installer], picked for it alone, or leaves it at that for null. */
     fun answerInstallerChoice(installer: InstallerManager.Token?) {
-        choosesInstaller = false
+        installerChoiceFor = null
         if (installer == null) return
         oneTimeInstallerToken = installer
         retryPendingInstall()
