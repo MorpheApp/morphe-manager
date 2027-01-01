@@ -17,6 +17,8 @@ import app.morphe.manager.domain.installer.HiddenMountCause
 import app.morphe.manager.domain.installer.HiddenMountChecker
 import app.morphe.manager.domain.installer.RootInstaller
 import app.morphe.manager.domain.installer.updatedWith
+import app.morphe.manager.domain.links.AppLinksManager
+import app.morphe.manager.domain.links.AppLinksStatus
 import app.morphe.manager.domain.manager.*
 import app.morphe.manager.domain.repository.*
 import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFAULT_SOURCE_UID
@@ -193,6 +195,7 @@ class HomeApps(
     private val appDataResolver: AppDataResolver,
     versionCatalog: AppVersionCatalog,
     private val localApkSources: LocalApkSources,
+    private val appLinksManager: AppLinksManager,
     private val rootInstaller: RootInstaller,
     private val hiddenMountChecker: HiddenMountChecker,
     private val appPatchUpdates: AppPatchUpdateChecker
@@ -284,9 +287,12 @@ class HomeApps(
     private val _appStateTicker = MutableStateFlow(0L)
     private val trackedAppInspectionSemaphore = Semaphore(4)
 
-    private data class TrackedSnapshotEntry(
+    /** What is known of a tracked app once its install has been looked into. */
+    data class InspectedApp(
         val app: InstalledApp,
-        val snapshot: TrackedAppSnapshot
+        val snapshot: TrackedAppSnapshot,
+        val hasOriginalApk: Boolean,
+        val appLinksStatus: AppLinksStatus?
     )
 
     private data class TrackedInspectionInputs(
@@ -297,7 +303,11 @@ class HomeApps(
 
     // Verified tracked installs, keyed by the package the record currently occupies.
     // Resolved away from the home state so inspecting archives never holds the cards back.
-    private val _trackedSnapshots = MutableStateFlow<Map<String, TrackedSnapshotEntry>>(emptyMap())
+    private val _trackedSnapshots = MutableStateFlow<Map<String, InspectedApp>>(emptyMap())
+
+    /** What was found out about [app], null while that is still being read. */
+    fun inspected(app: InstalledApp): InspectedApp? =
+        _trackedSnapshots.value[app.currentPackageName]?.takeIf { it.app == app }
 
     // Counted per package, so invalidating one app never discards results already produced for
     // the others in the same pass
@@ -485,17 +495,20 @@ class HomeApps(
                     inputs.apps.map { installed ->
                         val generation = bumpTrackedInspection(installed.currentPackageName)
                         launch {
-                            val snapshot = trackedAppInspectionSemaphore.withPermit {
-                                localApkSources.trackedAppSnapshot(installed)
+                            val [snapshot, appLinksStatus] = trackedAppInspectionSemaphore.withPermit {
+                                val snapshot = localApkSources.trackedAppSnapshot(installed)
+                                snapshot to snapshot.installedPackageInfo?.let { appLinksManager.getStatus(it.packageName) }
                             }
                             if (trackedInspectionGenerations[installed.currentPackageName] != generation ||
                                 activeTrackedApps[installed.currentPackageName] != installed
                             ) return@launch
 
                             _trackedSnapshots.update { snapshots ->
-                                snapshots + (installed.currentPackageName to TrackedSnapshotEntry(
+                                snapshots + (installed.currentPackageName to InspectedApp(
                                     app = installed,
-                                    snapshot = snapshot
+                                    snapshot = snapshot,
+                                    hasOriginalApk = installed.originalPackageName in inputs.originalEvidence,
+                                    appLinksStatus = appLinksStatus
                                 ))
                             }
                         }
@@ -584,7 +597,7 @@ class HomeApps(
         val prefs: HomePrefs,
         val installedApps: List<InstalledApp>,
         val updates: Map<String, List<AppPatchUpdate>>?,
-        val trackedSnapshots: Map<String, TrackedSnapshotEntry>,
+        val trackedSnapshots: Map<String, InspectedApp>,
         val hiddenMounts: Set<String>
     )
 

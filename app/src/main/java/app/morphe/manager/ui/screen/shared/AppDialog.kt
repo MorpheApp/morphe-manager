@@ -5,6 +5,7 @@
 
 package app.morphe.manager.ui.screen.shared
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -61,6 +62,9 @@ private val DialogInset = Defaults.SpaceExtraLarge
 /** Narrower than the column of a page, which a question of a line or two would leave mostly empty. */
 private val DialogMaxWidth = 480.dp
 
+/** Lets the page a [BusyOverlay] covers show through enough to tell it is still there. */
+private const val BUSY_COVER_ALPHA = 0.75f
+
 /**
  * Asks or tells one thing on a card over the dimmed page, which is out of reach until it is answered.
  * What scrolls, holds a list or leads further is a page on a [PageScaffold] instead.
@@ -96,29 +100,38 @@ fun AppDialog(
 }
 
 /**
- * Tells what the app is busy with, the pulsing logo over [caption], while nothing else is to be done
- * in it. Neither back nor a tap closes it.
+ * Covers the whole app while it is busy and nothing else is to be done in it, with the pulsing logo
+ * over [caption]. Neither back nor a tap gets through from the start, while the cover itself is seen
+ * only once the work lasts, see [rememberLoadLasts].
  *
  * @param subtitle Names what it works on, and [counter] how far along it is, see [PulsingLogoWithCaption].
- * @param footer The way out of it, for as long as it offers one, see [FoldingVisibility].
+ * @param footer The way out of it, at the foot of the screen for as long as it offers one.
  */
 @Composable
-fun BusyDialog(
+fun BusyOverlay(
     caption: String,
     subtitle: String? = null,
     counter: String? = null,
     footer: @Composable () -> Unit = {}
-) {
-    CardWindow(title = caption, onDismissRequest = {}, onTapBeside = null) {
-        FoldingColumn(
-            spacing = DialogInset,
-            modifier = Modifier
-                .verticalScroll(rememberScrollState())
-                .padding(DialogInset)
-        ) {
-            PulsingLogoWithCaption(caption = caption, subtitle = subtitle, counter = counter, size = CompactLogoSize)
-            footer()
-        }
+) = AppWindow(onDismissRequest = {}, title = caption, scrimAlpha = 0f, fades = true) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .shownOnceLoadLasts()
+            .background(MaterialTheme.colorScheme.background.copy(alpha = BUSY_COVER_ALPHA))
+            // The cover takes the whole screen, its content keeps clear of the bars and edges
+            .safeDrawingPadding()
+            .padding(DialogInset),
+        contentAlignment = Alignment.Center
+    ) {
+        PulsingLogoWithCaption(
+            caption = caption,
+            subtitle = subtitle,
+            counter = counter,
+            // A screen held sideways has no room for the full one over the footer
+            size = if (isCompactHeight()) CompactLogoSize else FullLogoSize
+        )
+        Box(modifier = Modifier.align(Alignment.BottomCenter).contentColumn(DialogMaxWidth)) { footer() }
     }
 }
 
@@ -228,7 +241,7 @@ private fun DialogContent(
     val scroll = Modifier.verticalScrollFade(scrollState).verticalScroll(scrollState)
     // A window too low for all of it, such as beside the keyboard in landscape, would leave the
     // content no room between the two, so they scroll along with it there
-    val holdsEnds = rememberWindowSize().heightSizeClass != WindowHeightSizeClass.Compact
+    val holdsEnds = !isCompactHeight()
 
     Column(modifier = (if (holdsEnds) Modifier else scroll).padding(vertical = DialogInset)) {
         Text(
@@ -260,6 +273,9 @@ private fun DialogContent(
         footer?.let { Box(modifier = Modifier.padding(horizontal = DialogInset)) { it() } }
     }
 }
+
+@Composable
+private fun isCompactHeight(): Boolean = rememberWindowSize().heightSizeClass == WindowHeightSizeClass.Compact
 
 /** What an [AppDialog] asks or explains, leading its content in one style for every dialog. */
 @Composable

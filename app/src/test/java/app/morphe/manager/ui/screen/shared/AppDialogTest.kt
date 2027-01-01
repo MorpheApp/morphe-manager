@@ -64,7 +64,7 @@ class AppDialogTest {
                     entry<Screen.Licenses> {
                         BasicText("Page")
                         if (asked) AppDialog({ asked = false }, "Question", dismissOnTapBeside = !holdsInput)
-                        if (busy) BusyDialog(caption = "Busy")
+                        if (busy) BusyOverlay(caption = "Busy")
                     }
                     entry<Screen.MiniGames> { BasicText("Page over it") }
                 }

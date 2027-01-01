@@ -221,7 +221,7 @@ fun BatchPatcherScreen(
     }
 
     // While an APK given to an app is read and the app planned again against it
-    if (viewModel.isProcessingApk) ProcessingApkDialog()
+    if (viewModel.isProcessingApk) ProcessingApkOverlay()
 
     // Helpers are found and started here, while the view model decides when one is asked for
     val helpers = rememberApkDownloadHelpers(

@@ -29,6 +29,9 @@ import app.morphe.manager.R
 /** Size of a [PulsingLogoIndicator] in a panel or a section, where a page's own would push the rest away. */
 val CompactLogoSize = 96.dp
 
+/** Size of the logo where it has the screen to itself. */
+val FullLogoSize = 180.dp
+
 /**
  * Branded loading animation that pulses the Morphe logo icon.
  * Use instead of [androidx.compose.material3.CircularProgressIndicator] for in-app loading states.
@@ -38,7 +41,7 @@ val CompactLogoSize = 96.dp
 @Composable
 fun PulsingLogoIndicator(
     modifier: Modifier = Modifier,
-    size: Dp = 180.dp,
+    size: Dp = FullLogoSize,
     contentDescription: String? = null,
     delayed: Boolean = false
 ) {
@@ -97,7 +100,7 @@ fun PulsingLogoWithCaption(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     counter: String? = null,
-    size: Dp = 180.dp,
+    size: Dp = FullLogoSize,
     spacing: Dp = 20.dp
 ) {
     Column(

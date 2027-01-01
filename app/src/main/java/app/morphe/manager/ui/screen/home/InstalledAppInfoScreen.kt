@@ -6,6 +6,7 @@
 package app.morphe.manager.ui.screen.home
 
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.*
@@ -450,7 +451,7 @@ private fun InstalledAppBanners(
     onOpenAppLinks: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val ignoredAppLinksPackages by viewModel.ignoredAppLinksPackages.collectAsStateWithLifecycle(emptySet())
+    val ignoredAppLinksPackages by viewModel.ignoredAppLinksPackages.getAsState()
     val showsAppLinksBanner = viewModel.appLinksStatus?.opensInBrowser == true &&
             viewModel.installedApp?.currentPackageName !in ignoredAppLinksPackages
     val patchAction = ActionItem(
@@ -469,19 +470,20 @@ private fun InstalledAppBanners(
                 isError = true
             )
         }
-        BannerSlot(visible = viewModel.isInstallStateNotPatched) {
+        BannerSlot(ReplacedInstall(mountRestore, versionAhead).takeIf { viewModel.isInstallStateNotPatched }) { replaced ->
+            val restore = replaced.mountRestore
             WarningBanner(
                 icon = AppStateIcons.NotPatched,
                 title = stringResource(R.string.home_unpatched_version_installed),
                 // Naming the store is what tells the user how to keep this from happening again
                 description = stringResource(
                     when {
-                        mountRestore == null -> R.string.home_app_info_not_patched_description
-                        mountRestore.onOpenPlayStore != null -> R.string.home_app_info_mount_replaced_by_play_store_description
+                        restore == null -> R.string.home_app_info_not_patched_description
+                        restore.onOpenPlayStore != null -> R.string.home_app_info_mount_replaced_by_play_store_description
                         else -> R.string.home_app_info_mount_replaced_description
                     }
                 ),
-                action = mountRestore?.let {
+                action = restore?.let {
                     ActionItem(
                         text = it.label ?: stringResource(R.string.restore),
                         icon = MaterialSymbols.Rounded.History,
@@ -490,13 +492,13 @@ private fun InstalledAppBanners(
                     )
                 } ?: patchAction,
                 // Back to the patched version for a restore, else the version patching again reaches
-                versions = mountRestore?.versions ?: versionAhead?.versions,
-                versionsReadOutRes = if (mountRestore != null) R.string.home_app_info_version_restore
+                versions = restore?.versions ?: replaced.versionAhead?.versions,
+                versionsReadOutRes = if (restore != null) R.string.home_app_info_version_restore
                 else R.string.home_app_info_version_move,
-                secondaryActions = if (mountRestore != null) {
+                secondaryActions = if (restore != null) {
                     listOfNotNull(
                         patchAction,
-                        mountRestore.onOpenPlayStore?.let {
+                        restore.onOpenPlayStore?.let {
                             ActionItem(
                                 text = stringResource(R.string.google_play),
                                 icon = MaterialSymbols.Rounded.Shop,
@@ -532,33 +534,34 @@ private fun InstalledAppBanners(
         }
         // Newer patches and a newer supported app version are both answered by rebuilding the
         // app, so they share a banner rather than stacking two with the same button
-        BannerSlot(visible = showsRebuildBanner) {
+        val rebuildOffer = RebuildOffer(versionBehind, onShowUpdateChangelog, onIgnoreVersion)
+        BannerSlot(rebuildOffer.takeIf { showsRebuildBanner }) { offer ->
             WarningBanner(
-                icon = if (versionBehind != null) {
+                icon = if (offer.versionBehind != null) {
                     AppStateIcons.NewerVersion
                 } else {
                     AppStateIcons.NewerPatches
                 },
                 title = stringResource(
-                    if (versionBehind != null) R.string.home_app_info_app_update_available
+                    if (offer.versionBehind != null) R.string.home_app_info_app_update_available
                     else R.string.home_app_info_patch_update_available
                 ),
                 description = stringResource(
-                    if (versionBehind != null) R.string.home_app_info_app_update_available_description
+                    if (offer.versionBehind != null) R.string.home_app_info_app_update_available_description
                     else R.string.home_app_info_patch_update_available_description
                 ),
-                versions = versionBehind?.versions,
+                versions = offer.versionBehind?.versions,
                 action = patchAction,
                 isError = false,
                 secondaryActions = listOfNotNull(
-                    onShowUpdateChangelog?.let {
+                    offer.onShowChangelog?.let {
                         ActionItem(
                             text = stringResource(R.string.whats_new),
                             icon = MaterialSymbols.Rounded.History,
                             onClick = it
                         )
                     },
-                    onIgnoreVersion?.let {
+                    offer.onIgnore?.let {
                         ActionItem(
                             text = stringResource(R.string.ignore),
                             icon = MaterialSymbols.Rounded.Visibility_off,
@@ -604,12 +607,27 @@ private class MountRestore(
     val onOpenPlayStore: (() -> Unit)?
 )
 
+/** A build another one took the place of, with what puts it back or the newer version patching again reaches. */
+private class ReplacedInstall(val mountRestore: MountRestore?, val versionAhead: AppVersionStatus?)
+
+/** What building the app again brings: the version [versionBehind] tells of, or else newer patches alone. */
+private class RebuildOffer(
+    val versionBehind: AppVersionStatus?,
+    val onShowChangelog: (() -> Unit)?,
+    val onIgnore: (() -> Unit)?
+)
+
 /** One banner's place in the group, animated in and out of it. */
 @Composable
-private fun BannerSlot(visible: Boolean, content: @Composable () -> Unit) {
-    FoldingVisibility(visible = visible) {
+private fun BannerSlot(visible: Boolean, content: @Composable () -> Unit) =
+    BannerSlot(value = Unit.takeIf { visible }) { content() }
+
+/** The place of a banner that tells of [value], and goes on telling of the last one as it folds away. */
+@Composable
+private fun <T : Any> BannerSlot(value: T?, content: @Composable (T) -> Unit) {
+    FoldingContent(value = value) {
         Column {
-            content()
+            content(it)
             Spacer(Modifier.height(Defaults.SpaceMedium))
         }
     }
@@ -692,33 +710,40 @@ private fun WarningBanner(
                 .padding(Defaults.SpaceMedium),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Header with icon
-            Row(
-                modifier = Modifier.wrapContentWidth(),
-                horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = headingColor,
-                    modifier = Modifier.size(Defaults.SpaceLarge)
-                )
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = headingColor,
-                    textAlign = TextAlign.Center
-                )
+            // A banner stays up while what it offers changes, so its words fade rather than being swapped
+            AnimatedContent(
+                targetState = icon to title,
+                transitionSpec = Animations.fadeCrossfade(),
+                contentAlignment = Alignment.Center,
+                label = "banner_heading"
+            ) { [shownIcon, shownTitle] ->
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = shownIcon,
+                        contentDescription = null,
+                        tint = headingColor,
+                        modifier = Modifier.size(Defaults.SpaceLarge)
+                    )
+                    Text(
+                        text = shownTitle,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = headingColor,
+                        textAlign = TextAlign.Center
+                    )
+                }
             }
 
-            // Description
-            Text(
+            CrossfadeText(
                 text = description,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
+                label = "banner_description"
             )
 
             // The versions and the extra actions depend on what the sources say, which can arrive

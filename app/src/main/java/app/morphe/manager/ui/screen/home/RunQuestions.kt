@@ -84,12 +84,12 @@ fun RunQuestions(homeViewModel: HomeViewModel) {
         }
     }
 
-    if (flow.isProcessingApk) ProcessingApkDialog()
+    if (flow.isProcessingApk) ProcessingApkOverlay()
 }
 
 /** Holds the app while an APK given to a run is read and checked in the background. */
 @Composable
-fun ProcessingApkDialog() = BusyDialog(caption = stringResource(R.string.processing_apk))
+fun ProcessingApkOverlay() = BusyOverlay(caption = stringResource(R.string.processing_apk))
 
 /**
  * Warning dialog shown before patching starts when the device has less free storage than

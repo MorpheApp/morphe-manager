@@ -67,7 +67,7 @@ fun CreatorScaffold(
         content = content
     )
 
-    if (isCreating) BusyDialog(caption = stringResource(R.string.creating))
+    if (isCreating) BusyOverlay(caption = stringResource(R.string.creating))
 }
 
 /** One step of a creator, headed as the option cards that open it are. */

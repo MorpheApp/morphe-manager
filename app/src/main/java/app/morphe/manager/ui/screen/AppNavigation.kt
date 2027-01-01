@@ -256,7 +256,7 @@ private fun EntryProviderScope<Screen>.runSteps(
         val queue = step.queue ?: return content(flow)
         val batchViewModel = batchPatcherViewModel(queue, stores)
         content(batchViewModel)
-        if (batchViewModel.isProcessingApk) ProcessingApkDialog()
+        if (batchViewModel.isProcessingApk) ProcessingApkOverlay()
     }
 
     entry<Screen.SourceChoice> { step ->

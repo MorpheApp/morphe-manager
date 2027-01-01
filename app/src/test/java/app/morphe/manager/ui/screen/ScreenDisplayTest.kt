@@ -127,10 +127,10 @@ class ScreenDisplayTest {
     }
 
     @Test
-    fun `a gesture from the other edge takes the page the other way`() {
+    fun `a gesture from the other edge takes the page the same way`() {
         hold(progress = 0.25f, edge = NavigationEvent.EDGE_RIGHT)
-        assertEquals(300f, bounds("About").right, 1f)
-        assertEquals(300f, bounds("Home").left, 1f)
+        assertEquals(100f, bounds("About").left, 1f)
+        assertEquals(100f, bounds("Home").right, 1f)
     }
 
     @Test

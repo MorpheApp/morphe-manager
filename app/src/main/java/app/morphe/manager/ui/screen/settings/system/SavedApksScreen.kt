@@ -290,7 +290,7 @@ fun SavedApksScreen(type: SavedApkType, onBack: () -> Unit) {
         }
     }
 
-    if (viewModel.isExporting) BusyDialog(caption = stringResource(R.string.exporting_apks))
+    if (viewModel.isExporting) BusyOverlay(caption = stringResource(R.string.exporting_apks))
 
     InstallerFlowDialogs(installViewModel = installViewModel)
 

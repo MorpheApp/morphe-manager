@@ -6,6 +6,7 @@
 package app.morphe.manager.ui.screen.shared
 
 import androidx.annotation.PluralsRes
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
@@ -38,14 +39,18 @@ fun rememberInstallQueue(
         // A mount names the step it is on, as the patcher's install button does
         val caption = installing?.stage?.labelRes
             ?: if (queue.activeMounts) R.string.mounting_ellipsis else R.string.installing_ellipsis
-        BusyDialog(
+        BusyOverlay(
             caption = stringResource(caption),
             subtitle = queue.active?.appName,
             counter = if (queue.total > 1) {
                 stringResource(R.string.progress_count, queue.position.toString(), queue.total.toString())
             } else null
         ) {
-            FoldingVisibility(visible = installViewModel.installState.awaitsHiddenConfirmation()) {
+            AnimatedVisibility(
+                visible = installViewModel.installState.awaitsHiddenConfirmation(),
+                enter = Animations.fadeIn,
+                exit = Animations.fadeOut
+            ) {
                 InstallConfirmationActions(
                     onReopen = installViewModel::reopenInstaller,
                     onCancel = installViewModel::cancelAwaitingInstall
