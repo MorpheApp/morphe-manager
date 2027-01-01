@@ -37,6 +37,7 @@ import app.morphe.manager.ui.model.UnavailableInstallerAnswer
 import app.morphe.manager.ui.model.installConflictReason
 import app.morphe.manager.util.*
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.first
 import java.io.File
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -168,6 +169,9 @@ class InstallViewModel(
         return launchDetached { hold.use { block() } }
     }
 
+    /** Reads the installers before the page offering them is opened, so that it opens with its list. */
+    private fun readInstallersAhead(): Job = viewModelScope.launch { installerManager.preferredEntries.first() }
+
     /** Brings back the system dialog an [InstallState.Installing.awaitingConfirmation] install waits on. */
     fun reopenInstaller() = sessionInstaller.reopenConfirmation()
 
@@ -206,6 +210,12 @@ class InstallViewModel(
             // With an installer picked there is nothing to read first, so an install gone on with is
             // never Ready in between, which the queue takes for the user backing out
             if (pickedInstaller == null && prefs.afterPatching.get() == AfterPatching.ASK_INSTALLER) {
+                // The page reads them again itself, so those known are enough to open it at once
+                if (installerManager.knownEntries == null) {
+                    // Only the wait is bounded, as a check for root can't be canceled midway
+                    val read = readInstallersAhead()
+                    withTimeoutOrNull(INSTALLERS_READ_WAIT) { read.join() }
+                }
                 installerChoiceFor = originalPackageName
                 return@launchInstall
             }
@@ -273,6 +283,7 @@ class InstallViewModel(
                             val installer = installerManager.describeEntry(actualToken)
                             Log.d(TAG, "${installer.label} unavailable, asking how to go on")
                             unavailableInstaller = UnavailableInstaller(installer, resolved.unavailabilityReason)
+                            readInstallersAhead()
                             installState = InstallState.Ready
                             selectedInstallerToken = null
                             return@launchInstall
@@ -1032,5 +1043,8 @@ class InstallViewModel(
         private const val UNINSTALL_VERIFY_POLL_MS = 250L
         private val STOCK_INSTALL_SETTLE_TIMEOUT = 30.seconds
         private val STOCK_INSTALL_SETTLE_POLL = 1.seconds
+
+        // Past this a tap on Install looks ignored
+        private val INSTALLERS_READ_WAIT = 300.milliseconds
     }
 }

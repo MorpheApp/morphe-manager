@@ -45,6 +45,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -144,9 +145,16 @@ class InstallerManager(
     private val preferredToken: Flow<Token> =
         prefs.installerPrimary.flow.map(::parseToken).distinctUntilChanged()
 
+    /** The [preferredEntries] read last, for a page to open with while it reads them again. Null until then. */
+    @Volatile
+    var knownEntries: List<Entry>? = null
+        private set
+
     /** [listEntries] of the preferred installer, kept current as [current] does. */
     @OptIn(ExperimentalCoroutinesApi::class)
-    val preferredEntries: Flow<List<Entry>> = preferredToken.flatMapLatest { token -> current { listEntries(token) } }
+    val preferredEntries: Flow<List<Entry>> = preferredToken
+        .flatMapLatest { token -> current { listEntries(token) } }
+        .onEach { knownEntries = it }
 
     /** [describeEntry] of the preferred installer, kept current as [current] does. */
     @OptIn(ExperimentalCoroutinesApi::class)

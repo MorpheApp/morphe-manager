@@ -19,10 +19,13 @@ import kotlinx.coroutines.flow.stateIn
 class InstallerChoiceViewModel(installerManager: InstallerManager) : ViewModel() {
     private val picked = MutableStateFlow(installerManager.getPreferredToken())
 
-    /** Followed while the page is on screen, null until the installers are read. */
+    /** Followed while the page is on screen, null until the installers are read for the first time. */
     val state: StateFlow<InstallerChoiceState?> =
-        combine(installerManager.preferredEntries, picked, InstallerChoiceState::of)
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+        combine(installerManager.preferredEntries, picked, InstallerChoiceState::of).stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5_000),
+            installerManager.knownEntries?.let { InstallerChoiceState.of(it, picked.value) }
+        )
 
     fun pick(installer: InstallerManager.Token) {
         picked.value = installer
