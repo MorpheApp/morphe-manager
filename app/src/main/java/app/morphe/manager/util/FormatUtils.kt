@@ -181,3 +181,9 @@ fun getRelativeTimeString(timestamp: Long): String {
         DateUtils.FORMAT_ABBREV_RELATIVE
     ).toString()
 }
+
+/**
+ * The text with room for a line to break after each "/" and ".", as a long address or package name
+ * is one word to the layout and would be cut at any letter.
+ */
+fun String.breakable(): String = replace("/", "/\u200B").replace(".", ".\u200B")

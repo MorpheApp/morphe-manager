@@ -25,20 +25,27 @@ copy, every app you patched before becomes un-updatable in place.
 
 ## Exporting the keystore
 
-Open **Settings → Signing key**, in the **Backup** section. The dialog shows the key Morphe
+Open **Settings → Signing key**, in the **Backup** section. The page shows the key Morphe
 signs with: its alias, the date it was created, and its SHA-256 fingerprint. The badge beside
 the alias is tinted from that fingerprint, so two different keys look different at a glance.
 Tap **Export** and Morphe writes a `Morphe.p12` file wherever you choose.
 
 <p align="center">
-  <img src="images/backup-and-keystore/01-signing-key.jpg" width="320" alt="Signing key dialog with the key fingerprint" />
+  <img src="images/backup-and-keystore/01-signing-key.jpg" width="320" alt="Signing key page with the key fingerprint" />
 </p>
 
-Until you patch your first app there is no key yet, and the dialog only offers **Import**.
+Under the key the page tells whether a file holds a copy of it: one you exported, the one you
+imported it from, or one in the automatic backup folder. Exports made before Morphe kept track of
+them do not count, so export the key once more to have it on record.
+
+Next come the patched apps signed with this key and, apart from them, those signed with another
+one, which cannot be updated until you import their key or uninstall them.
+
+Until you patch your first app there is no key yet, and the page only offers **Import**.
 
 > [!TIP]
-> To check that two devices sign with the same key, compare the fingerprints shown in this
-> dialog on each of them.
+> To check that two devices sign with the same key, compare the fingerprints this page shows on
+> each of them.
 
 > [!WARNING]
 > Treat this file as private. Anyone holding it can sign APKs that your device will accept as
@@ -46,9 +53,12 @@ Until you patch your first app there is no key yet, and the dialog only offers *
 
 ## Importing the keystore
 
-In the same dialog tap **Import** and pick the file. Morphe detects the format and first tries
+On the same page tap **Import** and pick the file. Morphe detects the format and first tries
 the alias and password combinations it knows, so a keystore it exported itself usually
-imports without a prompt. Once it is in, the dialog shows the imported key's details.
+imports without a prompt. Once it is in, the page shows the imported key's details.
+
+The imported key replaces the current one. If that one has no copy on record, Morphe asks first,
+since nothing could bring it back.
 
 If that fails, the **Enter keystore credentials** dialog asks for:
 
@@ -161,7 +171,7 @@ need, see [Storage and saved data](storage-and-saved-data.md).
 | Problem | What to do |
 | --- | --- |
 | "Incorrect keystore credentials" | The alias or password does not match. Morphe's own keystores use `Morphe` for alias and password |
-| The **Signing key** dialog offers no **Export** | Morphe has not generated a key yet. Patch an app once, then export |
+| The **Signing key** page offers no **Export** | Morphe has not generated a key yet. Patch an app once, then export |
 | Signature conflict after reinstalling Morphe | The keystore changed. Import your backup, then patch again. Without a backup, uninstall the patched app and start fresh |
 | Imported settings removed sources you still wanted | **Replace existing** matches the backup exactly. Use **Merge with existing** to keep what you have |
 | Patch selections did not come back | Tick **Patch selections** both when exporting and when importing Morphe settings, or restore them from **Settings → Patch selections** in Expert mode |

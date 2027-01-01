@@ -147,7 +147,7 @@ fun SourcePatchesScreen(
             HeaderBadges(headerTarget?.let { { VersionBadges(it, saveStateKey) } })
         },
         accentColor = rememberSourceHeaderColor(source),
-        footer = translateFooter(),
+        footer = translateFooter(hasContent = shownSections.isNotEmpty()),
         // Docked under the list rather than over it, so the list stays live and narrows as a block is picked
         bottomBar = if (isFilterOpen && hasSections) {
             {

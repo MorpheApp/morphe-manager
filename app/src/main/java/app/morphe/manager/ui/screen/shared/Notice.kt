@@ -33,6 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.morphe.manager.util.breakable
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
@@ -175,10 +176,7 @@ fun Notice(
     val contentColor = tone.content
     val textAlign = if (isCentered) TextAlign.Center else TextAlign.Start
 
-    // Add zero-width space so long tokens can break at "/" and "." - cached per text value
-    val breakableText = remember(text) {
-        text.replace("/", "/​").replace(".", ".​")
-    }
+    val breakableText = remember(text) { text.breakable() }
 
     var cutShort by remember(breakableText, maxLines) { mutableStateOf(false) }
 

@@ -210,10 +210,12 @@ fun translateAction(): ButtonAction? {
 
 /**
  * Footer of a list with [translateAction] as all it offers, or null where there is nothing to
- * translate into, which leaves the whole page to the list.
+ * translate or to translate into, which leaves the whole page to the list.
+ *
+ * @param hasContent Whether the list is on screen, rather than a placeholder in its stead.
  */
 @Composable
-fun translateFooter(): (@Composable () -> Unit)? {
-    val action = translateAction() ?: return null
+fun translateFooter(hasContent: Boolean): (@Composable () -> Unit)? {
+    val action = translateAction()?.takeIf { hasContent } ?: return null
     return { FoldsOnScroll { AppButtons(actions = listOf(action)) } }
 }

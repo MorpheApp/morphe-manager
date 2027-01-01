@@ -97,7 +97,7 @@ fun AppPatchesScreen(cardId: String, homeViewModel: HomeViewModel, onBack: () ->
             }
         },
         accentColor = brandColor,
-        footer = translateFooter(),
+        footer = translateFooter(hasContent = shownSources.isNotEmpty()),
         hideFooterWhileTyping = true
     ) {
         SearchFieldBackHandler(search)

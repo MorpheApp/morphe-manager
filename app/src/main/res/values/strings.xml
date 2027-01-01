@@ -1353,6 +1353,15 @@ Details: %2$s"</string>
     <string name="settings_system_signing_key_missing">Morphe creates one with your first patch</string>
     <string name="settings_system_signing_key_created">Created %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 fingerprint</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Backed up %s</string>
+    <string name="settings_system_signing_key_not_copied">No copy on record yet. Export the key and keep the file somewhere safe</string>
+    <string name="settings_system_signing_key_apps">Signed with this key</string>
+    <string name="settings_system_signing_key_other_apps">Signed with another key</string>
+    <string name="settings_system_signing_key_other_apps_hint">These apps can only be updated with the key they are signed with. Import that key, or uninstall the apps first, which erases their data</string>
+    <string name="settings_system_signing_key_replace_title">Replace the signing key?</string>
+    <string name="settings_system_signing_key_replace_message">The current key has no copy on record. Once replaced, it is gone for good, and the apps signed with it can only be updated after uninstalling them. Export it first to keep a copy</string>
+    <string name="settings_system_signing_key_replace">Replace</string>
     <string name="settings_system_backup_appearance_description">Theme, colors and language</string>
     <string name="settings_system_backup_home_description">Groups, hidden apps, sorting and toggles</string>
     <string name="settings_system_backup_patching">Patching and installing</string>

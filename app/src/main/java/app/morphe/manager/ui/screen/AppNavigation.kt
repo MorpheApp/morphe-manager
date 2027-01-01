@@ -613,7 +613,10 @@ private fun EntryProviderScope<Screen>.settingsScreens(
     }
 
     entry<Screen.AppSigningKey> { screen ->
-        AppSigningKeyScreen(onBack = { navigator.close(screen) })
+        AppSigningKeyScreen(
+            onOpenApp = { navigator.open(Screen.InstalledAppInfo(it)) },
+            onBack = { navigator.close(screen) }
+        )
     }
 
     entry<Screen.SettingsExport> { screen ->

@@ -171,6 +171,12 @@ class PreferencesManager(
     val keystorePass = stringPreference("keystore_pass", KeystoreManager.DEFAULT)
     val keystorePassword = stringPreference("keystore_password", "")
 
+    /** Fingerprint of the signing key last saved to a file. Never exported, as an export leaves the key out. */
+    val signingKeyCopyOf = stringPreference("signing_key_copy_of", "")
+
+    /** When it was saved, 0 before the first copy. */
+    val signingKeyCopiedAt = longPreference("signing_key_copied_at", 0L)
+
     // Automatic backups, tied to this device and the folder it was granted, so never exported
 
     /** Folder automatic backups go to, a granted tree or a path. Empty while they are off. */
