@@ -46,6 +46,10 @@ fun ApkFileScreen(
         packageName = request.packageName,
         appName = request.appName,
         onBack = onBack,
+        // The title already says what to pick, so this says where it is or is likely to be
+        message = stringResource(
+            if (takesAnyApp) R.string.home_select_apk_description else R.string.home_file_picker_prompt_where
+        ),
         // The cards are the choice where there are any
         footer = if (takesAnyApp) null else {
             {
@@ -62,7 +66,6 @@ fun ApkFileScreen(
         }
     ) {
         if (takesAnyApp) {
-            PageDescription(stringResource(R.string.home_select_apk_description))
             SettingsGroup {
                 SettingsItem(
                     onClick = onPickInstalled,
@@ -82,11 +85,6 @@ fun ApkFileScreen(
                 version = request.requestedVersion,
                 tags = versionTagsOf(isUnpatched = true),
                 buildCode = request.compatibleVersions.buildCodeOf(request.requestedVersion)
-            )
-            // The title already says what to pick, so this says where it is likely to be
-            Footnote(
-                text = stringResource(R.string.home_file_picker_prompt_where),
-                icon = MaterialSymbols.Rounded.Download
             )
         }
     }

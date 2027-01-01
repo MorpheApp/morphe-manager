@@ -6,20 +6,17 @@
 package app.morphe.manager.ui.screen.patcher
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.ui.model.UnavailableInstallerAnswer
+import app.morphe.manager.ui.screen.settings.system.InstallerDetails
 import app.morphe.manager.ui.screen.settings.system.statusFor
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.ShizukuViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
-import com.composables.icons.materialsymbols.roundedfilled.Check
-import com.composables.icons.materialsymbols.roundedfilled.Priority_high
 import org.koin.androidx.compose.koinViewModel
 
 /**
@@ -74,8 +71,7 @@ fun InstallerUnavailableScreen(
             )
         }
     ) {
-        val iconPackageName = installer.iconPackageName
-        FailureDetails(
+        InstallerDetails(
             status = stringResource(
                 if (isReady) R.string.installer_shizuku_status_ready else R.string.installer_unavailable_badge
             ),
@@ -87,19 +83,7 @@ fun InstallerUnavailableScreen(
                     ?: stringResource(R.string.installer_unavailable_message, installer.label)
             },
             tone = if (isReady) SemanticTone.Success else SemanticTone.Error,
-            mark = if (isReady) MaterialSymbols.RoundedFilled.Check else MaterialSymbols.RoundedFilled.Priority_high,
-            icon = {
-                if (iconPackageName != null) {
-                    AppIcon(
-                        packageName = iconPackageName,
-                        contentDescription = null,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                } else {
-                    IconDisc(MaterialSymbols.Rounded.Android)
-                }
-            },
-            iconFraction = if (iconPackageName != null) AppIconContentFraction else 1f
+            iconPackageName = installer.iconPackageName
         )
     }
 }

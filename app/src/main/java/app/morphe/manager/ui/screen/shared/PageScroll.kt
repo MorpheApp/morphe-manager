@@ -26,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Density
 
 /** Gap between the cards of a page's list, see [CompactCardSpacing] for compact ones. */
 val CardSpacing = Defaults.SpaceMedium
@@ -80,6 +81,8 @@ fun TrackPageScroll(state: ScrollableState) {
  * @param query What the rows are searched by, see [RepositionOnNewRows].
  * @param order What else they are filtered, sorted and grouped by.
  * @param showIndicators Off for a page of a [SourcePager], which draws them over all its pages.
+ * @param empty What stands in for the rows while there are none, such as an [EmptyState]. It keeps
+ *   to the middle of the room that whatever heads the list leaves.
  */
 @Composable
 fun PageLazyList(
@@ -90,6 +93,7 @@ fun PageLazyList(
     verticalArrangement: Arrangement.Vertical = Arrangement.Top,
     userScrollEnabled: Boolean = true,
     showIndicators: Boolean = true,
+    empty: (@Composable () -> Unit)? = null,
     content: LazyListScope.() -> Unit
 ) {
     val rowResizing = remember { ListRowResizing() }
@@ -105,13 +109,30 @@ fun PageLazyList(
                     .backdropSource(backdrop)
                     .verticalScrollFade(state),
                 contentPadding = LocalPageInsets.current.contentPadding,
-                verticalArrangement = verticalArrangement,
-                userScrollEnabled = userScrollEnabled,
-                content = content
-            )
+                verticalArrangement = if (empty == null) verticalArrangement else LastInMiddle(verticalArrangement),
+                userScrollEnabled = userScrollEnabled
+            ) {
+                content()
+                if (empty != null) {
+                    item(key = EMPTY_LIST_KEY) {
+                        Box(modifier = Modifier.animatedListItem(this)) { empty() }
+                    }
+                }
+            }
         }
 
         if (showIndicators) PageScrollIndicators(listState = state, backdrop = backdrop)
+    }
+}
+
+private const val EMPTY_LIST_KEY = "empty_list"
+
+/** Keeps to [rows] but for the last one, which goes to the middle of the room the others leave. */
+private data class LastInMiddle(private val rows: Arrangement.Vertical) : Arrangement.Vertical by rows {
+    override fun Density.arrange(totalSize: Int, sizes: IntArray, outPositions: IntArray) {
+        with(rows) { arrange(totalSize, sizes, outPositions) }
+        val last = sizes.lastIndex
+        outPositions[last] += (totalSize - outPositions[last] - sizes[last]) / 2
     }
 }
 
@@ -203,15 +224,21 @@ fun PageBody(loading: Boolean, content: @Composable () -> Unit) {
     }
 }
 
-/** What a page shows while what it holds loads, in the middle of the room its bars leave. */
+/** What a page shows while what it holds loads. */
 @Composable
-fun PageLoading(modifier: Modifier = Modifier) {
+fun PageLoading(modifier: Modifier = Modifier) = PageCenter(modifier) { PulsingLogoIndicator(delayed = true) }
+
+/** What a page shows in place of all it holds, such as an [EmptyState], in the middle of the room its bars leave. */
+@Composable
+fun PageCenter(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     Box(
         modifier = modifier
             .fillMaxSize()
+            // A keyboard can leave it less room than it takes
+            .verticalScroll(rememberScrollState())
             .padding(LocalPageInsets.current.contentPadding),
         contentAlignment = Alignment.Center
     ) {
-        PulsingLogoIndicator(delayed = true)
+        content()
     }
 }

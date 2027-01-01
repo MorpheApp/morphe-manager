@@ -14,8 +14,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.ui.screen.shared.AppDialogButton
+import app.morphe.manager.ui.screen.shared.HeroScaffold
 import app.morphe.manager.ui.screen.shared.SettingsColumn
-import app.morphe.manager.ui.screen.shared.SubpageScaffold
 import app.morphe.manager.ui.viewmodel.InstallerChoiceViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.Install_mobile
@@ -36,7 +36,7 @@ fun InstallerChoiceScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
-    SubpageScaffold(
+    HeroScaffold(
         title = stringResource(R.string.installer_title),
         onBack = onBack,
         loading = state == null,

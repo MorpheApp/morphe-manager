@@ -252,14 +252,6 @@ fun PatchChoiceScreen(
                     // An app's only source has no tab to be named on
                     openBundle?.name.takeIf { !hasTabs }
                 ).joinToString(" · "),
-                icon = { modifier ->
-                    AppIcon(
-                        packageName = editor.packageName,
-                        icon = editor.appIcon,
-                        contentDescription = null,
-                        modifier = modifier
-                    )
-                },
                 onBack = onBack,
                 search = search,
                 searchLabel = stringResource(R.string.expert_mode_search)
@@ -376,7 +368,7 @@ fun PatchChoiceScreen(
         // Nothing matched anywhere, so there is no tab to draw. The pager state outlives this,
         // so clearing the filter hands the open source back
         if (displayedBundles.isEmpty()) {
-            PatchesListEmptyState(modifier = Modifier.padding(LocalPageInsets.current.contentPadding))
+            PageCenter { PatchesListEmptyState() }
             return@PageScaffold
         }
 
@@ -661,7 +653,8 @@ private fun BundlePatchList(
         modifier = modifier,
         state = listState,
         verticalArrangement = Arrangement.spacedBy(SegmentGap),
-        showIndicators = false
+        showIndicators = false,
+        empty = if (ordered.isEmpty()) { { PatchesListEmptyState() } } else null
     ) {
         // Counts the whole source, which a filtered list would not show. Ahead of the unstable
         // warning, which retires and would move the button from under a tap
@@ -676,14 +669,6 @@ private fun BundlePatchList(
         // About what the source did rather than a result of the search, which leaves it out
         if (removedGroup != null && !isFiltering) {
             removedPatches(bundle.uid, removedGroup, folds) { sectionState.toggle(bundle.uid, it) }
-        }
-
-        // Kept in the list rather than laid over it, so the message holds its place under a notice
-        // and an opening keyboard shortens the surrounding page instead of moving it
-        if (ordered.isEmpty()) {
-            item(key = "empty_state") {
-                PatchesListEmptyState(modifier = Modifier.animateItem())
-            }
         }
 
         // Availability is resolved per patch, so a universal patch the installer requires or

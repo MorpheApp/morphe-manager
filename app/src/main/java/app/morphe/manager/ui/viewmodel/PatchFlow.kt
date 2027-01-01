@@ -842,7 +842,6 @@ class PatchFlow(
                     panel = selectionPanel,
                     packageName = selectedApp.packageName,
                     appName = run.appName,
-                    appIcon = pickedApk?.takeIf { it.app == selectedApp }?.icon,
                     allBundles = plan.allBundles,
                     mutedSources = plan.mutedSources,
                     leadingBundleUid = plan.leadingBundleUid,
@@ -1183,4 +1182,3 @@ class PatchFlow(
 private fun SelectedApp.discard() {
     if (this is SelectedApp.Local && temporary) file.delete()
 }
-

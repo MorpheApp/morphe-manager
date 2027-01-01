@@ -49,7 +49,6 @@ internal fun RunPageScaffold(
             PageHeader(
                 title = appName,
                 subtitle = subtitle,
-                icon = { modifier -> AppIcon(packageName = packageName, contentDescription = null, modifier = modifier) },
                 onBack = onBack
             )
         },

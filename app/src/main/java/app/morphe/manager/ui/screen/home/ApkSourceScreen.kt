@@ -5,17 +5,12 @@
 
 package app.morphe.manager.ui.screen.home
 
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import app.morphe.manager.R
 import app.morphe.manager.domain.bundles.installableOnDevice
 import app.morphe.manager.domain.bundles.isCopyOf
@@ -96,11 +91,22 @@ fun ApkSourceScreen(
             .mapNotNullTo(mutableSetOf()) { it.target.version }
     }
 
+    // A lone version leaves nothing to pick, so it is asked for in the singular and only read
+    val picksVersion = isExpertMode && offeredVersions.size > 1
+
     RunStepScaffold(
         title = stringResource(R.string.home_apk_availability_title),
         packageName = request.packageName,
         appName = appName,
         onBack = onBack,
+        message = htmlStringResource(
+            if (picksVersion) {
+                R.string.home_apk_availability_dialog_expert
+            } else {
+                R.string.home_apk_availability_dialog_simple
+            },
+            appName
+        ),
         footer = {
             val savedAction = savedApk?.let {
                 DialogAction(
@@ -148,23 +154,6 @@ fun ApkSourceScreen(
             )
         }
     ) {
-        // A lone version leaves nothing to pick, so it is asked for in the singular and only read
-        val picksVersion = isExpertMode && offeredVersions.size > 1
-        Text(
-            text = htmlStringResource(
-                if (picksVersion) {
-                    R.string.home_apk_availability_dialog_expert
-                } else {
-                    R.string.home_apk_availability_dialog_simple
-                },
-                appName
-            ),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth()
-        )
-
         if (isExpertMode && offeredVersions.isNotEmpty()) {
             SourceVersionListCard(
                 versions = offeredVersions,

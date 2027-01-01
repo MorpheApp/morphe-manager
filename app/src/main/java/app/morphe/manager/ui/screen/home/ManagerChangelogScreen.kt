@@ -98,7 +98,6 @@ fun ManagerChangelogScreen(
                     stringResource(R.string.app_name),
                     (updateViewModel.releaseInfo?.version ?: BuildConfig.VERSION_NAME).withVersionPrefix().isolateLtr()
                 ).joinToString(" · "),
-                icon = { modifier -> MorpheDisc(modifier) },
                 onBack = onBack
             )
         },
@@ -139,7 +138,7 @@ fun ManagerChangelogScreen(
                             updateViewModel.releaseInfo?.version?.withVersionPrefix()?.isolateLtr()
                         ).joinToString(" "),
                         message = failure.message,
-                        icon = { MorpheDisc(Modifier.fillMaxSize()) },
+                        icon = { MorpheDisc() },
                         details = failure.keys?.let { { KeyComparison(it) } }
                     )
                 }
@@ -213,7 +212,7 @@ private fun UpdateHead(
 }
 
 @Composable
-private fun MorpheDisc(modifier: Modifier) = Surface(modifier = modifier, shape = CircleShape, color = Color.White) {
+private fun MorpheDisc() = Surface(modifier = Modifier.fillMaxSize(), shape = CircleShape, color = Color.White) {
     MorpheLauncherLogo(modifier = Modifier.fillMaxSize())
 }
 

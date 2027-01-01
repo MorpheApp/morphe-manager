@@ -24,7 +24,6 @@ import com.composables.icons.materialsymbols.rounded.Tune
  * A page listing the patches of the app [appName] with their options, a tab and a page for each of
  * the [sources] they come from, which can be copied as text.
  *
- * @param icon The app's icon.
  * @param sources Null until read.
  * @param listTitle What the patches of a source are, heading them under [listIcon].
  * @param subtitle Names the list ahead of what it adds up to, such as the set it is saved as.
@@ -32,7 +31,6 @@ import com.composables.icons.materialsymbols.rounded.Tune
 @Composable
 fun PatchListScaffold(
     appName: String,
-    icon: @Composable (Modifier) -> Unit,
     accentColor: Color?,
     sources: List<SourcePatchEntries>?,
     listTitle: String,
@@ -53,7 +51,6 @@ fun PatchListScaffold(
                     .takeIf { it.isNotEmpty() }
                     ?.joinToString(" · "),
                 subtitleLoading = sources == null,
-                icon = icon,
                 onBack = onBack
             )
             if (shown.size > 1) {
@@ -84,11 +81,12 @@ fun PatchListScaffold(
     ) {
         PageBody(loading = sources == null) {
             if (shown.isEmpty()) {
-                EmptyState(
-                    message = stringResource(R.string.settings_system_no_patches_or_options),
-                    icon = MaterialSymbols.Rounded.Tune,
-                    modifier = Modifier.padding(LocalPageInsets.current.contentPadding)
-                )
+                PageCenter {
+                    EmptyState(
+                        message = stringResource(R.string.settings_system_no_patches_or_options),
+                        icon = MaterialSymbols.Rounded.Tune
+                    )
+                }
                 return@PageBody
             }
 

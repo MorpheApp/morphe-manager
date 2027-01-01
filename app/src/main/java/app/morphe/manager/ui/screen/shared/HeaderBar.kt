@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -32,11 +34,13 @@ import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import app.morphe.manager.R
 import kotlin.math.roundToInt
@@ -125,7 +129,7 @@ fun HeaderBar(
             },
             { if (search != null) Box { SearchToggleAction(search, label, enabled = searchEnabled) } }
         ),
-        modifier = modifier
+        modifier = modifier.heightIn(min = minHeight)
     ) { [navigationM, titleM, actionsM, fieldM, toggleM], constraints ->
         val width = constraints.maxWidth
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
@@ -171,6 +175,12 @@ fun HeaderBar(
         }
     }
 }
+
+/** Height of a title over a subtitle, kept without one too, so the controls stand level from page to page. */
+private val minHeight: Dp
+    @Composable get() = with(LocalDensity.current) {
+        MaterialTheme.typography.run { headlineSmall.lineHeight.toDp() + bodyMedium.lineHeight.toDp() }
+    }
 
 /** Gap between the way back, the title and the controls of a [HeaderBar]. */
 private val GroupGap = Defaults.SpaceMedium

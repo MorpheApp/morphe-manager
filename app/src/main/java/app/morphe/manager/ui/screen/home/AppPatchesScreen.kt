@@ -69,15 +69,6 @@ fun AppPatchesScreen(cardId: String, homeViewModel: HomeViewModel, onBack: () ->
                 title = item.displayName,
                 subtitle = pluralStringResource(R.plurals.patch_count, allPatches.size, allPatches.size.toString()),
                 subtitleLoading = sources == null,
-                icon = { modifier ->
-                    AppIcon(
-                        packageInfo = item.packageInfo,
-                        packageName = if (item.packageInfo == null) packageName else null,
-                        contentDescription = null,
-                        placeholderGradientColors = item.gradientColors,
-                        modifier = modifier
-                    )
-                },
                 onBack = onBack,
                 search = search,
                 searchLabel = stringResource(R.string.expert_mode_search)
@@ -113,7 +104,7 @@ fun AppPatchesScreen(cardId: String, homeViewModel: HomeViewModel, onBack: () ->
 
         PageBody(loading = sources == null) {
             if (shownSources.isEmpty()) {
-                PatchesListEmptyState(modifier = Modifier.padding(LocalPageInsets.current.contentPadding))
+                PageCenter { PatchesListEmptyState() }
                 return@PageBody
             }
 

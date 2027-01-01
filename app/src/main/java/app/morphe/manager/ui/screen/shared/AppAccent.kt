@@ -24,10 +24,12 @@ import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.avatarUrls
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.isDefault
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.patcher.patch.BundleAppMetadata
+import app.morphe.manager.ui.theme.AppCardColorDefaults
 import app.morphe.manager.ui.theme.ThemeTraitsDefaults
 import app.morphe.manager.ui.theme.compositeOpaqueOver
 import app.morphe.manager.ui.theme.contrastingContent
 import app.morphe.manager.ui.theme.downloadColor
+import app.morphe.manager.ui.theme.gradientColors
 import app.morphe.manager.ui.theme.isDarkBackground
 import app.morphe.manager.ui.theme.isExtremeAccent
 import app.morphe.manager.ui.theme.raisedOn
@@ -185,6 +187,11 @@ fun rememberAppColor(packageName: String?): Color? {
     val metadata = rememberAppMetadata()
     return packageName?.let { ThemeTraitsDefaults.accentColorOrNull(metadata[it]?.downloadColor) }
 }
+
+/** Gradient the sources declare [packageName] with, or the default one where none of them declares it. */
+@Composable
+fun rememberAppGradient(packageName: String): List<Color> =
+    rememberAppMetadata()[packageName]?.gradientColors ?: AppCardColorDefaults.defaultGradientColors
 
 /** What the sources call the app of [packageName], or its known name where none of them lists it. */
 @Composable

@@ -28,10 +28,8 @@ import kotlinx.coroutines.withContext
 
 /** The app the notes of a changelog page are narrowed to. */
 class ChangelogApp(
-    /** Package it is installed as, whose icon heads the page. */
-    val packageName: String,
     /** Package of the app it was patched from, which its color is known by. */
-    val storePackageName: String,
+    val originalPackageName: String,
     val name: String
 )
 
@@ -67,8 +65,7 @@ class ChangelogViewModel(
         return ChangelogContent(
             app = installed?.let {
                 ChangelogApp(
-                    packageName = it.currentPackageName,
-                    storePackageName = it.originalPackageName,
+                    originalPackageName = it.originalPackageName,
                     // The name it was patched under, which a record of an older build lacks
                     name = it.appLabel ?: appNames.firstOrNull() ?: it.originalPackageName
                 )

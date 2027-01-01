@@ -12,7 +12,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.ui.model.PatchedApp
 import app.morphe.manager.ui.screen.shared.PatchListScaffold
-import app.morphe.manager.ui.screen.shared.PatchedAppIcon
 import app.morphe.manager.ui.screen.shared.rememberAppColor
 import app.morphe.manager.ui.viewmodel.AppliedPatchesViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -31,7 +30,6 @@ fun AppliedPatchesScreen(
 
     PatchListScaffold(
         appName = app.name,
-        icon = { modifier -> PatchedAppIcon(app, modifier) },
         accentColor = rememberAppColor(app.originalPackageName),
         sources = sources,
         listTitle = stringResource(R.string.home_app_info_applied_patches),

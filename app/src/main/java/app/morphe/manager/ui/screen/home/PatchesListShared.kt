@@ -380,11 +380,10 @@ internal fun PatchCardText(
  * "No results" empty state used when search or filter yields no patches.
  */
 @Composable
-internal fun PatchesListEmptyState(modifier: Modifier = Modifier) {
+internal fun PatchesListEmptyState() {
     EmptyState(
         message = stringResource(R.string.expert_mode_no_results),
-        icon = MaterialSymbols.Rounded.Search_off,
-        modifier = modifier
+        icon = MaterialSymbols.Rounded.Search_off
     )
 }
 

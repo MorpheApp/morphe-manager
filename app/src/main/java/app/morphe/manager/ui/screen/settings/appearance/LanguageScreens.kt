@@ -112,7 +112,11 @@ private fun LanguageList(
     ) {
         SearchFieldBackHandler(search)
 
-        PageLazyList(query = search.query, verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
+        PageLazyList(
+            query = search.query,
+            verticalArrangement = Arrangement.spacedBy(SegmentGap),
+            empty = if (filteredLanguages.isEmpty()) { { NoSearchResults() } } else null
+        ) {
             // Offered ahead of the languages rather than on a page of its own before them, and
             // left out of a search, which looks for a language rather than how to add one
             if (offersTranslating && search.query.isBlank()) {
@@ -128,16 +132,6 @@ private fun LanguageList(
                         modifier = Modifier
                             .animatedListItem(this)
                             .endsBlock()
-                    )
-                }
-            }
-
-            if (filteredLanguages.isEmpty()) {
-                item(key = "empty_state") {
-                    EmptyState(
-                        message = stringResource(R.string.search_no_results),
-                        icon = MaterialSymbols.Rounded.Search_off,
-                        modifier = Modifier.animatedListItem(this)
                     )
                 }
             }

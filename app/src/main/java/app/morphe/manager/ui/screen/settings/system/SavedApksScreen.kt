@@ -255,23 +255,21 @@ fun SavedApksScreen(type: SavedApkType, onBack: () -> Unit) {
         PageLazyList(
             query = search.query,
             order = sortMode,
-            verticalArrangement = Arrangement.spacedBy(CardSpacing)
-        ) {
-            when {
-                rows == null -> items(3) { ShimmerApkItem() }
-
-                shownItems.isEmpty() -> item(key = "empty") {
+            verticalArrangement = Arrangement.spacedBy(CardSpacing),
+            empty = if (rows != null && shownItems.isEmpty()) {
+                {
                     if (search.isFiltering) {
-                        EmptyState(
-                            message = stringResource(R.string.search_no_results),
-                            icon = MaterialSymbols.Rounded.Search_off
-                        )
+                        NoSearchResults()
                     } else {
                         EmptyState(message = stringResource(texts.empty), icon = texts.icon)
                     }
                 }
-
-                else -> items(items = shownItems, key = { it.selectionKey }) { item ->
+            } else null
+        ) {
+            if (rows == null) {
+                items(3) { ShimmerApkItem() }
+            } else {
+                items(items = shownItems, key = { it.selectionKey }) { item ->
                     val file = item.file
                     ApkItemCard(
                         data = item,

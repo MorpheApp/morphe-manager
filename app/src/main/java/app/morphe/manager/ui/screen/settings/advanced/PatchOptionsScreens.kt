@@ -229,10 +229,8 @@ private fun AppOptionsScaffold(
     SubpageScaffold(
         title = title,
         subtitle = KnownApps.getAppName(packageName),
-        icon = { modifier ->
-            AppIcon(packageName = packageName, contentDescription = null, modifier = modifier)
-        },
         accentColor = rememberAppColor(packageName),
+        alwaysShowBand = true,
         onBack = onBack,
         loading = loading,
         footer = {

@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
@@ -24,8 +25,6 @@ import androidx.compose.ui.text.withLink
 import app.morphe.manager.R
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.util.isolateLtr
-import com.composables.icons.materialsymbols.MaterialSymbols
-import com.composables.icons.materialsymbols.rounded.Search_off
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
@@ -123,16 +122,11 @@ fun LicensesScreen(onOpen: (library: String) -> Unit, onBack: () -> Unit) {
     ) {
         PageBody(loading = index == null) {
             val loaded = index ?: return@PageBody
-            PageLazyList(query = search.query, verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
-                if (shown.isEmpty()) {
-                    item(key = "search_empty") {
-                        EmptyState(
-                            message = stringResource(R.string.search_no_results),
-                            icon = MaterialSymbols.Rounded.Search_off
-                        )
-                    }
-                }
-
+            PageLazyList(
+                query = search.query,
+                verticalArrangement = Arrangement.spacedBy(SegmentGap),
+                empty = if (shown.isEmpty()) { { NoSearchResults() } } else null
+            ) {
                 itemsIndexed(shown, key = { _, library -> library.name }) { position, library ->
                     LibraryRow(
                         library = library,
@@ -186,6 +180,7 @@ fun LicenseScreen(library: String, onBack: () -> Unit) {
         onBack = onBack,
         subtitle = terms?.licenses,
         subtitleLoading = terms == null,
+        contentAlignment = Alignment.Top,
         loading = terms == null
     ) {
         terms?.let { AutoLinkText(it.text) }

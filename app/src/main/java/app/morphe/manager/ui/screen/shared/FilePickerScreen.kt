@@ -683,12 +683,34 @@ private fun FolderListing(
         else sortedContents.filter { it.name.contains(query, ignoreCase = true) }
     }
 
+    val contents = dirContents
     PageLazyList(
         query = query,
         order = sortMode to showHiddenFiles,
-        verticalArrangement = Arrangement.spacedBy(CompactCardSpacing)
+        verticalArrangement = Arrangement.spacedBy(CompactCardSpacing),
+        empty = if (dir != null && contents != null && displayedContents.isEmpty()) {
+            {
+                when {
+                    contents.isFailure -> EmptyState(
+                        message = stringResource(R.string.file_picker_read_error),
+                        icon = MaterialSymbols.Rounded.Lock,
+                        action = CardAction(
+                            icon = MaterialSymbols.Rounded.Refresh,
+                            label = stringResource(R.string.retry),
+                            onClick = onRetry
+                        )
+                    )
+
+                    sortedContents.isEmpty() -> EmptyState(
+                        message = stringResource(R.string.file_picker_no_files),
+                        icon = MaterialSymbols.Rounded.Folder_off
+                    )
+
+                    else -> NoSearchResults()
+                }
+            }
+        } else null
     ) {
-        val contents = dirContents
         when {
             dir == null -> items(roots, key = { it.second.absolutePath }) { [label, root] ->
                 FilePickerRow(
@@ -701,32 +723,6 @@ private fun FolderListing(
             }
 
             contents == null -> items(FOLDER_PLACEHOLDER_ROWS) { ShimmerCompactListCard() }
-
-            contents.isFailure -> item(key = "__error__") {
-                EmptyState(
-                    message = stringResource(R.string.file_picker_read_error),
-                    icon = MaterialSymbols.Rounded.Lock,
-                    action = CardAction(
-                        icon = MaterialSymbols.Rounded.Refresh,
-                        label = stringResource(R.string.retry),
-                        onClick = onRetry
-                    )
-                )
-            }
-
-            sortedContents.isEmpty() -> item(key = "__empty__") {
-                EmptyState(
-                    message = stringResource(R.string.file_picker_no_files),
-                    icon = MaterialSymbols.Rounded.Folder_off
-                )
-            }
-
-            displayedContents.isEmpty() -> item(key = "__no_results__") {
-                EmptyState(
-                    message = stringResource(R.string.search_no_results),
-                    icon = MaterialSymbols.Rounded.Search_off
-                )
-            }
 
             else -> items(displayedContents, key = { it.absolutePath }) { file ->
                 FileEntryRow(

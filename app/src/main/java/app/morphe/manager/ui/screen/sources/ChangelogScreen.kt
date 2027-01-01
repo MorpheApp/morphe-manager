@@ -63,14 +63,6 @@ fun ChangelogScreen(
                 PageHeader(
                     title = app.name,
                     subtitle = stringResource(R.string.whats_new),
-                    icon = { modifier ->
-                        AppIcon(
-                            packageName = app.packageName,
-                            storePackageName = app.storePackageName,
-                            contentDescription = null,
-                            modifier = modifier
-                        )
-                    },
                     onBack = onBack
                 )
                 SourceTabRow(pagerState, modifier = Modifier.padding(top = Defaults.SpaceSmall)) { index, selected, onClick ->
@@ -93,13 +85,12 @@ fun ChangelogScreen(
                     title = source.displayTitle,
                     subtitle = changelog.narrowedTo?.let { stringResource(R.string.changelog_for_app, it) }
                         ?: source.installedVersionSignature?.withVersionPrefix()?.isolateLtr(),
-                    icon = { modifier -> BundleIcon(bundle = source, modifier = modifier) },
                     onBack = onBack
                 )
             }
         },
         accentColor = if (app != null) {
-            rememberAppColor(app.storePackageName)
+            rememberAppColor(app.originalPackageName)
         } else {
             rememberSourceHeaderColor(sourceOf(changelogs.first()))
         },
@@ -146,11 +137,12 @@ private fun SourceNotesPage(
                 val older = changelog.olderReleases()
                 // Releases with nothing for the app still leave its history below them to read
                 if (notes.entries.isEmpty() && older.entries?.isEmpty() == true) {
-                    EmptyState(
-                        message = stringResource(R.string.changelog_empty),
-                        icon = MaterialSymbols.Rounded.History,
-                        modifier = Modifier.padding(LocalPageInsets.current.contentPadding)
-                    )
+                    PageCenter {
+                        EmptyState(
+                            message = stringResource(R.string.changelog_empty),
+                            icon = MaterialSymbols.Rounded.History
+                        )
+                    }
                     return@AnimatedContent
                 }
 

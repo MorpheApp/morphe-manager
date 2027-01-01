@@ -179,25 +179,22 @@ fun InstalledAppInfoScreen(
 
     val exporter = rememberApkExporter()
 
-    @Composable
-    fun InstalledAppIcon(modifier: Modifier) {
-        // Resolved by name when the record has no metadata to show. A record whose artifacts are
-        // gone carries no icon either, and the glass placeholder tinted to the app's accent is what
-        // the home card shows for it
-        AppIcon(
-            packageInfo = viewModel.appInfo,
-            packageName = packageName,
-            storePackageName = catalogPackageName,
-            contentDescription = null,
-            placeholderGradientColors = listOf(infoAccentColor),
-            modifier = modifier
-        )
-    }
-
     // Head of the delete and uninstall confirmations
     @Composable
     fun AppConfirmSubject() {
-        ConfirmSubject(name = appLabel) { modifier -> InstalledAppIcon(modifier) }
+        ConfirmSubject(name = appLabel) { modifier ->
+            // Resolved by name when the record has no metadata to show. A record whose artifacts are
+            // gone carries no icon either, and the glass placeholder tinted to the app's accent is what
+            // the home card shows for it
+            AppIcon(
+                packageInfo = viewModel.appInfo,
+                packageName = packageName,
+                storePackageName = catalogPackageName,
+                contentDescription = null,
+                placeholderGradientColors = listOf(infoAccentColor),
+                modifier = modifier
+            )
+        }
     }
 
     AskOnScreen(
@@ -381,7 +378,6 @@ fun InstalledAppInfoScreen(
                 title = appLabel,
                 subtitle = loadedApp?.let { (appInfo?.versionName ?: it.version).withVersionPrefix() },
                 subtitleLoading = loadedApp == null,
-                icon = { modifier -> InstalledAppIcon(modifier) },
                 onBack = onBack
             )
             HeaderBadges(loadedApp?.let { app -> { InstalledAppBadges(app, installedFormFactor) } })

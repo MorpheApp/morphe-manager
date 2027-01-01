@@ -785,3 +785,10 @@ fun EmptyState(
         }
     }
 }
+
+/** [EmptyState] of a search that matches nothing. */
+@Composable
+fun NoSearchResults() = EmptyState(
+    message = stringResource(R.string.search_no_results),
+    icon = MaterialSymbols.Rounded.Search_off
+)

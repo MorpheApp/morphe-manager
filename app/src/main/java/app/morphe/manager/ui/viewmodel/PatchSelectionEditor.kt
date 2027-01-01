@@ -5,7 +5,6 @@
 
 package app.morphe.manager.ui.viewmodel
 
-import android.graphics.drawable.Drawable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,7 +48,6 @@ import kotlinx.coroutines.launch
  * @param panel State of the panel docked under the list, with the sets kept for the app and the
  *   selections a source can be copied from.
  * @param packageName The app the patches are for.
- * @param appIcon Its icon where no source has one, as for a file picked from storage.
  * @param configurationKey Key the selection is saved under, which a copy leaves out. A clone keeps
  *   one apart from its app's.
  * @param allBundles Every source the app has patches in, so one it is kept from can be offered back
@@ -70,7 +68,6 @@ class PatchSelectionEditor(
     val panel: SelectionPanelController,
     val packageName: String,
     val appName: String,
-    val appIcon: Drawable? = null,
     private val configurationKey: String = packageName,
     private val allBundles: List<PatchBundleInfo.Scoped>,
     mutedSources: Set<Int> = emptySet(),

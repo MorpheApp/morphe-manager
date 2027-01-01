@@ -39,7 +39,7 @@ fun rememberSource(uid: Int, onMissing: () -> Unit): PatchBundleSource? {
 /** A page until what it is about is read, which it can be opened ahead of as the app starts. */
 @Composable
 fun PendingPage(onBack: () -> Unit) {
-    PageScaffold(header = { PageHeader(title = "", onBack = onBack) }) {
+    PageScaffold(header = { PageHeader(title = null, onBack = onBack) }) {
         PageLoading()
     }
 }

@@ -75,7 +75,6 @@ fun SourceAppsScreen(
                 title = source.displayTitle,
                 subtitle = stringResource(R.string.expert_mode_selected_count, broughtApps.size, apps.size),
                 subtitleLoading = state == null,
-                icon = { modifier -> BundleIcon(bundle = source, modifier = modifier) },
                 onBack = onBack,
                 search = search,
                 searchLabel = stringResource(R.string.home_search_apps),
@@ -109,7 +108,22 @@ fun SourceAppsScreen(
         SearchFieldBackHandler(search)
 
         PageBody(loading = state == null) {
-            PageLazyList(query = search.query, verticalArrangement = Arrangement.spacedBy(CardSpacing)) {
+            PageLazyList(
+                query = search.query,
+                verticalArrangement = Arrangement.spacedBy(CardSpacing),
+                empty = if (filtered.isEmpty()) {
+                    {
+                        if (search.isFiltering) {
+                            NoSearchResults()
+                        } else {
+                            EmptyState(
+                                message = stringResource(R.string.home_no_apps_title),
+                                icon = MaterialSymbols.Rounded.Apps
+                            )
+                        }
+                    }
+                } else null
+            ) {
                 // Scrolls with the apps, so it gives the list its room back once read
                 item(key = "description") {
                     PageDescription(text = stringResource(R.string.sources_apps_description))
@@ -126,18 +140,6 @@ fun SourceAppsScreen(
                             subtitle = stringResource(R.string.sources_apps_new_apps_description),
                             showBorder = true,
                             modifier = Modifier.fillMaxWidth()
-                        )
-                    }
-                }
-
-                if (filtered.isEmpty()) {
-                    item(key = "empty_state") {
-                        EmptyState(
-                            message = stringResource(
-                                if (search.isFiltering) R.string.search_no_results else R.string.home_no_apps_title
-                            ),
-                            icon = if (search.isFiltering) MaterialSymbols.Rounded.Search_off else MaterialSymbols.Rounded.Apps,
-                            modifier = Modifier.animateItem()
                         )
                     }
                 }

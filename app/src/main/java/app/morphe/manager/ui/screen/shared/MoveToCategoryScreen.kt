@@ -34,7 +34,7 @@ fun MoveToCategoryScreen(
 ) {
     var isNamingCategory by rememberSaveable { mutableStateOf(false) }
 
-    SubpageScaffold(title = stringResource(R.string.home_category_move_to), onBack = onBack) {
+    HeroScaffold(title = stringResource(R.string.home_category_move_to), onBack = onBack) {
         SettingsGroup {
             SettingsItem(
                 onClick = { isNamingCategory = true },

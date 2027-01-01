@@ -127,7 +127,6 @@ fun SourcePatchesScreen(
                         .takeIf { appCount > 1 }
                 ).joinToString(" · "),
                 subtitleLoading = patches == null,
-                icon = { modifier -> BundleIcon(bundle = source, modifier = modifier) },
                 onBack = onBack,
                 search = search,
                 searchLabel = stringResource(R.string.expert_mode_search)
@@ -171,7 +170,8 @@ fun SourcePatchesScreen(
             PageLazyList(
                 query = search.query,
                 order = selected,
-                verticalArrangement = Arrangement.spacedBy(SegmentGap)
+                verticalArrangement = Arrangement.spacedBy(SegmentGap),
+                empty = if (shownSections.isEmpty()) { { PatchesListEmptyState() } } else null
             ) {
                 // The list is reachable while the source is off, so it says so up front rather than
                 // reading as patches that are ready to be applied
@@ -184,12 +184,6 @@ fun SourcePatchesScreen(
                             density = NoticeDensity.Compact,
                             modifier = Modifier.endsBlock()
                         )
-                    }
-                }
-
-                if (shownSections.isEmpty()) {
-                    item(key = "empty_state") {
-                        PatchesListEmptyState(modifier = Modifier.animatedListItem(this))
                     }
                 }
 

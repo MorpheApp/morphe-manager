@@ -5,12 +5,8 @@
 
 package app.morphe.manager.ui.screen.shared
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
@@ -35,12 +31,7 @@ fun ChangelogError(
     // Read once per failure, so the text does not change under the user while they retry
     val offline = remember(error) { !networkInfo.isConnected() }
 
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(LocalPageInsets.current.contentPadding),
-        contentAlignment = Alignment.Center
-    ) {
+    PageCenter(modifier) {
         EmptyState(
             message = if (offline) {
                 stringResource(R.string.no_network_toast)

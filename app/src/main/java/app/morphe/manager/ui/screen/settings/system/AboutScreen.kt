@@ -5,6 +5,7 @@
 
 package app.morphe.manager.ui.screen.settings.system
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
@@ -221,7 +222,10 @@ private fun VersionCard(
         }
     ) {
         Column(
-            modifier = Modifier.padding(Defaults.SpaceLarge),
+            modifier = Modifier
+                // Eased, as the check lands while the page is already being read
+                .animateContentSize(Animations.defaultTween())
+                .padding(Defaults.SpaceLarge),
             verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
         ) {
             Row(

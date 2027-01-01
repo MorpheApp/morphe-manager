@@ -94,17 +94,17 @@ fun HiddenAppsScreen(
         } else null
     ) {
         PageBody(loading = homeAppState == null) {
-            PageLazyList(verticalArrangement = Arrangement.spacedBy(CardSpacing)) {
-                if (items.isEmpty()) {
-                    item(key = "empty_state") {
+            PageLazyList(
+                verticalArrangement = Arrangement.spacedBy(CardSpacing),
+                empty = if (items.isEmpty()) {
+                    {
                         EmptyState(
                             message = stringResource(R.string.home_app_no_hidden),
-                            icon = MaterialSymbols.Rounded.Visibility,
-                            modifier = Modifier.animateItem()
+                            icon = MaterialSymbols.Rounded.Visibility
                         )
                     }
-                }
-
+                } else null
+            ) {
                 items(items = items, key = { it.id }) { item ->
                     HiddenAppCard(
                         item = item,

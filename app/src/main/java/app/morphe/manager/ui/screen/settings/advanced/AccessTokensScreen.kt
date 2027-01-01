@@ -89,7 +89,6 @@ fun AccessTokensScreen(onBack: () -> Unit, viewModel: AccessTokensViewModel = ko
 
     SubpageScaffold(
         title = stringResource(R.string.settings_advanced_access_tokens),
-        subtitle = stringResource(R.string.settings_advanced_github_pat_summary),
         onBack = onBack,
         footer = {
             AppDialogActions(
@@ -128,7 +127,8 @@ fun AccessTokensScreen(onBack: () -> Unit, viewModel: AccessTokensViewModel = ko
                 if (form != null) key(shownHost) { TokenField(shownHost, form) }
                 TokenCheckFooter(hostName = hostName, check = form?.check, checking = form?.checking == true)
             }
-            SettingsFooter(text = stringResource(shownHost.descriptionRes))
+            // Takes a line more for one host than the other, which would jolt the page between them
+            FoldingCrossfade(value = shownHost.descriptionRes) { SettingsFooter(text = stringResource(it)) }
         }
 
         SettingsItem(

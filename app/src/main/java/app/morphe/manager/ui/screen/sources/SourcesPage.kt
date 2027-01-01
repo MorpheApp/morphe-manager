@@ -500,10 +500,7 @@ private fun SourcesPageContent(
 
                         if ((search.isFiltering || sourceFilter.isActive) && visibleSources.isEmpty()) {
                             item(key = "search_empty") {
-                                EmptyState(
-                                    message = stringResource(R.string.search_no_results),
-                                    icon = MaterialSymbols.Rounded.Search_off
-                                )
+                                NoSearchResults()
                             }
                         }
 

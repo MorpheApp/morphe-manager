@@ -208,9 +208,8 @@ private fun optionValueEquals(a: Any?, b: Any?): Boolean = when {
 }
 
 /**
- * Page to configure the options of a patch on, [patchName] of the source [bundleUid]. Headed by the
- * app the patch is for, as the patch list it opens from is, with each option on a card of its own
- * that says where it stands.
+ * Page to configure the options of a patch on, [patchName] of the source [bundleUid], each on a card
+ * of its own that says where it stands.
  */
 @Composable
 fun PatchOptionsScreen(
@@ -247,14 +246,6 @@ fun PatchOptionsScreen(
                     editor.appName,
                     pluralStringResource(R.plurals.option_count, options.size, options.size.toString())
                 ).joinToString(" · "),
-                icon = { modifier ->
-                    AppIcon(
-                        packageName = editor.packageName,
-                        icon = editor.appIcon,
-                        contentDescription = null,
-                        modifier = modifier
-                    )
-                },
                 onBack = onBack,
                 search = search
             ) {
@@ -272,8 +263,17 @@ fun PatchOptionsScreen(
     ) {
         SearchFieldBackHandler(search)
 
-        // Spaced as the patch list the page opens from
-        PageScrollColumn(query = search.query, verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
+        // What a search finds is read from the top, while the few options most patches have, or a
+        // search that finds none, stand in the middle
+        val isResultList = search.isFiltering && shownOptions.isNotEmpty()
+        PageScrollColumn(
+            query = search.query,
+            // Spaced as the patch list the page opens from
+            verticalArrangement = Arrangement.spacedBy(
+                space = Defaults.SpaceSmall,
+                alignment = if (isResultList) Alignment.Top else Alignment.CenterVertically
+            )
+        ) {
             // What the patch does leads into its options, and a search looks for an option instead
             if (!search.isFiltering && !patch.description.isNullOrBlank()) {
                 PageDescription(rememberTranslated(patch.description))
@@ -301,10 +301,7 @@ fun PatchOptionsScreen(
                 )
             }
             if (shownOptions.isEmpty()) {
-                EmptyState(
-                    message = stringResource(R.string.search_no_results),
-                    icon = MaterialSymbols.Rounded.Search_off
-                )
+                NoSearchResults()
             }
             // Switches stand together as one segmented group, as the settings keep theirs, while
             // every other option keeps a card of its own

@@ -82,10 +82,7 @@ fun SettingsPage(
                         enter = Animations.fadeIn,
                         exit = Animations.fadeOut
                     ) {
-                        EmptyState(
-                            message = stringResource(R.string.search_no_results),
-                            icon = MaterialSymbols.Rounded.Search_off
-                        )
+                        NoSearchResults()
                     }
                 }
             }

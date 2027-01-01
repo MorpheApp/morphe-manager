@@ -10,6 +10,7 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,8 +25,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.assertTopPositionInRootIsEqualTo
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.runBlocking
@@ -180,6 +185,32 @@ class PageScrollTest {
             rule.runOnIdle { query = "" }
             rule.runOnIdle { assertEquals(place, scroll.value) }
         }
+    }
+
+    @Test
+    fun `what stands in for the rows keeps to the middle of the room their head leaves`() {
+        var height by mutableStateOf(100.dp)
+        rule.setContent {
+            MaterialTheme {
+                Box(modifier = Modifier.height(400.dp)) {
+                    PageLazyList(
+                        showIndicators = false,
+                        empty = { Spacer(Modifier.testTag("empty").fillMaxWidth().height(height)) }
+                    ) {
+                        item { Spacer(Modifier.testTag("head").fillMaxWidth().height(60.dp)) }
+                    }
+                }
+            }
+        }
+        val head = rule.onNodeWithTag("head").getUnclippedBoundsInRoot()
+        val end = 400.dp - Defaults.SpaceLarge
+        val middle = rule.onNodeWithTag("empty").getUnclippedBoundsInRoot().run { (top + bottom) / 2 }
+        assertEquals(((head.bottom + end) / 2).value, middle.value, absoluteTolerance = 1f)
+
+        // Too tall for that room, it follows the head as a row would and scrolls with it
+        rule.runOnIdle { height = 600.dp }
+        rule.onNodeWithTag("head").assertTopPositionInRootIsEqualTo(head.top)
+        rule.onNodeWithTag("empty").assertTopPositionInRootIsEqualTo(head.bottom)
     }
 
     private lateinit var sources: SourcePagerState

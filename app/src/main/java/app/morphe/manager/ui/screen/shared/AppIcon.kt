@@ -49,7 +49,6 @@ import androidx.core.graphics.drawable.toDrawable
 import app.morphe.manager.data.images.PlayStoreIcons
 import app.morphe.manager.domain.apk.AppDataResolver
 import app.morphe.manager.domain.apk.AppDataSource
-import app.morphe.manager.ui.model.PatchedApp
 import coil3.annotation.ExperimentalCoilApi
 import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePainter
@@ -77,7 +76,7 @@ import org.koin.compose.koinInject
  * installed app → original APK → patched APK → Play Store → fallback
  *
  * A handed in [packageInfo] and one resolved from [packageName] share one code path, so the icon
- * stays on screen when a card gets its info later. [icon] stands in where no source has one.
+ * stays on screen when a card gets its info later.
  *
  * @param storePackageName The name the Play Store knows the app by, where it is not [packageName],
  *   as for a patched app renamed on the way or a clone. Null shows no Play Store icon.
@@ -89,7 +88,6 @@ fun AppIcon(
     packageName: String? = null,
     storePackageName: String? = packageName,
     contentDescription: String?,
-    icon: Drawable? = null,
     preferredSource: AppDataSource = AppDataSource.INSTALLED,
     placeholderGradientColors: List<Color>? = null
 ) {
@@ -97,7 +95,7 @@ fun AppIcon(
     val resolved = rememberResolvedIcon(packageName.takeIf { packageInfo == null }, preferredSource)
     val resolving = packageInfo == null && packageName != null && resolved == null
     val shownInfo = packageInfo ?: resolved?.packageInfo
-    val shownDrawable = resolved?.drawable ?: icon
+    val shownDrawable = resolved?.drawable
     // Same placeholder while loading and when nothing was found, where the caller gives one
     val placeholder: @Composable (loading: Boolean) -> Unit = { loading ->
         when {
@@ -120,7 +118,7 @@ fun AppIcon(
             modifier = modifier,
             fallback = placeholder
         )
-        // No packageInfo but a Drawable, resolved (rare path) or handed in
+        // No packageInfo but a Drawable (rare path)
         shownDrawable != null -> DrawableAppIcon(
             drawable = shownDrawable,
             contentDescription = contentDescription,
@@ -157,18 +155,6 @@ private fun rememberResolvedIcon(packageName: String?, preferredSource: AppDataS
             )
         }
     }.value
-}
-
-/** The icon of an [app] patched here, which the Play Store knows by the name it had before. */
-@Composable
-fun PatchedAppIcon(app: PatchedApp, modifier: Modifier = Modifier) {
-    AppIcon(
-        packageName = app.packageName,
-        storePackageName = app.originalPackageName,
-        contentDescription = null,
-        placeholderGradientColors = LocalAccent.current?.let { listOf(it) },
-        modifier = modifier
-    )
 }
 
 /**

@@ -22,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -231,9 +232,13 @@ fun PageScaffold(
 
 /**
  * A page opened from another, such as one section of the settings: a [PageHeader] with a way back
- * over [content] in one scrolling column. A page about one app or source is headed by its [icon] and
- * wears its [accentColor], its band down at rest too.
+ * over [content] in one scrolling column. One that asks or tells a single thing is a [HeroScaffold]
+ * instead.
  *
+ * @param accentColor Color of the app or source the page is about, see [PageScaffold].
+ * @param alwaysShowBand Keeps the header's band down at rest too, see [PageScaffold].
+ * @param contentAlignment Where [content] shorter than the page stands. Rows to look through and
+ *   text to read start from the top.
  * @param loading Holds the [content] back until what it shows is read, see [PageBody].
  * @param footer The page's actions, see [PageScaffold].
  * @param hideFooterWhileTyping Folds the [footer] away while the keyboard is up, see [PageScaffold].
@@ -246,8 +251,10 @@ fun SubpageScaffold(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     subtitleLoading: Boolean = false,
-    icon: (@Composable (Modifier) -> Unit)? = null,
+    actions: (@Composable RowScope.() -> Unit)? = null,
     accentColor: Color? = null,
+    alwaysShowBand: Boolean = false,
+    contentAlignment: Alignment.Vertical = Alignment.CenterVertically,
     loading: Boolean = false,
     footer: (@Composable () -> Unit)? = null,
     hideFooterWhileTyping: Boolean = false,
@@ -260,28 +267,29 @@ fun SubpageScaffold(
                 title = title,
                 subtitle = subtitle,
                 subtitleLoading = subtitleLoading,
-                icon = icon,
-                onBack = onBack
+                onBack = onBack,
+                actions = actions
             )
         },
         modifier = modifier,
         accentColor = accentColor,
-        alwaysShowBand = icon != null,
+        alwaysShowBand = alwaysShowBand,
         footer = footer,
         hideFooterWhileTyping = hideFooterWhileTyping
     ) {
         PageBody(loading) {
-            PageScrollColumn(verticalArrangement = Arrangement.spacedBy(spacing), content = content)
+            PageScrollColumn(verticalArrangement = Arrangement.spacedBy(spacing, contentAlignment), content = content)
         }
     }
 }
 
-/** What a list is for, read above its rows and gone with them as they scroll. */
+/** What a page is for, read above its content and gone with it as it scrolls. */
 @Composable
 fun PageDescription(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        style = MaterialTheme.typography.bodyMedium,
+        // Breaks into lines of even length, which a centered text of a few lines reads best in
+        style = MaterialTheme.typography.bodyMedium.copy(lineBreak = LineBreak.Heading),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
         modifier = modifier.fillMaxWidth()

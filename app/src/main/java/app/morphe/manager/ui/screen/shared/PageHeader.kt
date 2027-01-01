@@ -19,37 +19,35 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
-import app.morphe.manager.ui.theme.headerTitle
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.Arrow_back
 
 /**
  * Title a page opens on, over a [subtitle] summing the page up, after a way back where the page was
  * opened from another and before its own [actions] and the toggle of its [search], see [HeaderBar].
+ * It tells in words alone where the user is, as a picture among the controls would take the room of
+ * the title.
  *
+ * @param title Null while it heads the content instead, see [HeroScaffold].
+ * @param subtitle A fact in a few words. What takes a sentence goes ahead of the content, see
+ *   [PageDescription].
  * @param subtitleLoading Shows a shimmer in place of the [subtitle] while what it sums up loads.
- * @param icon The app or source the page is about. A page about anything else goes without one, and
- *   it gives way where the controls leave too little of the title beside it.
  * @param searchLabel What the field searches, as its label and the toggle's description.
  * @param searchEnabled Whether there is anything to search yet. The toggle stays in place while
  *   there is not, so the title does not reflow when a loading list fills in.
  */
 @Composable
 fun PageHeader(
-    title: String,
+    title: String?,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     subtitleLoading: Boolean = false,
-    icon: (@Composable (Modifier) -> Unit)? = null,
     onBack: (() -> Unit)? = null,
     search: SearchFieldState? = null,
     searchLabel: String? = null,
@@ -58,30 +56,24 @@ fun PageHeader(
 ) {
     HeaderBar(
         title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                icon?.invoke(
-                    Modifier
-                        .givesWayTo(MinTitleWidth)
-                        .padding(end = Defaults.SpaceMedium)
-                        .size(HeaderControlDefaults.Size)
+            Column {
+                // One line, so every page's header stands as tall beside its controls. A title
+                // too long for it scrolls through and settles at its start
+                CrossfadeText(
+                    text = title,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    // Faded alone, as easing the size too would unfold a title out of its corner where
+                    // there was none
+                    transitionSpec = { Animations.fadeCrossfade()(this) using null },
+                    modifier = Modifier
+                        .semantics { if (title != null) heading() }
+                        .marquee()
                 )
-                Column(modifier = Modifier.weight(1f)) {
-                    // One line, so every page's header stands as tall beside its controls. A title
-                    // too long for it scrolls through and settles at its start
-                    CrossfadeText(
-                        text = title,
-                        // A step down beside an icon, which leaves it less room
-                        style = if (icon == null) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.headerTitle,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        modifier = Modifier
-                            .semantics { heading() }
-                            .marquee()
-                    )
-                    if (subtitle != null || subtitleLoading) {
-                        LoadedSubtitle(subtitle.takeUnless { subtitleLoading })
-                    }
+                if (subtitle != null || subtitleLoading) {
+                    LoadedSubtitle(subtitle.takeUnless { subtitleLoading })
                 }
             }
         },
@@ -101,19 +93,6 @@ fun PageHeader(
         searchLabel = searchLabel,
         searchEnabled = searchEnabled
     )
-}
-
-/** Least of its room a title keeps beside the icon of its page. */
-private val MinTitleWidth = 96.dp
-
-/** Leaves this out of a row that would have less than [width] left beside it. */
-private fun Modifier.givesWayTo(width: Dp): Modifier = layout { measurable, constraints ->
-    val placeable = measurable.measure(constraints)
-    if (constraints.maxWidth - placeable.width < width.roundToPx()) {
-        layout(0, 0) { }
-    } else {
-        layout(placeable.width, placeable.height) { placeable.place(0, 0) }
-    }
 }
 
 /** [PageSubtitle] easing from one text to the next as what it sums up changes, and from a shimmer while it is null. */

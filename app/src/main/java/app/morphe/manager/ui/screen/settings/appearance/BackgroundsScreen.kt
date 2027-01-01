@@ -86,9 +86,10 @@ fun BackgroundsScreen(onBack: () -> Unit, viewModel: ThemeSettingsViewModel = ko
 
     SubpageScaffold(
         title = stringResource(R.string.settings_appearance_background),
-        subtitle = stringResource(R.string.settings_appearance_background_description),
         onBack = onBack
     ) {
+        PageDescription(stringResource(R.string.settings_appearance_background_description))
+
         // Spacing lives inside the blocks that come and go rather than between them, where a
         // spacedBy gap would vanish in one frame while the surrounding block is still shrinking
         Column {

@@ -5,8 +5,10 @@
 
 package app.morphe.manager.ui.screen.settings.system
 
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
@@ -24,10 +26,8 @@ import org.koin.androidx.compose.koinViewModel
 fun ShizukuStatusScreen(onBack: () -> Unit, viewModel: ShizukuViewModel = koinViewModel()) {
     val status by viewModel.status.collectAsStateWithLifecycle()
 
-    SubpageScaffold(
-        title = stringResource(R.string.installer_shizuku_status_title),
-        onBack = onBack,
-        loading = status == null,
+    PageScaffold(
+        header = { PageHeader(title = stringResource(R.string.installer_shizuku_status_title), onBack = onBack) },
         footer = {
             AppDialogActions(
                 actions = listOfNotNull(
@@ -46,7 +46,9 @@ fun ShizukuStatusScreen(onBack: () -> Unit, viewModel: ShizukuViewModel = koinVi
             )
         }
     ) {
-        status?.let { ShizukuStatusDetails(it) }
+        PageBody(loading = status == null) {
+            status?.let { ShizukuStatusDetails(it) }
+        }
     }
 }
 
@@ -58,30 +60,61 @@ fun ShizukuStatusScreen(onBack: () -> Unit, viewModel: ShizukuViewModel = koinVi
 internal fun ShizukuViewModel.statusFor(installer: InstallerManager.Token): SessionInstaller.ShizukuStatus? =
     if (installer.usesShizuku) status.collectAsStateWithLifecycle().value else null
 
+/**
+ * How an installer is doing, under the icon of [iconPackageName], the app it goes through, or a
+ * generic one where it has none.
+ */
+@Composable
+internal fun InstallerDetails(
+    status: String,
+    name: String,
+    message: String,
+    tone: SemanticTone,
+    iconPackageName: String?,
+    details: (@Composable () -> Unit)? = null
+) = FailureDetails(
+    status = status,
+    name = name,
+    message = message,
+    icon = {
+        if (iconPackageName != null) {
+            AppIcon(
+                packageName = iconPackageName,
+                contentDescription = null,
+                modifier = Modifier.fillMaxSize()
+            )
+        } else {
+            IconDisc(MaterialSymbols.Rounded.Android)
+        }
+    },
+    tone = tone,
+    iconFraction = if (iconPackageName != null) AppIconContentFraction else 1f,
+    details = details
+)
+
 @Composable
 private fun ShizukuStatusDetails(status: SessionInstaller.ShizukuStatus) {
     val isReady = status.availability.available
-    Notice(
-        text = stringResource(
-            if (isReady) R.string.installer_shizuku_status_ready
-            else status.availability.reason ?: R.string.installer_shizuku_status_issue
+    InstallerDetails(
+        status = stringResource(
+            if (isReady) R.string.installer_shizuku_status_ready else R.string.installer_shizuku_status_issue
         ),
+        name = when (status.flavor) {
+            ShizukuEnvironment.Flavor.Shizuku -> stringResource(R.string.home_app_info_install_type_shizuku)
+            ShizukuEnvironment.Flavor.ShizukuPlus -> "Shizuku+"
+            ShizukuEnvironment.Flavor.Sui -> "Sui"
+        },
+        message = stringResource(status.availability.reason ?: R.string.installer_shizuku_description),
         tone = if (isReady) SemanticTone.Success else SemanticTone.Warning,
-        icon = if (isReady) MaterialSymbols.Rounded.Check_circle else MaterialSymbols.Rounded.Warning
+        iconPackageName = status.packageName,
+        details = if (status.installed) { { ShizukuChecks(status) } } else null
     )
+}
 
-    if (!status.installed) return
+/** What an install through Shizuku depends on, and whether each of them is there. */
+@Composable
+private fun ShizukuChecks(status: SessionInstaller.ShizukuStatus) {
     InfoPanel {
-        InfoRow(
-            icon = MaterialSymbols.Rounded.Tune,
-            label = stringResource(R.string.installer_shizuku_status_mode),
-            value = when (status.flavor) {
-                ShizukuEnvironment.Flavor.Shizuku -> stringResource(R.string.home_app_info_install_type_shizuku)
-                ShizukuEnvironment.Flavor.ShizukuPlus -> "Shizuku+"
-                ShizukuEnvironment.Flavor.Sui -> "Sui"
-            }
-        )
-        SettingsDivider()
         InfoRow(
             icon = MaterialSymbols.Rounded.Verified,
             label = stringResource(R.string.installer_shizuku_status_supported),

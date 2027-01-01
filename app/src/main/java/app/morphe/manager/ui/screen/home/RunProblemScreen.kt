@@ -18,8 +18,6 @@ import app.morphe.manager.R
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.ui.model.ApkProblem
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.ui.theme.AppCardColorDefaults
-import app.morphe.manager.ui.theme.gradientColors
 import app.morphe.manager.util.androidVersionName
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
@@ -91,7 +89,6 @@ fun RunProblemScreen(
             }
         }
     ) {
-        val gradientColors = rememberAppMetadata()[problem.packageName]?.gradientColors
         FailureDetails(
             status = problem.status(),
             name = problem.appName,
@@ -101,7 +98,7 @@ fun RunProblemScreen(
                     packageName = problem.packageName,
                     contentDescription = null,
                     modifier = Modifier.fillMaxSize(),
-                    placeholderGradientColors = gradientColors ?: AppCardColorDefaults.defaultGradientColors
+                    placeholderGradientColors = rememberAppGradient(problem.packageName)
                 )
             },
             tone = if (canProceed) SemanticTone.Warning else SemanticTone.Error,

@@ -107,7 +107,6 @@ fun LauncherIconScreen(onBack: () -> Unit, viewModel: ThemeSettingsViewModel = k
 
     SubpageScaffold(
         title = stringResource(R.string.settings_appearance_app_icon_selector_title),
-        subtitle = stringResource(R.string.settings_appearance_app_icon_selector_description),
         onBack = onBack,
         footer = {
             AppDialogButton(
@@ -118,6 +117,7 @@ fun LauncherIconScreen(onBack: () -> Unit, viewModel: ThemeSettingsViewModel = k
             )
         }
     ) {
+        PageDescription(stringResource(R.string.settings_appearance_app_icon_selector_description))
         IconBuilder(pending = pending, onPick = { pending = it })
     }
 }

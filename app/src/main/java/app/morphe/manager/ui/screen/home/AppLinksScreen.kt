@@ -54,32 +54,25 @@ fun AppLinksScreen(
     val access by viewModel.access.collectAsStateWithLifecycle()
     val status = rememberSubject(read, onMissing = onBack) { links -> links.takeIf { it.hasSupportedLinks } }
 
-    PageScaffold(
-        header = {
-            PageHeader(
-                title = app.name,
-                subtitle = stringResource(R.string.app_links_title),
-                icon = { modifier -> PatchedAppIcon(app, modifier) },
-                onBack = onBack
-            )
-        },
+    SubpageScaffold(
+        title = app.name,
+        subtitle = stringResource(R.string.app_links_title),
+        onBack = onBack,
         accentColor = rememberAppColor(app.originalPackageName),
         alwaysShowBand = true,
+        loading = status == null,
         footer = status?.let { links ->
             { AppDialogActions(actions = appLinksActions(app.packageName, links, access, viewModel)) }
-        }
+        },
+        spacing = Defaults.SpaceMedium
     ) {
-        PageBody(loading = status == null) {
-            val links = status ?: return@PageBody
-            PageScrollColumn(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)) {
-                AppLinksCard(
-                    status = links,
-                    pendingDomains = viewModel.pendingDomains,
-                    onToggleDomain = viewModel::setSelected.takeIf { access.canChange }
-                )
-                AppLinksNotes(status = links, access = access)
-            }
-        }
+        val links = status ?: return@SubpageScaffold
+        AppLinksCard(
+            status = links,
+            pendingDomains = viewModel.pendingDomains,
+            onToggleDomain = viewModel::setSelected.takeIf { access.canChange }
+        )
+        AppLinksNotes(status = links, access = access)
     }
 }
 

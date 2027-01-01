@@ -1310,7 +1310,6 @@ The image dimensions must be as follows:
     <string name="installer_shizuku_status_supported">Supported</string>
     <string name="installer_shizuku_status_running">Running</string>
     <string name="installer_shizuku_status_permission">Permission</string>
-    <string name="installer_shizuku_status_mode">Mode</string>
     <string name="installer_shizuku_status_provider">Provider</string>
     <string name="installer_shizuku_status_granted">Granted</string>
     <string name="installer_shizuku_status_missing">Missing</string>

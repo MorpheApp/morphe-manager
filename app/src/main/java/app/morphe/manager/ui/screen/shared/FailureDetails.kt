@@ -7,27 +7,21 @@ package app.morphe.manager.ui.screen.shared
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import com.composables.icons.materialsymbols.MaterialSymbols
+import com.composables.icons.materialsymbols.roundedfilled.Check
 import com.composables.icons.materialsymbols.roundedfilled.Priority_high
 
 /**
  * Content of a page about something that went wrong with one app, set the way the result of a
  * patching run is: its [icon] marked in [tone] over the [status], its [name] and what to do
  * about it, plain or an [AnnotatedString], then the [details]. Centered between the page's bars,
- * and scrolled once it outgrows them.
+ * and scrolled once it outgrows them, see [PageHero].
  *
- * @param mark What marks the [icon], for a problem solved while it is on screen.
+ * @param tone Success for a problem solved while it is on screen, which marks the [icon] with a check.
  * @param iconFraction Share of its slot the [icon] covers, as [AppIconContentFraction] for an app's.
  */
 @Composable
@@ -38,7 +32,6 @@ fun FailureDetails(
     icon: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     tone: SemanticTone = SemanticTone.Error,
-    mark: ImageVector = MaterialSymbols.RoundedFilled.Priority_high,
     iconFraction: Float = 1f,
     details: (@Composable () -> Unit)? = null
 ) {
@@ -47,28 +40,24 @@ fun FailureDetails(
         verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        MarkedIcon(
-            mark = mark,
-            markColor = tone.accent,
-            iconSize = ResultIconSize,
-            contentFraction = iconFraction,
-            modifier = Modifier.padding(bottom = IconMarkOverhang),
-            content = icon
-        )
-        StatusBadge(text = status, tone = tone)
-        Text(
-            text = name,
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.semantics { heading() }
-        )
-        Text(
-            text = message as? AnnotatedString ?: AnnotatedString(message.toString()),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center
+        PageHero(
+            title = name,
+            picture = {
+                MarkedIcon(
+                    mark = if (tone == SemanticTone.Success) {
+                        MaterialSymbols.RoundedFilled.Check
+                    } else {
+                        MaterialSymbols.RoundedFilled.Priority_high
+                    },
+                    markColor = tone.accent,
+                    iconSize = ResultIconSize,
+                    contentFraction = iconFraction,
+                    modifier = Modifier.padding(bottom = IconMarkOverhang),
+                    content = icon
+                )
+            },
+            caption = { StatusBadge(text = status, tone = tone) },
+            message = message
         )
         details?.invoke()
     }

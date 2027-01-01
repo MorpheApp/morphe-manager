@@ -88,21 +88,19 @@ fun InstalledAppsScreen(
             query = search.query,
             order = appFilter,
             verticalArrangement = Arrangement.spacedBy(CompactCardSpacing),
-            userScrollEnabled = !isLoading
+            userScrollEnabled = !isLoading,
+            empty = if (!isLoading && filtered.isEmpty()) {
+                {
+                    EmptyState(
+                        message = stringResource(R.string.home_installed_app_picker_empty),
+                        icon = MaterialSymbols.Rounded.Search_off
+                    )
+                }
+            } else null
         ) {
             if (isLoading) {
                 items(10) { ShimmerCompactListCard(descriptionLines = 2) }
             } else {
-                if (filtered.isEmpty()) {
-                    item(key = "empty_state") {
-                        EmptyState(
-                            message = stringResource(R.string.home_installed_app_picker_empty),
-                            icon = MaterialSymbols.Rounded.Search_off,
-                            modifier = Modifier.animateItem()
-                        )
-                    }
-                }
-
                 // Carded like the file picker's entries, the other long list this is picked from
                 items(filtered, key = { it.packageName }) { item ->
                     CompactListCard(

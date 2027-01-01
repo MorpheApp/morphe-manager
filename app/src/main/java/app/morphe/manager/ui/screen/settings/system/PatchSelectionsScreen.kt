@@ -311,11 +311,12 @@ private fun PatchSelectionsContent(
     ) {
         PageBody(loading = apps == null) {
             if (apps.isNullOrEmpty()) {
-                EmptyState(
-                    message = stringResource(R.string.settings_system_no_patches_or_options),
-                    icon = MaterialSymbols.Rounded.Tune,
-                    modifier = Modifier.padding(LocalPageInsets.current.contentPadding)
-                )
+                PageCenter {
+                    EmptyState(
+                        message = stringResource(R.string.settings_system_no_patches_or_options),
+                        icon = MaterialSymbols.Rounded.Tune
+                    )
+                }
                 return@PageBody
             }
             SelectionList(
@@ -371,17 +372,11 @@ private fun SelectionList(
         }
     }
 
-    PageLazyList(query = search.query, verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
-        if (shownApps.isEmpty()) {
-            // No matches for the current search query
-            item(key = "search_empty") {
-                EmptyState(
-                    message = stringResource(R.string.search_no_results),
-                    icon = MaterialSymbols.Rounded.Search_off
-                )
-            }
-        }
-
+    PageLazyList(
+        query = search.query,
+        verticalArrangement = Arrangement.spacedBy(SegmentGap),
+        empty = if (shownApps.isEmpty()) { { NoSearchResults() } } else null
+    ) {
         // Each app a block: its header, then a row for every source it has a selection from and
         // for every set kept for it
         shownApps.forEach { app ->

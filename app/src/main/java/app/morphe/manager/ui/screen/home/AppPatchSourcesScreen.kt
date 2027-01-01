@@ -46,24 +46,16 @@ fun AppPatchSourcesScreen(
 
     PageScaffold(
         header = {
-            if (app != null) {
-                PageHeader(
-                    title = rememberAppName(app),
-                    subtitle = stringResource(R.string.sources_management_title),
-                    icon = { modifier -> AppIcon(packageName = app, contentDescription = null, modifier = modifier) },
-                    onBack = onBack
-                )
-            } else {
-                PageHeader(
-                    title = stringResource(R.string.sources_management_title),
-                    subtitle = pluralStringResource(
-                        R.plurals.home_category_app_count,
-                        packages.size,
-                        packages.size.toString()
-                    ),
-                    onBack = onBack
-                )
-            }
+            val sources = stringResource(R.string.sources_management_title)
+            PageHeader(
+                title = app?.let { rememberAppName(it) } ?: sources,
+                subtitle = if (app != null) {
+                    sources
+                } else {
+                    pluralStringResource(R.plurals.home_category_app_count, packages.size, packages.size.toString())
+                },
+                onBack = onBack
+            )
         },
         accentColor = rememberAppColor(app)
     ) {
