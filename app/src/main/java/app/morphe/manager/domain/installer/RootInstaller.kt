@@ -573,8 +573,9 @@ class RootInstaller(
      */
     private fun frameworkWatcherCommand(packageName: String, action: String): String {
         val script = "$MODULES_PATH/${moduleId(packageName)}/service.sh".shellQuote()
+        // KernelSU and APatch leave the root shell in zygote's process group, which init kills on a restart
         return "if grep -q watch_framework_restarts $script; then " +
-                "(nsenter -t 1 -m -- sh $script $action </dev/null >/dev/null 2>&1 &); fi"
+                "(setsid nsenter -t 1 -m -- sh $script $action </dev/null >/dev/null 2>&1 &); fi"
     }
 
     /**
