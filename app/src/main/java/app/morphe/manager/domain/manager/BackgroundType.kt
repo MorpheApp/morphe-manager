@@ -14,6 +14,7 @@ enum class BackgroundType(val displayNameResId: Int) {
     CIRCLES(R.string.settings_appearance_background_circles),
     RINGS(R.string.settings_appearance_background_rings),
     MESH(R.string.settings_appearance_background_mesh),
+    SPIDER_WEB(R.string.settings_appearance_background_spider_web),
     SPACE(R.string.settings_appearance_background_space),
     SHAPES(R.string.settings_appearance_background_shapes),
     SNOW(R.string.settings_appearance_background_snow),
