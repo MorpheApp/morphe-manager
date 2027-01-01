@@ -383,14 +383,18 @@ class PM(
     /**
      * Whether [packageName] was installed by a patch manager, as those only install patched APKs.
      * Reinstalling from another source (Play, a store, adb) replaces the installer, so this does
-     * not linger after the user goes back to the original app.
+     * not linger after the user goes back to the original app. The managers themselves are left out,
+     * as one that updates itself is its own installer.
+     *
+     * @param installer What installed it, for callers that already resolved that.
      */
-    fun isInstalledByPatchManager(packageName: String): Boolean =
-        isPatchManagerInstaller(getInstallerPackageName(packageName))
+    fun isInstalledByPatchManager(
+        packageName: String,
+        installer: String? = getInstallerPackageName(packageName)
+    ): Boolean = !isPatchManager(packageName) && isPatchManager(installer)
 
-    /** [isInstalledByPatchManager] for callers that already resolved the installer. */
-    fun isPatchManagerInstaller(installer: String?): Boolean =
-        installer != null && (installer == app.packageName || installer in PATCH_MANAGER_PACKAGES)
+    private fun isPatchManager(packageName: String?): Boolean =
+        packageName == app.packageName || packageName in PATCH_MANAGER_PACKAGES
 
     /**
      * Extracts SHA-256 certificate fingerprints from an APK file.

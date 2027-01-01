@@ -434,7 +434,7 @@ class LocalApkSources(
                 savedPatchedHashes = savedPatchedApk?.let(pm::getApkFileSignatureHashes).orEmpty(),
                 originalHashes = referenceSignatureHashes(app.originalPackageName),
                 managerSigningHashes = signingHashes,
-                installedByPatchManager = pm.isPatchManagerInstaller(installer),
+                installedByPatchManager = pm.isInstalledByPatchManager(app.currentPackageName, installer),
                 installerAttributionMatches = installerMatchesRecord(app.installType, installer),
                 installedAfterPatching = installedAfterPatching(app, installedPackageInfo)
             )

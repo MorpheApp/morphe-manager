@@ -105,6 +105,8 @@ class SignedInstallsTest {
         install("mounted")
         record("mounted", InstallType.MOUNT)
         install(app.packageName, installer = app.packageName)
+        // One that updated itself is its own installer
+        install("app.revanced.manager", installer = "app.revanced.manager")
 
         assertEquals(emptyMap(), installs())
     }
