@@ -21,16 +21,16 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * Collects [flow] as a one-shot event stream, respecting the [lifecycleOwner][LocalLifecycleOwner]
- * and only collecting while the lifecycle is at least [state].
- * Re-launches automatically if [flow] or [keys] change.
+ * and only collecting while the lifecycle is at least started.
+ * Re-launches automatically if [flow] changes.
  */
 @Composable
-fun <T> EventEffect(flow: Flow<T>, vararg keys: Any?, state: Lifecycle.State = Lifecycle.State.STARTED, block: suspend (T) -> Unit) {
+fun <T> EventEffect(flow: Flow<T>, block: suspend (T) -> Unit) {
     val lifecycleOwner = LocalLifecycleOwner.current
     val currentBlock by rememberUpdatedState(block)
 
-    LaunchedEffect(flow, state, *keys) {
-        lifecycleOwner.repeatOnLifecycle(state) {
+    LaunchedEffect(flow) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
             flow.collect {
                 currentBlock(it)
             }

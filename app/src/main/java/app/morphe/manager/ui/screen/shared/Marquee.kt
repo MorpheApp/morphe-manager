@@ -23,19 +23,22 @@ private val MarqueeVelocity = 30.dp
 /** Pause at either end of a line, long enough to take in what has just come into view. */
 private val MarqueePause = 1200.milliseconds
 
+/** Times a line scrolls to its end and back, enough to read it whole. */
+private const val MARQUEE_ROUNDS = 2
+
 /**
- * Scrolls a line too long for its place to its end and back, [iterations] times, while [enabled],
- * fading whichever edge hides something. A line that fits stays put, and one not [enabled] is
- * left to its own overflow, such as an ellipsis.
+ * Scrolls a line too long for its place to its end and back while [enabled], fading whichever edge
+ * hides something. A line that fits stays put, and one not [enabled] is left to its own overflow,
+ * such as an ellipsis.
  *
- * Twice by default, enough to read it whole, after which it settles at its start rather than
- * keep moving beside whatever else is on screen.
+ * After [MARQUEE_ROUNDS] it settles at its start rather than keep moving beside whatever else is
+ * on screen.
  *
  * Scrolled rather than drawn shifted, so the fade knows how far each edge hides and the start of
  * a line at rest is never faded.
  */
 @Composable
-fun Modifier.marquee(enabled: Boolean = true, iterations: Int = 2): Modifier {
+fun Modifier.marquee(enabled: Boolean = true): Modifier {
     val scrollState = rememberScrollState()
     val pxPerSecond = with(LocalDensity.current) { MarqueeVelocity.toPx() }
 
@@ -48,7 +51,7 @@ fun Modifier.marquee(enabled: Boolean = true, iterations: Int = 2): Modifier {
         if (distance <= 0) return@LaunchedEffect
 
         val spec = tween<Float>((distance / pxPerSecond * 1000).toInt(), easing = LinearEasing)
-        repeat(iterations) {
+        repeat(MARQUEE_ROUNDS) {
             delay(MarqueePause)
             scrollState.animateScrollTo(distance, spec)
             delay(MarqueePause)

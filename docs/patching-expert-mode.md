@@ -10,18 +10,15 @@ before patching, and an expanded patching screen.
 
 > [!WARNING]
 > Misconfiguring patches can produce an app that crashes on launch or misbehaves in subtle
-> ways. If something breaks, the first thing to try is **Enable recommended patches**, which
-> restores the same selection Simple mode would use.
+> ways. If something breaks, the first thing to try is **Recommended patches** in
+> [the Selections panel](#the-selections-panel), which restores the same selection Simple mode
+> would use.
 
 ## 1. Enable Expert mode
 
 Expert mode is off by default. Open **Settings** and turn on **Expert mode** in the
 **Patching** section. Morphe asks you to confirm, and the **Settings** button in the bottom bar
 gets an extra mark while the mode is on.
-
-<p align="center">
-  <img src="images/patching-expert-mode/01-enable-expert-mode.jpg" width="320" alt="Expert mode turned on in the Patching section of the settings" />
-</p>
 
 The switch changes how the whole patching flow behaves, so you can turn it back off at any
 time and return to Simple mode.
@@ -31,7 +28,8 @@ time and return to Simple mode.
 > in Expert mode they are configured per patch on the selection screen in step 4, and the
 > same row of the settings turns into **Patch selections**, your saved choices per app, see
 > [Storage and saved data](storage-and-saved-data.md#patch-selections). Expert mode also adds
-> **GitHub PAT** to the **Updates** section.
+> **Access tokens** to the **Updates** section, and turns on the
+> [built-in file picker](file-picker.md).
 
 ### Optimize for device architecture
 
@@ -63,11 +61,11 @@ Identical to Simple mode: open the home screen and tap the app you want to patch
 
 ## 3. Pick an APK version
 
-In Expert mode the dialog lists every version the patches declare support for, not just the
+In Expert mode the page lists every version the patches declare support for, not just the
 recommended one.
 
 <p align="center">
-  <img src="images/patching-expert-mode/02-apk-availability.jpg" width="320" alt="Version list with Recommended and Experimental badges" />
+  <img src="images/patching-expert-mode/02-apk-availability.jpg" width="320" alt="Version list with the recommended version picked" />
 </p>
 
 - **Recommended** - the version the patches are built and tested against. Pick this unless
@@ -80,16 +78,18 @@ recommended one.
 - **Installed** - the version the app is at on your device right now.
 - **No badge** - an older supported version.
 
-When the version on your device is not one of the listed ones, Morphe says so under the list
-instead, so you can tell at a glance whether the APK you already have is of any use.
+When the original app on your device is newer than every version the patches support, a line
+under the list says so, so you can tell at a glance that its APK is of no use here.
 
 Tap a version to select it, then choose how to provide the file:
 
-- **Yes, help me find an APK** - opens the download instructions for the selected version,
+- **Yes, help me find it** - opens the download instructions for the selected version,
   exactly as described in [steps 3 to 5 of the Simple mode guide](patching-simple-mode.md#3-follow-the-download-instructions).
-- **No, I already have an APK** - opens the file picker directly.
-- **Use saved APK** - reuses an original APK you already patched with, no download needed.
+- **No, I already have it** - opens the file picker directly.
+- **Use saved copy** - reuses an original APK you already patched with, no download needed.
   This button only appears when Morphe has one stored.
+- **Use installed app** - takes the APK of the original app on your device. This button only
+  appears when the patches support its version.
 
 ## 4. Select patches
 
@@ -109,37 +109,44 @@ are highlighted with a **New** badge.
 Sources that sort their patches into categories get a sectioned list rather than one long
 one. Sources that declare no categories are shown as a flat list.
 
-The counter in the header doubles as a filter: tap it to narrow the list to the patches you
-have enabled, which is the quickest way to look over a selection before patching, and tap it
-again to bring the rest back.
+**Selected patches only** in the header narrows the list to the patches you have enabled, which
+is the quickest way to look over a selection before patching. Tap it again to bring the rest
+back.
 
 A **Clone** badge marks a patch that builds the app under a package name of its own. Selecting
 one means the result installs next to the original app instead of updating it, leaving you with
 both. The manager confirms this against the finished APK and asks before installing, so the badge
 is an early hint rather than the final word.
 
-If patches for this app come from more than one source, each source gets its own tab and
-the row of action buttons applies to the source you are currently viewing, see
+If patches for this app come from more than one source, each source gets its own tab, see
 [Managing patch sources](patch-sources.md).
 
-A source this app is kept from has no tab here. A notice above the list says how many are
+A source this app is kept from has no tab here. A button beside the tabs says how many are
 missing, and tapping it brings them back for this run only, leaving the decision itself alone,
 see [Choosing sources per app](patch-sources.md#choosing-sources-per-app).
 
-### The action buttons
+### The Selections panel
 
-The row of pill buttons above the patch list acts on the source you are currently viewing.
-Long press any of them to see its name.
+**Selections** in the header opens a panel under the list, so you see right away what it
+changes. Two buttons at its top act on the source you are viewing:
 
-| # | Icon | Button | What it does |
-| --- | --- | --- | --- |
-| 1 | double check | **Enable all** | Turns on every patch in the source. Greyed out when everything is already on. Rarely a good idea, some patches conflict with each other |
-| 2 | thumbs up in a circle | **Enable recommended patches** | Restores the default selection, the same one Simple mode applies. Your safety net when a build turns out broken |
-| 3 | clock with arrow | **Restore saved selection** | Reverts to the selection you previously saved for this app. Greyed out when there is none |
-| 4 | two sheets | **Copy selection from another bundle** | Copies enabled patches and their options from a different patch source. Only patches that exist in both sources are copied |
-| 5 | stacked lines | **Disable all** | Turns off every patch in the source. Greyed out when nothing is on |
+- **Enable all** - turns on every patch in the source, the universal ones only with a second
+  tap. Rarely a good idea, some patches conflict with each other.
+- **Disable all** - turns off every patch in the source.
 
-Each button confirms with a short toast so you can see what changed.
+**Sets** holds whole selections to switch to:
+
+- **Recommended patches** - restores the default selection of the source, the same one Simple
+  mode applies. Your safety net when a build turns out broken.
+- **Saved selection** - goes back to the selection you previously saved for this app. Greyed out
+  when there is none.
+- **Your own sets** - type a **Set name** and tap **Save as set** to keep the patches and options
+  you have now, then tap the set to come back to them. Its menu renames or deletes it.
+
+The last section, **Copy into** the source you are viewing, lists other saved selections and how
+many of its patches each one has. Tapping one copies the patches both have, with their options.
+
+Morphe confirms each of these with a short message so you can see what changed.
 
 When you are happy with the selection, tap **Patch** at the bottom. If you enabled patches
 from more than one source, Morphe warns you first, mixing sources can cause compatibility
@@ -150,10 +157,6 @@ issues.
 Before the very first patch in Expert mode, Morphe asks to be excluded from battery
 optimization. Some devices stop the patcher when the app is minimized, and this prevents
 that.
-
-<p align="center">
-  <img src="images/common/background-protection.jpg" width="320" alt="Background patching protection dialog" />
-</p>
 
 **Allow** opens the Android system dialog. **Not now** skips it, in which case keep Morphe in
 the foreground while patching. The prompt is shown once, and the same choice is available
@@ -175,8 +178,7 @@ heap limit, your Android version and device, plus free RAM and storage.
 
 Below it, individual steps stream in as they happen.
 
-At the bottom, the red button cancels patching and the copy button puts the entire log on
-your clipboard.
+The red button at the bottom cancels patching, after asking you to confirm.
 
 ## 6. Install the patched app
 
@@ -210,8 +212,9 @@ offers a quick feature tour, see
 ### Exporting the patched APK
 
 Next to **Install** on the completion screen, **Save** writes the finished APK wherever you
-choose and **Share** hands it to another app. Below them, **Logs** returns to the patcher log
-and **Home** goes back to the app list.
+choose and **Share** hands it to another app. **Patching report** opens the warnings and the
+whole log of the run, where **Copy** puts it on your clipboard, and **Home** goes back to the app
+list.
 
 Morphe keeps its own copy while **Keep patched APKs** is on, which it is by default, see
 [Storage and saved data](storage-and-saved-data.md#saved-apks).
@@ -220,8 +223,8 @@ Morphe keeps its own copy while **Keep patched APKs** is on, which it is by defa
 
 | Problem | What to do |
 | --- | --- |
-| The patched app crashes or misbehaves | Patch again with **Enable recommended patches**, then re-enable your extra patches one at a time |
-| Patching fails partway through | Copy the log with the button at the bottom, it contains the failing step. For out-of-memory failures, see [When patching fails](patching-process.md#when-patching-fails) |
+| The patched app crashes or misbehaves | Patch again with **Recommended patches**, then re-enable your extra patches one at a time |
+| Patching fails partway through | **Patching report** has the log with the failing step, and **Change patches** leads back to the selection, so you can drop the patch that failed. For out-of-memory failures, see [When patching fails](patching-process.md#when-patching-fails) |
 | "Multiple patch sources selected" warning | You enabled patches from more than one source. Stick to a single source unless you know the combination works |
 | A patch shows a red border | It has required options that are not filled in. Open its options and complete them |
 | Experimental version behaves oddly | Expected, patches for that version are still being refined. Use the **Recommended** version for a stable result |

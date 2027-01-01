@@ -55,6 +55,9 @@ data class PatchRunState(
 ) {
     val runningStep: Step? get() = steps.firstOrNull { it.state == State.RUNNING }
 
+    /** Whether every step is through. A run that has yet to start has none running either. */
+    val finished: Boolean get() = steps.all { it.state == State.COMPLETED }
+
     /**
      * [0, 1] progress across every step of the run. Each step fills its share as it completes,
      * and the steps made of patcher tasks fill theirs as the tasks and patches get through.

@@ -157,7 +157,7 @@ internal fun AppCardScope.AppCardContent(
         // one after another while the app is read and checked
         AnimatedContent(
             targetState = subtitle,
-            transitionSpec = Animations.fadeThrough(),
+            transitionSpec = Animations.fadeThrough,
             contentAlignment = Alignment.CenterStart,
             label = "app_card_subtitle"
         ) { line ->

@@ -242,6 +242,7 @@ private fun ExpertProgressHeader(
 ) {
     val run = patchProgress.state.collectAsRunState()
     val currentStep by remember(run) { derivedStateOf { run.value.runningStep } }
+    val finished by remember(run) { derivedStateOf { run.value.finished } }
     // Only which task runs, so its count moving on leaves the step name alone
     val runningTask by remember(run) {
         derivedStateOf { run.value.run { runningTask?.task?.takeIf { runningStep != null } } }
@@ -269,14 +270,14 @@ private fun ExpertProgressHeader(
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
+                    horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall, Alignment.End),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     CrossfadeText(
                         text = stepLabel
                             ?: runningTask?.let { stringResource(it.labelRes) }
                             ?: currentStep?.name
-                            ?: stringResource(R.string.patcher_success_title),
+                            ?: stringResource(R.string.patcher_success_title).takeIf { finished },
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.SemiBold,
                         color = LocalAccent.current ?: MaterialTheme.colorScheme.primary,

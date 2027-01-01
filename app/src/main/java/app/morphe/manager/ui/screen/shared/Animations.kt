@@ -238,9 +238,10 @@ object Animations {
 
     // Fade through for content swapped for something unrelated in the same place: the old content
     // is gone before the new one fades in, so the two never show through each other
-    fun fadeThrough(duration: Int = Defaults.ANIMATION_DURATION): AnimatedContentTransitionScope<*>.() -> ContentTransform = {
-        val exitDuration = duration * 2 / 5
-        fadeIn(tween(duration - exitDuration, delayMillis = exitDuration)) togetherWith fadeOut(tween(exitDuration))
+    val fadeThrough: AnimatedContentTransitionScope<*>.() -> ContentTransform = {
+        val exitDuration = Defaults.ANIMATION_DURATION * 2 / 5
+        fadeIn(tween(Defaults.ANIMATION_DURATION - exitDuration, delayMillis = exitDuration)) togetherWith
+                fadeOut(tween(exitDuration))
     }
 
     // Functional helpers

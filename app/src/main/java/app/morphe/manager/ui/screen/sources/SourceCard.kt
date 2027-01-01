@@ -694,7 +694,7 @@ private fun BundleCardHeader(
                 AnimatedContent(
                     targetState = shownProblem,
                     modifier = Modifier.weight(1f),
-                    transitionSpec = Animations.fadeThrough(),
+                    transitionSpec = Animations.fadeThrough,
                     contentAlignment = Alignment.CenterStart,
                     label = "bundle_subtitle_problem"
                 ) { shown ->

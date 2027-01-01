@@ -50,8 +50,10 @@ class SigningKeyImportTest {
 
     private val currentKey get() = runBlocking { keystoreManager.signingKeyInfo()?.sha256 }
 
-    private fun import(imported: SigningKeyFixture) {
-        val file = app.cacheDir.resolve("key.p12").apply { writeBytes(imported.keystore) }
+    private fun import(imported: SigningKeyFixture) = import(imported.keystore)
+
+    private fun import(keystore: ByteArray) {
+        val file = app.cacheDir.resolve("key.p12").apply { writeBytes(keystore) }
         viewModel.import(file.toUri()).finish()
     }
 
@@ -91,6 +93,29 @@ class SigningKeyImportTest {
         import(key)
 
         assertFalse(viewModel.needsConsent)
+        assertEquals(key.sha256, currentKey)
+    }
+
+    @Test
+    fun `a canceled import goes no further`() {
+        import(otherKey.keystore("PKCS12", "mykey", "secret", storePassword = "secret"))
+        assertTrue(viewModel.needsCredentials)
+
+        val opening = viewModel.importWith("mykey", "secret")
+        viewModel.cancelImport()
+        opening.finish()
+
+        assertFalse(viewModel.needsCredentials)
+        assertFalse(viewModel.needsConsent)
+        assertEquals(key.sha256, currentKey)
+    }
+
+    // Zeros pass for the version a BKS keystore begins with
+    @Test
+    fun `a file too large for a keystore asks for no credentials`() {
+        import(ByteArray(2 * 1024 * 1024))
+
+        assertFalse(viewModel.needsCredentials)
         assertEquals(key.sha256, currentKey)
     }
 

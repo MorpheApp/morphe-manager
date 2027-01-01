@@ -16,6 +16,7 @@ import app.morphe.manager.ui.model.navigation.SettingsSubpage
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.ApkDownloadHelperApp
 import app.morphe.manager.ui.viewmodel.SettingsViewModel
+import app.morphe.manager.util.breakable
 import app.morphe.manager.util.withVersionPrefix
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
@@ -94,7 +95,7 @@ fun ApkDownloadHelpersSettings(
                     // One fact per line, so a long package name never drags the version into a wrap
                     subtitle = listOfNotNull(
                         helper.versionName?.withVersionPrefix(),
-                        helper.packageName,
+                        helper.packageName.breakable(),
                         installedBy
                     ).joinToString("\n")
                 )

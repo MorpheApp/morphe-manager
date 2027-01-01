@@ -26,7 +26,6 @@ sealed interface SelectedApp : Parcelable {
         override val versionCode: Long? = null,
         val file: File,
         val temporary: Boolean,
-        val resolved: Boolean = true,
         val fromInstalledDevice: Boolean = false
     ) : SelectedApp
 

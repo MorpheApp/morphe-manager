@@ -17,6 +17,7 @@ import app.morphe.manager.R
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.InstalledAppPickerItem
 import app.morphe.manager.ui.viewmodel.InstalledAppsViewModel
+import app.morphe.manager.util.breakable
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import org.koin.androidx.compose.koinViewModel
@@ -116,7 +117,7 @@ fun InstalledAppsScreen(
                             name = item.label,
                             // Universal patches name no version, so nothing here checks the build
                             // code and nothing would act on it
-                            description = "${item.packageName}\nv${item.info.version}",
+                            description = "${item.packageName.breakable()}\nv${item.info.version}",
                             modifier = Modifier.weight(1f)
                         )
                     }

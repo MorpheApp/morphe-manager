@@ -69,20 +69,23 @@ fun Color.contrastAgainst(background: Color): Float {
     return (max(content, behind) + 0.05f) / (min(content, behind) + 0.05f)
 }
 
+/** Contrast that large text and icons need to be told from what is behind them. */
+private const val READABLE_RATIO = 3f
+
 /**
  * This color when it suits a [fill] drawn over [surface], or plain black or white when it does not.
  * Any transparency of its own is carried over, so a dimmed color stays dimmed.
  *
  * A palette pairs each container with an on-color meant for that container drawn opaque. Tinted,
  * the fill becomes a blend the pairing never described, and a light container blends dark while
- * its on-color stays dark. Contrast alone passes that, so polarity is weighed alongside [minRatio].
+ * its on-color stays dark. Contrast alone passes that, so polarity is weighed alongside it.
  */
-fun Color.readableOn(fill: Color, surface: Color, minRatio: Float = 3f): Color {
+fun Color.readableOn(fill: Color, surface: Color): Color {
     val background = fill.compositeOpaqueOver(surface)
     val wantsLightContent = background.requiresLightContent()
 
     val agreesWithFill = wantsLightContent != requiresLightContent()
-    if (agreesWithFill && contrastAgainst(background) >= minRatio) return this
+    if (agreesWithFill && contrastAgainst(background) >= READABLE_RATIO) return this
 
     val replacement = if (wantsLightContent) Color.White else Color.Black
     return replacement.copy(alpha = alpha)
@@ -130,14 +133,7 @@ fun Color.darken(factor: Float): Color {
     )
 }
 
-fun Color.toHexString(includeAlpha: Boolean = false): String {
-    val argb = toArgb()
-    return if (includeAlpha) {
-        String.format(Locale.ROOT, "#%08X", argb)
-    } else {
-        String.format(Locale.ROOT, "#%06X", argb and 0xFFFFFF)
-    }
-}
+fun Color.toHexString(): String = String.format(Locale.ROOT, "#%06X", toArgb() and 0xFFFFFF)
 
 /**
  * Adjusts the color so it has sufficient contrast against [background].

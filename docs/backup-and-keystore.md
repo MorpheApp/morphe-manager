@@ -55,18 +55,17 @@ Until you patch your first app there is no key yet, and the page only offers **I
 
 On the same page tap **Import** and pick the file. Morphe detects the format and first tries
 the alias and password combinations it knows, so a keystore it exported itself usually
-imports without a prompt. Once it is in, the page shows the imported key's details.
-
-The imported key replaces the current one. If that one has no copy on record, Morphe asks first,
-since nothing could bring it back.
-
-If that fails, the **Enter keystore credentials** dialog asks for:
+imports without a prompt. When none of them opens the file, the **Enter keystore credentials**
+dialog asks for:
 
 - **Username (Alias)**
 - **Password**
 
 Keystores Morphe generated use `Morphe` as both alias and password. A mismatch is reported
 as **Incorrect keystore credentials**.
+
+The imported key replaces the current one. If that one has no copy on record, Morphe asks first,
+since nothing could bring it back. Once the new key is in, the page shows its details.
 
 ## Using the same key in Morphe Desktop
 
@@ -86,12 +85,8 @@ be uninstalled once, which erases their data.
 
 ## Backing up your settings
 
-<p align="center">
-  <img src="images/backup-and-keystore/02-morphe-settings.jpg" width="320" alt="Morphe settings backup dialog with its sections" />
-</p>
-
-**Settings → Morphe settings**, next to **Signing key**, lists what a backup can carry, each
-with a checkbox:
+**Settings → Morphe settings**, next to **Signing key**, has an **Export** and an **Import** row.
+Either opens a page that lists what a backup can carry, each with a checkbox:
 
 | Section | What it holds |
 | --- | --- |
@@ -99,7 +94,7 @@ with a checkbox:
 | **Home screen** | App groups, hidden apps, sorting and the home screen toggles |
 | **Patching and installing** | Installer, patcher, file picker and saved APK settings, completion sounds, the games button |
 | **Updates** | Manager prereleases and background update checks |
-| **Sources** | Custom patch sources, their categories and prerelease choices, and the GitHub token when allowed |
+| **Sources** | Custom patch sources, their categories and prerelease choices, and the access tokens when allowed |
 | **Patch selections** | Chosen patches and their options for every app |
 
 Every section is ticked to begin with. **Export** writes only the ticked ones to a
@@ -119,8 +114,19 @@ The keystore is not part of that file. It is exported on its own, as above, so a
 backup carries neither the signing key nor its credentials.
 
 > [!NOTE]
-> A GitHub personal access token is only included if you enabled **Include in settings
-> export** next to it. If you did, keep the exported file private, it contains the token.
+> Access tokens are only included if you turned on **Include in settings export** on the
+> **Access tokens** page. If you did, keep the exported file private, it contains them.
+
+### Automatic backup
+
+Turn on **Back up automatically** on the same page and pick a folder. Morphe then saves a copy
+there when you leave it after changing something, and keeps the newest five.
+
+- **Folder** - where the copies go.
+- **Backup frequency** - how long Morphe waits at least before making the next copy.
+- **Include signing key** - saves the key beside the settings. Morphe asks first, because anyone
+  who gets that file can sign updates for your patched apps.
+- **Back up now** - saves a copy right away.
 
 ## Backing up patch selections
 
@@ -171,6 +177,7 @@ need, see [Storage and saved data](storage-and-saved-data.md).
 | Problem | What to do |
 | --- | --- |
 | "Incorrect keystore credentials" | The alias or password does not match. Morphe's own keystores use `Morphe` for alias and password |
+| "Failed to import keystore" | The file is not a keystore Morphe can read. Pick the one you exported |
 | The **Signing key** page offers no **Export** | Morphe has not generated a key yet. Patch an app once, then export |
 | Signature conflict after reinstalling Morphe | The keystore changed. Import your backup, then patch again. Without a backup, uninstall the patched app and start fresh |
 | Imported settings removed sources you still wanted | **Replace existing** matches the backup exactly. Use **Merge with existing** to keep what you have |

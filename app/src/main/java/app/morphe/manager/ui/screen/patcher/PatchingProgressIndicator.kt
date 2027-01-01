@@ -83,13 +83,10 @@ private val WavyProgress = 0.1f..0.95f
  * It is in the color of the app being patched, see [LocalAccent], or the theme's primary without one.
  */
 @Composable
-fun PatchingProgressBar(
-    progress: () -> Float,
-    modifier: Modifier = Modifier,
-    trackColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest
-) {
+fun PatchingProgressBar(progress: () -> Float, modifier: Modifier = Modifier) {
     val wave = rememberProgressWave(progress)
     val color = rememberProgressColor(LocalAccent.current)
+    val trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
     val path = remember { Path() }
 
     Canvas(

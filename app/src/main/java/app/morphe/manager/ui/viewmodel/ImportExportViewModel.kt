@@ -34,9 +34,9 @@ import app.morphe.manager.domain.backup.SettingsExporter.Companion.settingsJson
 import app.morphe.manager.domain.manager.CategoryState
 import app.morphe.manager.domain.manager.HomeAppButtonPreferences
 import app.morphe.manager.domain.manager.PreferencesManager
-import app.morphe.manager.domain.manager.SourceCategoryStore
 import app.morphe.manager.domain.manager.ScheduleInterval
 import app.morphe.manager.domain.manager.SettingsSection
+import app.morphe.manager.domain.manager.SourceCategoryStore
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFAULT_SOURCE_UID
 import app.morphe.manager.domain.repository.PatchOptionsRepository
@@ -53,6 +53,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.decodeFromStream
 import kotlinx.serialization.json.encodeToStream
 import java.io.BufferedWriter
@@ -278,22 +280,14 @@ class ImportExportViewModel(
         mode: PatchBundleRepository.ImportMode = PatchBundleRepository.ImportMode.Merge,
     ) = viewModelScope.launch {
         messages.reportingFailure(R.string.settings_system_import_source_data_fail, "Failed to import selections") {
-            val bytes = withContext(Dispatchers.IO) {
-                contentResolver.openInputStream(source)!!.use { it.readBytes() }
-            }
-
-            // Detect format by checking for "bundles" key
-            val isAllSelections = withContext(Dispatchers.IO) {
-                val element = json.decodeFromString<kotlinx.serialization.json.JsonObject>(bytes.decodeToString())
-                element.containsKey("bundles")
-            }
-
             // A file of one source's selections carries no sets
             val [bundleFiles, sets] = withContext(Dispatchers.IO) {
-                if (isAllSelections) {
-                    json.decodeFromString<AllSelectionsExportFile>(bytes.decodeToString()).let { it.bundles to it.sets }
+                val file = contentResolver.openInputStream(source)!!.use { json.decodeFromStream<JsonObject>(it) }
+                // Detect format by checking for "bundles" key
+                if ("bundles" in file) {
+                    json.decodeFromJsonElement<AllSelectionsExportFile>(file).let { it.bundles to it.sets }
                 } else {
-                    listOf(json.decodeFromString<PatchBundleDataExportFile>(bytes.decodeToString())) to null
+                    listOf(json.decodeFromJsonElement<PatchBundleDataExportFile>(file)) to null
                 }
             }
 

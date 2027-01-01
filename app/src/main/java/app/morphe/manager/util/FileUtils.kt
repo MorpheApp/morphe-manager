@@ -10,13 +10,11 @@ import android.content.Context
 import android.net.Uri
 import android.util.Log
 import androidx.documentfile.provider.DocumentFile
-import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.io.File
-import java.io.IOException
 import java.io.OutputStream
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
@@ -29,16 +27,13 @@ import java.util.UUID
  * 1. Atomically renames the directory to a temporary trash name in the same parent
  *    directory (an O(1) filesystem metadata operation on the calling thread).
  * 2. Immediately recreates the clean, empty directory at the original path.
- * 3. Launches a background coroutine on [dispatcher] to recursively delete the renamed
+ * 3. Launches a background coroutine to recursively delete the renamed
  *    trash directory (and any stale trash directories left behind by previous crashes or kills).
  *
  * If the rename fails, the directory is deleted on the calling thread instead.
  * If the directory does not exist, simply ensures it exists via [File.mkdirs].
  */
-fun File.purgeDirectoryAsync(
-    scope: CoroutineScope,
-    dispatcher: CoroutineDispatcher = Dispatchers.IO
-): Job {
+fun File.purgeDirectoryAsync(scope: CoroutineScope): Job {
     val trashDir = if (exists()) {
         val parent = parentFile
         val candidate = if (parent != null) {
@@ -61,7 +56,7 @@ fun File.purgeDirectoryAsync(
     // Ensure the original directory exists and is immediately usable by downstream components
     mkdirs()
 
-    return scope.launch(dispatcher) {
+    return scope.launch(Dispatchers.IO) {
         if (trashDir != null) {
             runCatching { trashDir.deleteRecursively() }
         }

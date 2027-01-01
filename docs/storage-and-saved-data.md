@@ -26,9 +26,9 @@ patch selections from **Settings → Patch selections** in Expert mode.
 | **Temporary files** | Working files created during patching |
 
 The last four are caches, listed under **Caches** further down with a **Clear** button each.
-**Clear all caches** frees them in one go,
-and Morphe spells out what that means: cached network responses, staged installer copies, and
-temporary files go, while **original and patched APKs are kept**.
+**Clear all caches** frees them in one go, and Morphe spells out what that means: cached network
+responses, staged installer copies, and temporary files go, while **original and patched APKs are
+kept**.
 
 **Open Android app storage** hands you over to the system screen, where clearing data wipes
 everything, including the keystore, see
@@ -65,23 +65,28 @@ Whether these copies are kept at all is up to the two switches, both on by defau
 ## Patch selections
 
 **Settings → Patch selections**, shown in place of **Patch options** while Expert mode is on,
-lists the patches and patch options you saved per app, grouped by the source they came from. These survive uninstalling the patched app, which is what lets a
-repatch reproduce your previous build.
+lists the apps you saved patches and patch options for. These survive uninstalling the patched
+app, which is what lets a repatch reproduce your previous build.
 
-Each entry expands into two sections, **Selected patches** and **Patch options**, so you can
-see exactly what is stored before touching it.
+Tap an app to unfold a row for every source it has a selection from and for every set you kept
+for it. Tapping a row opens the patches and options it holds, so you can see exactly what is
+stored before touching it.
 
-The actions are:
+The menu of a source's row offers:
 
-- **Copy** - fills this entry from another patch source's saved selection, the same
-  **Copy selection from another bundle** action offered on the Expert mode patch screen.
-  Only patches that exist in both sources are copied.
-- **Export** and **Import** - a JSON file of your selections and options. Importing asks
+- **Copy** - fills this entry from another saved selection, as **Copy into** in
+  [the Selections panel](patching-expert-mode.md#the-selections-panel) does. Only patches that
+  exist in both are copied.
+- **Import** and **Export** - a JSON file of this selection and its options. Importing asks
   whether to **Replace existing** or **Merge with existing**, exactly like the settings
   backup.
-- **Reset** - drops what is saved, at the level you choose: a single source of one app, one
-  app across all sources, the apps you selected, or everything at once. Morphe lists what
-  will be deleted and asks for confirmation.
+- **Reset** - drops what is saved for this source of the app.
+
+A set is only renamed or deleted here, since you switch to it from the Selections panel.
+
+**Import** and **Export** at the bottom of the page cover every app at once, and **Reset** in the
+header drops everything. To reset only some apps, long-press one and select the others. Morphe
+lists what will be deleted and asks for confirmation.
 
 Resetting a selection does not touch the installed app. The next time you patch it, Expert
 mode simply starts from the recommended selection again, see

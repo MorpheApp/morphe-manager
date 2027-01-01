@@ -20,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
@@ -36,7 +35,6 @@ import com.composables.icons.materialsymbols.rounded.*
  * While it is picked the picker returns [token] instead of a hex value and the manual controls
  * fold away, because there is nothing to pick.
  *
- * @param icon            Marks the choice among the picker's modes.
  * @param previewColor    Color the token currently resolves to, used to seed the manual controls
  *   when the custom color is picked again.
  * @param previewGradient Shown instead of [previewColor] when the token stands for a value that
@@ -47,8 +45,7 @@ data class ColorPickerToggle(
     val description: String,
     val token: String,
     val previewColor: Color,
-    val previewGradient: List<Color> = emptyList(),
-    val icon: ImageVector = MaterialSymbols.Rounded.Apps
+    val previewGradient: List<Color> = emptyList()
 )
 
 /**
@@ -214,7 +211,7 @@ fun ColorPickerDialog(
                     ModernIconOptionCard(
                         selected = useToggle == follows,
                         onClick = { useToggle = follows },
-                        icon = if (follows) toggle.icon else MaterialSymbols.Rounded.Colorize,
+                        icon = if (follows) MaterialSymbols.Rounded.Apps else MaterialSymbols.Rounded.Colorize,
                         label = if (follows) toggle.label else customLabel,
                         modifier = itemModifier,
                         compact = true,

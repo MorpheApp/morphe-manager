@@ -495,7 +495,7 @@ private fun ApkItemCard(
                         )
                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(
-                                text = data.packageName,
+                                text = data.packageName.breakable(),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

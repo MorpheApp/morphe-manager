@@ -12,8 +12,8 @@ Step-by-step guides for using Morphe. If you are new here, start with the first 
   patches, configuring their options, and reading the patcher log.
 - **[Choosing how patched apps are installed](installers.md)** - the system installer,
   Shizuku, root mount, and the Play Store install source.
-- **[Updating a patched app](updating-patched-apps.md)** - what the Update badge means, and
-  how to repatch without losing app data.
+- **[Updating a patched app](updating-patched-apps.md)** - how Morphe tells you an update is
+  out, and how to repatch without losing app data.
 - **[Patching several apps at once](batch-patching.md)** - queueing a batch, and being told
   when patched apps have fallen behind.
 - **[Managing patch sources](patch-sources.md)** - adding remote and local sources, and what

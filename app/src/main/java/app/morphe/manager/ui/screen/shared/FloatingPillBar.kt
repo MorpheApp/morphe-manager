@@ -49,7 +49,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -67,10 +66,8 @@ class FloatingPillItem(
     val icon: ImageVector,
     val label: String,
     val onClick: () -> Unit,
-    val tone: BottomActionTone = BottomActionTone.Neutral,
     val selected: Boolean? = null,
     val contentDescription: String? = null,
-    val stateDescription: String? = null,
     val modifier: Modifier = Modifier
 )
 
@@ -82,11 +79,7 @@ class FloatingPillItem(
  * leave room for the bar's height at the end of its scroll, which [FloatingBarsLayout] hands it.
  */
 @Composable
-fun FloatingPillBar(
-    items: List<FloatingPillItem>,
-    modifier: Modifier = Modifier,
-    horizontalPadding: Dp = rememberWindowSize().contentPadding
-) {
+fun FloatingPillBar(items: List<FloatingPillItem>, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -96,7 +89,7 @@ fun FloatingPillBar(
         Row(
             modifier = Modifier
                 .contentColumn()
-                .padding(horizontal = horizontalPadding)
+                .padding(horizontal = rememberWindowSize().contentPadding)
                 .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
                 .padding(bottom = Defaults.SpaceMedium),
             horizontalArrangement = Arrangement.Center,
@@ -373,9 +366,8 @@ private fun IndicatorLens(drag: IndicatorDrag, selected: Int, bar: GlassBackdrop
 private fun lensAlpha(lift: Float) = (lift * 4).coerceIn(0f, 1f)
 
 /**
- * One action of the pill: its icon over a short label, in a [weight] share of the pill. A tone
- * other than neutral fills the slot, while a selected tab sits on the shared indicator instead.
- * Without its label the action explains itself through a tooltip.
+ * One action of the pill: its icon over a short label, in a [weight] share of the pill, a selected
+ * tab on the shared indicator. Without its label the action explains itself through a tooltip.
  */
 @Composable
 private fun RowScope.PillAction(
@@ -384,9 +376,8 @@ private fun RowScope.PillAction(
     showLabel: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val tone = if (item.selected == true) BottomActionTone.Accent else item.tone
+    val tone = if (item.selected == true) BottomActionTone.Accent else BottomActionTone.Neutral
     val colors = tone.colors(isLiquidGlass())
-    val filled = item.selected == null && tone != BottomActionTone.Neutral
     val contentColor by animateColorAsState(colors.content, label = "pill_action_content")
     val description = item.contentDescription ?: item.label
     val interactionSource = remember { MutableInteractionSource() }
@@ -398,17 +389,8 @@ private fun RowScope.PillAction(
                 .fillMaxWidth()
                 .height(PillActionHeight)
                 // Without a fill of its own the slot has no outline to round, so it sinks instead
-                .pressScale(interactionSource, enabled = !filled, label = "pill_action_press_scale")
+                .pressScale(interactionSource, label = "pill_action_press_scale")
                 .clip(shape)
-                .then(
-                    if (filled) {
-                        Modifier
-                            .background(colors.container, shape)
-                            .border(SelectedEdgeWidth, colors.border, shape)
-                    } else {
-                        Modifier
-                    }
-                )
                 .clickable(
                     interactionSource = interactionSource,
                     indication = shapedIndication(shape),
@@ -417,7 +399,6 @@ private fun RowScope.PillAction(
                 )
                 .semantics {
                     contentDescription = description
-                    item.stateDescription?.let { stateDescription = it }
                     item.selected?.let { selected = it }
                 },
             horizontalAlignment = Alignment.CenterHorizontally,

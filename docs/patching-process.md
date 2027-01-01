@@ -62,14 +62,16 @@ split modules your device does not need, which shrinks the result considerably, 
 
 ## When patching fails
 
-Morphe shows **Patching failed** with the error, and a copy button that puts it on your
-clipboard.
+Morphe shows **Patching failed** with the error. **Error details** opens the whole of it, along
+with the app, the patches and the device it happened on, and **Copy** there puts everything on
+your clipboard. **Change patches** leads back to the selection, so you can drop the patch that
+failed without picking the APK again.
 
-For anything you want to report, the Expert mode log is the useful part: it opens with a
-summary of app version, patches version, APK size, patch count, split APK or not, runtime and
-heap limit, your Android version and device, and free RAM and storage. The copy button at the
-bottom of the log takes the whole thing. **Export debug logs** in **Settings → Help & info**
-additionally exports full system logs.
+For anything you want to report, the log is the useful part: it opens with a summary of app
+version, patches version, APK size, patch count, split APK or not, runtime and heap limit, your
+Android version and device, and free RAM and storage. **Patching report** opens it, and **Copy**
+takes the whole thing. **Export debug logs** in **Settings → Help & info** additionally exports
+full system logs.
 
 | Symptom | What to try |
 | --- | --- |
@@ -79,7 +81,7 @@ additionally exports full system logs.
 | Patching stops when you leave the app | Allow Morphe to run without battery restrictions |
 | "Low disk space" warning or a corrupt output | Free storage, patching wants at least 1 GB |
 | Fails right after "Merging split APK" | Split bundles are less reliable than a full APK. Download a full APK if the site offers one |
-| The patched app crashes on launch | The selection, not the run, is usually at fault. Patch again with **Enable recommended patches** |
+| The patched app crashes on launch | The selection, not the run, is usually at fault. Patch again with **Recommended patches** |
 | Every app fails after a source update | Update your patch sources, or restore an earlier selection, see [Managing patch sources](patch-sources.md) |
 
 ## Next steps

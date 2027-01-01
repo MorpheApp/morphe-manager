@@ -8,8 +8,8 @@ package app.morphe.manager.ui.screen.shared
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -36,6 +36,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
+import app.morphe.manager.util.breakable
 
 /** Shape of an [InfoPanel], which its rows are pressed and focused on too, so either fits its corners. */
 private val InfoPanelShape = RoundedCornerShape(Defaults.CornerMedium)
@@ -116,6 +117,7 @@ fun InfoRow(
     trailing: (@Composable () -> Unit)? = null
 ) {
     val onSurface = MaterialTheme.colorScheme.onSurface
+    val breakableValue = remember(value) { value.breakable() }
     // A row with a tap long presses through combinedClickable, which buzzes on its own
     val copy = copyText?.let { rememberCopyAction(it, haptic = onClick == null) }
     val copyLabel = stringResource(R.string.copy)
@@ -161,7 +163,7 @@ fun InfoRow(
             verticalArrangement = Arrangement.spacedBy(1.dp)
         ) {
             ValueLabel(text = label)
-            ValueText(text = value, color = valueColor, style = valueStyle)
+            ValueText(text = breakableValue, color = valueColor, style = valueStyle)
         }
         when {
             trailing != null -> trailing()

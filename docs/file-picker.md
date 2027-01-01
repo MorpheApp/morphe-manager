@@ -8,7 +8,8 @@ reads storage directly.
 
 **Settings → Custom file picker**, in the **Files** section. From then on, every place that
 asks for a file or a folder, selecting an APK, importing a keystore, or pointing a patch at
-an icon folder, opens Morphe's picker instead.
+an icon folder, opens Morphe's picker instead. Turning on Expert mode turns it on too, unless
+you have set this switch yourself before.
 
 ## Browsing
 
@@ -20,23 +21,28 @@ The path along the top shows where you are, one step per folder, and tapping a s
 to it. The button at its start, **Storages**, lists the usual entry points: **Internal
 storage**, **SD card**, and **Root (/)**.
 
-The two actions in the header are:
+The header holds:
 
+- **Search** - filters what is listed.
 - **Sort** - **Name (A-Z)** or **(Z-A)**, **Size** largest or smallest first, and **Date**
   newest or oldest first. The same menu holds **Show hidden files**, for folders and files
-  starting with a dot, and **Refresh**, which re-reads the current directory.
-- **Search** - filters what is listed.
+  starting with a dot, and **Refresh**, which re-reads the current directory, as pulling the
+  list down does.
+- **New folder** - while a folder is being picked, creates one here and opens it.
 
 ## Picking
 
 What the picker returns depends on what asked for it:
 
 - **A file** - tap it, for example the APK you downloaded or a keystore you exported.
+- **Several files** - tick the ones you want and tap **Select 2 files** at the bottom, for
+  example to add several patch bundles at once.
 - **A folder** - navigate into the folder you want and tap **Select folder** at the bottom.
   This is what the branding options use, see
   [Creating a custom app icon](custom-app-icon.md).
 
-**Close** cancels without selecting anything.
+The arrow in the header leaves without selecting anything, while the back gesture goes up one
+folder first.
 
 ## Troubleshooting
 

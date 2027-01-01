@@ -41,7 +41,7 @@ fun RenameWarningDialog(
     AppDialog(
         onDismissRequest = onDismiss,
         title = stringResource(R.string.patcher_rename_title),
-        description = htmlStringResource(R.string.patcher_rename_description, warning.targetPackageName),
+        description = htmlStringResource(R.string.patcher_rename_description, warning.targetPackageName.breakable()),
         footer = {
             AppButtonRow(
                 primaryText = stringResource(R.string.continue_),

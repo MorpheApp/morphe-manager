@@ -19,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -100,7 +99,7 @@ fun TitleAction(
             }
             // A toggle engaging or letting go blends into its next look rather than snapping, its edge
             // fading in and out of the color it takes while engaged
-            val edgeColor = HeaderControlDefaults.activeBorder(active = true) ?: Color.Transparent
+            val edgeColor = HeaderControlDefaults.activeBorder()
             val container by animateColorAsState(containerColor, tween(Defaults.ANIMATION_DURATION), label = "title_action_container")
             val contentColor by animateColorAsState(contentTarget, tween(Defaults.ANIMATION_DURATION), label = "title_action_content")
             val edge by animateColorAsState(

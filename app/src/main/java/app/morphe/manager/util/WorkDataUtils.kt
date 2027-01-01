@@ -5,6 +5,7 @@
 
 package app.morphe.manager.util
 
+private const val MAX_BYTES = 8192
 private const val HEAD_BYTES = 3072
 private const val TAIL_BYTES = 4096
 
@@ -13,9 +14,9 @@ private const val TAIL_BYTES = 4096
  * serialized form passes 10 KiB. Keeps the start and the end of the text, since a stack trace
  * names the failure first and the frame that raised it last.
  */
-fun String.truncateForWorkData(maxBytes: Int = 8192): String {
+fun String.truncateForWorkData(): String {
     val bytes = toByteArray(Charsets.UTF_8)
-    if (bytes.size <= maxBytes) return this
+    if (bytes.size <= MAX_BYTES) return this
 
     // Cut on a character start so neither piece ends in half a code point
     var headEnd = HEAD_BYTES

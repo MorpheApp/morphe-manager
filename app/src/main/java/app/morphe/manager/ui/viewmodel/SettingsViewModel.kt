@@ -168,10 +168,7 @@ class SettingsViewModel(
         if (!enabled) prefs.externalBatchPatchAllowlist.update(emptySet())
     }
 
-    /**
-     * True for the duration of the current settings session after the user enables expert mode for the first time.
-     * Reset to false when the user disables expert mode again.
-     */
+    /** Turns Expert mode on or off. On, it brings Morphe's own file picker along, unless the user has set that one. */
     fun setExpertMode(enabled: Boolean) = viewModelScope.launch {
         prefs.useExpertMode.update(enabled)
         if (enabled && !prefs.customFilePickerUserConfigured.get()) {

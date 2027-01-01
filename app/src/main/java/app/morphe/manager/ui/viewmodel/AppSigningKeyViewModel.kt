@@ -31,6 +31,8 @@ import app.morphe.manager.notification.reportingFailure
 import app.morphe.patcher.apk.ApkSigner
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -42,11 +44,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.nio.file.Files
-import java.nio.file.Path
-import java.nio.file.StandardCopyOption
-import kotlin.io.path.deleteIfExists
+import okio.buffer
+import okio.source
 
 /**
  * The signing key and the patched apps on the device.
@@ -73,7 +72,7 @@ data class SigningKeyState(
 
 /** The key patched apps are signed with, backed up to a file and brought back from one. */
 class AppSigningKeyViewModel(
-    private val app: Application,
+    app: Application,
     private val messages: UserMessages,
     private val keystoreManager: KeystoreManager,
     private val autoBackup: AutoBackup,
@@ -91,8 +90,10 @@ class AppSigningKeyViewModel(
         .mapLatest { readState() }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    // A copy of the keystore being imported, kept while the user is asked what opens it
-    private var openedKeystore by mutableStateOf<Path?>(null)
+    private var importJob: Job? = null
+
+    // The keystore being imported, kept while the user is asked what opens it
+    private var openedKeystore by mutableStateOf<ByteArray?>(null)
 
     /** Whether the keystore being imported opens with none of the credentials known. */
     val needsCredentials: Boolean get() = openedKeystore != null
@@ -119,18 +120,12 @@ class AppSigningKeyViewModel(
 
     fun import(source: Uri) = launchImport {
         val keystore = withContext(Dispatchers.IO) {
-            File.createTempFile("signing", "ks", app.cacheDir).toPath().also { copy ->
-                contentResolver.openInputStream(source)!!.use {
-                    Files.copy(it, copy, StandardCopyOption.REPLACE_EXISTING)
-                }
+            contentResolver.openInputStream(source)!!.source().buffer().use { file ->
+                // Read only as far as a keystore goes, as a file picked by mistake may not fit the memory
+                val data = if (file.request(MAX_KEYSTORE_SIZE)) null else file.readByteArray()
+                // No credentials open a file that is no keystore, so none are asked for
+                requireNotNull(data?.takeIf { ApkSigner.KeyStoreType.of(it) != null }) { "Unrecognized keystore format" }
             }
-        }
-
-        // No credentials open a file that is no keystore, so none are asked for
-        val data = withContext(Dispatchers.IO) { Files.readAllBytes(keystore) }
-        if (ApkSigner.KeyStoreType.of(data) == null) {
-            withContext(Dispatchers.IO) { keystore.deleteIfExists() }
-            throw IllegalArgumentException("Unrecognized keystore format")
         }
 
         for (alias in aliases) {
@@ -157,7 +152,7 @@ class AppSigningKeyViewModel(
     }
 
     fun cancelImport() {
-        openedKeystore?.deleteIfExists()
+        importJob?.cancel()
         openedKeystore = null
         openedKey = null
     }
@@ -166,14 +161,12 @@ class AppSigningKeyViewModel(
         messages.reportingFailure(R.string.settings_system_import_keystore_failed, "Failed to import keystore") {
             block()
         }
-    }
+    }.also { importJob = it }
 
     /** Imports the key [alias] of [keystore] or asks about it first. False if [password] does not open it. */
-    private suspend fun import(keystore: Path, alias: String, password: String): Boolean {
-        val key = keystoreManager.open(alias, password, keystore.toFile()) ?: return false
+    private suspend fun import(keystore: ByteArray, alias: String, password: String): Boolean {
+        val key = keystoreManager.open(alias, password, keystore) ?: return false
         val current = readKey()
-        // The copy holds the private key
-        withContext(Dispatchers.IO) { keystore.deleteIfExists() }
         openedKeystore = null
 
         if (current != null && current.copiedAt == null && current.sha256 != key.sha256) {
@@ -184,7 +177,8 @@ class AppSigningKeyViewModel(
         return true
     }
 
-    private suspend fun import(key: OpenedKey) {
+    // Canceled too late, the key is in place all the same, which the page has to show
+    private suspend fun import(key: OpenedKey) = withContext(NonCancellable) {
         keystoreManager.import(key)
         messages.show(R.string.settings_system_import_keystore_success)
         transfers.update { it + 1 }
@@ -203,6 +197,9 @@ class AppSigningKeyViewModel(
     override fun onCleared() = cancelImport()
 
     private companion object {
+        // Far more than the few kilobytes a key takes
+        const val MAX_KEYSTORE_SIZE = 1024 * 1024L
+
         val aliases = arrayOf(KeystoreManager.DEFAULT, "alias", "Morphe Key")
         val knownPasswords = arrayOf("Morphe", "s3cur3p@ssw0rd")
     }

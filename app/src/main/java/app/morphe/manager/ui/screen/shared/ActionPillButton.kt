@@ -93,24 +93,18 @@ private val ConfirmationCollapseSpec = spring<Float>(
     stiffness = Spring.StiffnessMedium
 )
 
-/**
- * Plays a confirmation on an [ActionPillButton] for a tap that only takes effect later, such as
- * one that goes through a confirmation dialog first.
- */
+/** The confirmation an [ActionPillButton] is to play. */
 @Stable
-class PillConfirmationState {
-    internal var request by mutableStateOf<Request?>(null)
+private class PillConfirmationState {
+    var request by mutableStateOf<Request?>(null)
 
     fun show(message: String) {
         request = Request(message)
     }
 
     /** Compared by identity, so showing the same message twice plays it twice. */
-    internal class Request(val message: String)
+    class Request(val message: String)
 }
-
-@Composable
-fun rememberPillConfirmationState(): PillConfirmationState = remember { PillConfirmationState() }
 
 /**
  * Fills an [ActionPillButton] takes by what its action does, so the same kind of action reads
@@ -165,7 +159,6 @@ object ActionPillColors {
  *
  * A non-null [confirmation] answers every tap in place: the pill widens to show it in place of
  * its own content, then settles back. Text too long for the room it gets scrolls through once.
- * [confirmationState] plays one on demand instead.
  *
  * A press rounds the corners of [shape] down, and in an [ActionPillRow] also widens the pill at
  * the expense of its neighbors.
@@ -181,7 +174,6 @@ fun ActionPillButton(
     label: String? = null,
     tooltip: String? = null,
     confirmation: String? = null,
-    confirmationState: PillConfirmationState = rememberPillConfirmationState(),
     destructive: Boolean = false,
     colors: IconButtonColors = if (destructive) ActionPillColors.destructive() else ActionPillColors.neutral(),
     shape: Shape = Defaults.PillShape
@@ -192,6 +184,7 @@ fun ActionPillButton(
     val textStyle = if (large) MaterialTheme.typography.labelLarge else MaterialTheme.typography.labelSmall
 
     val interactionSource = remember { MutableInteractionSource() }
+    val confirmationState = remember { PillConfirmationState() }
     val playback = rememberConfirmationPlayback(confirmationState)
     val message = playback.message
     val press = rememberPressProgress(interactionSource, enabled, label = "action_pill_press")

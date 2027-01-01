@@ -21,6 +21,7 @@ import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.RunSetup
 import app.morphe.manager.util.APK_FILE_MIME_TYPES
 import app.morphe.manager.util.ApkDownloadHelperContract
+import app.morphe.manager.util.breakable
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.Dispatchers
@@ -215,7 +216,7 @@ private fun ApkDownloadHelperDialog(
                     selected = selected == helper,
                     onSelect = { selected = helper },
                     title = helper.label,
-                    description = helper.componentName.packageName
+                    description = helper.componentName.packageName.breakable()
                 )
             }
         }

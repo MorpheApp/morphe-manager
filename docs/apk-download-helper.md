@@ -15,18 +15,24 @@ a list of every installed helper with its version, package name and the app that
 and each helper has its own switch. No helper is trusted by default, and turning one on asks
 you to confirm with **Trust**.
 
-<p align="center">
-  <img src="images/apk-download-helper/01-trusted-helpers.jpg" width="320" alt="APK download helper list with one trusted helper" />
-</p>
+Once at least one helper is trusted, the download page gains a **Use a helper app** button
+next to the one that continues to the website. Only trusted helpers are offered there. While a
+helper is installed but none is trusted, **Review helpers** on that page leads to this list.
 
-Once at least one helper is trusted, the download instructions gain a **Use a helper app**
-button next to the usual **Continue to APKMirror.com**. Only trusted helpers are offered
-there.
+With a trusted helper, the list also shows these switches:
+
+- **Open helper right away** - skips the download instructions and opens the helper. Morphe
+  still asks when several helpers are trusted, or when it cannot verify the signature.
+- **Download APKs automatically in batch** - **Start** first has the helper fetch every APK that
+  is missing or older than the newest version the patches support, see
+  [Patching several apps at once](batch-patching.md). **Stop downloads** ends that early.
+- **Download unverified APKs automatically** - does so for APKs whose signature Morphe cannot
+  check as well. Shown while the previous switch is on.
 
 ## What happens when you use it
 
-1. Morphe shows which app the file will come from and asks you to confirm. When several
-   helpers are trusted, you pick one.
+1. Morphe shows which app the file will come from and asks you to confirm with **Open helper**.
+   When several helpers are trusted, you pick one.
 2. The helper opens with a description of the APK Morphe needs: package name, the app's accent
    color, version and its build codes (and the one that matches your device's ABI), the lowest
    Android version it runs on, other versions that would also work, your device ABIs, the device
@@ -72,8 +78,8 @@ just for claiming the action.
 | Problem | What to do |
 | --- | --- |
 | The entry is missing in Settings | No installed app implements the contract |
-| The button is missing in the dialog | No helper is trusted, or the trusted one was uninstalled since Morphe last looked |
-| "The helper app did not return an APK" | The helper finished without handing back a file. Use **Continue to APKMirror.com** to download it manually |
+| The button is missing on the download page | No helper is trusted, or the trusted one was uninstalled since Morphe last looked |
+| "The helper app did not return an APK" | The helper finished without handing back a file. Use the button that continues to the website to download it by hand |
 | "The helper app did not grant access to the APK it returned" | The helper answered without `FLAG_GRANT_READ_URI_PERMISSION` |
 | A wrong package or version warning | The helper returned a different app or version than the one requested |
 

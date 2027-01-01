@@ -1367,7 +1367,7 @@ Details: %2$s"</string>
     <string name="settings_system_backup_patching">Patching and installing</string>
     <string name="settings_system_backup_patching_description">Installer, patcher and saved APKs</string>
     <string name="settings_system_backup_updates_description">Pre-releases and update checks</string>
-    <string name="settings_system_backup_sources_description">Custom sources and GitHub token</string>
+    <string name="settings_system_backup_sources_description">Custom sources and access tokens</string>
     <string name="settings_system_backup_patch_selections_description">Chosen patches for every app</string>
     <string name="settings_system_backup_signing_key_note">The signing key is backed up separately</string>
     <string name="settings_system_import_keystore_dialog_title">Enter keystore credentials</string>

@@ -50,13 +50,9 @@ Installs silently through [Shizuku](https://shizuku.rikka.app/), Shizuku+ or Sui
 confirmation dialog at all. One of them has to be installed, running, and have granted Morphe
 permission, Morphe tells you which of those is missing.
 
-<p align="center">
-  <img src="images/installers/02-shizuku-options.jpg" width="320" alt="Shizuku selected with its extra options" />
-</p>
-
-**Check Shizuku status** opens a breakdown of the current state: the mode and the provider it
-came from, whether it is installed, supported, and running, and whether permission is granted,
-with buttons to request permission or open the Shizuku app.
+While Shizuku is the default installer, **Status** on it opens the **Shizuku status** page:
+whether it is supported and running, whether permission is granted, and the app that provides
+it, with buttons to request permission or open that app.
 
 ### Third-party installers
 
@@ -71,9 +67,11 @@ Below the installer list are the settings that apply to whichever installer you 
 
 ### Install as Play Store
 
-Offered for the system installer, root install and Shizuku. Records Google Play Store as the installation source for the patched app. With the system installer it is only a request: Android may keep Package Installer as the source shown in app info, while Google Play still treats the app as one it installed. This can help
-services that check the install source, for example Android Auto, though it is not
-guaranteed on every app, device, ROM, or Android version.
+Offered for the system installer, root install and Shizuku. Records Google Play Store as the
+installation source for the patched app. With the system installer it is only a request: Android
+may keep Package Installer as the source shown in app info, while Google Play still treats the
+app as one it installed. This can help services that check the install source, for example
+Android Auto, though it is not guaranteed on every app, device, ROM, or Android version.
 
 > [!WARNING]
 > With Play Store recorded as the source, Play may offer updates for the patched app.
@@ -97,9 +95,9 @@ Morphe shows this warning and asks you to confirm before enabling the option.
 
 ### Auto-uninstall on conflict
 
-Shizuku with **Install automatically** only, and off by default. When a silent install fails because the installed app has
-a different signature, Morphe uninstalls the existing app first and then installs the
-patched one.
+Shizuku with **Install automatically** only, and off by default. When a silent install fails
+because the installed app has a different signature, Morphe uninstalls the existing app first
+and then installs the patched one.
 
 > [!WARNING]
 > This erases that app's data. If the patched APK then fails to install for another reason,
@@ -107,12 +105,12 @@ patched one.
 
 ### Install anyway
 
-Rooted devices only. The signature conflict dialog offers **Install anyway** next to
+Rooted devices only. The page shown for a signature conflict offers **Install anyway** next to
 **Uninstall**, which installs over the existing app and keeps its data.
 
 Root alone is not enough for this to succeed. Android still verifies the certificate, so the
 install only goes through on devices running a module that patches that verification out of the
-framework. Without one, the install is rejected and the conflict dialog comes back.
+framework. Without one, the install is rejected and the conflict page comes back.
 
 ## Root mount in detail
 
@@ -154,8 +152,8 @@ mode you leave the downloaded APK uninstalled.
 
 ### Managing a mounted app
 
-Open the app's info dialog from its card on the Morphe home screen. A mounted app is marked
-with a **Mount** chip and offers **Remount** and **Unmount**, an unmounted one offers
+Open the app's page from its card on the Morphe home screen. A mounted app is marked
+with a **Mount** badge and offers **Remount** and **Unmount**, an unmounted one offers
 **Mount**. Unmounting leaves you with the plain stock app, mounting brings the patches back.
 
 ### Limits and gotchas
@@ -203,8 +201,9 @@ with a **Mount** chip and offers **Remount** and **Unmount**, an unmounted one o
 | Problem | What to do |
 | --- | --- |
 | "Uninstall required" or a signature conflict | The unpatched app is still installed. Uninstall it, which erases its data, or use root mount instead. On rooted devices you can also try **Install anyway** |
-| Shizuku option is greyed out | Shizuku or Sui is not installed, not running, or has not granted Morphe permission. **Check Shizuku status** shows which |
-| "Your preferred installer is unavailable" | Fix the underlying issue and retry, or let Morphe fall back to the standard installer |
+| Shizuku option is greyed out | Install Shizuku, Shizuku+ or Sui first |
+| Shizuku option carries a warning | Shizuku is not running, or has not granted Morphe permission. **Open Shizuku** leads to its app, and **Status** shows what is missing |
+| "Installer unavailable" | Fix the underlying issue and tap **Retry**, or **Choose another installer** |
 | Play Store replaced the patched app with the original | Turn off updates for that app on its Play Store page. Tap the notification or open the app in Morphe and use **Restore** to reinstall the matching stock version and remount |
 | Mount fails with a version mismatch | Install the stock version that matches the patched APK, then mount again |
 | "NoMount driver protocol ... is outdated" | Update NoMount to 2.2.0 or newer, or the kernel or root manager it is built into, and reboot the device |

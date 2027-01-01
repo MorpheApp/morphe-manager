@@ -31,12 +31,11 @@ this case **YouTube**.
   <img src="images/common/choose-app.jpg" width="320" alt="Home screen with the list of patchable apps" />
 </p>
 
-Apps you have not patched yet are marked **Not patched yet**, with the version installed on
-your device in front of it when the app is there at all.
+Apps you have not patched yet say so with **Not patched yet**.
 
 > [!TIP]
 > If more than one of your patch sources provides patches for the same app, Morphe first
-> asks you to pick one in a **Select patch source** dialog. Tick **Always use this source for
+> asks you to pick one on the **Select patch source** page. Tick **Always use this source for
 > this app** and it stops asking for that app. With the default setup this does not happen at
 > all, see [Managing patch sources](patch-sources.md).
 
@@ -45,17 +44,17 @@ your device in front of it when the app is there at all.
 Morphe now shows which version of the original app the patches are built for, along with an
 **Unpatched** badge. Patches are version specific, so this exact version is what you need.
 
-If the app is already on your device, Morphe says which version that is: an **Installed** badge
-next to the version when it happens to be the one the patches want, and a line under the list
-when it is not.
+If the app is already on your device, an **Installed** badge marks the version when it happens to
+be the one the patches want, and a line below says so when yours is newer than the patches
+support.
 
 <p align="center">
-  <img src="images/patching-simple-mode/02-apk-availability.jpg" width="320" alt="Dialog showing the required unpatched APK version" />
+  <img src="images/patching-simple-mode/02-apk-availability.jpg" width="320" alt="Page showing the required unpatched APK version" />
 </p>
 
-- **Yes, help me find an APK** - Morphe walks you through downloading it. Choose this if
+- **Yes, help me find it** - Morphe walks you through downloading it. Choose this if
   this is your first patch.
-- **No, I already have an APK** - skips straight to the file picker in step 5.
+- **No, I already have it** - skips straight to the file picker in step 5.
 
 ## 3. Follow the download instructions
 
@@ -164,20 +163,12 @@ Once the patched app is installed for the first time, Morphe asks two one-off qu
 
 ### Notifications
 
-<p align="center">
-  <img src="images/common/notification-permission.jpg" width="320" alt="Notification permission prompt" />
-</p>
-
 **Allow** lets Morphe tell you when a new version of Morphe or of your patch sources is
 available, even while the app is closed. **Cancel** declines, and update checks then only
 happen while you have Morphe open. You can change this later in the Android settings for
 Morphe.
 
 ### Quick feature tour
-
-<p align="center">
-  <img src="images/common/feature-tour.jpg" width="320" alt="Quick feature tour prompt" />
-</p>
 
 **Show me around** starts a short guided tour that points out the home screen, the patch
 sources, and the main settings. **Skip** dismisses it.
@@ -188,7 +179,7 @@ Neither prompt appears again. If you skipped the tour and want it later, start i
 ## After your first patch
 
 - The home card for the app now shows the patched version, and tapping it opens the app's
-  info dialog, see [Updating a patched app](updating-patched-apps.md).
+  page, see [Updating a patched app](updating-patched-apps.md).
 - Patch options such as a custom app name, icon, or header logo are available in
   **Settings → Patch options** while in Simple mode, see
   [Creating a custom app icon](custom-app-icon.md).
@@ -198,7 +189,7 @@ Neither prompt appears again. If you skipped the tour and want it later, start i
 | Problem | What to do |
 | --- | --- |
 | The APK cannot be selected from Downloads | Move it to the root of your internal storage, or enable the [built-in file picker](file-picker.md) |
-| "Unsupported Version" warning | You downloaded a different version than the one Morphe asked for. Download the exact version shown in step 2 |
+| "Unsupported version" warning | You downloaded a different version than the one Morphe asked for. Download the exact version shown in step 2 |
 | "Split APK detected" warning | You downloaded a bundle (APKM / APKS / XAPK). A full APK gives the best results, pick another download on the website |
 | "Unverified APK" warning | The file does not match the expected signing certificate. Download it again from a trusted source |
 | Patching stops when you leave the app | Allow Morphe to run without battery restrictions in **Settings → Patcher → Battery optimization** |

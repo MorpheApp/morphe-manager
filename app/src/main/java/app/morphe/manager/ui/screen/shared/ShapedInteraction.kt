@@ -50,11 +50,10 @@ fun Modifier.shapedClickable(
     enabled: Boolean = true,
     onClickLabel: String? = null,
     role: Role? = null,
-    interactionSource: MutableInteractionSource? = null,
     press: Boolean = true,
     onClick: () -> Unit
 ): Modifier = clip(shape).clickable(
-    interactionSource = interactionSource,
+    interactionSource = null,
     indication = shapedIndication(shape, press),
     enabled = enabled,
     onClickLabel = onClickLabel,
@@ -139,14 +138,12 @@ fun Modifier.shapedToggleable(
 fun Modifier.shapedSelectable(
     shape: Shape,
     selected: Boolean,
-    enabled: Boolean = true,
     role: Role? = null,
     onClick: () -> Unit
 ): Modifier = clip(shape).selectable(
     selected = selected,
     interactionSource = null,
     indication = shapedIndication(shape),
-    enabled = enabled,
     role = role,
     onClick = onClick
 )

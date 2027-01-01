@@ -26,7 +26,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import app.morphe.manager.R
 import app.morphe.manager.domain.apk.AppDataResolver
-import app.morphe.manager.domain.apk.AppDataSource
 import app.morphe.manager.domain.apk.readableLabel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -45,9 +44,7 @@ fun AppLabel(
     packageName: String? = null,
     style: TextStyle = LocalTextStyle.current,
     defaultText: String? = stringResource(R.string.not_installed),
-    preferredSource: AppDataSource = AppDataSource.INSTALLED,
-    maxLines: Int = 1,
-    overflow: TextOverflow = TextOverflow.Ellipsis
+    maxLines: Int = 1
 ) {
     // If PackageInfo is provided, use the simple implementation
     if (packageInfo != null) {
@@ -56,8 +53,7 @@ fun AppLabel(
             modifier = modifier,
             style = style,
             defaultText = defaultText,
-            maxLines = maxLines,
-            overflow = overflow
+            maxLines = maxLines
         )
         return
     }
@@ -69,9 +65,7 @@ fun AppLabel(
             modifier = modifier,
             style = style,
             defaultText = defaultText,
-            preferredSource = preferredSource,
-            maxLines = maxLines,
-            overflow = overflow
+            maxLines = maxLines
         )
         return
     }
@@ -82,7 +76,7 @@ fun AppLabel(
         modifier = modifier,
         style = style,
         maxLines = maxLines,
-        overflow = overflow
+        overflow = TextOverflow.Ellipsis
     )
 }
 
@@ -95,8 +89,7 @@ private fun SimpleAppLabel(
     modifier: Modifier = Modifier,
     style: TextStyle = LocalTextStyle.current,
     defaultText: String? = null,
-    maxLines: Int = 1,
-    overflow: TextOverflow = TextOverflow.Ellipsis
+    maxLines: Int = 1
 ) {
     val context = LocalContext.current
 
@@ -135,7 +128,7 @@ private fun SimpleAppLabel(
             .then(modifier),
         style = style,
         maxLines = maxLines,
-        overflow = overflow
+        overflow = TextOverflow.Ellipsis
     )
 }
 
@@ -148,18 +141,16 @@ private fun ResolvedAppLabel(
     modifier: Modifier = Modifier,
     style: TextStyle = LocalTextStyle.current,
     defaultText: String? = null,
-    preferredSource: AppDataSource = AppDataSource.INSTALLED,
-    maxLines: Int = 1,
-    overflow: TextOverflow = TextOverflow.Ellipsis
+    maxLines: Int = 1
 ) {
     val appDataResolver: AppDataResolver = koinInject()
 
     var label by remember(packageName) { mutableStateOf<String?>(null) }
     var isLoading by remember(packageName) { mutableStateOf(true) }
 
-    LaunchedEffect(packageName, preferredSource) {
+    LaunchedEffect(packageName) {
         // Use resolveAppData to get complete data in one call
-        val resolvedData = appDataResolver.resolveAppData(packageName, preferredSource)
+        val resolvedData = appDataResolver.resolveAppData(packageName)
         // If resolved name is same as package name, and we have a default, use default
         label = if (resolvedData.displayName == packageName && defaultText != null) {
             defaultText
@@ -182,7 +173,7 @@ private fun ResolvedAppLabel(
             modifier = modifier,
             style = style,
             maxLines = maxLines,
-            overflow = overflow
+            overflow = TextOverflow.Ellipsis
         )
     }
 }

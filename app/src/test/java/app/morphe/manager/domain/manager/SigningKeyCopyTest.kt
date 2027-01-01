@@ -63,10 +63,8 @@ class SigningKeyCopyTest {
 
     @Test
     fun `an imported key has the file it came from`() {
-        val file = app.cacheDir.resolve("key.p12").apply { writeBytes(key.keystore) }
-
         runBlocking {
-            manager.import(assertNotNull(manager.open(KeystoreManager.DEFAULT, KeystoreManager.DEFAULT, file)))
+            manager.import(assertNotNull(manager.open(KeystoreManager.DEFAULT, KeystoreManager.DEFAULT, key.keystore)))
         }
 
         assertNotNull(copiedAt())

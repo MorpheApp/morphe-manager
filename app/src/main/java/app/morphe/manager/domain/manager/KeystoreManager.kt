@@ -124,12 +124,11 @@ class KeystoreManager(fs: Filesystem, private val prefs: PreferencesManager) {
      * Opens the key [alias] in the keystore [source], which is kept as it is unless Android cannot
      * read it. Null if [pass] does not open it.
      */
-    suspend fun open(alias: String, pass: String, source: File): OpenedKey? = withContext(Dispatchers.IO) {
+    suspend fun open(alias: String, pass: String, source: ByteArray): OpenedKey? = withContext(Dispatchers.IO) {
         try {
             // Android has no JKS support, so only that format is converted
-            val data = source.readBytes()
-            val type = ApkSigner.KeyStoreType.of(data)
-            val keystore = if (type == ApkSigner.KeyStoreType.JKS) JksKeyStoreParser.toPkcs12(data, pass) else data
+            val type = ApkSigner.KeyStoreType.of(source)
+            val keystore = if (type == ApkSigner.KeyStoreType.JKS) JksKeyStoreParser.toPkcs12(source, pass) else source
 
             // The store opens with the key's password, as the export writes it and keytool
             // does for PKCS12, while a BKS keystore is read without one

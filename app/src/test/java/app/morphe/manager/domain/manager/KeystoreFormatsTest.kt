@@ -31,10 +31,8 @@ class KeystoreFormatsTest {
         "BKS" to key.keystore("BKS", ALIAS, PASSWORD, storePassword = null)
     )
 
-    private suspend fun open(keystore: ByteArray, password: String): OpenedKey? {
-        val file = app.cacheDir.resolve("keystore").apply { writeBytes(keystore) }
-        return manager.open(ALIAS.uppercase(), password, file)
-    }
+    private suspend fun open(keystore: ByteArray, password: String): OpenedKey? =
+        manager.open(ALIAS.uppercase(), password, keystore)
 
     @Test
     fun `a key of every format becomes the one that signs`() = runBlocking {

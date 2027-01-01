@@ -31,7 +31,6 @@ private val RingStrokeWidth = 10.dp
  * @param accentColor Color of the app the progress belongs to, the surrounding one by default, see
  *   [LocalAccent]. Without one, or with one too dark or too light to read as a color, the ring takes
  *   the theme's primary.
- * @param amplitude Height of the wave as a share of the most the ring allows, from flat at 0 to full at 1.
  * @param strokeWidth Thickness of the ring and its track, thinner for a ring small enough to sit
  *   around an icon.
  */
@@ -41,13 +40,12 @@ fun WavyProgressRing(
     wavelength: Dp,
     modifier: Modifier = Modifier,
     accentColor: Color? = LocalAccent.current,
-    amplitude: Float = 1f,
-    trackColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
     strokeWidth: Dp = RingStrokeWidth
 ) {
     val stroke = with(LocalDensity.current) { Stroke(width = strokeWidth.toPx(), cap = StrokeCap.Round) }
-    val waveHeight = rememberWaveHeight(amplitude)
+    val waveHeight = rememberWaveHeight()
     val color = rememberProgressColor(accentColor)
+    val trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
 
     if (progress != null) {
         CircularWavyProgressIndicator(
@@ -73,9 +71,9 @@ fun WavyProgressRing(
     }
 }
 
-/** Share of the wave shown: [amplitude], or flat when accessibility services ask for less motion. */
+/** Share of the wave shown: all of it, or none when accessibility services ask for less motion. */
 @Composable
-private fun rememberWaveHeight(amplitude: Float): Float = if (rememberAccessibilityEnabled()) 0f else amplitude
+private fun rememberWaveHeight(): Float = if (rememberAccessibilityEnabled()) 0f else 1f
 
 /**
  * The app's color where it reads as one, or the theme's primary, eased since the color can land a

@@ -39,7 +39,10 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 private val ButtonPadding: Dp = 16.dp
-private val DefaultScrollThresholdDp: Dp = 600.dp
+
+/** How far down a page or a list goes before a way back up is offered. */
+private val ScrollThreshold: Dp = 600.dp
+private const val FIRST_VISIBLE_ITEM_THRESHOLD = 3
 
 /** How long the button stays once a scroll back up comes to rest. */
 private val RestingHideDelay = 3.seconds
@@ -58,11 +61,10 @@ fun BoxScope.ScrollToTopButton(
     backdrop: GlassBackdrop,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    firstVisibleItemThreshold: Int = 3,
     extraBottomPadding: Dp = 0.dp
 ) {
-    val awayFromTop by remember(listState, firstVisibleItemThreshold) {
-        derivedStateOf { listState.firstVisibleItemIndex >= firstVisibleItemThreshold }
+    val awayFromTop by remember(listState) {
+        derivedStateOf { listState.firstVisibleItemIndex >= FIRST_VISIBLE_ITEM_THRESHOLD }
     }
     ScrollToTopButtonImpl(
         scrollable = listState,
@@ -86,10 +88,9 @@ fun BoxScope.ScrollToTopButton(
     scrollState: ScrollState,
     backdrop: GlassBackdrop,
     modifier: Modifier = Modifier,
-    scrollThreshold: Dp = DefaultScrollThresholdDp,
     extraBottomPadding: Dp = 0.dp
 ) {
-    val thresholdPx = with(LocalDensity.current) { scrollThreshold.toPx().toInt() }
+    val thresholdPx = with(LocalDensity.current) { ScrollThreshold.toPx().toInt() }
     val awayFromTop by remember(scrollState, thresholdPx) {
         derivedStateOf { scrollState.value >= thresholdPx }
     }

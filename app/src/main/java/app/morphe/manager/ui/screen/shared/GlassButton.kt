@@ -23,7 +23,6 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import app.morphe.manager.R
@@ -48,11 +47,7 @@ fun GlassButton(
     contentColor: Color = GlassButtonDefaults.contentColor(selected),
     shape: Shape = Defaults.PillShape,
     borderColor: Color = GlassButtonDefaults.borderColor(selected),
-    iconSize: Dp = GlassButtonDefaults.IconSize,
     height: Dp = Defaults.GlassButtonHeight,
-    horizontalPadding: Dp = GlassButtonDefaults.HorizontalPadding,
-    iconLabelSpacing: Dp = GlassButtonDefaults.IconLabelSpacing,
-    textStyle: TextStyle = GlassButtonDefaults.labelStyle,
     role: Role = Role.Tab,
     hapticFeedback: Boolean = false,
     showLabel: Boolean = selected,
@@ -118,7 +113,7 @@ fun GlassButton(
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = horizontalPadding),
+                .padding(horizontal = GlassButtonDefaults.HorizontalPadding),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -130,13 +125,13 @@ fun GlassButton(
                     label = "glass_button_icon"
                 ) { shownIcon ->
                     if (shownIcon == null) {
-                        InlineSpinner(size = iconSize, color = contentColor)
+                        InlineSpinner(size = GlassButtonDefaults.IconSize, color = contentColor)
                     } else {
                         Icon(
                             imageVector = shownIcon,
                             // The node itself carries the accessible label, see accessibleLabel above
                             contentDescription = null,
-                            modifier = Modifier.size(iconSize),
+                            modifier = Modifier.size(GlassButtonDefaults.IconSize),
                             tint = contentColor
                         )
                     }
@@ -149,12 +144,12 @@ fun GlassButton(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (icon != null || showProgress) {
-                        Spacer(modifier = Modifier.width(iconLabelSpacing))
+                        Spacer(modifier = Modifier.width(GlassButtonDefaults.IconLabelSpacing))
                     }
                     // A label that follows a state fades from one value to the next instead of jumping
                     CrossfadeText(
                         text = label,
-                        style = textStyle,
+                        style = GlassButtonDefaults.labelStyle,
                         color = contentColor,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -181,7 +176,6 @@ fun ActionGlassButton(
     enabled: Boolean = true,
     showProgress: Boolean = false,
     contentDescription: String? = null,
-    stateDescription: String? = null,
     shape: Shape = Defaults.PillShape,
     height: Dp = Defaults.GlassButtonHeight,
     interactionSource: MutableInteractionSource? = null,
@@ -206,9 +200,6 @@ fun ActionGlassButton(
             selected = false,
             onClick = onClick,
             modifier = Modifier.semantics {
-                if (stateDescription != null) {
-                    this.stateDescription = stateDescription
-                }
                 if (showProgress) {
                     liveRegion = LiveRegionMode.Polite
                 }

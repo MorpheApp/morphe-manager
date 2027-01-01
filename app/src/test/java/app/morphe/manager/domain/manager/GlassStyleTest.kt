@@ -35,6 +35,13 @@ class GlassStyleTest {
     }
 
     @Test
+    fun `only the styles the platform can draw are offered`() {
+        assertEquals(listOf(GlassStyle.SOLID), GlassStyle.availableOn(sdk = 31))
+        assertEquals(listOf(GlassStyle.SOLID, GlassStyle.FROSTED), GlassStyle.availableOn(sdk = 32))
+        assertEquals(GlassStyle.entries, GlassStyle.availableOn(sdk = 33))
+    }
+
+    @Test
     fun `backups from the time of the blur switch keep what it stood for`() {
         assertEquals(GlassStyle.SOLID, import("""{"blur": false}"""))
         assertEquals(GlassStyle.FROSTED, import("""{"blur": true}"""))

@@ -15,7 +15,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
@@ -27,16 +26,15 @@ fun <T> OptionGrid(
     items: List<T>,
     columns: Int,
     modifier: Modifier = Modifier,
-    spacing: Dp = 8.dp,
     item: @Composable (item: T, modifier: Modifier) -> Unit
 ) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(spacing)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
         items.chunked(columns).forEach { row ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(IntrinsicSize.Min),
-                horizontalArrangement = Arrangement.spacedBy(spacing)
+                horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
             ) {
                 row.forEach { item(it, Modifier.weight(1f).fillMaxHeight()) }
                 repeat(columns - row.size) {
